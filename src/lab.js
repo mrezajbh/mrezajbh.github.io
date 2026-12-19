@@ -609,12 +609,13 @@ export function mountHomeLab(host,hud){
   for(const u of Object.values(units)){const el=u.label;if(!u.lblObj.visible||!el.isConnected)continue;
    if(!u.lw){u.lw=el.offsetWidth;u.lh=el.offsetHeight;if(!u.lw)continue}
    pv.setFromMatrixPosition(u.lblObj.matrixWorld).project(camera);
-   const x=(pv.x*.5+.5)*w,y=(-pv.y*.5+.5)*h,l=x-u.lw/2,t=y-u.lh/2;let dx=0,dy=0;
+   const x=(pv.x*.5+.5)*w,y=(-pv.y*.5+.5)*h,l=x-u.lw/2,t=y-u.lh/2;let dx=0,dy=0,behind=false;
    if(x>=0&&x<=w&&y>=0&&y<=h){                                                   // only tags of units in view
     if(l<6)dx=6-l;else if(l+u.lw>w-6)dx=w-6-l-u.lw;
     if(t<topMin)dy=topMin-t;
-    if(hudR){const L=l+dx,T=t+dy,need=L+u.lw-hudR[0];if(need>0&&L<hudR[2]&&T+u.lh>hudR[1]&&T<hudR[3]&&need<=u.lw*0.6)dx-=need}} // slide left of the panel, unless the unit itself is behind it
-   const v=dx||dy?`${dx.toFixed(1)}px ${dy.toFixed(1)}px`:"";if(el.style.translate!==v)el.style.translate=v}}
+    if(hudR){const L=l+dx,T=t+dy,need=L+u.lw-hudR[0];if(need>0&&L<hudR[2]&&T+u.lh>hudR[1]&&T<hudR[3]){if(need<=u.lw*0.6)dx-=need;else behind=true}}} // slide left of the panel; hide the tag when the unit itself is behind it
+   const v=dx||dy?`${dx.toFixed(1)}px ${dy.toFixed(1)}px`:"";if(el.style.translate!==v)el.style.translate=v;
+   const vis=behind?"hidden":"";if(el.style.visibility!==vis)el.style.visibility=vis}}
  if(hudBox)new ResizeObserver(measureTags).observe(hudBox);
  document.fonts&&document.fonts.ready.then(measureTags);
  const ro=new ResizeObserver(()=>{resize();measureTags()});ro.observe(host);ro.observe(renderer.domElement);resize();measureTags();
