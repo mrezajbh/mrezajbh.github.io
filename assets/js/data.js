@@ -11,6 +11,7 @@ const jobs=[
  {t:"Research Assistant",o:"Shiraz University, Shiraz, Iran",w:"Oct 2018 – Nov 2019",b:["Non-thermal plasma (DBD) CO2 splitting experiments, plasma treatment and EDAX characterization."]}
 ];
 
+/* Grants are shown only on the CV page (cv.html), as MJ asked on 19 Dec 2026. No other page renders this list; it is kept here so data.js stays in sync with the resume. */
 const grants=[
  ["Rapid cooling and heat recovery for electrified CO₂-to-CO conversion at SDU-CIM","Fabrikant Mads Clausens Fond",150000,"Granted 31 Aug 2026","2026-08-31","co2"],
  ["Dual-Injection Microwave Plasma Reactor for CO₂-to-Syngas and Green Methanol Precursors","SDU Climate Cluster",100000,"Granted 1 Mar 2026","2026-03-01","plasma"],
@@ -79,7 +80,7 @@ const profile={
   ["ResearchGate","Mohammad-Jahanbakhsh-2","https://www.researchgate.net/profile/Mohammad-Jahanbakhsh-2"],
   ["GitHub","mrezajbh","https://github.com/mrezajbh"]
  ],
- stats:[["8","journal articles, 4 as first author"],["8","SSRN preprints and reviews"],["DKK 400k","from 4 grants"],["12","public GitHub repositories"]]
+ stats:[["8","journal articles, 4 as first author"],["8","SSRN preprints and reviews"],["12","public GitHub repositories"]]
 };
 
 const education=[
@@ -115,8 +116,8 @@ const projects=[
   results:["40.60% thermal efficiency","16.61% electrical efficiency","42.63% exergy efficiency","baseline levelized cost of ammonia about 7.6 $/kg"],
   outputs:[["Energy Conversion and Management 356, 121347 (2026)","https://doi.org/10.1016/j.enconman.2026.121347"],["Code: ECM_plama_ammonia","https://github.com/mrezajbh/ECM_plama_ammonia"]],sections:[]},
  {id:"microwave-plasma-reactor",title:"Dual-injection microwave plasma reactor",theme:"plasma",year:"2026",model:"mw",
-  summary:"Dual-Injection Microwave Plasma Reactor for CO₂-to-Syngas and Green Methanol Precursors, funded by the SDU Climate Cluster.",
-  results:["DKK 100,000 grant, SDU Climate Cluster","Granted 1 Mar 2026"],outputs:[],sections:[]},
+  summary:"Dual-Injection Microwave Plasma Reactor for CO₂-to-Syngas and Green Methanol Precursors.",
+  results:[],outputs:[],sections:[]},
  {id:"multilayer-dbd-module",title:"Multi-layer DBD module for plasma water splitting",theme:"plasma",year:"",model:"dbd",
   summary:"FreeCAD design of a multi-layer dielectric barrier discharge module for plasma water splitting; STEP file released openly.",
   results:["175 parts","36 discharge gaps","about 3.67 L active volume"],outputs:[],sections:[]},
@@ -131,8 +132,8 @@ const projects=[
   summary:"Python model of fireball size and duration, thermal-radiation footprint, blast-wave decay and fragment trajectories for hydrogen-vessel ruptures.",
   results:[],outputs:[["SSRN preprint (2025)","https://doi.org/10.2139/ssrn.5241668"]],sections:[]},
  {id:"co2-to-co-heat-recovery",title:"Rapid cooling and heat recovery for electrified CO₂-to-CO",theme:"co2",year:"2026",model:"col",
-  summary:"Rapid cooling and heat recovery for electrified CO₂-to-CO conversion at SDU-CIM, funded by Fabrikant Mads Clausens Fond.",
-  results:["DKK 150,000 grant, Fabrikant Mads Clausens Fond","Granted 31 Aug 2026"],outputs:[],sections:[]},
+  summary:"Rapid cooling and heat recovery for electrified CO₂-to-CO conversion at SDU-CIM.",
+  results:[],outputs:[],sections:[]},
  {id:"pinn-co2-amines",title:"Physics-informed ML for CO₂ capture in amines",theme:"co2",year:"2026",model:"col",
   summary:"Leakage-controlled workflow with leave-one-DOI-out validation on the ccs-98 amine benchmark (98 molecules) and a 2025 amine-impregnated adsorbent dataset; XGBoost model spans direct-air capture to flue gas.",
   results:[],outputs:[["SSRN preprint (2026)","https://doi.org/10.2139/ssrn.6743562"]],sections:[]},

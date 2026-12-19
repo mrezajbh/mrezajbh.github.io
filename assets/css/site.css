@@ -97,12 +97,12 @@ button.chip{cursor:pointer;font-family:inherit;min-height:38px}
 button.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 
 /* stats */
-.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--line);border-radius:var(--r);background:var(--panel);overflow:hidden}
+.stats{display:grid;grid-template-columns:repeat(var(--n,4),minmax(0,1fr));border:1px solid var(--line);border-radius:var(--r);background:var(--panel);overflow:hidden}
 .stats div{padding:22px 22px 20px;border-right:1px solid var(--line)}
 .stats div:last-child{border-right:0}
 .stats b{display:block;font-size:clamp(28px,3.4vw,40px);line-height:1;color:var(--acc);font-weight:800;letter-spacing:-.02em}
 .stats span{display:block;font-size:14px;color:var(--mute);margin-top:8px}
-@media(max-width:760px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stats div:nth-child(2){border-right:0}.stats div:nth-child(-n+2){border-bottom:1px solid var(--line)}}
+@media(max-width:600px){.stats{grid-template-columns:1fr}.stats div{display:flex;align-items:baseline;gap:16px;padding:16px 18px;border-right:0;border-bottom:1px solid var(--line)}.stats div:last-child{border-bottom:0}.stats b{flex:0 0 2.4ch;font-size:30px}.stats span{margin-top:0}}
 
 /* home hero with 3D scene */
 .hero{position:relative;height:100svh;min-height:640px;overflow:hidden;background:radial-gradient(120% 80% at 70% 40%,#0f1d27 0%,var(--bg) 60%)}
@@ -206,14 +206,6 @@ button.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-colo
 .kv li span:first-child{color:var(--mute)}
 .kv li span:last-child{text-align:right;font-weight:600}
 
-/* grants */
-.grant{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 20px;padding:18px 0;border-bottom:1px solid var(--line)}
-.grant b{font-weight:700;line-height:1.4}
-.grant .amt{font:700 16px var(--mono);color:var(--acc);white-space:nowrap}
-.grant .meta{grid-column:1/-1;font-size:14px;color:var(--mute)}
-.grant .bar{grid-column:1/-1;height:4px;background:var(--panel2);border-radius:2px;overflow:hidden}
-.grant .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--acc),var(--acc2));transform-origin:left;transform:scaleX(0);transition:transform 1.1s cubic-bezier(.2,.7,.2,1)}
-.grant.in .bar i{transform:scaleX(var(--w))}
 
 /* research output chart */
 .tl{margin:8px 0 0}
@@ -228,7 +220,6 @@ button.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-colo
 .m.cd{border-radius:50%}
 .m.pre{transform:translate(-50%,-50%) rotate(45deg);width:9px;height:9px}
 .m.art{border-radius:1px;width:10px;height:10px}
-.m.grant{clip-path:polygon(50% 0,100% 100%,0 100%);width:13px;height:12px;box-shadow:none}
 .m:hover{z-index:2;filter:brightness(1.4)}
 .axis{display:grid;grid-template-columns:9.5em minmax(0,1fr) 2.4em}
 .axis .ticks{position:relative;height:24px}

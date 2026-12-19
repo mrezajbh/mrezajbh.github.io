@@ -1,7 +1,7 @@
 // Shared layout (header, footer, menu, reveal) and page renderers. Content comes from data.js.
 import {SITE} from "./data.js";
 import {DESIGNS,FAMILIES} from "./designs.js";
-const {TOP,SHORT,jobs,grants,pubs,pre,code,profile,education,skills,courses,languages,projects}=SITE;
+const {TOP,SHORT,jobs,pubs,pre,code,profile,education,skills,courses,languages,projects}=SITE;
 
 const e=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const $=s=>document.querySelector(s);
@@ -34,7 +34,7 @@ $("#ftr").innerHTML=`<div class="wrap in">
 </div>`;
 
 /* ---------- shared pieces ---------- */
-const themeCount=t=>pubs.filter(p=>p[7]===t).length+pre.filter(p=>p[5]===t).length+code.filter(c=>c[4]===t).length+grants.filter(g=>g[5]===t).length;
+const themeCount=t=>pubs.filter(p=>p[7]===t).length+pre.filter(p=>p[5]===t).length+code.filter(c=>c[4]===t).length;
 const projCard=p=>`<a class="card frame pc rv" href="project.html?id=${e(p.id)}" style="--c:${col(p.theme)}">
  <span class="tag"><i></i>${e(SHORT[p.theme])}${p.year?` · ${e(p.year)}`:""}</span>
  <h3>${e(p.title)}</h3><p>${e(p.summary)}</p>
@@ -50,12 +50,12 @@ const dCard=d=>`<a class="card frame dcard rv" href="design.html?id=${e(d.id)}" 
  <span class="foot"><span>${d.versions?`${d.versions.length} versions`:`${d.parts} parts`}${d.envelope?` · ${e(envTxt(d))}`:""}</span><span class="go">Open in 3D →</span></span></a>`;
 const pubRow=p=>`<div class="row rv"><span class="yr">${e(p[4])}</span><div><span class="ti">${e(p[0])}</span><span class="au">${bold(p[1])}</span><span class="vn"><i>${e(p[2])}</i><span>${e(p[3])}</span><a href="https://doi.org/${e(p[5])}">doi:${e(p[5])}</a></span>${p[8]?`<span class="kr">${e(p[8])}</span>`:""}</div></div>`;
 const preRow=p=>`<div class="row rv"><span class="yr">${e(p[2])}</span><div><span class="ti">${e(p[0])}</span><span class="au">${bold(p[1])}</span><span class="vn"><i>SSRN</i><a href="https://doi.org/${e(p[3])}">doi:${e(p[3])}</a></span>${p[6]?`<span class="kr">${e(p[6])}</span>`:""}</div></div>`;
-const stats=()=>`<div class="stats rv">${profile.stats.map(([b,s])=>`<div><b>${e(b)}</b><span>${e(s)}</span></div>`).join("")}</div>`;
+const stats=()=>`<div class="stats rv" style="--n:${profile.stats.length}">${profile.stats.map(([b,s])=>`<div><b>${e(b)}</b><span>${e(s)}</span></div>`).join("")}</div>`;
 
 function timeline(el){
  const T0=Date.UTC(2020,0,1),T1=Date.UTC(2027,0,1);
  const pos=d=>{const[y,m,dd]=d.split("-").map(Number);return (Date.UTC(y,m-1,dd)-T0)/(T1-T0)*100};
- const items=[...pubs.map(p=>({t:p[7],d:p[6],k:"art",n:p[2]+": "+p[0]})),...pre.map(p=>({t:p[5],d:p[4],k:"pre",n:"SSRN: "+p[0]})),...code.map(c=>({t:c[4],d:c[1],k:"cd",n:"Code: "+c[0]})),...grants.map(g=>({t:g[5],d:g[4],k:"grant",n:"Grant: "+g[0]}))];
+ const items=[...pubs.map(p=>({t:p[7],d:p[6],k:"art",n:p[2]+": "+p[0]})),...pre.map(p=>({t:p[5],d:p[4],k:"pre",n:"SSRN: "+p[0]})),...code.map(c=>({t:c[4],d:c[1],k:"cd",n:"Code: "+c[0]}))];
  const order=["plasma","h2","co2","proc","energy","other"],yrs=[2020,2021,2022,2023,2024,2025,2026,2027];
  const lanes=order.map(t=>{const its=items.filter(i=>i.t===t).sort((a,b)=>a.d<b.d?-1:1);const placed=[];
   const marks=its.map(i=>{const x=pos(i.d);let lv=0;while(placed.some(p=>p.lv===lv&&Math.abs(p.x-x)<1.7))lv++;placed.push({x,lv});const off=[0,-13,13,-6,6][lv%5];
@@ -115,8 +115,8 @@ function wireCalc(k){const c=CALC[k],el=document.querySelector(".calc");
 const R={
  home(){
   $("#stats").innerHTML=stats();
-  $("#themes").innerHTML=["plasma","h2","co2","proc","energy"].map(t=>`<a class="card frame theme rv" href="research.html#${t}" style="--c:${col(t)}"><span class="tag"><i></i>${e(SHORT[t])}</span><h3>${e(TOP[t][0])}</h3><span class="count">${themeCount(t)} outputs · articles, preprints, code, grants</span></a>`).join("");
-  $("#featured").innerHTML=projects.slice(0,3).map(projCard).join("");
+  $("#themes").innerHTML=["plasma","h2","co2","proc","energy"].map(t=>`<a class="card frame theme rv" href="research.html#${t}" style="--c:${col(t)}"><span class="tag"><i></i>${e(SHORT[t])}</span><h3>${e(TOP[t][0])}</h3><span class="count">${themeCount(t)} outputs · articles, preprints, code</span></a>`).join("");
+  $("#featured").innerHTML=projects.filter(p=>p.outputs.length).slice(0,3).map(projCard).join("");
   const ct=$("#cadthumbs");if(ct)ct.innerHTML=["dbd-module-rev2","three-pass-mw","mrgap-five-node","planar-rev-b"].map(id=>DESIGNS.find(d=>d.id===id)).filter(Boolean).map(d=>`<img src="assets/img/cad/thumbs/${e(d.id)}.webp" alt="" width="800" height="600" loading="lazy">`).join("");
   const il=$("#ilinks");if(il)il.innerHTML=profile.links.map(([k,v,u])=>`<li><a href="${e(u)}" rel="me noopener">${e(k)}</a></li>`).join("");
   const it=$("#intro"); // gentle 3D parallax of the blueprint floor and the photo frame
@@ -136,10 +136,9 @@ const R={
  research(){
   const {per,total}=timeline($("#tl"));
   $("#tllead").textContent=`${total} items, placed by date and grouped by research theme: ${per["2020"]||0} in 2020, ${per["2024"]||0} in 2024, ${per["2025"]||0} in 2025 and ${per["2026"]||0} in 2026.`;
-  $("#grants").innerHTML=grants.map(g=>`<div class="grant rv"><b>${e(g[0])}</b><span class="amt">DKK ${g[2].toLocaleString("en-US")}</span><span class="meta">${e(g[1])} · ${e(g[3])}</span><span class="bar"><i style="--w:${g[2]/150000}"></i></span></div>`).join("");
   $("#areas").innerHTML=["plasma","h2","co2","proc","energy"].map((t,i)=>{
-   const P=pubs.filter(p=>p[7]===t),S=pre.filter(p=>p[5]===t),C=code.filter(c=>c[4]===t),G=grants.filter(g=>g[5]===t),J=projects.filter(p=>p.theme===t);
-   return `<section id="${t}" class="sec${i?" tight":""}" style="--c:${col(t)}"><div class="sec-hd"><div><span class="num">0${i+1} / ${e(SHORT[t]).toUpperCase()}</span><h2>${e(TOP[t][0])}</h2></div><span class="tag"><i></i>${P.length} articles · ${S.length} preprints · ${C.length} code · ${G.length} grants</span></div>
+   const P=pubs.filter(p=>p[7]===t),S=pre.filter(p=>p[5]===t),C=code.filter(c=>c[4]===t),J=projects.filter(p=>p.theme===t);
+   return `<section id="${t}" class="sec tight" style="--c:${col(t)}"><div class="sec-hd"><div><span class="num">0${i+1} / ${e(SHORT[t]).toUpperCase()}</span><h2>${e(TOP[t][0])}</h2></div><span class="tag"><i></i>${P.length} article${P.length===1?"":"s"} · ${S.length} preprint${S.length===1?"":"s"} · ${C.length} code</span></div>
    ${J.length?`<div class="cards" style="margin-bottom:28px">${J.map(projCard).join("")}</div>`:""}
    <div class="rows">${P.map(pubRow).join("")}${S.map(preRow).join("")}</div>
    ${C.length?`<ul class="code" style="margin-top:28px">${C.map(c=>`<li class="rv" style="--c:${col(t)}"><div class="h"><a href="${e(c[5])}">${e(c[0])}</a><span class="d">${fmt(c[1])}</span><span class="lg">${e(c[2])}</span></div><p>${e(c[3])}</p></li>`).join("")}</ul>`:""}</section>`}).join("");
@@ -247,7 +246,7 @@ R[page]?.();
 
 /* ---------- reveal on scroll ---------- */
 function reveal(){
- const els=document.querySelectorAll(".rv:not(.in),.grant:not(.in)");
+ const els=document.querySelectorAll(".rv:not(.in)");
  if(!("IntersectionObserver" in window)){els.forEach(x=>x.classList.add("in"));return}
  io??=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add("in");io.unobserve(en.target)}}),{rootMargin:"0px 0px -8% 0px"});
  els.forEach(x=>io.observe(x));
