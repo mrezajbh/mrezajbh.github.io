@@ -1,4 +1,4 @@
-// Interactive CAD-style 3D lab scene. Source file: bundled by esbuild into assets/js/scene.js (see README).
+// Illustrative procedural 3D models for project pages without CAD (not to scale). Bundled by esbuild into assets/js/proc3d.js (see README).
 // All geometry is procedural and illustrative (not to scale, not a reproduction of real equipment).
 import * as THREE from "three";
 import {OrbitControls} from "three/addons/controls/OrbitControls.js";

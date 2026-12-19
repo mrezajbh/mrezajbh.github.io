@@ -1,5 +1,6 @@
 // Shared layout (header, footer, menu, reveal) and page renderers. Content comes from data.js.
 import {SITE} from "./data.js";
+import {DESIGNS,FAMILIES} from "./designs.js";
 const {TOP,SHORT,jobs,grants,pubs,pre,code,profile,education,skills,courses,languages,projects}=SITE;
 
 const e=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -13,8 +14,8 @@ let io;
 document.documentElement.classList.remove("no-js");
 
 /* ---------- header and footer ---------- */
-const NAV=[["index.html","Home","home"],["about.html","About","about"],["research.html","Research","research"],["projects.html","Projects","projects"],["publications.html","Publications","publications"],["contact.html","Contact","contact"]];
-const cur=page==="project"?"projects":page;
+const NAV=[["index.html","Home","home"],["about.html","About","about"],["research.html","Research","research"],["projects.html","Projects","projects"],["designs.html","CAD lab","designs"],["publications.html","Publications","publications"],["contact.html","Contact","contact"]];
+const cur=page==="project"?"projects":page==="design"?"designs":page;
 $("#hdr").innerHTML=`<div class="in">
  <a class="logo" href="index.html" aria-label="Home"><span class="mk">MRJ</span><span class="nm">M. Jahanbakhsh<small>PLASMA · H2 · CO2</small></span></a>
  <button class="menu" aria-expanded="false" aria-controls="nav" aria-label="Menu"><span></span><span></span><span></span></button>
@@ -29,7 +30,7 @@ $("#ftr").innerHTML=`<div class="wrap in">
  <div><b style="color:var(--ink)">${e(profile.name)}</b><br>${e(profile.role)}<br>${e(profile.location)}</div>
  <nav aria-label="Footer">${NAV.map(([h,l])=>`<a href="${h}">${l}</a>`).join("")}<a href="cv.html">CV</a></nav>
  <nav aria-label="Profiles">${profile.links.map(([k,,u])=>`<a href="${e(u)}" rel="me noopener">${e(k)}</a>`).join("")}</nav>
- <div class="mono" style="flex-basis:100%">© ${new Date().getFullYear()} ${e(profile.name)} · 3D scene built with three.js · illustrative models, not to scale</div>
+ <div class="mono" style="flex-basis:100%">© ${new Date().getFullYear()} ${e(profile.name)} · CAD models converted from the original STEP assemblies · 3D built with three.js</div>
 </div>`;
 
 /* ---------- shared pieces ---------- */
@@ -39,6 +40,14 @@ const projCard=p=>`<a class="card frame pc rv" href="project.html?id=${e(p.id)}"
  <h3>${e(p.title)}</h3><p>${e(p.summary)}</p>
  ${p.results[0]?`<span class="res">${e(p.results[0])}</span>`:""}
  <span class="foot"><span>${p.outputs.length?`${p.outputs.length} output${p.outputs.length>1?"s":""}`:"Project"}</span><span class="go">Open →</span></span></a>`;
+const famC=f=>(FAMILIES[f]||["",""])[1];
+const envTxt=d=>d.envelope?d.envelope.join(" × ")+" mm":"";
+const dCard=d=>`<a class="card frame dcard rv" href="design.html?id=${e(d.id)}" style="--c:${famC(d.family)}">
+ <span class="th"><img src="assets/img/cad/thumbs/${e(d.id)}.webp" alt="3D view of the ${e(d.title)} CAD model" width="800" height="600" loading="lazy"></span>
+ <span class="tag"><i></i>${e(FAMILIES[d.family][0])} · ${e(d.year)}</span>
+ <h3>${e(d.title)}</h3><p>${e(d.short)}</p>
+ <span class="kind">${e(d.kind)}</span>
+ <span class="foot"><span>${d.versions?`${d.versions.length} versions`:`${d.parts} parts`}${d.envelope?` · ${e(envTxt(d))}`:""}</span><span class="go">Open in 3D →</span></span></a>`;
 const pubRow=p=>`<div class="row rv"><span class="yr">${e(p[4])}</span><div><span class="ti">${e(p[0])}</span><span class="au">${bold(p[1])}</span><span class="vn"><i>${e(p[2])}</i><span>${e(p[3])}</span><a href="https://doi.org/${e(p[5])}">doi:${e(p[5])}</a></span>${p[8]?`<span class="kr">${e(p[8])}</span>`:""}</div></div>`;
 const preRow=p=>`<div class="row rv"><span class="yr">${e(p[2])}</span><div><span class="ti">${e(p[0])}</span><span class="au">${bold(p[1])}</span><span class="vn"><i>SSRN</i><a href="https://doi.org/${e(p[3])}">doi:${e(p[3])}</a></span>${p[6]?`<span class="kr">${e(p[6])}</span>`:""}</div></div>`;
 const stats=()=>`<div class="stats rv">${profile.stats.map(([b,s])=>`<div><b>${e(b)}</b><span>${e(s)}</span></div>`).join("")}</div>`;
@@ -57,12 +66,58 @@ function timeline(el){
  return {per,total:items.length};
 }
 
+/* ---------- CAD page pieces: flow-area chart and continuity calculators (values and relations from the design notes) ---------- */
+function flowChart(d){
+ const max=12,ticks=[0,2,4,6,8,10,12],F=d.flow,x=v=>(v/max*100).toFixed(2)+"%";
+ const lab=new Set([0,F.length-1]); // the two nozzles carry the story: label only those
+ return `<h2 class="mono h-s">Nominal flow areas along the gas route</h2>
+ <figure class="fchart">
+  <figcaption class="fc-sub">Velocity relative to the 68 mm-ID core at equal volumetric flow, from the design’s flow-stream check, in route order. Geometric screening values: real velocities change with temperature, pressure, composition and reaction.</figcaption>
+  <div class="fc-reflab" aria-hidden="true"><span></span><span class="fc-rl" style="--x:${x(1)}"><span>core = 1.00</span></span></div>
+  <div class="fc-plot" role="list">
+   ${F.map(([n,a,r],i)=>{const w=r/max*100;return `<div class="fc-row" role="listitem" tabindex="0" data-i="${i}" aria-label="${e(n)}: ${r.toFixed(2)} times core velocity, flow area ${a.toLocaleString("en-US")} square millimetres"><span class="fc-n">${e(n)}</span><span class="fc-t"><i style="--w:${w.toFixed(2)}%"></i><span class="ref" style="--x:${x(1)}"></span>${lab.has(i)?`<b class="${w>70?"in":""}" style="--w:${w.toFixed(2)}%">${r.toFixed(2)}×</b>`:""}</span></div>`}).join("")}
+  </div>
+  <div class="fc-axis" aria-hidden="true"><span></span><span class="fc-ticks">${ticks.map(t=>`<b style="--x:${x(t)}">${t}</b>`).join("")}</span></div>
+  <p class="fc-at mono">Velocity / core velocity</p>
+  <div class="fc-tip" role="status" hidden></div>
+  <details class="fc-tbl"><summary>Show as table</summary><table class="facts"><thead><tr><th scope="col">Section</th><th scope="col">Flow area (mm²)</th><th scope="col">Velocity / core</th></tr></thead><tbody>${F.map(([n,a,r])=>`<tr><th scope="row">${e(n)}</th><td class="num">${a.toLocaleString("en-US")}</td><td class="num">${r.toFixed(2)}</td></tr>`).join("")}</tbody></table></details>
+ </figure>`;
+}
+function wireFlow(){
+ const fig=document.querySelector(".fchart"),tip=fig.querySelector(".fc-tip"),F=document.body._flow;
+ const show=row=>{if(!row){tip.hidden=true;fig.querySelectorAll(".fc-row").forEach(r=>r.classList.remove("on"));return}
+  fig.querySelectorAll(".fc-row").forEach(r=>r.classList.toggle("on",r===row));
+  const [n,a,r]=F[+row.dataset.i];tip.hidden=false;tip.innerHTML="<b></b><span></span>";tip.querySelector("b").textContent=r.toFixed(2)+"× core velocity";tip.querySelector("span").textContent=n+" · flow area "+a.toLocaleString("en-US")+" mm²";
+  const rr=row.getBoundingClientRect(),fr=fig.getBoundingClientRect();tip.style.top=(rr.bottom-fr.top+4)+"px";};
+ fig.addEventListener("pointerover",ev=>show(ev.target.closest(".fc-row")));
+ fig.addEventListener("pointerleave",()=>show(null));
+ fig.addEventListener("focusin",ev=>show(ev.target.closest(".fc-row")));
+ fig.addEventListener("focusout",()=>show(null));
+}
+const CALC={
+ planar:{title:"Flow and energy calculator",
+  note:"Uses the relations in the Rev B design notes: mean cold-gas velocity v = Q / A (continuity) and specific energy input SEI = 60 · P / Q (J/L, P in W, Q in L/min). At 1 L/min, 100 W gives 6 kJ/L. These are accounting examples, not suggested operating settings.",
+  inputs:[["q","Gas flow Q","L/min",0.2,5,0.1,1],["p","Discharge power P","W",10,500,10,100]],
+  out:v=>[["Feed slot 3 × 3 mm",(v.q/(0.06*9)).toFixed(2),"m/s"],["Throat 3.5 × 3 mm",(v.q/(0.06*10.5)).toFixed(2),"m/s"],["Quench bores 3 × Ø2 mm",(v.q/(0.06*3*Math.PI)).toFixed(2),"m/s"],["Cold hold-up in the bores (0.283 mL)",(0.283*60/v.q).toFixed(1),"ms"],["SEI",(60*v.p/v.q/1000).toFixed(2),"kJ/L"]]},
+ vortex:{title:"Jet velocity calculator",
+  note:"Mean inlet velocity of the six Ø1.60 mm tangential jets, v = Q / (6 · π · 0.8² mm²), for cold gas at the stated flow. The source study used 10–22 Ln/min; at 1 L/min the jets reach about one tenth of the 10 L/min velocity.",
+  inputs:[["q","Gas flow Q","L/min",0.5,25,0.5,10]],
+  out:v=>[["Mean jet velocity",(v.q/(0.06*6*Math.PI*0.64)).toFixed(1),"m/s"],["Outlet bore Ø7.08 mm",(v.q/(0.06*Math.PI*3.54*3.54)).toFixed(2),"m/s"],["Ratio to 10 L/min",(v.q/10).toFixed(2),"×"]]}
+};
+function calcBlock(k){const c=CALC[k];
+ return `<h2 class="mono h-s">${e(c.title)}</h2><div class="calc" data-k="${k}"><div class="c-in">${c.inputs.map(([id,l,u,mi,ma,st,v])=>`<label><span>${e(l)} <b data-o="${id}">${v}</b> ${e(u)}</span><input type="range" data-i="${id}" min="${mi}" max="${ma}" step="${st}" value="${v}"></label>`).join("")}</div><div class="c-out" aria-live="polite"></div><p class="c-note">${e(c.note)}</p></div>`}
+function wireCalc(k){const c=CALC[k],el=document.querySelector(".calc");
+ const run=()=>{const v={};el.querySelectorAll("input").forEach(x=>{v[x.dataset.i]=+x.value;el.querySelector(`[data-o=${x.dataset.i}]`).textContent=x.value});
+  el.querySelector(".c-out").innerHTML=c.out(v).map(([l,n,u])=>`<div><span>${e(l)}</span><b>${e(n)}<small> ${e(u)}</small></b></div>`).join("")};
+ el.addEventListener("input",run);run()}
+
 /* ---------- pages ---------- */
 const R={
  home(){
   $("#stats").innerHTML=stats();
   $("#themes").innerHTML=["plasma","h2","co2","proc","energy"].map(t=>`<a class="card frame theme rv" href="research.html#${t}" style="--c:${col(t)}"><span class="tag"><i></i>${e(SHORT[t])}</span><h3>${e(TOP[t][0])}</h3><span class="count">${themeCount(t)} outputs · articles, preprints, code, grants</span></a>`).join("");
   $("#featured").innerHTML=projects.slice(0,3).map(projCard).join("");
+  const cc=$("#cadcards");if(cc)cc.innerHTML=["dbd-module-rev2","three-pass-mw","mrgap-five-node"].map(id=>DESIGNS.find(d=>d.id===id)).filter(Boolean).map(dCard).join("");
   $("#latest").innerHTML=[...pubs].sort((a,b)=>a[6]<b[6]?1:-1).slice(0,3).map(pubRow).join("");
  },
  about(){
@@ -98,10 +153,11 @@ const R={
   document.title=p.title+" · Mohammadreza Jahanbakhsh";
   document.querySelector('meta[name=description]')?.setAttribute("content",p.summary);
   const prev=projects[(i-1+projects.length)%projects.length],next=projects[(i+1)%projects.length];
+  const dz=DESIGNS.find(x=>x.project===p.id);
   $("#pd").innerHTML=`<header class="page-hd grid-fade" style="--c:${col(p.theme)}"><div class="wrap pd-hd">
    <div><p class="eyebrow"><a href="projects.html" style="text-decoration:none">Projects</a> / ${e(SHORT[p.theme])}</p><h1 style="font-size:clamp(32px,4.6vw,54px)">${e(p.title)}</h1><p class="lede">${e(p.summary)}</p>
    <p style="margin-top:20px"><span class="tag"><i></i>${e(TOP[p.theme][0])}${p.year?` · ${e(p.year)}`:""}</span></p></div>
-   ${p.model&&p.model!=="none"?`<div class="pd-view" id="pdview"><span class="cap">Illustrative 3D model · drag to rotate</span></div>`:""}
+   ${dz?`<div><div class="pd-view" id="pdview"><span class="cap">CAD model · drag to rotate</span></div><a class="pd-open mono" href="design.html?id=${e(dz.id)}">Open in the CAD lab →</a></div>`:p.model&&p.model!=="none"?`<div class="pd-view" id="pdview"><span class="cap">Illustrative 3D model · drag to rotate</span></div>`:""}
   </div></header>
   <div class="wrap sec">
    ${p.results.length?`<h2 style="font-size:22px;margin:0 0 16px" class="mono">Key figures</h2><ul class="results">${p.results.map(r=>`<li class="rv">${e(r)}</li>`).join("")}</ul>`:""}
@@ -109,7 +165,68 @@ const R={
    ${p.outputs.length?`<h2 style="font-size:22px;margin:48px 0 16px" class="mono">Outputs</h2><ul class="outs">${p.outputs.map(([l,u])=>`<li><a href="${e(u)}"><span>${e(l)}</span><span>${e(new URL(u).hostname.replace("www.",""))} ↗</span></a></li>`).join("")}</ul>`:""}
    <nav class="pager" aria-label="More projects"><a href="project.html?id=${e(prev.id)}"><small>← Previous</small><b>${e(prev.title)}</b></a><a href="project.html?id=${e(next.id)}" style="text-align:right"><small>Next →</small><b>${e(next.title)}</b></a></nav>
   </div>`;
-  if(p.model&&p.model!=="none")import("./scene.js").then(m=>m.mountScene($("#pdview"),{focus:p.model,mini:true})).catch(()=>{});
+  if(dz)import("./cad.js").then(m=>m.mountViewer($("#pdview"),dz,{mini:true})).catch(()=>{});
+  else if(p.model&&p.model!=="none")import("./proc3d.js").then(m=>m.mountScene($("#pdview"),{focus:p.model,mini:true})).catch(()=>{});
+ },
+ designs(){
+  const bar=$("#dfilter"),grid=$("#dgrid");
+  const fs=["all",...Object.keys(FAMILIES).filter(f=>DESIGNS.some(d=>d.family===f))];
+  bar.innerHTML=fs.map(f=>`<button class="chip" data-f="${f}" aria-pressed="${f==="all"}">${f==="all"?"All designs":e(FAMILIES[f][0])} <span class="mono muted">${f==="all"?DESIGNS.length:DESIGNS.filter(d=>d.family===f).length}</span></button>`).join("");
+  const show=f=>{grid.innerHTML=DESIGNS.filter(d=>f==="all"||d.family===f).map(dCard).join("");bar.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.f===f));reveal()};
+  bar.addEventListener("click",ev=>{const b=ev.target.closest("button");if(b)show(b.dataset.f)});
+  show("all");
+ },
+ design(){
+  const id=new URLSearchParams(location.search).get("id");const i=DESIGNS.findIndex(d=>d.id===id);const d=DESIGNS[i];
+  if(!d){$("#dd").innerHTML=`<div class="page-hd"><div class="wrap"><h1>Design not found</h1><p class="lede"><a href="designs.html">See all designs</a></p></div></div>`;return}
+  document.title=d.title+" · CAD lab · Mohammadreza Jahanbakhsh";
+  document.querySelector('meta[name=description]')?.setAttribute("content",d.short);
+  const prev=DESIGNS[(i-1+DESIGNS.length)%DESIGNS.length],next=DESIGNS[(i+1)%DESIGNS.length];
+  const proj=d.project&&projects.find(p=>p.id===d.project);
+  const recon=/^Reconstruction|after a published|rebuild of a published/i.test(d.kind);
+  $("#dd").innerHTML=`<header class="page-hd grid-fade d-hd" style="--c:${famC(d.family)}"><div class="wrap">
+   <p class="eyebrow"><a href="designs.html" style="text-decoration:none">CAD lab</a> / ${e(FAMILIES[d.family][0])}</p>
+   <h1>${e(d.title)}</h1>
+   <p class="lede">${e(d.short)}</p>
+   <p class="d-meta"><span class="tag"><i></i>${e(d.kind)}</span>${d.versions?`<span class="tag">${d.versions.length} versions</span>`:`<span class="tag">${d.parts} parts</span>`}${d.envelope?`<span class="tag">${e(envTxt(d))}</span>`:""}</p>
+  </div></header>
+  <section class="cadv" aria-label="Interactive CAD model"><div class="wrap">
+   <div class="v-wrap" id="vwrap">
+    <div class="v-versions" role="group" aria-label="Design versions" hidden></div>
+    <div class="v-tools" role="toolbar" aria-label="CAD tools">
+     <div class="tg-g" aria-label="Views"><button type="button" data-t="view:iso">Iso</button><button type="button" data-t="view:front">Front</button><button type="button" data-t="view:side">Side</button><button type="button" data-t="view:top">Top</button></div>
+     <label class="rng"><span>Explode</span><input type="range" data-c="explode" min="0" max="100" value="0"></label>
+     <div class="sec-g"><label class="sw"><input type="checkbox" data-c="section"><span>Section</span></label><select data-c="axis" disabled aria-label="Section axis"><option value="x">X</option><option value="y">Y</option><option value="z">Z</option></select><input type="range" data-c="secat" min="0" max="100" value="100" disabled aria-label="Section position"></div>
+     <div class="tg-g"><button type="button" data-t="xray" aria-pressed="false">X-ray</button><button type="button" data-t="edges" aria-pressed="true">Edges</button><button type="button" data-t="notes" aria-pressed="false">Notes</button><button type="button" data-t="dims" aria-pressed="false">Dimensions</button><button type="button" data-t="rotate" aria-pressed="true">Spin</button></div>
+    </div>
+    <div class="v-stage"><div class="v-load"><span>Loading CAD</span></div><div class="v-ovl" role="group" aria-label="View actions"><button type="button" data-t="reset" title="Reset the model and the view">Reset</button><button type="button" data-t="shot" title="Save the current view as a PNG image">Save PNG</button><button type="button" data-t="full" title="Show the viewer in full screen">Full screen</button></div></div>
+    <aside class="v-side" aria-label="Parts and layers">
+     <div class="v-info" hidden aria-live="polite"></div>
+     <div class="v-layers" hidden><div class="v-th"><b>Layers</b><span class="mono v-sub">show or hide</span></div><div class="v-lb" role="group" aria-label="Layers"></div></div>
+     <div class="v-tree"><div class="v-th"><b>Parts</b><span class="v-count mono"></span></div><input type="search" placeholder="Find a part" aria-label="Find a part"><ul></ul></div>
+    </aside>
+   </div>
+   <p class="v-hint mono">Drag to orbit · right-drag or two fingers to pan · scroll to zoom · click a part to select it · double-click to focus</p>
+  </div></section>
+  <div class="wrap sec d-body">
+   <div class="d-cols">
+    <div><h2 class="mono h-s">Key dimensions</h2><table class="facts"><tbody>${d.facts.map(([k,v])=>`<tr><th scope="row">${e(k)}</th><td>${e(v)}</td></tr>`).join("")}</tbody></table></div>
+    <div><h2 class="mono h-s">Design notes</h2><div class="prose">${d.notes.map(n=>`<p>${e(n)}</p>`).join("")}</div><p class="status"><b>Status</b>${e(d.status)}</p></div>
+   </div>
+   ${d.flow?flowChart(d):""}
+   ${d.calc?calcBlock(d.calc):""}
+   ${d.sources.length?`<h2 class="mono h-s">${recon?"Source of the reconstruction":"Sources"}</h2><ol class="srcs">${d.sources.map(([t,u])=>`<li><a href="${e(u)}">${e(t)}</a></li>`).join("")}</ol>`:""}
+   ${d.renders.length?`<h2 class="mono h-s">Renders from the design package</h2><div class="renders">${d.renders.map(([f,c])=>`<figure class="rv"><a href="assets/img/cad/${e(d.id)}/${e(f)}"><img src="assets/img/cad/${e(d.id)}/${e(f)}" alt="${e(c)}" loading="lazy"></a><figcaption>${e(c)}</figcaption></figure>`).join("")}</div>`:""}
+   ${d.videos?`<h2 class="mono h-s">Presentation clips</h2><div class="vids">${d.videos.map(([v,po,c])=>`<figure class="rv"><video src="${e(v)}" poster="${e(po)}" muted loop playsinline preload="none" controls></video><figcaption>${e(c)}</figcaption></figure>`).join("")}</div>`:""}
+   <h2 class="mono h-s">Files</h2>
+   <ul class="outs"><li><a href="${e(d.model.glb)}" download><span>Web 3D model of this design (glTF binary, opens in any glTF viewer)</span><span>.glb ↓</span></a></li>${proj?`<li><a href="project.html?id=${e(proj.id)}"><span>Related project: ${e(proj.title)}</span><span>project →</span></a></li>`:""}</ul>
+   <nav class="pager" aria-label="More designs"><a href="design.html?id=${e(prev.id)}"><small>← Previous</small><b>${e(prev.title)}</b></a><a href="design.html?id=${e(next.id)}" style="text-align:right"><small>Next →</small><b>${e(next.title)}</b></a></nav>
+  </div>`;
+  import("./cad.js").then(m=>m.mountCadPage($("#vwrap"),d)).catch(err=>{console.warn(err);$("#vwrap").classList.add("noscene")});
+  if(d.flow){document.body._flow=d.flow;wireFlow()}
+  if(d.calc)wireCalc(d.calc);
+  const vids=document.querySelectorAll(".vids video");
+  if(vids.length&&"IntersectionObserver" in window&&!matchMedia("(prefers-reduced-motion: reduce)").matches){const vo=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.preload="auto";en.target.play().catch(()=>{})}else en.target.pause()}),{threshold:0.4});vids.forEach(v=>vo.observe(v))}
  },
  publications(){
   $("#pubs").innerHTML=pubs.map(pubRow).join("");

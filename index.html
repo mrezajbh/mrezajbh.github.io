@@ -44,7 +44,7 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="hdr" id="hdr"></header>
 <main id="main">
-<section class="hero" id="hero" aria-label="Interactive 3D lab">
+<section class="hero" id="hero" aria-label="Interactive 3D lab of reactor CAD designs">
  <div class="left-fade"></div><div class="fade"></div>
  <div class="ov"><div class="wrap">
   <p class="eyebrow">PhD Fellow · University of Southern Denmark</p>
@@ -56,12 +56,12 @@
  <aside class="hud" id="hud" aria-label="3D scene controls">
   <div class="box">
    <button class="toggle" type="button" aria-expanded="true">Explore the 3D lab <span aria-hidden="true">▾</span></button>
-   <p class="ttl"><span>Explore the 3D lab</span><span>4 units</span></p>
+   <p class="ttl"><span>Reactor CAD lab</span><span>8 designs</span></p>
    <div class="body">
     <ul></ul>
     <div class="info" hidden aria-live="polite"></div>
-    <div class="tools"><button type="button" data-m="explode" aria-pressed="false">Explode</button><button type="button" data-m="xray" aria-pressed="false">X-ray</button><button type="button" data-m="reset">Reset</button></div>
-    <p class="hint">Drag to orbit · click a unit · illustrative, not to scale</p>
+    <div class="tools"><button type="button" data-m="explode" aria-pressed="false">Explode</button><button type="button" data-m="xray" aria-pressed="false">X-ray</button><button type="button" data-m="play">Pause</button><button type="button" data-m="reset">Reset</button></div>
+    <p class="hint">Drag to orbit · pick a design to bring it to the front · models are scaled to fit the plinth; real sizes are in the details</p>
    </div>
   </div>
  </aside>
@@ -77,12 +77,17 @@
 </div></section>
 
 <section class="sec"><div class="wrap">
- <div class="sec-hd"><div><span class="num">02 / PROJECTS</span><h2>Selected projects</h2></div><a class="btn" href="projects.html">All projects</a></div>
+ <div class="sec-hd"><div><span class="num">02 / CAD LAB</span><h2>Reactor designs in 3D</h2></div><a class="btn" href="designs.html">All designs</a></div>
+ <div class="cards" id="cadcards"></div>
+</div></section>
+
+<section class="sec tight"><div class="wrap">
+ <div class="sec-hd"><div><span class="num">03 / PROJECTS</span><h2>Selected projects</h2></div><a class="btn" href="projects.html">All projects</a></div>
  <div class="cards" id="featured"></div>
 </div></section>
 
 <section class="sec tight"><div class="wrap">
- <div class="sec-hd"><div><span class="num">03 / LATEST</span><h2>Latest journal articles</h2></div><a class="btn" href="publications.html">All publications</a></div>
+ <div class="sec-hd"><div><span class="num">04 / LATEST</span><h2>Latest journal articles</h2></div><a class="btn" href="publications.html">All publications</a></div>
  <div class="rows" id="latest"></div>
 </div></section>
 
@@ -93,9 +98,10 @@
 <footer class="ftr" id="ftr"></footer>
 <script type="module" src="assets/js/site.js"></script>
 <script type="module">
-import {mountHome} from "./assets/js/scene.js";
+import {mountLab} from "./assets/js/cad.js";
+import {DESIGNS,FAMILIES} from "./assets/js/designs.js";
 const host=document.getElementById("hero");
-const go=()=>mountHome(host,document.getElementById("hud"));
+const go=()=>mountLab(host,document.getElementById("hud"),DESIGNS,{families:FAMILIES});
 ("requestIdleCallback" in window)?requestIdleCallback(go,{timeout:600}):setTimeout(go,50);
 </script>
 </body>
