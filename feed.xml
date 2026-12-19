@@ -7,4 +7,14 @@
  <id>https://mrezajbh.dk/posts.html</id>
  <updated>2026-12-19T00:00:00Z</updated>
  <author><name>Mohammadreza Jahanbakhsh</name><uri>https://mrezajbh.dk/</uri></author>
+ <entry>
+  <title>Plasma-driven CO2-to-methanol with heat recovery: a 4E assessment</title>
+  <link rel="alternate" type="text/html" href="https://mrezajbh.dk/post-plasma-co2-to-methanol-4e-assessment.html"/>
+  <id>https://mrezajbh.dk/post-plasma-co2-to-methanol-4e-assessment.html</id>
+  <published>2026-12-19T00:00:00Z</published>
+  <updated>2026-12-19T00:00:00Z</updated>
+  <category term="Journal article"/>
+  <summary>Our paper in Energy Conversion and Management assesses a cogeneration system built around a non-thermal plasma reverse water gas shift reactor with heat recovery, on energy, exergy, economic and environmental (4E) criteria.</summary>
+  <content type="html">&lt;p&gt;The paper is “Plasma-Driven Carbon dioxide-to-Methanol via Non-thermal Plasma Reverse Water Gas Shift Reactor with Heat Recovery: A 4E Assessment of an Integrated Cogeneration System” by M. Jahanbakhsh, M. Piroozmand and A. Khosravi, Energy Conversion and Management 365, 121765 (2026).&lt;/p&gt;&lt;p&gt;The code behind the paper is open on GitHub as ECM_methanol.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;73.33% energy efficiency&lt;/li&gt;&lt;li&gt;30.34% exergy efficiency&lt;/li&gt;&lt;li&gt;0.27 kg/s methanol&lt;/li&gt;&lt;li&gt;Over 99.8% CO2 capture&lt;/li&gt;&lt;li&gt;5.57-year payback&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;Sources: &lt;a href=&quot;https://doi.org/10.1016/j.enconman.2026.121765&quot;&gt;Jahanbakhsh, Piroozmand and Khosravi (2026). Energy Conversion and Management 365, 121765&lt;/a&gt;; &lt;a href=&quot;https://github.com/mrezajbh/ECM_methanol&quot;&gt;Code: ECM_methanol&lt;/a&gt;&lt;/p&gt;</content>
+ </entry>
 </feed>
