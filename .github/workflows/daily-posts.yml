@@ -1,0 +1,77 @@
+# Publishes the posts in posts/posts.json whose date has arrived: one post a day once "start" is set.
+# Runs every morning, on demand, and whenever posts.json or the publisher changes on main.
+name: Daily posts
+
+on:
+  schedule:
+    - cron: "5 5 * * *"   # 05:05 UTC: 06:05 in Copenhagen in winter, 07:05 in summer
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["posts/posts.json", "tools/publish_posts.py"]
+
+permissions:
+  contents: write   # commit the new post pages
+  pages: write      # request a Pages build: commits pushed with GITHUB_TOKEN do not start one by themselves
+
+concurrency:
+  group: daily-posts
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Publish the posts that are due
+        run: python3 tools/publish_posts.py --new-urls "$RUNNER_TEMP/urls.txt"
+
+      - name: Commit and push
+        id: push
+        run: |
+          if [ -z "$(git status --porcelain)" ]; then
+            echo "Nothing new to publish."
+            echo "pushed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A -- '*.html' feed.xml sitemap.xml
+          git commit -q -m "Publish posts due on $(TZ=Europe/Copenhagen date +%F)"
+          ok=false
+          for i in 1 2 3; do
+            if git pull -q --rebase origin main && git push -q origin HEAD:main; then ok=true; break; fi
+            sleep 15
+          done
+          if [ "$ok" != true ]; then echo "Push failed."; exit 1; fi
+          echo "pushed=true" >> "$GITHUB_OUTPUT"
+          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+      - name: Build the site
+        if: steps.push.outputs.pushed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          SHA: ${{ steps.push.outputs.sha }}
+        run: |
+          gh api -X POST "repos/$REPO/pages/builds" --silent
+          for i in $(seq 1 40); do
+            sleep 15
+            read -r status commit <<< "$(gh api "repos/$REPO/pages/builds/latest" --jq '.status + " " + (.commit // "")')"
+            echo "Pages build: $status $commit"
+            if [ "$status" = "built" ] && [ "$commit" = "$SHA" ]; then exit 0; fi
+            if [ "$status" = "errored" ] && [ "$commit" = "$SHA" ]; then exit 1; fi
+          done
+          echo "The Pages build did not finish within 10 minutes."
+          exit 1
+
+      - name: Notify search engines (IndexNow)
+        if: steps.push.outputs.pushed == 'true'
+        continue-on-error: true
+        run: |
+          key=$(ls | grep -E '^[0-9a-f]{32}\.txt$' | head -n 1 | cut -c1-32)
+          [ -n "$key" ] && [ -s "$RUNNER_TEMP/urls.txt" ] || { echo "No key file or no URLs."; exit 0; }
+          body=$(python3 -c 'import json,sys; k=sys.argv[2]; u=[l.strip() for l in open(sys.argv[1]) if l.strip()]; print(json.dumps({"host":"mrezajbh.dk","key":k,"keyLocation":"https://mrezajbh.dk/"+k+".txt","urlList":u}))' "$RUNNER_TEMP/urls.txt" "$key")
+          curl -sS -o /dev/null -w "IndexNow: HTTP %{http_code}\n" -X POST "https://api.indexnow.org/IndexNow" -H "Content-Type: application/json; charset=utf-8" --data "$body"

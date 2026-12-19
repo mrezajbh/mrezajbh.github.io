@@ -14,8 +14,8 @@ let io;
 document.documentElement.classList.remove("no-js");
 
 /* ---------- header and footer ---------- */
-const NAV=[["index.html","Home","home"],["about.html","About","about"],["research.html","Research","research"],["projects.html","Projects","projects"],["designs.html","CAD lab","designs"],["publications.html","Publications","publications"],["contact.html","Contact","contact"]];
-const cur=page==="project"?"projects":page==="design"?"designs":page;
+const NAV=[["index.html","Home","home"],["about.html","About","about"],["research.html","Research","research"],["projects.html","Projects","projects"],["designs.html","CAD lab","designs"],["publications.html","Publications","publications"],["posts.html","Posts","posts"],["contact.html","Contact","contact"]];
+const cur=page==="project"?"projects":page==="design"?"designs":page==="post"?"posts":page;
 $("#hdr").innerHTML=`<div class="in">
  <a class="logo" href="index.html" aria-label="Home"><span class="mk">MRJ</span><span class="nm">M. Jahanbakhsh<small>PLASMA · H2 · CO2</small></span></a>
  <button class="menu" aria-expanded="false" aria-controls="nav" aria-label="Menu"><span></span><span></span><span></span></button>
@@ -233,6 +233,17 @@ const R={
   if(d.calc)wireCalc(d.calc);
   const vids=document.querySelectorAll(".vids video");
   if(vids.length&&"IntersectionObserver" in window&&!matchMedia("(prefers-reduced-motion: reduce)").matches){const vo=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.preload="auto";en.target.play().catch(()=>{})}else en.target.pause()}),{threshold:0.4});vids.forEach(v=>vo.observe(v))}
+ },
+ posts(){ // the list is static HTML written by tools/publish_posts.py; this only adds the type filter
+  const bar=$("#pfilter"),cards=[...document.querySelectorAll("#plist [data-type]")];
+  if(!bar)return;if(cards.length<2){bar.remove();return}
+  const T={article:"Journal articles",preprint:"Preprints",code:"Code",design:"CAD designs",project:"Projects"};
+  const n=t=>cards.filter(c=>t==="all"||c.dataset.type===t).length;
+  const ts=["all",...Object.keys(T).filter(t=>n(t))];
+  bar.innerHTML=ts.map(t=>`<button class="chip" type="button" data-t="${t}" aria-pressed="${t==="all"}">${t==="all"?"All":e(T[t])} <span class="mono muted">${n(t)}</span></button>`).join("");
+  const show=t=>{cards.forEach(c=>c.hidden=!(t==="all"||c.dataset.type===t));bar.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.t===t));reveal()};
+  bar.addEventListener("click",ev=>{const b=ev.target.closest("button");if(b){show(b.dataset.t);history.replaceState(null,"",b.dataset.t==="all"?"posts.html":"posts.html?type="+b.dataset.t)}});
+  const q=new URLSearchParams(location.search).get("type");if(ts.includes(q))show(q);
  },
  publications(){
   $("#pubs").innerHTML=pubs.map(pubRow).join("");

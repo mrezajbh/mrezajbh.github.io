@@ -1,0 +1,1092 @@
+{
+ "_about": "Approved daily posts for mrezajbh.dk. tools/publish_posts.py publishes every post whose date (start + day - 1, Europe/Copenhagen) has arrived. Every number in a post comes from the sources listed with it; lines under math are arithmetic on those numbers.",
+ "start": "2026-12-19",
+ "timezone": "Europe/Copenhagen",
+ "posts": [
+  {
+   "day": 1,
+   "slug": "plasma-co2-to-methanol-4e-assessment",
+   "type": "article",
+   "theme": "plasma",
+   "title": "Plasma-driven CO2-to-methanol with heat recovery: a 4E assessment",
+   "lead": "Our paper in Energy Conversion and Management assesses a cogeneration system built around a non-thermal plasma reverse water gas shift reactor with heat recovery, on energy, exergy, economic and environmental (4E) criteria.",
+   "body": [
+    "The paper is “Plasma-Driven Carbon dioxide-to-Methanol via Non-thermal Plasma Reverse Water Gas Shift Reactor with Heat Recovery: A 4E Assessment of an Integrated Cogeneration System” by M. Jahanbakhsh, M. Piroozmand and A. Khosravi, Energy Conversion and Management 365, 121765 (2026).",
+    "The code behind the paper is open on GitHub as ECM_methanol."
+   ],
+   "points": [
+    "73.33% energy efficiency",
+    "30.34% exergy efficiency",
+    "0.27 kg/s methanol",
+    "Over 99.8% CO2 capture",
+    "5.57-year payback"
+   ],
+   "math": [
+    "0.27 kg/s × 3,600 s/h = 972 kg of methanol per hour of operation."
+   ],
+   "sources": [
+    [
+     "Jahanbakhsh, Piroozmand and Khosravi (2026). Energy Conversion and Management 365, 121765",
+     "https://doi.org/10.1016/j.enconman.2026.121765"
+    ],
+    [
+     "Code: ECM_methanol",
+     "https://github.com/mrezajbh/ECM_methanol"
+    ]
+   ],
+   "related": [
+    [
+     "Project: Plasma-driven CO2-to-methanol cogeneration",
+     "project-plasma-co2-methanol.html"
+    ]
+   ]
+  },
+  {
+   "day": 2,
+   "slug": "dbd-module-18-cells-36-gas-gaps",
+   "type": "design",
+   "theme": "plasma",
+   "title": "18 cells, 36 gas gaps: a 2003 DBD reactor rebuilt in CAD",
+   "lead": "Revision 2 of my CAD reconstruction of the DBD reactor described by Francke, Rudolph and Miessner (2003): 175 parts, 18 dielectric barriers, 17 internal electrodes and 36 gas gaps of 2 mm.",
+   "body": [
+    "The paper states the key dimensions: 245 × 370 × 2 mm dielectric plates, 182 × 280 × 1 mm internal electrodes, a 5 mm slot between barriers, and 18 electrical cells with 36 gas gaps. With the electrode centred in its slot, each electrode face has a 2 mm gas gap.",
+    "Revision 2 stands the module upright: the 245 mm plate dimension is vertical, the 370 mm dimension runs front to back and the 140 mm stack runs across the front. The HV and ground collector buses both sit on the front face.",
+    "Re-import verification found 175 valid closed solids, no positive-volume component clashes, 36 two-millimetre gas gaps and 36 unobstructed centre flow lines.",
+    "Barriers and spacers use the paper’s mica and high-temperature silicone-resin compound; internal electrodes are stainless steel and guides are PTFE, as the source states. Other metal grades, the insulation materials and the 7.5 mm outer ground plates are assumptions."
+   ],
+   "points": [
+    "175 parts",
+    "18 cells and 36 gas gaps of 2 mm",
+    "3.67 L nominal active volume",
+    "Core 140 × 370 × 245 mm"
+   ],
+   "math": [
+    "Active volume = 18 cells × 2 gaps × 182 mm × 280 mm × 2 mm = 3,669,120 mm³ = 3.66912 L. The paper reports 3.67 L.",
+    "Gas gap = (5 mm slot − 1 mm electrode) / 2 = 2 mm."
+   ],
+   "note": "A detailed geometric reconstruction for inspection and further design. It is not a manufacturing drawing and has no high-voltage qualification.",
+   "sources": [
+    [
+     "Francke, Rudolph and Miessner (2003). Design and Operating Characteristics of a Simple and Reliable DBD Reactor for Use with Atmospheric Air. Plasma Chemistry and Plasma Processing 23, 47–57",
+     "https://doi.org/10.1023/A:1022412718224"
+    ]
+   ],
+   "related": [
+    [
+     "Open the model in 3D",
+     "design-dbd-module-rev2.html"
+    ],
+    [
+     "Project: Multi-layer DBD module for plasma water splitting",
+     "project-multilayer-dbd-module.html"
+    ]
+   ],
+   "image": "assets/img/cad/thumbs/dbd-module-rev2.webp",
+   "image_alt": "CAD model of the 18-cell DBD discharge module, Rev 2",
+   "image_link": "design-dbd-module-rev2.html"
+  },
+  {
+   "day": 3,
+   "slug": "market-depth-test-electricity-optimization",
+   "type": "preprint",
+   "theme": "energy",
+   "title": "When cheap electricity is no longer cheap: a market-depth test",
+   "lead": "My SSRN preprint tests the price-taker assumption behind many electricity-scheduling optimizations: what happens when a MWh-scale buyer’s own order moves the day-ahead auction price?",
+   "body": [
+    "Optimization papers often schedule flexible electricity use against a fixed vector of day-ahead prices. The preprint calls that correct for an infinitesimal price taker and questionable for a MWh-scale buyer whose own order can move the auction curve.",
+    "The method rebuilds offered supply and demand step functions for each period from public OMIE/MIBEL aggregate day-ahead curve files, anchors them at the official marginal price, and computes the price needed to absorb an extra inelastic order. It is not a full reimplementation of EUPHEMIA; it is an auditable local perturbation of the published auction book. The pilot covers Spain/MIBEL, 1–7 January 2024.",
+    "The conclusion is not that all price-taking papers are wrong: price taking is an empirical approximation, and large-load optimization should report a market-depth condition alongside the objective value.",
+    "The code (OMIE price-maker model v3) reproduces the v2 results byte for byte with default arguments and adds bootstrap confidence intervals that resample whole days. On the one-week pilot, the median impact at 1,000 MWh is 3.775 €/MWh with a 95% confidence interval of about 2.81 to 5.16 €/MWh."
+   ],
+   "points": [
+    "Median price impact of an extra 1,000 MWh order: 3.775 €/MWh",
+    "95th percentile: 17.524 €/MWh",
+    "Weekly cost understated by 8.44% (1,000 MWh daily need, 250 MWh per-period cap)",
+    "Impact-aware schedule: 0.85% lower actual cost in the main model",
+    "Cheapest-hour ranking reverses on 42.9% of days at 1,000 MWh",
+    "+1 €/MWh critical mass reached within the tested order grid in 95.8% of hours"
+   ],
+   "sources": [
+    [
+     "Jahanbakhsh (2026). When Cheap Electricity Is No Longer Cheap: A Market-depth Test for Price-taking Electricity Optimization. SSRN preprint",
+     "https://doi.org/10.2139/ssrn.7014178"
+    ],
+    [
+     "Code: OMIE price-maker model v3",
+     "https://github.com/mrezajbh/mrezajbh/blob/main/README_v3.md"
+    ]
+   ],
+   "related": [
+    [
+     "Project: Market-depth test for price-taking electricity optimization",
+     "project-market-depth-electricity.html"
+    ]
+   ]
+  },
+  {
+   "day": 4,
+   "slug": "plasma-h2-parameter-toolkit",
+   "type": "code",
+   "theme": "plasma",
+   "title": "Plasma H₂ Parameter Toolkit: from operating points to electron kinetics",
+   "lead": "My open-source Python workflow (MIT licence) connects measured plasma operating conditions to electron-kinetic quantities calculated with BOLSIG+ and LXCat cross sections.",
+   "body": [
+    "It is built for voltage-scan experiments in DBD, pulsed, RF and microwave reactors, where the question is why one operating point gives the highest hydrogen yield.",
+    "For every run it calculates the neutral number density, the electric field and the reduced field E/N, the reduced angular frequency ω/N for AC or pulsed excitation, the mean electron energy, mobility, diffusion and drift velocity. It groups electron energy losses into elastic, rotational, vibrational, electronic-excitation, dissociation, ionization and attachment channels, and compares those channels with the measured H₂ yield.",
+    "The documentation states its limits. The applied power-supply voltage is not assumed to be the gas voltage: for a DBD, the measured gas-gap voltage should be used, otherwise E/N is an apparent estimate. BOLSIG+ describes spatially homogeneous, swarm-like electron kinetics, so filamentary or strongly nonlocal discharges need sensitivity checks. And a high correlation between H₂ yield and an energy channel does not by itself establish causation.",
+    "A committed reference run of a synthetic demonstration reproduces every CSV byte for byte, and tests run on Python 3.10 and 3.12. LXCat data and the BOLSIG+ executable are not redistributed: users download them from the official sources."
+   ],
+   "points": [
+    "Python, MIT licence",
+    "BOLSIG+ and LXCat cross sections",
+    "7 energy-loss channels",
+    "Tests on Python 3.10 and 3.12"
+   ],
+   "math": [
+    "Neutral density, as coded: N = p / (k_B T), with k_B = 1.380649 × 10⁻²³ J/K.",
+    "Reduced field, as coded: E/N [Td] = (V / d) / N / 10⁻²¹ V m², where V is the gas voltage and d the gap."
+   ],
+   "sources": [
+    [
+     "Code: Plasma H₂ Parameter Toolkit",
+     "https://github.com/mrezajbh/Plasma"
+    ],
+    [
+     "Hagelaar and Pitchford (2005). Solving the Boltzmann equation to obtain electron transport coefficients and rate coefficients for fluid models. Plasma Sources Science and Technology 14, 722–733 (BOLSIG+)",
+     "https://doi.org/10.1088/0963-0252/14/4/011"
+    ]
+   ],
+   "related": [
+    [
+     "All code on the publications page",
+     "publications.html#code"
+    ]
+   ]
+  },
+  {
+   "day": 5,
+   "slug": "ceo2-tic-nafion-pemfc-optimization",
+   "type": "article",
+   "theme": "h2",
+   "title": "Machine-learning optimization of CeO2–TiC-enhanced Nafion membranes for PEM fuel cells",
+   "lead": "Our paper in the International Journal of Hydrogen Energy combines a semi-empirical model with a DNN-embedded MILP optimization framework for CeO2–TiC/Nafion membranes in PEM fuel cells.",
+   "body": [
+    "I did this work during my doctoral position at Koç University in Istanbul, in the ProSafe Doctoral Network for Improved Process Safety, supervised by Prof. Can Erkey and Prof. Erdal Aydin.",
+    "The paper is “Modeling and machine learning driven optimization of performance of CeO2–TiC-enhanced Nafion membranes in PEMFC” by M. Jahanbakhsh, E. Aydin, M. Vinothkannan and C. Erkey, International Journal of Hydrogen Energy 238, 154945 (2026)."
+   ],
+   "points": [
+    "Best design: 2.0 wt% CeO2–TiC, 90 °C, 100% RH",
+    "0.252 W cm⁻² power density",
+    "51.66% efficiency",
+    "About 1.16 × 10⁻⁸ mol cm⁻² s⁻¹ H2 crossover"
+   ],
+   "sources": [
+    [
+     "Jahanbakhsh, Aydin, Vinothkannan and Erkey (2026). International Journal of Hydrogen Energy 238, 154945",
+     "https://doi.org/10.1016/j.ijhydene.2026.154945"
+    ]
+   ],
+   "related": [
+    [
+     "Project: Machine-learning optimization of CeO2–TiC/Nafion PEMFC membranes",
+     "project-pemfc-ceo2-tic.html"
+    ]
+   ]
+  },
+  {
+   "day": 6,
+   "slug": "three-pass-microwave-catalytic-reactor",
+   "type": "design",
+   "theme": "plasma",
+   "title": "Three passes in one vessel: a microwave catalytic reactor concept",
+   "lead": "My own concept design, rev 2.0: the gas rises through a quartz microwave plasma tube, turns down through a sealed annular catalyst bed, then rises through a counter-currently cooled outer annulus.",
+   "body": [
+    "Feed enters the bottom nozzle and rises through the 68 mm-ID quartz microwave/plasma tube. At the sealed internal cap it turns 180° and flows down through the catalyst cartridge. Beneath the lower retainer it turns outward and rises through the outer process annulus, where a separate counter-current coolant jacket removes heat before the product leaves through the top nozzle.",
+    "Two solid radial sleeves close the inner and outer edge gaps of the catalyst, so the second-pass gas goes through the bed rather than around it. Four alternating half-ring baffles guide the coolant from the low inlet to the high outlet.",
+    "The model has 42 named products in an AP242 STEP, including a WR-340 waveguide interface, an alumina microwave window, a sapphire OES viewport and three closed-end axial thermowells."
+   ],
+   "points": [
+    "Pressure shell OD 180 / ID 168 mm, 420 mm high",
+    "Quartz tube OD 76 / ID 68 mm",
+    "Catalyst bed 23 mm thick, 196 mm high",
+    "Envelope 418 × 253 × 590 mm"
+   ],
+   "math": [
+    "Catalyst void volume = ε × gross volume = 0.42 × 1.459 L = 0.613 L.",
+    "At equal volumetric flow, velocity scales with 1 / area: the 314 mm² bottom inlet runs 3,632 / 314 ≈ 11.6 times faster than the 3,632 mm² hot core."
+   ],
+   "note": "A detailed concept model, not a fabrication-ready pressure vessel. The stream check confirms a connected three-pass route and nominal flow areas; it does not calculate pressure drop, temperature, residence time, reaction, electromagnetic field or coolant duty.",
+   "sources": [
+    [
+     "Design files and flow-stream check (own concept design)",
+     "design-three-pass-mw.html"
+    ]
+   ],
+   "related": [
+    [
+     "Open the model in 3D",
+     "design-three-pass-mw.html"
+    ]
+   ],
+   "image": "assets/img/cad/thumbs/three-pass-mw.webp",
+   "image_alt": "CAD model of the three-pass microwave catalytic reactor, rev 2.0",
+   "image_link": "design-three-pass-mw.html"
+  },
+  {
+   "day": 7,
+   "slug": "machine-learning-co2-capture-amines",
+   "type": "preprint",
+   "theme": "co2",
+   "title": "Machine learning for CO2 capture in amine solvents and amine-impregnated solids",
+   "lead": "My SSRN preprint reports a leakage-controlled machine-learning workflow for two carbon-capture screening tasks: the CO2 loading of aqueous amine solvents, and the CO2 uptake of amine-impregnated solid adsorbents.",
+   "body": [
+    "Solvents: the open ccs-98 benchmark, a single-source dataset of 98 amine and N-heterocyclic molecules measured as 30 wt% aqueous solutions. Because it is a fixed-condition absorption-capacity dataset, the preprint treats it as a molecular loading model and gives the thermodynamic equations needed to extend it to true vapour–liquid equilibrium solubility.",
+    "Adsorbents: the 2025 amine-impregnated adsorbent dataset, sanitized for unit consistency and evaluated with validation grouped by publication DOI, to test extrapolation to literature sources the model has not seen.",
+    "Changes from the previous draft include explicit partial-pressure conversion, correction of unit artifacts in nitrogen content and pore volume, removal of target-derived leakage features, and a log-transformed non-negative target.",
+    "The stricter DOI-grouped split gives lower apparent accuracy than random cross-validation, but the preprint states it is more representative for predicting new functionalized amine and material systems from the literature."
+   ],
+   "points": [
+    "ccs-98 benchmark: 98 molecules",
+    "XGBoost on ccs-98: RMSE 0.259 mol CO2/mol amine, R² 0.436",
+    "Adsorbents, DOI-grouped holdout: RMSE 0.737 mmol/g, R² 0.759"
+   ],
+   "sources": [
+    [
+     "Jahanbakhsh (2026). Physics-Informed Machine Learning for CO₂ Loading in Aqueous Amines and Adsorption on Amine-Impregnated Solids. SSRN preprint",
+     "https://doi.org/10.2139/ssrn.6743562"
+    ]
+   ],
+   "related": [
+    [
+     "Project: Physics-informed ML for CO₂ capture in amines",
+     "project-pinn-co2-amines.html"
+    ]
+   ]
+  },
+  {
+   "day": 8,
+   "slug": "aspen-energy-exergy-python-library",
+   "type": "code",
+   "theme": "proc",
+   "title": "aspen-energy-exergy: energy and exergy balances from saved Aspen Plus results",
+   "lead": "My Python library for steady-state energy and exergy analysis of saved Aspen Plus results. Version 0.5.1, GPL-3.0.",
+   "body": [
+    "It calculates stream enthalpy; physical, chemical and total exergy; equipment and subsystem balances; signed exergy destruction; entropy generation; and selected product performance. Every stream records the source and quality of its exergy split.",
+    "There are two balance engines: the built-in one, and an imported-state engine that uses ExerPy 0.2.2 and TESPy 0.12.0.post1.",
+    "The native reader supports Aspen Plus 41.0 archives (.apwz or .bkp). Recognised equipment includes heaters, two-sided HEATX units, pumps, compressors, valves, mixers, splitters, separators, FLASH2, RADFRAC and selected reactors. Unsupported versions, units or layouts produce an explicit error.",
+    "The included example is an ideal-gas hydrogen heater: its first-law residual is zero within numerical precision, and its signed exergy destruction is about 0.122 kW."
+   ],
+   "points": [
+    "Version 0.5.1, GPL-3.0",
+    "Python 3.10 or later",
+    "ExerPy 0.2.2 and TESPy 0.12.0.post1",
+    "Example heater: about 0.122 kW exergy destruction"
+   ],
+   "sources": [
+    [
+     "Code: aspen-energy-exergy",
+     "https://github.com/mrezajbh/aspen-energy-exergy"
+    ]
+   ],
+   "related": [
+    [
+     "Project: aspen-energy-exergy Python package",
+     "project-aspen-energy-exergy.html"
+    ]
+   ]
+  },
+  {
+   "day": 9,
+   "slug": "geothermal-polygeneration-plasma-ammonia",
+   "type": "article",
+   "theme": "plasma",
+   "title": "Geothermal polygeneration with PEM electrolysis and plasma ammonia synthesis",
+   "lead": "Our paper in Energy Conversion and Management is a thermoeconomic evaluation of a geothermal-driven polygeneration system that combines PEM electrolysis with non-thermal plasma ammonia synthesis.",
+   "body": [
+    "The paper is “Thermoeconomic evaluation of a geothermal-driven polygeneration system with PEM electrolysis and non-thermal plasma ammonia synthesis” by M. Jahanbakhsh, M. Piroozmand and A. Khosravi, Energy Conversion and Management 356, 121347 (2026).",
+    "The code, ECM_plama_ammonia, sizes the plant’s equipment from simulation stream results: control valves, vessels, turbines, compressors, pumps, heat exchangers (LMTD with an F-factor correction), the DBD plasma reactor and the PEM electrolyzer. Ideal-gas heat capacities use Shomate coefficients for H2, N2, NH3, H2O and O2."
+   ],
+   "points": [
+    "40.60% thermal efficiency",
+    "16.61% electrical efficiency",
+    "42.63% exergy efficiency",
+    "Baseline levelized cost of ammonia about 7.6 $/kg"
+   ],
+   "sources": [
+    [
+     "Jahanbakhsh, Piroozmand and Khosravi (2026). Energy Conversion and Management 356, 121347",
+     "https://doi.org/10.1016/j.enconman.2026.121347"
+    ],
+    [
+     "Code: ECM_plama_ammonia",
+     "https://github.com/mrezajbh/ECM_plama_ammonia"
+    ]
+   ],
+   "related": [
+    [
+     "Project: Geothermal polygeneration with PEM electrolysis and plasma ammonia",
+     "project-geothermal-plasma-ammonia.html"
+    ]
+   ]
+  },
+  {
+   "day": 10,
+   "slug": "microwave-co2-plasma-torch-oxygen-membrane",
+   "type": "design",
+   "theme": "plasma",
+   "title": "A 2.45 GHz microwave CO2 plasma torch with an oxygen membrane, rebuilt from the literature",
+   "lead": "A parametric CAD rebuild of the MUEGGE/Stuttgart-derived 2.45 GHz torch used in the Max Planck IPP CO2 work: WR340 waveguide chain, 43 mm resonator, reverse-vortex head, Ø5 mm nozzle and a 21-fiber LCCF oxygen-permeation module.",
+   "body": [
+    "Process chain: CO2 → mass-flow control → tangential reverse-vortex head → quartz plasma zone → removable Ø5 mm nozzle → hot LCCF membrane module → bulk water cooler → cold sampling tee → filter and flow control → analyzers → back-pressure control → closed process exhaust.",
+    "Microwave chain: generator → circulator and water load → power coupler → 3-stub tuner → WR340 → cylindrical cavity with adjustable igniter.",
+    "Dimensions marked as documented come from the primary sources: a 43 mm cavity with three 5.5 × 43 mm optical slots, an OD 30 / ID 26 mm quartz tube, four vortex jets of Ø4.0–4.3 mm, a Ø5 × 8 mm nozzle, and 21 LCCF fibers (OD 1.20 / ID 0.88 mm, about 210 mm long). The rest are CAD choices that need engineering review.",
+    "Validation: all 57 FreeCAD BREP shapes are valid, and the gas path and the Ar/O2 permeate path are each one connected solid."
+   ],
+   "lit": [
+    "The membrane section is oxygen permeation, not adsorption. The 21-fiber module demonstrated in the literature removed only about 4.8% of the available oxygen under its best reported condition, so the model does not present it as a complete O2-removal solution."
+   ],
+   "points": [
+    "2.45 GHz",
+    "WR340 waveguide, 86.36 × 43.18 mm",
+    "57 named objects",
+    "CAD envelope 1120 × 610 × 715 mm"
+   ],
+   "note": "A concept and coordination model, not a fabrication-ready pressure, ventilation or microwave system. The safety enclosure geometry is assumed.",
+   "sources": [
+    [
+     "D’Isa, Carbone, Hecimovic and Fantz (2020). Performance analysis of a 2.45 GHz microwave plasma torch for CO2 decomposition in gas swirl configuration. Plasma Sources Science and Technology 29, 105009",
+     "https://arxiv.org/abs/1912.11414"
+    ],
+    [
+     "Hecimovic, D’Isa, Carbone and Fantz (2022). Enhancement of CO2 conversion in microwave plasmas using a nozzle in the effluent. Journal of CO2 Utilization 57, 101870",
+     "https://pure.mpg.de/pubman/item/item_3366335_4/component/file_3367342/Hecimovic_Enhancement.pdf"
+    ],
+    [
+     "Hecimovic et al. (2023). Fast gas quenching of microwave plasma effluent for enhanced CO2 conversion. Journal of CO2 Utilization 71, 102473",
+     "https://pure.mpg.de/view/item_3509357"
+    ],
+    [
+     "Antunes et al. (2023). Proof of Concept for O2 Removal with Multiple LCCF Membranes Accommodated in the Effluent of a CO2 Plasma Torch. ACS Sustainable Chemistry & Engineering 11, 15984–15993",
+     "https://doi.org/10.1021/acssuschemeng.3c04862"
+    ],
+    [
+     "Kiefer et al. (2024). CO2 dissociation using a lab-scale microwave plasma torch: An experimental study in view of industrial application. Chemical Engineering Journal 481, 148326",
+     "https://opus.bibliothek.uni-augsburg.de/opus4/frontdoor/deliver/index/docId/110559/file/1-s2.0-S1385894723070584-main.pdf"
+    ]
+   ],
+   "related": [
+    [
+     "Open the model in 3D",
+     "design-mw-co2-plasma.html"
+    ]
+   ],
+   "image": "assets/img/cad/thumbs/mw-co2-plasma.webp",
+   "image_alt": "CAD model of the 2.45 GHz microwave CO2 plasma torch with O2 membrane",
+   "image_link": "design-mw-co2-plasma.html"
+  },
+  {
+   "day": 11,
+   "slug": "e-methanol-renewable-system-denmark",
+   "type": "preprint",
+   "theme": "energy",
+   "title": "A least-cost renewable energy system for e-methanol in Denmark",
+   "lead": "My SSRN preprint finds the least-cost configuration of a renewable energy system for e-methanol production in Denmark, with a linear optimization model solved in Gurobi.",
+   "body": [
+    "The system integrates solar PV, wind, electrolyzers, plasma units, battery storage, and hydrogen and carbon monoxide storage. Representative seasonal days capture the variability of the renewable sources, and the objective is the lowest levelized cost of methanol.",
+    "The CAPEX analysis highlights significant investments in plasma units and wind turbines. Seasonal fluctuations significantly affect renewable generation, which calls for effective storage and system design."
+   ],
+   "points_title": "Composition of the least-cost system",
+   "points": [
+    "Wind 50%",
+    "Plasma units 33.3%",
+    "Solar PV 12.5%",
+    "Electrolyzers 3.9%",
+    "Battery 0.3%"
+   ],
+   "sources": [
+    [
+     "Jahanbakhsh (2025). Optimal Renewable Energy System for e-Methanol Production: A Case Study for Denmark. SSRN preprint",
+     "https://doi.org/10.2139/ssrn.5184752"
+    ]
+   ],
+   "related": [
+    [
+     "All preprints on the publications page",
+     "publications.html#pre"
+    ]
+   ]
+  },
+  {
+   "day": 12,
+   "slug": "pem-water-electrolyzer-model",
+   "type": "code",
+   "theme": "h2",
+   "title": "An open PEM water electrolyzer model with adaptive mesh refinement",
+   "lead": "My Python model of a proton exchange membrane water electrolyzer, after Franz et al. (2023), with adaptive mesh refinement near the catalyst-layer interfaces and a Jacobian-free Newton–Krylov solver.",
+   "body": [
+    "Physics included: electronic and protonic conduction with Ohm’s law; multi-species diffusion of H2, O2 and H2O; Tafel kinetics for the oxygen and hydrogen evolution reactions; water content in the ionomer with electro-osmotic drag; two-phase flow with a Brooks–Corey model and the Leverett J-function; dynamic operation; and degradation by catalyst dissolution, membrane thinning and crossover increase.",
+    "Temperature-dependent water content follows the Springer correlation (Springer, Zawodzinski and Gottesfeld, 1991).",
+    "Default case: 353 K (80 °C), 1 bar on both sides, a Nafion N117 membrane with 178 µm dry thickness and an equivalent weight of 1,100 g/mol, and catalyst loadings of 1.4 mg/cm² at the anode (IrOx) and 0.8 mg/cm² at the cathode (Pt/C)."
+   ],
+   "points": [
+    "Python with NumPy, SciPy and Matplotlib",
+    "Adaptive mesh refinement",
+    "Jacobian-free Newton–Krylov solver",
+    "Default: 80 °C, 1 bar, Nafion N117"
+   ],
+   "sources": [
+    [
+     "Code: PEM electrolyzer model (pem_electrolyzer_complete.py)",
+     "https://github.com/mrezajbh/mrezajbh/blob/main/pem_electrolyzer_complete.py"
+    ],
+    [
+     "Franz, Papakonstantinou and Sundmacher (2023). Transient hydrogen crossover in dynamically operated PEM water electrolysis cells: A model-based analysis. Journal of Power Sources 559, 232582",
+     "https://doi.org/10.1016/j.jpowsour.2022.232582"
+    ],
+    [
+     "Springer, Zawodzinski and Gottesfeld (1991). Polymer Electrolyte Fuel Cell Model. Journal of The Electrochemical Society 138, 2334–2342",
+     "https://doi.org/10.1149/1.2085971"
+    ]
+   ],
+   "related": [
+    [
+     "All code on the publications page",
+     "publications.html#code"
+    ]
+   ]
+  },
+  {
+   "day": 13,
+   "slug": "methane-partial-oxidation-hydrogen-power-liquid-co2",
+   "type": "article",
+   "theme": "proc",
+   "title": "Hydrogen, power and liquid CO2 from one methane partial oxidation plant",
+   "lead": "Our paper in the International Journal of Hydrogen Energy gives a thermodynamic and economic assessment of an integrated methane partial oxidation plant with zero direct emission that co-produces hydrogen, power and liquid CO2.",
+   "body": [
+    "The paper is “Co-production of hydrogen, power, and liquid carbon dioxide in an integrated methane partial oxidation plant with zero-direct-emission: Thermodynamic and economic assessment” by M. Piroozmand, M. Jahanbakhsh and A. Hafizi, International Journal of Hydrogen Energy 205, 153267 (2026).",
+    "The code, IPOM_IJHE, holds the equipment cost and plant-wide economic analysis."
+   ],
+   "points": [
+    "Fuel input: 25 MW",
+    "1,164 kW net power",
+    "487.5 kg/h H2",
+    "4,851 kg/h liquid CO2",
+    "66.03% thermal and 64.58% exergy efficiency",
+    "8.54-year payback"
+   ],
+   "math": [
+    "4,851 kg/h ÷ 487.5 kg/h ≈ 9.95 kg of liquid CO2 per kg of hydrogen."
+   ],
+   "sources": [
+    [
+     "Piroozmand, Jahanbakhsh and Hafizi (2026). International Journal of Hydrogen Energy 205, 153267",
+     "https://doi.org/10.1016/j.ijhydene.2025.153267"
+    ],
+    [
+     "Code: IPOM_IJHE",
+     "https://github.com/mrezajbh/IPOM_IJHE"
+    ]
+   ],
+   "related": [
+    [
+     "All journal articles",
+     "publications.html#pubs"
+    ]
+   ]
+  },
+  {
+   "day": 14,
+   "slug": "mrgap-five-node-gliding-arc-plasmatron",
+   "type": "design",
+   "theme": "plasma",
+   "title": "Five gliding arcs in parallel: the MRGAP plasmatron in CAD",
+   "lead": "My reconstruction of the multi-reactor gliding arc plasmatron (MRGAP) published by O’Modhrain, Trenchev, Gorbanev and Bogaerts (2024), with a proposed housing: five parallel gliding arc nodes, a shared grounded anode plate and a water-cooled post-plasma chamber. 181 named solids.",
+   "body": [
+    "The node dimensions are from the paper: a Ø18 × 19 mm cathode body, a Ø20 × 13 mm anode body with a Ø9 mm axial outlet, 5 mm ceramic separation and a Ø3.2 mm tangential inlet per node. The node centres sit at (0, 0) and (±26, ±26) mm.",
+    "Intended gas route: common inlet → pressure chamber → five tangential node inlets → cup circulation → axial node outlets → shared collector → gas outlet. Each cathode has its own pin and insulating feedthrough; the anodes share the grounded plate.",
+    "The STEP reopens as an assembly of valid closed solids, and pairwise solid interference was checked. The housing dimensions are my own choices."
+   ],
+   "lit": [
+    "The source study ran the MRGAP at 30–80 L/min total CO2, with an individual GAD-1000 negative-DC supply of around 1 kW for each node."
+   ],
+   "points": [
+    "5 nodes",
+    "181 named solids",
+    "Water jacket 140 ID / 146 OD, 215 mm long",
+    "Overall 490.8 × 190 × 208 mm"
+   ],
+   "note": "A mechanical design study with published node dimensions and independently selected housing dimensions. Flow distribution and plasma stability are unvalidated, and the design needs engineering review before fabrication.",
+   "sources": [
+    [
+     "O’Modhrain, Trenchev, Gorbanev and Bogaerts (2024). Upscaling Plasma-Based CO2 Conversion: Case Study of a Multi-Reactor Gliding Arc Plasmatron. ACS Engineering Au 4, 333–344",
+     "https://doi.org/10.1021/acsengineeringau.3c00067"
+    ]
+   ],
+   "related": [
+    [
+     "Open the model in 3D",
+     "design-mrgap-five-node.html"
+    ]
+   ],
+   "image": "assets/img/cad/thumbs/mrgap-five-node.webp",
+   "image_alt": "CAD model of the MRGAP five-node gliding arc plasmatron",
+   "image_link": "design-mrgap-five-node.html"
+  },
+  {
+   "day": 15,
+   "slug": "renewable-ammonia-techno-economics-denmark",
+   "type": "preprint",
+   "theme": "energy",
+   "title": "Renewable-powered ammonia in Denmark: sizing for the lowest levelized cost",
+   "lead": "My SSRN preprint is a techno-economic analysis of renewable-powered ammonia production in Denmark: wind turbines, PV arrays, electrolyzers, batteries and hydrogen storage, sized to minimise the levelized cost of ammonia (LCOA) while keeping the system reliable.",
+   "body": [
+    "The model uses meteorological data for the renewable resource assessment and evaluates multiple system configurations through parametric optimization."
+   ],
+   "points": [
+    "LCOA 103.79 USD/ton",
+    "Wind 212,923 kW",
+    "Solar 85,169 kW",
+    "Electrolyzer 145,370 kW",
+    "Battery 19,096 kWh",
+    "Hydrogen storage 237,339 kg"
+   ],
+   "math": [
+    "Installed wind-to-solar capacity ratio: 212,923 kW ÷ 85,169 kW ≈ 2.5."
+   ],
+   "sources": [
+    [
+     "Jahanbakhsh (2025). Techno-Economic Analysis of Renewable Energy-Powered Ammonia Production. SSRN preprint",
+     "https://doi.org/10.2139/ssrn.5166467"
+    ]
+   ],
+   "related": [
+    [
+     "All preprints on the publications page",
+     "publications.html#pre"
+    ]
+   ]
+  },
+  {
+   "day": 16,
+   "slug": "pem-membrane-gas-crossover-julia",
+   "type": "code",
+   "theme": "h2",
+   "title": "Hydrogen and oxygen crossover through a PEM electrolyzer membrane, in Julia",
+   "lead": "My Julia model of hydrogen and oxygen crossover and supersaturation in the membrane of a PEM water electrolyzer.",
+   "body": [
+    "It solves transient one-dimensional transport across the membrane on a finite-element line mesh: implicit diffusion with Robin (interfacial mass-transfer) boundary conditions, optional upwind advection for electro-osmotic drag, and an optional volumetric degassing sink wherever the dissolved gas is supersaturated.",
+    "Transport properties follow an Arrhenius temperature dependence with simple relative-humidity scaling, and permeability is P = D × H.",
+    "Outputs: concentration profiles, boundary fluxes, the crossover current density next to a theory line, a mass-balance residual check, and supersaturation profiles relative to each producing side.",
+    "Default case: a 25 µm membrane at 353.15 K and 100% relative humidity, 1 atm hydrogen at the cathode and 1 atm oxygen at the anode, 250 elements, a 0.05 s time step and 30 s of simulated time."
+   ],
+   "points": [
+    "Julia",
+    "25 µm membrane, 353.15 K",
+    "250 elements, Δt = 0.05 s, 30 s",
+    "Mass-balance residual check"
+   ],
+   "math": [
+    "Crossover current density, as coded: i_cross = 2F·J_H2 + 4F·J_O2, with F = 96,485.3329 C/mol: two electrons per H2 molecule and four per O2 molecule.",
+    "Theory line, as coded: J = P · Δp / L for each gas."
+   ],
+   "sources": [
+    [
+     "Code: crossover",
+     "https://github.com/mrezajbh/crossover"
+    ]
+   ],
+   "related": [
+    [
+     "All code on the publications page",
+     "publications.html#code"
+    ]
+   ]
+  },
+  {
+   "day": 17,
+   "slug": "sorption-enhanced-chemical-looping-hydrogen",
+   "type": "article",
+   "theme": "proc",
+   "title": "Sorption-enhanced chemical looping for hydrogen from hybrid fossil–bio resources",
+   "lead": "Our paper in Chemical Engineering Research and Design develops, simulates and assesses on 4E criteria a next-generation sorption-enhanced chemical looping system for hydrogen production from hybrid fossil–bio resources.",
+   "body": [
+    "The paper is “Development, simulation, and 4E assessment of a next-generation sorption-enhanced chemical looping system for hydrogen production from hybrid fossil–bio resources” by M. Piroozmand, M.R. Jahanbakhsh and A. Hafizi, Chemical Engineering Research and Design 225, 303–320 (2026)."
+   ],
+   "points": [
+    "24.96% energy efficiency",
+    "22.24% exergy efficiency",
+    "4.5-year payback",
+    "NPV 1,625 M$"
+   ],
+   "sources": [
+    [
+     "Piroozmand, Jahanbakhsh and Hafizi (2026). Chemical Engineering Research and Design 225, 303–320",
+     "https://doi.org/10.1016/j.cherd.2025.12.015"
+    ]
+   ],
+   "related": [
+    [
+     "All journal articles",
+     "publications.html#pubs"
+    ]
+   ]
+  },
+  {
+   "day": 18,
+   "slug": "planar-co2-reactor-first-layout",
+   "type": "design",
+   "theme": "plasma",
+   "title": "A 1 L/min planar CO2 reactor: the first layout",
+   "lead": "The first layout of my 1 L/min planar CO2 reactor: a mechanical design study after Ivanov et al. (2023), with a flat-electrode, quartz-sided discharge head inside a glass collection chamber with coolant penetrations and an exhaust port. 111 solids.",
+   "body": [
+    "Two diverging blades, 80 × 35 × 3 mm each, follow the pointed profiles of Fig. 2(a) of the source, with a 3.5 mm minimum gap. The 3 mm gas channel runs between two quartz plates about 2 mm thick and is fed by a 6 × 3 mm rounded opening below the throat.",
+    "A later revision, Rev B, keeps the 80 mm profile, the 3.5 mm gap and the 3 mm channel, and replaces the large collection chamber with an 11.24 mL process path."
+   ],
+   "lit": [
+    "The source study (Sofia University and University of Antwerp) used a flat-electrode, quartz-sided device with two 50 × 10 × 1.5 mm magnets. The electrode contours and the magnet and window positions in this model are reconstructed from Fig. 2 of that paper."
+   ],
+   "points": [
+    "111 solids",
+    "Blades 80 × 35 × 3 mm",
+    "3.5 mm minimum gap, 3 mm channel",
+    "CAD envelope 198 × 198 × 286 mm"
+   ],
+   "math": [
+    "Glass chamber gross volume = π/4 × (150 mm)² × 122 mm ≈ 2.16 × 10⁶ mm³ ≈ 2.16 L."
+   ],
+   "note": "A mechanical design study. It has not been powered or flow-tested.",
+   "sources": [
+    [
+     "Ivanov, Paunska, Lazarova, Bogaerts and Kolev (2023). Gliding arc/glow discharge for CO2 conversion: Comparing the performance of different discharge configurations. Journal of CO2 Utilization 67, 102300",
+     "https://doi.org/10.1016/j.jcou.2022.102300"
+    ]
+   ],
+   "related": [
+    [
+     "Open the model in 3D",
+     "design-planar-1lmin.html"
+    ],
+    [
+     "The later Rev B design in 3D",
+     "design-planar-rev-b.html"
+    ]
+   ],
+   "image": "assets/img/cad/thumbs/planar-1lmin.webp",
+   "image_alt": "CAD model of the 1 L/min planar CO2 reactor, first layout",
+   "image_link": "design-planar-1lmin.html"
+  },
+  {
+   "day": 19,
+   "slug": "hydrogen-tank-explosion-consequence-model",
+   "type": "preprint",
+   "theme": "h2",
+   "title": "Consequence analysis of a hydrogen tank explosion",
+   "lead": "My SSRN preprint presents a Python consequence model for hydrogen-vessel ruptures: fireball size and duration, thermal-radiation footprint, blast-wave decay and fragment trajectories.",
+   "body": [
+    "I developed the model during my doctoral position at Koç University, in the ProSafe Doctoral Network for Improved Process Safety, alongside an AI-based safety model for electrolysis systems."
+   ],
+   "points_title": "What the model covers",
+   "points": [
+    "Fireball size and duration",
+    "Thermal-radiation footprint",
+    "Blast-wave decay",
+    "Fragment trajectories"
+   ],
+   "sources": [
+    [
+     "Jahanbakhsh (2025). Consequence Analysis of a Hydrogen Tank Explosion. SSRN preprint",
+     "https://doi.org/10.2139/ssrn.5241668"
+    ]
+   ],
+   "related": [
+    [
+     "Project: Consequence analysis of a hydrogen tank explosion",
+     "project-hydrogen-tank-explosion.html"
+    ]
+   ]
+  },
+  {
+   "day": 20,
+   "slug": "drift-diffusion-argon-discharge-matlab",
+   "type": "code",
+   "theme": "plasma",
+   "title": "A 1D drift–diffusion model of an argon discharge in MATLAB",
+   "lead": "A standalone MATLAB script for one-dimensional drift–diffusion of electrons and ions in an argon discharge, with ionization and recombination. It predates the Plasma H₂ Parameter Toolkit and sits in the same repository.",
+   "body": [
+    "The script solves the method-of-lines system with WENO5 fluxes using MATLAB’s ode45 solver.",
+    "Set-up in the script: a 1 cm gap at 760 Torr, 200 grid points, 6 µs of simulated time on a 20 ns output step, an initial plasma density of 10¹¹ cm⁻³ and a secondary-emission coefficient of 0.1. Electron and ion mobilities and diffusion coefficients scale as 1/p.",
+    "The ionization coefficient is α(E) = A · exp(−B / |E/p|) and recombination is β₀ · nₑ · nᵢ. The script marks its A, B and β₀ values as placeholders, to be replaced with argon-specific values."
+   ],
+   "points": [
+    "MATLAB, ode45",
+    "WENO5 fluxes",
+    "1 cm gap, 200 grid points",
+    "6 µs simulated"
+   ],
+   "math": [
+    "Electron mobility at 760 Torr, from the script: μₑ = 4.5 × 10⁵ / 760 ≈ 592 cm² V⁻¹ s⁻¹.",
+    "Electron diffusion coefficient: Dₑ = 2.9 × 10⁵ / 760 ≈ 382 cm² s⁻¹."
+   ],
+   "sources": [
+    [
+     "Code: Drift_diffusion_MRJ.m",
+     "https://github.com/mrezajbh/Plasma/blob/main/Drift_diffusion_MRJ.m"
+    ]
+   ],
+   "related": [
+    [
+     "All code on the publications page",
+     "publications.html#code"
+    ]
+   ]
+  },
+  {
+   "day": 21,
+   "slug": "cryogenic-biogas-upgrading-lng-cold-methanol",
+   "type": "article",
+   "theme": "proc",
+   "title": "Cryogenic biogas upgrading with LNG cold energy and near-zero-emission methanol",
+   "lead": "Our paper in Applied Thermal Engineering presents a 4E analysis of a polygeneration system based on cryogenic biogas upgrading (CBU) that uses LNG cold energy and generates methanol with near-zero emission.",
+   "body": [
+    "The paper is “4E analysis of a new poly-generation system based on cryogenic biogas upgrading (CBU) with LNG cold energy and near zero emission methanol generation” by M. Piroozmand, M.R. Jahanbakhsh and A. Hafizi, Applied Thermal Engineering 280, 128317 (2025)."
+   ],
+   "points": [
+    "99% CH4 recovery from corn-cob biogas",
+    "22.12% thermal efficiency",
+    "51.3% exergy efficiency",
+    "0.00118 kg/kWh specific emission"
+   ],
+   "math": [
+    "0.00118 kg/kWh × 1,000 g/kg = 1.18 g/kWh."
+   ],
+   "sources": [
+    [
+     "Piroozmand, Jahanbakhsh and Hafizi (2025). Applied Thermal Engineering 280, 128317",
+     "https://doi.org/10.1016/j.applthermaleng.2025.128317"
+    ]
+   ],
+   "related": [
+    [
+     "All journal articles",
+     "publications.html#pubs"
+    ]
+   ]
+  },
+  {
+   "day": 22,
+   "slug": "reverse-vortex-gliding-arc-head",
+   "type": "design",
+   "theme": "plasma",
+   "title": "Inside a reverse-vortex gliding arc plasmatron head",
+   "lead": "My reconstruction of the single reverse-vortex gliding arc plasmatron head for pure CO2 from the 2017 Antwerp study by Ramakers, Trenchev, Heijkers, Wang and Bogaerts: a closed cathode cup, six tangential jets, a 3 mm electrode gap and a 7.08 mm outlet.",
+   "body": [
+    "Gas enters the six side passages with the same swirl direction, runs toward the closed end along the wall, then returns through the core to the smaller outlet.",
+    "The model has four parts: cathode cup, swirl insert, outlet anode and feed collar. The design page has a jet-velocity calculator for other flows."
+   ],
+   "lit": [
+    "The source study used 10–22 Ln/min and reports 8.6% single-pass conversion at 30% plasma-energy efficiency with the 7.08 mm outlet, under one condition."
+   ],
+   "points": [
+    "Cathode cavity Ø17.50 × 20.30 mm",
+    "Outlet bore Ø7.08 × 16.30 mm",
+    "6 × Ø1.60 mm tangential jets",
+    "3.00 mm electrode gap"
+   ],
+   "math": [
+    "Total jet area = 6 × π × (0.8 mm)² ≈ 12.06 mm².",
+    "Mean cold-gas jet velocity v = Q / A: at 10 L/min (166,667 mm³/s), v ≈ 166,667 / 12.06 ≈ 13.8 m/s. At a fixed gas state, 1 L/min gives one tenth of that."
+   ],
+   "note": "The active dimensions come from a specific experimental series. Outside diameters, holder details and service interfaces need drawings for manufacture; ignition, vortex formation, pressure drop, seal temperature and conversion still need tests.",
+   "sources": [
+    [
+     "Ramakers, Trenchev, Heijkers, Wang and Bogaerts (2017). Gliding Arc Plasmatron: Providing an Alternative Method for Carbon Dioxide Conversion. ChemSusChem 10, 2642–2652",
+     "https://doi.org/10.1002/cssc.201700589"
+    ]
+   ],
+   "related": [
+    [
+     "Open the model in 3D",
+     "design-reverse-vortex-gap.html"
+    ]
+   ],
+   "image": "assets/img/cad/thumbs/reverse-vortex-gap.webp",
+   "image_alt": "CAD model of the reverse-vortex gliding arc head",
+   "image_link": "design-reverse-vortex-gap.html"
+  },
+  {
+   "day": 23,
+   "slug": "vle-nrtl-wilson-unifac-comparison",
+   "type": "preprint",
+   "theme": "proc",
+   "title": "Vapour–liquid equilibrium with NRTL, Wilson and UNIFAC: a comparison",
+   "lead": "My SSRN preprint compares the NRTL, Wilson and UNIFAC models for vapour–liquid equilibrium (VLE).",
+   "body": [
+    "Model parameters are fitted with differential evolution, and the resulting P–x–y and x–y diagrams align with the experimental data."
+   ],
+   "points_title": "What the preprint covers",
+   "points": [
+    "NRTL, Wilson and UNIFAC",
+    "Differential-evolution parameter fitting",
+    "P–x–y and x–y diagrams against experimental data"
+   ],
+   "sources": [
+    [
+     "Jahanbakhsh (2025). Vapor-Liquid Equilibrium Modeling: A Comparative Study Using NRTL, Wilson, and UNIFAC Models. SSRN preprint",
+     "https://doi.org/10.2139/ssrn.5206429"
+    ]
+   ],
+   "related": [
+    [
+     "All preprints on the publications page",
+     "publications.html#pre"
+    ]
+   ]
+  },
+  {
+   "day": 24,
+   "slug": "pem-electrolyzer-neural-network-surrogates",
+   "type": "code",
+   "theme": "h2",
+   "title": "Neural-network surrogates for a PEM electrolyzer",
+   "lead": "My electrolyzermlp repository trains machine-learning models to predict the performance of a PEM electrolyzer from a simulated dataset of 5,000 points generated with Aspen Plus (version 14).",
+   "body": [
+    "Each data point is one combination of input parameters and the resulting performance metrics.",
+    "The main model is a multilayer perceptron. Randomized search tunes the number of layers, neurons per layer, dropout rate and batch size. The repository also has LSTM notebooks.",
+    "Evaluation uses mean squared error and R² for each output variable, actual-versus-predicted plots and learning curves. The README notes room for improvement, especially for the H2OCIN output."
+   ],
+   "points": [
+    "5,000 simulated data points",
+    "Aspen Plus v14 dataset",
+    "MLP and LSTM models",
+    "CC0 1.0 licence"
+   ],
+   "sources": [
+    [
+     "Code: electrolyzermlp",
+     "https://github.com/mrezajbh/electrolyzermlp"
+    ]
+   ],
+   "related": [
+    [
+     "All code on the publications page",
+     "publications.html#code"
+    ]
+   ]
+  },
+  {
+   "day": 25,
+   "slug": "polyurethane-foam-packing-plasma-co2",
+   "type": "article",
+   "theme": "plasma",
+   "title": "Polyurethane foam as a support for metal oxide packing in plasma CO2 decomposition",
+   "lead": "Our paper in the Journal of CO2 Utilization tests polyurethane foam as a novel support for metal oxide packing in the non-thermal plasma decomposition of CO2.",
+   "body": [
+    "The paper is “Polyurethane foam: A novel support for metal oxide packing used in the non-thermal plasma decomposition of CO2” by H. Taghvaei, E. Pirzadeh, M. Jahanbakhsh, O. Khalifeh and M.R. Rahimpour, Journal of CO2 Utilization 44, 101398 (2021)."
+   ],
+   "points": [
+    "Up to 203% enhancement in conversion and energy efficiency with certain coatings on the foam packing"
+   ],
+   "sources": [
+    [
+     "Taghvaei, Pirzadeh, Jahanbakhsh, Khalifeh and Rahimpour (2021). Journal of CO2 Utilization 44, 101398",
+     "https://doi.org/10.1016/j.jcou.2020.101398"
+    ]
+   ],
+   "related": [
+    [
+     "All journal articles",
+     "publications.html#pubs"
+    ]
+   ]
+  },
+  {
+   "day": 26,
+   "slug": "tubular-dbd-printed-threaded-gas-ports",
+   "type": "design",
+   "theme": "plasma",
+   "title": "Printed gas ports for a tubular DBD reactor",
+   "lead": "My own prototype design: printed inlet and outlet adapters for a 17 mm quartz tube, with direct-contact rounded internal threads that grip 6.35 mm PFA gas tubing.",
+   "body": [
+    "Each body is printed as one solid and the gas tube inserts directly into the port, with no separate printed cap or fitting. The rounded helix is a new direct-contact prototype, not the earlier 1/8-27 NPT fitting thread.",
+    "The thread is a custom rounded right-hand helix with a 1.50 mm pitch and a 0.25 mm crest radius. Its nominal radial interference against the 6.35 mm tube is 0.075 mm, and the socket insertion depth is 25 mm.",
+    "The design page also shows the earlier port and body iterations from the same design folder."
+   ],
+   "points": [
+    "Quartz tube sockets 17 OD / 13.5 ID",
+    "Thread pitch 1.50 mm",
+    "0.075 mm radial interference",
+    "5 design versions"
+   ],
+   "math": [
+    "Tube inner diameter = OD − 2 × wall = 6.35 − 2 × 1.1938 = 3.9624 mm (Swagelok PFA-T4-047-100)."
+   ],
+   "note": "Experimental printed fittings. Insertion torque, tube damage, pull-out resistance, leakage, creep and printing tolerances are untested, and no pressure, temperature, service-life or sealing rating is assigned. The animations on the design page illustrate the intended concept, not a recorded experiment or a verified hydrogen yield.",
+   "sources": [
+    [
+     "Design files (own prototype design)",
+     "design-tubular-dbd.html"
+    ]
+   ],
+   "related": [
+    [
+     "Open the model in 3D",
+     "design-tubular-dbd.html"
+    ]
+   ],
+   "image": "assets/img/cad/thumbs/tubular-dbd.webp",
+   "image_alt": "CAD model of the tubular DBD reactor with slim threaded gas ports",
+   "image_link": "design-tubular-dbd.html"
+  },
+  {
+   "day": 27,
+   "slug": "fuel-cell-stack-correlations-review",
+   "type": "preprint",
+   "theme": "h2",
+   "title": "Fuel cell stack modelling: a review of stack-level correlations",
+   "lead": "My SSRN review synthesises recent advances in fuel cell stack modelling, with a focus on correlations and formulations for phenomena that are unique to the stack level.",
+   "body": [
+    "The review names the key challenges: non-uniform reactant distribution, temperature, current density and water content across many cells, shaped by manifold dynamics, thermal crosstalk and system interactions.",
+    "It covers electrochemical performance (stack voltage and current-density formulations, reactant distribution), thermal and water management (heat generation and transfer, water transport, phase change, flooding and drying), mass transport and fluid dynamics in manifolds and channels (pressure drop, flow uniformity), coupled multi-physics approaches, and stack-level degradation with predictive lifetime correlations.",
+    "It also discusses AI and machine learning for performance prediction, fault diagnosis and health monitoring, the role of experimental validation, and the trade-off between computational cost and accuracy."
+   ],
+   "points_title": "Topics covered",
+   "points": [
+    "Electrochemical performance",
+    "Thermal and water management",
+    "Manifold and channel flow",
+    "Degradation and lifetime",
+    "AI and machine learning"
+   ],
+   "sources": [
+    [
+     "Jahanbakhsh (2025). Advances in Fuel Cell Stack Level Correlations and Formulations: A Review of Recent Research. SSRN preprint",
+     "https://doi.org/10.2139/ssrn.5249582"
+    ]
+   ],
+   "related": [
+    [
+     "All preprints on the publications page",
+     "publications.html#pre"
+    ]
+   ]
+  },
+  {
+   "day": 28,
+   "slug": "neutron-imaging-plasma-dbd-reactor-psi",
+   "type": "project",
+   "theme": "plasma",
+   "title": "Neutron imaging of a plasma DBD reactor at the Paul Scherrer Institute",
+   "lead": "As part of my PhD at SDU, I ran neutron-imaging experiments on a plasma dielectric barrier discharge (DBD) reactor at the ICON beamline (Imaging with Cold Neutrons) of the Paul Scherrer Institute.",
+   "body": [
+    "At SDU in Sønderborg I operate DBD plasma reactors in the Power-to-X Lab at CIM, SDU Energy Systems. My PhD covers the experimental catalytic synthesis of sustainable fuels and the integration of Power-to-X plants with district heating networks."
+   ],
+   "points": [
+    "ICON beamline (Imaging with Cold Neutrons)",
+    "Paul Scherrer Institute",
+    "Plasma DBD reactor"
+   ],
+   "points_title": "At a glance",
+   "sources": [
+    [
+     "My CV",
+     "cv.html"
+    ]
+   ],
+   "related": [
+    [
+     "Project: Neutron imaging of a plasma DBD reactor",
+     "project-neutron-imaging-psi.html"
+    ]
+   ]
+  },
+  {
+   "day": 29,
+   "slug": "low-temperature-co2-splitting-dbd-plasma",
+   "type": "article",
+   "theme": "plasma",
+   "title": "Low-temperature CO2 splitting in a noncatalytic DBD plasma",
+   "lead": "My first-author paper in Energy & Fuels studies how operational parameters affect low-temperature CO2 splitting in a noncatalytic dielectric-barrier discharge plasma, with a new strategy of experimentation.",
+   "body": [
+    "The paper is “Low-Temperature CO2 Splitting in a Noncatalytic Dielectric-Barrier Discharge Plasma: Effect of Operational Parameters with a New Strategy of Experimentation” by M.R. Jahanbakhsh, H. Taghvaei, O. Khalifeh, M. Ghanbari and M.R. Rahimpour, Energy & Fuels 34, 14321–14332 (2020)."
+   ],
+   "points_title": "At a glance",
+   "points": [
+    "First-author paper",
+    "Energy & Fuels 34, 14321–14332 (2020)",
+    "Noncatalytic DBD plasma"
+   ],
+   "sources": [
+    [
+     "Jahanbakhsh, Taghvaei, Khalifeh, Ghanbari and Rahimpour (2020). Energy & Fuels 34, 14321–14332",
+     "https://doi.org/10.1021/acs.energyfuels.0c02116"
+    ]
+   ],
+   "related": [
+    [
+     "All journal articles",
+     "publications.html#pubs"
+    ]
+   ]
+  },
+  {
+   "day": 30,
+   "slug": "planar-gliding-arc-rev-b",
+   "type": "design",
+   "theme": "plasma",
+   "title": "A 1 L/min planar gliding arc reactor with an 11.24 mL gas path",
+   "lead": "Rev B of my planar gliding arc design keeps conventional diverging electrodes and redesigns the containment, feed, afterglow cooling and field integration. 87 parts.",
+   "body": [
+    "The 80 mm electrode profile, the 3.5 mm minimum gap and the 3 mm channel are kept from the first layout, whose profile was reconstructed from Ivanov et al. (2023). The new containment, collector, quench and mounting dimensions are proposed engineering choices.",
+    "Full-width quartz faces and a closed ceramic frame cover the full 80 mm blade height. The downstream route replaces the 150 mm-ID × 122 mm collector of the first layout with an 11.24 mL process path that includes a quench core: three parallel 2 mm bores, 30 mm long, with a separate coolant jacket. A removable magnet carrier sits outside the rear window.",
+    "Geometric verification: 87 valid closed solids, no positive-volume interference, a successful STEP round-trip, and distinct gas, coolant and exterior domains with all three quench bores connected."
+   ],
+   "lit": [
+    "Lazarova et al. (2024): magnetic configurations of a gliding discharge gave up to 30% higher energy efficiency and up to 50% higher conversion than the classic configuration; the highest efficiency, 40% at 5% conversion, was reached at channel thicknesses of 2 and 3 mm.",
+    "Liu et al. (2026): a magnetically decelerated configuration sustains a large arc–flow slip velocity and improves CO2 conversion, while magnetic acceleration minimises the slip velocity and degrades conversion."
+   ],
+   "points": [
+    "87 parts",
+    "11.24 mL total process gas volume",
+    "3.5 mm minimum gap, 3 mm channel",
+    "170 × 100 × 283 mm"
+   ],
+   "math": [
+    "Mean cold-gas velocity v = Q / A at Q = 1 L/min = 16,667 mm³/s: feed slot 3 × 3 mm → 1.85 m/s; throat 3.5 × 3 mm → 1.59 m/s; three Ø2 mm quench bores (9.42 mm²) → 1.77 m/s.",
+    "Old collector ≈ 2.16 L, new path 11.24 mL: 2,160 mL ÷ 11.24 mL ≈ 192 times smaller.",
+    "Specific energy input, from the design notes: SEI = 60 · P / Q (J/L, P in W, Q in L/min). 100 W at 1 L/min gives 6 kJ/L."
+   ],
+   "note": "A mechanical research assembly. Conversion and efficiency gains remain unmeasured, and geometry checks alone cannot validate discharge or conversion performance.",
+   "sources": [
+    [
+     "Ivanov et al. (2023). Journal of CO2 Utilization 67, 102300 (electrode profile)",
+     "https://doi.org/10.1016/j.jcou.2022.102300"
+    ],
+    [
+     "Lazarova et al. (2024). Gliding Arc/Glow Discharge for CO2 Conversion: The Role of Discharge Configuration and Gas Channel Thickness. Plasma 7, 877–890",
+     "https://doi.org/10.3390/plasma7040048"
+    ],
+    [
+     "Vertongen, Tsonev and Bogaerts (2025). Enhancing CO2 conversion with gas quenching in arc plasma. Chemical Engineering Journal 505, 159487",
+     "https://doi.org/10.1016/j.cej.2025.159487"
+    ],
+    [
+     "Liu et al. (2026). Regulating Arc-Flow Dynamics With External Magnetic Field for Efficient CO2 Conversion in a Planar Gliding Arc Reactor. Plasma Processes and Polymers 23, e70203",
+     "https://doi.org/10.1002/ppap.70203"
+    ]
+   ],
+   "related": [
+    [
+     "Open the model in 3D",
+     "design-planar-rev-b.html"
+    ],
+    [
+     "The first layout in 3D",
+     "design-planar-1lmin.html"
+    ]
+   ],
+   "image": "assets/img/cad/thumbs/planar-rev-b.webp",
+   "image_alt": "CAD model of the 1 L/min planar gliding arc reactor, Rev B",
+   "image_link": "design-planar-rev-b.html"
+  }
+ ]
+}

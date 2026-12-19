@@ -9,6 +9,7 @@ Personal website of Mohammadreza Jahanbakhsh. Static site on GitHub Pages. Page 
 - `cv.html`: the full printable CV (ATS-friendly)
 - `designs.html`: the CAD lab, a 3D carousel and a gallery of reactor designs
 - `design-<design id>.html`: interactive CAD viewer for one design (parts tree, explode, section, X-ray, notes, dimensions, versions); `design.html?id=<design id>` forwards to it
+- `posts.html`: the Posts page; `post-<slug>.html`: one page per published post; `feed.xml`: Atom feed of the posts
 
 Grants are shown only on `cv.html`.
 
@@ -37,6 +38,15 @@ npm i esbuild three@0.187.0
 npx esbuild src/cad.js --bundle --format=esm --minify --target=es2020 --outfile=assets/js/cad.js
 npx esbuild src/proc3d.js --bundle --format=esm --minify --target=es2020 --outfile=assets/js/proc3d.js
 ```
+
+## Posts
+Posts are written in `posts/posts.json`. Each post has a `day` number, a type (`article`, `preprint`, `code`, `design`, `project`), a theme, its text, key figures, optional `math` (arithmetic on the numbers in the sources), optional `lit` (facts quoted from cited papers), and its `sources` as `[label, url]` pairs. Every number in a post comes from the sources listed with it.
+
+`tools/publish_posts.py` publishes every post whose date has arrived in Copenhagen time. A post's date is `start + day - 1`, or its own `date`; nothing is published while `start` is `null`. It writes the post pages, the list in `posts.html`, the "Latest posts" section of `index.html` (between `<!--posts:...-->` markers), `feed.xml` and `sitemap.xml`. A run with nothing new changes no file. Removing a post from `posts.json` takes its page off the site at the next run.
+
+`.github/workflows/daily-posts.yml` runs the publisher every morning at 05:05 UTC and whenever `posts.json` or the publisher changes on `main`. When there is something new it commits the pages, asks GitHub Pages for a build (commits pushed with the workflow token do not start one by themselves), waits for it, then notifies IndexNow. GitHub turns off scheduled workflows in a public repository after 60 days without activity; it can be turned back on in the Actions tab.
+
+To preview: `python3 tools/publish_posts.py --today 2027-01-31` publishes as if it were that date (do not commit the result).
 
 ## Search engines
 - Every project and design has its own static page with a unique title, description and canonical URL.

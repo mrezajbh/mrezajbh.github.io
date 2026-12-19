@@ -36,14 +36,14 @@ img{max-width:100%;display:block}
 .logo .nm{font-size:15px;line-height:1.1}
 .logo .nm small{display:block;font:500 11px var(--mono);color:var(--mute);letter-spacing:.06em}
 .nav{margin-left:auto;display:flex;gap:2px}
-.nav a{position:relative;text-decoration:none;font-weight:600;font-size:14.5px;color:var(--mute);padding:10px 12px;border-radius:8px;min-height:44px;display:flex;align-items:center}
+.nav a{position:relative;text-decoration:none;font-weight:600;font-size:14.5px;color:var(--mute);padding:10px 12px;border-radius:8px;min-height:44px;display:flex;align-items:center;white-space:nowrap}
 .nav a:hover{color:var(--ink);background:var(--panel)}
 .nav a[aria-current=page]{color:var(--ink)}
 .nav a[aria-current=page]::after{content:"";position:absolute;left:12px;right:12px;bottom:6px;height:2px;background:var(--acc)}
 .nav .cv{border:1px solid var(--line2);margin-left:8px;color:var(--ink)}
 .menu{display:none;margin-left:auto;background:none;border:1px solid var(--line2);color:var(--ink);border-radius:8px;width:44px;height:44px;cursor:pointer}
 .menu span{display:block;width:18px;height:2px;background:currentColor;margin:4px auto;transition:transform .2s,opacity .2s}
-@media(max-width:900px){
+@media(max-width:1020px){ /* nine header links need about 1000px */
  .menu{display:block}
  .nav{position:fixed;top:var(--hdr);left:0;right:0;flex-direction:column;padding:12px;background:rgba(7,11,16,.97);border-bottom:1px solid var(--line);transform:translateY(-8px);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}
  .nav.open{opacity:1;transform:none;pointer-events:auto}
@@ -519,3 +519,25 @@ a.cadstrip:hover .go{text-decoration:underline}
 /* ---------- CAD lab page: carousel header ---------- */
 .hero.lab{height:min(86svh,820px);min-height:560px}
 .hero.lab h1{font-size:clamp(36px,4.8vw,66px);max-width:18ch}
+
+/* ---------- posts (pages written by tools/publish_posts.py) ---------- */
+.plist>[hidden]{display:none}
+.post-h{font-size:clamp(30px,4.2vw,50px);max-width:26ch}
+.pmeta{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin:20px 0 0;font:600 12.5px var(--mono);color:var(--mute)}
+.pmeta time{color:var(--ink)}
+.post-body{padding-top:clamp(32px,5vw,56px)}
+.post-body .h-s{font-size:20px;margin:48px 0 16px}
+.post-body .prose{margin:0 0 8px}
+.pthumb{margin:0 0 32px;max-width:720px}
+.pthumb img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:var(--r);background:var(--panel)}
+.pthumb figcaption{font:500 12.5px var(--mono);color:var(--mute);margin-top:8px}
+.pbox{margin:24px 0 0;padding:16px 18px;border:1px solid var(--line);border-radius:8px;background:var(--panel);max-width:72ch}
+.pbox b{display:block;font:600 11.5px var(--mono);text-transform:uppercase;letter-spacing:.08em;margin-bottom:8px}
+.pbox.math{border-left:3px solid var(--cad)}.pbox.math b{color:var(--cad)}
+.pbox.lit{border-left:3px solid var(--t-proc)}.pbox.lit b{color:#c3b6ff}
+.pbox p,.pbox li{color:#cfd9e1;font-size:15px;line-height:1.55}
+.pbox p{margin:0 0 8px}
+.pbox ul{margin:0;padding-left:20px;display:grid;gap:6px}
+.pbox.math li{font-family:var(--mono);font-size:13.5px}
+.pbox .pbox-n{font:500 12px var(--mono);color:var(--dim);margin:10px 0 0}
+.post-body .srcs .muted{font-size:12px;margin-left:6px;word-break:break-all}

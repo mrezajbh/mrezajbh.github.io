@@ -1,0 +1,297 @@
+#!/usr/bin/env python3
+"""Publish the daily posts of mrezajbh.dk.
+
+Reads posts/posts.json and publishes every post whose date has arrived in the
+site's time zone. A post's date is start + day - 1, unless the post sets "date".
+Nothing is published while "start" is null.
+
+Writes, in the repository root:
+  post-<slug>.html  one static page per published post
+  posts.html        the post list (<!--posts:list--> markers) and its structured data (<!--posts:ld-->)
+  index.html        the "Latest posts" section on the home page (<!--posts:home-->)
+  feed.xml          Atom feed of the published posts
+  sitemap.xml       post pages added; a file that changed in this run gets today's date
+
+The output depends only on posts.json, the date and the existing pages, so a run
+with nothing new changes no file. Every fact in a post comes from posts.json,
+which lists the sources of each post.
+
+Usage: python3 tools/publish_posts.py [--today YYYY-MM-DD] [--new-urls FILE]
+"""
+import argparse, datetime as dt, html, json, os, re, sys
+from zoneinfo import ZoneInfo
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SITE = "https://mrezajbh.dk/"
+NAME = "Mohammadreza Jahanbakhsh"
+PERSON = SITE + "#person"
+OG_IMG = SITE + "assets/img/photo.jpg"
+TYPES = {"article": "Journal article", "preprint": "Preprint", "code": "Code", "design": "CAD design", "project": "Project"}
+THEMES = {"plasma": ("Plasma", "var(--t-plasma)"), "h2": ("Hydrogen", "var(--t-h2)"), "co2": ("CO2", "var(--t-co2)"),
+          "proc": ("Process and TEA", "var(--t-proc)"), "energy": ("Energy systems", "var(--t-energy)"), "other": ("Other", "var(--t-other)")}
+MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+SKIP = {"project.html", "design.html", "404.html"}          # same rule as the prerender step
+ORDER = ["index.html", "about.html", "research.html", "projects.html", "publications.html", "posts.html", "designs.html", "cv.html", "contact.html"]
+EMPTY_FEED_DATE = "2026-12-19"                               # the day the Posts section was added
+
+esc = lambda s: html.escape(str(s), quote=True)
+fmt = lambda d: f"{d.day} {MON[d.month - 1]} {d.year}"
+
+
+def fail(msg):
+    sys.exit("publish_posts: " + msg)
+
+
+def read(name):
+    with open(os.path.join(ROOT, name), encoding="utf-8") as f:
+        return f.read()
+
+
+def write(name, text):
+    """Write a file only when its content changes. Returns True when it changed."""
+    path = os.path.join(ROOT, name)
+    if os.path.exists(path) and read(name) == text:
+        return False
+    with open(path, "w", encoding="utf-8", newline="\n") as f:
+        f.write(text)
+    return True
+
+
+def between(text, key, new, name):
+    a, b = f"<!--posts:{key}-->", f"<!--/posts:{key}-->"
+    if text.count(a) != 1 or text.count(b) != 1:
+        fail(f"{name} needs exactly one {a} ... {b} pair")
+    i, j = text.index(a) + len(a), text.index(b)
+    return text[:i] + new + text[j:]
+
+
+def href(u):
+    """Links may be https URLs or pages of this site (file.html, optional #anchor)."""
+    if re.fullmatch(r"https://[^\s\"'<>]+", u) or re.fullmatch(r"[a-z0-9-]+\.html(#[A-Za-z0-9_-]+)?", u):
+        return esc(u)
+    fail("unsupported link: " + u)
+
+
+def load():
+    data = json.loads(read("posts/posts.json"))
+    start = data.get("start")
+    start = dt.date.fromisoformat(start) if start else None
+    seen = set()
+    for p in data["posts"]:
+        for k in ("day", "slug", "type", "theme", "title", "lead", "sources"):
+            if not p.get(k):
+                fail(f"post {p.get('slug') or p.get('day')} has no {k}")
+        if not re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*", p["slug"]) or p["slug"] in seen:
+            fail("bad or duplicate slug " + p["slug"])
+        seen.add(p["slug"])
+        if p["type"] not in TYPES or p["theme"] not in THEMES:
+            fail("unknown type or theme in " + p["slug"])
+        for _, u in p["sources"] + p.get("related", []):
+            href(u)
+        if p.get("date"):
+            p["_date"] = dt.date.fromisoformat(p["date"])
+        elif start:
+            p["_date"] = start + dt.timedelta(days=int(p["day"]) - 1)
+        else:
+            p["_date"] = None
+    return data["posts"]
+
+
+# ---------- shared page pieces ----------
+def head(title, desc, canon, extra="", og_type="website"):
+    return f'''<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>document.documentElement.classList.replace("no-js","js")</script>
+<title>{esc(title)}</title>
+<meta name="description" content="{esc(desc)}">
+<link rel="canonical" href="{canon}">
+<meta property="og:url" content="{canon}">
+<meta name="theme-color" content="#070b10">
+<meta property="og:site_name" content="{NAME}">
+<meta property="og:title" content="{esc(title)}">
+<meta property="og:description" content="{esc(desc)}">
+<meta property="og:type" content="{og_type}">
+<meta property="og:image" content="{OG_IMG}">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" href="assets/img/favicon-192.png" type="image/png" sizes="192x192">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="alternate" type="application/atom+xml" title="Posts by {NAME}" href="feed.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css">
+{extra}</head>
+'''
+
+
+def ld(obj):
+    return '<script type="application/ld+json">' + json.dumps(obj, ensure_ascii=False, indent=1).replace("</", "<\\/") + "</script>\n"
+
+
+def card(p):
+    t, c = THEMES[p["theme"]]
+    return (f'<a class="card frame pc rv" href="post-{p["slug"]}.html" data-type="{p["type"]}" style="--c:{c}">\n'
+            f' <span class="tag"><i></i>{TYPES[p["type"]]} · <time datetime="{p["_date"].isoformat()}">{fmt(p["_date"])}</time></span>\n'
+            f' <h3>{esc(p["title"])}</h3><p>{esc(p["lead"])}</p>\n'
+            f' <span class="foot"><span>{esc(t)}</span><span class="go">Read →</span></span></a>\n')
+
+
+def src_item(label, u):
+    doi = re.match(r"https://doi\.org/(.+)$", u)
+    tail = f' <span class="mono muted">doi:{esc(doi.group(1))}</span>' if doi else ""
+    return f'<li><a href="{href(u)}">{esc(label)}</a>{tail}</li>'
+
+
+def post_page(p, older, newer, hdr, ftr):
+    url = f"{SITE}post-{p['slug']}.html"
+    t, c = THEMES[p["theme"]]
+    d = p["_date"].isoformat()
+    obj = {"@context": "https://schema.org", "@type": "BlogPosting", "headline": p["title"], "description": p["lead"],
+           "datePublished": d, "dateModified": d, "url": url, "mainEntityOfPage": url, "image": OG_IMG,
+           "author": {"@type": "Person", "@id": PERSON, "name": NAME, "url": SITE},
+           "publisher": {"@type": "Person", "@id": PERSON, "name": NAME},
+           "isPartOf": {"@type": "Blog", "@id": SITE + "posts.html#blog", "name": "Posts", "url": SITE + "posts.html"},
+           "articleSection": TYPES[p["type"]], "about": t,
+           "citation": [{"@type": "CreativeWork", "name": l, "url": u if u.startswith("https://") else SITE + u} for l, u in p["sources"]]}
+    extra = f'<meta property="article:published_time" content="{d}">\n' + ld(obj)
+    out = [head(f"{p['title']} · {NAME}", p["lead"], url, extra, "article")]
+    out.append(f'<body data-page="post" data-id="{p["slug"]}">\n<a class="skip" href="#main">Skip to content</a>\n'
+               f'<header class="hdr" id="hdr">{hdr}</header>\n<main id="main">\n<article class="post" style="--c:{c}">\n'
+               f'<header class="page-hd grid-fade"><div class="wrap">\n'
+               f' <p class="eyebrow"><a href="posts.html" style="text-decoration:none">Posts</a> / {TYPES[p["type"]]}</p>\n'
+               f' <h1 class="post-h">{esc(p["title"])}</h1>\n <p class="lede">{esc(p["lead"])}</p>\n'
+               f' <p class="pmeta"><time datetime="{d}">{fmt(p["_date"])}</time><span class="tag"><i></i>{esc(t)}</span><span>{TYPES[p["type"]]}</span></p>\n'
+               f'</div></header>\n<div class="wrap sec post-body">\n')
+    if p.get("image"):
+        out.append(f'<figure class="pthumb"><a href="{href(p["image_link"])}"><img src="{esc(p["image"])}" alt="{esc(p["image_alt"])}" width="800" height="600" loading="lazy"></a>'
+                   f'<figcaption>{esc(p["image_alt"])}. <a href="{href(p["image_link"])}">Open it in 3D →</a></figcaption></figure>\n')
+    if p.get("body"):
+        out.append('<div class="prose">' + "".join(f"<p>{esc(x)}</p>" for x in p["body"]) + "</div>\n")
+    if p.get("points"):
+        out.append(f'<h2 class="mono h-s">{esc(p.get("points_title") or "Key figures")}</h2>\n<ul class="results">'
+                   + "".join(f"<li>{esc(x)}</li>" for x in p["points"]) + "</ul>\n")
+    if p.get("lit"):
+        out.append('<div class="pbox lit"><b>From the literature</b>' + "".join(f"<p>{esc(x)}</p>" for x in p["lit"])
+                   + '<p class="pbox-n">Sources are listed below.</p></div>\n')
+    if p.get("math"):
+        out.append('<div class="pbox math"><b>The math</b><ul>' + "".join(f"<li>{esc(x)}</li>" for x in p["math"])
+                   + '</ul><p class="pbox-n">Worked from the numbers and formulas in the sources of this post.</p></div>\n')
+    if p.get("note"):
+        out.append(f'<p class="status"><b>Status and limits</b>{esc(p["note"])}</p>\n')
+    out.append('<h2 class="mono h-s">Sources</h2>\n<ol class="srcs">' + "".join(src_item(l, u) for l, u in p["sources"]) + "</ol>\n")
+    if p.get("related"):
+        out.append('<h2 class="mono h-s">On this site</h2>\n<ul class="outs">'
+                   + "".join(f'<li><a href="{href(u)}"><span>{esc(l)}</span><span>→</span></a></li>' for l, u in p["related"]) + "</ul>\n")
+    nav = []
+    if older:
+        nav.append(f'<a href="post-{older["slug"]}.html"><small>← Older</small><b>{esc(older["title"])}</b></a>')
+    else:
+        nav.append('<span></span>')
+    if newer:
+        nav.append(f'<a href="post-{newer["slug"]}.html" style="text-align:right"><small>Newer →</small><b>{esc(newer["title"])}</b></a>')
+    else:
+        nav.append('<a href="posts.html" style="text-align:right"><small>All posts →</small><b>Posts</b></a>')
+    out.append('<nav class="pager" aria-label="More posts">' + "".join(nav) + "</nav>\n</div>\n</article>\n</main>\n")
+    out.append(f'<footer class="ftr" id="ftr">{ftr}</footer>\n<script type="module" src="assets/js/site.js"></script>\n</body>\n</html>\n')
+    return "".join(out)
+
+
+def feed(pub):
+    upd = (pub[0]["_date"].isoformat() if pub else EMPTY_FEED_DATE) + "T00:00:00Z"
+    x = ['<?xml version="1.0" encoding="utf-8"?>\n<feed xmlns="http://www.w3.org/2005/Atom">\n',
+         f" <title>Posts · {NAME}</title>\n <subtitle>Posts on papers, preprints, code and reactor designs. Every number comes from the sources listed in the post.</subtitle>\n",
+         f' <link rel="self" type="application/atom+xml" href="{SITE}feed.xml"/>\n <link rel="alternate" type="text/html" href="{SITE}posts.html"/>\n',
+         f" <id>{SITE}posts.html</id>\n <updated>{upd}</updated>\n <author><name>{NAME}</name><uri>{SITE}</uri></author>\n"]
+    for p in pub:
+        u, d = f"{SITE}post-{p['slug']}.html", p["_date"].isoformat() + "T00:00:00Z"
+        body = "".join(f"<p>{esc(b)}</p>" for b in p.get("body", []))
+        if p.get("points"):
+            body += "<ul>" + "".join(f"<li>{esc(b)}</li>" for b in p["points"]) + "</ul>"
+        body += "<p>Sources: " + "; ".join(f'<a href="{esc(u2 if u2.startswith("https://") else SITE + u2)}">{esc(l)}</a>' for l, u2 in p["sources"]) + "</p>"
+        x.append(f' <entry>\n  <title>{esc(p["title"])}</title>\n  <link rel="alternate" type="text/html" href="{u}"/>\n  <id>{u}</id>\n'
+                 f"  <published>{d}</published>\n  <updated>{d}</updated>\n  <category term=\"{TYPES[p['type']]}\"/>\n"
+                 f"  <summary>{esc(p['lead'])}</summary>\n  <content type=\"html\">{esc(body)}</content>\n </entry>\n")
+    x.append("</feed>\n")
+    return "".join(x)
+
+
+def is_page(f):
+    return f.endswith(".html") and f not in SKIP and not re.fullmatch(r"google[0-9a-f]+\.html", f)
+
+
+def sitemap(changed, dates, today):
+    old = dict(re.findall(r"<loc>([^<]+)</loc><lastmod>([^<]+)</lastmod>", read("sitemap.xml"))) if os.path.exists(os.path.join(ROOT, "sitemap.xml")) else {}
+    pages = sorted(f for f in os.listdir(ROOT) if is_page(f))
+    lst = [f for f in ORDER if f in pages] + [f for f in pages if f not in ORDER]
+    loc = lambda f: SITE if f == "index.html" else SITE + f
+    lm = lambda f: today if f in changed else old.get(loc(f)) or dates.get(f) or today
+    rows = "\n".join(f"  <url><loc>{loc(f)}</loc><lastmod>{lm(f)}</lastmod></url>" for f in lst)
+    return write("sitemap.xml", f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{rows}\n</urlset>\n')
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--today", help="publish as if today were this date (YYYY-MM-DD)")
+    ap.add_argument("--new-urls", help="write the URLs of pages created or changed in this run to this file")
+    a = ap.parse_args()
+    posts = load()
+    tz = ZoneInfo(json.loads(read("posts/posts.json")).get("timezone") or "Europe/Copenhagen")
+    today = dt.date.fromisoformat(a.today) if a.today else dt.datetime.now(tz).date()
+    pub = sorted((p for p in posts if p["_date"] and p["_date"] <= today), key=lambda p: (p["_date"], p["day"]), reverse=True)
+
+    lst = read("posts.html")
+    m1 = re.search(r'<header class="hdr" id="hdr">(.*?)</header>', lst, re.S)
+    m2 = re.search(r'<footer class="ftr" id="ftr">(.*?)</footer>', lst, re.S)
+    if not (m1 and m2):
+        fail("posts.html has no header or footer container")
+    hdr, ftr = m1.group(1), m2.group(1)
+
+    changed, dates = set(), {}
+    keep = set()
+    for i, p in enumerate(pub):
+        name = f"post-{p['slug']}.html"
+        keep.add(name)
+        dates[name] = p["_date"].isoformat()
+        older = pub[i + 1] if i + 1 < len(pub) else None
+        newer = pub[i - 1] if i > 0 else None
+        if write(name, post_page(p, older, newer, hdr, ftr)):
+            changed.add(name)
+    for f in sorted(os.listdir(ROOT)):                       # a post taken out of posts.json is taken off the site
+        if f.startswith("post-") and f.endswith(".html") and f not in keep:
+            os.remove(os.path.join(ROOT, f))
+            changed.add(f)
+
+    blog = {"@context": "https://schema.org", "@type": "Blog", "@id": SITE + "posts.html#blog", "name": f"Posts by {NAME}", "url": SITE + "posts.html",
+            "author": {"@type": "Person", "@id": PERSON, "name": NAME},
+            "blogPost": [{"@type": "BlogPosting", "headline": p["title"], "datePublished": p["_date"].isoformat(), "url": f"{SITE}post-{p['slug']}.html"} for p in pub]}
+    items = "\n" + "".join(card(p) for p in pub) if pub else '<p class="muted">No posts yet.</p>'
+    lst = between(lst, "list", items, "posts.html")
+    lst = between(lst, "ld", "\n" + ld(blog), "posts.html")
+    if write("posts.html", lst):
+        changed.add("posts.html")
+
+    home = read("index.html")
+    sec = ""
+    if pub:
+        sec = ('<section class="sec tight"><div class="wrap">\n <div class="sec-hd"><div><span class="num">04 / POSTS</span><h2>Latest posts</h2></div>'
+               '<a class="btn" href="posts.html">All posts</a></div>\n <div class="cards">\n' + "".join(card(p) for p in pub[:3]) + " </div>\n</div></section>")
+    if write("index.html", between(home, "home", sec, "index.html")):
+        changed.add("index.html")
+
+    write("feed.xml", feed(pub))
+    sitemap(changed, dates, today.isoformat())
+
+    if a.new_urls:
+        urls = [SITE if f == "index.html" else SITE + f for f in sorted(changed) if os.path.exists(os.path.join(ROOT, f))]
+        with open(a.new_urls, "w", encoding="utf-8") as f:
+            f.write("".join(u + "\n" for u in urls))
+    print(f"{today}: {len(pub)} of {len(posts)} posts published; changed: {', '.join(sorted(changed)) or 'nothing'}")
+
+
+if __name__ == "__main__":
+    main()
