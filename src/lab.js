@@ -536,8 +536,10 @@ export function mountHomeLab(host,hud){
  function framing(){const [w,h]=size(),a=w/Math.max(1,h);
   if(w<=760)return {d:a<0.6?23:a<0.85?19.5:18,sx:0,sy:0,t:[0.6,-0.6]};       // phone: the canvas sits above the text; centre on units 01-03 and 05
   if(a<1.05)return {d:a<0.8?26:22,sx:0,sy:0.16,t:[0.6,-0.6]};                // tablet upright: lab in the upper half, name below
-  if(w<=1100)return {d:19.5,sx:0.08,sy:-0.02,t:[0,0]};                       // narrow desktop
-  return {d:a>1.9?16.5:a>1.45?17.6:18.5,sx:0.1,sy:h<800?-0.075:-0.045,t:[0,0]}} // desktop: name bottom left, panel top right
+  // landscape: name bottom left, panel top right. Squarer windows step back so the lab's width still fits, and move it less to the right.
+  const k=Math.max(0,1.45-a);let d=a>1.9?16.5:a>1.45?17.6:17.6*Math.pow(1.45/a,1.1),sx=0.1-0.12*k,sy=(h<800?-0.075:-0.045)+0.12*k;
+  if(w<=1100){d*=1.08;sx+=0.02;sy+=0.04}                                       // narrow desktop: the name takes more of the width, so the lab sits higher and further right
+  return {d,sx,sy,t:[0,0]}}
  function homeCam(){const {d,t}=framing(),el=0.43,p=spot(t[0],t[1]);target.set(p[0],1.2,p[2]);
   return V(target.x+Math.sin(AZ)*Math.cos(el)*d,target.y+Math.sin(el)*d,target.z+Math.cos(AZ)*Math.cos(el)*d)}
  camera.position.copy(homeCam()).sub(target).multiplyScalar(reduce?1:1.55).add(target);controls.target.copy(target);
@@ -597,7 +599,25 @@ export function mountHomeLab(host,hud){
 
  function resize(){const [w,h]=size();if(!w||!h)return;renderer.setSize(w,h,false);composer.setSize(w,h);labels.setSize(w,h);
   bloom.resolution.set(w/2,h/2);camera.aspect=w/h;const {sx,sy}=framing();if(sx||sy)camera.setViewOffset(w,h,-w*sx,h*sy,w,h);else camera.clearViewOffset();camera.updateProjectionMatrix()}
- const ro=new ResizeObserver(resize);ro.observe(host);ro.observe(renderer.domElement);resize();
+ /* name tags stay inside the view, below the site header and clear of the control panel */
+ const hudBox=hud&&(hud.querySelector(".box")||hud),pv=V();let hudR=null,topMin=70;
+ function measureTags(){const c=host.getBoundingClientRect();
+  topMin=Math.max(4,(parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--hdr"))||64)+6-(c.top+scrollY));
+  for(const u of Object.values(units)){u.lw=u.label.offsetWidth;u.lh=u.label.offsetHeight}
+  const b=hudBox&&hudBox.getBoundingClientRect();hudR=b&&b.width&&b.height?[b.left-c.left-8,b.top-c.top-6,b.right-c.left+8,b.bottom-c.top+6]:null}
+ function placeLabels(){const [w,h]=size();
+  for(const u of Object.values(units)){const el=u.label;if(!u.lblObj.visible||!el.isConnected)continue;
+   if(!u.lw){u.lw=el.offsetWidth;u.lh=el.offsetHeight;if(!u.lw)continue}
+   pv.setFromMatrixPosition(u.lblObj.matrixWorld).project(camera);
+   const x=(pv.x*.5+.5)*w,y=(-pv.y*.5+.5)*h,l=x-u.lw/2,t=y-u.lh/2;let dx=0,dy=0;
+   if(x>=0&&x<=w&&y>=0&&y<=h){                                                   // only tags of units in view
+    if(l<6)dx=6-l;else if(l+u.lw>w-6)dx=w-6-l-u.lw;
+    if(t<topMin)dy=topMin-t;
+    if(hudR){const L=l+dx,T=t+dy,need=L+u.lw-hudR[0];if(need>0&&L<hudR[2]&&T+u.lh>hudR[1]&&T<hudR[3]&&need<=u.lw*0.6)dx-=need}} // slide left of the panel, unless the unit itself is behind it
+   const v=dx||dy?`${dx.toFixed(1)}px ${dy.toFixed(1)}px`:"";if(el.style.translate!==v)el.style.translate=v}}
+ if(hudBox)new ResizeObserver(measureTags).observe(hudBox);
+ document.fonts&&document.fonts.ready.then(measureTags);
+ const ro=new ResizeObserver(()=>{resize();measureTags()});ro.observe(host);ro.observe(renderer.domElement);resize();measureTags();
  let visible=true;new IntersectionObserver(([en])=>{visible=en.isIntersecting}).observe(host);
 
  /* ---------- loop, with a quality step-down on slow devices ---------- */
@@ -613,7 +633,7 @@ export function mountHomeLab(host,hud){
   for(let i=caps.length-1;i>=0;i--)if(caps[i](now)===false)caps.splice(i,1);
   if(!reduce||frame%6===0)for(const u of Object.values(units))for(const f of u.anim)f(T.value);
   if(controls.autoRotate){const az=controls.getAzimuthalAngle();if(az>AZ+0.38)controls.autoRotateSpeed=0.2;else if(az<AZ-0.38)controls.autoRotateSpeed=-0.2} // sway about the home view
-  controls.update();composer.render();labels.render(scene,camera);
+  controls.update();composer.render();labels.render(scene,camera);placeLabels();
   if(frame>90&&frame<400){samples.push(dt);if(samples.length===60){const s=samples.slice().sort((a,b)=>a-b)[30];samples=[];
     if(s>0.03&&gtao&&gtao.enabled){gtao.enabled=false;aoOK=false}else if(s>0.036&&dpr>1){dpr=1;renderer.setPixelRatio(1);composer.setPixelRatio(1);resize()}}}
  });
