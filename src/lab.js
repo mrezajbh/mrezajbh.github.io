@@ -1,9 +1,10 @@
-// Home page 3D lab: MJ's research shown as six lab units on a deck in a Power-to-X landscape (world.js),
-// with four concept stops (07 farm, 08 water treatment, 09 catalyst design, 10 wind, solar and wave power).
+// Home page 3D lab: MJ's research shown as six lab units on a plant platform (site.js) in a Power-to-X landscape (world.js),
+// with six concept stops: 07 farm, 08 water treatment, 09 catalyst design, 10 wind, solar and wave power, 11 fuel terminal
+// and 12, an overview of the whole site with its power, water, gas and product lines.
 // Bundled by esbuild into assets/js/lab.js (see README).
 // Units 01 and 02 load MJ's own CAD, converted from the original STEP files; 09 draws the catalyst bed and ring
 // pellet with the dimensions in that CAD. Electrodes, plasma glow, waveguide run and generator are illustrative,
-// like units 03-06, which are procedural models, and the landscape (not to scale, not real equipment).
+// like units 03-06, which are procedural models, and the platform, yard and landscape (not to scale, not real equipment).
 import * as THREE from "three";
 import {OrbitControls} from "three/addons/controls/OrbitControls.js";
 import {CSS2DRenderer,CSS2DObject} from "three/addons/renderers/CSS2DRenderer.js";
@@ -17,6 +18,7 @@ import {GTAOPass} from "three/addons/postprocessing/GTAOPass.js";
 import {UnrealBloomPass} from "three/addons/postprocessing/UnrealBloomPass.js";
 import {OutputPass} from "three/addons/postprocessing/OutputPass.js";
 import {buildWorld} from "./world.js";
+import {buildPlatform} from "./site.js";
 
 /* Unit texts: facts only from the site data (CV, projects, code), the design files, cited papers and stoichiometry. */
 export const UNITS=[
@@ -57,9 +59,23 @@ export const UNITS=[
   m:"Hologram: bed and pellet shapes from my CAD, enlarged. Fewer pellets are drawn than the bed holds.",
   links:[["Open the CAD","design-three-pass-mw.html"],["Roadmap 2020","https://doi.org/10.1088/1361-6463/ab9048"],["Wismann 2019","https://doi.org/10.1126/science.aaw8775"]]},
  {k:"power",n:"Wind, solar and wave power",sn:"Green power",c:"#f5d547",kick:"Concept · renewable power",station:true,
-  t:"Backdrop of the Power-to-X idea: electricity from onshore and offshore wind, solar fields and wave energy converters runs the lab's electrolyzer and plasma reactors (teal lines). Blue lines carry clean water to the lab and the farm, the green line ammonia to the farm. Making chemicals with electricity is discussed by Van Geem, Galvita and Marin (2019).",
-  m:"Illustrative, not to scale: turbines, solar tables, buoys and attenuators are simplified.",
-  links:[["Van Geem 2019","https://doi.org/10.1126/science.aax5179"],["Research","research.html"]]}
+  t:"Electricity from onshore and offshore wind, solar fields and wave energy converters runs along the teal lines to the site substation, and from there in the floor trench to the electrolyzer and the plasma reactors. By the standard enthalpy of formation of liquid water, −285.83 kJ/mol (CODATA value in the NIST Chemistry WebBook), splitting water into hydrogen and oxygen takes up 285.83 / 2.016 = 141.8 MJ, or 39.4 kWh, per kg of H₂. Making chemicals with electricity is discussed by Van Geem, Galvita and Marin (2019).",
+  m:"Illustrative, not to scale: turbines, offshore substation, solar tables, buoys and attenuators are simplified.",
+  links:[["Van Geem 2019","https://doi.org/10.1126/science.aax5179"],["NIST WebBook: water","https://webbook.nist.gov/cgi/cbook.cgi?ID=C7732185&Mask=2"],["Research","research.html"]]},
+ {k:"fuel",n:"Fuels and chemicals",sn:"Fuel terminal",c:"#ffb347",kick:"Concept · Power-to-X products",station:true,
+  t:"Where the products leave the site: storage tanks and a loading bay. My 4E paper assesses a non-thermal plasma reverse water gas shift reactor with heat recovery, integrated in a cogeneration system that makes 0.27 kg/s of methanol, and my microwave reactor project targets CO₂-to-syngas and green methanol precursors. By stoichiometry (CO₂ + 3H₂ → CH₃OH + H₂O), one kg of methanol takes at least 44.009 / 32.042 = 1.37 kg of CO₂ and 6.048 / 32.042 = 0.19 kg of H₂. Ammonia (N₂ + 3H₂ → 2NH₃) takes 6.048 / 34.062 = 0.18 kg of H₂ per kg.",
+  m:"Concept scene, illustrative and not to scale: three storage tanks in a bund, a loading bay and a tanker truck.",
+  links:[["Methanol paper","project-plasma-co2-methanol.html"],["Microwave reactor","project-microwave-plasma-reactor.html"],["Ammonia paper","project-geothermal-plasma-ammonia.html"]]},
+ {k:"site",n:"Integrated plant site",sn:"Plant site",c:"#e8ecef",kick:"Concept · integration",station:true,
+  t:"How the scene ties the technology to its resources and uses: each line colour is one flow. Power-to-X demonstration projects in Europe are reviewed by Wulf, Zapp and Schreiber (2020).",
+  legend:[["#34e0d0","Electricity","from wind, solar and wave power to the substation, then to the electrolyzer and the plasma reactors"],
+   ["#4ea3ff","Water","from the treatment plant to the water intake, the electrolyzer and the heat exchanger, and to the farm"],
+   ["#b9dcff","Hydrogen","from the electrolyzer to the storage tank"],
+   ["#e8ecef","CO₂","from the capture column to the microwave reactor"],
+   ["#ffb347","Products","from the plasma reactors to the fuel terminal"],
+   ["#4fd67a","Ammonia","from storage to the farm"]],
+  m:"Concept scene, illustrative and not to scale. Not a real plant layout.",
+  links:[["Wulf 2020","https://doi.org/10.3389/fenrg.2020.00191"],["Research","research.html"]]}
 ];
 
 const BG=0x070b10,CAD=0x5fd4e8,ACC=0xff8a4c,EDGE=0x0b1319;
@@ -115,23 +131,15 @@ export function mountHomeLab(host,hud){
 
  /* ---------- lights ---------- */
  scene.add(new THREE.HemisphereLight(0xc4e2ff,0x0b0f14,0.42));
- const key=new THREE.DirectionalLight(0xfff3e6,2.5);key.position.set(7,12,8);key.castShadow=true;
+ const key=new THREE.DirectionalLight(0xfff3e6,2.5);key.position.set(4,12,7);key.target.position.set(-3,0,-1);key.castShadow=true;
  key.shadow.mapSize.set(small?1024:2048,small?1024:2048);
- Object.assign(key.shadow.camera,{left:-10,right:10,top:10,bottom:-10,near:2,far:36});
+ Object.assign(key.shadow.camera,{left:-13.5,right:13.5,top:12,bottom:-12,near:2,far:40});
  key.shadow.bias=-0.0003;key.shadow.normalBias=0.025;key.shadow.radius=2;scene.add(key,key.target);
  const rim=new THREE.DirectionalLight(CAD,0.85);rim.position.set(-9,5,-8);scene.add(rim);
  const fill=new THREE.DirectionalLight(ACC,0.32);fill.position.set(-8,3,9);scene.add(fill);
 
- /* ---------- ground: the lab deck in a Power-to-X landscape (world.js), blueprint grid, unit bays ---------- */
+ /* ---------- ground: the plant platform (site.js) in a Power-to-X landscape (world.js) ---------- */
  const world=buildWorld({scene,AZ,T:null,small,glowMat:(c,o=1,k=2)=>{const m=new THREE.MeshBasicMaterial({color:c,transparent:true,opacity:o,blending:THREE.AdditiveBlending,depthWrite:false,toneMapped:false});m.color.multiplyScalar(k);return m}});
- const deckC=world.W(world.C.u,0,world.C.d);
- const grid=new THREE.Mesh(new THREE.PlaneGeometry(2*world.R,2*world.R),new THREE.ShaderMaterial({transparent:true,depthWrite:false,uniforms:{c:{value:new THREE.Color(CAD)},R:{value:world.R}},
-  vertexShader:`varying vec3 w;varying vec2 l;void main(){vec4 p=modelMatrix*vec4(position,1.);w=p.xyz;l=position.xy;gl_Position=projectionMatrix*viewMatrix*p;}`,
-  fragmentShader:`uniform vec3 c;uniform float R;varying vec3 w;varying vec2 l;float g(vec2 p,float s){vec2 q=abs(fract(p/s-.5)-.5)/fwidth(p/s);return 1.-min(min(q.x,q.y),1.);}
-  void main(){float d=length(l);float f=smoothstep(R-.4,R-5.,d)*.85+.15*smoothstep(R-.1,R-.6,d);float a=g(w.xz,.5)*.07+g(w.xz,2.5)*.17;gl_FragColor=vec4(c,a*f);}`}));
- grid.position.set(deckC.x,0,deckC.z);
- grid.rotation.x=-Math.PI/2;grid.position.y=0.003;grid.renderOrder=1;grid.userData.noAO=true;scene.add(grid);
-
  /* ---------- materials ---------- */
  const phys=o=>new THREE.MeshPhysicalMaterial(o);
  const M={
@@ -532,6 +540,9 @@ export function mountHomeLab(host,hud){
   nm.rotation.x=-Math.PI/2;nm.position.set(-hw+0.42,0.001,hd-0.25);noAO(nm);nm.renderOrder=2;bg.add(nm);bayNums.push([nm,i,u])});
  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>bayNums.forEach(([m,i,u])=>{m.material.map.dispose();m.material.map=numTex(String(i+1).padStart(2,"0"),u.def.c);m.material.needsUpdate=true}));
 
+ /* ---------- the plant platform under the units: slab, plinths, walkways, trench covers, flow lines (site.js) ---------- */
+ const site=buildPlatform({scene,world,units,bays,M,glowMat,T,small});
+
  /* ---------- pipes (illustrative): microwave reactor product to the heat-recovery exchanger, electrolyzer hydrogen to the tank ---------- */
  scene.updateMatrixWorld(true);
  const W=(k,v)=>units[k].g.localToWorld(v.clone());
@@ -558,7 +569,7 @@ export function mountHomeLab(host,hud){
  for(const u of Object.values(units)){const d=document.createElement("button");d.type="button";d.className="label3d lab3d";d.style.setProperty("--c",u.def.c);d.tabIndex=-1;
   d.innerHTML=`<b>${String(UNITS.indexOf(u.def)+1).padStart(2,"0")}</b>`;d.append(" "+u.def.n);
   const o=new CSS2DObject(d);u.label=d;u.lblObj=o;
-  if(u.station){o.position.copy(u.station.label);scene.add(o)}
+  if(u.station){if(u.station.label){o.position.copy(u.station.label);scene.add(o)}}   // the site overview has no tag
   else{const b=new THREE.Box3().setFromObject(u.g);o.position.set(0,b.max.y-u.g.position.y+0.35,0);u.g.add(o)}
   d.addEventListener("click",()=>api.select(selected===u.k?null:u.k))}
 
@@ -619,7 +630,7 @@ export function mountHomeLab(host,hud){
 
  /* ---------- hover and select ---------- */
  const ray=new THREE.Raycaster(),ptr=new THREE.Vector2();let hovered=null,selected=null,lastMove=0;
- const pickables=Object.values(units).map(u=>u.g);
+ const pickables=Object.values(units).filter(u=>!(u.station&&u.station.nopick)).map(u=>u.g);for(const [g,k] of world.pick){g.userData.key=k;pickables.push(g)}  // the substation opens stop 10, the water intake stop 08
  function pick(ev){const r=renderer.domElement.getBoundingClientRect();ptr.set((ev.clientX-r.left)/r.width*2-1,-(ev.clientY-r.top)/r.height*2+1);
   camera.updateMatrixWorld();ray.setFromCamera(ptr,camera);
   const hit=ray.intersectObjects(pickables,true).find(h=>h.object.visible&&(h.object.isMesh||h.object.isInstancedMesh));let o=hit&&hit.object;while(o&&!o.userData.key)o=o.parent;return o?o.userData.key:null}
@@ -629,8 +640,11 @@ export function mountHomeLab(host,hud){
  const api={};
  api.select=k=>{selected=k;highlight();controls.autoRotate=!reduce&&!k;host.classList.toggle("sel",!!k);
   if(k){const u=units[k];const dir=camera.position.clone().sub(controls.target).setY(0).normalize();
-   if(u.station){const f=u.station.focus;controls.maxDistance=Math.max(30,f.d*1.5);  // stops out in the landscape
-    flyTo(f.t.clone().addScaledVector(dir,f.d*Math.cos(f.el)).setY(f.t.y+f.d*Math.sin(f.el)),f.t.clone(),2)}
+   if(u.station){const f=u.station.focus,[w,h]=size(),up=w<=760||w/h<1.05;  // stops out in the landscape
+    const dr=f.az===undefined?dir:V(Math.sin(f.az),0,Math.cos(f.az)),d=f.d*(up?f.narrow||1:f.side?Math.pow(Math.max(1,1.45*h/w),0.6):1),t=f.t.clone();  // squarer windows step back
+    if(f.side&&!up)t.addScaledVector(V(dr.z,0,-dr.x),f.side);                 // on wide screens the panel covers the right: move the view left
+    controls.maxDistance=Math.max(30,d*1.5);
+    flyTo(t.clone().addScaledVector(dr,d*Math.cos(f.el)).setY(t.y+d*Math.sin(f.el)),t,2)}
    else{const b=new THREE.Box3().setFromObject(u.g);const c=b.getCenter(V());const sz=b.getSize(V());const d=Math.max(5.5,Math.max(sz.x,sz.y,sz.z)*2.5);
     const t=c.clone().setY(c.y-sz.y*0.1); // aim a little low so the unit sits above the name
     flyTo(t.clone().addScaledVector(dir,d).setY(t.y+d*0.4),t,1.2,30)}}
@@ -639,6 +653,7 @@ export function mountHomeLab(host,hud){
  api.reset=()=>{api.select(null);explodeTo=0;setXray(false)};
  api.explode=on=>{explodeTo=on?1:0};
  api.xray=on=>setXray(on);
+ api.look=(az,el,d,x=0,y=1.2,z=0)=>{tw=null;controls.autoRotate=false;controls.maxDistance=Math.max(30,d*1.2);controls.target.set(x,y,z);camera.position.set(x+Math.sin(az)*Math.cos(el)*d,y+Math.sin(el)*d,z+Math.cos(az)*Math.cos(el)*d);controls.update()}; // for checks in the browser console
  api.info=()=>{renderer.info.autoReset=false;renderer.info.reset();renderer.render(scene,camera);const r={...renderer.info.render,gtao:!!(gtao&&gtao.enabled),dpr};renderer.info.autoReset=true;return r}; // for checks in the browser console
   const cv=renderer.domElement;
  cv.addEventListener("pointermove",ev=>{if(!fine)return;const n=performance.now();if(n-lastMove<45)return;lastMove=n;const k=pick(ev);if(k!==hovered){hovered=k;highlight()}});
@@ -664,6 +679,7 @@ export function mountHomeLab(host,hud){
  function resize(){const [w,h]=size();if(!w||!h)return;world.setPixelRatio(dpr);renderer.setSize(w,h,false);composer.setSize(w,h);labels.setSize(w,h);
   bloom.resolution.set(w/2,h/2);camera.aspect=w/h;const {sx,sy}=framing();if(sx||sy)camera.setViewOffset(w,h,-w*sx,h*sy,w,h);else camera.clearViewOffset();camera.updateProjectionMatrix()}
  /* name tags stay inside the view, below the site header and clear of the control panel */
+ const deckMid=world.W(world.C.u,0,world.C.d);
  const hudBox=hud&&(hud.querySelector(".box")||hud),pv=V();let hudR=null,txtR=null,topMin=70;
  const txtEls=[host.querySelector(".ov .eyebrow"),host.querySelector(".ov h1")].filter(Boolean),rng=document.createRange();
  function measureTags(){const c=host.getBoundingClientRect();
@@ -672,12 +688,12 @@ export function mountHomeLab(host,hud){
   const b=hudBox&&hudBox.getBoundingClientRect();hudR=b&&b.width&&b.height?[b.left-c.left-8,b.top-c.top-6,b.right-c.left+8,b.bottom-c.top+6]:null;
   txtR=null;for(const e of txtEls){rng.selectNodeContents(e);const r=rng.getBoundingClientRect();if(!r.width)continue;const q=[r.left-c.left-6,r.top-c.top-4,r.right-c.left+6,r.bottom-c.top+4];
    txtR=txtR?[Math.min(txtR[0],q[0]),Math.min(txtR[1],q[1]),Math.max(txtR[2],q[2]),Math.max(txtR[3],q[3])]:q}}
- function placeLabels(){const [w,h]=size();
+ function placeLabels(){const [w,h]=size(),far=camera.position.distanceTo(deckMid)>62;
   for(const u of Object.values(units)){const el=u.label;if(!u.lblObj.visible||!el.isConnected)continue;
    if(!u.lw){u.lw=el.offsetWidth;u.lh=el.offsetHeight;if(!u.lw)continue}
    pv.setFromMatrixPosition(u.lblObj.matrixWorld).project(camera);
    const x=(pv.x*.5+.5)*w,y=(-pv.y*.5+.5)*h,l=x-u.lw/2,t=y-u.lh/2;let dx=0,dy=0,behind=false;
-   if(x<0||x>w)behind=true;                                                       // anchor off to the side: hide the tag
+   if(x<0||x>w||(far&&!u.station))behind=true;                                    // anchor off to the side, or a unit seen from far out: hide the tag
    else if(y>=0&&y<=h){                                                           // only tags of units in view
     if(l<6)dx=6-l;else if(l+u.lw>w-6)dx=w-6-l-u.lw;
     if(t<topMin)dy=topMin-t;
@@ -715,8 +731,10 @@ export function mountHomeLab(host,hud){
    if(!k){info.hidden=true;return}const d=UNITS.find(u=>u.k===k);info.hidden=false;info.textContent="";
    const h=document.createElement("h3");h.textContent=d.n;const kk=document.createElement("p");kk.className="k";kk.textContent=d.kick;
    const t=document.createElement("p");t.className="t";t.textContent=d.t;const m=document.createElement("p");m.className="cadnote";m.textContent=d.m;
+   let lg=null;if(d.legend){lg=document.createElement("ul");lg.className="lg";   // flow legend: colour, name, route
+    for(const [c,nm,tx] of d.legend){const li=document.createElement("li"),i=document.createElement("i"),s=document.createElement("span"),b=document.createElement("b");i.style.setProperty("--c",c);b.textContent=nm;s.append(b," "+tx);li.append(i,s);lg.appendChild(li)}}
    const ls=document.createElement("p");ls.className="ln";for(const[l,href]of d.links){const a=document.createElement("a");a.href=href;a.textContent=l+" →";ls.appendChild(a)}
-   info.append(h,kk,t,m,ls)};
+   info.append(h,kk,t,...(lg?[lg]:[]),m,ls)};
   onSelect=show;
   list.addEventListener("click",ev=>{const b=ev.target.closest("button");if(b)api.select(b.getAttribute("aria-pressed")==="true"?null:b.dataset.k)});
   tools.addEventListener("click",ev=>{const b=ev.target.closest("button");if(!b)return;const m=b.dataset.m;

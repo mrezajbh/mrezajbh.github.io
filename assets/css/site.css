@@ -520,14 +520,21 @@ a.dcard:hover .th img{transform:scale(1.04)}
 .home3d .label3d{appearance:none;margin:0;opacity:.86;pointer-events:auto;cursor:pointer;font-size:10.5px;padding:3px 8px;border-color:color-mix(in srgb,var(--c) 50%,transparent)}
 .home3d .label3d b{color:var(--c);font-weight:700;margin-right:2px}
 .home3d .label3d:hover,.home3d .label3d.on{opacity:1;border-color:var(--c);background:rgba(9,15,21,.95)}
-/* a two-column index with short names keeps the panel small (ten stops) */
+/* a two-column index with short names keeps the panel small (twelve stops) */
 .home3d .hud ul{grid-template-columns:1fr 1fr;gap:2px 4px}
 .home3d .hud li button{min-height:32px;padding:5px 8px;gap:7px;font-size:13px}
-.home3d .hud .ln{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media(pointer:fine){.home3d .hud ul{gap:1px 4px}.home3d .hud li button{min-height:28px;padding:3px 8px}}
+.home3d .hud li .ln{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .home3d .hud .sn{display:inline}
 .home3d .hud li small{display:none}
 .home3d .hud .tools{margin-top:8px;padding-top:8px}
-@media(max-height:860px) and (min-width:761px){.home3d .hud .hint{display:none}.home3d .hud li button{min-height:30px;padding:4px 8px}}
+@media(max-height:860px) and (min-width:761px){.home3d .hud .hint{display:none}.home3d .hud li button{min-height:27px;padding:3px 8px}}
+.home3d.sel .hud .hint{display:none}
+/* flow legend in the panel (stop 12): one row per line colour */
+.hud .info ul.lg,.home3d .hud .info ul.lg{list-style:none;margin:0 0 10px;padding:0;display:grid;grid-template-columns:1fr;gap:4px;font-size:12.5px;line-height:1.4;color:var(--mute)}
+.hud .info .lg li{display:grid;grid-template-columns:16px 1fr;gap:8px}
+.hud .info .lg i{width:16px;height:3px;border-radius:2px;margin-top:8px;background:var(--c);box-shadow:0 0 8px var(--c)}
+.hud .info .lg b{color:var(--ink);font-weight:600}
 @media(min-width:761px) and (max-width:1100px) and (orientation:portrait){ /* upright tablets: the panel folds like on phones */
  .home3d .hud{width:min(340px,calc(100% - 24px))}
  .home3d .hud .toggle{all:unset;box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;width:100%;font:600 12px var(--mono);color:var(--cad);letter-spacing:.1em;text-transform:uppercase;cursor:pointer;min-height:36px}

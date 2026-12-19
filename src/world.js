@@ -4,6 +4,9 @@
 // 08 water purification. The station texts and their sources are in lab.js (UNITS).
 // Layout is in view-aligned metres: u to the right of the home view, d toward the viewer (negative d = behind the lab).
 import * as THREE from "three";
+import {mergeGeometries} from "three/addons/utils/BufferGeometryUtils.js";
+import {RoundedBoxGeometry} from "three/addons/geometries/RoundedBoxGeometry.js";
+import {buildYard,YARD,FLOW,batch,TR} from "./site.js";
 
 const smooth=(a,b,x)=>{const t=Math.min(1,Math.max(0,(x-a)/(b-a)));return t*t*(3-2*t)};
 const hash=(x,y)=>{const s=Math.sin(x*127.1+y*311.7)*43758.5453;return s-Math.floor(s)};
@@ -60,12 +63,20 @@ varying float vS;
 #include <color_pars_fragment>
 ${SKY}
 ${FOG}
+#ifdef PAVE
+float pvn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);vec2 o=vec2(1.,0.);
+ #define PH(q) fract(sin(dot(q,vec2(127.1,311.7)))*43758.5453)
+ return mix(mix(PH(i),PH(i+o.xy),f.x),mix(PH(i+o.yx),PH(i+o.xx),f.x),f.y);}
+#endif
 float gridL(vec2 p){vec2 w=max(fwidth(p),vec2(1e-4));vec2 q=abs(fract(p-.5)-.5)/w;return (1.-min(min(q.x,q.y),1.))*(1.-smoothstep(.2,.6,max(w.x,w.y)));}
 void main(){
  vec3 n=normalize(vN);if(!gl_FrontFacing)n=-n;
  vec3 a=col;
  #if defined(USE_COLOR)||defined(USE_INSTANCING_COLOR)
  a*=vColor.rgb;
+ #endif
+ #ifdef PAVE
+ {vec2 pp=vW.xz;float fwp=clamp(max(fwidth(pp.x),fwidth(pp.y))*9.,0.,1.);a*=mix(.84+.32*pvn(pp*9.),1.,fwp)*(.9+.2*pvn(pp*.7));}
  #endif
  #ifdef FIELD
  float st=.5+.5*sin(vS*6.2832);st=mix(st,.5,clamp(fwidth(vS)*1.2,0.,1.));a*=mix(.7,1.12,st);
@@ -107,11 +118,12 @@ export function buildWorld({scene,AZ,small,glowMat}){
  const SUN={value:sunDir},FOGD={value:0.00055},TT={value:0},PX={value:1};
  const anims=[],UPV=new THREE.Vector3(0,1,0),ZV=new THREE.Vector3(0,0,1);
  const M4=new THREE.Matrix4(),q1=new THREE.Quaternion(),q2=new THREE.Quaternion(),s3=new THREE.Vector3(),p3=new THREE.Vector3();
- function wmat(c,{emi=0,spec=0,vc=false,defs={},op=1}={}){
+ function wmat(c,{emi=0,spec=0,vc=false,defs={},op=1,po=0}={}){
   const m=new THREE.ShaderMaterial({vertexColors:vc,defines:defs,vertexShader:WV,fragmentShader:WF,
    uniforms:{col:{value:new THREE.Color(c)},emi:{value:new THREE.Color(emi)},spec:{value:spec},op:{value:op},sunDir:SUN,fogD:FOGD}});
   if(defs.GLASS){m.transparent=true;m.depthWrite=false;m.side=THREE.DoubleSide}
   if(defs.FIELD){m.polygonOffset=true;m.polygonOffsetFactor=-2;m.polygonOffsetUnits=-4}
+  if(po){m.polygonOffset=true;m.polygonOffsetFactor=po;m.polygonOffsetUnits=po*2}
   return m}
  const mesh=(g,m)=>new THREE.Mesh(g,m);
  const inst=(geo,mat,n)=>{const im=new THREE.InstancedMesh(geo,mat,n);im.frustumCulled=false;return im};
@@ -133,7 +145,7 @@ export function buildWorld({scene,AZ,small,glowMat}){
  const pads=[[FARM.u,FARM.d,22,18,-0.6],[WATER.u,WATER.d,13,10,-0.6]]; // flat ground under the stations: u, d, half sizes, height
  function landHeight(u,d){
   const r=Math.hypot(u-C.u,d-C.d);
-  let h=-0.6+(fbm(u*0.011+5,d*0.011)-0.45)*3.2*smooth(26,140,r);
+  let h=Math.max(-0.98,-0.6+(fbm(u*0.011+5,d*0.011)-0.45)*3.2*smooth(44,150,r));   // kept above sea level inland
   h+=smooth(-150,-380,u)*smooth(-200,-520,d)*(5+fbm(u*0.005+9,d*0.005+2)*30);         // hills, far left
   const c=lerpPts(coastPts,u)+(fbm(u*0.018+1,3.1)-0.5)*(8+28*smooth(40,220,Math.abs(u))), s=c-d; // s>0: seaward of the shore
   const t=smooth(-28,6,s);h=h*(1-t)+(SEA-0.35-5.5*smooth(0,140,s))*t;
@@ -166,8 +178,10 @@ export function buildWorld({scene,AZ,small,glowMat}){
   vertexShader:`varying vec3 vW;void main(){vec4 w=modelMatrix*vec4(position,1.);vW=w.xyz;gl_Position=projectionMatrix*viewMatrix*w;}`,
   fragmentShader:SKY+FOG+`uniform float t;uniform vec3 deep;varying vec3 vW;
    void main(){vec2 p=vW.xz;float a=t*.55;
-    vec3 n=normalize(vec3(.05*cos(p.x*.09+a)+.035*cos(p.y*.13-a*1.3)+.02*cos((p.x+p.y)*.31+a*2.1)+.012*cos((p.x-p.y)*.71-a*2.7),1.,
-                          .045*cos(p.y*.1+a*.8)+.03*cos((p.x-p.y)*.19-a*1.6)+.015*cos((p.x*.7+p.y)*.53+a*2.4)));
+    p+=vec2(sin(p.y*.021+a*.13)+sin(p.y*.0067+1.7),cos(p.x*.017-a*.11)+cos(p.x*.0059+.6))*11.;   // slow warp, so the swell does not line up in a grid
+    float hf=1.-smoothstep(120.,700.,distance(vW,cameraPosition));                                // ripples fade out with distance
+    vec3 n=normalize(vec3(.05*cos(p.x*.09+a)+.035*cos(p.y*.13-a*1.3)+.028*cos(dot(p,vec2(.047,.081))+a*.9)+hf*(.02*cos((p.x+p.y)*.31+a*2.1)+.012*cos((p.x-p.y)*.71-a*2.7)),1.,
+                          .045*cos(p.y*.1+a*.8)+.03*cos((p.x-p.y)*.19-a*1.6)+.026*cos(dot(p,vec2(-.066,.039))-a*.7)+hf*.015*cos((p.x*.7+p.y)*.53+a*2.4)));
     vec3 v=normalize(vW-cameraPosition),r=reflect(v,n);r.y=abs(r.y);
     float fr=.02+.98*pow(1.-max(dot(-v,n),0.),5.);
     vec3 c=mix(deep,skyCol(r),fr)+vec3(1.,.62,.32)*pow(max(dot(r,sunDir),0.),220.)*2.4;
@@ -209,7 +223,7 @@ export function buildWorld({scene,AZ,small,glowMat}){
   const g=new THREE.BufferGeometry();g.setAttribute("position",new THREE.Float32BufferAttribute(P,3));g.setIndex(I);g.computeVertexNormals();return g})();
  const white=wmat(0xe4e9ec,{spec:0.25});
  const towerGeo=new THREE.CylinderGeometry(0.55,1,1,14,1,true);towerGeo.translate(0,0.5,0);
- const towers=inst(towerGeo,white,TB.length),nac=inst(new THREE.BoxGeometry(1,1,1),white,TB.length),spin=inst(new THREE.SphereGeometry(1,14,10),white,TB.length),blades=inst(bladeGeo,white,TB.length*3);
+ const towers=inst(towerGeo,white,TB.length),nac=inst(new RoundedBoxGeometry(1,1,1,3,0.24),white,TB.length),spin=inst(new THREE.SphereGeometry(1,14,10),white,TB.length),blades=inst(bladeGeo,white,TB.length*3);
  const offs=TB.filter(t=>t.off);
  const tpGeo=new THREE.CylinderGeometry(1,1,1,16);tpGeo.translate(0,0.5,0);
  const tps=inst(tpGeo,wmat(0xe0b020,{spec:0.2}),offs.length),plat=inst(new THREE.CylinderGeometry(1,1,1,16),wmat(0x3b444c),offs.length);
@@ -223,6 +237,26 @@ export function buildWorld({scene,AZ,small,glowMat}){
  const spinBlades=t=>{TB.forEach((tb,k)=>{for(let i=0;i<3;i++){q1.setFromAxisAngle(ZV,tb.ph+t*tb.w+i*2.0944);q2.copy(tb.q).multiply(q1);blades.setMatrixAt(k*3+i,M4.compose(tb.hub,q2,s3.setScalar(tb.Lb)))}});blades.instanceMatrix.needsUpdate=true};
  spinBlades(0);anims.push(spinBlades);
  power.add(towers,nac,spin,blades,tps,plat);
+ // offshore substation: jacket, topside with helideck and crane. The turbine strings meet here and the export cable leaves for the shore.
+ const OSS={u:120,d:-1180};
+ {const b=batch(),YL=0xe0b020,y0=SEA,top=SEA+17,V3=(x,y,z)=>new THREE.Vector3(x,y,z);
+  const strut=(a,c,r)=>{const A=V3(...a),B=V3(...c);b.add(new THREE.CylinderGeometry(r,r,A.distanceTo(B),8),new THREE.Matrix4().compose(A.clone().add(B).multiplyScalar(0.5),new THREE.Quaternion().setFromUnitVectors(UPV,B.clone().sub(A).normalize()),V3(1,1,1)),YL)};
+  for(const sx of[-11,11])for(const sz of[-8,8])b.add(new THREE.CylinderGeometry(0.85,1.05,23,12),TR(sx,y0+5.5,sz),YL);
+  for(const sz of[-8,8]){strut([-11,y0+1,sz],[11,y0+15,sz],0.3);strut([11,y0+1,sz],[-11,y0+15,sz],0.3)}
+  for(const sx of[-11,11]){strut([sx,y0+1,-8],[sx,y0+15,8],0.3);strut([sx,y0+1,8],[sx,y0+15,-8],0.3)}
+  b.add(new THREE.BoxGeometry(30,1.2,22),TR(0,top+0.6,0),0x59636b);
+  b.add(new RoundedBoxGeometry(27,9,19,2,0.5),TR(0,top+5.7,0),0xd4dadf);
+  b.add(new THREE.BoxGeometry(27.2,0.5,3.2),TR(0,top+6.6,9.52),0x2c3a45);                 // window band, landward side
+  b.add(new THREE.BoxGeometry(30.6,0.5,22.6),TR(0,top+10.45,0),0x59636b);
+  b.add(new RoundedBoxGeometry(12,4.4,9,2,0.4),TR(-6,top+12.9,-4),0xc5ccd1);
+  b.add(new THREE.CylinderGeometry(7.5,7.5,0.5,8),TR(12,top+14.3,7,0,Math.PI/8),0x2f5a4a);    // helideck
+  for(const [x,z] of[[8,3],[16,3],[8,11],[16,11]])strut([x,top+10.7,z],[12,top+14.1,7],0.22);
+  b.add(new THREE.CylinderGeometry(0.9,1,6,10),TR(9,top+13.7,-8),YL);b.add(new THREE.BoxGeometry(1,1,15),TR(9,top+18.6,-1.6,-0.3),YL);   // crane
+  for(const sx of[-15.2,15.2])b.add(new THREE.BoxGeometry(0.12,1.1,22.6),TR(sx,top+11.2,0),0x8f9aa1);
+  for(const sz of[-11.2,11.2])b.add(new THREE.BoxGeometry(30.6,1.1,0.12),TR(0,top+11.2,sz),0x8f9aa1);
+  const m=b.build(wmat(0xffffff,{vc:true,spec:0.25}));place(m,OSS.u,0,OSS.d,0.25);m.frustumCulled=false;power.add(m);m.updateMatrixWorld(true);
+  lamp(m.localToWorld(V3(9,top+24,-1)),0xff2a1a,5,0.5,0.6);
+  for(const [x,z] of[[-15,-11],[15,-11],[-15,11],[15,11]])lamp(m.localToWorld(V3(x,top+11.6,z)),0xffe9c4,3)}
 
  // solar fields: tables of 8 x 2 modules (8.4 m x 3.5 m), tilted toward the viewer
  const pvGeo=new THREE.PlaneGeometry(8.4,3.5);
@@ -231,10 +265,22 @@ export function buildWorld({scene,AZ,small,glowMat}){
  solarField(-34,-28,1,3,9.4,6.2,0.22);                                 // next to the lab
  solarField(-150,-170,5,6,9.6,7,0.12);solarField(-215,-250,7,8,9.6,7,0.12);solarField(-330,-330,6,7,9.6,7.5,0.12); // on the plain
  const pvs=inst(pvGeo,wmat(0xffffff,{defs:{CELLS:1}}),PV.length);
- PV.forEach(([u,d,y,yaw],k)=>{q1.setFromEuler(new THREE.Euler(-1.13,AZ+yaw,0,"YXZ"));pvs.setMatrixAt(k,M4.compose(W(u,y,d),q1,s3.set(1,1,1)))});
- const legs=inst(new THREE.BoxGeometry(8,1.3,0.25),wmat(0x2a3138),PV.length);
- PV.forEach(([u,d,y,yaw],k)=>{q1.setFromEuler(new THREE.Euler(0,AZ+yaw,0,"YXZ"));legs.setMatrixAt(k,M4.compose(W(u,y-0.85,d),q1,s3.set(1,1,1)))});
- power.add(pvs,legs);
+ // table structure: backsheet, frame, purlins and rafters lie in the panel plane; posts, braces and footings stand upright
+ const TILT=-1.13,ALU=0xaab3b9,GALV=0x87919a;
+ const rackA=batch(),rackB=batch();
+ {const bs=new THREE.BoxGeometry(8.4,3.5,0.045);bs.setIndex(Array.from(bs.index.array).filter((_,i)=>i<24||i>=30));   // no front face: the cells are drawn there
+  rackA.add(bs,TR(0,0,-0.0235),ALU);
+  for(const y of[-0.95,0.95])rackA.add(new THREE.BoxGeometry(8.4,0.08,0.1),TR(0,y,-0.096),GALV);
+  for(const x of[-2.5,2.5]){rackA.add(new THREE.BoxGeometry(0.08,3.2,0.12),TR(x,0,-0.206),GALV);
+   rackB.add(new THREE.BoxGeometry(0.13,1.62,0.13),TR(x,-1.0,-0.085),GALV);
+   rackB.add(new THREE.BoxGeometry(0.07,1.58,0.07),TR(x,-0.402,-0.537,-0.609),GALV);
+   rackB.add(new THREE.BoxGeometry(0.06,0.95,0.06),TR(x,-0.754,0.367,1.26),GALV);
+   rackB.add(new THREE.BoxGeometry(0.42,0.14,0.42),TR(x,-1.45,-0.085),0x8d9499)}}
+ const rackM=wmat(0xffffff,{vc:true,spec:0.15});
+ const racks=inst(rackA.geo(),rackM,PV.length),posts=inst(rackB.geo(),rackM,PV.length);
+ PV.forEach(([u,d,y,yaw],k)=>{const p=W(u,y,d);q1.setFromEuler(new THREE.Euler(TILT,AZ+yaw,0,"YXZ"));M4.compose(p,q1,s3.set(1,1,1));pvs.setMatrixAt(k,M4);racks.setMatrixAt(k,M4);
+  q1.setFromEuler(new THREE.Euler(0,AZ+yaw,0,"YXZ"));posts.setMatrixAt(k,M4.compose(p,q1,s3.set(1,1,1)))});
+ power.add(pvs,racks,posts);
 
  // wave energy: point-absorber buoys and two hinged attenuators
  const BU=[[-6,-128],[14,-122],[34,-140],[-18,-160],[4,-172],[26,-188],[50,-166],[-32,-198]].filter(([u,d])=>landHeight(u,d).s>6);
@@ -261,10 +307,11 @@ export function buildWorld({scene,AZ,small,glowMat}){
  /* ---------- energy, water and ammonia lines into the lab (glowing pulses run toward where the flow goes) ---------- */
  const cableMat=(c,k,len)=>new THREE.ShaderMaterial({transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,
   uniforms:{t:TT,c:{value:new THREE.Color(c).multiplyScalar(k)},len:{value:len},fogD:FOGD},
-  vertexShader:`varying vec2 vU;varying float vD;void main(){vU=uv;vec4 w=modelMatrix*vec4(position,1.);vD=distance(w.xyz,cameraPosition);gl_Position=projectionMatrix*viewMatrix*w;}`,
-  fragmentShader:`uniform float t;uniform vec3 c;uniform float len;uniform float fogD;varying vec2 vU;varying float vD;
+  vertexShader:`varying vec2 vU;varying float vD;varying vec3 vN;varying vec3 vV;void main(){vU=uv;vec4 w=modelMatrix*vec4(position,1.);vV=cameraPosition-w.xyz;vD=length(vV);vN=mat3(modelMatrix)*normal;gl_Position=projectionMatrix*viewMatrix*w;}`,
+  fragmentShader:`uniform float t;uniform vec3 c;uniform float len;uniform float fogD;varying vec2 vU;varying float vD;varying vec3 vN;varying vec3 vV;
    void main(){float f=fract(vU.x*len-t*.45);float p=smoothstep(.0,.45,f)*(1.-smoothstep(.45,.55,f));
-    gl_FragColor=vec4(c*(.2+1.25*p)*exp(-fogD*fogD*vD*vD*.6),1.);}`});
+    float core=abs(dot(normalize(vN),normalize(vV)));core=.22+.78*core*core;      // bright core, soft edge: reads as a glowing line, not a flat band
+    gl_FragColor=vec4(c*(.2+1.25*p)*core*exp(-fogD*fogD*vD*vD*.6),1.);}`});
  const edge=(u,d)=>{const a=Math.atan2(d-C.d,u-C.u);return [C.u+Math.cos(a)*(R+0.4),C.d+Math.sin(a)*(R+0.4)]};
  function line(pts,c,k=1.25,lift=0.3){
   const c2=new THREE.CatmullRomCurve3(pts.map(([u,d])=>new THREE.Vector3(u,0,d)),false,"centripetal");
@@ -275,16 +322,45 @@ export function buildWorld({scene,AZ,small,glowMat}){
   for(let i=0;i<=sg;i++){cv.getPointAt(i/sg,ctr);const r=0.06+0.0028*ctr.distanceTo(deckW);
    for(let j=0;j<=5;j++){const k=i*6+j;p3.fromBufferAttribute(pa,k).sub(ctr).multiplyScalar(r).add(ctr);pa.setXYZ(k,p3.x,p3.y,p3.z)}}
   const m=mesh(g,cableMat(c,k,len/22));m.renderOrder=3;m.frustumCulled=false;root.add(m);return m}
- const TEAL=0x34e0d0,BLUE=0x4ea3ff,GREEN=0x4fd67a;
- // power: offshore wind and wave energy come ashore next to the water station; onshore wind and solar from the left
- line([[40,-1040],[30,-520],[26,-200],[26,-100],[22,-66],[12,-34],edge(5,-16)],TEAL);
- line([[-520,-1100],[-330,-600],[-200,-300],[-130,-150],[-92,-72],[-52,-30],edge(-20,-8)],TEAL);
- line([[-22,-38],[-16,-24],edge(-12,-14)],TEAL);
- // clean water: water station to the lab (electrolyzer feed) and to the farm (irrigation)
- line([[WATER.u-1,WATER.d+7],[2,-36],edge(3,-16)],BLUE);
+ const TEAL=FLOW.power,BLUE=FLOW.water,GREEN=FLOW.nh3;
+ const UD=(x,z)=>[x*cA-z*sA,x*sA+z*cA];                    // world -> view-aligned
+ // power: offshore wind and wave energy come ashore next to the water station, onshore wind and solar come from the left;
+ // all three run into the cable sealing ends of the site substation
+ const [sx,sz]=YARD.sealing;
+ line([[OSS.u-4,OSS.d+13],[70,-820],[32,-520],[26,-200],[26,-100],[22,-66],UD(sx-0.1,sz-24),UD(sx-0.1,sz-7),UD(sx-0.1,sz-1)],TEAL);
+ // the two wave attenuators feed into the export cable
+ for(const pts of[[[72,-238],[46,-226],[28,-214]],[[6,-208],[16,-204],[26,-200]]])if(landHeight(pts[0][0],pts[0][1]).s>10)line(pts,TEAL,0.8);
+ // turbine strings to the offshore substation
+ line([[-180,-1060],[20,-1040],[OSS.u-16,OSS.d+4]],TEAL,0.8);
+ line([[-290,-1300],[-80,-1320],[130,-1290],[OSS.u+3,OSS.d-13]],TEAL,0.8);
+ line([[-170,-1560],[40,-1580],[250,-1550],[340,-1330],[220,-1080],[OSS.u+16,OSS.d+6]],TEAL,0.8);
+ line([[-520,-1100],[-330,-600],[-200,-300],[-130,-150],[-92,-72],[-50,-53],UD(sx-3,sz-21),UD(sx-0.5,sz-7.5),UD(sx-0.5,sz-1)],TEAL);
+ line([[-30,-37],[-12,-46],UD(sx-1.5,sz-18),UD(sx-0.9,sz-8),UD(sx-0.9,sz-1)],TEAL);
+ // clean water: water station to the site's water intake (electrolyzer feed) and to the farm (irrigation)
+ const [wx,wz]=YARD.diTank;
+ line([[WATER.u-1,WATER.d+7],[9,-44],UD(wx,wz-5.5),UD(wx,wz-1.35)],BLUE);
  line([[WATER.u-9,WATER.d+2],[-20,-70],[-40,-84],[FARM.u+25,FARM.d+9]],BLUE);
- // green ammonia: lab to the farm
- line([edge(-16,-12),[-20,-40],[-36,-66],[FARM.u+24,FARM.d-2],[FARM.u+19,FARM.d-6]],GREEN);
+ // green ammonia: from product storage to the farm
+ const [nx,nz]=YARD.nh3;
+ line([UD(nx,nz),UD(nx-2.6,nz-1.2),[-26,-50],[-36,-66],[FARM.u+24,FARM.d-2],[FARM.u+19,FARM.d-6]],GREEN);
+
+
+ /* ---------- roads from the site to the farm and to the water plant: ribbons that follow the ground ---------- */
+ {const P=[],Cc=[],I=[],asph=new THREE.Color(0x2b3138),ln=new THREE.Color(0xaeb6ba);
+  const strip=(pts,w,c,lift)=>{const cv=new THREE.CatmullRomCurve3(pts.map(([u,d])=>new THREE.Vector3(u,0,d)),false,"centripetal"),n=Math.round(cv.getLength()/2),base=P.length/3,p=new THREE.Vector3(),t=new THREE.Vector3();
+   for(let i=0;i<=n;i++){cv.getPointAt(i/n,p);cv.getTangentAt(i/n,t);const nu=-t.z*w/2,nd=t.x*w/2;
+    for(const s of[1,-1]){const u=p.x+nu*s,d=p.z+nd*s;P.push(X(u,d),landHeight(u,d).h+lift,Z(u,d));Cc.push(c.r,c.g,c.b)}}
+   for(let i=0;i<n;i++){const a=base+i*2;I.push(a,a+2,a+1,a+1,a+2,a+3)}};
+  const farmRoad=[UD(-25.15,-14.4),UD(-26.5,-16.4),[-22,-41],[-34,-48],[-46,-50.5],[-50.5,-56],[-50.5,-71.5]],waterRoad=[UD(-8.4,-18.8),UD(-8.4,-29),[14,-40],[9,-52],[5,-56.5]];
+  for(const r of[farmRoad,waterRoad])strip(r,3.4,asph,0.05);
+  const g=new THREE.BufferGeometry();g.setAttribute("position",new THREE.Float32BufferAttribute(P,3));g.setAttribute("color",new THREE.Float32BufferAttribute(Cc,3));g.setIndex(I);g.computeVertexNormals();
+  root.add(mesh(g,wmat(0xffffff,{vc:true,defs:{PAVE:1},po:-2})));
+  P.length=Cc.length=I.length=0;for(const r of[farmRoad,waterRoad])strip(r,0.1,ln,0.07);
+  const g2=new THREE.BufferGeometry();g2.setAttribute("position",new THREE.Float32BufferAttribute(P,3));g2.setAttribute("color",new THREE.Float32BufferAttribute(Cc,3));g2.setIndex(I);g2.computeVertexNormals();
+  root.add(mesh(g2,wmat(0xffffff,{vc:true,po:-4})))}
+
+ /* ---------- the yard around the platform (site.js): ring road, substation, water intake, product storage ---------- */
+ const yard=buildYard({root,wmat,glowMat,lamp,C:deckW,R,TT,anims,wind:[-upwind.x,-upwind.z]});   // the wind blows in from the sea
 
  /* ---------- 07 · farm: greenhouses with grow lights, plasma unit, ammonia tank, fuel-cell tractor ---------- */
  const farm=new THREE.Group();farm.name="farm";place(farm,FARM.u,-0.6,FARM.d);root.add(farm);farm.updateMatrixWorld(true);
@@ -357,16 +433,29 @@ export function buildWorld({scene,AZ,small,glowMat}){
   pp([-2.6,0.9,-1.4],[0,0.9,-3]);pp([2.4,0.9,-3],[4.7,0.9,-0.6]);pp([-6.5,0.4,-4.4],[-6.5,0.4,-13])}
 
  /* ---------- trees: windbreaks around the farm, copses on the plain, conifers on the hills ---------- */
- const TR=[];const tree=(u,d,s)=>{const L=landHeight(u,d);if(L.s>-10||L.r<R+8)return;for(const [pu,pd,hu,hd] of pads)if(Math.abs(u-pu)<hu*0.95&&Math.abs(d-pd)<hd*0.95)return;TR.push([u,d,L.h,s,L.h>5])};
- for(let u=-108;u<=-14;u+=3.4)tree(u+rnd()*1.2,FARM.d-29+rnd()*1.5,0.75+rnd()*0.5);
- for(let d=-38;d>=-104;d-=3.4)tree(FARM.u-33+rnd()*1.2,d,0.75+rnd()*0.5);
- for(let d=-50;d>=-80;d-=3.6)tree(WATER.u+19+rnd(),d,0.7+rnd()*0.4);
+ const TS=[];const tree=(u,d,s,kind=0)=>{const L=landHeight(u,d);if(L.s>-10||L.r<R+8)return;for(const [pu,pd,hu,hd] of pads)if(Math.abs(u-pu)<hu*0.95&&Math.abs(d-pd)<hd*0.95)return;TS.push([u,d,L.h,s,L.h>5,kind,rnd()*6.283])};
+ for(let u=-108;u<=-14;u+=3.4)tree(u+rnd()*1.2,FARM.d-29+rnd()*1.5,0.75+rnd()*0.5,rnd()<0.75?1:0);
+ for(let d=-38;d>=-104;d-=3.4)tree(FARM.u-33+rnd()*1.2,d,0.75+rnd()*0.5,rnd()<0.75?1:0);
+ for(let d=-50;d>=-80;d-=3.6)tree(WATER.u+19+rnd(),d,0.7+rnd()*0.4,1);
  for(let i=0;i<(small?260:620);i++){const u=-60-rnd()*760,d=-40-rnd()*1100,L=landHeight(u,d);
-  if(L.h>5){if(rnd()<0.75)tree(u,d,0.9+rnd()*0.8)}else{const p=plot(u,d);if(p.e<0.05||rnd()<0.08)tree(u,d,0.7+rnd()*0.6)}}
- const treeGeo=new THREE.ConeGeometry(1,1,7,1);treeGeo.translate(0,0.5,0);
- const trees=inst(treeGeo,wmat(0xffffff),TR.length),tc=[0x2d5a35,0x376b3b,0x24502f,0x40703a].map(c=>new THREE.Color(c));
- TR.forEach(([u,d,h,s,hill],k)=>{const r=(hill?1.7:2.3)*s,ht=(hill?7.5:6)*s;trees.setMatrixAt(k,M4.compose(W(u,h-0.3,d),q1.identity(),s3.set(r,ht,r)));trees.setColorAt(k,tc[k%4])});
- root.add(trees);
+  if(L.h>5){if(rnd()<0.75)tree(u,d,0.9+rnd()*0.8,0)}else{const p=plot(u,d);if(p.e<0.05||rnd()<0.08)tree(u,d,0.7+rnd()*0.6,rnd()<0.7?1:0)}}
+ // two kinds, each a foliage mesh tinted per tree: conifers in three tiers, broadleaf trees with a lumpy crown; one trunk mesh for both
+ const vshade=(g,f)=>{const p=g.attributes.position,a=new Float32Array(p.count*3);for(let i=0;i<p.count;i++){const v=f(p.getX(i),p.getY(i),p.getZ(i));a[i*3]=a[i*3+1]=a[i*3+2]=v}g.setAttribute("color",new THREE.BufferAttribute(a,3));return g};
+ const tier=(r,y0,y1,rot)=>{const g=new THREE.ConeGeometry(r,y1-y0,small?7:10,1,true);g.rotateY(rot);g.translate(0,(y0+y1)/2,0);return vshade(g,(x,y)=>0.5+0.62*(y-y0)/(y1-y0))};
+ const coniferGeo=mergeGeometries([tier(1,0.13,0.6,0),tier(0.77,0.36,0.81,0.5),tier(0.52,0.58,1,1.1)]);
+ const crownGeo=(()=>{const g=new THREE.IcosahedronGeometry(1,small?1:2),p=g.attributes.position;
+  for(let i=0;i<p.count;i++){const x=p.getX(i),y=p.getY(i),z=p.getZ(i),k=0.8+0.36*vnoise(x*2.1+y*1.7+7,z*2.1-y*1.3+3);p.setXYZ(i,x*k,y*k,z*k)}
+  vshade(g,(x,y)=>0.58+0.5*Math.min(1,Math.max(0,(y+1)/1.7)));g.scale(1,0.4,1);g.translate(0,0.62,0);return g})();
+ const trunkGeo=new THREE.CylinderGeometry(0.72,1,1,6,1,true);trunkGeo.translate(0,0.5,0);
+ const CN=TS.filter(t=>!t[5]),BL=TS.filter(t=>t[5]);
+ const leafM=wmat(0xffffff,{vc:true}),conifers=inst(coniferGeo,leafM,CN.length),crowns=inst(crownGeo,leafM,BL.length),trunks=inst(trunkGeo,wmat(0x4a3b2c),TS.length);
+ const tcC=[0x2d5a35,0x376b3b,0x24502f,0x40703a].map(c=>new THREE.Color(c)),tcB=[0x4f8a3c,0x5e9645,0x437a38,0x6a9d48].map(c=>new THREE.Color(c));
+ let nt=0;
+ CN.forEach(([u,d,h,s,hill,,yaw],k)=>{const r=(hill?1.55:1.9)*s,ht=(hill?8.2:7)*s,p=W(u,h-0.25,d);q1.setFromAxisAngle(UPV,yaw);
+  conifers.setMatrixAt(k,M4.compose(p,q1,s3.set(r,ht,r)));conifers.setColorAt(k,tcC[k%4]);trunks.setMatrixAt(nt++,M4.compose(p,q1,s3.set(0.11*s,ht*0.2,0.11*s)))});
+ BL.forEach(([u,d,h,s,,,yaw],k)=>{const r=2.45*s,ht=6.3*s,p=W(u,h-0.25,d);q1.setFromAxisAngle(UPV,yaw);
+  crowns.setMatrixAt(k,M4.compose(p,q1,s3.set(r,ht,r)));crowns.setColorAt(k,tcB[k%4]);trunks.setMatrixAt(nt++,M4.compose(p,q1,s3.set(0.2*s,ht*0.36,0.2*s)))});
+ root.add(conifers,crowns,trunks);
 
  /* ---------- crop fields around the farm (rows drawn by the FIELD shader) ---------- */
  {const FD=[[-38,-58,22,14,0x5e8b3f,1.3],[-62,-62,20,16,0x9e9b4f,1.4],[-20,-48,12,10,0x6d9a44,1.2],[-125,-70,30,36,0x86944b,1.6],[-130,-125,34,30,0x725f41,2.2],[-170,-90,36,44,0x587a39,1.5]];
@@ -387,8 +476,12 @@ export function buildWorld({scene,AZ,small,glowMat}){
  const stations={
   farm:{group:farm,label:farm.localToWorld(new THREE.Vector3(-4,9.5,-2)),focus:{t:farm.localToWorld(new THREE.Vector3(5,2.5,-1)),d:58,el:0.32}},
   water:{group:water,label:water.localToWorld(new THREE.Vector3(1,8.6,-3)),focus:{t:water.localToWorld(new THREE.Vector3(1,2.5,0)),d:38,el:0.3}},
-  power:{group:power,label:W(-190,108,-1300),focus:{t:W(20,40,-1150),d:560,el:0.12}}};
- return {root,deck,C,R,W,X,Z,sunDir,landHeight,stations,
+  power:{group:power,label:W(-190,108,-1300),focus:{t:W(20,40,-1150),d:560,el:0.12}},
+  fuel:{group:yard.groups.fuel,label:new THREE.Vector3(YARD.label[0],4.6,YARD.label[1]),focus:{t:new THREE.Vector3(YARD.focus[0],0.9,YARD.focus[1]),d:34,el:0.3}},
+  // overview of the whole site: no tag, not clickable in the scene; always seen from the home direction, with the platform,
+  // the farm and the water plant in view (side: metres the view moves left to clear the panel, narrow: step back on upright screens)
+  site:{group:yard.groups.site,label:null,nopick:true,focus:{t:W(-22,0,-25),d:96,el:0.5,az:AZ,side:30,narrow:1.75}}};
+ return {root,deck,C,R,W,X,Z,sunDir,landHeight,stations,pick:[[yard.groups.power,"power"],[yard.groups.water,"water"]],
   setPixelRatio(d){PX.value=d},
   update(t){TT.value=t;for(const f of anims)f(t)}};
 }
