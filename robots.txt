@@ -1,0 +1,6 @@
+# https://mrezajbh.dk
+# All crawlers are welcome, including search engines and AI search crawlers.
+User-agent: *
+Allow: /
+
+Sitemap: https://mrezajbh.dk/sitemap.xml

@@ -35,14 +35,14 @@ $("#ftr").innerHTML=`<div class="wrap in">
 
 /* ---------- shared pieces ---------- */
 const themeCount=t=>pubs.filter(p=>p[7]===t).length+pre.filter(p=>p[5]===t).length+code.filter(c=>c[4]===t).length;
-const projCard=p=>`<a class="card frame pc rv" href="project.html?id=${e(p.id)}" style="--c:${col(p.theme)}">
+const projCard=p=>`<a class="card frame pc rv" href="project-${e(p.id)}.html" style="--c:${col(p.theme)}">
  <span class="tag"><i></i>${e(SHORT[p.theme])}${p.year?` · ${e(p.year)}`:""}</span>
  <h3>${e(p.title)}</h3><p>${e(p.summary)}</p>
  ${p.results[0]?`<span class="res">${e(p.results[0])}</span>`:""}
  <span class="foot"><span>${p.outputs.length?`${p.outputs.length} output${p.outputs.length>1?"s":""}`:"Project"}</span><span class="go">Open →</span></span></a>`;
 const famC=f=>(FAMILIES[f]||["",""])[1];
 const envTxt=d=>d.envelope?d.envelope.join(" × ")+" mm":"";
-const dCard=d=>`<a class="card frame dcard rv" href="design.html?id=${e(d.id)}" style="--c:${famC(d.family)}">
+const dCard=d=>`<a class="card frame dcard rv" href="design-${e(d.id)}.html" style="--c:${famC(d.family)}">
  <span class="th"><img src="assets/img/cad/thumbs/${e(d.id)}.webp" alt="3D view of the ${e(d.title)} CAD model" width="800" height="600" loading="lazy"></span>
  <span class="tag"><i></i>${e(FAMILIES[d.family][0])} · ${e(d.year)}</span>
  <h3>${e(d.title)}</h3><p>${e(d.short)}</p>
@@ -152,7 +152,8 @@ const R={
   const q=new URLSearchParams(location.search).get("theme");show(ts.includes(q)?q:"all");
  },
  project(){
-  const id=new URLSearchParams(location.search).get("id");const i=projects.findIndex(p=>p.id===id);const p=projects[i];
+  const sid=document.body.dataset.id,id=sid||new URLSearchParams(location.search).get("id");const i=projects.findIndex(p=>p.id===id);const p=projects[i];
+  if(p&&!sid){location.replace(`project-${encodeURIComponent(p.id)}.html`);return}
   if(!p){$("#pd").innerHTML=`<div class="page-hd"><div class="wrap"><h1>Project not found</h1><p class="lede"><a href="projects.html">See all projects</a></p></div></div>`;return}
   document.title=p.title+" · Mohammadreza Jahanbakhsh";
   document.querySelector('meta[name=description]')?.setAttribute("content",p.summary);
@@ -161,13 +162,13 @@ const R={
   $("#pd").innerHTML=`<header class="page-hd grid-fade" style="--c:${col(p.theme)}"><div class="wrap pd-hd">
    <div><p class="eyebrow"><a href="projects.html" style="text-decoration:none">Projects</a> / ${e(SHORT[p.theme])}</p><h1 style="font-size:clamp(32px,4.6vw,54px)">${e(p.title)}</h1><p class="lede">${e(p.summary)}</p>
    <p style="margin-top:20px"><span class="tag"><i></i>${e(TOP[p.theme][0])}${p.year?` · ${e(p.year)}`:""}</span></p></div>
-   ${dz?`<div><div class="pd-view" id="pdview"><span class="cap">CAD model · drag to rotate</span></div><a class="pd-open mono" href="design.html?id=${e(dz.id)}">Open in the CAD lab →</a></div>`:p.model&&p.model!=="none"?`<div class="pd-view" id="pdview"><span class="cap">Illustrative 3D model · drag to rotate</span></div>`:""}
+   ${dz?`<div><div class="pd-view" id="pdview"><span class="cap">CAD model · drag to rotate</span></div><a class="pd-open mono" href="design-${e(dz.id)}.html">Open in the CAD lab →</a></div>`:p.model&&p.model!=="none"?`<div class="pd-view" id="pdview"><span class="cap">Illustrative 3D model · drag to rotate</span></div>`:""}
   </div></header>
   <div class="wrap sec">
    ${p.results.length?`<h2 style="font-size:22px;margin:0 0 16px" class="mono">Key figures</h2><ul class="results">${p.results.map(r=>`<li class="rv">${e(r)}</li>`).join("")}</ul>`:""}
    ${p.sections.length?`<div class="prose" style="margin-top:24px">${p.sections.map(s=>`<h2>${e(s.h)}</h2>${(s.p||[]).map(x=>`<p>${e(x)}</p>`).join("")}${s.img?`<figure><img src="${e(s.img)}" alt="${e(s.cap||"")}" loading="lazy"><figcaption>${e(s.cap||"")}</figcaption></figure>`:""}`).join("")}</div>`:""}
    ${p.outputs.length?`<h2 style="font-size:22px;margin:48px 0 16px" class="mono">Outputs</h2><ul class="outs">${p.outputs.map(([l,u])=>`<li><a href="${e(u)}"><span>${e(l)}</span><span>${e(new URL(u).hostname.replace("www.",""))} ↗</span></a></li>`).join("")}</ul>`:""}
-   <nav class="pager" aria-label="More projects"><a href="project.html?id=${e(prev.id)}"><small>← Previous</small><b>${e(prev.title)}</b></a><a href="project.html?id=${e(next.id)}" style="text-align:right"><small>Next →</small><b>${e(next.title)}</b></a></nav>
+   <nav class="pager" aria-label="More projects"><a href="project-${e(prev.id)}.html"><small>← Previous</small><b>${e(prev.title)}</b></a><a href="project-${e(next.id)}.html" style="text-align:right"><small>Next →</small><b>${e(next.title)}</b></a></nav>
   </div>`;
   if(dz)import("./cad.js").then(m=>m.mountViewer($("#pdview"),dz,{mini:true})).catch(()=>{});
   else if(p.model&&p.model!=="none")import("./proc3d.js").then(m=>m.mountScene($("#pdview"),{focus:p.model,mini:true})).catch(()=>{});
@@ -181,7 +182,8 @@ const R={
   show("all");
  },
  design(){
-  const id=new URLSearchParams(location.search).get("id");const i=DESIGNS.findIndex(d=>d.id===id);const d=DESIGNS[i];
+  const sid=document.body.dataset.id,id=sid||new URLSearchParams(location.search).get("id");const i=DESIGNS.findIndex(d=>d.id===id);const d=DESIGNS[i];
+  if(d&&!sid){location.replace(`design-${encodeURIComponent(d.id)}.html`);return}
   if(!d){$("#dd").innerHTML=`<div class="page-hd"><div class="wrap"><h1>Design not found</h1><p class="lede"><a href="designs.html">See all designs</a></p></div></div>`;return}
   document.title=d.title+" · CAD lab · Mohammadreza Jahanbakhsh";
   document.querySelector('meta[name=description]')?.setAttribute("content",d.short);
@@ -223,8 +225,8 @@ const R={
    ${d.renders.length?`<h2 class="mono h-s">Renders from the design package</h2><div class="renders">${d.renders.map(([f,c])=>`<figure class="rv"><a href="assets/img/cad/${e(d.id)}/${e(f)}"><img src="assets/img/cad/${e(d.id)}/${e(f)}" alt="${e(c)}" loading="lazy"></a><figcaption>${e(c)}</figcaption></figure>`).join("")}</div>`:""}
    ${d.videos?`<h2 class="mono h-s">Presentation clips</h2><div class="vids">${d.videos.map(([v,po,c])=>`<figure class="rv"><video src="${e(v)}" poster="${e(po)}" muted loop playsinline preload="none" controls></video><figcaption>${e(c)}</figcaption></figure>`).join("")}</div>`:""}
    <h2 class="mono h-s">Files</h2>
-   <ul class="outs"><li><a href="${e(d.model.glb)}" download><span>Web 3D model of this design (glTF binary, opens in any glTF viewer)</span><span>.glb ↓</span></a></li>${proj?`<li><a href="project.html?id=${e(proj.id)}"><span>Related project: ${e(proj.title)}</span><span>project →</span></a></li>`:""}</ul>
-   <nav class="pager" aria-label="More designs"><a href="design.html?id=${e(prev.id)}"><small>← Previous</small><b>${e(prev.title)}</b></a><a href="design.html?id=${e(next.id)}" style="text-align:right"><small>Next →</small><b>${e(next.title)}</b></a></nav>
+   <ul class="outs"><li><a href="${e(d.model.glb)}" download><span>Web 3D model of this design (glTF binary, opens in any glTF viewer)</span><span>.glb ↓</span></a></li>${proj?`<li><a href="project-${e(proj.id)}.html"><span>Related project: ${e(proj.title)}</span><span>project →</span></a></li>`:""}</ul>
+   <nav class="pager" aria-label="More designs"><a href="design-${e(prev.id)}.html"><small>← Previous</small><b>${e(prev.title)}</b></a><a href="design-${e(next.id)}.html" style="text-align:right"><small>Next →</small><b>${e(next.title)}</b></a></nav>
   </div>`;
   import("./cad.js").then(m=>m.mountCadPage($("#vwrap"),d)).catch(err=>{console.warn(err);$("#vwrap").classList.add("noscene")});
   if(d.flow){document.body._flow=d.flow;wireFlow()}

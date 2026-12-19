@@ -3,14 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>document.documentElement.classList.replace("no-js","js")</script>
 <title>CAD lab · Reactor designs in 3D · Mohammadreza Jahanbakhsh</title>
 <meta name="description" content="Interactive CAD of plasma and microwave reactor designs by Mohammadreza Jahanbakhsh: DBD, gliding arc and microwave reactors, converted from the original STEP assemblies.">
+<link rel="canonical" href="https://mrezajbh.dk/designs.html">
+<meta property="og:url" content="https://mrezajbh.dk/designs.html">
 <meta name="theme-color" content="#070b10">
+<meta property="og:site_name" content="Mohammadreza Jahanbakhsh">
 <meta property="og:title" content="CAD lab · Reactor designs in 3D · Mohammadreza Jahanbakhsh">
 <meta property="og:description" content="Interactive CAD of plasma and microwave reactor designs by Mohammadreza Jahanbakhsh: DBD, gliding arc and microwave reactors, converted from the original STEP assemblies.">
 <meta property="og:type" content="website">
-<meta property="og:image" content="assets/img/photo.jpg">
+<meta property="og:image" content="https://mrezajbh.dk/assets/img/photo.jpg">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" href="assets/img/favicon-192.png" type="image/png" sizes="192x192">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -18,7 +26,11 @@
 </head>
 <body data-page="designs">
 <a class="skip" href="#main">Skip to content</a>
-<header class="hdr" id="hdr"></header>
+<header class="hdr" id="hdr"><!--pre--><div class="in">
+ <a class="logo" href="index.html" aria-label="Home"><span class="mk">MRJ</span><span class="nm">M. Jahanbakhsh<small>PLASMA · H2 · CO2</small></span></a>
+ <button class="menu" aria-expanded="false" aria-controls="nav" aria-label="Menu"><span></span><span></span><span></span></button>
+ <nav class="nav" id="nav" aria-label="Main"><a href="index.html">Home</a><a href="about.html">About</a><a href="research.html">Research</a><a href="projects.html">Projects</a><a href="designs.html" aria-current="page">CAD lab</a><a href="publications.html">Publications</a><a href="contact.html">Contact</a><a class="cv" href="cv.html">CV</a></nav>
+</div><!--/pre--></header>
 <main id="main">
 <section class="hero lab" id="hero" aria-label="CAD lab: a turning carousel of the reactor designs">
  <div class="left-fade"></div><div class="fade"></div>
@@ -42,12 +54,57 @@
  </aside>
 </section>
 <section class="sec" id="all"><div class="wrap">
- <div class="chips" id="dfilter" role="group" aria-label="Filter by reactor type" style="margin:0 0 28px"></div>
- <div class="cards dgrid" id="dgrid"></div>
+ <div class="chips" id="dfilter" role="group" aria-label="Filter by reactor type" style="margin:0 0 28px"><!--pre--><button class="chip" data-f="all" aria-pressed="true">All designs <span class="mono muted">8</span></button><button class="chip" data-f="dbd" aria-pressed="false">Dielectric barrier discharge <span class="mono muted">2</span></button><button class="chip" data-f="gad" aria-pressed="false">Gliding arc <span class="mono muted">4</span></button><button class="chip" data-f="mw" aria-pressed="false">Microwave plasma <span class="mono muted">2</span></button><!--/pre--></div>
+ <div class="cards dgrid" id="dgrid"><!--pre--><a class="card frame dcard rv" href="design-dbd-module-rev2.html" style="--c:#b48cff">
+ <span class="th"><img src="assets/img/cad/thumbs/dbd-module-rev2.webp" alt="3D view of the 18-cell DBD discharge module, Rev 2 CAD model" width="800" height="600" loading="lazy"></span>
+ <span class="tag"><i></i>Dielectric barrier discharge · 2026</span>
+ <h3>18-cell DBD discharge module, Rev 2</h3><p>Upright 175-part reconstruction of the Francke, Rudolph and Miessner (2003) DBD reactor: 18 dielectric barriers, 17 internal electrodes and 36 gas gaps of 2 mm.</p>
+ <span class="kind">Reconstruction of a published reactor</span>
+ <span class="foot"><span>175 parts · 160 × 381.25 × 245 mm</span><span class="go">Open in 3D →</span></span></a><a class="card frame dcard rv" href="design-mrgap-five-node.html" style="--c:#ff8a4c">
+ <span class="th"><img src="assets/img/cad/thumbs/mrgap-five-node.webp" alt="3D view of the MRGAP five-node gliding arc plasmatron CAD model" width="800" height="600" loading="lazy"></span>
+ <span class="tag"><i></i>Gliding arc · 2026</span>
+ <h3>MRGAP five-node gliding arc plasmatron</h3><p>Five parallel gliding arc nodes with independent cathode terminals, a shared grounded anode plate and a water-cooled post-plasma chamber. 181 named solids.</p>
+ <span class="kind">Reconstruction of a published reactor, with a proposed housing</span>
+ <span class="foot"><span>181 parts · 490.8 × 190 × 208 mm</span><span class="go">Open in 3D →</span></span></a><a class="card frame dcard rv" href="design-planar-rev-b.html" style="--c:#ff8a4c">
+ <span class="th"><img src="assets/img/cad/thumbs/planar-rev-b.webp" alt="3D view of the 1 L/min planar gliding arc reactor, Rev B CAD model" width="800" height="600" loading="lazy"></span>
+ <span class="tag"><i></i>Gliding arc · 2026</span>
+ <h3>1 L/min planar gliding arc reactor, Rev B</h3><p>Compact research assembly with conventional diverging electrodes and redesigned containment, feed, afterglow cooling and field integration. 87 parts, 11.24 mL total process gas volume.</p>
+ <span class="kind">Own design around a reconstructed electrode profile</span>
+ <span class="foot"><span>87 parts · 170 × 100 × 283 mm</span><span class="go">Open in 3D →</span></span></a><a class="card frame dcard rv" href="design-planar-1lmin.html" style="--c:#ff8a4c">
+ <span class="th"><img src="assets/img/cad/thumbs/planar-1lmin.webp" alt="3D view of the 1 L/min planar CO2 reactor, first layout CAD model" width="800" height="600" loading="lazy"></span>
+ <span class="tag"><i></i>Gliding arc · 2026</span>
+ <h3>1 L/min planar CO2 reactor, first layout</h3><p>Flat-electrode, quartz-sided discharge head after Ivanov et al. (2023), placed in a glass collection chamber with coolant penetrations and an exhaust port. 111 solids.</p>
+ <span class="kind">Mechanical design study after a published reactor</span>
+ <span class="foot"><span>111 parts · 198 × 198 × 286 mm</span><span class="go">Open in 3D →</span></span></a><a class="card frame dcard rv" href="design-reverse-vortex-gap.html" style="--c:#ff8a4c">
+ <span class="th"><img src="assets/img/cad/thumbs/reverse-vortex-gap.webp" alt="3D view of the Reverse-vortex gliding arc head CAD model" width="800" height="600" loading="lazy"></span>
+ <span class="tag"><i></i>Gliding arc · 2026</span>
+ <h3>Reverse-vortex gliding arc head</h3><p>Single reverse-vortex plasmatron head for pure CO2 after the 2017 Antwerp study: closed cathode cup, six tangential jets, 3 mm electrode gap and a 7.08 mm outlet.</p>
+ <span class="kind">Reconstruction of a published reactor</span>
+ <span class="foot"><span>4 parts · 55 × 48 × 43.1 mm</span><span class="go">Open in 3D →</span></span></a><a class="card frame dcard rv" href="design-three-pass-mw.html" style="--c:#ffcf5a">
+ <span class="th"><img src="assets/img/cad/thumbs/three-pass-mw.webp" alt="3D view of the Three-pass microwave catalytic reactor, rev 2.0 CAD model" width="800" height="600" loading="lazy"></span>
+ <span class="tag"><i></i>Microwave plasma · 2026</span>
+ <h3>Three-pass microwave catalytic reactor, rev 2.0</h3><p>Serpentine gas path: up through a quartz microwave plasma tube, down through a sealed annular catalyst bed, then up a counter-currently cooled outer annulus. 42 named products in an AP242 STEP.</p>
+ <span class="kind">Own concept design</span>
+ <span class="foot"><span>42 parts · 418 × 253 × 590 mm</span><span class="go">Open in 3D →</span></span></a><a class="card frame dcard rv" href="design-mw-co2-plasma.html" style="--c:#ffcf5a">
+ <span class="th"><img src="assets/img/cad/thumbs/mw-co2-plasma.webp" alt="3D view of the 2.45 GHz microwave CO2 plasma torch with O2 membrane CAD model" width="800" height="600" loading="lazy"></span>
+ <span class="tag"><i></i>Microwave plasma · 2026</span>
+ <h3>2.45 GHz microwave CO2 plasma torch with O2 membrane</h3><p>Parametric rebuild following the MUEGGE/Stuttgart-derived 2.45 GHz torch used in the Max Planck IPP CO2 work: WR340 chain, 43 mm resonator, reverse-vortex head, Ø5 mm nozzle and a 21-fiber LCCF oxygen-permeation module.</p>
+ <span class="kind">Evidence-based rebuild of a published torch</span>
+ <span class="foot"><span>57 parts · 1120 × 610 × 715 mm</span><span class="go">Open in 3D →</span></span></a><a class="card frame dcard rv" href="design-tubular-dbd.html" style="--c:#b48cff">
+ <span class="th"><img src="assets/img/cad/thumbs/tubular-dbd.webp" alt="3D view of the Tubular DBD reactor with slim threaded gas ports CAD model" width="800" height="600" loading="lazy"></span>
+ <span class="tag"><i></i>Dielectric barrier discharge · 2026</span>
+ <h3>Tubular DBD reactor with slim threaded gas ports</h3><p>Printed inlet and outlet adapters for a 17 mm quartz tube, with direct-contact rounded internal threads that grip 6.35 mm PFA gas tubing. Includes the earlier port iterations.</p>
+ <span class="kind">Own prototype design</span>
+ <span class="foot"><span>5 versions</span><span class="go">Open in 3D →</span></span></a><!--/pre--></div>
  <p class="muted mono" style="font-size:12px;margin-top:28px">Models are converted from STEP with Open CASCADE and compressed for the web. Part names and colours come from the CAD; parts without a colour in the STEP get a neutral display colour.</p>
 </div></section>
 </main>
-<footer class="ftr" id="ftr"></footer>
+<footer class="ftr" id="ftr"><!--pre--><div class="wrap in">
+ <div><b style="color:var(--ink)">Mohammadreza Jahanbakhsh</b><br>PhD Fellow, University of Southern Denmark (SDU)<br>Sønderborg, Denmark</div>
+ <nav aria-label="Footer"><a href="index.html">Home</a><a href="about.html">About</a><a href="research.html">Research</a><a href="projects.html">Projects</a><a href="designs.html">CAD lab</a><a href="publications.html">Publications</a><a href="contact.html">Contact</a><a href="cv.html">CV</a></nav>
+ <nav aria-label="Profiles"><a href="https://www.linkedin.com/in/mohammadreza-jahanbakhsh-9972001a7" rel="me noopener">LinkedIn</a><a href="https://scholar.google.com/citations?user=gFLbyOYAAAAJ&amp;hl=en" rel="me noopener">Google Scholar</a><a href="https://orcid.org/0000-0001-5876-6189" rel="me noopener">ORCID</a><a href="https://www.researchgate.net/profile/Mohammad-Jahanbakhsh-2" rel="me noopener">ResearchGate</a><a href="https://github.com/mrezajbh" rel="me noopener">GitHub</a></nav>
+ <div class="mono" style="flex-basis:100%">© 2026 Mohammadreza Jahanbakhsh · CAD models converted from the original STEP assemblies · 3D built with three.js</div>
+</div><!--/pre--></footer>
 <script type="module" src="assets/js/site.js"></script>
 <script type="module">
 import {mountLab} from "./assets/js/cad.js";

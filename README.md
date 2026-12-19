@@ -1,14 +1,16 @@
 # mrezajbh.github.io
 
-Personal website of Mohammadreza Jahanbakhsh. Static site on GitHub Pages, no build step for content.
+Personal website of Mohammadreza Jahanbakhsh. Static site on GitHub Pages. Page text is rendered from `assets/js/data.js` and `assets/js/designs.js`, and the same text is also stored in the HTML for search engines (see below).
 
 ## Pages
-- `index.html`: home with the interactive 3D lab (three.js)
+- `index.html`: home: intro, research themes, selected projects, latest articles, a link to the CAD lab
 - `about.html`, `research.html`, `projects.html`, `publications.html`, `contact.html`
-- `project.html?id=<project id>`: one page per project, filled from data
+- `project-<project id>.html`: one page per project, filled from data (`project.html?id=<project id>` forwards to it)
 - `cv.html`: the full printable CV (ATS-friendly)
-- `designs.html`: the CAD lab, a gallery of reactor designs
-- `design.html?id=<design id>`: interactive CAD viewer for one design (parts tree, explode, section, X-ray, notes, dimensions, versions)
+- `designs.html`: the CAD lab, a 3D carousel and a gallery of reactor designs
+- `design-<design id>.html`: interactive CAD viewer for one design (parts tree, explode, section, X-ray, notes, dimensions, versions); `design.html?id=<design id>` forwards to it
+
+Grants are shown only on `cv.html`.
 
 ## Editing content
 All text lives in `assets/js/data.js`. To add a project, copy one object in the `projects` list, give it a new `id`, and fill in:
@@ -19,13 +21,13 @@ All text lives in `assets/js/data.js`. To add a project, copy one object in the 
 - `model`: illustrative 3D model on the project page: `dbd`, `mw`, `pem`, `col` or `none` (a project linked from a design's `project` field shows that real CAD instead)
 
 ## CAD designs
-Each design is one object in `assets/js/designs.js`: `id`, `nick` (short name for the home lab), `family` (dbd, gad, mw), `title`, `kind`, `short`, `model` (`glb`, `lite`, optional `glass`/`ghost`/`screen` name patterns, `layers`, pinned `notes`, preferred `view`), `facts`, `notes`, `status`, `sources`, `renders`, and optional `versions`, `flow`, `calc`, `videos`, `project`.
+Each design is one object in `assets/js/designs.js`: `id`, `nick` (short name for the CAD lab carousel), `family` (dbd, gad, mw), `title`, `kind`, `short`, `model` (`glb`, `lite`, optional `glass`/`ghost`/`screen` name patterns, `layers`, pinned `notes`, preferred `view`), `facts`, `notes`, `status`, `sources`, `renders`, and optional `versions`, `flow`, `calc`, `videos`, `project`.
 Every fact on a design page comes from the design's own files or from the cited papers. Reconstructions of published reactors name their source.
 
-Models: `assets/models/<id>.glb` (viewer) and `assets/models/lite/<id>.glb` (home lab), converted from the original STEP assemblies with Open CASCADE (part names and colours kept, metres, Y-up), then `gltf-transform dedup` and `gltf-transform meshopt`. Card images: `assets/img/cad/thumbs/<id>.webp` (800 × 600, rendered with the viewer). Renders and clips from the design packages: `assets/img/cad/<id>/`, `assets/media/`.
+Models: `assets/models/<id>.glb` (viewer) and `assets/models/lite/<id>.glb` (CAD lab carousel), converted from the original STEP assemblies with Open CASCADE (part names and colours kept, metres, Y-up), then `gltf-transform dedup` and `gltf-transform meshopt`. Card images: `assets/img/cad/thumbs/<id>.webp` (800 × 600, rendered with the viewer). Renders and clips from the design packages: `assets/img/cad/<id>/`, `assets/media/`.
 
 ## 3D code
-- `src/cad.js`: CAD viewer, design page tools and the home page carousel (loads the GLB files)
+- `src/cad.js`: CAD viewer, design page tools and the CAD lab carousel (loads the GLB files)
 - `src/proc3d.js`: illustrative procedural models for project pages without CAD (not to scale)
 
 After editing either, rebuild its bundle:
@@ -35,5 +37,12 @@ npm i esbuild three@0.187.0
 npx esbuild src/cad.js --bundle --format=esm --minify --target=es2020 --outfile=assets/js/cad.js
 npx esbuild src/proc3d.js --bundle --format=esm --minify --target=es2020 --outfile=assets/js/proc3d.js
 ```
+
+## Search engines
+- Every project and design has its own static page with a unique title, description and canonical URL.
+- The text that `assets/js/site.js` renders is also stored in each HTML file between `<!--pre-->` and `<!--/pre-->`, so crawlers that do not run JavaScript can read it. Browsers replace it with the live render. After editing `data.js` or `designs.js`, regenerate the pages and refresh these snapshots before publishing, so both stay the same.
+- `index.html` carries schema.org `WebSite` and `ProfilePage` (Person) data, and `publications.html` a `ScholarlyArticle` list with DOIs.
+- `robots.txt` allows all crawlers and points to `sitemap.xml`, which lists every page with its last change date. The 32-character `.txt` file at the root is the IndexNow key.
+- `favicon.ico` and `assets/img/favicon-192.png` are the icons search engines can read (Google Search does not list SVG among its favicon formats).
 
 three.js is MIT licensed.

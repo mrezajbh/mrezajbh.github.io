@@ -394,7 +394,7 @@ export function mountLab(host,hud,designs,opts={}){
   const pl=new THREE.Mesh(new THREE.CylinderGeometry(UNIT*0.62,UNIT*0.66,0.12,64),plMat);pl.position.y=0.06;pl.receiveShadow=true;g.add(pl);
   const ring=new THREE.Mesh(new THREE.TorusGeometry(UNIT*0.645,0.008,8,128),ringMat);ring.rotation.x=Math.PI/2;ring.position.y=0.121;g.add(ring);
   const turn=new THREE.Group();turn.position.y=0.12;turn.rotation.y=phiOf(d);g.add(turn);
-  const el=document.createElement("a");el.className="lab-lbl";el.href=`design.html?id=${encodeURIComponent(d.id)}`;
+  const el=document.createElement("a");el.className="lab-lbl";el.href=`design-${encodeURIComponent(d.id)}.html`;
   el.innerHTML=`<small>${String(i+1).padStart(2,"0")}</small><span>${esc(d.nick||d.title.split(",")[0])}</span><b>Open in 3D →</b>`;
   const lb=new CSS2DObject(el);lb.center.set(0.5,1);lb.position.set(0,UNIT*1.05,0);lb.visible=false;g.add(lb);
   return {d,g,a,el,lb,ring,turn,phi:phiOf(d),model:null,M:null,k:1,ex:0,exTo:0};
@@ -428,7 +428,7 @@ export function mountLab(host,hud,designs,opts={}){
   if(camera.position.distanceTo(home().p)>0.05&&!auto){const h=home();fly(h.p,h.t)}
   const d=slots[sel].d;info.hidden=false;
   const env=d.envelope?`${d.envelope.join(" × ")} mm`:"";
-  info.innerHTML=`<h3></h3><p class="k"></p><p class="t"></p><a href="design.html?id=${encodeURIComponent(d.id)}"></a>`;
+  info.innerHTML=`<h3></h3><p class="k"></p><p class="t"></p><a href="design-${encodeURIComponent(d.id)}.html"></a>`;
   info.querySelector("h3").textContent=d.title;info.querySelector(".k").textContent=[d.kind,env&&`envelope ${env}`].filter(Boolean).join(" · ");info.querySelector(".t").textContent=d.short;info.querySelector("a").textContent=opts.link||"Open in the CAD lab →";
   ticks.add(tk);req();
  }

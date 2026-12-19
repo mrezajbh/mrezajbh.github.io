@@ -14,7 +14,7 @@ export const COMPONENTS={
  dbd:{name:"DBD plasma reactor",theme:"plasma",color:0xff7a3d,css:"#ff7a3d",
   text:"Dielectric barrier discharge (DBD) plasma reactors, operated in the Power-to-X Lab at CIM, SDU Energy Systems, and imaged with cold neutrons at the Paul Scherrer Institute.",link:"projects.html?theme=plasma"},
  mw:{name:"Microwave plasma torch",theme:"plasma",color:0xffa14a,css:"#ffa14a",
-  text:"Microwave plasma: a dual-injection microwave plasma reactor for CO₂-to-syngas and green methanol precursors, funded by the SDU Climate Cluster.",link:"project.html?id=microwave-plasma-reactor"},
+  text:"Microwave plasma: a dual-injection microwave plasma reactor for CO₂-to-syngas and green methanol precursors.",link:"project-microwave-plasma-reactor.html"},
  pem:{name:"PEM electrolyzer stack",theme:"h2",color:0x4ea3ff,css:"#4ea3ff",
   text:"PEM electrolysis and fuel cells: electrolyzer and crossover models, and ML-optimized CeO2–TiC/Nafion PEMFC membranes.",link:"projects.html?theme=h2"},
  col:{name:"CO₂ capture column",theme:"co2",color:0x2fd3c4,css:"#2fd3c4",
