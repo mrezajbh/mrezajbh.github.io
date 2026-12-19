@@ -16,6 +16,7 @@ const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&
 export function webglOK(){try{const c=document.createElement("canvas");return !!(c.getContext("webgl2")||c.getContext("webgl"))}catch{return false}}
 
 const loader=new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
+const loadGLB=(url,ok,prog,fail,tries=3)=>loader.load(url,ok,prog,e=>tries>1?setTimeout(()=>loadGLB(url,ok,prog,fail,tries-1),1500):fail&&fail(e)); // retry: the CDN can answer 503 just after a deploy
 const shown=o=>{while(o){if(!o.visible)return false;o=o.parent}return true};
 const nameOf=o=>o.userData&&o.userData.name;
 const visBox=list=>{const b=new THREE.Box3();for(const m of list)if(shown(m))b.expandByObject(m);return b};
@@ -155,7 +156,7 @@ export function mountViewer(host,design,opts={}){
 
  host.classList.add("loading");
  const prog=host.querySelector(".v-load");
- loader.load(url||cfg.glb,g=>{
+ loadGLB(url||cfg.glb,g=>{
   M=prepare(g.scene,cfg);scene.add(M.root);
   R=Math.max(M.size.x,M.size.y,M.size.z)*0.5||1;
   const grid=Math.pow(10,Math.floor(Math.log10(R*2)))/10;
@@ -402,7 +403,7 @@ export function mountLab(host,hud,designs,opts={}){
  // load: the front design first, then outwards around the ring
  const order=slots.map((s,i)=>i).sort((x,y)=>Math.min(x,N-x)-Math.min(y,N-y)||x-y);
  let qi=0;const next=()=>{if(qi>=order.length)return;const s=slots[order[qi++]];
-  loader.load(s.d.model.lite,gl=>{const M=prepare(gl.scene,s.d.model);const sz=Math.max(M.size.x,M.size.y,M.size.z);const k=UNIT/sz;
+  loadGLB(s.d.model.lite,gl=>{const M=prepare(gl.scene,s.d.model);const sz=Math.max(M.size.x,M.size.y,M.size.z);const k=UNIT/sz;
    for(const [l,re,on] of (s.d.model.layers||[]))if(!on){const r=new RegExp(re,"i");for(const P of M.parts)if(r.test(P.name))P.node.visible=false}
    const w=new THREE.Group();w.add(M.root);w.scale.setScalar(k);s.turn.add(w);s.model=w;s.M=M;s.k=k;
    s.lb.position.y=0.12+M.size.y*k+0.14;
