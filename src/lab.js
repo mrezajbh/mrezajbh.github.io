@@ -594,13 +594,13 @@ export function mountHomeLab(host,hud){
  const size=()=>{const c=renderer.domElement;return [c.clientWidth||host.clientWidth,c.clientHeight||host.clientHeight]}; // the canvas is shorter than the header on phones
  // distance, view offset (fractions of the view: right, up) and look-at spot (view-aligned u, d) for this viewport
  function framing(){const [w,h]=size(),a=w/Math.max(1,h);
-  if(w<=760)return {d:(a<0.6?23:a<0.85?19.5:18)*DK,sx:0,sy:0,t:[0.6,-0.6]};    // phone: the canvas sits above the text; centre on units 01-03 and 05
+  if(w<=760)return {d:(a<0.6?23:a<0.85?19.5:18)*DK,sx:0,sy:-0.04,t:[0.6,-0.6],el:0.2};    // phone: the canvas sits above the text; centre on units 01-03 and 05, with a lower camera so the wind, sea and farm show above the lab
   if(a<1.05)return {d:(a<0.8?26:22)*DK,sx:0,sy:0.1,t:[0.6,-0.6]};              // tablet upright: lab in the upper half, name below
   // landscape: name bottom left, panel top right. Squarer windows step back so the lab's width still fits, and move it less to the right.
   const k=Math.max(0,1.45-a);let d=a>1.9?16.5:a>1.45?17.6:17.6*Math.pow(1.45/a,1.1),sx=0.1-0.12*k,sy=(h<800?-0.075:-0.045)+0.12*k;
   if(w<=1100){d*=1.08;sx+=0.02;sy+=0.04}                                       // narrow desktop: the name takes more of the width, so the lab sits higher and further right
   return {d:d*DK,sx,sy,t:[0,0]}}
- function homeCam(){const {d,t}=framing(),el=EL,p=spot(t[0],t[1]);target.set(p[0],1.2,p[2]);
+ function homeCam(){const {d,t,el:fe}=framing(),el=fe||EL,p=spot(t[0],t[1]);target.set(p[0],1.2,p[2]);
   return V(target.x+Math.sin(AZ)*Math.cos(el)*d,target.y+Math.sin(el)*d,target.z+Math.cos(AZ)*Math.cos(el)*d)}
  camera.position.copy(homeCam()).sub(target).multiplyScalar(reduce?1:1.55).add(target);controls.target.copy(target);
  let tw=null;
