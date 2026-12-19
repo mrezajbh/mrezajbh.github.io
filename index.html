@@ -1,13 +1,20 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="no-js">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mohammadreza Jahanbakhsh resume</title>
-<meta name="claude:search" content="An academic resume for a chemical engineering PhD fellow, with a photo header, experience, grants with amount bars, a research-output timeline chart of code, preprints, articles and grants, an open-source code timeline and a full publication list with DOIs. Dark petrol sidebar with white main column, printable to PDF. Also called a CV or curriculum vitae.">
-<meta name="description" content="Mohammadreza Jahanbakhsh, PhD Fellow at the University of Southern Denmark. Non-thermal plasma (DBD, microwave), CO2 capture and utilization, PEM electrolysis, Power-to-X, process simulation (Aspen Plus, HYSYS, COMSOL, ANSYS FLUENT) and machine learning (DNN, PINN, XGBoost). 8 journal articles, 8 SSRN preprints, 4 grants totalling DKK 400,000, 12 public GitHub repositories.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mohammadreza Jahanbakhsh · Plasma, hydrogen and CO2 research</title>
+<meta name="description" content="Mohammadreza Jahanbakhsh, PhD Fellow at the University of Southern Denmark. Non-thermal plasma (DBD, microwave), CO2 capture and utilization, PEM electrolysis, Power-to-X, process simulation and machine learning.">
+<meta name="theme-color" content="#070b10">
+<meta property="og:title" content="Mohammadreza Jahanbakhsh · Plasma, hydrogen and CO2 research">
+<meta property="og:description" content="Mohammadreza Jahanbakhsh, PhD Fellow at the University of Southern Denmark. Non-thermal plasma (DBD, microwave), CO2 capture and utilization, PEM electrolysis, Power-to-X, process simulation and machine learning.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="assets/img/photo.jpg">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -32,336 +39,64 @@
   ]
 }
 </script>
-<style>
-:root{color-scheme:light dark;
---bg:light-dark(#ffffff,#0d1416);--ink:light-dark(#14181d,#e8ecef);--mute:light-dark(#55606b,#a3aeb7);
---side:#0b3a45;--sideink:#e9f4f5;--sidemute:#a9cbd0;--acc:light-dark(#d9480f,#ff8a4c);--rule:light-dark(#dde2e6,#24323a);--chip:light-dark(#eef4f5,#16242a);
---t-plasma:#e8590c;--t-h2:#1c7ed6;--t-co2:#0f9d9a;--t-proc:#7c5cf0;--t-energy:#d6336c;--t-other:#868e96}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-html{background:var(--bg);scroll-behavior:smooth}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
-a{color:inherit}
-.page{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);max-width:1180px;margin:0 auto;min-height:100vh}
-aside{background:var(--side);color:var(--sideink);padding:36px 26px}
-main{padding:36px clamp(16px,4vw,48px)}
-.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,220px);gap:28px;align-items:center;margin:0 0 18px}
-.hero img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:8px;background:var(--chip)}
-.nav{display:flex;gap:4px 22px;overflow-x:auto;border-bottom:1px solid var(--rule);margin:0 0 6px;white-space:nowrap}
-.nav a{flex:none;text-decoration:none;font-weight:600;font-size:15px;padding:12px 0;min-height:44px;color:var(--mute)}
-.nav a:hover,.nav a:focus-visible{color:var(--acc);outline:none}
-.kr{display:block;font-size:14px;margin-top:2px}
-.kr::before{content:"Highlights: ";font-weight:700;color:var(--ink)}
-aside h2{font-size:15px;font-weight:700;color:#ff8a4c;margin:28px 0 8px}
-aside ul{list-style:none;margin:0;padding:0}
-aside li{margin:0 0 6px;font-size:14.5px;line-height:1.4}
-aside .k{color:var(--sidemute);font-size:13px;display:block}
-aside a{text-decoration:none;border-bottom:1px solid #3f7480}
-aside a:hover,aside a:focus-visible{border-color:#ff8a4c;outline:none}
-.tags{display:flex;flex-wrap:wrap;gap:6px}
-.tags span{font-size:13px;padding:3px 9px;border-radius:12px;background:#124b58;color:var(--sideink)}
-h1{font-size:clamp(32px,4.6vw,46px);line-height:1.05;margin:0 0 8px;font-weight:800;letter-spacing:-.01em}
-.role{font-size:18px;font-weight:600;margin:0 0 4px}
-.focus{color:var(--mute);margin:0 0 18px}
-.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:2px solid var(--ink);border-bottom:1px solid var(--rule);margin:0 0 22px}
-.stats div{padding:10px 8px 10px 0}
-.stats b{display:block;font-size:30px;line-height:1.1;color:var(--acc);font-weight:800}
-.stats span{font-size:13px;color:var(--mute)}
-main h2{font-size:20px;font-weight:800;margin:28px 0 10px;padding-bottom:4px;border-bottom:1px solid var(--rule)}
-.lead{margin:0 0 12px;color:var(--mute);font-size:15px;max-width:70ch}
-.summary{max-width:70ch;margin:0}
-.job{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;margin:0 0 14px;break-inside:avoid}
-.job h3{font-size:16.5px;margin:0;font-weight:700}
-.job .when{font-size:14px;color:var(--mute);white-space:nowrap}
-.job .org{grid-column:1/-1;color:var(--mute);font-size:14.5px}
-.job ul{grid-column:1/-1;margin:4px 0 0;padding-left:18px}
-.job li{margin:2px 0}
-.grants{display:grid;gap:12px;margin:0 0 6px}
-.g{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;break-inside:avoid}
-.g b{font-weight:700}
-.g .amt{font-weight:800;color:var(--acc);white-space:nowrap}
-.g .meta{grid-column:1/-1;font-size:14px;color:var(--mute)}
-.g .track{grid-column:1/-1;height:6px;background:var(--chip);border-radius:3px}
-.g .fill{height:6px;background:var(--acc);border-radius:3px}
-.sub{font-size:14px;color:var(--mute);margin:14px 0 6px;font-weight:600}
-.proj{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.proj div{background:var(--chip);padding:12px 14px;border-radius:6px;break-inside:avoid}
-.proj b{display:block;margin-bottom:2px}
-.proj p{margin:0;font-size:14.5px;color:var(--mute)}
-/* research output timeline */
-.tl{margin:4px 0 0;break-inside:avoid}
-.lane{display:grid;grid-template-columns:9.5em minmax(0,1fr) 2.2em;align-items:center;border-top:1px solid var(--rule)}
-.lane:last-of-type{border-bottom:1px solid var(--rule)}
-.lane .nm{font-size:13.5px;font-weight:600;line-height:1.2;padding:6px 8px 6px 0;display:flex;gap:6px;align-items:center}
-.lane .nm i{width:10px;height:10px;border-radius:50%;flex:none}
-.lane .n{font-size:13px;color:var(--mute);text-align:right}
-.trk{position:relative;height:46px}
-.yl{position:absolute;top:0;bottom:0;width:1px;background:var(--rule)}
-.m{position:absolute;width:11px;height:11px;transform:translate(-50%,-50%);border:1.5px solid var(--bg);box-sizing:content-box}
-.m.cd{border-radius:50%}
-.m.pre{transform:translate(-50%,-50%) rotate(45deg);width:9px;height:9px}
-.m.art{border-radius:1px;width:10px;height:10px}
-.m.grant{clip-path:polygon(50% 0,100% 100%,0 100%);border:0;width:13px;height:12px}
-.axis{display:grid;grid-template-columns:9.5em minmax(0,1fr) 2.2em}
-.axis .ticks{position:relative;height:20px}
-.axis span{position:absolute;transform:translateX(-50%);font-size:12.5px;color:var(--mute);top:3px}
-.key{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--mute);margin:8px 0 0}
-.key span{display:inline-flex;align-items:center;gap:6px}
-.key .m{position:static;transform:none;background:var(--mute);border:0}
-.key .m.pre{transform:rotate(45deg)}
-.axis.tot{border-top:1px solid var(--rule);align-items:center}.axis.tot .nm{font-size:13px;color:var(--mute);padding:4px 8px 4px 0}.axis.tot .n{font-size:13px;color:var(--mute);text-align:right;font-weight:700}.axis.tot b{color:var(--acc);font-size:15px}.axis.tot .ticks{height:26px}
-.src{font-size:13px;color:var(--mute);margin:6px 0 0}
-/* code timeline */
-.yr{font-size:22px;font-weight:800;margin:16px 0 4px;color:var(--ink)}
-.code{list-style:none;margin:0;padding:0 0 0 18px;border-left:2px solid var(--rule)}
-.code li{position:relative;margin:0 0 10px;break-inside:avoid}
-.code li::before{content:"";position:absolute;left:-25px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--c);border:2px solid var(--bg)}
-.code .h{display:flex;flex-wrap:wrap;gap:2px 10px;align-items:baseline}
-.code .h b{font-weight:700}
-.code .d{font-size:13px;color:var(--mute)}
-.code .lg{font-size:12.5px;padding:1px 8px;border-radius:10px;background:var(--chip);color:var(--mute)}
-.code p{margin:1px 0 0;font-size:14.5px;color:var(--mute);max-width:72ch}
-/* publications */
-ol.pubs{margin:0;padding-left:22px}
-ol.pubs li{margin:0 0 9px;break-inside:avoid}
-.pubs .ti{font-weight:600}
-.pubs .au{display:block;font-size:14px;color:var(--mute)}
-.pubs .au b{color:var(--ink)}
-.pubs .vn{font-size:14px}
-.pubs .vn i{color:var(--acc);font-style:normal;font-weight:600}
-.pubs a{color:var(--mute);font-size:13.5px}
-.note{font-size:13px;color:var(--mute)}
-@media(max-width:600px){.hero{grid-template-columns:minmax(0,1fr) 104px;gap:14px;align-items:start}h1{font-size:29px}.role{font-size:16px}}
-@media(max-width:760px){.page{grid-template-columns:minmax(0,1fr)}aside{order:2}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.proj{grid-template-columns:minmax(0,1fr)}.lane,.axis{grid-template-columns:6.6em minmax(0,1fr) 1.8em}.lane .nm{font-size:12.5px}.lane .nm i{display:none}}
-@media (prefers-reduced-motion:no-preference){.m{transition:transform .15s}}
-@media print{
- @page{size:A4;margin:0}
- :root{color-scheme:light}
- body{font-size:10.5pt}
- .page{grid-template-columns:62mm minmax(0,1fr);min-height:auto}
- aside,.tags span,.proj div,.mono,.m,.code li::before,.g .fill,.lane .nm i{-webkit-print-color-adjust:exact;print-color-adjust:exact}
- aside{padding:12mm 7mm}main{padding:12mm 10mm}
-}
-</style>
 </head>
-<body>
-<div class="page">
-<aside>
-  <h2 style="margin-top:0">Contact and profiles</h2>
-  <ul>
-    <li><span class="k">Location</span>Sønderborg, Denmark</li>
-    <li><span class="k">LinkedIn</span><a href="https://www.linkedin.com/in/mohammadreza-jahanbakhsh-9972001a7">mohammadreza-jahanbakhsh</a></li>
-    <li><span class="k">Google Scholar</span><a href="https://scholar.google.com/citations?user=gFLbyOYAAAAJ&amp;hl=en">gFLbyOYAAAAJ</a></li>
-    <li><span class="k">ORCID</span><a href="https://orcid.org/0000-0001-5876-6189">0000-0001-5876-6189</a></li>
-    <li><span class="k">ResearchGate</span><a href="https://www.researchgate.net/profile/Mohammad-Jahanbakhsh-2">Mohammad-Jahanbakhsh-2</a></li>
-    <li><span class="k">GitHub</span><a href="https://github.com/mrezajbh">mrezajbh</a></li>
-  </ul>
-
-  <h2>Education</h2>
-  <ul>
-    <li><b>PhD</b>, Faculty of Engineering, University of Southern Denmark<span class="k">Nov 2025 – present</span></li>
-    <li><b>MEng, Chemical Engineering</b>, Shiraz University<span class="k">Jan 2017 – Nov 2020</span></li>
-    <li><b>BE, Chemical Engineering</b>, Sirjan University of Technology, grade A<span class="k">Oct 2012 – Sep 2016</span></li>
-  </ul>
-
-  <h2 id="skills">Research areas</h2>
-  <div class="tags">
-    <span>Non-thermal plasma</span><span>DBD reactors</span><span>Microwave plasma</span><span>CO2 capture and utilization</span><span>PEM electrolysis</span><span>PEM fuel cells</span><span>Power-to-X</span><span>Methanol synthesis</span><span>Ammonia synthesis</span><span>4E assessment</span><span>Hydrogen safety</span><span>Electricity markets</span>
+<body data-page="home">
+<a class="skip" href="#main">Skip to content</a>
+<header class="hdr" id="hdr"></header>
+<main id="main">
+<section class="hero" id="hero" aria-label="Interactive 3D lab">
+ <div class="left-fade"></div><div class="fade"></div>
+ <div class="ov"><div class="wrap">
+  <p class="eyebrow">PhD Fellow · University of Southern Denmark</p>
+  <h1>Mohammadreza Jahanbakhsh</h1>
+  <p class="role">Chemical engineer working on Power-to-X systems</p>
+  <p class="lede">Non-thermal plasma, CO2 capture and utilization, and electrolysis systems for green hydrogen and Power-to-X.</p>
+  <div class="btns"><a class="btn pri" href="projects.html">Explore projects <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a><a class="btn" href="publications.html">Publications</a></div>
+ </div></div>
+ <aside class="hud" id="hud" aria-label="3D scene controls">
+  <div class="box">
+   <button class="toggle" type="button" aria-expanded="true">Explore the 3D lab <span aria-hidden="true">▾</span></button>
+   <p class="ttl"><span>Explore the 3D lab</span><span>4 units</span></p>
+   <div class="body">
+    <ul></ul>
+    <div class="info" hidden aria-live="polite"></div>
+    <div class="tools"><button type="button" data-m="explode" aria-pressed="false">Explode</button><button type="button" data-m="xray" aria-pressed="false">X-ray</button><button type="button" data-m="reset">Reset</button></div>
+    <p class="hint">Drag to orbit · click a unit · illustrative, not to scale</p>
+   </div>
   </div>
+ </aside>
+</section>
 
-  <h2>Simulation and CAD</h2>
-  <div class="tags"><span>Aspen Plus</span><span>Aspen HYSYS</span><span>Aspen Adsorption</span><span>COMSOL</span><span>ANSYS FLUENT</span><span>AutoCAD Plant 3D</span><span>FreeCAD</span><span>COMFAR</span></div>
+<section class="sec"><div class="wrap">
+ <div id="stats"></div>
+</div></section>
 
-  <h2>Programming and ML</h2>
-  <div class="tags"><span>Python</span><span>Julia</span><span>MATLAB</span><span>TensorFlow / Keras</span><span>scikit-learn</span><span>Gurobi</span><span>Deep neural networks</span><span>LSTM</span><span>CRNN</span><span>PINN</span><span>XGBoost</span><span>DNN-embedded MILP</span><span>BOLSIG+ / LXCat</span><span>ExerPy / TESPy</span></div>
-  <p class="k" style="margin:8px 0 0">Passed the LinkedIn Skill Assessment in Machine Learning.</p>
+<section class="sec tight"><div class="wrap">
+ <div class="sec-hd"><div><span class="num">01 / RESEARCH</span><h2>Research themes</h2></div><a class="btn" href="research.html">All research</a></div>
+ <div class="themes" id="themes"></div>
+</div></section>
 
-  <h2>Courses and certificates</h2>
-  <ul>
-    <li>Plasma gas conversion for CCU, Prof. Annemie Bogaerts<span class="k">CAPTURE Academy</span></li>
-    <li>Building and Deploying Deep Learning Applications with TensorFlow<span class="k">LinkedIn Learning</span></li>
-    <li>Researcher Academy certificate</li>
-    <li>Advanced Grammar<span class="k">LinkedIn Learning</span></li>
-  </ul>
+<section class="sec"><div class="wrap">
+ <div class="sec-hd"><div><span class="num">02 / PROJECTS</span><h2>Selected projects</h2></div><a class="btn" href="projects.html">All projects</a></div>
+ <div class="cards" id="featured"></div>
+</div></section>
 
-  <h2>Laboratory</h2>
-  <div class="tags"><span>Plasma reactor operation</span><span>Plasma treatment</span><span>Catalyst synthesis</span><span>EDAX</span><span>Neutron imaging</span></div>
+<section class="sec tight"><div class="wrap">
+ <div class="sec-hd"><div><span class="num">03 / LATEST</span><h2>Latest journal articles</h2></div><a class="btn" href="publications.html">All publications</a></div>
+ <div class="rows" id="latest"></div>
+</div></section>
 
-  <h2>Languages</h2>
-  <ul>
-    <li>Persian<span class="k">Native or bilingual</span></li>
-    <li>English<span class="k">Professional working proficiency</span></li>
-  </ul>
-</aside>
-
-<main>
-  <header class="hero">
-    <div>
-      <h1>Mohammadreza Jahanbakhsh</h1>
-      <p class="role">PhD Fellow, University of Southern Denmark (SDU)</p>
-      <p class="focus">Non-thermal plasma, CO2 capture and utilization, and electrolysis systems for green hydrogen and Power-to-X.</p>
-    </div>
-    <img src="photo.jpg" alt="Mohammadreza Jahanbakhsh in a hard hat and safety vest at a process plant" width="480" height="600">
-  </header>
-
-  <div class="stats">
-    <div><b>8</b><span>journal articles, 4 as first author</span></div>
-    <div><b>8</b><span>SSRN preprints and reviews</span></div>
-    <div><b>DKK 400k</b><span>from 4 grants</span></div>
-    <div><b>12</b><span>public GitHub repositories</span></div>
-  </div>
-  <nav class="nav" aria-label="Sections"><a href="#experience">Experience</a><a href="#grants-h">Grants</a><a href="#output">Research output</a><a href="#code-h">Code</a><a href="#publications">Publications</a><a href="#skills">Skills</a></nav>
-
-  <h2>Profile</h2>
-  <p class="summary">Chemical engineer and PhD fellow at SDU working on Power-to-X systems. Master's research at Shiraz University covered catalyst synthesis and CO2 decomposition in a plasma reactor. Works across process simulation (ANSYS FLUENT, COMSOL, Aspen, AutoCAD Plant 3D) and Python, including convolutional recurrent neural networks (CRNN) and physics-informed neural networks (PINN). Has published multiple journal papers and presented at international conferences.</p>
-
-  <h2 id="experience">Experience</h2>
-  <div id="jobs"></div>
-
-  <h2 id="grants-h">Grants: DKK 400,000 in total</h2>
-  <div class="grants" id="grants"></div>
-  <p class="sub">Research campaign</p>
-  <div class="proj">
-    <div><b>Neutron imaging beamtime, Paul Scherrer Institute</b><p>Plasma DBD reactor experiments at the ICON (Imaging with Cold Neutrons) beamline.</p></div>
-  </div>
-
-  <h2 id="output">Research output, 2020 to 2026</h2>
-  <p class="lead" id="tllead">Every article, preprint, code release and grant, placed by date and grouped by research theme.</p>
-  <div class="tl" id="tl" role="img" aria-label="Timeline of research output by theme from 2020 to 2026"></div>
-  <div class="key">
-    <span><i class="m art"></i>Journal article</span>
-    <span><i class="m pre"></i>SSRN preprint</span>
-    <span><i class="m cd"></i>Code release</span>
-    <span><i class="m grant"></i>Grant</span>
-  </div>
-  <p class="src">Dates: DOI registration in Crossref for papers, first Git commit for code, grant date for grants.</p>
-
-  <h2 id="code-h">Open-source code, 2023 to 2026</h2>
-  <p class="lead">From single-file calculators in 2023–2024 to tested, versioned Python packages in 2026. All on <a href="https://github.com/mrezajbh">github.com/mrezajbh</a>.</p>
-  <div id="code"></div>
-
-  <h2 id="publications">Publications</h2>
-  <p class="sub">Journal articles</p>
-  <ol class="pubs" id="pubs"></ol>
-  <p class="sub">Preprints and reviews (SSRN)</p>
-  <ol class="pubs" id="pre"></ol>
-  <p class="sub">Other open work</p>
-  <div class="proj">
-    <div><b>Multi-layer DBD module for plasma water splitting</b><p>FreeCAD design with 175 parts, 36 discharge gaps and about 3.67 L active volume; STEP file released openly.</p></div>
-    <div><b>MILP planning of stand-alone microgrids</b><p>Extension of Wu et al. (IEEE Trans. Smart Grid, 2021) with weather scenarios and fuel-cell units, solved in Gurobi.</p></div>
-  </div>
-  <p class="note">Author lists and DOIs from Crossref; highlights from each paper's abstract or the author's summary. Full profile on <a href="https://scholar.google.com/citations?user=gFLbyOYAAAAJ&amp;hl=en">Google Scholar</a> and <a href="https://orcid.org/0000-0001-5876-6189">ORCID</a>.</p>
+<section class="sec"><div class="wrap">
+ <div class="cta rv"><p class="eyebrow">Get in touch</p><h2>Find me on LinkedIn, Google Scholar, ORCID and GitHub.</h2><div class="btns" style="margin-top:24px"><a class="btn pri" href="contact.html">Contact and profiles</a><a class="btn" href="cv.html">View CV</a></div></div>
+</div></section>
 </main>
-</div>
-
-<script>
-{
-const TOP={plasma:["Plasma","var(--t-plasma)"],h2:["Hydrogen and electrochemistry","var(--t-h2)"],co2:["CO2 capture and utilization","var(--t-co2)"],proc:["Process design and techno-economics","var(--t-proc)"],energy:["Energy systems and markets","var(--t-energy)"],other:["Other","var(--t-other)"]};
-const SHORT={plasma:"Plasma",h2:"Hydrogen",co2:"CO2",proc:"Process and TEA",energy:"Energy systems",other:"Other"};
-
-const jobs=[
- {t:"PhD Fellow",o:"University of Southern Denmark, Sønderborg, Denmark",w:"Nov 2025 – present",b:["Experimental catalytic synthesis of sustainable fuels and integration of Power-to-X plants with district heating networks.","Operates dielectric barrier discharge (DBD) plasma reactors in the Power-to-X Lab at CIM, SDU Energy Systems.","Ran neutron-imaging experiments on a plasma DBD reactor at the ICON beamline, Paul Scherrer Institute."]},
- {t:"Researcher, doctoral position",o:"Koç University, Istanbul, Türkiye · ProSafe Doctoral Network for Improved Process Safety",w:"Oct 2024 – Sep 2025",b:["Supervised by Prof. Can Erkey and Prof. Erdal Aydin.","Developed an AI-based safety model for electrolysis systems and a Python consequence model for hydrogen tank explosions (fireball, thermal radiation, blast wave, fragments).","Built a semi-empirical model and a DNN-embedded MILP optimization framework for CeO2–TiC/Nafion PEMFC membranes (International Journal of Hydrogen Energy, 2026)."]},
- {t:"Freelance Researcher and Process Engineer",o:"Self-employed, Iran",w:"Apr 2020 – Jun 2024",b:["Process modeling and research projects with Aspen Plus, machine learning, deep neural networks and fuel-cell modeling."]},
- {t:"Science Teacher",o:"High schools, Isfahan, Iran",w:"Jun 2020 – Sep 2023",b:[]},
- {t:"Research Assistant",o:"Shiraz University, Shiraz, Iran",w:"Oct 2018 – Nov 2019",b:["Non-thermal plasma (DBD) CO2 splitting experiments, plasma treatment and EDAX characterization."]}
-];
-
-const grants=[
- ["Rapid cooling and heat recovery for electrified CO₂-to-CO conversion at SDU-CIM","Fabrikant Mads Clausens Fond",150000,"Granted 31 Aug 2026","2026-08-31","co2"],
- ["Dual-Injection Microwave Plasma Reactor for CO₂-to-Syngas and Green Methanol Precursors","SDU Climate Cluster",100000,"Granted 1 Mar 2026","2026-03-01","plasma"],
- ["From Char to Benchmark Adsorbent for Carbon Capture, Using Efficient Electrified Microwave Heating for Produce and Regenerate Bio-Based Adsorbents","SDU RIO Commercialisation",75000,"Granted 1 Jun 2026","2026-06-01","co2"],
- ["Electrifying Carbon Transformation: Microwave-Driven CO Production from CO₂ and Green Hydrogen","SDU RIO Commercialisation",75000,"1 Jan 2026 – 31 Dec 2026","2026-01-01","co2"]
-];
-
-// [title, authors, journal, volume/pages, year, doi, crossref date, theme]
-const pubs=[
- ["Plasma-Driven Carbon dioxide-to-Methanol via Non-thermal Plasma Reverse Water Gas Shift Reactor with Heat Recovery: A 4E Assessment of an Integrated Cogeneration System","M. Jahanbakhsh, M. Piroozmand, A. Khosravi","Energy Conversion and Management","365, 121765","2026","10.1016/j.enconman.2026.121765","2026-06-09","plasma","73.33% energy and 30.34% exergy efficiency, 0.27 kg/s methanol, over 99.8% CO2 capture and a 5.57-year payback."],
- ["Modeling and machine learning driven optimization of performance of CeO2–TiC-enhanced Nafion membranes in PEMFC","M. Jahanbakhsh, E. Aydin, M. Vinothkannan, C. Erkey","International Journal of Hydrogen Energy","238, 154945","2026","10.1016/j.ijhydene.2026.154945","2026-05-07","h2","Best design at 2.0 wt% CeO2–TiC, 90 °C and 100% RH: 0.252 W cm⁻² power density, 51.66% efficiency and about 1.16 × 10⁻⁸ mol cm⁻² s⁻¹ H2 crossover."],
- ["Thermoeconomic evaluation of a geothermal-driven polygeneration system with PEM electrolysis and non-thermal plasma ammonia synthesis","M. Jahanbakhsh, M. Piroozmand, A. Khosravi","Energy Conversion and Management","356, 121347","2026","10.1016/j.enconman.2026.121347","2026-03-12","plasma","40.60% thermal, 16.61% electrical and 42.63% exergy efficiency; baseline levelized cost of ammonia about 7.6 $/kg."],
- ["Co-production of hydrogen, power, and liquid carbon dioxide in an integrated methane partial oxidation plant with zero-direct-emission: Thermodynamic and economic assessment","M. Piroozmand, M. Jahanbakhsh, A. Hafizi","International Journal of Hydrogen Energy","205, 153267","2026","10.1016/j.ijhydene.2025.153267","2026-01-07","proc","From 25 MW of fuel: 1,164 kW net power, 487.5 kg/h H2 and 4,851 kg/h liquid CO2 at 66.03% thermal and 64.58% exergy efficiency; 8.54-year payback."],
- ["Development, simulation, and 4E assessment of a next-generation sorption-enhanced chemical looping system for hydrogen production from hybrid fossil–bio resources","M. Piroozmand, M.R. Jahanbakhsh, A. Hafizi","Chemical Engineering Research and Design","225, 303–320","2026","10.1016/j.cherd.2025.12.015","2025-12-09","proc","24.96% energy and 22.24% exergy efficiency, 4.5-year payback and an NPV of 1,625 M$."],
- ["4E analysis of a new poly-generation system based on cryogenic biogas upgrading (CBU) with LNG cold energy and near zero emission methanol generation","M. Piroozmand, M.R. Jahanbakhsh, A. Hafizi","Applied Thermal Engineering","280, 128317","2025","10.1016/j.applthermaleng.2025.128317","2025-09-14","proc","99% CH4 recovery from corn-cob biogas, 22.12% thermal and 51.3% exergy efficiency, 0.00118 kg/kWh specific emission."],
- ["Polyurethane foam: A novel support for metal oxide packing used in the non-thermal plasma decomposition of CO2","H. Taghvaei, E. Pirzadeh, M. Jahanbakhsh, O. Khalifeh, M.R. Rahimpour","Journal of CO2 Utilization","44, 101398","2021","10.1016/j.jcou.2020.101398","2020-12-24","plasma","Certain coatings on the polyurethane-foam packing gave up to 203% enhancement in conversion and energy efficiency."],
- ["Low-Temperature CO2 Splitting in a Noncatalytic Dielectric-Barrier Discharge Plasma: Effect of Operational Parameters with a New Strategy of Experimentation","M.R. Jahanbakhsh, H. Taghvaei, O. Khalifeh, M. Ghanbari, M.R. Rahimpour","Energy & Fuels","34, 14321–14332","2020","10.1021/acs.energyfuels.0c02116","2020-09-28","plasma",""]
-];
-
-const pre=[
- ["When Cheap Electricity Is No Longer Cheap: A Market-depth Test for Price-taking Electricity Optimization","M.R. Jahanbakhsh","2026","10.2139/ssrn.7014178","2026-07-20","energy","A 1,000 MWh order moved the clearing price by a median 3.775 €/MWh (95th percentile 17.524); ignoring it understated weekly cost by 8.44%, and the cheapest hour reversed on 42.9% of days."],
- ["Physics-Informed Machine Learning for CO₂ Loading in Aqueous Amines and Adsorption on Amine-Impregnated Solids","M.R. Jahanbakhsh","2026","10.2139/ssrn.6743562","2026-07-29","co2","Leakage-controlled workflow with leave-one-DOI-out validation on the ccs-98 amine benchmark (98 molecules) and a 2025 amine-impregnated adsorbent dataset; XGBoost model spans direct-air capture to flue gas."],
- ["Advances in Fuel Cell Stack Level Correlations and Formulations: A Review of Recent Research","M.R. Jahanbakhsh","2025","10.2139/ssrn.5249582","2025-05-14","h2",""],
- ["Consequence Analysis of a Hydrogen Tank Explosion","M.R. Jahanbakhsh","2025","10.2139/ssrn.5241668","2025-05-07","h2","Python model of fireball size and duration, thermal-radiation footprint, blast-wave decay and fragment trajectories for hydrogen-vessel ruptures."],
- ["Vapor-Liquid Equilibrium Modeling: A Comparative Study Using NRTL, Wilson, and UNIFAC Models","M.R. Jahanbakhsh","2025","10.2139/ssrn.5206429","2025-05-06","proc","NRTL, Wilson and UNIFAC with differential-evolution parameter fitting; P–x–y and x–y diagrams align with experimental data."],
- ["Optimal Renewable Energy System for e-Methanol Production: A Case Study for Denmark","M.R. Jahanbakhsh","2025","10.2139/ssrn.5184752","2025-04-15","energy","Least-cost system: 50% wind, 33.3% plasma units, 12.5% solar PV, 3.9% electrolyzers and 0.3% battery, from a Gurobi linear model with seasonal representative days."],
- ["Techno-Economic Analysis of Renewable Energy-Powered Ammonia Production","M.R. Jahanbakhsh","2025","10.2139/ssrn.5166467","2025-03-05","energy","LCOA of 103.79 USD/ton with 212,923 kW wind, 85,169 kW solar, 145,370 kW electrolyzer, 19,096 kWh battery and 237,339 kg H2 storage."],
- ["A Cutting-Edge Approach: Leveraging Deep Learning Sequence Model for Simultaneous CO2 In-Situ Utilization in a Highly Efficient Hydrogen Generation Novel Process","M. Piroozmand, M.R. Jahanbakhsh, A. Hafizi","2024","10.2139/ssrn.4778877","2024-03-30","co2",""]
-];
-
-// [name, first commit, language, description, theme, url]
-const G="https://github.com/mrezajbh/";
-const P=G+"mrezajbh/blob/main/";
-const code=[
- ["tradefundcrypto","2023-04-01","Python","Crypto trading script that weighs fundamental parameters.","other",G+"tradefundcrypto"],
- ["Drift–diffusion plasma model","2024-03-19","MATLAB","1D drift–diffusion of electrons and ions in an argon discharge with ionization and recombination.","plasma",G+"Plasma/blob/main/Drift_diffusion_MRJ.m"],
- ["CO2CAPTURE","2024-03-20","Python","CO2 capture cost calculator with sensitivity analysis; techno-economic notebook added Jul 2024.","co2",G+"CO2CAPTURE"],
- ["Compressor sizing and capex","2024-03-20","Python","Compressor sizing and capital-cost estimate across gas properties.","proc",P+"Compressor%20sizing%20and%20capex"],
- ["AspenDeepSeq","2024-03-31","Python","Neural-network and random-forest surrogates trained on Aspen Plus results.","co2",P+"AspenDeepSeq"],
- ["Amine CO2 solubility","2024-04-10","Python","Equilibrium model of CO2 solubility in MDEA/PZ blends.","co2",P+"AmineCO2%20Solubility"],
- ["Separation vessel design","2024-04-13","Python","Interactive L/D sizing of separation vessels.","proc",P+"separation_vessel"],
- ["MEA ion speciation","2024-04-20","Python","Interpolation of MEAH⁺, MEACOO⁻ and HCO3⁻ concentrations from experimental CO2-loaded MEA data.","co2",P+"o2amiveMEA"],
- ["electrolyzermlp","2024-05-17","Jupyter","MLP and LSTM models trained on a 5,000-point simulated PEM electrolyzer dataset.","h2",G+"electrolyzermlp"],
- ["reactor","2024-06-03","Jupyter","Multi-component fuel oxidation reactor simulator with kinetics and adsorption terms.","proc",G+"reactor"],
- ["crossover","2025-08-20","Julia","Hydrogen and oxygen crossover and supersaturation model for PEM electrolyzer membranes.","h2",G+"crossover"],
- ["PEM electrolyzer model","2025-11-13","Python","Advanced PEM water electrolyzer model after Franz et al. (2023) with adaptive mesh refinement and a Jacobian-free Newton–Krylov solver.","h2",P+"pem_electrolyzer_complete.py"],
- ["IPOM_IJHE","2025-12-19","Jupyter","Equipment cost and plant-wide economic analysis for the IPOM process (International Journal of Hydrogen Energy, 2026).","proc",G+"IPOM_IJHE"],
- ["ECM_plama_ammonia","2026-01-15","Jupyter","Equipment sizing for PEM electrolysis plus DBD plasma ammonia synthesis (Energy Conversion and Management, 2026).","plasma",G+"ECM_plama_ammonia"],
- ["ECM_methanol","2026-05-28","Python","Code for the plasma CO2-to-methanol cogeneration paper (Energy Conversion and Management, 2026).","plasma",G+"ECM_methanol"],
- ["Biogas-Power-to-Jet-Fuel","2026-06-26","Python","Techno-economic model of a biogas and alkaline-electrolysis power-to-liquids plant with Fischer–Tropsch jet fuel and district-heat sales.","proc",G+"Biogas-Power-to-Jet-Fuel-"],
- ["OMIE price-maker model v3","2026-06-28","Python","Price-responsive clearing model behind the “When Cheap Electricity Is No Longer Cheap” paper; reproduces v2 byte for byte.","energy",P+"README_v3.md"],
- ["Plasma H₂ Parameter Toolkit","2026-07-30","Python","Links plasma operating points to E/N and electron energy channels with BOLSIG+ and LXCat; CI-tested, MIT licence.","plasma",G+"Plasma"],
- ["aspen-energy-exergy","2026-11-19","Python","Energy and exergy balances from saved Aspen Plus results with ExerPy and TESPy; v0.5.1, GPL-3.0.","proc",G+"aspen-energy-exergy"]
-];
-
-const e=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const $=id=>document.getElementById(id);
-const MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
-const fmt=d=>{const[y,m,dd]=d.split("-").map(Number);return MON[m-1]+" "+y};
-const bold=a=>e(a).replace(/(M\.\s?(?:R\.\s?)?Jahanbakhsh)/g,"<b>$1</b>");
-
-$("jobs").innerHTML=jobs.map(j=>`<div class="job"><h3>${e(j.t)}</h3><span class="when">${e(j.w)}</span><span class="org">${e(j.o)}</span>${j.b.length?`<ul>${j.b.map(x=>`<li>${e(x)}</li>`).join("")}</ul>`:""}</div>`).join("");
-
-$("grants").innerHTML=grants.map(g=>`<div class="g"><b>${e(g[0])}</b><span class="amt">DKK ${g[2].toLocaleString("en-US")}</span><span class="meta">${e(g[1])} · ${e(g[3])}</span><div class="track"><div class="fill" style="width:${g[2]/1500}%"></div></div></div>`).join("");
-
-$("pubs").innerHTML=pubs.map(p=>`<li><span class="ti">${e(p[0])}</span><span class="au">${bold(p[1])}</span><span class="vn"><i>${e(p[2])}</i> ${e(p[3])} (${e(p[4])}) · <a href="https://doi.org/${e(p[5])}">doi.org/${e(p[5])}</a></span>${p[8]?`<span class="kr">${e(p[8])}</span>`:""}</li>`).join("");
-$("pre").innerHTML=pre.map(p=>`<li><span class="ti">${e(p[0])}</span><span class="au">${bold(p[1])}</span><span class="vn"><i>SSRN</i> (${e(p[2])}) · <a href="https://doi.org/${e(p[3])}">doi.org/${e(p[3])}</a></span>${p[6]?`<span class="kr">${e(p[6])}</span>`:""}</li>`).join("");
-
-// code timeline, oldest first, grouped by year
-const byYear={};code.forEach(c=>{(byYear[c[1].slice(0,4)]??=[]).push(c)});
-$("code").innerHTML=Object.keys(byYear).sort().map(y=>`<div class="yr">${y}</div><ul class="code">${byYear[y].map(c=>`<li style="--c:${TOP[c[4]][1]}"><div class="h"><b><a href="${e(c[5])}">${e(c[0])}</a></b><span class="d">${fmt(c[1])} · ${e(TOP[c[4]][0])}</span><span class="lg">${e(c[2])}</span></div><p>${e(c[3])}</p></li>`).join("")}</ul>`).join("");
-
-// research output timeline
-const T0=Date.UTC(2020,0,1),T1=Date.UTC(2027,0,1);
-const pos=d=>{const[y,m,dd]=d.split("-").map(Number);return (Date.UTC(y,m-1,dd)-T0)/(T1-T0)*100};
-const items=[
- ...pubs.map(p=>({t:p[7],d:p[6],k:"art",n:p[2]+": "+p[0]})),
- ...pre.map(p=>({t:p[5],d:p[4],k:"pre",n:"SSRN: "+p[0]})),
- ...code.map(c=>({t:c[4],d:c[1],k:"cd",n:"Code: "+c[0]})),
- ...grants.map(g=>({t:g[5],d:g[4],k:"grant",n:"Grant: "+g[0]}))
-];
-const order=["plasma","h2","co2","proc","energy","other"];
-const yrs=[2020,2021,2022,2023,2024,2025,2026,2027];
-const lanes=order.map(t=>{
- const its=items.filter(i=>i.t===t).sort((a,b)=>a.d<b.d?-1:1);
- const placed=[];
- const marks=its.map(i=>{const x=pos(i.d);let lv=0;while(placed.some(p=>p.lv===lv&&Math.abs(p.x-x)<1.7))lv++;placed.push({x,lv});const off=[0,-12,12,-6,6][lv%5];return `<i class="m ${i.k}" style="left:${x.toFixed(2)}%;top:calc(50% + ${off}px);background:${TOP[t][1]}" title="${e(fmt(i.d)+" · "+i.n)}"></i>`}).join("");
- return `<div class="lane"><div class="nm"><i style="background:${TOP[t][1]}"></i>${e(SHORT[t])}</div><div class="trk">${yrs.map(y=>`<span class="yl" style="left:${pos(y+"-01-01")}%"></span>`).join("")}${marks}</div><div class="n">${its.length}</div></div>`;
-}).join("");
-const per={};items.forEach(i=>{const y=i.d.slice(0,4);per[y]=(per[y]||0)+1});
-$("tl").innerHTML=lanes+`<div class="axis"><div></div><div class="ticks">${yrs.slice(0,-1).map(y=>`<span style="left:${(pos(y+"-07-01")).toFixed(2)}%">${y}</span>`).join("")}</div><div></div></div><div class="axis tot"><div class="nm">Items per year</div><div class="ticks">${yrs.slice(0,-1).map(y=>`<span style="left:${(pos(y+"-07-01")).toFixed(2)}%"><b>${per[y]||0}</b></span>`).join("")}</div><div class="n">${items.length}</div></div>`;
-$("tllead").textContent=`Every article, preprint, code release and grant, placed by date and grouped by research theme: ${per["2020"]||0} items in 2020, ${per["2024"]||0} in 2024, ${per["2025"]||0} in 2025 and ${per["2026"]||0} in 2026.`;
-
-}
+<footer class="ftr" id="ftr"></footer>
+<script type="module" src="assets/js/site.js"></script>
+<script type="module">
+import {mountHome} from "./assets/js/scene.js";
+const host=document.getElementById("hero");
+const go=()=>mountHome(host,document.getElementById("hud"));
+("requestIdleCallback" in window)?requestIdleCallback(go,{timeout:600}):setTimeout(go,50);
 </script>
 </body>
 </html>
