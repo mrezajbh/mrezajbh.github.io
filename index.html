@@ -44,51 +44,42 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="hdr" id="hdr"></header>
 <main id="main">
-<section class="hero" id="hero" aria-label="Interactive 3D lab of reactor CAD designs">
- <div class="left-fade"></div><div class="fade"></div>
- <div class="ov"><div class="wrap">
-  <p class="eyebrow">PhD Fellow · University of Southern Denmark</p>
-  <h1>Mohammadreza Jahanbakhsh</h1>
-  <p class="role">Chemical engineer working on Power-to-X systems</p>
-  <p class="lede">Non-thermal plasma, CO2 capture and utilization, and electrolysis systems for green hydrogen and Power-to-X.</p>
-  <div class="btns"><a class="btn pri" href="projects.html">Explore projects <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a><a class="btn" href="publications.html">Publications</a></div>
- </div></div>
- <aside class="hud" id="hud" aria-label="3D scene controls">
-  <div class="box">
-   <button class="toggle" type="button" aria-expanded="true">Explore the 3D lab <span aria-hidden="true">▾</span></button>
-   <p class="ttl"><span>Reactor CAD lab</span><span>8 designs</span></p>
-   <div class="body">
-    <ul></ul>
-    <div class="info" hidden aria-live="polite"></div>
-    <div class="tools"><button type="button" data-m="explode" aria-pressed="false">Explode</button><button type="button" data-m="xray" aria-pressed="false">X-ray</button><button type="button" data-m="play">Pause</button><button type="button" data-m="reset">Reset</button></div>
-    <p class="hint">Drag to orbit · pick a design to bring it to the front · models are scaled to fit the plinth; real sizes are in the details</p>
-   </div>
+<section class="intro" id="intro" aria-label="Introduction">
+ <div class="intro-bg" aria-hidden="true"><div class="floor"></div><div class="glow"></div></div>
+ <div class="wrap intro-grid">
+  <div class="intro-txt">
+   <p class="eyebrow">PhD Fellow · University of Southern Denmark</p>
+   <h1>Mohammadreza Jahanbakhsh</h1>
+   <p class="role">Chemical engineer working on Power-to-X systems</p>
+   <p class="lede">Non-thermal plasma, CO2 capture and utilization, and electrolysis systems for green hydrogen and Power-to-X.</p>
+   <div class="btns"><a class="btn pri" href="research.html">Research <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a><a class="btn" href="publications.html">Publications</a><a class="btn" href="cv.html">CV</a></div>
+   <ul class="intro-links" id="ilinks" aria-label="Profiles"></ul>
   </div>
- </aside>
+  <figure class="intro-photo">
+   <div class="ph"><img src="assets/img/photo.jpg" alt="Mohammadreza Jahanbakhsh in a hard hat and safety vest at a process plant" width="480" height="600" fetchpriority="high"><i class="cm tl"></i><i class="cm tr"></i><i class="cm bl"></i><i class="cm br"></i></div>
+   <figcaption><span>Sønderborg, Denmark</span><span>SDU</span></figcaption>
+  </figure>
+ </div>
+ <div class="wrap"><div id="stats"></div></div>
 </section>
-
-<section class="sec"><div class="wrap">
- <div id="stats"></div>
-</div></section>
 
 <section class="sec tight"><div class="wrap">
  <div class="sec-hd"><div><span class="num">01 / RESEARCH</span><h2>Research themes</h2></div><a class="btn" href="research.html">All research</a></div>
  <div class="themes" id="themes"></div>
 </div></section>
 
-<section class="sec"><div class="wrap">
- <div class="sec-hd"><div><span class="num">02 / CAD LAB</span><h2>Reactor designs in 3D</h2></div><a class="btn" href="designs.html">All designs</a></div>
- <div class="cards" id="cadcards"></div>
-</div></section>
-
 <section class="sec tight"><div class="wrap">
- <div class="sec-hd"><div><span class="num">03 / PROJECTS</span><h2>Selected projects</h2></div><a class="btn" href="projects.html">All projects</a></div>
+ <div class="sec-hd"><div><span class="num">02 / PROJECTS</span><h2>Selected projects</h2></div><a class="btn" href="projects.html">All projects</a></div>
  <div class="cards" id="featured"></div>
 </div></section>
 
 <section class="sec tight"><div class="wrap">
- <div class="sec-hd"><div><span class="num">04 / LATEST</span><h2>Latest journal articles</h2></div><a class="btn" href="publications.html">All publications</a></div>
+ <div class="sec-hd"><div><span class="num">03 / LATEST</span><h2>Latest journal articles</h2></div><a class="btn" href="publications.html">All publications</a></div>
  <div class="rows" id="latest"></div>
+</div></section>
+
+<section class="sec tight"><div class="wrap">
+ <a class="card frame cadstrip rv" href="designs.html"><span class="cs-txt"><span class="num">CAD LAB</span><b>Reactor designs in 3D</b><span class="cs-d">Interactive CAD of my reactor designs, including reconstructions of published reactors. Rotate, cut and explode them in the browser.</span><span class="go">Open the CAD lab →</span></span><span class="cs-th" id="cadthumbs"></span></a>
 </div></section>
 
 <section class="sec"><div class="wrap">
@@ -97,12 +88,5 @@
 </main>
 <footer class="ftr" id="ftr"></footer>
 <script type="module" src="assets/js/site.js"></script>
-<script type="module">
-import {mountLab} from "./assets/js/cad.js";
-import {DESIGNS,FAMILIES} from "./assets/js/designs.js";
-const host=document.getElementById("hero");
-const go=()=>mountLab(host,document.getElementById("hud"),DESIGNS,{families:FAMILIES});
-("requestIdleCallback" in window)?requestIdleCallback(go,{timeout:600}):setTimeout(go,50);
-</script>
 </body>
 </html>

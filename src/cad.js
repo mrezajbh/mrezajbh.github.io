@@ -428,8 +428,8 @@ export function mountLab(host,hud,designs,opts={}){
   if(camera.position.distanceTo(home().p)>0.05&&!auto){const h=home();fly(h.p,h.t)}
   const d=slots[sel].d;info.hidden=false;
   const env=d.envelope?`${d.envelope.join(" × ")} mm`:"";
-  info.innerHTML=`<h3></h3><p class="k"></p><p class="t"></p><a href="design.html?id=${encodeURIComponent(d.id)}">Open in the CAD lab →</a>`;
-  info.querySelector("h3").textContent=d.title;info.querySelector(".k").textContent=[d.kind,env&&`envelope ${env}`].filter(Boolean).join(" · ");info.querySelector(".t").textContent=d.short;
+  info.innerHTML=`<h3></h3><p class="k"></p><p class="t"></p><a href="design.html?id=${encodeURIComponent(d.id)}"></a>`;
+  info.querySelector("h3").textContent=d.title;info.querySelector(".k").textContent=[d.kind,env&&`envelope ${env}`].filter(Boolean).join(" · ");info.querySelector(".t").textContent=d.short;info.querySelector("a").textContent=opts.link||"Open in the CAD lab →";
   ticks.add(tk);req();
  }
  function fly(p,t){if(reduce){camera.position.copy(p);controls.target.copy(t);req();return}tw={p0:camera.position.clone(),t0:controls.target.clone(),p1:p,t1:t,s:performance.now(),d:1000};ticks.add(tk)}

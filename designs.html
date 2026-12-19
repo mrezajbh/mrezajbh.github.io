@@ -20,12 +20,28 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="hdr" id="hdr"></header>
 <main id="main">
-<header class="page-hd grid-fade"><div class="wrap">
- <p class="eyebrow">CAD lab</p>
- <h1>Reactor designs in 3D</h1>
- <p class="lede">Interactive CAD of plasma and microwave reactor designs, converted from the original STEP assemblies with their part names and colours. Rotate, cut, explode and inspect every part. Reconstructions of published reactors are credited to their source papers.</p>
-</div></header>
-<section class="sec"><div class="wrap">
+<section class="hero lab" id="hero" aria-label="CAD lab: a turning carousel of the reactor designs">
+ <div class="left-fade"></div><div class="fade"></div>
+ <div class="ov"><div class="wrap">
+  <p class="eyebrow">CAD lab</p>
+  <h1>Reactor designs in 3D</h1>
+  <p class="lede">Interactive CAD of plasma and microwave reactor designs, converted from the original STEP assemblies with their part names and colours. Reconstructions of published reactors are credited to their source papers.</p>
+  <div class="btns"><a class="btn pri" href="#all">All designs <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3v10M4 9l4 4 4-4"/></svg></a></div>
+ </div></div>
+ <aside class="hud" id="hud" aria-label="3D scene controls">
+  <div class="box">
+   <button class="toggle" type="button" aria-expanded="true">Explore in 3D <span aria-hidden="true">▾</span></button>
+   <p class="ttl"><span>Reactor CAD lab</span><span>8 designs</span></p>
+   <div class="body">
+    <ul></ul>
+    <div class="info" hidden aria-live="polite"></div>
+    <div class="tools"><button type="button" data-m="explode" aria-pressed="false">Explode</button><button type="button" data-m="xray" aria-pressed="false">X-ray</button><button type="button" data-m="play">Pause</button><button type="button" data-m="reset">Reset</button></div>
+    <p class="hint">Drag to orbit · pick a design to bring it to the front · models are scaled to fit the plinth; real sizes are in the details</p>
+   </div>
+  </div>
+ </aside>
+</section>
+<section class="sec" id="all"><div class="wrap">
  <div class="chips" id="dfilter" role="group" aria-label="Filter by reactor type" style="margin:0 0 28px"></div>
  <div class="cards dgrid" id="dgrid"></div>
  <p class="muted mono" style="font-size:12px;margin-top:28px">Models are converted from STEP with Open CASCADE and compressed for the web. Part names and colours come from the CAD; parts without a colour in the STEP get a neutral display colour.</p>
@@ -33,5 +49,11 @@
 </main>
 <footer class="ftr" id="ftr"></footer>
 <script type="module" src="assets/js/site.js"></script>
+<script type="module">
+import {mountLab} from "./assets/js/cad.js";
+import {DESIGNS,FAMILIES} from "./assets/js/designs.js";
+const go=()=>mountLab(document.getElementById("hero"),document.getElementById("hud"),DESIGNS,{families:FAMILIES,link:"Open the full viewer →"});
+("requestIdleCallback" in window)?requestIdleCallback(go,{timeout:600}):setTimeout(go,50);
+</script>
 </body>
 </html>

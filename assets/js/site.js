@@ -117,7 +117,12 @@ const R={
   $("#stats").innerHTML=stats();
   $("#themes").innerHTML=["plasma","h2","co2","proc","energy"].map(t=>`<a class="card frame theme rv" href="research.html#${t}" style="--c:${col(t)}"><span class="tag"><i></i>${e(SHORT[t])}</span><h3>${e(TOP[t][0])}</h3><span class="count">${themeCount(t)} outputs · articles, preprints, code, grants</span></a>`).join("");
   $("#featured").innerHTML=projects.slice(0,3).map(projCard).join("");
-  const cc=$("#cadcards");if(cc)cc.innerHTML=["dbd-module-rev2","three-pass-mw","mrgap-five-node"].map(id=>DESIGNS.find(d=>d.id===id)).filter(Boolean).map(dCard).join("");
+  const ct=$("#cadthumbs");if(ct)ct.innerHTML=["dbd-module-rev2","three-pass-mw","mrgap-five-node","planar-rev-b"].map(id=>DESIGNS.find(d=>d.id===id)).filter(Boolean).map(d=>`<img src="assets/img/cad/thumbs/${e(d.id)}.webp" alt="" width="800" height="600" loading="lazy">`).join("");
+  const il=$("#ilinks");if(il)il.innerHTML=profile.links.map(([k,v,u])=>`<li><a href="${e(u)}" rel="me noopener">${e(k)}</a></li>`).join("");
+  const it=$("#intro"); // gentle 3D parallax of the blueprint floor and the photo frame
+  if(it&&matchMedia("(pointer:fine)").matches&&!matchMedia("(prefers-reduced-motion: reduce)").matches){let raf=0;
+   it.addEventListener("pointermove",ev=>{if(raf)return;raf=requestAnimationFrame(()=>{raf=0;const r=it.getBoundingClientRect();it.style.setProperty("--mx",((ev.clientX-r.left)/r.width*2-1).toFixed(3));it.style.setProperty("--my",((ev.clientY-r.top)/r.height*2-1).toFixed(3))})});
+   it.addEventListener("pointerleave",()=>{it.style.setProperty("--mx",0);it.style.setProperty("--my",0)})}
   $("#latest").innerHTML=[...pubs].sort((a,b)=>a[6]<b[6]?1:-1).slice(0,3).map(pubRow).join("");
  },
  about(){
