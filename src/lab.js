@@ -1,7 +1,9 @@
-// Home page 3D lab: MJ's research shown as six lab units. Bundled by esbuild into assets/js/lab.js (see README).
-// Units 01 and 02 load MJ's own CAD, converted from the original STEP files. Their electrodes, plasma glow,
-// waveguide run and generator are illustrative, like the other four units, which are procedural models
-// (not to scale, not a reproduction of real equipment).
+// Home page 3D lab: MJ's research shown as six lab units on a deck in a Power-to-X landscape (world.js),
+// with four concept stops (07 farm, 08 water treatment, 09 catalyst design, 10 wind, solar and wave power).
+// Bundled by esbuild into assets/js/lab.js (see README).
+// Units 01 and 02 load MJ's own CAD, converted from the original STEP files; 09 draws the catalyst bed and ring
+// pellet with the dimensions in that CAD. Electrodes, plasma glow, waveguide run and generator are illustrative,
+// like units 03-06, which are procedural models, and the landscape (not to scale, not real equipment).
 import * as THREE from "three";
 import {OrbitControls} from "three/addons/controls/OrbitControls.js";
 import {CSS2DRenderer,CSS2DObject} from "three/addons/renderers/CSS2DRenderer.js";
@@ -14,8 +16,9 @@ import {RenderPass} from "three/addons/postprocessing/RenderPass.js";
 import {GTAOPass} from "three/addons/postprocessing/GTAOPass.js";
 import {UnrealBloomPass} from "three/addons/postprocessing/UnrealBloomPass.js";
 import {OutputPass} from "three/addons/postprocessing/OutputPass.js";
+import {buildWorld} from "./world.js";
 
-/* Unit texts: facts only from the site data (CV, projects, code) and the design files. */
+/* Unit texts: facts only from the site data (CV, projects, code), the design files, cited papers and stoichiometry. */
 export const UNITS=[
  {k:"dbd",n:"DBD plasma reactor",c:"#ff7a3d",kick:"Plasma · SDU and PSI",
   t:"Operates dielectric barrier discharge (DBD) plasma reactors in the Power-to-X Lab at CIM, SDU Energy Systems, and ran neutron-imaging experiments on a plasma DBD reactor at the ICON beamline, Paul Scherrer Institute. At Shiraz University: non-thermal plasma (DBD) CO2 splitting experiments.",
@@ -40,7 +43,23 @@ export const UNITS=[
  {k:"hx",n:"Heat-recovery exchanger",c:"#a08bff",kick:"Process and techno-economics",
   t:"Rapid cooling and heat recovery for electrified CO₂-to-CO conversion at SDU-CIM, and energy, exergy, economic and environmental (4E) assessments, including a plasma CO₂-to-methanol cogeneration system with heat recovery. Code: the aspen-energy-exergy Python package for Aspen Plus results.",
   m:"Illustrative shell-and-tube model. X-ray shows the tube bundle.",
-  links:[["Project","project-co2-to-co-heat-recovery.html"],["aspen-energy-exergy","project-aspen-energy-exergy.html"]]}
+  links:[["Project","project-co2-to-co-heat-recovery.html"],["aspen-energy-exergy","project-aspen-energy-exergy.html"]]},
+ {k:"farm",n:"Electrified farm",sn:"Farm",c:"#7bd88f",kick:"Concept · agriculture",station:true,
+  t:"My paper on a geothermal-driven polygeneration system combines PEM electrolysis with non-thermal plasma ammonia synthesis (baseline levelized cost of ammonia about 7.6 $/kg). Plasma nitrogen fixation is reviewed by Patil et al. (2015), and plasma-activated water for food and agriculture by Thirumdas et al. (2018). A hydrogen fuel cell (H₂ + ½O₂ → H₂O) has water as its only product: 18.015 / 2.016 = 8.94 kg of water per kg of H₂.",
+  m:"Concept scene, illustrative and not to scale: greenhouses with grow lights, a plasma unit, an ammonia tank and a fuel-cell tractor.",
+  links:[["Ammonia paper","project-geothermal-plasma-ammonia.html"],["Patil 2015","https://doi.org/10.1016/j.cattod.2015.05.005"],["Thirumdas 2018","https://doi.org/10.1016/j.tifs.2018.05.007"],["PEM fuel cell paper","project-pemfc-ceo2-tic.html"]]},
+ {k:"water",n:"Plasma water treatment",sn:"Water plant",c:"#ff8fd0",kick:"Concept · water",station:true,
+  t:"Plasma in contact with water makes reactive species that attack contaminants and can mineralize them. Foster (2017) sees a role for plasma in removing micropollutants from drinking water and from wastewater meant for reuse; reviews by Locke et al. (2006) and Jiang et al. (2014). Water electrolysis consumes water: by stoichiometry (H₂O → H₂ + ½O₂), at least 18.015 / 2.016 = 8.94 kg per kg of H₂.",
+  m:"Concept scene, illustrative and not to scale: clarifier, plasma treatment tower and clean-water tank.",
+  links:[["Foster 2017","https://doi.org/10.1063/1.4977921"],["Locke 2006","https://doi.org/10.1021/ie050981u"],["Jiang 2014","https://doi.org/10.1016/j.cej.2013.09.090"]]},
+ {k:"cat",n:"Catalyst bed design",sn:"Catalyst",c:"#5fe8d0",kick:"Catalysis · electrified reactor",
+  t:"From my three-pass microwave reactor CAD: a sealed annular catalyst bed (effective radii 40–63 mm, 23 mm radial thickness, 196 mm high) filled with ring pellets (as drawn: 7.2 mm outer diameter, about 2.9 mm bore, 8.0 mm long), held by retainers with 72 × Ø7.5 mm holes; design void fraction 0.42. The 2020 plasma catalysis roadmap (Bogaerts et al.) names the key challenge: cost-effective, highly active and stable catalysts made for the plasma environment. An electrical heating scheme for a metal tube reactor makes heating and catalyst use more uniform (Wismann et al. 2019).",
+  m:"Hologram: bed and pellet shapes from my CAD, enlarged. Fewer pellets are drawn than the bed holds.",
+  links:[["Open the CAD","design-three-pass-mw.html"],["Roadmap 2020","https://doi.org/10.1088/1361-6463/ab9048"],["Wismann 2019","https://doi.org/10.1126/science.aaw8775"]]},
+ {k:"power",n:"Wind, solar and wave power",sn:"Green power",c:"#f5d547",kick:"Concept · renewable power",station:true,
+  t:"Backdrop of the Power-to-X idea: electricity from onshore and offshore wind, solar fields and wave energy converters runs the lab's electrolyzer and plasma reactors (teal lines). Blue lines carry clean water to the lab and the farm, the green line ammonia to the farm. Making chemicals with electricity is discussed by Van Geem, Galvita and Marin (2019).",
+  m:"Illustrative, not to scale: turbines, solar tables, buoys and attenuators are simplified.",
+  links:[["Van Geem 2019","https://doi.org/10.1126/science.aax5179"],["Research","research.html"]]}
 ];
 
 const BG=0x070b10,CAD=0x5fd4e8,ACC=0xff8a4c,EDGE=0x0b1319;
@@ -49,6 +68,7 @@ const fine=matchMedia("(pointer:fine)").matches;
 const V=(x=0,y=0,z=0)=>new THREE.Vector3(x,y,z);
 const UP=V(0,1,0);
 const AZ=0.72; // azimuth of the home view
+const EL=0.30,FOV=48,DK=0.69; // home view: camera elevation (rad), vertical field of view (deg), distance scale (low and wide, so the horizon shows)
 // unit spots in view-aligned metres: u to the right of the home view, d toward the viewer
 const spot=(u,d)=>[u*Math.cos(AZ)+d*Math.sin(AZ),0,-u*Math.sin(AZ)+d*Math.cos(AZ)];
 const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
@@ -84,10 +104,10 @@ export function mountHomeLab(host,hud){
  renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFShadowMap;renderer.shadowMap.autoUpdate=false; // the lab stands still: redraw shadows only when parts move
  renderer.domElement.className="c3d";renderer.domElement.setAttribute("aria-hidden","true");host.prepend(renderer.domElement);
  const labels=new CSS2DRenderer();labels.domElement.className="lbls";labels.domElement.setAttribute("aria-hidden","true");host.appendChild(labels.domElement);
- const scene=new THREE.Scene();scene.background=new THREE.Color(BG);scene.fog=new THREE.Fog(BG,17,40);
+ const scene=new THREE.Scene();scene.background=new THREE.Color(BG);
  const pmrem=new THREE.PMREMGenerator(renderer);
  scene.environment=pmrem.fromScene(new RoomEnvironment(),0.06).texture;scene.environmentIntensity=0.55;
- const camera=new THREE.PerspectiveCamera(33,1,0.05,120);
+ const camera=new THREE.PerspectiveCamera(FOV,1,0.15,4000);
  const controls=new OrbitControls(camera,renderer.domElement);
  controls.enableDamping=true;controls.dampingFactor=0.06;controls.minDistance=4;controls.maxDistance=30;
  controls.maxPolarAngle=Math.PI*0.47;controls.enablePan=false;controls.autoRotate=!reduce;controls.autoRotateSpeed=0.2;
@@ -102,13 +122,14 @@ export function mountHomeLab(host,hud){
  const rim=new THREE.DirectionalLight(CAD,0.85);rim.position.set(-9,5,-8);scene.add(rim);
  const fill=new THREE.DirectionalLight(ACC,0.32);fill.position.set(-8,3,9);scene.add(fill);
 
- /* ---------- floor: dark lab floor, blueprint grid, unit bays ---------- */
- const floor=new THREE.Mesh(new THREE.CircleGeometry(34,72),new THREE.MeshStandardMaterial({color:0x0b1218,roughness:0.92,metalness:0}));
- floor.rotation.x=-Math.PI/2;floor.receiveShadow=true;scene.add(floor);
- const grid=new THREE.Mesh(new THREE.PlaneGeometry(64,64),new THREE.ShaderMaterial({transparent:true,depthWrite:false,uniforms:{c:{value:new THREE.Color(CAD)}},
-  vertexShader:`varying vec3 w;void main(){vec4 p=modelMatrix*vec4(position,1.);w=p.xyz;gl_Position=projectionMatrix*viewMatrix*p;}`,
-  fragmentShader:`uniform vec3 c;varying vec3 w;float g(vec2 p,float s){vec2 q=abs(fract(p/s-.5)-.5)/fwidth(p/s);return 1.-min(min(q.x,q.y),1.);}
-  void main(){float d=length(w.xz);float f=smoothstep(18.,4.,d);float a=g(w.xz,.5)*.07+g(w.xz,2.5)*.17;gl_FragColor=vec4(c,a*f);}`}));
+ /* ---------- ground: the lab deck in a Power-to-X landscape (world.js), blueprint grid, unit bays ---------- */
+ const world=buildWorld({scene,AZ,T:null,small,glowMat:(c,o=1,k=2)=>{const m=new THREE.MeshBasicMaterial({color:c,transparent:true,opacity:o,blending:THREE.AdditiveBlending,depthWrite:false,toneMapped:false});m.color.multiplyScalar(k);return m}});
+ const deckC=world.W(world.C.u,0,world.C.d);
+ const grid=new THREE.Mesh(new THREE.PlaneGeometry(2*world.R,2*world.R),new THREE.ShaderMaterial({transparent:true,depthWrite:false,uniforms:{c:{value:new THREE.Color(CAD)},R:{value:world.R}},
+  vertexShader:`varying vec3 w;varying vec2 l;void main(){vec4 p=modelMatrix*vec4(position,1.);w=p.xyz;l=position.xy;gl_Position=projectionMatrix*viewMatrix*p;}`,
+  fragmentShader:`uniform vec3 c;uniform float R;varying vec3 w;varying vec2 l;float g(vec2 p,float s){vec2 q=abs(fract(p/s-.5)-.5)/fwidth(p/s);return 1.-min(min(q.x,q.y),1.);}
+  void main(){float d=length(l);float f=smoothstep(R-.4,R-5.,d)*.85+.15*smoothstep(R-.1,R-.6,d);float a=g(w.xz,.5)*.07+g(w.xz,2.5)*.17;gl_FragColor=vec4(c,a*f);}`}));
+ grid.position.set(deckC.x,0,deckC.z);
  grid.rotation.x=-Math.PI/2;grid.position.y=0.003;grid.renderOrder=1;grid.userData.noAO=true;scene.add(grid);
 
  /* ---------- materials ---------- */
@@ -326,7 +347,7 @@ export function mountHomeLab(host,hud){
  }
 
  /* ================= 04 · Hydrogen storage tank (illustrative) ================= */
- {const u=unit("tank",spot(-8.2,-4.6));
+ {const u=unit("tank",spot(-8.6,-8.2));
   const R=0.62,L=2.0,cy=1.15;
   const shell=new THREE.Group();const tp=paint(0xb7c0c8,0.42);
   const cylm=mesh(cyl(R,L,64),tp);cylm.rotation.z=Math.PI/2;shell.add(cylm);
@@ -427,7 +448,7 @@ export function mountHomeLab(host,hud){
  }
 
  /* ================= 06 · Heat-recovery exchanger (illustrative shell and tube) ================= */
- {const u=unit("hx",spot(-5.4,-5.0));
+ {const u=unit("hx",spot(-5.0,-8.6));
   const R=0.34,L=1.9,cy=1.0;const sp=paint(0x8d96a0,0.36),hp=paint(0x6c4fd0,0.4);
   const sh=new THREE.Group();
   const sc=mesh(cyl(R,L,48),sp);sc.rotation.z=Math.PI/2;sh.add(sc);
@@ -461,9 +482,44 @@ export function mountHomeLab(host,hud){
   u.tubeIn=V(L/2+0.32,cy+R+0.22,0);u.tubeOut=V(L/2+0.32,cy,R+0.2);u.shellIn=V(-L/2+0.4,cy+R+0.24,0);
  }
 
+ /* ================= 09 · Catalyst bed design: hologram with the dimensions of the three-pass reactor CAD ================= */
+ {const u=unit("cat",spot(2.3,-3.1));const g=u.g;
+  const holo=(c,o=1)=>{const m=new THREE.ShaderMaterial({transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,side:THREE.DoubleSide,toneMapped:false,uniforms:{t:T,c:{value:new THREE.Color(c)},o:{value:o}},
+   vertexShader:`varying vec3 vN;varying vec3 vV;varying float vY;void main(){vec4 p=vec4(position,1.);vec3 n=normal;
+    #ifdef USE_INSTANCING
+    p=instanceMatrix*p;n=mat3(instanceMatrix)*n;
+    #endif
+    vec4 w=modelMatrix*p;vY=w.y;vec4 mv=viewMatrix*w;vV=-mv.xyz;vN=normalize(mat3(viewMatrix)*mat3(modelMatrix)*n);gl_Position=projectionMatrix*mv;}`,
+   fragmentShader:`uniform float t;uniform vec3 c;uniform float o;varying vec3 vN;varying vec3 vV;varying float vY;
+    void main(){float f=1.-abs(dot(normalize(vN),normalize(vV)));float s=.78+.22*sin(vY*140.-t*5.);float w=fract(vY*.42-t*.22);float sw=smoothstep(0.,.05,w)*(1.-smoothstep(.05,.1,w));
+     gl_FragColor=vec4(c*((.16+1.5*f*f)*s+sw*.9)*o,1.);}`});m.userData.glow=true;return m};
+  // pedestal: steel plinth with a lit ring and a projector lens
+  put(u,mesh(lathe([[0,0],[0.62,0],[0.62,0.1],[0.5,0.16],[0,0.16]],64),M.steel),{edges:true});
+  const ring=mesh(new THREE.TorusGeometry(0.56,0.01,8,72),glowMat(0x5fe8d0,0.9,3));ring.rotation.x=Math.PI/2;ring.position.y=0.105;ring.userData.glow=true;noAO(ring);g.add(ring);
+  const lens=mesh(new THREE.CircleGeometry(0.16,32),glowMat(0x5fe8d0,0.8,2.5));lens.rotation.x=-Math.PI/2;lens.position.y=0.163;lens.userData.glow=true;noAO(lens);g.add(lens);
+  // the annular bed from the CAD (effective radii 40-63 mm, 196 mm high), drawn 7 times larger and cut open
+  const K=7,r0=0.040*K,r1=0.063*K,hb=0.196*K,yb=0.32;const bed=new THREE.Group();bed.position.y=yb;g.add(bed);noAO(bed);
+  const cut=Math.PI*1.45,a0=AZ+(Math.PI*2-cut)/2;  // leave the side toward the home view open
+  const wallM=holo(0x5fe8d0,0.55);
+  for(const r of[r0,r1])bed.add(mesh(new THREE.CylinderGeometry(r,r,hb,64,1,true,a0,cut),wallM));
+  for(const y of[-hb/2,hb/2]){const rg=mesh(new THREE.RingGeometry(r0,r1,64,1,a0-Math.PI/2,cut),holo(0x5fe8d0,0.9));rg.rotation.x=-Math.PI/2;rg.position.y=y;bed.add(rg)}
+  for(const a of[a0,a0+cut]){const cs=mesh(new THREE.PlaneGeometry(r1-r0,hb),holo(0x9ff7e8,0.35));cs.position.set(Math.sin(a)*(r0+r1)/2,0,Math.cos(a)*(r0+r1)/2);cs.rotation.y=a+Math.PI/2;bed.add(cs)}
+  bed.children.forEach(m=>{m.renderOrder=5});
+  // ring pellets in the bed: outer diameter 7.2 mm, bore about 2.9 mm, length 8.0 mm, as drawn in the CAD
+  const pel=(k)=>lathe([[0.00145*k,-0.004*k],[0.0036*k,-0.004*k],[0.0036*k,0.004*k],[0.00145*k,0.004*k],[0.00145*k,-0.004*k]],20);
+  const pg=pel(K);const NP=small?140:300,pm=[];let tries=0;
+  while(pm.length<NP&&tries<6000){tries++;const a=a0+Math.random()*cut,r=r0+0.026+Math.random()*(r1-r0-0.052),y=-hb/2+0.03+Math.random()*(hb-0.06);
+   pm.push(mtx([Math.sin(a)*r,y,Math.cos(a)*r],new THREE.Quaternion().setFromEuler(new THREE.Euler(Math.random()*6.3,Math.random()*6.3,0))))}
+  const pels=inst(pg,holo(0x9ff7e8,0.75),pm);pels.renderOrder=6;bed.add(pels);
+  // one ring pellet enlarged 60 times above the bed, turning slowly
+  const big=mesh(pel(60),holo(0xb8fff2,1));big.position.y=yb+hb/2+0.62;big.rotation.z=0.5;big.renderOrder=6;g.add(big);noAO(big);
+  u.anim.push(t=>{bed.rotation.y=Math.sin(t*0.25)*0.35;big.rotation.y=t*0.5;big.rotation.x=Math.sin(t*0.4)*0.3});
+  const pl=new THREE.PointLight(0x5fe8d0,0.8,2.6,1.8);pl.position.set(0,0.9,0.3);g.add(pl);
+ }
+
  /* ---------- unit bays painted on the floor: [unit, width, depth, centre x, centre z] in unit coordinates ---------- */
  const bayMat=new THREE.MeshBasicMaterial({color:CAD,transparent:true,opacity:0.3,depthWrite:false});
- const bays=[["dbd",4.0,1.6,0,0],["mw",3.7,1.9,1.05,0],["pem",3.0,2.7,0,-0.25],["tank",3.3,1.8,0.15,0],["col",3.1,3.1,0,0],["hx",3.3,1.4,0.15,0]];
+ const bays=[["dbd",4.0,1.6,0,0],["mw",3.7,1.9,1.05,0],["pem",3.0,2.7,0,-0.25],["tank",3.3,1.8,0.15,0],["col",3.1,3.1,0,0],["hx",3.3,1.4,0.15,0],["cat",1.6,1.6,0,0]];
  function numTex(s,c){const cv=document.createElement("canvas");cv.width=256;cv.height=128;const x=cv.getContext("2d");x.fillStyle=c;x.font="700 92px 'JetBrains Mono',ui-monospace,monospace";x.textBaseline="middle";x.fillText(s,8,68);
   const t=new THREE.CanvasTexture(cv);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=4;return t}
  const bayNums=[];
@@ -495,15 +551,19 @@ export function mountHomeLab(host,hud){
   pipe([p(1.51,1.34,0),p(1.98,1.34,0),p(1.98,-0.2,0)],0xff7a3d,0.016,{flanges:false})}
  for(const k of Object.keys(units))units[k].g.updateMatrixWorld(true);
 
+ /* ---------- concept stops in the landscape (world.js): 07 farm, 08 water treatment, 10 power ---------- */
+ for(const [k,s] of Object.entries(world.stations)){s.group.userData.key=k;units[k]={k,g:s.group,anim:[],em:new THREE.LineBasicMaterial(),def:UNITS.find(x=>x.k===k),station:s}}
+
  /* ---------- labels (always shown, stronger on hover or selection; click to open the unit) ---------- */
  for(const u of Object.values(units)){const d=document.createElement("button");d.type="button";d.className="label3d lab3d";d.style.setProperty("--c",u.def.c);d.tabIndex=-1;
   d.innerHTML=`<b>${String(UNITS.indexOf(u.def)+1).padStart(2,"0")}</b>`;d.append(" "+u.def.n);
-  const o=new CSS2DObject(d);const b=new THREE.Box3().setFromObject(u.g);o.position.set(0,b.max.y-u.g.position.y+0.35,0);u.g.add(o);u.label=d;u.lblObj=o;
-  d.addEventListener("click",()=>api.select(selected===u.k?null:u.k));
-  u.center=b.getCenter(V());u.size=b.getSize(V()).length()}
+  const o=new CSS2DObject(d);u.label=d;u.lblObj=o;
+  if(u.station){o.position.copy(u.station.label);scene.add(o)}
+  else{const b=new THREE.Box3().setFromObject(u.g);o.position.set(0,b.max.y-u.g.position.y+0.35,0);u.g.add(o)}
+  d.addEventListener("click",()=>api.select(selected===u.k?null:u.k))}
 
  /* ---------- CAD models (lazy) ---------- */
- function fitLabel(u){const v=u.lblObj.visible;u.lblObj.visible=false;const b=new THREE.Box3();u.g.updateMatrixWorld(true);
+ function fitLabel(u){if(u.station)return;const v=u.lblObj.visible;u.lblObj.visible=false;const b=new THREE.Box3();u.g.updateMatrixWorld(true);
   u.g.traverse(o=>{if(o.isMesh&&o.visible&&!o.userData.glow)b.expandByObject(o)});u.lblObj.visible=v;if(!b.isEmpty())u.lblObj.position.y=b.max.y-u.g.position.y+0.35}
  const caps=[];
  function loadCAD(u){const c=u.loadCAD;if(!c)return;
@@ -534,17 +594,18 @@ export function mountHomeLab(host,hud){
  const size=()=>{const c=renderer.domElement;return [c.clientWidth||host.clientWidth,c.clientHeight||host.clientHeight]}; // the canvas is shorter than the header on phones
  // distance, view offset (fractions of the view: right, up) and look-at spot (view-aligned u, d) for this viewport
  function framing(){const [w,h]=size(),a=w/Math.max(1,h);
-  if(w<=760)return {d:a<0.6?23:a<0.85?19.5:18,sx:0,sy:0,t:[0.6,-0.6]};       // phone: the canvas sits above the text; centre on units 01-03 and 05
-  if(a<1.05)return {d:a<0.8?26:22,sx:0,sy:0.16,t:[0.6,-0.6]};                // tablet upright: lab in the upper half, name below
+  if(w<=760)return {d:(a<0.6?23:a<0.85?19.5:18)*DK,sx:0,sy:0,t:[0.6,-0.6]};    // phone: the canvas sits above the text; centre on units 01-03 and 05
+  if(a<1.05)return {d:(a<0.8?26:22)*DK,sx:0,sy:0.1,t:[0.6,-0.6]};              // tablet upright: lab in the upper half, name below
   // landscape: name bottom left, panel top right. Squarer windows step back so the lab's width still fits, and move it less to the right.
   const k=Math.max(0,1.45-a);let d=a>1.9?16.5:a>1.45?17.6:17.6*Math.pow(1.45/a,1.1),sx=0.1-0.12*k,sy=(h<800?-0.075:-0.045)+0.12*k;
   if(w<=1100){d*=1.08;sx+=0.02;sy+=0.04}                                       // narrow desktop: the name takes more of the width, so the lab sits higher and further right
-  return {d,sx,sy,t:[0,0]}}
- function homeCam(){const {d,t}=framing(),el=0.43,p=spot(t[0],t[1]);target.set(p[0],1.2,p[2]);
+  return {d:d*DK,sx,sy,t:[0,0]}}
+ function homeCam(){const {d,t}=framing(),el=EL,p=spot(t[0],t[1]);target.set(p[0],1.2,p[2]);
   return V(target.x+Math.sin(AZ)*Math.cos(el)*d,target.y+Math.sin(el)*d,target.z+Math.cos(AZ)*Math.cos(el)*d)}
  camera.position.copy(homeCam()).sub(target).multiplyScalar(reduce?1:1.55).add(target);controls.target.copy(target);
  let tw=null;
- function flyTo(pos,tgt,dur=1.2){if(reduce){camera.position.copy(pos);controls.target.copy(tgt);return}tw={p0:camera.position.clone(),t0:controls.target.clone(),p1:pos,t1:tgt,s:performance.now(),d:dur*1000}}
+ // fly the camera; maxD = zoom limit to set on arrival (far stops raise it on departure, so the flight back is not clamped)
+ function flyTo(pos,tgt,dur=1.2,maxD=0){if(reduce){camera.position.copy(pos);controls.target.copy(tgt);if(maxD)controls.maxDistance=maxD;return}tw={p0:camera.position.clone(),t0:controls.target.clone(),p1:pos,t1:tgt,s:performance.now(),d:dur*1000,maxD}}
  if(!reduce)flyTo(homeCam(),target,2.6);
 
  /* ---------- modes: explode, X-ray ---------- */
@@ -567,10 +628,13 @@ export function mountHomeLab(host,hud){
   renderer.domElement.style.cursor=hovered?"pointer":""}
  const api={};
  api.select=k=>{selected=k;highlight();controls.autoRotate=!reduce&&!k;host.classList.toggle("sel",!!k);
-  if(k){const u=units[k];const b=new THREE.Box3().setFromObject(u.g);const c=b.getCenter(V());const sz=b.getSize(V());const d=Math.max(5.5,Math.max(sz.x,sz.y,sz.z)*2.5);
-   const dir=camera.position.clone().sub(controls.target).setY(0).normalize(),t=c.clone().setY(c.y-sz.y*0.1); // aim a little low so the unit sits above the name
-   flyTo(t.clone().addScaledVector(dir,d).setY(t.y+d*0.4),t)}
-  else flyTo(homeCam(),target);
+  if(k){const u=units[k];const dir=camera.position.clone().sub(controls.target).setY(0).normalize();
+   if(u.station){const f=u.station.focus;controls.maxDistance=Math.max(30,f.d*1.5);  // stops out in the landscape
+    flyTo(f.t.clone().addScaledVector(dir,f.d*Math.cos(f.el)).setY(f.t.y+f.d*Math.sin(f.el)),f.t.clone(),2)}
+   else{const b=new THREE.Box3().setFromObject(u.g);const c=b.getCenter(V());const sz=b.getSize(V());const d=Math.max(5.5,Math.max(sz.x,sz.y,sz.z)*2.5);
+    const t=c.clone().setY(c.y-sz.y*0.1); // aim a little low so the unit sits above the name
+    flyTo(t.clone().addScaledVector(dir,d).setY(t.y+d*0.4),t,1.2,30)}}
+  else flyTo(homeCam(),target,1.6,30);
   onSelect&&onSelect(k)};
  api.reset=()=>{api.select(null);explodeTo=0;setXray(false)};
  api.explode=on=>{explodeTo=on?1:0};
@@ -581,7 +645,7 @@ export function mountHomeLab(host,hud){
  cv.addEventListener("pointerleave",()=>{hovered=null;highlight()});
  let down=null;cv.addEventListener("pointerdown",ev=>{down=[ev.clientX,ev.clientY]});
  cv.addEventListener("pointerup",ev=>{if(!down||Math.hypot(ev.clientX-down[0],ev.clientY-down[1])>6)return;const k=pick(ev);if(k||selected)api.select(k&&k!==selected?k:null)});
- controls.addEventListener("start",()=>{tw=null});
+ controls.addEventListener("start",()=>{if(tw&&tw.maxD&&camera.position.distanceTo(controls.target)<=tw.maxD)controls.maxDistance=tw.maxD;tw=null});
 
  /* ---------- post-processing: MSAA, ambient occlusion, bloom ---------- */
  const rt=new THREE.WebGLRenderTarget(2,2,{type:THREE.HalfFloatType,samples:small?0:4});
@@ -597,23 +661,28 @@ export function mountHomeLab(host,hud){
  const bloom=new UnrealBloomPass(new THREE.Vector2(256,256),0.55,0.4,1.5);composer.addPass(bloom);
  composer.addPass(new OutputPass());
 
- function resize(){const [w,h]=size();if(!w||!h)return;renderer.setSize(w,h,false);composer.setSize(w,h);labels.setSize(w,h);
+ function resize(){const [w,h]=size();if(!w||!h)return;world.setPixelRatio(dpr);renderer.setSize(w,h,false);composer.setSize(w,h);labels.setSize(w,h);
   bloom.resolution.set(w/2,h/2);camera.aspect=w/h;const {sx,sy}=framing();if(sx||sy)camera.setViewOffset(w,h,-w*sx,h*sy,w,h);else camera.clearViewOffset();camera.updateProjectionMatrix()}
  /* name tags stay inside the view, below the site header and clear of the control panel */
- const hudBox=hud&&(hud.querySelector(".box")||hud),pv=V();let hudR=null,topMin=70;
+ const hudBox=hud&&(hud.querySelector(".box")||hud),pv=V();let hudR=null,txtR=null,topMin=70;
+ const txtEls=[host.querySelector(".ov .eyebrow"),host.querySelector(".ov h1")].filter(Boolean),rng=document.createRange();
  function measureTags(){const c=host.getBoundingClientRect();
   topMin=Math.max(4,(parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--hdr"))||64)+6-(c.top+scrollY));
   for(const u of Object.values(units)){u.lw=u.label.offsetWidth;u.lh=u.label.offsetHeight}
-  const b=hudBox&&hudBox.getBoundingClientRect();hudR=b&&b.width&&b.height?[b.left-c.left-8,b.top-c.top-6,b.right-c.left+8,b.bottom-c.top+6]:null}
+  const b=hudBox&&hudBox.getBoundingClientRect();hudR=b&&b.width&&b.height?[b.left-c.left-8,b.top-c.top-6,b.right-c.left+8,b.bottom-c.top+6]:null;
+  txtR=null;for(const e of txtEls){rng.selectNodeContents(e);const r=rng.getBoundingClientRect();if(!r.width)continue;const q=[r.left-c.left-6,r.top-c.top-4,r.right-c.left+6,r.bottom-c.top+4];
+   txtR=txtR?[Math.min(txtR[0],q[0]),Math.min(txtR[1],q[1]),Math.max(txtR[2],q[2]),Math.max(txtR[3],q[3])]:q}}
  function placeLabels(){const [w,h]=size();
   for(const u of Object.values(units)){const el=u.label;if(!u.lblObj.visible||!el.isConnected)continue;
    if(!u.lw){u.lw=el.offsetWidth;u.lh=el.offsetHeight;if(!u.lw)continue}
    pv.setFromMatrixPosition(u.lblObj.matrixWorld).project(camera);
    const x=(pv.x*.5+.5)*w,y=(-pv.y*.5+.5)*h,l=x-u.lw/2,t=y-u.lh/2;let dx=0,dy=0,behind=false;
-   if(x>=0&&x<=w&&y>=0&&y<=h){                                                   // only tags of units in view
+   if(x<0||x>w)behind=true;                                                       // anchor off to the side: hide the tag
+   else if(y>=0&&y<=h){                                                           // only tags of units in view
     if(l<6)dx=6-l;else if(l+u.lw>w-6)dx=w-6-l-u.lw;
     if(t<topMin)dy=topMin-t;
-    if(hudR){const L=l+dx,T=t+dy,need=L+u.lw-hudR[0];if(need>0&&L<hudR[2]&&T+u.lh>hudR[1]&&T<hudR[3]){if(need<=u.lw*0.6)dx-=need;else behind=true}}} // slide left of the panel; hide the tag when the unit itself is behind it
+    if(hudR){const L=l+dx,T=t+dy,need=L+u.lw-hudR[0];if(need>0&&L<hudR[2]&&T+u.lh>hudR[1]&&T<hudR[3]){if(need<=u.lw*0.6)dx-=need;else behind=true}}
+    if(txtR&&!selected){const L=l+dx,T=t+dy;if(L<txtR[2]&&L+u.lw>txtR[0]&&T<txtR[3]&&T+u.lh>txtR[1]){const up=T+u.lh-txtR[1];if(up<=40&&T-up>=topMin)dy-=up;else behind=true}}} // keep tags off the name // slide left of the panel; hide the tag when the unit itself is behind it
    const v=dx||dy?`${dx.toFixed(1)}px ${dy.toFixed(1)}px`:"";if(el.style.translate!==v)el.style.translate=v;
    const vis=behind?"hidden":"";if(el.style.visibility!==vis)el.style.visibility=vis}}
  if(hudBox)new ResizeObserver(measureTags).observe(hudBox);
@@ -627,12 +696,12 @@ export function mountHomeLab(host,hud){
  renderer.setAnimationLoop(()=>{
   if(!visible||document.hidden){last=performance.now();return}
   const now=performance.now(),dt=Math.min((now-last)/1000,0.05);last=now;T.value+=dt;frame++;
-  if(tw){const k=Math.min(1,(now-tw.s)/tw.d),e=ease(k);camera.position.lerpVectors(tw.p0,tw.p1,e);controls.target.lerpVectors(tw.t0,tw.t1,e);if(k>=1)tw=null}
+  if(tw){const k=Math.min(1,(now-tw.s)/tw.d),e=ease(k);camera.position.lerpVectors(tw.p0,tw.p1,e);controls.target.lerpVectors(tw.t0,tw.t1,e);if(k>=1){if(tw.maxD)controls.maxDistance=tw.maxD;tw=null}}
   if(Math.abs(explode-explodeTo)>0.001){explode+=(explodeTo-explode)*(reduce?1:Math.min(1,dt*(explode>1?1.5:3.6)));for(const o of explodeParts)o.position.copy(o.userData.home).addScaledVector(o.userData.ex,explode);moving=true}
   else if(moving){moving=false;for(const u of Object.values(units))fitLabel(u)} // name tags follow the parts once they settle
   if(moving||caps.length||frame<4)renderer.shadowMap.needsUpdate=true;
   for(let i=caps.length-1;i>=0;i--)if(caps[i](now)===false)caps.splice(i,1);
-  if(!reduce||frame%6===0)for(const u of Object.values(units))for(const f of u.anim)f(T.value);
+  if(!reduce||frame%6===0){for(const u of Object.values(units))for(const f of u.anim)f(T.value);if(!reduce||frame<7)world.update(T.value)}
   if(controls.autoRotate){const az=controls.getAzimuthalAngle();if(az>AZ+0.38)controls.autoRotateSpeed=0.2;else if(az<AZ-0.38)controls.autoRotateSpeed=-0.2} // sway about the home view
   controls.update();composer.render();labels.render(scene,camera);placeLabels();
   if(frame>90&&frame<400){samples.push(dt);if(samples.length===60){const s=samples.slice().sort((a,b)=>a-b)[30];samples=[];

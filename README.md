@@ -30,7 +30,8 @@ Models: `assets/models/<id>.glb` (viewer) and `assets/models/lite/<id>.glb` (CAD
 ## 3D code
 - `src/cad.js`: CAD viewer, design page tools and the CAD lab carousel (loads the GLB files)
 - `src/proc3d.js`: illustrative procedural models for project pages without CAD (not to scale)
-- `src/lab.js`: the 3D lab at the top of the home page, with six units of my research. Units 01 (DBD reactor) and 02 (microwave reactor) load my CAD: `assets/models/lite/tubular-dbd-ports.glb` and `assets/models/hero/three-pass-mw.glb` (the lite three-pass model without the representative catalyst pellets and the flow-region volumes, so it loads faster). The other units, benches, pipes and floor are illustrative, not to scale. The unit texts come from `assets/js/data.js`.
+- `src/lab.js`: the 3D lab at the top of the home page, with ten stops. Units 01 (DBD reactor) and 02 (microwave reactor) load my CAD: `assets/models/lite/tubular-dbd-ports.glb` and `assets/models/hero/three-pass-mw.glb` (the lite three-pass model without the representative catalyst pellets and the flow-region volumes, so it loads faster). Unit 09 is a hologram of the catalyst bed and ring pellet of the three-pass microwave reactor, with dimensions from that CAD. The other units, benches, pipes and floor are illustrative, not to scale. The unit texts come from `assets/js/data.js`, the design files, cited papers (DOI links in each unit) and stoichiometry.
+- `src/world.js`: the Power-to-X landscape around the lab (bundled into `assets/js/lab.js`): offshore and onshore wind, solar fields, wave buoys and attenuators, the electrified farm (07), the plasma water plant (08) and the energy, water and ammonia lines. All of it is illustrative, not to scale.
 
 After editing any of them, rebuild its bundle:
 
