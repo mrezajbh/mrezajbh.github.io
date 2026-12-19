@@ -117,24 +117,46 @@
  <nav class="nav" id="nav" aria-label="Main"><a href="index.html" aria-current="page">Home</a><a href="about.html">About</a><a href="research.html">Research</a><a href="projects.html">Projects</a><a href="designs.html">CAD lab</a><a href="publications.html">Publications</a><a href="posts.html">Posts</a><a href="contact.html">Contact</a><a class="cv" href="cv.html">CV</a></nav>
 </div><!--/pre--></header>
 <main id="main">
-<section class="intro" id="intro" aria-label="Introduction">
+<section class="hero home3d" id="hero" aria-label="Interactive 3D lab of my research">
  <div class="intro-bg" aria-hidden="true"><div class="floor"></div><div class="glow"></div></div>
- <div class="wrap intro-grid">
-  <div class="intro-txt">
-   <p class="eyebrow">PhD Fellow · University of Southern Denmark</p>
-   <h1>Mohammadreza Jahanbakhsh</h1>
-   <p class="role">Chemical engineer working on Power-to-X systems</p>
-   <p class="lede">Non-thermal plasma, CO2 capture and utilization, and electrolysis systems for green hydrogen and Power-to-X.</p>
-   <div class="btns"><a class="btn pri" href="research.html">Research <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a><a class="btn" href="publications.html">Publications</a><a class="btn" href="cv.html">CV</a></div>
-   <ul class="intro-links" id="ilinks" aria-label="Profiles"><!--pre--><li><a href="https://www.linkedin.com/in/mohammadreza-jahanbakhsh-9972001a7" rel="me noopener">LinkedIn</a></li><li><a href="https://scholar.google.com/citations?user=gFLbyOYAAAAJ&amp;hl=en" rel="me noopener">Google Scholar</a></li><li><a href="https://orcid.org/0000-0001-5876-6189" rel="me noopener">ORCID</a></li><li><a href="https://www.researchgate.net/profile/Mohammad-Jahanbakhsh-2" rel="me noopener">ResearchGate</a></li><li><a href="https://github.com/mrezajbh" rel="me noopener">GitHub</a></li><!--/pre--></ul>
+ <div class="left-fade"></div><div class="fade"></div>
+ <div class="ov"><div class="wrap">
+  <p class="eyebrow">PhD Fellow · University of Southern Denmark</p>
+  <h1>Mohammadreza Jahanbakhsh</h1>
+  <p class="role">Chemical engineer working on Power-to-X systems</p>
+  <p class="lede">Non-thermal plasma, CO2 capture and utilization, and electrolysis systems for green hydrogen and Power-to-X.</p>
+  <div class="btns"><a class="btn pri" href="research.html">Research <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a><a class="btn" href="publications.html">Publications</a><a class="btn" href="cv.html">CV</a></div>
+  <ul class="intro-links" id="ilinks" aria-label="Profiles"><!--pre--><li><a href="https://www.linkedin.com/in/mohammadreza-jahanbakhsh-9972001a7" rel="me noopener">LinkedIn</a></li><li><a href="https://scholar.google.com/citations?user=gFLbyOYAAAAJ&amp;hl=en" rel="me noopener">Google Scholar</a></li><li><a href="https://orcid.org/0000-0001-5876-6189" rel="me noopener">ORCID</a></li><li><a href="https://www.researchgate.net/profile/Mohammad-Jahanbakhsh-2" rel="me noopener">ResearchGate</a></li><li><a href="https://github.com/mrezajbh" rel="me noopener">GitHub</a></li><!--/pre--></ul>
+ </div></div>
+ <aside class="hud" id="hud" aria-label="3D lab controls">
+  <div class="box">
+   <button class="toggle" type="button" aria-expanded="true">Explore my research lab <span aria-hidden="true">▾</span></button>
+   <p class="ttl"><span>My research in 3D</span><span>6 units</span></p>
+   <div class="body">
+    <ul><li><button type="button" data-k="dbd" aria-pressed="false" style="--c:#ff7a3d"><i></i><span class="ln">DBD plasma reactor</span><span class="sn" aria-hidden="true">DBD reactor</span><small>01</small></button></li><li><button type="button" data-k="mw" aria-pressed="false" style="--c:#ffb347"><i></i><span class="ln">Microwave plasma reactor</span><span class="sn" aria-hidden="true">Microwave</span><small>02</small></button></li><li><button type="button" data-k="pem" aria-pressed="false" style="--c:#4ea3ff"><i></i><span class="ln">PEM electrolyzer stack</span><span class="sn" aria-hidden="true">PEM stack</span><small>03</small></button></li><li><button type="button" data-k="tank" aria-pressed="false" style="--c:#9fd0ff"><i></i><span class="ln">Hydrogen storage tank</span><span class="sn" aria-hidden="true">H₂ tank</span><small>04</small></button></li><li><button type="button" data-k="col" aria-pressed="false" style="--c:#2fd3c4"><i></i><span class="ln">CO₂ capture column</span><span class="sn" aria-hidden="true">CO₂ column</span><small>05</small></button></li><li><button type="button" data-k="hx" aria-pressed="false" style="--c:#a08bff"><i></i><span class="ln">Heat-recovery exchanger</span><span class="sn" aria-hidden="true">Heat exchanger</span><small>06</small></button></li></ul>
+    <div class="info" hidden aria-live="polite"></div>
+    <div class="tools"><button type="button" data-m="explode" aria-pressed="false">Explode</button><button type="button" data-m="xray" aria-pressed="false">X-ray</button><button type="button" data-m="reset">Reset</button></div>
+    <p class="hint">Drag to orbit · click a unit · reactors 01 and 02 use my CAD files; the rest is illustrative, not to scale</p>
+   </div>
   </div>
+ </aside>
+</section>
+
+<section class="sec tight me" aria-label="About me"><div class="wrap">
+ <div class="me-grid">
   <figure class="intro-photo">
-   <div class="ph"><img src="assets/img/photo.jpg" alt="Mohammadreza Jahanbakhsh in a hard hat and safety vest at a process plant" width="480" height="600" fetchpriority="high"><i class="cm tl"></i><i class="cm tr"></i><i class="cm bl"></i><i class="cm br"></i></div>
+   <div class="ph"><img src="assets/img/photo.jpg" alt="Mohammadreza Jahanbakhsh in a hard hat and safety vest at a process plant" width="480" height="600" loading="lazy"><i class="cm tl"></i><i class="cm tr"></i><i class="cm bl"></i><i class="cm br"></i></div>
    <figcaption><span>Sønderborg, Denmark</span><span>SDU</span></figcaption>
   </figure>
+  <div class="me-txt">
+   <span class="num">PROFILE</span>
+   <h2>About me</h2>
+   <p class="me-sum">Chemical engineer and PhD fellow at SDU working on Power-to-X systems. Master&#x27;s research at Shiraz University covered catalyst synthesis and CO2 decomposition in a plasma reactor. Works across process simulation (ANSYS FLUENT, COMSOL, Aspen, AutoCAD Plant 3D) and Python, including convolutional recurrent neural networks (CRNN) and physics-informed neural networks (PINN). Has published multiple journal papers and presented at international conferences.</p>
+   <div class="btns"><a class="btn" href="about.html">Experience and education</a><a class="btn" href="cv.html">Full CV</a></div>
+  </div>
  </div>
- <div class="wrap"><div id="stats"><!--pre--><div class="stats rv" style="--n:3"><div><b>8</b><span>journal articles, 4 as first author</span></div><div><b>8</b><span>SSRN preprints and reviews</span></div><div><b>12</b><span>public GitHub repositories</span></div></div><!--/pre--></div></div>
-</section>
+ <div id="stats"><!--pre--><div class="stats rv" style="--n:3"><div><b>8</b><span>journal articles, 4 as first author</span></div><div><b>8</b><span>SSRN preprints and reviews</span></div><div><b>12</b><span>public GitHub repositories</span></div></div><!--/pre--></div>
+</div></section>
 
 <section class="sec tight"><div class="wrap">
  <div class="sec-hd"><div><span class="num">01 / RESEARCH</span><h2>Research themes</h2></div><a class="btn" href="research.html">All research</a></div>
@@ -187,5 +209,10 @@
  <div class="mono" style="flex-basis:100%">© 2026 Mohammadreza Jahanbakhsh · CAD models converted from the original STEP assemblies · 3D built with three.js</div>
 </div><!--/pre--></footer>
 <script type="module" src="assets/js/site.js"></script>
+<script type="module">
+const host=document.getElementById("hero");
+const go=()=>import("./assets/js/lab.js").then(m=>{const api=m.mountHomeLab(host,document.getElementById("hud"));if(api)host.classList.add("live")}).catch(()=>host.classList.add("noscene"));
+("requestIdleCallback" in window)?requestIdleCallback(go,{timeout:600}):setTimeout(go,50);
+</script>
 </body>
 </html>

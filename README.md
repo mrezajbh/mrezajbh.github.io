@@ -30,13 +30,15 @@ Models: `assets/models/<id>.glb` (viewer) and `assets/models/lite/<id>.glb` (CAD
 ## 3D code
 - `src/cad.js`: CAD viewer, design page tools and the CAD lab carousel (loads the GLB files)
 - `src/proc3d.js`: illustrative procedural models for project pages without CAD (not to scale)
+- `src/lab.js`: the 3D lab at the top of the home page, with six units of my research. Units 01 (DBD reactor) and 02 (microwave reactor) load my CAD: `assets/models/lite/tubular-dbd-ports.glb` and `assets/models/hero/three-pass-mw.glb` (the lite three-pass model without the representative catalyst pellets and the flow-region volumes, so it loads faster). The other units, benches, pipes and floor are illustrative, not to scale. The unit texts come from `assets/js/data.js`.
 
-After editing either, rebuild its bundle:
+After editing any of them, rebuild its bundle:
 
 ```
 npm i esbuild three@0.187.0
 npx esbuild src/cad.js --bundle --format=esm --minify --target=es2020 --outfile=assets/js/cad.js
 npx esbuild src/proc3d.js --bundle --format=esm --minify --target=es2020 --outfile=assets/js/proc3d.js
+npx esbuild src/lab.js --bundle --format=esm --minify --target=es2020 --outfile=assets/js/lab.js
 ```
 
 ## Posts

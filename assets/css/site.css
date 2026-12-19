@@ -471,8 +471,7 @@ a.dcard:hover .th img{transform:scale(1.04)}
 .c-note{grid-column:1/-1;margin:0;font-size:13px;color:var(--dim);max-width:100ch}
 @media(max-width:760px){.calc{grid-template-columns:minmax(0,1fr)}}
 
-/* ---------- home: personal intro (blueprint floor in CSS 3D, no WebGL) ---------- */
-.intro{position:relative;overflow:hidden;min-height:min(100svh,980px);display:flex;flex-direction:column;justify-content:center;gap:clamp(36px,6vh,64px);padding:calc(var(--hdr) + clamp(36px,6vh,80px)) 0 clamp(28px,5vh,56px);border-bottom:1px solid var(--line);background:radial-gradient(90% 70% at 74% 36%,#0f1d27 0%,var(--bg) 62%)}
+/* ---------- home: 3D lab header; the CSS blueprint floor shows until the WebGL scene is up, and stays if WebGL is missing ---------- */
 .intro-bg{position:absolute;inset:0;pointer-events:none;overflow:hidden;perspective:900px}
 .intro-bg .floor{position:absolute;left:-45%;right:-45%;bottom:-22%;height:80%;transform-origin:50% 100%;transform:rotateX(66deg) translateX(calc(var(--mx,0) * -32px));transition:transform .4s ease-out;
  background-image:linear-gradient(rgba(95,212,232,.2) 1px,transparent 1px),linear-gradient(90deg,rgba(95,212,232,.2) 1px,transparent 1px),linear-gradient(rgba(95,212,232,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(95,212,232,.08) 1px,transparent 1px);
@@ -480,11 +479,6 @@ a.dcard:hover .th img{transform:scale(1.04)}
 @keyframes floor{to{background-position:0 240px,0 240px,0 48px,0 48px}}
 .intro-bg .glow{position:absolute;right:6%;top:10%;width:min(48vw,640px);aspect-ratio:1;border-radius:50%;background:radial-gradient(closest-side,rgba(95,212,232,.13),transparent)}
 @media(prefers-reduced-motion:reduce){.intro-bg .floor{animation:none;transition:none}.intro-photo{transition:none}}
-.intro-grid{position:relative;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:clamp(32px,6vw,96px);align-items:center}
-.intro h1{font-size:clamp(40px,6.2vw,86px);line-height:.98;letter-spacing:-.02em;margin:0;max-width:12ch}
-.intro .role{font-size:clamp(17px,1.6vw,21px);font-weight:600;margin:22px 0 6px}
-.intro .lede{margin-top:4px;max-width:52ch}
-.intro .btns{margin-top:28px}
 .intro-links{list-style:none;margin:24px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
 .intro-links a{display:inline-flex;align-items:center;min-height:34px;padding:0 13px;border:1px solid var(--line2);border-radius:999px;font:600 12px var(--mono);color:var(--mute);text-decoration:none;background:rgba(9,15,21,.6);transition:color .2s,border-color .2s}
 .intro-links a:hover{color:var(--ink);border-color:var(--cad)}
@@ -496,13 +490,60 @@ a.dcard:hover .th img{transform:scale(1.04)}
 .intro-photo .tl{left:-6px;top:-6px;border-width:2px 0 0 2px}.intro-photo .tr{right:-6px;top:-6px;border-width:2px 2px 0 0}
 .intro-photo .bl{left:-6px;bottom:-6px;border-width:0 0 2px 2px}.intro-photo .br{right:-6px;bottom:-6px;border-width:0 2px 2px 0}
 .intro-photo figcaption{display:flex;justify-content:space-between;gap:12px;margin-top:14px;font:600 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
-.intro>.wrap{width:100%} /* auto margins in a flex column would shrink the container */
-.intro #stats{position:relative}
-@media(max-width:860px){
- .intro{min-height:0;justify-content:flex-start}
- .intro-grid{grid-template-columns:minmax(0,1fr)}
- .intro-photo{order:-1;justify-self:start;width:min(58vw,240px)}
+
+.hero.home3d{height:100svh;min-height:680px;max-height:1200px}
+.home3d.live .intro-bg{display:none}
+.home3d .c3d{animation:in3d 1.2s ease-out}
+@keyframes in3d{from{opacity:0}}
+.home3d h1{font-size:clamp(38px,min(4.6vw,7.4vh),66px);line-height:.98;letter-spacing:-.02em;margin:0;max-width:12ch}
+.home3d .eyebrow,.home3d .role{text-shadow:0 1px 14px rgba(7,11,16,.95),0 0 3px rgba(7,11,16,.9)}
+.home3d .role{font-size:clamp(17px,1.6vw,21px);margin:22px 0 6px}
+.home3d .intro-links{pointer-events:auto}
+.home3d .left-fade{width:100%;background:radial-gradient(115% 85% at 0% 100%,rgba(7,11,16,.92) 0 28%,rgba(7,11,16,.55) 46%,transparent 66%)}
+.home3d .hud li button{min-height:34px;padding:6px 10px}
+.home3d .hud .ttl{margin-bottom:6px}
+.home3d .fade{height:22%}
+.hud li small{margin-left:auto}
+.hud .info .cadnote{font:500 11.5px/1.5 var(--mono);color:var(--dim);border-left:2px solid var(--line2);padding-left:9px}
+@media(max-height:820px) and (min-width:761px){.home3d .hud .info .t{display:block}}
+@media(min-width:761px){.home3d .ov,.home3d .left-fade{transition:opacity .45s}.home3d.sel .ov{opacity:.14}.home3d.sel .left-fade{opacity:.35}}
+.hud .info .ln{display:flex;flex-wrap:wrap;gap:6px 16px;margin:0}
+.hud .info .ln a{font-size:13.5px}
+@media(max-width:760px){
+ .hero.home3d{height:auto;min-height:0;display:flex;flex-direction:column}
+ .home3d .c3d,.home3d .intro-bg{height:62svh!important;inset:0 0 auto 0}
+ .home3d .hud{max-height:calc(62svh - var(--hdr) - 20px)}
+ .home3d .ov{position:relative;inset:auto;margin-top:calc(62svh - 72px);padding:0 0 36px;justify-content:flex-start}
+ .home3d .left-fade{inset:auto 0 auto 0;top:calc(62svh - 200px);height:200px;width:100%;background:linear-gradient(transparent,var(--bg))}
+ .home3d .fade{display:none}
 }
+.home3d .label3d{appearance:none;margin:0;opacity:.86;pointer-events:auto;cursor:pointer;font-size:10.5px;padding:3px 8px;border-color:color-mix(in srgb,var(--c) 50%,transparent)}
+.home3d .label3d b{color:var(--c);font-weight:700;margin-right:2px}
+.home3d .label3d:hover,.home3d .label3d.on{opacity:1;border-color:var(--c);background:rgba(9,15,21,.95)}
+.home3d .hud .sn{display:none}
+@media(max-height:860px) and (min-width:761px){ /* laptop screens: a two-column index with short names keeps the panel off the lab */
+ .home3d .hud ul{grid-template-columns:1fr 1fr;gap:2px 4px}
+ .home3d .hud li button{min-height:30px;padding:4px 8px;gap:7px;font-size:13px}
+ .home3d .hud .ln{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+ .home3d .hud .sn{display:inline}
+ .home3d .hud li small{display:none}
+ .home3d .hud .hint{display:none}
+ .home3d .hud .tools{margin-top:8px;padding-top:8px}
+}
+@media(min-width:761px) and (max-width:1100px) and (orientation:portrait){ /* upright tablets: the panel folds like on phones */
+ .home3d .hud{width:min(340px,calc(100% - 24px))}
+ .home3d .hud .toggle{all:unset;box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;width:100%;font:600 12px var(--mono);color:var(--cad);letter-spacing:.1em;text-transform:uppercase;cursor:pointer;min-height:36px}
+ .home3d .hud .body[hidden]{display:none}
+ .home3d .hud .ttl{display:none}
+}
+/* home: about strip below the 3D header */
+.me-grid{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center;margin:0 0 clamp(28px,4vw,44px)}
+.me .intro-photo{justify-self:start;transform:none;width:100%}
+.me .num{font:600 13px var(--mono);color:var(--dim);display:block;margin:0 0 10px}
+.me h2{margin:0}
+.me-sum{font-size:clamp(17px,1.6vw,20px);line-height:1.6;margin:14px 0 26px;max-width:62ch;color:#cfd9e1}
+@media(max-width:760px){.me-grid{grid-template-columns:minmax(0,1fr)}.me .intro-photo{width:min(62vw,250px)}}
+@media(max-width:760px){.home3d .label3d:not(.on){opacity:0;pointer-events:none}} /* phones: name tags only for the chosen unit */
 
 /* ---------- home: CAD lab strip ---------- */
 a.cadstrip{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,48px);align-items:center;padding:clamp(20px,3vw,32px);text-decoration:none;color:inherit}
