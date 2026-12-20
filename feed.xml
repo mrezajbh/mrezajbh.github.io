@@ -5,8 +5,18 @@
  <link rel="self" type="application/atom+xml" href="https://mrezajbh.dk/feed.xml"/>
  <link rel="alternate" type="text/html" href="https://mrezajbh.dk/posts.html"/>
  <id>https://mrezajbh.dk/posts.html</id>
- <updated>2026-12-19T00:00:00Z</updated>
+ <updated>2026-12-20T00:00:00Z</updated>
  <author><name>Mohammadreza Jahanbakhsh</name><uri>https://mrezajbh.dk/</uri></author>
+ <entry>
+  <title>18 cells, 36 gas gaps: a 2003 DBD reactor rebuilt in CAD</title>
+  <link rel="alternate" type="text/html" href="https://mrezajbh.dk/post-dbd-module-18-cells-36-gas-gaps.html"/>
+  <id>https://mrezajbh.dk/post-dbd-module-18-cells-36-gas-gaps.html</id>
+  <published>2026-12-20T00:00:00Z</published>
+  <updated>2026-12-20T00:00:00Z</updated>
+  <category term="CAD design"/>
+  <summary>Revision 2 of my CAD reconstruction of the DBD reactor described by Francke, Rudolph and Miessner (2003): 175 parts, 18 dielectric barriers, 17 internal electrodes and 36 gas gaps of 2 mm.</summary>
+  <content type="html">&lt;p&gt;The paper states the key dimensions: 245 × 370 × 2 mm dielectric plates, 182 × 280 × 1 mm internal electrodes, a 5 mm slot between barriers, and 18 electrical cells with 36 gas gaps. With the electrode centred in its slot, each electrode face has a 2 mm gas gap.&lt;/p&gt;&lt;p&gt;Revision 2 stands the module upright: the 245 mm plate dimension is vertical, the 370 mm dimension runs front to back and the 140 mm stack runs across the front. The HV and ground collector buses both sit on the front face.&lt;/p&gt;&lt;p&gt;Re-import verification found 175 valid closed solids, no positive-volume component clashes, 36 two-millimetre gas gaps and 36 unobstructed centre flow lines.&lt;/p&gt;&lt;p&gt;Barriers and spacers use the paper’s mica and high-temperature silicone-resin compound; internal electrodes are stainless steel and guides are PTFE, as the source states. Other metal grades, the insulation materials and the 7.5 mm outer ground plates are assumptions.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;175 parts&lt;/li&gt;&lt;li&gt;18 cells and 36 gas gaps of 2 mm&lt;/li&gt;&lt;li&gt;3.67 L nominal active volume&lt;/li&gt;&lt;li&gt;Core 140 × 370 × 245 mm&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;Sources: &lt;a href=&quot;https://doi.org/10.1023/A:1022412718224&quot;&gt;Francke, Rudolph and Miessner (2003). Design and Operating Characteristics of a Simple and Reliable DBD Reactor for Use with Atmospheric Air. Plasma Chemistry and Plasma Processing 23, 47–57&lt;/a&gt;&lt;/p&gt;</content>
+ </entry>
  <entry>
   <title>Plasma-driven CO2-to-methanol with heat recovery: a 4E assessment</title>
   <link rel="alternate" type="text/html" href="https://mrezajbh.dk/post-plasma-co2-to-methanol-4e-assessment.html"/>
