@@ -23,7 +23,7 @@ const visBox=list=>{const b=new THREE.Box3();for(const m of list)if(shown(m))b.e
 const GENERIC=/^(Open CASCADE STEP translator|\(Unsaved\))/;
 
 /* ---------------- stage: renderer, scene, lights, floor, render-on-demand loop ---------------- */
-function stage(host,{mini=false,shadows=true,shiftX=0}={}){
+function stage(host,{mini=false,shadows=true,shiftX=0,pool=false}={}){
  const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:"high-performance"});
  renderer.setPixelRatio(Math.min(devicePixelRatio,mini?1.5:2));
  renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.0;
@@ -35,11 +35,13 @@ function stage(host,{mini=false,shadows=true,shiftX=0}={}){
  const pmrem=new THREE.PMREMGenerator(renderer);
  scene.environment=pmrem.fromScene(new RoomEnvironment(),0.04).texture;scene.environmentIntensity=0.75;
  scene.add(new THREE.HemisphereLight(0xc4e2ff,0x0a0f14,0.55));
- const key=new THREE.DirectionalLight(0xffffff,2.1);key.castShadow=shadows;key.shadow.mapSize.set(2048,2048);key.shadow.bias=-0.0004;key.shadow.normalBias=0.02;
+ const key=new THREE.DirectionalLight(0xffffff,2.1);key.castShadow=shadows;key.shadow.mapSize.set(2048,2048);key.shadow.bias=-0.0004;key.shadow.normalBias=0.02;if(pool)key.shadow.radius=3; // softer shadow edge in the viewer (three 0.187 PCF takes the radius in texels)
  scene.add(key,key.target);
  const rim=new THREE.DirectionalLight(CAD,0.8);scene.add(rim);
  const fill=new THREE.DirectionalLight(ACC,0.28);scene.add(fill);
  const camera=new THREE.PerspectiveCamera(34,1,0.005,400);
+ // viewer only: a weak light that travels with the camera, so that faces turned to the viewer (and the inside of a section cut) are never left dark by the side key
+ if(pool){const head=new THREE.DirectionalLight(0xffffff,0.55);head.position.set(0,0,0);head.target.position.set(0,0,-1);camera.add(head,head.target);scene.add(camera);key.intensity=1.95}
  const controls=new OrbitControls(camera,renderer.domElement);
  controls.enableDamping=true;controls.dampingFactor=0.08;controls.zoomToCursor=true;
  // blueprint floor: shader grid with radial fade, scaled to the model
@@ -49,13 +51,22 @@ function stage(host,{mini=false,shadows=true,shiftX=0}={}){
   fragmentShader:`uniform vec3 c;uniform float s,r;varying vec3 w;float g(vec2 p,float k){vec2 q=abs(fract(p/k-.5)-.5)/fwidth(p/k);return 1.-min(min(q.x,q.y),1.);}
   void main(){float d=length(w.xz);float f=smoothstep(r,r*.12,d);float a=g(w.xz,s)*.16+g(w.xz,s*5.)*.36;gl_FragColor=vec4(c,a*f);}`}));
  floor.rotation.x=-Math.PI/2;floor.renderOrder=-1;scene.add(floor);
- const catcher=new THREE.Mesh(new THREE.PlaneGeometry(1,1),new THREE.ShadowMaterial({opacity:0.42}));
- catcher.rotation.x=-Math.PI/2;catcher.position.y=0.0005;catcher.receiveShadow=true;scene.add(catcher);
- function setScale(R,grid){ // R = scene radius in metres
-  floor.scale.setScalar(R*8);fu.s.value=grid;fu.r.value=R*3.2;catcher.scale.setScalar(R*6);
+ const catcher=new THREE.Mesh(new THREE.PlaneGeometry(1,1),new THREE.ShadowMaterial({opacity:pool?0.52:0.42}));
+ catcher.rotation.x=-Math.PI/2;catcher.position.y=0.0005;catcher.receiveShadow=true;catcher.userData.op=catcher.material.opacity;scene.add(catcher);
+ // light pool: a soft lit patch of floor under the model, so that the shadow it casts shows against the dark background
+ let poolMesh=null;const pu={c:{value:new THREE.Vector3(0.082,0.141,0.192)},r:{value:1}};
+ if(pool){poolMesh=new THREE.Mesh(new THREE.PlaneGeometry(1,1),new THREE.ShaderMaterial({transparent:true,depthWrite:false,uniforms:pu,
+   vertexShader:`varying vec3 w;void main(){vec4 p=modelMatrix*vec4(position,1.);w=p.xyz;gl_Position=projectionMatrix*viewMatrix*p;}`,
+   fragmentShader:`uniform vec3 c;uniform float r;varying vec3 w;void main(){float k=1.-smoothstep(0.,r,length(w.xz));gl_FragColor=vec4(c,k*k*.9);}`}));
+  poolMesh.rotation.x=-Math.PI/2;poolMesh.position.y=-0.0002;poolMesh.renderOrder=-2;scene.add(poolMesh)}
+ function setScale(R,grid,az=null){ // R = scene radius in metres; az = azimuth of the opening camera view, when the lights should be set around it
+  floor.scale.setScalar(R*8);fu.s.value=grid;fu.r.value=R*3.2;catcher.scale.setScalar(R*6);if(poolMesh){poolMesh.scale.setScalar(R*6);pu.r.value=R*2.3}
   key.position.set(R*1.4,R*2.6,R*1.8);key.target.position.set(0,0,0);
   Object.assign(key.shadow.camera,{left:-R*1.6,right:R*1.6,top:R*1.6,bottom:-R*1.6,near:R*0.2,far:R*8});key.shadow.camera.updateProjectionMatrix();
   rim.position.set(-R*2,R*1.2,-R*2);fill.position.set(-R*1.2,R*0.6,R*2.2);
+  if(az!==null){ // key from the upper left of the opening view, so the shadow falls to the right of the model where it can be seen; fill from the right, rim from behind
+   const at=(l,a,r,y)=>l.position.set(Math.sin(a)*r*R,y*R,Math.cos(a)*r*R);
+   at(key,az-0.9,2.28,2.6);at(fill,az+1.0,2.5,0.6);at(rim,az+Math.PI-0.7,2.83,1.2)}
   camera.near=R/400;camera.far=R*60;camera.updateProjectionMatrix();
   scene.fog=new THREE.Fog(BG,R*4,R*14);controls.maxDistance=R*7;controls.minDistance=R*0.05;
  }
@@ -143,7 +154,7 @@ export function mountViewer(host,design,opts={}){
  const {mini=false,url=null,cfg:cfgIn=null,ui=null,onReady=null,thumb=false}=opts;
  if(!webglOK()){host.classList.add("noscene");return null}
  const cfg=Object.assign({title:design.title},design.model||{},cfgIn||{});
- const S=stage(host,{mini,shadows:!mini||thumb});
+ const S=stage(host,{mini,shadows:!mini||thumb,pool:true});
  const {scene,camera,controls,req,ticks}=S;
  controls.autoRotate=!reduce&&!thumb;controls.autoRotateSpeed=mini?0.8:0.55;
  if(mini&&!fine){controls.enableZoom=false;S.renderer.domElement.style.touchAction="pan-y"}
@@ -160,7 +171,8 @@ export function mountViewer(host,design,opts={}){
   M=prepare(g.scene,cfg);scene.add(M.root);
   R=Math.max(M.size.x,M.size.y,M.size.z)*0.5||1;
   const grid=Math.pow(10,Math.floor(Math.log10(R*2)))/10;
-  S.setScale(R*1.3,grid);
+  const v0=cfg.view||[1,0.62,1.15];
+  S.setScale(R*1.3,grid,Math.atan2(v0[0],v0[2]));
   for(const [label,re,on] of (cfg.layers||[]))if(!on)setLayer(re,false);
   frame("iso",false);
   edgesFor(M,edgeMat,edgeGlass,req);
@@ -206,7 +218,9 @@ export function mountViewer(host,design,opts={}){
    else{mat.transparent=u.tr;mat.opacity=u.op;mat.depthWrite=u.dw}
    if(isSel){mat.emissive.set(ACC);mat.emissiveIntensity=0.42}else if(isHov){mat.emissive.set(CAD);mat.emissiveIntensity=0.3}else{mat.emissive.copy(u.em);mat.emissiveIntensity=u.ei}
   }
-  edgeMat.opacity=xray?0.85:0.5;edgeMat.color.set(xray?CAD:0x0b1319);req();
+  edgeMat.opacity=xray?0.85:0.5;edgeMat.color.set(xray?CAD:0x0b1319);
+  S.catcher.material.opacity=S.catcher.userData.op*(xray?0.3:1); // a see-through model casts a faint shadow
+  req();
  }
  function setSection(on){section=on;capOn.value=on?1:0;
   for(const m of M.meshes){const mat=m.material;mat.clippingPlanes=on?[plane]:null;mat.clipShadows=true;if(mat.userData.kind==="solid")mat.side=on?THREE.DoubleSide:THREE.FrontSide;mat.needsUpdate=true}
@@ -374,7 +388,9 @@ export function mountLab(host,hud,designs,opts={}){
  if(!webglOK()){host.classList.add("noscene");return null}
  const small=innerWidth<760;
  const list=designs.filter(d=>d.model&&d.model.lite).slice(0,small?5:8);
- const S=stage(host,{shadows:!small,shiftX:(w,h)=>w>900?[0.1,0.04]:w<760?[0,0.2]:[0,0.1]});
+ // where the front plinth sits in the header: right of the text when it fits between the text and the panel (the plinth is about 0.52 of the header height wide,
+ // the panel takes 332 px on the right), otherwise above the text; phones keep it on top
+ const S=stage(host,{shadows:!small,shiftX:(w,h)=>w<760?[0,0.2]:w<=900?[0,0.1]:0.4*w-0.258*h>=345?[0.1,0.04]:[-0.05,0.17]});
  const {scene,camera,controls,req,ticks}=S;
  const N=list.length,RAD=small?5.4:6.6,UNIT=2.1;
  S.setScale(RAD*1.3,0.25);
