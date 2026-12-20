@@ -65,7 +65,7 @@ Posts are written in `posts/posts.json`. Each post has a `day` number, a type (`
 
 `tools/publish_posts.py` publishes every post whose date has arrived in Copenhagen time. A post's date is `start + day - 1`, or its own `date`; nothing is published while `start` is `null`. It writes the post pages, the list in `posts.html`, the "Latest posts" section of `index.html` (between `<!--posts:...-->` markers), `feed.xml` and `sitemap.xml`. A run with nothing new changes no file. Removing a post from `posts.json` takes its page off the site at the next run.
 
-`.github/workflows/daily-posts.yml` runs the publisher every morning at 05:05 UTC and whenever `posts.json` or the publisher changes on `main`. When there is something new it commits the pages, asks GitHub Pages for a build (commits pushed with the workflow token do not start one by themselves), waits for it, then notifies IndexNow. GitHub turns off scheduled workflows in a public repository after 60 days without activity; it can be turned back on in the Actions tab.
+`.github/workflows/daily-posts.yml` runs the publisher every morning at 05:37 UTC, once more at 07:23 UTC as a backup (GitHub can delay or drop a scheduled run), and whenever `posts.json` or the publisher changes on `main`. When there is something new it commits the pages, asks GitHub Pages for a build (commits pushed with the workflow token do not start one by themselves), waits for it, then notifies IndexNow. GitHub turns off scheduled workflows in a public repository after 60 days without activity; it can be turned back on in the Actions tab.
 
 To preview: `python3 tools/publish_posts.py --today 2027-01-31` publishes as if it were that date (do not commit the result).
 

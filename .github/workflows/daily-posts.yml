@@ -4,7 +4,11 @@ name: Daily posts
 
 on:
   schedule:
-    - cron: "5 5 * * *"   # 05:05 UTC: 06:05 in Copenhagen in winter, 07:05 in summer
+    # GitHub can delay scheduled runs when its load is high, most of all at the start of an hour, and can drop them
+    # (docs.github.com, "Events that trigger workflows", schedule). So the runs are set away from the hour and there are
+    # two each morning. The second one finds nothing new when the first has run.
+    - cron: "37 5 * * *"   # 05:37 UTC: 06:37 in Copenhagen in winter, 07:37 in summer
+    - cron: "23 7 * * *"   # 07:23 UTC: backup run, 08:23 in Copenhagen in winter, 09:23 in summer
   workflow_dispatch:
   push:
     branches: [main]
