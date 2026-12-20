@@ -11,7 +11,7 @@ const bold=a=>e(a).replace(/(M\.\s?(?:R\.\s?)?Jahanbakhsh)/g,"<b>$1</b>");
 const col=t=>TOP[t]?TOP[t][1]:"var(--cad)";
 const page=document.body.dataset.page;
 // project or CAD design -> its unit in the process bench on the home page
-const BENCH_OF={"plasma-co2-methanol":"plant","geothermal-plasma-ammonia":"dbd","microwave-plasma-reactor":"mw","multilayer-dbd-module":"dbd","pemfc-ceo2-tic":"fc","co2-to-co-heat-recovery":"mw","pinn-co2-amines":"cc",
+const BENCH_OF={"plasma-co2-methanol":"plant","geothermal-plasma-ammonia":"dbd","microwave-plasma-reactor":"mw","multilayer-dbd-module":"dbd","pemfc-ceo2-tic":"fc","co2-to-co-heat-recovery":"ga","pinn-co2-amines":"cc",
  "three-pass-mw":"mw","mw-co2-plasma":"mw","reverse-vortex-gap":"ga","mrgap-five-node":"ga","planar-1lmin":"ga","planar-rev-b":"ga","tubular-dbd":"dbd","dbd-module-rev2":"dbd"};
 const BENCH_N={plant:"Wind and solar to fuel",pem:"PEM electrolyzer",fc:"PEM fuel cell",mw:"Microwave plasma",ga:"Gliding arc",dbd:"DBD plasma",cc:"CO₂ capture"};
 const benchRow=(id,cls,first)=>BENCH_OF[id]?`<h2 class="mono${cls?" "+cls:""}"${cls?"":` style="font-size:22px;margin:${first?0:48}px 0 16px"`}>Process bench</h2><ul class="outs"><li><a href="index.html?unit=${BENCH_OF[id]}#bench"><span>Run the numbers: ${e(BENCH_N[BENCH_OF[id]])}</span><span>calculator →</span></a></li></ul>`:"";

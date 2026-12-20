@@ -259,7 +259,7 @@ const mw={id:"mw",n:"Microwave plasma",c:"#ffb347",stop:"mw",
  src:[src("mercer","the thermal CO₂ reaction set (supporting information, table S.T1) and the idea of quenching after the plasma"),src("gri","rate parameters of the three reactions"),src("nasa","enthalpy, entropy and equilibrium constants of CO₂, CO, O and O₂"),
   src("review","definitions of specific energy input and energy efficiency, the thermal benchmark and the 60% target")],
  lim:"Thermal chemistry only, in plug flow: a uniform hot zone, then a linear cooling ramp to 300 K. Not in the model: electron-impact and vibrational kinetics, temperature profiles across the tube, mixing with cold gas, heat recovery and the efficiency of the microwave source. The fourth reaction of the source table, with atomic carbon, is left out.",
- links:[["Three-pass microwave reactor CAD","design-three-pass-mw.html"],["2.45 GHz torch CAD","design-mw-co2-plasma.html"],["Rapid cooling and heat recovery project","project-co2-to-co-heat-recovery.html"]],
+ links:[["Three-pass microwave reactor CAD","design-three-pass-mw.html"],["2.45 GHz torch CAD","design-mw-co2-plasma.html"]],
  posts:[li("Our paper in Energy Conversion and Management: plasma-driven CO₂-to-methanol with heat recovery","greenenergy-methanolsynthesis-pemelectrolysis-activity-7470056216363356160-39oI"),
   li("From a voltage knob to real experimental factors, for DBD, pulsed, RF or microwave reactors","plasma-hydrogen-doe-activity-7489348946721591296-Ugtr")]};
 
@@ -303,7 +303,7 @@ const ga={id:"ga",n:"Gliding arc",c:"#a08bff",
  rx:()=>[["Net","CO₂ → CO + ½ O₂,  ΔH°(298 K) = +283 kJ/mol"]],
  src:[src("review","definitions of SEI, efficiency and energy cost; about 20% of the gas processed by planar blades and about 40% in the plasmatron; most results at 40 to 50% efficiency with less than 15% conversion; the 60% target")],
  lim:"The bench does not predict the conversion inside the arc; you set it. The review reports that electron-impact dissociation of vibrationally excited CO₂ dominates there and that recombination of CO with O limits the conversion, which takes a plasma-kinetics model.",
- links:[["Reverse-vortex gliding arc head CAD","design-reverse-vortex-gap.html"],["Five-node plasmatron CAD","design-mrgap-five-node.html"],["Planar gliding arc reactor CAD","design-planar-rev-b.html"]],
+ links:[["Reverse-vortex gliding arc head CAD","design-reverse-vortex-gap.html"],["Five-node plasmatron CAD","design-mrgap-five-node.html"],["Planar gliding arc reactor CAD","design-planar-rev-b.html"],["Rapid cooling and heat recovery project","project-co2-to-co-heat-recovery.html"]],
  posts:[li("A course on plasma gas conversion for CCU by Annemie Bogaerts","capture-academy-activity-7399120050282115072-EDWo")]};
 
 /* =========================================================== 6. DBD plasma */

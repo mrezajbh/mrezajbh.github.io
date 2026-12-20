@@ -109,6 +109,7 @@ const courses=[
 const languages=[["Persian","Native or bilingual"],["English","Professional working proficiency"]];
 
 /* Projects. To add a project: copy one object, give it a new unique id, and fill in the fields.
+   The second sentence of the microwave, neutron imaging and CO2-to-CO summaries is MJ's own description (2026-12-20): keep it when the list is synced with the resume.
    sections: [{h:"Heading", p:["paragraph", ...], img:"assets/img/file.jpg", cap:"caption"}] for the detailed write-up.
    model: which 3D component to show on the project page: dbd | mw | pem | col | none. */
 const projects=[
@@ -121,13 +122,13 @@ const projects=[
   results:["40.60% thermal efficiency","16.61% electrical efficiency","42.63% exergy efficiency","baseline levelized cost of ammonia about 7.6 $/kg"],
   outputs:[["Energy Conversion and Management 356, 121347 (2026)","https://doi.org/10.1016/j.enconman.2026.121347"],["Code: ECM_plama_ammonia","https://github.com/mrezajbh/ECM_plama_ammonia"]],sections:[]},
  {id:"microwave-plasma-reactor",title:"Dual-injection microwave plasma reactor",theme:"plasma",year:"2026",model:"mw",
-  summary:"Dual-Injection Microwave Plasma Reactor for CO₂-to-Syngas and Green Methanol Precursors.",
+  summary:"Dual-injection microwave plasma reactor for CO₂-to-syngas and green methanol precursors. The work covers methane and CO₂ reforming to syngas, O₂ adsorption and an online gas analysis system.",
   results:[],outputs:[],sections:[]},
  {id:"multilayer-dbd-module",title:"Multi-layer DBD module for plasma water splitting",theme:"plasma",year:"",model:"dbd",
   summary:"FreeCAD design of a multi-layer dielectric barrier discharge module for plasma water splitting; STEP file released openly.",
   results:["175 parts","36 discharge gaps","about 3.67 L active volume"],outputs:[],sections:[]},
  {id:"neutron-imaging-psi",title:"Neutron imaging of a plasma DBD reactor",theme:"plasma",year:"",model:"dbd",
-  summary:"Plasma DBD reactor experiments at the ICON (Imaging with Cold Neutrons) beamline, Paul Scherrer Institute.",
+  summary:"Plasma DBD reactor experiments at the ICON (Imaging with Cold Neutrons) beamline, Paul Scherrer Institute. The neutron imaging was for the reduction of iron ore to iron with hydrogen in a cold plasma.",
   results:[],outputs:[],sections:[]},
  {id:"pemfc-ceo2-tic",title:"Machine-learning optimization of CeO2–TiC/Nafion PEMFC membranes",theme:"h2",year:"2026",model:"pem",
   summary:"Semi-empirical model and a DNN-embedded MILP optimization framework for CeO2–TiC-enhanced Nafion membranes in PEM fuel cells, developed at Koç University.",
@@ -136,8 +137,8 @@ const projects=[
  {id:"hydrogen-tank-explosion",title:"Consequence analysis of a hydrogen tank explosion",theme:"h2",year:"2025",model:"none",
   summary:"Python model of fireball size and duration, thermal-radiation footprint, blast-wave decay and fragment trajectories for hydrogen-vessel ruptures.",
   results:[],outputs:[["SSRN preprint (2025)","https://doi.org/10.2139/ssrn.5241668"]],sections:[]},
- {id:"co2-to-co-heat-recovery",title:"Rapid cooling and heat recovery for electrified CO₂-to-CO",theme:"co2",year:"2026",model:"col",
-  summary:"Rapid cooling and heat recovery for electrified CO₂-to-CO conversion at SDU-CIM.",
+ {id:"co2-to-co-heat-recovery",title:"Rapid cooling and heat recovery for electrified CO₂-to-CO",theme:"co2",year:"2026",model:"none",
+  summary:"Rapid cooling and heat recovery for electrified CO₂-to-CO conversion at SDU-CIM. CO₂ is converted to CO in a gliding arc plasma, as an efficient way to produce syngas and, as the next step, jet fuel.",
   results:[],outputs:[],sections:[]},
  {id:"pinn-co2-amines",title:"Physics-informed ML for CO₂ capture in amines",theme:"co2",year:"2026",model:"col",
   summary:"Leakage-controlled workflow with leave-one-DOI-out validation on the ccs-98 amine benchmark (98 molecules) and a 2025 amine-impregnated adsorbent dataset; XGBoost model spans direct-air capture to flue gas.",

@@ -10,6 +10,10 @@ on:
         description: "Send the pages whose date in sitemap.xml is this day or later (YYYY-MM-DD). Empty: today, Copenhagen time."
         required: false
         default: ""
+      pages:
+        description: "Or send only these pages: file names separated by spaces, for example: projects.html project-plasma-co2-methanol.html"
+        required: false
+        default: ""
 
 permissions:
   contents: read
@@ -28,6 +32,7 @@ jobs:
       - name: Send the changed pages to IndexNow
         env:
           SINCE: ${{ inputs.since }}
+          PAGES: ${{ inputs.pages }}
         run: |
           python3 - <<'EOF'
           import json, os, re, sys, urllib.request, urllib.error
@@ -43,8 +48,20 @@ jobs:
           key = keys[0]
           sitemap = open("sitemap.xml", encoding="utf-8").read()
           pages = re.findall(r"<loc>(https://mrezajbh\.dk/[^<]*)</loc><lastmod>(\d{4}-\d{2}-\d{2})</lastmod>", sitemap)
-          urls = [u for u, day in pages if day >= since]
-          print(f"{len(urls)} of {len(pages)} pages in sitemap.xml changed on or after {since}")
+          only = (os.environ.get("PAGES") or "").split()
+          if only:
+              bad = [n for n in only if not re.fullmatch(r"[a-z0-9][a-z0-9.-]*\.html", n)]
+              if bad:
+                  sys.exit("Not a page name: " + ", ".join(bad))
+              want = {"https://mrezajbh.dk/" + ("" if n == "index.html" else n) for n in only}
+              missing = sorted(want - {u for u, _ in pages})
+              if missing:
+                  sys.exit("Not in sitemap.xml: " + ", ".join(missing))
+              urls = [u for u, _ in pages if u in want]
+              print(f"{len(urls)} named pages")
+          else:
+              urls = [u for u, day in pages if day >= since]
+              print(f"{len(urls)} of {len(pages)} pages in sitemap.xml changed on or after {since}")
           if not urls:
               sys.exit(0)
           for u in urls:
