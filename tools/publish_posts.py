@@ -9,6 +9,8 @@ Writes, in the repository root:
   post-<slug>.html  one static page per published post
   posts.html        the post list (<!--posts:list--> markers) and its structured data (<!--posts:ld-->)
   index.html        the "Latest posts" section on the home page (<!--posts:home-->)
+  project-<id>.html, design-<id>.html
+                    the list of posts about that project or design (<!--posts:rel-->)
   feed.xml          Atom feed of the published posts
   sitemap.xml       post pages added; a file that changed in this run gets today's date
 
@@ -98,7 +100,13 @@ def load():
 
 
 # ---------- shared page pieces ----------
-def head(title, desc, canon, extra="", og_type="website"):
+def head(title, desc, canon, extra="", og_type="website", img=None, alt=None):
+    """img: the page's own preview image (1200 x 630). Without one the portrait is shown in a small card."""
+    if img:
+        og = (f'<meta property="og:image" content="{img}">\n<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n'
+              + (f'<meta property="og:image:alt" content="{esc(alt)}">\n' if alt else "") + '<meta name="twitter:card" content="summary_large_image">')
+    else:
+        og = f'<meta property="og:image" content="{OG_IMG}">\n<meta name="twitter:card" content="summary">'
     return f'''<!DOCTYPE html>
 <html lang="en" class="no-js">
 <head>
@@ -114,8 +122,7 @@ def head(title, desc, canon, extra="", og_type="website"):
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(desc)}">
 <meta property="og:type" content="{og_type}">
-<meta property="og:image" content="{OG_IMG}">
-<meta name="twitter:card" content="summary">
+{og}
 <link rel="icon" href="favicon.ico" sizes="48x48">
 <link rel="icon" href="assets/img/favicon-192.png" type="image/png" sizes="192x192">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
@@ -147,19 +154,31 @@ def src_item(label, u):
     return f'<li><a href="{href(u)}">{esc(label)}</a>{tail}</li>'
 
 
+def preview_image(p):
+    """A post with a CAD card image previews with that design's 1200 x 630 image (assets/img/cad/og/<id>.jpg), if it exists."""
+    m = re.fullmatch(r"assets/img/cad/thumbs/([a-z0-9-]+)\.webp", p.get("image") or "")
+    if m and os.path.exists(os.path.join(ROOT, "assets", "img", "cad", "og", m.group(1) + ".jpg")):
+        return f"{SITE}assets/img/cad/og/{m.group(1)}.jpg"
+    return None
+
+
 def post_page(p, older, newer, hdr, ftr):
     url = f"{SITE}post-{p['slug']}.html"
     t, c = THEMES[p["theme"]]
     d = p["_date"].isoformat()
+    img = preview_image(p)
     obj = {"@context": "https://schema.org", "@type": "BlogPosting", "headline": p["title"], "description": p["lead"],
-           "datePublished": d, "dateModified": d, "url": url, "mainEntityOfPage": url, "image": OG_IMG,
+           "datePublished": d, "dateModified": d, "url": url, "mainEntityOfPage": url, "image": img or OG_IMG,
            "author": {"@type": "Person", "@id": PERSON, "name": NAME, "url": SITE},
            "publisher": {"@type": "Person", "@id": PERSON, "name": NAME},
            "isPartOf": {"@type": "Blog", "@id": SITE + "posts.html#blog", "name": "Posts", "url": SITE + "posts.html"},
            "articleSection": TYPES[p["type"]], "about": t,
            "citation": [{"@type": "CreativeWork", "name": l, "url": u if u.startswith("https://") else SITE + u} for l, u in p["sources"]]}
-    extra = f'<meta property="article:published_time" content="{d}">\n' + ld(obj)
-    out = [head(f"{p['title']} · {NAME}", p["lead"], url, extra, "article")]
+    trail = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "Posts", "item": SITE + "posts.html"},
+        {"@type": "ListItem", "position": 2, "name": p["title"]}]}
+    extra = f'<meta property="article:published_time" content="{d}">\n' + ld([obj, trail])
+    out = [head(f"{p['title']} · {NAME}", p["lead"], url, extra, "article", img, p.get("image_alt"))]
     out.append(f'<body data-page="post" data-id="{p["slug"]}">\n<a class="skip" href="#main">Skip to content</a>\n'
                f'<header class="hdr" id="hdr">{hdr}</header>\n<main id="main">\n<article class="post" style="--c:{c}">\n'
                f'<header class="page-hd grid-fade"><div class="wrap">\n'
@@ -282,6 +301,21 @@ def main():
                '<a class="btn" href="posts.html">All posts</a></div>\n <div class="cards">\n' + "".join(card(p) for p in pub[:3]) + " </div>\n</div></section>")
     if write("index.html", between(home, "home", sec, "index.html")):
         changed.add("index.html")
+
+    # A project or design page lists the posts about it, between the posts:rel markers that the page generator writes.
+    for f in sorted(os.listdir(ROOT)):
+        if not re.fullmatch(r"(project|design)-[a-z0-9-]+\.html", f):
+            continue
+        text = read(f)
+        if "<!--posts:rel-->" not in text:
+            continue
+        mine = [p for p in pub if any(u.split("#")[0] == f for _, u in p.get("related", []))]
+        block = ""
+        if mine:
+            block = (f'\n<h2 class="mono h-s">Posts about this {"project" if f.startswith("project-") else "design"}</h2>\n<ul class="outs">'
+                     + "".join(f'<li><a href="post-{p["slug"]}.html"><span>{esc(p["title"])}</span><span>post →</span></a></li>' for p in mine) + "</ul>\n")
+        if write(f, between(text, "rel", block, f)):
+            changed.add(f)
 
     write("feed.xml", feed(pub))
     sitemap(changed, dates, today.isoformat())

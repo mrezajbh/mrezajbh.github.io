@@ -5,16 +5,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <script>document.documentElement.classList.replace("no-js","js")</script>
 <title>Multi-layer DBD module for plasma water splitting · Mohammadreza Jahanbakhsh</title>
-<meta name="description" content="FreeCAD design of a multi-layer dielectric barrier discharge module for plasma water splitting; STEP file released openly.">
+<meta name="description" content="FreeCAD design of a multi-layer dielectric barrier discharge module for plasma water splitting; STEP file released openly. Key figures: 175 parts; 36 discharge gaps; about 3.67 L active volume.">
 <link rel="canonical" href="https://mrezajbh.dk/project-multilayer-dbd-module.html">
 <meta property="og:url" content="https://mrezajbh.dk/project-multilayer-dbd-module.html">
 <meta name="theme-color" content="#070b10">
 <meta property="og:site_name" content="Mohammadreza Jahanbakhsh">
 <meta property="og:title" content="Multi-layer DBD module for plasma water splitting · Mohammadreza Jahanbakhsh">
-<meta property="og:description" content="FreeCAD design of a multi-layer dielectric barrier discharge module for plasma water splitting; STEP file released openly.">
+<meta property="og:description" content="FreeCAD design of a multi-layer dielectric barrier discharge module for plasma water splitting; STEP file released openly. Key figures: 175 parts; 36 discharge gaps; about 3.67 L active volume.">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://mrezajbh.dk/assets/img/photo.jpg">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://mrezajbh.dk/assets/img/cad/og/dbd-module-rev2.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="CAD model of 18-cell DBD discharge module, Rev 2">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.ico" sizes="48x48">
 <link rel="icon" href="assets/img/favicon-192.png" type="image/png" sizes="192x192">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
@@ -24,6 +27,59 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/site.css">
+<script type="application/ld+json">[
+ {
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "@id": "https://mrezajbh.dk/project-multilayer-dbd-module.html",
+  "url": "https://mrezajbh.dk/project-multilayer-dbd-module.html",
+  "name": "Multi-layer DBD module for plasma water splitting",
+  "description": "FreeCAD design of a multi-layer dielectric barrier discharge module for plasma water splitting; STEP file released openly.",
+  "isPartOf": {
+   "@type": "WebSite",
+   "@id": "https://mrezajbh.dk/#website",
+   "name": "Mohammadreza Jahanbakhsh",
+   "url": "https://mrezajbh.dk/"
+  },
+  "author": {
+   "@type": "Person",
+   "@id": "https://mrezajbh.dk/#person",
+   "name": "Mohammadreza Jahanbakhsh",
+   "url": "https://mrezajbh.dk/"
+  },
+  "mainEntity": {
+   "@type": "CreativeWork",
+   "@id": "https://mrezajbh.dk/project-multilayer-dbd-module.html#project",
+   "name": "Multi-layer DBD module for plasma water splitting",
+   "description": "FreeCAD design of a multi-layer dielectric barrier discharge module for plasma water splitting; STEP file released openly.",
+   "creator": {
+    "@type": "Person",
+    "@id": "https://mrezajbh.dk/#person",
+    "name": "Mohammadreza Jahanbakhsh",
+    "url": "https://mrezajbh.dk/"
+   },
+   "about": "Plasma",
+   "image": "https://mrezajbh.dk/assets/img/cad/og/dbd-module-rev2.jpg"
+  }
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Projects",
+    "item": "https://mrezajbh.dk/projects.html"
+   },
+   {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Multi-layer DBD module for plasma water splitting"
+   }
+  ]
+ }
+]</script>
 </head>
 <body data-page="project" data-id="multilayer-dbd-module">
 <a class="skip" href="#main">Skip to content</a>
@@ -34,7 +90,7 @@
 </div><!--/pre--></header>
 <main id="main">
 <div id="pd"><!--pre--><header class="page-hd grid-fade" style="--c:var(--t-plasma)"><div class="wrap pd-hd">
-   <div><p class="eyebrow"><a href="projects.html" style="text-decoration:none">Projects</a> / Plasma</p><h1 style="font-size:clamp(32px,4.6vw,54px)">Multi-layer DBD module for plasma water splitting</h1><p class="lede">FreeCAD design of a multi-layer dielectric barrier discharge module for plasma water splitting; STEP file released openly.</p>
+   <div><p class="eyebrow"><a href="projects.html" style="text-decoration:none">Projects</a> / <a href="research.html#plasma" style="text-decoration:none">Plasma</a></p><h1 style="font-size:clamp(32px,4.6vw,54px)">Multi-layer DBD module for plasma water splitting</h1><p class="lede">FreeCAD design of a multi-layer dielectric barrier discharge module for plasma water splitting; STEP file released openly.</p>
    <p style="margin-top:20px"><span class="tag"><i></i>Plasma</span></p></div>
    <div><div class="pd-view" id="pdview"><span class="cap">CAD model · drag to rotate</span></div><a class="pd-open mono" href="design-dbd-module-rev2.html">Open in the CAD lab →</a></div>
   </div></header>
@@ -43,8 +99,12 @@
    
    
    <h2 class="mono" style="font-size:22px;margin:48px 0 16px">Process bench</h2><ul class="outs"><li><a href="index.html?unit=dbd#bench"><span>Run the numbers: DBD plasma</span><span>calculator →</span></a></li></ul>
-   <nav class="pager" aria-label="More projects"><a href="project-microwave-plasma-reactor.html"><small>← Previous</small><b>Dual-injection microwave plasma reactor</b></a><a href="project-neutron-imaging-psi.html" style="text-align:right"><small>Next →</small><b>Neutron imaging of a plasma DBD reactor</b></a></nav>
   </div><!--/pre--></div>
+<div class="wrap rel-posts" id="relposts"><!--posts:rel-->
+<h2 class="mono h-s">Posts about this project</h2>
+<ul class="outs"><li><a href="post-dbd-module-18-cells-36-gas-gaps.html"><span>18 cells, 36 gas gaps: a 2003 DBD reactor rebuilt in CAD</span><span>post →</span></a></li></ul>
+<!--/posts:rel--></div>
+<div class="wrap pg-end" id="pg"><!--pre--><nav class="pager" aria-label="More projects"><a href="project-microwave-plasma-reactor.html"><small>← Previous</small><b>Dual-injection microwave plasma reactor</b></a><a href="project-neutron-imaging-psi.html" style="text-align:right"><small>Next →</small><b>Neutron imaging of a plasma DBD reactor</b></a></nav><!--/pre--></div>
 </main>
 <footer class="ftr" id="ftr"><!--pre--><div class="wrap in">
  <div><b style="color:var(--ink)">Mohammadreza Jahanbakhsh</b><br>PhD Fellow, University of Southern Denmark (SDU)<br>Sønderborg, Denmark</div>

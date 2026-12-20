@@ -53,8 +53,16 @@ const dCard=d=>`<a class="card frame dcard rv" href="design-${e(d.id)}.html" sty
  <h3>${e(d.title)}</h3><p>${e(d.short)}</p>
  <span class="kind">${e(d.kind)}</span>
  <span class="foot"><span class="meta"><span>${d.versions?`${d.versions.length} versions`:`${d.parts} parts`}</span>${d.envelope?`<span>${e(envTxt(d))}</span>`:""}</span><span class="go">Open in 3D →</span></span></a>`;
-const pubRow=p=>`<div class="row rv"><span class="yr">${e(p[4])}</span><div><span class="ti">${e(p[0])}</span><span class="au">${bold(p[1])}</span><span class="vn"><i>${e(p[2])}</i><span>${e(p[3])}</span><a href="https://doi.org/${e(p[5])}">doi:${e(p[5])}</a></span>${p[8]?`<span class="kr">${e(p[8])}</span>`:""}</div></div>`;
-const preRow=p=>`<div class="row rv"><span class="yr">${e(p[2])}</span><div><span class="ti">${e(p[0])}</span><span class="au">${bold(p[1])}</span><span class="vn"><i>SSRN</i><a href="https://doi.org/${e(p[3])}">doi:${e(p[3])}</a></span>${p[6]?`<span class="kr">${e(p[6])}</span>`:""}</div></div>`;
+// a paper's project page, where a project lists that DOI among its outputs
+const projLink=doi=>{const j=projects.find(x=>x.outputs.some(o=>o[1]==="https://doi.org/"+doi));return j?`<a class="pj" href="project-${e(j.id)}.html">Project: ${e(j.title)} →</a>`:""};
+const pubRow=p=>`<div class="row rv"><span class="yr">${e(p[4])}</span><div><span class="ti">${e(p[0])}</span><span class="au">${bold(p[1])}</span><span class="vn"><i>${e(p[2])}</i><span>${e(p[3])}</span><a href="https://doi.org/${e(p[5])}">doi:${e(p[5])}</a></span>${p[8]?`<span class="kr">${e(p[8])}</span>`:""}${projLink(p[5])}</div></div>`;
+const preRow=p=>`<div class="row rv"><span class="yr">${e(p[2])}</span><div><span class="ti">${e(p[0])}</span><span class="au">${bold(p[1])}</span><span class="vn"><i>SSRN</i><a href="https://doi.org/${e(p[3])}">doi:${e(p[3])}</a></span>${p[6]?`<span class="kr">${e(p[6])}</span>`:""}${projLink(p[3])}</div></div>`;
+// a project's output -> its full reference from the publication, preprint and code lists (matched by the link)
+const outRef=u=>{
+ const a=pubs.find(x=>"https://doi.org/"+x[5]===u);if(a)return [a[0],`${bold(a[1])} · ${e(a[2])} ${e(a[3])} (${e(a[4])})`];
+ const s=pre.find(x=>"https://doi.org/"+x[3]===u);if(s)return [s[0],`${bold(s[1])} · SSRN preprint (${e(s[2])})`];
+ const c=code.find(x=>x[5]===u);if(c)return [c[0],`Code · ${e(c[2])} · ${e(c[3])}`];
+ return null};
 const stats=()=>`<div class="stats rv" style="--n:${profile.stats.length}">${profile.stats.map(([b,s])=>`<div><b>${e(b)}</b><span>${e(s)}</span></div>`).join("")}</div>`;
 
 function timeline(el){
@@ -166,17 +174,17 @@ const R={
   const prev=projects[(i-1+projects.length)%projects.length],next=projects[(i+1)%projects.length];
   const dz=DESIGNS.find(x=>x.project===p.id);
   $("#pd").innerHTML=`<header class="page-hd grid-fade" style="--c:${col(p.theme)}"><div class="wrap pd-hd">
-   <div><p class="eyebrow"><a href="projects.html" style="text-decoration:none">Projects</a> / ${e(SHORT[p.theme])}</p><h1 style="font-size:clamp(32px,4.6vw,54px)">${e(p.title)}</h1><p class="lede">${e(p.summary)}</p>
+   <div><p class="eyebrow"><a href="projects.html" style="text-decoration:none">Projects</a> / <a href="research.html#${e(p.theme)}" style="text-decoration:none">${e(SHORT[p.theme])}</a></p><h1 style="font-size:clamp(32px,4.6vw,54px)">${e(p.title)}</h1><p class="lede">${e(p.summary)}</p>
    <p style="margin-top:20px"><span class="tag"><i></i>${e(TOP[p.theme][0])}${p.year?` · ${e(p.year)}`:""}</span></p></div>
    ${dz?`<div><div class="pd-view" id="pdview"><span class="cap">CAD model · drag to rotate</span></div><a class="pd-open mono" href="design-${e(dz.id)}.html">Open in the CAD lab →</a></div>`:p.model&&p.model!=="none"?`<div class="pd-view" id="pdview"><span class="cap">Illustrative 3D model · drag to rotate</span></div>`:""}
   </div></header>
   <div class="wrap sec">
    ${p.results.length?`<h2 style="font-size:22px;margin:0 0 16px" class="mono">Key figures</h2><ul class="results">${p.results.map(r=>`<li class="rv">${e(r)}</li>`).join("")}</ul>`:""}
    ${p.sections.length?`<div class="prose" style="margin-top:24px">${p.sections.map(s=>`<h2>${e(s.h)}</h2>${(s.p||[]).map(x=>`<p>${e(x)}</p>`).join("")}${s.img?`<figure><img src="${e(s.img)}" alt="${e(s.cap||"")}" loading="lazy"><figcaption>${e(s.cap||"")}</figcaption></figure>`:""}`).join("")}</div>`:""}
-   ${p.outputs.length?`<h2 style="font-size:22px;margin:48px 0 16px" class="mono">Outputs</h2><ul class="outs">${p.outputs.map(([l,u])=>`<li><a href="${e(u)}"><span>${e(l)}</span><span>${e(new URL(u).hostname.replace("www.",""))} ↗</span></a></li>`).join("")}</ul>`:""}
+   ${p.outputs.length?`<h2 style="font-size:22px;margin:48px 0 16px" class="mono">Outputs</h2><ul class="outs refs">${p.outputs.map(([l,u])=>{const r=outRef(u);return `<li><a href="${e(u)}"><span>${r?`<b>${e(r[0])}</b><small>${r[1]}</small>`:e(l)}</span><span>${e(new URL(u).hostname.replace("www.",""))} ↗</span></a></li>`}).join("")}</ul>`:""}
    ${benchRow(p.id,"",!p.results.length&&!p.sections.length&&!p.outputs.length)}
-   <nav class="pager" aria-label="More projects"><a href="project-${e(prev.id)}.html"><small>← Previous</small><b>${e(prev.title)}</b></a><a href="project-${e(next.id)}.html" style="text-align:right"><small>Next →</small><b>${e(next.title)}</b></a></nav>
   </div>`;
+  const pg=$("#pg");if(pg)pg.innerHTML=`<nav class="pager" aria-label="More projects"><a href="project-${e(prev.id)}.html"><small>← Previous</small><b>${e(prev.title)}</b></a><a href="project-${e(next.id)}.html" style="text-align:right"><small>Next →</small><b>${e(next.title)}</b></a></nav>`;
   if(dz)import("./cad.js").then(m=>m.mountViewer($("#pdview"),dz,{mini:true})).catch(()=>{});
   else if(p.model&&p.model!=="none")import("./proc3d.js").then(m=>m.mountScene($("#pdview"),{focus:p.model,mini:true})).catch(()=>{});
  },
@@ -234,8 +242,8 @@ const R={
    ${benchRow(d.id,"h-s")}
    <h2 class="mono h-s">Files</h2>
    <ul class="outs"><li><a href="${e(d.model.glb)}" download><span>Web 3D model of this design (glTF binary, opens in any glTF viewer)</span><span>.glb ↓</span></a></li>${proj?`<li><a href="project-${e(proj.id)}.html"><span>Related project: ${e(proj.title)}</span><span>project →</span></a></li>`:""}</ul>
-   <nav class="pager" aria-label="More designs"><a href="design-${e(prev.id)}.html"><small>← Previous</small><b>${e(prev.title)}</b></a><a href="design-${e(next.id)}.html" style="text-align:right"><small>Next →</small><b>${e(next.title)}</b></a></nav>
   </div>`;
+  const pg=$("#pg");if(pg)pg.innerHTML=`<nav class="pager" aria-label="More designs"><a href="design-${e(prev.id)}.html"><small>← Previous</small><b>${e(prev.title)}</b></a><a href="design-${e(next.id)}.html" style="text-align:right"><small>Next →</small><b>${e(next.title)}</b></a></nav>`;
   import("./cad.js").then(m=>m.mountCadPage($("#vwrap"),d)).catch(err=>{console.warn(err);$("#vwrap").classList.add("noscene")});
   if(d.flow){document.body._flow=d.flow;wireFlow()}
   if(d.calc)wireCalc(d.calc);

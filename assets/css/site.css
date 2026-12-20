@@ -182,6 +182,8 @@ button.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-colo
 .row .vn a{font:500 13px var(--mono);color:var(--cad);text-decoration:none}
 .row .vn a:hover{text-decoration:underline}
 .row .kr{display:block;margin-top:8px;font-size:14px;color:var(--mute);padding-left:12px;border-left:2px solid var(--line2)}
+.row .pj{display:inline-block;margin-top:10px;font:600 13px var(--mono);color:var(--acc);text-decoration:none}   /* link to the paper's project page */
+.row .pj:hover{text-decoration:underline}
 @media(max-width:600px){.row{grid-template-columns:minmax(0,1fr);gap:4px}}
 
 /* experience timeline */
@@ -267,7 +269,18 @@ button.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-colo
 .outs{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 .outs a{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:14px 16px;border:1px solid var(--line);border-radius:8px;text-decoration:none;font-weight:600;background:var(--panel)}
 .outs a:hover{border-color:var(--cad)}
-.outs a span:last-child{font:500 12px var(--mono);color:var(--cad);white-space:nowrap}
+.outs a span:last-child{flex:none;font:500 12px var(--mono);color:var(--cad);white-space:nowrap}
+/* a project's outputs with the full reference: the title, then authors and journal (or the code's language and description) */
+.outs.refs a{align-items:flex-start}
+.outs.refs a>span:first-child{display:grid;gap:5px;min-width:0}
+.outs.refs b{font-weight:600;line-height:1.35;text-wrap:pretty}
+.outs.refs small{font-size:13.5px;font-weight:400;line-height:1.5;color:var(--mute)}
+.outs.refs small b{color:var(--ink)}
+.outs.refs a>span:last-child{padding-top:3px}
+/* project and design pages: the posts about the page (static, written by tools/publish_posts.py), then the previous/next links */
+#pd>.sec:last-child,#dd>.sec:last-child{padding-bottom:0}
+.rel-posts h2{font-size:22px;margin:48px 0 16px}
+.pg-end{padding-bottom:clamp(56px,9vw,104px)}
 .pager{display:flex;justify-content:space-between;gap:16px;margin-top:56px;padding-top:24px;border-top:1px solid var(--line)}
 .pager a{text-decoration:none;max-width:45%}
 .pager small{display:block;font:600 11.5px var(--mono);color:var(--dim);letter-spacing:.1em;text-transform:uppercase}
