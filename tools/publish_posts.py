@@ -100,6 +100,9 @@ def load():
 
 
 # ---------- shared page pieces ----------
+# Icons: only formats that Google Search lists for favicons (ICO and PNG; its list has no SVG), each square
+# and with a size above 48 px: favicon.ico (16 to 256 px), favicon-192.png and apple-touch-icon.png (180 px).
+# Source: developers.google.com/search/docs/appearance/favicon-in-search (read 2026-12-20). Keep these URLs.
 def head(title, desc, canon, extra="", og_type="website", img=None, alt=None):
     """img: the page's own preview image (1200 x 630). Without one the portrait is shown in a small card."""
     if img:
@@ -123,9 +126,8 @@ def head(title, desc, canon, extra="", og_type="website", img=None, alt=None):
 <meta property="og:description" content="{esc(desc)}">
 <meta property="og:type" content="{og_type}">
 {og}
-<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48 64x64 128x128 256x256">
 <link rel="icon" href="assets/img/favicon-192.png" type="image/png" sizes="192x192">
-<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 <link rel="alternate" type="application/atom+xml" title="Posts by {NAME}" href="feed.xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
