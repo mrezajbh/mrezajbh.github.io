@@ -20,6 +20,8 @@ import {OutputPass} from "three/addons/postprocessing/OutputPass.js";
 import {buildWorld} from "./world.js";
 import {buildPlatform} from "./site.js";
 
+/* Stops that have a calculator in the process bench (src/bench): stop key -> bench unit. */
+const BENCH={dbd:"dbd",mw:"mw",pem:"pem",col:"cc",hx:"mw",farm:"dbd",power:"plant",fuel:"plant",site:"plant"};
 /* Unit texts: facts only from the site data (CV, projects, code), the design files, cited papers and stoichiometry. */
 export const UNITS=[
  {k:"dbd",n:"DBD plasma reactor",c:"#ff7a3d",kick:"Plasma · SDU and PSI",
@@ -733,7 +735,9 @@ export function mountHomeLab(host,hud){
    const t=document.createElement("p");t.className="t";t.textContent=d.t;const m=document.createElement("p");m.className="cadnote";m.textContent=d.m;
    let lg=null;if(d.legend){lg=document.createElement("ul");lg.className="lg";   // flow legend: colour, name, route
     for(const [c,nm,tx] of d.legend){const li=document.createElement("li"),i=document.createElement("i"),s=document.createElement("span"),b=document.createElement("b");i.style.setProperty("--c",c);b.textContent=nm;s.append(b," "+tx);li.append(i,s);lg.appendChild(li)}}
-   const ls=document.createElement("p");ls.className="ln";for(const[l,href]of d.links){const a=document.createElement("a");a.href=href;a.textContent=l+" →";ls.appendChild(a)}
+   const ls=document.createElement("p");ls.className="ln";
+   if(BENCH[k]&&document.getElementById("bench")){const a=document.createElement("a");a.href="#bench";a.dataset.bench=BENCH[k];a.textContent="Run the numbers ↓";ls.appendChild(a)}   // opens this unit in the process bench below
+   for(const[l,href]of d.links){const a=document.createElement("a");a.href=href;a.textContent=l+" →";ls.appendChild(a)}
    info.append(h,kk,t,...(lg?[lg]:[]),m,ls)};
   onSelect=show;
   list.addEventListener("click",ev=>{const b=ev.target.closest("button");if(b)api.select(b.getAttribute("aria-pressed")==="true"?null:b.dataset.k)});
@@ -742,5 +746,6 @@ export function mountHomeLab(host,hud){
    const on=b.getAttribute("aria-pressed")!=="true";b.setAttribute("aria-pressed",on);api[m](on)});
   const tg=hud.querySelector(".toggle"),body=hud.querySelector(".body");
   if(tg){const mq=matchMedia("(max-width:760px),(max-width:1100px) and (orientation:portrait)");const set=o=>{tg.setAttribute("aria-expanded",o);body.hidden=!o};set(!mq.matches);tg.addEventListener("click",()=>set(body.hidden))}}
+ addEventListener("lab:select",ev=>{if(units[ev.detail])api.select(ev.detail)});   // "Show in the 3D scene" in the process bench
  return api;
 }

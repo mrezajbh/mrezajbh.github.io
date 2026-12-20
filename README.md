@@ -3,7 +3,7 @@
 Personal website of Mohammadreza Jahanbakhsh. Static site on GitHub Pages. Page text is rendered from `assets/js/data.js` and `assets/js/designs.js`, and the same text is also stored in the HTML for search engines (see below).
 
 ## Pages
-- `index.html`: home: intro, research themes, selected projects, latest articles, a link to the CAD lab
+- `index.html`: home: the 3D lab, the process bench (calculators for seven units), intro, research themes, selected projects, latest articles, a link to the CAD lab
 - `about.html`, `research.html`, `projects.html`, `publications.html`, `contact.html`
 - `project-<project id>.html`: one page per project, filled from data (`project.html?id=<project id>` forwards to it)
 - `cv.html`: the full printable CV (ATS-friendly)
@@ -42,6 +42,23 @@ npx esbuild src/cad.js --bundle --format=esm --minify --target=es2020 --outfile=
 npx esbuild src/proc3d.js --bundle --format=esm --minify --target=es2020 --outfile=assets/js/proc3d.js
 npx esbuild src/lab.js --bundle --format=esm --minify --target=es2020 --outfile=assets/js/lab.js
 ```
+
+## Process bench
+The panel under the 3D lab on the home page. A visitor picks a unit, moves the inputs and reads the results, the balance, the reactions, the equations with their current values, and the sources.
+
+- `src/bench/models.js`: the calculations, with no page code. `src/bench/nasa7.js`: NASA polynomial coefficients for CO₂, CO, O and O₂, taken from Cantera's `nasa_gas.yaml`.
+- `src/bench/units.js`: the seven units (wind and solar to fuel, PEM electrolyzer, PEM fuel cell, microwave plasma, gliding arc, DBD plasma, CO₂ capture). Each unit lists its inputs, result tiles, charts, equations, sources (`src`), limits (`lim`), links to pages of this site (`links`) and my LinkedIn posts on the topic (`posts`).
+- `src/bench/ui.js`: tabs, sliders, tiles, the SVG charts (crosshair, keyboard arrows, data table under each chart) and the folding sections. `src/bench/fmt.js`: number formats.
+
+Rule for every unit: each equation and parameter comes from a paper, a reference data set or my own published code, and that source is listed in the unit under "Sources and limits". Inputs that the bench does not predict (for example the conversion inside a gliding arc) are sliders, and the unit says so under "Limits".
+
+Rebuild after editing:
+
+```
+npx esbuild src/bench/index.js --bundle --format=esm --minify --target=es2020 --outfile=assets/js/bench.js
+```
+
+The home page loads `assets/js/bench.js` when the panel comes near the screen. `index.html?unit=<unit id>#bench` opens the panel on one unit (ids: `plant`, `pem`, `fc`, `mw`, `ga`, `dbd`, `cc`); project and CAD pages link to their unit this way (table `BENCH_OF` in `assets/js/site.js`). In the 3D lab, "Run the numbers" in a stop's panel opens that stop's unit (table `BENCH` in `src/lab.js`), and "Show in the 3D scene" in the bench flies back to the stop.
 
 ## Posts
 Posts are written in `posts/posts.json`. Each post has a `day` number, a type (`article`, `preprint`, `code`, `design`, `project`), a theme, its text, key figures, optional `math` (arithmetic on the numbers in the sources), optional `lit` (facts quoted from cited papers), and its `sources` as `[label, url]` pairs. Every number in a post comes from the sources listed with it.

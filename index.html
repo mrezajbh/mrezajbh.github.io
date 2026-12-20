@@ -125,7 +125,7 @@
   <h1>Mohammadreza Jahanbakhsh</h1>
   <p class="role">Chemical engineer working on Power-to-X systems</p>
   <p class="lede">Non-thermal plasma, CO2 capture and utilization, and electrolysis systems for green hydrogen and Power-to-X.</p>
-  <div class="btns"><a class="btn pri" href="research.html">Research <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a><a class="btn" href="publications.html">Publications</a><a class="btn" href="cv.html">CV</a></div>
+  <div class="btns"><a class="btn pri" href="research.html">Research <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a><a class="btn" href="#bench">Run the numbers <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3v10M4 9l4 4 4-4"/></svg></a><a class="btn" href="publications.html">Publications</a><a class="btn" href="cv.html">CV</a></div>
   <ul class="intro-links" id="ilinks" aria-label="Profiles"><!--pre--><li><a href="https://www.linkedin.com/in/mohammadreza-jahanbakhsh-9972001a7" rel="me noopener">LinkedIn</a></li><li><a href="https://scholar.google.com/citations?user=gFLbyOYAAAAJ&amp;hl=en" rel="me noopener">Google Scholar</a></li><li><a href="https://orcid.org/0000-0001-5876-6189" rel="me noopener">ORCID</a></li><li><a href="https://www.researchgate.net/profile/Mohammad-Jahanbakhsh-2" rel="me noopener">ResearchGate</a></li><li><a href="https://github.com/mrezajbh" rel="me noopener">GitHub</a></li><!--/pre--></ul>
  </div></div>
  <aside class="hud" id="hud" aria-label="3D lab controls">
@@ -141,6 +141,12 @@
   </div>
  </aside>
 </section>
+
+<section class="sec tight bench-sec" id="bench" aria-labelledby="bench-h"><div class="wrap">
+ <div class="sec-hd"><div><span class="num">PROCESS BENCH</span><h2 id="bench-h">Run the numbers on each unit</h2></div>
+  <p class="bench-note">Choose a unit, move the inputs and read the reactions, the kinetics and the consumption. Every equation and parameter comes from a paper, a reference data set or my own published code, listed under each result.</p></div>
+ <div class="bench" id="bench-app"><ul class="b-static"><li><b>Wind and solar to fuel</b><span>Wind and solar power feed an electrolyzer, and the hydrogen is bound to CO₂ or to nitrogen. Power follows the rotor-disc and module-area formulas, hydrogen follows the energy use you set, and the product follows stoichiometry.</span></li><li><b>PEM electrolyzer</b><span>A proton exchange membrane cell splits water into hydrogen and oxygen. The cell voltage is the open-circuit voltage plus the activation losses at both electrodes and the ohmic loss in the membrane; hydrogen, water and oxygen follow Faraday&#x27;s law.</span></li><li><b>PEM fuel cell</b><span>A proton exchange membrane fuel cell turns hydrogen and oxygen into electricity, water and heat. The cell voltage is the Nernst voltage minus the activation, ohmic and concentration losses of the Amphlett model.</span></li><li><b>Microwave plasma</b><span>CO₂ passes a hot zone at the gas temperature you set and is then cooled. The model follows CO₂, CO, O and O₂ with three reactions of GRI-Mech 3.0, so it shows how much of the CO survives the cooling. It is thermal chemistry only.</span></li><li><b>Gliding arc</b><span>In a gliding arc only part of the gas passes through the arc. Set the power, the flow and the conversion of the gas that does pass; the bench gives the overall conversion, the specific energy input and the energy efficiency with the definitions of the plasma literature.</span></li><li><b>DBD plasma</b><span>Two calculations from my own codes. The first gives the reduced electric field in a discharge gap, the quantity that sets the electron kinetics. The second is the mass and energy balance of a plasma ammonia loop on the design basis of my polygeneration study.</span></li><li><b>CO₂ capture</b><span>The least work any process needs to take CO₂ out of a gas, from the Gibbs energy of mixing of ideal gases. It shows why capture from air costs more work per molecule than capture from flue gas, and it sets the floor under every capture process.</span></li></ul></div>
+</div></section>
 
 <section class="sec tight me" aria-label="About me"><div class="wrap">
  <div class="me-grid">
@@ -199,7 +205,7 @@
 </div></section>
 
 <section class="sec tight"><div class="wrap">
- <div class="cta rv"><p class="eyebrow">Get in touch</p><h2>Find me on LinkedIn, Google Scholar, ORCID and GitHub.</h2><div class="btns" style="margin-top:24px"><a class="btn pri" href="contact.html">Contact and profiles</a><a class="btn" href="cv.html">View CV</a></div></div>
+ <div class="cta rv"><div><p class="eyebrow">Get in touch</p><h2>Find me on LinkedIn, Google Scholar, ORCID and GitHub.</h2><div class="btns" style="margin-top:24px"><a class="btn pri" href="contact.html">Contact and profiles</a><a class="btn" href="cv.html">View CV</a></div></div><ul class="cta-links" id="ctalinks" aria-label="Profiles"><!--pre--><li><a href="https://www.linkedin.com/in/mohammadreza-jahanbakhsh-9972001a7" rel="me noopener"><b>LinkedIn</b><span>mohammadreza-jahanbakhsh</span><i aria-hidden="true">↗</i></a></li><li><a href="https://scholar.google.com/citations?user=gFLbyOYAAAAJ&amp;hl=en" rel="me noopener"><b>Google Scholar</b><span>gFLbyOYAAAAJ</span><i aria-hidden="true">↗</i></a></li><li><a href="https://orcid.org/0000-0001-5876-6189" rel="me noopener"><b>ORCID</b><span>0000-0001-5876-6189</span><i aria-hidden="true">↗</i></a></li><li><a href="https://www.researchgate.net/profile/Mohammad-Jahanbakhsh-2" rel="me noopener"><b>ResearchGate</b><span>Mohammad-Jahanbakhsh-2</span><i aria-hidden="true">↗</i></a></li><li><a href="https://github.com/mrezajbh" rel="me noopener"><b>GitHub</b><span>mrezajbh</span><i aria-hidden="true">↗</i></a></li><!--/pre--></ul></div>
 </div></section>
 </main>
 <footer class="ftr" id="ftr"><!--pre--><div class="wrap in">
@@ -213,6 +219,11 @@
 const host=document.getElementById("hero");
 const go=()=>import("./assets/js/lab.js").then(m=>{const api=m.mountHomeLab(host,document.getElementById("hud"));if(api)host.classList.add("live")}).catch(()=>host.classList.add("noscene"));
 ("requestIdleCallback" in window)?requestIdleCallback(go,{timeout:600}):setTimeout(go,50);
+const bx=document.getElementById("bench-app");let bp=null;
+const bench=()=>bp||(bp=import("./assets/js/bench.js").then(m=>m.mountBench(bx)));
+const qu=new URLSearchParams(location.search).get("unit");if(qu)bx.dataset.unit=qu;   // index.html?unit=mw#bench, from project and CAD pages
+if(qu||!("IntersectionObserver" in window))bench();else new IntersectionObserver((e,o)=>{if(e.some(x=>x.isIntersecting)){o.disconnect();bench()}},{rootMargin:"900px"}).observe(bx);
+document.addEventListener("click",ev=>{const a=ev.target.closest("[data-bench]");if(a)bench().then(b=>b.show(a.dataset.bench)).catch(()=>{})});
 </script>
 </body>
 </html>

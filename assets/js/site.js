@@ -10,6 +10,11 @@ const fmt=d=>{const[y,m]=d.split("-").map(Number);return MON[m-1]+" "+y};
 const bold=a=>e(a).replace(/(M\.\s?(?:R\.\s?)?Jahanbakhsh)/g,"<b>$1</b>");
 const col=t=>TOP[t]?TOP[t][1]:"var(--cad)";
 const page=document.body.dataset.page;
+// project or CAD design -> its unit in the process bench on the home page
+const BENCH_OF={"plasma-co2-methanol":"plant","geothermal-plasma-ammonia":"dbd","microwave-plasma-reactor":"mw","multilayer-dbd-module":"dbd","pemfc-ceo2-tic":"fc","co2-to-co-heat-recovery":"mw","pinn-co2-amines":"cc",
+ "three-pass-mw":"mw","mw-co2-plasma":"mw","reverse-vortex-gap":"ga","mrgap-five-node":"ga","planar-1lmin":"ga","planar-rev-b":"ga","tubular-dbd":"dbd","dbd-module-rev2":"dbd"};
+const BENCH_N={plant:"Wind and solar to fuel",pem:"PEM electrolyzer",fc:"PEM fuel cell",mw:"Microwave plasma",ga:"Gliding arc",dbd:"DBD plasma",cc:"CO₂ capture"};
+const benchRow=(id,cls,first)=>BENCH_OF[id]?`<h2 class="mono${cls?" "+cls:""}"${cls?"":` style="font-size:22px;margin:${first?0:48}px 0 16px"`}>Process bench</h2><ul class="outs"><li><a href="index.html?unit=${BENCH_OF[id]}#bench"><span>Run the numbers: ${e(BENCH_N[BENCH_OF[id]])}</span><span>calculator →</span></a></li></ul>`:"";
 let io;
 document.documentElement.classList.remove("no-js");
 
@@ -119,6 +124,7 @@ const R={
   $("#featured").innerHTML=projects.filter(p=>p.outputs.length).slice(0,3).map(projCard).join("");
   const ct=$("#cadthumbs");if(ct)ct.innerHTML=["dbd-module-rev2","three-pass-mw","mrgap-five-node","planar-rev-b"].map(id=>DESIGNS.find(d=>d.id===id)).filter(Boolean).map(d=>`<img src="assets/img/cad/thumbs/${e(d.id)}.webp" alt="" width="800" height="600" loading="lazy">`).join("");
   const il=$("#ilinks");if(il)il.innerHTML=profile.links.map(([k,v,u])=>`<li><a href="${e(u)}" rel="me noopener">${e(k)}</a></li>`).join("");
+  const cl=$("#ctalinks");if(cl)cl.innerHTML=profile.links.map(([k,v,u])=>`<li><a href="${e(u)}" rel="me noopener"><b>${e(k)}</b><span>${e(v)}</span><i aria-hidden="true">↗</i></a></li>`).join("");
   const it=$("#intro"); // gentle 3D parallax of the blueprint floor and the photo frame
   if(it&&matchMedia("(pointer:fine)").matches&&!matchMedia("(prefers-reduced-motion: reduce)").matches){let raf=0;
    it.addEventListener("pointermove",ev=>{if(raf)return;raf=requestAnimationFrame(()=>{raf=0;const r=it.getBoundingClientRect();it.style.setProperty("--mx",((ev.clientX-r.left)/r.width*2-1).toFixed(3));it.style.setProperty("--my",((ev.clientY-r.top)/r.height*2-1).toFixed(3))})});
@@ -168,6 +174,7 @@ const R={
    ${p.results.length?`<h2 style="font-size:22px;margin:0 0 16px" class="mono">Key figures</h2><ul class="results">${p.results.map(r=>`<li class="rv">${e(r)}</li>`).join("")}</ul>`:""}
    ${p.sections.length?`<div class="prose" style="margin-top:24px">${p.sections.map(s=>`<h2>${e(s.h)}</h2>${(s.p||[]).map(x=>`<p>${e(x)}</p>`).join("")}${s.img?`<figure><img src="${e(s.img)}" alt="${e(s.cap||"")}" loading="lazy"><figcaption>${e(s.cap||"")}</figcaption></figure>`:""}`).join("")}</div>`:""}
    ${p.outputs.length?`<h2 style="font-size:22px;margin:48px 0 16px" class="mono">Outputs</h2><ul class="outs">${p.outputs.map(([l,u])=>`<li><a href="${e(u)}"><span>${e(l)}</span><span>${e(new URL(u).hostname.replace("www.",""))} ↗</span></a></li>`).join("")}</ul>`:""}
+   ${benchRow(p.id,"",!p.results.length&&!p.sections.length&&!p.outputs.length)}
    <nav class="pager" aria-label="More projects"><a href="project-${e(prev.id)}.html"><small>← Previous</small><b>${e(prev.title)}</b></a><a href="project-${e(next.id)}.html" style="text-align:right"><small>Next →</small><b>${e(next.title)}</b></a></nav>
   </div>`;
   if(dz)import("./cad.js").then(m=>m.mountViewer($("#pdview"),dz,{mini:true})).catch(()=>{});
@@ -224,6 +231,7 @@ const R={
    ${d.sources.length?`<h2 class="mono h-s">${recon?"Source of the reconstruction":"Sources"}</h2><ol class="srcs">${d.sources.map(([t,u])=>`<li><a href="${e(u)}">${e(t)}</a></li>`).join("")}</ol>`:""}
    ${d.renders.length?`<h2 class="mono h-s">Renders from the design package</h2><div class="renders">${d.renders.map(([f,c])=>`<figure class="rv"><a href="assets/img/cad/${e(d.id)}/${e(f)}"><img src="assets/img/cad/${e(d.id)}/${e(f)}" alt="${e(c)}" loading="lazy"></a><figcaption>${e(c)}</figcaption></figure>`).join("")}</div>`:""}
    ${d.videos?`<h2 class="mono h-s">Presentation clips</h2><div class="vids">${d.videos.map(([v,po,c])=>`<figure class="rv"><video src="${e(v)}" poster="${e(po)}" muted loop playsinline preload="none" controls></video><figcaption>${e(c)}</figcaption></figure>`).join("")}</div>`:""}
+   ${benchRow(d.id,"h-s")}
    <h2 class="mono h-s">Files</h2>
    <ul class="outs"><li><a href="${e(d.model.glb)}" download><span>Web 3D model of this design (glTF binary, opens in any glTF viewer)</span><span>.glb ↓</span></a></li>${proj?`<li><a href="project-${e(proj.id)}.html"><span>Related project: ${e(proj.title)}</span><span>project →</span></a></li>`:""}</ul>
    <nav class="pager" aria-label="More designs"><a href="design-${e(prev.id)}.html"><small>← Previous</small><b>${e(prev.title)}</b></a><a href="design-${e(next.id)}.html" style="text-align:right"><small>Next →</small><b>${e(next.title)}</b></a></nav>

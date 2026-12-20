@@ -1,0 +1,405 @@
+// Units of the process bench: inputs, results and sources. No DOM in this file.
+// Every number shown comes from models.js; every equation and parameter there is tied to a source listed here.
+import * as M from "./models.js";
+import {fx,sg,sci,pc,flow,power} from "./fmt.js";
+
+const doi=d=>"https://doi.org/"+d;
+const S={
+ liso:{t:"Liso, Savoia, Araya, Cinti and Kær, Modelling and experimental analysis of a polymer electrolyte membrane water electrolysis cell at different operating temperatures, Energies 11 (2018) 3273",href:doi("10.3390/en11123273")},
+ arough:{t:"Beigzadeh Arough, Moranda, Niyati and Paladino, Parametric sensitivity of a PEM electrolyzer mathematical model: experimental validation on a single-cell test bench, Energies 18 (2025) 2217",href:doi("10.3390/en18092217")},
+ nist:{t:"NIST Chemistry WebBook: standard enthalpy of formation of liquid water, −285.83 kJ/mol",href:"https://webbook.nist.gov/cgi/cbook.cgi?ID=C7732185&Mask=2"},
+ webel:{t:"WebElements (University of Sheffield): density of iridium dioxide, 11.7 g/cm³",href:"https://winter.group.shef.ac.uk/webelements/compounds/iridium/iridium_dioxide.html"},
+ amph:{t:"Amphlett, Baumert, Mann, Peppley, Roberge and Harris, Performance modeling of the Ballard Mark IV solid polymer electrolyte fuel cell: II. Empirical model development, J. Electrochem. Soc. 142 (1995) 9–15",href:doi("10.1149/1.2043959")},
+ opem:{t:"Haghighi, Askari, Hamidi and Rahimi, OPEM: open source PEM cell simulation tool, J. Open Source Softw. 3 (2018) 676",href:doi("10.21105/joss.00676")},
+ review:{t:"Snoeckx and Bogaerts, Plasma technology: a novel solution for CO₂ conversion?, Chem. Soc. Rev. 46 (2017) 5805–5863",href:doi("10.1039/C6CS00066E")},
+ mercer:{t:"Mercer, Van Alphen, van Deursen, Righart, Bongers, Snyders, Bogaerts, van de Sanden and Peeters, Post-plasma quenching to improve conversion and energy efficiency in a CO₂ microwave plasma, Fuel 334 (2023) 126734",href:doi("10.1016/j.fuel.2022.126734")},
+ gri:{t:"GRI-Mech 3.0 (Smith et al.), rate parameters as distributed with Cantera, gri30.yaml",href:"https://github.com/Cantera/cantera/blob/main/data/gri30.yaml"},
+ nasa:{t:"McBride, Gordon and Reno, NASA TM-4513 (1993): thermodynamic polynomials, as distributed with Cantera, nasa_gas.yaml",href:"https://github.com/Cantera/cantera/blob/main/data/nasa_gas.yaml"},
+ house:{t:"House, Baclig, Ranjan, van Nierop, Wilcox and Herzog, Economic and energetic analysis of capturing CO₂ from ambient air, Proc. Natl. Acad. Sci. 108 (2011) 20428–20433",href:doi("10.1073/pnas.1012253108")},
+ versteeg:{t:"Versteeg and van Swaaij, On the kinetics between CO₂ and alkanolamines both in aqueous and non-aqueous solutions, I. Primary and secondary amines, Chem. Eng. Sci. 43 (1988) 573–585",href:doi("10.1016/0009-2509(88)87017-9")},
+ betz:{t:"Betz, The maximum of the theoretically possible exploitation of wind by means of a wind motor (1920), English translation in Wind Engineering 37 (2013) 441–446",href:doi("10.1260/0309-524X.37.4.441")},
+ iso:{t:"ISO 2533:1975, Standard Atmosphere: air density 1.225 kg/m³ at mean sea level (288.15 K, 101.325 kPa)",href:"https://www.iso.org/standard/7472.html"},
+ ecmNH3:{t:"Jahanbakhsh, Piroozmand and Khosravi, Thermoeconomic evaluation of a geothermal-driven polygeneration system with PEM electrolysis and non-thermal plasma ammonia synthesis, Energy Convers. Manag. 356 (2026) 121347",href:doi("10.1016/j.enconman.2026.121347")},
+ codeNH3:{t:"My code for the polygeneration and plasma ammonia study, ECM_plama_ammonia (GitHub)",href:"https://github.com/mrezajbh/ECM_plama_ammonia"},
+ toolkit:{t:"My Plasma H₂ Parameter Toolkit (GitHub): number density, field and reduced field",href:"https://github.com/mrezajbh/Plasma"},
+};
+const src=(k,use)=>({...S[k],use});
+// My own LinkedIn posts on each unit: the post's own headline and its public address (read on LinkedIn, 20 Dec 2026).
+const li=(t,slug)=>[t,"https://www.linkedin.com/posts/mohammadreza-jahanbakhsh-9972001a7_"+slug];
+
+/* ---------- cached curves ---------- */
+const memo=new Map();
+const cached=(k,f)=>{if(!memo.has(k))memo.set(k,f());return memo.get(k)};
+const range=(a,b,n)=>Array.from({length:n},(_,i)=>a+(b-a)*i/(n-1));
+
+/* =========================================================== 1. wind and solar to fuel */
+const plant={id:"plant",n:"Wind and solar to fuel",c:"#f5d547",stop:"site",
+ kick:"Mass and energy balance",
+ lede:"Wind and solar power feed an electrolyzer, and the hydrogen is bound to CO₂ or to nitrogen. Power follows the rotor-disc and module-area formulas, hydrogen follows the energy use you set, and the product follows stoichiometry.",
+ groups:[
+  {h:"Wind",inputs:[
+   {id:"v",l:"Wind speed",u:"m/s",min:3,max:15,step:0.5,def:9,d:1},
+   {id:"D",l:"Rotor diameter",u:"m",min:50,max:250,step:5,def:150,d:0},
+   {id:"n",l:"Turbines",u:"",min:0,max:60,step:1,def:10,d:0},
+   {id:"cp",l:"Power coefficient Cp",u:"",min:0.2,max:0.59,step:0.01,def:0.45,d:2}]},
+  {h:"Solar",inputs:[
+   {id:"G",l:"Irradiance on the modules",u:"W/m²",min:0,max:1000,step:25,def:800,d:0},
+   {id:"A",l:"Module area",u:"ha",min:0,max:100,step:1,def:20,d:0},
+   {id:"eta",l:"Module efficiency",u:"%",min:10,max:25,step:0.5,def:20,d:1}]},
+  {h:"Electrolysis and synthesis",inputs:[
+   {id:"sec",l:"Electrolyzer energy use",u:"kWh/kg H₂",min:40,max:70,step:0.5,def:52,d:1},
+   {id:"prod",l:"Product",opts:[["meoh","Methanol"],["nh3","Ammonia"]],def:"meoh"}]}],
+ run(v){
+  const Pw=M.windPower({v:v.v,D:v.D,cp:v.cp,n:v.n}),Ps=M.solarPower({G:v.G,area_m2:v.A*1e4,eff:v.eta/100}),P=Pw+Ps;
+  const h2=P*1000/v.sec,h2o=h2*M.STO.h2oPerH2,o2=h2*M.STO.o2PerH2,eff=M.H2_HHV/v.sec;
+  const me=v.prod==="meoh",prod=me?h2/M.STO.h2PerMeOH:h2/M.STO.h2PerNH3,feed=me?prod*M.STO.co2PerMeOH:prod*M.STO.n2PerNH3;
+  const pn=me?"Methanol":"Ammonia",fn=me?"CO₂":"Nitrogen",wOut=me?prod*M.MW.H2O/M.MW.CH3OH:0;
+  const vs=range(0,15,61),wp=cp=>vs.map(x=>[x,M.windPower({v:x,D:v.D,cp,n:v.n})]);
+  return {
+   tiles:[
+    {l:"Power",v:sg(P,3),u:"MW",s:`wind ${sg(Pw,3)} MW, solar ${sg(Ps,3)} MW`},
+    {l:"Hydrogen",v:flow(h2)[0],u:flow(h2)[1],s:`${fx(100*eff,1)}% of the electricity, on the higher heating value`},
+    {l:pn,v:sg(prod*24/1000,3),u:"t/day",s:"if all hydrogen is bound"},
+    {l:fn+" bound",v:sg(feed*24/1000,3),u:"t/day",s:me?"1.37 kg per kg methanol":"0.82 kg per kg ammonia"},
+    {l:"Water for electrolysis",v:flow(h2o)[0],u:flow(h2o)[1],s:"8.94 kg per kg hydrogen"},
+    {l:"Oxygen released",v:flow(o2)[0],u:flow(o2)[1],s:"7.94 kg per kg hydrogen"}],
+   balance:{in:[["Wind power",sg(Pw,3),"MW"],["Solar power",sg(Ps,3),"MW"],["Water",...flow(h2o)],[fn,...flow(feed)]],
+    out:[[pn,...flow(prod)],["Oxygen",...flow(o2)],...(me?[["Water from synthesis",...flow(wOut)]]:[]),["Electricity not stored in hydrogen",sg(P*(1-eff),3),"MW"]]},
+   charts:[{id:"wind",t:"Wind farm power against wind speed",sub:`${fx(v.n,0)} turbines, rotor diameter ${fx(v.D,0)} m`,
+    x:{l:"Wind speed (m/s)",min:0,max:15,d:1},y:{l:"Power (MW)",min:0,d:1},
+    lines:[{n:`Cp = ${fx(v.cp,2)}`,c:0,pts:wp(v.cp)},{n:"Betz limit, Cp = 16/27",c:1,pts:wp(M.BETZ)}],
+    now:{x:v.v,y:Pw,l:`${sg(Pw,3)} MW`}}],
+   eqs:[
+    {l:"Wind power",e:"P = ½ · ρ · (π D² / 4) · v³ · Cp,  ρ = 1.225 kg/m³",v:`${sg(Pw,3)} MW`},
+    {l:"Betz limit",e:"Cp ≤ 16/27",v:fx(M.BETZ,3)},
+    {l:"Solar power",e:"P = G · A · η",v:`${sg(Ps,3)} MW`},
+    {l:"Hydrogen",e:"ṁ(H₂) = P / e",v:`${flow(h2).join(" ")}`},
+    {l:"Electrolyzer efficiency",e:"η = 39.4 kWh/kg / e  (higher heating value)",v:`${fx(100*eff,1)}%`},
+    me?{l:"Methanol",e:"0.189 kg H₂ and 1.373 kg CO₂ per kg",v:`${flow(prod).join(" ")}`}:{l:"Ammonia",e:"0.178 kg H₂ and 0.822 kg N₂ per kg",v:`${flow(prod).join(" ")}`}]};
+ },
+ rx:v=>[["Electrolysis","H₂O → H₂ + ½ O₂"],v.prod==="meoh"?["Methanol synthesis","CO₂ + 3 H₂ → CH₃OH + H₂O"]:["Ammonia synthesis","N₂ + 3 H₂ → 2 NH₃"]],
+ src:[src("betz","upper limit of the power coefficient, 16/27"),src("iso","air density"),src("codeNH3","default electrolyzer energy use, 52 kWh/kg H₂ at system level"),src("nist","higher heating value of hydrogen, 39.4 kWh/kg")],
+ lim:"The inputs are yours to set; the defaults are round example values, not data from a plant. The wind formula has no generator rating and no cut-in or cut-out speed, so it keeps rising with wind speed. Synthesis is the stoichiometric limit. Energy for compression, CO₂ capture and nitrogen separation is not counted.",
+ links:[["Methanol cogeneration paper","project-plasma-co2-methanol.html"],["Polygeneration and ammonia paper","project-geothermal-plasma-ammonia.html"]],
+ posts:[li("Optimal Renewable Energy System for e-Methanol Production: A Case Study for Denmark","renewableenergy-emethanol-energytransition-activity-7308058091579740160-L73b"),
+  li("Techno-economic analysis of renewable energy-powered ammonia production in Denmark","this-project-presents-a-comprehensive-techno-economic-activity-7303048523497762816-E7pQ"),
+  li("Storing hydrogen in ammonia is only half of the energy balance, while releasing it again is the other half","hydrogen-ammonia-plasmacatalysis-activity-7513521378814316544-AC7D")]};
+
+/* =========================================================== 2. PEM electrolyzer */
+const pemCurve=Tc=>cached("pem"+Tc,()=>range(0.02,2,100).map(j=>[j,M.pemwe({j,Tc}).U]));
+const pem={id:"pem",n:"PEM electrolyzer",c:"#4ea3ff",stop:"pem",
+ kick:"Cell model, scaled to a stack",
+ lede:"A proton exchange membrane cell splits water into hydrogen and oxygen. The cell voltage is the open-circuit voltage plus the activation losses at both electrodes and the ohmic loss in the membrane; hydrogen, water and oxygen follow Faraday's law.",
+ groups:[
+  {h:"Cell",inputs:[
+   {id:"j",l:"Current density",u:"A/cm²",min:0.05,max:2,step:0.05,def:1.5,d:2},
+   {id:"T",l:"Cell temperature",opts:[[60,"60 °C"],[80,"80 °C"]],def:80}]},
+  {h:"Stack",inputs:[
+   {id:"A",l:"Active area per cell",u:"cm²",min:25,max:2000,step:25,def:1000,d:0},
+   {id:"N",l:"Cells",u:"",min:1,max:200,step:1,def:100,d:0}]}],
+ run(v){
+  const Tc=+v.T,r=M.pemwe({j:v.j,Tc}),s=M.stack({U:r.U,j:v.j,area_cm2:v.A,cells:v.N}),T=Tc+273.15,L=M.LISO;
+  const [pw,pu]=power(s.P),[hw,hu]=power(s.heat);
+  return {
+   tiles:[
+    {l:"Cell voltage",v:fx(r.U,3),u:"V"},
+    {l:"Energy use",v:fx(r.sec,1),u:"kWh/kg H₂",s:"26.59 kWh/kg per volt"},
+    {l:"Efficiency",v:fx(100*r.effHHV,1),u:"%",s:"1.481 V / cell voltage (higher heating value)"},
+    {l:"Hydrogen",v:flow(s.h2)[0],u:flow(s.h2)[1]},
+    {l:"Stack power",v:pw,u:pu,s:`${fx(v.N,0)} cells at ${sg(s.I,3)} A`},
+    {l:"Water consumed",v:flow(s.h2o)[0],u:flow(s.h2o)[1]},
+    {l:"Oxygen",v:flow(s.o2)[0],u:flow(s.o2)[1]},
+    {l:"Heat to remove",v:hw,u:hu,s:"current × (cell voltage − 1.481 V)"}],
+   balance:{in:[["Electricity",pw,pu],["Water",...flow(s.h2o)]],out:[["Hydrogen",...flow(s.h2)],["Oxygen",...flow(s.o2)],["Heat",hw,hu]]},
+   charts:[{id:"pol",t:"Polarization curve",sub:"Model at both temperatures of the source. Diamond: voltage measured at 1 A/cm² on a different 5 cm² cell (Arough et al. 2025)",
+    x:{l:"Current density (A/cm²)",min:0,max:2,d:2},y:{l:"Cell voltage (V)",min:1.2,max:2.2,d:3},
+    lines:[{n:"Model, 60 °C",c:0,pts:pemCurve(60)},{n:"Model, 80 °C",c:1,pts:pemCurve(80)}],
+    dots:[{n:`Measured, ${Tc} °C`,c:Tc===60?0:1,shape:"d",pts:[[1,Tc===60?1.786:1.766]]}],
+    now:{x:v.j,y:r.U,l:`${fx(r.U,3)} V`}}],
+   bars:[{id:"split",t:"Where the cell voltage comes from",sub:`At ${fx(v.j,2)} A/cm² and ${Tc} °C`,unit:"V",d:3,
+    parts:[{n:"Open-circuit voltage",v:r.Voc,c:0},{n:"Anode activation",v:r.Va,c:1},{n:"Cathode activation",v:r.Vc,c:2},{n:"Membrane, ohmic",v:r.Vohm,c:3}]}],
+   eqs:[
+    {l:"Cell voltage",e:"U = Uoc + η(anode) + η(cathode) + η(ohmic)",v:`${fx(r.U,3)} V`},
+    {l:"Open circuit",e:"Uoc = E + (RT/2F) · ln[(p(H₂)/p(cat)) · √(p(O₂)/p(an))]",v:`${fx(r.Voc,3)} V`},
+    {l:"Reversible voltage",e:"E = 1.229 − 8.5 × 10⁻⁴ · (T − 298.15)",v:`${fx(M.Erev(T),3)} V`},
+    {l:"Activation, anode",e:"η = (RT/αF) · asinh(i / 2i₀),  α = 1.2",v:`${fx(r.Va,3)} V`},
+    {l:"Activation, cathode",e:"η = (RT/αF) · asinh(i / 2i₀),  α = 0.5",v:`${fx(r.Vc,3)} V`},
+    {l:"Exchange current, anode",e:"i₀ = γ · 5 × 10⁻¹² · exp[−(76 kJ/mol / R)(1/T − 1/298)]",v:`${sg(r.i0a,3)} A/cm²`},
+    {l:"Exchange current, cathode",e:"i₀ = γ · 1 × 10⁻³ · exp[−(4.3 kJ/mol / R)(1/T − 1/298)]",v:`${sg(r.i0c,3)} A/cm²`},
+    {l:"Roughness factor",e:"γ = φ · m · 6 / (ρ · d),  φ = 0.75",v:`${fx(r.gAn,0)} anode, ${fx(r.gCat,0)} cathode`},
+    {l:"Membrane conductivity",e:"σ = F² · C(H⁺) · D(H⁺) / (RT)",v:`${fx(r.sigma,2)} S/m`},
+    {l:"Ohmic loss",e:"η = δ · i / σ,  δ = 175 µm",v:`${fx(r.Vohm,3)} V`},
+    {l:"Hydrogen",e:"ṅ(H₂) = N · I / (2F)",v:`${flow(s.h2).join(" ")}`},
+    {l:"Vapour pressure",e:"log₁₀ p = 8.07131 − 1730.63 / (233.426 + T),  mm Hg, °C",v:`${fx(r.ps,3)} atm`}],
+   pars:[["Catalyst loading","1.0 mg/cm² anode, 0.3 mg/cm² cathode"],["Crystallite diameter","2.9 nm anode, 2.7 nm cathode"],["Density","Pt 21.45 g/cm³; IrO₂ 11.7 g/cm³ (not in the paper's table)"],
+    ["Proton concentration","1000 mol/m³"],["Proton diffusivity",`${sci(L.DH[Tc],2)} m²/s at ${Tc} °C`],["Pressure","1 atm on both sides"]]};
+ },
+ rx:()=>[["Anode","2 H₂O → O₂ + 4 H⁺ + 4 e⁻"],["Cathode","4 H⁺ + 4 e⁻ → 2 H₂"],["Overall","H₂O(l) → H₂ + ½ O₂,  ΔH° = +285.83 kJ/mol"]],
+ src:[src("liso","cell model and its parameters, validated by the authors at 60 and 80 °C"),src("amph","temperature term of the reversible voltage, the same one I use in my own PEM model code"),
+  src("arough","measured cell voltages at 1 A/cm², shown as markers"),src("nist","enthalpy of water splitting, 1.481 V thermoneutral voltage"),src("webel","density of iridium oxide in the roughness factor")],
+ lim:"Left out: the concentration (mass transport) term of the source, gas crossover and the balance of plant. Stack figures multiply one cell by the area and the cell count. The measured markers are from another cell and are shown for scale, not as a validation of this stack.",
+ links:[["Hydrogen research","research.html#h2"],["Polygeneration with PEM electrolysis","project-geothermal-plasma-ammonia.html"]],
+ posts:[li("Advanced modeling of PEM electrolyzer ohmic overpotential","hydrogentechnology-renewableenergy-electrochemicalengineering-activity-7256584716668035072-n-fc"),
+  li("A comprehensive electrolyzer simulation in Python","hydrogen-cleanenergy-electrochemistry-activity-7224015591982944258-owyc"),
+  li("Green Hydrogen Simulation with Julia: gas crossover in a PEM electrolyzer membrane","github-mrezajbhcrossover-activity-7364009025585242112-FFko"),
+  li("A dataset of 5,000 simulated data points for a PEM electrolyzer","electrolyzer-hydrogen-energy-activity-7197269638143971328-sNse")]};
+
+/* =========================================================== 3. PEM fuel cell */
+const fc={id:"fc",n:"PEM fuel cell",c:"#9fd0ff",
+ kick:"Semi-empirical cell model",
+ lede:"A proton exchange membrane fuel cell turns hydrogen and oxygen into electricity, water and heat. The cell voltage is the Nernst voltage minus the activation, ohmic and concentration losses of the Amphlett model.",
+ groups:[
+  {h:"Cell",inputs:[
+   {id:"j",l:"Current density",u:"A/cm²",min:0.02,max:1.4,step:0.02,def:0.6,d:2},
+   {id:"T",l:"Cell temperature",u:"°C",min:50,max:90,step:1,def:70,d:0},
+   {id:"pH2",l:"Hydrogen pressure",u:"atm",min:1,max:3,step:0.1,def:1,d:1},
+   {id:"pO2",l:"Oxygen partial pressure",u:"atm",min:0.2,max:3,step:0.1,def:1,d:1},
+   {id:"lam",l:"Membrane parameter λ",u:"",min:14,max:23,step:1,def:23,d:0}]},
+  {h:"Stack",inputs:[{id:"N",l:"Cells",u:"",min:1,max:200,step:1,def:50,d:0}]}],
+ run(v){
+  const T=v.T+273.15,o={T,pH2:v.pH2,pO2:v.pO2,lambda:v.lam},r=M.pemfc({j:v.j,...o}),s=M.fcStack({V:r.V,j:v.j,cells:v.N});
+  const js=range(0.02,1.4,70),cur=js.map(j=>{const q=M.pemfc({j,...o});return [j,q.V,q.pd]});
+  const [pw,pu]=power(s.P),[hw,hu]=power(s.heat),o2=s.h2*M.STO.o2PerH2,ok=r.V>0;
+  const cH2=v.pH2/(1.09e6*Math.exp(77/T)),cO2=v.pO2/(5.08e6*Math.exp(-498/T)),xi2=0.00286+0.0002*Math.log(M.AMPH.A)+4.3e-5*Math.log(cH2);
+  return {
+   warn:ok?null:"At this point the losses exceed the Nernst voltage, so the cell delivers no power. Lower the current density.",
+   tiles:[
+    {l:"Cell voltage",v:fx(r.V,3),u:"V"},
+    {l:"Power density",v:fx(r.pd,3),u:"W/cm²"},
+    {l:"Efficiency",v:fx(100*r.eff,1),u:"%",s:"0.95 × cell voltage / 1.482 V"},
+    {l:"Stack power",v:pw,u:pu,s:`${fx(v.N,0)} cells at ${sg(s.I,3)} A`},
+    {l:"Hydrogen fed",v:flow(s.h2Feed)[0],u:flow(s.h2Feed)[1],s:"95% of it reacts"},
+    {l:"Water produced",v:flow(s.h2o)[0],u:flow(s.h2o)[1]},
+    {l:"Heat released",v:hw,u:hu,s:"current × (1.482 V − cell voltage)"}],
+   balance:{in:[["Hydrogen",...flow(s.h2Feed)],["Oxygen",...flow(o2)]],out:[["Electricity",pw,pu],["Water",...flow(s.h2o)],["Heat",hw,hu],["Unreacted hydrogen",...flow(s.h2Feed-s.h2)]]},
+   charts:[
+    {id:"pol",t:"Polarization curve",sub:"Cell voltage against current density",x:{l:"Current density (A/cm²)",min:0,max:1.5,d:2},y:{l:"Cell voltage (V)",min:0,max:1.2,d:3},
+     lines:[{n:"Cell voltage",c:0,pts:cur.map(p=>[p[0],p[1]])}],now:{x:v.j,y:r.V,l:`${fx(r.V,3)} V`}},
+    {id:"pd",t:"Power density",sub:"Cell voltage times current density",x:{l:"Current density (A/cm²)",min:0,max:1.5,d:2},y:{l:"Power density (W/cm²)",min:0,d:3},
+     lines:[{n:"Power density",c:0,pts:cur.map(p=>[p[0],p[2]])}],now:{x:v.j,y:r.pd,l:`${fx(r.pd,3)} W/cm²`}}],
+   bars:ok?[{id:"split",t:"Where the Nernst voltage goes",sub:`At ${fx(v.j,2)} A/cm² and ${fx(v.T,0)} °C`,unit:"V",d:3,
+    parts:[{n:"Cell voltage",v:r.V,c:0},{n:"Activation loss",v:r.act,c:1},{n:"Ohmic loss",v:r.ohm,c:2},{n:"Concentration loss",v:r.conc,c:3}]}]:[],
+   eqs:[
+    {l:"Cell voltage",e:"V = E − η(act) − η(ohm) − η(conc)",v:`${fx(r.V,3)} V`},
+    {l:"Nernst voltage",e:"E = 1.229 − 8.5 × 10⁻⁴ (T − 298.15) + 4.308 × 10⁻⁵ T [ln p(H₂) + ½ ln p(O₂)]",v:`${fx(r.En,3)} V`},
+    {l:"Activation loss",e:"η = −[ξ₁ + ξ₂T + ξ₃T ln c(O₂) + ξ₄T ln i]",v:`${fx(r.act,3)} V`},
+    {l:"Coefficients",e:"ξ₁ = −0.948,  ξ₃ = 7.6 × 10⁻⁵,  ξ₄ = −1.93 × 10⁻⁴",v:""},
+    {l:"",e:"ξ₂ = 0.00286 + 0.0002 ln A + 4.3 × 10⁻⁵ ln c(H₂)",v:sci(xi2,3)},
+    {l:"Dissolved oxygen",e:"c(O₂) = p(O₂) / [5.08 × 10⁶ exp(−498/T)]",v:`${sci(cO2,3)} mol/cm³`},
+    {l:"Dissolved hydrogen",e:"c(H₂) = p(H₂) / [1.09 × 10⁶ exp(77/T)]",v:`${sci(cH2,3)} mol/cm³`},
+    {l:"Membrane resistivity",e:"ρ = 181.6 [1 + 0.03 J + 0.062 (T/303)² J²·⁵] / [(λ − 0.634 − 3J) exp(4.18 (T − 303)/T)]",v:`${fx(r.rho,2)} Ω·cm`},
+    {l:"Ohmic loss",e:"η = i · ρ · l / A,  l = 178 µm,  A = 50.6 cm²",v:`${fx(r.ohm,3)} V`},
+    {l:"Concentration loss",e:"η = −(RT/2F) · ln(1 − J/Jmax),  Jmax = 1.5 A/cm²",v:`${fx(r.conc,3)} V`}]};
+ },
+ rx:()=>[["Anode","H₂ → 2 H⁺ + 2 e⁻"],["Cathode","½ O₂ + 2 H⁺ + 2 e⁻ → H₂O"],["Overall","H₂ + ½ O₂ → H₂O(l),  ΔH° = −285.83 kJ/mol"]],
+ src:[src("amph","the empirical cell model"),src("opem","the implementation I ported; my port matches OPEM 1.4 to four decimals from 0.01 to 1.4 A/cm²"),src("nist","enthalpy of water formation")],
+ lim:"The coefficients were fitted to one cell, the Ballard Mark IV. The bench keeps the active area (50.6 cm²), membrane thickness (178 µm) and limiting current density (1.5 A/cm²) of OPEM's test set and its range for λ, 14 to 23. Other operating points are the model's extrapolation.",
+ links:[["My PEM fuel cell membrane paper","project-pemfc-ceo2-tic.html"],["Hydrogen research","research.html#h2"]],
+ posts:[li("Modeling and machine learning driven optimization of performance of CeO₂–TiC-enhanced Nafion membranes in PEMFC","modeling-and-machine-learning-driven-optimization-activity-7458406238448676864-wC0j"),
+  li("Modeling Proton Exchange Membrane (PEM) fuel cells","fuelcells-electrochemistry-cleanenergy-activity-7239976136770768898-9oCv"),
+  li("Proton Exchange Membrane (PEM) Fuel Cell temperature Simulator","fuelcells-electrochemistry-energymodeling-activity-7242199162732134400-E-3w"),
+  li("Fuel cell stack modeling","fuelcells-cleanenergy-engineering-activity-7327007966119780352-CzL-")]};
+
+/* =========================================================== 4. microwave plasma: thermal CO2 splitting and quench */
+const eqCurve=p=>cached("eq"+p,()=>range(1000,5000,81).map(T=>[T,100*M.co2Equilibrium(T,p).a]));
+const limCurve=p=>cached("lim"+p,()=>range(1500,5000,71).map(T=>[T,100*M.thermalLimit(T,p).eff]));
+const tauTxt=s=>s>=1e-3?[sg(s*1e3,3),"ms"]:[sg(s*1e6,3),"µs"];
+const mw={id:"mw",n:"Microwave plasma",c:"#ffb347",stop:"mw",
+ kick:"Thermal CO₂ splitting with quench",
+ lede:"CO₂ passes a hot zone at the gas temperature you set and is then cooled. The model follows CO₂, CO, O and O₂ with three reactions of GRI-Mech 3.0, so it shows how much of the CO survives the cooling. It is thermal chemistry only.",
+ groups:[
+  {h:"Hot zone",inputs:[
+   {id:"T",l:"Gas temperature",u:"K",min:2000,max:5000,step:50,def:3500,d:0},
+   {id:"p",l:"Pressure",u:"bar",min:0.1,max:1,step:0.05,def:1,d:2},
+   {id:"lt",l:"Residence time",min:-5,max:-1,step:0.05,def:-3,fmt:x=>tauTxt(10**x)}]},
+  {h:"Cooling",inputs:[
+   {id:"lq",l:"Cooling rate",min:4,max:9,step:0.1,def:6,fmt:x=>[sci(10**x,2),"K/s"]}]},
+  {h:"Feed",inputs:[
+   {id:"Q",l:"CO₂ flow at 25 °C, 1 atm",u:"L/min",min:1,max:100,step:1,def:10,d:0}]}],
+ run(v){
+  const T=v.T,p=+(+v.p).toFixed(2),tau=10**v.lt,q=10**v.lq,r=M.co2Reactor({T,p,tau,q});
+  const nIn=v.Q/M.VM*60,P=r.qIn*nIn/3600,sei=r.qIn/M.VM,ec=r.xEnd>1e-9?r.qIn/r.xEnd:Infinity;   // mol/h, kW, kJ/L, kJ per mol CO
+  const co=nIn*r.xEnd*M.MW.CO/1000,o2=nIn*r.end.O2*M.MW.O2/1000,co2=nIn*r.end.CO2*M.MW.CO2/1000;
+  const cool=r.path.filter(s=>s.ph===1).map(s=>[s.T,100*s.x]).reverse();
+  const RT=1.9872*T,kinf=1.8e10*Math.exp(-2385/RT),k0=6.02e14*Math.exp(-3000/RT),k2=2.5e12*Math.exp(-47800/RT),k3=1.2e17/T;
+  const [pw,pu]=power(P),[hw,hu]=power(P-nIn*r.xEnd*M.DH_CO2/3600),[tc,tcu]=tauTxt(r.tCool);
+  const sweepT=range(2000,5000,41);
+  return {
+   tiles:[
+    {l:"Conversion after cooling",v:pc(r.xEnd,1),u:"%",s:`${pc(r.xHot,1)}% in the hot zone`},
+    {l:"Energy efficiency",v:pc(r.eff,1),u:"%",s:`${pc(r.effIdeal,1)}% if no CO were lost on cooling`},
+    {l:"Energy per CO molecule",v:fx(M.kjmolToEv(ec),2),u:"eV",s:`${sg(ec,3)} kJ/mol`},
+    {l:"Power into the gas",v:pw,u:pu,s:`${fx(sei,2)} kJ/L, ${fx(M.kjmolToEv(r.qIn),2)} eV per molecule`},
+    {l:"CO kept through cooling",v:r.xHot>1e-9?pc(r.xEnd/r.xHot,0):"–",u:"%",s:"of the CO leaving the hot zone"},
+    {l:"Equilibrium conversion",v:pc(r.xEq,1),u:"%",s:`at ${fx(T,0)} K and ${fx(p,2)} bar`},
+    {l:"Cooling time",v:tc,u:tcu,s:"down to 300 K"},
+    {l:"CO produced",v:flow(co)[0],u:flow(co)[1]}],
+   balance:{in:[["CO₂",...flow(nIn*M.MW.CO2/1000)],["Heat into the gas",pw,pu]],out:[["CO",...flow(co)],["O₂",...flow(o2)],["CO₂ not converted",...flow(co2)],["Heat given off on cooling",hw,hu]]},
+   charts:[
+    {id:"path",t:"Conversion against temperature",sub:"Equilibrium, and the path of this gas as it cools",x:{l:"Gas temperature (K)",min:1000,max:5000,d:0},y:{l:"CO₂ conversion (%)",min:0,max:100,d:1},
+     lines:[{n:"Equilibrium",c:0,pts:eqCurve(p)},{n:"This gas while cooling",c:1,pts:cool,pre:[[T,0],[T,100*r.xHot]]}],
+     now:{x:T,y:100*r.xHot,l:`hot zone ${pc(r.xHot,1)}%`},end:{y:100*r.xEnd,l:`after cooling ${pc(r.xEnd,1)}%`}},
+    {id:"eff",t:"Energy efficiency against temperature",sub:"Share of the heat put into the gas that ends up stored in CO, for your residence time and cooling rate",x:{l:"Gas temperature (K)",min:1500,max:5000,d:0},y:{l:"Energy efficiency (%)",min:0,max:70,d:1},
+     lines:[{n:"No CO lost on cooling",c:0,pts:limCurve(p)},
+      {n:"With your cooling",c:1,lazy:{key:[p,v.lt,v.lq].join("|"),xs:sweepT,f:t=>100*M.co2Reactor({T:t,p,tau,q}).eff}}],
+     refs:[{y:60,l:"Efficiency target, 60%"}],now:{x:T,y:100*r.eff,l:`${pc(r.eff,1)}%`}}],
+   eqs:[
+    {l:"Net reaction",e:"CO₂ → CO + ½ O₂,  ΔH°(298 K) = +283 kJ/mol = 2.93 eV per molecule",v:""},
+    {l:"Recombination",e:"O + CO (+M) ⇌ CO₂ (+M):  k∞ = 1.8 × 10¹⁰ exp(−2385/RT)",v:`${sci(kinf,3)} cm³/(mol·s)`},
+    {l:"",e:"low-pressure limit  k₀ = 6.02 × 10¹⁴ exp(−3000/RT);  M: CO₂ 3.5, CO 1.5, O₂ 6",v:`${sci(k0,3)} cm⁶/(mol²·s)`},
+    {l:"Exchange",e:"O₂ + CO ⇌ O + CO₂:  k = 2.5 × 10¹² exp(−47800/RT)",v:`${sci(k2,3)} cm³/(mol·s)`},
+    {l:"Oxygen atoms",e:"2 O + M ⇌ O₂ + M:  k = 1.2 × 10¹⁷ T⁻¹;  M: CO₂ 3.6, CO 1.75",v:`${sci(k3,3)} cm⁶/(mol²·s)`},
+    {l:"Equilibrium constant",e:"Kp of CO₂ ⇌ CO + ½ O₂ from the NASA polynomials",v:`${sg(M.Kp1(T),3)} bar½`},
+    {l:"Energy efficiency",e:"η = χ · ΔH° / (heat put into the gas per mol CO₂)",v:`${pc(r.eff,1)}%`},
+    {l:"Specific energy input",e:"1 kJ/L = 0.254 eV per molecule (24.5 L/mol)",v:`${fx(sei,2)} kJ/L`}],
+   notes:["Rate constants use cm³, mol, s and cal, with R = 1.9872 cal/(mol·K). Reverse rates follow from the equilibrium constants.",
+    "Check against the thermal benchmark of the review: at 2000 K the model gives 1.5% conversion and 4.5% efficiency (review: 1.5% and 4.4%); at 3500 K it gives 80% and 47% (review: 80% and 47%)."]};
+ },
+ rx:()=>[["Dissociation","CO₂ (+M) ⇌ CO + O (+M)"],["Exchange","CO₂ + O ⇌ CO + O₂"],["Oxygen","O₂ + M ⇌ 2 O + M"],["Net","CO₂ → CO + ½ O₂"]],
+ src:[src("mercer","the thermal CO₂ reaction set (supporting information, table S.T1) and the idea of quenching after the plasma"),src("gri","rate parameters of the three reactions"),src("nasa","enthalpy, entropy and equilibrium constants of CO₂, CO, O and O₂"),
+  src("review","definitions of specific energy input and energy efficiency, the thermal benchmark and the 60% target")],
+ lim:"Thermal chemistry only, in plug flow: a uniform hot zone, then a linear cooling ramp to 300 K. Not in the model: electron-impact and vibrational kinetics, temperature profiles across the tube, mixing with cold gas, heat recovery and the efficiency of the microwave source. The fourth reaction of the source table, with atomic carbon, is left out.",
+ links:[["Three-pass microwave reactor CAD","design-three-pass-mw.html"],["2.45 GHz torch CAD","design-mw-co2-plasma.html"],["Rapid cooling and heat recovery project","project-co2-to-co-heat-recovery.html"]],
+ posts:[li("Our paper in Energy Conversion and Management: plasma-driven CO₂-to-methanol with heat recovery","greenenergy-methanolsynthesis-pemelectrolysis-activity-7470056216363356160-39oI"),
+  li("From a voltage knob to real experimental factors, for DBD, pulsed, RF or microwave reactors","plasma-hydrogen-doe-activity-7489348946721591296-Ugtr")]};
+
+/* =========================================================== 5. gliding arc */
+const DH_REV=283; // kJ/mol, the value of the review
+const ga={id:"ga",n:"Gliding arc",c:"#a08bff",
+ kick:"Process metrics",
+ lede:"In a gliding arc only part of the gas passes through the arc. Set the power, the flow and the conversion of the gas that does pass; the bench gives the overall conversion, the specific energy input and the energy efficiency with the definitions of the plasma literature.",
+ groups:[
+  {h:"Operation",inputs:[
+   {id:"P",l:"Plasma power",u:"W",min:100,max:2000,step:25,def:500,d:0},
+   {id:"Q",l:"CO₂ flow at 25 °C, 1 atm",u:"L/min",min:1,max:40,step:0.5,def:10,d:1}]},
+  {h:"Reactor",inputs:[
+   {id:"geo",l:"Geometry",opts:[["flat","Planar blades"],["gap","Vortex plasmatron"]],def:"gap"},
+   {id:"xa",l:"Conversion of the gas in the arc",u:"%",min:0,max:100,step:1,def:25,d:0}]}],
+ run(v){
+  const f=v.geo==="gap"?0.4:0.2,x=f*v.xa/100,m=M.plasmaMetrics({P_W:v.P,Q_Lmin:v.Q,x,dH:DH_REV}),ok=m.eff<=1;
+  const xMax=Math.min(f,m.seiMol/DH_REV),co=m.nIn*x*M.MW.CO/1000;
+  return {
+   warn:ok?null:"This point would store more energy in CO than the plasma supplies. Lower the conversion or raise the power.",
+   tiles:[
+    {l:"Overall CO₂ conversion",v:pc(x,1),u:"%",s:`${fx(100*f,0)}% of the gas passes the arc`},
+    {l:"Energy efficiency",v:ok?pc(m.eff,1):"–",u:"%"},
+    {l:"Specific energy input",v:fx(m.sei,2),u:"kJ/L",s:`${fx(m.seiEv,2)} eV per molecule`},
+    {l:"Energy per CO molecule",v:x>0&&ok?fx(m.ecEv,2):"–",u:"eV",s:x>0&&ok?`${sg(m.ec,3)} kJ/mol`:""},
+    {l:"CO produced",v:flow(co)[0],u:flow(co)[1]},
+    {l:"Conversion ceiling",v:fx(100*f,0),u:"%",s:"if all gas in the arc converts"}],
+   balance:{in:[["CO₂",...flow(m.nIn*M.MW.CO2/1000)],["Plasma power",...power(v.P/1000)]],out:[["CO",...flow(co)],["O₂",...flow(m.nIn*x/2*M.MW.O2/1000)],["CO₂ not converted",...flow(m.nIn*(1-x)*M.MW.CO2/1000)]]},
+   charts:[{id:"map",t:"Energy efficiency against conversion",sub:`At ${fx(m.sei,2)} kJ/L, the efficiency rises in a straight line with conversion`,x:{l:"Overall CO₂ conversion (%)",min:0,max:50,d:1},y:{l:"Energy efficiency (%)",min:0,max:100,d:1},
+    lines:[{n:"This power and flow",c:0,pts:range(0,100*xMax,21).map(c=>[c,c*DH_REV/m.seiMol])}],
+    refs:[{y:60,l:"Efficiency target, 60%"},{x:100*f,l:`Gas through the arc, ${fx(100*f,0)}%`}],
+    band:{x0:0,x1:15,y0:40,y1:50,l:"Most published gliding arc results"},
+    now:ok?{x:100*x,y:100*m.eff,l:`${pc(m.eff,1)}%`}:null}],
+   eqs:[
+    {l:"Overall conversion",e:"χ = (share of gas in the arc) × (conversion in the arc)",v:`${pc(x,1)}%`},
+    {l:"Specific energy input",e:"SEI (kJ/L) = power (kW) / flow (L/min) × 60",v:`${fx(m.sei,2)} kJ/L`},
+    {l:"",e:"SEI (eV per molecule) = SEI (kJ/L) × 0.254",v:`${fx(m.seiEv,2)} eV`},
+    {l:"Energy efficiency",e:"η = χ · ΔH°(298 K) / SEI,  ΔH° = 283 kJ/mol",v:ok?`${pc(m.eff,1)}%`:"–"},
+    {l:"Energy cost",e:"EC = SEI / χ",v:x>0?`${sg(m.ec,3)} kJ/mol`:"–"}]};
+ },
+ rx:()=>[["Net","CO₂ → CO + ½ O₂,  ΔH°(298 K) = +283 kJ/mol"]],
+ src:[src("review","definitions of SEI, efficiency and energy cost; about 20% of the gas processed by planar blades and about 40% in the plasmatron; most results at 40 to 50% efficiency with less than 15% conversion; the 60% target")],
+ lim:"The bench does not predict the conversion inside the arc; you set it. The review reports that electron-impact dissociation of vibrationally excited CO₂ dominates there and that recombination of CO with O limits the conversion, which takes a plasma-kinetics model.",
+ links:[["Reverse-vortex gliding arc head CAD","design-reverse-vortex-gap.html"],["Five-node plasmatron CAD","design-mrgap-five-node.html"],["Planar gliding arc reactor CAD","design-planar-rev-b.html"]],
+ posts:[li("A course on plasma gas conversion for CCU by Annemie Bogaerts","capture-academy-activity-7399120050282115072-EDWo")]};
+
+/* =========================================================== 6. DBD plasma */
+const dbd={id:"dbd",n:"DBD plasma",c:"#ff7a3d",stop:"dbd",
+ kick:"Reduced field and ammonia loop",
+ lede:"Two calculations from my own codes. The first gives the reduced electric field in a discharge gap, the quantity that sets the electron kinetics. The second is the mass and energy balance of a plasma ammonia loop on the design basis of my polygeneration study.",
+ groups:[
+  {h:"Discharge gap",inputs:[
+   {id:"V",l:"Voltage across the gas gap",u:"kV",min:1,max:30,step:0.5,def:10,d:1},
+   {id:"d",l:"Gap width",u:"mm",min:0.5,max:10,step:0.1,def:2,d:1},
+   {id:"p",l:"Pressure",u:"kPa",min:10,max:200,step:1,def:101,d:0},
+   {id:"T",l:"Gas temperature",u:"K",min:300,max:1000,step:10,def:300,d:0}]},
+  {h:"Plasma ammonia loop",inputs:[
+   {id:"feed",l:"Feed, H₂ : N₂ = 3 : 1",u:"NL/min",min:1000,max:50000,step:100,def:24900,d:0},
+   {id:"sei",l:"Specific energy input",u:"kJ/L",min:1,max:50,step:0.5,def:15,d:1},
+   {id:"X",l:"Single-pass conversion",u:"%",min:1,max:30,step:0.5,def:10,d:1}]}],
+ run(v){
+  const rf=M.reducedField({V_kV:v.V,gap_mm:v.d,p_kPa:v.p,T:v.T}),a=M.dbdAmmonia({feed_NLmin:v.feed,sei_kJL:v.sei,X:v.X/100});
+  const ecAt=X=>v.sei*M.NL*1000/(3600*0.5*X*M.MW.NH3),[pw,pu]=power(a.P),LHV=5.17;
+  return {
+   tiles:[
+    {l:"Reduced field E/N",v:sg(rf.Td,3),u:"Td",s:"1 Td = 10⁻²¹ V·m²"},
+    {l:"Ammonia",v:flow(a.mNH3)[0],u:flow(a.mNH3)[1]},
+    {l:"Energy per kg ammonia",v:sg(a.ec,3),u:"kWh/kg",s:`${sg(a.ec/LHV,3)} times its heating value`},
+    {l:"Plasma power",v:pw,u:pu},
+    {l:"Electric field",v:sg(rf.E/1e5,3),u:"kV/cm"},
+    {l:"Gas number density",v:sci(rf.N,3),u:"m⁻³"},
+    {l:"Recycle ratio",v:sg(a.recycle,3),u:"",s:"unconverted gas per converted gas"},
+    {l:"Hydrogen bound",v:flow(a.mNH3*a.h2PerKg)[0],u:flow(a.mNH3*a.h2PerKg)[1],s:"0.178 kg per kg ammonia"}],
+   balance:{in:[["Hydrogen in the feed",...flow(a.nH2*M.MW.H2)],["Nitrogen in the feed",...flow(a.nN2*M.MW.N2)],["Plasma power",pw,pu]],
+    out:[["Ammonia",...flow(a.mNH3)],["Unconverted gas to recycle",...flow((1-v.X/100)*(a.nH2*M.MW.H2+a.nN2*M.MW.N2))]]},
+   charts:[{id:"ec",t:"Plasma energy per kg of ammonia",sub:`At ${fx(v.sei,1)} kJ/L; the vertical scale is logarithmic`,x:{l:"Single-pass conversion (%)",min:0,max:30,d:1},y:{l:"Energy (kWh/kg NH₃)",min:1,max:2000,log:true,d:1},
+    lines:[{n:"Plasma energy",c:0,pts:range(1,30,59).map(X=>[X,ecAt(X/100)])}],
+    refs:[{y:LHV,l:"Heating value of ammonia, 5.17 kWh/kg"}],now:{x:v.X,y:a.ec,l:`${sg(a.ec,3)} kWh/kg`}}],
+   eqs:[
+    {l:"Number density",e:"N = p / (k_B · T)",v:`${sci(rf.N,3)} m⁻³`},
+    {l:"Electric field",e:"E = V / d",v:`${sg(rf.E/1e5,3)} kV/cm`},
+    {l:"Reduced field",e:"E/N in townsend,  1 Td = 10⁻²¹ V·m²",v:`${sg(rf.Td,3)} Td`},
+    {l:"Plasma power",e:"P (kW) = SEI (kJ/L) × feed (L/min) / 60",v:`${pw} ${pu}`},
+    {l:"Ammonia",e:"ṅ(NH₃) = ⅔ · X · ṅ(H₂)",v:`${flow(a.mNH3).join(" ")}`},
+    {l:"Recycle ratio",e:"(1 − X) / X",v:sg(a.recycle,3)}],
+   notes:["My toolkit asks for the voltage across the gas gap, not the supply voltage: the dielectric barriers take part of it.",
+    "Design basis in my code: 24,904 NL/min feed, 10% single-pass conversion and 15 kJ/L, which gives 56.8 kg/h of ammonia at 109.7 kWh/kg."]};
+ },
+ rx:()=>[["Ammonia synthesis","N₂ + 3 H₂ ⇌ 2 NH₃"]],
+ src:[src("toolkit","equations of the discharge gap"),src("codeNH3","design basis and balance of the ammonia loop, and the heating value of ammonia used in it"),src("ecmNH3","the published study this loop belongs to")],
+ lim:"Conversion and specific energy input are inputs, not predictions. The loop is a mass and energy balance; the plasma chemistry itself is not modelled here.",
+ links:[["Tubular DBD reactor CAD","design-tubular-dbd.html"],["18-cell DBD module CAD","design-dbd-module-rev2.html"],["Polygeneration and ammonia paper","project-geothermal-plasma-ammonia.html"]],
+ posts:[li("From a voltage knob to real experimental factors","plasma-hydrogen-doe-activity-7489348946721591296-Ugtr"),
+  li("Our paper on PEM electrolysis and non-thermal plasma ammonia synthesis","geothermal-to-ntp-plasma-activity-7438143763207573504-7dS0"),
+  li("A three-dimensional reconstruction of a multi-layer DBD reactor module for plasma water splitting","plasmachemistry-dbd-reactordesign-activity-7510271837495513088-WQrY"),
+  li("Exploring Sustainable CO2 Decomposition Techniques","co2conversion-plasmatechnology-sustainabilitymatters-activity-7100368578293428224-KiDr")]};
+
+/* =========================================================== 7. CO2 capture */
+const yTxt=y=>y<0.000995?[String(+(y*1e6).toPrecision(2)),"ppm"]:[String(+(100*y).toPrecision(2)),"%"];
+const cc={id:"cc",n:"CO₂ capture",c:"#2fd3c4",stop:"col",
+ kick:"Thermodynamic minimum",
+ lede:"The least work any process needs to take CO₂ out of a gas, from the Gibbs energy of mixing of ideal gases. It shows why capture from air costs more work per molecule than capture from flue gas, and it sets the floor under every capture process.",
+ groups:[
+  {h:"Gas",inputs:[
+   {id:"ly",l:"CO₂ in the feed gas",min:-3.398,max:-0.522,step:0.004,def:-0.922,fmt:x=>yTxt(10**x)},
+   {id:"T",l:"Temperature",u:"°C",min:0,max:60,step:1,def:25,d:0},
+   {id:"lF",l:"Feed gas flow",min:2,max:5,step:0.05,def:4,fmt:x=>[sg(10**x,2),"kmol/h"]}]},
+  {h:"Separation",inputs:[
+   {id:"cap",l:"Share of the CO₂ captured",u:"%",min:50,max:99,step:1,def:90,d:0},
+   {id:"pur",l:"Purity of the CO₂ product",u:"%",min:90,max:99.9,step:0.1,def:99,d:1}]}],
+ run(v){
+  const y=10**v.ly,T=v.T+273.15,F=10**v.lF,o={capture:v.cap/100,purity:v.pur/100,T},r=M.minWork({y,...o});
+  const n=F*y*o.capture,m=n*M.MW.CO2,P=r.perMol*n*1000/3600,[pw,pu]=power(P),[yb,ybu]=yTxt(r.yB);
+  const ys=range(Math.log10(4e-4),Math.log10(0.3),59).map(e=>10**e);
+  return {
+   tiles:[
+    {l:"Minimum work",v:fx(r.perMol,1),u:"kJ/mol CO₂"},
+    {l:"Per tonne of CO₂",v:fx(r.kWhPerT,0),u:"kWh/t",s:`${fx(r.kWhPerT*3.6/1000,2)} GJ/t`},
+    {l:"CO₂ captured",v:flow(m)[0],u:flow(m)[1]},
+    {l:"Minimum power",v:pw,u:pu},
+    {l:"CO₂ in the treated gas",v:yb,u:ybu},
+    {l:"CO₂ product stream",v:sg(n/o.purity,3),u:"kmol/h",s:`${fx(v.pur,1)}% CO₂`}],
+   balance:{in:[["Feed gas",sg(F,3),"kmol/h"],["CO₂ in the feed",...flow(F*y*M.MW.CO2)],["Work, at least",pw,pu]],out:[["CO₂ captured",...flow(m)],["CO₂ in the treated gas",...flow(F*y*(1-o.capture)*M.MW.CO2)]]},
+   charts:[{id:"wmin",t:"Minimum work against CO₂ content",sub:`At ${fx(v.cap,0)}% capture, ${fx(v.pur,1)}% purity and ${fx(v.T,0)} °C; the horizontal scale is logarithmic`,
+    x:{l:"CO₂ in the feed gas",min:4e-4,max:0.3,log:true,f:x=>yTxt(x).join(x<0.000995?" ":"")},y:{l:"Minimum work (kJ/mol CO₂)",min:0,d:1},
+    lines:[{n:"Minimum work",c:0,pts:ys.map(x=>[x,M.minWork({y:x,...o}).perMol])}],now:{x:y,y:r.perMol,l:`${fx(r.perMol,1)} kJ/mol`}}],
+   eqs:[
+    {l:"Minimum work",e:"W = RT [ n(B) Σ y ln y + n(C) Σ y ln y − n(A) Σ y ln y ]",v:`${fx(r.perMol,1)} kJ/mol CO₂`},
+    {l:"Streams",e:"A feed gas, B treated gas, C CO₂ product; ideal mixtures at one temperature and pressure",v:""},
+    {l:"Treated gas",e:"y(B) = y (1 − capture) / n(B)",v:`${yb} ${ybu}`}],
+   notes:["Check against the paper: from 400 ppm down to 200 ppm at 99% purity the formula gives 20.0 kJ/mol; the paper reports about 20 kJ/mol."]};
+ },
+ rx:()=>[["Amine, step 1","CO₂ + R₂NH ⇌ R₂NH⁺COO⁻  (zwitterion)"],["Amine, step 2","R₂NH⁺COO⁻ + B ⇌ R₂NCOO⁻ + BH⁺  (a base B takes the proton)"]],
+ src:[src("house","the minimum-work equation for one feed split into two ideal product streams, and the check value"),src("versteeg","the zwitterion mechanism for CO₂ with primary and secondary amines")],
+ lim:"This is a lower bound, not the energy use of a real process. Absorber kinetics are not modelled: the reactions are shown for the mechanism only, and no rate constant is used.",
+ links:[["Physics-informed ML for CO₂ capture in amines","project-pinn-co2-amines.html"],["CO₂ research","research.html#co2"]],
+ posts:[li("Physics-informed ML for CO2 capture in amines and amine-functionalised solids","physics-informed-machine-learning-for-co%E2%82%82-activity-7464614303640444928-GABS"),
+  li("A Deeper Look into CO2 Capture Costs: Modeling & Sensitivity Analysis","co2capture-carbonneutral-sustainability-activity-7217250621433774080--IuI"),
+  li("CO2 Capture Simulation & Deep Learning Integration","python-machinelearning-climatechange-activity-7183602135693934592-JJuc"),
+  li("Simulation of CO2 absorption by Amine (MEA, MDEA, PZ)","co2-aspenhysys-simulation-activity-7178407684306583553-sASj")]};
+
+export const UNITS=[plant,pem,fc,mw,ga,dbd,cc];
+export const defaults=u=>Object.fromEntries(u.groups.flatMap(g=>g.inputs).map(i=>[i.id,i.def]));
