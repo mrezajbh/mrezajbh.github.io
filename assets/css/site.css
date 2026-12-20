@@ -274,7 +274,11 @@ button.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-colo
 .pager b{font-size:16px}
 
 /* contact */
-.links{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr))}
+.links{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}   /* profile cards: rows are always full, whatever the number of cards */
+@media(min-width:620px){.links{grid-template-columns:repeat(2,minmax(0,1fr))}.links>a:nth-child(2n+1):last-child{grid-column:span 2}}   /* two per row; an odd last card takes the row */
+@media(min-width:960px){.links{grid-template-columns:repeat(6,minmax(0,1fr))}.links>a,.links>a:nth-child(2n+1):last-child{grid-column:span 2}   /* three per row */
+ .links>a:nth-child(3n+1):nth-last-child(2),.links>a:nth-child(3n+2):last-child{grid-column:span 3}   /* a last row of two shares the width */
+ .links>a:nth-child(3n+1):last-child{grid-column:span 6}}   /* a single last card takes it all */
 .links a.card{display:flex;flex-direction:column;gap:6px}
 .links .k{font:600 12px var(--mono);letter-spacing:.1em;color:var(--cad);text-transform:uppercase}
 .links .v{font-weight:700;font-size:17px;word-break:break-word}
@@ -291,6 +295,8 @@ button.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-colo
 .cta-links span{flex:1;min-width:0;text-align:right;font:500 12px var(--mono);color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .cta-links i{flex:none;font:500 12px var(--mono);font-style:normal;color:var(--acc)}
 @media(max-width:860px){.cta:has(.cta-links){grid-template-columns:minmax(0,1fr)}}
+.cta-links{container-type:inline-size}
+@container (max-width:340px){.cta-links a{flex-wrap:wrap;row-gap:2px}.cta-links b{flex:1 1 auto}.cta-links span{order:3;flex:0 0 100%;text-align:left;white-space:normal;overflow-wrap:anywhere}}   /* where the list is narrow, the handle goes on its own line instead of being cut short */
 
 /* footer */
 .ftr{border-top:1px solid var(--line);padding:40px 0 48px;margin-top:40px;color:var(--mute);font-size:14px}
@@ -624,7 +630,7 @@ a.cadstrip:hover .go{text-decoration:underline}
 .pbox ul{margin:0;padding-left:20px;display:grid;gap:6px}
 .pbox.math li{font-family:var(--mono);font-size:13.5px}
 .pbox .pbox-n{font:500 12px var(--mono);color:var(--dim);margin:10px 0 0}
-.post-body .srcs .muted{font-size:12px;margin-left:6px;word-break:break-all}
+.post-body .srcs .muted{font-size:12px;display:inline-block;max-width:100%;overflow-wrap:anywhere}   /* a DOI moves to the next line whole; it breaks inside only when it is longer than a line */
 
 /* ---------- process bench (home): calculators with sliders, tiles and charts ---------- */
 /* chart colours: categorical slots 1-4 of the dark reference palette, validated on --bsurf */
