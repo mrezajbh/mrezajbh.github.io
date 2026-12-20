@@ -80,6 +80,11 @@ const profile={
   ["ResearchGate","Mohammad-Jahanbakhsh-2","https://www.researchgate.net/profile/Mohammad-Jahanbakhsh-2"],
   ["GitHub","mrezajbh","https://github.com/mrezajbh"]
  ],
+ // direct contact: shown on the Contact page and in the home page's contact list, after the profiles (not in the footer, not on the CV).
+ // [label, text shown, link, action]. WhatsApp link per WhatsApp's help page "How to use click to chat": https://wa.me/<full number in international format, digits only>.
+ chat:[
+  ["WhatsApp","+45\u00a057\u00a070\u00a023\u00a083","https://wa.me/4557702383","Open chat"]
+ ],
  stats:[["8","journal articles, 4 as first author"],["8","SSRN preprints and reviews"],["12","public GitHub repositories"]]
 };
 

@@ -124,7 +124,7 @@ const R={
   $("#featured").innerHTML=projects.filter(p=>p.outputs.length).slice(0,3).map(projCard).join("");
   const ct=$("#cadthumbs");if(ct)ct.innerHTML=["dbd-module-rev2","three-pass-mw","mrgap-five-node","planar-rev-b"].map(id=>DESIGNS.find(d=>d.id===id)).filter(Boolean).map(d=>`<img src="assets/img/cad/thumbs/${e(d.id)}.webp" alt="" width="800" height="600" loading="lazy">`).join("");
   const il=$("#ilinks");if(il)il.innerHTML=profile.links.map(([k,v,u])=>`<li><a href="${e(u)}" rel="me noopener">${e(k)}</a></li>`).join("");
-  const cl=$("#ctalinks");if(cl)cl.innerHTML=profile.links.map(([k,v,u])=>`<li><a href="${e(u)}" rel="me noopener"><b>${e(k)}</b><span>${e(v)}</span><i aria-hidden="true">↗</i></a></li>`).join("");
+  const cl=$("#ctalinks");if(cl)cl.innerHTML=[...profile.links,...(profile.chat||[])].map(([k,v,u,a])=>`<li><a href="${e(u)}" rel="${a?"":"me "}noopener"><b>${e(k)}</b><span>${e(v)}</span><i aria-hidden="true">↗</i></a></li>`).join("");
   const it=$("#intro"); // gentle 3D parallax of the blueprint floor and the photo frame
   if(it&&matchMedia("(pointer:fine)").matches&&!matchMedia("(prefers-reduced-motion: reduce)").matches){let raf=0;
    it.addEventListener("pointermove",ev=>{if(raf)return;raf=requestAnimationFrame(()=>{raf=0;const r=it.getBoundingClientRect();it.style.setProperty("--mx",((ev.clientX-r.left)/r.width*2-1).toFixed(3));it.style.setProperty("--my",((ev.clientY-r.top)/r.height*2-1).toFixed(3))})});
@@ -260,7 +260,7 @@ const R={
   $("#code").innerHTML=Object.keys(by).sort().reverse().map(y=>`<div class="cy">${y}</div><ul class="code">${by[y].map(c=>`<li class="rv" style="--c:${col(c[4])}"><div class="h"><a href="${e(c[5])}">${e(c[0])}</a><span class="d">${fmt(c[1])} · ${e(SHORT[c[4]])}</span><span class="lg">${e(c[2])}</span></div><p>${e(c[3])}</p></li>`).join("")}</ul>`).join("");
  },
  contact(){
-  $("#links").innerHTML=profile.links.map(([k,v,u])=>`<a class="card frame rv" href="${e(u)}" rel="me noopener"><span class="k">${e(k)}</span><span class="v">${e(v)}</span><span class="arr">Open profile ↗</span></a>`).join("");
+  $("#links").innerHTML=[...profile.links,...(profile.chat||[])].map(([k,v,u,a])=>`<a class="card frame rv" href="${e(u)}" rel="${a?"":"me "}noopener"><span class="k">${e(k)}</span><span class="v">${e(v)}</span><span class="arr">${e(a||"Open profile")} ↗</span></a>`).join("");
  }
 };
 R[page]?.();
