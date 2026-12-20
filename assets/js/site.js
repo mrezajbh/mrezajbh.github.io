@@ -52,7 +52,7 @@ const dCard=d=>`<a class="card frame dcard rv" href="design-${e(d.id)}.html" sty
  <span class="tag"><i></i>${e(FAMILIES[d.family][0])} · ${e(d.year)}</span>
  <h3>${e(d.title)}</h3><p>${e(d.short)}</p>
  <span class="kind">${e(d.kind)}</span>
- <span class="foot"><span>${d.versions?`${d.versions.length} versions`:`${d.parts} parts`}${d.envelope?` · <span class="nw">${e(envTxt(d))}</span>`:""}</span><span class="go">Open in 3D →</span></span></a>`;
+ <span class="foot"><span class="meta"><span>${d.versions?`${d.versions.length} versions`:`${d.parts} parts`}</span>${d.envelope?`<span>${e(envTxt(d))}</span>`:""}</span><span class="go">Open in 3D →</span></span></a>`;
 const pubRow=p=>`<div class="row rv"><span class="yr">${e(p[4])}</span><div><span class="ti">${e(p[0])}</span><span class="au">${bold(p[1])}</span><span class="vn"><i>${e(p[2])}</i><span>${e(p[3])}</span><a href="https://doi.org/${e(p[5])}">doi:${e(p[5])}</a></span>${p[8]?`<span class="kr">${e(p[8])}</span>`:""}</div></div>`;
 const preRow=p=>`<div class="row rv"><span class="yr">${e(p[2])}</span><div><span class="ti">${e(p[0])}</span><span class="au">${bold(p[1])}</span><span class="vn"><i>SSRN</i><a href="https://doi.org/${e(p[3])}">doi:${e(p[3])}</a></span>${p[6]?`<span class="kr">${e(p[6])}</span>`:""}</div></div>`;
 const stats=()=>`<div class="stats rv" style="--n:${profile.stats.length}">${profile.stats.map(([b,s])=>`<div><b>${e(b)}</b><span>${e(s)}</span></div>`).join("")}</div>`;
