@@ -1,0 +1,62 @@
+# Tells the IndexNow search engines (Bing and others) which pages changed, so they fetch them again.
+# Run it by hand after a larger update: Actions > Notify search engines > Run workflow.
+# The daily posts job sends its own list for the pages it publishes.
+name: Notify search engines
+
+on:
+  workflow_dispatch:
+    inputs:
+      since:
+        description: "Send the pages whose date in sitemap.xml is this day or later (YYYY-MM-DD). Empty: today, Copenhagen time."
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+concurrency:
+  group: indexnow
+  cancel-in-progress: false
+
+jobs:
+  indexnow:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Send the changed pages to IndexNow
+        env:
+          SINCE: ${{ inputs.since }}
+        run: |
+          python3 - <<'EOF'
+          import json, os, re, sys, urllib.request, urllib.error
+          from datetime import datetime
+          from zoneinfo import ZoneInfo
+
+          since = (os.environ.get("SINCE") or "").strip() or datetime.now(ZoneInfo("Europe/Copenhagen")).strftime("%Y-%m-%d")
+          if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", since):
+              sys.exit(f"'since' must be a date like 2026-12-20, not {since!r}")
+          keys = [f[:-4] for f in os.listdir(".") if re.fullmatch(r"[0-9a-f]{32}\.txt", f)]
+          if not keys:
+              sys.exit("No IndexNow key file in the repository root.")
+          key = keys[0]
+          sitemap = open("sitemap.xml", encoding="utf-8").read()
+          pages = re.findall(r"<loc>(https://mrezajbh\.dk/[^<]*)</loc><lastmod>(\d{4}-\d{2}-\d{2})</lastmod>", sitemap)
+          urls = [u for u, day in pages if day >= since]
+          print(f"{len(urls)} of {len(pages)} pages in sitemap.xml changed on or after {since}")
+          if not urls:
+              sys.exit(0)
+          for u in urls:
+              print(" ", u)
+          body = json.dumps({"host": "mrezajbh.dk", "key": key, "keyLocation": f"https://mrezajbh.dk/{key}.txt", "urlList": urls}).encode()
+          req = urllib.request.Request("https://api.indexnow.org/IndexNow", data=body, method="POST",
+                                       headers={"Content-Type": "application/json; charset=utf-8"})
+          try:
+              with urllib.request.urlopen(req, timeout=30) as r:
+                  code = r.status
+          except urllib.error.HTTPError as e:
+              code = e.code
+          print(f"IndexNow: HTTP {code}")
+          sys.exit(0 if code in (200, 202) else 1)
+          EOF
