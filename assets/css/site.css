@@ -574,9 +574,33 @@ a.cadstrip:hover .go{text-decoration:underline}
 @media(max-width:860px){.cadstrip{grid-template-columns:minmax(0,1fr)}.cadstrip .cs-th{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 /* ---------- CAD lab page: carousel header ---------- */
-.hero.lab{height:min(86svh,820px);min-height:560px}
+/* The front plinth stands beside the text on wide screens and above it on narrower ones and on phones (--lay). cad.js reads --lay, measures the free space
+   between the site menu, the text and the panel, and fits the plinth, its tallest model and the name tag into it. */
+.hero.lab{--lay:beside;height:min(86svh,860px);min-height:720px}   /* at least 720px: the panel with its list, buttons and hint needs 617px below the menu */
 .hero.lab h1{font-size:clamp(36px,4.8vw,66px);max-width:13ch}
-.hero.lab .lede{max-width:42ch}   /* title and text stay left of the front plinth */
+.hero.lab .lede{max-width:42ch}
+.hero.lab .ov{isolation:isolate}
+@media(min-width:761px){.hero.lab .hud li button{min-height:34px;padding:6px 10px}}   /* compact rows, so the buttons and the hint under the list are never cut off */
+@media(min-width:761px) and (max-height:999.98px){.hero.lab .hud .info .t{display:none}}   /* the description shows where the header is tall enough for it */
+@media(min-width:1240px){ /* beside: a dark scrim under the text column, wherever the page margin puts it */
+ .hero.lab .left-fade{width:100%;--x:max(0px,(100vw - var(--max))/2);background:linear-gradient(90deg,rgba(7,11,16,.88) calc(var(--x) + 340px),transparent calc(var(--x) + 640px))}
+}
+@media(max-width:1239.98px){ /* above the text: the header grows with its content, and the padding keeps a space free for the plinth */
+ .hero.lab{--lay:stack;height:auto;min-height:0}
+ .hero.lab .left-fade{display:none}
+ .hero.lab .ov{position:relative;padding-top:calc(var(--hdr) + clamp(380px,100svh - 430px,480px))}
+ .hero.lab .wrap{position:relative}
+ .hero.lab .wrap::before{content:"";position:absolute;z-index:-1;inset:-24px -100vw -160px;background:linear-gradient(180deg,transparent,rgba(7,11,16,.9) 64px)} /* dark scrim behind the text block */
+ .hero.lab.noscene .ov{padding-top:calc(var(--hdr) + 56px)}
+}
+@media(min-width:761px) and (max-width:1239.98px){ /* the text stays left of the panel */
+ .hero.lab h1{max-width:min(13ch,100vw - 400px)}
+ .hero.lab .lede{max-width:min(42ch,100vw - 400px)}
+}
+@media(max-width:760px){ /* phone: the "Explore in 3D" bar (84px with its margins) lies across the top */
+ .hero.lab{--lay:phone}
+ .hero.lab .ov{padding-top:calc(var(--hdr) + 84px + clamp(320px,100svh - 510px,360px))}
+}
 
 /* ---------- posts (pages written by tools/publish_posts.py) ---------- */
 .plist>[hidden]{display:none}

@@ -73,8 +73,8 @@ function stage(host,{mini=false,shadows=true,shiftX=0,pool=false}={}){
  let dirty=true;const ticks=new Set(),post=new Set();const req=()=>{dirty=true};
  controls.addEventListener("change",req);
  function resize(){const w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);labels.setSize(w,h);camera.aspect=w/h;
-  const sh=typeof shiftX==="function"?shiftX(w,h):shiftX;const [sx,sy]=Array.isArray(sh)?sh:[sh||0,0]; // shift the picture right (sx) and up (sy), as fractions of the view
-  if(sx||sy)camera.setViewOffset(w,h,-w*sx,h*sy,w,h);else camera.clearViewOffset();camera.updateProjectionMatrix();req()}
+  const sh=typeof shiftX==="function"?shiftX(w,h):shiftX;const [sx,sy,zm=1]=Array.isArray(sh)?sh:[sh||0,0]; // shift the picture right (sx) and up (sy), as fractions of the view, and scale it (zm)
+  camera.zoom=zm;if(sx||sy)camera.setViewOffset(w,h,-w*sx,h*sy,w,h);else camera.clearViewOffset();camera.updateProjectionMatrix();req()}
  const ro=new ResizeObserver(resize);ro.observe(host);resize();
  let visible=true;const io=new IntersectionObserver(([en])=>{visible=en.isIntersecting;if(visible)req()});io.observe(host);
  renderer.setAnimationLoop(t=>{
@@ -85,7 +85,7 @@ function stage(host,{mini=false,shadows=true,shiftX=0,pool=false}={}){
  });
  function shot(name){renderer.render(scene,camera);renderer.domElement.toBlob(b=>{const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=name+".png";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)},"image/png")}
  function dispose(){renderer.setAnimationLoop(null);ro.disconnect();io.disconnect();renderer.dispose();renderer.domElement.remove();labels.domElement.remove()}
- return {renderer,scene,camera,controls,labels,req,ticks,post,setScale,shot,dispose,floor,catcher};
+ return {renderer,scene,camera,controls,labels,req,ticks,post,setScale,shot,dispose,floor,catcher,resize};
 }
 
 /* ---------------- model preparation: materials, parts, edges, explode, section caps ---------------- */
@@ -386,15 +386,39 @@ export function mountCadPage(host,design,opts={}){
 // The front plinth carries one design, slowly turning; the others wait around the ring and fade into the fog.
 export function mountLab(host,hud,designs,opts={}){
  if(!webglOK()){host.classList.add("noscene");return null}
- const small=innerWidth<760;
+ const small=matchMedia("(max-width:760px)").matches;
  const list=designs.filter(d=>d.model&&d.model.lite).slice(0,small?5:8);
- // where the front plinth sits in the header: right of the text when it fits between the text and the panel (the plinth is about 0.52 of the header height wide,
- // the panel takes 332 px on the right), otherwise above the text; phones keep it on top
- const S=stage(host,{shadows:!small,shiftX:(w,h)=>w<760?[0,0.2]:w<=900?[0,0.1]:0.4*w-0.258*h>=345?[0.1,0.04]:[-0.05,0.17]});
- const {scene,camera,controls,req,ticks}=S;
  const N=list.length,RAD=small?5.4:6.6,UNIT=2.1;
- S.setScale(RAD*1.3,0.25);
  const home=()=>small?{p:V(0,3.4,RAD+10.2),t:V(0,0.9,RAD)}:{p:V(0,3.0,RAD+8.4),t:V(0,0.95,RAD)};
+ // Where the front plinth sits in the header. The style sheet sets the layout (--lay): the plinth stands beside the text on wide screens and above it on
+ // narrower ones and on phones. Here the free space between the site menu, the text and the panel is measured, and the plinth with the tallest model it can
+ // carry (UNIT high) and that model's name tag is scaled and shifted to fit into it. Sizes on screen are taken from the opening camera view.
+ const hdrEl=document.getElementById("hdr"),pc=new THREE.PerspectiveCamera(34,1,0.1,200),pv=V(),TAG=32;let bandTop=0;
+ function place(w,h){
+  const lay=getComputedStyle(host).getPropertyValue("--lay").trim()||"beside";
+  const hm=home();pc.position.copy(hm.p);pc.lookAt(hm.t);pc.updateMatrixWorld();
+  const py=(x,y,z)=>-pv.set(x,y,z).project(pc).y/2;   // height on screen below the view centre, as a fraction of the header height (zoom 1)
+  const rim=py(0,0,RAD+UNIT*0.66),top=py(0,0.12+UNIT+0.14,RAD),half=pv.set(UNIT*0.66,0,RAD).project(pc).x/2; // front edge of the plinth, name tag of the tallest model, half width of the plinth
+  const hr=host.getBoundingClientRect(),rel=el=>{const r=el.getBoundingClientRect();return {l:r.left-hr.left,r:r.right-hr.left,t:r.top-hr.top,b:r.bottom-hr.top}};
+  const rg=document.createRange(),ink=el=>{rg.selectNodeContents(el);return rel(rg)};   // the extent of the words themselves: a title's box is wider than its lines
+  const eb=host.querySelector(".ov .eyebrow"),h1=host.querySelector(".ov h1"),ld=host.querySelector(".ov .lede"),tg=hud.querySelector(".toggle");
+  if(!eb||!h1||!ld)return [0,0,1];
+  const txR=Math.max(ink(h1).r,ink(ld).r),txT=rel(eb).t,pn=rel(hud),menu=(hdrEl?hdrEl.offsetHeight:0)+8;
+  let x0,x1,y0,y1;
+  if(lay==="beside"){x0=txR+24;x1=pn.l-24;y0=menu;y1=h-24}          // between the text and the panel
+  else if(lay==="stack"){x0=12;x1=pn.l-16;y0=menu;y1=txT-12}          // above the text, left of the panel
+  else{x0=8;x1=w-8;y0=tg?rel(tg).b+23:menu;y1=txT-12}                // phone: between the "Explore in 3D" bar and the text
+  const z=Math.max(0.5,Math.min(lay==="beside"?1.1:1.2,(x1-x0)/(2*half*h),(y1-y0-TAG)/((rim-top)*h)));
+  const eh=z*(rim-top)*h+TAG;                                          // height of plinth, tallest model and name tag
+  const ry=lay==="beside"?Math.max(y0+eh,(y0+y1+eh)/2-0.1*h):y1-Math.max(0,y1-y0-eh)*0.4; // where the front edge of the plinth goes
+  const cx=lay==="beside"?Math.min((x0+x1)/2,x0+520):(x0+x1)/2;        // middle of the free space; on very wide screens it stays near the text
+  bandTop=y0;host.dataset.fit=[lay,z.toFixed(3),Math.round(x0),Math.round(x1),Math.round(y0),Math.round(y1),Math.round(ry),Math.round(eh),Math.round(2*z*half*h),Math.round(cx)].join(" "); // read by the layout test (tools/lab/fit.mjs)
+  return [cx/w-0.5,0.5+z*rim-ry/h,z];
+ }
+ const S=stage(host,{shadows:!small,shiftX:place});
+ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>S.resize());   // the text block changes size when the web fonts arrive
+ const {scene,camera,controls,req,ticks}=S;
+ S.setScale(RAD*1.3,0.25);
  const h0=home(),dist=h0.p.distanceTo(h0.t);camera.position.copy(h0.p);controls.target.copy(h0.t);
  scene.fog=new THREE.Fog(BG,dist+0.9,dist+RAD*1.25);
  controls.autoRotate=false;controls.enablePan=false;controls.maxPolarAngle=Math.PI*0.47;controls.minDistance=dist*0.45;controls.maxDistance=dist*2.2;
@@ -413,7 +437,7 @@ export function mountLab(host,hud,designs,opts={}){
   const el=document.createElement("a");el.className="lab-lbl";el.href=`design-${encodeURIComponent(d.id)}.html`;
   el.innerHTML=`<small>${String(i+1).padStart(2,"0")}</small><span>${esc(d.nick||d.title.split(",")[0])}</span><b>Open in 3D →</b>`;
   const lb=new CSS2DObject(el);lb.center.set(0.5,1);lb.position.set(0,UNIT*1.05,0);lb.visible=false;g.add(lb);
-  return {d,g,a,el,lb,ring,turn,phi:phiOf(d),model:null,M:null,k:1,ex:0,exTo:0};
+  return {d,g,a,el,lb,ring,turn,phi:phiOf(d),model:null,M:null,k:1,ex:0,exTo:0,tr:""};
  });
  let sel=0,rot=0,rotTo=0,xr=false,exOn=false,playing=!reduce,lastUser=-1e9,lastMove=performance.now(),tw=null;
  // load: the front design first, then outwards around the ring
@@ -474,6 +498,11 @@ export function mountLab(host,hud,designs,opts={}){
   const r=cv.getBoundingClientRect();ptr.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);ray.setFromCamera(ptr,camera);
   const h=ray.intersectObjects(slots.map(s=>s.g),true).find(h=>!h.object.userData.isEdge&&shown(h.object)&&h.object.type==="Mesh");
   if(h){let o=h.object;while(o&&o.userData.slot===undefined)o=o.parent;if(o&&o.userData.slot!==sel)select(o.userData.slot)}});
+ // the name tag of the front design never slides under the site menu (or, on phones, the bar): when the visitor zooms or orbits it there, it is held at the top of the free space
+ const lp=V();
+ S.post.add(()=>{const s=slots[sel];if(!s.lb.visible)return;const lh=s.el.offsetHeight;if(!lh)return;
+  s.lb.getWorldPosition(lp).project(camera);const dy=bandTop-((0.5-lp.y*0.5)*host.clientHeight-lh);
+  const t=dy>0.5?`0 ${dy.toFixed(1)}px`:"";if(t!==s.tr){s.tr=t;s.el.style.translate=t}});   // written only when it changes
  const tg=hud.querySelector(".toggle"),body=hud.querySelector(".body");
  if(tg){const mq=matchMedia("(max-width:760px)");const set=o=>{tg.setAttribute("aria-expanded",o);body.hidden=!o};set(!mq.matches);tg.addEventListener("click",()=>set(body.hidden))}
  setPlay(playing);select(0,true);
