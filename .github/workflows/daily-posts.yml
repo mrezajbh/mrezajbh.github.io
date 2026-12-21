@@ -1,14 +1,17 @@
 # Publishes the posts in posts/posts.json whose date has arrived: one post a day once "start" is set.
-# Runs every morning, on demand, and whenever posts.json or the publisher changes on main.
+# Runs every night and morning, on demand, and whenever posts.json or the publisher changes on main.
 name: Daily posts
 
 on:
   schedule:
     # GitHub can delay scheduled runs when its load is high, most of all at the start of an hour, and can drop them
-    # (docs.github.com, "Events that trigger workflows", schedule). So the runs are set away from the hour and there are
-    # two each morning. The second one finds nothing new when the first has run.
+    # (docs.github.com, "Events that trigger workflows", schedule). Seen on this repository: the first scheduled run
+    # started on 2026-12-20 at 13:35 UTC, six hours or more after its time, and on 2026-12-21 none had started by
+    # 06:15 UTC. So the runs are set away from the hour, the first one just after midnight in Copenhagen, and two more
+    # follow in the morning. A run finds nothing new when an earlier one has published the day's post.
+    - cron: "7 23 * * *"   # 23:07 UTC: 00:07 in Copenhagen in winter, 01:07 in summer (a post's date is Copenhagen's)
     - cron: "37 5 * * *"   # 05:37 UTC: 06:37 in Copenhagen in winter, 07:37 in summer
-    - cron: "23 7 * * *"   # 07:23 UTC: backup run, 08:23 in Copenhagen in winter, 09:23 in summer
+    - cron: "23 7 * * *"   # 07:23 UTC: 08:23 in Copenhagen in winter, 09:23 in summer
   workflow_dispatch:
   push:
     branches: [main]
