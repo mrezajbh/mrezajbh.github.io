@@ -77,7 +77,7 @@ function timeline(el){
  const pos=d=>{const[y,m,dd]=d.split("-").map(Number);return (Date.UTC(y,m-1,dd)-T0)/(T1-T0)*100};
  const items=[...pubs.map(p=>({t:p[7],d:p[6],k:"art",n:p[2]+": "+p[0]})),...pre.map(p=>({t:p[5],d:p[4],k:"pre",n:"SSRN: "+p[0]})),...code.map(c=>({t:c[4],d:c[1],k:"cd",n:"Code: "+c[0]}))];
  const order=["plasma","h2","co2","proc","energy","other"],yrs=[2020,2021,2022,2023,2024,2025,2026,2027];
- const lanes=order.map(t=>{const its=items.filter(i=>i.t===t).sort((a,b)=>a.d<b.d?-1:1);const placed=[];
+ const lanes=order.filter(t=>items.some(i=>i.t===t)).map(t=>{const its=items.filter(i=>i.t===t).sort((a,b)=>a.d<b.d?-1:1);const placed=[];
   const marks=its.map(i=>{const x=pos(i.d);let lv=0;while(placed.some(p=>p.lv===lv&&Math.abs(p.x-x)<1.7))lv++;placed.push({x,lv});const off=[0,-13,13,-6,6][lv%5];
    return `<i class="m ${i.k}" style="left:${x.toFixed(2)}%;top:calc(50% + ${off}px);background:${col(t)}" title="${e(fmt(i.d)+" · "+i.n)}"></i>`}).join("");
   return `<div class="lane"><div class="nm"><i style="background:${col(t)}"></i>${e(SHORT[t])}</div><div class="trk">${yrs.map(y=>`<span class="yl" style="left:${pos(y+"-01-01")}%"></span>`).join("")}${marks}</div><div class="n">${its.length}</div></div>`}).join("");

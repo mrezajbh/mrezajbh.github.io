@@ -46,7 +46,6 @@ const pre=[
 const G="https://github.com/mrezajbh/";
 const P=G+"mrezajbh/blob/main/";
 const code=[
- ["tradefundcrypto","2023-04-01","Python","Crypto trading script that weighs fundamental parameters.","other",G+"tradefundcrypto"],
  ["Drift–diffusion plasma model","2024-03-19","MATLAB","1D drift–diffusion of electrons and ions in an argon discharge with ionization and recombination.","plasma",G+"Plasma/blob/main/Drift_diffusion_MRJ.m"],
  ["CO2CAPTURE","2024-03-20","Python","CO2 capture cost calculator with sensitivity analysis; techno-economic notebook added Jul 2024.","co2",G+"CO2CAPTURE"],
  ["Compressor sizing and capex","2024-03-20","Python","Compressor sizing and capital-cost estimate across gas properties.","proc",P+"Compressor%20sizing%20and%20capex"],
