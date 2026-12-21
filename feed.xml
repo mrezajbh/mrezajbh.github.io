@@ -5,8 +5,18 @@
  <link rel="self" type="application/atom+xml" href="https://mrezajbh.dk/feed.xml"/>
  <link rel="alternate" type="text/html" href="https://mrezajbh.dk/posts.html"/>
  <id>https://mrezajbh.dk/posts.html</id>
- <updated>2026-12-20T00:00:00Z</updated>
+ <updated>2026-12-21T00:00:00Z</updated>
  <author><name>Mohammadreza Jahanbakhsh</name><uri>https://mrezajbh.dk/</uri></author>
+ <entry>
+  <title>When cheap electricity is no longer cheap: a market-depth test</title>
+  <link rel="alternate" type="text/html" href="https://mrezajbh.dk/post-market-depth-test-electricity-optimization.html"/>
+  <id>https://mrezajbh.dk/post-market-depth-test-electricity-optimization.html</id>
+  <published>2026-12-21T00:00:00Z</published>
+  <updated>2026-12-21T00:00:00Z</updated>
+  <category term="Preprint"/>
+  <summary>My SSRN preprint tests the price-taker assumption behind many electricity-scheduling optimizations: what happens when a MWh-scale buyer’s own order moves the day-ahead auction price?</summary>
+  <content type="html">&lt;p&gt;Optimization papers often schedule flexible electricity use against a fixed vector of day-ahead prices. The preprint calls that correct for an infinitesimal price taker and questionable for a MWh-scale buyer whose own order can move the auction curve.&lt;/p&gt;&lt;p&gt;The method rebuilds offered supply and demand step functions for each period from public OMIE/MIBEL aggregate day-ahead curve files, anchors them at the official marginal price, and computes the price needed to absorb an extra inelastic order. It is not a full reimplementation of EUPHEMIA; it is an auditable local perturbation of the published auction book. The pilot covers Spain/MIBEL, 1–7 January 2024.&lt;/p&gt;&lt;p&gt;The conclusion is not that all price-taking papers are wrong: price taking is an empirical approximation, and large-load optimization should report a market-depth condition alongside the objective value.&lt;/p&gt;&lt;p&gt;The code (OMIE price-maker model v3) reproduces the v2 results byte for byte with default arguments and adds bootstrap confidence intervals that resample whole days. On the one-week pilot, the median impact at 1,000 MWh is 3.775 €/MWh with a 95% confidence interval of about 2.81 to 5.16 €/MWh.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Median price impact of an extra 1,000 MWh order: 3.775 €/MWh&lt;/li&gt;&lt;li&gt;95th percentile: 17.524 €/MWh&lt;/li&gt;&lt;li&gt;Weekly cost understated by 8.44% (1,000 MWh daily need, 250 MWh per-period cap)&lt;/li&gt;&lt;li&gt;Impact-aware schedule: 0.85% lower actual cost in the main model&lt;/li&gt;&lt;li&gt;Cheapest-hour ranking reverses on 42.9% of days at 1,000 MWh&lt;/li&gt;&lt;li&gt;+1 €/MWh critical mass reached within the tested order grid in 95.8% of hours&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;Sources: &lt;a href=&quot;https://doi.org/10.2139/ssrn.7014178&quot;&gt;Jahanbakhsh (2026). When Cheap Electricity Is No Longer Cheap: A Market-depth Test for Price-taking Electricity Optimization. SSRN preprint&lt;/a&gt;; &lt;a href=&quot;https://github.com/mrezajbh/mrezajbh/blob/main/README_v3.md&quot;&gt;Code: OMIE price-maker model v3&lt;/a&gt;&lt;/p&gt;</content>
+ </entry>
  <entry>
   <title>18 cells, 36 gas gaps: a 2003 DBD reactor rebuilt in CAD</title>
   <link rel="alternate" type="text/html" href="https://mrezajbh.dk/post-dbd-module-18-cells-36-gas-gaps.html"/>
