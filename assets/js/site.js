@@ -12,6 +12,10 @@ const col=t=>TOP[t]?TOP[t][1]:"var(--cad)";
 const page=document.body.dataset.page;
 // project or CAD design -> its unit in the process bench on the home page
 const BENCH_OF={"plasma-co2-methanol":"plant","geothermal-plasma-ammonia":"dbd","microwave-plasma-reactor":"mw","multilayer-dbd-module":"dbd","pemfc-ceo2-tic":"fc","co2-to-co-heat-recovery":"ga","pinn-co2-amines":"cc",
+ "pem-electrolyzer-ohmic-overpotential":"pem","electrolyzer-simulation-python":"pem","pem-electrolyzer-gas-crossover-julia":"pem","pem-electrolyzer-dataset-neural-networks":"pem",
+ "pem-fuel-cell-model":"fc","pem-fuel-cell-temperature-simulator":"fc","fuel-cell-stack-correlations-review":"fc",
+ "e-methanol-denmark-optimization":"plant","renewable-ammonia-denmark-tea":"plant","ammonia-plasma-cracking-energy-balance":"plant","plasma-experimental-factors-toolkit":"dbd",
+ "co2-capture-cost-model":"cc","amine-co2-equilibrium-python":"cc","co2-absorption-amines-hysys":"cc",
  "three-pass-mw":"mw","mw-co2-plasma":"mw","reverse-vortex-gap":"ga","mrgap-five-node":"ga","planar-1lmin":"ga","planar-rev-b":"ga","tubular-dbd":"dbd","dbd-module-rev2":"dbd"};
 const BENCH_N={plant:"Wind and solar to fuel",pem:"PEM electrolyzer",fc:"PEM fuel cell",mw:"Microwave plasma",ga:"Gliding arc",dbd:"DBD plasma",cc:"CO₂ capture"};
 const benchRow=(id,cls,first)=>BENCH_OF[id]?`<h2 class="mono${cls?" "+cls:""}"${cls?"":` style="font-size:22px;margin:${first?0:48}px 0 16px"`}>Process bench</h2><ul class="outs"><li><a href="index.html?unit=${BENCH_OF[id]}#bench"><span>Run the numbers: ${e(BENCH_N[BENCH_OF[id]])}</span><span>calculator →</span></a></li></ul>`:"";
@@ -63,6 +67,9 @@ const outRef=u=>{
  const s=pre.find(x=>"https://doi.org/"+x[3]===u);if(s)return [s[0],`${bold(s[1])} · SSRN preprint (${e(s[2])})`];
  const c=code.find(x=>x[5]===u);if(c)return [c[0],`Code · ${e(c[2])} · ${e(c[3])}`];
  return null};
+// a LinkedIn post among the outputs is [headline, address, month]
+const isPost=u=>/^https:\/\/www\.linkedin\.com\/posts\//.test(u);
+const postRef=(l,u,d)=>isPost(u)?[l,"LinkedIn post"+(d?" · "+e(d):"")]:null;
 const stats=()=>`<div class="stats rv" style="--n:${profile.stats.length}">${profile.stats.map(([b,s])=>`<div><b>${e(b)}</b><span>${e(s)}</span></div>`).join("")}</div>`;
 
 function timeline(el){
@@ -129,7 +136,7 @@ const R={
  home(){
   $("#stats").innerHTML=stats();
   $("#themes").innerHTML=["plasma","h2","co2","proc","energy"].map(t=>`<a class="card frame theme rv" href="research.html#${t}" style="--c:${col(t)}"><span class="tag"><i></i>${e(SHORT[t])}</span><h3>${e(TOP[t][0])}</h3><span class="count">${themeCount(t)} outputs · articles, preprints, code</span></a>`).join("");
-  $("#featured").innerHTML=projects.filter(p=>p.outputs.length).slice(0,3).map(projCard).join("");
+  $("#featured").innerHTML=projects.filter(p=>p.outputs.some(o=>!isPost(o[1]))).slice(0,3).map(projCard).join("");
   const ct=$("#cadthumbs");if(ct)ct.innerHTML=["dbd-module-rev2","three-pass-mw","mrgap-five-node","planar-rev-b"].map(id=>DESIGNS.find(d=>d.id===id)).filter(Boolean).map(d=>`<img src="assets/img/cad/thumbs/${e(d.id)}.webp" alt="" width="800" height="600" loading="lazy">`).join("");
   const il=$("#ilinks");if(il)il.innerHTML=profile.links.map(([k,v,u])=>`<li><a href="${e(u)}" rel="me noopener">${e(k)}</a></li>`).join("");
   const cl=$("#ctalinks");if(cl)cl.innerHTML=[...profile.links,...(profile.chat||[])].map(([k,v,u,a])=>`<li><a href="${e(u)}" rel="${a?"":"me "}noopener"><b>${e(k)}</b><span>${e(v)}</span><i aria-hidden="true">↗</i></a></li>`).join("");
@@ -153,7 +160,7 @@ const R={
   $("#areas").innerHTML=["plasma","h2","co2","proc","energy"].map((t,i)=>{
    const P=pubs.filter(p=>p[7]===t),S=pre.filter(p=>p[5]===t),C=code.filter(c=>c[4]===t),J=projects.filter(p=>p.theme===t);
    return `<section id="${t}" class="sec tight" style="--c:${col(t)}"><div class="sec-hd"><div><span class="num">0${i+1} / ${e(SHORT[t]).toUpperCase()}</span><h2>${e(TOP[t][0])}</h2></div><span class="tag"><i></i>${P.length} article${P.length===1?"":"s"} · ${S.length} preprint${S.length===1?"":"s"} · ${C.length} code</span></div>
-   ${J.length?`<div class="cards" style="margin-bottom:28px">${J.map(projCard).join("")}</div>`:""}
+   ${J.length?`<div class="cards" style="margin-bottom:${J.length>3?14:28}px">${J.slice(0,3).map(projCard).join("")}</div>${J.length>3?`<p class="more-pj"><a href="projects.html?theme=${t}">All ${J.length} projects in this theme →</a></p>`:""}`:""}
    <div class="rows">${P.map(pubRow).join("")}${S.map(preRow).join("")}</div>
    ${C.length?`<ul class="code" style="margin-top:28px">${C.map(c=>`<li class="rv" style="--c:${col(t)}"><div class="h"><a href="${e(c[5])}">${e(c[0])}</a><span class="d">${fmt(c[1])}</span><span class="lg">${e(c[2])}</span></div><p>${e(c[3])}</p></li>`).join("")}</ul>`:""}</section>`}).join("");
  },
@@ -180,9 +187,9 @@ const R={
   </div></header>
   <div class="wrap sec">
    ${p.results.length?`<h2 style="font-size:22px;margin:0 0 16px" class="mono">Key figures</h2><ul class="results">${p.results.map(r=>`<li class="rv">${e(r)}</li>`).join("")}</ul>`:""}
-   ${p.sections.length?`<div class="prose" style="margin-top:24px">${p.sections.map(s=>`<h2>${e(s.h)}</h2>${(s.p||[]).map(x=>`<p>${e(x)}</p>`).join("")}${s.img?`<figure><img src="${e(s.img)}" alt="${e(s.cap||"")}" loading="lazy"><figcaption>${e(s.cap||"")}</figcaption></figure>`:""}`).join("")}</div>`:""}
-   ${p.outputs.length?`<h2 style="font-size:22px;margin:48px 0 16px" class="mono">Outputs</h2><ul class="outs refs">${p.outputs.map(([l,u])=>{const r=outRef(u);return `<li><a href="${e(u)}"><span>${r?`<b>${e(r[0])}</b><small>${r[1]}</small>`:e(l)}</span><span>${e(new URL(u).hostname.replace("www.",""))} ↗</span></a></li>`}).join("")}</ul>`:""}
-   ${benchRow(p.id,"",!p.results.length&&!p.sections.length&&!p.outputs.length)}
+   ${p.sections.length?`<div class="prose${p.results.length?"":" first"}"${p.results.length?` style="margin-top:24px"`:""}>${p.sections.map(s=>`<h2>${e(s.h)}</h2>${(s.p||[]).map(x=>`<p>${e(x)}</p>`).join("")}${s.l?`<ul>${s.l.map(x=>`<li>${e(x)}</li>`).join("")}</ul>`:""}${s.img?`<figure><img src="${e(s.img)}" alt="${e(s.cap||"")}" loading="lazy"><figcaption>${e(s.cap||"")}</figcaption></figure>`:""}`).join("")}</div>`:""}
+   ${p.outputs.length?`<h2 style="font-size:22px;margin:48px 0 16px" class="mono">Outputs</h2><ul class="outs refs">${p.outputs.map(([l,u,d])=>{const r=outRef(u)||postRef(l,u,d);return `<li><a href="${e(u)}"><span>${r?`<b>${e(r[0])}</b><small>${r[1]}</small>`:e(l)}</span><span>${e(new URL(u).hostname.replace("www.",""))} ↗</span></a></li>`}).join("")}</ul>`:""}
+   ${p.posted&&!p.outputs.some(o=>isPost(o[1]))?`<h2 style="font-size:22px;margin:${p.results.length||p.sections.length||p.outputs.length?48:0}px 0 16px" class="mono">LinkedIn post${/ and /.test(p.posted)?"s":""}</h2><p class="muted" style="margin:0">Posted by ${e(profile.name)} in ${e(p.posted)}.</p>`:""}${benchRow(p.id,"",!p.results.length&&!p.sections.length&&!p.outputs.length&&!p.posted)}
   </div>`;
   const pg=$("#pg");if(pg)pg.innerHTML=`<nav class="pager" aria-label="More projects"><a href="project-${e(prev.id)}.html"><small>← Previous</small><b>${e(prev.title)}</b></a><a href="project-${e(next.id)}.html" style="text-align:right"><small>Next →</small><b>${e(next.title)}</b></a></nav>`;
   if(dz)import("./cad.js").then(m=>m.mountViewer($("#pdview"),dz,{mini:true})).catch(()=>{});
