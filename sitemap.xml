@@ -27,15 +27,19 @@
   <url><loc>https://mrezajbh.dk/project-asm1-wastewater-treatment.html</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://mrezajbh.dk/project-aspen-electrolysis-ammonia-fuel-cell.html</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://mrezajbh.dk/project-aspen-energy-exergy.html</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://mrezajbh.dk/project-autothermal-reforming-carbon-capture-hysys.html</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://mrezajbh.dk/project-biomass-combustion-ash-gasification.html</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://mrezajbh.dk/project-biomass-plastic-co-gasification.html</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://mrezajbh.dk/project-co-adsorption-cucl-y-psa.html</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://mrezajbh.dk/project-co-co2-separation-aspen-adsorption.html</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://mrezajbh.dk/project-co2-absorption-amines-hysys.html</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://mrezajbh.dk/project-co2-capture-cost-model.html</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://mrezajbh.dk/project-co2-decomposition-dbd-plasma.html</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://mrezajbh.dk/project-co2-ionic-liquid-mass-transfer-fem.html</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://mrezajbh.dk/project-co2-to-co-heat-recovery.html</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://mrezajbh.dk/project-compressor-power-capex-python.html</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://mrezajbh.dk/project-cryogenic-biogas-upgrading-lng-methanol.html</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://mrezajbh.dk/project-drift-diffusion-plasma-weno5-matlab.html</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://mrezajbh.dk/project-e-methanol-denmark-optimization.html</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://mrezajbh.dk/project-electrolyzer-simulation-python.html</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://mrezajbh.dk/project-electrolyzer-stack-degradation.html</loc><lastmod>2026-12-21</lastmod></url>
@@ -44,10 +48,12 @@
   <url><loc>https://mrezajbh.dk/project-fuel-cell-stack-correlations-review.html</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://mrezajbh.dk/project-geothermal-plasma-ammonia.html</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://mrezajbh.dk/project-gpu-heat-transfer-fem.html</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://mrezajbh.dk/project-grey-water-treatment-asm1-matlab.html</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://mrezajbh.dk/project-heat-exchanger-cfd-fluent.html</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://mrezajbh.dk/project-heat-pipe-cfd-fluent.html</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://mrezajbh.dk/project-hydrogen-leakage-monte-carlo.html</loc><lastmod>2026-12-21</lastmod></url>
-  <url><loc>https://mrezajbh.dk/project-hydrogen-tank-explosion.html</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://mrezajbh.dk/project-hydrogen-tank-explosion.html</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://mrezajbh.dk/project-lid-driven-cavity-flow-matlab.html</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://mrezajbh.dk/project-lignocellulose-hydrolysis-hysys.html</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://mrezajbh.dk/project-market-depth-electricity.html</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://mrezajbh.dk/project-methane-partial-oxidation-hydrogen-co2.html</loc><lastmod>2026-12-21</lastmod></url>
@@ -56,7 +62,7 @@
   <url><loc>https://mrezajbh.dk/project-microwave-plasma-reactor.html</loc><lastmod>2026-12-20</lastmod></url>
   <url><loc>https://mrezajbh.dk/project-multilayer-dbd-module.html</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://mrezajbh.dk/project-mxene-polyaniline-supercapacitor.html</loc><lastmod>2026-12-21</lastmod></url>
-  <url><loc>https://mrezajbh.dk/project-neutron-imaging-psi.html</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://mrezajbh.dk/project-neutron-imaging-psi.html</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://mrezajbh.dk/project-packed-bed-comsol-co2.html</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://mrezajbh.dk/project-pcm-heat-transfer-comsol.html</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://mrezajbh.dk/project-pem-electrolyzer-dataset-neural-networks.html</loc><lastmod>2026-12-21</lastmod></url>
@@ -66,6 +72,7 @@
   <url><loc>https://mrezajbh.dk/project-pem-fuel-cell-temperature-simulator.html</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://mrezajbh.dk/project-pemfc-ceo2-tic.html</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://mrezajbh.dk/project-pinn-co2-amines.html</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://mrezajbh.dk/project-pinn-mass-transfer-equation.html</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://mrezajbh.dk/project-plasma-co2-methanol.html</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://mrezajbh.dk/project-plasma-experimental-factors-toolkit.html</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://mrezajbh.dk/project-plastic-gasification-comsol.html</loc><lastmod>2026-12-21</lastmod></url>
