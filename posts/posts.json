@@ -542,17 +542,6 @@
    "body": [
     "The model uses meteorological data for the renewable resource assessment and evaluates multiple system configurations through parametric optimization."
    ],
-   "points": [
-    "LCOA 103.79 USD/ton",
-    "Wind 212,923 kW",
-    "Solar 85,169 kW",
-    "Electrolyzer 145,370 kW",
-    "Battery 19,096 kWh",
-    "Hydrogen storage 237,339 kg"
-   ],
-   "math": [
-    "Installed wind-to-solar capacity ratio: 212,923 kW ÷ 85,169 kW ≈ 2.5."
-   ],
    "sources": [
     [
      "Jahanbakhsh (2025). Techno-Economic Analysis of Renewable Energy-Powered Ammonia Production. SSRN preprint",
