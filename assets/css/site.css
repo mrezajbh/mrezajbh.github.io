@@ -777,7 +777,7 @@ html:has(.lb[open]){overflow:hidden}
 
 /* ---------- posts (pages written by tools/publish_posts.py) ---------- */
 .plist{display:grid;gap:clamp(26px,3vw,40px) clamp(16px,2vw,28px);grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr))}
-.plist>[hidden]{display:none}
+.plist>[hidden],#grid>[hidden],#dgrid>[hidden]{display:none}
 .pcard{display:flex;flex-direction:column;gap:9px;text-decoration:none;color:inherit;min-height:100%}
 .pcard .tag{margin-top:8px}
 .pcard h3{font-size:clamp(19px,1.45vw,21.5px)}

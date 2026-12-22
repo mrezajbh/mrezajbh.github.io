@@ -26,6 +26,23 @@ const BENCH_N={plant:"Wind and solar to fuel",pem:"PEM electrolyzer",fc:"PEM fue
 const PLANAR=["planar-1lmin","planar-rev-b"];
 const benchCard=id=>{const u=BENCH_OF[id];if(!u)return"";const flat=PLANAR.includes(id),n="assets/img/bench/run/"+(u==="ga"?(flat?"ga-flat":"ga-gap"):u);
  return `<section class="bn"><a href="index.html?unit=${u}${flat?"&amp;geo=flat":""}#bench"><picture><source media="(max-width:720px)" srcset="${n}-m.webp"><img src="${n}-s.webp" srcset="${n}-s.webp 1280w, ${n}.webp 2560w" sizes="(max-width:1360px) 102vw, 1400px" alt="" width="1280" height="500" loading="lazy" decoding="async"></picture><div class="t"><p>Process bench</p><h2>Run the numbers: ${e(BENCH_N[u])}</h2><span class="btn">Open the calculator ${ARR}</span></div><span class="what">Illustration</span></a></section>`};
+/* ---------- chemical formulas: the number stands low; the text itself stays "CO2" for search, copying and screen readers ---------- */
+const FORM=/\b(CO|CeO|HCO|CH|CuCl|NH|H|O|N)([2-4])(?=O?(?!\w))/;
+function formulas(root){
+ const W=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>FORM.test(n.data)&&!n.parentElement.closest("script,style,svg,sub,code,pre,textarea,option")?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_SKIP}),L=[];while(W.nextNode())L.push(W.currentNode);
+ for(let n of L){if(/flex|grid/.test(getComputedStyle(n.parentElement).display)){const w=document.createElement("span");n.replaceWith(w);w.append(n)}   // one piece in a row
+  for(let m;m=FORM.exec(n.data);){const d=n.splitText(m.index+m[1].length),s=document.createElement("sub");n=d.splitText(1);s.textContent=d.data;d.replaceWith(s)}}
+}
+
+/* ---------- another choice or order of cards: those that stay travel to their new place, new ones fade in ---------- */
+const calm=()=>matchMedia("(prefers-reduced-motion:reduce)").matches;
+function regroup(cards,change,{time=540,lag=0}={}){
+ const H=innerHeight,near=q=>q&&q.bottom>-H*.4&&q.top<H*1.4,A=cards.map(c=>c.hidden?null:c.getBoundingClientRect());change();
+ if(calm()||!cards[0]||!cards[0].animate)return;
+ cards.forEach((c,n)=>{if(c.hidden)return;const a=A[n],z=c.getBoundingClientRect();c.classList.add("in");if(!near(z))return;
+  c.animate(near(a)?[{transform:`translate(${a.x-z.x}px,${a.y-z.y}px)`},{transform:"none"}]:[{opacity:0,transform:"translateY(22px)"},{opacity:1,transform:"none"}],{duration:time,delay:n*lag,easing:"cubic-bezier(.35,.4,.1,1)",fill:"backwards"})});
+}
+
 let io;
 document.documentElement.classList.remove("no-js");
 
@@ -114,13 +131,12 @@ function output(el,by){
   a.innerHTML=(j?`<img src="assets/img/pj/s/${e(j.id)}.webp" alt="" width="600" height="450" decoding="async">`:`<span>${e(i.s)}</span>`)+`<i class="m ${i.k}"></i>`;if(!j)a.style.cssText=`--k0:${K[0]};--k1:${K[1]};--k2:${K[2]}`});
  const top=Math.max(...sets.year.map(g=>g[1].length)),wall=document.createElement("div");wall.className="wall";
  const put=k=>{wall.style.cssText=`--n:${sets[k].length};--r1:${top};--r2:${Math.ceil(top/2)}`;
-  wall.replaceChildren(...sets[k].map(([l,list,t])=>{const g=document.createElement("div");g.className="g"+(list.length?"":" nil");g.innerHTML=`<b>${list.length}</b><div class="st"></div><span class="wl">${t?`<i style="background:${col(t)}"></i>`:""}${e(l)}</span>`;g.children[1].append(...list.map(i=>i.el));return g}))};
+  wall.replaceChildren(...sets[k].map(([l,list,t])=>{const g=document.createElement("div");g.className="g"+(list.length?"":" nil");g.innerHTML=`<b>${list.length}</b><div class="st"></div><span class="wl">${t?`<i style="background:${col(t)}"></i>`:""}${e(l)}</span>`;g.children[1].append(...list.map(i=>i.el));return g}));formulas(wall)};
  put("year");
  const card=document.createElement("div");card.className="wall-card";card.hidden=true;el.replaceChildren(wall,card);
- // other grouping: every picture travels from its old place to the new one
+ // other grouping: every picture travels to its new place
  by.addEventListener("click",ev=>{const b=ev.target.closest("button");if(!b||b.getAttribute("aria-pressed")==="true")return;by.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));card.hidden=true;
-  const A=items.map(i=>i.el.getBoundingClientRect());put(b.dataset.by);if(matchMedia("(prefers-reduced-motion:reduce)").matches||!wall.animate)return;
-  items.forEach((i,n)=>{const a=A[n],z=i.el.getBoundingClientRect();i.el.animate([{transform:`translate(${a.x-z.x}px,${a.y-z.y}px)`},{transform:"none"}],{duration:680,delay:n*7,easing:"cubic-bezier(.45,0,.12,1)",fill:"backwards"})})});
+  regroup(items.map(i=>i.el),()=>put(b.dataset.by),{time:680,lag:7})});
  // the item under the pointer
  el.addEventListener("pointerover",ev=>{const a=ev.target.closest(".wt");if(!a||ev.pointerType!=="mouse"){card.hidden=true;return}const i=items[a.dataset.i];
   card.innerHTML=`${i.j?`<img src="assets/img/pj/s/${e(i.j.id)}.webp" alt="" width="600" height="450">`:""}<p>${e(KIND[i.k][0])} · ${e(i.k==="cd"?fmt(i.d):i.y)}</p><h3>${whole(e(i.n))}</h3>${i.k==="art"?`<p><i>${e(i.s)}</i></p>`:i.k==="cd"?`<p>${e(i.s)}</p>`:""}`;formulas(card);card.hidden=false;
@@ -234,8 +250,9 @@ const R={
   const bar=$("#filter"),grid=$("#grid");
   const ts=["all",...Object.keys(SHORT).filter(t=>projects.some(p=>p.theme===t))];
   bar.innerHTML=ts.map(t=>`<button class="chip" data-t="${t}" aria-pressed="${t==="all"}"${t==="all"?"":` style="--c:${col(t)}"`}>${t==="all"?"All":`<i></i>${e(SHORT[t])}`} <small>${t==="all"?projects.length:projects.filter(p=>p.theme===t).length}</small></button>`).join("");
-  const show=t=>{grid.innerHTML=projects.filter(p=>t==="all"||p.theme===t).map(p=>projCard(p)).join("");bar.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.t===t));reveal()};
-  bar.addEventListener("click",ev=>{const b=ev.target.closest("button");if(b){show(b.dataset.t);history.replaceState(null,"",b.dataset.t==="all"?"projects.html":"projects.html?theme="+b.dataset.t)}});
+  grid.innerHTML=projects.map(p=>projCard(p)).join("");const cards=[...grid.children];
+  const show=t=>{cards.forEach((c,i)=>c.hidden=!(t==="all"||projects[i].theme===t));bar.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.t===t))};
+  bar.addEventListener("click",ev=>{const b=ev.target.closest("button");if(b){regroup(cards,()=>show(b.dataset.t));history.replaceState(null,"",b.dataset.t==="all"?"projects.html":"projects.html?theme="+b.dataset.t)}});
   const q=new URLSearchParams(location.search).get("theme");show(ts.includes(q)?q:"all");
  },
  project(){
@@ -269,9 +286,9 @@ const R={
   const bar=$("#dfilter"),grid=$("#dgrid");
   const fs=["all",...Object.keys(FAMILIES).filter(f=>DESIGNS.some(d=>d.family===f))];
   bar.innerHTML=fs.map(f=>`<button class="chip" data-f="${f}" aria-pressed="${f==="all"}"${f==="all"?"":` style="--c:${famC(f)}"`}>${f==="all"?"All designs":`<i></i>${e(FAMILIES[f][0])}`} <small>${f==="all"?DESIGNS.length:DESIGNS.filter(d=>d.family===f).length}</small></button>`).join("");
-  const show=f=>{grid.innerHTML=DESIGNS.filter(d=>f==="all"||d.family===f).map(dCard).join("");bar.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.f===f));reveal()};
-  bar.addEventListener("click",ev=>{const b=ev.target.closest("button");if(b)show(b.dataset.f)});
-  show("all");
+  grid.innerHTML=DESIGNS.map(dCard).join("");const cards=[...grid.children];
+  const show=f=>{cards.forEach((c,i)=>c.hidden=!(f==="all"||DESIGNS[i].family===f));bar.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.f===f))};
+  bar.addEventListener("click",ev=>{const b=ev.target.closest("button");if(b)regroup(cards,()=>show(b.dataset.f))});
  },
  design(){
   const sid=document.body.dataset.id,id=sid||new URLSearchParams(location.search).get("id");const i=DESIGNS.findIndex(d=>d.id===id);const d=DESIGNS[i];
@@ -341,7 +358,7 @@ const R={
   // the first post of the list is shown large, whatever the filter
   const lead=c=>{cards.forEach(x=>x.classList.toggle("lead",x===c));const im=c&&c.querySelector("img[data-l]");if(im){im.sizes="(max-width:860px) 94vw, 760px";im.srcset=`${im.getAttribute("src")} 600w, ${im.dataset.l}`;im.removeAttribute("data-l")}};
   const show=t=>{cards.forEach(c=>c.hidden=!(t==="all"||c.dataset.type===t));lead(cards.find(c=>!c.hidden));bar.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.t===t));reveal()};
-  bar.addEventListener("click",ev=>{const b=ev.target.closest("button");if(b){show(b.dataset.t);history.replaceState(null,"",b.dataset.t==="all"?"posts.html":"posts.html?type="+b.dataset.t)}});
+  bar.addEventListener("click",ev=>{const b=ev.target.closest("button");if(b){regroup(cards,()=>show(b.dataset.t));history.replaceState(null,"",b.dataset.t==="all"?"posts.html":"posts.html?type="+b.dataset.t)}});
   const q=new URLSearchParams(location.search).get("type");if(ts.includes(q))show(q);
  },
  publications(){
@@ -365,7 +382,7 @@ document.addEventListener("click",ev=>{const a=ev.target.closest('a[href^="proje
 /* ---------- the pictures of a gallery open full screen (without this script the link opens the file) ---------- */
 let lb=null;
 function openPics(links,first){
- const im0=first.querySelector("img"),calm=matchMedia("(prefers-reduced-motion: reduce)").matches;
+ const im0=first.querySelector("img");
  if(!lb){
   lb=document.createElement("dialog");lb.className="lb";lb.setAttribute("aria-label","Picture, full screen");
   lb.innerHTML=`<div class="lb-i"><img alt=""></div><div class="lb-b"><p aria-live="polite"></p><div><button type="button" data-d="-1" aria-label="Previous picture">${ARR}</button><button type="button" data-d="1" aria-label="Next picture">${ARR}</button><button type="button" data-d="0">Close</button></div></div>`;
@@ -384,7 +401,7 @@ function openPics(links,first){
  }
  const box=lb.querySelector(".lb-i"),im=box.firstChild,n=links.length;let i=links.indexOf(first);
  // the thumbnail grows into the full picture and goes back into the one that is open
- const move=(thumb,f)=>{if(calm||!document.startViewTransition)return f();
+ const move=(thumb,f)=>{if(calm()||!document.startViewTransition)return f();
   im.style.viewTransitionName=lb.open?"":"none";if(!lb.open)thumb.style.viewTransitionName="lbi";
   document.startViewTransition(()=>{f();im.style.viewTransitionName=lb.open?"":"none";thumb.style.viewTransitionName=lb.open?"":"lbi"}).finished.finally(()=>{thumb.style.viewTransitionName=""})};
  const set=k=>{i=(k+n)%n;const a=links[i],t=a.querySelector("img");box.classList.remove("z");im.src=a.href;im.alt=t.alt;
@@ -398,13 +415,7 @@ function openPics(links,first){
 document.addEventListener("click",ev=>{const a=ev.target.closest(".renders a");if(!a||ev.button||ev.metaKey||ev.ctrlKey||ev.shiftKey||!window.HTMLDialogElement)return;
  ev.preventDefault();openPics([...a.closest(".renders").querySelectorAll("a")],a)});
 
-/* ---------- chemical formulas: the number stands low; the text itself stays "CO2" for search, copying and screen readers ---------- */
-const FORM=/\b(CO|CeO|HCO|CH|CuCl|NH|H|O|N)([2-4])(?=O?(?!\w))/;
-function formulas(root){
- const W=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>FORM.test(n.data)&&!n.parentElement.closest("script,style,svg,sub,code,pre,textarea,option")?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_SKIP}),L=[];while(W.nextNode())L.push(W.currentNode);
- for(let n of L){if(/flex|grid/.test(getComputedStyle(n.parentElement).display)){const w=document.createElement("span");n.replaceWith(w);w.append(n)}   // one piece in a row
-  for(let m;m=FORM.exec(n.data);){const d=n.splitText(m.index+m[1].length),s=document.createElement("sub");n=d.splitText(1);s.textContent=d.data;d.replaceWith(s)}}
-}
+/* ---------- chemical formulas in everything written above ---------- */
 if(page!=="cv")formulas(document.body);
 
 /* ---------- reveal on scroll ---------- */
