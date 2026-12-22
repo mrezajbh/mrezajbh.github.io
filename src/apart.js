@@ -28,7 +28,10 @@ export function mountApart(root,id,d){
   if(calm){root.classList.add("calm","on");const go=()=>{const r=still.getBoundingClientRect();if(!r.width)return;geo={pw:r.width,ph:r.width/ratio};size(geo.pw,geo.ph);names()};new ResizeObserver(go).observe(still);go();return}
 
   /* ---------- picture: as wide as the window; on narrow windows larger than the window and moved sideways ---------- */
-  const cv=document.createElement("canvas"),ctx=cv.getContext("2d"),pics=new Array(n),big={},strip=(w,h)=>{const c=document.createElement("canvas");c.width=w;c.height=h;return c.getContext("2d",{alpha:false})},wide=strip(48,1),high=strip(1,48);cv.setAttribute("aria-hidden","true");inn.prepend(cv);root.classList.add("run");
+  const cv=document.createElement("canvas"),ctx=cv.getContext("2d"),pics=new Array(n),big={},strip=(w,h)=>{const c=document.createElement("canvas");c.width=w;c.height=h;return c.getContext("2d",{alpha:false})},wide=strip(48,1),high=strip(1,48);cv.setAttribute("aria-hidden","true");inn.prepend(cv);
+  // a fine grain hides the steps in the soft shades of the backdrop
+  const grain=(()=>{const c=strip(160,160),q=c.createImageData(160,160);for(let i=0;i<q.data.length;i+=4){const r=Math.random();q.data[i]=q.data[i+1]=q.data[i+2]=r<.5?0:255;q.data[i+3]=Math.random()*9}const t=document.createElement("canvas");t.width=t.height=160;t.getContext("2d").putImageData(q,0,0);return ctx.createPattern(t,"repeat")})();
+  root.classList.add("run");
   let cur=0,raf=0,last=-1,then=0;
   function place(){const W=inn.clientWidth,H=inn.clientHeight;if(!W||!H)return;const k=Math.min(2,window.devicePixelRatio||1),top=parseFloat(getComputedStyle(root).getPropertyValue("--hdr"))||0,free=H-top;
     const pw=W<900&&H>W?Math.max(W,Math.min(free*.66,560)*ratio):Math.min(W,free*ratio),ph=pw/ratio;geo={W,H,k,pw,ph,y:top+(free-ph)/2,z:Math.min(1,Math.max(W/pw,W*.92/(d.shut*pw)))};
@@ -45,7 +48,8 @@ export function mountApart(root,id,d){
     const row=(sy,y0,y1)=>{wide.drawImage(im,0,sy,iw,3,0,0,48,1);ctx.drawImage(wide.canvas,X,y0,w,y1-y0)},col=(sx,x0,x1)=>{high.drawImage(cv,Math.round(sx),0,3,CH,0,0,1,48);ctx.drawImage(high.canvas,x0,0,x1-x0,CH)};
     if(Y>0)row(0,0,Y+1);if(Y+h<CH)row(ih-3,Y+h-1,CH);
     ctx.drawImage(im,X,Y,w,h);
-    if(X>0){col(X+1,0,X+1);col(X+w-5,X+w-1,CW)}}
+    if(X>0){col(X+1,0,X+1);col(X+w-5,X+w-1,CW)}
+    ctx.fillStyle=grain;ctx.fillRect(0,0,CW,CH)}
   const where=()=>{const r=root.getBoundingClientRect();return clamp(-r.top/Math.max(1,r.height-inn.clientHeight),0,1)};
   function tick(now){raf=0;const to=where(),dt=then?Math.min(60,now-then):16;then=now;cur+=(to-cur)*(1-Math.exp(-dt/75));if(Math.abs(to-cur)<.0005)cur=to;draw(cur);if(cur!==to)raf=requestAnimationFrame(tick);else then=0}
   const kick=()=>{if(!raf)raf=requestAnimationFrame(tick)};

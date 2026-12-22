@@ -23,10 +23,12 @@ All text lives in `assets/js/data.js`. To add a project, copy one object in the 
 A new project also needs a picture, see "Pictures".
 
 ## CAD designs
-Each design is one object in `assets/js/designs.js`: `id`, `nick` (short name for the CAD line-up), `family` (dbd, gad, mw), `title`, `kind`, `short`, `model` (`glb`, optional `glass`/`ghost`/`screen` name patterns, `layers`, pinned `notes`, preferred `view`), `facts`, `notes`, `status`, `sources`, `renders`, and optional `versions`, `flow`, `calc`, `videos`, `project`.
+Each design is one object in `assets/js/designs.js`: `id`, `nick` (short name for the CAD line-up), `family` (dbd, gad, mw), `title`, `kind`, `short`, `model` (`glb`, optional `glass`/`ghost`/`screen` name patterns, `layers`, `notes` beside the model, preferred `view`, `cut`: the axis of a section through the middle that the viewer opens with), `facts`, `notes`, `status`, `sources`, `renders`, and optional `versions`, `flow`, `calc`, `videos`, `project`.
 Every fact on a design page comes from the design's own files or from the cited papers. Reconstructions of published reactors name their source.
 
 Models: `assets/models/<id>.glb`, converted from the original STEP assemblies with Open CASCADE (part names and colours kept, metres, Y-up), then `gltf-transform dedup` and `gltf-transform meshopt`. Renders and clips from the design packages: `assets/img/cad/<id>/`, `assets/media/`.
+
+"Taken apart": while a visitor scrolls, the page of a design shows the model coming apart, at the end with the names and sizes of its parts. The pictures are rendered from the same CAD (`assets/apart/<id>/`, 36 steps and a larger last one). `assets/js/apart-data.js` lists the designs that have them, with the places of the names. With reduced motion, without JavaScript and in print only the last picture is shown.
 
 ## Pictures
 All pictures are path-traced with Blender Cycles.
@@ -35,6 +37,8 @@ All pictures are path-traced with Blender Cycles.
 - Every CAD design has a studio rendering of its own geometry: `assets/img/cad/shot/<id>.webp`, `thumbs/<id>.webp` (cards) and `og/<id>.jpg`. Cut faces are orange. `assets/img/cad/lineup.webp` shows all designs side by side at one scale.
 - `assets/js/pics.js` holds the backdrop colour at the left edge of each picture. A page header continues that colour to the left of the picture, and a card shows it until its picture has loaded.
 - `posts/pictures.json` names the picture of each post.
+- `assets/img/bench/`: the pictures of the units in the process bench. `assets/img/etc/`: single pictures, such as the pipe on the page "Page not found".
+- `assets/img/map/`: relief maps of the About page (the route is a layer of its own, `route*-line.webp`, and is drawn when the map comes on the screen) and of the Contact page. Heights: GMTED2010 and SRTM (U.S. Geological Survey) and ETOPO1 (NOAA), exaggerated as the page says. Coastlines: Natural Earth. The places and their positions are in the table `ROUTE` in `assets/js/site.js`.
 
 ## Look
 `assets/css/site.css` holds the styles of the site, `assets/css/cv.css` the site look of `cv.html` (it prints as a plain CV). The colours are variables at the top of `site.css`, one set for light and one for dark. The visitor's system decides which one is used; the switch in the header overrides it and is remembered in that browser only. Orange is kept for the main button, active marks, links and the cut faces of the CAD.
@@ -42,7 +46,8 @@ All pictures are path-traced with Blender Cycles.
 Fonts, served from `assets/fonts/`: Archivo (text and headings) and STIX Two Text (paper titles and equations), both under the SIL Open Font License 1.1.
 
 ## 3D code
-- `src/cad.js`: the CAD viewer of the design pages (parts tree, explode, section, X-ray, notes, dimensions); loads the GLB files.
+- `src/cad.js`: the CAD viewer of the design pages (parts tree, explode, section, X-ray, notes, dimensions); loads the GLB files. While something moves it draws one quick picture per frame. At rest it draws the same view up to 64 times with shifted lights and averages the pictures, which gives soft shadows and smooth edges. The surfaces follow the part names (table `LOOK`).
+- `src/apart.js`: the "Taken apart" part of the design pages: shows the picture that belongs to the scroll position and draws the lines to the names.
 - `src/plant.js`: the model plant on the home page, with twelve stops: views, texts, number pins, the turning rotors, the sea and the moving flow lines. Day and night follow the light or dark look. Units 01 (DBD reactor) and 02 (three-pass microwave reactor) are my CAD, unit 09 has the dimensions of the catalyst bed and ring pellet of that CAD. Everything else is illustrative, not to scale and not a real plant layout. The texts come from `assets/js/data.js`, the design files, cited papers, reference data (links in each stop) and stoichiometry.
 - `assets/models/plant.bin`: geometry of the model plant with its light (path-traced for day and for night, stored per vertex), gzip-compressed. `assets/img/plant/`: light maps of the ground, sea and floor shadow, and `day.webp` and `night.webp`, the pictures shown until the scene has loaded and where WebGL is not available.
 
@@ -52,6 +57,7 @@ After editing one of the sources, rebuild its bundle:
 npm i esbuild three@0.187.0
 npx esbuild src/cad.js --bundle --format=esm --minify --target=es2020 --outfile=assets/js/cad.js
 npx esbuild src/plant.js --bundle --format=esm --minify --target=es2020 --outfile=assets/js/plant.js
+npx esbuild src/apart.js --bundle --format=esm --minify --target=es2020 --outfile=assets/js/apart.js
 ```
 
 ## Process bench
@@ -59,6 +65,7 @@ A panel on the home page. A visitor picks a unit, moves the inputs and reads the
 
 - `src/bench/models.js`: the calculations, with no page code. `src/bench/nasa7.js`: NASA polynomial coefficients for CO₂, CO, O and O₂, taken from Cantera's `nasa_gas.yaml`.
 - `src/bench/units.js`: the seven units (wind and solar to fuel, PEM electrolyzer, PEM fuel cell, microwave plasma, gliding arc, DBD plasma, CO₂ capture). Each unit lists its inputs, result tiles, charts, equations, sources (`src`), limits (`lim`), links to pages of this site (`links`) and my LinkedIn posts on the topic (`posts`).
+- `src/bench/stage.js`, `src/bench/scenes.js`: the large picture at the top of each unit with the molecules, electrons and light that move through it. They enter, react and leave at the rates of the calculation (the picture says how many moles one drawn molecule stands for); their size is not to scale.
 - `src/bench/ui.js`: tabs, sliders, tiles, the SVG charts (crosshair, keyboard arrows, data table under each chart) and the folding sections. `src/bench/fmt.js`: number formats.
 
 Rule for every unit: each equation and parameter comes from a paper, a reference data set or my own published code, and that source is listed in the unit under "Sources and limits". Inputs that the bench does not predict (for example the conversion inside a gliding arc) are sliders, and the unit says so under "Limits".

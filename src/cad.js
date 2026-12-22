@@ -22,7 +22,7 @@ const visBox=list=>{const b=new THREE.Box3();for(const m of list)if(shown(m))b.e
 const GENERIC=/^(Open CASCADE STEP translator|\(Unsaved\))/;
 
 /* ---------------- materials by part name (the same rules as the pictures of the designs); first match wins ---------------- */
-const MATS={steel:[0xd4d8dd,1,.24],satin:[0xbcc1c8,1,.4],iron:[0x4c5058,.8,.45],dark:[0x23272d,0,.45],white:[0xeef0f2,0,.36],bone:[0xe2d9c6,0,.5],rubber:[0x1b1d21,0,.7],copper:[0xeba67e,1,.25],brass:[0xf0cd86,1,.27],
+const MATS={steel:[0xd4d8dd,1,.24],satin:[0xbcc1c8,1,.4],iron:[0x4c5058,.8,.45],dark:[0x23272d,0,.45],white:[0xe2e4e7,0,.38],bone:[0xe2d9c6,0,.5],rubber:[0x1b1d21,0,.7],copper:[0xe39163,1,.3],brass:[0xf0cd86,1,.27],
  red:[0xd93a1f,0,.32],blue:[0x1f5fd0,0,.32],paint:[0xd3d8df,0,.4],pellet:[0xffb03d,0,.5],orange:[0xff4f22,0,.45]};
 const COMMON=[["quartz seal|quartz face seal|gasket|face seal|packing|o-ring|plate seal","rubber"],["ceramic|alumina","white"],["hv conductor","red"],["return conductor","blue"],["ptfe|insulat|dielectric","white"],["magnet|copper|cu nozzle","copper"],["ground","satin"]];
 const LOOK={
@@ -47,81 +47,127 @@ function studioEnv(renderer){
    b+=v*(3.1*s(a,-.86,.4)+1.9*s(a,1.12,.2)+1.5*s(a,-2.6,.42)+.9*s(a,1.72,.12))+1.9*smoothstep(.62,.95,y);
    gl_FragColor=vec4(b*vec3(1.,.985,.965),1.);}`})));
  const g=new THREE.PMREMGenerator(renderer),t=g.fromScene(sc,.012).texture;g.dispose();return t}
-function backdrop(){ // vertical gradient: light floor, slightly darker wall
- const c=document.createElement("canvas");c.width=4;c.height=256;const x=c.getContext("2d"),g=x.createLinearGradient(0,0,0,256);g.addColorStop(0,"#b9c1cb");g.addColorStop(.48,"#d3d8de");g.addColorStop(.62,"#dde1e6");g.addColorStop(1,"#cdd3da");x.fillStyle=g;x.fillRect(0,0,4,256);
- const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t}
+function backdrop(){ // the studio wall and floor: light in the middle, darker towards the corners
+ const c=document.createElement("canvas");c.width=192;c.height=128;const x=c.getContext("2d"),d=x.createImageData(192,128);
+ for(let j=0;j<128;j++)for(let i=0;i<192;i++){const u=i/191-.5,v=j/127-.5,q=Math.min(1,Math.hypot(u*1.25,(v-.06)*1.45)/.95),k=1-.24*q*q*(3-2*q)-.05*Math.max(0,-v),n=(j*192+i)*4,r=(i*37+j*101)%7/7;d.data[n]=224*k+r;d.data[n+1]=227*k+r;d.data[n+2]=231*k+r;d.data[n+3]=255}
+ x.putImageData(d,0,0);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t}
 
-/* ---------------- stage: renderer, scene, lights, floor, render-on-demand loop ---------------- */
-function stage(host,{mini=false,shadows=true}={}){
- const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:"high-performance"});
- renderer.setPixelRatio(Math.min(devicePixelRatio,mini?1.5:2));
- renderer.toneMapping=THREE.NeutralToneMapping;renderer.toneMappingExposure=1.0;
- renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.localClippingEnabled=true;
- renderer.shadowMap.enabled=shadows;renderer.shadowMap.type=THREE.PCFShadowMap;
+/* ---------------- stage. While something moves, one quick picture per frame. At rest the same view is drawn up to 64 times with
+   the main light shifted over a disc and one light from a changing direction of the sky, and the pictures are averaged: soft
+   shadows, shade in corners and gaps, smooth edges. ---------------- */
+const N=64,U={skyW:V(0,1,0),capW:V(1,0,0),capK:0,ao:{value:0},sky:{value:V(0,1,0)},up:{value:V(0,1,0)},capN:{value:V(1,0,0)},capD:{value:0},eps:{value:0},km:{value:new THREE.Matrix4()},sm:{value:new THREE.Matrix4()},pm:{value:new THREE.Matrix4()}};
+const SHADOW=i=>`getShadow(directionalShadowMap[${i}],directionalLightShadows[${i}].shadowMapSize,directionalLightShadows[${i}].shadowIntensity,directionalLightShadows[${i}].shadowBias,directionalLightShadows[${i}].shadowRadius,`;
+const QUAD="varying vec2 u;void main(){u=uv;gl_Position=vec4(position.xy,0.,1.);}";
+function stage(host){
+ const renderer=new THREE.WebGLRenderer({antialias:false,powerPreference:"high-performance"});
+ const float=renderer.extensions.has("EXT_color_buffer_float")||renderer.extensions.has("EXT_color_buffer_half_float");
+ renderer.toneMapping=THREE.NoToneMapping;renderer.localClippingEnabled=true;renderer.autoClear=true;
+ renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFShadowMap;
  renderer.domElement.className="c3d";host.prepend(renderer.domElement);
  const labels=new CSS2DRenderer();labels.domElement.className="lbls";host.appendChild(labels.domElement);
  const scene=new THREE.Scene();scene.background=backdrop();
- scene.environment=studioEnv(renderer);scene.environmentIntensity=1.05;
- const key=new THREE.DirectionalLight(0xfff7ee,2.0);key.castShadow=shadows;key.shadow.mapSize.set(2048,2048);key.shadow.bias=-0.0004;key.shadow.normalBias=0.02;key.shadow.radius=5;
- scene.add(key,key.target);
- const rim=new THREE.DirectionalLight(0xffffff,1.1);scene.add(rim);
- const fill=new THREE.DirectionalLight(0xdfe9ff,0.5);scene.add(fill);
+ scene.environment=studioEnv(renderer);scene.environmentIntensity=.8;
+ const key=new THREE.DirectionalLight(0xfff6ec,2.1),sky=new THREE.DirectionalLight(0xffffff,0);   // sky gives no light of its own: its shadow map weighs the light of the studio
+ for(const [l,q] of [[key,2048],[sky,1024]]){l.castShadow=true;l.shadow.mapSize.set(q,q);l.shadow.autoUpdate=false;scene.add(l,l.target)}
+ const rim=new THREE.DirectionalLight(0xffffff,.8);scene.add(rim);
  const camera=new THREE.PerspectiveCamera(34,1,0.005,400);
- // a weak light that travels with the camera, so that faces turned to the viewer (and the inside of a section cut) are never left dark by the side key
- const head=new THREE.DirectionalLight(0xffffff,0.5);head.position.set(0,0,0);head.target.position.set(0,0,-1);camera.add(head,head.target);scene.add(camera);
+ const head=new THREE.DirectionalLight(0xffffff,.3);head.target.position.set(0,0,-1);camera.add(head,head.target);scene.add(camera);   // weak light from the viewer, so that no face is left black
  const controls=new OrbitControls(camera,renderer.domElement);
  controls.enableDamping=true;controls.dampingFactor=0.08;controls.zoomToCursor=true;
- // thin floor grid with radial fade, its spacing scaled to the model
+ // floor grid, shown with the dimensions; its spacing is scaled to the model
  const fu={c:{value:new THREE.Color(INK)},s:{value:0.05},r:{value:3}};
  const floor=new THREE.Mesh(new THREE.PlaneGeometry(1,1),new THREE.ShaderMaterial({transparent:true,depthWrite:false,uniforms:fu,
   vertexShader:`varying vec3 w;void main(){vec4 p=modelMatrix*vec4(position,1.);w=p.xyz;gl_Position=projectionMatrix*viewMatrix*p;}`,
   fragmentShader:`uniform vec3 c;uniform float s,r;varying vec3 w;float g(vec2 p,float k){vec2 q=abs(fract(p/k-.5)-.5)/fwidth(p/k);return 1.-min(min(q.x,q.y),1.);}
-  void main(){float d=length(w.xz);float f=smoothstep(r,r*.12,d);float a=g(w.xz,s)*.05+g(w.xz,s*5.)*.1;gl_FragColor=vec4(c,a*f);}`}));
- floor.rotation.x=-Math.PI/2;floor.renderOrder=-1;scene.add(floor);
- const catcher=new THREE.Mesh(new THREE.PlaneGeometry(1,1),new THREE.ShadowMaterial({opacity:0.26,color:0x1b2430}));
- catcher.rotation.x=-Math.PI/2;catcher.position.y=0.0005;catcher.receiveShadow=true;catcher.userData.op=catcher.material.opacity;scene.add(catcher);
- // contact shade: a soft dark patch under the model
- const pu={r:{value:1}},poolMesh=new THREE.Mesh(new THREE.PlaneGeometry(1,1),new THREE.ShaderMaterial({transparent:true,depthWrite:false,uniforms:pu,
-   vertexShader:`varying vec3 w;void main(){vec4 p=modelMatrix*vec4(position,1.);w=p.xyz;gl_Position=projectionMatrix*viewMatrix*p;}`,
-   fragmentShader:`uniform float r;varying vec3 w;void main(){float k=1.-smoothstep(0.,r,length(w.xz));gl_FragColor=vec4(.1,.13,.17,k*k*.2);}`}));
- poolMesh.rotation.x=-Math.PI/2;poolMesh.position.y=-0.0002;poolMesh.renderOrder=-2;scene.add(poolMesh);
- function setScale(R,grid,az=null){ // R = scene radius in metres; az = azimuth of the opening camera view, when the lights should be set around it
-  floor.scale.setScalar(R*8);fu.s.value=grid;fu.r.value=R*3.2;catcher.scale.setScalar(R*6);poolMesh.scale.setScalar(R*6);pu.r.value=R*1.7;
-  key.position.set(R*1.4,R*2.6,R*1.8);key.target.position.set(0,0,0);
-  Object.assign(key.shadow.camera,{left:-R*1.6,right:R*1.6,top:R*1.6,bottom:-R*1.6,near:R*0.2,far:R*8});key.shadow.camera.updateProjectionMatrix();
-  rim.position.set(-R*2,R*1.2,-R*2);fill.position.set(-R*1.2,R*0.6,R*2.2);
-  if(az!==null){ // key from the upper left of the opening view, so the shadow falls to the right of the model where it can be seen; fill from the right, rim from behind
-   const at=(l,a,r,y)=>l.position.set(Math.sin(a)*r*R,y*R,Math.cos(a)*r*R);
-   at(key,az-0.9,2.28,2.6);at(fill,az+1.0,2.5,0.6);at(rim,az+Math.PI-0.7,2.83,1.2)}
+  void main(){float d=length(w.xz);float f=smoothstep(r,r*.12,d);float a=g(w.xz,s)*.1+g(w.xz,s*5.)*.22;gl_FragColor=vec4(c,a*f);}`}));
+ floor.rotation.x=-Math.PI/2;floor.renderOrder=-1;floor.visible=false;scene.add(floor);
+ // the floor itself only darkens what stands behind it: shadow of the main light, and at rest the shade under the model
+ const cu={r:{value:1},f:{value:1}},cm=new THREE.ShadowMaterial();cm.blending=THREE.CustomBlending;cm.blendSrc=THREE.DstColorFactor;cm.blendDst=THREE.ZeroFactor;cm.depthWrite=false;
+ cm.onBeforeCompile=sh=>{Object.assign(sh.uniforms,{uAO:U.ao,uSkyY:cu.y={value:1},uR:cu.r,uF:cu.f});
+  sh.vertexShader=sh.vertexShader.replace("void main() {","varying vec2 vW;\nvoid main() {").replace("#include <fog_vertex>","#include <fog_vertex>\nvW=(modelMatrix*vec4(position,1.)).xz;");
+  sh.fragmentShader=sh.fragmentShader.replace("void main() {","uniform float uAO,uSkyY,uR,uF;varying vec2 vW;\nvoid main() {").replace(/gl_FragColor = vec4\( color[^;]*;/,
+  `float k=${SHADOW(0)}vDirectionalShadowCoord[0]),d=length(vW)/uR,s=1.-.5*exp(-d*d*3.2);
+   if(uAO>.5)s=mix(1.,${SHADOW(1)}vDirectionalShadowCoord[1]),smoothstep(.08,.34,uSkyY))*uSkyY*2.;   // light from near the horizon draws no long streaks
+   gl_FragColor=vec4(vec3(mix(1.,k*.46+s*.54,uF*smoothstep(3.3,1.6,d))),1.);`)};
+ const catcher=new THREE.Mesh(new THREE.PlaneGeometry(1,1),cm);catcher.rotation.x=-Math.PI/2;catcher.position.y=-1e-4;catcher.receiveShadow=true;catcher.renderOrder=-2;scene.add(catcher);
+ let R0=1,H0=1,AZ=0;
+ function setScale(R,h,grid,az){ // R = scene radius, h = height of the model in metres; az = azimuth of the opening camera view: the lights are set around it
+  R0=R;H0=h;AZ=az;U.eps.value=R*.0005;floor.scale.setScalar(R*8);fu.s.value=grid;fu.r.value=R*3.2;catcher.scale.setScalar(R*8);cu.r.value=R;
+  for(const [l,k,b] of [[key,1.75,.0025],[sky,1.95,.006]]){Object.assign(l.shadow.camera,{left:-R*k,right:R*k,top:R*k,bottom:-R*k,near:R*.05,far:R*9});l.shadow.camera.updateProjectionMatrix();l.shadow.normalBias=R*b;l.shadow.bias=-.0003;l.target.position.set(0,h*.45,0)}
+  rim.position.set(Math.sin(az+Math.PI-.7)*2.8*R,1.3*R,Math.cos(az+Math.PI-.7)*2.8*R);
   camera.near=R/400;camera.far=R*60;camera.updateProjectionMatrix();
-  scene.environmentRotation.y=az||0;controls.maxDistance=R*7;controls.minDistance=R*0.05;
+  scene.environmentRotation.y=az;controls.maxDistance=R*7;controls.minDistance=R*0.05;
  }
- let dirty=true;const ticks=new Set(),post=new Set();const req=()=>{dirty=true};
- controls.addEventListener("change",req);
- function resize(){const w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);labels.setSize(w,h);camera.aspect=w/h;
-  camera.updateProjectionMatrix();req()}
+ const frac=x=>x-Math.floor(x),t0=V(),d0=V(),e1=V(),e2=V();
+ function lights(i){ // i<0: the lights of the quick picture; otherwise the i-th shifted pair
+  d0.set(Math.sin(AZ-.9)*.66,.75,Math.cos(AZ-.9)*.66).normalize();e1.set(d0.z,0,-d0.x).normalize();e2.crossVectors(d0,e1);   // main light from the upper left of the opening view, so the shadow falls to the right
+  if(i>=0){const r=.13*Math.sqrt(frac(.5+i*.7548777)),a=6.28319*frac(.5+i*.5698403);d0.addScaledVector(e1,r*Math.cos(a)).addScaledVector(e2,r*Math.sin(a)).normalize()}
+  key.position.copy(d0).multiplyScalar(R0*4.2);key.position.y+=H0*.45;key.shadow.radius=i<0?3.5:1.2;
+  const y=i<0?1:.03+.97*frac(.31+i*.6180340),p=6.28319*frac(.17+i*.7548777+i*.0137),q=Math.sqrt(1-y*y);U.skyW.set(Math.sin(p)*q,y,Math.cos(p)*q);
+  sky.position.copy(U.skyW).multiplyScalar(R0*4.2);sky.position.y+=H0*.45;sky.shadow.radius=6;if(cu.y)cu.y.value=y;
+  key.shadow.needsUpdate=true;sky.shadow.needsUpdate=i>=0||!sky.shadow.map;
+ }
+ // pictures: quick (multisampled), one sample, two averages
+ const type=float?THREE.HalfFloatType:THREE.UnsignedByteType,rt=(o={})=>new THREE.WebGLRenderTarget(4,4,{type,generateMipmaps:false,minFilter:THREE.LinearFilter,magFilter:THREE.LinearFilter,...o});
+ const Q=rt({samples:4}),C=rt(),A=[rt({depthBuffer:false}),rt({depthBuffer:false})];
+ const cam=new THREE.OrthographicCamera(-1,1,1,-1,0,1),geo=new THREE.PlaneGeometry(2,2),pass=(u,f)=>{const m=new THREE.ShaderMaterial({uniforms:u,vertexShader:QUAD,fragmentShader:"varying vec2 u;"+f,depthTest:false,depthWrite:false,toneMapped:false}),q=new THREE.Mesh(geo,m);q.frustumCulled=false;const sc=new THREE.Scene();sc.add(q);return sc};
+ const au={a:{value:null},b:{value:null},k:{value:1}},avg=pass(au,"uniform sampler2D a,b;uniform float k;void main(){gl_FragColor=mix(texture2D(a,u),texture2D(b,u),k);}");
+ const ou={a:{value:Q.texture},b:{value:null},m:{value:0}},out=pass(ou,`uniform sampler2D a,b;uniform float m;
+  vec3 tone(vec3 c){float x=min(c.r,min(c.g,c.b)),o=x<.08?x-6.25*x*x:.04;c-=o;float p=max(c.r,max(c.g,c.b));if(p<.72)return c;float d=.28,n=1.-d*d/(p+d-.72);c*=n/p;return mix(vec3(n),c,1./(.15*(p-n)+1.));}
+  void main(){vec3 c=tone(max(vec3(0.),mix(texture2D(a,u).rgb,texture2D(b,u).rgb,m)));c=mix(12.92*c,1.055*pow(c,vec3(1./2.4))-.055,step(.0031308,c));
+   c=mix(c,c*c*(3.-2.*c),.22);gl_FragColor=vec4(c+(fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))))-.5)/255.,1.);}`);
+ let W=0,H=0,n=N,still=false,begun=0,last=0,batch=1,dirty=true,fresh=true,moved=true;const ticks=new Set(),post=new Set();const req=()=>{dirty=fresh=true};   // fresh: the model has changed, so the shadow must be drawn again
+ function draw(to){U.up.value.set(0,1,0).transformDirection(camera.matrixWorldInverse);U.sky.value.copy(U.skyW).transformDirection(camera.matrixWorldInverse);U.capN.value.copy(U.capW).transformDirection(camera.matrixWorldInverse);
+  U.capD.value=U.capK+t0.setFromMatrixPosition(camera.matrixWorldInverse).dot(U.capN.value);U.km.value=key.shadow.matrix;U.sm.value=sky.shadow.matrix;U.pm.value=camera.projectionMatrix;renderer.setRenderTarget(to);renderer.render(scene,camera)}
+ function quick(){U.ao.value=0;if(fresh||n){lights(-1);fresh=false}n=0;camera.updateMatrixWorld();draw(Q)}
+ function sample(){U.ao.value=1;lights(n);camera.setViewOffset(W,H,frac(.5+n*.7548777)-.5,frac(.5+n*.5698403)-.5,W,H);draw(C);camera.clearViewOffset();
+  au.a.value=A[0].texture;au.b.value=C.texture;au.k.value=1/(n+1);renderer.setRenderTarget(A[1]);renderer.render(avg,cam);A.reverse();n++}
+ function show(){const t=Math.min(1,Math.max(0,(n-5)/24));ou.b.value=A[0].texture;ou.m.value=n<2?0:t*t*(3-2*t);renderer.setRenderTarget(null);renderer.render(out,cam)}
+ controls.addEventListener("change",()=>{dirty=true});
+ function resize(){const w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;const pr=Math.min(devicePixelRatio,2,Math.sqrt(3.4e6/(w*h)));
+  renderer.setPixelRatio(pr);renderer.setSize(w,h,false);labels.setSize(w,h);W=renderer.domElement.width;H=renderer.domElement.height;for(const t of [Q,C,...A])t.setSize(W,H);camera.aspect=w/h;camera.updateProjectionMatrix();req()}
  const ro=new ResizeObserver(resize);ro.observe(host);resize();
  let visible=true;const io=new IntersectionObserver(es=>{visible=es[es.length-1].isIntersecting;if(visible)req()});io.observe(host);
  renderer.setAnimationLoop(t=>{
   if(!visible||document.hidden)return;
   let busy=controls.update();
   for(const f of ticks)if(f(t)===false)ticks.delete(f);else busy=true;
-  if(busy||dirty){renderer.render(scene,camera);labels.render(scene,camera);for(const f of post)f();dirty=false}
+  if(busy||dirty){dirty=false;still=false;delete host.dataset.still;quick();show();labels.render(scene,camera);moved=true}
+  else if(!still&&float){const t1=performance.now();if(!n){begun=t1;batch=1}else batch=t-last<21?Math.min(6,batch+1):Math.max(1,batch-1);   // as many samples as the graphics card takes without falling behind the screen
+   for(let k=0;k<batch&&n<N&&(!k||performance.now()-t1<8);k++)sample();show();still=n>=N||(n>=24&&performance.now()-begun>6000);if(still)host.dataset.still="1"}
+  if(moved){moved=false;for(const f of post)if(f())moved=true}
+  last=t;
  });
- function shot(name){renderer.render(scene,camera);renderer.domElement.toBlob(b=>{const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=name+".png";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)},"image/png")}
- function dispose(){renderer.setAnimationLoop(null);ro.disconnect();io.disconnect();renderer.dispose();renderer.domElement.remove();labels.domElement.remove()}
- return {renderer,scene,camera,controls,labels,req,ticks,post,setScale,shot,dispose,floor,catcher,resize};
+ renderer.domElement.addEventListener("webglcontextrestored",req);
+ function shot(name){if(n<2)quick();show();renderer.domElement.toBlob(b=>{const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=name+".png";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)},"image/png")}
+ function dispose(){renderer.setAnimationLoop(null);ro.disconnect();io.disconnect();for(const t of [Q,C,...A])t.dispose();renderer.dispose();renderer.forceContextLoss();renderer.domElement.remove();labels.domElement.remove()}   // the graphics memory is free again at once, not at the next garbage collection
+ return {renderer,scene,camera,controls,labels,req,ticks,post,setScale,shot,dispose,floor,shade:cu.f,resize,wake(){moved=true}};
 }
 
 /* ---------------- model preparation: materials, parts, edges, explode, section caps ---------------- */
 const rx=s=>s?new RegExp(s,"i"):null;
-const capOn={value:0};
-function capify(mat){ // back faces of a cut solid are drawn as a hatched cap
- const cap=new THREE.Color(ACC).convertLinearToSRGB();   // cut faces are painted orange, as on a cutaway model
- mat.onBeforeCompile=sh=>{sh.uniforms.uCap={value:cap};sh.uniforms.uCapOn=capOn;
-  sh.fragmentShader="uniform vec3 uCap;uniform float uCapOn;\n"+sh.fragmentShader.replace("#include <dithering_fragment>",
-  "#include <dithering_fragment>\nif(uCapOn>.5&&!gl_FrontFacing){float h=step(.5,fract((gl_FragCoord.x+gl_FragCoord.y)/9.));gl_FragColor=vec4(mix(uCap,uCap*1.1,h*.5),1.);}")};
- mat.customProgramCacheKey=()=>"cap2";
+function finish(mat,cap){ // light of the studio weighed by the changing light from the sky; cut faces of solids are painted orange
+ const C=new THREE.Color(.78,.07,.008);   // comes out as the orange of the site under the studio light
+ mat.onBeforeCompile=sh=>{Object.assign(sh.uniforms,{uAO:U.ao,uSky:U.sky,uUp:U.up,uCapN:U.capN,uCapD:U.capD,uEps:U.eps,uKM:U.km,uSM:U.sm,uPM:U.pm,uCap:{value:C}});
+  sh.fragmentShader=("uniform float uAO,uCapD,uEps;uniform vec3 uSky,uUp,uCapN,uCap;uniform mat4 uKM,uSM,uPM;\n"+sh.fragmentShader)
+  .replace("#include <normal_fragment_maps>",`#include <normal_fragment_maps>
+  vec4 kP=vec4(0.),sP=vec4(0.);
+  #if NUM_DIR_LIGHT_SHADOWS > 1
+  kP=vDirectionalShadowCoord[0];sP=vDirectionalShadowCoord[1];
+  #endif
+  ${cap?`#ifdef CUT
+  gl_FragDepth=gl_FragCoord.z;
+  if(!gl_FrontFacing){normal=uCapN;diffuseColor.rgb=uCap;metalnessFactor=0.;roughnessFactor=.8;   // a back face seen through the cut: light it as the cut face in the plane of the cut; a little nearer than a part that touches it
+   vec3 r=-vViewPosition;r*=uCapD/dot(r,uCapN);vec4 w=vec4((vec4(r-viewMatrix[3].xyz,0.)*viewMatrix).xyz,1.),q=uPM*vec4(-vViewPosition*(1.-uEps/length(vViewPosition)),1.);kP=uKM*w;sP=uSM*w;gl_FragDepth=q.z/q.w*.5+.5;}
+  #endif`:""}`)
+  .replace("#include <lights_fragment_begin>",THREE.ShaderChunk.lights_fragment_begin.replace(/vDirectionalShadowCoord\[ i \]/g,"(UNROLLED_LOOP_INDEX==0?kP:sP)"))
+  .replace("#include <aomap_fragment>",`#include <aomap_fragment>
+  {float a=.86;
+  #if NUM_DIR_LIGHT_SHADOWS > 1
+  if(uAO>.5)a=(receiveShadow?${SHADOW(1)}sP):1.)*max(0.,dot(geometryNormal,uSky))*2.+.4*(1.-dot(geometryNormal,uUp));
+  #endif
+  reflectedLight.indirectDiffuse*=a;reflectedLight.indirectSpecular*=mix(1.,a,.85);}`)};
+ mat.customProgramCacheKey=()=>cap?"solid":"other";
 }
 function prepare(root,cfg={}){
  const G=rx(cfg.glass),GH=rx(cfg.ghost),SC=rx(cfg.screen),look=lookOf(cfg.id);
@@ -139,10 +185,10 @@ function prepare(root,cfg={}){
   const src=o.material;const col=(src.color||new THREE.Color(0x9aa6b0)).clone();
   let kind="solid";if(G&&G.test(nm))kind="glass";else if(GH&&GH.test(nm))kind="ghost";else if(SC&&SC.test(nm))kind="screen";
   let m;
-  if(kind==="glass")m=new THREE.MeshPhysicalMaterial({color:0xcfe3f2,metalness:0,roughness:0.04,transparent:true,opacity:0.26,depthWrite:false,side:THREE.DoubleSide,envMapIntensity:1.3,clearcoat:1});
+  if(kind==="glass")m=new THREE.MeshPhysicalMaterial({color:0xdfeaf2,metalness:0,roughness:0.03,transparent:true,opacity:0.13,depthWrite:false,side:THREE.DoubleSide,envMapIntensity:1.3,clearcoat:1});
   else if(kind==="ghost")m=new THREE.MeshStandardMaterial({color:col,emissive:col,emissiveIntensity:0.2,transparent:true,opacity:0.38,depthWrite:false,side:THREE.DoubleSide,roughness:0.8});
   else if(kind==="screen")m=new THREE.MeshStandardMaterial({color:col,transparent:true,opacity:0.16,depthWrite:false,side:THREE.DoubleSide,metalness:0.4,roughness:0.5});
-  else{const [c,me,ro]=look(nm);m=new THREE.MeshStandardMaterial({color:c,metalness:me,roughness:ro});capify(m)}
+  else{const [c,me,ro]=look(nm);m=new THREE.MeshStandardMaterial({color:c,metalness:me,roughness:ro});finish(m,true)}
   m.userData={kind,op:m.opacity,tr:m.transparent,dw:m.depthWrite,em:m.emissive.clone(),ei:m.emissiveIntensity};
   if(src.dispose)src.dispose();
   o.material=m;o.castShadow=kind==="solid";o.receiveShadow=kind==="solid";
@@ -157,7 +203,7 @@ function prepare(root,cfg={}){
   const par=n.parent;const a=par.worldToLocal(P.center.clone()),d=par.worldToLocal(P.center.clone().add(P.center.clone().sub(ctr)));
   n.userData.ex=d.sub(a);
  }
- return {root,box,parts:[...parts.values()],meshes,size:box.getSize(V()),center:ctr};
+ return {root,y0:root.position.y,box,parts:[...parts.values()],meshes,size:box.getSize(V()),center:ctr};
 }
 function edgesFor(model,mat,glassMat,done){ // build CAD edge lines in idle slices
  const list=model.meshes.slice();let i=0;
@@ -175,18 +221,17 @@ function edgesFor(model,mat,glassMat,done){ // build CAD edge lines in idle slic
 
 /* ---------------- single-design viewer ---------------- */
 export function mountViewer(host,design,opts={}){
- const {mini=false,url=null,cfg:cfgIn=null,ui=null,onReady=null,thumb=false}=opts;
+ const {url=null,cfg:cfgIn=null,ui=null,onReady=null}=opts;
  if(!webglOK()){host.classList.add("noscene");return null}
  const cfg=Object.assign({title:design.title,id:design.id},design.model||{},cfgIn||{});
- const S=stage(host,{mini,shadows:!mini||thumb});
+ const S=stage(host);
  const {scene,camera,controls,req,ticks}=S;
- controls.autoRotate=!reduce&&!thumb;controls.autoRotateSpeed=mini?0.8:0.55;
- if(mini&&!fine){controls.enableZoom=false;S.renderer.domElement.style.touchAction="pan-y"}
+ controls.autoRotateSpeed=0.55;
  const edgeMat=new THREE.LineBasicMaterial({color:INK,transparent:true,opacity:0.34});
  const edgeGlass=new THREE.LineBasicMaterial({color:0x5b7690,transparent:true,opacity:0.45});
  const plane=new THREE.Plane(V(-1,0,0),0);
- let M=null,R=1,selected=null,hovered=null,explodeT=0,explodeTo=0,xray=false,section=null,secAxis="x",secT=1,tw=null;
- const groupNotes=new THREE.Group(),groupDims=new THREE.Group();scene.add(groupNotes,groupDims);
+ let M=null,R=1,grid=.01,azim=0,selected=null,hovered=null,explodeT=0,explodeTo=0,xray=false,section=null,secAxis="x",secT=.5,edges=false,tw=null;
+ const groupDims=new THREE.Group();scene.add(groupDims);
  const api={};
 
  host.classList.add("loading");
@@ -194,13 +239,12 @@ export function mountViewer(host,design,opts={}){
  loadGLB(url||cfg.glb,g=>{
   M=prepare(g.scene,cfg);scene.add(M.root);
   R=Math.max(M.size.x,M.size.y,M.size.z)*0.5||1;
-  const grid=Math.pow(10,Math.floor(Math.log10(R*2)))/10;
-  const v0=cfg.view||[1,0.62,1.15];
-  S.setScale(R*1.3,grid,Math.atan2(v0[0],v0[2]));
+  grid=Math.pow(10,Math.floor(Math.log10(R*2)))/10;const v0=cfg.view||[1,0.62,1.15];azim=Math.atan2(v0[0],v0[2]);
+  S.setScale(R*1.3,M.size.y,grid,azim);
   for(const [label,re,on] of (cfg.layers||[]))if(!on)setLayer(re,false);
-  frame("iso",false);
-  edgesFor(M,edgeMat,edgeGlass,req);
-  buildNotes();buildDims();groupNotes.visible=!!opts.notes;groupDims.visible=false;
+  frame("iso",false);swing();
+  edgesFor(M,edgeMat,edgeGlass,()=>{showEdges()});
+  buildNotes();buildDims();groupDims.visible=false;
   host.classList.remove("loading");if(prog)prog.remove();
   req();onReady&&onReady(api,M);
  },ev=>{if(prog&&ev.total)prog.style.setProperty("--p",(ev.loaded/ev.total*100).toFixed(0)+"%")},
@@ -214,7 +258,7 @@ export function mountViewer(host,design,opts={}){
   const dirs={iso:V(1,0.62,1.15),front:V(0,0.08,1),back:V(0,0.08,-1),side:V(1,0.08,0),top:V(0,1,0.0004)};
   const dir=(Array.isArray(view)?V(...view):view==="iso"&&cfg.view?V(...cfg.view):(dirs[view]||dirs.iso)).clone().normalize();
   const m=new THREE.Matrix4().lookAt(dir,V(),camera.up);const rt=V().setFromMatrixColumn(m,0),up=V().setFromMatrixColumn(m,1);
-  const f=thumb?0.84:mini?0.88:0.84,tv=Math.tan(THREE.MathUtils.degToRad(camera.fov)/2)*f,th=tv*camera.aspect;
+  const f=0.84,tv=Math.tan(THREE.MathUtils.degToRad(camera.fov)/2)*f,th=tv*camera.aspect;
   const c=new THREE.Box3().setFromPoints(pts).getCenter(V()),p=V();let d=0;
   for(let it=0;it<5;it++){
    d=0;for(const q of pts){p.subVectors(q,c);const z=p.dot(dir);d=Math.max(d,z+Math.abs(p.dot(rt))/th,z+Math.abs(p.dot(up))/tv)}
@@ -227,12 +271,22 @@ export function mountViewer(host,design,opts={}){
  }
  function fly(p,t,anim=true){if(!anim||reduce){camera.position.copy(p);controls.target.copy(t);controls.update();req();return}
   tw={p0:camera.position.clone(),t0:controls.target.clone(),p1:p,t1:t,s:performance.now(),d:900};ticks.add(tick)}
+ function swing(){ // the first look: the camera comes round to the opening view, once the viewer is on the screen
+  if(reduce)return;const p=camera.position.clone(),t=controls.target.clone(),o=p.clone().sub(t).applyAxisAngle(camera.up,-.62).multiplyScalar(1.12).add(t);tw={p0:o,t0:t.clone(),p1:p,t1:t,s:null,d:1500,arc:true};camera.position.copy(o);ticks.add(tick)}
  function tick(now){let busy=false;
-  if(tw){const k=Math.min(1,(now-tw.s)/tw.d),e=ease(k);camera.position.lerpVectors(tw.p0,tw.p1,e);controls.target.lerpVectors(tw.t0,tw.t1,e);if(k>=1)tw=null;else busy=true}
-  if(Math.abs(explodeT-explodeTo)>0.0005){explodeT+=(explodeTo-explodeT)*(reduce?1:0.14);applyExplode();busy=true}
+  if(tw){if(tw.s===null)tw.s=now;const k=Math.min(1,(now-tw.s)/tw.d),e=tw.arc?1-Math.pow(1-k,3):ease(k);
+   if(tw.arc){camera.position.copy(tw.p1).sub(tw.t1).applyAxisAngle(camera.up,-.62*(1-e)).multiplyScalar(1+.12*(1-e)).add(tw.t1)}else camera.position.lerpVectors(tw.p0,tw.p1,e);
+   controls.target.lerpVectors(tw.t0,tw.t1,e);if(k>=1)tw=null;else busy=true}
+  if(Math.abs(explodeT-explodeTo)>0.0005){const t0=explodeT;explodeT+=(explodeTo-explodeT)*(reduce?1:0.14);if(Math.abs(explodeT-explodeTo)<=0.0005)explodeT=explodeTo;applyExplode(t0);busy=true}
   return busy;}
- function applyExplode(){for(const P of M.parts){const n=P.node;n.position.copy(n.userData.rest).addScaledVector(n.userData.ex,explodeT)}
-  M.root.updateMatrixWorld(true);placeNotes();req()}
+ function spread(t){const b=new THREE.Box3(),v=V(),q=V();for(const P of M.parts){if(!shown(P.node))continue;v.subVectors(P.center,M.center).multiplyScalar(t);b.expandByPoint(q.copy(P.box.min).add(v));b.expandByPoint(q.copy(P.box.max).add(v))}
+  if(b.isEmpty())b.copy(M.box);b.lift=-Math.min(0,b.min.y);b.translate(v.set(0,b.lift,0));return b}   // the lowest part stays on the floor
+ function applyExplode(t0){const a=spread(t0),b=spread(explodeT),k=b.getSize(V()).length()/a.getSize(V()).length();
+  for(const P of M.parts){const n=P.node;n.position.copy(n.userData.rest).addScaledVector(n.userData.ex,explodeT)}
+  M.root.position.y=M.y0+b.lift;M.root.updateMatrixWorld(true);
+  const s=b.getSize(V()),r=Math.max(s.x,s.y,s.z,R*2)/2;S.setScale(r*1.3,s.y,grid,azim);
+  const o=camera.position.clone().sub(controls.target).multiplyScalar(k);controls.target.sub(a.getCenter(V())).multiplyScalar(k).add(b.getCenter(V()));camera.position.copy(controls.target).add(o);   // the view grows with the model
+  placeNotes();req()}
 
  /* appearance */
  function paint(){if(!M)return;
@@ -242,34 +296,49 @@ export function mountViewer(host,design,opts={}){
    else{mat.transparent=u.tr;mat.opacity=u.op;mat.depthWrite=u.dw}
    if(isSel){mat.emissive.set(ACC);mat.emissiveIntensity=0.55}else if(isHov){mat.emissive.set(CAD);mat.emissiveIntensity=0.22}else{mat.emissive.copy(u.em);mat.emissiveIntensity=u.ei}
   }
-  edgeMat.opacity=xray?0.6:0.34;edgeMat.color.set(xray?0x24405e:INK);
-  S.catcher.material.opacity=S.catcher.userData.op*(xray?0.3:1); // a see-through model casts a faint shadow
+  edgeMat.opacity=xray?0.6:0.34;edgeMat.color.set(xray?0x24405e:INK);showEdges();
+  S.shade.value=xray?.3:1; // a see-through model casts a faint shadow
   req();
  }
- function setSection(on){section=on;capOn.value=on?1:0;
-  for(const m of M.meshes){const mat=m.material;mat.clippingPlanes=on?[plane]:null;mat.clipShadows=true;if(mat.userData.kind==="solid")mat.side=on?THREE.DoubleSide:THREE.FrontSide;mat.needsUpdate=true}
+ function showEdges(){for(const m of M.meshes)if(m.userData.edges)m.userData.edges.visible=edges||xray;req()}
+ function setSection(on){section=on;
+  for(const m of M.meshes){const mat=m.material;mat.clippingPlanes=on?[plane]:null;mat.clipShadows=true;if(mat.userData.kind==="solid"){mat.side=on?THREE.DoubleSide:THREE.FrontSide;if(on)mat.defines.CUT="";else delete mat.defines.CUT}mat.needsUpdate=true}
   edgeMat.clippingPlanes=edgeGlass.clippingPlanes=on?[plane]:null;edgeMat.needsUpdate=edgeGlass.needsUpdate=true;
   updPlane();req()}
  function updPlane(){if(!M)return;const b=M.box,ax=secAxis;const n={x:V(-1,0,0),y:V(0,-1,0),z:V(0,0,-1)}[ax];
-  const lo=b.min[ax],hi=b.max[ax];const k=lo+(hi-lo)*secT;plane.normal.copy(n);plane.constant=k;req()}
+  const lo=b.min[ax],hi=b.max[ax];const k=lo+(hi-lo)*secT;plane.normal.copy(n);plane.constant=k;U.capW.copy(n).negate();U.capK=k;req()}
  function setLayer(re,on){const r=new RegExp(re,"i");for(const P of M.parts)if(r.test(P.name))P.node.visible=on;placeNotes();req()}
 
- /* notes (pinned labels) and dimensions */
- function buildNotes(){for(const [re,text] of (cfg.notes||[])){const r=new RegExp(re,"i");const P=M.parts.find(p=>r.test(p.name));if(!P)continue;
-  const el=document.createElement("div");el.className="note3d";el.innerHTML=`<i></i><span>${esc(text)}</span>`;
-  const o=new CSS2DObject(el);o.center.set(0.5,1);o.userData.P=P;groupNotes.add(o)}placeNotes()}
- function placeNotes(){for(const o of groupNotes.children){const P=o.userData.P;const bb=new THREE.Box3();for(const m of P.meshes)bb.expandByObject(m);
-  o.position.copy(bb.getCenter(V()));o.position.y=bb.max.y;o.visible=shown(P.node)}}
- function declutter(){ // lift overlapping note labels on longer stems; anchors stay on the parts
-  if(!groupNotes.visible)return;
-  const its=[];for(const o of groupNotes.children){const el=o.element;if(!o.visible||el.style.display==="none")continue;
-   const r=el.getBoundingClientRect();if(!r.width)continue;const st=parseFloat(el.style.getPropertyValue("--st"))||18;its.push({el,x0:r.left,x1:r.right,yb:r.bottom,h:r.height-st,st0:st})}
-  its.sort((a,b)=>b.yb-a.yb);const done=[];
-  for(const it of its){let st=18;
-   for(let k=0;k<12;k++){let hit=false;for(const p of done){const top=it.yb-st-it.h,bot=it.yb-st;if(it.x0<p.x1+6&&it.x1>p.x0-6&&top<p.bot+4&&bot>p.top-4){st=it.yb-(p.top-4);hit=true}}if(!hit)break}
-   if(Math.abs(st-it.st0)>0.5)it.el.style.setProperty("--st",st.toFixed(1)+"px");done.push({x0:it.x0,x1:it.x1,top:it.yb-st-it.h,bot:it.yb-st})}
- }
- S.post.add(declutter);
+ /* notes: names beside the model, each with a line to its part */
+ const over=document.createElement("div");over.className="calls";over.innerHTML=`<svg aria-hidden="true"></svg>`;host.appendChild(over);
+ let calls=[],notesOn=!!opts.notes;const q3=V();
+ function buildNotes(){for(const [re,text] of (cfg.notes||[])){const r=new RegExp(re,"i"),P=M.parts.find(p=>r.test(p.name));if(!P)continue;
+   const el=document.createElement("span"),[a,...b]=text.split(" · ").map(t=>t.replace(/ (×|\/) /g,"\u00a0$1\u00a0").replace(/(\d) (mm|GHz|OD|ID)\b/g,"$1\u00a0$2").replace(/\b(OD|ID) (?=\d)/g,"$1\u00a0"));   // numbers stay with their units
+   el.innerHTML=`<b>${esc(a)}</b>${b.length?` <i>${esc(b.join(" · "))}</i>`:""}`;over.appendChild(el);
+   const g=document.createElementNS("http://www.w3.org/2000/svg","g");g.innerHTML="<path/><circle r='4'/>";over.firstChild.appendChild(g);calls.push({P,el,g,p:V(),side:0,y:null})}placeNotes()}
+ function placeNotes(){if(calls.length)for(const P of M.parts){P.now=(P.now||new THREE.Box3()).makeEmpty();for(const m of P.meshes)P.now.expandByObject(m)}for(const c of calls){c.b=c.P.now;c.b.getCenter(c.p)}S.wake()}
+ function layNotes(){ // called after each picture; true while a name still glides to its place
+  const w=host.clientWidth,h=host.clientHeight,on=notesOn&&M,slim=w<600,rim=slim?10:18;over.hidden=!on;if(!on)return false;let go=false;
+  for(const c of calls){const d=section?plane.distanceToPoint(q3.copy(c.p)):0,cut=section&&c.b.min[secAxis]>=plane.constant;   // the middle of the part is cut away: point at the cut face; the whole part is cut away: no name
+   q3.copy(c.p);if(d<0)q3.addScaledVector(plane.normal,-d);q3.project(camera);c.x=(q3.x*.5+.5)*w;c.t=(-q3.y*.5+.5)*h;c.on=shown(c.P.node)&&!cut&&q3.z<1&&c.x>8&&c.x<w-8&&c.t>8&&c.t<h-8;c.el.hidden=!c.on;c.g.style.display=c.on?"":"none"}
+  const L=calls.filter(c=>c.on);
+  if(L.some(c=>!c.side)){const o=[...L].sort((a,b)=>a.x-b.x);o.forEach((c,k)=>c.side=k<o.length/2?-1:1)}   // first view: half of the names on each side
+  for(const c of L){const s=c.x>w*.62?1:c.x<w*.38?-1:c.side;if(s!==c.side){c.side=s;c.y=null}}
+  const seen=[];if(L.length)for(const P of M.parts){if(!shown(P.node)||P.now.isEmpty()||section&&P.now.min[secAxis]>=plane.constant)continue;let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;   // where the parts stand on the screen
+   for(let i=0;i<8;i++){q3.set(i&1?P.now.max.x:P.now.min.x,i&2?P.now.max.y:P.now.min.y,i&4?P.now.max.z:P.now.min.z).project(camera);const x=(q3.x*.5+.5)*w,y=(-q3.y*.5+.5)*h;x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y)}seen.push([x0+9,x1-9,y0+5,y1-5])}
+  for(const side of [-1,1]){const G=L.filter(c=>c.side===side).sort((a,b)=>a.t-b.t),top=side>0||slim?66:18,gap=slim?8:12;if(!G.length)continue;let hh=0,ww=0;for(const c of G){c.h=c.el.offsetHeight;c.w=c.el.offsetWidth;hh=Math.max(hh,c.h);ww=Math.max(ww,c.w)}
+   const end=h-rim-hh,xa=side<0?rim:w-rim-ww,xb=xa+ww,wall=seen.filter(s=>s[1]>xa&&s[0]<xb).map(s=>[s[2]-hh,s[3]]),slot=[];   // heights at which a name would cover the model
+   for(const c of G){const want=Math.max(top,Math.min(end,c.t-hh/2)),rows=slot.map(y=>[y-hh-gap,y+hh+gap]);let y=null;
+    for(const B of [[...wall,...rows],rows]){const f=v=>v>=top&&v<=end&&!B.some(r=>v>r[0]&&v<r[1]);let best=1e9;for(const v of [want,...B.flat()])if(f(v)&&Math.abs(v-want)<best){best=Math.abs(v-want);y=v}
+     if(y!==null&&best>0&&c.g1!=null&&f(c.g1)&&Math.abs(c.g1-want)<best*1.3+20)y=c.g1;if(y!==null)break}   // a name that had to give way stays where it is as long as that place is free
+    slot.push(y===null?want:y)}
+   slot.sort((a,b)=>a-b);G.forEach((c,k)=>{c.g1=slot[k];c.g0=slot[k]+(hh-c.h)/2});
+   for(const c of G){if(c.y===null||reduce)c.y=c.g0;else{const d=c.g0-c.y;if(Math.abs(d)>.6){c.y+=d*.25;go=true}else c.y=c.g0}
+    const x=side<0?rim:w-rim-c.w,e=side<0?x+c.w+7:x-7,m=c.y+c.h/2,k=e+side*(slim?-6:-22);c.el.style.transform=`translate(${x.toFixed(1)}px,${c.y.toFixed(1)}px)`;
+    const own=c.x>x-10&&c.x<x+c.w+10&&c.t>c.y-10&&c.t<c.y+c.h+10;c.el.style.opacity=own?0:1;c.g.style.display=own?"none":"";   // very close views: a name that would hide its own part
+    c.g.firstChild.setAttribute("d",`M${e.toFixed(1)} ${m.toFixed(1)}H${k.toFixed(1)}L${c.x.toFixed(1)} ${c.t.toFixed(1)}`);c.g.lastChild.setAttribute("cx",c.x.toFixed(1));c.g.lastChild.setAttribute("cy",c.t.toFixed(1))}}
+  return go}
+ S.post.add(layNotes);
  function buildDims(){const b=M.box,s=M.size,mm=v=>(v*1000).toFixed(v*1000<100?1:0);
   const mat=new THREE.LineBasicMaterial({color:INK});
   const off=R*0.08;const y0=0.0008;
@@ -285,7 +354,7 @@ export function mountViewer(host,design,opts={}){
    return M.parts.find(p=>p.node===h.object.userData.part)||null}return null}
  let raf=0,down=null;
  const cv=S.renderer.domElement;
- if(!thumb){
+ {
   cv.addEventListener("pointermove",ev=>{if(raf||!fine)return;raf=requestAnimationFrame(()=>{raf=0;const p=pick(ev);if(p!==hovered){hovered=p;cv.style.cursor=p?"pointer":"";paint();ui&&ui.hover&&ui.hover(p)}})});
   cv.addEventListener("pointerleave",()=>{if(hovered){hovered=null;paint()}});
   cv.addEventListener("pointerdown",ev=>{down=[ev.clientX,ev.clientY];controls.autoRotate=false});
@@ -305,9 +374,9 @@ export function mountViewer(host,design,opts={}){
   section(on){setSection(on)},
   sectionAxis(a){secAxis=a;updPlane()},
   sectionAt(t){secT=t;updPlane()},
-  edges(on){for(const m of M.meshes)if(m.userData.edges)m.userData.edges.visible=on;req()},
-  notes(on){groupNotes.visible=on;req()},
-  dims(on){groupDims.visible=on;req()},
+  edges(on){edges=on;showEdges()},
+  notes(on){notesOn=on;S.wake()},
+  dims(on){groupDims.visible=S.floor.visible=on;req()},
   rotate(on){controls.autoRotate=on;req()},
   layer(re,on){setLayer(re,on)},
   hide(p,on){p.node.visible=on;placeNotes();req()},
@@ -315,7 +384,7 @@ export function mountViewer(host,design,opts={}){
   showAll(){for(const P of M.parts)P.node.visible=true;for(const [l,re,on] of (cfg.layers||[]))if(!on)setLayer(re,false);placeNotes();req()},
   hover(p){hovered=p;paint()},
   shot(){S.shot(design.id)},
-  dispose(){S.dispose()},
+  dispose(){over.remove();S.dispose()},
   stage:S
  });
  return api;
@@ -326,14 +395,14 @@ export function mountCadPage(host,design,opts={}){
  const tb=host.querySelector(".v-tools"),tree=host.querySelector(".v-tree"),info=host.querySelector(".v-info"),stageEl=host.querySelector(".v-stage");
  let api=null,rows=new Map();
  const roomy=()=>(host.querySelector(".v-stage")||host).clientWidth>=600; // pinned notes start hidden on narrow screens
- const defOn=t=>t==="edges"||(t==="notes"&&(cur.notes||[]).length>0&&roomy())||(t==="rotate"&&!reduce); // toolbar state at load and after Reset
+ const defOn=t=>t==="notes"&&(cur.notes||[]).length>0&&roomy(); // toolbar state at load and after Reset
  const ui={
   select(p){rows.forEach((r,P)=>r.classList.toggle("sel",P===p));
    if(!p){info.hidden=true;return}
    const s=p.box.getSize(V()),mm=v=>(v*1000).toFixed(1);
    info.hidden=false;info.innerHTML=`<div class="vi-h"><b></b><button type="button" class="x" aria-label="Clear selection">×</button></div><p>Bounding box ${mm(s.x)} × ${mm(s.z)} × ${mm(s.y)} mm</p><div class="vi-b"><button type="button" data-a="focus">Focus</button><button type="button" data-a="isolate">Isolate</button><button type="button" data-a="hide">Hide</button><button type="button" data-a="all">Show all</button></div>`;
    info.querySelector("b").textContent=p.name;
-   const r=rows.get(p);if(r){const d=r.closest("details");if(d)d.open=true;r.scrollIntoView({block:"nearest"})}
+   const r=rows.get(p);if(r){const d=r.closest("details");if(d)d.open=true;const u=tree.querySelector("ul"),a=r.getBoundingClientRect(),b=u.getBoundingClientRect();if(a.top<b.top)u.scrollTop+=a.top-b.top;else if(a.bottom>b.bottom)u.scrollTop+=a.bottom-b.bottom}   // moves the list only, never the page
   },
   hover(p){rows.forEach((r,P)=>r.classList.toggle("hov",P===p))}
  };
@@ -376,7 +445,7 @@ export function mountCadPage(host,design,opts={}){
   if(t.startsWith("view:"))return api.view(t.slice(5));
   if(t==="shot")return api.shot();
   if(t==="full"){const el=host;(document.fullscreenElement?document.exitFullscreen():el.requestFullscreen&&el.requestFullscreen());return}
-  if(t==="reset"){api.showAll();api.select(null);api.explode(0);ex.value=0;api.xray(false);api.section(false);sec.checked=false;secAt.disabled=secAx.disabled=true;
+  if(t==="reset"){api.showAll();api.select(null);api.explode(0);ex.value=0;api.xray(false);openCut();
    tb.querySelectorAll("button[aria-pressed][data-t]").forEach(x=>{const on=defOn(x.dataset.t);x.setAttribute("aria-pressed",on);({edges:api.edges,notes:api.notes,dims:api.dims,rotate:api.rotate}[x.dataset.t]||(()=>{}))(on)});buildLayers(cur);syncEyes();api.fit();return}
   const on=b.getAttribute("aria-pressed")!=="true";b.setAttribute("aria-pressed",on);
   ({xray:api.xray,edges:api.edges,notes:api.notes,dims:api.dims,rotate:api.rotate}[t]||(()=>{}))(on)});
@@ -384,18 +453,19 @@ export function mountCadPage(host,design,opts={}){
  sec.addEventListener("change",()=>{if(!api)return;api.section(sec.checked);secAt.disabled=secAx.disabled=!sec.checked});
  secAt.addEventListener("input",()=>api&&api.sectionAt(secAt.value/100));
  secAx.addEventListener("change",()=>api&&api.sectionAxis(secAx.value));
+ function openCut(){const on=!!cur.cut;sec.checked=on;secAt.disabled=secAx.disabled=!on;secAt.value=50;secAx.value=cur.cut||"x";api.sectionAxis(secAx.value);api.sectionAt(.5);api.section(on)}   // closed reactors open with a cut through the middle
  // versions
  let cur=Object.assign({},design.model);
  function load(url,cfgExtra){if(api){api.dispose();api=null}
   info.hidden=true;tree.querySelector("ul").innerHTML=`<li class="muted mono" style="padding:8px">Loading parts…</li>`;
-  stageEl.querySelectorAll(".lbls,.c3d").forEach(n=>n.remove());
+  stageEl.querySelectorAll(".lbls,.c3d,.calls").forEach(n=>n.remove());
   if(!stageEl.querySelector(".v-load"))stageEl.insertAdjacentHTML("beforeend",`<div class="v-load"><span>Loading CAD</span></div>`);
-  cur=Object.assign({},design.model,{glb:url},cfgExtra||{});if(url!==design.model.glb){if(!(cfgExtra&&cfgExtra.notes))cur.notes=[];if(!(cfgExtra&&cfgExtra.view))cur.view=null}
-  ex.value=0;sec.checked=false;secAt.disabled=secAx.disabled=true;secAt.value=100;
+  cur=Object.assign({},design.model,{glb:url},cfgExtra||{});if(url!==design.model.glb){if(!(cfgExtra&&cfgExtra.notes))cur.notes=[];if(!(cfgExtra&&cfgExtra.view))cur.view=null;cur.cut=(cfgExtra||{}).cut}
+  ex.value=0;sec.checked=false;secAt.disabled=secAx.disabled=true;secAt.value=50;
   tb.querySelectorAll("button[data-t]").forEach(x=>{if(x.hasAttribute("aria-pressed"))x.setAttribute("aria-pressed",defOn(x.dataset.t))});
-  tb.querySelector("[data-t=notes]").disabled=!(cur.notes||[]).length;
+  tb.querySelector("[data-t=notes]").disabled=!(cur.notes||[]).length;secAx.value=cur.cut||"x";
   buildLayers(cur);
-  api=mountViewer(stageEl,design,{url,cfg:cur,ui,notes:defOn("notes"),onReady:(a,M)=>{buildTree(M);opts.onReady&&opts.onReady(a,M)}});
+  api=mountViewer(stageEl,design,{url,cfg:cur,ui,notes:defOn("notes"),onReady:(a,M)=>{buildTree(M);openCut();opts.onReady&&opts.onReady(a,M)}});
   return api}
  load(design.model.glb);
  const fsb=host.querySelector("[data-t=full]");if(fsb&&!document.fullscreenEnabled)fsb.hidden=true; // e.g. iPhone Safari: no element full screen

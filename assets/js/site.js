@@ -112,6 +112,17 @@ function timeline(el){
  return {per,total:items.length};
 }
 
+/* ---------- project page: a key figure with its number set large; the wording stays as it is ---------- */
+const UNIT="%|×|-year|(?: (?:wt%|°C|times|kg/s|kg/kWh|kg/h|kg|€/MWh|\\$/kg|USD/ton|M\\$|kJ/kg H₂|kJ/kg|kWh/kg H₂|kWh|kW|MWh|MW|W cm⁻²|mol cm⁻² s⁻¹|L|K|kPa)(?![\\w/]))",
+ NUM=new RegExp(`([>≈]?\\d[\\d,.]*(?:–\\d[\\d,.]*)?(?: × 10[⁻⁰¹²³⁴⁵⁶⁷⁸⁹]+)?)(${UNIT})?`),
+ LEAD=["3.775 €/MWh","1,164 kW","Eight stages"];   // the figure to show large where it is not the first number of the line
+const fig=r=>{const w=LEAD.find(x=>r.includes(x)),at=w?r.indexOf(w):0,m=NUM.exec(r.slice(at));if(!m&&!w)return `<span>${e(r)}</span>`;
+ const i=w?at:m.index,big=m&&(!w||m.index===0)?[m[1],m[2]||""]:[w,""],a=r.slice(0,i).trim(),t=r.slice(i+big[0].length+big[1].length),c=/^[,:;]?/.exec(t)[0],b=t.slice(c.length).trim(),u=/^ /.test(big[1])?big[1].trim():"",low=u&&(big[0]+big[1]).length>17;   // low: a long unit stands below the number
+ return `${a?`<span>${e(a)} </span>`:""}<strong>${e(big[0])}${low?"":u?` <small>${e(u)}${c}</small>`:e(big[1])+c}</strong>${b||low?`<span> ${low?`<b>${e(u)}${c}</b> `:""}${e(b)}</span>`:""}`};
+
+/* ---------- About page: the places on the map; positions printed by the picture script (map_pack.py) ---------- */
+const ROUTE=[["Sirjan","edu",2,"",[.749,.872],[.806,.847],"e lo","s"],["Shiraz","edu",1,"",[.701,.875],[.726,.83],"w","w"],["Isfahan","xp",3,"",[.681,.78],[.719,.751],"e up","u"],["Istanbul","xp",1,"",[.385,.514],[.328,.448],"w","r"],["Sønderborg","xp",0,"",[.2835,.101],[.283,.122],"w","e"],["Paul Scherrer Institute","xp",0,"Neutron imaging",[.213,.249],[.143,.204],"w","x"]];
+
 /* ---------- CAD page: the model taken apart while scrolling (src/apart.js adds the movement) ---------- */
 const apart=(d,dk)=>{const a=APART[d.id];if(!a)return "";const pic=`assets/apart/${e(d.id)}/`,last=String(a.n-1).padStart(2,"0");
  return `<section class="apart${dk?" dk":""}" id="apart" aria-labelledby="apart-h" style="--bg:${a.bg}"><div class="ap-in">
@@ -180,10 +191,14 @@ const R={
   $("#latest").innerHTML=[...pubs].sort((a,b)=>a[6]<b[6]?1:-1).slice(0,3).map(pubRow).join("");
  },
  about(){
+  // map: place, list and entry it belongs to, own text if the entry's title does not fit, pin on the wide and on the tall picture (shares of width and height), side of the name on each
+  $("#places").innerHTML=ROUTE.map(([n,l,i,own,w,t,sw,st],k)=>{const [title,when]=l==="edu"?[education[i][0],education[i][2]]:[jobs[i].t,jobs[i].w];
+   return `<li class="${sw} m${st}${own?" x":""}" style="--x:${w[0]};--y:${w[1]};--mx:${t[0]};--my:${t[1]};--i:${k}"><a href="#${l}-${i}"><b>${e(n)}</b><span>${e(own||title)}</span>${own?"":`<small>${e(when)}</small>`}</a></li>`}).join("");
+  const rt=$("#route");if("IntersectionObserver" in window)new IntersectionObserver((q,o)=>{if(q.some(x=>x.isIntersecting)){o.disconnect();rt.classList.add("in")}},{threshold:.25}).observe(rt);else rt.classList.add("in");
   $("#summary").textContent=profile.summary;
   $("#facts").innerHTML=[["Role","PhD Fellow, SDU"],["Location",profile.location],...languages.map(([l,v])=>[l,v])].map(([k,v])=>`<li><span>${e(k)}</span><span>${e(v)}</span></li>`).join("");
-  $("#xp").innerHTML=jobs.map(j=>`<li class="rv"><span class="when">${e(j.w)}</span><div><h3>${e(j.t)}</h3><div class="org">${e(j.o)}</div>${j.b.length?`<ul>${j.b.map(x=>`<li>${e(x)}</li>`).join("")}</ul>`:""}</div></li>`).join("");
-  $("#edu").innerHTML=education.map(([d,o,w])=>`<li class="rv"><span class="when">${e(w)}</span><div><h3>${e(d)}</h3><div class="org">${e(o)}</div></div></li>`).join("");
+  $("#xp").innerHTML=jobs.map((j,i)=>`<li class="rv" id="xp-${i}"><span class="when">${e(j.w)}</span><div><h3>${e(j.t)}</h3><div class="org">${e(j.o)}</div>${j.b.length?`<ul>${j.b.map(x=>`<li>${e(x)}</li>`).join("")}</ul>`:""}</div></li>`).join("");
+  $("#edu").innerHTML=education.map(([d,o,w],i)=>`<li class="rv" id="edu-${i}"><span class="when">${e(w)}</span><div><h3>${e(d)}</h3><div class="org">${e(o)}</div></div></li>`).join("");
   $("#skills").innerHTML=skills.map(([h,l])=>`<div class="rv"><h3>${e(h)}</h3><div class="chips">${l.map(s=>`<span class="chip">${e(s)}</span>`).join("")}</div></div>`).join("")+`<p class="note">Passed the LinkedIn Skill Assessment in Machine Learning.</p>`;
   $("#courses").innerHTML=courses.map(([c,s])=>`<li><span>${e(c)}</span><span>${e(s)}</span></li>`).join("");
  },
@@ -224,7 +239,7 @@ const R={
     ${dz?`<div class="btns"><a class="btn pri" href="design-${e(dz.id)}.html">Open the model in 3D ${ARR}</a></div>`:""}
    </div><p class="what">${own?"Rendering of my CAD model":"Illustration"}</p></div></header>
   <div class="wrap sec pd-body">
-   ${p.results.length?`<h2 class="vh">Key figures</h2><ul class="figs">${p.results.map(r=>`<li class="rv">${e(r[0].toUpperCase()+r.slice(1))}</li>`).join("")}</ul>`:""}
+   ${p.results.length?`<h2 class="vh">Key figures</h2><ul class="figs">${p.results.map(r=>`<li class="rv">${fig(r[0].toUpperCase()+r.slice(1))}</li>`).join("")}</ul>`:""}
    ${p.sections.map(s=>sect(e(s.h),`<div class="prose">${(s.p||[]).map(x=>`<p>${e(x)}</p>`).join("")}${s.l?`<ul>${s.l.map(x=>`<li>${e(x)}</li>`).join("")}</ul>`:""}${s.img?`<figure><img src="${e(s.img)}" alt="${e(s.cap||"")}" loading="lazy"><figcaption>${e(s.cap||"")}</figcaption></figure>`:""}</div>`)).join("")}
    ${p.outputs.length?sect("Outputs",`<ul class="outs refs">${p.outputs.map(([l,u,d])=>{const r=outRef(u)||postRef(l,u,d);return `<li><a href="${e(u)}"><span>${r?`<b>${e(r[0])}</b><small>${r[1]}</small>`:`<b>${e(l)}</b>`}</span><span>${e(new URL(u).hostname.replace("www.",""))}</span></a></li>`}).join("")}</ul>`):""}
    ${p.posted&&!p.outputs.some(o=>isPost(o[1]))?sect(`LinkedIn post${/ and /.test(p.posted)?"s":""}`,`<p class="muted">Posted by ${e(profile.name)} in ${e(p.posted)}.</p>`):""}${benchRow(p.id)}
@@ -265,8 +280,8 @@ const R={
     <div class="v-tools" role="toolbar" aria-label="CAD tools">
      <div class="tg-g" aria-label="Views"><button type="button" data-t="view:iso">Iso</button><button type="button" data-t="view:front">Front</button><button type="button" data-t="view:side">Side</button><button type="button" data-t="view:top">Top</button></div>
      <label class="rng"><span>Explode</span><input type="range" data-c="explode" min="0" max="100" value="0"></label>
-     <div class="sec-g"><label class="sw"><input type="checkbox" data-c="section"><span>Section</span></label><select data-c="axis" disabled aria-label="Section axis"><option value="x">X</option><option value="y">Y</option><option value="z">Z</option></select><input type="range" data-c="secat" min="0" max="100" value="100" disabled aria-label="Section position"></div>
-     <div class="tg-g"><button type="button" data-t="xray" aria-pressed="false">X-ray</button><button type="button" data-t="edges" aria-pressed="true">Edges</button><button type="button" data-t="notes" aria-pressed="false">Notes</button><button type="button" data-t="dims" aria-pressed="false">Dimensions</button><button type="button" data-t="rotate" aria-pressed="true">Spin</button></div>
+     <div class="sec-g"><label class="sw"><input type="checkbox" data-c="section"><span>Section</span></label><select data-c="axis" disabled aria-label="Section axis"><option value="x">X</option><option value="y">Y</option><option value="z">Z</option></select><input type="range" data-c="secat" min="0" max="100" value="50" disabled aria-label="Section position"></div>
+     <div class="tg-g"><button type="button" data-t="xray" aria-pressed="false">X-ray</button><button type="button" data-t="edges" aria-pressed="false">Edges</button><button type="button" data-t="notes" aria-pressed="false">Notes</button><button type="button" data-t="dims" aria-pressed="false">Dimensions</button><button type="button" data-t="rotate" aria-pressed="false">Spin</button></div>
     </div>
     <div class="v-stage"><div class="v-load"><span>Loading CAD</span></div><div class="v-ovl" role="group" aria-label="View actions"><button type="button" data-t="reset" title="Reset the model and the view">Reset</button><button type="button" data-t="shot" title="Save the current view as a PNG image">Save PNG</button><button type="button" data-t="full" title="Show the viewer in full screen">Full screen</button></div></div>
     <aside class="v-side" aria-label="Parts and layers">

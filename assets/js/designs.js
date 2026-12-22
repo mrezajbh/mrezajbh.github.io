@@ -9,6 +9,7 @@
      screen: regex of mesh or screen proxies drawn semi-transparent
      layers: [label, regex, shownAtStart]  toggles in the viewer
      notes:  [part-name regex, text]  pinned labels in the viewer
+     cut:    axis (x, y or z) of the section the viewer opens with, for reactors with a closed shell
 */
 const DOI = d => "https://doi.org/" + d;
 
@@ -64,7 +65,7 @@ export const DESIGNS = [
   title: "MRGAP five-node gliding arc plasmatron",
   kind: "Reconstruction of a published reactor, with a proposed housing",
   short: "Five parallel gliding arc nodes with independent cathode terminals, a shared grounded anode plate and a water-cooled post-plasma chamber. 181 named solids.",
-  model: { glb: "assets/models/mrgap-five-node.glb",
+  model: { glb: "assets/models/mrgap-five-node.glb", cut: "z",
     layers: [["Pressure and post-plasma shells", "shell - proposed|Inlet head|Outlet head|Water jacket", true]],
     notes: [["^Node 01 - Cathode cup", "Cathode body Ø18 × 19 mm (published)"], ["^Grounded anode plate", "Common anode plate 160 OD × 8.5 mm"], ["^Water jacket", "Water jacket 140 ID / 146 OD"]] },
   parts: 181, envelope: [490.8, 190, 208],
@@ -154,7 +155,7 @@ export const DESIGNS = [
   title: "Reverse-vortex gliding arc head",
   kind: "Reconstruction of a published reactor",
   short: "Single reverse-vortex plasmatron head for pure CO2 after the 2017 Antwerp study: closed cathode cup, six tangential jets, 3 mm electrode gap and a 7.08 mm outlet.",
-  model: { glb: "assets/models/reverse-vortex-gap.glb",
+  model: { glb: "assets/models/reverse-vortex-gap.glb", cut: "z",
     notes: [["^Cathode cup$", "Cathode cavity Ø17.50 × 20.30 mm"], ["^Outlet anode$", "Outlet bore Ø7.08 × 16.30 mm"], ["^Swirl insert$", "6 × Ø1.60 mm tangential jets"]] },
   parts: 4, envelope: [55, 48, 43.1],
   facts: [
@@ -180,7 +181,7 @@ export const DESIGNS = [
   title: "Three-pass microwave catalytic reactor, rev 2.0",
   kind: "Own concept design",
   short: "Serpentine gas path: up through a quartz microwave plasma tube, down through a sealed annular catalyst bed, then up a counter-currently cooled outer annulus. 42 named products in an AP242 STEP.",
-  model: { glb: "assets/models/three-pass-mw.glb",
+  model: { glb: "assets/models/three-pass-mw.glb", cut: "z",
     glass: "QUARTZ_PLASMA_RISER|SAPPHIRE_WINDOW", ghost: "^R0\\d_",
     layers: [["Flow regions R01–R08", "^R0\\d_", false], ["Pressure shell and jacket", "^(01_PRESSURE_SHELL|20_EXTERNAL_COOLING_JACKET|21_COOLING|22_COOLING)", true], ["Catalyst pellets", "PELLETS", true]],
     notes: [["^08_QUARTZ", "Quartz tube OD 76 / ID 68 mm · pass 1 up"], ["^13_LOWER_CATALYST", "Retainer · 72 × Ø7.5 mm holes"], ["^16_WR340", "WR-340 · 86.36 × 43.18 mm"], ["^01_PRESSURE_SHELL", "Shell OD 180 / ID 168 · 420 high"]] },
