@@ -2,6 +2,7 @@
 // Text goes into the page with textContent only.
 import {UNITS,defaults} from "./units.js";
 import {fx,sg} from "./fmt.js";
+import {makeStage} from "./stage.js";
 
 const NS="http://www.w3.org/2000/svg";
 const set=(e,a)=>{for(const k in a){const v=a[k];if(v==null||v===false)continue;
@@ -173,6 +174,7 @@ export function mountBench(root){
   const panel=h("div",{class:"b-panel",role:"tabpanel",id:"bench-panel"});
   add(root,[tabs,panel]);
   const reduce=matchMedia("(prefers-reduced-motion:reduce)").matches;
+  const stage=makeStage({reduce});
   const toScene=k=>{window.dispatchEvent(new CustomEvent("lab:select",{detail:k}));window.scrollTo({top:0,behavior:reduce?"auto":"smooth"})};
   const queue=()=>{if(!raf)raf=requestAnimationFrame(update)};
   // a chart redraws at its new width when its column changes size
@@ -190,16 +192,17 @@ export function mountBench(root){
     return h("div",{class:"b-f"},h("span",{class:"b-l",text:i.l}),row)}
 
   function build(u){const v=vals.get(u.id);panel.textContent="";panel.setAttribute("aria-labelledby","bench-tab-"+u.id);panel.style.setProperty("--c",u.c);
-    const acts=h("div",{class:"b-acts"});
+    const acts=stage.acts;acts.textContent="";
     if(u.stop&&document.getElementById("hero"))acts.append(h("button",{type:"button",class:"b-btn",onclick:()=>toScene(u.stop)},"Show in the 3D scene ↑"));
     for(const [l,href] of u.links||[])acts.append(h("a",{class:"b-lnk",href,text:l+"\u00a0→"}));
     const form=h("form",{class:"b-form","aria-label":"Inputs for "+u.n,onsubmit:e=>e.preventDefault()},
       u.groups.map(g=>h("fieldset",null,h("legend",{text:g.h}),g.inputs.map(i=>i.opts?choice(u,i,v):slider(u,i,v)))),
       h("button",{type:"button",class:"b-reset",onclick:()=>{vals.set(u.id,defaults(u));build(u);update()}},"Reset inputs"));
+    stage.txt.textContent="";add(stage.txt,[h("p",{class:"b-kick",text:u.kick}),h("h3",{text:u.n}),h("p",{class:"b-lede",text:u.lede})]);
     els={key:h("div",{class:"b-tiles key"}),warn:h("p",{class:"b-warn",role:"status",hidden:true}),more:h("div",{class:"b-tiles"}),charts:h("div",{class:"b-charts"}),hosts:new Map(),
       bal:h("div",{class:"b-bal"}),rx:h("ul",{class:"b-rx"}),eqs:h("div",{class:"b-eqs"}),notes:h("div",{class:"b-notes"})};
     add(panel,[
-      h("header",{class:"b-hd"},h("div",null,h("p",{class:"b-kick",text:u.kick}),h("h3",{text:u.n}),h("p",{class:"b-lede",text:u.lede})),acts),
+      stage.el,stage.bar,
       h("div",{class:"b-grid"},
         h("div",{class:"b-in"},form),
         h("div",{class:"b-key"},els.key,els.warn),
@@ -217,6 +220,7 @@ export function mountBench(root){
   const tile=t=>h("div",{class:"b-tile"},h("div",{class:"l",text:t.l}),h("div",{class:"v"},t.v,t.u?h("small",{text:t.u}):null),t.s?h("div",{class:"s",text:t.s}):null);
   const row=([n,v,u])=>h("li",null,h("span",{text:n}),h("b",null,v,u?h("small",{text:" "+u}):null));
   function update(){raf=0;const u=unit,v=vals.get(u.id),r=u.run(v);
+    stage.update(r.stage,`Illustration: ${u.n}, cut open, with its streams`);
     els.key.textContent="";add(els.key,r.tiles.slice(0,4).map(tile));
     els.more.textContent="";add(els.more,r.tiles.slice(4).map(tile));els.more.hidden=r.tiles.length<=4;
     els.warn.hidden=!r.warn;els.warn.textContent=r.warn?"⚠ Check the inputs. "+r.warn:"";

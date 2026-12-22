@@ -2,6 +2,7 @@
 import {SITE} from "./data.js";
 import {DESIGNS,FAMILIES} from "./designs.js";
 import {PICS} from "./pics.js";
+import {APART} from "./apart-data.js";
 const {TOP,SHORT,jobs,pubs,pre,code,profile,education,skills,courses,languages,projects}=SITE;
 
 const e=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -110,6 +111,15 @@ function timeline(el){
  el.addEventListener("pointerleave",()=>{tip.hidden=true});
  return {per,total:items.length};
 }
+
+/* ---------- CAD page: the model taken apart while scrolling (src/apart.js adds the movement) ---------- */
+const apart=(d,dk)=>{const a=APART[d.id];if(!a)return "";const pic=`assets/apart/${e(d.id)}/`,last=String(a.n-1).padStart(2,"0");
+ return `<section class="apart${dk?" dk":""}" id="apart" aria-labelledby="apart-h" style="--bg:${a.bg}"><div class="ap-in">
+   <div class="wrap ap-hd"><h2 id="apart-h">Taken apart</h2><p>${a.what?e(a.what)+" ":""}Scroll to separate the parts. Names and sizes come from the CAD files and the key dimensions below.</p></div>
+   <div class="ap-pan"><img class="ap-still" src="${pic}${last}.webp" srcset="${pic}${last}.webp ${a.w}w, ${pic}end.webp ${a.w*1.6}w" sizes="100vw" width="${a.w}" height="${a.h}" alt="Exploded view of the ${e(d.title)} CAD model, with its parts named" loading="lazy" decoding="async">
+   <div class="ap-l"><ul>${a.lab.map(([n,q,t,s],i)=>`<li class="${s}" style="--i:${i}"><b>${e(n)}${q>1?` <i>× ${q}</i>`:""}</b>${t?`<span>${e(t)}</span>`:""}</li>`).join("")}</ul></div></div>
+  </div></section>
+  `};
 
 /* ---------- CAD page pieces: flow-area chart and continuity calculators (values and relations from the design notes) ---------- */
 function flowChart(d){
@@ -249,7 +259,7 @@ const R={
     <p class="d-meta"><span class="tag"><i></i>${e(d.kind)}</span>${d.versions?`<span class="tag">${d.versions.length} versions</span>`:`<span class="tag">${d.parts} parts</span>`}${d.envelope?`<span class="tag">${e(envTxt(d))}</span>`:""}</p>
     <div class="btns"><a class="btn pri" href="#viewer">Open in 3D ${ARR}</a></div>
    </div></div></header>
-  <section class="cadv sec" id="viewer" aria-label="Interactive CAD model"><div class="wrap">
+  ${apart(d,dk)}<section class="cadv sec" id="viewer" aria-label="Interactive CAD model"><div class="wrap">
    <div class="v-wrap" id="vwrap">
     <div class="v-versions" role="group" aria-label="Design versions" hidden></div>
     <div class="v-tools" role="toolbar" aria-label="CAD tools">
@@ -282,6 +292,7 @@ const R={
   hdr.classList.add("over");if(!dk)hdr.classList.add("ink");
   const pg=$("#pg"),pgA=(x,l)=>`<a href="design-${e(x.id)}.html"><span class="pic"><img src="assets/img/cad/thumbs/${e(x.id)}.webp" alt="" width="800" height="600" loading="lazy" decoding="async"></span><span><small>${l}</small><b>${e(x.title)}</b></span></a>`;
   if(pg)pg.innerHTML=`<nav class="pager" aria-label="More designs">${pgA(prev,"Previous design")}${pgA(next,"Next design")}</nav>`;
+  if(APART[d.id])import("./apart.js").then(m=>m.mountApart($("#apart"),d.id,APART[d.id])).catch(err=>console.warn(err));
   import("./cad.js").then(m=>m.mountCadPage($("#vwrap"),d)).catch(err=>{console.warn(err);$("#vwrap").classList.add("noscene")});
   if(d.flow){document.body._flow=d.flow;wireFlow()}
   if(d.calc)wireCalc(d.calc);

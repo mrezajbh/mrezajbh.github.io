@@ -27,6 +27,14 @@ const src=(k,use)=>({...S[k],use});
 // My own LinkedIn posts on each unit: the post's own headline and its public address (read on LinkedIn, 20 Dec 2026).
 const li=(t,slug)=>[t,"https://www.linkedin.com/posts/mohammadreza-jahanbakhsh-9972001a7_"+slug];
 
+/* ---------- streams for the picture above the inputs (stage.js) ----------
+   src: [path, molecule, mol/s]; end: what happens when a molecule reaches the end of its path (k = molecule, go = send one on, m = counters).
+   Every rule keeps the molar ratios of the reaction or of the split, so the numbers of molecules drawn follow the balance. */
+const mols=(kgph,Mw)=>kgph/Mw/3.6;                              // kg/h -> mol/s
+const add=(m,k,x)=>{m[k]=(m[k]||0)+x};
+const take=(m,k,x=1)=>{if((m[k]||0)<x-1e-9)return false;m[k]-=x;return true};
+const oneIn=y=>`1 in ${sg(1/y,2)} is CO₂`;
+
 /* ---------- cached curves ---------- */
 const memo=new Map();
 const cached=(k,f)=>{if(!memo.has(k))memo.set(k,f());return memo.get(k)};
@@ -54,7 +62,7 @@ const plant={id:"plant",n:"Wind and solar to fuel",c:"var(--t-energy)",stop:"sit
   const h2=P*1000/v.sec,h2o=h2*M.STO.h2oPerH2,o2=h2*M.STO.o2PerH2,eff=M.H2_HHV/v.sec;
   const me=v.prod==="meoh",prod=me?h2/M.STO.h2PerMeOH:h2/M.STO.h2PerNH3,feed=me?prod*M.STO.co2PerMeOH:prod*M.STO.n2PerNH3;
   const pn=me?"Methanol":"Ammonia",fn=me?"CO₂":"Nitrogen",wOut=me?prod*M.MW.H2O/M.MW.CH3OH:0;
-  const vs=range(0,15,61),wp=cp=>vs.map(x=>[x,M.windPower({v:x,D:v.D,cp,n:v.n})]);
+  const nH=mols(h2,M.MW.H2),vs=range(0,15,61),wp=cp=>vs.map(x=>[x,M.windPower({v:x,D:v.D,cp,n:v.n})]);
   return {
    tiles:[
     {l:"Power",v:sg(P,3),u:"MW",s:`wind ${sg(Pw,3)} MW, solar ${sg(Ps,3)} MW`},
@@ -69,6 +77,13 @@ const plant={id:"plant",n:"Wind and solar to fuel",c:"var(--t-energy)",stop:"sit
     x:{l:"Wind speed (m/s)",min:0,max:15,d:1},y:{l:"Power (MW)",min:0,d:1},
     lines:[{n:`Cp = ${fx(v.cp,2)}`,c:0,pts:wp(v.cp)},{n:"Betz limit, Cp = 16/27",c:1,pts:wp(M.BETZ)}],
     now:{x:v.v,y:Pw,l:`${sg(Pw,3)} MW`}}],
+   stage:{scene:"plant",top:nH,spin:v.n>0?14*v.v/v.D:0,
+    src:[["h2o","h2o",nH],["e1","e",P>0?2*nH*Pw/P:0],["e2","e",P>0?2*nH*Ps/P:0],["feed",me?"co2":"n2",mols(feed,me?M.MW.CO2:M.MW.N2)]],
+    end:{h2o(k,go,m){add(m,"w",1);if(!take(m,"w",2))return;go("o2","o2");go("h2","h2");go("h2","h2",.4)},   // 2 H2O -> 2 H2 + O2
+     h2(k,go,m){add(m,"h",1);this.make(go,m)},feed(k,go,m){add(m,"f",1);this.make(go,m)},
+     make(go,m){while(m.h>=3&&m.f>=1){m.h-=3;m.f-=1;if(me){go("prod","ch3oh",.5);go("prod","h2o",.9)}else{go("prod","nh3",.5);go("prod","nh3",.9)}}}},
+    tags:[["wind","c dk",[["","Wind",sg(Pw,3),"MW"]]],["sun","c dk",[["","Solar",sg(Ps,3),"MW"]]],["h2o","l big dk",[["h2o","H₂O",...flow(h2o)]]],["o2","c big dk",[["o2","O₂",...flow(o2)]]],["h2l","r st dk",[["h2","H₂",...flow(h2)]]],
+     ["feed","r st big dk",[me?["co2","CO₂",...flow(feed)]:["n2","N₂",...flow(feed)]]],["prod","r st dk",[me?["ch3oh","CH₃OH",...flow(prod)]:["nh3","NH₃",...flow(prod)]]]]},
    eqs:[
     {l:"Wind power",e:"P = ½ · ρ · (π D² / 4) · v³ · Cp,  ρ = 1.225 kg/m³",v:`${sg(Pw,3)} MW`},
     {l:"Betz limit",e:"Cp ≤ 16/27",v:fx(M.BETZ,3)},
@@ -99,7 +114,7 @@ const pem={id:"pem",n:"PEM electrolyzer",c:"var(--t-h2)",stop:"pem",
    {id:"N",l:"Cells",u:"",min:1,max:200,step:1,def:100,d:0}]}],
  run(v){
   const Tc=+v.T,r=M.pemwe({j:v.j,Tc}),s=M.stack({U:r.U,j:v.j,area_cm2:v.A,cells:v.N}),T=Tc+273.15,L=M.LISO;
-  const [pw,pu]=power(s.P),[hw,hu]=power(s.heat);
+  const [pw,pu]=power(s.P),[hw,hu]=power(s.heat),nH=mols(s.h2,M.MW.H2);
   return {
    tiles:[
     {l:"Cell voltage",v:fx(r.U,3),u:"V"},
@@ -116,6 +131,11 @@ const pem={id:"pem",n:"PEM electrolyzer",c:"var(--t-h2)",stop:"pem",
     lines:[{n:"Model, 60 °C",c:0,pts:pemCurve(60)},{n:"Model, 80 °C",c:1,pts:pemCurve(80)}],
     dots:[{n:`Measured, ${Tc} °C`,c:Tc===60?0:1,shape:"d",pts:[[1,Tc===60?1.786:1.766]]}],
     now:{x:v.j,y:r.U,l:`${fx(r.U,3)} V`}}],
+   stage:{scene:"pem",top:nH,src:[["h2o","h2o",nH],["e_in","e",2*nH]],
+    end:{h2o(k,go,m){add(m,"w",1);if(!take(m,"w",2))return;go("o2","o2");for(let i=0;i<4;i++){go("hp","hp",i*.11);go("e_out","e",i*.13)}return true},   // 2 H2O -> O2 + 4 H+ + 4 e-
+     hp(k,go,m){add(m,"h",1);if(!take(m,"h",2))return;go("h2","h2");return true}},                                                                  // 2 H+ + 2 e- -> H2
+    tags:[["h2o","l",[["h2o","H₂O",...flow(s.h2o)]]],["o2","l",[["o2","O₂",...flow(s.o2)]]],["h2","r",[["h2","H₂",...flow(s.h2)]]],["power","c",[["","Electricity",pw,pu]]],["heat","s",[["","Heat",hw,hu]]],
+     [".315","p",[["","Anode","",""]]],[".5","p",[["","Membrane","",""]]],[".69","p",[["","Cathode","",""]]]]},
    bars:[{id:"split",t:"Where the cell voltage comes from",sub:`At ${fx(v.j,2)} A/cm² and ${Tc} °C`,unit:"V",d:3,
     parts:[{n:"Open-circuit voltage",v:r.Voc,c:0},{n:"Anode activation",v:r.Va,c:1},{n:"Cathode activation",v:r.Vc,c:2},{n:"Membrane, ohmic",v:r.Vohm,c:3}]}],
    eqs:[
@@ -159,7 +179,7 @@ const fc={id:"fc",n:"PEM fuel cell",c:"var(--t-h2)",
  run(v){
   const T=v.T+273.15,o={T,pH2:v.pH2,pO2:v.pO2,lambda:v.lam},r=M.pemfc({j:v.j,...o}),s=M.fcStack({V:r.V,j:v.j,cells:v.N});
   const js=range(0.02,1.4,70),cur=js.map(j=>{const q=M.pemfc({j,...o});return [j,q.V,q.pd]});
-  const [pw,pu]=power(s.P),[hw,hu]=power(s.heat),o2=s.h2*M.STO.o2PerH2,ok=r.V>0;
+  const [pw,pu]=power(s.P),[hw,hu]=power(s.heat),o2=s.h2*M.STO.o2PerH2,ok=r.V>0,nF=mols(s.h2Feed,M.MW.H2);
   const cH2=v.pH2/(1.09e6*Math.exp(77/T)),cO2=v.pO2/(5.08e6*Math.exp(-498/T)),xi2=0.00286+0.0002*Math.log(M.AMPH.A)+4.3e-5*Math.log(cH2);
   return {
    warn:ok?null:"At this point the losses exceed the Nernst voltage, so the cell delivers no power. Lower the current density.",
@@ -177,6 +197,12 @@ const fc={id:"fc",n:"PEM fuel cell",c:"var(--t-h2)",
      lines:[{n:"Cell voltage",c:0,pts:cur.map(p=>[p[0],p[1]])}],now:{x:v.j,y:r.V,l:`${fx(r.V,3)} V`}},
     {id:"pd",t:"Power density",sub:"Cell voltage times current density",x:{l:"Current density (A/cm²)",min:0,max:1.5,d:2},y:{l:"Power density (W/cm²)",min:0,d:3},
      lines:[{n:"Power density",c:0,pts:cur.map(p=>[p[0],p[2]])}],now:{x:v.j,y:r.pd,l:`${fx(r.pd,3)} W/cm²`}}],
+   stage:{scene:"fc",top:nF,lit:ok,glow:Math.min(1,Math.log10(1+Math.max(0,s.P)*3)/1.6),src:[["h2","h2",nF],["o2","o2",nF*M.AMPH.uF/2]],
+    end:{h2(k,go,m){add(m,"a",M.AMPH.uF);if(!take(m,"a")){go("h2x","h2");return}go("hp","hp");go("hp","hp",.14);go("e_out","e");go("e_out","e",.16);return true},   // 95% react: H2 -> 2 H+ + 2 e-
+     e_out(k,go){go("e_in","e")},hp(k,go,m){add(m,"h",1);this.make(go,m)},o2(k,go,m){add(m,"o",1);this.make(go,m)},
+     make(go,m){while(m.h>=4&&m.o>=1){m.h-=4;m.o-=1;go("h2o","h2o");go("h2o","h2o",.35)}}},                                                                     // O2 + 4 H+ + 4 e- -> 2 H2O
+    tags:[["h2","l",[["h2","H₂",...flow(s.h2Feed)]]],["h2x","l",[["h2","H₂ unreacted",...flow(s.h2Feed-s.h2)]]],["o2","r",[["o2","O₂",...flow(o2)]]],["h2o","r",[["h2o","H₂O",...flow(s.h2o)]]],["power","s",[["","Electricity",ok?pw:"–",pu]]],["heat","s",[["","Heat",hw,hu]]],
+     [".315","p",[["","Anode","",""]]],[".5","p",[["","Membrane","",""]]],[".69","p",[["","Cathode","",""]]]]},
    bars:ok?[{id:"split",t:"Where the Nernst voltage goes",sub:`At ${fx(v.j,2)} A/cm² and ${fx(v.T,0)} °C`,unit:"V",d:3,
     parts:[{n:"Cell voltage",v:r.V,c:0},{n:"Activation loss",v:r.act,c:1},{n:"Ohmic loss",v:r.ohm,c:2},{n:"Concentration loss",v:r.conc,c:3}]}]:[],
    eqs:[
@@ -252,6 +278,11 @@ const mw={id:"mw",n:"Microwave plasma",c:"var(--t-plasma)",stop:"mw",
     {l:"Equilibrium constant",e:"Kp of CO₂ ⇌ CO + ½ O₂ from the NASA polynomials",v:`${sg(M.Kp1(T),3)} bar½`},
     {l:"Energy efficiency",e:"η = χ · ΔH° / (heat put into the gas per mol CO₂)",v:`${pc(r.eff,1)}%`},
     {l:"Specific energy input",e:"1 kJ/L = 0.254 eV per molecule (24.5 L/mol)",v:`${fx(sei,2)} kJ/L`}],
+   stage:{scene:"mw",top:nIn/3600,glow:Math.min(1,Math.max(0,(T-1600)/2600)),src:[["in","co2",nIn/3600]],
+    end:{in(k,go,m){add(m,"c",r.xHot);add(m,"o2",r.hot.O2);add(m,"o",r.hot.O);go("hot",take(m,"c")?"co":"co2");while(take(m,"o2"))go("hot","o2",.2);while(take(m,"o"))go("hot","o",.3)},        // hot zone: CO, O2 and O of the model
+     hot(k,go,m){if(k!=="co"&&k!=="co2")return;add(m,"e",r.xEnd);add(m,"p",r.end.O2);go("out",take(m,"e")?"co":"co2");while(take(m,"p"))go("out","o2",.25)}},                               // after cooling: what is left of them
+    tags:[["in","l",[["co2","CO₂",...flow(nIn*M.MW.CO2/1000)]]],["power","s",[["","Heat into the gas",pw,pu]]],[".51","p",[["","Hot zone",fx(T,0),"K"]]],[".77","p",[["","Cooling",sci(q,2),"K/s"]]],
+     ["out","r",[["co","CO",...flow(co)],["o2","O₂",...flow(o2)],["co2","CO₂",...flow(co2)]]]]},
    notes:["Rate constants use cm³, mol, s and cal, with R = 1.9872 cal/(mol·K). Reverse rates follow from the equilibrium constants.",
     "Check against the thermal benchmark of the review: at 2000 K the model gives 1.5% conversion and 4.5% efficiency (review: 1.5% and 4.4%); at 3500 K it gives 80% and 47% (review: 80% and 47%)."]};
  },
@@ -288,6 +319,13 @@ const ga={id:"ga",n:"Gliding arc",c:"var(--t-plasma)",
     {l:"CO produced",v:flow(co)[0],u:flow(co)[1]},
     {l:"Conversion ceiling",v:fx(100*f,0),u:"%",s:"if all gas in the arc converts"}],
    balance:{in:[["CO₂",...flow(m.nIn*M.MW.CO2/1000)],["Plasma power",...power(v.P/1000)]],out:[["CO",...flow(co)],["O₂",...flow(m.nIn*x/2*M.MW.O2/1000)],["CO₂ not converted",...flow(m.nIn*(1-x)*M.MW.CO2/1000)]]},
+   stage:{scene:v.geo==="gap"?"ga-gap":"ga-flat",top:m.nIn/3600,glow:Math.min(1,Math.log10(v.P/50)/1.6),src:[["in","co2",m.nIn/3600]],
+    end:{in(k,go,c){if(v.geo==="gap"){go("vor",k);return}this.vor(k,go,c)},
+     vor(k,go,c){add(c,"f",f);if(!take(c,"f")){c.b=!c.b;go(v.geo==="gap"?"by":c.b?"by1":"by2","co2");return}     // this share of the gas passes the arc
+      add(c,"x",v.xa/100);if(take(c,"x")){go("arc","co2",0,"co");add(c,"o",.5);if(take(c,"o"))go("arc","o2",.5)}else go("arc","co2")},
+     arc(k,go){go("out",k)},by(k,go){go("out",k)},by1(k,go){go("out",k)},by2(k,go){go("out",k)}},
+    tags:[["in","l",[["co2","CO₂",...flow(m.nIn*M.MW.CO2/1000)]]],["power",v.geo==="gap"?"e st":"s",[["","Plasma power",...power(v.P/1000)]]],[".5","p",[["","Gas through the arc",fx(100*f,0),"%"]]],
+     ["out","r",[["co","CO",...flow(co)],["o2","O₂",...flow(m.nIn*x/2*M.MW.O2/1000)],["co2","CO₂",...flow(m.nIn*(1-x)*M.MW.CO2/1000)]]]]},
    charts:[{id:"map",t:"Energy efficiency against conversion",sub:`At ${fx(m.sei,2)} kJ/L, the efficiency rises in a straight line with conversion`,x:{l:"Overall CO₂ conversion (%)",min:0,max:50,d:1},y:{l:"Energy efficiency (%)",min:0,max:100,d:1},
     lines:[{n:"This power and flow",c:0,pts:range(0,100*xMax,21).map(c=>[c,c*DH_REV/m.seiMol])}],
     refs:[{y:60,l:"Efficiency target, 60%"},{x:100*f,l:`Gas through the arc, ${fx(100*f,0)}%`}],
@@ -335,6 +373,11 @@ const dbd={id:"dbd",n:"DBD plasma",c:"var(--t-plasma)",stop:"dbd",
     {l:"Hydrogen bound",v:flow(a.mNH3*a.h2PerKg)[0],u:flow(a.mNH3*a.h2PerKg)[1],s:"0.178 kg per kg ammonia"}],
    balance:{in:[["Hydrogen in the feed",...flow(a.nH2*M.MW.H2)],["Nitrogen in the feed",...flow(a.nN2*M.MW.N2)],["Plasma power",pw,pu]],
     out:[["Ammonia",...flow(a.mNH3)],["Unconverted gas to recycle",...flow((1-v.X/100)*(a.nH2*M.MW.H2+a.nN2*M.MW.N2))]]},
+   stage:{scene:"dbd",top:(a.nH2+a.nN2)/3.6,glow:Math.min(1,Math.max(.1,Math.log10(a.P/5)/2.6)),src:[["in","h2",a.nH2/3.6],["in","n2",a.nN2/3.6]],
+    end:{in(k,go,m){if(k==="h2"){add(m,"h",v.X/100);if(take(m,"h"))add(m,"a",2/3);else go("mid",k);while(take(m,"a"))go("mid","nh3")}else{add(m,"n",v.X/100);if(!take(m,"n"))go("mid",k)}},   // N2 + 3 H2 -> 2 NH3 for the converted share
+     mid(k,go){go(k==="nh3"?"nh3":"rec",k,.9)}},
+    tags:[["in","l",[["h2","H₂",...flow(a.nH2*M.MW.H2)],["n2","N₂",...flow(a.nN2*M.MW.N2)]]],["power","e st",[["","Plasma power",pw,pu]]],[".4","p",[["","Reduced field in the gap",sg(rf.Td,3),"Td"]]],
+     ["rec","r",[["","To recycle",...flow((1-v.X/100)*(a.nH2*M.MW.H2+a.nN2*M.MW.N2))]]],["nh3","r",[["nh3","NH₃",...flow(a.mNH3)]]]]},
    charts:[{id:"ec",t:"Plasma energy per kg of ammonia",sub:`At ${fx(v.sei,1)} kJ/L; the vertical scale is logarithmic`,x:{l:"Single-pass conversion (%)",min:0,max:30,d:1},y:{l:"Energy (kWh/kg NH₃)",min:1,max:2000,log:true,d:1},
     lines:[{n:"Plasma energy",c:0,pts:range(1,30,59).map(X=>[X,ecAt(X/100)])}],
     refs:[{y:LHV,l:"Heating value of ammonia, 5.17 kWh/kg"}],now:{x:v.X,y:a.ec,l:`${sg(a.ec,3)} kWh/kg`}}],
@@ -383,6 +426,9 @@ const cc={id:"cc",n:"CO₂ capture",c:"var(--t-co2)",stop:"col",
     {l:"CO₂ in the treated gas",v:yb,u:ybu},
     {l:"CO₂ product stream",v:sg(n/o.purity,3),u:"kmol/h",s:`${fx(v.pur,1)}% CO₂`}],
    balance:{in:[["Feed gas",sg(F,3),"kmol/h"],["CO₂ in the feed",...flow(F*y*M.MW.CO2)],["Work, at least",pw,pu]],out:[["CO₂ captured",...flow(m)],["CO₂ in the treated gas",...flow(F*y*(1-o.capture)*M.MW.CO2)]]},
+   stage:{scene:"cc",top:F/3.6,note:"The rest of the feed gas is drawn as nitrogen. The numbers of molecules follow the molar flows; sizes and speeds are not to scale.",src:[["in","n2",F*(1-y)/3.6],["in","co2",F*y/3.6]],
+    end:{in(k,go,m){if(k!=="co2"){go("col",k);return}add(m,"c",o.capture);if(!take(m,"c")){go("col",k);return}go("co2",k,2.2);add(m,"i",1/o.purity-1);while(take(m,"i"))go("co2","n2",2.6)},col(k,go){go("lean",k)}},   // the captured share leaves over the second column
+    tags:[["in","l",[["co2","CO₂",...yTxt(y)],["","",oneIn(y),""]]],["lean","r",[["","Treated gas",yb,ybu+" CO₂"]]],["co2","r",[["co2","CO₂",...flow(m)]]],["work","s st big",[["","Work, at least",pw,pu]]]]},
    charts:[{id:"wmin",t:"Minimum work against CO₂ content",sub:`At ${fx(v.cap,0)}% capture, ${fx(v.pur,1)}% purity and ${fx(v.T,0)} °C; the horizontal scale is logarithmic`,
     x:{l:"CO₂ in the feed gas",min:4e-4,max:0.3,log:true,f:x=>yTxt(x).join(x<0.000995?" ":"")},y:{l:"Minimum work (kJ/mol CO₂)",min:0,d:1},
     lines:[{n:"Minimum work",c:0,pts:ys.map(x=>[x,M.minWork({y:x,...o}).perMol])}],now:{x:y,y:r.perMol,l:`${fx(r.perMol,1)} kJ/mol`}}],
