@@ -33,7 +33,7 @@ const cached=(k,f)=>{if(!memo.has(k))memo.set(k,f());return memo.get(k)};
 const range=(a,b,n)=>Array.from({length:n},(_,i)=>a+(b-a)*i/(n-1));
 
 /* =========================================================== 1. wind and solar to fuel */
-const plant={id:"plant",n:"Wind and solar to fuel",c:"#f5d547",stop:"site",
+const plant={id:"plant",n:"Wind and solar to fuel",c:"var(--t-energy)",stop:"site",
  kick:"Mass and energy balance",
  lede:"Wind and solar power feed an electrolyzer, and the hydrogen is bound to CO₂ or to nitrogen. Power follows the rotor-disc and module-area formulas, hydrogen follows the energy use you set, and the product follows stoichiometry.",
  groups:[
@@ -87,7 +87,7 @@ const plant={id:"plant",n:"Wind and solar to fuel",c:"#f5d547",stop:"site",
 
 /* =========================================================== 2. PEM electrolyzer */
 const pemCurve=Tc=>cached("pem"+Tc,()=>range(0.02,2,100).map(j=>[j,M.pemwe({j,Tc}).U]));
-const pem={id:"pem",n:"PEM electrolyzer",c:"#4ea3ff",stop:"pem",
+const pem={id:"pem",n:"PEM electrolyzer",c:"var(--t-h2)",stop:"pem",
  kick:"Cell model, scaled to a stack",
  lede:"A proton exchange membrane cell splits water into hydrogen and oxygen. The cell voltage is the open-circuit voltage plus the activation losses at both electrodes and the ohmic loss in the membrane; hydrogen, water and oxygen follow Faraday's law.",
  groups:[
@@ -145,7 +145,7 @@ const pem={id:"pem",n:"PEM electrolyzer",c:"#4ea3ff",stop:"pem",
   li("A dataset of 5,000 simulated data points for a PEM electrolyzer","electrolyzer-hydrogen-energy-activity-7197269638143971328-sNse")]};
 
 /* =========================================================== 3. PEM fuel cell */
-const fc={id:"fc",n:"PEM fuel cell",c:"#9fd0ff",
+const fc={id:"fc",n:"PEM fuel cell",c:"var(--t-h2)",
  kick:"Semi-empirical cell model",
  lede:"A proton exchange membrane fuel cell turns hydrogen and oxygen into electricity, water and heat. The cell voltage is the Nernst voltage minus the activation, ohmic and concentration losses of the Amphlett model.",
  groups:[
@@ -204,7 +204,7 @@ const fc={id:"fc",n:"PEM fuel cell",c:"#9fd0ff",
 const eqCurve=p=>cached("eq"+p,()=>range(1000,5000,81).map(T=>[T,100*M.co2Equilibrium(T,p).a]));
 const limCurve=p=>cached("lim"+p,()=>range(1500,5000,71).map(T=>[T,100*M.thermalLimit(T,p).eff]));
 const tauTxt=s=>s>=1e-3?[sg(s*1e3,3),"ms"]:[sg(s*1e6,3),"µs"];
-const mw={id:"mw",n:"Microwave plasma",c:"#ffb347",stop:"mw",
+const mw={id:"mw",n:"Microwave plasma",c:"var(--t-plasma)",stop:"mw",
  kick:"Thermal CO₂ splitting with quench",
  lede:"CO₂ passes a hot zone at the gas temperature you set and is then cooled. The model follows CO₂, CO, O and O₂ with three reactions of GRI-Mech 3.0, so it shows how much of the CO survives the cooling. It is thermal chemistry only.",
  groups:[
@@ -265,7 +265,7 @@ const mw={id:"mw",n:"Microwave plasma",c:"#ffb347",stop:"mw",
 
 /* =========================================================== 5. gliding arc */
 const DH_REV=283; // kJ/mol, the value of the review
-const ga={id:"ga",n:"Gliding arc",c:"#a08bff",
+const ga={id:"ga",n:"Gliding arc",c:"var(--t-plasma)",
  kick:"Process metrics",
  lede:"In a gliding arc only part of the gas passes through the arc. Set the power, the flow and the conversion of the gas that does pass; the bench gives the overall conversion, the specific energy input and the energy efficiency with the definitions of the plasma literature.",
  groups:[
@@ -307,7 +307,7 @@ const ga={id:"ga",n:"Gliding arc",c:"#a08bff",
  posts:[li("A course on plasma gas conversion for CCU by Annemie Bogaerts","capture-academy-activity-7399120050282115072-EDWo")]};
 
 /* =========================================================== 6. DBD plasma */
-const dbd={id:"dbd",n:"DBD plasma",c:"#ff7a3d",stop:"dbd",
+const dbd={id:"dbd",n:"DBD plasma",c:"var(--t-plasma)",stop:"dbd",
  kick:"Reduced field and ammonia loop",
  lede:"Two calculations from my own codes. The first gives the reduced electric field in a discharge gap, the quantity that sets the electron kinetics. The second is the mass and energy balance of a plasma ammonia loop on the design basis of my polygeneration study.",
  groups:[
@@ -359,7 +359,7 @@ const dbd={id:"dbd",n:"DBD plasma",c:"#ff7a3d",stop:"dbd",
 
 /* =========================================================== 7. CO2 capture */
 const yTxt=y=>y<0.000995?[String(+(y*1e6).toPrecision(2)),"ppm"]:[String(+(100*y).toPrecision(2)),"%"];
-const cc={id:"cc",n:"CO₂ capture",c:"#2fd3c4",stop:"col",
+const cc={id:"cc",n:"CO₂ capture",c:"var(--t-co2)",stop:"col",
  kick:"Thermodynamic minimum",
  lede:"The least work any process needs to take CO₂ out of a gas, from the Gibbs energy of mixing of ideal gases. It shows why capture from air costs more work per molecule than capture from flue gas, and it sets the floor under every capture process.",
  groups:[

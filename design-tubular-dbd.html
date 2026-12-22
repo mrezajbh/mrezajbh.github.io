@@ -3,12 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<script>document.documentElement.classList.replace("no-js","js")</script>
+<meta name="theme-color" content="#f3f4f6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1114" media="(prefers-color-scheme: dark)">
+<script>(function(d){d.classList.replace("no-js","js");try{var t=localStorage.getItem("theme");if(t==="dark"||t==="light")d.dataset.theme=t}catch(e){}})(document.documentElement)</script>
 <title>Tubular DBD reactor with slim threaded gas ports · CAD lab · Mohammadreza Jahanbakhsh</title>
 <meta name="description" content="Printed inlet and outlet adapters for a 17 mm quartz tube, with direct-contact rounded internal threads that grip 6.35 mm PFA gas tubing. Includes the earlier port iterations.">
 <link rel="canonical" href="https://mrezajbh.dk/design-tubular-dbd.html">
 <meta property="og:url" content="https://mrezajbh.dk/design-tubular-dbd.html">
-<meta name="theme-color" content="#070b10">
 <meta property="og:site_name" content="Mohammadreza Jahanbakhsh">
 <meta property="og:title" content="Tubular DBD reactor with slim threaded gas ports · CAD lab · Mohammadreza Jahanbakhsh">
 <meta property="og:description" content="Printed inlet and outlet adapters for a 17 mm quartz tube, with direct-contact rounded internal threads that grip 6.35 mm PFA gas tubing. Includes the earlier port iterations.">
@@ -22,9 +23,7 @@
 <link rel="icon" href="assets/img/favicon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 <link rel="alternate" type="application/atom+xml" title="Posts by Mohammadreza Jahanbakhsh" href="feed.xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preload" href="assets/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/site.css">
 <script type="application/ld+json">[
  {
@@ -92,19 +91,22 @@
 </head>
 <body data-page="design" data-id="tubular-dbd">
 <a class="skip" href="#main">Skip to content</a>
-<header class="hdr" id="hdr"><!--pre--><div class="in">
- <a class="logo" href="index.html" aria-label="Home"><span class="mk">MRJ</span><span class="nm">M. Jahanbakhsh<small>PLASMA · H2 · CO2</small></span></a>
- <button class="menu" aria-expanded="false" aria-controls="nav" aria-label="Menu"><span></span><span></span><span></span></button>
- <nav class="nav" id="nav" aria-label="Main"><a href="index.html">Home</a><a href="about.html">About</a><a href="research.html">Research</a><a href="projects.html">Projects</a><a href="designs.html" aria-current="page">CAD lab</a><a href="publications.html">Publications</a><a href="posts.html">Posts</a><a href="contact.html">Contact</a><a class="cv" href="cv.html">CV</a></nav>
+<header class="hdr over" id="hdr"><!--pre--><div class="in">
+ <a class="logo" href="index.html" aria-label="Mohammadreza Jahanbakhsh, home page"><img src="assets/img/favicon.svg" alt="" width="36" height="36"><span class="fn">Mohammadreza Jahanbakhsh</span><span class="sn">M. Jahanbakhsh</span></a>
+ <nav class="nav" id="nav" aria-label="Main"><a href="index.html" class="home">Home</a><a href="research.html">Research</a><a href="projects.html">Projects</a><a href="publications.html">Publications</a><a href="designs.html" aria-current="page">CAD lab</a><a href="posts.html">Posts</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="cv.html">CV</a></nav>
+ <button class="mode" type="button" aria-label="Switch between light and dark"><svg class="moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.6 12.2A7 7 0 0 1 7.8 3.4a7 7 0 1 0 8.8 8.8Z"></path></svg><svg class="sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.6"></circle><path d="M10 1.8v2M10 16.2v2M1.8 10h2M16.2 10h2M4.2 4.2l1.4 1.4M14.4 14.4l1.4 1.4M4.2 15.8l1.4-1.4M14.4 5.6l1.4-1.4"></path></svg></button>
+ <button class="menu" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menu"><span></span><span></span><span></span></button>
 </div><!--/pre--></header>
 <main id="main">
-<div id="dd"><!--pre--><header class="page-hd grid-fade d-hd" style="--c:#b48cff"><div class="wrap">
-   <p class="eyebrow"><a href="designs.html" style="text-decoration:none">CAD lab</a> / Dielectric barrier discharge</p>
-   <h1>Tubular DBD reactor with slim threaded gas ports</h1>
-   <p class="lede">Printed inlet and outlet adapters for a 17 mm quartz tube, with direct-contact rounded internal threads that grip 6.35 mm PFA gas tubing. Includes the earlier port iterations.</p>
-   <p class="d-meta"><span class="tag"><i></i>Own prototype design</span><span class="tag">5 versions</span></p>
-  </div></header>
-  <section class="cadv" aria-label="Interactive CAD model"><div class="wrap">
+<div id="dd"><!--pre--><header class="band d-hd dk" style="--k0:#26548a;--k1:#7d9ac3;--k2:#9eafc5;--c:var(--f-dbd,var(--t-other))">
+   <div class="shot"><img src="assets/img/cad/shot/tubular-dbd.webp" alt="Rendering of the Tubular DBD reactor with slim threaded gas ports CAD model" width="1200" height="900" fetchpriority="high" decoding="async"></div>
+   <div class="wrap in"><div class="txt">
+    <p class="trail"><a href="designs.html">CAD lab</a><span aria-hidden="true">/</span><span>Dielectric barrier discharge</span></p>
+    <h1>Tubular DBD reactor with slim threaded gas ports</h1><p class="lede">Printed inlet and outlet adapters for a 17 mm quartz tube, with direct-contact rounded internal threads that grip 6.35 mm PFA gas tubing. Includes the earlier port iterations.</p>
+    <p class="d-meta"><span class="tag"><i></i>Own prototype design</span><span class="tag">5 versions</span></p>
+    <div class="btns"><a class="btn pri" href="#viewer">Open in 3D <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"></path></svg></a></div>
+   </div></div></header>
+  <section class="cadv sec" id="viewer" aria-label="Interactive CAD model"><div class="wrap">
    <div class="v-wrap noscene" id="vwrap">
     <div class="v-versions" role="group" aria-label="Design versions" hidden=""></div>
     <div class="v-tools" role="toolbar" aria-label="CAD tools">
@@ -116,34 +118,32 @@
     <div class="v-stage"><div class="v-load"><span>Loading CAD</span></div><div class="v-ovl" role="group" aria-label="View actions"><button type="button" data-t="reset" title="Reset the model and the view">Reset</button><button type="button" data-t="shot" title="Save the current view as a PNG image">Save PNG</button><button type="button" data-t="full" title="Show the viewer in full screen">Full screen</button></div></div>
     <aside class="v-side" aria-label="Parts and layers">
      <div class="v-info" hidden="" aria-live="polite"></div>
-     <div class="v-layers" hidden=""><div class="v-th"><b>Layers</b><span class="mono v-sub">show or hide</span></div><div class="v-lb" role="group" aria-label="Layers"></div></div>
-     <div class="v-tree"><div class="v-th"><b>Parts</b><span class="v-count mono"></span></div><input type="search" placeholder="Find a part" aria-label="Find a part"><ul></ul></div>
+     <div class="v-layers" hidden=""><div class="v-th"><b>Layers</b><span class="v-sub">show or hide</span></div><div class="v-lb" role="group" aria-label="Layers"></div></div>
+     <div class="v-tree"><div class="v-th"><b>Parts</b><span class="v-count"></span></div><input type="search" placeholder="Find a part" aria-label="Find a part"><ul></ul></div>
     </aside>
    </div>
-   <p class="v-hint mono">Drag to orbit · right-drag or two fingers to pan · scroll to zoom · click a part to select it · double-click to focus</p>
+   <p class="v-hint">Drag to orbit · right-drag or two fingers to pan · scroll to zoom · click a part to select it · double-click to focus</p>
   </div></section>
   <div class="wrap sec d-body">
    <div class="d-cols">
-    <div><h2 class="mono h-s">Key dimensions</h2><table class="facts"><tbody><tr><th scope="row">Quartz tube sockets</th><td>17 OD / 13.5 ID, with O-ring grooves</td></tr><tr><th scope="row">Gas tube</th><td>Swagelok PFA-T4-047-100: OD 6.35, wall 1.1938, ID 3.9624 mm</td></tr><tr><th scope="row">Socket insertion depth</th><td>25.00 mm</td></tr><tr><th scope="row">Internal thread</th><td>Custom rounded right-hand helix, pitch 1.50, crest radius 0.25 mm</td></tr><tr><th scope="row">Nominal radial interference</th><td>0.075 mm against a 6.35 mm tube</td></tr><tr><th scope="row">Upper port</th><td>OD 11.00 mm; mouth Ø7.50 with a 0.50 mm, 45° chamfer</td></tr><tr><th scope="row">Flow opening at tube stop</th><td>Ø4.00, smooth transition to 4.80 mm</td></tr><tr><th scope="row">Bodies</th><td>Inlet 27,246 mm³ (145 faces), outlet 30,986 mm³ (97 faces); each a valid closed single solid</td></tr></tbody></table></div>
-    <div><h2 class="mono h-s">Design notes</h2><div class="prose"><p>Each body is printed as one solid and the gas tube inserts directly into the port; no separate printed cap or fitting is included. The rounded helix is a new direct-contact prototype, not the earlier 1/8-27 NPT fitting thread.</p><p>The project’s presentation uses these adapters around a quartz tube for a proposed water-splitting experiment. In that animation the tube length, the inner and outer electrodes and the active discharge region are illustrative, because the adapter files do not define a complete electrical assembly.</p><p>The version selector shows the earlier port and body iterations from the same design folder. The inserted tube-port layout names an NS19/26 300 mm straight tube with GL14 head and tail; its caps, compression packs and inserted 6.35 mm tubes are reference parts.</p></div><p class="status"><b>Status</b>Experimental printed fittings. Insertion torque, tube damage, pull-out resistance, leakage, creep and printing tolerances are untested, and no pressure, temperature, service-life or sealing rating is assigned. The animation illustrates the intended concept, not a recorded experiment or a verified hydrogen yield.</p></div>
+    <div><h2 class="h-s first">Key dimensions</h2><table class="facts"><tbody><tr><th scope="row">Quartz tube sockets</th><td>17 OD / 13.5 ID, with O-ring grooves</td></tr><tr><th scope="row">Gas tube</th><td>Swagelok PFA-T4-047-100: OD 6.35, wall 1.1938, ID 3.9624 mm</td></tr><tr><th scope="row">Socket insertion depth</th><td>25.00 mm</td></tr><tr><th scope="row">Internal thread</th><td>Custom rounded right-hand helix, pitch 1.50, crest radius 0.25 mm</td></tr><tr><th scope="row">Nominal radial interference</th><td>0.075 mm against a 6.35 mm tube</td></tr><tr><th scope="row">Upper port</th><td>OD 11.00 mm; mouth Ø7.50 with a 0.50 mm, 45° chamfer</td></tr><tr><th scope="row">Flow opening at tube stop</th><td>Ø4.00, smooth transition to 4.80 mm</td></tr><tr><th scope="row">Bodies</th><td>Inlet 27,246 mm³ (145 faces), outlet 30,986 mm³ (97 faces); each a valid closed single solid</td></tr></tbody></table></div>
+    <div><h2 class="h-s first">Design notes</h2><div class="prose"><p>Each body is printed as one solid and the gas tube inserts directly into the port; no separate printed cap or fitting is included. The rounded helix is a new direct-contact prototype, not the earlier 1/8-27 NPT fitting thread.</p><p>The project’s presentation uses these adapters around a quartz tube for a proposed water-splitting experiment. In that animation the tube length, the inner and outer electrodes and the active discharge region are illustrative, because the adapter files do not define a complete electrical assembly.</p><p>The version selector shows the earlier port and body iterations from the same design folder. The inserted tube-port layout names an NS19/26 300 mm straight tube with GL14 head and tail; its caps, compression packs and inserted 6.35 mm tubes are reference parts.</p></div><p class="status"><b>Status</b>Experimental printed fittings. Insertion torque, tube damage, pull-out resistance, leakage, creep and printing tolerances are untested, and no pressure, temperature, service-life or sealing rating is assigned. The animation illustrates the intended concept, not a recorded experiment or a verified hydrogen yield.</p></div>
    </div>
    
    
    
-   <h2 class="mono h-s">Renders from the design package</h2><div class="renders"><figure class="rv"><a href="assets/img/cad/tubular-dbd/slim-ports.webp"><img src="assets/img/cad/tubular-dbd/slim-ports.webp" alt="Slim gas ports: inlet and outlet with section views of the internal thread" loading="lazy"></a><figcaption>Slim gas ports: inlet and outlet with section views of the internal thread</figcaption></figure><figure class="rv"><a href="assets/img/cad/tubular-dbd/assembled.webp"><img src="assets/img/cad/tubular-dbd/assembled.webp" alt="Presentation assembly (tube length and electrodes illustrative)" loading="lazy"></a><figcaption>Presentation assembly (tube length and electrodes illustrative)</figcaption></figure><figure class="rv"><a href="assets/img/cad/tubular-dbd/exploded.webp"><img src="assets/img/cad/tubular-dbd/exploded.webp" alt="Exploded presentation assembly" loading="lazy"></a><figcaption>Exploded presentation assembly</figcaption></figure><figure class="rv"><a href="assets/img/cad/tubular-dbd/cross-section.webp"><img src="assets/img/cad/tubular-dbd/cross-section.webp" alt="Proposed coaxial discharge, schematic cross-section" loading="lazy"></a><figcaption>Proposed coaxial discharge, schematic cross-section</figcaption></figure></div>
-   <h2 class="mono h-s">Presentation clips</h2><div class="vids"><figure class="rv"><video src="assets/media/tubular-dbd-rotation.mp4" poster="assets/media/tubular-dbd-rotation.webp" muted="" loop="" playsinline="" preload="none" controls=""></video><figcaption>Rotation of the presentation assembly</figcaption></figure><figure class="rv"><video src="assets/media/tubular-dbd-cutaway_flow.mp4" poster="assets/media/tubular-dbd-cutaway_flow.webp" muted="" loop="" playsinline="" preload="none" controls=""></video><figcaption>Intended inlet-to-outlet route (schematic, not CFD)</figcaption></figure><figure class="rv"><video src="assets/media/tubular-dbd-plasma_closeup.mp4" poster="assets/media/tubular-dbd-plasma_closeup.webp" muted="" loop="" playsinline="" preload="none" controls=""></video><figcaption>Plasma close-up (explanatory graphic, not a measured discharge)</figcaption></figure></div>
-   <h2 class="mono h-s">Process bench</h2><ul class="outs"><li><a href="index.html?unit=dbd#bench"><span>Run the numbers: DBD plasma</span><span>calculator →</span></a></li></ul>
-   <h2 class="mono h-s">Files</h2>
-   <ul class="outs"><li><a href="assets/models/slim-threaded-ports.glb" download=""><span>Web 3D model of this design (glTF binary, opens in any glTF viewer)</span><span>.glb ↓</span></a></li></ul>
+   <h2 class="h-s">Renders from the design package</h2><div class="renders"><figure class="rv"><a href="assets/img/cad/tubular-dbd/slim-ports.webp"><img src="assets/img/cad/tubular-dbd/slim-ports.webp" alt="Slim gas ports: inlet and outlet with section views of the internal thread" loading="lazy"></a><figcaption>Slim gas ports: inlet and outlet with section views of the internal thread</figcaption></figure><figure class="rv"><a href="assets/img/cad/tubular-dbd/assembled.webp"><img src="assets/img/cad/tubular-dbd/assembled.webp" alt="Presentation assembly (tube length and electrodes illustrative)" loading="lazy"></a><figcaption>Presentation assembly (tube length and electrodes illustrative)</figcaption></figure><figure class="rv"><a href="assets/img/cad/tubular-dbd/exploded.webp"><img src="assets/img/cad/tubular-dbd/exploded.webp" alt="Exploded presentation assembly" loading="lazy"></a><figcaption>Exploded presentation assembly</figcaption></figure><figure class="rv"><a href="assets/img/cad/tubular-dbd/cross-section.webp"><img src="assets/img/cad/tubular-dbd/cross-section.webp" alt="Proposed coaxial discharge, schematic cross-section" loading="lazy"></a><figcaption>Proposed coaxial discharge, schematic cross-section</figcaption></figure></div>
+   <h2 class="h-s">Presentation clips</h2><div class="vids"><figure class="rv"><video src="assets/media/tubular-dbd-rotation.mp4" poster="assets/media/tubular-dbd-rotation.webp" muted="" loop="" playsinline="" preload="none" controls=""></video><figcaption>Rotation of the presentation assembly</figcaption></figure><figure class="rv"><video src="assets/media/tubular-dbd-cutaway_flow.mp4" poster="assets/media/tubular-dbd-cutaway_flow.webp" muted="" loop="" playsinline="" preload="none" controls=""></video><figcaption>Intended inlet-to-outlet route (schematic, not CFD)</figcaption></figure><figure class="rv"><video src="assets/media/tubular-dbd-plasma_closeup.mp4" poster="assets/media/tubular-dbd-plasma_closeup.webp" muted="" loop="" playsinline="" preload="none" controls=""></video><figcaption>Plasma close-up (explanatory graphic, not a measured discharge)</figcaption></figure></div>
+   <div class="d-end"><section class="sect"><h2>Process bench</h2><ul class="outs"><li><a href="index.html?unit=dbd#bench"><span>Run the numbers: DBD plasma</span><span>Open the calculator</span></a></li></ul></section><section class="sect"><h2>Files</h2><div><ul class="outs"><li><a href="assets/models/slim-threaded-ports.glb" download=""><span>Web 3D model of this design (glTF binary, opens in any glTF viewer)</span><span>Download .glb</span></a></li></ul></div></section></div>
   </div><!--/pre--></div>
 <div class="wrap rel-posts" id="relposts"><!--posts:rel--><!--/posts:rel--></div>
-<div class="wrap pg-end" id="pg"><!--pre--><nav class="pager" aria-label="More designs"><a href="design-mw-co2-plasma.html"><small>← Previous</small><b>2.45 GHz microwave CO2 plasma torch with O2 membrane</b></a><a href="design-dbd-module-rev2.html" style="text-align:right"><small>Next →</small><b>18-cell DBD discharge module, Rev 2</b></a></nav><!--/pre--></div>
+<div class="wrap pg-end" id="pg"><!--pre--><nav class="pager" aria-label="More designs"><a href="design-mw-co2-plasma.html"><span class="pic"><img src="assets/img/cad/thumbs/mw-co2-plasma.webp" alt="" width="800" height="600" loading="lazy" decoding="async"></span><span><small>Previous design</small><b>2.45 GHz microwave CO2 plasma torch with O2 membrane</b></span></a><a href="design-dbd-module-rev2.html"><span class="pic"><img src="assets/img/cad/thumbs/dbd-module-rev2.webp" alt="" width="800" height="600" loading="lazy" decoding="async"></span><span><small>Next design</small><b>18-cell DBD discharge module, Rev 2</b></span></a></nav><!--/pre--></div>
 </main>
 <footer class="ftr" id="ftr"><!--pre--><div class="wrap in">
- <div><b style="color:var(--ink)">Mohammadreza Jahanbakhsh</b><br>PhD Fellow, University of Southern Denmark (SDU)<br>Sønderborg, Denmark</div>
- <nav aria-label="Footer"><a href="index.html">Home</a><a href="about.html">About</a><a href="research.html">Research</a><a href="projects.html">Projects</a><a href="designs.html">CAD lab</a><a href="publications.html">Publications</a><a href="posts.html">Posts</a><a href="contact.html">Contact</a><a href="cv.html">CV</a></nav>
+ <div><b>Mohammadreza Jahanbakhsh</b><br>PhD Fellow, University of Southern Denmark (SDU)<br>Sønderborg, Denmark</div>
+ <nav aria-label="Footer"><a href="index.html">Home</a><a href="research.html">Research</a><a href="projects.html">Projects</a><a href="publications.html">Publications</a><a href="designs.html">CAD lab</a><a href="posts.html">Posts</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="cv.html">CV</a></nav>
  <nav aria-label="Profiles"><a href="https://www.linkedin.com/in/mohammadreza-jahanbakhsh-9972001a7" rel="me noopener">LinkedIn</a><a href="https://scholar.google.com/citations?user=gFLbyOYAAAAJ&amp;hl=en" rel="me noopener">Google Scholar</a><a href="https://orcid.org/0000-0001-5876-6189" rel="me noopener">ORCID</a><a href="https://www.researchgate.net/profile/Mohammad-Jahanbakhsh-2" rel="me noopener">ResearchGate</a><a href="https://github.com/mrezajbh" rel="me noopener">GitHub</a></nav>
- <div class="mono" style="flex-basis:100%">© 2026 Mohammadreza Jahanbakhsh · CAD models converted from the original STEP assemblies · 3D built with three.js</div>
+ <div class="fine">© 2026 Mohammadreza Jahanbakhsh. The CAD models are converted from the original STEP assemblies. Pictures rendered with Blender, live 3D with three.js.</div>
 </div><!--/pre--></footer>
 <script type="module" src="assets/js/site.js"></script>
 </body>

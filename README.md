@@ -3,11 +3,11 @@
 Personal website of Mohammadreza Jahanbakhsh. Static site on GitHub Pages. Page text is rendered from `assets/js/data.js` and `assets/js/designs.js`, and the same text is also stored in the HTML for search engines (see below).
 
 ## Pages
-- `index.html`: home: the 3D lab, the process bench (calculators for seven units), intro, research themes, selected projects, latest articles, a link to the CAD lab
+- `index.html`: home: the model plant (live 3D, twelve stops), about, research themes, the process bench (calculators for seven units), selected projects, latest articles and posts, the CAD line-up, contact
 - `about.html`, `research.html`, `projects.html`, `publications.html`, `contact.html`
 - `project-<project id>.html`: one page per project, filled from data (`project.html?id=<project id>` forwards to it)
 - `cv.html`: the full printable CV (ATS-friendly)
-- `designs.html`: the CAD lab, a 3D carousel and a gallery of reactor designs
+- `designs.html`: the CAD lab, a line-up of all reactor designs at one scale and a card for each
 - `design-<design id>.html`: interactive CAD viewer for one design (parts tree, explode, section, X-ray, notes, dimensions, versions); `design.html?id=<design id>` forwards to it
 - `posts.html`: the Posts page; `post-<slug>.html`: one page per published post; `feed.xml`: Atom feed of the posts
 
@@ -19,32 +19,43 @@ All text lives in `assets/js/data.js`. To add a project, copy one object in the 
 - `results`: key figures shown as tiles
 - `outputs`: `[label, url]` pairs (papers, code)
 - `sections`: the detailed write-up, `{h: "Heading", p: ["Paragraph"], img: "assets/img/file.jpg", cap: "Caption"}`
-- `model`: illustrative 3D model on the project page: `dbd`, `mw`, `pem`, `col` or `none` (a project linked from a design's `project` field shows that real CAD instead)
+
+A new project also needs a picture, see "Pictures".
 
 ## CAD designs
-Each design is one object in `assets/js/designs.js`: `id`, `nick` (short name for the CAD lab carousel), `family` (dbd, gad, mw), `title`, `kind`, `short`, `model` (`glb`, `lite`, optional `glass`/`ghost`/`screen` name patterns, `layers`, pinned `notes`, preferred `view`), `facts`, `notes`, `status`, `sources`, `renders`, and optional `versions`, `flow`, `calc`, `videos`, `project`.
+Each design is one object in `assets/js/designs.js`: `id`, `nick` (short name for the CAD line-up), `family` (dbd, gad, mw), `title`, `kind`, `short`, `model` (`glb`, optional `glass`/`ghost`/`screen` name patterns, `layers`, pinned `notes`, preferred `view`), `facts`, `notes`, `status`, `sources`, `renders`, and optional `versions`, `flow`, `calc`, `videos`, `project`.
 Every fact on a design page comes from the design's own files or from the cited papers. Reconstructions of published reactors name their source.
 
-Models: `assets/models/<id>.glb` (viewer) and `assets/models/lite/<id>.glb` (CAD lab carousel), converted from the original STEP assemblies with Open CASCADE (part names and colours kept, metres, Y-up), then `gltf-transform dedup` and `gltf-transform meshopt`. Card images: `assets/img/cad/thumbs/<id>.webp` (800 × 600, rendered with the viewer). Renders and clips from the design packages: `assets/img/cad/<id>/`, `assets/media/`.
+Models: `assets/models/<id>.glb`, converted from the original STEP assemblies with Open CASCADE (part names and colours kept, metres, Y-up), then `gltf-transform dedup` and `gltf-transform meshopt`. Renders and clips from the design packages: `assets/img/cad/<id>/`, `assets/media/`.
+
+## Pictures
+All pictures are path-traced with Blender Cycles.
+
+- Every project has its own picture: `assets/img/pj/<project id>.webp` (1200 × 900), `assets/img/pj/s/<project id>.webp` (600 × 450, cards) and `assets/img/pj/og/<project id>.jpg` (1200 × 630, link previews). Its backdrop has the colour of the project's theme. The project page labels it "Illustration", or "Rendering of my CAD model" where it shows one of the CAD designs.
+- Every CAD design has a studio rendering of its own geometry: `assets/img/cad/shot/<id>.webp`, `thumbs/<id>.webp` (cards) and `og/<id>.jpg`. Cut faces are orange. `assets/img/cad/lineup.webp` shows all designs side by side at one scale.
+- `assets/js/pics.js` holds the backdrop colour at the left edge of each picture. A page header continues that colour to the left of the picture, and a card shows it until its picture has loaded.
+- `posts/pictures.json` names the picture of each post.
+
+## Look
+`assets/css/site.css` holds the styles of the site, `assets/css/cv.css` the site look of `cv.html` (it prints as a plain CV). The colours are variables at the top of `site.css`, one set for light and one for dark. The visitor's system decides which one is used; the switch in the header overrides it and is remembered in that browser only. Orange is kept for the main button, active marks, links and the cut faces of the CAD.
+
+Fonts, served from `assets/fonts/`: Archivo (text and headings) and STIX Two Text (paper titles and equations), both under the SIL Open Font License 1.1.
 
 ## 3D code
-- `src/cad.js`: CAD viewer, design page tools and the CAD lab carousel (loads the GLB files)
-- `src/proc3d.js`: illustrative procedural models for project pages without CAD (not to scale)
-- `src/lab.js`: the 3D lab at the top of the home page, with twelve stops. Units 01 (DBD reactor) and 02 (microwave reactor) load my CAD: `assets/models/lite/tubular-dbd-ports.glb` and `assets/models/hero/three-pass-mw.glb` (the lite three-pass model without the representative catalyst pellets and the flow-region volumes, so it loads faster). Unit 09 is a hologram of the catalyst bed and ring pellet of the three-pass microwave reactor, with dimensions from that CAD. The other units, benches and pipes are illustrative, not to scale. The unit texts come from `assets/js/data.js`, the design files, cited papers and reference data (links in each unit) and stoichiometry.
-- `src/site.js`: the plant site under and around the units (bundled into `assets/js/lab.js`): the platform (concrete slab with joints, plinths, walkways, trench covers, railing, stairs, light masts), the flow lines in the floor (electricity, water, hydrogen, CO₂, products) and the yard (ring road, substation, water intake, product storage with a loading bay, stop 11). Illustrative, not to scale, not a real plant layout.
-- `src/world.js`: the Power-to-X landscape around the site (bundled into `assets/js/lab.js`): offshore and onshore wind with an offshore substation, solar fields, wave buoys and attenuators, the electrified farm (07), the plasma water plant (08), roads, and the power, water and ammonia lines that end at the site's substation, water intake and product storage. Stop 12 is an overview of the whole site with a legend of the line colours. All of it is illustrative, not to scale.
+- `src/cad.js`: the CAD viewer of the design pages (parts tree, explode, section, X-ray, notes, dimensions); loads the GLB files.
+- `src/plant.js`: the model plant on the home page, with twelve stops: views, texts, number pins, the turning rotors, the sea and the moving flow lines. Day and night follow the light or dark look. Units 01 (DBD reactor) and 02 (three-pass microwave reactor) are my CAD, unit 09 has the dimensions of the catalyst bed and ring pellet of that CAD. Everything else is illustrative, not to scale and not a real plant layout. The texts come from `assets/js/data.js`, the design files, cited papers, reference data (links in each stop) and stoichiometry.
+- `assets/models/plant.bin`: geometry of the model plant with its light (path-traced for day and for night, stored per vertex), gzip-compressed. `assets/img/plant/`: light maps of the ground, sea and floor shadow, and `day.webp` and `night.webp`, the pictures shown until the scene has loaded and where WebGL is not available.
 
-After editing any of them, rebuild its bundle:
+After editing one of the sources, rebuild its bundle:
 
 ```
 npm i esbuild three@0.187.0
 npx esbuild src/cad.js --bundle --format=esm --minify --target=es2020 --outfile=assets/js/cad.js
-npx esbuild src/proc3d.js --bundle --format=esm --minify --target=es2020 --outfile=assets/js/proc3d.js
-npx esbuild src/lab.js --bundle --format=esm --minify --target=es2020 --outfile=assets/js/lab.js
+npx esbuild src/plant.js --bundle --format=esm --minify --target=es2020 --outfile=assets/js/plant.js
 ```
 
 ## Process bench
-The panel under the 3D lab on the home page. A visitor picks a unit, moves the inputs and reads the results, the balance, the reactions, the equations with their current values, and the sources.
+A panel on the home page. A visitor picks a unit, moves the inputs and reads the results, the balance, the reactions, the equations with their current values, and the sources.
 
 - `src/bench/models.js`: the calculations, with no page code. `src/bench/nasa7.js`: NASA polynomial coefficients for CO₂, CO, O and O₂, taken from Cantera's `nasa_gas.yaml`.
 - `src/bench/units.js`: the seven units (wind and solar to fuel, PEM electrolyzer, PEM fuel cell, microwave plasma, gliding arc, DBD plasma, CO₂ capture). Each unit lists its inputs, result tiles, charts, equations, sources (`src`), limits (`lim`), links to pages of this site (`links`) and my LinkedIn posts on the topic (`posts`).
@@ -58,7 +69,7 @@ Rebuild after editing:
 npx esbuild src/bench/index.js --bundle --format=esm --minify --target=es2020 --outfile=assets/js/bench.js
 ```
 
-The home page loads `assets/js/bench.js` when the panel comes near the screen. `index.html?unit=<unit id>#bench` opens the panel on one unit (ids: `plant`, `pem`, `fc`, `mw`, `ga`, `dbd`, `cc`); project and CAD pages link to their unit this way (table `BENCH_OF` in `assets/js/site.js`). In the 3D lab, "Run the numbers" in a stop's panel opens that stop's unit (table `BENCH` in `src/lab.js`), and "Show in the 3D scene" in the bench flies back to the stop.
+The home page loads `assets/js/bench.js` when the panel comes near the screen. `index.html?unit=<unit id>#bench` opens the panel on one unit (ids: `plant`, `pem`, `fc`, `mw`, `ga`, `dbd`, `cc`); project and CAD pages link to their unit this way (table `BENCH_OF` in `assets/js/site.js`). In the model plant, "Run the numbers" at a stop opens that stop's unit (table `BENCH` in `src/plant.js`), and "Show in the 3D scene" in the bench goes back to the stop.
 
 ## Posts
 Posts are written in `posts/posts.json`. Each post has a `day` number, a type (`article`, `preprint`, `code`, `design`, `project`), a theme, its text, key figures, optional `math` (arithmetic on the numbers in the sources), optional `lit` (facts quoted from cited papers), and its `sources` as `[label, url]` pairs. Every number in a post comes from the sources listed with it.
@@ -76,4 +87,5 @@ To preview: `python3 tools/publish_posts.py --today 2027-01-31` publishes as if 
 - `robots.txt` allows all crawlers and points to `sitemap.xml`, which lists every page with its last change date. The 32-character `.txt` file at the root is the IndexNow key.
 - `favicon.ico` and `assets/img/favicon-192.png` are the icons search engines can read (Google Search does not list SVG among its favicon formats).
 
-three.js is MIT licensed.
+## Licences
+three.js is MIT licensed. The two font families are under the SIL Open Font License 1.1 (texts in `assets/fonts/`).

@@ -1,8 +1,7 @@
-/* CAD designs shown in the CAD lab, the home 3D lab and on project pages.
+/* CAD designs shown in the CAD lab, on their own pages and on project pages.
    Every fact below is copied from the design package in MJ's project folder (README, design notes,
    geometry checks, design-basis PDFs) or from the cited paper. Envelope sizes come from the STEP geometry.
-   Models: assets/models/<id>.glb (full) and assets/models/lite/<id>.glb (lighter copy for the home page),
-   converted from the original STEP assemblies with their part names and colours.
+   Models: assets/models/<id>.glb, converted from the original STEP assemblies with their part names and colours.
 
    Viewer settings per model:
      glass:  regex of part names drawn as transparent glass or quartz
@@ -25,7 +24,7 @@ export const DESIGNS = [
   title: "18-cell DBD discharge module, Rev 2",
   kind: "Reconstruction of a published reactor",
   short: "Upright 175-part reconstruction of the Francke, Rudolph and Miessner (2003) DBD reactor: 18 dielectric barriers, 17 internal electrodes and 36 gas gaps of 2 mm.",
-  model: { glb: "assets/models/dbd-module-rev2.glb", lite: "assets/models/lite/dbd-module-rev2.glb",
+  model: { glb: "assets/models/dbd-module-rev2.glb",
     notes: [["^Dielectric barrier 10$", "Dielectric barrier · 245 × 370 × 2 mm"], ["^Electrode 09 HV$", "Internal electrode · 182 × 280 × 1 mm"], ["^Ground endplate 02$", "Outer ground plate · 7.5 mm (assumed)"]] },
   parts: 175, envelope: [160, 381.25, 245],
   facts: [
@@ -65,7 +64,7 @@ export const DESIGNS = [
   title: "MRGAP five-node gliding arc plasmatron",
   kind: "Reconstruction of a published reactor, with a proposed housing",
   short: "Five parallel gliding arc nodes with independent cathode terminals, a shared grounded anode plate and a water-cooled post-plasma chamber. 181 named solids.",
-  model: { glb: "assets/models/mrgap-five-node.glb", lite: "assets/models/lite/mrgap-five-node.glb",
+  model: { glb: "assets/models/mrgap-five-node.glb",
     layers: [["Pressure and post-plasma shells", "shell - proposed|Inlet head|Outlet head|Water jacket", true]],
     notes: [["^Node 01 - Cathode cup", "Cathode body Ø18 × 19 mm (published)"], ["^Grounded anode plate", "Common anode plate 160 OD × 8.5 mm"], ["^Water jacket", "Water jacket 140 ID / 146 OD"]] },
   parts: 181, envelope: [490.8, 190, 208],
@@ -95,7 +94,7 @@ export const DESIGNS = [
   title: "1 L/min planar gliding arc reactor, Rev B",
   kind: "Own design around a reconstructed electrode profile",
   short: "Compact research assembly with conventional diverging electrodes and redesigned containment, feed, afterglow cooling and field integration. 87 parts, 11.24 mL total process gas volume.",
-  model: { glb: "assets/models/planar-rev-b.glb", lite: "assets/models/lite/planar-rev-b.glb", glass: "^W0[12] ",
+  model: { glb: "assets/models/planar-rev-b.glb", glass: "^W0[12] ",
     layers: [["Fasteners", "^(Tie|Quench flange|Stand|Magnet carrier|J[12] (HV|RETURN) bridge) ", true]],
     notes: [["^E1 HV electrode", "80 mm diverging electrode · 3.5 mm minimum gap"], ["^Q01 ", "Quench core · three 2 mm bores, 30 mm long"], ["^W01 ", "Full-width quartz window"]] },
   parts: 87, envelope: [170, 100, 283],
@@ -130,7 +129,7 @@ export const DESIGNS = [
   title: "1 L/min planar CO2 reactor, first layout",
   kind: "Mechanical design study after a published reactor",
   short: "Flat-electrode, quartz-sided discharge head after Ivanov et al. (2023), placed in a glass collection chamber with coolant penetrations and an exhaust port. 111 solids.",
-  model: { glb: "assets/models/planar-1lmin.glb", lite: "assets/models/lite/planar-1lmin.glb", glass: "^Glass collection chamber|quartz window",
+  model: { glb: "assets/models/planar-1lmin.glb", glass: "^Glass collection chamber|quartz window",
     layers: [["Glass chamber", "^Glass collection chamber", true]],
     notes: [["^E1 - left blade", "Blades 80 × 35 × 3 mm · 3.5 mm minimum gap"], ["^Glass collection chamber", "Collection chamber 160 OD × 150 ID × 122"]] },
   parts: 111, envelope: [198, 198, 286],
@@ -155,7 +154,7 @@ export const DESIGNS = [
   title: "Reverse-vortex gliding arc head",
   kind: "Reconstruction of a published reactor",
   short: "Single reverse-vortex plasmatron head for pure CO2 after the 2017 Antwerp study: closed cathode cup, six tangential jets, 3 mm electrode gap and a 7.08 mm outlet.",
-  model: { glb: "assets/models/reverse-vortex-gap.glb", lite: "assets/models/lite/reverse-vortex-gap.glb",
+  model: { glb: "assets/models/reverse-vortex-gap.glb",
     notes: [["^Cathode cup$", "Cathode cavity Ø17.50 × 20.30 mm"], ["^Outlet anode$", "Outlet bore Ø7.08 × 16.30 mm"], ["^Swirl insert$", "6 × Ø1.60 mm tangential jets"]] },
   parts: 4, envelope: [55, 48, 43.1],
   facts: [
@@ -181,7 +180,7 @@ export const DESIGNS = [
   title: "Three-pass microwave catalytic reactor, rev 2.0",
   kind: "Own concept design",
   short: "Serpentine gas path: up through a quartz microwave plasma tube, down through a sealed annular catalyst bed, then up a counter-currently cooled outer annulus. 42 named products in an AP242 STEP.",
-  model: { glb: "assets/models/three-pass-mw.glb", lite: "assets/models/lite/three-pass-mw.glb",
+  model: { glb: "assets/models/three-pass-mw.glb",
     glass: "QUARTZ_PLASMA_RISER|SAPPHIRE_WINDOW", ghost: "^R0\\d_",
     layers: [["Flow regions R01–R08", "^R0\\d_", false], ["Pressure shell and jacket", "^(01_PRESSURE_SHELL|20_EXTERNAL_COOLING_JACKET|21_COOLING|22_COOLING)", true], ["Catalyst pellets", "PELLETS", true]],
     notes: [["^08_QUARTZ", "Quartz tube OD 76 / ID 68 mm · pass 1 up"], ["^13_LOWER_CATALYST", "Retainer · 72 × Ø7.5 mm holes"], ["^16_WR340", "WR-340 · 86.36 × 43.18 mm"], ["^01_PRESSURE_SHELL", "Shell OD 180 / ID 168 · 420 high"]] },
@@ -218,7 +217,7 @@ export const DESIGNS = [
   title: "2.45 GHz microwave CO2 plasma torch with O2 membrane",
   kind: "Evidence-based rebuild of a published torch",
   short: "Parametric rebuild following the MUEGGE/Stuttgart-derived 2.45 GHz torch used in the Max Planck IPP CO2 work: WR340 chain, 43 mm resonator, reverse-vortex head, Ø5 mm nozzle and a 21-fiber LCCF oxygen-permeation module.",
-  model: { glb: "assets/models/mw-co2-plasma.glb", lite: "assets/models/lite/mw-co2-plasma.glb",
+  model: { glb: "assets/models/mw-co2-plasma.glb",
     glass: "^Quartz discharge tube", screen: "RF-screen proxy",
     layers: [["Safety enclosure", "enclosure frame|RF floor|panel|RF-screen|penetration collar|collars|service door|hinges|handle|RF overlap|interlock|extraction spigot|Vent 360|honeycomb", false]],
     notes: [["^Quartz discharge tube", "Quartz tube OD 30 / ID 26 mm"], ["^Cylindrical resonator", "43 mm cavity · 3 optical slots"], ["^Default Cu nozzle", "Nozzle Ø5 × 8 mm"], ["^21 LCCF", "21 LCCF fibers · OD 1.20 / ID 0.88"], ["^2.45 GHz", "2.45 GHz generator"]] },
@@ -255,7 +254,7 @@ export const DESIGNS = [
   title: "Tubular DBD reactor with slim threaded gas ports",
   kind: "Own prototype design",
   short: "Printed inlet and outlet adapters for a 17 mm quartz tube, with direct-contact rounded internal threads that grip 6.35 mm PFA gas tubing. Includes the earlier port iterations.",
-  model: { glb: "assets/models/slim-threaded-ports.glb", lite: "assets/models/lite/slim-threaded-ports.glb", view: [-0.6, 0.62, 1.15],
+  model: { glb: "assets/models/slim-threaded-ports.glb", view: [-0.6, 0.62, 1.15],
     notes: [["^INLET", "Inlet · quartz socket 17 OD / 13.5 ID"], ["^PART D", "Outlet · 25 mm PFA socket, 1.50 mm pitch"]] },
   versions: [
     ["Slim threaded ports, 2026-10-05", "assets/models/slim-threaded-ports.glb", {}],

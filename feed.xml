@@ -5,8 +5,18 @@
  <link rel="self" type="application/atom+xml" href="https://mrezajbh.dk/feed.xml"/>
  <link rel="alternate" type="text/html" href="https://mrezajbh.dk/posts.html"/>
  <id>https://mrezajbh.dk/posts.html</id>
- <updated>2026-12-21T00:00:00Z</updated>
+ <updated>2026-12-22T00:00:00Z</updated>
  <author><name>Mohammadreza Jahanbakhsh</name><uri>https://mrezajbh.dk/</uri></author>
+ <entry>
+  <title>Plasma H₂ Parameter Toolkit: from operating points to electron kinetics</title>
+  <link rel="alternate" type="text/html" href="https://mrezajbh.dk/post-plasma-h2-parameter-toolkit.html"/>
+  <id>https://mrezajbh.dk/post-plasma-h2-parameter-toolkit.html</id>
+  <published>2026-12-22T00:00:00Z</published>
+  <updated>2026-12-22T00:00:00Z</updated>
+  <category term="Code"/>
+  <summary>My open-source Python workflow (MIT licence) connects measured plasma operating conditions to electron-kinetic quantities calculated with BOLSIG+ and LXCat cross sections.</summary>
+  <content type="html">&lt;p&gt;It is built for voltage-scan experiments in DBD, pulsed, RF and microwave reactors, where the question is why one operating point gives the highest hydrogen yield.&lt;/p&gt;&lt;p&gt;For every run it calculates the neutral number density, the electric field and the reduced field E/N, the reduced angular frequency ω/N for AC or pulsed excitation, the mean electron energy, mobility, diffusion and drift velocity. It groups electron energy losses into elastic, rotational, vibrational, electronic-excitation, dissociation, ionization and attachment channels, and compares those channels with the measured H₂ yield.&lt;/p&gt;&lt;p&gt;The documentation states its limits. The applied power-supply voltage is not assumed to be the gas voltage: for a DBD, the measured gas-gap voltage should be used, otherwise E/N is an apparent estimate. BOLSIG+ describes spatially homogeneous, swarm-like electron kinetics, so filamentary or strongly nonlocal discharges need sensitivity checks. And a high correlation between H₂ yield and an energy channel does not by itself establish causation.&lt;/p&gt;&lt;p&gt;A committed reference run of a synthetic demonstration reproduces every CSV byte for byte, and tests run on Python 3.10 and 3.12. LXCat data and the BOLSIG+ executable are not redistributed: users download them from the official sources.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Python, MIT licence&lt;/li&gt;&lt;li&gt;BOLSIG+ and LXCat cross sections&lt;/li&gt;&lt;li&gt;7 energy-loss channels&lt;/li&gt;&lt;li&gt;Tests on Python 3.10 and 3.12&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;Sources: &lt;a href=&quot;https://github.com/mrezajbh/Plasma&quot;&gt;Code: Plasma H₂ Parameter Toolkit&lt;/a&gt;; &lt;a href=&quot;https://doi.org/10.1088/0963-0252/14/4/011&quot;&gt;Hagelaar and Pitchford (2005). Solving the Boltzmann equation to obtain electron transport coefficients and rate coefficients for fluid models. Plasma Sources Science and Technology 14, 722–733 (BOLSIG+)&lt;/a&gt;&lt;/p&gt;</content>
+ </entry>
  <entry>
   <title>When cheap electricity is no longer cheap: a market-depth test</title>
   <link rel="alternate" type="text/html" href="https://mrezajbh.dk/post-market-depth-test-electricity-optimization.html"/>

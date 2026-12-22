@@ -1,0 +1,51 @@
+/* cv.html comes from the resume page with its own inline styles; this sheet gives it the look of the website:
+   the same type, surfaces and theme colours, and the bar that leads back to the other pages. */
+@font-face{font-family:"Archivo";src:url(../fonts/archivo-var.woff2) format("woff2");font-weight:400 800;font-stretch:100% 125%;font-display:swap}
+:root{
+ --bg:light-dark(#fff,#0f1114);--ink:light-dark(#14171c,#eef0f3);--mute:light-dark(#4f5763,#a9b1bb);--rule:light-dark(#dcdfe4,#2a3037);--chip:light-dark(#f3f4f6,#1a1e23);
+ --side:light-dark(#f3f4f6,#15181c);--sideink:light-dark(#14171c,#eef0f3);--sidemute:light-dark(#4f5763,#a9b1bb);--acc:light-dark(#c8390b,#ff7a50);
+ --t-plasma:light-dark(#a8329a,#d862b8);--t-h2:light-dark(#1b66d6,#4a8ff0);--t-co2:light-dark(#008a6e,#12a88c);--t-proc:light-dark(#c4371c,#dd4b34);--t-energy:light-dark(#c98a00,#c99214);--t-other:light-dark(#5b6b80,#8a97a8)}
+body{font:16px/1.55 "Archivo",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+h1{font-size:clamp(32px,4.4vw,52px);font-weight:640;font-stretch:112%;letter-spacing:-.022em;line-height:1.02;margin:0 0 14px}
+main h2{font-size:23px;font-weight:620;font-stretch:110%;letter-spacing:-.012em;margin:44px 0 14px;padding:0 0 10px}
+aside h2{color:var(--sideink);font-size:15px;font-weight:640}
+aside a{border-bottom:1px solid var(--rule)}aside a:hover,aside a:focus-visible{border-color:var(--acc)}
+.page{max-width:1280px}
+.tags span{background:light-dark(#fff,#20252b);color:var(--sideink);border:1px solid var(--rule);border-radius:8px;padding:3px 9px}
+.role{font-weight:600}
+.stats b{color:var(--ink);font-weight:640;font-stretch:112%;letter-spacing:-.02em;font-size:32px}
+.nav a{font-weight:560}
+.job h3{font-weight:620}.g b,.code .h b{font-weight:620}.pubs .ti{font-weight:600}
+.g .amt{color:var(--ink);font-weight:640}
+.g .fill{background:light-dark(#ff4f22,#ff6a3d)}
+.yr{font-weight:640;font-stretch:112%}
+.proj div{border-radius:12px;padding:16px 18px}
+.hero img{border-radius:14px}
+.code .lg{border-radius:7px}
+.pubs .vn i{color:var(--ink);font-weight:600}
+.sitebar{position:sticky;top:0;z-index:5;background:light-dark(rgba(255,255,255,.88),rgba(15,17,20,.86));backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--rule)}
+.sitebar .in{max-width:1280px;margin:0 auto;height:68px;padding:0 clamp(16px,2vw,26px);display:flex;align-items:center;gap:18px}
+.sitebar a{text-decoration:none}
+.sitebar .me{display:flex;align-items:center;gap:11px;font-weight:640;font-size:17px;margin-right:auto;white-space:nowrap}
+.sitebar .me img{display:block;border-radius:8px}
+.sitebar nav{display:flex;gap:2px}
+.sitebar nav a{font-size:15px;color:var(--mute);padding:11px 10px}
+.sitebar nav a:hover,.sitebar nav a:focus-visible{color:var(--ink)}
+.sitebar button{font:600 14.5px/1 "Archivo",system-ui,sans-serif;color:light-dark(#fff,#14171c);background:light-dark(#14171c,#eef0f3);border:0;border-radius:9px;min-height:40px;padding:0 15px;cursor:pointer;white-space:nowrap}
+@media(max-width:1040px){.sitebar nav{display:none}}
+@media(max-width:600px){h1{font-size:27px;font-stretch:100%}}
+@media(max-width:460px){.sitebar .me span i{display:none}.sitebar .in{height:60px}}
+.sitebar .me span i{font-style:normal}
+html{scroll-padding-top:86px}
+aside{padding-top:36px}
+@media print{
+ .sitebar,.nav{display:none}
+ :root,:root[data-theme]{--side:#f3f4f6;color-scheme:light}
+ body{font-size:9.7pt;line-height:1.42}
+ .page{grid-template-columns:55mm minmax(0,1fr)}
+ aside{padding:11mm 6mm}main{padding:11mm 10mm}
+ h1{font-size:21pt}
+ .hd img,header img,img.photo{width:31mm!important;height:auto!important}
+ main h2{margin:17px 0 7px;padding-bottom:4px;font-size:14.5pt}
+ li,.proj div,.g{break-inside:avoid}h2,h3{break-after:avoid}
+}

@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f3f4f6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1114" media="(prefers-color-scheme: dark)">
+<script>(function(d){d.classList.replace("no-js","js");try{var t=localStorage.getItem("theme");if(t==="dark"||t==="light")d.dataset.theme=t}catch(e){}})(document.documentElement)</script>
+<title>Plasma H₂ Parameter Toolkit: from operating points to electron kinetics · Mohammadreza Jahanbakhsh</title>
+<meta name="description" content="My open-source Python workflow (MIT licence) connects measured plasma operating conditions to electron-kinetic quantities calculated with BOLSIG+ and LXCat cross sections.">
+<link rel="canonical" href="https://mrezajbh.dk/post-plasma-h2-parameter-toolkit.html">
+<meta property="og:url" content="https://mrezajbh.dk/post-plasma-h2-parameter-toolkit.html">
+<meta property="og:site_name" content="Mohammadreza Jahanbakhsh">
+<meta property="og:title" content="Plasma H₂ Parameter Toolkit: from operating points to electron kinetics · Mohammadreza Jahanbakhsh">
+<meta property="og:description" content="My open-source Python workflow (MIT licence) connects measured plasma operating conditions to electron-kinetic quantities calculated with BOLSIG+ and LXCat cross sections.">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://mrezajbh.dk/assets/img/pj/og/plasma-experimental-factors-toolkit.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Illustration">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48 64x64 128x128 256x256">
+<link rel="icon" href="assets/img/favicon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="alternate" type="application/atom+xml" title="Posts by Mohammadreza Jahanbakhsh" href="feed.xml">
+<link rel="preload" href="assets/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css">
+<meta property="article:published_time" content="2026-12-22">
+<script type="application/ld+json">[
+ {
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Plasma H₂ Parameter Toolkit: from operating points to electron kinetics",
+  "description": "My open-source Python workflow (MIT licence) connects measured plasma operating conditions to electron-kinetic quantities calculated with BOLSIG+ and LXCat cross sections.",
+  "datePublished": "2026-12-22",
+  "dateModified": "2026-12-22",
+  "url": "https://mrezajbh.dk/post-plasma-h2-parameter-toolkit.html",
+  "mainEntityOfPage": "https://mrezajbh.dk/post-plasma-h2-parameter-toolkit.html",
+  "image": "https://mrezajbh.dk/assets/img/pj/og/plasma-experimental-factors-toolkit.jpg",
+  "author": {
+   "@type": "Person",
+   "@id": "https://mrezajbh.dk/#person",
+   "name": "Mohammadreza Jahanbakhsh",
+   "url": "https://mrezajbh.dk/"
+  },
+  "publisher": {
+   "@type": "Person",
+   "@id": "https://mrezajbh.dk/#person",
+   "name": "Mohammadreza Jahanbakhsh"
+  },
+  "isPartOf": {
+   "@type": "Blog",
+   "@id": "https://mrezajbh.dk/posts.html#blog",
+   "name": "Posts",
+   "url": "https://mrezajbh.dk/posts.html"
+  },
+  "articleSection": "Code",
+  "about": "Plasma",
+  "citation": [
+   {
+    "@type": "CreativeWork",
+    "name": "Code: Plasma H₂ Parameter Toolkit",
+    "url": "https://github.com/mrezajbh/Plasma"
+   },
+   {
+    "@type": "CreativeWork",
+    "name": "Hagelaar and Pitchford (2005). Solving the Boltzmann equation to obtain electron transport coefficients and rate coefficients for fluid models. Plasma Sources Science and Technology 14, 722–733 (BOLSIG+)",
+    "url": "https://doi.org/10.1088/0963-0252/14/4/011"
+   }
+  ]
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Posts",
+    "item": "https://mrezajbh.dk/posts.html"
+   },
+   {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Plasma H₂ Parameter Toolkit: from operating points to electron kinetics"
+   }
+  ]
+ }
+]</script>
+</head>
+<body data-page="post" data-id="plasma-h2-parameter-toolkit">
+<a class="skip" href="#main">Skip to content</a>
+<header class="hdr" id="hdr"><!--pre--><div class="in">
+ <a class="logo" href="index.html" aria-label="Mohammadreza Jahanbakhsh, home page"><img src="assets/img/favicon.svg" alt="" width="36" height="36"><span class="fn">Mohammadreza Jahanbakhsh</span><span class="sn">M. Jahanbakhsh</span></a>
+ <nav class="nav" id="nav" aria-label="Main"><a href="index.html" class="home">Home</a><a href="research.html">Research</a><a href="projects.html">Projects</a><a href="publications.html">Publications</a><a href="designs.html">CAD lab</a><a href="posts.html" aria-current="page">Posts</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="cv.html">CV</a></nav>
+ <button class="mode" type="button" aria-label="Switch between light and dark"><svg class="moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.6 12.2A7 7 0 0 1 7.8 3.4a7 7 0 1 0 8.8 8.8Z"></path></svg><svg class="sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.6"></circle><path d="M10 1.8v2M10 16.2v2M1.8 10h2M16.2 10h2M4.2 4.2l1.4 1.4M14.4 14.4l1.4 1.4M4.2 15.8l1.4-1.4M14.4 5.6l1.4-1.4"></path></svg></button>
+ <button class="menu" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menu"><span></span><span></span><span></span></button>
+</div><!--/pre--></header>
+<main id="main">
+<article class="post" style="--c:var(--t-plasma)">
+<header class="page-hd post-hd"><div class="wrap">
+ <p class="trail"><a href="posts.html">Posts</a><span aria-hidden="true">/</span><span>Code</span></p>
+ <h1 class="post-h">Plasma H₂ Parameter Toolkit: from operating points to electron kinetics</h1>
+ <p class="lede">My open-source Python workflow (MIT licence) connects measured plasma operating conditions to electron-kinetic quantities calculated with BOLSIG+ and LXCat cross sections.</p>
+ <p class="pmeta"><time datetime="2026-12-22">22 Dec 2026</time><span class="tag"><i></i>Plasma</span></p>
+</div></header>
+<div class="wrap sec post-body">
+<figure class="pthumb"><img src="assets/img/pj/plasma-experimental-factors-toolkit.webp" alt="Illustration: Plasma H₂ Parameter Toolkit: from operating points to electron kinetics" width="1200" height="900" fetchpriority="high" decoding="async"><figcaption>Illustration. <a href="project-plasma-experimental-factors-toolkit.html">Open the project page</a></figcaption></figure>
+<div class="prose"><p>It is built for voltage-scan experiments in DBD, pulsed, RF and microwave reactors, where the question is why one operating point gives the highest hydrogen yield.</p><p>For every run it calculates the neutral number density, the electric field and the reduced field E/N, the reduced angular frequency ω/N for AC or pulsed excitation, the mean electron energy, mobility, diffusion and drift velocity. It groups electron energy losses into elastic, rotational, vibrational, electronic-excitation, dissociation, ionization and attachment channels, and compares those channels with the measured H₂ yield.</p><p>The documentation states its limits. The applied power-supply voltage is not assumed to be the gas voltage: for a DBD, the measured gas-gap voltage should be used, otherwise E/N is an apparent estimate. BOLSIG+ describes spatially homogeneous, swarm-like electron kinetics, so filamentary or strongly nonlocal discharges need sensitivity checks. And a high correlation between H₂ yield and an energy channel does not by itself establish causation.</p><p>A committed reference run of a synthetic demonstration reproduces every CSV byte for byte, and tests run on Python 3.10 and 3.12. LXCat data and the BOLSIG+ executable are not redistributed: users download them from the official sources.</p></div>
+<h2 class="h-s">Key figures</h2>
+<ul class="figs"><li>Python, MIT licence</li><li>BOLSIG+ and LXCat cross sections</li><li>7 energy-loss channels</li><li>Tests on Python 3.10 and 3.12</li></ul>
+<div class="pbox math"><b>The math</b><ul><li>Neutral density, as coded: N = p / (k_B T), with k_B = 1.380649 × 10⁻²³ J/K.</li><li>Reduced field, as coded: E/N [Td] = (V / d) / N / 10⁻²¹ V m², where V is the gas voltage and d the gap.</li></ul><p class="pbox-n">Worked from the numbers and formulas in the sources of this post.</p></div>
+<h2 class="h-s">Sources</h2>
+<ol class="srcs"><li><a href="https://github.com/mrezajbh/Plasma">Code: Plasma H₂ Parameter Toolkit</a></li><li><a href="https://doi.org/10.1088/0963-0252/14/4/011">Hagelaar and Pitchford (2005). Solving the Boltzmann equation to obtain electron transport coefficients and rate coefficients for fluid models. Plasma Sources Science and Technology 14, 722–733 (BOLSIG+)</a> <span class="muted">doi:10.1088/0963-0252/14/4/011</span></li></ol>
+<h2 class="h-s">On this site</h2>
+<ul class="outs"><li><a href="publications.html#code"><span>All code on the publications page</span><span>Open</span></a></li></ul>
+<nav class="pager" aria-label="More posts"><a href="post-market-depth-test-electricity-optimization.html"><span class="pic"><img src="assets/img/pj/s/market-depth-electricity.webp" alt="" width="600" height="450" loading="lazy" decoding="async"></span><span><small>Older post</small><b>When cheap electricity is no longer cheap: a market-depth test</b></span></a><a class="plain" href="posts.html"><span><small>All posts</small><b>Posts</b></span></a></nav>
+</div>
+</article>
+</main>
+<footer class="ftr" id="ftr"><!--pre--><div class="wrap in">
+ <div><b>Mohammadreza Jahanbakhsh</b><br>PhD Fellow, University of Southern Denmark (SDU)<br>Sønderborg, Denmark</div>
+ <nav aria-label="Footer"><a href="index.html">Home</a><a href="research.html">Research</a><a href="projects.html">Projects</a><a href="publications.html">Publications</a><a href="designs.html">CAD lab</a><a href="posts.html">Posts</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="cv.html">CV</a></nav>
+ <nav aria-label="Profiles"><a href="https://www.linkedin.com/in/mohammadreza-jahanbakhsh-9972001a7" rel="me noopener">LinkedIn</a><a href="https://scholar.google.com/citations?user=gFLbyOYAAAAJ&amp;hl=en" rel="me noopener">Google Scholar</a><a href="https://orcid.org/0000-0001-5876-6189" rel="me noopener">ORCID</a><a href="https://www.researchgate.net/profile/Mohammad-Jahanbakhsh-2" rel="me noopener">ResearchGate</a><a href="https://github.com/mrezajbh" rel="me noopener">GitHub</a></nav>
+ <div class="fine">© 2026 Mohammadreza Jahanbakhsh. The CAD models are converted from the original STEP assemblies. Pictures rendered with Blender, live 3D with three.js.</div>
+</div><!--/pre--></footer>
+<script type="module" src="assets/js/site.js"></script>
+</body>
+</html>

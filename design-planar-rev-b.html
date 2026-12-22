@@ -3,12 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<script>document.documentElement.classList.replace("no-js","js")</script>
+<meta name="theme-color" content="#f3f4f6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1114" media="(prefers-color-scheme: dark)">
+<script>(function(d){d.classList.replace("no-js","js");try{var t=localStorage.getItem("theme");if(t==="dark"||t==="light")d.dataset.theme=t}catch(e){}})(document.documentElement)</script>
 <title>1 L/min planar gliding arc reactor, Rev B · CAD lab · Mohammadreza Jahanbakhsh</title>
 <meta name="description" content="Compact research assembly with conventional diverging electrodes and redesigned containment, feed, afterglow cooling and field integration. 87 parts, 11.24 mL total process gas volume.">
 <link rel="canonical" href="https://mrezajbh.dk/design-planar-rev-b.html">
 <meta property="og:url" content="https://mrezajbh.dk/design-planar-rev-b.html">
-<meta name="theme-color" content="#070b10">
 <meta property="og:site_name" content="Mohammadreza Jahanbakhsh">
 <meta property="og:title" content="1 L/min planar gliding arc reactor, Rev B · CAD lab · Mohammadreza Jahanbakhsh">
 <meta property="og:description" content="Compact research assembly with conventional diverging electrodes and redesigned containment, feed, afterglow cooling and field integration. 87 parts, 11.24 mL total process gas volume.">
@@ -22,9 +23,7 @@
 <link rel="icon" href="assets/img/favicon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 <link rel="alternate" type="application/atom+xml" title="Posts by Mohammadreza Jahanbakhsh" href="feed.xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preload" href="assets/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/site.css">
 <script type="application/ld+json">[
  {
@@ -114,19 +113,22 @@
 </head>
 <body data-page="design" data-id="planar-rev-b">
 <a class="skip" href="#main">Skip to content</a>
-<header class="hdr" id="hdr"><!--pre--><div class="in">
- <a class="logo" href="index.html" aria-label="Home"><span class="mk">MRJ</span><span class="nm">M. Jahanbakhsh<small>PLASMA · H2 · CO2</small></span></a>
- <button class="menu" aria-expanded="false" aria-controls="nav" aria-label="Menu"><span></span><span></span><span></span></button>
- <nav class="nav" id="nav" aria-label="Main"><a href="index.html">Home</a><a href="about.html">About</a><a href="research.html">Research</a><a href="projects.html">Projects</a><a href="designs.html" aria-current="page">CAD lab</a><a href="publications.html">Publications</a><a href="posts.html">Posts</a><a href="contact.html">Contact</a><a class="cv" href="cv.html">CV</a></nav>
+<header class="hdr over ink" id="hdr"><!--pre--><div class="in">
+ <a class="logo" href="index.html" aria-label="Mohammadreza Jahanbakhsh, home page"><img src="assets/img/favicon.svg" alt="" width="36" height="36"><span class="fn">Mohammadreza Jahanbakhsh</span><span class="sn">M. Jahanbakhsh</span></a>
+ <nav class="nav" id="nav" aria-label="Main"><a href="index.html" class="home">Home</a><a href="research.html">Research</a><a href="projects.html">Projects</a><a href="publications.html">Publications</a><a href="designs.html" aria-current="page">CAD lab</a><a href="posts.html">Posts</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="cv.html">CV</a></nav>
+ <button class="mode" type="button" aria-label="Switch between light and dark"><svg class="moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.6 12.2A7 7 0 0 1 7.8 3.4a7 7 0 1 0 8.8 8.8Z"></path></svg><svg class="sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.6"></circle><path d="M10 1.8v2M10 16.2v2M1.8 10h2M16.2 10h2M4.2 4.2l1.4 1.4M14.4 14.4l1.4 1.4M4.2 15.8l1.4-1.4M14.4 5.6l1.4-1.4"></path></svg></button>
+ <button class="menu" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menu"><span></span><span></span><span></span></button>
 </div><!--/pre--></header>
 <main id="main">
-<div id="dd"><!--pre--><header class="page-hd grid-fade d-hd" style="--c:#ff8a4c"><div class="wrap">
-   <p class="eyebrow"><a href="designs.html" style="text-decoration:none">CAD lab</a> / Gliding arc</p>
-   <h1>1 L/min planar gliding arc reactor, Rev B</h1>
-   <p class="lede">Compact research assembly with conventional diverging electrodes and redesigned containment, feed, afterglow cooling and field integration. 87 parts, 11.24 mL total process gas volume.</p>
-   <p class="d-meta"><span class="tag"><i></i>Own design around a reconstructed electrode profile</span><span class="tag">87 parts</span><span class="tag">170 × 100 × 283 mm</span></p>
-  </div></header>
-  <section class="cadv" aria-label="Interactive CAD model"><div class="wrap">
+<div id="dd"><!--pre--><header class="band d-hd" style="--k0:#b3bac2;--k1:#b5bcc5;--k2:#bfc5ca;--c:var(--f-gad,var(--t-other))">
+   <div class="shot"><img src="assets/img/cad/shot/planar-rev-b.webp" alt="Rendering of the 1 L/min planar gliding arc reactor, Rev B CAD model" width="1200" height="900" fetchpriority="high" decoding="async"></div>
+   <div class="wrap in"><div class="txt">
+    <p class="trail"><a href="designs.html">CAD lab</a><span aria-hidden="true">/</span><span>Gliding arc</span></p>
+    <h1>1 L/min planar gliding arc reactor, Rev B</h1><p class="lede">Compact research assembly with conventional diverging electrodes and redesigned containment, feed, afterglow cooling and field integration. 87 parts, 11.24 mL total process gas volume.</p>
+    <p class="d-meta"><span class="tag"><i></i>Own design around a reconstructed electrode profile</span><span class="tag">87 parts</span><span class="tag">170 × 100 × 283 mm</span></p>
+    <div class="btns"><a class="btn pri" href="#viewer">Open in 3D <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"></path></svg></a></div>
+   </div></div></header>
+  <section class="cadv sec" id="viewer" aria-label="Interactive CAD model"><div class="wrap">
    <div class="v-wrap noscene" id="vwrap">
     <div class="v-versions" role="group" aria-label="Design versions" hidden=""></div>
     <div class="v-tools" role="toolbar" aria-label="CAD tools">
@@ -138,34 +140,32 @@
     <div class="v-stage"><div class="v-load"><span>Loading CAD</span></div><div class="v-ovl" role="group" aria-label="View actions"><button type="button" data-t="reset" title="Reset the model and the view">Reset</button><button type="button" data-t="shot" title="Save the current view as a PNG image">Save PNG</button><button type="button" data-t="full" title="Show the viewer in full screen">Full screen</button></div></div>
     <aside class="v-side" aria-label="Parts and layers">
      <div class="v-info" hidden="" aria-live="polite"></div>
-     <div class="v-layers" hidden=""><div class="v-th"><b>Layers</b><span class="mono v-sub">show or hide</span></div><div class="v-lb" role="group" aria-label="Layers"></div></div>
-     <div class="v-tree"><div class="v-th"><b>Parts</b><span class="v-count mono"></span></div><input type="search" placeholder="Find a part" aria-label="Find a part"><ul></ul></div>
+     <div class="v-layers" hidden=""><div class="v-th"><b>Layers</b><span class="v-sub">show or hide</span></div><div class="v-lb" role="group" aria-label="Layers"></div></div>
+     <div class="v-tree"><div class="v-th"><b>Parts</b><span class="v-count"></span></div><input type="search" placeholder="Find a part" aria-label="Find a part"><ul></ul></div>
     </aside>
    </div>
-   <p class="v-hint mono">Drag to orbit · right-drag or two fingers to pan · scroll to zoom · click a part to select it · double-click to focus</p>
+   <p class="v-hint">Drag to orbit · right-drag or two fingers to pan · scroll to zoom · click a part to select it · double-click to focus</p>
   </div></section>
   <div class="wrap sec d-body">
    <div class="d-cols">
-    <div><h2 class="mono h-s">Key dimensions</h2><table class="facts"><tbody><tr><th scope="row">Parts</th><td>87</td></tr><tr><th scope="row">Overall</th><td>170 × 100 × 283 mm</td></tr><tr><th scope="row">Total process gas volume</th><td>11.24 mL, incl. 8.72 mL cassette and 0.785 mL quench core (geometric void volumes)</td></tr><tr><th scope="row">Electrodes</th><td>80 mm profile, blades 80 × 35 mm × channel depth</td></tr><tr><th scope="row">Minimum gap / channel depth</th><td>3.5 mm / 3 mm (retained from the earlier model)</td></tr><tr><th scope="row">Feed</th><td>6 × 1 mm buried inlet transition to a 3 × 3 mm feed slot; buried outlet at least 8 × 1 mm</td></tr><tr><th scope="row">Quench core</th><td>Three parallel 2 mm bores, 30 mm long, 8 mm-ID manifolds, separate coolant jacket</td></tr><tr><th scope="row">Magnetic option</th><td>Removable carrier outside the rear window; magnet envelope 50 × 10 × 1.5 mm</td></tr><tr><th scope="row">Cold-gas velocity at 1 L/min</th><td>Feed slot 1.85 m/s · throat 1.59 m/s · quench bores 1.77 m/s (continuity estimates)</td></tr></tbody></table></div>
-    <div><h2 class="mono h-s">Design notes</h2><div class="prose"><p>The 80 mm electrode profile, 3.5 mm minimum gap and 3 mm channel are retained from the earlier model, whose profile was reconstructed from Ivanov et al. (2023). New containment, collector, quench and mounting dimensions are proposed engineering choices.</p><p>Full-width quartz faces and a closed ceramic frame cover the complete 80 mm blade height. The downstream route replaces a 150 mm-ID × 122 mm collector (about 2.16 L) with an 11.24 mL process path.</p><p>Geometric verification: 87 valid closed solids, no positive-volume interference and a successful STEP round-trip. Independent closed-void tests found distinct gas, coolant and exterior domains, no modelled bypass of the slot or throat, and all three quench bores connected.</p></div><p class="status"><b>Status</b>Mechanical research assembly. Conversion and efficiency gains remain unmeasured; geometry checks alone cannot validate discharge or conversion performance.</p></div>
+    <div><h2 class="h-s first">Key dimensions</h2><table class="facts"><tbody><tr><th scope="row">Parts</th><td>87</td></tr><tr><th scope="row">Overall</th><td>170 × 100 × 283 mm</td></tr><tr><th scope="row">Total process gas volume</th><td>11.24 mL, incl. 8.72 mL cassette and 0.785 mL quench core (geometric void volumes)</td></tr><tr><th scope="row">Electrodes</th><td>80 mm profile, blades 80 × 35 mm × channel depth</td></tr><tr><th scope="row">Minimum gap / channel depth</th><td>3.5 mm / 3 mm (retained from the earlier model)</td></tr><tr><th scope="row">Feed</th><td>6 × 1 mm buried inlet transition to a 3 × 3 mm feed slot; buried outlet at least 8 × 1 mm</td></tr><tr><th scope="row">Quench core</th><td>Three parallel 2 mm bores, 30 mm long, 8 mm-ID manifolds, separate coolant jacket</td></tr><tr><th scope="row">Magnetic option</th><td>Removable carrier outside the rear window; magnet envelope 50 × 10 × 1.5 mm</td></tr><tr><th scope="row">Cold-gas velocity at 1 L/min</th><td>Feed slot 1.85 m/s · throat 1.59 m/s · quench bores 1.77 m/s (continuity estimates)</td></tr></tbody></table></div>
+    <div><h2 class="h-s first">Design notes</h2><div class="prose"><p>The 80 mm electrode profile, 3.5 mm minimum gap and 3 mm channel are retained from the earlier model, whose profile was reconstructed from Ivanov et al. (2023). New containment, collector, quench and mounting dimensions are proposed engineering choices.</p><p>Full-width quartz faces and a closed ceramic frame cover the complete 80 mm blade height. The downstream route replaces a 150 mm-ID × 122 mm collector (about 2.16 L) with an 11.24 mL process path.</p><p>Geometric verification: 87 valid closed solids, no positive-volume interference and a successful STEP round-trip. Independent closed-void tests found distinct gas, coolant and exterior domains, no modelled bypass of the slot or throat, and all three quench bores connected.</p></div><p class="status"><b>Status</b>Mechanical research assembly. Conversion and efficiency gains remain unmeasured; geometry checks alone cannot validate discharge or conversion performance.</p></div>
    </div>
    
-   <h2 class="mono h-s">Flow and energy calculator</h2><div class="calc" data-k="planar"><div class="c-in"><label><span>Gas flow Q <b data-o="q">1</b> L/min</span><input type="range" data-i="q" min="0.2" max="5" step="0.1" value="1"></label><label><span>Discharge power P <b data-o="p">100</b> W</span><input type="range" data-i="p" min="10" max="500" step="10" value="100"></label></div><div class="c-out" aria-live="polite"><div><span>Feed slot 3 × 3 mm</span><b>1.85<small> m/s</small></b></div><div><span>Throat 3.5 × 3 mm</span><b>1.59<small> m/s</small></b></div><div><span>Quench bores 3 × Ø2 mm</span><b>1.77<small> m/s</small></b></div><div><span>Cold hold-up in the bores (0.283 mL)</span><b>17.0<small> ms</small></b></div><div><span>SEI</span><b>6.00<small> kJ/L</small></b></div></div><p class="c-note">Uses the relations in the Rev B design notes: mean cold-gas velocity v = Q / A (continuity) and specific energy input SEI = 60 · P / Q (J/L, P in W, Q in L/min). At 1 L/min, 100 W gives 6 kJ/L. These are accounting examples, not suggested operating settings.</p></div>
-   <h2 class="mono h-s">Sources</h2><ol class="srcs"><li><a href="https://doi.org/10.1016/j.jcou.2022.102300">Ivanov et al. (2023). Journal of CO2 Utilization 67, 102300. Source of the electrode profile.</a></li><li><a href="https://doi.org/10.3390/plasma7040048">Lazarova et al. (2024). Plasma 7, 877–890. Channel depth: of 1–4 mm, 3 mm gave the best overall balance.</a></li><li><a href="https://doi.org/10.1016/j.cej.2025.159487">Vertongen, Tsonev and Bogaerts (2025). Chemical Engineering Journal 505, 159487. Afterglow cooling.</a></li><li><a href="https://doi.org/10.1002/ppap.70203">Liu et al. (2026). Plasma Processes and Polymers 23, e70203. Magnetic field direction.</a></li></ol>
-   <h2 class="mono h-s">Renders from the design package</h2><div class="renders"><figure class="rv"><a href="assets/img/cad/planar-rev-b/cutaway-flow.webp"><img src="assets/img/cad/planar-rev-b/cutaway-flow.webp" alt="Gas path section, assembly view and three-bore quench core" loading="lazy"></a><figcaption>Gas path section, assembly view and three-bore quench core</figcaption></figure></div>
+   <h2 class="h-s">Flow and energy calculator</h2><div class="calc" data-k="planar"><div class="c-in"><label><span>Gas flow Q <b data-o="q">1</b> L/min</span><input type="range" data-i="q" min="0.2" max="5" step="0.1" value="1"></label><label><span>Discharge power P <b data-o="p">100</b> W</span><input type="range" data-i="p" min="10" max="500" step="10" value="100"></label></div><div class="c-out" aria-live="polite"><div><span>Feed slot 3 × 3 mm</span><b>1.85<small> m/s</small></b></div><div><span>Throat 3.5 × 3 mm</span><b>1.59<small> m/s</small></b></div><div><span>Quench bores 3 × Ø2 mm</span><b>1.77<small> m/s</small></b></div><div><span>Cold hold-up in the bores (0.283 mL)</span><b>17.0<small> ms</small></b></div><div><span>SEI</span><b>6.00<small> kJ/L</small></b></div></div><p class="c-note">Uses the relations in the Rev B design notes: mean cold-gas velocity v = Q / A (continuity) and specific energy input SEI = 60 · P / Q (J/L, P in W, Q in L/min). At 1 L/min, 100 W gives 6 kJ/L. These are accounting examples, not suggested operating settings.</p></div>
+   <h2 class="h-s">Sources</h2><ol class="srcs"><li><a href="https://doi.org/10.1016/j.jcou.2022.102300">Ivanov et al. (2023). Journal of CO2 Utilization 67, 102300. Source of the electrode profile.</a></li><li><a href="https://doi.org/10.3390/plasma7040048">Lazarova et al. (2024). Plasma 7, 877–890. Channel depth: of 1–4 mm, 3 mm gave the best overall balance.</a></li><li><a href="https://doi.org/10.1016/j.cej.2025.159487">Vertongen, Tsonev and Bogaerts (2025). Chemical Engineering Journal 505, 159487. Afterglow cooling.</a></li><li><a href="https://doi.org/10.1002/ppap.70203">Liu et al. (2026). Plasma Processes and Polymers 23, e70203. Magnetic field direction.</a></li></ol>
+   <h2 class="h-s">Renders from the design package</h2><div class="renders"><figure class="rv"><a href="assets/img/cad/planar-rev-b/cutaway-flow.webp"><img src="assets/img/cad/planar-rev-b/cutaway-flow.webp" alt="Gas path section, assembly view and three-bore quench core" loading="lazy"></a><figcaption>Gas path section, assembly view and three-bore quench core</figcaption></figure></div>
    
-   <h2 class="mono h-s">Process bench</h2><ul class="outs"><li><a href="index.html?unit=ga#bench"><span>Run the numbers: Gliding arc</span><span>calculator →</span></a></li></ul>
-   <h2 class="mono h-s">Files</h2>
-   <ul class="outs"><li><a href="assets/models/planar-rev-b.glb" download=""><span>Web 3D model of this design (glTF binary, opens in any glTF viewer)</span><span>.glb ↓</span></a></li></ul>
+   <div class="d-end"><section class="sect"><h2>Process bench</h2><ul class="outs"><li><a href="index.html?unit=ga#bench"><span>Run the numbers: Gliding arc</span><span>Open the calculator</span></a></li></ul></section><section class="sect"><h2>Files</h2><div><ul class="outs"><li><a href="assets/models/planar-rev-b.glb" download=""><span>Web 3D model of this design (glTF binary, opens in any glTF viewer)</span><span>Download .glb</span></a></li></ul></div></section></div>
   </div><!--/pre--></div>
 <div class="wrap rel-posts" id="relposts"><!--posts:rel--><!--/posts:rel--></div>
-<div class="wrap pg-end" id="pg"><!--pre--><nav class="pager" aria-label="More designs"><a href="design-mrgap-five-node.html"><small>← Previous</small><b>MRGAP five-node gliding arc plasmatron</b></a><a href="design-planar-1lmin.html" style="text-align:right"><small>Next →</small><b>1 L/min planar CO2 reactor, first layout</b></a></nav><!--/pre--></div>
+<div class="wrap pg-end" id="pg"><!--pre--><nav class="pager" aria-label="More designs"><a href="design-mrgap-five-node.html"><span class="pic"><img src="assets/img/cad/thumbs/mrgap-five-node.webp" alt="" width="800" height="600" loading="lazy" decoding="async"></span><span><small>Previous design</small><b>MRGAP five-node gliding arc plasmatron</b></span></a><a href="design-planar-1lmin.html"><span class="pic"><img src="assets/img/cad/thumbs/planar-1lmin.webp" alt="" width="800" height="600" loading="lazy" decoding="async"></span><span><small>Next design</small><b>1 L/min planar CO2 reactor, first layout</b></span></a></nav><!--/pre--></div>
 </main>
 <footer class="ftr" id="ftr"><!--pre--><div class="wrap in">
- <div><b style="color:var(--ink)">Mohammadreza Jahanbakhsh</b><br>PhD Fellow, University of Southern Denmark (SDU)<br>Sønderborg, Denmark</div>
- <nav aria-label="Footer"><a href="index.html">Home</a><a href="about.html">About</a><a href="research.html">Research</a><a href="projects.html">Projects</a><a href="designs.html">CAD lab</a><a href="publications.html">Publications</a><a href="posts.html">Posts</a><a href="contact.html">Contact</a><a href="cv.html">CV</a></nav>
+ <div><b>Mohammadreza Jahanbakhsh</b><br>PhD Fellow, University of Southern Denmark (SDU)<br>Sønderborg, Denmark</div>
+ <nav aria-label="Footer"><a href="index.html">Home</a><a href="research.html">Research</a><a href="projects.html">Projects</a><a href="publications.html">Publications</a><a href="designs.html">CAD lab</a><a href="posts.html">Posts</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="cv.html">CV</a></nav>
  <nav aria-label="Profiles"><a href="https://www.linkedin.com/in/mohammadreza-jahanbakhsh-9972001a7" rel="me noopener">LinkedIn</a><a href="https://scholar.google.com/citations?user=gFLbyOYAAAAJ&amp;hl=en" rel="me noopener">Google Scholar</a><a href="https://orcid.org/0000-0001-5876-6189" rel="me noopener">ORCID</a><a href="https://www.researchgate.net/profile/Mohammad-Jahanbakhsh-2" rel="me noopener">ResearchGate</a><a href="https://github.com/mrezajbh" rel="me noopener">GitHub</a></nav>
- <div class="mono" style="flex-basis:100%">© 2026 Mohammadreza Jahanbakhsh · CAD models converted from the original STEP assemblies · 3D built with three.js</div>
+ <div class="fine">© 2026 Mohammadreza Jahanbakhsh. The CAD models are converted from the original STEP assemblies. Pictures rendered with Blender, live 3D with three.js.</div>
 </div><!--/pre--></footer>
 <script type="module" src="assets/js/site.js"></script>
 </body>

@@ -1,0 +1,26 @@
+{
+ "plasma-co2-to-methanol-4e-assessment": "plasma-co2-methanol",
+ "market-depth-test-electricity-optimization": "market-depth-electricity",
+ "plasma-h2-parameter-toolkit": "plasma-experimental-factors-toolkit",
+ "ceo2-tic-nafion-pemfc-optimization": "pemfc-ceo2-tic",
+ "machine-learning-co2-capture-amines": "pinn-co2-amines",
+ "aspen-energy-exergy-python-library": "aspen-energy-exergy",
+ "geothermal-polygeneration-plasma-ammonia": "geothermal-plasma-ammonia",
+ "e-methanol-renewable-system-denmark": "e-methanol-denmark-optimization",
+ "pem-water-electrolyzer-model": {
+  "picture": "electrolyzer-simulation-python"
+ },
+ "methane-partial-oxidation-hydrogen-power-liquid-co2": "methane-partial-oxidation-hydrogen-co2",
+ "renewable-ammonia-techno-economics-denmark": "renewable-ammonia-denmark-tea",
+ "pem-membrane-gas-crossover-julia": "pem-electrolyzer-gas-crossover-julia",
+ "sorption-enhanced-chemical-looping-hydrogen": "sorption-enhanced-chemical-looping-hydrogen",
+ "hydrogen-tank-explosion-consequence-model": "hydrogen-tank-explosion",
+ "drift-diffusion-argon-discharge-matlab": "drift-diffusion-plasma-weno5-matlab",
+ "cryogenic-biogas-upgrading-lng-cold-methanol": "cryogenic-biogas-upgrading-lng-methanol",
+ "vle-nrtl-wilson-unifac-comparison": "vle-nrtl-wilson-unifac",
+ "pem-electrolyzer-neural-network-surrogates": "pem-electrolyzer-dataset-neural-networks",
+ "polyurethane-foam-packing-plasma-co2": "co2-decomposition-dbd-plasma",
+ "fuel-cell-stack-correlations-review": "fuel-cell-stack-correlations-review",
+ "neutron-imaging-plasma-dbd-reactor-psi": "neutron-imaging-psi",
+ "low-temperature-co2-splitting-dbd-plasma": "co2-decomposition-dbd-plasma"
+}

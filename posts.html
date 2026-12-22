@@ -3,12 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<script>document.documentElement.classList.replace("no-js","js")</script>
+<meta name="theme-color" content="#f3f4f6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1114" media="(prefers-color-scheme: dark)">
+<script>(function(d){d.classList.replace("no-js","js");try{var t=localStorage.getItem("theme");if(t==="dark"||t==="light")d.dataset.theme=t}catch(e){}})(document.documentElement)</script>
 <title>Posts on plasma, hydrogen and CO2 research · Mohammadreza Jahanbakhsh</title>
 <meta name="description" content="Posts by Mohammadreza Jahanbakhsh on papers, preprints, open-source code and reactor designs in plasma, hydrogen and CO2 research. Every number comes from the sources listed in the post.">
 <link rel="canonical" href="https://mrezajbh.dk/posts.html">
 <meta property="og:url" content="https://mrezajbh.dk/posts.html">
-<meta name="theme-color" content="#070b10">
 <meta property="og:site_name" content="Mohammadreza Jahanbakhsh">
 <meta property="og:title" content="Posts on plasma, hydrogen and CO2 research · Mohammadreza Jahanbakhsh">
 <meta property="og:description" content="Posts by Mohammadreza Jahanbakhsh on papers, preprints, open-source code and reactor designs in plasma, hydrogen and CO2 research. Every number comes from the sources listed in the post.">
@@ -19,9 +20,7 @@
 <link rel="icon" href="assets/img/favicon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 <link rel="alternate" type="application/atom+xml" title="Posts by Mohammadreza Jahanbakhsh" href="feed.xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preload" href="assets/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/site.css">
 <!--posts:ld-->
 <script type="application/ld+json">{
@@ -36,6 +35,12 @@
   "name": "Mohammadreza Jahanbakhsh"
  },
  "blogPost": [
+  {
+   "@type": "BlogPosting",
+   "headline": "Plasma H₂ Parameter Toolkit: from operating points to electron kinetics",
+   "datePublished": "2026-12-22",
+   "url": "https://mrezajbh.dk/post-plasma-h2-parameter-toolkit.html"
+  },
   {
    "@type": "BlogPosting",
    "headline": "When cheap electricity is no longer cheap: a market-depth test",
@@ -61,40 +66,44 @@
 <body data-page="posts">
 <a class="skip" href="#main">Skip to content</a>
 <header class="hdr" id="hdr"><!--pre--><div class="in">
- <a class="logo" href="index.html" aria-label="Home"><span class="mk">MRJ</span><span class="nm">M. Jahanbakhsh<small>PLASMA · H2 · CO2</small></span></a>
- <button class="menu" aria-expanded="false" aria-controls="nav" aria-label="Menu"><span></span><span></span><span></span></button>
- <nav class="nav" id="nav" aria-label="Main"><a href="index.html">Home</a><a href="about.html">About</a><a href="research.html">Research</a><a href="projects.html">Projects</a><a href="designs.html">CAD lab</a><a href="publications.html">Publications</a><a href="posts.html" aria-current="page">Posts</a><a href="contact.html">Contact</a><a class="cv" href="cv.html">CV</a></nav>
+ <a class="logo" href="index.html" aria-label="Mohammadreza Jahanbakhsh, home page"><img src="assets/img/favicon.svg" alt="" width="36" height="36"><span class="fn">Mohammadreza Jahanbakhsh</span><span class="sn">M. Jahanbakhsh</span></a>
+ <nav class="nav" id="nav" aria-label="Main"><a href="index.html" class="home">Home</a><a href="research.html">Research</a><a href="projects.html">Projects</a><a href="publications.html">Publications</a><a href="designs.html">CAD lab</a><a href="posts.html" aria-current="page">Posts</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="cv.html">CV</a></nav>
+ <button class="mode" type="button" aria-label="Switch between light and dark"><svg class="moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.6 12.2A7 7 0 0 1 7.8 3.4a7 7 0 1 0 8.8 8.8Z"></path></svg><svg class="sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.6"></circle><path d="M10 1.8v2M10 16.2v2M1.8 10h2M16.2 10h2M4.2 4.2l1.4 1.4M14.4 14.4l1.4 1.4M4.2 15.8l1.4-1.4M14.4 5.6l1.4-1.4"></path></svg></button>
+ <button class="menu" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menu"><span></span><span></span><span></span></button>
 </div><!--/pre--></header>
 <main id="main">
-<header class="page-hd grid-fade"><div class="wrap">
- <p class="eyebrow">Posts</p>
+<header class="page-hd"><div class="wrap">
  <h1>Posts</h1>
  <p class="lede">Short posts on my papers, preprints, code and reactor designs. Every number comes from the paper, code or design file listed under Sources.</p>
 </div></header>
 <section class="sec"><div class="wrap">
- <div class="chips" id="pfilter" role="group" aria-label="Filter by type" style="margin:0 0 28px"><!--js--></div>
- <div class="cards plist" id="plist"><!--posts:list-->
-<a class="card frame pc rv" href="post-market-depth-test-electricity-optimization.html" data-type="preprint" style="--c:var(--t-energy)">
- <span class="tag"><i></i>Preprint · <time datetime="2026-12-21">21 Dec 2026</time></span>
- <h3>When cheap electricity is no longer cheap: a market-depth test</h3><p>My SSRN preprint tests the price-taker assumption behind many electricity-scheduling optimizations: what happens when a MWh-scale buyer’s own order moves the day-ahead auction price?</p>
- <span class="foot"><span>Energy systems</span><span class="go">Read →</span></span></a>
-<a class="card frame pc rv" href="post-dbd-module-18-cells-36-gas-gaps.html" data-type="design" style="--c:var(--t-plasma)">
- <span class="tag"><i></i>CAD design · <time datetime="2026-12-20">20 Dec 2026</time></span>
- <h3>18 cells, 36 gas gaps: a 2003 DBD reactor rebuilt in CAD</h3><p>Revision 2 of my CAD reconstruction of the DBD reactor described by Francke, Rudolph and Miessner (2003): 175 parts, 18 dielectric barriers, 17 internal electrodes and 36 gas gaps of 2 mm.</p>
- <span class="foot"><span>Plasma</span><span class="go">Read →</span></span></a>
-<a class="card frame pc rv" href="post-plasma-co2-to-methanol-4e-assessment.html" data-type="article" style="--c:var(--t-plasma)">
- <span class="tag"><i></i>Journal article · <time datetime="2026-12-19">19 Dec 2026</time></span>
- <h3>Plasma-driven CO2-to-methanol with heat recovery: a 4E assessment</h3><p>Our paper in Energy Conversion and Management assesses a cogeneration system built around a non-thermal plasma reverse water gas shift reactor with heat recovery, on energy, exergy, economic and environmental (4E) criteria.</p>
- <span class="foot"><span>Plasma</span><span class="go">Read →</span></span></a>
+ <div class="chips bar" id="pfilter" role="group" aria-label="Filter by type"><!--js--></div>
+ <div class="plist" id="plist"><!--posts:list-->
+<a class="pcard rv" href="post-plasma-h2-parameter-toolkit.html" data-type="code" style="--c:var(--t-plasma)">
+ <span class="pic"><img src="assets/img/pj/s/plasma-experimental-factors-toolkit.webp" alt="" width="600" height="450" loading="lazy" decoding="async"></span>
+ <span class="tag"><i></i><span>Code · <time datetime="2026-12-22">22 Dec 2026</time></span></span>
+ <h3>Plasma H₂ Parameter Toolkit: from operating points to electron kinetics</h3><p>My open-source Python workflow (MIT licence) connects measured plasma operating conditions to electron-kinetic quantities calculated with BOLSIG+ and LXCat cross sections.</p></a>
+<a class="pcard rv" href="post-market-depth-test-electricity-optimization.html" data-type="preprint" style="--c:var(--t-energy)">
+ <span class="pic"><img src="assets/img/pj/s/market-depth-electricity.webp" alt="" width="600" height="450" loading="lazy" decoding="async"></span>
+ <span class="tag"><i></i><span>Preprint · <time datetime="2026-12-21">21 Dec 2026</time></span></span>
+ <h3>When cheap electricity is no longer cheap: a market-depth test</h3><p>My SSRN preprint tests the price-taker assumption behind many electricity-scheduling optimizations: what happens when a MWh-scale buyer’s own order moves the day-ahead auction price?</p></a>
+<a class="pcard rv" href="post-dbd-module-18-cells-36-gas-gaps.html" data-type="design" style="--c:var(--t-plasma)">
+ <span class="pic"><img src="assets/img/cad/thumbs/dbd-module-rev2.webp" alt="" width="600" height="450" loading="lazy" decoding="async"></span>
+ <span class="tag"><i></i><span>CAD design · <time datetime="2026-12-20">20 Dec 2026</time></span></span>
+ <h3>18 cells, 36 gas gaps: a 2003 DBD reactor rebuilt in CAD</h3><p>Revision 2 of my CAD reconstruction of the DBD reactor described by Francke, Rudolph and Miessner (2003): 175 parts, 18 dielectric barriers, 17 internal electrodes and 36 gas gaps of 2 mm.</p></a>
+<a class="pcard rv" href="post-plasma-co2-to-methanol-4e-assessment.html" data-type="article" style="--c:var(--t-plasma)">
+ <span class="pic"><img src="assets/img/pj/s/plasma-co2-methanol.webp" alt="" width="600" height="450" loading="lazy" decoding="async"></span>
+ <span class="tag"><i></i><span>Journal article · <time datetime="2026-12-19">19 Dec 2026</time></span></span>
+ <h3>Plasma-driven CO2-to-methanol with heat recovery: a 4E assessment</h3><p>Our paper in Energy Conversion and Management assesses a cogeneration system built around a non-thermal plasma reverse water gas shift reactor with heat recovery, on energy, exergy, economic and environmental (4E) criteria.</p></a>
 <!--/posts:list--></div>
- <p class="muted mono" style="font-size:12px;margin-top:28px">Lines under “The math” are arithmetic on the numbers and formulas in the sources. Follow new posts with the <a href="feed.xml">Atom feed</a>.</p>
+ <p class="note">Lines under “The math” are arithmetic on the numbers and formulas in the sources. Follow new posts with the <a href="feed.xml">Atom feed</a>.</p>
 </div></section>
 </main>
 <footer class="ftr" id="ftr"><!--pre--><div class="wrap in">
- <div><b style="color:var(--ink)">Mohammadreza Jahanbakhsh</b><br>PhD Fellow, University of Southern Denmark (SDU)<br>Sønderborg, Denmark</div>
- <nav aria-label="Footer"><a href="index.html">Home</a><a href="about.html">About</a><a href="research.html">Research</a><a href="projects.html">Projects</a><a href="designs.html">CAD lab</a><a href="publications.html">Publications</a><a href="posts.html">Posts</a><a href="contact.html">Contact</a><a href="cv.html">CV</a></nav>
+ <div><b>Mohammadreza Jahanbakhsh</b><br>PhD Fellow, University of Southern Denmark (SDU)<br>Sønderborg, Denmark</div>
+ <nav aria-label="Footer"><a href="index.html">Home</a><a href="research.html">Research</a><a href="projects.html">Projects</a><a href="publications.html">Publications</a><a href="designs.html">CAD lab</a><a href="posts.html">Posts</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="cv.html">CV</a></nav>
  <nav aria-label="Profiles"><a href="https://www.linkedin.com/in/mohammadreza-jahanbakhsh-9972001a7" rel="me noopener">LinkedIn</a><a href="https://scholar.google.com/citations?user=gFLbyOYAAAAJ&amp;hl=en" rel="me noopener">Google Scholar</a><a href="https://orcid.org/0000-0001-5876-6189" rel="me noopener">ORCID</a><a href="https://www.researchgate.net/profile/Mohammad-Jahanbakhsh-2" rel="me noopener">ResearchGate</a><a href="https://github.com/mrezajbh" rel="me noopener">GitHub</a></nav>
- <div class="mono" style="flex-basis:100%">© 2026 Mohammadreza Jahanbakhsh · CAD models converted from the original STEP assemblies · 3D built with three.js</div>
+ <div class="fine">© 2026 Mohammadreza Jahanbakhsh. The CAD models are converted from the original STEP assemblies. Pictures rendered with Blender, live 3D with three.js.</div>
 </div><!--/pre--></footer>
 <script type="module" src="assets/js/site.js"></script>
 </body>

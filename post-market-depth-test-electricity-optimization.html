@@ -3,25 +3,27 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<script>document.documentElement.classList.replace("no-js","js")</script>
+<meta name="theme-color" content="#f3f4f6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1114" media="(prefers-color-scheme: dark)">
+<script>(function(d){d.classList.replace("no-js","js");try{var t=localStorage.getItem("theme");if(t==="dark"||t==="light")d.dataset.theme=t}catch(e){}})(document.documentElement)</script>
 <title>When cheap electricity is no longer cheap: a market-depth test · Mohammadreza Jahanbakhsh</title>
 <meta name="description" content="My SSRN preprint tests the price-taker assumption behind many electricity-scheduling optimizations: what happens when a MWh-scale buyer’s own order moves the day-ahead auction price?">
 <link rel="canonical" href="https://mrezajbh.dk/post-market-depth-test-electricity-optimization.html">
 <meta property="og:url" content="https://mrezajbh.dk/post-market-depth-test-electricity-optimization.html">
-<meta name="theme-color" content="#070b10">
 <meta property="og:site_name" content="Mohammadreza Jahanbakhsh">
 <meta property="og:title" content="When cheap electricity is no longer cheap: a market-depth test · Mohammadreza Jahanbakhsh">
 <meta property="og:description" content="My SSRN preprint tests the price-taker assumption behind many electricity-scheduling optimizations: what happens when a MWh-scale buyer’s own order moves the day-ahead auction price?">
 <meta property="og:type" content="article">
-<meta property="og:image" content="https://mrezajbh.dk/assets/img/photo.jpg">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://mrezajbh.dk/assets/img/pj/og/market-depth-electricity.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Illustration">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48 64x64 128x128 256x256">
 <link rel="icon" href="assets/img/favicon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 <link rel="alternate" type="application/atom+xml" title="Posts by Mohammadreza Jahanbakhsh" href="feed.xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preload" href="assets/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/site.css">
 <meta property="article:published_time" content="2026-12-21">
 <script type="application/ld+json">[
@@ -34,7 +36,7 @@
   "dateModified": "2026-12-21",
   "url": "https://mrezajbh.dk/post-market-depth-test-electricity-optimization.html",
   "mainEntityOfPage": "https://mrezajbh.dk/post-market-depth-test-electricity-optimization.html",
-  "image": "https://mrezajbh.dk/assets/img/photo.jpg",
+  "image": "https://mrezajbh.dk/assets/img/pj/og/market-depth-electricity.jpg",
   "author": {
    "@type": "Person",
    "@id": "https://mrezajbh.dk/#person",
@@ -89,35 +91,37 @@
 <body data-page="post" data-id="market-depth-test-electricity-optimization">
 <a class="skip" href="#main">Skip to content</a>
 <header class="hdr" id="hdr"><!--pre--><div class="in">
- <a class="logo" href="index.html" aria-label="Home"><span class="mk">MRJ</span><span class="nm">M. Jahanbakhsh<small>PLASMA · H2 · CO2</small></span></a>
- <button class="menu" aria-expanded="false" aria-controls="nav" aria-label="Menu"><span></span><span></span><span></span></button>
- <nav class="nav" id="nav" aria-label="Main"><a href="index.html">Home</a><a href="about.html">About</a><a href="research.html">Research</a><a href="projects.html">Projects</a><a href="designs.html">CAD lab</a><a href="publications.html">Publications</a><a href="posts.html" aria-current="page">Posts</a><a href="contact.html">Contact</a><a class="cv" href="cv.html">CV</a></nav>
+ <a class="logo" href="index.html" aria-label="Mohammadreza Jahanbakhsh, home page"><img src="assets/img/favicon.svg" alt="" width="36" height="36"><span class="fn">Mohammadreza Jahanbakhsh</span><span class="sn">M. Jahanbakhsh</span></a>
+ <nav class="nav" id="nav" aria-label="Main"><a href="index.html" class="home">Home</a><a href="research.html">Research</a><a href="projects.html">Projects</a><a href="publications.html">Publications</a><a href="designs.html">CAD lab</a><a href="posts.html" aria-current="page">Posts</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="cv.html">CV</a></nav>
+ <button class="mode" type="button" aria-label="Switch between light and dark"><svg class="moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.6 12.2A7 7 0 0 1 7.8 3.4a7 7 0 1 0 8.8 8.8Z"></path></svg><svg class="sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.6"></circle><path d="M10 1.8v2M10 16.2v2M1.8 10h2M16.2 10h2M4.2 4.2l1.4 1.4M14.4 14.4l1.4 1.4M4.2 15.8l1.4-1.4M14.4 5.6l1.4-1.4"></path></svg></button>
+ <button class="menu" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menu"><span></span><span></span><span></span></button>
 </div><!--/pre--></header>
 <main id="main">
 <article class="post" style="--c:var(--t-energy)">
-<header class="page-hd grid-fade"><div class="wrap">
- <p class="eyebrow"><a href="posts.html" style="text-decoration:none">Posts</a> / Preprint</p>
+<header class="page-hd post-hd"><div class="wrap">
+ <p class="trail"><a href="posts.html">Posts</a><span aria-hidden="true">/</span><span>Preprint</span></p>
  <h1 class="post-h">When cheap electricity is no longer cheap: a market-depth test</h1>
  <p class="lede">My SSRN preprint tests the price-taker assumption behind many electricity-scheduling optimizations: what happens when a MWh-scale buyer’s own order moves the day-ahead auction price?</p>
- <p class="pmeta"><time datetime="2026-12-21">21 Dec 2026</time><span class="tag"><i></i>Energy systems</span><span>Preprint</span></p>
+ <p class="pmeta"><time datetime="2026-12-21">21 Dec 2026</time><span class="tag"><i></i>Energy systems</span></p>
 </div></header>
 <div class="wrap sec post-body">
+<figure class="pthumb"><img src="assets/img/pj/market-depth-electricity.webp" alt="Illustration: When cheap electricity is no longer cheap: a market-depth test" width="1200" height="900" fetchpriority="high" decoding="async"><figcaption>Illustration. <a href="project-market-depth-electricity.html">Open the project page</a></figcaption></figure>
 <div class="prose"><p>Optimization papers often schedule flexible electricity use against a fixed vector of day-ahead prices. The preprint calls that correct for an infinitesimal price taker and questionable for a MWh-scale buyer whose own order can move the auction curve.</p><p>The method rebuilds offered supply and demand step functions for each period from public OMIE/MIBEL aggregate day-ahead curve files, anchors them at the official marginal price, and computes the price needed to absorb an extra inelastic order. It is not a full reimplementation of EUPHEMIA; it is an auditable local perturbation of the published auction book. The pilot covers Spain/MIBEL, 1–7 January 2024.</p><p>The conclusion is not that all price-taking papers are wrong: price taking is an empirical approximation, and large-load optimization should report a market-depth condition alongside the objective value.</p><p>The code (OMIE price-maker model v3) reproduces the v2 results byte for byte with default arguments and adds bootstrap confidence intervals that resample whole days. On the one-week pilot, the median impact at 1,000 MWh is 3.775 €/MWh with a 95% confidence interval of about 2.81 to 5.16 €/MWh.</p></div>
-<h2 class="mono h-s">Key figures</h2>
-<ul class="results"><li>Median price impact of an extra 1,000 MWh order: 3.775 €/MWh</li><li>95th percentile: 17.524 €/MWh</li><li>Weekly cost understated by 8.44% (1,000 MWh daily need, 250 MWh per-period cap)</li><li>Impact-aware schedule: 0.85% lower actual cost in the main model</li><li>Cheapest-hour ranking reverses on 42.9% of days at 1,000 MWh</li><li>+1 €/MWh critical mass reached within the tested order grid in 95.8% of hours</li></ul>
-<h2 class="mono h-s">Sources</h2>
-<ol class="srcs"><li><a href="https://doi.org/10.2139/ssrn.7014178">Jahanbakhsh (2026). When Cheap Electricity Is No Longer Cheap: A Market-depth Test for Price-taking Electricity Optimization. SSRN preprint</a> <span class="mono muted">doi:10.2139/ssrn.7014178</span></li><li><a href="https://github.com/mrezajbh/mrezajbh/blob/main/README_v3.md">Code: OMIE price-maker model v3</a></li></ol>
-<h2 class="mono h-s">On this site</h2>
-<ul class="outs"><li><a href="project-market-depth-electricity.html"><span>Project: Market-depth test for price-taking electricity optimization</span><span>→</span></a></li></ul>
-<nav class="pager" aria-label="More posts"><a href="post-dbd-module-18-cells-36-gas-gaps.html"><small>← Older</small><b>18 cells, 36 gas gaps: a 2003 DBD reactor rebuilt in CAD</b></a><a href="posts.html" style="text-align:right"><small>All posts →</small><b>Posts</b></a></nav>
+<h2 class="h-s">Key figures</h2>
+<ul class="figs"><li>Median price impact of an extra 1,000 MWh order: 3.775 €/MWh</li><li>95th percentile: 17.524 €/MWh</li><li>Weekly cost understated by 8.44% (1,000 MWh daily need, 250 MWh per-period cap)</li><li>Impact-aware schedule: 0.85% lower actual cost in the main model</li><li>Cheapest-hour ranking reverses on 42.9% of days at 1,000 MWh</li><li>+1 €/MWh critical mass reached within the tested order grid in 95.8% of hours</li></ul>
+<h2 class="h-s">Sources</h2>
+<ol class="srcs"><li><a href="https://doi.org/10.2139/ssrn.7014178">Jahanbakhsh (2026). When Cheap Electricity Is No Longer Cheap: A Market-depth Test for Price-taking Electricity Optimization. SSRN preprint</a> <span class="muted">doi:10.2139/ssrn.7014178</span></li><li><a href="https://github.com/mrezajbh/mrezajbh/blob/main/README_v3.md">Code: OMIE price-maker model v3</a></li></ol>
+<h2 class="h-s">On this site</h2>
+<ul class="outs"><li><a href="project-market-depth-electricity.html"><span>Project: Market-depth test for price-taking electricity optimization</span><span>Open</span></a></li></ul>
+<nav class="pager" aria-label="More posts"><a href="post-dbd-module-18-cells-36-gas-gaps.html"><span class="pic"><img src="assets/img/cad/thumbs/dbd-module-rev2.webp" alt="" width="600" height="450" loading="lazy" decoding="async"></span><span><small>Older post</small><b>18 cells, 36 gas gaps: a 2003 DBD reactor rebuilt in CAD</b></span></a><a href="post-plasma-h2-parameter-toolkit.html"><span class="pic"><img src="assets/img/pj/s/plasma-experimental-factors-toolkit.webp" alt="" width="600" height="450" loading="lazy" decoding="async"></span><span><small>Newer post</small><b>Plasma H₂ Parameter Toolkit: from operating points to electron kinetics</b></span></a></nav>
 </div>
 </article>
 </main>
 <footer class="ftr" id="ftr"><!--pre--><div class="wrap in">
- <div><b style="color:var(--ink)">Mohammadreza Jahanbakhsh</b><br>PhD Fellow, University of Southern Denmark (SDU)<br>Sønderborg, Denmark</div>
- <nav aria-label="Footer"><a href="index.html">Home</a><a href="about.html">About</a><a href="research.html">Research</a><a href="projects.html">Projects</a><a href="designs.html">CAD lab</a><a href="publications.html">Publications</a><a href="posts.html">Posts</a><a href="contact.html">Contact</a><a href="cv.html">CV</a></nav>
+ <div><b>Mohammadreza Jahanbakhsh</b><br>PhD Fellow, University of Southern Denmark (SDU)<br>Sønderborg, Denmark</div>
+ <nav aria-label="Footer"><a href="index.html">Home</a><a href="research.html">Research</a><a href="projects.html">Projects</a><a href="publications.html">Publications</a><a href="designs.html">CAD lab</a><a href="posts.html">Posts</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="cv.html">CV</a></nav>
  <nav aria-label="Profiles"><a href="https://www.linkedin.com/in/mohammadreza-jahanbakhsh-9972001a7" rel="me noopener">LinkedIn</a><a href="https://scholar.google.com/citations?user=gFLbyOYAAAAJ&amp;hl=en" rel="me noopener">Google Scholar</a><a href="https://orcid.org/0000-0001-5876-6189" rel="me noopener">ORCID</a><a href="https://www.researchgate.net/profile/Mohammad-Jahanbakhsh-2" rel="me noopener">ResearchGate</a><a href="https://github.com/mrezajbh" rel="me noopener">GitHub</a></nav>
- <div class="mono" style="flex-basis:100%">© 2026 Mohammadreza Jahanbakhsh · CAD models converted from the original STEP assemblies · 3D built with three.js</div>
+ <div class="fine">© 2026 Mohammadreza Jahanbakhsh. The CAD models are converted from the original STEP assemblies. Pictures rendered with Blender, live 3D with three.js.</div>
 </div><!--/pre--></footer>
 <script type="module" src="assets/js/site.js"></script>
 </body>

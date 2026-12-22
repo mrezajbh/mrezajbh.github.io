@@ -3,25 +3,27 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<script>document.documentElement.classList.replace("no-js","js")</script>
+<meta name="theme-color" content="#f3f4f6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1114" media="(prefers-color-scheme: dark)">
+<script>(function(d){d.classList.replace("no-js","js");try{var t=localStorage.getItem("theme");if(t==="dark"||t==="light")d.dataset.theme=t}catch(e){}})(document.documentElement)</script>
 <title>Phase change materials at a reactor outlet, modelled in COMSOL · Mohammadreza Jahanbakhsh</title>
 <meta name="description" content="COMSOL model of the heat transfer of phase change materials (PCMs) embedded in the outlet of a chemical reactor.">
 <link rel="canonical" href="https://mrezajbh.dk/project-pcm-heat-transfer-comsol.html">
 <meta property="og:url" content="https://mrezajbh.dk/project-pcm-heat-transfer-comsol.html">
-<meta name="theme-color" content="#070b10">
 <meta property="og:site_name" content="Mohammadreza Jahanbakhsh">
 <meta property="og:title" content="Phase change materials at a reactor outlet, modelled in COMSOL · Mohammadreza Jahanbakhsh">
 <meta property="og:description" content="COMSOL model of the heat transfer of phase change materials (PCMs) embedded in the outlet of a chemical reactor.">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://mrezajbh.dk/assets/img/photo.jpg">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://mrezajbh.dk/assets/img/pj/og/pcm-heat-transfer-comsol.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Illustration: Phase change materials at a reactor outlet, modelled in COMSOL">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48 64x64 128x128 256x256">
 <link rel="icon" href="assets/img/favicon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 <link rel="alternate" type="application/atom+xml" title="Posts by Mohammadreza Jahanbakhsh" href="feed.xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preload" href="assets/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/site.css">
 <script type="application/ld+json">[
  {
@@ -67,7 +69,8 @@
       "url": "https://mrezajbh.dk/"
      }
     }
-   ]
+   ],
+   "image": "https://mrezajbh.dk/assets/img/pj/og/pcm-heat-transfer-comsol.jpg"
   }
  },
  {
@@ -91,31 +94,35 @@
 </head>
 <body data-page="project" data-id="pcm-heat-transfer-comsol">
 <a class="skip" href="#main">Skip to content</a>
-<header class="hdr" id="hdr"><!--pre--><div class="in">
- <a class="logo" href="index.html" aria-label="Home"><span class="mk">MRJ</span><span class="nm">M. Jahanbakhsh<small>PLASMA · H2 · CO2</small></span></a>
- <button class="menu" aria-expanded="false" aria-controls="nav" aria-label="Menu"><span></span><span></span><span></span></button>
- <nav class="nav" id="nav" aria-label="Main"><a href="index.html">Home</a><a href="about.html">About</a><a href="research.html">Research</a><a href="projects.html" aria-current="page">Projects</a><a href="designs.html">CAD lab</a><a href="publications.html">Publications</a><a href="posts.html">Posts</a><a href="contact.html">Contact</a><a class="cv" href="cv.html">CV</a></nav>
+<header class="hdr over" id="hdr"><!--pre--><div class="in">
+ <a class="logo" href="index.html" aria-label="Mohammadreza Jahanbakhsh, home page"><img src="assets/img/favicon.svg" alt="" width="36" height="36"><span class="fn">Mohammadreza Jahanbakhsh</span><span class="sn">M. Jahanbakhsh</span></a>
+ <nav class="nav" id="nav" aria-label="Main"><a href="index.html" class="home">Home</a><a href="research.html">Research</a><a href="projects.html" aria-current="page">Projects</a><a href="publications.html">Publications</a><a href="designs.html">CAD lab</a><a href="posts.html">Posts</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="cv.html">CV</a></nav>
+ <button class="mode" type="button" aria-label="Switch between light and dark"><svg class="moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.6 12.2A7 7 0 0 1 7.8 3.4a7 7 0 1 0 8.8 8.8Z"></path></svg><svg class="sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.6"></circle><path d="M10 1.8v2M10 16.2v2M1.8 10h2M16.2 10h2M4.2 4.2l1.4 1.4M14.4 14.4l1.4 1.4M4.2 15.8l1.4-1.4M14.4 5.6l1.4-1.4"></path></svg></button>
+ <button class="menu" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menu"><span></span><span></span><span></span></button>
 </div><!--/pre--></header>
 <main id="main">
-<div id="pd"><!--pre--><header class="page-hd grid-fade" style="--c:var(--t-other)"><div class="wrap pd-hd">
-   <div><p class="eyebrow"><a href="projects.html" style="text-decoration:none">Projects</a> / <a href="research.html#other" style="text-decoration:none">Other</a></p><h1 style="font-size:clamp(32px,4.6vw,54px)">Phase change materials at a reactor outlet, modelled in COMSOL</h1><p class="lede">COMSOL model of the heat transfer of phase change materials (PCMs) embedded in the outlet of a chemical reactor.</p>
-   <p style="margin-top:20px"><span class="tag"><i></i>Other · 2024</span></p></div>
+<div id="pd"><!--pre--><header class="band" style="--k0:#3d4c5e;--k1:#2c3f54;--k2:#40546a">
+   <div class="shot"><img src="assets/img/pj/s/pcm-heat-transfer-comsol.webp" srcset="assets/img/pj/s/pcm-heat-transfer-comsol.webp 600w, assets/img/pj/pcm-heat-transfer-comsol.webp 1200w" sizes="(max-width:860px) 100vw, 66vw" alt="Illustration: Phase change materials at a reactor outlet, modelled in COMSOL" width="1200" height="900" fetchpriority="high" decoding="async"></div>
+   <div class="wrap in"><div class="txt">
+    <p class="trail"><a href="projects.html">Projects</a><span aria-hidden="true">/</span><a href="research.html#other">Other</a></p>
+    <h1>Phase change materials at a reactor outlet, modelled in COMSOL</h1><p class="lede">COMSOL model of the heat transfer of phase change materials (PCMs) embedded in the outlet of a chemical reactor.</p>
+    <p class="tag"><i></i>Other · 2024</p>
+    
+   </div><p class="what">Illustration</p></div></header>
+  <div class="wrap sec pd-body">
    
-  </div></header>
-  <div class="wrap sec">
    
-   
-   <h2 style="font-size:22px;margin:48px 0 16px" class="mono">Outputs</h2><ul class="outs refs"><li><a href="https://www.linkedin.com/posts/mohammadreza-jahanbakhsh-9972001a7_comsol-thermaloptimazation-modellingheattransfer-activity-7176940245437865984-baiU"><span><b>Modeling the heat transfer of Phase Change Materials (PCMs) embedded in the outlet of a chemical reactor using COMSOL</b><small>LinkedIn post · March 2024</small></span><span>linkedin.com ↗</span></a></li></ul>
+   <section class="sect"><h2>Outputs</h2><div><ul class="outs refs"><li><a href="https://www.linkedin.com/posts/mohammadreza-jahanbakhsh-9972001a7_comsol-thermaloptimazation-modellingheattransfer-activity-7176940245437865984-baiU"><span><b>Modeling the heat transfer of Phase Change Materials (PCMs) embedded in the outlet of a chemical reactor using COMSOL</b><small>LinkedIn post · March 2024</small></span><span>linkedin.com</span></a></li></ul></div></section>
    
   </div><!--/pre--></div>
 <div class="wrap rel-posts" id="relposts"><!--posts:rel--><!--/posts:rel--></div>
-<div class="wrap pg-end" id="pg"><!--pre--><nav class="pager" aria-label="More projects"><a href="project-biomass-combustion-ash-gasification.html"><small>← Previous</small><b>Biomass combustion with gasification of the remnant ash</b></a><a href="project-grey-water-treatment-asm1-matlab.html" style="text-align:right"><small>Next →</small><b>Grey water treatment analysis with the ASM1 model in MATLAB</b></a></nav><!--/pre--></div>
+<div class="wrap pg-end" id="pg"><!--pre--><nav class="pager" aria-label="More projects"><a href="project-biomass-combustion-ash-gasification.html"><span class="pic" style="--k:#6a1e08"><img src="assets/img/pj/s/biomass-combustion-ash-gasification.webp" alt="" width="600" height="450" loading="lazy" decoding="async"></span><span><small>Previous project</small><b>Biomass combustion with gasification of the remnant ash</b></span></a><a href="project-grey-water-treatment-asm1-matlab.html"><span class="pic" style="--k:#2d4055"><img src="assets/img/pj/s/grey-water-treatment-asm1-matlab.webp" alt="" width="600" height="450" loading="lazy" decoding="async"></span><span><small>Next project</small><b>Grey water treatment analysis with the ASM1 model in MATLAB</b></span></a></nav><!--/pre--></div>
 </main>
 <footer class="ftr" id="ftr"><!--pre--><div class="wrap in">
- <div><b style="color:var(--ink)">Mohammadreza Jahanbakhsh</b><br>PhD Fellow, University of Southern Denmark (SDU)<br>Sønderborg, Denmark</div>
- <nav aria-label="Footer"><a href="index.html">Home</a><a href="about.html">About</a><a href="research.html">Research</a><a href="projects.html">Projects</a><a href="designs.html">CAD lab</a><a href="publications.html">Publications</a><a href="posts.html">Posts</a><a href="contact.html">Contact</a><a href="cv.html">CV</a></nav>
+ <div><b>Mohammadreza Jahanbakhsh</b><br>PhD Fellow, University of Southern Denmark (SDU)<br>Sønderborg, Denmark</div>
+ <nav aria-label="Footer"><a href="index.html">Home</a><a href="research.html">Research</a><a href="projects.html">Projects</a><a href="publications.html">Publications</a><a href="designs.html">CAD lab</a><a href="posts.html">Posts</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="cv.html">CV</a></nav>
  <nav aria-label="Profiles"><a href="https://www.linkedin.com/in/mohammadreza-jahanbakhsh-9972001a7" rel="me noopener">LinkedIn</a><a href="https://scholar.google.com/citations?user=gFLbyOYAAAAJ&amp;hl=en" rel="me noopener">Google Scholar</a><a href="https://orcid.org/0000-0001-5876-6189" rel="me noopener">ORCID</a><a href="https://www.researchgate.net/profile/Mohammad-Jahanbakhsh-2" rel="me noopener">ResearchGate</a><a href="https://github.com/mrezajbh" rel="me noopener">GitHub</a></nav>
- <div class="mono" style="flex-basis:100%">© 2026 Mohammadreza Jahanbakhsh · CAD models converted from the original STEP assemblies · 3D built with three.js</div>
+ <div class="fine">© 2026 Mohammadreza Jahanbakhsh. The CAD models are converted from the original STEP assemblies. Pictures rendered with Blender, live 3D with three.js.</div>
 </div><!--/pre--></footer>
 <script type="module" src="assets/js/site.js"></script>
 </body>

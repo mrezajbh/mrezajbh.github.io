@@ -16,7 +16,8 @@ Writes, in the repository root:
 
 The output depends only on posts.json, the date and the existing pages, so a run
 with nothing new changes no file. Every fact in a post comes from posts.json,
-which lists the sources of each post.
+which lists the sources of each post. The picture of a post is the picture of
+the project or design it is about (posts/pictures.json).
 
 Usage: python3 tools/publish_posts.py [--today YYYY-MM-DD] [--new-urls FILE]
 """
@@ -115,12 +116,13 @@ def head(title, desc, canon, extra="", og_type="website", img=None, alt=None):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<script>document.documentElement.classList.replace("no-js","js")</script>
+<meta name="theme-color" content="#f3f4f6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1114" media="(prefers-color-scheme: dark)">
+<script>(function(d){{d.classList.replace("no-js","js");try{{var t=localStorage.getItem("theme");if(t==="dark"||t==="light")d.dataset.theme=t}}catch(e){{}}}})(document.documentElement)</script>
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(desc)}">
 <link rel="canonical" href="{canon}">
 <meta property="og:url" content="{canon}">
-<meta name="theme-color" content="#070b10">
 <meta property="og:site_name" content="{NAME}">
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(desc)}">
@@ -130,9 +132,7 @@ def head(title, desc, canon, extra="", og_type="website", img=None, alt=None):
 <link rel="icon" href="assets/img/favicon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 <link rel="alternate" type="application/atom+xml" title="Posts by {NAME}" href="feed.xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preload" href="assets/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/site.css">
 {extra}</head>
 '''
@@ -142,25 +142,48 @@ def ld(obj):
     return '<script type="application/ld+json">' + json.dumps(obj, ensure_ascii=False, indent=1).replace("</", "<\\/") + "</script>\n"
 
 
+def picture(p):
+    """(small, large, caption, link) of a post's picture: its CAD picture, or the picture of the project it is about."""
+    global PICTURES
+    if PICTURES is None:
+        PICTURES = json.loads(read("posts/pictures.json")) if os.path.exists(os.path.join(ROOT, "posts", "pictures.json")) else {}
+    m = re.fullmatch(r"assets/img/cad/thumbs/([a-z0-9-]+)\.webp", p.get("image") or "")
+    if m:
+        big = f"assets/img/cad/shot/{m.group(1)}.webp"
+        return p["image"], big if os.path.exists(os.path.join(ROOT, big)) else p["image"], p["image_alt"], p["image_link"]
+    pid = PICTURES.get(p["slug"])
+    own = isinstance(pid, str)                               # a plain id: the post is about that project; {"picture": id}: only the picture is used
+    pid = pid if own or pid is None else pid["picture"]
+    if pid and os.path.exists(os.path.join(ROOT, "assets", "img", "pj", pid + ".webp")):
+        return f"assets/img/pj/s/{pid}.webp", f"assets/img/pj/{pid}.webp", "Illustration", f"project-{pid}.html" if own else None
+    return None
+
+
+PICTURES = None
+
+
 def card(p):
     t, c = THEMES[p["theme"]]
-    return (f'<a class="card frame pc rv" href="post-{p["slug"]}.html" data-type="{p["type"]}" style="--c:{c}">\n'
-            f' <span class="tag"><i></i>{TYPES[p["type"]]} · <time datetime="{p["_date"].isoformat()}">{fmt(p["_date"])}</time></span>\n'
-            f' <h3>{esc(p["title"])}</h3><p>{esc(p["lead"])}</p>\n'
-            f' <span class="foot"><span>{esc(t)}</span><span class="go">Read →</span></span></a>\n')
+    pic = picture(p)
+    shot = f' <span class="pic"><img src="{pic[0]}" alt="" width="600" height="450" loading="lazy" decoding="async"></span>\n' if pic else ""
+    return (f'<a class="pcard rv" href="post-{p["slug"]}.html" data-type="{p["type"]}" style="--c:{c}">\n{shot}'
+            f' <span class="tag"><i></i><span>{TYPES[p["type"]]} · <time datetime="{p["_date"].isoformat()}">{fmt(p["_date"])}</time></span></span>\n'
+            f' <h3>{esc(p["title"])}</h3><p>{esc(p["lead"])}</p></a>\n')
 
 
 def src_item(label, u):
     doi = re.match(r"https://doi\.org/(.+)$", u)
-    tail = f' <span class="mono muted">doi:{esc(doi.group(1))}</span>' if doi else ""
+    tail = f' <span class="muted">doi:{esc(doi.group(1))}</span>' if doi else ""
     return f'<li><a href="{href(u)}">{esc(label)}</a>{tail}</li>'
 
 
 def preview_image(p):
-    """A post with a CAD card image previews with that design's 1200 x 630 image (assets/img/cad/og/<id>.jpg), if it exists."""
-    m = re.fullmatch(r"assets/img/cad/thumbs/([a-z0-9-]+)\.webp", p.get("image") or "")
-    if m and os.path.exists(os.path.join(ROOT, "assets", "img", "cad", "og", m.group(1) + ".jpg")):
-        return f"{SITE}assets/img/cad/og/{m.group(1)}.jpg"
+    """The 1200 x 630 preview image of the design or project that the post is about (og/<id>.jpg), if it exists."""
+    pic = picture(p)
+    if pic:
+        folder, pid = ("cad", os.path.basename(pic[0])[:-5]) if pic[0].startswith("assets/img/cad/") else ("pj", os.path.basename(pic[0])[:-5])
+        if os.path.exists(os.path.join(ROOT, "assets", "img", folder, "og", pid + ".jpg")):
+            return f"{SITE}assets/img/{folder}/og/{pid}.jpg"
     return None
 
 
@@ -180,21 +203,23 @@ def post_page(p, older, newer, hdr, ftr):
         {"@type": "ListItem", "position": 1, "name": "Posts", "item": SITE + "posts.html"},
         {"@type": "ListItem", "position": 2, "name": p["title"]}]}
     extra = f'<meta property="article:published_time" content="{d}">\n' + ld([obj, trail])
-    out = [head(f"{p['title']} · {NAME}", p["lead"], url, extra, "article", img, p.get("image_alt"))]
+    out = [head(f"{p['title']} · {NAME}", p["lead"], url, extra, "article", img, (picture(p) or [None] * 3)[2])]
     out.append(f'<body data-page="post" data-id="{p["slug"]}">\n<a class="skip" href="#main">Skip to content</a>\n'
                f'<header class="hdr" id="hdr">{hdr}</header>\n<main id="main">\n<article class="post" style="--c:{c}">\n'
-               f'<header class="page-hd grid-fade"><div class="wrap">\n'
-               f' <p class="eyebrow"><a href="posts.html" style="text-decoration:none">Posts</a> / {TYPES[p["type"]]}</p>\n'
+               f'<header class="page-hd post-hd"><div class="wrap">\n'
+               f' <p class="trail"><a href="posts.html">Posts</a><span aria-hidden="true">/</span><span>{TYPES[p["type"]]}</span></p>\n'
                f' <h1 class="post-h">{esc(p["title"])}</h1>\n <p class="lede">{esc(p["lead"])}</p>\n'
-               f' <p class="pmeta"><time datetime="{d}">{fmt(p["_date"])}</time><span class="tag"><i></i>{esc(t)}</span><span>{TYPES[p["type"]]}</span></p>\n'
+               f' <p class="pmeta"><time datetime="{d}">{fmt(p["_date"])}</time><span class="tag"><i></i>{esc(t)}</span></p>\n'
                f'</div></header>\n<div class="wrap sec post-body">\n')
-    if p.get("image"):
-        out.append(f'<figure class="pthumb"><a href="{href(p["image_link"])}"><img src="{esc(p["image"])}" alt="{esc(p["image_alt"])}" width="800" height="600" loading="lazy"></a>'
-                   f'<figcaption>{esc(p["image_alt"])}. <a href="{href(p["image_link"])}">Open it in 3D →</a></figcaption></figure>\n')
+    pic = picture(p)
+    if pic:
+        more = f' <a href="{href(pic[3])}">{"Open it in 3D" if pic[3].startswith("design-") else "Open the project page"}</a>' if pic[3] else ""
+        out.append(f'<figure class="pthumb"><img src="{pic[1]}" alt="{esc(pic[2] if pic[2] != "Illustration" else "Illustration: " + p["title"])}" width="1200" height="900" fetchpriority="high" decoding="async">'
+                   f'<figcaption>{esc(pic[2])}.{more}</figcaption></figure>\n')
     if p.get("body"):
         out.append('<div class="prose">' + "".join(f"<p>{esc(x)}</p>" for x in p["body"]) + "</div>\n")
     if p.get("points"):
-        out.append(f'<h2 class="mono h-s">{esc(p.get("points_title") or "Key figures")}</h2>\n<ul class="results">'
+        out.append(f'<h2 class="h-s">{esc(p.get("points_title") or "Key figures")}</h2>\n<ul class="figs">'
                    + "".join(f"<li>{esc(x)}</li>" for x in p["points"]) + "</ul>\n")
     if p.get("lit"):
         out.append('<div class="pbox lit"><b>From the literature</b>' + "".join(f"<p>{esc(x)}</p>" for x in p["lit"])
@@ -204,19 +229,20 @@ def post_page(p, older, newer, hdr, ftr):
                    + '</ul><p class="pbox-n">Worked from the numbers and formulas in the sources of this post.</p></div>\n')
     if p.get("note"):
         out.append(f'<p class="status"><b>Status and limits</b>{esc(p["note"])}</p>\n')
-    out.append('<h2 class="mono h-s">Sources</h2>\n<ol class="srcs">' + "".join(src_item(l, u) for l, u in p["sources"]) + "</ol>\n")
+    out.append('<h2 class="h-s">Sources</h2>\n<ol class="srcs">' + "".join(src_item(l, u) for l, u in p["sources"]) + "</ol>\n")
     if p.get("related"):
-        out.append('<h2 class="mono h-s">On this site</h2>\n<ul class="outs">'
-                   + "".join(f'<li><a href="{href(u)}"><span>{esc(l)}</span><span>→</span></a></li>' for l, u in p["related"]) + "</ul>\n")
+        out.append('<h2 class="h-s">On this site</h2>\n<ul class="outs">'
+                   + "".join(f'<li><a href="{href(u)}"><span>{esc(l)}</span><span>Open</span></a></li>' for l, u in p["related"]) + "</ul>\n")
+    thumb = lambda q: (lambda k: f'<span class="pic"><img src="{k[0]}" alt="" width="600" height="450" loading="lazy" decoding="async"></span>' if k else "")(picture(q))
     nav = []
     if older:
-        nav.append(f'<a href="post-{older["slug"]}.html"><small>← Older</small><b>{esc(older["title"])}</b></a>')
+        nav.append(f'<a href="post-{older["slug"]}.html">{thumb(older)}<span><small>Older post</small><b>{esc(older["title"])}</b></span></a>')
     else:
-        nav.append('<span></span>')
+        nav.append('<a class="plain" href="posts.html"><span><small>All posts</small><b>Posts</b></span></a>')
     if newer:
-        nav.append(f'<a href="post-{newer["slug"]}.html" style="text-align:right"><small>Newer →</small><b>{esc(newer["title"])}</b></a>')
+        nav.append(f'<a href="post-{newer["slug"]}.html">{thumb(newer)}<span><small>Newer post</small><b>{esc(newer["title"])}</b></span></a>')
     else:
-        nav.append('<a href="posts.html" style="text-align:right"><small>All posts →</small><b>Posts</b></a>')
+        nav.append('<a class="plain" href="posts.html"><span><small>All posts</small><b>Posts</b></span></a>')
     out.append('<nav class="pager" aria-label="More posts">' + "".join(nav) + "</nav>\n</div>\n</article>\n</main>\n")
     out.append(f'<footer class="ftr" id="ftr">{ftr}</footer>\n<script type="module" src="assets/js/site.js"></script>\n</body>\n</html>\n')
     return "".join(out)
@@ -299,8 +325,8 @@ def main():
     home = read("index.html")
     sec = ""
     if pub:
-        sec = ('<section class="sec tight"><div class="wrap">\n <div class="sec-hd"><div><span class="num">04 / POSTS</span><h2>Latest posts</h2></div>'
-               '<a class="btn" href="posts.html">All posts</a></div>\n <div class="cards">\n' + "".join(card(p) for p in pub[:3]) + " </div>\n</div></section>")
+        sec = ('<section class="sec tight"><div class="wrap">\n <div class="sec-hd"><h2>Latest posts</h2>'
+               '<a class="btn" href="posts.html">All posts</a></div>\n <div class="plist">\n' + "".join(card(p) for p in pub[:3]) + " </div>\n</div></section>")
     if write("index.html", between(home, "home", sec, "index.html")):
         changed.add("index.html")
 
@@ -314,8 +340,8 @@ def main():
         mine = [p for p in pub if any(u.split("#")[0] == f for _, u in p.get("related", []))]
         block = ""
         if mine:
-            block = (f'\n<h2 class="mono h-s">Posts about this {"project" if f.startswith("project-") else "design"}</h2>\n<ul class="outs">'
-                     + "".join(f'<li><a href="post-{p["slug"]}.html"><span>{esc(p["title"])}</span><span>post →</span></a></li>' for p in mine) + "</ul>\n")
+            block = (f'\n<h2>Posts about this {"project" if f.startswith("project-") else "design"}</h2>\n<ul class="outs">'
+                     + "".join(f'<li><a href="post-{p["slug"]}.html"><span>{esc(p["title"])}</span><span>Read the post</span></a></li>' for p in mine) + "</ul>\n")
         if write(f, between(text, "rel", block, f)):
             changed.add(f)
 
