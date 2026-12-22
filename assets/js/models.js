@@ -1,5 +1,5 @@
 // My codes that agree with their sources, running on the project pages: the network of the electrolyzer stack, the oxidation of hydrogen on platinum,
-// water, conductivity and voltage loss in Nafion, and one aerated tank of a waste water plant. load(el) builds the model that the box names (data-model); texts, tables and sources stand in the page itself.
+// water, conductivity and voltage loss in Nafion, one aerated tank of a waste water plant, and carbon monoxide on CuCl/Y. load(el) builds the model that the box names (data-model); texts, tables and sources stand in the page itself.
 import {e,formulas,calm} from "./site.js";
 import {S,num,inner,place,resized} from "./charts.js";
 const fix=(v,n)=>v.toLocaleString("en-US",{minimumFractionDigits:n,maximumFractionDigits:n});
@@ -195,5 +195,17 @@ const tank=el=>{const seen=new Map(),at=(t,k,a)=>{const id=t+"/"+k+"/"+a;if(!see
    ["Against the aeration","Line chart: ammonium and nitrate in the effluent against the oxygen transfer coefficient from 100 to 360 per day, at the chosen age of the sludge and temperature",s=>chart({min:100,max:360,ticks:[100,150,200,250,300,360],name:"Oxygen transfer coefficient (1/day)"},KLA,k=>at(s.t,k,s.a),s.k,k=>k+" per day"),"k"]],
   values:s=>{const c=at(s.t,s.k,s.a);return[["Ammonium in the effluent",fix(c[6],2),"g N/m³"],["Nitrate in the effluent",fix(c[5],1),"g N/m³"],["Oxygen in the tank",fix(c[4],2),"g/m³"],["Solids in the tank",fix(.75e-3*(c[1]+c[2]+c[3]+c[10]),1),"kg/m³"],["Dissolved organic matter in the effluent",fix(c[0]+c[9],1),"g COD/m³"]]}})};
 
-const MODEL={net:["pem-stack",net],hor:[null,hor],nafion:[null,nafion],membrane:[null,membrane],tank:[null,tank]};
+/* carbon monoxide on CuCl/Y: the Langmuir and the Sips equation with the constants of Gao et al. 2016, doi:10.1016/j.cej.2016.01.054, one set for each temperature in K;
+ the exponent 1/n as in equation 3 of doi:10.1039/C6RA03116A; p in kPa, amounts in mmol/g */
+export const CUY={L:{303:[2.99,.0979],313:[2.84,.086],323:[2.66,.0792],333:[2.56,.058]},S:{303:[2.99,.0961,.993],313:[2.78,.0562,.859],323:[2.6,.0479,.84],333:[2.49,.0352,.848]},
+ langmuir(p,T){const [q,b]=this.L[T];return q*b*p/(1+b*p)},sips(p,T){const [q,b,n]=this.S[T],x=b*p**(1/n);return q*x/(1+x)}};
+const CT=[303,313,323,333],PS=[...Array(20).keys(),...Array.from({length:97},(_,i)=>20+5*i)];
+const cuy=el=>{const Y={min:0,max:3.5,ticks:[0,.5,1,1.5,2,2.5,3,3.5],name:"CO taken up (mmol/g)"},both=(p,t)=>[[CUY.langmuir(p,t),"net"],[CUY.sips(p,t),"nit"]],
+  two=(p,t)=>both(p,t).map(([q,c])=>row(fix(q,2)+" mmol/g",c==="net"?"Langmuir":"Sips",`<i class="${c==="net"?"nl":"ol"}"></i>`)).join(""),pair=(P,f)=>["sips","langmuir"].map(k=>({d:P.map(x=>f(k,x)),c:k==="sips"?"nit":"net"}));
+ curves(el,{id:"cuy",key:[["nl","Langmuir"],["ol","Sips"],["rf","Other temperatures (Langmuir)"]],controls:[["t","Temperature",{min:303,max:333,step:10,at:313},v=>v+"<small> K</small>"],["p","Pressure of CO",{min:0,max:500,step:5,at:100},v=>v+"<small> kPa</small>"]],
+  charts:[["Against the pressure","Line chart: carbon monoxide taken up by CuCl/Y against the pressure from 0 to 500 kPa, by the Langmuir and the Sips equation at the chosen temperature, and by the Langmuir equation at the three others",(s,{small})=>{const O=CT.filter(t=>t!==s.t);return{H:small?320:360,right:50,X:{min:0,max:500,ticks:[0,100,200,300,400,500],name:"Pressure of CO (kPa)"},Y,lines:[...O.map((t,i)=>({d:PS.map(p=>[p,CUY.langmuir(p,t)]),c:"ref",end:i===1?"":t+" K"})),...pair(PS,(k,p)=>[p,CUY[k](p,s.t)])],now:s.p,nowMarks:both(s.p,s.t).reverse(),xs:PS,marks:i=>both(PS[i],s.t),tip:i=>`<p class="x">${PS[i]} kPa, ${s.t} K</p>${two(PS[i],s.t)}`}},"p"],
+   ["Against the temperature","Line chart: carbon monoxide taken up by CuCl/Y at the chosen pressure at 303, 313, 323 and 333 K, by the Langmuir and the Sips equation",(s,{small})=>({H:small?320:360,X:{min:303,max:333,ticks:CT,name:"Temperature (K)"},Y,lines:pair(CT,(k,t)=>[t,CUY[k](s.p,t)]),points:CT.flatMap(t=>both(s.p,t).reverse().map(([y,c])=>({x:t,y,c}))),now:s.t,nowMarks:both(s.p,s.t).reverse(),xs:CT,marks:i=>both(s.p,CT[i]),tip:i=>`<p class="x">${CT[i]} K, ${s.p} kPa</p>${two(s.p,CT[i])}`}),"t"]],
+  values:s=>{const q=CUY.langmuir(s.p,s.t);return[["Langmuir equation",fix(q,2),"mmol/g"],["Sips equation",fix(CUY.sips(s.p,s.t),2),"mmol/g"],["Pressure at half load (Langmuir)",fix(1/CUY.L[s.t][1],1),"kPa"],["CO in 1 kg of adsorbent (Langmuir)",fix(28.01*q,0),"g"]]}})};
+
+const MODEL={net:["pem-stack",net],hor:[null,hor],nafion:[null,nafion],membrane:[null,membrane],tank:[null,tank],cuy:[null,cuy]};
 export const load=el=>{const [file,build]=MODEL[el.dataset.model];return (file?fetch(`assets/data/${file}.json`).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}):Promise.resolve()).then(D=>build(el,D)).catch(err=>{console.warn(err);el.classList.add("none")})};

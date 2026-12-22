@@ -57,6 +57,26 @@
     "url": "https://mrezajbh.dk/"
    },
    "about": "CO2 capture and utilization",
+   "hasPart": [
+    {
+     "@type": "SoftwareSourceCode",
+     "@id": "https://mrezajbh.dk/project-co-adsorption-cucl-y-psa.html#isotherms",
+     "name": "Carbon monoxide on CuCl/Y",
+     "description": "Uptake of carbon monoxide by an adsorbent against pressure and temperature, with the constants of Gao et al. (2016).",
+     "programmingLanguage": "Python",
+     "url": "https://mrezajbh.dk/project-co-adsorption-cucl-y-psa.html#isotherms",
+     "author": {
+      "@type": "Person",
+      "@id": "https://mrezajbh.dk/#person",
+      "name": "Mohammadreza Jahanbakhsh",
+      "url": "https://mrezajbh.dk/"
+     },
+     "citation": [
+      "https://doi.org/10.1016/j.cej.2016.01.054",
+      "https://doi.org/10.1039/C6RA03116A"
+     ]
+    }
+   ],
    "subjectOf": [
     {
      "@type": "SocialMediaPosting",
@@ -118,9 +138,19 @@
     <p class="trail"><a href="projects.html">Projects</a><span aria-hidden="true">/</span><a href="research.html#co2">CO<sub>2</sub></a></p>
     <h1>CO adsorption on CuCl/Y: isotherms, thermodynamics and PSA</h1><p class="lede">Python model of selective CO adsorption on CuCl/Y adsorbents after Gao et al. (2016), with Langmuir and Sips isotherms, thermodynamic properties, the isosteric heat of adsorption and a pressure swing adsorption (PSA) cycle.</p>
     <p class="tag"><i></i><span>CO<sub>2</sub> capture and utilization · 2024</span></p>
-    
+    <div class="btns"><a class="btn pri" href="#mdl">Try the model</a></div>
    </div><p class="what">Illustration</p></div></header>
-  <div class="wrap sec pd-body"><h2 class="vh">Key figures</h2><ul class="figs"><li class="rv"><span>Isotherms fitted at </span><strong>303–333 <small>K</small></strong><span> and 0–500 kPa</span></li></ul>
+  <div class="wrap sec pd-body"><h2 class="vh">Key figures</h2><ul class="figs"><li class="rv"><span>Isotherms fitted at </span><strong>303–333 <small>K</small></strong><span> and 0–500 kPa</span></li></ul></div><!--/pre--></div>
+<div class="wrap mdls" id="mdl" data-go="Try the model">
+<section class="mdl" id="isotherms">
+ <div class="lt-hd"><h2>Carbon monoxide on CuCl/Y</h2><p>How much carbon monoxide the adsorbent takes up, by two equations with the constants of Gao et al. (2016). More pressure loads more of it, a higher temperature less. Set both.</p></div>
+ <div class="lc mc" id="mcuy" data-model="cuy" data-live></div>
+ <div class="mdl-eq"><div class="eq"><math displaystyle="true"><mi>q</mi><mo>=</mo><mfrac><mrow><msub><mrow><mi>q</mi></mrow><mrow><mi mathvariant="normal">m</mi></mrow></msub><mi>b</mi><mi>p</mi></mrow><mrow><mn>1</mn><mo>+</mo><mi>b</mi><mi>p</mi></mrow></mfrac></math></div><div class="eq"><math displaystyle="true"><mi>q</mi><mo>=</mo><mfrac><mrow><msub><mrow><mi>q</mi></mrow><mrow><mi mathvariant="normal">m</mi></mrow></msub><mi>b</mi><msup><mrow><mi>p</mi></mrow><mrow><mn>1</mn><mo lspace="0" rspace="0">/</mo><mi>n</mi></mrow></msup></mrow><mrow><mn>1</mn><mo>+</mo><mi>b</mi><msup><mrow><mi>p</mi></mrow><mrow><mn>1</mn><mo lspace="0" rspace="0">/</mo><mi>n</mi></mrow></msup></mrow></mfrac></math></div><p>First line: Langmuir. Second line: Sips. q: amount taken up. <span><math><msub><mrow><mi>q</mi></mrow><mrow><mi mathvariant="normal">m</mi></mrow></msub></math>:</span> amount at full load. p: pressure. b, n: constants, one set for each of the four temperatures.</p></div>
+ <div class="lc-n n4"><div><h3>Sources</h3><p>The constants: F. Gao, Y. Wang and S. Wang, <a href="https://doi.org/10.1016/j.cej.2016.01.054">Chemical Engineering Journal 290, 418–427 (2016)</a>. The form with 1/n: F. Gao and others, <a href="https://doi.org/10.1039/C6RA03116A">RSC Advances 6, 34439–34446 (2016)</a>, equation 3.</p></div><div><h3>What was corrected</h3><p>In my notebook of September 2024 the pressure in the Sips equation had the exponent n. The constants need 1/n: the two equations were up to 0.69 mmol/g apart and are now within 0.12. Left out are the enthalpy, which compared loadings at one pressure, and the pressure swing cycle, whose rate constant has no source.</p></div><div><h3>What was checked</h3><p>The two sets of constants agree with each other: both reach half load at the same pressure, within 2%, at all four temperatures. At 303 K and 500 kPa both give 2.93 mmol/g; the paper names a capacity of 3.03 mmol/g at 303 K. The single constants were not compared with its tables, which are not free to read.</p></div><div><h3>Where it holds</h3><p>303 to 333 K and up to 500 kPa, the range of the measurements. The equations count carbon monoxide alone, not other gases that take up places on the adsorbent.</p></div></div>
+ <p class="btns mdl-dl"><a class="btn" href="assets/code/co-on-cucl-y-isotherms.py" download="co-on-cucl-y-isotherms.py">Code (Python)</a></p>
+</section>
+</div>
+<div id="pd2"><!--pre--><div class="wrap pd-body">
    <section class="sect"><h2>From the paper to code</h2><div><div class="prose"><p>The class COAdsorptionModel stores the experimental isotherm data and the Langmuir and Sips parameters of the paper, calculates the adsorbed amount against pressure with both models and plots the isotherms against the experimental data. From the Langmuir model it calculates the changes in Gibbs free energy, enthalpy and entropy (ΔG, ΔH, ΔS). Further plots show the variation of the model parameters and the relationship between surface potential, pressure and temperature. The code can also be used for curve fitting of isotherms.</p></div></div></section><section class="sect"><h2>Thermodynamics and PSA</h2><div><div class="prose"><p>The later post reports fits of the experimental data to the Langmuir and Sips models at 303–333 K and 0–500 kPa. The model gives the Gibbs free energy, enthalpy and entropy changes against temperature and pressure, and the isosteric heat of adsorption against the CO loading. A pressure swing adsorption cycle is simulated and its operating conditions are optimized for CO capture. The code uses NumPy and SciPy.</p></div></div></section><section class="sect"><h2>Purpose</h2><div><div class="prose"><p>Separating CO from CO₂ in CO₂ electrolysis processes.</p></div></div></section><section class="sect"><h2>Paper behind the code</h2><div><div class="prose"><p>F. Gao, Y. Wang and S. Wang, “Selective adsorption of CO on CuCl/Y adsorbent prepared using CuCl<sub>2</sub> as precursor: Equilibrium and thermodynamics”, Chemical Engineering Journal 290, 418–427 (2016), doi:10.1016/j.cej.2016.01.054.</p></div></div></section>
    <section class="sect"><h2>Outputs</h2><div><ul class="outs refs"><li><a href="https://www.linkedin.com/posts/mohammadreza-jahanbakhsh-9972001a7_chemicalengineering-adsorption-co2electrolysis-activity-7248323502456393728-9QGo"><span><b>CO Adsorption Modeling: Optimizing CO<sub>2</sub> Electrolysis and Industrial Processes</b><small>LinkedIn post · October 2024</small></span><span>linkedin.com</span></a></li><li><a href="https://www.linkedin.com/posts/mohammadreza-jahanbakhsh-9972001a7_coadsorption-gasseparation-python-activity-7244769256062545921-wPfV"><span><b>Modeling CO Adsorption: From Research to Code</b><small>LinkedIn post · September 2024</small></span><span>linkedin.com</span></a></li><li><a href="https://github.com/mrezajbh/mrezajbh/blob/main/Untitled4.ipynb"><span><b>Code of the first post: COAdsorptionModel, isotherms and thermodynamics (Jupyter notebook)</b></span><span>github.com</span></a></li></ul></div></section>
    </div><!--/pre--></div>
