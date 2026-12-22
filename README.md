@@ -4,7 +4,7 @@ Personal website of Mohammadreza Jahanbakhsh. Static site on GitHub Pages. Page 
 
 ## Pages
 - `index.html`: home: the model plant (live 3D, twelve stops), about, research themes, the process bench (calculators for seven units), selected projects, latest articles and posts, the CAD line-up, contact
-- `about.html`, `research.html`, `projects.html`, `publications.html`, `contact.html`
+- `about.html`, `research.html`, `projects.html`, `publications.html`, `contact.html`. The wall at the top of `research.html` shows one picture for each article, preprint and code release and rearranges them by year, theme or kind (`output()` in `assets/js/site.js`); papers stand in the year they are cited with, code in the year of its first commit.
 - `project-<project id>.html`: one page per project, filled from data (`project.html?id=<project id>` forwards to it)
 - `cv.html`: the full printable CV (ATS-friendly)
 - `designs.html`: the CAD lab, a line-up of all reactor designs at one scale and a card for each
@@ -43,7 +43,7 @@ All pictures are path-traced with Blender Cycles.
 - `assets/img/map/`: relief maps of the About page (the route is a layer of its own, `route*-line.webp`, and is drawn when the map comes on the screen) and of the Contact page. Heights: GMTED2010 and SRTM (U.S. Geological Survey) and ETOPO1 (NOAA), exaggerated as the page says. Coastlines: Natural Earth. The places and their positions are in the table `ROUTE` in `assets/js/site.js`.
 
 ## Look
-`assets/css/site.css` holds the styles of the site, `assets/css/cv.css` the site look of `cv.html` (it prints as a plain CV). The colours are variables at the top of `site.css`, one set for light and one for dark. The visitor's system decides which one is used; the switch in the header overrides it and is remembered in that browser only. Orange is kept for the main button, active marks, links and the cut faces of the CAD. While a page is scrolled, the picture of its header moves a little slower than the text (scroll-driven animations at the end of `site.css`; browsers without them and visitors who prefer reduced motion get a still picture).
+`assets/css/site.css` holds the styles of the site, `assets/css/cv.css` the site look of `cv.html` (it prints as a plain CV). The colours are variables at the top of `site.css`, one set for light and one for dark. The visitor's system decides which one is used; the switch in the header overrides it and is remembered in that browser only. Orange is kept for the main button, active marks, links and the cut faces of the CAD. Chemical formulas are written with plain numbers in the data ("CO2"); `formulas()` in `site.js` and in `tools/publish_posts.py` sets the numbers low on the page. While a page is scrolled, the picture of its header moves a little slower than the text (scroll-driven animations at the end of `site.css`; browsers without them and visitors who prefer reduced motion get a still picture).
 
 Fonts, served from `assets/fonts/`: Archivo (text and headings) and STIX Two Text (paper titles and equations), both under the SIL Open Font License 1.1.
 

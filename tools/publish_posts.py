@@ -167,6 +167,15 @@ def whole(title):
     return re.sub(r"[\w₂]+(?:-[\w₂]+)+", lambda m: f'<span class="nb">{m[0]}</span>' if len(m[0]) <= 18 else m[0], esc(title))
 
 
+FORMULA = re.compile(r"\b(CO|CeO|HCO|CH|CuCl|NH|H|O|N)([2-4])(?=O?(?!\w))")
+
+
+def formulas(markup):
+    """Chemical formulas with the number set low. The text itself stays "CO2" for search and copying; the same rule is in site.js."""
+    return re.sub(r"<(script|style|svg|code|pre|sub)\b.*?</\1>|<[^>]+>|[^<]+",
+                  lambda m: m[0] if m[0][0] == "<" else FORMULA.sub(r"\1<sub>\2</sub>", m[0]), markup, flags=re.S)
+
+
 def shades(key):
     """The backdrop colours of a picture, as the style of the header that continues them."""
     m = re.search(r'"' + re.escape(key) + r'":\["(#\w+)","(#\w+)","(#\w+)"\]', read("assets/js/pics.js"))
@@ -194,7 +203,7 @@ def card(p, lead=None):
         big = f"{pic[1]} {width(pic[1])}w"
         more = (f' srcset="{pic[0]} {width(pic[0])}w, {big}" sizes="(max-width:860px) 94vw, 760px"' if lead else f' data-l="{big}" loading="lazy"' if lead is False else ' loading="lazy"')
         shot = f' <span class="pic"><img src="{pic[0]}" alt="" width="600" height="450"{more} decoding="async"></span>\n'
-    return (f'<a class="pcard rv{" lead" if lead else ""}" href="post-{p["slug"]}.html" data-type="{p["type"]}" style="--c:{c}">\n{shot}'
+    return formulas(f'<a class="pcard rv{" lead" if lead else ""}" href="post-{p["slug"]}.html" data-type="{p["type"]}" style="--c:{c}">\n{shot}'
             f' <span class="tag"><i></i><span>{TYPES[p["type"]]} · <time datetime="{p["_date"].isoformat()}">{fmt(p["_date"])}</time></span></span>\n'
             f' <h3>{whole(p["title"])}</h3><p>{esc(p["lead"])}</p></a>\n')
 
@@ -260,7 +269,7 @@ def post_page(p, older, newer, hdr, ftr):
     dark = not cad or pic[4] == "cad-tubular-dbd"             # that design stands on a blue backdrop, the others in the light studio
     text = (f'<p class="trail"><a href="posts.html">Posts</a><span aria-hidden="true">/</span><span>{TYPES[p["type"]]}</span></p>\n'
             f' <h1>{whole(p["title"])}</h1>\n <p class="lede">{esc(p["lead"])}</p>\n'
-            f' <p class="pmeta"><time datetime="{d}">{fmt(p["_date"])}</time><span class="tag"><i></i>{esc(t)}</span></p>\n')
+            f' <p class="pmeta"><time datetime="{d}">{fmt(p["_date"])}</time><span class="tag"><i></i><span>{esc(t)}</span></span></p>\n')
     out.append(f'<body data-page="post" data-id="{p["slug"]}">\n<a class="skip" href="#main">Skip to content</a>\n'
                f'<header class="hdr{" over" if pic else ""}{"" if dark else " ink"}" id="hdr">{hdr}</header>\n<main id="main">\n<article class="post" style="--c:{c}">\n')
     if pic:                                                   # the picture fills the header, its backdrop runs on behind the title
@@ -302,7 +311,7 @@ def post_page(p, older, newer, hdr, ftr):
         nav.append('<a class="plain" href="posts.html"><span><small>All posts</small><b>Posts</b></span></a>')
     out.append('</div>\n<nav class="pager" aria-label="More posts">' + "".join(nav) + "</nav>\n</div>\n</article>\n</main>\n")
     out.append(f'<footer class="ftr" id="ftr">{ftr}</footer>\n<script type="module" src="assets/js/site.js"></script>\n</body>\n</html>\n')
-    return "".join(out)
+    return out[0] + formulas("".join(out[1:]))
 
 
 def feed(pub):
