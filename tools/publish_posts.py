@@ -164,7 +164,7 @@ PICTURES = None
 
 def whole(title):
     """A title in which a short word with hyphens stays on one line (class nb, wide screens only)."""
-    return re.sub(r"[\w]+(?:-[\w]+)+", lambda m: f'<span class="nb">{m[0]}</span>' if len(m[0]) <= 18 else m[0], esc(title))
+    return re.sub(r"[\w₂]+(?:-[\w₂]+)+", lambda m: f'<span class="nb">{m[0]}</span>' if len(m[0]) <= 18 else m[0], esc(title))
 
 
 def shades(key):
@@ -196,7 +196,7 @@ def card(p, lead=None):
         shot = f' <span class="pic"><img src="{pic[0]}" alt="" width="600" height="450"{more} decoding="async"></span>\n'
     return (f'<a class="pcard rv{" lead" if lead else ""}" href="post-{p["slug"]}.html" data-type="{p["type"]}" style="--c:{c}">\n{shot}'
             f' <span class="tag"><i></i><span>{TYPES[p["type"]]} · <time datetime="{p["_date"].isoformat()}">{fmt(p["_date"])}</time></span></span>\n'
-            f' <h3>{esc(p["title"])}</h3><p>{esc(p["lead"])}</p></a>\n')
+            f' <h3>{whole(p["title"])}</h3><p>{esc(p["lead"])}</p></a>\n')
 
 
 def src_item(label, u):

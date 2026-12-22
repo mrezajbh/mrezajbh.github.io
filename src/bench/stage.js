@@ -72,13 +72,18 @@ export function makeStage({reduce=false}={}){
     const d=Math.min(2,window.devicePixelRatio||1),W=g.width*d,H=g.height*d,ox=(g.left-r.left)*d,oy=(g.top-r.top)*d,vw=Math.round(r.width*d),vh=Math.round(r.height*d);
     if(cv.width!==vw||cv.height!==vh){cv.width=vw;cv.height=vh}
     geo={d,W,H,ox,oy,vw,vh,id};
-    for(const n in sc.paths){const q=sc.paths[n];q.X=q.p.map(p=>p[0]*W+ox);q.Y=q.p.map(p=>p[1]*H+oy);q.S=q.p.map(p=>p[2]*W);q.U=q.p.map(p=>p[3]);
+    for(const n in sc.paths){const q=sc.paths[n];q.X=q.p.map(p=>p[0]*W+ox);q.Y=q.p.map(p=>p[1]*H+oy);q.S=q.p.map(p=>p[2]*W);q.U=q.p.map(p=>p[3]);q.N=normals(q);
       if(q.pipe){const [a,b,rr]=q.pipe;q.hi=[-.62,.7].map(f=>{const P=new Path2D();let first=true;
-        for(let i=0;i<=24;i++){const [x,y,s,nx,ny]=at(q,a+(b-a)*i/24),k=f*rr*s;first?P.moveTo(x+nx*k,y+ny*k):P.lineTo(x+nx*k,y+ny*k);first=false}return P});q.hw=Math.max(1,rr*.1*q.S[0])}}
+        for(let i=0;i<=72;i++){const [x,y,s,nx,ny]=at(q,a+(b-a)*i/72),k=f*rr*s;first?P.moveTo(x+nx*k,y+ny*k):P.lineTo(x+nx*k,y+ny*k);first=false}return P});q.hw=Math.max(1,rr*.1*q.S[0])}}
     label()}
+  // across the path at each of its points; stays on the same side through a bend and points down in the longest level part
+  function normals(q){const n=q.X.length-1,N=[];let l=0;for(let i=0;i<n;i++){const dx=q.X[i+1]-q.X[i],dy=q.Y[i+1]-q.Y[i],L=Math.hypot(dx,dy)||1;N.push([-dy/L,dx/L,Math.abs(dx)]);if(N[i][2]>N[l][2])l=i}
+    const turn=v=>{v[0]*=-1;v[1]*=-1},follow=(v,w)=>{if(v[0]*w[0]+v[1]*w[1]<0)turn(v)};if(N[l][1]<0)turn(N[l]);
+    for(let i=l+1;i<n;i++)follow(N[i],N[i-1]);for(let i=l-1;i>=0;i--)follow(N[i],N[i+1]);
+    return q.X.map((_,i)=>{const v=N[Math.max(0,i-1)],w=N[Math.min(n-1,i)],x=v[0]+w[0],y=v[1]+w[1],L=Math.hypot(x,y)||1;return [x/L,y/L]})}
   const out=[0,0,0,0,0];
-  function at(q,u){const U=q.U,n=U.length;let i=1;while(i<n-1&&U[i]<u)i++;const f=clamp((u-U[i-1])/(U[i]-U[i-1]||1),0,1),x0=q.X[i-1],y0=q.Y[i-1],dx=q.X[i]-x0,dy=q.Y[i]-y0,L=Math.hypot(dx,dy)||1;
-    out[0]=x0+dx*f;out[1]=y0+dy*f;out[2]=q.S[i-1]+(q.S[i]-q.S[i-1])*f;out[3]=-dy/L;out[4]=dx/L;if(out[4]<0){out[3]=-out[3];out[4]=-out[4]}return out}   // the normal points down
+  function at(q,u){const U=q.U,n=U.length;let i=1;while(i<n-1&&U[i]<u)i++;const f=clamp((u-U[i-1])/(U[i]-U[i-1]||1),0,1),x0=q.X[i-1],y0=q.Y[i-1],dx=q.X[i]-x0,dy=q.Y[i]-y0;
+    out[0]=x0+dx*f;out[1]=y0+dy*f;out[2]=q.S[i-1]+(q.S[i]-q.S[i-1])*f;const v=q.N[i-1],w=q.N[i],nx=v[0]+(w[0]-v[0])*f,ny=v[1]+(w[1]-v[1])*f,L=Math.hypot(nx,ny)||1;out[3]=nx/L;out[4]=ny/L;return out}
   const fade=(q,u)=>{let a=Math.min(1,u/.035,(1-u)/.035);for(const [b,e] of q.hid)if(u>b-.02&&u<e+.02)a=Math.min(a,u<b?(b-u)/.02:u>e?(u-e)/.02:0);return a<0?0:a};
 
   /* ---------- labels: at the outer end of each stream, or at a mark of the scene ---------- */

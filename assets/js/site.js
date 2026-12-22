@@ -10,6 +10,8 @@ const $=s=>document.querySelector(s);
 const MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
 const fmt=d=>{const[y,m]=d.split("-").map(Number);return MON[m-1]+" "+y};
 const bold=a=>e(a).replace(/(M\.\s?(?:R\.\s?)?Jahanbakhsh)/g,"<b>$1</b>");
+// a title in which a short word with hyphens stays on one line (class nb, not on phones)
+const whole=s=>e(s).replace(/[\w₂]+(?:-[\w₂]+)+/g,m=>m.length<=18?`<span class="nb">${m}</span>`:m);
 const col=t=>TOP[t]?`var(--t-${t})`:"var(--t-other)";
 const page=document.body.dataset.page;
 // project or CAD design -> its unit in the process bench on the home page
@@ -20,10 +22,10 @@ const BENCH_OF={"plasma-co2-methanol":"plant","geothermal-plasma-ammonia":"dbd",
  "co2-capture-cost-model":"cc","amine-co2-equilibrium-python":"cc","co2-absorption-amines-hysys":"cc",
  "three-pass-mw":"mw","mw-co2-plasma":"mw","reverse-vortex-gap":"ga","mrgap-five-node":"ga","planar-1lmin":"ga","planar-rev-b":"ga","tubular-dbd":"dbd","dbd-module-rev2":"dbd"};
 const BENCH_N={plant:"Wind and solar to fuel",pem:"PEM electrolyzer",fc:"PEM fuel cell",mw:"Microwave plasma",ga:"Gliding arc",dbd:"DBD plasma",cc:"CO₂ capture"};
-/* the way to the process bench: the picture of the unit, with the calculator behind it; the planar gliding arcs open with planar blades */
+/* the way to the process bench: a still of the unit at work, with the calculator behind it; the planar gliding arcs open with planar blades */
 const PLANAR=["planar-1lmin","planar-rev-b"];
-const benchCard=id=>{const u=BENCH_OF[id];if(!u)return"";const flat=PLANAR.includes(id),n="assets/img/bench/"+(u==="ga"?(flat?"ga-flat":"ga-gap"):u);
- return `<section class="bn"><a href="index.html?unit=${u}${flat?"&amp;geo=flat":""}#bench"><picture><source media="(max-width:720px)" srcset="${n}-m.webp"><img src="${n}-s.webp" srcset="${n}-s.webp 1280w, ${n}.webp 2560w" sizes="(max-width:1360px) 94vw, 1280px" alt="" width="1280" height="500" loading="lazy" decoding="async"></picture><div class="t"><p>Process bench</p><h2>Run the numbers: ${e(BENCH_N[u])}</h2><span class="btn">Open the calculator ${ARR}</span></div><span class="what">Illustration</span></a></section>`};
+const benchCard=id=>{const u=BENCH_OF[id];if(!u)return"";const flat=PLANAR.includes(id),n="assets/img/bench/run/"+(u==="ga"?(flat?"ga-flat":"ga-gap"):u);
+ return `<section class="bn"><a href="index.html?unit=${u}${flat?"&amp;geo=flat":""}#bench"><picture><source media="(max-width:720px)" srcset="${n}-m.webp"><img src="${n}-s.webp" srcset="${n}-s.webp 1280w, ${n}.webp 2560w" sizes="(max-width:1360px) 102vw, 1400px" alt="" width="1280" height="500" loading="lazy" decoding="async"></picture><div class="t"><p>Process bench</p><h2>Run the numbers: ${e(BENCH_N[u])}</h2><span class="btn">Open the calculator ${ARR}</span></div><span class="what">Illustration</span></a></section>`};
 let io;
 document.documentElement.classList.remove("no-js");
 
@@ -68,13 +70,13 @@ const kOf=id=>PICS[id]?`--k:${PICS[id][1]}`:"";
 const projCard=(p,o={})=>`<a class="pc rv" href="project-${e(p.id)}.html" style="--c:${col(p.theme)}">
  <span class="pic" style="${kOf(p.id)}">${pjImg(p.id,o)}</span>
  <span class="tag"><i></i>${e(SHORT[p.theme])}${p.year?` · ${e(p.year)}`:""}</span>
- <h3>${e(p.title)}</h3><p>${e(p.summary)}</p>${p.results[0]?`<span class="res">${e(p.results[0])}</span>`:""}</a>`;
+ <h3>${whole(p.title)}</h3><p>${e(p.summary)}</p>${p.results[0]?`<span class="res">${e(p.results[0])}</span>`:""}</a>`;
 const famC=f=>`var(--f-${f},var(--t-other))`;
 const envTxt=d=>d.envelope?d.envelope.join(" × ")+" mm":"";
 const dCard=d=>`<a class="dcard rv" href="design-${e(d.id)}.html" style="--c:${famC(d.family)}">
- <span class="pic" style="--k:${(PICS["cad-"+d.id]||["","#c9ced4"])[1]}"><img src="assets/img/cad/thumbs/${e(d.id)}.webp" alt="Rendering of the ${e(d.title)} CAD model" width="800" height="600" loading="lazy" decoding="async"></span>
+ <span class="pic" style="--k:${(PICS["cad-"+d.id]||["","#c9ced4"])[1]}"><img src="assets/img/cad/thumbs/${e(d.id)}.webp" alt="Rendering of the ${e(d.title)} CAD model" width="800" height="600" loading="lazy" decoding="async"><img class="ap" src="assets/img/cad/apart/${e(d.id)}.webp" alt="" width="800" height="600" loading="lazy" decoding="async"></span>
  <span class="tag"><i></i>${e(FAMILIES[d.family][0])} · ${e(d.year)}</span>
- <h3>${e(d.title)}</h3><p>${e(d.short)}</p>
+ <h3>${whole(d.title)}</h3><p>${e(d.short)}</p>
  <span class="kind">${e(d.kind)}</span>
  <span class="meta"><span>${d.versions?`${d.versions.length} versions`:`${d.parts} parts`}</span>${d.envelope?`<span>${e(envTxt(d))}</span>`:""}</span></a>`;
 // a paper's project page, where a project lists that DOI among its outputs
@@ -240,7 +242,7 @@ const R={
    <div class="shot">${pjImg(p.id,{now:true,sizes:"(max-width:860px) 100vw, 66vw",alt:(own?"Rendering of my CAD model: ":"Illustration: ")+p.title})}</div>
    <div class="wrap in"><div class="txt">
     <p class="trail"><a href="projects.html">Projects</a><span aria-hidden="true">/</span><a href="research.html#${e(p.theme)}">${e(SHORT[p.theme])}</a></p>
-    <h1>${e(p.title)}</h1><p class="lede">${e(p.summary)}</p>
+    <h1>${whole(p.title)}</h1><p class="lede">${e(p.summary)}</p>
     <p class="tag"><i></i>${e(TOP[p.theme][0])}${p.year?` · ${e(p.year)}`:""}</p>
     ${dz?`<div class="btns"><a class="btn pri" href="design-${e(dz.id)}.html">Open the model in 3D ${ARR}</a></div>`:""}
    </div><p class="what">${own?"Rendering of my CAD model":"Illustration"}</p></div></header>
@@ -251,7 +253,7 @@ const R={
    ${p.posted&&!p.outputs.some(o=>isPost(o[1]))?sect(`LinkedIn post${/ and /.test(p.posted)?"s":""}`,`<p class="muted">Posted by ${e(profile.name)} in ${e(p.posted)}.</p>`):""}
   </div>`;
   hdr.classList.add("over");
-  const pg=$("#pg"),pgA=(x,l)=>`<a href="project-${e(x.id)}.html"><span class="pic" style="${kOf(x.id)}"><img src="assets/img/pj/s/${e(x.id)}.webp" alt="" width="600" height="450" loading="lazy" decoding="async"></span><span><small>${l}</small><b>${e(x.title)}</b></span></a>`;
+  const pg=$("#pg"),pgA=(x,l)=>`<a href="project-${e(x.id)}.html"><span class="pic" style="${kOf(x.id)}"><img src="assets/img/pj/s/${e(x.id)}.webp" alt="" width="600" height="450" loading="lazy" decoding="async"></span><span><small>${l}</small><b>${whole(x.title)}</b></span></a>`;
   if(pg)pg.innerHTML=`${benchCard(p.id)}<nav class="pager" aria-label="More projects">${pgA(prev,"Previous project")}${pgA(next,"Next project")}</nav>`;
  },
  designs(){
@@ -276,7 +278,7 @@ const R={
    <div class="shot"><img src="assets/img/cad/shot/${e(d.id)}.webp" alt="Rendering of the ${e(d.title)} CAD model" width="1200" height="900" fetchpriority="high" decoding="async"></div>
    <div class="wrap in"><div class="txt">
     <p class="trail"><a href="designs.html">CAD lab</a><span aria-hidden="true">/</span><span>${e(FAMILIES[d.family][0])}</span></p>
-    <h1>${e(d.title)}</h1><p class="lede">${e(d.short)}</p>
+    <h1>${whole(d.title)}</h1><p class="lede">${e(d.short)}</p>
     <p class="d-meta"><span class="tag"><i></i>${e(d.kind)}</span>${d.versions?`<span class="tag">${d.versions.length} versions</span>`:`<span class="tag">${d.parts} parts</span>`}${d.envelope?`<span class="tag">${e(envTxt(d))}</span>`:""}</p>
     <div class="btns"><a class="btn pri" href="#viewer">Open in 3D ${ARR}</a></div>
    </div></div></header>
@@ -311,7 +313,7 @@ const R={
    <div class="d-end">${sect("Files",`<ul class="outs"><li><a href="${e(d.model.glb)}" download><span>Web 3D model of this design (glTF binary, opens in any glTF viewer)</span><span>Download .glb</span></a></li>${proj?`<li><a href="project-${e(proj.id)}.html"><span>Related project: ${e(proj.title)}</span><span>Open the project</span></a></li>`:""}</ul>`)}</div>
   </div>`;
   hdr.classList.add("over");if(!dk)hdr.classList.add("ink");
-  const pg=$("#pg"),pgA=(x,l)=>`<a href="design-${e(x.id)}.html"><span class="pic"><img src="assets/img/cad/thumbs/${e(x.id)}.webp" alt="" width="800" height="600" loading="lazy" decoding="async"></span><span><small>${l}</small><b>${e(x.title)}</b></span></a>`;
+  const pg=$("#pg"),pgA=(x,l)=>`<a href="design-${e(x.id)}.html"><span class="pic"><img src="assets/img/cad/thumbs/${e(x.id)}.webp" alt="" width="800" height="600" loading="lazy" decoding="async"></span><span><small>${l}</small><b>${whole(x.title)}</b></span></a>`;
   if(pg)pg.innerHTML=`${benchCard(d.id)}<nav class="pager" aria-label="More designs">${pgA(prev,"Previous design")}${pgA(next,"Next design")}</nav>`;
   if(APART[d.id])import("./apart.js").then(m=>m.mountApart($("#apart"),d.id,APART[d.id])).catch(err=>console.warn(err));
   import("./cad.js").then(m=>m.mountCadPage($("#vwrap"),d)).catch(err=>{console.warn(err);$("#vwrap").classList.add("noscene")});

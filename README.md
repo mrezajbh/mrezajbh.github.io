@@ -35,15 +35,15 @@ All pictures are path-traced with Blender Cycles.
 
 - Every project has its own picture: `assets/img/pj/<project id>.webp` (1200 × 900), `assets/img/pj/s/<project id>.webp` (600 × 450, cards) and `assets/img/pj/og/<project id>.jpg` (1200 × 630, link previews). Its backdrop has the colour of the project's theme. The project page labels it "Illustration", or "Rendering of my CAD model" where it shows one of the CAD designs.
 - The main pages have a share picture of their own in `assets/img/og/` (1200 × 630), composed of pictures of the site; sites that preview links show it.
-- Every CAD design has a studio rendering of its own geometry: `assets/img/cad/shot/<id>.webp`, `thumbs/<id>.webp` (cards) and `og/<id>.jpg`. Cut faces are orange. `assets/img/cad/lineup.webp` shows all designs side by side at one scale.
+- Every CAD design has a studio rendering of its own geometry: `assets/img/cad/shot/<id>.webp`, `thumbs/<id>.webp` (cards), `apart/<id>.webp` (taken apart; the card shows it while the pointer is on it) and `og/<id>.jpg`. Cut faces are orange. `assets/img/cad/lineup.webp` shows all designs side by side at one scale.
 - The code lists of the Publications and Research pages show the picture of the project that lists the code among its outputs, or a tile with the language.
 - `assets/js/pics.js` holds the backdrop colour at the left edge of each picture. A page header continues that colour to the left of the picture, and a card shows it until its picture has loaded.
 - `posts/pictures.json` names the picture of each post.
-- `assets/img/bench/`: the pictures of the units in the process bench. `assets/img/etc/`: single pictures, such as the pipe on the page "Page not found".
+- `assets/img/bench/`: the pictures of the units in the process bench. `assets/img/bench/run/`: stills of the same units at work with their molecules, at the inputs the bench starts with; project and CAD pages lead to the bench with them. `assets/img/etc/`: single pictures, such as the pipe on the page "Page not found".
 - `assets/img/map/`: relief maps of the About page (the route is a layer of its own, `route*-line.webp`, and is drawn when the map comes on the screen) and of the Contact page. Heights: GMTED2010 and SRTM (U.S. Geological Survey) and ETOPO1 (NOAA), exaggerated as the page says. Coastlines: Natural Earth. The places and their positions are in the table `ROUTE` in `assets/js/site.js`.
 
 ## Look
-`assets/css/site.css` holds the styles of the site, `assets/css/cv.css` the site look of `cv.html` (it prints as a plain CV). The colours are variables at the top of `site.css`, one set for light and one for dark. The visitor's system decides which one is used; the switch in the header overrides it and is remembered in that browser only. Orange is kept for the main button, active marks, links and the cut faces of the CAD.
+`assets/css/site.css` holds the styles of the site, `assets/css/cv.css` the site look of `cv.html` (it prints as a plain CV). The colours are variables at the top of `site.css`, one set for light and one for dark. The visitor's system decides which one is used; the switch in the header overrides it and is remembered in that browser only. Orange is kept for the main button, active marks, links and the cut faces of the CAD. While a page is scrolled, the picture of its header moves a little slower than the text (scroll-driven animations at the end of `site.css`; browsers without them and visitors who prefer reduced motion get a still picture).
 
 Fonts, served from `assets/fonts/`: Archivo (text and headings) and STIX Two Text (paper titles and equations), both under the SIL Open Font License 1.1.
 
