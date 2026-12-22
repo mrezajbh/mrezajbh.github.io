@@ -39,7 +39,8 @@ function queueLazy(host,l){const st=host._lz;if(st.pending===l.lazy.key)return;s
   st.timer=setTimeout(step,80)}
 
 /* ---------- line chart with crosshair, legend and table view ----------
-   lines: the model; cloud: measured curves, thin and neutral; scat: published results, one mark each (hollow with a catalyst); dots: single values from papers, [x, y, name, standard deviation] */
+   lines: the model, or a measured series (marks: its points; fill: the area above zero; tag: in a wide chart its name stands at its right end, and the legend goes when all have one); cloud: measured curves, thin and neutral;
+   scat: published results, one mark each (hollow with a catalyst), [x, y, name]; dots: single values from papers, [x, y, name, standard deviation] */
 const reach=(c,x)=>{const v=c.cloud.sets.map(p=>interp(p,x)).filter(y=>y!=null);return v.length?[Math.min(...v),Math.max(...v),v.length]:null};   // lowest, highest and number of measured curves at x
 function drawChart(host,c){
   host._c=c;host._lz=host._lz||{};
@@ -60,8 +61,8 @@ function drawChart(host,c){
   const id="bch"+(++uid),clampY=y=>Math.max(Y.min,Math.min(Y.max,y));
 
   host._h.textContent=c.t;host._sub.textContent=c.sub||"";
-  const lgd=host._lg;lgd.textContent="";
-  if(lines.length+(c.dots||[]).length>1||c.band||c.cloud||c.scat){
+  const lgd=host._lg,tags=!small;lgd.textContent="";
+  if((lines.length+(c.dots||[]).length>1||c.band||c.cloud||c.scat)&&!(tags&&lines.every(l=>l.tag))){
     for(const l of lines)lgd.append(h("li",null,h("i",{style:`--c:${COL[l.c]}`}),l.n));
     if(c.cloud)lgd.append(h("li",null,h("i",{class:"cl"}),c.cloud.n));
     for(const [k,n,p] of c.scat?c.scat.sets:[])if(p.length)lgd.append(h("li",null,h("i",{class:"sc"+(k?" h":"")}),n));
@@ -71,7 +72,7 @@ function drawChart(host,c){
   lgd.hidden=!lgd.childElementCount;
 
   const svg=s("svg",{class:"b-svg",viewBox:`0 0 ${W} ${H}`,width:W,height:H,role:"img",tabindex:"0","aria-label":`${c.t}. ${c.sub||""} Use the left and right arrow keys to read values, or open the data table below.`});
-  svg.append(s("clipPath",{id},s("rect",{x:x0,y:y1-2,width:x1-x0,height:y0-y1+4})));
+  svg.append(s("clipPath",{id},s("rect",{x:x0,y:y1-2,width:x1-x0,height:y0-y1+4})),s("clipPath",{id:id+"m"},s("rect",{x:x0-5,y:y1-5,width:x1-x0+10,height:y0-y1+10})));   // m: marks on the edge stay whole
   /* grid and axes */
   for(const v of yt){const y=sy(v);svg.append(s("line",{class:v===Y.min?"ax":"g",x1:x0,x2:x1,y1:y,y2:y}),s("text",{x:x0-8,y,dy:"0.32em","text-anchor":"end",text:yf(v)}))}
   if(yt[0]!==Y.min)svg.append(s("line",{class:"ax",x1:x0,x2:x1,y1:y0,y2:y0}));
@@ -83,7 +84,7 @@ function drawChart(host,c){
   /* measured curves and published results: neutral, under everything else */
   if(c.cloud){const q=s("g",{class:"cl","clip-path":`url(#${id})`});for(const p of c.cloud.sets)q.append(s("path",{d:"M"+p.map(([x,y])=>sx(x).toFixed(1)+","+sy(y).toFixed(1)).join("L")}));svg.append(q)}
   const spots=[];
-  if(c.scat){const q=s("g",{"clip-path":`url(#${id})`});for(const [k,,p] of c.scat.sets)for(const [x,y] of p){const o=s("circle",{class:"sc"+(k?" h":""),cx:sx(x).toFixed(1),cy:sy(y).toFixed(1),r:k?3:3.4});q.append(o);spots.push([sx(x),sy(y),x,y,k,o])}svg.append(q)}
+  if(c.scat){const q=s("g",{"clip-path":`url(#${id}m)`});for(const [k,,p] of c.scat.sets)for(const [x,y,n] of p){const o=s("circle",{class:"sc"+(k?" h":""),cx:sx(x).toFixed(1),cy:sy(y).toFixed(1),r:k?3:3.4});q.append(o);spots.push([sx(x),sy(y),x,y,k,o,n])}svg.append(q)}
   /* reference lines: under the data lines */
   const refLabels=[];
   for(const r of c.refs||[]){
@@ -92,8 +93,11 @@ function drawChart(host,c){
   /* data lines */
   const g=s("g",{"clip-path":`url(#${id})`});svg.append(g);
   const path=pts=>{let d="",pen=false;for(const [x,y] of pts){if(!Number.isFinite(y)||(X.log&&x<=0)||(Y.log&&y<=0)){pen=false;continue}d+=(pen?"L":"M")+sx(x).toFixed(1)+","+sy(y).toFixed(1);pen=true}return d};
+  for(const l of lines)if(l.fill){let d="";l.pts.forEach(([x,y],i)=>{const q=l.pts[i-1];if(q&&q[1]>0&&y<=0)d+="L"+sx(q[0]+(x-q[0])*q[1]/(q[1]-y)).toFixed(1)+","+sy(0).toFixed(1);if(y>0)d+=(d?"L":`M${sx(x).toFixed(1)},${sy(0).toFixed(1)}L`)+sx(x).toFixed(1)+","+sy(y).toFixed(1)});if(d)g.append(s("path",{class:"ar",d:d+"Z",fill:COL[l.c]}))}
   for(const l of lines){if(l.pre)g.append(s("path",{class:"ln",d:path(l.pre),stroke:COL[l.c]}));
-    if(l.pts.length)g.append(s("path",{class:"ln",d:path(l.pts),stroke:COL[l.c],opacity:l.stale?0.35:null}))}
+    if(l.pts.length)g.append(s("path",{class:"ln",d:path(l.pts),stroke:COL[l.c],opacity:l.stale?0.35:null}));
+    if(l.marks){const q=s("g",{"clip-path":`url(#${id}m)`});for(const [x,y] of l.pts)q.append(s("circle",{class:"mk",cx:sx(x).toFixed(1),cy:sy(y).toFixed(1),r:3.2,fill:COL[l.c]}));svg.append(q)}
+    if(l.tag&&tags){const [x,y]=l.pts[l.pts.length-1],y2=interp(l.pts,ux(sx(x)-6.8*l.n.length),X.log)||y;refLabels.push(s("text",{class:"rl",x:sx(x)-2,y:Math.min(sy(y),sy(y2))-7,"text-anchor":"end",text:l.n}))}}
   for(const t of refLabels)svg.append(t);
   /* markers */
   const dia=(x,y,r)=>`M${x},${y-r}L${x+r},${y}L${x},${y+r}L${x-r},${y}Z`;
@@ -118,7 +122,7 @@ function drawChart(host,c){
       marks.append(s("circle",{class:"pt",cx:px,cy:sy(clampY(y)),r:4,fill:COL[l.c]}));
       tt.append(h("div",{class:"r"},h("i",{style:`--c:${COL[l.c]}`}),h("b",{text:vy(y)}),h("span",{text:l.n})))}
     const m=c.cloud&&reach(c,cx);if(m){rows++;tt.append(h("div",{class:"r"},h("i",{class:"cl"}),h("b",{text:m[2]>1?`${vy(m[0])} to ${vy(m[1])}`:vy(m[0])}),h("span",{text:`measured, ${m[2]} curve${m[2]>1?"s":""}`})))}
-    if(near){rows++;tt.append(h("div",{class:"r"},h("i",{class:"sc"+(near[4]?" h":"")}),h("b",{text:c.scat.say(near[2],near[3])}),h("span",{text:"published result"+(near[4]?", with a catalyst":"")})))}
+    if(near){rows++;tt.append(h("div",{class:"r"},h("i",{class:"sc"+(near[4]?" h":"")}),h("b",{text:c.scat.say(near[2],near[3])}),h("span",{text:near[6]||"published result"+(near[4]?", with a catalyst":"")})))}
     for(const d of c.dots||[])for(const [dx,dy,dn,sd] of d.pts)if(Math.abs(sx(dx)-px)<14){rows++;tt.append(h("div",{class:"r"},h("i",{class:"d",style:`--c:${COL[d.c]}`}),h("b",{text:vy(dy)+(sd?` ± ${vy(sd)}`:"")}),h("span",{text:dn||d.n})))}
     for(const r of c.refs||[])if(r.y!=null)tt.append(h("div",{class:"r"},h("i",{class:"ref"}),h("b",{text:vy(r.y)}),h("span",{text:r.l.replace(/,\s*[\d.,]+\s*\S*$/,"")})));
     if(!rows)tt.append(h("div",{class:"r"},h("span",{text:"No line at this value"})));
@@ -148,7 +152,7 @@ function drawChart(host,c){
     if(pts.length)tw.append(h("table",{class:"pts"},h("caption",{text:"Points and reference values"}),h("thead",null,h("tr",null,h("th",{scope:"col",text:"Item"}),h("th",{scope:"col",text:X.l}),h("th",{scope:"col",text:Y.l}))),
       h("tbody",null,pts.map(p=>h("tr",null,h("th",{scope:"row",text:p[0]}),h("td",{text:p[1]}),h("td",{text:p[2]}))))));
     if(c.scat)tw.append(h("div",{class:"long",tabindex:"0",role:"region","aria-label":"Published results"},h("table",{class:"pts"},h("caption",{text:c.scat.cap}),h("thead",null,h("tr",null,["Published result",X.l,Y.l].map(t=>h("th",{scope:"col",text:t})))),
-      h("tbody",null,c.scat.sets.flatMap(([,n,p])=>p.map(q=>[n,...q])).sort((a,b)=>a[1]-b[1]).map(p=>h("tr",null,h("th",{scope:"row",text:p[0]}),h("td",{text:vx(p[1])}),h("td",{text:vy(p[2])})))))))}
+      h("tbody",null,c.scat.sets.flatMap(([,n,p])=>p.map(q=>[q[2]||n,q[0],q[1]])).sort((a,b)=>a[1]-b[1]).map(p=>h("tr",null,h("th",{scope:"row",text:p[0]}),h("td",{text:vx(p[1])}),h("td",{text:vy(p[2])})))))))}
   host._fill=fillTable;if(host._tv.open)fillTable();
 }
 
@@ -231,7 +235,7 @@ export function mountBench(root){
             h("section",{class:"b-sec"},h("h4",{text:"Reactions"}),els.rx)),
           acc("eq","Equations and kinetics, with the values now",true,els.eqs,els.notes),
           acc("src","Sources and limits",true,
-            h("ol",{class:"b-src"},u.src.map(x=>h("li",null,h("a",{href:x.href,rel:"noopener",text:x.t}),h("span",{class:"use",text:"Used for: "+x.use})))),
+            h("ol",{class:"b-src"},u.src.map(x=>h("li",null,h("a",{href:x.href,rel:"noopener",text:x.t}),h("span",{class:"use"},"Used for: "+x.use,x.data?h("a",{href:x.data,rel:"noopener",text:"Open data"}):null)))),
             h("p",{class:"b-lim"},h("b",{text:"Limits. "}),u.lim)),
           u.posts&&u.posts.length?acc("posts","My LinkedIn posts on this",true,
             h("ul",{class:"b-posts"},u.posts.map(([t,href])=>h("li",null,h("a",{href,rel:"noopener"},h("span",{text:t}),h("small",{text:"LinkedIn ↗"})))))):null))])}

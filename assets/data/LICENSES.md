@@ -5,11 +5,52 @@ The values are the sources' own. Nothing is fitted or added.
 ## Published results of CO2 plasmas
 
 - Files: `assets/data/co2-plasma.csv`, `assets/data/co2-plasma.json`, constant `PIO` in `src/bench/measured.js` (and in the built `assets/js/bench.js`)
-- Shown in: the chart of `literature.html`, the microwave and gliding arc calculators of the home page
+- Shown in: the first chart of `literature.html`, the microwave and gliding arc calculators of the home page
 - Source: A. Salden et al., "Meta-analysis of CO2 conversion, energy efficiency, and other performance data of plasma-catalysis reactors with the open access PIONEER database", *Journal of Energy Chemistry* 86 (2023) 318-342, https://doi.org/10.1016/j.jechem.2023.07.022, figure 7b. Database: https://db.co2pioneer.eu
 - Licence: CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
 - Changes: the positions of the points were read from the vector figure and written as conversion and energy efficiency with three significant digits; 1,329 of the 1,431 points lie inside the axes of the figure and are kept; grouped by plasma type and by use of a catalyst.
 - The key `thermal` of the JSON file is not from the paper. It is the equilibrium of pure CO2 at 1 bar as the microwave calculator of this website computes it (`src/bench/models.js`).
+
+## CO2 to methanol, published catalyst results
+
+- Files: `assets/data/co2-methanol.csv`, `assets/data/co2-methanol.json`
+- Shown in: the second chart of `literature.html`
+- Source: Á. I. Toldy et al., "TheMeCat: Dataset of Thermocatalytic Conversion of CO2 to Methanol", *Scientific Data* 13 (2026) 165, https://doi.org/10.1038/s41597-025-06482-8. Data: version 1, https://doi.org/10.5281/zenodo.17085762
+- Licence of the data: CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
+- Changes: temperature in °C in the JSON file; grouped by active component; names of the papers from their Crossref records; five rows of one paper carry DOIs that count up from row to row and were given the DOI of the paper. Of the 821 rows, 50 are left out: 47 lie above the thermodynamic limit at their own temperature, pressure and gas mixture (by more than 2% of the limit), one has a yield that is not its conversion times its selectivity, two lack a value.
+- The limit is not from the dataset. It is the equilibrium of CO2 + 3 H2 = CH3OH + H2O alone, for ideal gases, computed with the NASA polynomials of Cantera (`nasa_gas.yaml`, https://cantera.org).
+
+## Wind power, solar power and consumption in western Denmark, 2025
+
+- Files: `assets/data/west-denmark-2025.csv`, `assets/data/west-denmark-2025.json`, constant `DK1` in `src/bench/measured.js` (and in the built `assets/js/bench.js`)
+- Shown in: the third chart of `literature.html`, the wind calculator of the home page
+- Source: Energinet, dataset "Production and Consumption - Settlement", price area DK1, read on 22 December 2026, https://www.energidataservice.dk/tso-electricity/productionconsumptionsettlement
+- Licence: contains data used under the "Conditions for use of Danish public-sector data" from the Energi Data Service portal (www.energidataservice.dk), https://www.energidataservice.dk/Conditions_for_use_of_Danish_public_sector_data-License_for_use_of_data_in_ED.pdf
+- Changes: the offshore and onshore classes of wind power are added up, and the classes of solar power with the estimate of self-consumption; whole MWh in the JSON file. `DK1` holds wind and solar power minus gross consumption, sorted by size; points that a straight line between their neighbours gives to within 0.006 GW are left out.
+
+## CO2 microwave plasma, efficiency against pressure
+
+- File: constant `MWP` in `src/bench/measured.js` (and in the built `assets/js/bench.js`)
+- Shown in: the microwave calculator of the home page
+- Source: A. J. Wolf et al., *The Journal of Physical Chemistry C* 124 (2020) 16806-16819, https://doi.org/10.1021/acs.jpcc.0c03637. Data: https://doi.org/10.5281/zenodo.3909487
+- Licence of the data: CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
+- Changes: the measurements at 950 W, by flow, with three significant digits.
+
+## PEM electrolysis at 30 bar, cell voltage and hydrogen in the oxygen
+
+- File: constant `PEMX` in `src/bench/measured.js` (and in the built `assets/js/bench.js`)
+- Shown in: the electrolyzer calculator of the home page
+- Source: S. Brundiers et al., *EES Catalysis* 4 (2026) 1190-1209, https://doi.org/10.1039/d6ey00106h. Data: https://doi.org/10.5281/zenodo.19361280
+- Licence of the data: CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
+- Changes: two polarization curves of the cell without a recombination catalyst; hydrogen in the oxygen from the first measuring phase of each of the four cells, as the mean of the last five readings of each step; current density in A/cm².
+
+## Ammonia from dielectric barrier discharges
+
+- File: constant `NH3` in `src/bench/measured.js` (and in the built `assets/js/bench.js`)
+- Shown in: the plasma ammonia calculator of the home page
+- Sources: J. Sun et al., *ACS Sustainable Chemistry & Engineering* 13 (2025) 15576-15587, https://doi.org/10.1021/acssuschemeng.5c06251, data https://doi.org/10.5281/zenodo.17787190; Y. Feng et al., *Chemical Engineering Journal* 510 (2025) 161553, https://doi.org/10.1016/j.cej.2025.161553, data https://doi.org/10.5281/zenodo.17804163; K. Vodlan et al., *ACS Catalysis* (2026), https://doi.org/10.1021/acscatal.6c00096, data https://doi.org/10.5281/zenodo.21127479; H. Hosseini, *RSC Advances* 13 (2023) 28211-28223, https://doi.org/10.1039/d3ra05580a, table 1
+- Licence: CC BY 4.0 for the three datasets, https://creativecommons.org/licenses/by/4.0/; CC BY 3.0 for the review, https://creativecommons.org/licenses/by/3.0/
+- Changes: energy in kWh per kg of ammonia, from the measured concentration, the flow and the plasma power with 24.5 L/mol, the formula of the papers, or as the inverse of the energy yield; twelve rows of table 1 of the review, those that name a yield and whose energy yield and energy cost agree.
 
 ## Polarization curves of PEM fuel cells
 
@@ -62,4 +103,4 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 ## Records of papers
 
 - File: `assets/js/library.js`
-- Titles, authors, journals and citation counts: Crossref (https://www.crossref.org), read on 22 December 2026. Spelling of titles and names was corrected where the record was damaged.
+- Titles, authors, journals and citation counts: Crossref (https://www.crossref.org), read on 22 December 2026. Free copies: OpenAlex (https://openalex.org, CC0), read on the same day; each copy in a repository was opened and compared with the title of the paper. Spelling of titles and names was corrected where the record was damaged.
