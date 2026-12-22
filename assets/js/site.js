@@ -20,7 +20,10 @@ const BENCH_OF={"plasma-co2-methanol":"plant","geothermal-plasma-ammonia":"dbd",
  "co2-capture-cost-model":"cc","amine-co2-equilibrium-python":"cc","co2-absorption-amines-hysys":"cc",
  "three-pass-mw":"mw","mw-co2-plasma":"mw","reverse-vortex-gap":"ga","mrgap-five-node":"ga","planar-1lmin":"ga","planar-rev-b":"ga","tubular-dbd":"dbd","dbd-module-rev2":"dbd"};
 const BENCH_N={plant:"Wind and solar to fuel",pem:"PEM electrolyzer",fc:"PEM fuel cell",mw:"Microwave plasma",ga:"Gliding arc",dbd:"DBD plasma",cc:"CO₂ capture"};
-const benchRow=id=>BENCH_OF[id]?`<section class="sect"><h2>Process bench</h2><ul class="outs"><li><a href="index.html?unit=${BENCH_OF[id]}#bench"><span>Run the numbers: ${e(BENCH_N[BENCH_OF[id]])}</span><span>Open the calculator</span></a></li></ul></section>`:"";
+/* the way to the process bench: the picture of the unit, with the calculator behind it; the planar gliding arcs open with planar blades */
+const PLANAR=["planar-1lmin","planar-rev-b"];
+const benchCard=id=>{const u=BENCH_OF[id];if(!u)return"";const flat=PLANAR.includes(id),n="assets/img/bench/"+(u==="ga"?(flat?"ga-flat":"ga-gap"):u);
+ return `<section class="bn"><a href="index.html?unit=${u}${flat?"&amp;geo=flat":""}#bench"><picture><source media="(max-width:720px)" srcset="${n}-m.webp"><img src="${n}-s.webp" srcset="${n}-s.webp 1280w, ${n}.webp 2560w" sizes="(max-width:1360px) 94vw, 1280px" alt="" width="1280" height="500" loading="lazy" decoding="async"></picture><div class="t"><p>Process bench</p><h2>Run the numbers: ${e(BENCH_N[u])}</h2><span class="btn">Open the calculator ${ARR}</span></div><span class="what">Illustration</span></a></section>`};
 let io;
 document.documentElement.classList.remove("no-js");
 
@@ -211,7 +214,7 @@ const R={
   $("#areas").innerHTML=Object.keys(FACE).map(t=>{
    const P=pubs.filter(p=>p[7]===t),S=pre.filter(p=>p[5]===t),C=code.filter(c=>c[4]===t),J=projects.filter(p=>p.theme===t),K=PICS[FACE[t]]||[];
    return `<section id="${t}" class="area" style="--c:${col(t)}">
-   <header class="band area-hd" style="--k0:${K[0]};--k1:${K[1]};--k2:${K[2]}"><div class="shot">${pjImg(FACE[t],{sizes:"(max-width:860px) 92vw, 760px"})}</div><div class="in"><div class="txt"><h2>${e(TOP[t][0])}</h2><p>${P.length} article${P.length===1?"":"s"}, ${S.length} preprint${S.length===1?"":"s"}, ${C.length} code release${C.length===1?"":"s"}</p></div></div></header>
+   <header class="band area-hd" style="--k0:${K[0]};--k1:${K[1]};--k2:${K[2]}"><div class="shot">${pjImg(FACE[t],{sizes:"(max-width:860px) 92vw, 760px"})}</div><div class="in"><div class="txt"><h2>${e(TOP[t][0])}</h2><p>${[[P,"article"],[S,"preprint"],[C,"code release"]].filter(([l])=>l.length).map(([l,w])=>`${l.length} ${w}${l.length===1?"":"s"}`).join(", ")}</p></div></div></header>
    ${J.length?`<div class="cards">${J.slice(0,3).map(p=>projCard(p)).join("")}</div>${J.length>3?`<p class="more-pj"><a class="btn" href="projects.html?theme=${t}">All ${J.length} projects in this theme</a></p>`:""}`:""}
    ${P.length+S.length?`<div class="rows">${P.map(pubRow).join("")}${S.map(preRow).join("")}</div>`:""}
    ${C.length?`<ul class="code">${C.map(c=>codeItem(c)).join("")}</ul>`:""}</section>`}).join("");
@@ -245,11 +248,11 @@ const R={
    ${p.results.length?`<h2 class="vh">Key figures</h2><ul class="figs">${p.results.map(r=>`<li class="rv">${fig(r[0].toUpperCase()+r.slice(1))}</li>`).join("")}</ul>`:""}
    ${p.sections.map(s=>sect(e(s.h),`<div class="prose">${(s.p||[]).map(x=>`<p>${e(x)}</p>`).join("")}${s.l?`<ul>${s.l.map(x=>`<li>${e(x)}</li>`).join("")}</ul>`:""}${s.img?`<figure><img src="${e(s.img)}" alt="${e(s.cap||"")}" loading="lazy"><figcaption>${e(s.cap||"")}</figcaption></figure>`:""}</div>`)).join("")}
    ${p.outputs.length?sect("Outputs",`<ul class="outs refs">${p.outputs.map(([l,u,d])=>{const r=outRef(u)||postRef(l,u,d);return `<li><a href="${e(u)}"><span>${r?`<b>${e(r[0])}</b><small>${r[1]}</small>`:`<b>${e(l)}</b>`}</span><span>${e(new URL(u).hostname.replace("www.",""))}</span></a></li>`}).join("")}</ul>`):""}
-   ${p.posted&&!p.outputs.some(o=>isPost(o[1]))?sect(`LinkedIn post${/ and /.test(p.posted)?"s":""}`,`<p class="muted">Posted by ${e(profile.name)} in ${e(p.posted)}.</p>`):""}${benchRow(p.id)}
+   ${p.posted&&!p.outputs.some(o=>isPost(o[1]))?sect(`LinkedIn post${/ and /.test(p.posted)?"s":""}`,`<p class="muted">Posted by ${e(profile.name)} in ${e(p.posted)}.</p>`):""}
   </div>`;
   hdr.classList.add("over");
   const pg=$("#pg"),pgA=(x,l)=>`<a href="project-${e(x.id)}.html"><span class="pic" style="${kOf(x.id)}"><img src="assets/img/pj/s/${e(x.id)}.webp" alt="" width="600" height="450" loading="lazy" decoding="async"></span><span><small>${l}</small><b>${e(x.title)}</b></span></a>`;
-  if(pg)pg.innerHTML=`<nav class="pager" aria-label="More projects">${pgA(prev,"Previous project")}${pgA(next,"Next project")}</nav>`;
+  if(pg)pg.innerHTML=`${benchCard(p.id)}<nav class="pager" aria-label="More projects">${pgA(prev,"Previous project")}${pgA(next,"Next project")}</nav>`;
  },
  designs(){
   const bar=$("#dfilter"),grid=$("#dgrid");
@@ -303,13 +306,13 @@ const R={
    ${d.flow?flowChart(d):""}
    ${d.calc?calcBlock(d.calc):""}
    ${d.sources.length?`<h2 class="h-s">${recon?"Source of the reconstruction":"Sources"}</h2><ol class="srcs">${d.sources.map(([t,u])=>`<li><a href="${e(u)}">${e(t)}</a></li>`).join("")}</ol>`:""}
-   ${d.renders.length?`<h2 class="h-s">Renders from the design package</h2><div class="renders">${d.renders.map(([f,c])=>`<figure class="rv"><a href="assets/img/cad/${e(d.id)}/${e(f)}"><img src="assets/img/cad/${e(d.id)}/${e(f)}" alt="${e(c)}" loading="lazy"></a><figcaption>${e(c)}</figcaption></figure>`).join("")}</div>`:""}
+   ${d.renders.length?`<h2 class="h-s">Renders from the design package</h2><div class="renders n${d.renders.length}">${d.renders.map(([f,c])=>`<figure class="rv"><a href="assets/img/cad/${e(d.id)}/${e(f)}"><img src="assets/img/cad/${e(d.id)}/${e(f)}" alt="${e(c)}" loading="lazy"></a><figcaption>${e(c)}</figcaption></figure>`).join("")}</div>`:""}
    ${d.videos?`<h2 class="h-s">Presentation clips</h2><div class="vids">${d.videos.map(([v,po,c])=>`<figure class="rv"><video src="${e(v)}" poster="${e(po)}" muted loop playsinline preload="none" controls></video><figcaption>${e(c)}</figcaption></figure>`).join("")}</div>`:""}
-   <div class="d-end">${benchRow(d.id)}${sect("Files",`<ul class="outs"><li><a href="${e(d.model.glb)}" download><span>Web 3D model of this design (glTF binary, opens in any glTF viewer)</span><span>Download .glb</span></a></li>${proj?`<li><a href="project-${e(proj.id)}.html"><span>Related project: ${e(proj.title)}</span><span>Open the project</span></a></li>`:""}</ul>`)}</div>
+   <div class="d-end">${sect("Files",`<ul class="outs"><li><a href="${e(d.model.glb)}" download><span>Web 3D model of this design (glTF binary, opens in any glTF viewer)</span><span>Download .glb</span></a></li>${proj?`<li><a href="project-${e(proj.id)}.html"><span>Related project: ${e(proj.title)}</span><span>Open the project</span></a></li>`:""}</ul>`)}</div>
   </div>`;
   hdr.classList.add("over");if(!dk)hdr.classList.add("ink");
   const pg=$("#pg"),pgA=(x,l)=>`<a href="design-${e(x.id)}.html"><span class="pic"><img src="assets/img/cad/thumbs/${e(x.id)}.webp" alt="" width="800" height="600" loading="lazy" decoding="async"></span><span><small>${l}</small><b>${e(x.title)}</b></span></a>`;
-  if(pg)pg.innerHTML=`<nav class="pager" aria-label="More designs">${pgA(prev,"Previous design")}${pgA(next,"Next design")}</nav>`;
+  if(pg)pg.innerHTML=`${benchCard(d.id)}<nav class="pager" aria-label="More designs">${pgA(prev,"Previous design")}${pgA(next,"Next design")}</nav>`;
   if(APART[d.id])import("./apart.js").then(m=>m.mountApart($("#apart"),d.id,APART[d.id])).catch(err=>console.warn(err));
   import("./cad.js").then(m=>m.mountCadPage($("#vwrap"),d)).catch(err=>{console.warn(err);$("#vwrap").classList.add("noscene")});
   if(d.flow){document.body._flow=d.flow;wireFlow()}
@@ -324,7 +327,9 @@ const R={
   const n=t=>cards.filter(c=>t==="all"||c.dataset.type===t).length;
   const ts=["all",...Object.keys(T).filter(t=>n(t))];
   bar.innerHTML=ts.map(t=>`<button class="chip" type="button" data-t="${t}" aria-pressed="${t==="all"}">${t==="all"?"All":e(T[t])} <small>${n(t)}</small></button>`).join("");
-  const show=t=>{cards.forEach(c=>c.hidden=!(t==="all"||c.dataset.type===t));bar.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.t===t));reveal()};
+  // the first post of the list is shown large, whatever the filter
+  const lead=c=>{cards.forEach(x=>x.classList.toggle("lead",x===c));const im=c&&c.querySelector("img[data-l]");if(im){im.sizes="(max-width:860px) 94vw, 760px";im.srcset=`${im.getAttribute("src")} 600w, ${im.dataset.l}`;im.removeAttribute("data-l")}};
+  const show=t=>{cards.forEach(c=>c.hidden=!(t==="all"||c.dataset.type===t));lead(cards.find(c=>!c.hidden));bar.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.t===t));reveal()};
   bar.addEventListener("click",ev=>{const b=ev.target.closest("button");if(b){show(b.dataset.t);history.replaceState(null,"",b.dataset.t==="all"?"posts.html":"posts.html?type="+b.dataset.t)}});
   const q=new URLSearchParams(location.search).get("type");if(ts.includes(q))show(q);
  },
@@ -345,6 +350,42 @@ document.addEventListener("click",ev=>{const a=ev.target.closest('a[href^="proje
  const im=(a.closest(".row,.code li")||a).querySelector(".pic img");if(!im)return;
  document.querySelectorAll('[style*="view-transition-name"]').forEach(x=>x.style.viewTransitionName="");
  const sh=$(".band>.shot img");if(sh)sh.style.viewTransitionName="none";im.style.viewTransitionName="shot"});
+
+/* ---------- the pictures of a gallery open full screen (without this script the link opens the file) ---------- */
+let lb=null;
+function openPics(links,first){
+ const im0=first.querySelector("img"),calm=matchMedia("(prefers-reduced-motion: reduce)").matches;
+ if(!lb){
+  lb=document.createElement("dialog");lb.className="lb";lb.setAttribute("aria-label","Picture, full screen");
+  lb.innerHTML=`<div class="lb-i"><img alt=""></div><div class="lb-b"><p aria-live="polite"></p><div><button type="button" data-d="-1" aria-label="Previous picture">${ARR}</button><button type="button" data-d="1" aria-label="Next picture">${ARR}</button><button type="button" data-d="0">Close</button></div></div>`;
+  document.body.append(lb);
+  const box=lb.querySelector(".lb-i"),im=box.firstChild;
+  lb.addEventListener("click",ev=>{const b=ev.target.closest("[data-d]");if(b)return +b.dataset.d?lb.go(+b.dataset.d):lb.shut();
+   if(ev.target===im){                                                          // a click enlarges the picture to its full size, at the point clicked
+    if(!box.classList.contains("z")&&im.naturalWidth<=im.clientWidth)return;
+    const r=im.getBoundingClientRect(),x=(ev.clientX-r.left)/r.width,y=(ev.clientY-r.top)/r.height;
+    if(box.classList.toggle("z"))box.scrollTo(x*im.offsetWidth-box.clientWidth/2,y*im.offsetHeight-box.clientHeight/2)}
+   else if(ev.target===box)lb.shut()});
+  lb.addEventListener("keydown",ev=>{const d={ArrowRight:1,ArrowLeft:-1}[ev.key];if(d&&!box.classList.contains("z")){ev.preventDefault();lb.go(d)}});
+  lb.addEventListener("cancel",ev=>{ev.preventDefault();lb.shut()});
+  let x0=null;box.addEventListener("touchstart",ev=>{x0=ev.touches.length===1&&!box.classList.contains("z")?ev.touches[0].clientX:null},{passive:true});
+  box.addEventListener("touchend",ev=>{if(x0===null)return;const dx=ev.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)>50)lb.go(dx<0?1:-1)},{passive:true});
+ }
+ const box=lb.querySelector(".lb-i"),im=box.firstChild,n=links.length;let i=links.indexOf(first);
+ // the thumbnail grows into the full picture and goes back into the one that is open
+ const move=(thumb,f)=>{if(calm||!document.startViewTransition)return f();
+  im.style.viewTransitionName=lb.open?"":"none";if(!lb.open)thumb.style.viewTransitionName="lbi";
+  document.startViewTransition(()=>{f();im.style.viewTransitionName=lb.open?"":"none";thumb.style.viewTransitionName=lb.open?"":"lbi"}).finished.finally(()=>{thumb.style.viewTransitionName=""})};
+ const set=k=>{i=(k+n)%n;const a=links[i],t=a.querySelector("img");box.classList.remove("z");im.src=a.href;im.alt=t.alt;
+  lb.querySelector("p").innerHTML=`${e(a.closest("figure").querySelector("figcaption").textContent)}${n>1?`<small>${i+1} of ${n}</small>`:""}`;
+  if(n>1)for(const d of [1,-1])new Image().src=links[(i+d+n)%n].href};
+ lb.go=d=>{if(n>1)set(i+d)};
+ lb.shut=()=>move(links[i].querySelector("img"),()=>lb.close());
+ lb.querySelectorAll('[data-d="1"],[data-d="-1"]').forEach(b=>b.hidden=n<2);
+ set(i);im.decode().catch(()=>{}).then(()=>move(im0,()=>{lb.showModal();lb.querySelector('[data-d="0"]').focus({focusVisible:false})}));
+}
+document.addEventListener("click",ev=>{const a=ev.target.closest(".renders a");if(!a||ev.button||ev.metaKey||ev.ctrlKey||ev.shiftKey||!window.HTMLDialogElement)return;
+ ev.preventDefault();openPics([...a.closest(".renders").querySelectorAll("a")],a)});
 
 /* ---------- reveal on scroll ---------- */
 function reveal(){

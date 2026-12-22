@@ -162,6 +162,9 @@ function drawBar(host,b){
 /* ---------- the bench ---------- */
 export function mountBench(root){
   const vals=new Map(UNITS.map(u=>[u.id,defaults(u)]));
+  // a link can carry a choice of its unit: index.html?unit=ga&geo=flat#bench
+  const qs=new URLSearchParams(location.search),qu=UNITS.find(u=>u.id===qs.get("unit"));
+  if(qu)for(const i of qu.groups.flatMap(g=>g.inputs))for(const [val] of i.opts||[])if(String(val)===qs.get(i.id))vals.get(qu.id)[i.id]=val;
   let unit=null,els=null,raf=0;const accOpen={};
   const narrow=matchMedia("(max-width:900px)");
   // a section that folds; on narrow screens the long ones start folded

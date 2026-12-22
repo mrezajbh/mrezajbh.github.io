@@ -173,11 +173,28 @@ def shades(key):
     return f' style="--k0:{m[1]};--k1:{m[2]};--k2:{m[3]}"' if m else ""
 
 
-def card(p):
+def width(path):
+    """The width of a WebP picture in pixels, read from its header."""
+    with open(os.path.join(ROOT, path), "rb") as f:
+        h = f.read(30)
+    kind = h[12:16]
+    if kind == b"VP8X":
+        return 1 + int.from_bytes(h[24:27], "little")
+    if kind == b"VP8L":
+        return 1 + (int.from_bytes(h[21:25], "little") & 0x3FFF)
+    return int.from_bytes(h[26:28], "little") & 0x3FFF
+
+
+def card(p, lead=None):
+    """A post in a list. In the list of all posts (lead given) the first one is shown large; site.js moves that place when a filter is set."""
     t, c = THEMES[p["theme"]]
     pic = picture(p)
-    shot = f' <span class="pic"><img src="{pic[0]}" alt="" width="600" height="450" loading="lazy" decoding="async"></span>\n' if pic else ""
-    return (f'<a class="pcard rv" href="post-{p["slug"]}.html" data-type="{p["type"]}" style="--c:{c}">\n{shot}'
+    shot = ""
+    if pic:
+        big = f"{pic[1]} {width(pic[1])}w"
+        more = (f' srcset="{pic[0]} {width(pic[0])}w, {big}" sizes="(max-width:860px) 94vw, 760px"' if lead else f' data-l="{big}" loading="lazy"' if lead is False else ' loading="lazy"')
+        shot = f' <span class="pic"><img src="{pic[0]}" alt="" width="600" height="450"{more} decoding="async"></span>\n'
+    return (f'<a class="pcard rv{" lead" if lead else ""}" href="post-{p["slug"]}.html" data-type="{p["type"]}" style="--c:{c}">\n{shot}'
             f' <span class="tag"><i></i><span>{TYPES[p["type"]]} · <time datetime="{p["_date"].isoformat()}">{fmt(p["_date"])}</time></span></span>\n'
             f' <h3>{esc(p["title"])}</h3><p>{esc(p["lead"])}</p></a>\n')
 
@@ -356,7 +373,7 @@ def main():
     blog = {"@context": "https://schema.org", "@type": "Blog", "@id": SITE + "posts.html#blog", "name": f"Posts by {NAME}", "url": SITE + "posts.html",
             "author": {"@type": "Person", "@id": PERSON, "name": NAME},
             "blogPost": [{"@type": "BlogPosting", "headline": p["title"], "datePublished": p["_date"].isoformat(), "url": f"{SITE}post-{p['slug']}.html"} for p in pub]}
-    items = "\n" + "".join(card(p) for p in pub) if pub else '<p class="muted">No posts yet.</p>'
+    items = "\n" + "".join(card(p, i == 0) for i, p in enumerate(pub)) if pub else '<p class="muted">No posts yet.</p>'
     lst = between(lst, "list", items, "posts.html")
     lst = between(lst, "ld", "\n" + ld(blog), "posts.html")
     if write("posts.html", lst):
@@ -380,8 +397,8 @@ def main():
         mine = [p for p in pub if any(u.split("#")[0] == f for _, u in p.get("related", []))]
         block = ""
         if mine:
-            block = (f'\n<h2>Posts about this {"project" if f.startswith("project-") else "design"}</h2>\n<ul class="outs">'
-                     + "".join(f'<li><a href="post-{p["slug"]}.html"><span>{esc(p["title"])}</span><span>Read the post</span></a></li>' for p in mine) + "</ul>\n")
+            block = (f'\n<section class="sect"><h2>Posts about this {"project" if f.startswith("project-") else "design"}</h2>\n<div><ul class="outs">'
+                     + "".join(f'<li><a href="post-{p["slug"]}.html"><span>{esc(p["title"])}</span><span>Read the post</span></a></li>' for p in mine) + "</ul></div></section>\n")
         if write(f, between(text, "rel", block, f)):
             changed.add(f)
 
