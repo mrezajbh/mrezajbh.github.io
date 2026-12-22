@@ -57,6 +57,27 @@
     "url": "https://mrezajbh.dk/"
    },
    "about": "Hydrogen and electrochemistry",
+   "hasPart": [
+    {
+     "@type": "SoftwareSourceCode",
+     "@id": "https://mrezajbh.dk/project-pem-electrolyzer-ohmic-overpotential.html#membrane",
+     "name": "Voltage lost in a Nafion membrane",
+     "description": "Water content, conductivity and voltage loss of a membrane, with the equations of Springer et al. (1991).",
+     "programmingLanguage": "Python",
+     "url": "https://mrezajbh.dk/project-pem-electrolyzer-ohmic-overpotential.html#membrane",
+     "author": {
+      "@type": "Person",
+      "@id": "https://mrezajbh.dk/#person",
+      "name": "Mohammadreza Jahanbakhsh",
+      "url": "https://mrezajbh.dk/"
+     },
+     "citation": [
+      "https://doi.org/10.1149/1.2085971",
+      "https://doi.org/10.1016/j.jpowsour.2019.227018",
+      "https://doi.org/10.3390/membranes10110310"
+     ]
+    }
+   ],
    "subjectOf": [
     {
      "@type": "SocialMediaPosting",
@@ -107,9 +128,19 @@
     <p class="trail"><a href="projects.html">Projects</a><span aria-hidden="true">/</span><a href="research.html#h2">Hydrogen</a></p>
     <h1>Ohmic overpotential model for PEM electrolyzers</h1><p class="lede">Python model of the ohmic losses in PEM electrolyzers: membrane conductivity, electrode resistance and bipolar plate resistance, with a parameter interaction analysis.</p>
     <p class="tag"><i></i>Hydrogen and electrochemistry · 2024</p>
-    
+    <div class="btns"><a class="btn pri" href="#mdl">Try the model</a></div>
    </div><p class="what">Illustration</p></div></header>
-  <div class="wrap sec pd-body">
+  <!--/pre--></div>
+<div class="wrap mdls" id="mdl" data-go="Try the model">
+<section class="mdl" id="membrane">
+ <div class="lt-hd"><h2>Voltage lost in a Nafion membrane</h2><p>The membrane part of my ohmic model, with the equations of Springer et al. (1991). A warm and wet membrane conducts better, so less voltage is lost. Set the temperature, the humidity of the gas, the thickness and the current.</p></div>
+ <div class="lc mc" id="mmem" data-model="membrane" data-live></div>
+ <div class="mdl-eq"><div class="eq"><math displaystyle="true"><mi>λ</mi><mo>=</mo><mn>0.043</mn><mo>+</mo><mn>17.81</mn><mi>a</mi><mo>−</mo><mn>39.85</mn><msup><mrow><mi>a</mi></mrow><mrow><mn>2</mn></mrow></msup><mo>+</mo><mn>36</mn><msup><mrow><mi>a</mi></mrow><mrow><mn>3</mn></mrow></msup></math></div><div class="eq"><math displaystyle="true"><mi>σ</mi><mo>=</mo><mrow><mo>(</mo><mn>0.5139</mn><mi>λ</mi><mo>−</mo><mn>0.326</mn><mo>)</mo></mrow><mspace width=".17em"/><mi>exp</mi><mrow><mo>[</mo><mn>1268</mn><mrow><mo>(</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>303</mn></mrow></mfrac><mo>−</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>T</mi></mrow></mfrac><mo>)</mo></mrow><mo>]</mo></mrow></math></div><div class="eq"><math displaystyle="true"><mi>U</mi><mo>=</mo><mfrac><mrow><mi>i</mi><mi>d</mi></mrow><mrow><mi>σ</mi></mrow></mfrac></math></div><div class="eq"><math displaystyle="true"><msub><mrow><mi mathvariant="normal">log</mi></mrow><mrow><mn>10</mn></mrow></msub><mi>p</mi><mo>=</mo><mo>−</mo><mn>2.1794</mn><mo>+</mo><mn>0.02953</mn><mi>t</mi></math><math displaystyle="true"><mo form="infix">−</mo><mn>9.1837</mn><mo>·</mo><msup><mrow><mn>10</mn></mrow><mrow><mo>−</mo><mn>5</mn></mrow></msup><msup><mrow><mi>t</mi></mrow><mrow><mn>2</mn></mrow></msup><mo>+</mo><mn>1.4454</mn><mo>·</mo><msup><mrow><mn>10</mn></mrow><mrow><mo>−</mo><mn>7</mn></mrow></msup><msup><mrow><mi>t</mi></mrow><mrow><mn>3</mn></mrow></msup></math></div><p>λ: water molecules per sulfonic acid group of the membrane. a: relative humidity from 0 to 1. σ: conductivity in S/m. T: temperature in K. U: voltage lost. i: current density. d: thickness. p: vapour pressure of water in atm at t in °C.</p></div>
+ <div class="lc-n n4"><div><h3>Source</h3><p>T. E. Springer, T. A. Zawodzinski and S. Gottesfeld, <a href="https://doi.org/10.1149/1.2085971">Journal of The Electrochemical Society 138, 2334–2342 (1991)</a>. The equations as listed by R. Vetter and J. O. Schumacher, <a href="https://doi.org/10.1016/j.jpowsour.2019.227018">Journal of Power Sources 438, 227018 (2019)</a>, Table 2, and by E. J. F. Dickinson and G. Smith, <a href="https://doi.org/10.3390/membranes10110310">Membranes 10, 310 (2020)</a>, equations 18 and 21, open access.</p></div><div><h3>What was corrected</h3><p>My notebook of October 2024 used an activation energy of 15 kJ/mol; the paper has 10.5. It also raised the water content with the temperature by a factor without a source. At 80 °C and full humidity its conductivity was 46% too high. The vapour pressure is now read in atm, not in bar.</p></div><div><h3>What was checked</h3><p>The conductivity equals the table of Vetter and Schumacher within 0.3%. The vapour pressure stays within 0.4% of the reference equation IAPWS-IF97 between 40 and 100 °C.</p></div><div><h3>Where it holds</h3><p>For a membrane in humid gas. The water content was measured at 30 °C and is commonly used up to 90 °C too. The resistances of the electrodes and plates are left out, because their factors have no source.</p></div></div>
+ <p class="btns mdl-dl"><a class="btn" href="assets/code/nafion-conductivity.py" download="nafion-conductivity.py">Code, conductivity</a><a class="btn" href="assets/code/water-vapour-pressure.py" download="water-vapour-pressure.py">Code, vapour pressure</a></p>
+</section>
+</div>
+<div id="pd2"><!--pre--><div class="wrap pd-body">
    <section class="sect"><h2>Model components</h2><div><div class="prose"><ul><li>Membrane conductivity with temperature and humidity effects</li><li>Electrode resistance including microstructural effects</li><li>Bipolar plate resistance with contact resistance</li><li>Parameter interaction analysis</li></ul></div></div></section><section class="sect"><h2>Equations given in the post</h2><div><div class="prose"><ul><li>Membrane conductivity: σ = σ₀ exp[(Eₐ/R)(1/T₀ − 1/T)], with the base conductivity σ₀, the activation energy Eₐ and the gas constant R</li><li>Water uptake: λ = (0.043 + 17.81 RH − 39.85 RH² + 36.0 RH³)(1 + 0.0026 (T − T₀))</li><li>Total ohmic overpotential: η_ohmic = i × (R_membrane + R_electrode + R_bipolar)</li></ul></div></div></section><section class="sect"><h2>Findings stated in the post</h2><div><div class="prose"><ul><li>Temperature has an exponential effect on the membrane conductivity</li><li>Humidity is critical for the membrane hydration (λ = 14–22)</li><li>The overpotential is linear in the current density, with interactions with the other parameters</li></ul></div></div></section><section class="sect"><h2>Capabilities</h2><div><div class="prose"><p>Exploration of the parameter space, sensitivity analysis, and 2D and 3D plots of the parameter interactions.</p></div></div></section>
    <section class="sect"><h2>Outputs</h2><div><ul class="outs refs"><li><a href="https://www.linkedin.com/posts/mohammadreza-jahanbakhsh-9972001a7_hydrogentechnology-renewableenergy-electrochemicalengineering-activity-7256584716668035072-n-fc"><span><b>Advanced modeling of PEM electrolyzer ohmic overpotential</b><small>LinkedIn post · October 2024</small></span><span>linkedin.com</span></a></li><li><a href="https://github.com/mrezajbh/electrolyzermlp/blob/main/Untitled4.ipynb"><span><b>Code: Electrolyzer ohmic overpotential (Jupyter notebook in electrolyzermlp)</b></span><span>github.com</span></a></li></ul></div></section>
    </div><!--/pre--></div>

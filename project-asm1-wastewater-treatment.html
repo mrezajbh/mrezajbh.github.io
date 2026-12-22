@@ -57,6 +57,27 @@
     "url": "https://mrezajbh.dk/"
    },
    "about": "Other",
+   "hasPart": [
+    {
+     "@type": "SoftwareSourceCode",
+     "@id": "https://mrezajbh.dk/project-asm1-wastewater-treatment.html#aerated-tank",
+     "name": "One aerated tank of a waste water plant",
+     "description": "Ammonium and nitrate in the effluent after the activated sludge model no. 1, with the inflow of the benchmark BSM1.",
+     "programmingLanguage": "Python",
+     "url": "https://mrezajbh.dk/project-asm1-wastewater-treatment.html#aerated-tank",
+     "author": {
+      "@type": "Person",
+      "@id": "https://mrezajbh.dk/#person",
+      "name": "Mohammadreza Jahanbakhsh",
+      "url": "https://mrezajbh.dk/"
+     },
+     "citation": [
+      "https://www2.iea.lth.se/publications/Reports/LTH-IEA-7229.pdf",
+      "https://doi.org/10.2166/wst.2011.368",
+      "https://doi.org/10.2166/hydro.2002.0003"
+     ]
+    }
+   ],
    "subjectOf": [
     {
      "@type": "SocialMediaPosting",
@@ -107,9 +128,19 @@
     <p class="trail"><a href="projects.html">Projects</a><span aria-hidden="true">/</span><a href="projects.html?theme=other">Other</a></p>
     <h1>Activated Sludge Model No. 1 (ASM1) for wastewater treatment</h1><p class="lede">Python implementation of the Activated Sludge Model No. 1 (ASM1) for simulating wastewater treatment processes.</p>
     <p class="tag"><i></i>Other · 2024</p>
-    
+    <div class="btns"><a class="btn pri" href="#mdl">Try the model</a></div>
    </div><p class="what">Illustration</p></div></header>
-  <div class="wrap sec pd-body">
+  <!--/pre--></div>
+<div class="wrap mdls" id="mdl" data-go="Try the model">
+<section class="mdl" id="aerated-tank">
+ <div class="lt-hd"><h2>One aerated tank</h2><p>Waste water runs through one aerated tank. One group of bacteria takes up the organic matter, a second one turns ammonium into nitrate. Set the aeration, the age of the sludge and the temperature.</p></div>
+ <div class="lc mc" id="masm" data-model="tank" data-live></div>
+ <div class="mdl-eq"><div class="eq"><math displaystyle="true"><msub><mrow><mi>ρ</mi></mrow><mrow><mn>1</mn></mrow></msub><mo>=</mo><msub><mrow><mi>μ</mi></mrow><mrow><mi mathvariant="normal">H</mi></mrow></msub><mfrac><mrow><msub><mrow><mi>S</mi></mrow><mrow><mi mathvariant="normal">S</mi></mrow></msub></mrow><mrow><msub><mrow><mi>K</mi></mrow><mrow><mi mathvariant="normal">S</mi></mrow></msub><mo>+</mo><msub><mrow><mi>S</mi></mrow><mrow><mi mathvariant="normal">S</mi></mrow></msub></mrow></mfrac><mspace width=".22em"/><mfrac><mrow><msub><mrow><mi>S</mi></mrow><mrow><mi mathvariant="normal">O</mi></mrow></msub></mrow><mrow><msub><mrow><mi>K</mi></mrow><mrow><mi mathvariant="normal">OH</mi></mrow></msub><mo>+</mo><msub><mrow><mi>S</mi></mrow><mrow><mi mathvariant="normal">O</mi></mrow></msub></mrow></mfrac><mspace width=".22em"/><msub><mrow><mi>X</mi></mrow><mrow><mi mathvariant="normal">H</mi></mrow></msub></math></div><div class="eq"><math displaystyle="true"><msub><mrow><mi>ρ</mi></mrow><mrow><mn>3</mn></mrow></msub><mo>=</mo><msub><mrow><mi>μ</mi></mrow><mrow><mi mathvariant="normal">A</mi></mrow></msub><mfrac><mrow><msub><mrow><mi>S</mi></mrow><mrow><mi mathvariant="normal">NH</mi></mrow></msub></mrow><mrow><msub><mrow><mi>K</mi></mrow><mrow><mi mathvariant="normal">NH</mi></mrow></msub><mo>+</mo><msub><mrow><mi>S</mi></mrow><mrow><mi mathvariant="normal">NH</mi></mrow></msub></mrow></mfrac><mspace width=".22em"/><mfrac><mrow><msub><mrow><mi>S</mi></mrow><mrow><mi mathvariant="normal">O</mi></mrow></msub></mrow><mrow><msub><mrow><mi>K</mi></mrow><mrow><mi mathvariant="normal">OA</mi></mrow></msub><mo>+</mo><msub><mrow><mi>S</mi></mrow><mrow><mi mathvariant="normal">O</mi></mrow></msub></mrow></mfrac><mspace width=".22em"/><msub><mrow><mi>X</mi></mrow><mrow><mi mathvariant="normal">A</mi></mrow></msub></math></div><p>Two of the eight processes: growth of the bacteria that take up organic matter (ρ₁) and of those that make nitrate (ρ₃), both with oxygen. <span><math><msub><mrow><mi>S</mi></mrow><mrow><mi mathvariant="normal">S</mi></mrow></msub></math>:</span> dissolved organic matter. <span><math><msub><mrow><mi>S</mi></mrow><mrow><mi mathvariant="normal">O</mi></mrow></msub></math>:</span> oxygen. <span><math><msub><mrow><mi>S</mi></mrow><mrow><mi mathvariant="normal">NH</mi></mrow></msub></math>:</span> ammonium. <math><msub><mrow><mi>X</mi></mrow><mrow><mi mathvariant="normal">H</mi></mrow></msub></math> and <span><math><msub><mrow><mi>X</mi></mrow><mrow><mi mathvariant="normal">A</mi></mrow></msub></math>:</span> the two groups of bacteria. <math><msub><mrow><mi>μ</mi></mrow><mrow><mi mathvariant="normal">H</mi></mrow></msub></math> and <span><math><msub><mrow><mi>μ</mi></mrow><mrow><mi mathvariant="normal">A</mi></mrow></msub></math>:</span> their highest growth rates, 6 and 0.8 per day at 20 °C.</p></div>
+ <div class="lc-n n4"><div><h3>Sources</h3><p>Matrix, inflow, volume, flow and aeration: J. Alex and others, <a href="https://www2.iea.lth.se/publications/Reports/LTH-IEA-7229.pdf">Benchmark Simulation Model no. 1 (BSM1)</a>, Lund University (2008). Parameters at 20 °C: H. Hauduc and others, <a href="https://doi.org/10.2166/wst.2011.368">Water Science and Technology 63, 2164–2182 (2011)</a>, Table 1. Parameters at 10 °C: B. Petersen and others, <a href="https://doi.org/10.2166/hydro.2002.0003">Journal of Hydroinformatics 4, 15–38 (2002)</a>, Table 5.</p></div><div><h3>What was corrected</h3><p>In my notebook of September 2024 four rows of the matrix (oxygen, ammonium, particulate nitrogen and alkalinity) differed from the published model, the aeration was missing, and more water left the tank than came in.</p></div><div><h3>What was checked</h3><p>Organic matter, nitrogen and charge are conserved in all eight processes. In the published steady state of the benchmark, the corrected matrix closes the balances of all five tanks within 0.014%.</p></div><div><h3>Where it holds</h3><p>One fully mixed tank of 5,999 m³ for 18,446 m³ of waste water per day. All solids stay in it and leave only with the waste sludge. The benchmark itself has five tanks and a settler, so its effluent differs.</p></div></div>
+ <p class="btns mdl-dl"><a class="btn" href="assets/code/asm1-activated-sludge.py" download="asm1-activated-sludge.py">Code (Python)</a></p>
+</section>
+</div>
+<div id="pd2"><!--pre--><div class="wrap pd-body">
    <section class="sect"><h2>What the code does</h2><div><div class="prose"><ul><li>ASM1 parameter definition, with temperature adjustment of the kinetic parameters</li><li>Process rate calculations</li><li>ODE solver for the ASM1 equations</li><li>Performance indicators: EQI, OCI and removal efficiencies</li><li>Sensitivity analysis of the model parameters</li></ul></div></div></section>
    <section class="sect"><h2>Outputs</h2><div><ul class="outs refs"><li><a href="https://www.linkedin.com/posts/mohammadreza-jahanbakhsh-9972001a7_wastewatertreatment-environmentalengineering-activity-7245800122029068289-uwnu"><span><b>Modeling of the Activated Sludge Model No. 1 (ASM1) for wastewater treatment simulation</b><small>LinkedIn post · September 2024</small></span><span>linkedin.com</span></a></li><li><a href="https://github.com/mrezajbh/mrezajbh/blob/main/Untitled2.ipynb"><span><b>Code: Activated Sludge Model No. 1 in Python (Jupyter notebook)</b></span><span>github.com</span></a></li></ul></div></section>
    </div><!--/pre--></div>
