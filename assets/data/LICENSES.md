@@ -60,6 +60,13 @@ The values are the sources' own. Nothing is fitted or added.
 - Licence: CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
 - Changes: current density in A/cm² instead of mA/cm²; one of the 78 conditions repeats the numbers of another one and is left out.
 
+## PEM electrolyzer stack, simulated with Aspen Plus
+
+- Files: `assets/data/pem-stack.csv`, `assets/data/pem-stack.json`
+- Shown in: `project-pem-electrolyzer-dataset-neural-networks.html`
+- Source: the site's owner, M. Jahanbakhsh, https://github.com/mrezajbh/electrolyzermlp (its README gives the code there under CC0 1.0)
+- Changes: none in the CSV file. The JSON file holds eight of the 16 results, scaled to 16 bits, the marks of the 1,000 test points, the errors of the three networks, and the weights of the network with 64-64 neurons, trained again on 22 December 2026 (TensorFlow 2.16.1, Keras 3.3.3, random seed 42).
+
 ## Power curves of reference wind turbines
 
 - File: constant `TURB` in `src/bench/measured.js` (and in the built `assets/js/bench.js`)

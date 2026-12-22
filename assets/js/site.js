@@ -214,6 +214,7 @@ function wireCalc(k){const c=CALC[k],el=document.querySelector(".calc");
 // the picture of each theme (home tiles, heads of the research page)
 const FACE={plasma:"plasma-co2-methanol",h2:"pem-electrolyzer-gas-crossover-julia",co2:"co2-absorption-amines-hysys",proc:"methane-partial-oxidation-hydrogen-co2",energy:"e-methanol-denmark-optimization"};
 const sect=(h,b)=>`<section class="sect"><h2>${h}</h2><div>${b}</div></section>`;
+const soon=(x,f)=>"IntersectionObserver" in window?new IntersectionObserver((q,o)=>{if(q.some(z=>z.isIntersecting)){o.disconnect();f()}},{rootMargin:"500px 0px"}).observe(x):f();   // f runs once, shortly before x comes into view
 const R={
  home(){
   $("#stats").innerHTML=stats();
@@ -264,22 +265,24 @@ const R={
   const prev=projects[(i-1+projects.length)%projects.length],next=projects[(i+1)%projects.length];
   const dz=DESIGNS.find(x=>x.project===p.id);
   const K=PICS[p.id]||[],own=dz||p.id==="multilayer-dbd-module";
+  // models of mine that run on this page (#mdl, from the page itself) stand between the key figures and the text
+  const mdl=$("#mdl"),keys=p.results.length?`<h2 class="vh">Key figures</h2><ul class="figs">${p.results.map(r=>`<li class="rv">${fig(r[0].toUpperCase()+r.slice(1))}</li>`).join("")}</ul>`:"",text=`
+   ${p.sections.map(s=>sect(e(s.h),`<div class="prose">${(s.p||[]).map(x=>`<p>${e(x)}</p>`).join("")}${s.l?`<ul>${s.l.map(x=>`<li>${e(x)}</li>`).join("")}</ul>`:""}${s.img?`<figure><img src="${e(s.img)}" alt="${e(s.cap||"")}" loading="lazy"><figcaption>${e(s.cap||"")}</figcaption></figure>`:""}</div>`)).join("")}
+   ${p.outputs.length?sect("Outputs",`<ul class="outs refs">${p.outputs.map(([l,u,d])=>{const r=outRef(u)||postRef(l,u,d);return `<li><a href="${e(u)}"><span>${r?`<b>${e(r[0])}</b><small>${r[1]}</small>`:`<b>${e(l)}</b>`}</span><span>${e(new URL(u).hostname.replace("www.",""))}</span></a></li>`}).join("")}</ul>`):""}
+   ${p.posted&&!p.outputs.some(o=>isPost(o[1]))?sect(`LinkedIn post${/ and /.test(p.posted)?"s":""}`,`<p class="muted">Posted by ${e(profile.name)} in ${e(p.posted)}.</p>`):""}`;
   $("#pd").innerHTML=`<header class="band" style="--k0:${K[0]};--k1:${K[1]};--k2:${K[2]}">
    <div class="shot">${pjImg(p.id,{now:true,sizes:"(max-width:860px) 100vw, 66vw",alt:(own?"Rendering of my CAD model: ":"Illustration: ")+p.title})}</div>
    <div class="wrap in"><div class="txt">
     <p class="trail"><a href="projects.html">Projects</a><span aria-hidden="true">/</span><a href="${FACE[p.theme]?"research.html#":"projects.html?theme="}${e(p.theme)}">${e(SHORT[p.theme])}</a></p>
     <h1>${whole(p.title)}</h1><p class="lede">${e(p.summary)}</p>
     <p class="tag"><i></i>${e(TOP[p.theme][0])}${p.year?` · ${e(p.year)}`:""}</p>
-    ${dz?`<div class="btns"><a class="btn pri" href="design-${e(dz.id)}.html">Open the model in 3D ${ARR}</a></div>`:""}
+    ${dz?`<div class="btns"><a class="btn pri" href="design-${e(dz.id)}.html">Open the model in 3D ${ARR}</a></div>`:mdl?`<div class="btns"><a class="btn pri" href="#mdl">${e(mdl.dataset.go)}</a></div>`:""}
    </div><p class="what">${own?"Rendering of my CAD model":"Illustration"}</p></div></header>
-  <div class="wrap sec pd-body">
-   ${p.results.length?`<h2 class="vh">Key figures</h2><ul class="figs">${p.results.map(r=>`<li class="rv">${fig(r[0].toUpperCase()+r.slice(1))}</li>`).join("")}</ul>`:""}
-   ${p.sections.map(s=>sect(e(s.h),`<div class="prose">${(s.p||[]).map(x=>`<p>${e(x)}</p>`).join("")}${s.l?`<ul>${s.l.map(x=>`<li>${e(x)}</li>`).join("")}</ul>`:""}${s.img?`<figure><img src="${e(s.img)}" alt="${e(s.cap||"")}" loading="lazy"><figcaption>${e(s.cap||"")}</figcaption></figure>`:""}</div>`)).join("")}
-   ${p.outputs.length?sect("Outputs",`<ul class="outs refs">${p.outputs.map(([l,u,d])=>{const r=outRef(u)||postRef(l,u,d);return `<li><a href="${e(u)}"><span>${r?`<b>${e(r[0])}</b><small>${r[1]}</small>`:`<b>${e(l)}</b>`}</span><span>${e(new URL(u).hostname.replace("www.",""))}</span></a></li>`}).join("")}</ul>`):""}
-   ${p.posted&&!p.outputs.some(o=>isPost(o[1]))?sect(`LinkedIn post${/ and /.test(p.posted)?"s":""}`,`<p class="muted">Posted by ${e(profile.name)} in ${e(p.posted)}.</p>`):""}
-  </div>`;
+  ${mdl?keys&&`<div class="wrap sec pd-body">${keys}</div>`:`<div class="wrap sec pd-body">${keys}${text}</div>`}`;
+  if(mdl)$("#pd2").innerHTML=`<div class="wrap pd-body">${text}</div>`;
   hdr.classList.add("over");
   const pg=$("#pg"),pgA=(x,l)=>`<a href="project-${e(x.id)}.html"><span class="pic" style="${kOf(x.id)}"><img src="assets/img/pj/s/${e(x.id)}.webp" alt="" width="600" height="450" loading="lazy" decoding="async"></span><span><small>${l}</small><b>${whole(x.title)}</b></span></a>`;
+  mdl?.querySelectorAll("[data-model]").forEach(x=>soon(x,()=>import("./models.js").then(m=>m.load(x))));
   const lb=$("#lib");if(lb&&!lb.firstElementChild)import("./literature.js").then(m=>m.projectBlock(lb,p.id));   // key papers and datasets: stored in the page, written here only where they are missing
   if(pg)pg.innerHTML=`${benchCard(p.id)}<nav class="pager" aria-label="More projects">${pgA(prev,"Previous project")}${pgA(next,"Next project")}</nav>`;
  },

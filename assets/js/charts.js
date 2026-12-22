@@ -170,3 +170,4 @@ function year(el,D){
 
 const CHART={lchart:["co2-plasma",plasma],lmeoh:["co2-methanol",methanol],lyear:["west-denmark-2025",year]};
 export const load=el=>fetch(`assets/data/${CHART[el.id][0]}.json`).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(D=>CHART[el.id][1](el,D)).catch(err=>{console.warn(err);el.classList.add("none")});
+export {S,num,inner,place,resized};   // for models.js

@@ -57,6 +57,38 @@
     "url": "https://mrezajbh.dk/"
    },
    "about": "Hydrogen and electrochemistry",
+   "hasPart": [
+    {
+     "@type": "SoftwareSourceCode",
+     "@id": "https://mrezajbh.dk/project-pem-fuel-cell-model.html#hydrogen-oxidation",
+     "name": "Hydrogen oxidation on platinum",
+     "description": "Current and hydrogen coverage after the Heyrovsky–Volmer mechanism, with the constants of Zalitis et al. (2015).",
+     "programmingLanguage": "Python",
+     "url": "https://mrezajbh.dk/project-pem-fuel-cell-model.html#hydrogen-oxidation",
+     "author": {
+      "@type": "Person",
+      "@id": "https://mrezajbh.dk/#person",
+      "name": "Mohammadreza Jahanbakhsh",
+      "url": "https://mrezajbh.dk/"
+     },
+     "citation": "https://doi.org/10.1016/j.electacta.2015.06.146"
+    },
+    {
+     "@type": "SoftwareSourceCode",
+     "@id": "https://mrezajbh.dk/project-pem-fuel-cell-model.html#water-diffusion",
+     "name": "Water diffusion in Nafion",
+     "description": "Diffusivity against the water content and the temperature, after Goshtasbi et al. (2016).",
+     "programmingLanguage": "Python",
+     "url": "https://mrezajbh.dk/project-pem-fuel-cell-model.html#water-diffusion",
+     "author": {
+      "@type": "Person",
+      "@id": "https://mrezajbh.dk/#person",
+      "name": "Mohammadreza Jahanbakhsh",
+      "url": "https://mrezajbh.dk/"
+     },
+     "citation": "https://doi.org/10.1149/2.0871613jes"
+    }
+   ],
    "subjectOf": [
     {
      "@type": "SocialMediaPosting",
@@ -107,14 +139,29 @@
     <p class="trail"><a href="projects.html">Projects</a><span aria-hidden="true">/</span><a href="research.html#h2">Hydrogen</a></p>
     <h1>PEM fuel cell model with <span class="nb">real-gas</span> Nernst voltage and water management</h1><p class="lede">Model of the electrochemical processes in a PEM fuel cell: a Nernst equation with gas non-ideality from the Peng–Robinson equation of state, three overpotentials and a water transport model.</p>
     <p class="tag"><i></i>Hydrogen and electrochemistry · 2024</p>
-    
+    <div class="btns"><a class="btn pri" href="#mdl">Try the models</a></div>
    </div><p class="what">Illustration</p></div></header>
-  <div class="wrap sec pd-body">
-   
+  <!--/pre--></div>
+<div class="wrap mdls" id="mdl" data-go="Try the models">
+<section class="mdl" id="hydrogen-oxidation">
+ <div class="lt-hd"><h2>Hydrogen oxidation on platinum</h2><p>The reaction at the anode of a fuel cell, after the Heyrovsky–Volmer mechanism. My code uses the rate constants that Zalitis et al. (2015) fitted to their measurements. Set the temperature, the hydrogen pressure and the overpotential.</p></div>
+ <div class="lc mc" id="mhor" data-model="hor" data-live></div>
+ <div class="mdl-eq"><div class="eq"><math displaystyle="true"><mi>θ</mi><mo>=</mo><mfrac><mrow><msub><mrow><mi>k</mi></mrow><mrow><mn>1</mn></mrow></msub><mi>a</mi><msup><mrow><mi>e</mi></mrow><mrow><mi>α</mi><mi>f</mi><mi>η</mi></mrow></msup><mo>+</mo><mfrac><mrow><msub><mrow><mi>k</mi></mrow><mrow><mn>2</mn></mrow></msub></mrow><mrow><mi>K</mi></mrow></mfrac><msup><mrow><mi>e</mi></mrow><mrow><mo>−</mo><mrow><mo>(</mo><mn>1</mn><mo>−</mo><mi>α</mi><mo>)</mo></mrow><mi>f</mi><mi>η</mi></mrow></msup></mrow><mrow><mrow><mo>(</mo><msub><mrow><mi>k</mi></mrow><mrow><mn>1</mn></mrow></msub><mi>a</mi><mo>+</mo><msub><mrow><mi>k</mi></mrow><mrow><mn>2</mn></mrow></msub><mo>)</mo></mrow><msup><mrow><mi>e</mi></mrow><mrow><mi>α</mi><mi>f</mi><mi>η</mi></mrow></msup><mo>+</mo><mrow><mo>(</mo><mi>K</mi><msub><mrow><mi>k</mi></mrow><mrow><mn>1</mn></mrow></msub><mi>a</mi><mo>+</mo><mfrac><mrow><msub><mrow><mi>k</mi></mrow><mrow><mn>2</mn></mrow></msub></mrow><mrow><mi>K</mi></mrow></mfrac><mo>)</mo></mrow><msup><mrow><mi>e</mi></mrow><mrow><mo>−</mo><mrow><mo>(</mo><mn>1</mn><mo>−</mo><mi>α</mi><mo>)</mo></mrow><mi>f</mi><mi>η</mi></mrow></msup></mrow></mfrac></math></div><div class="eq"><math displaystyle="true"><mi>j</mi><mo>=</mo><mi>F</mi><mspace width=".17em"/><mi>exp</mi><mrow><mo>[</mo><mo>−</mo><mfrac><mrow><msub><mrow><mi>E</mi></mrow><mrow><mi mathvariant="normal">a</mi></mrow></msub></mrow><mrow><mi>R</mi></mrow></mfrac><mrow><mo>(</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>T</mi></mrow></mfrac><mo>−</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>298 K</mn></mrow></mfrac><mo>)</mo></mrow><mo>]</mo></mrow></math><math displaystyle="true"><mo stretchy="false">{</mo><mrow><mo>[</mo><msub><mrow><mi>k</mi></mrow><mrow><mn>1</mn></mrow></msub><mi>a</mi><mrow><mo>(</mo><mn>1</mn><mo>−</mo><mi>θ</mi><mo>)</mo></mrow><mo>+</mo><msub><mrow><mi>k</mi></mrow><mrow><mn>2</mn></mrow></msub><mi>θ</mi><mo>]</mo></mrow><msup><mrow><mi>e</mi></mrow><mrow><mi>α</mi><mi>f</mi><mi>η</mi></mrow></msup></math><math displaystyle="true"><mo form="infix">−</mo><mrow><mo>[</mo><mi>K</mi><msub><mrow><mi>k</mi></mrow><mrow><mn>1</mn></mrow></msub><mi>a</mi><mi>θ</mi><mo>+</mo><mfrac><mrow><msub><mrow><mi>k</mi></mrow><mrow><mn>2</mn></mrow></msub></mrow><mrow><mi>K</mi></mrow></mfrac><mrow><mo>(</mo><mn>1</mn><mo>−</mo><mi>θ</mi><mo>)</mo></mrow><mo>]</mo></mrow><msup><mrow><mi>e</mi></mrow><mrow><mo>−</mo><mrow><mo>(</mo><mn>1</mn><mo>−</mo><mi>α</mi><mo>)</mo></mrow><mi>f</mi><mi>η</mi></mrow></msup><mo stretchy="false">}</mo></math></div><p>θ: share of the platinum covered with hydrogen. a: hydrogen pressure divided by 101 kPa. f = F/(RT), k₁ = 1.79 · 10⁻⁶ and k₂ = 1.19 · 10⁻⁶ mol/(cm² s), K = 2.6, α = 0.5, Eₐ = 15.5 kJ/mol.</p></div>
+ <div class="lc-n"><div><h3>Source</h3><p>C. M. Zalitis, J. Sharman, E. Wright and A. R. Kucernak, <a href="https://doi.org/10.1016/j.electacta.2015.06.146">Electrochimica Acta 176, 763–776 (2015)</a>, open access. Equations 16 and 17, and Table 3, Global Fit 2.</p></div><div><h3>What was checked</h3><p>At 25 °C and 101 kPa the slope of the curve gives an exchange current density of 101.6 mA per cm² of platinum; the paper gives 101. Without overpotential the current is zero and the coverage is 1/(1 + K) = 28%.</p></div><div><h3>Where it holds</h3><p>The paper fitted overpotentials of up to 10 mV between 5 and 60 °C in perchloric acid, and finds the model reasonable up to about 50 mV. The current counts per cm² of platinum surface, not per cm² of cell.</p></div></div>
+ <p class="btns mdl-dl"><a class="btn" href="assets/code/hydrogen-oxidation-platinum.py" download="hydrogen-oxidation-platinum.py">Code (Python)</a></p>
+</section>
+<section class="mdl" id="water-diffusion">
+ <div class="lt-hd"><h2>Water diffusion in Nafion</h2><p>How fast water moves through the membrane of a fuel cell. By this equation it moves 6.2 times faster at 90 °C than at 30 °C, but only 1.4 times faster at a water content of 12 than at 4.</p></div>
+ <div class="lc mc" id="mnaf" data-model="nafion" data-live></div>
+ <div class="mdl-eq"><div class="eq"><math displaystyle="true"><mi>D</mi><mo>=</mo><mn>5.39</mn><mo>·</mo><msup><mrow><mn>10</mn></mrow><mrow><mo>−</mo><mn>6</mn></mrow></msup><mrow><mo>(</mo><mn>1</mn><mo>+</mo><mn>2.7</mn><mo>·</mo><msup><mrow><mn>10</mn></mrow><mrow><mo>−</mo><mn>3</mn></mrow></msup><msup><mrow><mi>λ</mi></mrow><mrow><mn>2</mn></mrow></msup><mo>)</mo></mrow></math><math displaystyle="true"><mrow><mo>[</mo><mn>1</mn><mo>+</mo><mi>tanh</mi><mrow><mo>(</mo><mfrac><mrow><mi>λ</mi><mo>−</mo><mn>2.6225</mn></mrow><mrow><mn>0.8728</mn></mrow></mfrac><mo>)</mo></mrow><mo>]</mo></mrow><mspace width=".17em"/><mi>exp</mi><mrow><mo>(</mo><mo>−</mo><mfrac><mrow><mn>3343</mn></mrow><mrow><mi>T</mi></mrow></mfrac><mo>)</mo></mrow></math></div><p>D: diffusivity in m²/s. λ: water molecules per sulfonic acid group of the membrane. T: temperature in K.</p></div>
+ <div class="lc-n"><div><h3>Source</h3><p>A. Goshtasbi, B. L. Pence and T. Ersal, <a href="https://doi.org/10.1149/2.0871613jes">Journal of The Electrochemical Society 163, F1412–F1432 (2016)</a>, equation 20. They take the fit from V. Liso and others, <a href="https://doi.org/10.1016/j.ijhydene.2015.10.095">International Journal of Hydrogen Energy 41, 3079–3092 (2016)</a>.</p></div><div><h3>What was checked</h3><p>All five constants of my code equal equation 20 of the paper.</p></div><div><h3>Where it holds</h3><p>My code covers water contents of 4 to 12 and temperatures of 30 to 90 °C.</p></div></div>
+ <p class="btns mdl-dl"><a class="btn" href="assets/code/nafion-water-diffusion.py" download="nafion-water-diffusion.py">Code (Python)</a></p>
+</section>
+</div>
+<div id="pd2"><!--pre--><div class="wrap pd-body">
    <section class="sect"><h2>Model</h2><div><div class="prose"><ul><li>Nernst equation with gas non-ideality from the Peng–Robinson equation of state</li><li>Activation overpotential with double-layer capacitance effects</li><li>Ohmic overpotential with temperature and membrane hydration effects</li><li>Concentration overpotential with mass transport limits in the membrane and the gas diffusion layers, using an effective diffusion coefficient model</li><li>Water transport by diffusion, electro-osmotic drag and hydraulic permeation</li><li>Temperature and pressure effects, from the reaction kinetics to the gas diffusion rates</li></ul></div></div></section><section class="sect"><h2>Observations stated in the post</h2><div><div class="prose"><ul><li>Too little water reduces the proton conductivity, while too much can flood the gas diffusion pathways</li><li>Small changes in parameters such as the exchange current density or the membrane thickness can change the performance significantly</li></ul></div></div></section>
    <section class="sect"><h2>Outputs</h2><div><ul class="outs refs"><li><a href="https://www.linkedin.com/posts/mohammadreza-jahanbakhsh-9972001a7_fuelcells-electrochemistry-cleanenergy-activity-7239976136770768898-9oCv"><span><b>Modeling Proton Exchange Membrane (PEM) fuel cells</b><small>LinkedIn post · September 2024</small></span><span>linkedin.com</span></a></li></ul></div></section>
-   
-  </div><!--/pre--></div>
+   </div><!--/pre--></div>
 <div class="wrap lib" id="lib"><!--pre--><section class="sect"><h2>Key papers</h2><div><h3 class="tpk"><a href="literature.html#fuel-cell-models">Fuel cell models</a><small>3 papers</small></h3>
   <ul class="outs refs"><li><a href="https://doi.org/10.1149/1.2085971"><span><b>Polymer Electrolyte Fuel Cell Model</b><small>Springer, Zawodzinski and Gottesfeld · <i>Journal of The Electrochemical Society</i> 138, 2334–2342 (1991) <b class="oa">Free at the publisher</b></small></span><span class="ct">3,172 citations</span></a></li><li><a href="https://doi.org/10.1149/1.2221251"><span><b>A Mathematical Model of the Solid-Polymer-Electrolyte Fuel Cell</b><small>Bernardi and Verbrugge · <i>Journal of The Electrochemical Society</i> 139, 2477–2491 (1992)</small></span><span class="ct">1,168 citations</span></a></li><li><a href="https://doi.org/10.1149/1.2043959"><span><b>Performance Modeling of the Ballard Mark IV Solid Polymer Electrolyte Fuel Cell: II. Empirical Model Development</b><small>Amphlett et al. · <i>Journal of The Electrochemical Society</i> 142, 9–15 (1995)</small></span><span class="ct">506 citations</span></a></li></ul>
   <p class="note">Background reading on the topic of this project, most cited first. It is not the reference list of the work. Records and citation counts: Crossref, 22 December 2026.</p></div></section>
