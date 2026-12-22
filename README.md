@@ -34,6 +34,7 @@ Models: `assets/models/<id>.glb`, converted from the original STEP assemblies wi
 All pictures are path-traced with Blender Cycles.
 
 - Every project has its own picture: `assets/img/pj/<project id>.webp` (1200 × 900), `assets/img/pj/s/<project id>.webp` (600 × 450, cards) and `assets/img/pj/og/<project id>.jpg` (1200 × 630, link previews). Its backdrop has the colour of the project's theme. The project page labels it "Illustration", or "Rendering of my CAD model" where it shows one of the CAD designs.
+- The main pages have a share picture of their own in `assets/img/og/` (1200 × 630), composed of pictures of the site; sites that preview links show it.
 - Every CAD design has a studio rendering of its own geometry: `assets/img/cad/shot/<id>.webp`, `thumbs/<id>.webp` (cards) and `og/<id>.jpg`. Cut faces are orange. `assets/img/cad/lineup.webp` shows all designs side by side at one scale.
 - The code lists of the Publications and Research pages show the picture of the project that lists the code among its outputs, or a tile with the language.
 - `assets/js/pics.js` holds the backdrop colour at the left edge of each picture. A page header continues that colour to the left of the picture, and a card shows it until its picture has loaded.
