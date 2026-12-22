@@ -35,6 +35,7 @@ All pictures are path-traced with Blender Cycles.
 
 - Every project has its own picture: `assets/img/pj/<project id>.webp` (1200 × 900), `assets/img/pj/s/<project id>.webp` (600 × 450, cards) and `assets/img/pj/og/<project id>.jpg` (1200 × 630, link previews). Its backdrop has the colour of the project's theme. The project page labels it "Illustration", or "Rendering of my CAD model" where it shows one of the CAD designs.
 - Every CAD design has a studio rendering of its own geometry: `assets/img/cad/shot/<id>.webp`, `thumbs/<id>.webp` (cards) and `og/<id>.jpg`. Cut faces are orange. `assets/img/cad/lineup.webp` shows all designs side by side at one scale.
+- The code lists of the Publications and Research pages show the picture of the project that lists the code among its outputs, or a tile with the language.
 - `assets/js/pics.js` holds the backdrop colour at the left edge of each picture. A page header continues that colour to the left of the picture, and a card shows it until its picture has loaded.
 - `posts/pictures.json` names the picture of each post.
 - `assets/img/bench/`: the pictures of the units in the process bench. `assets/img/etc/`: single pictures, such as the pipe on the page "Page not found".
@@ -80,6 +81,8 @@ The home page loads `assets/js/bench.js` when the panel comes near the screen. `
 
 ## Posts
 Posts are written in `posts/posts.json`. Each post has a `day` number, a type (`article`, `preprint`, `code`, `design`, `project`), a theme, its text, key figures, optional `math` (arithmetic on the numbers in the sources), optional `lit` (facts quoted from cited papers), and its `sources` as `[label, url]` pairs. Every number in a post comes from the sources listed with it.
+
+The page of a post opens with the picture of its project or design (`posts/pictures.json`), whose backdrop continues behind the title. The key figures (`points`) stand beside the text with the number shown large; `figure()` in the publisher picks that number and leaves the wording as it is.
 
 `tools/publish_posts.py` publishes every post whose date has arrived in Copenhagen time. A post's date is `start + day - 1`, or its own `date`; nothing is published while `start` is `null`. It writes the post pages, the list in `posts.html`, the "Latest posts" section of `index.html` (between `<!--posts:...-->` markers), `feed.xml` and `sitemap.xml`. A run with nothing new changes no file. Removing a post from `posts.json` takes its page off the site at the next run.
 

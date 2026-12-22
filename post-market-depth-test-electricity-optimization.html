@@ -90,7 +90,7 @@
 </head>
 <body data-page="post" data-id="market-depth-test-electricity-optimization">
 <a class="skip" href="#main">Skip to content</a>
-<header class="hdr" id="hdr"><!--pre--><div class="in">
+<header class="hdr over" id="hdr"><!--pre--><div class="in">
  <a class="logo" href="index.html" aria-label="Mohammadreza Jahanbakhsh, home page"><img src="assets/img/favicon.svg" alt="" width="36" height="36"><span class="fn">Mohammadreza Jahanbakhsh</span><span class="sn">M. Jahanbakhsh</span></a>
  <nav class="nav" id="nav" aria-label="Main"><a href="index.html" class="home">Home</a><a href="research.html">Research</a><a href="projects.html">Projects</a><a href="publications.html">Publications</a><a href="designs.html">CAD lab</a><a href="posts.html" aria-current="page">Posts</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="cv.html">CV</a></nav>
  <button class="mode" type="button" aria-label="Switch between light and dark"><svg class="moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.6 12.2A7 7 0 0 1 7.8 3.4a7 7 0 1 0 8.8 8.8Z"></path></svg><svg class="sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.6"></circle><path d="M10 1.8v2M10 16.2v2M1.8 10h2M16.2 10h2M4.2 4.2l1.4 1.4M14.4 14.4l1.4 1.4M4.2 15.8l1.4-1.4M14.4 5.6l1.4-1.4"></path></svg></button>
@@ -98,21 +98,25 @@
 </div><!--/pre--></header>
 <main id="main">
 <article class="post" style="--c:var(--t-energy)">
-<header class="page-hd post-hd"><div class="wrap">
+<header class="band post-hd" style="--k0:#aa6b0d;--k1:#a96a00;--k2:#be8011">
+<div class="shot"><img src="assets/img/pj/market-depth-electricity.webp" alt="Illustration: When cheap electricity is no longer cheap: a market-depth test" width="1200" height="900" fetchpriority="high" decoding="async"></div>
+<div class="wrap in"><div class="txt">
  <p class="trail"><a href="posts.html">Posts</a><span aria-hidden="true">/</span><span>Preprint</span></p>
- <h1 class="post-h">When cheap electricity is no longer cheap: a market-depth test</h1>
+ <h1>When cheap electricity is no longer cheap: a <span class="nb">market-depth</span> test</h1>
  <p class="lede">My SSRN preprint tests the price-taker assumption behind many electricity-scheduling optimizations: what happens when a MWh-scale buyer’s own order moves the day-ahead auction price?</p>
  <p class="pmeta"><time datetime="2026-12-21">21 Dec 2026</time><span class="tag"><i></i>Energy systems</span></p>
-</div></header>
+ <div class="btns"><a class="btn" href="project-market-depth-electricity.html">Open the project page</a></div>
+</div><p class="what">Illustration</p></div></header>
 <div class="wrap sec post-body">
-<figure class="pthumb"><img src="assets/img/pj/market-depth-electricity.webp" alt="Illustration: When cheap electricity is no longer cheap: a market-depth test" width="1200" height="900" fetchpriority="high" decoding="async"><figcaption>Illustration. <a href="project-market-depth-electricity.html">Open the project page</a></figcaption></figure>
+<div class="post-in">
 <div class="prose"><p>Optimization papers often schedule flexible electricity use against a fixed vector of day-ahead prices. The preprint calls that correct for an infinitesimal price taker and questionable for a MWh-scale buyer whose own order can move the auction curve.</p><p>The method rebuilds offered supply and demand step functions for each period from public OMIE/MIBEL aggregate day-ahead curve files, anchors them at the official marginal price, and computes the price needed to absorb an extra inelastic order. It is not a full reimplementation of EUPHEMIA; it is an auditable local perturbation of the published auction book. The pilot covers Spain/MIBEL, 1–7 January 2024.</p><p>The conclusion is not that all price-taking papers are wrong: price taking is an empirical approximation, and large-load optimization should report a market-depth condition alongside the objective value.</p><p>The code (OMIE price-maker model v3) reproduces the v2 results byte for byte with default arguments and adds bootstrap confidence intervals that resample whole days. On the one-week pilot, the median impact at 1,000 MWh is 3.775 €/MWh with a 95% confidence interval of about 2.81 to 5.16 €/MWh.</p></div>
-<h2 class="h-s">Key figures</h2>
-<ul class="figs"><li>Median price impact of an extra 1,000 MWh order: 3.775 €/MWh</li><li>95th percentile: 17.524 €/MWh</li><li>Weekly cost understated by 8.44% (1,000 MWh daily need, 250 MWh per-period cap)</li><li>Impact-aware schedule: 0.85% lower actual cost in the main model</li><li>Cheapest-hour ranking reverses on 42.9% of days at 1,000 MWh</li><li>+1 €/MWh critical mass reached within the tested order grid in 95.8% of hours</li></ul>
+<aside class="post-kf" aria-labelledby="kf-h"><h2 class="h-s" id="kf-h">Key figures</h2>
+<ul class="figs"><li><span>Median price impact of an extra 1,000 MWh order: </span><strong>3.775 <small>€/MWh</small></strong></li><li><span>95th percentile: </span><strong>17.524 <small>€/MWh</small></strong></li><li><span>Weekly cost understated by </span><strong>8.44%</strong><span> (1,000 MWh daily need, 250 MWh per-period cap)</span></li><li><span>Impact-aware schedule: </span><strong>0.85%</strong><span> lower actual cost in the main model</span></li><li><span>Cheapest-hour ranking reverses on </span><strong>42.9%</strong><span> of days at 1,000 MWh</span></li><li><span>+1 €/MWh critical mass reached within the tested order grid in </span><strong>95.8%</strong><span> of hours</span></li></ul></aside>
 <h2 class="h-s">Sources</h2>
 <ol class="srcs"><li><a href="https://doi.org/10.2139/ssrn.7014178">Jahanbakhsh (2026). When Cheap Electricity Is No Longer Cheap: A Market-depth Test for Price-taking Electricity Optimization. SSRN preprint</a> <span class="muted">doi:10.2139/ssrn.7014178</span></li><li><a href="https://github.com/mrezajbh/mrezajbh/blob/main/README_v3.md">Code: OMIE price-maker model v3</a></li></ol>
 <h2 class="h-s">On this site</h2>
 <ul class="outs"><li><a href="project-market-depth-electricity.html"><span>Project: Market-depth test for price-taking electricity optimization</span><span>Open</span></a></li></ul>
+</div>
 <nav class="pager" aria-label="More posts"><a href="post-dbd-module-18-cells-36-gas-gaps.html"><span class="pic"><img src="assets/img/cad/thumbs/dbd-module-rev2.webp" alt="" width="600" height="450" loading="lazy" decoding="async"></span><span><small>Older post</small><b>18 cells, 36 gas gaps: a 2003 DBD reactor rebuilt in CAD</b></span></a><a href="post-plasma-h2-parameter-toolkit.html"><span class="pic"><img src="assets/img/pj/s/plasma-experimental-factors-toolkit.webp" alt="" width="600" height="450" loading="lazy" decoding="async"></span><span><small>Newer post</small><b>Plasma H₂ Parameter Toolkit: from operating points to electron kinetics</b></span></a></nav>
 </div>
 </article>

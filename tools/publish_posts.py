@@ -143,23 +143,34 @@ def ld(obj):
 
 
 def picture(p):
-    """(small, large, caption, link) of a post's picture: its CAD picture, or the picture of the project it is about."""
+    """(small, large, caption, link, key in assets/js/pics.js) of a post's picture: its CAD picture, or the picture of the project it is about."""
     global PICTURES
     if PICTURES is None:
         PICTURES = json.loads(read("posts/pictures.json")) if os.path.exists(os.path.join(ROOT, "posts", "pictures.json")) else {}
     m = re.fullmatch(r"assets/img/cad/thumbs/([a-z0-9-]+)\.webp", p.get("image") or "")
     if m:
         big = f"assets/img/cad/shot/{m.group(1)}.webp"
-        return p["image"], big if os.path.exists(os.path.join(ROOT, big)) else p["image"], p["image_alt"], p["image_link"]
+        return p["image"], big if os.path.exists(os.path.join(ROOT, big)) else p["image"], p["image_alt"], p["image_link"], "cad-" + m.group(1)
     pid = PICTURES.get(p["slug"])
     own = isinstance(pid, str)                               # a plain id: the post is about that project; {"picture": id}: only the picture is used
     pid = pid if own or pid is None else pid["picture"]
     if pid and os.path.exists(os.path.join(ROOT, "assets", "img", "pj", pid + ".webp")):
-        return f"assets/img/pj/s/{pid}.webp", f"assets/img/pj/{pid}.webp", "Illustration", f"project-{pid}.html" if own else None
+        return f"assets/img/pj/s/{pid}.webp", f"assets/img/pj/{pid}.webp", "Illustration", f"project-{pid}.html" if own else None, pid
     return None
 
 
 PICTURES = None
+
+
+def whole(title):
+    """A title in which a short word with hyphens stays on one line (class nb, wide screens only)."""
+    return re.sub(r"[\w]+(?:-[\w]+)+", lambda m: f'<span class="nb">{m[0]}</span>' if len(m[0]) <= 18 else m[0], esc(title))
+
+
+def shades(key):
+    """The backdrop colours of a picture, as the style of the header that continues them."""
+    m = re.search(r'"' + re.escape(key) + r'":\["(#\w+)","(#\w+)","(#\w+)"\]', read("assets/js/pics.js"))
+    return f' style="--k0:{m[1]};--k1:{m[2]};--k2:{m[3]}"' if m else ""
 
 
 def card(p):
@@ -175,6 +186,29 @@ def src_item(label, u):
     doi = re.match(r"https://doi\.org/(.+)$", u)
     tail = f' <span class="muted">doi:{esc(doi.group(1))}</span>' if doi else ""
     return f'<li><a href="{href(u)}">{esc(label)}</a>{tail}</li>'
+
+
+# A key figure is one line of text. Its number is shown large, with the unit small beside it; the wording never changes.
+UNIT = (r"%|×|-year|(?: (?:wt%|°C|times|kg/s|kg/kWh|kg/h|kg|€/MWh|\$/kg|USD/ton|M\$|kJ/kg|kWh|kW|MWh|MW|GHz|W cm⁻²|mol cm⁻² s⁻¹|"
+        r"mol CO2/mol amine|mmol/g|µs|µm|mL|mm|cm|L|K)(?![\w/]))")
+NUM = re.compile(r"((?:OD|ID) \d+ / (?:OD|ID) \d+|\d+ (?:OD|ID) / [\d.]+ (?:OD|ID)|(?<![\w.–-])[+>≈Ø]?\d(?:[\d,.]*\d)?(?:–\d(?:[\d,.]*\d)?)?"
+                 r"(?: × 10[⁻⁰¹²³⁴⁵⁶⁷⁸⁹]+|(?: × Ø?\d(?:[\d.]*\d)?)+)?)(" + UNIT + ")?")
+NAMED = re.compile(r"(?:Version|Python|ExerPy|CC0|Fuels) $")   # the number after these belongs to a name: a version, a volume
+LEAD = ["95.8%"]                                               # the figure to show large where it is not the first number of the line
+
+
+def figure(x):
+    at = next((x.index(w) for w in LEAD if w in x), x.rfind(": ") + 2 if ": " in x else 0)
+    m = NUM.search(x, at)
+    if not m or NAMED.search(x[:m.start()]):
+        return f"<span>{esc(x)}</span>"
+    num, unit, before, after = m[1], m[2] or "", x[:m.start()].strip(), x[m.end():]
+    stop = re.match("[,:;]?", after)[0]
+    after, small, low = after[len(stop):].strip(), unit.strip() if unit.startswith(" ") else "", len(num + unit) > 19   # low: a long unit stands below the number
+    low = low and bool(small)
+    return ((f"<span>{esc(before)} </span>" if before else "")
+            + f"<strong>{esc(num)}" + ("" if low else f" <small>{esc(small + stop)}</small>" if small else esc(unit + stop)) + "</strong>"
+            + (f"<span> {f'<b>{esc(small + stop)}</b> ' if low else ''}{esc(after)}</span>" if after or low else ""))
 
 
 def preview_image(p):
@@ -204,23 +238,29 @@ def post_page(p, older, newer, hdr, ftr):
         {"@type": "ListItem", "position": 2, "name": p["title"]}]}
     extra = f'<meta property="article:published_time" content="{d}">\n' + ld([obj, trail])
     out = [head(f"{p['title']} · {NAME}", p["lead"], url, extra, "article", img, (picture(p) or [None] * 3)[2])]
-    out.append(f'<body data-page="post" data-id="{p["slug"]}">\n<a class="skip" href="#main">Skip to content</a>\n'
-               f'<header class="hdr" id="hdr">{hdr}</header>\n<main id="main">\n<article class="post" style="--c:{c}">\n'
-               f'<header class="page-hd post-hd"><div class="wrap">\n'
-               f' <p class="trail"><a href="posts.html">Posts</a><span aria-hidden="true">/</span><span>{TYPES[p["type"]]}</span></p>\n'
-               f' <h1 class="post-h">{esc(p["title"])}</h1>\n <p class="lede">{esc(p["lead"])}</p>\n'
-               f' <p class="pmeta"><time datetime="{d}">{fmt(p["_date"])}</time><span class="tag"><i></i>{esc(t)}</span></p>\n'
-               f'</div></header>\n<div class="wrap sec post-body">\n')
     pic = picture(p)
-    if pic:
-        more = f' <a href="{href(pic[3])}">{"Open it in 3D" if pic[3].startswith("design-") else "Open the project page"}</a>' if pic[3] else ""
-        out.append(f'<figure class="pthumb"><img src="{pic[1]}" alt="{esc(pic[2] if pic[2] != "Illustration" else "Illustration: " + p["title"])}" width="1200" height="900" fetchpriority="high" decoding="async">'
-                   f'<figcaption>{esc(pic[2])}.{more}</figcaption></figure>\n')
+    cad = bool(pic) and pic[4].startswith("cad-")
+    dark = not cad or pic[4] == "cad-tubular-dbd"             # that design stands on a blue backdrop, the others in the light studio
+    text = (f'<p class="trail"><a href="posts.html">Posts</a><span aria-hidden="true">/</span><span>{TYPES[p["type"]]}</span></p>\n'
+            f' <h1>{whole(p["title"])}</h1>\n <p class="lede">{esc(p["lead"])}</p>\n'
+            f' <p class="pmeta"><time datetime="{d}">{fmt(p["_date"])}</time><span class="tag"><i></i>{esc(t)}</span></p>\n')
+    out.append(f'<body data-page="post" data-id="{p["slug"]}">\n<a class="skip" href="#main">Skip to content</a>\n'
+               f'<header class="hdr{" over" if pic else ""}{"" if dark else " ink"}" id="hdr">{hdr}</header>\n<main id="main">\n<article class="post" style="--c:{c}">\n')
+    if pic:                                                   # the picture fills the header, its backdrop runs on behind the title
+        more = (f' <div class="btns"><a class="btn{" pri" if cad else ""}" href="{href(pic[3])}">'
+                f'{"Open it in 3D" if pic[3].startswith("design-") else "Open the project page"}</a></div>\n') if pic[3] else ""
+        out.append(f'<header class="band{" d-hd" if cad else ""}{" dk" if cad and dark else ""} post-hd"{shades(pic[4])}>\n'
+                   f'<div class="shot"><img src="{pic[1]}" alt="{esc(pic[2] if pic[2] != "Illustration" else "Illustration: " + p["title"])}" width="1200" height="900" fetchpriority="high" decoding="async"></div>\n'
+                   f'<div class="wrap in"><div class="txt">\n {text}{more}</div>{"" if cad else f"""<p class="what">{esc(pic[2])}</p>"""}</div></header>\n')
+    else:
+        out.append(f'<header class="page-hd post-hd"><div class="wrap">\n {text}</div></header>\n')
+    out.append('<div class="wrap sec post-body">\n')
+    out.append('<div class="post-in">\n')
     if p.get("body"):
         out.append('<div class="prose">' + "".join(f"<p>{esc(x)}</p>" for x in p["body"]) + "</div>\n")
     if p.get("points"):
-        out.append(f'<h2 class="h-s">{esc(p.get("points_title") or "Key figures")}</h2>\n<ul class="figs">'
-                   + "".join(f"<li>{esc(x)}</li>" for x in p["points"]) + "</ul>\n")
+        out.append(f'<aside class="post-kf" aria-labelledby="kf-h"><h2 class="h-s" id="kf-h">{esc(p.get("points_title") or "Key figures")}</h2>\n<ul class="figs">'
+                   + "".join(f"<li>{figure(x)}</li>" for x in p["points"]) + "</ul></aside>\n")
     if p.get("lit"):
         out.append('<div class="pbox lit"><b>From the literature</b>' + "".join(f"<p>{esc(x)}</p>" for x in p["lit"])
                    + '<p class="pbox-n">Sources are listed below.</p></div>\n')
@@ -243,7 +283,7 @@ def post_page(p, older, newer, hdr, ftr):
         nav.append(f'<a href="post-{newer["slug"]}.html">{thumb(newer)}<span><small>Newer post</small><b>{esc(newer["title"])}</b></span></a>')
     else:
         nav.append('<a class="plain" href="posts.html"><span><small>All posts</small><b>Posts</b></span></a>')
-    out.append('<nav class="pager" aria-label="More posts">' + "".join(nav) + "</nav>\n</div>\n</article>\n</main>\n")
+    out.append('</div>\n<nav class="pager" aria-label="More posts">' + "".join(nav) + "</nav>\n</div>\n</article>\n</main>\n")
     out.append(f'<footer class="ftr" id="ftr">{ftr}</footer>\n<script type="module" src="assets/js/site.js"></script>\n</body>\n</html>\n')
     return "".join(out)
 
