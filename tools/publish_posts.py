@@ -34,7 +34,7 @@ THEMES = {"plasma": ("Plasma", "var(--t-plasma)"), "h2": ("Hydrogen", "var(--t-h
           "proc": ("Process and TEA", "var(--t-proc)"), "energy": ("Energy systems", "var(--t-energy)"), "other": ("Other", "var(--t-other)")}
 MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
 SKIP = {"project.html", "design.html", "404.html"}          # same rule as the prerender step
-ORDER = ["index.html", "about.html", "research.html", "projects.html", "publications.html", "posts.html", "designs.html", "cv.html", "contact.html"]
+ORDER = ["index.html", "about.html", "research.html", "projects.html", "publications.html", "literature.html", "posts.html", "designs.html", "cv.html", "contact.html"]
 EMPTY_FEED_DATE = "2026-12-19"                               # the day the Posts section was added
 
 esc = lambda s: html.escape(str(s), quote=True)

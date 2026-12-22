@@ -47,7 +47,7 @@ let io;
 document.documentElement.classList.remove("no-js");
 
 /* ---------- header and footer ---------- */
-const NAV=[["index.html","Home","home"],["research.html","Research","research"],["projects.html","Projects","projects"],["publications.html","Publications","publications"],["designs.html","CAD lab","designs"],["posts.html","Posts","posts"],["about.html","About","about"],["contact.html","Contact","contact"],["cv.html","CV","cv"]];
+const NAV=[["index.html","Home","home"],["research.html","Research","research"],["projects.html","Projects","projects"],["publications.html","Publications","publications"],["literature.html","Literature","literature"],["designs.html","CAD lab","designs"],["posts.html","Posts","posts"],["about.html","About","about"],["contact.html","Contact","contact"],["cv.html","CV","cv"]];
 const cur=page==="project"?"projects":page==="design"?"designs":page==="post"?"posts":page;
 const hdr=$("#hdr"),root=document.documentElement;
 hdr.innerHTML=`<div class="in">
@@ -242,7 +242,7 @@ const R={
    const P=pubs.filter(p=>p[7]===t),S=pre.filter(p=>p[5]===t),C=code.filter(c=>c[4]===t),J=projects.filter(p=>p.theme===t),K=PICS[FACE[t]]||[];
    return `<section id="${t}" class="area" style="--c:${col(t)}">
    <header class="band area-hd" style="--k0:${K[0]};--k1:${K[1]};--k2:${K[2]}"><div class="shot">${pjImg(FACE[t],{sizes:"(max-width:860px) 92vw, 760px"})}</div><div class="in"><div class="txt"><h2>${e(TOP[t][0])}</h2><p>${[[P,"article"],[S,"preprint"],[C,"code release"]].filter(([l])=>l.length).map(([l,w])=>`${l.length} ${w}${l.length===1?"":"s"}`).join(", ")}</p></div></div></header>
-   ${J.length?`<div class="cards">${J.slice(0,3).map(p=>projCard(p)).join("")}</div>${J.length>3?`<p class="more-pj"><a class="btn" href="projects.html?theme=${t}">All ${J.length} projects in this theme</a></p>`:""}`:""}
+   ${J.length?`<div class="cards">${J.slice(0,3).map(p=>projCard(p)).join("")}</div><p class="more-pj btns">${J.length>3?`<a class="btn" href="projects.html?theme=${t}">All ${J.length} projects in this theme</a>`:""}<a class="btn" href="literature.html?theme=${t}#papers">Key papers in this theme</a></p>`:""}
    ${P.length+S.length?`<div class="rows">${P.map(pubRow).join("")}${S.map(preRow).join("")}</div>`:""}
    ${C.length?`<ul class="code">${C.map(c=>codeItem(c)).join("")}</ul>`:""}</section>`}).join("");
  },
@@ -267,7 +267,7 @@ const R={
   $("#pd").innerHTML=`<header class="band" style="--k0:${K[0]};--k1:${K[1]};--k2:${K[2]}">
    <div class="shot">${pjImg(p.id,{now:true,sizes:"(max-width:860px) 100vw, 66vw",alt:(own?"Rendering of my CAD model: ":"Illustration: ")+p.title})}</div>
    <div class="wrap in"><div class="txt">
-    <p class="trail"><a href="projects.html">Projects</a><span aria-hidden="true">/</span><a href="research.html#${e(p.theme)}">${e(SHORT[p.theme])}</a></p>
+    <p class="trail"><a href="projects.html">Projects</a><span aria-hidden="true">/</span><a href="${FACE[p.theme]?"research.html#":"projects.html?theme="}${e(p.theme)}">${e(SHORT[p.theme])}</a></p>
     <h1>${whole(p.title)}</h1><p class="lede">${e(p.summary)}</p>
     <p class="tag"><i></i>${e(TOP[p.theme][0])}${p.year?` · ${e(p.year)}`:""}</p>
     ${dz?`<div class="btns"><a class="btn pri" href="design-${e(dz.id)}.html">Open the model in 3D ${ARR}</a></div>`:""}
@@ -280,6 +280,7 @@ const R={
   </div>`;
   hdr.classList.add("over");
   const pg=$("#pg"),pgA=(x,l)=>`<a href="project-${e(x.id)}.html"><span class="pic" style="${kOf(x.id)}"><img src="assets/img/pj/s/${e(x.id)}.webp" alt="" width="600" height="450" loading="lazy" decoding="async"></span><span><small>${l}</small><b>${whole(x.title)}</b></span></a>`;
+  const lb=$("#lib");if(lb&&!lb.firstElementChild)import("./literature.js").then(m=>m.projectBlock(lb,p.id));   // key papers and datasets: stored in the page, written here only where they are missing
   if(pg)pg.innerHTML=`${benchCard(p.id)}<nav class="pager" aria-label="More projects">${pgA(prev,"Previous project")}${pgA(next,"Next project")}</nav>`;
  },
  designs(){
@@ -298,6 +299,7 @@ const R={
   document.querySelector('meta[name=description]')?.setAttribute("content",d.short);
   const prev=DESIGNS[(i-1+DESIGNS.length)%DESIGNS.length],next=DESIGNS[(i+1)%DESIGNS.length];
   const proj=d.project&&projects.find(p=>p.id===d.project);
+  const lit={dbd:["dbd","dielectric barrier discharges"],gad:["gliding-arc","gliding arc plasma"],mw:["microwave","microwave plasma"]}[d.family];
   const recon=/^Reconstruction|after a published|rebuild of a published/i.test(d.kind);
   const K=PICS["cad-"+d.id]||[],dk=d.id==="tubular-dbd";   // the glass reactor stands on a blue backdrop, the others in the grey studio
   $("#dd").innerHTML=`<header class="band d-hd${dk?" dk":""}" style="--k0:${K[0]};--k1:${K[1]};--k2:${K[2]};--c:${famC(d.family)}">
@@ -336,7 +338,7 @@ const R={
    ${d.sources.length?`<h2 class="h-s">${recon?"Source of the reconstruction":"Sources"}</h2><ol class="srcs">${d.sources.map(([t,u])=>`<li><a href="${e(u)}">${e(t)}</a></li>`).join("")}</ol>`:""}
    ${d.renders.length?`<h2 class="h-s">Renders from the design package</h2><div class="renders n${d.renders.length}">${d.renders.map(([f,c])=>`<figure class="rv"><a href="assets/img/cad/${e(d.id)}/${e(f)}"><img src="assets/img/cad/${e(d.id)}/${e(f)}" alt="${e(c)}" loading="lazy"></a><figcaption>${e(c)}</figcaption></figure>`).join("")}</div>`:""}
    ${d.videos?`<h2 class="h-s">Presentation clips</h2><div class="vids">${d.videos.map(([v,po,c])=>`<figure class="rv"><video src="${e(v)}" poster="${e(po)}" muted loop playsinline preload="none" controls></video><figcaption>${e(c)}</figcaption></figure>`).join("")}</div>`:""}
-   <div class="d-end">${sect("Files",`<ul class="outs"><li><a href="${e(d.model.glb)}" download><span>Web 3D model of this design (glTF binary, opens in any glTF viewer)</span><span>Download .glb</span></a></li>${proj?`<li><a href="project-${e(proj.id)}.html"><span>Related project: ${e(proj.title)}</span><span>Open the project</span></a></li>`:""}</ul>`)}</div>
+   <div class="d-end">${sect("Files",`<ul class="outs"><li><a href="${e(d.model.glb)}" download><span>Web 3D model of this design (glTF binary, opens in any glTF viewer)</span><span>Download .glb</span></a></li>${proj?`<li><a href="project-${e(proj.id)}.html"><span>Related project: ${e(proj.title)}</span><span>Open the project</span></a></li>`:""}${lit?`<li><a href="literature.html#${lit[0]}"><span>Key papers on ${lit[1]}</span><span>Open the list</span></a></li>`:""}</ul>`)}</div>
   </div>`;
   hdr.classList.add("over");if(!dk)hdr.classList.add("ink");
   const pg=$("#pg"),pgA=(x,l)=>`<a href="design-${e(x.id)}.html"><span class="pic"><img src="assets/img/cad/thumbs/${e(x.id)}.webp" alt="" width="800" height="600" loading="lazy" decoding="async"></span><span><small>${l}</small><b>${whole(x.title)}</b></span></a>`;
@@ -361,6 +363,7 @@ const R={
   bar.addEventListener("click",ev=>{const b=ev.target.closest("button");if(b){regroup(cards,()=>show(b.dataset.t));history.replaceState(null,"",b.dataset.t==="all"?"posts.html":"posts.html?type="+b.dataset.t)}});
   const q=new URLSearchParams(location.search).get("type");if(ts.includes(q))show(q);
  },
+ literature(){import("./literature.js").then(m=>m.mountPage())},
  publications(){
   $("#pubs").innerHTML=pubs.map(pubRow).join("");
   $("#pre").innerHTML=pre.map(preRow).join("");
@@ -426,3 +429,4 @@ function reveal(){
  els.forEach(x=>io.observe(x));
 }
 reveal();
+export {e,col,formulas,regroup,calm,ARR};   // for literature.js

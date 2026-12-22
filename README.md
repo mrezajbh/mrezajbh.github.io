@@ -6,6 +6,7 @@ Personal website of Mohammadreza Jahanbakhsh. Static site on GitHub Pages. Page 
 - `index.html`: home: the model plant (live 3D, twelve stops), about, research themes, the process bench (calculators for seven units), selected projects, latest articles and posts, the CAD line-up, contact
 - `about.html`, `research.html`, `projects.html`, `publications.html`, `contact.html`. The wall at the top of `research.html` shows one picture for each article, preprint and code release and rearranges them by year, theme or kind (`output()` in `assets/js/site.js`); papers stand in the year they are cited with, code in the year of its first commit.
 - `project-<project id>.html`: one page per project, filled from data (`project.html?id=<project id>` forwards to it)
+- `literature.html`: key papers by topic, freely available datasets, and an interactive chart of published CO₂ plasma results
 - `cv.html`: the full printable CV (ATS-friendly)
 - `designs.html`: the CAD lab, a line-up of all reactor designs at one scale and a card for each
 - `design-<design id>.html`: interactive CAD viewer for one design (parts tree, explode, section, X-ray, notes, dimensions, versions); `design.html?id=<design id>` forwards to it
@@ -80,6 +81,12 @@ npx esbuild src/bench/index.js --bundle --format=esm --minify --target=es2020 --
 
 The home page loads `assets/js/bench.js` when the panel comes near the screen. `index.html?unit=<unit id>#bench` opens the panel on one unit (ids: `plant`, `pem`, `fc`, `mw`, `ga`, `dbd`, `cc`); project and CAD pages link to their unit this way, with the picture of the unit (table `BENCH_OF` and `benchCard()` in `assets/js/site.js`). A choice of the unit can follow in the address: `index.html?unit=ga&geo=flat#bench`. In the model plant, "Run the numbers" at a stop opens that stop's unit (table `BENCH` in `src/plant.js`), and "Show in the 3D scene" in the bench goes back to the stop.
 
+## Literature and data
+- `assets/js/library.js` (generated): `PAPERS` (DOI, title, authors, journal, year, volume, pages, citations), `DATA` (datasets: name, owner, content, terms of use, address, group) and `TOPICS` (theme, papers with the most cited first, datasets, projects). Every record and citation count was read from Crossref on the day in `AS_OF`. No abstracts are stored.
+- `assets/js/literature.js`: the page `literature.html` (chart, papers by year, search, theme filter, topics, datasets) and the block "Key papers / Data" of each project page. `literature.html?theme=<theme>`, `?q=<words>`, `#<topic id>` and `#d-<dataset id>` lead to a part of it.
+- The papers are background reading on the topics of a project, chosen for their fit and their citations. They are not the reference list of the work.
+- `assets/data/co2-plasma.json`, `co2-plasma.csv`: the 1,329 published results of the chart. `src/bench/measured.js`: measured curves and published values that the process bench shows next to its models. Sources, licences and changes: `assets/data/LICENSES.md`.
+
 ## Posts
 Posts are written in `posts/posts.json`. Each post has a `day` number, a type (`article`, `preprint`, `code`, `design`, `project`), a theme, its text, key figures, optional `math` (arithmetic on the numbers in the sources), optional `lit` (facts quoted from cited papers), and its `sources` as `[label, url]` pairs. Every number in a post comes from the sources listed with it.
 
@@ -99,4 +106,4 @@ To preview: `python3 tools/publish_posts.py --today 2027-01-31` publishes as if 
 - `favicon.ico` and `assets/img/favicon-192.png` are the icons search engines can read (Google Search does not list SVG among its favicon formats).
 
 ## Licences
-three.js is MIT licensed. The two font families are under the SIL Open Font License 1.1 (texts in `assets/fonts/`).
+Measured data and published results from other sources keep the licence of their owner: see `assets/data/LICENSES.md`. three.js is MIT licensed. The two font families are under the SIL Open Font License 1.1 (texts in `assets/fonts/`).

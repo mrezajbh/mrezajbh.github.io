@@ -22,7 +22,7 @@ function ticks(ax,n=5){
   if(ax.log){const a=Math.floor(lg(ax.min)+1e-9),b=Math.ceil(lg(ax.max)-1e-9),m=b-a<4&&!ax.decades?[1,2,5]:[1],out=[];   // few decades: also 2 and 5
     for(let e=a;e<=b;e++)for(const k of m){const v=+(k*10**e).toPrecision(12);if(v>=ax.min*(1-1e-9)&&v<=ax.max*(1+1e-9))out.push(v)}return out}
   const st=niceStep(ax.max-ax.min,n),out=[];for(let v=Math.ceil(ax.min/st-1e-9)*st;v<=ax.max+st*1e-6;v+=st)out.push(+v.toPrecision(12));return out}
-const tickFmt=(ax,tk)=>{if(ax.f)return ax.f;if(ax.log)return v=>sg(v,1);
+const tickFmt=(ax,tk)=>{if(ax.tf||ax.f)return ax.tf||ax.f;if(ax.log)return v=>sg(v,1);
   const st=tk.length>1?Math.abs(tk[1]-tk[0]):1,d=Math.max(0,-Math.floor(lg(st)+1e-9));return v=>fx(v,d)};
 const valFmt=ax=>ax.f||(v=>fx(v,ax.d==null?2:ax.d));
 function interp(pts,x,log){const n=pts.length;if(!n||x<pts[0][0]||x>pts[n-1][0])return null;
@@ -38,7 +38,9 @@ function queueLazy(host,l){const st=host._lz;if(st.pending===l.lazy.key)return;s
     if(i<xs.length)st.timer=setTimeout(step,0);else{st[l.n]={key,pts:out};st.pending=null;if(host.isConnected)drawChart(host,host._c)}};
   st.timer=setTimeout(step,80)}
 
-/* ---------- line chart with crosshair, legend and table view ---------- */
+/* ---------- line chart with crosshair, legend and table view ----------
+   lines: the model; cloud: measured curves, thin and neutral; scat: published results, one mark each (hollow with a catalyst); dots: single values from papers, [x, y, name, standard deviation] */
+const reach=(c,x)=>{const v=c.cloud.sets.map(p=>interp(p,x)).filter(y=>y!=null);return v.length?[Math.min(...v),Math.max(...v),v.length]:null};   // lowest, highest and number of measured curves at x
 function drawChart(host,c){
   host._c=c;host._lz=host._lz||{};
   if(!host._plot){host.textContent="";   // header, legend and table shell: built once per chart
@@ -49,7 +51,7 @@ function drawChart(host,c){
   const lines=c.lines.map(l=>{if(!l.lazy)return l;const e=host._lz[l.n];if(e&&e.key===l.lazy.key)return {...l,pts:e.pts};queueLazy(host,l);return {...l,pts:e?e.pts:[],stale:true}});
   const W=Math.max(260,Math.round(host._plot.clientWidth)),small=W<440,H=small?236:276;
   const X={...c.x},Y={...c.y};
-  if(Y.max==null){let m=0;for(const l of lines)for(const p of l.pts)if(p[1]>m)m=p[1];if(c.now&&c.now.y>m)m=c.now.y;for(const r of c.refs||[])if(r.y>m)m=r.y;
+  if(Y.max==null){let m=0;for(const l of lines)for(const p of l.pts)if(p[1]>m)m=p[1];if(c.now&&c.now.y>m)m=c.now.y;for(const r of c.refs||[])if(r.y>m)m=r.y;for(const p of c.cloud?c.cloud.sets:[])for(const q of p)if(q[1]>m)m=q[1];
     const st=niceStep((m-Y.min)||1,4);Y.max=Y.min+Math.ceil((m-Y.min)/st-1e-9)*st;if(Y.max-m<st*0.12)Y.max+=st}
   const yt=ticks(Y,small?4:5),xt0=ticks(X,small?4:6),yf=tickFmt(Y,yt),xf=tickFmt(X,xt0);
   const ml=Math.max(34,12+6.7*Math.max(...yt.map(v=>yf(v).length))),mr=18,mt=30,mb=40,x0=ml,x1=W-mr,y0=H-mb,y1=mt;
@@ -59,8 +61,10 @@ function drawChart(host,c){
 
   host._h.textContent=c.t;host._sub.textContent=c.sub||"";
   const lgd=host._lg;lgd.textContent="";
-  if(lines.length+(c.dots||[]).length>1||c.band){
+  if(lines.length+(c.dots||[]).length>1||c.band||c.cloud||c.scat){
     for(const l of lines)lgd.append(h("li",null,h("i",{style:`--c:${COL[l.c]}`}),l.n));
+    if(c.cloud)lgd.append(h("li",null,h("i",{class:"cl"}),c.cloud.n));
+    for(const [k,n,p] of c.scat?c.scat.sets:[])if(p.length)lgd.append(h("li",null,h("i",{class:"sc"+(k?" h":"")}),n));
     for(const d of c.dots||[])lgd.append(h("li",null,h("i",{class:"d",style:`--c:${COL[d.c]}`}),d.n));
     if(c.band)lgd.append(h("li",null,h("i",{class:"bd"}),c.band.l));
     if(c.now)lgd.append(h("li",null,h("i",{class:"o"}),"Your operating point"))}
@@ -76,6 +80,10 @@ function drawChart(host,c){
   /* literature band */
   if(c.band){const b=c.band,bx=sx(b.x0),bw=sx(b.x1)-bx,by=sy(b.y1),bh=sy(b.y0)-by;
     svg.append(s("rect",{class:"band",x:bx,y:by,width:bw,height:bh,rx:3}))}
+  /* measured curves and published results: neutral, under everything else */
+  if(c.cloud){const q=s("g",{class:"cl","clip-path":`url(#${id})`});for(const p of c.cloud.sets)q.append(s("path",{d:"M"+p.map(([x,y])=>sx(x).toFixed(1)+","+sy(y).toFixed(1)).join("L")}));svg.append(q)}
+  const spots=[];
+  if(c.scat){const q=s("g",{"clip-path":`url(#${id})`});for(const [k,,p] of c.scat.sets)for(const [x,y] of p){const o=s("circle",{class:"sc"+(k?" h":""),cx:sx(x).toFixed(1),cy:sy(y).toFixed(1),r:k?3:3.4});q.append(o);spots.push([sx(x),sy(y),x,y,k,o])}svg.append(q)}
   /* reference lines: under the data lines */
   const refLabels=[];
   for(const r of c.refs||[]){
@@ -89,7 +97,9 @@ function drawChart(host,c){
   for(const t of refLabels)svg.append(t);
   /* markers */
   const dia=(x,y,r)=>`M${x},${y-r}L${x+r},${y}L${x},${y+r}L${x-r},${y}Z`;
-  for(const d of c.dots||[])for(const [px,py] of d.pts){const x=sx(px),y=sy(py);svg.append(d.shape==="d"?s("path",{class:"pt",d:dia(x,y,6),fill:COL[d.c]}):s("circle",{class:"pt",cx:x,cy:y,r:4.5,fill:COL[d.c]}))}
+  for(const d of c.dots||[])for(const [px,py,,sd] of d.pts){const x=sx(px),y=sy(py);
+    if(sd){const a=sy(py+sd),b=sy(py-sd);svg.append(s("path",{class:"eb",d:`M${x},${a}V${b}M${x-5},${a}h10M${x-5},${b}h10`,stroke:COL[d.c]}))}
+    svg.append(d.shape==="d"?s("path",{class:"pt",d:dia(x,y,6),fill:COL[d.c]}):s("circle",{class:"pt",cx:x,cy:y,r:4.5,fill:COL[d.c]}))}
   if(c.end){const y=sy(c.end.y);svg.append(s("circle",{class:"pt",cx:x0,cy:y,r:4.5,fill:COL[1]}),s("text",{class:"nl",x:x0+10,y:y>y1+24?y-9:y+17,text:c.end.l}))}
   if(c.now&&Number.isFinite(c.now.y)){const x=sx(c.now.x),y=sy(clampY(c.now.y)),left=x>x1-(small?96:130),low=y<y1+22;
     svg.append(s("circle",{class:"halo",cx:x,cy:y,r:9}),s("circle",{class:"now",cx:x,cy:y,r:5}),s("text",{class:"nl",x:left?x-12:x+12,y:low?y+18:y-10,"text-anchor":left?"end":"start",text:c.now.l}))}
@@ -99,21 +109,25 @@ function drawChart(host,c){
   const old=host._plot.querySelector("svg");if(old)old.replaceWith(svg);else host._plot.append(svg);if(!tt.isConnected)host._plot.append(tt);
 
   let cx=null;
-  const hide=()=>{cx=null;cross.setAttribute("visibility","hidden");marks.setAttribute("visibility","hidden");tt.hidden=true};
-  const showAt=xv=>{cx=Math.max(X.min,Math.min(X.max,xv));const px=sx(cx);
+  let hot=null;const heat=o=>{if(hot)hot[5].classList.remove("on");hot=o;if(o)o[5].classList.add("on")};
+  const hide=()=>{cx=null;heat(null);cross.setAttribute("visibility","hidden");marks.setAttribute("visibility","hidden");tt.hidden=true};
+  const showAt=(xv,near)=>{heat(near||null);cx=Math.max(X.min,Math.min(X.max,xv));const px=sx(cx);
     cross.setAttribute("x1",px);cross.setAttribute("x2",px);cross.setAttribute("visibility","visible");
     marks.textContent="";tt.textContent="";tt.append(h("div",{class:"x",text:`${X.l}: ${vx(cx)}`}));let rows=0;
     for(const l of lines){const y=interp(l.pts,cx,X.log);if(y==null||!Number.isFinite(y))continue;rows++;
       marks.append(s("circle",{class:"pt",cx:px,cy:sy(clampY(y)),r:4,fill:COL[l.c]}));
       tt.append(h("div",{class:"r"},h("i",{style:`--c:${COL[l.c]}`}),h("b",{text:vy(y)}),h("span",{text:l.n})))}
-    for(const d of c.dots||[])for(const [dx,dy] of d.pts)if(Math.abs(sx(dx)-px)<14){rows++;tt.append(h("div",{class:"r"},h("i",{class:"d",style:`--c:${COL[d.c]}`}),h("b",{text:vy(dy)}),h("span",{text:d.n})))}
+    const m=c.cloud&&reach(c,cx);if(m){rows++;tt.append(h("div",{class:"r"},h("i",{class:"cl"}),h("b",{text:m[2]>1?`${vy(m[0])} to ${vy(m[1])}`:vy(m[0])}),h("span",{text:`measured, ${m[2]} curve${m[2]>1?"s":""}`})))}
+    if(near){rows++;tt.append(h("div",{class:"r"},h("i",{class:"sc"+(near[4]?" h":"")}),h("b",{text:c.scat.say(near[2],near[3])}),h("span",{text:"published result"+(near[4]?", with a catalyst":"")})))}
+    for(const d of c.dots||[])for(const [dx,dy,dn,sd] of d.pts)if(Math.abs(sx(dx)-px)<14){rows++;tt.append(h("div",{class:"r"},h("i",{class:"d",style:`--c:${COL[d.c]}`}),h("b",{text:vy(dy)+(sd?` ± ${vy(sd)}`:"")}),h("span",{text:dn||d.n})))}
     for(const r of c.refs||[])if(r.y!=null)tt.append(h("div",{class:"r"},h("i",{class:"ref"}),h("b",{text:vy(r.y)}),h("span",{text:r.l.replace(/,\s*[\d.,]+\s*\S*$/,"")})));
     if(!rows)tt.append(h("div",{class:"r"},h("span",{text:"No line at this value"})));
     marks.setAttribute("visibility","visible");tt.hidden=false;   // measured at the left edge, where nothing squeezes it
     tt.style.left="0px";const tw=tt.offsetWidth,right=px+14+tw<=W;tt.style.left=(right?px+14:Math.max(0,px-14-tw))+"px";tt.style.top=(y1+2)+"px"};
-  const fromEvent=ev=>{const r=svg.getBoundingClientRect();return ux((ev.clientX-r.left)/r.width*W)};
-  svg.addEventListener("pointermove",ev=>showAt(fromEvent(ev)));
-  svg.addEventListener("pointerdown",ev=>showAt(fromEvent(ev)));
+  const at=ev=>{const r=svg.getBoundingClientRect(),x=(ev.clientX-r.left)/r.width*W,y=(ev.clientY-r.top)/r.height*H;let best=null,d=16*16;
+    for(const o of spots){const q=(o[0]-x)**2+(o[1]-y)**2;if(q<d){d=q;best=o}}showAt(best?best[2]:ux(x),best)};   // a published result close to the pointer is named
+  svg.addEventListener("pointermove",at);
+  svg.addEventListener("pointerdown",at);
   svg.addEventListener("pointerleave",()=>{if(document.activeElement!==svg)hide()});
   svg.addEventListener("focus",()=>{if(cx==null&&svg.matches(":focus-visible"))showAt(c.now?c.now.x:ux((x0+x1)/2))});
   svg.addEventListener("blur",hide);
@@ -123,16 +137,18 @@ function drawChart(host,c){
 
   /* table view: the same numbers without a pointer */
   function fillTable(){const tw=host._tw;tw.textContent="";const n=11,xs=Array.from({length:n},(_,i)=>ux(x0+(x1-x0)*i/(n-1)));
-    const t=h("table",null,h("caption",{text:c.t}),h("thead",null,h("tr",null,h("th",{scope:"col",text:X.l}),lines.map(l=>h("th",{scope:"col",text:l.n+(lines.length===1?" · "+Y.l:"")})))));
-    const tb=h("tbody");for(const x of xs){const ys=lines.map(l=>interp(l.pts,x,X.log)),ok=y=>y!=null&&Number.isFinite(y);if(!ys.some(ok))continue;   // no line reaches this value: leave the row out
-      tb.append(h("tr",null,h("th",{scope:"row",text:vx(x)}),ys.map(y=>h("td",{text:ok(y)?vy(y):"–"}))))}
+    const t=h("table",null,h("caption",{text:c.t}),h("thead",null,h("tr",null,h("th",{scope:"col",text:X.l}),lines.map(l=>h("th",{scope:"col",text:l.n+(lines.length===1&&!c.cloud?" · "+Y.l:"")})),c.cloud?["Measured, lowest","Measured, highest","Measured curves"].map(t=>h("th",{scope:"col",text:t})):null)));
+    const tb=h("tbody");for(const x of xs){const ys=lines.map(l=>interp(l.pts,x,X.log)),ok=y=>y!=null&&Number.isFinite(y),m=c.cloud&&reach(c,x);if(!ys.some(ok)&&!m)continue;   // no line reaches this value: leave the row out
+      tb.append(h("tr",null,h("th",{scope:"row",text:vx(x)}),ys.map(y=>h("td",{text:ok(y)?vy(y):"–"})),c.cloud?(m?[vy(m[0]),vy(m[1]),m[2]]:["–","–","0"]).map(t=>h("td",{text:t})):null))}
     t.append(tb);tw.append(t);
     const pts=[];if(c.now&&Number.isFinite(c.now.y))pts.push(["Your operating point",vx(c.now.x),vy(c.now.y)]);if(c.end)pts.push(["After cooling","300 K",vy(c.end.y)]);
-    for(const d of c.dots||[])for(const [dx,dy] of d.pts)pts.push([d.n,vx(dx),vy(dy)]);
+    for(const d of c.dots||[])for(const [dx,dy,dn,sd] of d.pts)pts.push([dn||d.n,vx(dx),vy(dy)+(sd?` ± ${vy(sd)}`:"")]);
     for(const r of c.refs||[])pts.push([r.l,r.x!=null?vx(r.x):"–",r.y!=null?vy(r.y):"–"]);
     if(c.band)pts.push([c.band.l,`${vx(c.band.x0)} to ${vx(c.band.x1)}`,`${vy(c.band.y0)} to ${vy(c.band.y1)}`]);
     if(pts.length)tw.append(h("table",{class:"pts"},h("caption",{text:"Points and reference values"}),h("thead",null,h("tr",null,h("th",{scope:"col",text:"Item"}),h("th",{scope:"col",text:X.l}),h("th",{scope:"col",text:Y.l}))),
-      h("tbody",null,pts.map(p=>h("tr",null,h("th",{scope:"row",text:p[0]}),h("td",{text:p[1]}),h("td",{text:p[2]}))))))}
+      h("tbody",null,pts.map(p=>h("tr",null,h("th",{scope:"row",text:p[0]}),h("td",{text:p[1]}),h("td",{text:p[2]}))))));
+    if(c.scat)tw.append(h("div",{class:"long",tabindex:"0",role:"region","aria-label":"Published results"},h("table",{class:"pts"},h("caption",{text:c.scat.cap}),h("thead",null,h("tr",null,["Published result",X.l,Y.l].map(t=>h("th",{scope:"col",text:t})))),
+      h("tbody",null,c.scat.sets.flatMap(([,n,p])=>p.map(q=>[n,...q])).sort((a,b)=>a[1]-b[1]).map(p=>h("tr",null,h("th",{scope:"row",text:p[0]}),h("td",{text:vx(p[1])}),h("td",{text:vy(p[2])})))))))}
   host._fill=fillTable;if(host._tv.open)fillTable();
 }
 
@@ -198,11 +214,11 @@ export function mountBench(root){
     const acts=stage.acts;acts.textContent="";
     if(u.stop&&document.getElementById("hero"))acts.append(h("button",{type:"button",class:"b-btn",onclick:()=>toScene(u.stop)},"Show in the 3D scene ↑"));
     for(const [l,href] of u.links||[])acts.append(h("a",{class:"b-lnk",href,text:l+"\u00a0→"}));
-    const form=h("form",{class:"b-form","aria-label":"Inputs for "+u.n,onsubmit:e=>e.preventDefault()},
-      u.groups.map(g=>h("fieldset",null,h("legend",{text:g.h}),g.inputs.map(i=>i.opts?choice(u,i,v):slider(u,i,v)))),
+    const when=[],form=h("form",{class:"b-form","aria-label":"Inputs for "+u.n,onsubmit:e=>e.preventDefault()},
+      u.groups.map(g=>h("fieldset",null,h("legend",{text:g.h}),g.inputs.map(i=>{const f=i.opts?choice(u,i,v):slider(u,i,v);if(i.when)when.push([f,i]);return f}))),
       h("button",{type:"button",class:"b-reset",onclick:()=>{vals.set(u.id,defaults(u));build(u);update()}},"Reset inputs"));
     stage.txt.textContent="";add(stage.txt,[h("p",{class:"b-kick",text:u.kick}),h("h3",{text:u.n}),h("p",{class:"b-lede",text:u.lede})]);
-    els={key:h("div",{class:"b-tiles key"}),warn:h("p",{class:"b-warn",role:"status",hidden:true}),more:h("div",{class:"b-tiles"}),charts:h("div",{class:"b-charts"}),hosts:new Map(),
+    els={when,key:h("div",{class:"b-tiles key"}),warn:h("p",{class:"b-warn",role:"status",hidden:true}),more:h("div",{class:"b-tiles"}),charts:h("div",{class:"b-charts"}),hosts:new Map(),
       bal:h("div",{class:"b-bal"}),rx:h("ul",{class:"b-rx"}),eqs:h("div",{class:"b-eqs"}),notes:h("div",{class:"b-notes"})};
     add(panel,[
       stage.el,stage.bar,
@@ -224,6 +240,7 @@ export function mountBench(root){
   const row=([n,v,u])=>h("li",null,h("span",{text:n}),h("b",null,v,u?h("small",{text:" "+u}):null));
   function update(){raf=0;const u=unit,v=vals.get(u.id),r=u.run(v);
     stage.update(r.stage,`Illustration: ${u.n}, cut open, with its streams`);
+    for(const [f,i] of els.when)f.hidden=!i.when(v);
     els.key.textContent="";add(els.key,r.tiles.slice(0,4).map(tile));
     els.more.textContent="";add(els.more,r.tiles.slice(4).map(tile));els.more.hidden=r.tiles.length<=4;
     els.warn.hidden=!r.warn;els.warn.textContent=r.warn?"⚠ Check the inputs. "+r.warn:"";
