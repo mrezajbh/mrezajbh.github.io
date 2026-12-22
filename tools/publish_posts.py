@@ -163,8 +163,10 @@ PICTURES = None
 
 
 def whole(title):
-    """A title in which a short word with hyphens stays on one line (class nb, wide screens only)."""
-    return re.sub(r"[\w₂]+(?:-[\w₂]+)+", lambda m: f'<span class="nb">{m[0]}</span>' if len(m[0]) <= 18 else m[0], esc(title))
+    """A title in which a short word with hyphens stays on one line (class nb, wide screens only), an article with its noun and a number with its unit."""
+    t = re.sub(r"[\w₂]+(?:-[\w₂]+)+", lambda m: f'<span class="nb">{m[0]}</span>' if len(m[0]) <= 18 else m[0], esc(title))
+    t = re.sub(r"\b(an?|the) ", "\\1\u00a0", t, flags=re.I)
+    return re.sub(r"(\d) (?=(?:GHz|L/min|kW|MW|kPa|bar|°C)(?!\w))", "\\1\u00a0", t)
 
 
 FORMULA = re.compile(r"\b(CO|CeO|HCO|CH|CuCl|NH|H|O|N)([2-4])(?=O?(?!\w))")

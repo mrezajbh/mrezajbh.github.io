@@ -10,8 +10,8 @@ const $=s=>document.querySelector(s);
 const MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
 const fmt=d=>{const[y,m]=d.split("-").map(Number);return MON[m-1]+" "+y};
 const bold=a=>e(a).replace(/(M\.\s?(?:R\.\s?)?Jahanbakhsh)/g,"<b>$1</b>");
-// a title in which a short word with hyphens stays on one line (class nb, not on phones)
-const whole=s=>e(s).replace(/[\w₂]+(?:-[\w₂]+)+/g,m=>m.length<=18?`<span class="nb">${m}</span>`:m);
+// a title in which a short word with hyphens stays on one line (class nb, not on phones), an article with its noun and a number with its unit
+const whole=s=>e(s).replace(/[\w₂]+(?:-[\w₂]+)+/g,m=>m.length<=18?`<span class="nb">${m}</span>`:m).replace(/\b(an?|the) /gi,"$1\u00a0").replace(/(\d) (?=(?:GHz|L\/min|kW|MW|kPa|bar|°C)(?!\w))/g,"$1\u00a0");
 const col=t=>TOP[t]?`var(--t-${t})`:"var(--t-other)";
 const page=document.body.dataset.page;
 // project or CAD design -> its unit in the process bench on the home page
@@ -159,7 +159,7 @@ const ROUTE=[["Sirjan","edu",2,"",[.749,.872],[.806,.847],"e lo","s"],["Shiraz",
 /* ---------- CAD page: the model taken apart while scrolling (src/apart.js adds the movement) ---------- */
 const apart=(d,dk)=>{const a=APART[d.id];if(!a)return "";const pic=`assets/apart/${e(d.id)}/`,last=String(a.n-1).padStart(2,"0");
  return `<section class="apart${dk?" dk":""}" id="apart" aria-labelledby="apart-h" style="--bg:${a.bg}"><div class="ap-in">
-   <div class="wrap ap-hd"><h2 id="apart-h">Taken apart</h2><p>${a.what?e(a.what)+" ":""}Scroll to separate the parts. Names and sizes come from the CAD files and the key dimensions below.</p></div>
+   <div class="wrap ap-hd"><h2 id="apart-h">Taken apart</h2><p>${a.what?e(a.what)+" ":""}<span class="ap-go">Scroll to separate the parts. </span>Names and sizes come from the CAD files and the key dimensions below.</p></div>
    <div class="ap-pan"><img class="ap-still" src="${pic}${last}.webp" srcset="${pic}${last}.webp ${a.w}w, ${pic}end.webp ${a.w*1.6}w" sizes="100vw" width="${a.w}" height="${a.h}" alt="Exploded view of the ${e(d.title)} CAD model, with its parts named" loading="lazy" decoding="async">
    <div class="ap-l"><ul>${a.lab.map(([n,q,t,s],i)=>`<li class="${s}" style="--i:${i}"><b>${e(n)}${q>1?` <i>× ${q}</i>`:""}</b>${t?`<span>${e(t)}</span>`:""}</li>`).join("")}</ul></div></div>
   </div></section>
