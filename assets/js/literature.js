@@ -8,8 +8,8 @@ const ORDER=["plasma","h2","co2","proc","energy","other"];
 const num=v=>v.toLocaleString("en-US");
 const day=(([y,m,d])=>`${d} ${["January","February","March","April","May","June","July","August","September","October","November","December"][m-1]} ${y}`)(AS_OF.split("-").map(Number));
 const many=(n,w)=>`${num(n)} ${w}${n===1?"":"s"}`;
-// a paper: [DOI, title, authors, journal, year, volume, pages, citations]
-const meta=p=>`${e(p[2])} · <i>${e(p[3])}</i>${p[5]?` ${e(p[5])}`:""}${p[6]?`, ${e(p[6])}`:""} (${e(p[4])})`;
+// a paper: [DOI, title, authors, journal, year, volume, pages, citations, Creative Commons licence or ""]
+const meta=p=>`${e(p[2])} · <i>${e(p[3])}</i>${p[5]?` ${e(p[5])}`:""}${p[6]?`, ${e(p[6])}`:""} (${e(p[4])})${p[8]?`&ensp;<b class="oa">Open access, ${e(p[8])}</b>`:""}`;
 const host=u=>new URL(u).hostname.replace("www.","");
 const topicName=t=>e(t[1]);
 
@@ -76,27 +76,30 @@ const reach=h=>{const x=h?document.getElementById(h):null;if(x?.matches(".tp"))u
 const SUB={"₀":0,"₁":1,"₂":2,"₃":3,"₄":4,"₅":5,"₆":6,"₇":7,"₈":8,"₉":9};
 const plain=s=>String(s).replace(/[₀-₉]/g,c=>SUB[c]).normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[–—]/g,"-").replace(/ø/g,"o").toLowerCase();
 function finder(){
- const bar=document.getElementById("lt-chips"),q=document.getElementById("lt-q"),out=document.getElementById("lt-n"),none=document.getElementById("lt-none"),sh=document.getElementById("shelf");
+ const bar=document.getElementById("lt-chips"),q=document.getElementById("lt-q"),out=document.getElementById("lt-n"),none=document.getElementById("lt-none"),oa=document.getElementById("lt-o"),sh=document.getElementById("shelf");
  const themes=[...document.querySelectorAll("#topics .tps")],cards=[...document.querySelectorAll("#topics .tp")],T=cards.map(c=>TOPICS.find(t=>t[0]===c.id));
  const hay=PAPERS.map(p=>plain([p[1],p[2],p[3],p[4],p[0]].join(" "))),names=T.map(t=>plain(t[1]+" "+TOP[t[2]][0]));
  const ks=["all",...ORDER.filter(t=>TOPICS.some(x=>x[2]===t))];
  bar.innerHTML=ks.map(t=>`<button class="chip" type="button" data-t="${t}" aria-pressed="${t==="all"}"${t==="all"?"":` style="--c:${col(t)}"`}>${t==="all"?"All":`<i></i>${e(SHORT[t])}`} <small>${papersOf(TOPICS.filter(x=>t==="all"||x[2]===t)).length}</small></button>`).join("");formulas(bar);
- let theme="all";
+ let theme="all",open=false;
  const apply=()=>{const w=plain(q.value).split(/\s+/).filter(Boolean),on=new Set();let nt=0;
   cards.forEach((c,k)=>{const t=T[k],okT=theme==="all"||t[2]===theme,byName=w.length>0&&w.every(x=>names[k].includes(x));let any=false;
-   for(const li of c.querySelectorAll("li")){const i=+li.dataset.p,ok=okT&&(byName||w.every(x=>hay[i].includes(x)||names[k].includes(x)));li.hidden=!ok;if(ok){any=true;on.add(i)}}
+   for(const li of c.querySelectorAll("li")){const i=+li.dataset.p,ok=okT&&(!open||PAPERS[i][8]!=="")&&(byName||w.every(x=>hay[i].includes(x)||names[k].includes(x)));li.hidden=!ok;if(ok){any=true;on.add(i)}}
    c.hidden=!any;if(any)nt++});
-  themes.forEach(x=>x.hidden=![...x.querySelectorAll(".tp")].some(c=>!c.hidden));
+  // the counts beside the names follow the filter
+  for(const c of cards){const s=c.querySelector("h3 small");if(s)s.textContent=many(c.querySelectorAll("li:not([hidden])").length,"paper")}
+  for(const x of themes){const V=[...x.querySelectorAll(".tp")].filter(c=>!c.hidden);x.hidden=!V.length;x.querySelector(".tps-h small").textContent=`${many(V.length,"topic")}, ${many(new Set(V.flatMap(c=>[...c.querySelectorAll("li:not([hidden])")].map(l=>l.dataset.p))).size,"paper")}`}
   sh?.querySelectorAll("button").forEach(b=>b.classList.toggle("off",!on.has(+b.dataset.p)));
   out.textContent=`${many(on.size,"paper")} in ${many(nt,"topic")}`;none.hidden=nt>0;
   cards.forEach(c=>{if(w.length&&nt<13&&!c.hidden){if(!c.classList.contains("open"))unfold(c,true,true)}else if(c.classList.contains("auto"))unfold(c,false)});
-  bar.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.t===theme))};
- const url=()=>{const u=new URLSearchParams();if(theme!=="all")u.set("theme",theme);if(q.value.trim())u.set("q",q.value.trim());history.replaceState(null,"",location.pathname+(u.size?"?"+u:""))};
+  bar.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.t===theme));oa.setAttribute("aria-pressed",open)};
+ const url=()=>{const u=new URLSearchParams();if(theme!=="all")u.set("theme",theme);if(open)u.set("open","1");if(q.value.trim())u.set("q",q.value.trim());history.replaceState(null,"",location.pathname+(u.size?"?"+u:""))};
  bar.addEventListener("click",ev=>{const b=ev.target.closest("button");if(!b)return;theme=b.dataset.t;regroup(cards,apply);url()});
+ oa.addEventListener("click",()=>{open=!open;regroup(cards,apply);url()});
  let tm=0;q.addEventListener("input",()=>{clearTimeout(tm);tm=setTimeout(()=>{apply();url()},110)});
  q.form.addEventListener("submit",ev=>{ev.preventDefault();q.blur()});
- none.querySelector("button").addEventListener("click",()=>{q.value="";theme="all";apply();url();q.focus()});
- const u=new URLSearchParams(location.search);if(ks.includes(u.get("theme")))theme=u.get("theme");if(u.get("q"))q.value=u.get("q");apply();
+ none.querySelector("button").addEventListener("click",()=>{q.value="";theme="all";open=false;apply();url();q.focus()});
+ const u=new URLSearchParams(location.search);if(ks.includes(u.get("theme")))theme=u.get("theme");if(u.get("q"))q.value=u.get("q");open=u.has("open");apply();
 }
 
 /* ---------- chart: published results of CO2 plasmas, energy efficiency against conversion, both on logarithmic scales ---------- */
