@@ -56,6 +56,36 @@ export function copyLink(button) {
 export function table(caption, head, rows, cls = "", hide = false) {
   return `<table${cls ? ` class="${cls}"` : ""}><caption${hide ? ' class="vh"' : ""}>${caption}</caption><thead><tr>${head.map(h => `<th scope="col">${h}</th>`).join("")}</tr></thead><tbody>${rows.map(r => `<tr><th scope="row">${r[0]}</th>${r.slice(1).map(c => `<td>${c}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
 }
+// A table that is wider or longer than its box scrolls inside it. The box then takes the keyboard focus and carries the
+// name of its table, and it shades the side behind which columns wait (data-more: "l", "r" or "lr").
+export function wideTables(root) {
+  const seen = new WeakSet();
+  const look = box => {
+    const more = box.scrollWidth - box.clientWidth, down = box.scrollHeight - box.clientHeight;
+    if (more > 1 || down > 1) {
+      const name = box.querySelector("caption")?.textContent.trim();
+      box.tabIndex = 0;
+      box.setAttribute("role", "region");
+      if (name) box.setAttribute("aria-label", name);
+    } else if (box.hasAttribute("tabindex")) for (const a of ["tabindex", "role", "aria-label"]) box.removeAttribute(a);
+    const side = more > 1 ? (box.scrollLeft > 1 ? "l" : "") + (box.scrollLeft < more - 1 ? "r" : "") : "";
+    if (side) box.dataset.more = side; else box.removeAttribute("data-more");
+  };
+  let due = 0;
+  const all = () => {
+    due ||= requestAnimationFrame(() => {
+      due = 0;
+      for (const box of root.querySelectorAll(".tw")) {
+        if (!seen.has(box)) { seen.add(box); box.addEventListener("scroll", () => look(box), {passive: true}); }
+        look(box);
+      }
+    });
+  };
+  if (typeof ResizeObserver === "function") new ResizeObserver(all).observe(root);
+  new MutationObserver(all).observe(root, {childList: true, subtree: true});
+  addEventListener("resize", all);
+  all();
+}
 export function download(button, name, make) {
   button.addEventListener("click", () => {
     const {head, rows} = make(), cell = c => (/[",\n]/.test(String(c)) ? `"${String(c).replace(/"/g, '""')}"` : c);

@@ -188,6 +188,124 @@
    "result": "largest difference 3.0 · 10^-5: the cost data fill these years with the mean, and so does this page for the full-load hours"
   }
  ],
+ "gas-compression": [
+  {
+   "id": "states",
+   "what": "Density, enthalpy and entropy of the six gases",
+   "against": "CoolProp 8.1.0 with the same equations of state: 728 states between 0 °C and the upper temperature of each equation, 0.1 to 1,000 bar",
+   "href": "https://doi.org/10.1021/ie4033999",
+   "value": 1.5784122370998472e-12,
+   "limit": 1e-9,
+   "result": "largest difference 7.4 · 10^-13 of the density, 1.6 · 10^-12 of the enthalpy over RT and of the entropy over R",
+   "extra": {
+    "states": 728,
+    "stages": 1188,
+    "trains": 679
+   }
+  },
+  {
+   "id": "stages",
+   "what": "Work and outlet temperature of one stage",
+   "against": "CoolProp 8.1.0: 1,188 stages from 0 to 60 °C and 1 to 350 bar at the inlet, pressure ratios 1.5 to 4, isentropic efficiency 100% and 75%",
+   "href": "https://doi.org/10.1021/ie4033999",
+   "value": 7.0237113902749115e-9,
+   "limit": 1e-7,
+   "result": "work within 7.0 · 10^-9, outlet temperature within 5.2 · 10^-7 K"
+  },
+  {
+   "id": "trains",
+   "what": "Work and heat of whole compressors with coolers",
+   "against": "the same chain of stages and coolers computed with CoolProp 8.1.0 alone: 679 compressors of 2, 3 and 5 stages, up to 1,000 bar",
+   "href": "https://doi.org/10.1021/ie4033999",
+   "value": 3.7023084112628504e-9,
+   "limit": 1e-7,
+   "result": "work within 1.4 · 10^-9, heat within 3.7 · 10^-9 of the work"
+  },
+  {
+   "id": "doe",
+   "what": "Least work to compress hydrogen at a constant 300 K",
+   "against": "record 9013 of the hydrogen program of the US Department of Energy (2009): 1.05, 1.15, 1.35, 1.47 kWh/kg from 20 bar to 350, 440, 700 and 880 bar, and 1.02 from 1 atm to 20 bar",
+   "href": "https://www.hydrogen.energy.gov/pdfs/9013_energy_requirements_for_hydrogen_gas_compression.pdf",
+   "value": 0.013030961366326421,
+   "limit": 0.02,
+   "result": "1.053, 1.151, 1.368, 1.486, 1.029 kWh/kg: up to 1.3% above the record, which gives three digits",
+   "extra": {
+    "work": [
+     1.0528625776332647,
+     1.1510145711965045,
+     1.3675917978445407,
+     1.485942837549598,
+     1.0289525639695138
+    ],
+    "record": [
+     1.05,
+     1.15,
+     1.35,
+     1.47,
+     1.02
+    ],
+    "station": [
+     [
+      2,
+      2.771817075125832
+     ],
+     [
+      3,
+      2.5754830234499764
+     ],
+     [
+      4,
+      2.48411605764857
+     ],
+     [
+      5,
+      2.4313195000407255
+     ],
+     [
+      8,
+      2.3548275873112234
+     ]
+    ]
+   }
+  },
+  {
+   "id": "ideal",
+   "what": "Work of a stage for argon without the residual part of its equation",
+   "against": "the closed formula for an ideal gas with cp = 5/2 R, in 1,000 random stages",
+   "value": 5.728750807065808e-14,
+   "limit": 1e-12,
+   "result": "largest difference 5.7 · 10^-14"
+  },
+  {
+   "id": "second-law",
+   "what": "Work at the shaft",
+   "against": "the least work that the second law allows, in 2,664 random compressors of the six gases over the whole range of the sliders",
+   "value": 0,
+   "limit": 1e-9,
+   "result": "never below it; the closest of them needs 0.2% more",
+   "extra": {
+    "tried": 3000,
+    "ran": 2664
+   }
+  },
+  {
+   "id": "balance",
+   "what": "Work at the shaft minus the heat taken away",
+   "against": "the enthalpy that the gas gains between the inlet and the delivery, the same compressors",
+   "value": 1.725406736455496e-15,
+   "limit": 1e-12,
+   "result": "largest difference 1.7 · 10^-15 of the work"
+  },
+  {
+   "id": "vapour",
+   "what": "Vapour pressure of carbon dioxide from the short equation",
+   "against": "CoolProp 8.1.0, which finds it from the equation of state: 8 temperatures from 0 to 30.35 °C",
+   "href": "https://doi.org/10.1021/ie4033999",
+   "value": 0.000009882480247025427,
+   "limit": 0.00002,
+   "result": "within 0.0010%"
+  }
+ ],
  "wind-solar-fuel": [
   {
    "id": "betz",

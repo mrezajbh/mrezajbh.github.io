@@ -4,6 +4,7 @@
 // 2. The reaction systems of the page converge over their whole range of inputs.
 // 3. Inputs without an answer are refused.
 // 4. The cost data of the page "Levelized cost" are complete, and its formula behaves as it must.
+// 5. The page "Gas compression" gives a result or a reason for every setting of its sliders, and obeys the second law.
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
@@ -11,6 +12,7 @@ import {allChecks} from "./checks.mjs";
 import {equilibrium, reaction} from "../src/tools/equilibrium.js";
 import {SYSTEMS} from "../src/tools/equilibrium-ui.js";
 import {annuity, levelized, fromTable} from "../src/tools/cost.js";
+import {gas, compressor} from "../src/tools/gas.js";
 
 const stored = JSON.parse(fs.readFileSync(new URL("../assets/data/checks.json", import.meta.url), "utf8"));
 const fresh = allChecks();
@@ -97,4 +99,58 @@ test("levelized cost: inputs without an answer are refused", () => {
   const x = {...fromTable(COST.tech.wind, 2), rate: 0.07};
   for (const bad of [{hours: 0}, {hours: 9000}, {lifetime: 0}, {lifetime: NaN}, {rate: -1}, {rate: Infinity}, {investment: -1}, {efficiency: 0}, {price: -5}, {fom: NaN}])
     assert.throws(() => levelized({...x, ...bad}), RangeError, JSON.stringify(bad));
+});
+
+const EOS = JSON.parse(fs.readFileSync(new URL("../assets/data/gas-eos.json", import.meta.url), "utf8")).gases;
+
+test("gas compression: every setting of the sliders gives a result or a reason", () => {
+  let runs = 0, results = 0;
+  for (const [k, g] of Object.entries(EOS)) {
+    const G = gas(g);
+    for (const p1 of [1, 20, 500]) for (const ratio of [1.01, 3, 50, 1000]) for (const T1 of [273.15, 300.15, 373.15]) for (const Tcool of [273.15, 313.15, 373.15]) for (const N of [1, 3, 8]) for (const eta of [0.4, 0.8, 1]) {
+      const p2 = Math.min(1000, p1 * ratio), c = compressor(G, {p1: p1 * 1e5, p2: p2 * 1e5, T1, Tcool, stages: N, eta}), at = `${k}: ${p1} to ${p2} bar, ${T1} K, coolers ${Tcool} K, ${N} stages, efficiency ${eta}`;
+      runs++;
+      if (c.error) {                                                   // only two reasons, and a liquid only for the gas with a critical temperature above 0 °C
+        assert.ok(c.error === "hot" || (c.error === "liquid" && k === "carbon-dioxide" && c.vapourPressure > 0), at);
+        continue;
+      }
+      results++;
+      assert.equal(c.rows.length, N, at);
+      assert.ok(c.work > 0 && c.heat >= 0 && c.work >= c.least - 1e-9 * c.work, at);       // equal, up to rounding, for one stage without losses and without cooling
+      for (const r of c.rows) {
+        for (const x of [r.work, r.heat, r.out.rho, r.inlet.Z, r.isentropic.T]) assert.ok(Number.isFinite(x), at);
+        assert.ok(r.out.T <= g.Tmax && r.out.T >= r.isentropic.T - 1e-9, at);
+        assert.ok(r.out.s >= r.inlet.s - 1e-9 * g.R, "the entropy fell in a stage, " + at);
+      }
+    }
+  }
+  assert.ok(runs === 6 * 972 && results > 2500, `${results} results in ${runs} runs`);
+});
+
+test("gas compression: carbon dioxide is refused where it would be a liquid, and computed above its critical temperature", () => {
+  const G = gas(EOS["carbon-dioxide"]);
+  assert.equal(G.state(293.15, 70e5), null);                          // at 20 °C the vapour pressure is 57.3 bar
+  assert.ok(G.state(293.15, 50e5).rho > 0);
+  assert.ok(G.state(313.15, 150e5).rho > 0);                          // above 31 °C there is one fluid at every pressure
+  const cold = compressor(G, {p1: 1e5, p2: 150e5, T1: 300.15, Tcool: 298.15, stages: 4, eta: 0.8});
+  assert.equal(cold.error, "liquid"); assert.equal(cold.stage, 4);
+  assert.ok(Math.abs(cold.vapourPressure / 1e5 - 64.3) < 0.1);
+  assert.equal(compressor(G, {p1: 1e5, p2: 150e5, T1: 300.15, Tcool: 313.15, stages: 4, eta: 0.8}).error, undefined);
+});
+
+test("gas compression: without losses, more stages need less work and never less than the least work", () => {
+  for (const [k, g] of Object.entries(EOS)) {
+    const G = gas(g); let last = Infinity;
+    for (let N = 2; N <= 8; N++) {
+      const c = compressor(G, {p1: 1e5, p2: 20e5, T1: 313.15, Tcool: 313.15, stages: N, eta: 1});    // 20 bar: two stages stay under 500 K, the limit for carbon monoxide
+      assert.ok(!c.error && c.work < last && c.work > c.least, `${k}, ${N} stages`); last = c.work;
+    }
+  }
+});
+
+test("gas compression: inputs without an answer are refused", () => {
+  const G = gas(EOS.hydrogen), ok = {p1: 20e5, p2: 350e5, T1: 300, Tcool: 300, stages: 3, eta: 0.56};
+  assert.ok(compressor(G, ok).work > 0);
+  for (const bad of [{p2: 20e5}, {p2: 10e5}, {p1: 0}, {p2: 2e8}, {T1: 200}, {Tcool: 1200}, {T1: NaN}, {stages: 0}, {stages: 2.5}, {eta: 0}, {eta: 1.2}, {eta: NaN}])
+    assert.throws(() => compressor(G, {...ok, ...bad}), RangeError, JSON.stringify(bad));
 });

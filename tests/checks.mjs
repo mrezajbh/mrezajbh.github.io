@@ -8,6 +8,7 @@ import {fileURLToPath} from "node:url";
 import {equilibrium, reaction, gRT, R, P_REF} from "../src/tools/equilibrium.js";
 import {SPECIES} from "../src/tools/thermo.js";
 import {annuity, levelized, fromTable, LHV_H2} from "../src/tools/cost.js";
+import {gas, stage, compressor} from "../src/tools/gas.js";
 import * as B from "../src/bench/models.js";
 import {DH_REV} from "../src/bench/units.js";
 import {TURB, DK1} from "../src/bench/measured.js";
@@ -316,7 +317,59 @@ export function windSolarChecks() {
   ];
 }
 
-export const allChecks = () => ({"reaction-equilibrium": equilibriumChecks(), "ammonia-plant": plantChecks(), "levelized-cost": costChecks(),
+// The page "Gas compression": the model against CoolProp, which evaluates the same equations of state with its own code,
+// against a record of the US Department of Energy, against the closed formula for an ideal gas, and against the second law.
+const DOE = "https://www.hydrogen.energy.gov/pdfs/9013_energy_requirements_for_hydrogen_gas_compression.pdf", COOLPROP = "https://doi.org/10.1021/ie4033999";
+const RECORD = [1.05, 1.15, 1.35, 1.47, 1.02];   // kWh/kg at 300 K: from 20 bar to 350, 440, 700 and 880 bar, and from 1 atm to 20 bar (record 9013; its introduction says 1.36 for 700 bar)
+export function gasChecks() {
+  const eos = json("../assets/data/gas-eos.json").gases, ref = json("./data/gas-coolprop.json"), rnd = random(23), keys = Object.keys(eos);
+  let rho = 0, hs = 0, nStates = 0, work = 0, temp = 0, nStages = 0, tw = 0, tq = 0, nTrains = 0, vap = 0, nVap = 0;
+  for (const k of keys) {
+    const G = gas(eos[k]), r = ref.gases[k];
+    for (const [T, p, d, h, sm] of r.states) { const st = G.state(T, p); nStates++;
+      rho = Math.max(rho, Math.abs(st.rho / d - 1)); hs = Math.max(hs, Math.abs(st.h - h) / (G.R * T), Math.abs(st.s - sm) / G.R); }
+    for (const [T1, p1, p2, eta, T2s, T2, w] of r.stages) { const x = stage(G, G.state(T1, p1), p2, eta); nStages++;
+      work = Math.max(work, Math.abs(x.work / w - 1)); temp = Math.max(temp, Math.abs(x.isentropic.T - T2s), Math.abs(x.out.T - T2)); }
+    for (const [T1, Tcool, p1, p2, N, eta, w, q] of r.trains) { const c = compressor(G, {p1, p2, T1, Tcool, stages: N, eta}); nTrains++;
+      tw = Math.max(tw, Math.abs(c.work / w - 1)); tq = Math.max(tq, Math.abs(c.heat - q) / w); }
+    for (const [T, ps] of r.saturation || []) { vap = Math.max(vap, Math.abs(G.vapourPressure(T) / ps - 1)); nVap++; }
+  }
+  // work of compression at a constant 300 K: (h2 - h1) - T (s2 - s1)
+  const H = gas(eos.hydrogen), iso = ref.isothermal_hydrogen.map(([T, p1, p2]) => { const a = H.state(T, p1), b = H.state(T, p2); return ((b.h - a.h) - T * (b.s - a.s)) / H.M / 3.6e6; });
+  const doe = Math.max(...iso.map((w, i) => Math.abs(w / RECORD[i] - 1)));
+  // the station of the record: 20 to 440 bar at 300 K with its isentropic efficiency of 56% and its motor efficiency of 92%. The record gives no number of stages.
+  const station = [2, 3, 4, 5, 8].map(N => [N, compressor(H, {p1: 2e6, p2: 4.4e7, T1: 300, Tcool: 300, stages: N, eta: 0.56}).work / 3.6e6 / 0.92]);
+  // argon is an ideal gas of single atoms once the residual part of its equation is left out: cp = 5/2 R, so the work of a stage has a closed formula
+  const A = gas(eos.argon, true); let closed = 0, nIdeal = 0;
+  for (; nIdeal < 1000; nIdeal++) { const T1 = between(rnd, 273.15, 373.15), p1 = 1e5 * 10 ** between(rnd, 0, 2.5), ratio = between(rnd, 1.1, 3), eta = between(rnd, 0.7, 1);   // the outlet stays under 700 K, the limit for argon
+    const x = stage(A, A.state(T1, p1), p1 * ratio, eta), cp = 2.5 * A.R; closed = Math.max(closed, Math.abs(x.work / (cp * T1 * (ratio ** (A.R / cp) - 1) / eta / A.M) - 1)); }
+  // random compressors over the whole range of the sliders: the second law and the energy balance
+  let below = -Infinity, closest = Infinity, balance = 0, ran = 0, tried = 0;
+  for (const k of keys) { const G = gas(eos[k]);
+    for (let i = 0; i < 500; i++) { const p1 = 10 ** between(rnd, 0, Math.log10(500)), p2 = p1 * 10 ** between(rnd, 0.03, Math.log10(1000 / p1));
+      const c = compressor(G, {p1: p1 * 1e5, p2: p2 * 1e5, T1: between(rnd, 273.15, 373.15), Tcool: between(rnd, 273.15, 373.15), stages: 1 + Math.floor(8 * rnd()), eta: between(rnd, 0.4, 1)}); tried++;
+      if (c.error) continue; ran++;
+      below = Math.max(below, (c.least - c.work) / c.work); if (c.least > 0) closest = Math.min(closest, c.work / c.least - 1);
+      balance = Math.max(balance, Math.abs((c.work - c.heat) - (c.last.h - c.first.h) / G.M) / c.work); } }
+  return [
+    {id: "states", what: "Density, enthalpy and entropy of the six gases", against: `${ref.program} with the same equations of state: ${num(nStates)} states between 0 °C and the upper temperature of each equation, 0.1 to 1,000 bar`, href: COOLPROP,
+      value: Math.max(rho, hs), limit: 1e-9, result: `largest difference ${sci(rho)} of the density, ${sci(hs)} of the enthalpy over RT and of the entropy over R`, extra: {states: nStates, stages: nStages, trains: nTrains}},
+    {id: "stages", what: "Work and outlet temperature of one stage", against: `${ref.program}: ${num(nStages)} stages from 0 to 60 °C and 1 to 350 bar at the inlet, pressure ratios 1.5 to 4, isentropic efficiency 100% and 75%`, href: COOLPROP,
+      value: work, limit: 1e-7, result: `work within ${sci(work)}, outlet temperature within ${sci(temp)} K`},
+    {id: "trains", what: "Work and heat of whole compressors with coolers", against: `the same chain of stages and coolers computed with ${ref.program} alone: ${num(nTrains)} compressors of 2, 3 and 5 stages, up to 1,000 bar`, href: COOLPROP,
+      value: Math.max(tw, tq), limit: 1e-7, result: `work within ${sci(tw)}, heat within ${sci(tq)} of the work`},
+    {id: "doe", what: "Least work to compress hydrogen at a constant 300 K", against: `record 9013 of the hydrogen program of the US Department of Energy (2009): ${RECORD.slice(0, 4).join(", ")} kWh/kg from 20 bar to 350, 440, 700 and 880 bar, and ${RECORD[4]} from 1 atm to 20 bar`, href: DOE,
+      value: doe, limit: 0.02, result: `${iso.map(w => w.toFixed(3)).join(", ")} kWh/kg: up to ${(100 * doe).toFixed(1)}% above the record, which gives three digits`, extra: {work: iso, record: RECORD, station}},
+    {id: "ideal", what: "Work of a stage for argon without the residual part of its equation", against: `the closed formula for an ideal gas with cp = 5/2 R, in ${num(nIdeal)} random stages`, value: closed, limit: 1e-12, result: `largest difference ${sci(closed)}`},
+    {id: "second-law", what: "Work at the shaft", against: `the least work that the second law allows, in ${num(ran)} random compressors of the six gases over the whole range of the sliders`, value: Math.max(0, below), limit: 1e-9,
+      result: `never below it; the closest of them needs ${(100 * closest).toFixed(1)}% more`, extra: {tried, ran}},
+    {id: "balance", what: "Work at the shaft minus the heat taken away", against: "the enthalpy that the gas gains between the inlet and the delivery, the same compressors", value: balance, limit: 1e-12, result: `largest difference ${sci(balance)} of the work`},
+    {id: "vapour", what: "Vapour pressure of carbon dioxide from the short equation", against: `${ref.program}, which finds it from the equation of state: ${nVap} temperatures from 0 to 30.35 °C`, href: COOLPROP,
+      value: vap, limit: 2e-5, result: `within ${(100 * vap).toFixed(4)}%`},
+  ];
+}
+
+export const allChecks = () => ({"reaction-equilibrium": equilibriumChecks(), "ammonia-plant": plantChecks(), "levelized-cost": costChecks(), "gas-compression": gasChecks(),
   "wind-solar-fuel": windSolarChecks(), "pem-electrolyzer": electrolyzerChecks(), "pem-fuel-cell": fuelCellChecks(), "microwave-plasma-co2": microwaveChecks(),
   "gliding-arc-co2": glidingArcChecks(), "dbd-plasma-ammonia": dbdChecks(), "co2-capture-minimum-work": captureChecks()});
 

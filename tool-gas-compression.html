@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f3f4f6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1114" media="(prefers-color-scheme: dark)">
+<script>(function(d){d.classList.replace("no-js","js");try{var t=localStorage.getItem("theme");if(t==="dark"||t==="light")d.dataset.theme=t}catch(e){}})(document.documentElement)</script>
+<title>Gas compression calculator: work and power for hydrogen, CO2 and four more gases · Mohammadreza Jahanbakhsh</title>
+<meta name="description" content="Gas compression calculator in the browser: work, power, outlet temperatures and cooling of a compressor of several stages with coolers, for hydrogen, nitrogen, methane, carbon monoxide, argon and CO2 up to 1,000 bar, from the reference equations of state. Checked against CoolProp and a record of the US Department of Energy.">
+<link rel="canonical" href="https://mrezajbh.dk/tool-gas-compression.html">
+<meta property="og:url" content="https://mrezajbh.dk/tool-gas-compression.html">
+<meta property="og:site_name" content="Mohammadreza Jahanbakhsh">
+<meta property="og:title" content="Gas compression calculator: work and power for hydrogen, CO2 and four more gases · Mohammadreza Jahanbakhsh">
+<meta property="og:description" content="Gas compression calculator in the browser: work, power, outlet temperatures and cooling of a compressor of several stages with coolers, for hydrogen, nitrogen, methane, carbon monoxide, argon and CO2 up to 1,000 bar, from the reference equations of state. Checked against CoolProp and a record of the US Department of Energy.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://mrezajbh.dk/assets/img/photo.jpg">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48 64x64 128x128 256x256">
+<link rel="icon" href="assets/img/favicon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="alternate" type="application/atom+xml" title="Posts by Mohammadreza Jahanbakhsh" href="feed.xml">
+<link rel="preload" href="assets/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css">
+<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@type": "WebPage",
+ "@id": "https://mrezajbh.dk/tool-gas-compression.html",
+ "url": "https://mrezajbh.dk/tool-gas-compression.html",
+ "name": "Gas compression",
+ "description": "Gas compression calculator in the browser: work, power, outlet temperatures and cooling of a compressor of several stages with coolers, for hydrogen, nitrogen, methane, carbon monoxide, argon and CO2 up to 1,000 bar, from the reference equations of state. Checked against CoolProp and a record of the US Department of Energy.",
+ "isPartOf": {
+  "@type": "WebSite",
+  "@id": "https://mrezajbh.dk/#website",
+  "name": "Mohammadreza Jahanbakhsh",
+  "url": "https://mrezajbh.dk/"
+ },
+ "mainEntity": {
+  "@type": "Person",
+  "@id": "https://mrezajbh.dk/#person",
+  "name": "Mohammadreza Jahanbakhsh",
+  "url": "https://mrezajbh.dk/"
+ }
+}</script>
+<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "Tools",
+   "item": "https://mrezajbh.dk/tools.html"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "Gas compression"
+  }
+ ]
+}</script>
+</head>
+<body data-page="tool" data-id="gas-compression">
+<a class="skip" href="#main">Skip to content</a>
+<header class="hdr" id="hdr"><!--pre--><div class="in">
+ <a class="logo" href="index.html" aria-label="Mohammadreza Jahanbakhsh, home page"><img src="assets/img/favicon.svg" alt="" width="36" height="36"><span class="fn">Mohammadreza Jahanbakhsh</span><span class="sn">M. Jahanbakhsh</span></a>
+ <nav class="nav" id="nav" aria-label="Main"><a href="index.html" class="home">Home</a><a href="research.html">Research</a><a href="projects.html">Projects</a><a href="tools.html" aria-current="page">Tools</a><a href="publications.html">Publications</a><a href="literature.html">Literature</a><a href="designs.html">CAD lab</a><a href="posts.html">Posts</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="cv.html">CV</a></nav>
+ <button class="srch" type="button" data-search="" aria-haspopup="dialog" aria-keyshortcuts="/ Control+K" aria-label="Search this website" title="Search (press /)"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.7" cy="8.7" r="5.5"></circle><path d="m12.8 12.8 4.6 4.6"></path></svg></button>
+ <button class="mode" type="button" aria-label="Switch between light and dark"><svg class="moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.6 12.2A7 7 0 0 1 7.8 3.4a7 7 0 1 0 8.8 8.8Z"></path></svg><svg class="sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.6"></circle><path d="M10 1.8v2M10 16.2v2M1.8 10h2M16.2 10h2M4.2 4.2l1.4 1.4M14.4 14.4l1.4 1.4M4.2 15.8l1.4-1.4M14.4 5.6l1.4-1.4"></path></svg></button>
+ <button class="menu" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menu"><span></span><span></span><span></span></button>
+</div><!--/pre--></header>
+<main id="main">
+<header class="page-hd"><div class="wrap">
+ <a class="tl-up" href="tools.html"><svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg> All tools</a>
+ <h1>Gas compression</h1>
+ <p class="lede">The electricity that a compressor of several stages with coolers needs for a kg of hydrogen, nitrogen, methane, carbon monoxide, argon or CO<sub>2</sub>, up to 1,000 bar. The gas follows its reference equation of state, not the ideal gas law.</p>
+</div></header>
+<div class="sec tight"><div class="wrap">
+ <div class="tl" id="tool" data-tool="gas" data-live><p class="tl-wait">The calculator loads here. It needs JavaScript.</p></div>
+ <div class="tl-more">
+<section class="wide" id="method"><h2>How it is computed</h2>
+ <p>A reference equation of state gives the Helmholtz energy <i>a</i> of a gas as a function of its temperature <i>T</i> and its density <i>ρ</i>. It has two parts: <i>α</i>° is the ideal gas and <i>α</i><sup>r</sup>, the residual part, holds everything that makes the gas real. Both are written in the reduced density <i>δ</i> and the inverse reduced temperature <i>τ</i>; <i>ρ</i><sub>r</sub> and <i>T</i><sub>r</sub> are the density and the temperature at the critical point.</p>
+ <div class="mdl-eq"><div class="eq"><math displaystyle="true"><mfrac><mrow><mi>a</mi></mrow><mrow><mi>R</mi><mi>T</mi></mrow></mfrac><mo>=</mo><msup><mi>α</mi><mo>°</mo></msup><mo>+</mo><msup><mi>α</mi><mi mathvariant="normal">r</mi></msup></math><math displaystyle="true"><mspace width="1.4em"/><mi>δ</mi><mo>=</mo><mfrac><mrow><mi>ρ</mi></mrow><mrow><msub><mrow><mi>ρ</mi></mrow><mrow><mi mathvariant="normal">r</mi></mrow></msub></mrow></mfrac></math><math displaystyle="true"><mspace width="1.4em"/><mi>τ</mi><mo>=</mo><mfrac><mrow><msub><mrow><mi>T</mi></mrow><mrow><mi mathvariant="normal">r</mi></mrow></msub></mrow><mrow><mi>T</mi></mrow></mfrac></math></div></div>
+ <p>Pressure, enthalpy and entropy follow from the derivatives of the two parts; a subscript means the derivative by that variable.</p>
+ <div class="mdl-eq"><div class="eq"><math displaystyle="true"><mi>p</mi><mo>=</mo><mi>ρ</mi><mi>R</mi><mi>T</mi><mrow><mo>(</mo><mn>1</mn><mo>+</mo><mi>δ</mi><msubsup><mi>α</mi><mi>δ</mi><mi mathvariant="normal">r</mi></msubsup><mo>)</mo></mrow></math></div><div class="eq"><math displaystyle="true"><mfrac><mrow><mi>h</mi></mrow><mrow><mi>R</mi><mi>T</mi></mrow></mfrac><mo>=</mo><mn>1</mn><mo>+</mo><mi>τ</mi><mrow><mo>(</mo><msubsup><mi>α</mi><mi>τ</mi><mo>°</mo></msubsup><mo>+</mo><msubsup><mi>α</mi><mi>τ</mi><mi mathvariant="normal">r</mi></msubsup><mo>)</mo></mrow><mo>+</mo><mi>δ</mi><msubsup><mi>α</mi><mi>δ</mi><mi mathvariant="normal">r</mi></msubsup></math><math displaystyle="true"><mspace width="1.4em"/><mfrac><mrow><mi>s</mi></mrow><mrow><mi>R</mi></mrow></mfrac><mo>=</mo><mi>τ</mi><mrow><mo>(</mo><msubsup><mi>α</mi><mi>τ</mi><mo>°</mo></msubsup><mo>+</mo><msubsup><mi>α</mi><mi>τ</mi><mi mathvariant="normal">r</mi></msubsup><mo>)</mo></mrow><mo>−</mo><msup><mi>α</mi><mo>°</mo></msup><mo>−</mo><msup><mi>α</mi><mi mathvariant="normal">r</mi></msup></math></div></div>
+ <p>The residual parts of the six equations have between 12 and 42 terms. Their coefficients are copied from the fluid files of CoolProp (source 8). Where an input is a pressure, the page finds the density that gives it with Newton’s method. The compressibility factor in the table of the stages is <i>p</i>/(<i>ρRT</i>), the bracket of the equation of the pressure; it is 1 for an ideal gas.</p>
+ <p>A stage takes the gas from the pressure <i>p</i><sub>1</sub> to <i>p</i><sub>2</sub>. Without losses the entropy <i>s</i> would stay the same, which fixes an outlet temperature <i>T</i><sub>2s</sub>:</p>
+ <div class="mdl-eq"><div class="eq"><math displaystyle="true"><mi>s</mi><mrow><mo>(</mo><msub><mi>T</mi><mrow><mn>2</mn><mi mathvariant="normal">s</mi></mrow></msub><mo>,</mo><msub><mrow><mi>p</mi></mrow><mrow><mn>2</mn></mrow></msub><mo>)</mo></mrow><mo>=</mo><mi>s</mi><mrow><mo>(</mo><msub><mrow><mi>T</mi></mrow><mrow><mn>1</mn></mrow></msub><mo>,</mo><msub><mrow><mi>p</mi></mrow><mrow><mn>1</mn></mrow></msub><mo>)</mo></mrow></math></div></div>
+ <p>The real stage needs the work <i>w</i>: the work without losses divided by the isentropic efficiency <i>η</i><sub>s</sub>. No heat leaves the stage, so all of this work stays in the gas, which fixes the real outlet temperature <i>T</i><sub>2</sub>:</p>
+ <div class="mdl-eq"><div class="eq"><math displaystyle="true"><mi>w</mi><mo>=</mo><mfrac><mrow><mi>h</mi><mrow><mo>(</mo><msub><mi>T</mi><mrow><mn>2</mn><mi mathvariant="normal">s</mi></mrow></msub><mo>,</mo><msub><mrow><mi>p</mi></mrow><mrow><mn>2</mn></mrow></msub><mo>)</mo></mrow><mo>−</mo><mi>h</mi><mrow><mo>(</mo><msub><mrow><mi>T</mi></mrow><mrow><mn>1</mn></mrow></msub><mo>,</mo><msub><mrow><mi>p</mi></mrow><mrow><mn>1</mn></mrow></msub><mo>)</mo></mrow></mrow><mrow><msub><mrow><mi>η</mi></mrow><mrow><mi mathvariant="normal">s</mi></mrow></msub></mrow></mfrac></math><math displaystyle="true"><mo>=</mo><mi>h</mi><mrow><mo>(</mo><msub><mrow><mi>T</mi></mrow><mrow><mn>2</mn></mrow></msub><mo>,</mo><msub><mrow><mi>p</mi></mrow><mrow><mn>2</mn></mrow></msub><mo>)</mo></mrow><mo>−</mo><mi>h</mi><mrow><mo>(</mo><msub><mrow><mi>T</mi></mrow><mrow><mn>1</mn></mrow></msub><mo>,</mo><msub><mrow><mi>p</mi></mrow><mrow><mn>1</mn></mrow></msub><mo>)</mo></mrow></math></div></div>
+ <p>With <i>N</i> stages, every stage has the same pressure ratio:</p>
+ <div class="mdl-eq"><div class="eq"><math displaystyle="true"><mfrac><mrow><msub><mrow><mi>p</mi></mrow><mrow><mn>2</mn></mrow></msub></mrow><mrow><msub><mrow><mi>p</mi></mrow><mrow><mn>1</mn></mrow></msub></mrow></mfrac><mo>=</mo><msup><mrow><mrow><mo>(</mo><mfrac><mrow><msub><mrow><mi>p</mi></mrow><mrow><mi mathvariant="normal">out</mi></mrow></msub></mrow><mrow><msub><mrow><mi>p</mi></mrow><mrow><mi mathvariant="normal">in</mi></mrow></msub></mrow></mfrac><mo>)</mo></mrow></mrow><mrow><mfrac><mn>1</mn><mi>N</mi></mfrac></mrow></msup></math></div></div>
+ <p>After each stage a cooler brings the gas to the temperature you set, at the pressure of that stage. A gas that leaves a stage colder than that passes unchanged. The electricity is the sum of the work of the stages divided by the efficiency of the motor.</p>
+ <p>The second law sets a least work between the gas at the inlet and the gas that is delivered, when heat can only be given off at the temperature <i>T</i><sub>c</sub> of the coolers:</p>
+ <div class="mdl-eq"><div class="eq"><math displaystyle="true"><msub><mrow><mi>w</mi></mrow><mrow><mi mathvariant="normal">min</mi></mrow></msub><mo>=</mo><mrow><mo>(</mo><msub><mrow><mi>h</mi></mrow><mrow><mi mathvariant="normal">out</mi></mrow></msub><mo>−</mo><msub><mrow><mi>h</mi></mrow><mrow><mi mathvariant="normal">in</mi></mrow></msub><mo>)</mo></mrow><mo>−</mo><msub><mrow><mi>T</mi></mrow><mrow><mi mathvariant="normal">c</mi></mrow></msub><mrow><mo>(</mo><msub><mrow><mi>s</mi></mrow><mrow><mi mathvariant="normal">out</mi></mrow></msub><mo>−</mo><msub><mrow><mi>s</mi></mrow><mrow><mi mathvariant="normal">in</mi></mrow></msub><mo>)</mo></mrow></math></div></div>
+ <p>If the inlet has the temperature of the coolers, this is the work of compression at constant temperature without losses. The record of the US Department of Energy (source 7) calls it the theoretical energy.</p>
+ <p>The page opens with the case of that record: hydrogen that is made at 20 bar and 300 K (here 27 °C) and compressed to 350 bar, with the isentropic efficiency of about 56% and the motor efficiency of 92% that the record gives for stations of 1,000 kg a day. The record does not give the number of stages. Three stages, and coolers at the inlet temperature, are choices of this page.</p></section>
+<section class="wide" id="gases"><h2>The six equations of state</h2>
+ <div class="lc-tw"><table class="lc-t ck" role="table"><caption class="vh">The six gases and their equations of state</caption><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Gas</th><th scope="col" role="columnheader">Equation of state</th><th scope="col" role="columnheader">Used here up to</th><th scope="col" role="columnheader">Uncertainty of the density that its paper states</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">Hydrogen (H<sub>2</sub>)</th><td role="cell" data-l="Equation of state"><a href="https://doi.org/10.1063/1.3160306">Leachman, Jacobsen, Penoncello and Lemmon (2009)</a></td><td role="cell" data-l="Used here up to">727 °C</td><td role="cell" data-l="Uncertainty of the density">0.04% between 250 and 450 K up to 3,000 bar</td></tr><tr role="row"><th scope="row" role="rowheader">Nitrogen (N<sub>2</sub>)</th><td role="cell" data-l="Equation of state"><a href="https://doi.org/10.1063/1.1349047">Span, Lemmon, Jacobsen, Wagner and Yokozeki (2000)</a></td><td role="cell" data-l="Used here up to">727 °C</td><td role="cell" data-l="Uncertainty of the density">0.02% below 300 bar, up to 0.6% at very high pressures</td></tr><tr role="row"><th scope="row" role="rowheader">Methane (CH<sub>4</sub>)</th><td role="cell" data-l="Equation of state"><a href="https://doi.org/10.1063/1.555898">Setzmann and Wagner (1991)</a></td><td role="cell" data-l="Used here up to">352 °C</td><td role="cell" data-l="Uncertainty of the density">0.03% below 120 bar and 350 K, 0.03% to 0.15% above</td></tr><tr role="row"><th scope="row" role="rowheader">Carbon monoxide (CO)</th><td role="cell" data-l="Equation of state"><a href="https://doi.org/10.1021/je050186n">Lemmon and Span (2006)</a></td><td role="cell" data-l="Used here up to">227 °C</td><td role="cell" data-l="Uncertainty of the density">typically 0.2% up to 300 bar and 0.5% above, for the 20 equations of that paper</td></tr><tr role="row"><th scope="row" role="rowheader">Argon (Ar)</th><td role="cell" data-l="Equation of state"><a href="https://doi.org/10.1063/1.556037">Tegeler, Span and Wagner (1999)</a></td><td role="cell" data-l="Used here up to">427 °C</td><td role="cell" data-l="Uncertainty of the density">below 0.02% up to 120 bar and 340 K, below 0.03% up to 300 bar between 235 and 520 K</td></tr><tr role="row"><th scope="row" role="rowheader">Carbon dioxide (CO<sub>2</sub>)</th><td role="cell" data-l="Equation of state"><a href="https://doi.org/10.1063/1.555991">Span and Wagner (1996)</a></td><td role="cell" data-l="Used here up to">827 °C</td><td role="cell" data-l="Uncertainty of the density">0.03% to 0.05% up to 300 bar and 523 K</td></tr></tbody></table></div>
+ <p class="note">The upper temperatures are those that the papers state; for carbon monoxide it is the limit in the fluid file of CoolProp. All six equations reach 1,000 bar. Hydrogen means normal hydrogen, with 25% para-hydrogen, as in the record of the Department of Energy.</p></section>
+<section class="wide" id="checks"><h2>Checks</h2>
+ <div class="lc-tw"><table class="lc-t ck" role="table"><caption class="vh">How this tool was checked</caption><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">What</th><th scope="col" role="columnheader">Compared with</th><th scope="col" role="columnheader">Result</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">Density, enthalpy and entropy of the six gases</th><td role="cell" data-l="Compared with"><a href="https://doi.org/10.1021/ie4033999">CoolProp 8.1.0 with the same equations of state: 728 states between 0 °C and the upper temperature of each equation, 0.1 to 1,000 bar</a></td><td role="cell" data-l="Result">largest difference 7.4 · 10<sup>−13</sup> of the density, 1.6 · 10<sup>−12</sup> of the enthalpy over RT and of the entropy over R</td></tr><tr role="row"><th scope="row" role="rowheader">Work and outlet temperature of one stage</th><td role="cell" data-l="Compared with"><a href="https://doi.org/10.1021/ie4033999">CoolProp 8.1.0: 1,188 stages from 0 to 60 °C and 1 to 350 bar at the inlet, pressure ratios 1.5 to 4, isentropic efficiency 100% and 75%</a></td><td role="cell" data-l="Result">work within 7.0 · 10<sup>−9</sup>, outlet temperature within 5.2 · 10<sup>−7</sup> K</td></tr><tr role="row"><th scope="row" role="rowheader">Work and heat of whole compressors with coolers</th><td role="cell" data-l="Compared with"><a href="https://doi.org/10.1021/ie4033999">the same chain of stages and coolers computed with CoolProp 8.1.0 alone: 679 compressors of 2, 3 and 5 stages, up to 1,000 bar</a></td><td role="cell" data-l="Result">work within 1.4 · 10<sup>−9</sup>, heat within 3.7 · 10<sup>−9</sup> of the work</td></tr><tr role="row"><th scope="row" role="rowheader">Least work to compress hydrogen at a constant 300 K</th><td role="cell" data-l="Compared with"><a href="https://www.hydrogen.energy.gov/pdfs/9013_energy_requirements_for_hydrogen_gas_compression.pdf">record 9013 of the hydrogen program of the US Department of Energy (2009): 1.05, 1.15, 1.35, 1.47 kWh/kg from 20 bar to 350, 440, 700 and 880 bar, and 1.02 from 1 atm to 20 bar</a></td><td role="cell" data-l="Result">1.053, 1.151, 1.368, 1.486, 1.029 kWh/kg: up to 1.3% above the record, which gives three digits</td></tr><tr role="row"><th scope="row" role="rowheader">Work of a stage for argon without the residual part of its equation</th><td role="cell" data-l="Compared with">the closed formula for an ideal gas with cp = 5/2 R, in 1,000 random stages</td><td role="cell" data-l="Result">largest difference 5.7 · 10<sup>−14</sup></td></tr><tr role="row"><th scope="row" role="rowheader">Work at the shaft</th><td role="cell" data-l="Compared with">the least work that the second law allows, in 2,664 random compressors of the six gases over the whole range of the sliders</td><td role="cell" data-l="Result">never below it; the closest of them needs 0.2% more</td></tr><tr role="row"><th scope="row" role="rowheader">Work at the shaft minus the heat taken away</th><td role="cell" data-l="Compared with">the enthalpy that the gas gains between the inlet and the delivery, the same compressors</td><td role="cell" data-l="Result">largest difference 1.7 · 10<sup>−15</sup> of the work</td></tr><tr role="row"><th scope="row" role="rowheader">Vapour pressure of carbon dioxide from the short equation</th><td role="cell" data-l="Compared with"><a href="https://doi.org/10.1021/ie4033999">CoolProp 8.1.0, which finds it from the equation of state: 8 temperatures from 0 to 30.35 °C</a></td><td role="cell" data-l="Result">within 0.0010%</td></tr></tbody></table></div>
+ <p class="note">The checks are public and run again with every change of this website: <a href="https://github.com/mrezajbh/mrezajbh.github.io/tree/main/tests">tests on GitHub</a>.</p>
+ <p class="note">The record also quotes the delivery model HDSAM of the Department: a compression energy efficiency of 52% for stations that fill to 350 bar, which by the record corresponds to 2.23 kWh per kg for compression to 440 bar. For comparison, its theoretical energy to 440 bar, 1.15 kWh per kg, divided by 52% is 2.21 kWh per kg. The record names no number of stages, so this page cannot repeat the figure of the model. From 20 bar and 300 K to 440 bar, with the record’s isentropic efficiency of 56%, its motor efficiency of 92% and coolers at 300 K, this page gives 2.58 kWh per kg with three stages, 2.43 with five and 2.35 with eight.</p></section>
+<section id="limits"><h2>Limits</h2><ul>
+ <li>Pure, dry gases only. Mixtures such as air, natural gas or syngas, and water vapour, are not computed.</li>
+ <li>The isentropic efficiency is one number for all stages, and it is an input: the page does not predict it.</li>
+ <li>Every stage has the same pressure ratio, and the coolers have no pressure loss. For an ideal gas with a constant heat capacity that enters every stage at the same temperature, equal ratios need the least work. The page does not search for a better split for a real gas.</li>
+ <li>Only the work on the gas and the loss in the motor are counted. Leaks, friction in bearings and gears, and the power of the cooling system are not.</li>
+ <li>Oxygen is left out: its equation of state is stated valid up to 300 K only (source 9), and a compressor leaves that range.</li>
+ <li>CO<sub>2</sub> is computed as a gas or above its critical temperature of 31.0 °C. Below it, the page stops where a liquid would form. It takes the vapour pressure from a short equation in the fluid file of CoolProp, which the checks compare with the equation of state.</li>
+ <li>A result is shown only while every stage stays under the upper temperature of the equation of state.</li></ul></section>
+<section id="sources"><h2>Sources</h2><ol>
+ <li>Hydrogen: J. W. Leachman, R. T Jacobsen, S. G. Penoncello and E. W. Lemmon, <a href="https://doi.org/10.1063/1.3160306">Journal of Physical and Chemical Reference Data 38, 721–748 (2009)</a>.</li>
+ <li>Nitrogen: R. Span, E. W. Lemmon, R. T Jacobsen, W. Wagner and A. Yokozeki, <a href="https://doi.org/10.1063/1.1349047">Journal of Physical and Chemical Reference Data 29, 1361–1433 (2000)</a>.</li>
+ <li>Methane: U. Setzmann and W. Wagner, <a href="https://doi.org/10.1063/1.555898">Journal of Physical and Chemical Reference Data 20, 1061–1155 (1991)</a>.</li>
+ <li>Carbon monoxide: E. W. Lemmon and R. Span, <a href="https://doi.org/10.1021/je050186n">Journal of Chemical &amp; Engineering Data 51, 785–850 (2006)</a>.</li>
+ <li>Argon: Ch. Tegeler, R. Span and W. Wagner, <a href="https://doi.org/10.1063/1.556037">Journal of Physical and Chemical Reference Data 28, 779–850 (1999)</a>.</li>
+ <li>CO<sub>2</sub>: R. Span and W. Wagner, <a href="https://doi.org/10.1063/1.555991">Journal of Physical and Chemical Reference Data 25, 1509–1596 (1996)</a>.</li>
+ <li>US Department of Energy, Hydrogen and Fuel Cells Program Record 9013, <a href="https://www.hydrogen.energy.gov/pdfs/9013_energy_requirements_for_hydrogen_gas_compression.pdf">Energy requirements for hydrogen gas compression and liquefaction as related to vehicle storage needs</a>, M. Gardiner, 7 July 2009.</li>
+ <li>CoolProp, version 8.1.0: I. H. Bell, J. Wronski, S. Quoilin and V. Lemort, <a href="https://doi.org/10.1021/ie4033999">Industrial &amp; Engineering Chemistry Research 53, 2498–2508 (2014)</a>. The coefficients come from its <a href="https://github.com/CoolProp/CoolProp/tree/v8.1.0/dev/fluids">fluid files</a>, and it is the program of the checks.</li>
+ <li>Range of the equation of state of oxygen: R. B. Stewart, R. T Jacobsen and W. Wagner, <a href="https://doi.org/10.1063/1.555897">Journal of Physical and Chemical Reference Data 20, 917–1021 (1991)</a>.</li>
+ <li>Lower heating value of hydrogen: GRI-Mech 3.0, as in the <a href="tool-reaction-equilibrium.html#sources">equilibrium tool</a>.</li></ol></section>
+<section class="wide" id="related"><h2>Related on this website</h2>
+ <ul class="tl-rel"><li><a href="project-compressor-power-capex-python.html">Compressor power and CAPEX estimate in Python</a></li><li><a href="tool-pem-electrolyzer.html">Calculator: PEM electrolyzer</a></li><li><a href="tool-levelized-cost.html">Tool: levelized cost of hydrogen</a></li><li><a href="tool-co2-capture-minimum-work.html">Calculator: minimum work of CO<sub>2</sub> capture</a></li></ul></section>
+ </div>
+</div></div>
+</main>
+<footer class="ftr" id="ftr"><!--pre--><div class="wrap in">
+ <div><b>Mohammadreza Jahanbakhsh</b><br>PhD Fellow, University of Southern Denmark (SDU)<br>Sønderborg, Denmark</div>
+ <nav aria-label="Footer"><a href="index.html">Home</a><a href="research.html">Research</a><a href="projects.html">Projects</a><a href="tools.html">Tools</a><a href="publications.html">Publications</a><a href="literature.html">Literature</a><a href="designs.html">CAD lab</a><a href="posts.html">Posts</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="cv.html">CV</a></nav>
+ <nav aria-label="Profiles"><a href="https://www.linkedin.com/in/mohammadreza-jahanbakhsh-9972001a7" rel="me noopener">LinkedIn</a><a href="https://scholar.google.com/citations?user=gFLbyOYAAAAJ&amp;hl=en" rel="me noopener">Google Scholar</a><a href="https://orcid.org/0000-0001-5876-6189" rel="me noopener">ORCID</a><a href="https://www.researchgate.net/profile/Mohammad-Jahanbakhsh-2" rel="me noopener">ResearchGate</a><a href="https://github.com/mrezajbh" rel="me noopener">GitHub</a></nav>
+ <div class="fine">© 2026 Mohammadreza Jahanbakhsh. The CAD models are converted from the original STEP assemblies. Pictures rendered with Blender, live 3D with three.js.</div>
+</div><!--/pre--></footer>
+<script type="module" src="assets/js/site.js"></script>
+<script type="module" src="assets/js/tools.js"></script>
+</body>
+</html>

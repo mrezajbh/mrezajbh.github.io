@@ -990,6 +990,11 @@ html:has(.lb[open]){overflow:hidden}
 .b-tv summary{cursor:pointer;color:var(--mute);font-size:14px;font-weight:560;width:max-content;max-width:100%;padding:7px 0}
 .b-tv summary:hover{color:var(--ink)}
 .b-tv .tw{overflow-x:auto;margin:4px 0 8px}
+/* a table wider than its box: the side that hides columns is shaded (set by wideTables of src/tools/ui.js) */
+.b-tv .tw[data-more="r"]{box-shadow:inset -16px 0 12px -12px rgba(128,134,142,.5)}
+.b-tv .tw[data-more="l"]{box-shadow:inset 16px 0 12px -12px rgba(128,134,142,.5)}
+.b-tv .tw[data-more="lr"]{box-shadow:inset 16px 0 12px -12px rgba(128,134,142,.5),inset -16px 0 12px -12px rgba(128,134,142,.5)}
+.b-tv .tw[tabindex]:focus-visible{outline-offset:1px;border-radius:0}
 .b-tv .long{max-height:320px;overflow:auto;border-block:1px solid var(--line)}
 .b-tv table{border-collapse:collapse;min-width:100%;font-variant-numeric:tabular-nums;margin-bottom:10px}
 .b-tv caption{text-align:left;font-size:13.5px;color:var(--dim);padding:4px 0}
@@ -1496,10 +1501,12 @@ ol.b-src{margin:0;padding-left:20px;font-size:15px;color:var(--mute);max-width:1
 .tl-more p{margin:0 0 10px;max-width:74ch}.tl-more ul,.tl-more ol{margin:0;padding-left:1.15em}.tl-more li{margin:0 0 8px}
 .tl-more a{color:var(--ink);text-underline-offset:3px;text-decoration-color:var(--line2)}.tl-more a:hover{text-decoration-color:var(--acc)}
 .tl-more .mdl-eq{margin:0}
+/* the index of a symbol, as in T₂ₛ or nᵢ: the font has low glyphs for digits only, so these are set small and low by hand */
+.tl-more i sub,.tl-more i+sub{font-size:.76em;line-height:0;vertical-align:-.3em;font-feature-settings:normal}
 .tl-more .lc-tw{margin-top:0}.tl-more .lc-t td,.tl-more .lc-t th{white-space:normal;text-align:left;vertical-align:top}.tl-more .lc-t tbody tr:last-child>*{font-weight:450}.tl-more .lc-t tbody th{font-weight:560;min-width:9em}
 .tl-more .lc-t td:last-child{font-weight:560;color:var(--ink)}
 .tl-rel{list-style:none;padding:0!important;display:flex;flex-wrap:wrap;gap:8px}.tl-rel li{margin:0}
-.tl-rel a{display:inline-flex;align-items:center;min-height:38px;padding:0 13px;border:1.5px solid var(--line2);border-radius:8px;font-weight:560;font-size:14.5px;text-decoration:none}
+.tl-rel a{display:inline-block;padding:8px 13px;line-height:1.35;border:1.5px solid var(--line2);border-radius:8px;font-weight:560;font-size:14.5px;text-decoration:none}   /* not a flex box: that would swallow the space after a formula */
 .tl-rel a:hover{border-color:var(--ink)}
 @media(max-width:1180px){.tl-two{grid-template-columns:1fr}}
 @media(max-width:920px){.tl{grid-template-columns:1fr}.tl-in{position:static;max-height:none;border-right:0;border-bottom:1px solid var(--line)}.tl-more{grid-template-columns:1fr}}
@@ -1537,6 +1544,10 @@ ol.b-src{margin:0;padding-left:20px;font-size:15px;color:var(--mute);max-width:1
 .tsec h2{font-size:clamp(22px,2.2vw,30px);margin:0 0 clamp(16px,2vw,24px)}
 .tgrid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:clamp(14px,1.6vw,22px)}
 .tgrid.fit{grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr))}
+/* four cards: in one row, in two rows of two, or below each other, never three and one */
+.tgrid.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:1180px){.tgrid.four{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.tgrid.four{grid-template-columns:minmax(0,1fr)}}
 .tgrid .tcard{position:relative;display:flex;flex-direction:column;gap:8px;min-height:190px;padding:20px 22px 18px;background:var(--panel);border-radius:var(--r);border-top:3px solid var(--k,var(--ink));transition:box-shadow .2s,transform .2s}
 .tgrid .tcard:hover{box-shadow:var(--shade);transform:translateY(-2px)}
 .tcard h3{margin:0;font-size:19.5px;line-height:1.22;letter-spacing:-.012em}
