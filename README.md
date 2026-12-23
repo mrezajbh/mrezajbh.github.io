@@ -104,7 +104,7 @@ Project pages link to their tools through the table `TOOL_OF` in `assets/js/site
 Every tool page has a table "Checks": what was compared, with what, and the result as a number. The numbers are not typed by hand.
 
 - `tests/checks.mjs` computes them and `npm run checks` stores them in `assets/data/checks.json`, from where the pages take them.
-- `npm test` (Node 22, no packages needed) fails if a value is over its limit, if the stored file is out of date, if one of the 12 reaction systems does not converge somewhere in its range, or if an input without an answer is accepted. GitHub runs it after every change (`.github/workflows/tests.yml`).
+- `npm test` (Node 22, and Python 3 for the check of the search index; no packages needed) fails if a value is over its limit, if the stored file is out of date, if one of the 12 reaction systems does not converge somewhere in its range, or if an input without an answer is accepted. GitHub runs it after every change (`.github/workflows/tests.yml`).
 - The checks of the levelized cost use the examples in the documentation of PyPSA, the stored runs of my ammonia model (a linear program in Python with the same cost data) and data sheet 86 of the Danish Energy Agency.
 - `tests/data/equilibrium-cantera.json`: 1,100 reference states computed with Cantera by `tests/reference/cantera_equilibrium.py`. `tests/data/janaf.json`: formation values of five species from the NIST-JANAF tables, with the address of each table.
 
@@ -126,6 +126,15 @@ The newest post is shown large in the list. The page of a post opens with the pi
 `.github/workflows/daily-posts.yml` runs the publisher every morning at 05:37 UTC, once more at 07:23 UTC as a backup (GitHub can delay or drop a scheduled run), and whenever `posts.json` or the publisher changes on `main`. When there is something new it commits the pages, asks GitHub Pages for a build (commits pushed with the workflow token do not start one by themselves), waits for it, then notifies IndexNow. GitHub turns off scheduled workflows in a public repository after 60 days without activity; it can be turned back on in the Actions tab.
 
 To preview: `python3 tools/publish_posts.py --today 2027-01-31` publishes as if it were that date (do not commit the result).
+
+## Search
+The magnifier in the header, the key `/` and Ctrl+K open a search of the whole site. It runs in the browser: nothing that is typed leaves it, and no service outside the site is used.
+
+- `tools/search_index.py` writes the index, `assets/data/search.json`, from the pages themselves: every page that `sitemap.xml` lists, with its title, its description and its text in sections. The index holds nothing that a page does not show. Each topic of the literature page (with its key papers) and each tool of the Tools page that lives on another page is an entry of its own. Pages that only list other pages (home, projects, posts, CAD lab, research, tools) are found by title, description and headings, and the resume by its title. Run it after the pages and their snapshots are written; `--check` fails when the index is out of date. The daily post job runs it too, so a new post is found from its first day.
+- `assets/js/search.js`: the matching (`plain`, `find`, `piece`, `quote`; no browser needed) and the dialog. Text is compared in lower case without marks; CO₂ is found as `co2`, a `z` counts as an `s` (electrolyser, electrolyzer), a plural also finds its singular, and `2.45` or `1,134` is one word. A word is found at the start of a word only. Every word of the query must be found in an entry; where no entry holds all of them, those that hold some are shown and the dialog says so. A word counts most in the title, then in a heading, the description and the text; pages of my own work come before lists of papers.
+- A result opens the section that holds the words: by its anchor where the section has one, and with a text fragment (`#:~:text=`), which lets the browser scroll to the words and mark them. A browser without text fragments opens the anchor or the page.
+- `assets/css/search.css` is loaded with the index when the search is first opened. On `cv.html`, which has its own style sheet, the dialog brings its own colours.
+- `tests/search.test.mjs` (part of `npm test`): the index is the one the pages give today, every entry opens a file and every anchor an id that exists, the comparison of words behaves as described, and known queries find their page first.
 
 ## Search engines
 - Every project and design has its own static page with a unique title, description and canonical URL.

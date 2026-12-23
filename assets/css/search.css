@@ -1,0 +1,75 @@
+/* The search dialog. assets/js/search.js loads this sheet when the search is first opened.
+   It takes the colours of the page it opens on: the tokens of site.css, or its own on the resume page, which has
+   another sheet. Orange stands only for what is active: the field in use and the result in focus. */
+.sr{
+ --s-bg:var(--panel,light-dark(#fff,#1a1e23));--s-bg2:var(--panel2,light-dark(#f7f8f9,#20252b));--s-line:var(--line,light-dark(#dcdfe4,#2a3037));
+ --s-ink:var(--ink,light-dark(#14171c,#eef0f3));--s-mute:var(--mute,light-dark(#4f5763,#a9b1bb));--s-dim:var(--dim,light-dark(#666e7a,#868f9a));
+ --s-acc:var(--acc-t,light-dark(#c8390b,#ff7a50));--s-soft:var(--soft,light-dark(rgba(255,79,34,.1),rgba(255,106,61,.14)));
+ position:fixed;inset:0;margin:min(11vh,104px) auto auto;width:min(700px,calc(100vw - 32px));max-width:none;height:fit-content;max-height:min(78vh,760px);
+ padding:0;border:1px solid var(--s-line);border-radius:16px;background:var(--s-bg);color:var(--s-ink);box-shadow:0 34px 90px -24px rgba(8,10,13,.55);overflow:hidden;
+ font-size:16px;line-height:1.5;text-align:left}
+.sr,.sr *{box-sizing:border-box;min-width:0}
+.sr[open]{display:flex;flex-direction:column}
+.sr::backdrop{background:rgba(12,14,17,.52);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+@media(prefers-reduced-motion:no-preference){
+ .sr[open]{animation:sr-in .18s cubic-bezier(.2,.7,.2,1)}
+ .sr[open]::backdrop{animation:sr-dim .18s ease-out}
+ @keyframes sr-in{from{opacity:0;transform:translateY(-10px) scale(.985)}}
+ @keyframes sr-dim{from{opacity:0}}
+}
+
+/* the field */
+.sr-f{flex:none;display:flex;align-items:center;gap:12px;height:62px;margin:0;padding:0 10px 0 20px;border-bottom:1px solid var(--s-line);box-shadow:inset 0 -2px 0 transparent;transition:box-shadow .15s}
+.sr-f:focus-within{box-shadow:inset 0 -2px 0 var(--s-acc)}
+.sr-f svg{flex:none;width:20px;height:20px;fill:none;stroke:var(--s-dim);stroke-width:1.8;stroke-linecap:round}
+.sr-q{flex:1;height:100%;padding:0;border:0;border-radius:0;background:none;color:inherit;font:inherit;font-size:18px;outline:none;appearance:none;-webkit-appearance:none}
+.sr-q::placeholder{color:var(--s-dim);opacity:1}
+.sr-q::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none;width:18px;height:18px;margin:0 0 0 8px;cursor:pointer;background:var(--s-dim);
+ -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M4.5 4.5l9 9M13.5 4.5l-9 9' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E") center/contain no-repeat;
+ mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M4.5 4.5l9 9M13.5 4.5l-9 9' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E") center/contain no-repeat}
+.sr-x{flex:none;min-width:44px;height:44px;padding:0 8px;border:0;border-radius:9px;background:none;color:var(--s-mute);font:inherit;font-size:14.5px;font-weight:560;cursor:pointer}
+.sr-x:hover{background:color-mix(in srgb,var(--s-ink) 7%,transparent);color:var(--s-ink)}
+.sr-x:focus-visible,.sr-c:focus-visible{outline:2.5px solid var(--s-acc);outline-offset:2px}
+.sr-x span{display:none}
+.sr kbd{display:inline-block;min-width:22px;padding:3px 6px;border:1px solid var(--s-line);border-bottom-width:2px;border-radius:6px;background:var(--s-bg2);color:var(--s-mute);font-family:inherit;font-size:12px;font-weight:600;line-height:1.2;text-align:center}
+@media(hover:none){.sr-x kbd{display:none}.sr-x span{display:inline}}
+
+/* what was found */
+.sr-n{flex:none;margin:0;padding:11px 20px 5px;font-size:13.5px;color:var(--s-dim)}
+.sr-b{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}
+.sr-l{list-style:none;margin:0;padding:2px 8px 8px}
+.sr-l:empty{display:none}
+.sr-r{display:block;padding:10px 12px 11px;border-radius:10px;color:inherit;text-decoration:none;scroll-margin:8px}
+.sr-r:hover{background:color-mix(in srgb,var(--s-ink) 6%,transparent)}
+.sr-r:focus-visible{outline:none;background:var(--s-soft);box-shadow:inset 3px 0 0 var(--s-acc)}
+.sr-r:hover .sr-kd,.sr-r:focus-visible .sr-kd{color:var(--s-mute)}   /* on the tinted row the lighter grey would be too faint */
+.sr-kd{display:block;font-size:12px;font-weight:620;letter-spacing:.05em;text-transform:uppercase;color:var(--s-dim);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sr-t{display:block;margin-top:1px;font-size:16.5px;font-weight:620;line-height:1.3;letter-spacing:-.008em;text-wrap:pretty}
+.sr-s{display:block;margin-top:3px;font-size:14.5px;line-height:1.45;color:var(--s-mute);overflow-wrap:anywhere}
+.sr-s b{font-weight:620;color:var(--s-ink)}
+.sr sub{font-size:inherit;line-height:inherit;vertical-align:baseline;font-feature-settings:"subs"}   /* the low numbers of the font, as in CO₂ */
+.sr mark{padding:0 1px;border-radius:3px;background:var(--s-soft);color:var(--s-ink);font-weight:620}
+.sr-t mark{background:none;padding:0;text-decoration:underline;text-decoration-color:var(--s-acc);text-decoration-thickness:2px;text-underline-offset:3px;font-weight:inherit}
+
+/* before anything is typed: examples */
+.sr-e{padding:4px 20px 18px}
+.sr.has-q .sr-e{display:none}
+.sr-e p{margin:0 0 9px;font-size:13.5px;color:var(--s-dim)}
+.sr-e div{display:flex;flex-wrap:wrap;gap:8px}
+.sr-c{min-height:40px;padding:0 14px;border:1px solid var(--s-line);border-radius:999px;background:none;color:inherit;font:inherit;font-size:14.5px;cursor:pointer}
+.sr-c:hover{border-color:var(--s-dim);background:var(--s-bg2)}
+
+/* the keys, where there is a keyboard */
+.sr-k{flex:none;display:flex;flex-wrap:wrap;gap:6px 18px;margin:0;padding:10px 20px;border-top:1px solid var(--s-line);font-size:12.5px;color:var(--s-dim)}
+.sr-k span{display:inline-flex;align-items:center;gap:5px}
+@media(hover:none){.sr-k{display:none}}
+
+/* on a phone the box is a sheet from the top edge */
+@media(max-width:640px){
+ .sr{margin:0;width:100vw;max-height:100dvh;border-width:0 0 1px;border-radius:0 0 16px 16px}
+ .sr-f{height:60px;padding:0 6px 0 16px}
+ .sr-q{font-size:17px}
+ .sr-n{padding:10px 16px 4px}.sr-l{padding:2px 4px 8px}.sr-e{padding:4px 16px 16px}
+ @media(prefers-reduced-motion:no-preference){@keyframes sr-in{from{opacity:0;transform:translateY(-14px)}}}
+}
+@media(forced-colors:active){.sr-r:focus-visible{outline:2px solid Highlight;outline-offset:-2px}.sr mark{background:Mark;color:MarkText}}

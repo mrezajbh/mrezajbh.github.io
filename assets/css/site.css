@@ -43,6 +43,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:400 16.5px/1.6 var(--sa
 a{color:inherit}
 img{max-width:100%;display:block}
 ::selection{background:var(--acc);color:#14171c}
+::target-text{background:color-mix(in srgb,var(--acc) 26%,transparent);color:inherit}   /* the words that a search result led to */
 :focus-visible{outline:2.5px solid var(--acc-t);outline-offset:3px;border-radius:5px}
 svg:focus:not(:focus-visible){outline:none}   /* browsers frame a drawing after a tap */
 .skip{position:absolute;left:-999px;top:8px;z-index:100;background:var(--ink);color:var(--bg);padding:9px 15px;border-radius:var(--rs);font-weight:650}
@@ -68,9 +69,10 @@ sub{font-size:inherit;line-height:inherit;vertical-align:baseline;font-feature-s
 .nav a:hover::after,.nav a[aria-current=page]::after{transform:none}
 .nav a[aria-current=page]{opacity:1}
 .nav .home{display:none}
-.mode,.menu{flex:none;width:44px;height:44px;padding:0;border:0;border-radius:var(--rs);background:none;color:inherit;cursor:pointer;display:grid;place-items:center}
-.mode:hover,.menu:hover{background:color-mix(in srgb,currentColor 9%,transparent)}
-.mode svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+.mode,.menu,.srch{flex:none;width:44px;height:44px;padding:0;border:0;border-radius:var(--rs);background:none;color:inherit;cursor:pointer;display:grid;place-items:center}
+.mode:hover,.menu:hover,.srch:hover{background:color-mix(in srgb,currentColor 9%,transparent)}
+.mode svg,.srch svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+.mode{margin-left:-14px}   /* search and light or dark stand as a pair */
 .mode .moon{display:block}.mode .sun{display:none}
 :root[data-theme=dark] .mode .moon{display:none}:root[data-theme=dark] .mode .sun{display:block}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .mode .moon{display:none}:root:not([data-theme=light]) .mode .sun{display:block}}
@@ -78,8 +80,8 @@ sub{font-size:inherit;line-height:inherit;vertical-align:baseline;font-feature-s
 .menu span{display:block;width:20px;height:2px;border-radius:1px;background:currentColor;margin:3px auto;transition:transform .2s,opacity .2s}
 /* over a coloured picture band the header is clear and white until the page is scrolled */
 .hdr.over:not(.scrolled){background:none;backdrop-filter:none;-webkit-backdrop-filter:none;color:#fff}
-@media(max-width:1110px){
- .menu{display:block}.mode{margin-left:auto}
+@media(max-width:1159px){
+ .menu{display:block}.srch{margin-left:auto}
  .nav{position:fixed;inset:var(--hdr) 0 auto 0;height:calc(100dvh - var(--hdr));margin:0;flex-direction:column;align-items:stretch;gap:0;padding:14px var(--gut) 40px;overflow:auto;background:var(--bg);color:var(--ink);visibility:hidden;opacity:0;transition:opacity .2s,visibility .2s}
  .nav.open{visibility:visible;opacity:1}
  .nav a{font-size:clamp(24px,7vw,32px);font-weight:620;font-stretch:110%;letter-spacing:-.02em;padding:0;min-height:56px;border-bottom:1px solid var(--line);border-radius:0;opacity:1}
@@ -1320,7 +1322,10 @@ ol.b-src{margin:0;padding-left:20px;font-size:15px;color:var(--mute);max-width:1
 @media(min-width:480px){.nb{white-space:nowrap}}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .logo .sn{display:none}
-@media(max-width:480px),(min-width:1111px) and (max-width:1224px){.logo .fn{display:none}.logo .sn{display:inline}}   /* also where ten links stand beside the name */
+@media(max-width:500px),(min-width:1160px) and (max-width:1271px){.logo .fn{display:none}.logo .sn{display:inline}}   /* also where ten links and the search stand beside the name */
+/* narrow phones: the three buttons stand closer; below 360 px the mark alone stands for the name */
+@media(max-width:379px){.hdr .in{gap:10px}.logo{gap:8px;font-size:15.5px}.mode{margin-left:-8px}}
+@media(max-width:359px){.logo .sn{display:none}}
 .hdr.over.ink:not(.scrolled){color:#14171c}
 .band>.shot img{view-transition-name:shot}
 ::view-transition-group(shot){animation-duration:.45s;animation-timing-function:cubic-bezier(.2,.7,.2,1)}

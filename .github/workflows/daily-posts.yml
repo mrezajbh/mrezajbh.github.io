@@ -35,6 +35,11 @@ jobs:
       - name: Publish the posts that are due
         run: python3 tools/publish_posts.py --new-urls "$RUNNER_TEMP/urls.txt"
 
+      # the search box finds a new post from its first day: the index is written again from the pages
+      - name: Update the search index
+        run: |
+          if [ -n "$(git status --porcelain)" ]; then python3 tools/search_index.py; fi
+
       - name: Commit and push
         id: push
         run: |
@@ -45,7 +50,7 @@ jobs:
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A -- '*.html' feed.xml sitemap.xml
+          git add -A -- '*.html' feed.xml sitemap.xml assets/data/search.json
           git commit -q -m "Publish posts due on $(TZ=Europe/Copenhagen date +%F)"
           ok=false
           for i in 1 2 3; do

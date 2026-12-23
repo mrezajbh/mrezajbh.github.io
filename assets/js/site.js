@@ -3,6 +3,7 @@ import {SITE} from "./data.js";
 import {DESIGNS,FAMILIES} from "./designs.js";
 import {PICS} from "./pics.js";
 import {APART} from "./apart-data.js";
+import "./search.js";   // the search: opened by the button in the header, by "/" and by Ctrl+K
 const {TOP,SHORT,jobs,pubs,pre,code,profile,education,skills,courses,languages,projects}=SITE;
 
 const e=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -59,6 +60,7 @@ const hdr=$("#hdr"),root=document.documentElement;
 hdr.innerHTML=`<div class="in">
  <a class="logo" href="index.html" aria-label="${e(profile.name)}, home page"><img src="assets/img/favicon.svg" alt="" width="36" height="36"><span class="fn">${e(profile.name)}</span><span class="sn">M. Jahanbakhsh</span></a>
  <nav class="nav" id="nav" aria-label="Main">${NAV.map(([h,l,k])=>`<a href="${h}"${k==="home"?' class="home"':""}${k===cur?' aria-current="page"':""}>${l}</a>`).join("")}</nav>
+ <button class="srch" type="button" data-search aria-haspopup="dialog" aria-keyshortcuts="/ Control+K" aria-label="Search this website" title="Search (press /)"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.7" cy="8.7" r="5.5"/><path d="m12.8 12.8 4.6 4.6"/></svg></button>
  <button class="mode" type="button" aria-label="Switch between light and dark"><svg class="moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.6 12.2A7 7 0 0 1 7.8 3.4a7 7 0 1 0 8.8 8.8Z"/></svg><svg class="sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.6"/><path d="M10 1.8v2M10 16.2v2M1.8 10h2M16.2 10h2M4.2 4.2l1.4 1.4M14.4 14.4l1.4 1.4M4.2 15.8l1.4-1.4M14.4 5.6l1.4-1.4"/></svg></button>
  <button class="menu" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menu"><span></span><span></span><span></span></button>
 </div>`;
