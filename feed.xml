@@ -5,8 +5,18 @@
  <link rel="self" type="application/atom+xml" href="https://mrezajbh.dk/feed.xml"/>
  <link rel="alternate" type="text/html" href="https://mrezajbh.dk/posts.html"/>
  <id>https://mrezajbh.dk/posts.html</id>
- <updated>2026-12-23T00:00:00Z</updated>
+ <updated>2026-12-24T00:00:00Z</updated>
  <author><name>Mohammadreza Jahanbakhsh</name><uri>https://mrezajbh.dk/</uri></author>
+ <entry>
+  <title>Three passes in one vessel: a microwave catalytic reactor concept</title>
+  <link rel="alternate" type="text/html" href="https://mrezajbh.dk/post-three-pass-microwave-catalytic-reactor.html"/>
+  <id>https://mrezajbh.dk/post-three-pass-microwave-catalytic-reactor.html</id>
+  <published>2026-12-24T00:00:00Z</published>
+  <updated>2026-12-24T00:00:00Z</updated>
+  <category term="CAD design"/>
+  <summary>My own concept design, rev 2.0: the gas rises through a quartz microwave plasma tube, turns down through a sealed annular catalyst bed, then rises through a counter-currently cooled outer annulus.</summary>
+  <content type="html">&lt;p&gt;Feed enters the bottom nozzle and rises through the 68 mm-ID quartz microwave/plasma tube. At the sealed internal cap it turns 180° and flows down through the catalyst cartridge. Beneath the lower retainer it turns outward and rises through the outer process annulus, where a separate counter-current coolant jacket removes heat before the product leaves through the top nozzle.&lt;/p&gt;&lt;p&gt;Two solid radial sleeves close the inner and outer edge gaps of the catalyst, so the second-pass gas goes through the bed rather than around it. Four alternating half-ring baffles guide the coolant from the low inlet to the high outlet.&lt;/p&gt;&lt;p&gt;The model has 42 named products in an AP242 STEP, including a WR-340 waveguide interface, an alumina microwave window, a sapphire OES viewport and three closed-end axial thermowells.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Pressure shell OD 180 / ID 168 mm, 420 mm high&lt;/li&gt;&lt;li&gt;Quartz tube OD 76 / ID 68 mm&lt;/li&gt;&lt;li&gt;Catalyst bed 23 mm thick, 196 mm high&lt;/li&gt;&lt;li&gt;Envelope 418 × 253 × 590 mm&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;Sources: &lt;a href=&quot;https://mrezajbh.dk/design-three-pass-mw.html&quot;&gt;Design files and flow-stream check (own concept design)&lt;/a&gt;&lt;/p&gt;</content>
+ </entry>
  <entry>
   <title>Machine-learning optimization of CeO2–TiC-enhanced Nafion membranes for PEM fuel cells</title>
   <link rel="alternate" type="text/html" href="https://mrezajbh.dk/post-ceo2-tic-nafion-pemfc-optimization.html"/>
