@@ -1,5 +1,6 @@
-// The numbers of the "Checks" table of every tool page. Each check compares a model of src/tools or src/bench with
-// something outside it: another program, a published table or a balance that must close.
+// The numbers of the "Checks" table of every tool page, and of the limit lines of the methanol chart of literature.html.
+// Each check compares a model of src/tools, src/bench or assets/js/methanol-limit.js with something outside it:
+// another program, a published table or a balance that must close.
 //   node tests/checks.mjs            prints the checks
 //   node tests/checks.mjs --write    stores them in assets/data/checks.json, from where the pages take them
 // tests/*.test.mjs fail if a value is over its limit or if the stored file no longer matches.
@@ -9,6 +10,7 @@ import {equilibrium, reaction, gRT, R, P_REF} from "../src/tools/equilibrium.js"
 import {SPECIES} from "../src/tools/thermo.js";
 import {annuity, levelized, fromTable, LHV_H2} from "../src/tools/cost.js";
 import {gas, stage, compressor} from "../src/tools/gas.js";
+import {limit as methanolLimit} from "../assets/js/methanol-limit.js";
 import * as B from "../src/bench/models.js";
 import {DH_REV} from "../src/bench/units.js";
 import {TURB, DK1} from "../src/bench/measured.js";
@@ -369,7 +371,41 @@ export function gasChecks() {
   ];
 }
 
-export const allChecks = () => ({"reaction-equilibrium": equilibriumChecks(), "ammonia-plant": plantChecks(), "levelized-cost": costChecks(), "gas-compression": gasChecks(),
+/* ---------- the limit of the methanol chart of literature.html: the highest yield at equilibrium ---------- */
+// a table file with quoted fields
+function csv(text) {
+  const rows = []; let row = [], cell = "", quoted = false;
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (quoted) { if (c === '"') { if (text[i + 1] === '"') { cell += '"'; i++; } else quoted = false; } else cell += c; }
+    else if (c === '"') quoted = true;
+    else if (c === ",") { row.push(cell); cell = ""; }
+    else if (c === "\n" || c === "\r") { if (c === "\r" && text[i + 1] === "\n") i++; row.push(cell); rows.push(row); row = []; cell = ""; }
+    else cell += c;
+  }
+  if (cell !== "" || row.length) { row.push(cell); rows.push(row); }
+  return rows;
+}
+export function methanolLimitChecks() {
+  const D = json("../assets/data/co2-methanol.json"), ref = json("data/methanol-limit.json"), th = D.thermo;
+  const Ts = ref.states.map(s => s[0]), ps = ref.states.map(s => s[1]), hs = ref.states.map(s => s[2]);
+  const worst = Math.max(...ref.states.map(([t, p, h, y]) => Math.abs(methanolLimit(th, t + 273.15, p, h) - y)));
+  // the lines of the chart are stored with four digits
+  const lines = Object.entries(D.limit).flatMap(([p, L]) => L.map(([t, v]) => Math.abs(100 * methanolLimit(th, t + 273.15, +p, 3) - v) / v));
+  // the table file gives the limit of every published result with three digits, for its own temperature, pressure and gas mixture
+  const [head, ...rows] = csv(fs.readFileSync(here("../assets/data/co2-methanol.csv"), "utf8")), col = k => head.indexOf(k);
+  const [cT, cp, ch, cl] = ["temperature_K", "pressure_bar", "H2_per_CO2", "thermodynamic_limit_percent"].map(col);
+  const file = rows.map(r => Math.abs(100 * methanolLimit(th, +r[cT], +r[cp], +r[ch]) - r[cl]) / r[cl]);
+  const table = Math.max(...file);
+  return [
+    {id: "cantera", what: "Highest yield of methanol at equilibrium", against: `${ref.program}, whose equilibrium solver finds the mixture of CO2, H2, CH3OH and H2O: ${num(ref.states.length)} states, ${Math.min(...Ts)} to ${Math.max(...Ts)} °C, ${Math.min(...ps)} to ${Math.max(...ps)} bar, ${Math.min(...hs)} to ${Math.max(...hs)} H2 per CO2`,
+      href: "https://cantera.org", value: worst, limit: 1e-9, result: `largest difference ${sci(worst)} mol of methanol per mol of CO2 fed`, extra: {states: ref.states.length}},
+    {id: "lines", what: "The lines of the chart", against: `the same limit, computed again for their ${num(lines.length)} points`, value: Math.max(...lines), limit: 5e-4, result: `within ${sci(Math.max(...lines))} of the value; the lines are stored with four digits`, extra: {points: lines.length}},
+    {id: "table", what: "The limit of every published result in the table file", against: `the same limit for its own temperature, pressure and gas mixture, ${num(file.length)} results`, value: table, limit: 5.1e-3, result: `within ${sci(table)} of the value; the file gives three digits`, extra: {results: file.length}},
+  ];
+}
+
+export const allChecks = () => ({"reaction-equilibrium": equilibriumChecks(), "ammonia-plant": plantChecks(), "levelized-cost": costChecks(), "gas-compression": gasChecks(), "methanol-limit": methanolLimitChecks(),
   "wind-solar-fuel": windSolarChecks(), "pem-electrolyzer": electrolyzerChecks(), "pem-fuel-cell": fuelCellChecks(), "microwave-plasma-co2": microwaveChecks(),
   "gliding-arc-co2": glidingArcChecks(), "dbd-plasma-ammonia": dbdChecks(), "co2-capture-minimum-work": captureChecks()});
 

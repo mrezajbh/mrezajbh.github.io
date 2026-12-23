@@ -306,6 +306,42 @@
    "result": "within 0.0010%"
   }
  ],
+ "methanol-limit": [
+  {
+   "id": "cantera",
+   "what": "Highest yield of methanol at equilibrium",
+   "against": "Cantera 3.2.0, whose equilibrium solver finds the mixture of CO2, H2, CH3OH and H2O: 756 states, 150 to 410 °C, 0.4 to 100 bar, 1 to 10 H2 per CO2",
+   "href": "https://cantera.org",
+   "value": 2.3869795029440866e-14,
+   "limit": 1e-9,
+   "result": "largest difference 2.4 · 10^-14 mol of methanol per mol of CO2 fed",
+   "extra": {
+    "states": 756
+   }
+  },
+  {
+   "id": "lines",
+   "what": "The lines of the chart",
+   "against": "the same limit, computed again for their 330 points",
+   "value": 0.0004698674182041894,
+   "limit": 0.0005,
+   "result": "within 4.7 · 10^-4 of the value; the lines are stored with four digits",
+   "extra": {
+    "points": 330
+   }
+  },
+  {
+   "id": "table",
+   "what": "The limit of every published result in the table file",
+   "against": "the same limit for its own temperature, pressure and gas mixture, 771 results",
+   "value": 0.0037532558703451137,
+   "limit": 0.0051,
+   "result": "within 0.0038 of the value; the file gives three digits",
+   "extra": {
+    "results": 771
+   }
+  }
+ ],
  "wind-solar-fuel": [
   {
    "id": "betz",

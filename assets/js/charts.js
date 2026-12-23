@@ -1,6 +1,7 @@
 // The charts of the page Literature and data: published results of CO2 plasmas, published results of catalysts that make methanol from CO2,
 // and one year of wind and solar power hour by hour. load(el) fetches the data of a chart and draws it; literature.js calls it when the tab of the chart is opened.
 import {e,formulas,UNIT_PAGE} from "./site.js";
+import {limit} from "./methanol-limit.js";
 const num=v=>v.toLocaleString("en-US"),many=(n,w)=>`${num(n)} ${w}${n===1?"":"s"}`;
 const sig=(v,n=3)=>{const d=Math.max(0,n-1-Math.floor(Math.log10(Math.abs(v))));return (+v.toPrecision(n)).toLocaleString("en-US",{maximumFractionDigits:Math.min(d,6)})};
 const median=a=>{const s=[...a].sort((x,y)=>x-y),m=s.length>>1;return s.length%2?s[m]:(s[m-1]+s[m])/2};
@@ -10,23 +11,36 @@ const inner=box=>Math.round(box.clientWidth-parseFloat(getComputedStyle(box).pad
 // tooltip beside the point x, y of a drawing of the width W
 function place(tt,box,svg,W,x,y){
  tt.hidden=false;tt.style.left="0px";const R=svg.getBoundingClientRect(),Q=box.getBoundingClientRect(),k=R.width/W,w=tt.offsetWidth,h=tt.offsetHeight,X=x*k+R.left-Q.left,Y=y*k+R.top-Q.top;
- tt.style.left=Math.max(4,X+16+w<=box.clientWidth-4?X+16:X-16-w)+"px";tt.style.top=Math.max(4,Math.min(box.clientHeight-h-4,Y-h/2))+"px"}
+ tt.style.left=Math.max(4,X+16+w<=box.clientWidth-4?X+16:X-16-w)+"px";// the note stays beside the drawing, also where the box holds more under it
+ tt.style.top=Math.max(4,Math.min(Math.min(box.clientHeight,R.bottom-Q.top+(parseFloat(getComputedStyle(box).paddingBottom)||0))-h-4,Y-h/2))+"px"}
 const resized=(box,f)=>{let w=box.clientWidth;new ResizeObserver(()=>{if(box.clientWidth!==w){w=box.clientWidth;f()}}).observe(box)};
 const tile=(name,value,unit="")=>`<div><dt>${name}</dt><dd>${value}${unit&&`<small> ${unit}</small>`}</dd></div>`;
 
 /* ---------- scatter chart with a button for every series, one row of filter buttons and a text that sums up the marks in view ----------
  o: label, group and all (names for the buttons), series [[key, name]], marks [{x, y, k: series, c: class of the filter}], hollow (class drawn as rings), filter {label, items [[class, name, sign]]},
  X and Y {at: value to 0..1, ticks, name, lines}, size(W, small) to {H, x0, x1, y0, y1}; back(q) and front(q) draw behind and over the marks, tone(q, class) follows the filter,
- tip(mark), sum(marks, series, class) and, where a mark can be kept, more(mark) return HTML */
+ tip(mark), sum(marks, series, class) and, where a mark can be kept, more(mark) return HTML;
+ own: a result that the visitor types in, drawn as a diamond and kept in the address of the page: param (its name in the address), add, name, hint and outside (texts),
+ fields [[key, label, least, most, placeholder]], link(values, key) fills a field that follows from the others and returns its key, refuse(values) gives the reason why values cannot be,
+ point(values) gives {x, y} or null, to(point) gives a second value {y, name} at the same x that a dashed line joins to the result, pack and unpack write and read the address,
+ say(point, marks in view) returns HTML */
 function scatter(el,o){
  const {series,marks,X,Y}=o,classes=[...new Set(marks.map(p=>p.c))].sort().reverse(),q={id:el.id};
  let type=null,cat="all",hot=null,kept=null,mark,guide,groups;
- el.innerHTML=`<div class="lc-p"><svg class="lc-svg" role="img" tabindex="0" aria-label="${e(o.label)}"></svg><div class="b-tt" hidden></div></div>
+ el.innerHTML=`<div class="lc-p"><svg class="lc-svg" role="img" tabindex="0" aria-label="${e(o.label)}"></svg><div class="b-tt" hidden></div>${o.own?`<details class="lc-o"><summary>${e(o.own.add)}</summary><div class="lc-of">${o.own.fields.map(([k,n,lo,hi,ph])=>`<label>${e(n)}<input type="number" inputmode="decimal" step="any" min="${lo}"${hi===""?"":` max="${hi}"`}${ph==null?"":` placeholder="${ph}"`} data-f="${k}"></label>`).join("")}<p class="lc-om" aria-live="polite"></p><button type="button" class="lc-ox" hidden>Remove my result</button></div></details>`:""}</div>
  <div class="lc-s"><div class="lc-l" role="group" aria-label="${e(o.group)}"><button type="button" data-k="" aria-pressed="true"><i class="all"></i><span>${e(o.all)}</span><b>${num(marks.length)}</b></button>${series.map(([k,n])=>`<button type="button" data-k="${k}" class="k-${k}" aria-pressed="false"><i></i><span>${e(n)}</span><b>${num(marks.filter(p=>p.k===k).length)}</b></button>`).join("")}</div>
  <div class="lc-c" role="group" aria-label="${e(o.filter.label)}">${o.filter.items.map(([c,n,i],j)=>`<button type="button" data-c="${c}" aria-pressed="${!j}">${i==null?"":`<i${i?` class="${i}"`:""}></i>`}${e(n)}</button>`).join("")}</div>
  <div class="lc-r" aria-live="polite"></div></div>`;
  const svg=el.querySelector("svg"),tt=el.querySelector(".b-tt"),read=el.querySelector(".lc-r"),box=svg.parentElement;
  const active=()=>marks.filter(p=>(!type||p.k===type)&&(cat==="all"||p.c===cat));
+ const own=o.own,form=el.querySelector(".lc-o"),val={};let mine=null,my=null,wr=0,why="";
+ function showOwn(){
+  const inside=!!mine&&[X.at(mine.x),Y.at(mine.y)].every(t=>t>=0&&t<=1);
+  if(my){my.setAttribute("visibility",inside?"visible":"hidden");
+   if(inside){const x=q.sx(mine.x),y=q.sy(mine.y),r=q.small?6:7,left=x>q.x1-104,[g,d,t,u]=my.children,to=own.to?.(mine),v=to&&Y.at(to.y)>=0&&Y.at(to.y)<=1?q.sy(to.y):null,far=v!=null&&Math.abs(v-y)>=17;
+    d.setAttribute("d",`M${x},${y-r}L${x+r},${y}L${x},${y+r}L${x-r},${y}Z`);g.setAttribute("d",v==null?"":`M${x},${y}V${v}M${x-7},${v}H${x+7}`);u.textContent=far?to.name:"";
+    for(const [n,h] of [[t,y],[u,far?v:y]]){n.setAttribute("x",left?x-r-6:x+r+6);n.setAttribute("y",h);n.setAttribute("text-anchor",left?"end":"start")}}}
+  const out=form.querySelector(".lc-om");out.innerHTML=mine?own.say(mine,active())+(inside?"":` ${e(own.outside)}`):e(why||own.hint);formulas(out);form.querySelector(".lc-ox").hidden=!mine;form.toggleAttribute("data-has",!!mine)}
  function draw(){
   const W=inner(box);if(W<200)return;const small=W<620;Object.assign(q,{W,small},o.size(W,small));const {H,x0,x1,y0,y1,id}=q,sx=q.sx=v=>x0+X.at(v)*(x1-x0),sy=q.sy=v=>y0-Y.at(v)*(y0-y1);
   svg.setAttribute("viewBox",`0 0 ${W} ${H}`);svg.setAttribute("width",W);svg.setAttribute("height",H);
@@ -39,10 +53,11 @@ function scatter(el,o){
   groups=S("g",{"clip-path":`url(#${id}-m)`});const r=small?2.7:3.5;
   for(const [k] of [...series].reverse())for(const c of classes){const h=c===o.hollow,G=S("g",{class:`ps k-${k}${h?" h":""}`,"data-k":k,"data-c":c});for(const p of marks)if(p.k===k&&p.c===c)G.append(S("circle",{cx:sx(p.x).toFixed(1),cy:sy(p.y).toFixed(1),r:h?r-.2:r}));groups.append(G)}
   svg.append(groups);o.front?.(q,svg);
-  guide=S("path",{class:"gu",visibility:"hidden"});mark=S("circle",{class:"on",r:r+3.5,visibility:"hidden"});svg.append(guide,mark);tone();hot?point(hot):off();
+  if(own){my=S("g",{class:"own",visibility:"hidden"},S("path",{class:"to"}),S("path",{class:"d"}),S("text",{class:"rl",dy:".32em"},own.name),S("text",{class:"rl",dy:".32em"}));svg.append(my)}
+  guide=S("path",{class:"gu",visibility:"hidden"});mark=S("circle",{class:"on",r:r+3.5,visibility:"hidden"});svg.append(guide,mark);tone();hot?point(hot):off();if(own)showOwn();
  }
  function tone(){el.dataset.type=type||"";groups.querySelectorAll(".ps").forEach(g=>g.classList.toggle("off",!((!type||g.dataset.k===type)&&(cat==="all"||g.dataset.c===cat))));if(type)groups.append(...groups.querySelectorAll(`[data-k="${type}"]`));o.tone?.(q,cat,svg)}
- function say(){const A=active();read.innerHTML=kept?o.more(kept):A.length?o.sum(A,series.find(t=>t[0]===type),cat):"<p>No result of this kind in the figure.</p>";formulas(read)}
+ function say(){const A=active();read.innerHTML=kept?o.more(kept):A.length?o.sum(A,series.find(t=>t[0]===type),cat):"<p>No result of this kind in the figure.</p>";formulas(read);if(own)showOwn()}
  const ring=p=>{mark.setAttribute("cx",q.sx(p.x));mark.setAttribute("cy",q.sy(p.y));mark.setAttribute("class",`on k-${p.k}`);mark.setAttribute("visibility","visible")};
  function off(){hot=null;tt.hidden=true;if(!mark)return;guide.setAttribute("visibility","hidden");if(kept)ring(kept);else mark.setAttribute("visibility","hidden")}
  function point(p){hot=p;ring(p);const x=q.sx(p.x),y=q.sy(p.y);guide.setAttribute("d",`M${q.x0},${y}H${x}V${q.y0}`);guide.setAttribute("visibility","visible");tt.innerHTML=o.tip(p);formulas(tt);place(tt,box,svg,q.W,x,y)}
@@ -51,8 +66,18 @@ function scatter(el,o){
  svg.addEventListener("pointermove",near);svg.addEventListener("pointerdown",near);svg.addEventListener("pointerleave",ev=>{if(ev.pointerType==="mouse")off()});svg.addEventListener("blur",off);svg.addEventListener("click",()=>keep(hot));
  svg.addEventListener("keydown",ev=>{const A=active().sort((a,b)=>a.x-b.x||a.y-b.y),i=A.indexOf(hot),to={ArrowRight:i+1,ArrowUp:i+1,ArrowLeft:i-1,ArrowDown:i-1,PageDown:i+25,PageUp:i-25,Home:0,End:A.length-1}[ev.key];
   if(to!=null&&A.length){ev.preventDefault();point(A[Math.max(0,Math.min(A.length-1,to))])}else if(ev.key==="Enter"&&hot)keep(hot);else if(ev.key==="Escape"){off();if(kept)keep(null)}});
- el.addEventListener("click",ev=>{const b=ev.target.closest(".lc-s button");if(!b)return;kept=null;if(b.dataset.c)cat=b.dataset.c;else type=b.dataset.k&&b.dataset.k!==type?b.dataset.k:null;off();
+ el.addEventListener("click",ev=>{const b=ev.target.closest(".lc-l button,.lc-c button");if(!b)return;kept=null;if(b.dataset.c)cat=b.dataset.c;else type=b.dataset.k&&b.dataset.k!==type?b.dataset.k:null;off();
   el.querySelectorAll(".lc-l button").forEach(x=>x.setAttribute("aria-pressed",(x.dataset.k||null)===type));el.querySelectorAll(".lc-c button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.c===cat));tone();say()});
+ if(own){const inputs=[...form.querySelectorAll("input")];formulas(form);
+  // only a field that follows from the others is written by the page; what the visitor typed stays as typed
+  const show=(i,n)=>{const v=val[i.dataset.f];i.value=Number.isFinite(v)?String(+v.toPrecision(n)):""};
+  const set=k=>{const d=own.link?.(val,k),i=d&&inputs.find(i=>i.dataset.f===d);why=own.refuse?.(val)||"";mine=why?null:own.point(val);if(i&&i!==document.activeElement)show(i,4);showOwn()};
+  // written a moment after the last key, and a browser that refuses the write does no harm
+  const put=()=>{clearTimeout(wr);wr=setTimeout(()=>{try{const u=new URLSearchParams(location.search);if(mine)u.set(own.param,own.pack(val));else u.delete(own.param);const t=u.toString();history.replaceState(null,"",location.pathname+(t?"?"+t:"")+location.hash)}catch{}},300)};
+  form.addEventListener("input",ev=>{const i=ev.target.closest("input");if(!i)return;val[i.dataset.f]=i.value.trim()===""?NaN:+i.value;set(i.dataset.f);put()});
+  form.querySelector(".lc-ox").addEventListener("click",()=>{for(const k in val)delete val[k];for(const i of inputs)i.value="";set();put();inputs[0].focus()});
+  const first=new URLSearchParams(location.search).get(own.param);
+  if(first){Object.assign(val,own.unpack(first));if(own.point(val)&&!own.refuse?.(val)){form.open=true;for(const i of inputs)show(i,6);set()}else for(const k in val)delete val[k]}}
  draw();say();resized(box,()=>{off();draw()});
 }
 const lg=Math.log10,row=(b,t,i="")=>`<div class="r">${i}<b>${b}</b>${t?`<span>${t}</span>`:""}</div>`;
@@ -75,6 +100,16 @@ function plasma(el,D){
   front({small,x0,x1,sx,sy,clip},svg){svg.append(S("g",{class:"refs"},S("line",{class:"tg",x1:x0,x2:x1,y1:sy(60),y2:sy(60)}),
     S("path",{id:"lc-th",class:"th","clip-path":clip,d:"M"+D.thermal.map(([a,b])=>sx(a).toFixed(1)+","+sy(b).toFixed(1)).join("L")})),
    S("text",{class:"rl",x:x0+8,y:sy(60)-7},"Efficiency target, 60%"),S("text",{class:"rl",dy:"-7"},Object.assign(S("textPath",{href:"#lc-th",startOffset:small?"2%":"3%"}),{textContent:small?"Thermal splitting":"Thermal splitting at 1 bar, no CO lost on cooling"})))},
+  // a result of the visitor: the efficiency follows from the conversion and the energy input by the rule of the sloped lines, and the other way round
+  own:{param:"mp",add:"Add your own result",name:"Your result",outside:"It lies outside the axes of the figure.",
+   hint:"Type the conversion and either the energy efficiency or the energy input. Your result is drawn as a diamond among the published ones.",
+   fields:[["c","CO₂ conversion (%)",0,100],["e","Energy efficiency (%)",0,""],["s","or energy input (eV per CO₂ molecule)",0,""]],
+   link(v,k){if(k==="e"||k==="s")v.b=k;const ok=v.c>0;if(v.b==="s"){v.e=ok&&v.s>0?v.c*EV/v.s:NaN;return "e"}v.s=ok&&v.e>0?EV*v.c/v.e:NaN;return "s"},
+   refuse:v=>v.c>100?"A conversion cannot be above 100%.":v.c<0||v.e<0||v.s<0?"The values cannot be negative.":"",
+   point:v=>v.c>0&&v.e>0?{x:v.c,y:v.e}:null,
+   pack:v=>[v.c,v.e].map(x=>+x.toPrecision(6)).join("_"),unpack:t=>{const [c,f]=t.split("_").map(Number);return{c,e:f,s:EV*c/f}},
+   say(p,A){const a=A.filter(m=>m.x>p.x).length,b=A.filter(m=>m.y>p.y).length,c=A.filter(m=>m.x>p.x&&m.y>p.y).length;
+    return `<b>${sig(p.x)}% converted at an efficiency of ${sig(p.y)}%</b> That is ${sig(EV*p.x/p.y)} eV per CO₂ molecule. ${A.length?`Of the ${many(A.length,"published result")} in view, ${num(a)} ${a===1?"converts":"convert"} more, ${num(b)} ${b===1?"is":"are"} more efficient and ${num(c)} ${c===1?"does":"do"} both.`:"No published result of this kind is in view."}`}},
   tip:p=>`<div class="r k-${p.k}"><i class="sc${p.c==="1"?" h":""}"></i><b>${e(TYPES.find(t=>t[0]===p.k)[1])}</b>${p.c==="1"?"<span>with a catalyst</span>":""}</div>${row(sig(p.x)+"%","CO₂ converted")}${row(sig(p.y)+"%","energy efficiency")}${row(sig(EV*p.x/p.y,2)+" eV","energy input per CO₂ molecule")}`,
   sum(A,t,c){return `<p><b>${t?e(t[1]):"All plasma types"}${c==="0"?", plasma only":c==="1"?", with a catalyst":""}</b>${many(A.length,"result")}${c==="all"?`, ${num(A.filter(p=>p.c==="1").length)} with a catalyst`:""}</p>
   <dl>${tile("Median<br>conversion",sig(median(A.map(p=>p.x)),2)+"%")}${tile("Median<br>efficiency",sig(median(A.map(p=>p.y)),2)+"%")}</dl>${t&&t[2]?`<p class="lk"><a href="#${t[2]}">Key papers</a><a href="${UNIT_PAGE[t[3]]}">Calculator</a></p>`:""}`}});
@@ -95,6 +130,16 @@ function methanol(el,D){
     G.append(S("g",{"data-p":p},S("path",{"clip-path":clip,d:"M"+L.map(([t,v])=>sx(t).toFixed(1)+","+sy(v).toFixed(1)).join("L")}),S("text",{x:r+7,y:sy(end),dy:".32em"},p+" bar")))}
    svg.append(G,S("text",{class:"rl",x:r,y:y1+18,"text-anchor":"end"},small?"Lines: limit at equilibrium":"Lines: highest yield at equilibrium, by pressure"))},
   tone(q,c,svg){const on=c==="all"?["10","30","50","80"]:BANDS.find(b=>b[0]===c)[2].map(String);svg.querySelectorAll(".eq [data-p]").forEach(g=>{g.style.display=on.includes(g.dataset.p)?"":"none"})},
+  // a result of the visitor, with the limit at equilibrium for its own temperature, pressure and gas mixture (the polynomials of the lines hold from 200 to 1000 K)
+  own:{param:"mm",add:"Add your own result",name:"Your result",outside:"It lies outside the axes of the figure.",
+   hint:"Type the temperature and the methanol yield of your test, and the pressure for the limit at equilibrium. Your result is drawn as a diamond among the published ones.",
+   fields:[["t","Temperature (°C)",-73,726],["p","Pressure (bar)",0,""],["h","H₂ per CO₂ in the feed",0,"",3],["y","Methanol yield (% of the CO₂ fed)",0,100]],
+   refuse:v=>v.y>100?"A yield cannot be above 100%.":v.y<0||v.p<0||v.h<0?"Yield, pressure and gas mixture cannot be negative.":v.t< -273.15?"A temperature cannot be below −273.15 °C.":"",
+   point:v=>Number.isFinite(v.t)&&v.y>=0?{x:v.t,y:v.y,p:v.p,h:v.h>0?v.h:3}:null,
+   to:p=>{const y=p.p>0?100*limit(D.thermo,p.x+273.15,p.p,p.h):NaN;return y>=0?{y,name:"Its limit"}:null},
+   pack:v=>[v.t,v.y,v.p>0?v.p:"",v.h>0?v.h:""].map(x=>x===""?x:+x.toPrecision(6)).join("_"),unpack:t=>{const [a,y,b,h]=t.split("_").map(x=>x===""||x==null?NaN:+x);return{t:a,y,p:b,h}},
+   say(p,A){const hi=A.filter(m=>m.y>p.y).length,N=A.filter(m=>Math.abs(m.x-p.x)<=10),nh=N.filter(m=>m.y>p.y).length,lim=p.p>0?100*limit(D.thermo,p.x+273.15,p.p,p.h):NaN;
+    return `<b>${sig(p.y)}% of the CO₂ became methanol at ${sig(p.x).replace("-","−")} °C${p.p>0?` and ${sig(p.p)} bar`:""}</b> ${lim>=0?`The limit at equilibrium for these conditions and ${sig(p.h)} H₂ per CO₂ is ${sig(lim)}%${p.y>lim?", and this yield lies above it":lim>0?`; this yield is ${sig(100*p.y/lim)}% of it`:""}. `:p.p>0?`The polynomials of the limit hold from ${num(Math.ceil(D.thermo.T[0]-273.15)).replace("-","−")} to ${num(Math.floor(D.thermo.T[1]-273.15))} °C, so no limit is given here. `:"Type the pressure to get the limit at equilibrium. "}${A.length?`Of the ${many(A.length,"published result")} in view, ${num(hi)} ${hi===1?"has":"have"} a higher yield. ${N.length?`Within 10 °C of this temperature there ${N.length===1?"is":"are"} ${num(N.length)}, ${num(nh)} of them with a higher yield.`:"None of them lies within 10 °C of this temperature."}`:"No published result of this kind is in view."}`}},
   tip:p=>`<div class="r k-${p.k}"><i class="sc"></i><b class="nm">${e(p.name)}</b></div>${row(sig(p.y)+"%","methanol yield")}${p.conv==null||p.sel==null?"":row(sig(p.conv)+"%",`converted, ${sig(p.sel)}% of it to methanol`)}<p class="x">${where(p)}</p><p class="x">${e(p.w[0])}</p>`,
   sum(A,t){const m=A.reduce((a,b)=>b.y>a.y?b:a);return `<p><b>${t?e(t[1]):"All catalysts"}</b>${many(A.length,"result")} from ${many(new Set(A.map(p=>p.w[1])).size,"paper")}</p>
   <dl>${tile("Median<br>yield",sig(median(A.map(p=>p.y)),2)+"%")}${tile("Highest<br>yield",sig(m.y,3)+"%")}</dl><p class="mo">Highest at ${where(m)} (${e(m.w[0])})</p><p class="lk"><a href="#methanol">Key papers</a></p>`},

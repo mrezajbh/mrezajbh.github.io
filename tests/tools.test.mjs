@@ -5,6 +5,7 @@
 // 3. Inputs without an answer are refused.
 // 4. The cost data of the page "Levelized cost" are complete, and its formula behaves as it must.
 // 5. The page "Gas compression" gives a result or a reason for every setting of its sliders, and obeys the second law.
+// 6. The limit of the methanol chart of literature.html behaves as an equilibrium must, and refuses conditions without an answer.
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
@@ -13,6 +14,7 @@ import {equilibrium, reaction} from "../src/tools/equilibrium.js";
 import {SYSTEMS} from "../src/tools/equilibrium-ui.js";
 import {annuity, levelized, fromTable} from "../src/tools/cost.js";
 import {gas, compressor} from "../src/tools/gas.js";
+import {limit as methanolLimit, lnK as methanolLnK} from "../assets/js/methanol-limit.js";
 
 const stored = JSON.parse(fs.readFileSync(new URL("../assets/data/checks.json", import.meta.url), "utf8"));
 const fresh = allChecks();
@@ -153,4 +155,31 @@ test("gas compression: inputs without an answer are refused", () => {
   assert.ok(compressor(G, ok).work > 0);
   for (const bad of [{p2: 20e5}, {p2: 10e5}, {p1: 0}, {p2: 2e8}, {T1: 200}, {Tcool: 1200}, {T1: NaN}, {stages: 0}, {stages: 2.5}, {eta: 0}, {eta: 1.2}, {eta: NaN}])
     assert.throws(() => compressor(G, {...ok, ...bad}), RangeError, JSON.stringify(bad));
+});
+
+const MEOH = JSON.parse(fs.readFileSync(new URL("../assets/data/co2-methanol.json", import.meta.url), "utf8")).thermo;
+
+test("methanol limit: the mixture at the limit fulfils the law of mass action, and the yield lies between nothing and all", () => {
+  for (let t = -70; t <= 720; t += 10) for (const p of [0.01, 0.4, 1, 10, 50, 100, 300, 1000]) for (const h of [0.5, 1, 2, 3, 4, 10, 50]) {
+    const T = t + 273.15, x = methanolLimit(MEOH, T, p, h), n = 1 + h - 2 * x, top = Math.min(1, h / 3);
+    assert.ok(x >= 0 && x <= top, `${t} °C, ${p} bar, ${h}: ${x}`);
+    if (x < 1e-9 || top - x < 1e-9 * top) continue;                 // at an end of the range the quotient cannot be formed
+    const lnQ = 2 * Math.log(x / n) - Math.log((1 - x) / n) - 3 * Math.log((h - 3 * x) / n) + 2 * Math.log(MEOH.P0 / p);
+    assert.ok(Math.abs(lnQ - methanolLnK(MEOH, T)) < 1e-6, `${t} °C, ${p} bar, ${h}: ln Q ${lnQ}, ln K ${methanolLnK(MEOH, T)}`);
+  }
+});
+
+test("methanol limit: more pressure and more hydrogen never lower it, a higher temperature never raises it", () => {
+  const ts = [], ps = [0.4, 1, 3, 10, 30, 50, 80, 100, 300], hs = [1, 2, 3, 4, 6, 10];
+  for (let t = -70; t <= 720; t += 10) ts.push(t);
+  const f = (t, p, h) => methanolLimit(MEOH, t + 273.15, p, h);
+  for (const p of ps) for (const h of hs) for (let i = 1; i < ts.length; i++) assert.ok(f(ts[i], p, h) <= f(ts[i - 1], p, h), `temperature: ${ts[i]} °C, ${p} bar, ${h}`);
+  for (const t of ts) for (const h of hs) for (let i = 1; i < ps.length; i++) assert.ok(f(t, ps[i], h) >= f(t, ps[i - 1], h), `pressure: ${t} °C, ${ps[i]} bar, ${h}`);
+  for (const t of ts) for (const p of ps) for (let i = 1; i < hs.length; i++) assert.ok(f(t, p, hs[i]) >= f(t, p, hs[i - 1]), `hydrogen: ${t} °C, ${p} bar, ${hs[i]}`);
+});
+
+test("methanol limit: conditions without an answer are refused", () => {
+  for (const [T, p, h] of [[MEOH.T[0] - 0.01, 50, 3], [MEOH.T[1] + 0.01, 50, 3], [500, 0, 3], [500, -1, 3], [500, 50, 0], [500, 50, -3], [NaN, 50, 3], [500, NaN, 3], [500, 50, NaN], [undefined, 50, 3]])
+    assert.ok(Number.isNaN(methanolLimit(MEOH, T, p, h)), `${T} K, ${p} bar, ${h}`);
+  assert.ok(methanolLimit(MEOH, MEOH.T[0], 50, 3) > 0 && methanolLimit(MEOH, MEOH.T[1], 50, 3) >= 0);
 });

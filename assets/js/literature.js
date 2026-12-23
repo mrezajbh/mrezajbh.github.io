@@ -101,7 +101,8 @@ function finder(){
   out.textContent=`${many(on.size,"paper")} in ${many(nt,"topic")}`;none.hidden=nt>0;
   cards.forEach(c=>{if(w.length&&nt<13&&!c.hidden){if(!c.classList.contains("open"))unfold(c,true,true)}else if(c.classList.contains("auto"))unfold(c,false)});
   bar.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.t===theme));oa.setAttribute("aria-pressed",open)};
- const url=()=>{const u=new URLSearchParams();if(theme!=="all")u.set("theme",theme);if(open)u.set("open","1");if(q.value.trim())u.set("q",q.value.trim());history.replaceState(null,"",location.pathname+(u.size?"?"+u:""))};
+ // the address keeps what else stands in it: the chart that is open, and a result that the visitor added to a chart
+ const url=()=>{const u=new URLSearchParams(location.search);for(const k of ["theme","open","q"])u.delete(k);if(theme!=="all")u.set("theme",theme);if(open)u.set("open","1");if(q.value.trim())u.set("q",q.value.trim());const t=u.toString();history.replaceState(null,"",location.pathname+(t?"?"+t:"")+(/^#x-/.test(location.hash)?location.hash:""))};
  bar.addEventListener("click",ev=>{const b=ev.target.closest("button");if(!b)return;theme=b.dataset.t;regroup(cards,apply);url()});
  oa.addEventListener("click",()=>{open=!open;regroup(cards,apply);url()});
  let tm=0;q.addEventListener("input",()=>{clearTimeout(tm);tm=setTimeout(()=>{apply();url()},110)});
