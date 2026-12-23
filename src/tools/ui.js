@@ -97,10 +97,13 @@ export function download(button, name, make) {
 /* ---------- a chart of lines over one axis ----------
  make({W, small}) returns {H, X and Y: {min, max, ticks, name, show(v), log}, series: [{name, c: colour, d: [[x, y]], dash, thin}], dots: [[x, y, colour]],
  xs: the places the pointer stops at, at(i): [[name, value as text, colour, y]] for the tooltip and the marks on the guide,
- head(i): first line of the tooltip, now: x of the choice, bands: [[from, to]]}. pick(x) is called when a place is chosen. */
+ head(i): first line of the tooltip, now: x of the choice, bands: [[from, to]]}. pick(x) is called when a place is chosen.
+ Lines that lie on each other at every point, to less than a pixel, would hide each other: they are drawn as one striped line,
+ each stripe in the colour of its line, and a note under the chart names them. */
+const STRIPE = 8;                                        // length of a stripe in pixels
 export function chart(box, label, make, pick) {
-  box.innerHTML = `<svg class="lc-svg" role="img" tabindex="0" aria-label="${esc(label)}"></svg><div class="b-tt" hidden></div>`;
-  const svg = box.firstChild, tt = box.lastChild, id = box.id; let P, q, hot = null, over;
+  box.innerHTML = `<svg class="lc-svg" role="img" tabindex="0" aria-label="${esc(label)}"></svg><div class="b-tt" hidden></div><p class="lc-same" hidden></p>`;
+  const svg = box.firstChild, tt = svg.nextSibling, note = box.lastChild, id = box.id; let P, q, hot = null, over;
   const pos = (a, v) => (a.log ? Math.log(v / a.min) / Math.log(a.max / a.min) : (v - a.min) / (a.max - a.min));
   function draw() {
     const W = Math.round(box.clientWidth); if (W < 160) return;
@@ -114,11 +117,18 @@ export function chart(box, label, make, pick) {
     for (const v of X.ticks) g.append(S("line", {x1: sx(v), x2: sx(v), y1: y0, y2: y0 + 5}), S("text", {x: sx(v), y: y0 + 19, "text-anchor": v === X.max ? "end" : v === X.min ? "start" : "middle"}, show(X, v)));
     if (!Y.ticks.includes(Y.min)) g.append(S("line", {x1: x0, x2: x1, y1: y0, y2: y0, class: "ax"}));
     g.append(S("text", {class: "at", x: 0, y: 14}, Y.name), S("text", {class: "at", x: (x0 + x1) / 2, y: H - 4, "text-anchor": "middle"}, X.name));
-    for (const s of P.series) {
-      const pts = s.d.filter(p => Number.isFinite(p[1]) && (!Y.log || p[1] > 0));
-      if (pts.length > 1) D.append(S("path", {class: "ln" + (s.thin ? " thin" : ""), style: `stroke:${s.c}`, "stroke-dasharray": s.dash, d: "M" + pts.map(([x, y]) => sx(x).toFixed(1) + "," + sy(y).toFixed(1)).join("L")}));
-      else for (const [x, y] of pts) D.append(S("circle", {cx: sx(x), cy: sy(y), r: 3.5, style: `fill:${s.c}`}));
+    const lines = P.series.map(s => ({s, pts: s.d.filter(p => Number.isFinite(p[1]) && (!Y.log || p[1] > 0)).map(([x, y]) => [sx(x), sy(y)])}));
+    const on = (a, b) => a.pts.length === b.pts.length && a.pts.every((p, i) => Math.abs(p[0] - b.pts[i][0]) < 0.5 && Math.abs(p[1] - b.pts[i][1]) < 0.75), groups = [];
+    for (const l of lines) if (!l.s.dash && l.pts.length > 1) { const g = groups.find(g => on(g[0], l)); g ? g.push(l) : groups.push([l]); }
+    const same = groups.filter(g => g.length > 1);
+    // a dashed line is meant to lie on another line; it becomes a stripe only where it lies on lines that are striped already
+    for (const l of lines) if (l.s.dash && l.pts.length > 1) same.find(g => on(g[0], l))?.push(l);
+    for (const g of same) g.forEach((l, j) => { l.stripe = `${STRIPE} ${(g.length - 1) * STRIPE}`; l.shift = -j * STRIPE; });
+    for (const {s, pts, stripe, shift} of lines) {
+      if (pts.length > 1) D.append(S("path", {class: "ln" + (s.thin ? " thin" : "") + (stripe ? " str" : ""), style: `stroke:${s.c}`, "stroke-dasharray": stripe || s.dash, "stroke-dashoffset": stripe ? shift : null, d: "M" + pts.map(([x, y]) => x.toFixed(1) + "," + y.toFixed(1)).join("L")}));
+      else for (const [x, y] of pts) D.append(S("circle", {cx: x, cy: y, r: 3.5, style: `fill:${s.c}`}));
     }
+    note.textContent = same.map(g => g.map(l => l.s.name)).map(n => `${n.slice(0, -1).join(", ")} and ${n[n.length - 1]} lie on each other in this chart and are drawn as one striped line.`).join(" "); note.hidden = !same.length;
     // a dot is [x, y, colour]; a fourth entry that is true draws it open, for a series that is told apart by its dashes
     for (const [x, y, c, open] of P.dots || []) D.append(S("circle", {class: open ? "dot open" : "dot", cx: sx(x).toFixed(1), cy: sy(y).toFixed(1), r: open ? 3.5 : 4.5, style: open ? `stroke:${c}` : `fill:${c}`}));
     const now = S("g", {class: "now"});

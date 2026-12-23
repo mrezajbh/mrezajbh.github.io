@@ -1429,6 +1429,8 @@ ol.b-src{margin:0;padding-left:20px;font-size:15px;color:var(--mute);max-width:1
 .nn-h{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 28px;margin:0 0 14px}
 .nn-c,.mc-c{position:relative}
 .lc-svg .ln{fill:none;stroke-width:2.25;stroke-linejoin:round;stroke-linecap:round}
+.lc-svg .ln.str{stroke-linecap:butt}   /* stripes of lines that lie on each other: each ends where the next begins */
+.lc-same{margin:8px 0 0;font-size:13.5px;line-height:1.45;color:var(--mute)}
 .lc-svg .ln.net{stroke:var(--s1)}.lc-svg .ln.nit{stroke:var(--s2)}
 .lc-svg .ln.ref{stroke:var(--axis);stroke-width:1.5}
 .lc-svg circle.net{fill:var(--s1);stroke:var(--bsurf);stroke-width:2}.lc-svg circle.nit{fill:var(--s2);stroke:var(--bsurf);stroke-width:2}
@@ -1523,10 +1525,10 @@ ol.b-src{margin:0;padding-left:20px;font-size:15px;color:var(--mute);max-width:1
 .tl-msg{margin:0;padding:12px 14px;border-radius:8px;background:var(--soft);font-size:15px}
 .tl-msg[hidden]{display:none}
 .tl-more{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(30px,4vw,56px) clamp(28px,4vw,64px);margin-top:clamp(36px,4.6vw,64px)}
-.tl-more>section{min-width:0}.tl-more>.wide{grid-column:1/-1}
+.tl-more>section{min-width:0;border-top:1px solid var(--line);padding-top:clamp(24px,3vw,40px)}.tl-more>.wide{grid-column:1/-1}   /* a hairline above every section, as on the project pages */
 .tl-more h2{font-size:clamp(22px,2.1vw,28px);margin:0 0 14px}
-.tl-more p,.tl-more li{font-size:15.5px;line-height:1.55;color:var(--mute);text-wrap:pretty}
-.tl-more p{margin:0 0 10px;max-width:74ch}.tl-more ul,.tl-more ol{margin:0;padding-left:1.15em}.tl-more li{margin:0 0 8px}
+.tl-more p,.tl-more li{font-size:16.5px;line-height:1.6;color:var(--ink2);text-wrap:pretty}   /* the reading text of the site, as on the project pages, one step smaller */
+.tl-more p{margin:0 0 12px;max-width:70ch}.tl-more ul,.tl-more ol{margin:0;padding-left:1.15em}.tl-more li{margin:0 0 8px}
 .tl-more a{color:var(--ink);text-underline-offset:3px;text-decoration-color:var(--line2)}.tl-more a:hover{text-decoration-color:var(--acc)}
 .tl-more .mdl-eq{margin:0}
 /* the index of a symbol, as in T₂ₛ or nᵢ: the font has low glyphs for digits only, so these are set small and low by hand */
