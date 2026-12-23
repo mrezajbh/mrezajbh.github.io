@@ -1528,7 +1528,7 @@ ol.b-src{margin:0;padding-left:20px;font-size:15px;color:var(--mute);max-width:1
 .tl-more{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(30px,4vw,56px) clamp(28px,4vw,64px);margin-top:clamp(36px,4.6vw,64px)}
 .tl-more>section{min-width:0;border-top:1px solid var(--line);padding-top:clamp(24px,3vw,40px)}.tl-more>.wide{grid-column:1/-1}   /* a hairline above every section, as on the project pages */
 .tl-more h2{font-size:clamp(22px,2.1vw,28px);margin:0 0 14px}
-.tl-more p,.tl-more li{font-size:16.5px;line-height:1.6;color:var(--ink2);text-wrap:pretty}   /* the reading text of the site, as on the project pages, one step smaller */
+.tl-more p,.tl-more li{font-size:16.5px;line-height:1.6;color:var(--ink2);text-wrap:pretty;overflow-wrap:break-word}   /* the reading text of the site, as on the project pages, one step smaller */
 .tl-more p{margin:0 0 12px;max-width:70ch}.tl-more ul,.tl-more ol{margin:0;padding-left:1.15em}.tl-more li{margin:0 0 8px}
 .tl-more a{color:var(--ink);text-underline-offset:3px;text-decoration-color:var(--line2)}.tl-more a:hover{text-decoration-color:var(--acc)}
 .tl-more .mdl-eq{margin:0}

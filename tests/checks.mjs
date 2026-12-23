@@ -8,7 +8,7 @@ import fs from "node:fs";
 import {fileURLToPath} from "node:url";
 import {equilibrium, reaction, gRT, R, P_REF} from "../src/tools/equilibrium.js";
 import {SPECIES} from "../src/tools/thermo.js";
-import {annuity, levelized, fromTable, chain, ammoniaNeeds, LHV_H2, LHV_NH3} from "../src/tools/cost.js";
+import {annuity, levelized, synthesis, fromTable, chain, ammoniaNeeds, methanolNeeds, methanolChain, LHV_H2, LHV_NH3} from "../src/tools/cost.js";
 import {gas, stage, compressor} from "../src/tools/gas.js";
 import {limit as methanolLimit} from "../assets/js/methanol-limit.js";
 import * as B from "../src/bench/models.js";
@@ -121,6 +121,12 @@ const NOTEBOOK_RATE = 0.075;   // the rate of interest of my ammonia notebook, w
 //   the example of the section "Datasheet" on page 251: 82.3 MW of ammonia, for which the air separation unit takes 3.3 MW
 const CATALOGUE = {efficiency: 0.65, kWhPerTonne: 9900, ammoniaMW: 82.3, airMW: 3.3};
 const MASS = 0.98;   // note B of data sheet 103: 98% of the hydrogen and the nitrogen end up in the ammonia
+// The same catalogue, chapter "Methanol from Hydrogen and Carbon Dioxide", table 2 on pages 210 and 211, "A calculation example
+// of a methanol plant with a capacity of 300 ton-methanol/day": 5,000 full-load hours, CO2 at 100 EUR per tonne, hydrogen at
+// 5,000 EUR per tonne with a lower heating value of 120.0 MJ per kg, electricity at 100 and steam at 60 EUR per MWh. `year`
+// holds the yearly figures that the table prints: methanol in MWh, the investment in EUR, the others in EUR a year.
+const EXAMPLE = {tonnesPerDay: 300, hours: 5000, co2: 100, hydrogen: 5000, lhv: 120.0, electricity: 100, steam: 60,
+  year: {methanol: 345486, investment: 93e6, fixed: 2.7e6, co2: 8.75e6, hydrogen: 60e6, electricity: 625e3, steam: 2.175e6}};
 // the years of the cost data from the years of a data sheet: a year between two of them is the mean of its neighbours
 const allYears = (years, sheetYears, values) => years.map(y => { const at = v => values[sheetYears.indexOf(v)]; return sheetYears.includes(y) ? at(y) : (at(y - 5) + at(y + 5)) / 2; });
 
@@ -171,6 +177,33 @@ export function costChecks() {
     const c = chain(D, s, i, rate, asu); sum = Math.max(sum, Math.abs((c.from.electricity + c.from.electrolyzer + c.from.plant) / c.ammonia.total - 1)); chains++;
   }
   const gj = N.energy.values[i30], heat = 3.6 * LHV_NH3;
+  // methanol, direct air capture and the electric boiler: the rows of the cost data from data sheets 98, 403.a and 310.1
+  const S98 = D.sheet98, S403 = D.sheet403, S310 = D.sheet310, rowOf = (S, k) => allYears(D.years, S.years, S.rows[Object.keys(S.rows).find(n => n.startsWith(k))]);
+  const m = {inv: rowOf(S98, "Specific investment"), fixed: rowOf(S98, "Fixed O&M"), life: rowOf(S98, "Technical lifetime")}, d = {inv: rowOf(S403, "Specific investment"), fixed: rowOf(S403, "Fixed O&M"), life: rowOf(S403, "Technical lifetime")};
+  const b = {inv: rowOf(S310, "Nominal investment"), fixed: rowOf(S310, "Fixed O&M"), vom: rowOf(S310, "Variable O&M"), eff: rowOf(S310, "Total efficiency"), life: rowOf(S310, "Technical lifetime")};
+  const Me = D.tech.methanol, Da = D.tech.dac, Bo = D.tech.boiler;
+  const mine2 = D.years.flatMap((_, i) => [[1000 * m.inv[i] * since(S98.money), Me.investment.values[i]], [100 * m.fixed[i] / (1000 * m.inv[i]), Me.FOM.values[i]], [m.life[i], Me.lifetime.values[i]],
+    [1e6 * d.inv[i] * since(S403.money), Da.investment.values[i]], [100 * d.fixed[i] / d.inv[i], Da.FOM.values[i]], [d.life[i], Da.lifetime.values[i]],
+    [1000 * b.inv[i] * since(S310.money), Bo.investment.values[i]], [100 * b.fixed[i] / (1e6 * b.inv[i]), Bo.FOM.values[i]], [b.vom[i] * since(S310.money), Bo.VOM.values[i]], [b.eff[i] / 100, Bo.efficiency.values[i]], [b.life[i], Bo.lifetime.values[i]]]);
+  const rows2 = mine2.filter(([a, c]) => !(Math.abs(a - c) <= 0.5e-4 + 1e-9 * Math.abs(c))).length;
+  // the calculation example of the catalogue with the amounts of this page: the plant of 2020, in the money of the data sheet
+  const j20 = at(2020), q = methanolNeeds(Me, j20), X = EXAMPLE, kW = 1000 * X.tonnesPerDay / 24 * q.tonne, MWh = kW * X.hours / 1000;
+  const ex = synthesis({investment: 1000 * m.inv[j20], fom: m.fixed[j20] / (1000 * m.inv[j20]), lifetime: m.life[j20], rate: 0.07, hours: X.hours,
+    inputs: {hydrogen: {amount: q.hydrogen, price: X.hydrogen / (X.lhv / 3.6)}, co2: {amount: q.co2, price: X.co2}, electricity: {amount: q.electricity, price: X.electricity}, steam: {amount: q.steam, price: X.steam}}});
+  const here = {methanol: MWh, investment: 1000 * m.inv[j20] * kW, fixed: ex.fixed * MWh, co2: ex.inputs.co2 * MWh, hydrogen: ex.inputs.hydrogen * MWh, electricity: ex.inputs.electricity * MWh, steam: ex.inputs.steam * MWh};
+  const example = Math.max(...Object.keys(X.year).map(k => Math.abs(here[k] / X.year[k] - 1)));
+  // hydrogen and CO2 per tonne of methanol: three H2 and one CO2 for one CH3OH and one H2O
+  const q30 = methanolNeeds(Me, i30), mh2 = 1000 * q30.hydrogen * q30.tonne / LHV_H2, mh2ideal = 1000 * 3 * M.H2.M / M.CH3OH.M, mco2 = 1000 * q30.co2 * q30.tonne, mco2ideal = 1000 * M.CO2.M / M.CH3OH.M;
+  const more = Math.max(mh2 / mh2ideal - 1, mco2 / mco2ideal - 1), less = Math.min(mh2 / mh2ideal - 1, mco2 / mco2ideal - 1);
+  // the share of the energy that leaves as methanol, from the amounts of the page and in the row of the data sheet
+  const outShare = 1 / (q30.hydrogen + q30.electricity + q30.steam), sheetShare = S98.rows[Object.keys(S98.rows).find(n => n.startsWith("Methanol [MWh/MWh"))][S98.years.indexOf(2030)];
+  // the energy in a tonne of liquid methanol: burning the vapour (thermodynamic data of this site) less the heat of evaporation (CoolProp)
+  const V = json("./data/methanol-coolprop.json"), vapour = -reaction({CH3OH: -1, O2: -1.5, CO2: 1, H2O: 2}, V.T).dH, liquid = (vapour - V.evaporation_kJ_per_mol) / M.CH3OH.M, mgj = Me.needs.energy.values[i30];
+  // the cost of methanol as the sum of where it comes from
+  let sum2 = 0, chains2 = 0;
+  for (const s of sources) for (const [i] of D.years.entries()) for (const rate of [0.03, 0.07, 0.11]) {
+    const c = methanolChain(D, s, i, rate); sum2 = Math.max(sum2, Math.abs(Object.values(c.from).reduce((a, v) => a + v, 0) / c.methanol.total - 1)); chains2++;
+  }
   return [
     {id: "pypsa", what: "Annuity factor", against: `the ${PYPSA.length} examples in the documentation of PyPSA`, href: "https://github.com/PyPSA/PyPSA/blob/master/pypsa/costs.py", value: miss, limit: 0, result: miss ? `${miss} examples differ` : `the same in all printed digits (${PYPSA.map(([r, n]) => annuity(r, n).toFixed(4)).join(", ")})`},
     {id: "worth", what: "Payments of the annuity, discounted to today", against: `the investment, for ${num(pairs)} pairs of rate (0.5 to 15%) and lifetime (5 to 60 years)`, value: worth, limit: 1e-12, result: `largest difference ${sci(worth)} of the investment`},
@@ -185,6 +218,12 @@ export function costChecks() {
     {id: "air", what: `Electricity of the air separation unit for ${CATALOGUE.ammoniaMW} MW of ammonia`, against: `the example of the same chapter: ${CATALOGUE.airMW} MW`, value: Math.abs(airMW / CATALOGUE.airMW - 1), limit: 2e-2, result: `${airMW.toFixed(2)} MW, ${pct(Math.abs(airMW / CATALOGUE.airMW - 1))} apart`, extra: {page: airMW, catalogue: CATALOGUE.airMW}},
     {id: "mass", what: "Hydrogen and nitrogen per tonne of ammonia in the data sheet", against: `three H2 and one N2 for two NH3, with the ${pct(MASS, 0)} that the data sheet assumes: ${h2ideal.toFixed(1)} kg of hydrogen and ${(1000 * n2ideal).toFixed(0)} kg of nitrogen`, value: mass, limit: 5e-3, result: `${h2kg.toFixed(1)} kg and ${(1000 * n[i30].nitrogen).toFixed(0)} kg, at most ${pct(mass)} apart`, extra: {hydrogen: h2kg, nitrogen: 1000 * n[i30].nitrogen}},
     {id: "heat", what: `Energy in a tonne of ammonia as the data sheet counts it, ${gj} GJ`, against: `the heat of NH3 + ¾ O2 → ½ N2 + 1½ H2O (gas) at 25 °C from the thermodynamic data of this site: ${heat.toFixed(2)} GJ`, href: "tool-reaction-equilibrium.html", value: Math.abs(gj / heat - 1), limit: 2e-2, result: `${pct(Math.abs(gj / heat - 1), 1)} apart; the page keeps the figure of the data sheet, because the costs of the data sheet are counted with it`, extra: {sheet: gj, site: heat}},
+    {id: "sheets-methanol", what: `Methanol plant, direct air capture and electric boiler: investment, operation, efficiency and lifetime from data sheets 98, 403.a and 310.1 of the Danish Energy Agency, in money of ${P.to}`, against: `the rows of the cost data, ${mine2.length} values`, href: "https://github.com/PyPSA/technology-data/tree/v0.16.0/outputs", value: rows2, limit: 0, result: rows2 ? `${rows2} values differ` : `the same in all digits that the cost data print (one euro of ${S310.money} is ${since(S310.money).toFixed(4)} of ${P.to})`, extra: {values: mine2.length, f19: since(S310.money)}},
+    {id: "methanol-example", what: `A methanol plant of ${X.tonnesPerDay} tonnes a day in ${num(X.hours)} full-load hours: methanol of a year, investment, fixed cost, and the cost of the CO2, the hydrogen, the electricity and the steam of a year`, against: "the calculation example of the methanol chapter of the catalogue of the Danish Energy Agency (table 2), with its prices", value: example, limit: 1e-4, result: `${Object.keys(X.year).length} figures, largest difference ${sci(example)}: ${num(Math.round(here.methanol))} MWh of methanol and ${num(Math.round(here.hydrogen / 1e3) / 1e3)} million EUR for hydrogen a year, where the table prints ${num(X.year.methanol)} and ${num(X.year.hydrogen / 1e6)}`, extra: {page: here, catalogue: X.year}},
+    {id: "methanol-mass", what: "Hydrogen and CO2 per tonne of methanol in the data sheet", against: `three H2 and one CO2 for one CH3OH and one H2O: ${mh2ideal.toFixed(1)} kg of hydrogen and ${num(Math.round(mco2ideal))} kg of CO2`, value: less < 0 ? 1 : more, limit: 3e-2, result: `${mh2.toFixed(1)} kg and ${num(Math.round(mco2))} kg: ${pct(mh2 / mh2ideal - 1, 1)} and ${pct(mco2 / mco2ideal - 1, 1)} more than the reaction takes. For the CO2, the data sheet gives the by-products that form as the reason`, extra: {hydrogen: mh2, co2: mco2, hydrogenIdeal: mh2ideal, co2Ideal: mco2ideal}},
+    {id: "methanol-energy", what: "Share of the energy of hydrogen, electricity and steam that leaves as methanol, from the amounts per tonne", against: `the row of the data sheet for that share, ${pct(sheetShare, 0)}`, value: Math.abs(outShare / sheetShare - 1), limit: 5e-3, result: `${pct(outShare, 1)}, ${pct(Math.abs(outShare / sheetShare - 1))} apart`, extra: {page: outShare, sheet: sheetShare}},
+    {id: "methanol-heat", what: `Energy in a tonne of methanol as the data sheet counts it, ${mgj} GJ`, against: `the heat of CH3OH + 1½ O2 → CO2 + 2 H2O (gas) at 25 °C from the thermodynamic data of this site, less the heat of evaporation of methanol at 25 °C from CoolProp ${V.coolprop}: ${liquid.toFixed(2)} GJ`, href: "tool-reaction-equilibrium.html", value: Math.abs(mgj / liquid - 1), limit: 5e-3, result: `${pct(Math.abs(mgj / liquid - 1))} apart; the page keeps the figure of the data sheet`, extra: {sheet: mgj, site: liquid, vapour: vapour / M.CH3OH.M, evaporation: V.evaporation_kJ_per_mol}},
+    {id: "methanol-chain", what: "Cost of methanol", against: `the sum of where it comes from (electricity, electrolyzer, capture unit, boiler, methanol plant), for ${num(chains2)} chains: ${sources.length} sources, ${D.years.length} years, three discount rates`, value: sum2, limit: 1e-12, result: `largest difference ${sci(sum2)}`},
     {id: "chain", what: "Cost of ammonia", against: `the sum of where it comes from (electricity, electrolyzer, ammonia plant), for ${num(chains)} chains: ${sources.length} sources, ${D.years.length} years, three discount rates, with and without the air separation unit`, value: sum, limit: 1e-12, result: `largest difference ${sci(sum)}`},
   ];
 }

@@ -260,6 +260,96 @@
    }
   },
   {
+   "id": "sheets-methanol",
+   "what": "Methanol plant, direct air capture and electric boiler: investment, operation, efficiency and lifetime from data sheets 98, 403.a and 310.1 of the Danish Energy Agency, in money of 2025",
+   "against": "the rows of the cost data, 77 values",
+   "href": "https://github.com/PyPSA/technology-data/tree/v0.16.0/outputs",
+   "value": 0,
+   "limit": 0,
+   "result": "the same in all digits that the cost data print (one euro of 2019 is 1.2661 of 2025)",
+   "extra": {
+    "values": 77,
+    "f19": 1.2661359433487853
+   }
+  },
+  {
+   "id": "methanol-example",
+   "what": "A methanol plant of 300 tonnes a day in 5,000 full-load hours: methanol of a year, investment, fixed cost, and the cost of the CO2, the hydrogen, the electricity and the steam of a year",
+   "against": "the calculation example of the methanol chapter of the catalogue of the Danish Energy Agency (table 2), with its prices",
+   "value": 3.2160814367188095e-7,
+   "limit": 0.0001,
+   "result": "7 figures, largest difference 3.2 · 10^-7: 345,486 MWh of methanol and 60 million EUR for hydrogen a year, where the table prints 345,486 and 60",
+   "extra": {
+    "page": {
+     "methanol": 345486.1111111111,
+     "investment": 93000000.00000001,
+     "fixed": 2699999.9999999995,
+     "co2": 8750000,
+     "hydrogen": 60000000.00000001,
+     "electricity": 625000.0000000001,
+     "steam": 2175000
+    },
+    "catalogue": {
+     "methanol": 345486,
+     "investment": 93000000,
+     "fixed": 2700000,
+     "co2": 8750000,
+     "hydrogen": 60000000,
+     "electricity": 625000,
+     "steam": 2175000
+    }
+   }
+  },
+  {
+   "id": "methanol-mass",
+   "what": "Hydrogen and CO2 per tonne of methanol in the data sheet",
+   "against": "three H2 and one CO2 for one CH3OH and one H2O: 188.8 kg of hydrogen and 1,373 kg of CO2",
+   "value": 0.01930968665500221,
+   "limit": 0.03,
+   "result": "192.1 kg and 1,400 kg: 1.8% and 1.9% more than the reaction takes. For the CO2, the data sheet gives the by-products that form as the reason",
+   "extra": {
+    "hydrogen": 192.07572696503044,
+    "co2": 1399.9999999999998,
+    "hydrogenIdeal": 188.75226265526496,
+    "co2Ideal": 1373.4785593907995
+   }
+  },
+  {
+   "id": "methanol-energy",
+   "what": "Share of the energy of hydrogen, electricity and steam that leaves as methanol, from the amounts per tonne",
+   "against": "the row of the data sheet for that share, 78%",
+   "value": 0.0009738117082747078,
+   "limit": 0.005,
+   "result": "78.1%, 0.10% apart",
+   "extra": {
+    "page": 0.7807595731324544,
+    "sheet": 0.78
+   }
+  },
+  {
+   "id": "methanol-heat",
+   "what": "Energy in a tonne of methanol as the data sheet counts it, 19.9 GJ",
+   "against": "the heat of CH3OH + 1½ O2 → CO2 + 2 H2O (gas) at 25 °C from the thermodynamic data of this site, less the heat of evaporation of methanol at 25 °C from CoolProp 8.1.0: 19.94 GJ",
+   "href": "tool-reaction-equilibrium.html",
+   "value": 0.0017611577533751532,
+   "limit": 0.005,
+   "result": "0.18% apart; the page keeps the figure of the data sheet",
+   "extra": {
+    "sheet": 19.9,
+    "site": 19.935108871553513,
+    "vapour": 21.104117909618104,
+    "evaporation": 37.45738759766565
+   }
+  },
+  {
+   "id": "methanol-chain",
+   "what": "Cost of methanol",
+   "against": "the sum of where it comes from (electricity, electrolyzer, capture unit, boiler, methanol plant), for 84 chains: 4 sources, 7 years, three discount rates",
+   "value": 4.440892098500626e-16,
+   "limit": 1e-12,
+   "result": "largest difference 4.4 · 10^-16"
+  },
+  {
    "id": "chain",
    "what": "Cost of ammonia",
    "against": "the sum of where it comes from (electricity, electrolyzer, ammonia plant), for 168 chains: 4 sources, 7 years, three discount rates, with and without the air separation unit",

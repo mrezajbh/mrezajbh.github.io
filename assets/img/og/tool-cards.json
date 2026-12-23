@@ -8,10 +8,10 @@
  },
  "tool-levelized-cost.html": {
   "picture": "tool-levelized-cost.jpg",
-  "title": "Levelized cost of electricity, hydrogen and ammonia",
+  "title": "Levelized cost of electricity, hydrogen, ammonia and methanol",
   "checked": "Checked against the examples of PyPSA, my ammonia model and the data sheets and catalogue of the Danish Energy Agency",
   "chart": "Cost by year of the cost data",
-  "alt": "Cost by year of the cost data: a chart of the tool “Levelized cost of electricity, hydrogen and ammonia”"
+  "alt": "Cost by year of the cost data: a chart of the tool “Levelized cost of electricity, hydrogen, ammonia and methanol”"
  },
  "tool-pem-electrolyzer.html": {
   "picture": "tool-pem-electrolyzer.jpg",
@@ -41,9 +41,9 @@
    "Reaction equilibrium",
    "Microwave plasma",
    "Gas compression",
-   "Levelized cost of electricity, hydrogen and ammonia"
+   "Levelized cost of electricity, hydrogen, ammonia and methanol"
   ],
-  "alt": "Tools for chemical and energy engineers: charts of four of the tools (Reaction equilibrium; Microwave plasma; Gas compression; Levelized cost of electricity, hydrogen and ammonia)"
+  "alt": "Tools for chemical and energy engineers: charts of four of the tools (Reaction equilibrium; Microwave plasma; Gas compression; Levelized cost of electricity, hydrogen, ammonia and methanol)"
  },
  "tool-ammonia-plant.html": {
   "picture": "tool-ammonia-plant.jpg",

@@ -12,7 +12,7 @@ import fs from "node:fs";
 import {allChecks} from "./checks.mjs";
 import {equilibrium, reaction} from "../src/tools/equilibrium.js";
 import {SYSTEMS} from "../src/tools/equilibrium-ui.js";
-import {annuity, levelized, synthesis, ammoniaNeeds, chain, fromTable} from "../src/tools/cost.js";
+import {annuity, levelized, synthesis, ammoniaNeeds, methanolNeeds, boilerHeat, capture, chain, methanolChain, fromTable, hoursAxis, SPAN, LHV_H2} from "../src/tools/cost.js";
 import {gas, compressor} from "../src/tools/gas.js";
 import {limit as methanolLimit, lnK as methanolLnK} from "../assets/js/methanol-limit.js";
 
@@ -69,7 +69,8 @@ test("levelized cost: the cost data hold a number for every year, and each value
   assert.deepEqual(COST.years, [2020, 2025, 2030, 2035, 2040, 2045, 2050]);
   for (const [id, tech] of Object.entries(COST.tech)) {
     for (const row of ["investment", "FOM", "lifetime"]) assert.ok(tech[row], `${id} has no ${row}`);
-    assert.ok(tech.makes === "hydrogen" ? tech.efficiency : tech.makes === "ammonia" ? tech.needs : tech.hours, `${id}: efficiency, amounts taken in or full-load hours`);
+    const has = {electricity: "hours", hydrogen: "efficiency", heat: "efficiency", ammonia: "needs", methanol: "needs", co2: "needs"}[tech.makes];
+    assert.ok(has && tech[has], `${id}: efficiency, amounts taken in or full-load hours`);
     for (const [name, need] of Object.entries(tech.needs || {})) {
       assert.equal(need.values.length, COST.years.length, `${id} ${name}`);
       for (const v of need.values) assert.ok(Number.isFinite(v) && v > 0, `${id} ${name}: ${v}`);
@@ -109,6 +110,19 @@ test("levelized cost: inputs without an answer are refused", () => {
   const plant = {...fromTable(COST.tech.ammonia, 2), rate: 0.07, hours: 4000};
   for (const bad of [{amount: -1, price: 100}, {amount: 1, price: -1}, {amount: NaN, price: 100}, {amount: 1, price: Infinity}, {amount: 1}])
     assert.throws(() => synthesis({...plant, inputs: {hydrogen: bad}}), RangeError, JSON.stringify(bad));
+});
+
+// the slider of the full-load hours goes from 500 to 8,760 in steps of 10
+test("levelized cost: the chart of cost against hours never asks for more hours than a year has, wherever the slider stands", () => {
+  for (const [id, span] of Object.entries(SPAN)) for (let hours = 500; hours <= 8760; hours += 10) {
+    const {lo, hi, xs} = hoursAxis(span, hours);
+    assert.ok(lo > 0 && lo <= hours && hours <= hi && hi <= 8760, `${id} at ${hours} hours: ${lo} to ${hi}`);
+    assert.equal(xs.length, 61); assert.equal(xs[0], lo); assert.equal(xs[60], hi);
+    for (let i = 1; i < xs.length; i++) assert.ok(xs[i] > xs[i - 1], `${id} at ${hours} hours: the hours do not rise at step ${i}`);
+    assert.ok(Number.isFinite(levelized({...fromTable(COST.tech.wind, 2), rate: 0.07, hours: hi}).total), `${id} at ${hours} hours`);
+  }
+  // every plant of the list has a span (the boiler and the capture unit are steps of the methanol chain and have no chart)
+  assert.deepEqual(Object.keys(SPAN).sort(), Object.keys(COST.tech).filter(k => ["electricity", "hydrogen", "ammonia", "methanol"].includes(COST.tech[k].makes)).sort());
 });
 
 const SOURCES = Object.keys(COST.tech).filter(k => COST.tech[k].makes === "electricity");
@@ -161,6 +175,63 @@ test("levelized cost: a dearer input, a dearer plant or fewer hours never make a
   last = Infinity; for (let h = 500; h <= 8760; h += 20) { const c = at(150, 40, h); assert.ok(c < last); last = c; }
   last = -Infinity; for (let k = 500; k <= 4000; k += 100) { const c = at(150, 40, 4000, k); assert.ok(c > last); last = c; }
   for (const source of SOURCES) COST.years.forEach((_, y) => assert.ok(chain(COST, source, y, 0.07, true).ammonia.total > chain(COST, source, y, 0.07, false).ammonia.total, "the air separation unit costs something"));
+});
+
+test("levelized cost: methanol costs what its plant, its hydrogen, its CO2, its electricity and its steam cost, and each step of the chain is the page of that step", () => {
+  const sum = o => Object.values(o).reduce((a, b) => a + b, 0);
+  for (const source of SOURCES) COST.years.forEach((_, i) => { for (const rate of [0, 0.07, 0.12]) {
+    const c = methanolChain(COST, source, i, rate), S = fromTable(COST.tech[source], i), E = fromTable(COST.tech.electrolysis, i), M = fromTable(COST.tech.methanol, i), n = methanolNeeds(COST.tech.methanol, i);
+    const B = fromTable(COST.tech.boiler, i), C = fromTable(COST.tech.dac, i), need = k => COST.tech.dac.needs[k].values[i];
+    near(c.power.total, levelized({...S, rate}).total, "electricity");
+    near(c.hydrogen.total, levelized({...E, rate, hours: S.hours, price: c.power.total}).total, "hydrogen");
+    const heat = boilerHeat(COST.tech.boiler, i, rate, S.hours, c.power.total), co2 = capture(COST, i, rate, S.hours, c.power.total);
+    near(c.heat.total, heat.total, "steam"); near(c.co2.total, co2.total, "CO2");
+    // boiler and capture unit written out: per MWh of heat and per tonne of CO2
+    near(heat.total, B.investment * (annuity(rate, B.lifetime) + B.fom) / (S.hours / 1000) + B.vom + c.power.total / B.efficiency, "boiler written out");
+    near(co2.total, C.investment * (annuity(rate, C.lifetime) + C.fom) / S.hours + (need("electricity") + need("compression")) * c.power.total + need("heat") * heat.total, "capture unit written out");
+    near(co2.power, need("electricity") + need("compression") + need("heat") / B.efficiency, "electricity of the capture unit");
+    for (const [k, price] of [["hydrogen", c.hydrogen.total], ["co2", co2.total], ["electricity", c.power.total], ["steam", heat.total]]) near(c.methanol.inputs[k], n[k] * price, k);
+    near(c.methanol.total, c.methanol.capital + c.methanol.fixed + c.methanol.variable + sum(c.methanol.inputs), "parts");
+    near(c.methanol.capital, M.investment * annuity(rate, M.lifetime) / (S.hours / 1000), "investment per MWh");
+    near(sum(c.from), c.methanol.total, "where it comes from");
+    near(c.electricity, n.hydrogen / E.efficiency + n.electricity + n.steam / B.efficiency + n.co2 * co2.power, "electricity of the chain");
+    near(c.from.electricity, c.electricity * c.power.total, "cost of that electricity");
+  } });
+});
+
+test("levelized cost: the amounts that the methanol plant and the capture unit take in are those of their data sheets", () => {
+  const S = COST.sheet98, row = start => S.rows[Object.keys(S.rows).find(k => k.startsWith(start))], C = COST.sheet403, crow = start => C.rows[Object.keys(C.rows).find(k => k.startsWith(start))];
+  assert.deepEqual(S.years, [2020, 2025, 2030, 2040, 2050]); assert.deepEqual(C.years, S.years); assert.deepEqual(COST.sheet310.years, [2020, 2030, 2040, 2050]);
+  COST.years.forEach((y, i) => {
+    const n = methanolNeeds(COST.tech.methanol, i), j = S.years.indexOf(y), need = k => COST.tech.dac.needs[k].values[i];
+    if (j >= 0) {
+      near(n.hydrogen * n.tonne, row("Hydrogen [MWh")[j], "hydrogen"); near(n.co2 * n.tonne, row("CO2 [ton")[j], "CO2"); near(n.electricity * n.tonne, row("Electricity [MWh")[j], "electricity");
+      near(n.steam * n.tonne, row("Net steam")[j], "steam"); near(3.6 * n.tonne, row("Specific energy content")[j], "energy in a tonne");
+      near(row("Methanol [MWh/MWh")[j] + row("District heating")[j] + row("Heat loss")[j], 1, "the shares of what comes out");
+      near(need("heat"), crow("C1) Heat input")[j], "heat of the capture unit"); near(need("electricity"), crow("C2) Eletricity input")[j], "electricity of the capture unit"); near(need("compression"), crow("CO₂ compression")[j], "compressor");
+    }
+    assert.ok(n.hydrogen > 1, "the hydrogen alone holds more energy than the methanol");
+    assert.ok(need("heat") > need("electricity") + need("compression"), "the capture unit takes more heat than electricity");
+  });
+  near(COST.prices.since[2019], COST.prices.since[2020] * (1 + COST.prices.percent[2020] / 100), "since 2019");
+});
+
+test("levelized cost: a dearer input, a dearer plant or fewer hours never make methanol cheaper, and the prices that the page works out stay on their sliders", () => {
+  const i = 2, n = methanolNeeds(COST.tech.methanol, i), M = {...fromTable(COST.tech.methanol, i), rate: 0.07};
+  const at = ({h = 150, c = 300, e = 40, s = 45, hours = 4000, investment = M.investment} = {}) => synthesis({...M, investment, hours, inputs: {hydrogen: {amount: n.hydrogen, price: h}, co2: {amount: n.co2, price: c}, electricity: {amount: n.electricity, price: e}, steam: {amount: n.steam, price: s}}}).total;
+  let last = -Infinity; for (let p = 0; p <= 400; p += 10) { const c = at({h: p}); assert.ok(c > last); last = c; }
+  last = -Infinity; for (let p = 0; p <= 2000; p += 50) { const c = at({c: p}); assert.ok(c > last); last = c; }
+  last = -Infinity; for (let p = 0; p <= 200; p += 5) { const c = at({e: p}); assert.ok(c > last); last = c; }
+  last = -Infinity; for (let p = 0; p <= 200; p += 5) { const c = at({s: p}); assert.ok(c > last); last = c; }
+  last = Infinity; for (let h = 500; h <= 8760; h += 20) { const c = at({hours: h}); assert.ok(c < last); last = c; }
+  last = -Infinity; for (let k = 500; k <= 4000; k += 100) { const c = at({investment: k}); assert.ok(c > last); last = c; }
+  // dearer electricity makes CO2 and steam dearer, and so do fewer hours
+  let co2 = -Infinity, heat = -Infinity; for (let p = 0; p <= 200; p += 5) { const c = capture(COST, i, 0.07, 4000, p); assert.ok(c.total > co2 && c.heat.total > heat); co2 = c.total; heat = c.heat.total; }
+  co2 = Infinity; for (let h = 500; h <= 8760; h += 20) { const c = capture(COST, i, 0.07, h, 40).total; assert.ok(c < co2); co2 = c; }
+  // where the sliders of the prices of CO2 (up to 3,000 EUR per tonne) and of hydrogen (up to 30 EUR per kg) start, for every source and year and at both ends of the discount rate
+  for (const source of SOURCES) COST.years.forEach((_, y) => { for (const rate of [0, 0.07, 0.15]) {
+    const c = methanolChain(COST, source, y, rate); assert.ok(c.co2.total > 0 && c.co2.total < 3000, `CO2 at ${c.co2.total}`); assert.ok(c.hydrogen.total * LHV_H2 / 1000 < 30, "hydrogen");
+  } });
 });
 
 const EOS = JSON.parse(fs.readFileSync(new URL("../assets/data/gas-eos.json", import.meta.url), "utf8")).gases;

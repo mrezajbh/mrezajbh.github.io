@@ -1,0 +1,9 @@
+{
+ "coolprop": "8.1.0",
+ "fluid": "Methanol",
+ "source": "deReuck-BOOK-1993",
+ "T": 298.15,
+ "evaporation_kJ_per_mol": 37.45738759766565,
+ "vapour_pressure_bar": 0.16981381478318952,
+ "molar_mass_g_per_mol": 32.04216
+}

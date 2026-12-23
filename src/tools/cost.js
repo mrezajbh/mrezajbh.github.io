@@ -1,5 +1,5 @@
 // Levelized cost: what a unit of output costs when the investment of a plant is spread over its lifetime,
-// for a source of electricity, for hydrogen from an electrolyzer and for ammonia made from that hydrogen.
+// for a source of electricity, for hydrogen from an electrolyzer, and for ammonia or methanol made from that hydrogen.
 // No page code lives here, so the tests can load it.
 //
 // The definitions are those of
@@ -84,6 +84,69 @@ export function chain(D, source, i, rate, asu = true) {
   const electricity = needs.hydrogen / E.efficiency + needs.electricity;
   return {power, hydrogen, ammonia, needs, electricity,
     from: {electricity: electricity * power.total, electrolyzer: needs.hydrogen * (hydrogen.capital + hydrogen.fixed + hydrogen.variable), plant: ammonia.capital + ammonia.fixed + ammonia.variable}};
+}
+
+// What the methanol plant of data sheet 98 of the Danish Energy Agency takes in, for year i of the cost data (`tech` is
+// the entry "methanol" of assets/data/levelized-cost.json). The data sheet gives the amounts per tonne of methanol;
+// divided by the energy in a tonne they are amounts per MWh of methanol.
+//   hydrogen      MWh of hydrogen per MWh of methanol, both at the lower heating value
+//   co2           tonnes of CO2 per MWh of methanol
+//   electricity   MWh of electricity per MWh of methanol for pumps and cooling
+//   steam         MWh of steam per MWh of methanol: what the distillation needs beyond the steam of the reactor
+//   tonne         MWh of methanol in a tonne, as the data sheet counts it
+export function methanolNeeds(tech, i) {
+  const n = k => tech.needs[k].values[i], tonne = n("energy") / 3.6;
+  return {hydrogen: n("hydrogen") / tonne, co2: n("co2") / tonne, electricity: n("electricity") / tonne, steam: n("steam") / tonne, tonne};
+}
+
+// Steam from the electric boiler of data sheet 310.1 (`tech` is the entry "boiler"): the cost of one MWh of heat at a price
+// of electricity, with the cost data of year i. The catalogue divides the investment by the capacity that the data sheet
+// states, which is the heat that the boiler gives, so it counts per kW of heat here.
+//   electricity   MWh of electricity per MWh of heat
+export function boilerHeat(tech, i, rate, hours, price) {
+  const B = fromTable(tech, i);
+  return {...synthesis({investment: B.investment, fom: B.fom, vom: B.vom, lifetime: B.lifetime, rate, hours, inputs: {electricity: {amount: 1 / B.efficiency, price}}}), electricity: 1 / B.efficiency};
+}
+
+// CO2 from the air with the unit of data sheet 403.a: the cost of one tonne of CO2 at a price of electricity, with the cost
+// data of year i (`D` is assets/data/levelized-cost.json). The investment of the data sheet counts per tonne of CO2 an hour
+// and holds the compressor that brings the CO2 to 150 bar. The heat comes from the electric boiler above: that is a choice
+// of this page, the data sheet names no source of heat.
+//   needs    per tonne of CO2: MWh of electricity for the unit and its compressor, and MWh of heat
+//   power    MWh of electricity per tonne of CO2, with the electricity of the boiler
+//   heat     the boiler: cost of one MWh of heat
+export function capture(D, i, rate, hours, price) {
+  const C = fromTable(D.tech.dac, i), n = k => D.tech.dac.needs[k].values[i], heat = boilerHeat(D.tech.boiler, i, rate, hours, price);
+  const electricity = n("electricity") + n("compression");
+  // per kg of CO2 an hour, the output of a year is hours / 1000 tonnes: the same numbers as MWh per kW
+  const c = synthesis({investment: C.investment / 1000, fom: C.fom, vom: C.vom, lifetime: C.lifetime, rate, hours, inputs: {electricity: {amount: electricity, price}, heat: {amount: n("heat"), price: heat.total}}});
+  return {...c, heat, needs: {electricity, heat: n("heat")}, power: electricity + n("heat") * heat.electricity};
+}
+
+// From a source of electricity to methanol, every step with the cost data of year i: the electrolyzer makes the hydrogen,
+// the capture unit takes the CO2 from the air, the boiler makes the steam of the plant and the heat of the capture unit.
+// Every step runs in the full-load hours of the source, as in `chain`. Nothing is stored on the way.
+//   power, hydrogen, heat, methanol   the steps, each per MWh of its own product;  co2: per tonne of CO2
+//   electricity                       MWh of electricity per MWh of methanol, all steps together
+//   from                              where the cost of a MWh of methanol comes from; the five parts add up to methanol.total
+export function methanolChain(D, source, i, rate) {
+  const S = fromTable(D.tech[source], i), E = fromTable(D.tech.electrolysis, i), M = fromTable(D.tech.methanol, i), needs = methanolNeeds(D.tech.methanol, i);
+  const power = levelized({...S, rate}), hydrogen = levelized({...E, rate, hours: S.hours, price: power.total}), co2 = capture(D, i, rate, S.hours, power.total), heat = co2.heat;
+  const methanol = synthesis({...M, rate, hours: S.hours, inputs: {hydrogen: {amount: needs.hydrogen, price: hydrogen.total}, co2: {amount: needs.co2, price: co2.total},
+    electricity: {amount: needs.electricity, price: power.total}, steam: {amount: needs.steam, price: heat.total}}});
+  const electricity = needs.hydrogen / E.efficiency + needs.electricity + needs.steam * heat.electricity + needs.co2 * co2.power, own = c => c.capital + c.fixed + c.variable;
+  return {power, hydrogen, co2, heat, methanol, needs, electricity,
+    from: {electricity: electricity * power.total, electrolyzer: needs.hydrogen * own(hydrogen), capture: needs.co2 * own(co2), boiler: (needs.steam + needs.co2 * co2.needs.heat) * own(heat), plant: own(methanol)}};
+}
+
+// The full-load hours that the chart of cost against hours shows for each plant of the page, before the hours of the page widen them.
+export const SPAN = {wind: [1500, 5500], offshore: [2500, 6000], pv: [700, 2500], "pv-tracking": [700, 2500], electrolysis: [1000, 8760], ammonia: [1000, 8760], methanol: [1000, 8760]};
+
+// The full-load hours along the chart of cost against hours: the span of the plant, widened in steps of 100 to hold the
+// hours of the page, and never past 8,760 hours (a step of 100 above 8,700 would end at 8,800, more than a year has).
+export function hoursAxis([a, b], hours, n = 60) {
+  const lo = Math.min(a, Math.floor(hours / 100) * 100), hi = Math.min(8760, Math.max(b, Math.ceil(hours / 100) * 100));
+  return {lo, hi, xs: Array.from({length: n + 1}, (_, i) => Math.round((lo + (hi - lo) * i / n) / 10) * 10)};
 }
 
 // The inputs of `levelized` for one technology and one year of the cost table (assets/data/levelized-cost.json).
