@@ -45,7 +45,7 @@ const reach=(c,x)=>{const v=c.cloud.sets.map(p=>interp(p,x)).filter(y=>y!=null);
 function drawChart(host,c){
   host._c=c;host._lz=host._lz||{};
   if(!host._plot){host.textContent="";   // header, legend and table shell: built once per chart
-    host._h=h("h4");host._sub=h("p",{class:"sub"});host._lg=h("ul",{class:"b-lg"});host._plot=h("div",{class:"b-plot"});
+    host._h=h(host._ht||"h4");host._sub=h("p",{class:"sub"});host._lg=h("ul",{class:"b-lg"});host._plot=h("div",{class:"b-plot"});
     host._tv=h("details",{class:"b-tv"},h("summary",{text:"Data table"}),host._tw=h("div",{class:"tw"}));
     host._tv.addEventListener("toggle",()=>{if(host._tv.open)host._fill()});
     add(host,[host._h,host._sub,host._lg,host._plot,host._tv])}
@@ -159,7 +159,7 @@ function drawChart(host,c){
 /* ---------- one whole split into parts: a tall segmented bar ---------- */
 function drawBar(host,b){
   const tot=b.parts.reduce((a,p)=>a+Math.max(0,p.v),0),val=v=>fx(v,b.d);
-  if(!host._bar){host.textContent="";host._h=h("h4");host._sub=h("p",{class:"sub"});host._bar=h("div",{class:"b-sb",role:"group"});host._lg=h("ul",{class:"b-lg sw"});host._tt=h("div",{class:"b-tt",hidden:true});
+  if(!host._bar){host.textContent="";host._h=h(host._ht||"h4");host._sub=h("p",{class:"sub"});host._bar=h("div",{class:"b-sb",role:"group"});host._lg=h("ul",{class:"b-lg sw"});host._tt=h("div",{class:"b-tt",hidden:true});
     host._tv=h("details",{class:"b-tv"},h("summary",{text:"Data table"}),host._tw=h("div",{class:"tw"}));
     add(host,[host._h,host._sub,h("div",{class:"b-plot"},host._bar,host._tt),host._lg,host._tv])}
   host._h.textContent=b.t;host._sub.textContent=`${b.sub}. Total ${val(tot)} ${b.unit}`;
@@ -179,23 +179,38 @@ function drawBar(host,b){
     h("tbody",null,b.parts.map(p=>h("tr",null,h("th",{scope:"row",text:p.n}),h("td",{text:val(p.v)}),h("td",{text:fx(100*p.v/tot,0)+"%"}))))));
 }
 
-/* ---------- the bench ---------- */
+/* ---------- the bench ----------
+   On the home page it holds all units behind tabs. On the page of one unit (data-solo on the root) it holds that unit alone:
+   the address of the page keeps the inputs, and the page's own section with the equations moves into the panel, where the inputs stay in view. */
 export function mountBench(root){
+  const solo=root.dataset.solo!=null,H4=solo?"h2":"h4",H5=solo?"h3":"h5";   // the name of the unit is the h1 of its own page, so the headings below stand two levels higher there
   const vals=new Map(UNITS.map(u=>[u.id,defaults(u)]));
-  // a link can carry a choice of its unit: index.html?unit=ga&geo=flat#bench
-  const qs=new URLSearchParams(location.search),qu=UNITS.find(u=>u.id===qs.get("unit"));
-  if(qu)for(const i of qu.groups.flatMap(g=>g.inputs))for(const [val] of i.opts||[])if(String(val)===qs.get(i.id))vals.get(qu.id)[i.id]=val;
-  let unit=null,els=null,raf=0;const accOpen={};
+  const inputs=u=>u.groups.flatMap(g=>g.inputs),dec=x=>(String(x).split(".")[1]||"").length;
+  const onStep=(i,x)=>+Math.min(i.max,Math.max(i.min,i.min+Math.round((x-i.min)/i.step)*i.step)).toFixed(Math.max(dec(i.step),dec(i.min)));   // a number from a link: inside the range of its slider and on one of its steps
+  // a link can carry inputs of its unit: index.html?unit=ga&geo=flat#bench, tool-pem-fuel-cell.html?j=1.2&T=80
+  const qs=new URLSearchParams(location.search),qu=UNITS.find(u=>u.id===(solo?root.dataset.unit:qs.get("unit")));
+  if(qu)for(const i of inputs(qu)){const q=qs.get(i.id);if(q==null||q.trim()==="")continue;
+    if(i.opts){for(const [val] of i.opts)if(String(val)===q)vals.get(qu.id)[i.id]=val}
+    else if(Number.isFinite(+q))vals.get(qu.id)[i.id]=onStep(i,+q)}
+  let unit=null,els=null,raf=0,rest=0;const accOpen={};
+  // the page of one unit: its address holds every input that is not at its default. Written when the inputs rest, because Safari allows 100 changes of the address in 30 s
+  const address=()=>{const v=vals.get(unit.id),d=defaults(unit),q=new URLSearchParams();
+    for(const i of inputs(unit))if(String(v[i.id])!==String(d[i.id])&&(!i.when||i.when(v)))q.set(i.id,v[i.id]);
+    const t=q.toString();return location.pathname+(t?"?"+t:"")+location.hash};
+  const write=()=>{rest=0;try{history.replaceState(null,"",address())}catch(e){}};
+  const keep=now=>{clearTimeout(rest);if(now)write();else rest=setTimeout(write,350)};
+  if(solo)addEventListener("pagehide",()=>{if(rest){clearTimeout(rest);write()}});
+  const how=solo?document.getElementById(root.dataset.how||"method"):null,method=how&&how.querySelector(".b-eqs")&&how.querySelector(".b-notes")?how:null;
   const narrow=matchMedia("(max-width:900px)");
   // a section that folds; on narrow screens the long ones start folded
-  const acc=(key,title,long,...kids)=>{const d=h("details",{class:"b-sec b-acc"},h("summary",null,h("h4",{text:title})),kids);d.open=key in accOpen?accOpen[key]:!(long&&narrow.matches);
+  const acc=(key,title,long,...kids)=>{const d=h("details",{class:"b-sec b-acc"},h("summary",null,h(H4,{text:title})),kids);d.open=key in accOpen?accOpen[key]:!(long&&narrow.matches);
     d.addEventListener("toggle",()=>{accOpen[key]=d.open});return d};
   root.textContent="";root.classList.add("live");
   const tabs=h("div",{class:"b-tabs",role:"tablist","aria-label":"Choose a unit"});
-  UNITS.forEach(u=>tabs.append(h("button",{type:"button",role:"tab",id:"bench-tab-"+u.id,"aria-controls":"bench-panel","aria-selected":"false",tabindex:"-1","data-u":u.id,style:`--c:${u.c}`},
+  if(!solo)UNITS.forEach(u=>tabs.append(h("button",{type:"button",role:"tab",id:"bench-tab-"+u.id,"aria-controls":"bench-panel","aria-selected":"false",tabindex:"-1","data-u":u.id,style:`--c:${u.c}`},
     h("i"),h("span",{text:u.n}))));
-  const panel=h("div",{class:"b-panel",role:"tabpanel",id:"bench-panel"});
-  add(root,[tabs,panel]);
+  const panel=h("div",solo?{class:"b-panel"}:{class:"b-panel",role:"tabpanel",id:"bench-panel"});
+  add(root,solo?[panel]:[tabs,panel]);
   const reduce=matchMedia("(prefers-reduced-motion:reduce)").matches;
   const stage=makeStage({reduce});
   const toScene=k=>{window.dispatchEvent(new CustomEvent("lab:select",{detail:k}));window.scrollTo({top:0,behavior:reduce?"auto":"smooth"})};
@@ -214,16 +229,21 @@ export function mountBench(root){
       r.addEventListener("change",()=>{v[i.id]=typeof i.def==="number"?+val:val;queue()});row.append(r,h("label",{for:id,text:lab}))}
     return h("div",{class:"b-f"},h("span",{class:"b-l",text:i.l}),row)}
 
-  function build(u){const v=vals.get(u.id);panel.textContent="";panel.setAttribute("aria-labelledby","bench-tab-"+u.id);panel.style.setProperty("--c",u.c);
+  function build(u){const v=vals.get(u.id);panel.textContent="";if(!solo)panel.setAttribute("aria-labelledby","bench-tab-"+u.id);panel.style.setProperty("--c",u.c);
     const acts=stage.acts;acts.textContent="";
-    if(u.stop&&document.getElementById("hero"))acts.append(h("button",{type:"button",class:"b-btn",onclick:()=>toScene(u.stop)},"Show in the 3D scene ↑"));
-    for(const [l,href] of u.links||[])acts.append(h("a",{class:"b-lnk",href,text:l+"\u00a0→"}));
+    if(!solo){   // on the page of one unit these links stand in its own sections below
+      if(u.stop&&document.getElementById("hero"))acts.append(h("button",{type:"button",class:"b-btn",onclick:()=>toScene(u.stop)},"Show in the 3D scene ↑"));
+      if(u.page)acts.append(h("a",{class:"b-lnk",href:u.page,text:"Own page with checks\u00a0→"}));
+      for(const [l,href] of u.links||[])acts.append(h("a",{class:"b-lnk",href,text:l+"\u00a0→"}))}
+    const link=solo?h("button",{type:"button",class:"b-reset"},"Copy link"):null;
+    if(link)link.addEventListener("click",async()=>{keep(true);try{await navigator.clipboard.writeText(location.href);link.textContent="Link copied"}catch(e){link.textContent="Copy the address of this page"}setTimeout(()=>{link.textContent="Copy link"},2400)});
     const when=[],form=h("form",{class:"b-form","aria-label":"Inputs for "+u.n,onsubmit:e=>e.preventDefault()},
       u.groups.map(g=>h("fieldset",null,h("legend",{text:g.h}),g.inputs.map(i=>{const f=i.opts?choice(u,i,v):slider(u,i,v);if(i.when)when.push([f,i]);return f}))),
-      h("button",{type:"button",class:"b-reset",onclick:()=>{vals.set(u.id,defaults(u));build(u);update()}},"Reset inputs"));
-    stage.txt.textContent="";add(stage.txt,[h("p",{class:"b-kick",text:u.kick}),h("h3",{text:u.n}),h("p",{class:"b-lede",text:u.lede})]);
+      h("div",{class:"b-btns"},h("button",{type:"button",class:"b-reset",onclick:()=>{vals.set(u.id,defaults(u));build(u);update()}},"Reset inputs"),link));
+    stage.txt.textContent="";add(stage.txt,[h("p",{class:"b-kick",text:u.kick}),h(solo?"h1":"h3",{text:solo&&root.dataset.title||u.n}),h("p",{class:"b-lede",text:u.lede})]);
     els={when,key:h("div",{class:"b-tiles key"}),warn:h("p",{class:"b-warn",role:"status",hidden:true}),more:h("div",{class:"b-tiles"}),charts:h("div",{class:"b-charts"}),hosts:new Map(),
-      bal:h("div",{class:"b-bal"}),rx:h("ul",{class:"b-rx"}),eqs:h("div",{class:"b-eqs"}),notes:h("div",{class:"b-notes"})};
+      bal:h("div",{class:"b-bal"}),rx:h("ul",{class:"b-rx"}),eqs:method?method.querySelector(".b-eqs"):h("div",{class:"b-eqs"}),notes:method?method.querySelector(".b-notes"):h("div",{class:"b-notes"})};
+    if(method){method.classList.add("b-sec","b-how");const at=method.querySelector(".b-at");if(at)at.textContent="The equations of this calculator, each with its value at your inputs.";const def=method.querySelector(".b-def");if(def)def.remove()}
     add(panel,[
       stage.el,stage.bar,
       h("div",{class:"b-grid"},
@@ -231,13 +251,13 @@ export function mountBench(root){
         h("div",{class:"b-key"},els.key,els.warn),
         h("div",{class:"b-out"},els.more,els.charts,
           h("div",{class:"b-two"},
-            h("section",{class:"b-sec"},h("h4",{text:"Balance"}),els.bal),
-            h("section",{class:"b-sec"},h("h4",{text:"Reactions"}),els.rx)),
-          acc("eq","Equations and kinetics, with the values now",true,els.eqs,els.notes),
-          acc("src","Sources and limits",true,
+            h("section",{class:"b-sec"},h(H4,{text:"Balance"}),els.bal),
+            h("section",{class:"b-sec"},h(H4,{text:"Reactions"}),els.rx)),
+          method||acc("eq","Equations and kinetics, with the values now",true,els.eqs,els.notes),
+          solo?null:acc("src","Sources and limits",true,
             h("ol",{class:"b-src"},u.src.map(x=>h("li",null,h("a",{href:x.href,rel:"noopener",text:x.t}),h("span",{class:"use"},"Used for: "+x.use,x.data?h("a",{href:x.data,rel:"noopener",text:"Open data"}):null)))),
             h("p",{class:"b-lim"},h("b",{text:"Limits. "}),u.lim)),
-          u.posts&&u.posts.length?acc("posts","My LinkedIn posts on this",true,
+          !solo&&u.posts&&u.posts.length?acc("posts","My LinkedIn posts on this",true,
             h("ul",{class:"b-posts"},u.posts.map(([t,href])=>h("li",null,h("a",{href,rel:"noopener"},h("span",{text:t}),h("small",{text:"LinkedIn ↗"})))))):null))])}
 
   const tile=t=>h("div",{class:"b-tile"},h("div",{class:"l",text:t.l}),h("div",{class:"v"},t.v,t.u?h("small",{text:t.u}):null),t.s?h("div",{class:"s",text:t.s}):null);
@@ -250,14 +270,15 @@ export function mountBench(root){
     els.warn.hidden=!r.warn;els.warn.textContent=r.warn?"⚠ Check the inputs. "+r.warn:"";
     const want=[...r.charts.map(c=>["c:"+c.id,c,drawChart]),...(r.bars||[]).map(b=>["b:"+b.id,b,drawBar])];
     for(const [k,el] of els.hosts)if(!want.some(w=>w[0]===k)){el.remove();els.hosts.delete(k)}
-    for(const [k] of want)if(!els.hosts.has(k)){const el=h("figure",{class:"b-chart"});els.hosts.set(k,el);els.charts.append(el);ro.observe(el)}
+    for(const [k] of want)if(!els.hosts.has(k)){const el=h("figure",{class:"b-chart"});el._ht=H4;els.hosts.set(k,el);els.charts.append(el);ro.observe(el)}
     for(const [k,spec,draw] of want){const el=els.hosts.get(k);el._draw=()=>draw(el,el._spec);el._spec=spec;el._w=el.clientWidth;draw(el,spec)}
-    els.bal.textContent="";add(els.bal,[h("div",null,h("h5",{text:"In"}),h("ul",null,r.balance.in.map(row))),h("div",null,h("h5",{text:"Out"}),h("ul",null,r.balance.out.map(row)))]);
+    els.bal.textContent="";add(els.bal,[h("div",null,h(H5,{text:"In"}),h("ul",null,r.balance.in.map(row))),h("div",null,h(H5,{text:"Out"}),h("ul",null,r.balance.out.map(row)))]);
     els.rx.textContent="";add(els.rx,u.rx(v).map(([n,e])=>h("li",null,h("span",{text:n}),h("code",{text:e}))));
     els.eqs.textContent="";add(els.eqs,r.eqs.map(e=>h("div",{class:"b-eq"},h("span",{class:"l",text:e.l}),h("code",{class:"e",text:e.e}),h("span",{class:"v",text:e.v}))));
-    els.notes.textContent="";
-    if(r.pars)els.notes.append(h("details",{class:"b-tv"},h("summary",{text:"Other parameters of the model"}),h("div",{class:"tw"},h("table",null,h("tbody",null,r.pars.map(p=>h("tr",null,h("th",{scope:"row",text:p[0]}),h("td",{text:p[1]})))))))) ;
-    for(const n of r.notes||[])els.notes.append(h("p",{class:"b-note",text:n}))}
+    const was=els.notes.querySelector("details.b-tv"),open=!!(was&&was.open);els.notes.textContent="";
+    if(r.pars)els.notes.append(set(h("details",{class:"b-tv"},h("summary",{text:"Other parameters of the model"}),h("div",{class:"tw"},h("table",null,h("tbody",null,r.pars.map(p=>h("tr",null,h("th",{scope:"row",text:p[0]}),h("td",{text:p[1]}))))))),open?{open:""}:{}));
+    for(const n of r.notes||[])els.notes.append(h("p",{class:"b-note",text:n}));
+    if(solo)keep()}
 
   function show(id,scroll){const u=UNITS.find(x=>x.id===id)||UNITS[1];unit=u;
     for(const b of tabs.children){const on=b.dataset.u===u.id;b.setAttribute("aria-selected",on);b.tabIndex=on?0:-1}

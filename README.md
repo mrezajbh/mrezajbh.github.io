@@ -65,7 +65,7 @@ npx esbuild src/apart.js --bundle --format=esm --minify --target=es2020 --outfil
 ```
 
 ## Process bench
-A panel on the home page. A visitor picks a unit, moves the inputs and reads the results, the balance, the reactions, the equations with their current values, and the sources.
+A panel on the home page. A visitor picks a unit, moves the inputs and reads the results, the balance, the reactions, the equations with their current values, and the sources. Each unit also has a page of its own (see "Pages of the units" below).
 
 - `src/bench/models.js`: the calculations, with no page code. `src/bench/nasa7.js`: NASA polynomial coefficients for CO₂, CO, O and O₂, taken from Cantera's `nasa_gas.yaml`.
 - `src/bench/units.js`: the seven units (wind and solar to fuel, PEM electrolyzer, PEM fuel cell, microwave plasma, gliding arc, DBD plasma, CO₂ capture). Each unit lists its inputs, result tiles, charts, equations, sources (`src`), limits (`lim`), links to pages of this site (`links`) and my LinkedIn posts on the topic (`posts`).
@@ -80,10 +80,18 @@ Rebuild after editing:
 npx esbuild src/bench/index.js --bundle --format=esm --minify --target=es2020 --outfile=assets/js/bench.js
 ```
 
-The home page loads `assets/js/bench.js` when the panel comes near the screen. `index.html?unit=<unit id>#bench` opens the panel on one unit (ids: `plant`, `pem`, `fc`, `mw`, `ga`, `dbd`, `cc`); project and CAD pages link to their unit this way, with the picture of the unit (table `BENCH_OF` and `benchCard()` in `assets/js/site.js`). A choice of the unit can follow in the address: `index.html?unit=ga&geo=flat#bench`. In the model plant, "Run the numbers" at a stop opens that stop's unit (table `BENCH` in `src/plant.js`), and "Show in the 3D scene" in the bench goes back to the stop.
+The home page loads `assets/js/bench.js` when the panel comes near the screen. `index.html?unit=<unit id>#bench` opens the panel on one unit (ids: `plant`, `pem`, `fc`, `mw`, `ga`, `dbd`, `cc`). A choice of the unit can follow in the address: `index.html?unit=ga&geo=flat#bench`. In the model plant, "Run the numbers" at a stop opens that stop's unit (table `BENCH` in `src/plant.js`), and "Show in the 3D scene" in the bench goes back to the stop.
+
+### Pages of the units
+Each unit has a page of its own, named in the unit as `page`: `tool-wind-solar-fuel.html`, `tool-pem-electrolyzer.html`, `tool-pem-fuel-cell.html`, `tool-microwave-plasma-co2.html`, `tool-gliding-arc-co2.html`, `tool-dbd-plasma-ammonia.html` and `tool-co2-capture-minimum-work.html`.
+
+- The page loads the same bundle. Its root element has `data-solo` and `data-unit`, and `src/bench/index.js` starts the bench there by itself: one unit, no tabs, the name of the unit as the `h1`.
+- Every input that is not at its default stands in the address (`tool-pem-fuel-cell.html?j=1.2&T=80`), under the id it has in `units.js`. A number from the address is moved into the range of its slider and onto one of its steps. The address is written when the inputs have rested for a moment, and "Copy link" copies it.
+- The page as written holds the picture and the text of the unit, the section "How it is computed" with the equations and their values at the inputs the page opens with, the checks, the limits and the sources, so it reads without JavaScript. When the bench starts, it takes "How it is computed" into its panel, where the values follow the inputs.
+- Project and CAD pages lead to the page of their unit with its picture (table `BENCH_OF`, `UNIT_PAGE` and `benchCard()` in `assets/js/site.js`); the planar gliding arcs open with `?geo=flat`.
 
 ## Tools
-`tools.html` lists every calculator, model and chart of the site by field. The newest tools have a page of their own, `tool-<id>.html`, with inputs, key figures, charts with a table under each, the equations, a table of checks, sources and limits. The inputs stand in the address of the page, so a link keeps them.
+`tools.html` lists every calculator, model and chart of the site by field. Ten tools have a page of their own (the seven units of the process bench and the three tools below), `tool-<id>.html`, with inputs, key figures, charts with a table under each, the equations, a table of checks, sources and limits. The inputs stand in the address of the page, so a link keeps them.
 
 - `src/tools/thermo.js`: NASA polynomials of 15 gases (GRI-Mech 3.0, `gri30.yaml`) and of graphite (`graphite.yaml`), as distributed with Cantera 3.2.0. Reference pressure 1 atm.
 - `src/tools/equilibrium.js`: chemical equilibrium of an ideal gas with pure solids by minimising the Gibbs energy, and the standard values of a reaction. No page code, so the tests can load it.
@@ -107,6 +115,8 @@ Every tool page has a table "Checks": what was compared, with what, and the resu
 - `npm test` (Node 22, and Python 3 for the check of the search index; no packages needed) fails if a value is over its limit, if the stored file is out of date, if one of the 12 reaction systems does not converge somewhere in its range, or if an input without an answer is accepted. GitHub runs it after every change (`.github/workflows/tests.yml`).
 - The checks of the levelized cost use the examples in the documentation of PyPSA, the stored runs of my ammonia model (a linear program in Python with the same cost data) and data sheet 86 of the Danish Energy Agency.
 - `tests/data/equilibrium-cantera.json`: 1,100 reference states computed with Cantera by `tests/reference/cantera_equilibrium.py`. `tests/data/janaf.json`: formation values of five species from the NIST-JANAF tables, with the address of each table.
+- The units of the process bench: `tests/data/co2-cantera.json` holds 123 equilibrium states and 300 mixtures with their reaction rates for the microwave plasma unit, computed with Cantera by `tests/reference/cantera_co2.py`; `tests/data/opem-amphlett.json` holds 1,296 states of the fuel cell model, computed with OPEM 1.4 by `tests/reference/opem_amphlett.py`. The other checks of the units compare with published values (named in each check), with constants of CODATA 2018 and with balances that must close.
+- The comparison with Cantera found an error on 23 December 2026: the NASA polynomials hold the standard state at 1 atm, and `src/bench/models.js` had used them with pressures in bar. `P0` in that file is the correction.
 
 Rule for every tool: equations and data come from a source that is named on the page, nothing is fitted, and what a tool cannot say stands under "Limits".
 

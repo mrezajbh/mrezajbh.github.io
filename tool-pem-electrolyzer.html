@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f3f4f6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1114" media="(prefers-color-scheme: dark)">
+<script>(function(d){d.classList.replace("no-js","js");try{var t=localStorage.getItem("theme");if(t==="dark"||t==="light")d.dataset.theme=t}catch(e){}})(document.documentElement)</script>
+<title>PEM electrolyzer calculator: cell voltage, hydrogen and energy use · Mohammadreza Jahanbakhsh</title>
+<meta name="description" content="PEM electrolyzer calculator in the browser: cell voltage with its activation and ohmic parts, polarization curve, hydrogen, energy use, efficiency and heat of a stack, after the cell model of Liso et al. (2018). Compared with the voltages that five laboratories measured at 1 A/cm².">
+<link rel="canonical" href="https://mrezajbh.dk/tool-pem-electrolyzer.html">
+<meta property="og:url" content="https://mrezajbh.dk/tool-pem-electrolyzer.html">
+<meta property="og:site_name" content="Mohammadreza Jahanbakhsh">
+<meta property="og:title" content="PEM electrolyzer calculator: cell voltage, hydrogen and energy use · Mohammadreza Jahanbakhsh">
+<meta property="og:description" content="PEM electrolyzer calculator in the browser: cell voltage with its activation and ohmic parts, polarization curve, hydrogen, energy use, efficiency and heat of a stack, after the cell model of Liso et al. (2018). Compared with the voltages that five laboratories measured at 1 A/cm².">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://mrezajbh.dk/assets/img/photo.jpg">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48 64x64 128x128 256x256">
+<link rel="icon" href="assets/img/favicon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="alternate" type="application/atom+xml" title="Posts by Mohammadreza Jahanbakhsh" href="feed.xml">
+<link rel="preload" href="assets/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css">
+<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@type": "WebPage",
+ "@id": "https://mrezajbh.dk/tool-pem-electrolyzer.html",
+ "url": "https://mrezajbh.dk/tool-pem-electrolyzer.html",
+ "name": "PEM electrolyzer",
+ "description": "PEM electrolyzer calculator in the browser: cell voltage with its activation and ohmic parts, polarization curve, hydrogen, energy use, efficiency and heat of a stack, after the cell model of Liso et al. (2018). Compared with the voltages that five laboratories measured at 1 A/cm².",
+ "isPartOf": {
+  "@type": "WebSite",
+  "@id": "https://mrezajbh.dk/#website",
+  "name": "Mohammadreza Jahanbakhsh",
+  "url": "https://mrezajbh.dk/"
+ },
+ "mainEntity": {
+  "@type": "Person",
+  "@id": "https://mrezajbh.dk/#person",
+  "name": "Mohammadreza Jahanbakhsh",
+  "url": "https://mrezajbh.dk/"
+ }
+}</script>
+<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "Tools",
+   "item": "https://mrezajbh.dk/tools.html"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "PEM electrolyzer"
+  }
+ ]
+}</script>
+</head>
+<body data-page="tool" data-id="pem-electrolyzer">
+<a class="skip" href="#main">Skip to content</a>
+<header class="hdr" id="hdr"><!--pre--><div class="in">
+ <a class="logo" href="index.html" aria-label="Mohammadreza Jahanbakhsh, home page"><img src="assets/img/favicon.svg" alt="" width="36" height="36"><span class="fn">Mohammadreza Jahanbakhsh</span><span class="sn">M. Jahanbakhsh</span></a>
+ <nav class="nav" id="nav" aria-label="Main"><a href="index.html" class="home">Home</a><a href="research.html">Research</a><a href="projects.html">Projects</a><a href="tools.html" aria-current="page">Tools</a><a href="publications.html">Publications</a><a href="literature.html">Literature</a><a href="designs.html">CAD lab</a><a href="posts.html">Posts</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="cv.html">CV</a></nav>
+ <button class="srch" type="button" data-search="" aria-haspopup="dialog" aria-keyshortcuts="/ Control+K" aria-label="Search this website" title="Search (press /)"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.7" cy="8.7" r="5.5"></circle><path d="m12.8 12.8 4.6 4.6"></path></svg></button>
+ <button class="mode" type="button" aria-label="Switch between light and dark"><svg class="moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.6 12.2A7 7 0 0 1 7.8 3.4a7 7 0 1 0 8.8 8.8Z"></path></svg><svg class="sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.6"></circle><path d="M10 1.8v2M10 16.2v2M1.8 10h2M16.2 10h2M4.2 4.2l1.4 1.4M14.4 14.4l1.4 1.4M4.2 15.8l1.4-1.4M14.4 5.6l1.4-1.4"></path></svg></button>
+ <button class="menu" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menu"><span></span><span></span><span></span></button>
+</div><!--/pre--></header>
+<main id="main">
+<div class="sec tight solo-sec"><div class="wrap">
+ <a class="tl-up" href="tools.html"><svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg> All tools</a>
+ <div class="bench solo" id="bench-app" data-unit="pem" data-solo data-live><div class="b-panel" style="--c:var(--t-h2)"><div class="b-stage" style="--k:#0c437d;--x0:0.402;--xw:0.516"><div class="b-pic"><div class="b-sc in"><picture><source media="(max-width:720px)" srcset="assets/img/bench/pem-m.webp"><img src="assets/img/bench/pem-s.webp" srcset="assets/img/bench/pem-s.webp 1280w, assets/img/bench/pem.webp 2560w" sizes="(max-width:1160px) 143vw, 1280px" alt="Illustration: PEM electrolyzer, cut open" decoding="async"></picture></div></div><div class="b-txt"><p class="b-kick">Cell model, scaled to a stack</p><h1>PEM electrolyzer</h1><p class="b-lede">A proton exchange membrane cell splits water into hydrogen and oxygen. The cell voltage is the open-circuit voltage plus the activation losses at both electrodes and the ohmic loss in the membrane; hydrogen, water and oxygen follow Faraday&#x27;s law.</p></div></div><p class="tl-wait">The calculator loads here. It needs JavaScript.</p></div></div>
+ <div class="tl-more">
+<section class="wide" id="method"><h2>How it is computed</h2>
+ <p class="b-at">The equations of this calculator, each with its value at the inputs the page opens with.</p>
+ <div class="b-eqs"><div class="b-eq"><span class="l">Cell voltage</span><code class="e">U = Uoc + η(anode) + η(cathode) + η(ohmic)</code><span class="v">1.909 V</span></div><div class="b-eq"><span class="l">Open circuit</span><code class="e">Uoc = E + (RT/2F) · ln[(p(H₂)/p(cat)) · √(p(O₂)/p(an))]</code><span class="v">1.168 V</span></div><div class="b-eq"><span class="l">Reversible voltage</span><code class="e">E = 1.229 − 8.5 × 10⁻⁴ · (T − 298.15)</code><span class="v">1.182 V</span></div><div class="b-eq"><span class="l">Activation, anode</span><code class="e">η = (RT/αF) · asinh(i / 2i₀),  α = 1.2</code><span class="v">0.366 V</span></div><div class="b-eq"><span class="l">Activation, cathode</span><code class="e">η = (RT/αF) · asinh(i / 2i₀),  α = 0.5</code><span class="v">0.099 V</span></div><div class="b-eq"><span class="l">Exchange current, anode</span><code class="e">i₀ = γ · 5 × 10⁻¹² · exp[−(76 kJ/mol / R)(1/T − 1/298)]</code><span class="v">7.98 × 10⁻⁷ A/cm²</span></div><div class="b-eq"><span class="l">Exchange current, cathode</span><code class="e">i₀ = γ · 1 × 10⁻³ · exp[−(4.3 kJ/mol / R)(1/T − 1/298)]</code><span class="v">0.306 A/cm²</span></div><div class="b-eq"><span class="l">Roughness factor</span><code class="e">γ = φ · m · 6 / (ρ · d),  φ = 0.75</code><span class="v">1,326 anode, 233 cathode</span></div><div class="b-eq"><span class="l">Membrane conductivity</span><code class="e">σ = F² · C(H⁺) · D(H⁺) / (RT)</code><span class="v">9.51 S/m</span></div><div class="b-eq"><span class="l">Ohmic loss</span><code class="e">η = δ · i / σ,  δ = 175 µm</code><span class="v">0.276 V</span></div><div class="b-eq"><span class="l">Hydrogen</span><code class="e">ṅ(H₂) = N · I / (2F)</code><span class="v">5.64 kg/h</span></div><div class="b-eq"><span class="l">Vapour pressure</span><code class="e">log₁₀ p = 8.07131 − 1730.63 / (233.426 + T),  mm Hg, °C</code><span class="v">0.466 atm</span></div></div>
+ <div class="b-notes"><details class="b-tv" open><summary>Other parameters of the model</summary><div class="tw"><table><tbody><tr><th scope="row">Catalyst loading</th><td>1.0 mg/cm² anode, 0.3 mg/cm² cathode</td></tr><tr><th scope="row">Crystallite diameter</th><td>2.9 nm anode, 2.7 nm cathode</td></tr><tr><th scope="row">Density</th><td>Pt 21.45 g/cm³; IrO₂ 11.7 g/cm³ (not in the paper&#x27;s table)</td></tr><tr><th scope="row">Proton concentration</th><td>1000 mol/m³</td></tr><tr><th scope="row">Proton diffusivity</th><td>3.0 × 10⁻⁹ m²/s at 80 °C</td></tr><tr><th scope="row">Pressure</th><td>1 atm on both sides</td></tr></tbody></table></div></details><p class="b-note">At 1 A/cm² and 80 °C the model gives 1.785 V; the five laboratories measured 1.709 ± 0.006 V (Bender et al. 2019), and a single 5 cm² cell gave 1.766 V (Beigzadeh Arough et al. 2025).</p></div>
+ <div class="b-def"><h3>Reactions</h3><ul class="b-rx"><li><span>Anode</span><code>2 H₂O → O₂ + 4 H⁺ + 4 e⁻</code></li><li><span>Cathode</span><code>4 H⁺ + 4 e⁻ → 2 H₂</code></li><li><span>Overall</span><code>H₂O(l) → H₂ + ½ O₂,  ΔH° = +285.83 kJ/mol</code></li></ul>
+ <h3>Inputs the page opens with</h3><div class="b-tv"><div class="tw"><table><tbody><tr><th scope="row">Current density</th><td>1.50 A/cm²</td></tr><tr><th scope="row">Cell temperature</th><td>80 °C</td></tr><tr><th scope="row">Active area per cell</th><td>1,000 cm²</td></tr><tr><th scope="row">Cells</th><td>100</td></tr></tbody></table></div></div></div></section>
+<section class="wide" id="checks"><h2>Checks</h2>
+ <div class="lc-tw"><table class="lc-t ck" role="table"><caption class="vh">How this tool was checked</caption><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">What</th><th scope="col" role="columnheader">Compared with</th><th scope="col" role="columnheader">Result</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">Cell voltage at 1 A/cm², 60 and 80 °C</th><td role="cell" data-l="Compared with"><a href="https://doi.org/10.1016/j.ijhydene.2019.02.074">the mean of five laboratories, Bender et al. (2019): 1.787 ± 0.010 V and 1.709 ± 0.006 V</a></td><td role="cell" data-l="Result">1.862 V and 1.785 V: 75 and 76 mV above the means, more than the spread between the laboratories</td></tr><tr role="row"><th scope="row" role="rowheader">The same two voltages</th><td role="cell" data-l="Compared with"><a href="https://doi.org/10.3390/en18092217">one cell of 5 cm², Beigzadeh Arough et al. (2025): 1.786 V and 1.766 V</a></td><td role="cell" data-l="Result">76 and 19 mV above that cell</td></tr><tr role="row"><th scope="row" role="rowheader">Vapour pressure of water at 60 and 80 °C, Antoine equation of the source</th><td role="cell" data-l="Compared with"><a href="https://doi.org/10.3390/membranes10110310">the formula of Springer et al. (1991) as listed by Dickinson and Smith (2020)</a></td><td role="cell" data-l="Result">0.1961 and 0.4665 atm: within 0.12%</td></tr><tr role="row"><th scope="row" role="rowheader">Energy use of the cell, volts times 26.59 kWh/kg</th><td role="cell" data-l="Compared with">stack power over hydrogen flow, 1,000 random stacks</td><td role="cell" data-l="Result">largest difference 4.4 · 10<sup>−16</sup></td></tr><tr role="row"><th scope="row" role="rowheader">Electricity into the stack</th><td role="cell" data-l="Compared with">heat plus the higher heating value of the hydrogen, 39.38 kWh/kg from the enthalpy of water (NIST), the same stacks</td><td role="cell" data-l="Result">largest difference 5.6 · 10<sup>−16</sup></td></tr><tr role="row"><th scope="row" role="rowheader">Water in</th><td role="cell" data-l="Compared with">hydrogen and oxygen out, the same stacks</td><td role="cell" data-l="Result">largest difference 4.4 · 10<sup>−16</sup> of the mass</td></tr></tbody></table></div>
+ <p class="note">The checks are public and run again with every change of this website: <a href="https://github.com/mrezajbh/mrezajbh.github.io/tree/main/tests">tests on GitHub</a>.</p></section>
+<section id="limits"><h2>Limits</h2><ul><li>Left out of the model: the concentration (mass transport) term of the source, gas crossover and the balance of plant.</li><li>The model has 1 atm on both sides; the measured cell of 2026 ran with 30 bar on the hydrogen side.</li><li>Stack figures multiply one cell by the area and the cell count.</li><li>The measured markers are from other cells with the same type of membrane and are shown for comparison, not as a validation of this stack.</li><li>Compared with the mean of five laboratories at 1 A/cm², 60 and 80 °C (Bender et al. 2019), the model gives 1.862 V and 1.785 V: 75 and 76 mV above the means, more than the spread between the laboratories. The source fitted the model to its own cell, with a Nafion N117 membrane and 2.89 cm².</li></ul></section>
+<section id="sources"><h2>Sources</h2><ol><li><a href="https://doi.org/10.3390/en11123273">Liso, Savoia, Araya, Cinti and Kær, Modelling and experimental analysis of a polymer electrolyte membrane water electrolysis cell at different operating temperatures, Energies 11 (2018) 3273</a>. Used for: cell model and its parameters, validated by the authors at 60 and 80 °C.</li><li><a href="https://doi.org/10.1149/1.2043959">Amphlett, Baumert, Mann, Peppley, Roberge and Harris, Performance modeling of the Ballard Mark IV solid polymer electrolyte fuel cell: II. Empirical model development, J. Electrochem. Soc. 142 (1995) 9–15</a>. Used for: temperature term of the reversible voltage, the same one I use in my own PEM model code.</li><li><a href="https://doi.org/10.1016/j.ijhydene.2019.02.074">Bender et al., Initial approaches in benchmarking and round robin testing for proton exchange membrane water electrolyzers, Int. J. Hydrogen Energy 44 (2019) 9174–9187</a>. Used for: cell voltages measured at 1 A/cm² by five laboratories on Nafion N117, shown as markers.</li><li><a href="https://doi.org/10.1039/d6ey00106h">Brundiers et al., Time-resolved performance and stability of different gas recombination catalysts in PEM water electrolysis, EES Catal. 4 (2026) 1190–1209</a>. Used for: polarization curves and hydrogen in the oxygen, measured over 1,500 hours; the 4% limit is the one the authors use. <a href="https://doi.org/10.5281/zenodo.19361280">Open data</a>.</li><li><a href="https://doi.org/10.3390/en18092217">Beigzadeh Arough, Moranda, Niyati and Paladino, Parametric sensitivity of a PEM electrolyzer mathematical model: experimental validation on a single-cell test bench, Energies 18 (2025) 2217</a>. Used for: a further measured cell, see the note.</li><li><a href="https://webbook.nist.gov/cgi/cbook.cgi?ID=C7732185&amp;Mask=2">NIST Chemistry WebBook: standard enthalpy of formation of liquid water, −285.83 kJ/mol</a>. Used for: enthalpy of water splitting, 1.481 V thermoneutral voltage.</li><li><a href="https://winter.group.shef.ac.uk/webelements/compounds/iridium/iridium_dioxide.html">WebElements (University of Sheffield): density of iridium dioxide, 11.7 g/cm³</a>. Used for: density of iridium oxide in the roughness factor.</li><li>E. J. F. Dickinson and G. Smith, <a href="https://doi.org/10.3390/membranes10110310">Membranes 10, 310 (2020)</a>, open access. Used for: the vapour pressure formula of Springer et al. (1991), which the check of the vapour pressure compares with.</li></ol></section>
+<section class="wide" id="related"><h2>Related on this website</h2>
+ <ul class="tl-rel"><li><a href="literature.html#pem-electrolysis">Key papers on PEM electrolysis</a></li><li><a href="literature.html#crossover">Key papers on gas crossover</a></li><li><a href="project-pem-electrolyzer-dataset-neural-networks.html#network">My neural network of a PEM stack</a></li><li><a href="project-pem-electrolyzer-ohmic-overpotential.html#membrane">Voltage lost in a Nafion membrane</a></li><li><a href="project-geothermal-plasma-ammonia.html">Polygeneration with PEM electrolysis</a></li><li><a href="tool-levelized-cost.html">Tool: levelized cost of hydrogen from an electrolyzer</a></li><li><a href="tool-pem-fuel-cell.html">Calculator: PEM fuel cell</a></li><li><a href="tool-wind-solar-fuel.html">Calculator: wind and solar to fuel</a></li></ul>
+ <h3>My LinkedIn posts on this</h3>
+ <ul class="tl-rel"><li><a href="https://www.linkedin.com/posts/mohammadreza-jahanbakhsh-9972001a7_hydrogentechnology-renewableenergy-electrochemicalengineering-activity-7256584716668035072-n-fc" rel="noopener">Advanced modeling of PEM electrolyzer ohmic overpotential</a></li><li><a href="https://www.linkedin.com/posts/mohammadreza-jahanbakhsh-9972001a7_hydrogen-cleanenergy-electrochemistry-activity-7224015591982944258-owyc" rel="noopener">A comprehensive electrolyzer simulation in Python</a></li><li><a href="https://www.linkedin.com/posts/mohammadreza-jahanbakhsh-9972001a7_github-mrezajbhcrossover-activity-7364009025585242112-FFko" rel="noopener">Green Hydrogen Simulation with Julia: gas crossover in a PEM electrolyzer membrane</a></li><li><a href="https://www.linkedin.com/posts/mohammadreza-jahanbakhsh-9972001a7_electrolyzer-hydrogen-energy-activity-7197269638143971328-sNse" rel="noopener">A dataset of 5,000 simulated data points for a PEM electrolyzer</a></li></ul></section>
+ </div>
+</div></div>
+</main>
+<footer class="ftr" id="ftr"><!--pre--><div class="wrap in">
+ <div><b>Mohammadreza Jahanbakhsh</b><br>PhD Fellow, University of Southern Denmark (SDU)<br>Sønderborg, Denmark</div>
+ <nav aria-label="Footer"><a href="index.html">Home</a><a href="research.html">Research</a><a href="projects.html">Projects</a><a href="tools.html">Tools</a><a href="publications.html">Publications</a><a href="literature.html">Literature</a><a href="designs.html">CAD lab</a><a href="posts.html">Posts</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="cv.html">CV</a></nav>
+ <nav aria-label="Profiles"><a href="https://www.linkedin.com/in/mohammadreza-jahanbakhsh-9972001a7" rel="me noopener">LinkedIn</a><a href="https://scholar.google.com/citations?user=gFLbyOYAAAAJ&amp;hl=en" rel="me noopener">Google Scholar</a><a href="https://orcid.org/0000-0001-5876-6189" rel="me noopener">ORCID</a><a href="https://www.researchgate.net/profile/Mohammad-Jahanbakhsh-2" rel="me noopener">ResearchGate</a><a href="https://github.com/mrezajbh" rel="me noopener">GitHub</a></nav>
+ <div class="fine">© 2026 Mohammadreza Jahanbakhsh. The CAD models are converted from the original STEP assemblies. Pictures rendered with Blender, live 3D with three.js.</div>
+</div><!--/pre--></footer>
+<script type="module" src="assets/js/site.js"></script>
+<script type="module" src="assets/js/bench.js"></script>
+</body>
+</html>

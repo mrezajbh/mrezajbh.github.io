@@ -187,5 +187,381 @@
    "limit": 0.0001,
    "result": "largest difference 3.0 · 10^-5: the cost data fill these years with the mean, and so does this page for the full-load hours"
   }
+ ],
+ "wind-solar-fuel": [
+  {
+   "id": "betz",
+   "what": "The Betz limit, 16/27",
+   "against": "the largest value of 4a(1 − a)², the share of the wind's power that a rotor can take when it slows the wind by the fraction a (Betz 1920)",
+   "href": "https://doi.org/10.1260/0309-524X.37.4.441",
+   "value": 0,
+   "limit": 1e-12,
+   "result": "0.592593 at a = 0.3333"
+  },
+  {
+   "id": "curves",
+   "what": "Largest share of the wind's power in the three published power curves",
+   "against": "the Betz limit, 59.3%",
+   "value": 0.477755412299509,
+   "limit": 0.5925925925925926,
+   "result": "47.8%, DTU 10 MW at 7 m/s",
+   "extra": {
+    "where": "DTU 10 MW at 7 m/s"
+   }
+  },
+  {
+   "id": "rated",
+   "what": "Highest power of each published curve",
+   "against": "the rated power in the archive's own specification: 3,370, 10,000, 15,000 kW",
+   "href": "https://doi.org/10.11578/dc.20210112.1",
+   "value": 0.06840000000000002,
+   "limit": 0.07,
+   "result": "3,370, 10,684, 14,998 kW: the curve of the DTU 10 MW turbine rises 6.8% above its rating",
+   "extra": {
+    "peaks": {
+     "iea34": 3370.1,
+     "dtu10": 10684,
+     "iea15": 14998
+    }
+   }
+  },
+  {
+   "id": "year",
+   "what": "The year 2025 in Western Denmark: 1,945 hours with a surplus, 1.205 TWh of surplus, 14.31 TWh of wind, 3.311 TWh of solar power and 25.44 TWh of consumption",
+   "against": "the 8,760 hourly values of Energinet, counted again",
+   "href": "https://www.energidataservice.dk/tso-electricity/productionconsumptionsettlement",
+   "value": 0.00033482845333487887,
+   "limit": 0.0005,
+   "result": "the same hours, and the sums within 3.3 · 10^-4",
+   "extra": {
+    "over": 1945,
+    "surplus": 1.205132,
+    "wind": 14.314793,
+    "solar": 3.311152,
+    "use": 25.440164
+   }
+  },
+  {
+   "id": "mass",
+   "what": "Mass in and mass out of electrolysis, methanol synthesis and ammonia synthesis",
+   "against": "the mass ratios of the page, from the molar masses",
+   "value": 2.220446049250313e-16,
+   "limit": 1e-12,
+   "result": "largest difference 2.2 · 10^-16 kg per kg"
+  }
+ ],
+ "pem-electrolyzer": [
+  {
+   "id": "bender",
+   "what": "Cell voltage at 1 A/cm², 60 and 80 °C",
+   "against": "the mean of five laboratories, Bender et al. (2019): 1.787 ± 0.010 V and 1.709 ± 0.006 V",
+   "href": "https://doi.org/10.1016/j.ijhydene.2019.02.074",
+   "value": 0.07614959941540511,
+   "limit": 0.08,
+   "result": "1.862 V and 1.785 V: 75 and 76 mV above the means, more than the spread between the laboratories",
+   "extra": {
+    "model": [
+     1.861755875999464,
+     1.7851495994154052
+    ]
+   }
+  },
+  {
+   "id": "arough",
+   "what": "The same two voltages",
+   "against": "one cell of 5 cm², Beigzadeh Arough et al. (2025): 1.786 V and 1.766 V",
+   "href": "https://doi.org/10.3390/en18092217",
+   "value": 0.07575587599946387,
+   "limit": 0.08,
+   "result": "76 and 19 mV above that cell"
+  },
+  {
+   "id": "vapour",
+   "what": "Vapour pressure of water at 60 and 80 °C, Antoine equation of the source",
+   "against": "the formula of Springer et al. (1991) as listed by Dickinson and Smith (2020)",
+   "href": "https://doi.org/10.3390/membranes10110310",
+   "value": 0.001203059736948342,
+   "limit": 0.002,
+   "result": "0.1961 and 0.4665 atm: within 0.12%"
+  },
+  {
+   "id": "use",
+   "what": "Energy use of the cell, volts times 26.59 kWh/kg",
+   "against": "stack power over hydrogen flow, 1,000 random stacks",
+   "value": 4.440892098500626e-16,
+   "limit": 1e-12,
+   "result": "largest difference 4.4 · 10^-16"
+  },
+  {
+   "id": "energy",
+   "what": "Electricity into the stack",
+   "against": "heat plus the higher heating value of the hydrogen, 39.38 kWh/kg from the enthalpy of water (NIST), the same stacks",
+   "value": 5.551115123125783e-16,
+   "limit": 1e-12,
+   "result": "largest difference 5.6 · 10^-16"
+  },
+  {
+   "id": "mass",
+   "what": "Water in",
+   "against": "hydrogen and oxygen out, the same stacks",
+   "value": 4.440892098500626e-16,
+   "limit": 1e-12,
+   "result": "largest difference 4.4 · 10^-16 of the mass"
+  }
+ ],
+ "pem-fuel-cell": [
+  {
+   "id": "opem",
+   "what": "Cell voltage",
+   "against": "OPEM 1.4, the program this model was taken from: 1,296 states, 50 to 90 °C, 1 to 3 atm of hydrogen, 0.2 to 3 atm of oxygen, λ from 14 to 23, 0.02 to 1.4 A/cm²",
+   "href": "https://doi.org/10.21105/joss.00676",
+   "value": 3.591422961246593e-7,
+   "limit": 0.000001,
+   "result": "largest difference 0.36 µV, all of it in the concentration loss: there OPEM holds 96,484.6 C/mol and 8.31447 J/(mol K), this page 96,485.33 and 8.31446"
+  },
+  {
+   "id": "terms",
+   "what": "Nernst voltage, activation loss and ohmic loss, each alone",
+   "against": "OPEM 1.4, the same states",
+   "href": "https://doi.org/10.21105/joss.00676",
+   "value": 2.220446049250313e-16,
+   "limit": 1e-12,
+   "result": "largest difference 2.2 · 10^-16 V"
+  },
+  {
+   "id": "energy",
+   "what": "Electricity plus heat of the stack",
+   "against": "the enthalpy of the hydrogen that reacts, 285.83 kJ/mol (NIST), in 1,000 random stacks",
+   "href": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C7732185&Mask=2",
+   "value": 0.000533619297065302,
+   "limit": 0.001,
+   "result": "0.05% apart: the model counts the heat from 1.482 V, the enthalpy gives 1.481 V"
+  },
+  {
+   "id": "mass",
+   "what": "Hydrogen and oxygen in",
+   "against": "water and unreacted hydrogen out, the same stacks",
+   "value": 4.440892098500626e-16,
+   "limit": 1e-12,
+   "result": "largest difference 4.4 · 10^-16 of the mass"
+  }
+ ],
+ "microwave-plasma-co2": [
+  {
+   "id": "cantera",
+   "what": "CO and oxygen atoms at equilibrium",
+   "against": "Cantera 3.2.0 with the same data: 123 states, 1,000 to 5,000 K, 0.1 to 1 bar",
+   "href": "https://cantera.org",
+   "value": 1.8318679906315083e-14,
+   "limit": 1e-10,
+   "result": "largest difference 1.8 · 10^-14 mol per mol of CO2 fed"
+  },
+  {
+   "id": "rates",
+   "what": "Net rates at which CO and oxygen atoms form",
+   "against": "Cantera 3.2.0 with the three reactions of GRI-Mech 3.0: 300 mixtures away from equilibrium, 1,500 to 4,900 K",
+   "href": "https://cantera.org",
+   "value": 1.1265281442451545e-10,
+   "limit": 1e-8,
+   "result": "largest difference 1.1 · 10^-10 of the turnover of the species"
+  },
+  {
+   "id": "rest",
+   "what": "Net rate of each reaction in the equilibrium mixture",
+   "against": "zero, in 108 states from 1,500 K: at equilibrium every reaction runs as fast forwards as backwards",
+   "value": 3.4007704927200393e-13,
+   "limit": 1e-9,
+   "result": "largest net rate 3.4 · 10^-13 of the forward rate"
+  },
+  {
+   "id": "long",
+   "what": "Conversion after 1,000 s in the hot zone, far longer than any stay the page offers",
+   "against": "the equilibrium conversion, 21 cases from 2,000 to 5,000 K and 0.1 to 1 bar",
+   "value": 3.6769198796804403e-14,
+   "limit": 1e-9,
+   "result": "largest difference 3.7 · 10^-14"
+  },
+  {
+   "id": "review",
+   "what": "Conversion and efficiency without loss on cooling, at 2,000 and 3,500 K and 1 bar",
+   "against": "the thermal benchmark of Snoeckx and Bogaerts (2017): 1.5% and 4.4%, 80% and 47%",
+   "href": "https://doi.org/10.1039/C6CS00066E",
+   "value": 0.2143002791136439,
+   "limit": 0.5,
+   "result": "1.5% and 4.5%, 80% and 47%: within 0.2 percentage points",
+   "extra": {
+    "mine": [
+     [
+      1.5149621480428528,
+      4.488941925568211
+     ],
+     [
+      79.89598515725287,
+      47.214300279113644
+     ]
+    ]
+   }
+  },
+  {
+   "id": "janaf",
+   "what": "Equilibrium constant of CO2 = CO + 1/2 O2",
+   "against": "NIST-JANAF tables of CO and CO2, 298 to 3,000 K",
+   "href": "https://janaf.nist.gov",
+   "value": 0.007483119212849942,
+   "limit": 0.01,
+   "result": "log10 K within 0.007"
+  },
+  {
+   "id": "enthalpy",
+   "what": "Reaction enthalpy at 298.15 K from the polynomials, 282.98 kJ/mol",
+   "against": "NIST-JANAF enthalpies of formation of CO and CO2: 282.995 kJ/mol",
+   "href": "https://janaf.nist.gov",
+   "value": 0.0166120878042193,
+   "limit": 0.05,
+   "result": "0.02 kJ/mol apart"
+  }
+ ],
+ "gliding-arc-co2": [
+  {
+   "id": "ev",
+   "what": "0.254 eV per molecule for 1 kJ/L, the factor of the review",
+   "against": "the same from the Faraday constant and 24.5 L/mol: 0.2539 eV",
+   "href": "https://doi.org/10.1039/C6CS00066E",
+   "value": 0.000241780418297588,
+   "limit": 0.001,
+   "result": "0.02% apart"
+  },
+  {
+   "id": "volume",
+   "what": "24.5 L/mol, the molar volume behind that factor",
+   "against": "an ideal gas at 25 °C and 1 atm with the gas constant of CODATA: 24.465 L/mol",
+   "href": "https://physics.nist.gov/cuu/pdf/all_2018.pdf",
+   "value": 0.0014140908460711366,
+   "limit": 0.002,
+   "result": "0.14% apart"
+  },
+  {
+   "id": "enthalpy",
+   "what": "283 kJ/mol, the reaction enthalpy of the review",
+   "against": "NIST-JANAF enthalpies of formation of CO and CO2: 282.995 kJ/mol",
+   "href": "https://janaf.nist.gov",
+   "value": 0.0049999999999954525,
+   "limit": 0.05,
+   "result": "0.005 kJ/mol apart"
+  },
+  {
+   "id": "balance",
+   "what": "Energy efficiency",
+   "against": "the energy stored in the CO produced over the plasma power, 1,000 random settings",
+   "value": 6.661338147750939e-16,
+   "limit": 1e-12,
+   "result": "largest difference 6.7 · 10^-16"
+  }
+ ],
+ "dbd-plasma-ammonia": [
+  {
+   "id": "basis",
+   "what": "Ammonia, energy per kg and hydrogen feed at the design basis: 24,904 NL/min, 10% conversion, 15 kJ/L",
+   "against": "the results written in my code: 56.8 kg/h, 109.7 kWh/kg and 50.0 kmol/h",
+   "href": "https://github.com/mrezajbh/ECM_plama_ammonia",
+   "value": 0.0005460055775001749,
+   "limit": 0.001,
+   "result": "56.77 kg/h, 109.67 kWh/kg and 50.00 kmol/h: the same in the digits of the code",
+   "extra": {
+    "ammonia": 56.76898688319799,
+    "energy": 109.67255788464175,
+    "hydrogen": 49.9991077005443
+   }
+  },
+  {
+   "id": "loschmidt",
+   "what": "Number density of the gas at 0 °C and 101.325 kPa",
+   "against": "the Loschmidt constant of CODATA 2018, 2.686 780 111 · 10^25 per m³",
+   "href": "https://physics.nist.gov/cuu/pdf/all_2018.pdf",
+   "value": 2.9717495131365013e-10,
+   "limit": 1e-9,
+   "result": "the same in all ten digits"
+  },
+  {
+   "id": "litre",
+   "what": "22.414 L/mol for a normal litre",
+   "against": "the molar volume of an ideal gas at 0 °C and 101.325 kPa of CODATA 2018, 22.41396954 L/mol",
+   "href": "https://physics.nist.gov/cuu/pdf/all_2018.pdf",
+   "value": 0.0000013589739178421212,
+   "limit": 0.00001,
+   "result": "1.4 · 10^-6 apart"
+  },
+  {
+   "id": "heat",
+   "what": "Heating value of ammonia in my code, 5.17 kWh/kg",
+   "against": "NIST-JANAF enthalpies of formation of ammonia and water vapour: 5.168 kWh/kg",
+   "href": "https://janaf.nist.gov",
+   "value": 0.00044177363409425574,
+   "limit": 0.001,
+   "result": "0.04% apart"
+  },
+  {
+   "id": "mass",
+   "what": "Hydrogen and nitrogen in",
+   "against": "ammonia out plus gas to recycle, 1,000 random settings",
+   "value": 2.220446049250313e-16,
+   "limit": 1e-12,
+   "result": "largest difference 2.2 · 10^-16 of the mass"
+  },
+  {
+   "id": "energy",
+   "what": "Energy per kg of ammonia, plasma power over ammonia flow",
+   "against": "the direct formula of the chart, energy input times molar volume over the ammonia made per mol of feed: the same settings",
+   "value": 6.661338147750939e-16,
+   "limit": 1e-12,
+   "result": "largest difference 6.7 · 10^-16"
+  }
+ ],
+ "co2-capture-minimum-work": [
+  {
+   "id": "house",
+   "what": "Air from 400 ppm down to 200 ppm of CO2, product of 99% CO2, 25 °C",
+   "against": "House et al. (2011): about 20 kJ per mol of CO2",
+   "href": "https://doi.org/10.1073/pnas.1012253108",
+   "value": 0.015871690728083365,
+   "limit": 0.5,
+   "result": "20.0 kJ/mol",
+   "extra": {
+    "house": 20.015871690728083
+   }
+  },
+  {
+   "id": "air",
+   "what": "That work at a second-law efficiency of 5%",
+   "against": "400 kJ/mol, the estimate of House et al. (2011) for capture from air",
+   "href": "https://doi.org/10.1073/pnas.1012253108",
+   "value": 0.0007935845364039906,
+   "limit": 0.01,
+   "result": "400 kJ/mol"
+  },
+  {
+   "id": "dilute",
+   "what": "Work for a first trace of pure CO2",
+   "against": "RT ln(1/y), the limit of the formula, for 0.04% to 30% CO2 in the gas",
+   "value": 2.9781568533504554e-7,
+   "limit": 0.00001,
+   "result": "largest difference 3.0 · 10^-7"
+  },
+  {
+   "id": "species",
+   "what": "The work of the formula",
+   "against": "the same Gibbs energy written species by species for the three streams, 5,000 random cases",
+   "value": 6.394884621840902e-14,
+   "limit": 1e-9,
+   "result": "largest difference 6.4 · 10^-14"
+  },
+  {
+   "id": "sign",
+   "what": "Sign and trend of the work",
+   "against": "never negative (Jensen's inequality), and more work for a leaner gas: the same cases",
+   "value": 0,
+   "limit": 0,
+   "result": "positive in every case, and higher with 10% less CO2 in the gas in every case"
+  }
  ]
 }

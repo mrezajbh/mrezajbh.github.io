@@ -1505,6 +1505,32 @@ ol.b-src{margin:0;padding-left:20px;font-size:15px;color:var(--mute);max-width:1
 @media(max-width:560px){.tl-in,.tl-out{padding:18px 16px}}
 @media print{.tl{display:block}.tl-in{position:static;max-height:none;border:0}.tl-b{display:none}.tl-fig{break-inside:avoid}}
 .tl-wait{margin:0;padding:24px;color:var(--mute)}
+/* the page of one calculator of the process bench: the bench alone, without tabs. The name of the unit is the h1, so the headings in the panel stand two levels higher and keep their look */
+.sec.solo-sec{padding-top:calc(var(--hdr) + clamp(16px,2.4vw,30px))}
+.solo-sec .tl-up{margin-bottom:14px}
+.b-txt h1{font-size:clamp(24px,2.7vw,36px);line-height:1.06;letter-spacing:-.024em;font-stretch:112%}
+.solo .b-chart h2,.solo .b-sec h2{font-size:18px;font-weight:640;letter-spacing:-.012em;line-height:inherit;font-stretch:inherit;margin:0}
+.solo .b-sec h2{margin:0 0 12px}
+.solo .b-acc>summary h2{margin:0}
+.solo .b-bal h3{font-size:15px;font-weight:620;line-height:inherit;letter-spacing:normal;font-stretch:inherit;margin:0 0 2px}
+.b-btns{display:flex;flex-wrap:wrap;gap:8px}
+/* "How it is computed": written in the page with the values at the inputs it opens with; the calculator takes it into its panel, where the values follow the inputs */
+.b-at{font-size:14.5px;line-height:1.5;color:var(--mute);margin:0 0 4px;max-width:84ch}
+.tl-more .b-at{font-size:15.5px;margin:0 0 8px}
+.tl-more .b-note{font-size:14.5px;margin:14px 0 0;max-width:84ch}
+.tl-more .b-rx{padding:0}.tl-more .b-rx li{margin:0;font-size:14.5px}
+.b-def h3{font-size:17px;margin:26px 0 6px}
+.b-def .b-tv{margin-top:0}.b-def .b-tv table{min-width:0;width:min(100%,560px)}
+.tl-more .b-notes .b-tv table{min-width:0;width:min(100%,560px)}
+.tl-more h3{font-size:17px;margin:0 0 10px}.tl-more .tl-rel+h3{margin-top:24px}
+/* the table of the checks on narrow screens: each check as a block, what was checked first, then what it was compared with and the result */
+@media(max-width:640px){
+ .lc-t.ck,.lc-t.ck tbody,.lc-t.ck tr,.lc-t.ck th,.lc-t.ck td{display:block}
+ .lc-t.ck thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ .lc-t.ck tr{padding:14px 0;border-bottom:1px solid var(--line)}.lc-t.ck tbody tr:last-child{border-bottom:0}
+ .tl-more .lc-t.ck th,.tl-more .lc-t.ck td{padding:0;border:0;min-width:0}
+ .lc-t.ck td::before{content:attr(data-l);display:block;margin-top:9px;font-size:13px;font-weight:560;color:var(--dim)}
+}
 /* the Tools page: one card for every tool, in the colour of its field */
 .tsec{margin:0 0 clamp(38px,5vw,68px)}
 .tsec h2{font-size:clamp(22px,2.2vw,30px);margin:0 0 clamp(16px,2vw,24px)}

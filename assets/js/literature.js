@@ -2,7 +2,7 @@
 // Papers, topics and datasets come from library.js; the charts of the page are in charts.js.
 import {SITE} from "./data.js";
 import {PAPERS,DATA,TOPICS,AS_OF} from "./library.js";
-import {e,col,formulas,regroup,calm,ARR} from "./site.js";
+import {e,col,formulas,regroup,calm,ARR,UNIT_PAGE} from "./site.js";
 const {TOP,SHORT,projects}=SITE;
 const ORDER=["plasma","h2","co2","proc","energy","other"];
 const num=v=>v.toLocaleString("en-US");
@@ -47,7 +47,7 @@ function lists(){
   return head+`<li id="d-${k}"${u?' class="on"':""}><h4><a href="${e(d[4])}">${e(d[0])}</a></h4><p class="ow">${e(d[1])}</p><p>${e(d[2])}.</p>${d[3]||d[6]?`<p class="li">${[d[3]?e(d[3]):"",d[6]?`Article: <a href="https://doi.org/${e(d[6][0])}">${e(d[6][1])}</a>`:""].filter(Boolean).join(" · ")}</p>`:""}${u?`<p class="us">Used on this website: ${u}</p>`:""}<p class="to">${T.map(t=>`<a href="#${e(t[0])}">${topicName(t)}</a>`).join("")}</p></li>`}).join("");
 }
 // datasets whose values this website shows
-const BENCH=(u,t)=>`<a href="index.html?unit=${u}#bench">${t}</a>`;
+const BENCH=(u,t)=>`<a href="${UNIT_PAGE[u]}">${t}</a>`;
 const USED={pioneer:`<a href="#x-plasma">chart of CO₂ plasma results</a>, calculators for ${BENCH("mw","microwave plasma")} and ${BENCH("ga","gliding arcs")}`,wolf:BENCH("mw","microwave plasma calculator"),sun:BENCH("dbd","ammonia calculator"),feng:BENCH("dbd","ammonia calculator"),vodlan:BENCH("dbd","ammonia calculator"),
  themecat:'<a href="#x-methanol">chart of methanol catalysts</a>',ecsim:BENCH("fc","fuel cell calculator"),brundiers:BENCH("pem","electrolyzer calculator"),turbines:BENCH("plant","wind calculator"),energidata:`<a href="#x-year">map of the year 2025</a>, ${BENCH("plant","wind calculator")}`};
 

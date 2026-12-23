@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f3f4f6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1114" media="(prefers-color-scheme: dark)">
+<script>(function(d){d.classList.replace("no-js","js");try{var t=localStorage.getItem("theme");if(t==="dark"||t==="light")d.dataset.theme=t}catch(e){}})(document.documentElement)</script>
+<title>PEM fuel cell calculator: polarization curve of the Amphlett model · Mohammadreza Jahanbakhsh</title>
+<meta name="description" content="PEM fuel cell calculator in the browser: cell voltage, polarization curve, power density, efficiency, water and heat of a stack with the semi-empirical model of Amphlett et al. (1995), beside curves measured on other cells. Checked against the program OPEM 1.4 in 1,296 states.">
+<link rel="canonical" href="https://mrezajbh.dk/tool-pem-fuel-cell.html">
+<meta property="og:url" content="https://mrezajbh.dk/tool-pem-fuel-cell.html">
+<meta property="og:site_name" content="Mohammadreza Jahanbakhsh">
+<meta property="og:title" content="PEM fuel cell calculator: polarization curve of the Amphlett model · Mohammadreza Jahanbakhsh">
+<meta property="og:description" content="PEM fuel cell calculator in the browser: cell voltage, polarization curve, power density, efficiency, water and heat of a stack with the semi-empirical model of Amphlett et al. (1995), beside curves measured on other cells. Checked against the program OPEM 1.4 in 1,296 states.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://mrezajbh.dk/assets/img/photo.jpg">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48 64x64 128x128 256x256">
+<link rel="icon" href="assets/img/favicon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="alternate" type="application/atom+xml" title="Posts by Mohammadreza Jahanbakhsh" href="feed.xml">
+<link rel="preload" href="assets/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css">
+<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@type": "WebPage",
+ "@id": "https://mrezajbh.dk/tool-pem-fuel-cell.html",
+ "url": "https://mrezajbh.dk/tool-pem-fuel-cell.html",
+ "name": "PEM fuel cell",
+ "description": "PEM fuel cell calculator in the browser: cell voltage, polarization curve, power density, efficiency, water and heat of a stack with the semi-empirical model of Amphlett et al. (1995), beside curves measured on other cells. Checked against the program OPEM 1.4 in 1,296 states.",
+ "isPartOf": {
+  "@type": "WebSite",
+  "@id": "https://mrezajbh.dk/#website",
+  "name": "Mohammadreza Jahanbakhsh",
+  "url": "https://mrezajbh.dk/"
+ },
+ "mainEntity": {
+  "@type": "Person",
+  "@id": "https://mrezajbh.dk/#person",
+  "name": "Mohammadreza Jahanbakhsh",
+  "url": "https://mrezajbh.dk/"
+ }
+}</script>
+<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "Tools",
+   "item": "https://mrezajbh.dk/tools.html"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "PEM fuel cell"
+  }
+ ]
+}</script>
+</head>
+<body data-page="tool" data-id="pem-fuel-cell">
+<a class="skip" href="#main">Skip to content</a>
+<header class="hdr" id="hdr"><!--pre--><div class="in">
+ <a class="logo" href="index.html" aria-label="Mohammadreza Jahanbakhsh, home page"><img src="assets/img/favicon.svg" alt="" width="36" height="36"><span class="fn">Mohammadreza Jahanbakhsh</span><span class="sn">M. Jahanbakhsh</span></a>
+ <nav class="nav" id="nav" aria-label="Main"><a href="index.html" class="home">Home</a><a href="research.html">Research</a><a href="projects.html">Projects</a><a href="tools.html" aria-current="page">Tools</a><a href="publications.html">Publications</a><a href="literature.html">Literature</a><a href="designs.html">CAD lab</a><a href="posts.html">Posts</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="cv.html">CV</a></nav>
+ <button class="srch" type="button" data-search="" aria-haspopup="dialog" aria-keyshortcuts="/ Control+K" aria-label="Search this website" title="Search (press /)"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.7" cy="8.7" r="5.5"></circle><path d="m12.8 12.8 4.6 4.6"></path></svg></button>
+ <button class="mode" type="button" aria-label="Switch between light and dark"><svg class="moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.6 12.2A7 7 0 0 1 7.8 3.4a7 7 0 1 0 8.8 8.8Z"></path></svg><svg class="sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.6"></circle><path d="M10 1.8v2M10 16.2v2M1.8 10h2M16.2 10h2M4.2 4.2l1.4 1.4M14.4 14.4l1.4 1.4M4.2 15.8l1.4-1.4M14.4 5.6l1.4-1.4"></path></svg></button>
+ <button class="menu" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menu"><span></span><span></span><span></span></button>
+</div><!--/pre--></header>
+<main id="main">
+<div class="sec tight solo-sec"><div class="wrap">
+ <a class="tl-up" href="tools.html"><svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg> All tools</a>
+ <div class="bench solo" id="bench-app" data-unit="fc" data-solo data-live><div class="b-panel" style="--c:var(--t-h2)"><div class="b-stage" style="--k:#0c437d;--x0:0.402;--xw:0.516"><div class="b-pic"><div class="b-sc in"><picture><source media="(max-width:720px)" srcset="assets/img/bench/fc-m.webp"><img src="assets/img/bench/fc-s.webp" srcset="assets/img/bench/fc-s.webp 1280w, assets/img/bench/fc.webp 2560w" sizes="(max-width:1160px) 143vw, 1280px" alt="Illustration: PEM fuel cell, cut open" decoding="async"></picture></div></div><div class="b-txt"><p class="b-kick">Semi-empirical cell model</p><h1>PEM fuel cell</h1><p class="b-lede">A proton exchange membrane fuel cell turns hydrogen and oxygen into electricity, water and heat. The cell voltage is the Nernst voltage minus the activation, ohmic and concentration losses of the Amphlett model.</p></div></div><p class="tl-wait">The calculator loads here. It needs JavaScript.</p></div></div>
+ <div class="tl-more">
+<section class="wide" id="method"><h2>How it is computed</h2>
+ <p class="b-at">The equations of this calculator, each with its value at the inputs the page opens with.</p>
+ <div class="b-eqs"><div class="b-eq"><span class="l">Cell voltage</span><code class="e">V = E − η(act) − η(ohm) − η(conc)</code><span class="v">0.626 V</span></div><div class="b-eq"><span class="l">Nernst voltage</span><code class="e">E = 1.229 − 8.5 × 10⁻⁴ (T − 298.15) + 4.308 × 10⁻⁵ T [ln p(H₂) + ½ ln p(O₂)]</code><span class="v">1.191 V</span></div><div class="b-eq"><span class="l">Activation loss</span><code class="e">η = −[ξ₁ + ξ₂T + ξ₃T ln c(O₂) + ξ₄T ln i]</code><span class="v">0.497 V</span></div><div class="b-eq"><span class="l">Coefficients</span><code class="e">ξ₁ = −0.948,  ξ₃ = 7.6 × 10⁻⁵,  ξ₄ = −1.93 × 10⁻⁴</code><span class="v"></span></div><div class="b-eq"><span class="l"></span><code class="e">ξ₂ = 0.00286 + 0.0002 ln A + 4.3 × 10⁻⁵ ln c(H₂)</code><span class="v">3.04 × 10⁻³</span></div><div class="b-eq"><span class="l">Dissolved oxygen</span><code class="e">c(O₂) = p(O₂) / [5.08 × 10⁶ exp(−498/T)]</code><span class="v">8.40 × 10⁻⁷ mol/cm³</span></div><div class="b-eq"><span class="l">Dissolved hydrogen</span><code class="e">c(H₂) = p(H₂) / [1.09 × 10⁶ exp(77/T)]</code><span class="v">7.33 × 10⁻⁷ mol/cm³</span></div><div class="b-eq"><span class="l">Membrane resistivity</span><code class="e">ρ = 181.6 [1 + 0.03 J + 0.062 (T/303)² J²·⁵] / [(λ − 0.634 − 3J) exp(4.18 (T − 303)/T)]</code><span class="v">5.63 Ω·cm</span></div><div class="b-eq"><span class="l">Ohmic loss</span><code class="e">η = i · ρ · l / A,  l = 178 µm,  A = 50.6 cm²</code><span class="v">0.060 V</span></div><div class="b-eq"><span class="l">Concentration loss</span><code class="e">η = −(RT/2F) · ln(1 − J/Jmax),  Jmax = 1.5 A/cm²</code><span class="v">0.008 V</span></div></div>
+ <div class="b-notes"></div>
+ <div class="b-def"><h3>Reactions</h3><ul class="b-rx"><li><span>Anode</span><code>H₂ → 2 H⁺ + 2 e⁻</code></li><li><span>Cathode</span><code>½ O₂ + 2 H⁺ + 2 e⁻ → H₂O</code></li><li><span>Overall</span><code>H₂ + ½ O₂ → H₂O(l),  ΔH° = −285.83 kJ/mol</code></li></ul>
+ <h3>Inputs the page opens with</h3><div class="b-tv"><div class="tw"><table><tbody><tr><th scope="row">Current density</th><td>0.60 A/cm²</td></tr><tr><th scope="row">Cell temperature</th><td>70 °C</td></tr><tr><th scope="row">Hydrogen pressure</th><td>1.0 atm</td></tr><tr><th scope="row">Oxygen partial pressure</th><td>1.0 atm</td></tr><tr><th scope="row">Membrane parameter λ</th><td>23</td></tr><tr><th scope="row">Cells</th><td>50</td></tr></tbody></table></div></div></div></section>
+<section class="wide" id="checks"><h2>Checks</h2>
+ <div class="lc-tw"><table class="lc-t ck" role="table"><caption class="vh">How this tool was checked</caption><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">What</th><th scope="col" role="columnheader">Compared with</th><th scope="col" role="columnheader">Result</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">Cell voltage</th><td role="cell" data-l="Compared with"><a href="https://doi.org/10.21105/joss.00676">OPEM 1.4, the program this model was taken from: 1,296 states, 50 to 90 °C, 1 to 3 atm of hydrogen, 0.2 to 3 atm of oxygen, λ from 14 to 23, 0.02 to 1.4 A/cm²</a></td><td role="cell" data-l="Result">largest difference 0.36 µV, all of it in the concentration loss: there OPEM holds 96,484.6 C/mol and 8.31447 J/(mol K), this page 96,485.33 and 8.31446</td></tr><tr role="row"><th scope="row" role="rowheader">Nernst voltage, activation loss and ohmic loss, each alone</th><td role="cell" data-l="Compared with"><a href="https://doi.org/10.21105/joss.00676">OPEM 1.4, the same states</a></td><td role="cell" data-l="Result">largest difference 2.2 · 10<sup>−16</sup> V</td></tr><tr role="row"><th scope="row" role="rowheader">Electricity plus heat of the stack</th><td role="cell" data-l="Compared with"><a href="https://webbook.nist.gov/cgi/cbook.cgi?ID=C7732185&Mask=2">the enthalpy of the hydrogen that reacts, 285.83 kJ/mol (NIST), in 1,000 random stacks</a></td><td role="cell" data-l="Result">0.05% apart: the model counts the heat from 1.482 V, the enthalpy gives 1.481 V</td></tr><tr role="row"><th scope="row" role="rowheader">Hydrogen and oxygen in</th><td role="cell" data-l="Compared with">water and unreacted hydrogen out, the same stacks</td><td role="cell" data-l="Result">largest difference 4.4 · 10<sup>−16</sup> of the mass</td></tr></tbody></table></div>
+ <p class="note">The checks are public and run again with every change of this website: <a href="https://github.com/mrezajbh/mrezajbh.github.io/tree/main/tests">tests on GitHub</a>.</p></section>
+<section id="limits"><h2>Limits</h2><ul><li>The coefficients were fitted to one cell, the Ballard Mark IV.</li><li>The measured curves come from cells with a thinner membrane and other operating conditions, so they show the spread of real cells and do not validate the model.</li><li>The calculator keeps the active area (50.6 cm²), membrane thickness (178 µm) and limiting current density (1.5 A/cm²) of OPEM&#x27;s test set and its range for λ, 14 to 23.</li><li>Other operating points are the model&#x27;s extrapolation.</li></ul></section>
+<section id="sources"><h2>Sources</h2><ol><li><a href="https://doi.org/10.1149/1.2043959">Amphlett, Baumert, Mann, Peppley, Roberge and Harris, Performance modeling of the Ballard Mark IV solid polymer electrolyte fuel cell: II. Empirical model development, J. Electrochem. Soc. 142 (1995) 9–15</a>. Used for: the empirical cell model.</li><li><a href="https://doi.org/10.21105/joss.00676">Haghighi, Askari, Hamidi and Rahimi, OPEM: open source PEM cell simulation tool, J. Open Source Softw. 3 (2018) 676</a>. Used for: the implementation I ported; the checks on the page of this calculator compare my port with OPEM 1.4, and the cell voltages agree within 1 µV.</li><li><a href="https://webbook.nist.gov/cgi/cbook.cgi?ID=C7732185&amp;Mask=2">NIST Chemistry WebBook: standard enthalpy of formation of liquid water, −285.83 kJ/mol</a>. Used for: enthalpy of water formation.</li><li><a href="https://github.com/ECSIM/pem-dataset1">Hamidi, Haghighi and Askari, Dataset of standard tests of Nafion 112 membrane and membrane electrode assembly (MEA) activation tests of proton exchange membrane (PEM) fuel cell (2020), data on GitHub (CC BY 4.0)</a>. Used for: the measured curves: 77 conditions of cells with Nafion 112, hydrogen and oxygen, 75 °C and 0.39 mg Pt/cm².</li></ol></section>
+<section class="wide" id="related"><h2>Related on this website</h2>
+ <ul class="tl-rel"><li><a href="literature.html#fuel-cell-models">Key papers on fuel cell models</a></li><li><a href="project-pem-fuel-cell-model.html#hydrogen-oxidation">Hydrogen oxidation on platinum</a></li><li><a href="project-pem-fuel-cell-model.html#water-diffusion">Water diffusion in Nafion</a></li><li><a href="project-pemfc-ceo2-tic.html">My PEM fuel cell membrane paper</a></li><li><a href="research.html#h2">Hydrogen research</a></li><li><a href="tool-pem-electrolyzer.html">Calculator: PEM electrolyzer</a></li></ul>
+ <h3>My LinkedIn posts on this</h3>
+ <ul class="tl-rel"><li><a href="https://www.linkedin.com/posts/mohammadreza-jahanbakhsh-9972001a7_modeling-and-machine-learning-driven-optimization-activity-7458406238448676864-wC0j" rel="noopener">Modeling and machine learning driven optimization of performance of CeO₂–TiC-enhanced Nafion membranes in PEMFC</a></li><li><a href="https://www.linkedin.com/posts/mohammadreza-jahanbakhsh-9972001a7_fuelcells-electrochemistry-cleanenergy-activity-7239976136770768898-9oCv" rel="noopener">Modeling Proton Exchange Membrane (PEM) fuel cells</a></li><li><a href="https://www.linkedin.com/posts/mohammadreza-jahanbakhsh-9972001a7_fuelcells-electrochemistry-energymodeling-activity-7242199162732134400-E-3w" rel="noopener">Proton Exchange Membrane (PEM) Fuel Cell temperature Simulator</a></li><li><a href="https://www.linkedin.com/posts/mohammadreza-jahanbakhsh-9972001a7_fuelcells-cleanenergy-engineering-activity-7327007966119780352-CzL-" rel="noopener">Fuel cell stack modeling</a></li></ul></section>
+ </div>
+</div></div>
+</main>
+<footer class="ftr" id="ftr"><!--pre--><div class="wrap in">
+ <div><b>Mohammadreza Jahanbakhsh</b><br>PhD Fellow, University of Southern Denmark (SDU)<br>Sønderborg, Denmark</div>
+ <nav aria-label="Footer"><a href="index.html">Home</a><a href="research.html">Research</a><a href="projects.html">Projects</a><a href="tools.html">Tools</a><a href="publications.html">Publications</a><a href="literature.html">Literature</a><a href="designs.html">CAD lab</a><a href="posts.html">Posts</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="cv.html">CV</a></nav>
+ <nav aria-label="Profiles"><a href="https://www.linkedin.com/in/mohammadreza-jahanbakhsh-9972001a7" rel="me noopener">LinkedIn</a><a href="https://scholar.google.com/citations?user=gFLbyOYAAAAJ&amp;hl=en" rel="me noopener">Google Scholar</a><a href="https://orcid.org/0000-0001-5876-6189" rel="me noopener">ORCID</a><a href="https://www.researchgate.net/profile/Mohammad-Jahanbakhsh-2" rel="me noopener">ResearchGate</a><a href="https://github.com/mrezajbh" rel="me noopener">GitHub</a></nav>
+ <div class="fine">© 2026 Mohammadreza Jahanbakhsh. The CAD models are converted from the original STEP assemblies. Pictures rendered with Blender, live 3D with three.js.</div>
+</div><!--/pre--></footer>
+<script type="module" src="assets/js/site.js"></script>
+<script type="module" src="assets/js/bench.js"></script>
+</body>
+</html>

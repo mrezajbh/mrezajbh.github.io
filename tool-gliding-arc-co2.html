@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f3f4f6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1114" media="(prefers-color-scheme: dark)">
+<script>(function(d){d.classList.replace("no-js","js");try{var t=localStorage.getItem("theme");if(t==="dark"||t==="light")d.dataset.theme=t}catch(e){}})(document.documentElement)</script>
+<title>Gliding arc CO2 conversion calculator: energy input and efficiency · Mohammadreza Jahanbakhsh</title>
+<meta name="description" content="Gliding arc calculator in the browser: overall CO2 conversion, specific energy input, energy efficiency and energy cost from the plasma power, the gas flow and the share of the gas that passes the arc, beside published results. Its constants are checked against the CODATA values and the NIST-JANAF tables.">
+<link rel="canonical" href="https://mrezajbh.dk/tool-gliding-arc-co2.html">
+<meta property="og:url" content="https://mrezajbh.dk/tool-gliding-arc-co2.html">
+<meta property="og:site_name" content="Mohammadreza Jahanbakhsh">
+<meta property="og:title" content="Gliding arc CO2 conversion calculator: energy input and efficiency · Mohammadreza Jahanbakhsh">
+<meta property="og:description" content="Gliding arc calculator in the browser: overall CO2 conversion, specific energy input, energy efficiency and energy cost from the plasma power, the gas flow and the share of the gas that passes the arc, beside published results. Its constants are checked against the CODATA values and the NIST-JANAF tables.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://mrezajbh.dk/assets/img/photo.jpg">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48 64x64 128x128 256x256">
+<link rel="icon" href="assets/img/favicon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="alternate" type="application/atom+xml" title="Posts by Mohammadreza Jahanbakhsh" href="feed.xml">
+<link rel="preload" href="assets/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css">
+<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@type": "WebPage",
+ "@id": "https://mrezajbh.dk/tool-gliding-arc-co2.html",
+ "url": "https://mrezajbh.dk/tool-gliding-arc-co2.html",
+ "name": "Gliding arc",
+ "description": "Gliding arc calculator in the browser: overall CO2 conversion, specific energy input, energy efficiency and energy cost from the plasma power, the gas flow and the share of the gas that passes the arc, beside published results. Its constants are checked against the CODATA values and the NIST-JANAF tables.",
+ "isPartOf": {
+  "@type": "WebSite",
+  "@id": "https://mrezajbh.dk/#website",
+  "name": "Mohammadreza Jahanbakhsh",
+  "url": "https://mrezajbh.dk/"
+ },
+ "mainEntity": {
+  "@type": "Person",
+  "@id": "https://mrezajbh.dk/#person",
+  "name": "Mohammadreza Jahanbakhsh",
+  "url": "https://mrezajbh.dk/"
+ }
+}</script>
+<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "Tools",
+   "item": "https://mrezajbh.dk/tools.html"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "Gliding arc"
+  }
+ ]
+}</script>
+</head>
+<body data-page="tool" data-id="gliding-arc-co2">
+<a class="skip" href="#main">Skip to content</a>
+<header class="hdr" id="hdr"><!--pre--><div class="in">
+ <a class="logo" href="index.html" aria-label="Mohammadreza Jahanbakhsh, home page"><img src="assets/img/favicon.svg" alt="" width="36" height="36"><span class="fn">Mohammadreza Jahanbakhsh</span><span class="sn">M. Jahanbakhsh</span></a>
+ <nav class="nav" id="nav" aria-label="Main"><a href="index.html" class="home">Home</a><a href="research.html">Research</a><a href="projects.html">Projects</a><a href="tools.html" aria-current="page">Tools</a><a href="publications.html">Publications</a><a href="literature.html">Literature</a><a href="designs.html">CAD lab</a><a href="posts.html">Posts</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="cv.html">CV</a></nav>
+ <button class="srch" type="button" data-search="" aria-haspopup="dialog" aria-keyshortcuts="/ Control+K" aria-label="Search this website" title="Search (press /)"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.7" cy="8.7" r="5.5"></circle><path d="m12.8 12.8 4.6 4.6"></path></svg></button>
+ <button class="mode" type="button" aria-label="Switch between light and dark"><svg class="moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.6 12.2A7 7 0 0 1 7.8 3.4a7 7 0 1 0 8.8 8.8Z"></path></svg><svg class="sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.6"></circle><path d="M10 1.8v2M10 16.2v2M1.8 10h2M16.2 10h2M4.2 4.2l1.4 1.4M14.4 14.4l1.4 1.4M4.2 15.8l1.4-1.4M14.4 5.6l1.4-1.4"></path></svg></button>
+ <button class="menu" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menu"><span></span><span></span><span></span></button>
+</div><!--/pre--></header>
+<main id="main">
+<div class="sec tight solo-sec"><div class="wrap">
+ <a class="tl-up" href="tools.html"><svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg> All tools</a>
+ <div class="bench solo" id="bench-app" data-unit="ga" data-solo data-live><div class="b-panel" style="--c:var(--t-plasma)"><div class="b-stage" style="--k:#472154;--x0:0.402;--xw:0.516"><div class="b-pic"><div class="b-sc in"><picture><source media="(max-width:720px)" srcset="assets/img/bench/ga-gap-m.webp"><img src="assets/img/bench/ga-gap-s.webp" srcset="assets/img/bench/ga-gap-s.webp 1280w, assets/img/bench/ga-gap.webp 2560w" sizes="(max-width:1160px) 143vw, 1280px" alt="Illustration: Gliding arc, cut open" decoding="async"></picture></div></div><div class="b-txt"><p class="b-kick">Process metrics</p><h1>Gliding arc</h1><p class="b-lede">In a gliding arc only part of the gas passes through the arc. Set the power, the flow and the conversion of the gas that does pass; the calculator gives the overall conversion, the specific energy input and the energy efficiency with the definitions of the plasma literature.</p></div></div><p class="tl-wait">The calculator loads here. It needs JavaScript.</p></div></div>
+ <div class="tl-more">
+<section class="wide" id="method"><h2>How it is computed</h2>
+ <p class="b-at">The equations of this calculator, each with its value at the inputs the page opens with.</p>
+ <div class="b-eqs"><div class="b-eq"><span class="l">Overall conversion</span><code class="e">χ = (share of gas in the arc) × (conversion in the arc)</code><span class="v">10.0%</span></div><div class="b-eq"><span class="l">Specific energy input</span><code class="e">SEI (kJ/L) = power (kW) / flow (L/min) × 60</code><span class="v">3.00 kJ/L</span></div><div class="b-eq"><span class="l"></span><code class="e">SEI (eV per molecule) = SEI (kJ/L) × 0.254</code><span class="v">0.76 eV</span></div><div class="b-eq"><span class="l">Energy efficiency</span><code class="e">η = χ · ΔH°(298 K) / SEI,  ΔH° = 283 kJ/mol</code><span class="v">38.5%</span></div><div class="b-eq"><span class="l">Energy cost</span><code class="e">EC = SEI / χ</code><span class="v">735 kJ/mol</span></div></div>
+ <div class="b-notes"><p class="b-note">The published results are the points of figure 7b in Salden et al. 2023, for every reaction with CO₂ (splitting, methane reforming and others). The database computes each efficiency in one way, with the enthalpy of CO₂ splitting and 300 K, so a value can differ from the one printed in its paper; the authors call the plot more referential than exact.</p></div>
+ <div class="b-def"><h3>Reactions</h3><ul class="b-rx"><li><span>Net</span><code>CO₂ → CO + ½ O₂,  ΔH°(298 K) = +283 kJ/mol</code></li></ul>
+ <h3>Inputs the page opens with</h3><div class="b-tv"><div class="tw"><table><tbody><tr><th scope="row">Plasma power</th><td>500 W</td></tr><tr><th scope="row">CO₂ flow at 25 °C, 1 atm</th><td>10.0 L/min</td></tr><tr><th scope="row">Geometry</th><td>Vortex plasmatron</td></tr><tr><th scope="row">Conversion of the gas in the arc</th><td>25 %</td></tr></tbody></table></div></div></div></section>
+<section class="wide" id="checks"><h2>Checks</h2>
+ <div class="lc-tw"><table class="lc-t ck" role="table"><caption class="vh">How this tool was checked</caption><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">What</th><th scope="col" role="columnheader">Compared with</th><th scope="col" role="columnheader">Result</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">0.254 eV per molecule for 1 kJ/L, the factor of the review</th><td role="cell" data-l="Compared with"><a href="https://doi.org/10.1039/C6CS00066E">the same from the Faraday constant and 24.5 L/mol: 0.2539 eV</a></td><td role="cell" data-l="Result">0.02% apart</td></tr><tr role="row"><th scope="row" role="rowheader">24.5 L/mol, the molar volume behind that factor</th><td role="cell" data-l="Compared with"><a href="https://physics.nist.gov/cuu/pdf/all_2018.pdf">an ideal gas at 25 °C and 1 atm with the gas constant of CODATA: 24.465 L/mol</a></td><td role="cell" data-l="Result">0.14% apart</td></tr><tr role="row"><th scope="row" role="rowheader">283 kJ/mol, the reaction enthalpy of the review</th><td role="cell" data-l="Compared with"><a href="https://janaf.nist.gov">NIST-JANAF enthalpies of formation of CO and CO<sub>2</sub>: 282.995 kJ/mol</a></td><td role="cell" data-l="Result">0.005 kJ/mol apart</td></tr><tr role="row"><th scope="row" role="rowheader">Energy efficiency</th><td role="cell" data-l="Compared with">the energy stored in the CO produced over the plasma power, 1,000 random settings</td><td role="cell" data-l="Result">largest difference 6.7 · 10<sup>−16</sup></td></tr></tbody></table></div>
+ <p class="note">The checks are public and run again with every change of this website: <a href="https://github.com/mrezajbh/mrezajbh.github.io/tree/main/tests">tests on GitHub</a>.</p></section>
+<section id="limits"><h2>Limits</h2><ul><li>The calculator does not predict the conversion inside the arc; you set it. The review reports that electron-impact dissociation of vibrationally excited CO₂ dominates there and that recombination of CO with O limits the conversion, which takes a plasma-kinetics model.</li></ul></section>
+<section id="sources"><h2>Sources</h2><ol><li><a href="https://doi.org/10.1039/C6CS00066E">Snoeckx and Bogaerts, Plasma technology: a novel solution for CO₂ conversion?, Chem. Soc. Rev. 46 (2017) 5805–5863</a>. Used for: definitions of SEI, efficiency and energy cost; about 20% of the gas processed by planar blades and about 40% in the plasmatron; most results at 40 to 50% efficiency with less than 15% conversion; the 60% target.</li><li><a href="https://doi.org/10.1016/j.jechem.2023.07.022">Salden et al., Meta-analysis of CO₂ conversion, energy efficiency, and other performance data of plasma-catalysis reactors with the open access PIONEER database, J. Energy Chem. 86 (2023) 318–342 (CC BY 4.0)</a>. Used for: the published results of gliding arcs.</li><li>NIST, <a href="https://physics.nist.gov/cuu/pdf/all_2018.pdf">list of the fundamental physical constants, CODATA values of 2018</a>. Used for: the gas constant and the Faraday constant in the checks.</li><li><a href="https://janaf.nist.gov">NIST-JANAF Thermochemical Tables</a>, fourth edition (M. W. Chase, 1998). Used for: the enthalpies of formation of CO and CO<sub>2</sub> in the checks.</li></ol></section>
+<section class="wide" id="related"><h2>Related on this website</h2>
+ <ul class="tl-rel"><li><a href="literature.html#x-plasma">Chart of published CO₂ plasma results</a></li><li><a href="literature.html#gliding-arc">Key papers on gliding arcs</a></li><li><a href="design-reverse-vortex-gap.html">Reverse-vortex gliding arc head CAD</a></li><li><a href="design-mrgap-five-node.html">Five-node plasmatron CAD</a></li><li><a href="design-planar-rev-b.html">Planar gliding arc reactor CAD</a></li><li><a href="project-co2-to-co-heat-recovery.html">Rapid cooling and heat recovery project</a></li><li><a href="tool-microwave-plasma-co2.html">Calculator: microwave plasma, thermal CO<sub>2</sub> chemistry with rates</a></li><li><a href="tool-reaction-equilibrium.html?s=co2">Tool: equilibrium of CO<sub>2</sub> splitting</a></li></ul>
+ <h3>My LinkedIn posts on this</h3>
+ <ul class="tl-rel"><li><a href="https://www.linkedin.com/posts/mohammadreza-jahanbakhsh-9972001a7_capture-academy-activity-7399120050282115072-EDWo" rel="noopener">A course on plasma gas conversion for CCU by Annemie Bogaerts</a></li></ul></section>
+ </div>
+</div></div>
+</main>
+<footer class="ftr" id="ftr"><!--pre--><div class="wrap in">
+ <div><b>Mohammadreza Jahanbakhsh</b><br>PhD Fellow, University of Southern Denmark (SDU)<br>Sønderborg, Denmark</div>
+ <nav aria-label="Footer"><a href="index.html">Home</a><a href="research.html">Research</a><a href="projects.html">Projects</a><a href="tools.html">Tools</a><a href="publications.html">Publications</a><a href="literature.html">Literature</a><a href="designs.html">CAD lab</a><a href="posts.html">Posts</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="cv.html">CV</a></nav>
+ <nav aria-label="Profiles"><a href="https://www.linkedin.com/in/mohammadreza-jahanbakhsh-9972001a7" rel="me noopener">LinkedIn</a><a href="https://scholar.google.com/citations?user=gFLbyOYAAAAJ&amp;hl=en" rel="me noopener">Google Scholar</a><a href="https://orcid.org/0000-0001-5876-6189" rel="me noopener">ORCID</a><a href="https://www.researchgate.net/profile/Mohammad-Jahanbakhsh-2" rel="me noopener">ResearchGate</a><a href="https://github.com/mrezajbh" rel="me noopener">GitHub</a></nav>
+ <div class="fine">© 2026 Mohammadreza Jahanbakhsh. The CAD models are converted from the original STEP assemblies. Pictures rendered with Blender, live 3D with three.js.</div>
+</div><!--/pre--></footer>
+<script type="module" src="assets/js/site.js"></script>
+<script type="module" src="assets/js/bench.js"></script>
+</body>
+</html>

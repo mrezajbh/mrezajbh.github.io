@@ -23,8 +23,9 @@ export const Hk=(sp,T)=>hRT(sp,T)*R*T/1000;   // kJ/mol
 export const DH_CO2=Hk("CO",298.15)+0.5*Hk("O2",298.15)-Hk("CO2",298.15);
 
 /* ---------- CO2 = CO + 1/2 O2 and O2 = 2 O : equilibrium of 1 mol CO2 at T [K], p [bar] ---------- */
-export const Kp1=T=>Math.exp(-(gRT("CO",T)+0.5*gRT("O2",T)-gRT("CO2",T)));
-export const Kp2=T=>Math.exp(-(2*gRT("O",T)-gRT("O2",T)));
+export const P0=1.01325;            // bar: the polynomials hold the Gibbs energy at 1 atm, the pressures here are in bar
+export const Kp1=T=>Math.exp(-(gRT("CO",T)+0.5*gRT("O2",T)-gRT("CO2",T)))*Math.sqrt(P0);   // bar^(1/2)
+export const Kp2=T=>Math.exp(-(2*gRT("O",T)-gRT("O2",T)))*P0;                              // bar
 function bisect(f,lo,hi,n=90){let flo=f(lo);for(let i=0;i<n;i++){const m=0.5*(lo+hi),fm=f(m);if((fm>0)===(flo>0)){lo=m;flo=fm}else hi=m}return 0.5*(lo+hi)}
 export function co2Equilibrium(T,p=1){
   const K1=Kp1(T),K2=Kp2(T);
@@ -40,7 +41,8 @@ export const enthalpy=(s,T)=>s.CO2*Hk("CO2",T)+s.CO*Hk("CO",T)+s.O2*Hk("O2",T)+s
 export const heatIn=(s,T)=>enthalpy(s,T)-Hk("CO2",300);
 
 /* ---------- thermal CO2 kinetics: GRI-Mech 3.0 reactions 1, 12 and 31; reverse rates from equilibrium ---------- */
-const RC=83.14462618, RCAL=1.9872;  // cm3 bar/(mol K); cal/(mol K) as in the paper's table
+const RC=83.14462618;               // cm3 bar/(mol K)
+export const RCAL=R/4.184;          // 1.9872 cal/(mol K): the activation energies of the mechanism are in cal/mol, 1 cal = 4.184 J
 export function rates(a,b,T,p){
   const s=state(a,b),V=s.n*RC*T/p;                       // cm3 per mol CO2 fed
   const c={CO2:s.CO2/V,CO:s.CO/V,O2:Math.max(s.O2,0)/V,O:Math.max(s.O,0)/V};
@@ -48,14 +50,14 @@ export function rates(a,b,T,p){
   // (12) O + CO (+M) = CO2 (+M), Lindemann fall-off
   const M1=3.5*c.CO2+1.5*c.CO+6*c.O2+c.O;
   const kinf=1.8e10*Math.exp(-2385/(RCAL*T)),k0=6.02e14*Math.exp(-3000/(RCAL*T));
-  const k1=kinf/(1+kinf/(k0*M1)),Kc1=Math.exp(-(gCO2-gCO-gO))*RT;
+  const k1=kinf/(1+kinf/(k0*M1)),Kc1=Math.exp(-(gCO2-gCO-gO))*RT/P0;
   const r1=k1*(c.CO*c.O-c.CO2/Kc1);
   // (31) O2 + CO = O + CO2
   const k2=2.5e12*Math.exp(-47800/(RCAL*T)),Kc2=Math.exp(-(gO+gCO2-gO2-gCO));
   const r2=k2*(c.CO*c.O2-c.O*c.CO2/Kc2);
   // (1) 2 O + M = O2 + M
   const M3=3.6*c.CO2+1.75*c.CO+c.O2+c.O;
-  const k3=1.2e17/T,Kc3=Math.exp(-(gO2-2*gO))*RT;
+  const k3=1.2e17/T,Kc3=Math.exp(-(gO2-2*gO))*RT/P0;
   const r3=k3*M3*(c.O*c.O-c.O2/Kc3);
   return {da:V*(-r1-r2),db:V*(-r1+r2-2*r3),k1,k2,k3:k3*M3,r1,r2,r3,V};
 }

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f3f4f6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1114" media="(prefers-color-scheme: dark)">
+<script>(function(d){d.classList.replace("no-js","js");try{var t=localStorage.getItem("theme");if(t==="dark"||t==="light")d.dataset.theme=t}catch(e){}})(document.documentElement)</script>
+<title>Minimum work of CO2 capture: calculator for flue gas and air · Mohammadreza Jahanbakhsh</title>
+<meta name="description" content="Calculator in the browser for the least work that any process needs to take CO2 out of a gas, from the Gibbs energy of mixing of ideal gases, for flue gas or air, beside the energy use of published amine scrubbing designs. Checked against House et al. (2011).">
+<link rel="canonical" href="https://mrezajbh.dk/tool-co2-capture-minimum-work.html">
+<meta property="og:url" content="https://mrezajbh.dk/tool-co2-capture-minimum-work.html">
+<meta property="og:site_name" content="Mohammadreza Jahanbakhsh">
+<meta property="og:title" content="Minimum work of CO2 capture: calculator for flue gas and air · Mohammadreza Jahanbakhsh">
+<meta property="og:description" content="Calculator in the browser for the least work that any process needs to take CO2 out of a gas, from the Gibbs energy of mixing of ideal gases, for flue gas or air, beside the energy use of published amine scrubbing designs. Checked against House et al. (2011).">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://mrezajbh.dk/assets/img/photo.jpg">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48 64x64 128x128 256x256">
+<link rel="icon" href="assets/img/favicon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="alternate" type="application/atom+xml" title="Posts by Mohammadreza Jahanbakhsh" href="feed.xml">
+<link rel="preload" href="assets/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css">
+<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@type": "WebPage",
+ "@id": "https://mrezajbh.dk/tool-co2-capture-minimum-work.html",
+ "url": "https://mrezajbh.dk/tool-co2-capture-minimum-work.html",
+ "name": "CO₂ capture",
+ "description": "Calculator in the browser for the least work that any process needs to take CO2 out of a gas, from the Gibbs energy of mixing of ideal gases, for flue gas or air, beside the energy use of published amine scrubbing designs. Checked against House et al. (2011).",
+ "isPartOf": {
+  "@type": "WebSite",
+  "@id": "https://mrezajbh.dk/#website",
+  "name": "Mohammadreza Jahanbakhsh",
+  "url": "https://mrezajbh.dk/"
+ },
+ "mainEntity": {
+  "@type": "Person",
+  "@id": "https://mrezajbh.dk/#person",
+  "name": "Mohammadreza Jahanbakhsh",
+  "url": "https://mrezajbh.dk/"
+ }
+}</script>
+<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "Tools",
+   "item": "https://mrezajbh.dk/tools.html"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "CO₂ capture"
+  }
+ ]
+}</script>
+</head>
+<body data-page="tool" data-id="co2-capture-minimum-work">
+<a class="skip" href="#main">Skip to content</a>
+<header class="hdr" id="hdr"><!--pre--><div class="in">
+ <a class="logo" href="index.html" aria-label="Mohammadreza Jahanbakhsh, home page"><img src="assets/img/favicon.svg" alt="" width="36" height="36"><span class="fn">Mohammadreza Jahanbakhsh</span><span class="sn">M. Jahanbakhsh</span></a>
+ <nav class="nav" id="nav" aria-label="Main"><a href="index.html" class="home">Home</a><a href="research.html">Research</a><a href="projects.html">Projects</a><a href="tools.html" aria-current="page">Tools</a><a href="publications.html">Publications</a><a href="literature.html">Literature</a><a href="designs.html">CAD lab</a><a href="posts.html">Posts</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="cv.html">CV</a></nav>
+ <button class="srch" type="button" data-search="" aria-haspopup="dialog" aria-keyshortcuts="/ Control+K" aria-label="Search this website" title="Search (press /)"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.7" cy="8.7" r="5.5"></circle><path d="m12.8 12.8 4.6 4.6"></path></svg></button>
+ <button class="mode" type="button" aria-label="Switch between light and dark"><svg class="moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.6 12.2A7 7 0 0 1 7.8 3.4a7 7 0 1 0 8.8 8.8Z"></path></svg><svg class="sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.6"></circle><path d="M10 1.8v2M10 16.2v2M1.8 10h2M16.2 10h2M4.2 4.2l1.4 1.4M14.4 14.4l1.4 1.4M4.2 15.8l1.4-1.4M14.4 5.6l1.4-1.4"></path></svg></button>
+ <button class="menu" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menu"><span></span><span></span><span></span></button>
+</div><!--/pre--></header>
+<main id="main">
+<div class="sec tight solo-sec"><div class="wrap">
+ <a class="tl-up" href="tools.html"><svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg> All tools</a>
+ <div class="bench solo" id="bench-app" data-unit="cc" data-solo data-live><div class="b-panel" style="--c:var(--t-co2)"><div class="b-stage" style="--k:#0e4740;--x0:0.402;--xw:0.516"><div class="b-pic"><div class="b-sc in"><picture><source media="(max-width:720px)" srcset="assets/img/bench/cc-m.webp"><img src="assets/img/bench/cc-s.webp" srcset="assets/img/bench/cc-s.webp 1280w, assets/img/bench/cc.webp 2560w" sizes="(max-width:1160px) 143vw, 1280px" alt="Illustration: CO₂ capture, cut open" decoding="async"></picture></div></div><div class="b-txt"><p class="b-kick">Thermodynamic minimum</p><h1>CO₂ capture</h1><p class="b-lede">The least work any process needs to take CO₂ out of a gas, from the Gibbs energy of mixing of ideal gases. It shows why capture from air costs more work per molecule than capture from flue gas, and it sets the floor under every capture process.</p></div></div><p class="tl-wait">The calculator loads here. It needs JavaScript.</p></div></div>
+ <div class="tl-more">
+<section class="wide" id="method"><h2>How it is computed</h2>
+ <p class="b-at">The equations of this calculator, each with its value at the inputs the page opens with.</p>
+ <div class="b-eqs"><div class="b-eq"><span class="l">Minimum work</span><code class="e">W = RT [ n(B) Σ y ln y + n(C) Σ y ln y − n(A) Σ y ln y ]</code><span class="v">6.8 kJ/mol CO₂</span></div><div class="b-eq"><span class="l">Streams</span><code class="e">A feed gas, B treated gas, C CO₂ product; ideal mixtures at one temperature and pressure</code><span class="v"></span></div><div class="b-eq"><span class="l">Treated gas</span><code class="e">y(B) = y (1 − capture) / n(B)</code><span class="v">1.3 %</span></div></div>
+ <div class="b-notes"><p class="b-note">Check against the paper: from 400 ppm down to 200 ppm at 99% purity the formula gives 20.0 kJ/mol; the paper reports about 20 kJ/mol.</p><p class="b-note">The published designs are given in MWh per tonne of CO₂ and include compression to 150 bar: 0.51 (2001, 20% MEA), 0.37 (2006, 30% MEA) and 0.24 (concentrated piperazine), against a theoretical minimum of 0.11. 1 MWh/t is 158 kJ/mol. They stand at 12% CO₂, the paper&#x27;s value for coal flue gas.</p></div>
+ <div class="b-def"><h3>Reactions</h3><ul class="b-rx"><li><span>Amine, step 1</span><code>CO₂ + R₂NH ⇌ R₂NH⁺COO⁻  (zwitterion)</code></li><li><span>Amine, step 2</span><code>R₂NH⁺COO⁻ + B ⇌ R₂NCOO⁻ + BH⁺  (a base B takes the proton)</code></li></ul>
+ <h3>Inputs the page opens with</h3><div class="b-tv"><div class="tw"><table><tbody><tr><th scope="row">CO₂ in the feed gas</th><td>12 %</td></tr><tr><th scope="row">Temperature</th><td>25 °C</td></tr><tr><th scope="row">Feed gas flow</th><td>10,000 kmol/h</td></tr><tr><th scope="row">Share of the CO₂ captured</th><td>90 %</td></tr><tr><th scope="row">Purity of the CO₂ product</th><td>99.0 %</td></tr></tbody></table></div></div></div></section>
+<section class="wide" id="checks"><h2>Checks</h2>
+ <div class="lc-tw"><table class="lc-t ck" role="table"><caption class="vh">How this tool was checked</caption><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">What</th><th scope="col" role="columnheader">Compared with</th><th scope="col" role="columnheader">Result</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">Air from 400 ppm down to 200 ppm of CO<sub>2</sub>, product of 99% CO<sub>2</sub>, 25 °C</th><td role="cell" data-l="Compared with"><a href="https://doi.org/10.1073/pnas.1012253108">House et al. (2011): about 20 kJ per mol of CO<sub>2</sub></a></td><td role="cell" data-l="Result">20.0 kJ/mol</td></tr><tr role="row"><th scope="row" role="rowheader">That work at a second-law efficiency of 5%</th><td role="cell" data-l="Compared with"><a href="https://doi.org/10.1073/pnas.1012253108">400 kJ/mol, the estimate of House et al. (2011) for capture from air</a></td><td role="cell" data-l="Result">400 kJ/mol</td></tr><tr role="row"><th scope="row" role="rowheader">Work for a first trace of pure CO<sub>2</sub></th><td role="cell" data-l="Compared with">RT ln(1/y), the limit of the formula, for 0.04% to 30% CO<sub>2</sub> in the gas</td><td role="cell" data-l="Result">largest difference 3.0 · 10<sup>−7</sup></td></tr><tr role="row"><th scope="row" role="rowheader">The work of the formula</th><td role="cell" data-l="Compared with">the same Gibbs energy written species by species for the three streams, 5,000 random cases</td><td role="cell" data-l="Result">largest difference 6.4 · 10<sup>−14</sup></td></tr><tr role="row"><th scope="row" role="rowheader">Sign and trend of the work</th><td role="cell" data-l="Compared with">never negative (Jensen&#x27;s inequality), and more work for a leaner gas: the same cases</td><td role="cell" data-l="Result">positive in every case, and higher with 10% less CO<sub>2</sub> in the gas in every case</td></tr></tbody></table></div>
+ <p class="note">The checks are public and run again with every change of this website: <a href="https://github.com/mrezajbh/mrezajbh.github.io/tree/main/tests">tests on GitHub</a>.</p></section>
+<section id="limits"><h2>Limits</h2><ul><li>The line is a lower bound, not the energy use of a real process, and it does not include compression.</li><li>Absorber kinetics are not modelled: the reactions are shown for the mechanism only, and no rate constant is used.</li></ul></section>
+<section id="sources"><h2>Sources</h2><ol><li><a href="https://doi.org/10.1073/pnas.1012253108">House, Baclig, Ranjan, van Nierop, Wilcox and Herzog, Economic and energetic analysis of capturing CO₂ from ambient air, Proc. Natl. Acad. Sci. 108 (2011) 20428–20433</a>. Used for: the minimum-work equation for one feed split into two ideal product streams, the check value, and the estimate of 400 kJ/mol for capture from air.</li><li><a href="https://doi.org/10.1126/science.1176731">Rochelle, Amine scrubbing for CO₂ capture, Science 325 (2009) 1652–1654</a>. Used for: energy use of amine scrubbing designs.</li><li><a href="https://doi.org/10.1016/0009-2509(88)87017-9">Versteeg and van Swaaij, On the kinetics between CO₂ and alkanolamines both in aqueous and non-aqueous solutions, I. Primary and secondary amines, Chem. Eng. Sci. 43 (1988) 573–585</a>. Used for: the zwitterion mechanism for CO₂ with primary and secondary amines.</li></ol></section>
+<section class="wide" id="related"><h2>Related on this website</h2>
+ <ul class="tl-rel"><li><a href="literature.html#amines">Key papers on CO₂ capture with amines</a></li><li><a href="project-pinn-co2-amines.html">Physics-informed ML for CO₂ capture in amines</a></li><li><a href="research.html#co2">CO₂ research</a></li></ul>
+ <h3>My LinkedIn posts on this</h3>
+ <ul class="tl-rel"><li><a href="https://www.linkedin.com/posts/mohammadreza-jahanbakhsh-9972001a7_physics-informed-machine-learning-for-co%E2%82%82-activity-7464614303640444928-GABS" rel="noopener">Physics-informed ML for CO<sub>2</sub> capture in amines and amine-functionalised solids</a></li><li><a href="https://www.linkedin.com/posts/mohammadreza-jahanbakhsh-9972001a7_co2capture-carbonneutral-sustainability-activity-7217250621433774080--IuI" rel="noopener">A Deeper Look into CO<sub>2</sub> Capture Costs: Modeling &amp; Sensitivity Analysis</a></li><li><a href="https://www.linkedin.com/posts/mohammadreza-jahanbakhsh-9972001a7_python-machinelearning-climatechange-activity-7183602135693934592-JJuc" rel="noopener">CO<sub>2</sub> Capture Simulation &amp; Deep Learning Integration</a></li><li><a href="https://www.linkedin.com/posts/mohammadreza-jahanbakhsh-9972001a7_co2-aspenhysys-simulation-activity-7178407684306583553-sASj" rel="noopener">Simulation of CO<sub>2</sub> absorption by Amine (MEA, MDEA, PZ)</a></li></ul></section>
+ </div>
+</div></div>
+</main>
+<footer class="ftr" id="ftr"><!--pre--><div class="wrap in">
+ <div><b>Mohammadreza Jahanbakhsh</b><br>PhD Fellow, University of Southern Denmark (SDU)<br>Sønderborg, Denmark</div>
+ <nav aria-label="Footer"><a href="index.html">Home</a><a href="research.html">Research</a><a href="projects.html">Projects</a><a href="tools.html">Tools</a><a href="publications.html">Publications</a><a href="literature.html">Literature</a><a href="designs.html">CAD lab</a><a href="posts.html">Posts</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="cv.html">CV</a></nav>
+ <nav aria-label="Profiles"><a href="https://www.linkedin.com/in/mohammadreza-jahanbakhsh-9972001a7" rel="me noopener">LinkedIn</a><a href="https://scholar.google.com/citations?user=gFLbyOYAAAAJ&amp;hl=en" rel="me noopener">Google Scholar</a><a href="https://orcid.org/0000-0001-5876-6189" rel="me noopener">ORCID</a><a href="https://www.researchgate.net/profile/Mohammad-Jahanbakhsh-2" rel="me noopener">ResearchGate</a><a href="https://github.com/mrezajbh" rel="me noopener">GitHub</a></nav>
+ <div class="fine">© 2026 Mohammadreza Jahanbakhsh. The CAD models are converted from the original STEP assemblies. Pictures rendered with Blender, live 3D with three.js.</div>
+</div><!--/pre--></footer>
+<script type="module" src="assets/js/site.js"></script>
+<script type="module" src="assets/js/bench.js"></script>
+</body>
+</html>

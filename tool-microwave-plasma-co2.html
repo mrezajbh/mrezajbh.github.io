@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f3f4f6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1114" media="(prefers-color-scheme: dark)">
+<script>(function(d){d.classList.replace("no-js","js");try{var t=localStorage.getItem("theme");if(t==="dark"||t==="light")d.dataset.theme=t}catch(e){}})(document.documentElement)</script>
+<title>Microwave plasma CO2 splitting calculator: thermal chemistry and quench · Mohammadreza Jahanbakhsh</title>
+<meta name="description" content="Calculator in the browser for thermal CO2 splitting in a microwave plasma: equilibrium, three reactions of GRI-Mech 3.0 in the hot zone and during cooling, conversion, energy efficiency and how much CO survives the quench, beside published and measured results. Checked against Cantera, the NIST-JANAF tables and a published benchmark.">
+<link rel="canonical" href="https://mrezajbh.dk/tool-microwave-plasma-co2.html">
+<meta property="og:url" content="https://mrezajbh.dk/tool-microwave-plasma-co2.html">
+<meta property="og:site_name" content="Mohammadreza Jahanbakhsh">
+<meta property="og:title" content="Microwave plasma CO2 splitting calculator: thermal chemistry and quench · Mohammadreza Jahanbakhsh">
+<meta property="og:description" content="Calculator in the browser for thermal CO2 splitting in a microwave plasma: equilibrium, three reactions of GRI-Mech 3.0 in the hot zone and during cooling, conversion, energy efficiency and how much CO survives the quench, beside published and measured results. Checked against Cantera, the NIST-JANAF tables and a published benchmark.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://mrezajbh.dk/assets/img/photo.jpg">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48 64x64 128x128 256x256">
+<link rel="icon" href="assets/img/favicon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="alternate" type="application/atom+xml" title="Posts by Mohammadreza Jahanbakhsh" href="feed.xml">
+<link rel="preload" href="assets/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css">
+<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@type": "WebPage",
+ "@id": "https://mrezajbh.dk/tool-microwave-plasma-co2.html",
+ "url": "https://mrezajbh.dk/tool-microwave-plasma-co2.html",
+ "name": "Microwave plasma",
+ "description": "Calculator in the browser for thermal CO2 splitting in a microwave plasma: equilibrium, three reactions of GRI-Mech 3.0 in the hot zone and during cooling, conversion, energy efficiency and how much CO survives the quench, beside published and measured results. Checked against Cantera, the NIST-JANAF tables and a published benchmark.",
+ "isPartOf": {
+  "@type": "WebSite",
+  "@id": "https://mrezajbh.dk/#website",
+  "name": "Mohammadreza Jahanbakhsh",
+  "url": "https://mrezajbh.dk/"
+ },
+ "mainEntity": {
+  "@type": "Person",
+  "@id": "https://mrezajbh.dk/#person",
+  "name": "Mohammadreza Jahanbakhsh",
+  "url": "https://mrezajbh.dk/"
+ }
+}</script>
+<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "Tools",
+   "item": "https://mrezajbh.dk/tools.html"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "Microwave plasma"
+  }
+ ]
+}</script>
+</head>
+<body data-page="tool" data-id="microwave-plasma-co2">
+<a class="skip" href="#main">Skip to content</a>
+<header class="hdr" id="hdr"><!--pre--><div class="in">
+ <a class="logo" href="index.html" aria-label="Mohammadreza Jahanbakhsh, home page"><img src="assets/img/favicon.svg" alt="" width="36" height="36"><span class="fn">Mohammadreza Jahanbakhsh</span><span class="sn">M. Jahanbakhsh</span></a>
+ <nav class="nav" id="nav" aria-label="Main"><a href="index.html" class="home">Home</a><a href="research.html">Research</a><a href="projects.html">Projects</a><a href="tools.html" aria-current="page">Tools</a><a href="publications.html">Publications</a><a href="literature.html">Literature</a><a href="designs.html">CAD lab</a><a href="posts.html">Posts</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="cv.html">CV</a></nav>
+ <button class="srch" type="button" data-search="" aria-haspopup="dialog" aria-keyshortcuts="/ Control+K" aria-label="Search this website" title="Search (press /)"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.7" cy="8.7" r="5.5"></circle><path d="m12.8 12.8 4.6 4.6"></path></svg></button>
+ <button class="mode" type="button" aria-label="Switch between light and dark"><svg class="moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.6 12.2A7 7 0 0 1 7.8 3.4a7 7 0 1 0 8.8 8.8Z"></path></svg><svg class="sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.6"></circle><path d="M10 1.8v2M10 16.2v2M1.8 10h2M16.2 10h2M4.2 4.2l1.4 1.4M14.4 14.4l1.4 1.4M4.2 15.8l1.4-1.4M14.4 5.6l1.4-1.4"></path></svg></button>
+ <button class="menu" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menu"><span></span><span></span><span></span></button>
+</div><!--/pre--></header>
+<main id="main">
+<div class="sec tight solo-sec"><div class="wrap">
+ <a class="tl-up" href="tools.html"><svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg> All tools</a>
+ <div class="bench solo" id="bench-app" data-unit="mw" data-solo data-live><div class="b-panel" style="--c:var(--t-plasma)"><div class="b-stage" style="--k:#472154;--x0:0.402;--xw:0.516"><div class="b-pic"><div class="b-sc in"><picture><source media="(max-width:720px)" srcset="assets/img/bench/mw-m.webp"><img src="assets/img/bench/mw-s.webp" srcset="assets/img/bench/mw-s.webp 1280w, assets/img/bench/mw.webp 2560w" sizes="(max-width:1160px) 143vw, 1280px" alt="Illustration: Microwave plasma, cut open" decoding="async"></picture></div></div><div class="b-txt"><p class="b-kick">Thermal CO₂ splitting with quench</p><h1>Microwave plasma</h1><p class="b-lede">CO₂ passes a hot zone at the gas temperature you set and is then cooled. The model follows CO₂, CO, O and O₂ with three reactions of GRI-Mech 3.0, so it shows how much of the CO survives the cooling. It is thermal chemistry only.</p></div></div><p class="tl-wait">The calculator loads here. It needs JavaScript.</p></div></div>
+ <div class="tl-more">
+<section class="wide" id="method"><h2>How it is computed</h2>
+ <p class="b-at">The equations of this calculator, each with its value at the inputs the page opens with.</p>
+ <div class="b-eqs"><div class="b-eq"><span class="l">Net reaction</span><code class="e">CO₂ → CO + ½ O₂,  ΔH°(298 K) = +283 kJ/mol = 2.93 eV per molecule</code><span class="v"></span></div><div class="b-eq"><span class="l">Recombination</span><code class="e">O + CO (+M) ⇌ CO₂ (+M):  k∞ = 1.8 × 10¹⁰ exp(−2385/RT)</code><span class="v">1.28 × 10¹⁰ cm³/(mol·s)</span></div><div class="b-eq"><span class="l"></span><code class="e">low-pressure limit  k₀ = 6.02 × 10¹⁴ exp(−3000/RT);  M: CO₂ 3.5, CO 1.5, O₂ 6</code><span class="v">3.91 × 10¹⁴ cm⁶/(mol²·s)</span></div><div class="b-eq"><span class="l">Exchange</span><code class="e">O₂ + CO ⇌ O + CO₂:  k = 2.5 × 10¹² exp(−47800/RT)</code><span class="v">2.59 × 10⁹ cm³/(mol·s)</span></div><div class="b-eq"><span class="l">Oxygen atoms</span><code class="e">2 O + M ⇌ O₂ + M:  k = 1.2 × 10¹⁷ T⁻¹;  M: CO₂ 3.6, CO 1.75</code><span class="v">3.43 × 10¹³ cm⁶/(mol²·s)</span></div><div class="b-eq"><span class="l">Equilibrium constant</span><code class="e">Kp of CO₂ ⇌ CO + ½ O₂ from the NASA polynomials</code><span class="v">1.58 bar½</span></div><div class="b-eq"><span class="l">Energy efficiency</span><code class="e">η = χ · ΔH° / (heat put into the gas per mol CO₂)</code><span class="v">24.0%</span></div><div class="b-eq"><span class="l">Specific energy input</span><code class="e">1 kJ/L = 0.254 eV per molecule (24.5 L/mol)</code><span class="v">19.54 kJ/L</span></div></div>
+ <div class="b-notes"><p class="b-note">Rate constants use cm³, mol, s and cal, with R = 1.9872 cal/(mol·K). Reverse rates follow from the equilibrium constants.</p><p class="b-note">Check against the thermal benchmark of the review: at 2000 K the model gives 1.5% conversion and 4.5% efficiency (review: 1.5% and 4.4%); at 3500 K it gives 80% and 47% (review: 80% and 47%).</p><p class="b-note">Measured series: conversion from mass spectrometry of the effluent, efficiency as the authors give it. Highest values: 43.6% conversion at 2.8 L/min and 0.12 bar, 40.3% efficiency at 14 L/min and 0.39 bar. Their flows count at 0 °C: 1 L/min there is 1.09 L/min at 25 °C.</p><p class="b-note">The published results are the points of figure 7b in Salden et al. 2023, for every reaction with CO₂ (splitting, methane reforming and others). The database computes each efficiency in one way, with the enthalpy of CO₂ splitting and 300 K, so a value can differ from the one printed in its paper; the authors call the plot more referential than exact.</p></div>
+ <div class="b-def"><h3>Reactions</h3><ul class="b-rx"><li><span>Dissociation</span><code>CO₂ (+M) ⇌ CO + O (+M)</code></li><li><span>Exchange</span><code>CO₂ + O ⇌ CO + O₂</code></li><li><span>Oxygen</span><code>O₂ + M ⇌ 2 O + M</code></li><li><span>Net</span><code>CO₂ → CO + ½ O₂</code></li></ul>
+ <h3>Inputs the page opens with</h3><div class="b-tv"><div class="tw"><table><tbody><tr><th scope="row">Gas temperature</th><td>3,500 K</td></tr><tr><th scope="row">Pressure</th><td>1.00 bar</td></tr><tr><th scope="row">Residence time</th><td>1.00 ms</td></tr><tr><th scope="row">Cooling rate</th><td>1.0 × 10⁶ K/s</td></tr><tr><th scope="row">CO₂ flow at 25 °C, 1 atm</th><td>10 L/min</td></tr></tbody></table></div></div></div></section>
+<section class="wide" id="checks"><h2>Checks</h2>
+ <p>The first comparison with Cantera, on 23 December 2026, found an error in this calculator. Its thermodynamic data hold the standard state at 1 atm, and the calculator had used them with pressures in bar, 1.3% apart. The equilibrium amounts were off by up to 0.0025 mol per mol of CO<sub>2</sub> fed and the net rates by up to 1.3%. It was corrected on the same day, and the table shows what remains.</p>
+ <div class="lc-tw"><table class="lc-t ck" role="table"><caption class="vh">How this tool was checked</caption><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">What</th><th scope="col" role="columnheader">Compared with</th><th scope="col" role="columnheader">Result</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">CO and oxygen atoms at equilibrium</th><td role="cell" data-l="Compared with"><a href="https://cantera.org">Cantera 3.2.0 with the same data: 123 states, 1,000 to 5,000 K, 0.1 to 1 bar</a></td><td role="cell" data-l="Result">largest difference 1.8 · 10<sup>−14</sup> mol per mol of CO<sub>2</sub> fed</td></tr><tr role="row"><th scope="row" role="rowheader">Net rates at which CO and oxygen atoms form</th><td role="cell" data-l="Compared with"><a href="https://cantera.org">Cantera 3.2.0 with the three reactions of GRI-Mech 3.0: 300 mixtures away from equilibrium, 1,500 to 4,900 K</a></td><td role="cell" data-l="Result">largest difference 1.1 · 10<sup>−10</sup> of the turnover of the species</td></tr><tr role="row"><th scope="row" role="rowheader">Net rate of each reaction in the equilibrium mixture</th><td role="cell" data-l="Compared with">zero, in 108 states from 1,500 K: at equilibrium every reaction runs as fast forwards as backwards</td><td role="cell" data-l="Result">largest net rate 3.4 · 10<sup>−13</sup> of the forward rate</td></tr><tr role="row"><th scope="row" role="rowheader">Conversion after 1,000 s in the hot zone, far longer than any stay the page offers</th><td role="cell" data-l="Compared with">the equilibrium conversion, 21 cases from 2,000 to 5,000 K and 0.1 to 1 bar</td><td role="cell" data-l="Result">largest difference 3.7 · 10<sup>−14</sup></td></tr><tr role="row"><th scope="row" role="rowheader">Conversion and efficiency without loss on cooling, at 2,000 and 3,500 K and 1 bar</th><td role="cell" data-l="Compared with"><a href="https://doi.org/10.1039/C6CS00066E">the thermal benchmark of Snoeckx and Bogaerts (2017): 1.5% and 4.4%, 80% and 47%</a></td><td role="cell" data-l="Result">1.5% and 4.5%, 80% and 47%: within 0.2 percentage points</td></tr><tr role="row"><th scope="row" role="rowheader">Equilibrium constant of CO<sub>2</sub> = CO + 1/2 O<sub>2</sub></th><td role="cell" data-l="Compared with"><a href="https://janaf.nist.gov">NIST-JANAF tables of CO and CO<sub>2</sub>, 298 to 3,000 K</a></td><td role="cell" data-l="Result">log10 K within 0.007</td></tr><tr role="row"><th scope="row" role="rowheader">Reaction enthalpy at 298.15 K from the polynomials, 282.98 kJ/mol</th><td role="cell" data-l="Compared with"><a href="https://janaf.nist.gov">NIST-JANAF enthalpies of formation of CO and CO<sub>2</sub>: 282.995 kJ/mol</a></td><td role="cell" data-l="Result">0.02 kJ/mol apart</td></tr></tbody></table></div>
+ <p class="note">The checks are public and run again with every change of this website: <a href="https://github.com/mrezajbh/mrezajbh.github.io/tree/main/tests">tests on GitHub</a>.</p></section>
+<section id="limits"><h2>Limits</h2><ul><li>Thermal chemistry only, in plug flow: a uniform hot zone, then a linear cooling ramp to 300 K.</li><li>Not in the model: electron-impact and vibrational kinetics, temperature profiles across the tube, mixing with cold gas, heat recovery and the efficiency of the microwave source.</li><li>The fourth reaction of the source table, with atomic carbon, is left out.</li></ul></section>
+<section id="sources"><h2>Sources</h2><ol><li><a href="https://doi.org/10.1016/j.fuel.2022.126734">Mercer, Van Alphen, van Deursen, Righart, Bongers, Snyders, Bogaerts, van de Sanden and Peeters, Post-plasma quenching to improve conversion and energy efficiency in a CO₂ microwave plasma, Fuel 334 (2023) 126734</a>. Used for: the thermal CO₂ reaction set (supporting information, table S.T1) and the idea of quenching after the plasma.</li><li><a href="https://github.com/Cantera/cantera/blob/main/data/gri30.yaml">GRI-Mech 3.0 (Smith et al.), rate parameters as distributed with Cantera, gri30.yaml</a>. Used for: rate parameters of the three reactions.</li><li><a href="https://github.com/Cantera/cantera/blob/main/data/nasa_gas.yaml">McBride, Gordon and Reno, NASA TM-4513 (1993): thermodynamic polynomials, as distributed with Cantera, nasa_gas.yaml</a>. Used for: enthalpy, entropy and equilibrium constants of CO₂, CO, O and O₂.</li><li><a href="https://doi.org/10.1039/C6CS00066E">Snoeckx and Bogaerts, Plasma technology: a novel solution for CO₂ conversion?, Chem. Soc. Rev. 46 (2017) 5805–5863</a>. Used for: definitions of specific energy input and energy efficiency, the thermal benchmark and the 60% target.</li><li><a href="https://doi.org/10.1016/j.jechem.2023.07.022">Salden et al., Meta-analysis of CO₂ conversion, energy efficiency, and other performance data of plasma-catalysis reactors with the open access PIONEER database, J. Energy Chem. 86 (2023) 318–342 (CC BY 4.0)</a>. Used for: the published results of microwave plasmas.</li><li><a href="https://doi.org/10.1021/acs.jpcc.0c03637">Wolf, Peeters, Groen, Bongers and van de Sanden, CO₂ conversion in nonuniform discharges: disentangling dissociation and recombination mechanisms, J. Phys. Chem. C 124 (2020) 16806–16819</a>. Used for: measured efficiency and conversion against pressure, seven flows at 950 W. <a href="https://doi.org/10.5281/zenodo.3909487">Open data</a>.</li><li><a href="https://cantera.org">Cantera</a>, version 3.2.0. Used for: the program of the first two checks.</li><li><a href="https://janaf.nist.gov">NIST-JANAF Thermochemical Tables</a>, fourth edition (M. W. Chase, 1998). Used for: the tables of CO and CO<sub>2</sub> in the checks.</li></ol></section>
+<section class="wide" id="related"><h2>Related on this website</h2>
+ <ul class="tl-rel"><li><a href="literature.html#x-plasma">Chart of published CO₂ plasma results</a></li><li><a href="literature.html#microwave">Key papers on microwave plasma</a></li><li><a href="design-three-pass-mw.html">Three-pass microwave reactor CAD</a></li><li><a href="design-mw-co2-plasma.html">2.45 GHz torch CAD</a></li><li><a href="tool-reaction-equilibrium.html?s=co2">Tool: equilibrium of CO<sub>2</sub> splitting</a></li><li><a href="tool-gliding-arc-co2.html">Calculator: gliding arc</a></li></ul>
+ <h3>My LinkedIn posts on this</h3>
+ <ul class="tl-rel"><li><a href="https://www.linkedin.com/posts/mohammadreza-jahanbakhsh-9972001a7_greenenergy-methanolsynthesis-pemelectrolysis-activity-7470056216363356160-39oI" rel="noopener">Our paper in Energy Conversion and Management: plasma-driven CO₂-to-methanol with heat recovery</a></li><li><a href="https://www.linkedin.com/posts/mohammadreza-jahanbakhsh-9972001a7_plasma-hydrogen-doe-activity-7489348946721591296-Ugtr" rel="noopener">From a voltage knob to real experimental factors, for DBD, pulsed, RF or microwave reactors</a></li></ul></section>
+ </div>
+</div></div>
+</main>
+<footer class="ftr" id="ftr"><!--pre--><div class="wrap in">
+ <div><b>Mohammadreza Jahanbakhsh</b><br>PhD Fellow, University of Southern Denmark (SDU)<br>Sønderborg, Denmark</div>
+ <nav aria-label="Footer"><a href="index.html">Home</a><a href="research.html">Research</a><a href="projects.html">Projects</a><a href="tools.html">Tools</a><a href="publications.html">Publications</a><a href="literature.html">Literature</a><a href="designs.html">CAD lab</a><a href="posts.html">Posts</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="cv.html">CV</a></nav>
+ <nav aria-label="Profiles"><a href="https://www.linkedin.com/in/mohammadreza-jahanbakhsh-9972001a7" rel="me noopener">LinkedIn</a><a href="https://scholar.google.com/citations?user=gFLbyOYAAAAJ&amp;hl=en" rel="me noopener">Google Scholar</a><a href="https://orcid.org/0000-0001-5876-6189" rel="me noopener">ORCID</a><a href="https://www.researchgate.net/profile/Mohammad-Jahanbakhsh-2" rel="me noopener">ResearchGate</a><a href="https://github.com/mrezajbh" rel="me noopener">GitHub</a></nav>
+ <div class="fine">© 2026 Mohammadreza Jahanbakhsh. The CAD models are converted from the original STEP assemblies. Pictures rendered with Blender, live 3D with three.js.</div>
+</div><!--/pre--></footer>
+<script type="module" src="assets/js/site.js"></script>
+<script type="module" src="assets/js/bench.js"></script>
+</body>
+</html>

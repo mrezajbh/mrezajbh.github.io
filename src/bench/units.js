@@ -65,7 +65,7 @@ const PIO_NOTE="The published results are the points of figure 7b in Salden et a
 /* =========================================================== 1. wind and solar to fuel */
 // reference turbines: name, rotor diameter in m, rated wind speed in m/s and the top of the chart in MW per turbine
 const TB={iea34:{n:"IEA 3.4 MW onshore reference turbine",D:130,v:9.8,top:4},dtu10:{n:"DTU 10 MW reference turbine",D:178.3,v:11.4,top:12},iea15:{n:"IEA 15 MW offshore reference turbine",D:240,v:10.6,top:18}};
-const plant={id:"plant",n:"Wind and solar to fuel",c:"var(--t-energy)",stop:"site",
+const plant={id:"plant",n:"Wind and solar to fuel",page:"tool-wind-solar-fuel.html",c:"var(--t-energy)",stop:"site",
  kick:"Mass and energy balance",
  lede:"Wind and solar power feed an electrolyzer, and the hydrogen is bound to CO₂ or to nitrogen. Wind power follows the published power curve of a reference turbine, solar power the module area; hydrogen follows the energy use you set, and the product follows stoichiometry.",
  groups:[
@@ -118,7 +118,7 @@ const plant={id:"plant",n:"Wind and solar to fuel",c:"var(--t-energy)",stop:"sit
    eqs:[
     ...(tb?[{l:"Wind power",e:"P = turbines × published power at this wind speed",v:`${sg(Pw,3)} MW`},
       {l:"Power in the wind",e:"P = ½ · ρ · (π D² / 4) · v³,  ρ = 1.225 kg/m³",v:`${sg(gas,3)} MW`},
-      {l:"Share that becomes electricity",e:"published power / power in the wind",v:gas>0?`${fx(100*Pw/gas,1)}%`:"–"}]
+      {l:"Share of the power in the wind",e:"published power / power in the wind",v:gas>0?`${fx(100*Pw/gas,1)}%`:"–"}]
      :[{l:"Wind power",e:"P = ½ · ρ · (π D² / 4) · v³ · Cp,  ρ = 1.225 kg/m³",v:`${sg(Pw,3)} MW`}]),
     {l:"Betz limit",e:"Cp ≤ 16/27",v:fx(M.BETZ,3)},
     {l:"Solar power",e:"P = G · A · η",v:`${sg(Ps,3)} MW`},
@@ -136,7 +136,7 @@ const plant={id:"plant",n:"Wind and solar to fuel",c:"var(--t-energy)",stop:"sit
 
 /* =========================================================== 2. PEM electrolyzer */
 const pemCurve=Tc=>cached("pem"+Tc,()=>range(0.02,2,100).map(j=>[j,M.pemwe({j,Tc}).U]));
-const pem={id:"pem",n:"PEM electrolyzer",c:"var(--t-h2)",stop:"pem",
+const pem={id:"pem",n:"PEM electrolyzer",page:"tool-pem-electrolyzer.html",c:"var(--t-h2)",stop:"pem",
  kick:"Cell model, scaled to a stack",
  lede:"A proton exchange membrane cell splits water into hydrogen and oxygen. The cell voltage is the open-circuit voltage plus the activation losses at both electrodes and the ohmic loss in the membrane; hydrogen, water and oxygen follow Faraday's law.",
  groups:[
@@ -204,7 +204,7 @@ const pem={id:"pem",n:"PEM electrolyzer",c:"var(--t-h2)",stop:"pem",
   li("A dataset of 5,000 simulated data points for a PEM electrolyzer","electrolyzer-hydrogen-energy-activity-7197269638143971328-sNse")]};
 
 /* =========================================================== 3. PEM fuel cell */
-const fc={id:"fc",n:"PEM fuel cell",c:"var(--t-h2)",
+const fc={id:"fc",n:"PEM fuel cell",page:"tool-pem-fuel-cell.html",c:"var(--t-h2)",
  kick:"Semi-empirical cell model",
  lede:"A proton exchange membrane fuel cell turns hydrogen and oxygen into electricity, water and heat. The cell voltage is the Nernst voltage minus the activation, ohmic and concentration losses of the Amphlett model.",
  groups:[
@@ -257,9 +257,9 @@ const fc={id:"fc",n:"PEM fuel cell",c:"var(--t-h2)",
     {l:"Concentration loss",e:"η = −(RT/2F) · ln(1 − J/Jmax),  Jmax = 1.5 A/cm²",v:`${fx(r.conc,3)} V`}]};
  },
  rx:()=>[["Anode","H₂ → 2 H⁺ + 2 e⁻"],["Cathode","½ O₂ + 2 H⁺ + 2 e⁻ → H₂O"],["Overall","H₂ + ½ O₂ → H₂O(l),  ΔH° = −285.83 kJ/mol"]],
- src:[src("amph","the empirical cell model"),src("opem","the implementation I ported; my port matches OPEM 1.4 to four decimals from 0.01 to 1.4 A/cm²"),src("nist","enthalpy of water formation"),
+ src:[src("amph","the empirical cell model"),src("opem","the implementation I ported; the checks on the page of this calculator compare my port with OPEM 1.4, and the cell voltages agree within 1 µV"),src("nist","enthalpy of water formation"),
   src("ecsim","the measured curves: 77 conditions of cells with Nafion 112, hydrogen and oxygen, 75 °C and 0.39 mg Pt/cm²")],
- lim:"The coefficients were fitted to one cell, the Ballard Mark IV. The measured curves come from cells with a thinner membrane and other operating conditions, so they show the spread of real cells and do not validate the model. The bench keeps the active area (50.6 cm²), membrane thickness (178 µm) and limiting current density (1.5 A/cm²) of OPEM's test set and its range for λ, 14 to 23. Other operating points are the model's extrapolation.",
+ lim:"The coefficients were fitted to one cell, the Ballard Mark IV. The measured curves come from cells with a thinner membrane and other operating conditions, so they show the spread of real cells and do not validate the model. The calculator keeps the active area (50.6 cm²), membrane thickness (178 µm) and limiting current density (1.5 A/cm²) of OPEM's test set and its range for λ, 14 to 23. Other operating points are the model's extrapolation.",
  links:[["Key papers on fuel cell models","literature.html#fuel-cell-models"],["Hydrogen oxidation on platinum","project-pem-fuel-cell-model.html#hydrogen-oxidation"],["Water diffusion in Nafion","project-pem-fuel-cell-model.html#water-diffusion"],["My PEM fuel cell membrane paper","project-pemfc-ceo2-tic.html"],["Hydrogen research","research.html#h2"]],
  posts:[li("Modeling and machine learning driven optimization of performance of CeO₂–TiC-enhanced Nafion membranes in PEMFC","modeling-and-machine-learning-driven-optimization-activity-7458406238448676864-wC0j"),
   li("Modeling Proton Exchange Membrane (PEM) fuel cells","fuelcells-electrochemistry-cleanenergy-activity-7239976136770768898-9oCv"),
@@ -272,7 +272,7 @@ const limCurve=p=>cached("lim"+p,()=>range(1500,5000,71).map(T=>[T,100*M.thermal
 // the measured series whose flow is closest to the visitor's; flows of the paper are at 0 °C, the bench counts at 25 °C
 const MWN=MWP.reduce((a,m)=>a+m[1].length,0),nearFlow=Q=>MWP.reduce((a,b)=>Math.abs(b[0]*298.15/273.15-Q)<Math.abs(a[0]*298.15/273.15-Q)?b:a);
 const tauTxt=s=>s>=1e-3?[sg(s*1e3,3),"ms"]:[sg(s*1e6,3),"µs"];
-const mw={id:"mw",n:"Microwave plasma",c:"var(--t-plasma)",stop:"mw",
+const mw={id:"mw",n:"Microwave plasma",page:"tool-microwave-plasma-co2.html",c:"var(--t-plasma)",stop:"mw",
  kick:"Thermal CO₂ splitting with quench",
  lede:"CO₂ passes a hot zone at the gas temperature you set and is then cooled. The model follows CO₂, CO, O and O₂ with three reactions of GRI-Mech 3.0, so it shows how much of the CO survives the cooling. It is thermal chemistry only.",
  groups:[
@@ -289,7 +289,7 @@ const mw={id:"mw",n:"Microwave plasma",c:"var(--t-plasma)",stop:"mw",
   const nIn=v.Q/M.VM*60,P=r.qIn*nIn/3600,sei=r.qIn/M.VM,ec=r.xEnd>1e-9?r.qIn/r.xEnd:Infinity;   // mol/h, kW, kJ/L, kJ per mol CO
   const co=nIn*r.xEnd*M.MW.CO/1000,o2=nIn*r.end.O2*M.MW.O2/1000,co2=nIn*r.end.CO2*M.MW.CO2/1000;
   const cool=r.path.filter(s=>s.ph===1).map(s=>[s.T,100*s.x]).reverse();
-  const RT=1.9872*T,kinf=1.8e10*Math.exp(-2385/RT),k0=6.02e14*Math.exp(-3000/RT),k2=2.5e12*Math.exp(-47800/RT),k3=1.2e17/T;
+  const RT=M.RCAL*T,kinf=1.8e10*Math.exp(-2385/RT),k0=6.02e14*Math.exp(-3000/RT),k2=2.5e12*Math.exp(-47800/RT),k3=1.2e17/T;
   const [pw,pu]=power(P),[hw,hu]=power(P-nIn*r.xEnd*M.DH_CO2/3600),[tc,tcu]=tauTxt(r.tCool);
   const sweepT=range(2000,5000,41),mf=nearFlow(v.Q);
   return {
@@ -342,10 +342,10 @@ const mw={id:"mw",n:"Microwave plasma",c:"var(--t-plasma)",stop:"mw",
   li("From a voltage knob to real experimental factors, for DBD, pulsed, RF or microwave reactors","plasma-hydrogen-doe-activity-7489348946721591296-Ugtr")]};
 
 /* =========================================================== 5. gliding arc */
-const DH_REV=283; // kJ/mol, the value of the review
-const ga={id:"ga",n:"Gliding arc",c:"var(--t-plasma)",
+export const DH_REV=283; // kJ/mol, the value of the review
+const ga={id:"ga",n:"Gliding arc",page:"tool-gliding-arc-co2.html",c:"var(--t-plasma)",
  kick:"Process metrics",
- lede:"In a gliding arc only part of the gas passes through the arc. Set the power, the flow and the conversion of the gas that does pass; the bench gives the overall conversion, the specific energy input and the energy efficiency with the definitions of the plasma literature.",
+ lede:"In a gliding arc only part of the gas passes through the arc. Set the power, the flow and the conversion of the gas that does pass; the calculator gives the overall conversion, the specific energy input and the energy efficiency with the definitions of the plasma literature.",
  groups:[
   {h:"Operation",inputs:[
    {id:"P",l:"Plasma power",u:"W",min:100,max:2000,step:25,def:500,d:0},
@@ -388,12 +388,12 @@ const ga={id:"ga",n:"Gliding arc",c:"var(--t-plasma)",
  },
  rx:()=>[["Net","CO₂ → CO + ½ O₂,  ΔH°(298 K) = +283 kJ/mol"]],
  src:[src("review","definitions of SEI, efficiency and energy cost; about 20% of the gas processed by planar blades and about 40% in the plasmatron; most results at 40 to 50% efficiency with less than 15% conversion; the 60% target"),src("pioneer","the published results of gliding arcs")],
- lim:"The bench does not predict the conversion inside the arc; you set it. The review reports that electron-impact dissociation of vibrationally excited CO₂ dominates there and that recombination of CO with O limits the conversion, which takes a plasma-kinetics model.",
+ lim:"The calculator does not predict the conversion inside the arc; you set it. The review reports that electron-impact dissociation of vibrationally excited CO₂ dominates there and that recombination of CO with O limits the conversion, which takes a plasma-kinetics model.",
  links:[["Chart of published CO₂ plasma results","literature.html#x-plasma"],["Key papers on gliding arcs","literature.html#gliding-arc"],["Reverse-vortex gliding arc head CAD","design-reverse-vortex-gap.html"],["Five-node plasmatron CAD","design-mrgap-five-node.html"],["Planar gliding arc reactor CAD","design-planar-rev-b.html"],["Rapid cooling and heat recovery project","project-co2-to-co-heat-recovery.html"]],
  posts:[li("A course on plasma gas conversion for CCU by Annemie Bogaerts","capture-academy-activity-7399120050282115072-EDWo")]};
 
 /* =========================================================== 6. DBD plasma */
-const dbd={id:"dbd",n:"DBD plasma",c:"var(--t-plasma)",stop:"dbd",
+const dbd={id:"dbd",n:"DBD plasma",page:"tool-dbd-plasma-ammonia.html",c:"var(--t-plasma)",stop:"dbd",
  kick:"Reduced field and ammonia loop",
  lede:"Two calculations from my own codes. The first gives the reduced electric field in a discharge gap, the quantity that sets the electron kinetics. The second is the mass and energy balance of a plasma ammonia loop on the design basis of my polygeneration study.",
  groups:[
@@ -456,7 +456,7 @@ const dbd={id:"dbd",n:"DBD plasma",c:"var(--t-plasma)",stop:"dbd",
 // MWh per tonne of CO2 from coal flue gas, compression to 150 bar included (Rochelle 2009)
 const AMINE=[[0.51,"Design of 2001, 20% MEA (Rochelle 2009)"],[0.37,"Design of 2006, 30% MEA (Rochelle 2009)"],[0.24,"Concentrated piperazine, stripper at 150 °C (Rochelle 2009)"],[0.11,"Theoretical minimum with compression to 150 bar (Rochelle 2009)"]];
 const yTxt=y=>y<0.000995?[String(+(y*1e6).toPrecision(2)),"ppm"]:[String(+(100*y).toPrecision(2)),"%"];
-const cc={id:"cc",n:"CO₂ capture",c:"var(--t-co2)",stop:"col",
+const cc={id:"cc",n:"CO₂ capture",page:"tool-co2-capture-minimum-work.html",c:"var(--t-co2)",stop:"col",
  kick:"Thermodynamic minimum",
  lede:"The least work any process needs to take CO₂ out of a gas, from the Gibbs energy of mixing of ideal gases. It shows why capture from air costs more work per molecule than capture from flue gas, and it sets the floor under every capture process.",
  groups:[

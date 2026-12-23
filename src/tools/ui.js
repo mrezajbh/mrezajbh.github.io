@@ -31,13 +31,21 @@ export const tiles = list => list.map(([name, value, unit, note]) => `<div><dt>$
 
 /* ---------- the inputs in the address of the page ---------- */
 export const readState = () => Object.fromEntries(new URLSearchParams(location.search));
+// The address is written when the inputs have rested for a moment: Safari refuses more than 100 changes of the address in 30 seconds, and a slider makes more than that.
+let pending = null, timer = 0;
+function flush() {
+  clearTimeout(timer); timer = 0; if (pending == null) return;
+  const s = pending; pending = null;
+  try { history.replaceState(null, "", location.pathname + (s ? "?" + s : "") + location.hash); } catch {}
+}
+if (typeof window !== "undefined") window.addEventListener("pagehide", flush);   // the tests load this file without a window
 export function writeState(o) {
   const q = new URLSearchParams(); for (const [k, v] of Object.entries(o)) if (v !== "" && v != null) q.set(k, v);
-  const s = q.toString(); history.replaceState(null, "", location.pathname + (s ? "?" + s : "") + location.hash);
+  pending = q.toString(); clearTimeout(timer); timer = setTimeout(flush, 300);
 }
 export function copyLink(button) {
   button.addEventListener("click", async () => {
-    const said = button.textContent;
+    const said = button.textContent; flush();
     try { await navigator.clipboard.writeText(location.href); button.textContent = "Link copied"; } catch { button.textContent = "Copy the address of this page"; }
     setTimeout(() => { button.textContent = said; }, 2400);
   });

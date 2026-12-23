@@ -1,6 +1,6 @@
 // The charts of the page Literature and data: published results of CO2 plasmas, published results of catalysts that make methanol from CO2,
 // and one year of wind and solar power hour by hour. load(el) fetches the data of a chart and draws it; literature.js calls it when the tab of the chart is opened.
-import {e,formulas} from "./site.js";
+import {e,formulas,UNIT_PAGE} from "./site.js";
 const num=v=>v.toLocaleString("en-US"),many=(n,w)=>`${num(n)} ${w}${n===1?"":"s"}`;
 const sig=(v,n=3)=>{const d=Math.max(0,n-1-Math.floor(Math.log10(Math.abs(v))));return (+v.toPrecision(n)).toLocaleString("en-US",{maximumFractionDigits:Math.min(d,6)})};
 const median=a=>{const s=[...a].sort((x,y)=>x-y),m=s.length>>1;return s.length%2?s[m]:(s[m-1]+s[m])/2};
@@ -77,7 +77,7 @@ function plasma(el,D){
    S("text",{class:"rl",x:x0+8,y:sy(60)-7},"Efficiency target, 60%"),S("text",{class:"rl",dy:"-7"},Object.assign(S("textPath",{href:"#lc-th",startOffset:small?"2%":"3%"}),{textContent:small?"Thermal splitting":"Thermal splitting at 1 bar, no CO lost on cooling"})))},
   tip:p=>`<div class="r k-${p.k}"><i class="sc${p.c==="1"?" h":""}"></i><b>${e(TYPES.find(t=>t[0]===p.k)[1])}</b>${p.c==="1"?"<span>with a catalyst</span>":""}</div>${row(sig(p.x)+"%","CO₂ converted")}${row(sig(p.y)+"%","energy efficiency")}${row(sig(EV*p.x/p.y,2)+" eV","energy input per CO₂ molecule")}`,
   sum(A,t,c){return `<p><b>${t?e(t[1]):"All plasma types"}${c==="0"?", plasma only":c==="1"?", with a catalyst":""}</b>${many(A.length,"result")}${c==="all"?`, ${num(A.filter(p=>p.c==="1").length)} with a catalyst`:""}</p>
-  <dl>${tile("Median<br>conversion",sig(median(A.map(p=>p.x)),2)+"%")}${tile("Median<br>efficiency",sig(median(A.map(p=>p.y)),2)+"%")}</dl>${t&&t[2]?`<p class="lk"><a href="#${t[2]}">Key papers</a><a href="index.html?unit=${t[3]}#bench">Calculator</a></p>`:""}`}});
+  <dl>${tile("Median<br>conversion",sig(median(A.map(p=>p.x)),2)+"%")}${tile("Median<br>efficiency",sig(median(A.map(p=>p.y)),2)+"%")}</dl>${t&&t[2]?`<p class="lk"><a href="#${t[2]}">Key papers</a><a href="${UNIT_PAGE[t[3]]}">Calculator</a></p>`:""}`}});
 }
 
 /* ---------- published results of catalysts that make methanol from CO2: yield against temperature, with the yield at equilibrium ---------- */
@@ -149,7 +149,7 @@ function year(el,D){
  function legend(){const v=VIEW[view],R=RAMP[dark()?"dark":"light"],n=48,st=Array.from({length:n+1},(_,i)=>{const t=i/n*v.max;return `rgb(${tint(R,t).join()}) ${(i/n*100).toFixed(1)}%`});
   const cut=100/v.max,css=view==="share"?`linear-gradient(90deg,rgb(${mix(R.low,0).join()}) 0,rgb(${mix(R.low,1).join()}) ${cut}%,rgb(${mix(R.share,0).join()}) ${cut}%,${R.share.slice(1).map((c,i)=>`${c} ${cut+(100-cut)*(i+1)/(R.share.length-1)}%`).join()})`:`linear-gradient(90deg,${st.join()})`;
   key.innerHTML=`<i style="background:${css}"></i>${v.ticks.map(([t,s],i)=>`<span style="left:${100*t/v.max}%"${i?i===v.ticks.length-1&&t===v.max?' class="z"':"":' class="a"'}>${s}</span>`).join("")}`;key.setAttribute("role","img");key.setAttribute("aria-label",`Colour scale from ${v.ticks[0][1]} to ${v.ticks.at(-1)[1]}`)}
- const say=()=>{read.innerHTML=VIEW[view].r+'<p class="lk"><a href="#wind-solar">Key papers</a><a href="index.html?unit=plant#bench">Calculator</a></p>'};
+ const say=()=>{read.innerHTML=VIEW[view].r+'<p class="lk"><a href="#wind-solar">Key papers</a><a href="${UNIT_PAGE.plant}">Calculator</a></p>'};
  const off=()=>{hot=null;tt.hidden=true;for(const x of [q.box,q.col])x?.setAttribute("visibility","hidden")};
  const set=(r,x,y,w,h)=>{for(const [k,v] of Object.entries({x,y,width:w,height:h}))r.setAttribute(k,v);r.setAttribute("visibility","visible")};
  const rows=(w,s,u,f)=>`${row(f(w),"wind",'<i class="sq w"></i>')}${row(f(s),"solar",'<i class="sq s"></i>')}${row(f(u),"consumption",'<i class="u"></i>')}${row(Math.round(100*(w+s)/u)+"%","of the consumption")}`;

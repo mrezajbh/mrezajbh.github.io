@@ -77,7 +77,8 @@ test("search: words are found at the start of a word only, and the places are th
 test("search: known queries find their page first", () => {
   for (const [query, url] of [
     ["levelized cost", "tool-levelized-cost.html"], ["LCOE", "tool-levelized-cost.html"], ["reaction equilibrium", "tool-reaction-equilibrium.html"],
-    ["ammonia plant", "tool-ammonia-plant.html"], ["neutron imaging", "project-neutron-imaging-psi.html"], ["PEM electrolyser", "index.html?unit=pem#bench"],
+    ["ammonia plant", "tool-ammonia-plant.html"], ["neutron imaging", "project-neutron-imaging-psi.html"], ["PEM electrolyser", "tool-pem-electrolyzer.html"], ["fuel cell", "tool-pem-fuel-cell.html"], ["gliding arc", "tool-gliding-arc-co2.html"], ["microwave plasma", "tool-microwave-plasma-co2.html"],
+    ["minimum work", "tool-co2-capture-minimum-work.html"], ["reduced electric field", "tool-dbd-plasma-ammonia.html"], ["Betz limit", "tool-wind-solar-fuel.html#method"],
     ["2.45 GHz", "design-mw-co2-plasma.html"], ["Fridman", "literature.html#gliding-arc"], ["publications", "publications.html"], ["resume", "cv.html"],
   ]) assert.equal(first(query)[0], url, query);
   assert.ok(first("gliding arc", 6).includes("literature.html#gliding-arc"), "the key papers on gliding arcs");

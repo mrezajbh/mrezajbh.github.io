@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f3f4f6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1114" media="(prefers-color-scheme: dark)">
+<script>(function(d){d.classList.replace("no-js","js");try{var t=localStorage.getItem("theme");if(t==="dark"||t==="light")d.dataset.theme=t}catch(e){}})(document.documentElement)</script>
+<title>Wind and solar to hydrogen, methanol or ammonia: calculator · Mohammadreza Jahanbakhsh</title>
+<meta name="description" content="Calculator in the browser: power of a wind farm from the published power curves of three reference turbines, solar power, the hydrogen an electrolyzer makes from it and the methanol or ammonia that follows, with every hour of 2025 in Western Denmark. Checked against the Betz limit, the turbine ratings and Energinet&#x27;s hourly data.">
+<link rel="canonical" href="https://mrezajbh.dk/tool-wind-solar-fuel.html">
+<meta property="og:url" content="https://mrezajbh.dk/tool-wind-solar-fuel.html">
+<meta property="og:site_name" content="Mohammadreza Jahanbakhsh">
+<meta property="og:title" content="Wind and solar to hydrogen, methanol or ammonia: calculator · Mohammadreza Jahanbakhsh">
+<meta property="og:description" content="Calculator in the browser: power of a wind farm from the published power curves of three reference turbines, solar power, the hydrogen an electrolyzer makes from it and the methanol or ammonia that follows, with every hour of 2025 in Western Denmark. Checked against the Betz limit, the turbine ratings and Energinet&#x27;s hourly data.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://mrezajbh.dk/assets/img/photo.jpg">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48 64x64 128x128 256x256">
+<link rel="icon" href="assets/img/favicon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="alternate" type="application/atom+xml" title="Posts by Mohammadreza Jahanbakhsh" href="feed.xml">
+<link rel="preload" href="assets/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css">
+<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@type": "WebPage",
+ "@id": "https://mrezajbh.dk/tool-wind-solar-fuel.html",
+ "url": "https://mrezajbh.dk/tool-wind-solar-fuel.html",
+ "name": "Wind and solar to fuel",
+ "description": "Calculator in the browser: power of a wind farm from the published power curves of three reference turbines, solar power, the hydrogen an electrolyzer makes from it and the methanol or ammonia that follows, with every hour of 2025 in Western Denmark. Checked against the Betz limit, the turbine ratings and Energinet's hourly data.",
+ "isPartOf": {
+  "@type": "WebSite",
+  "@id": "https://mrezajbh.dk/#website",
+  "name": "Mohammadreza Jahanbakhsh",
+  "url": "https://mrezajbh.dk/"
+ },
+ "mainEntity": {
+  "@type": "Person",
+  "@id": "https://mrezajbh.dk/#person",
+  "name": "Mohammadreza Jahanbakhsh",
+  "url": "https://mrezajbh.dk/"
+ }
+}</script>
+<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "Tools",
+   "item": "https://mrezajbh.dk/tools.html"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "Wind and solar to fuel"
+  }
+ ]
+}</script>
+</head>
+<body data-page="tool" data-id="wind-solar-fuel">
+<a class="skip" href="#main">Skip to content</a>
+<header class="hdr" id="hdr"><!--pre--><div class="in">
+ <a class="logo" href="index.html" aria-label="Mohammadreza Jahanbakhsh, home page"><img src="assets/img/favicon.svg" alt="" width="36" height="36"><span class="fn">Mohammadreza Jahanbakhsh</span><span class="sn">M. Jahanbakhsh</span></a>
+ <nav class="nav" id="nav" aria-label="Main"><a href="index.html" class="home">Home</a><a href="research.html">Research</a><a href="projects.html">Projects</a><a href="tools.html" aria-current="page">Tools</a><a href="publications.html">Publications</a><a href="literature.html">Literature</a><a href="designs.html">CAD lab</a><a href="posts.html">Posts</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="cv.html">CV</a></nav>
+ <button class="srch" type="button" data-search="" aria-haspopup="dialog" aria-keyshortcuts="/ Control+K" aria-label="Search this website" title="Search (press /)"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.7" cy="8.7" r="5.5"></circle><path d="m12.8 12.8 4.6 4.6"></path></svg></button>
+ <button class="mode" type="button" aria-label="Switch between light and dark"><svg class="moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.6 12.2A7 7 0 0 1 7.8 3.4a7 7 0 1 0 8.8 8.8Z"></path></svg><svg class="sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.6"></circle><path d="M10 1.8v2M10 16.2v2M1.8 10h2M16.2 10h2M4.2 4.2l1.4 1.4M14.4 14.4l1.4 1.4M4.2 15.8l1.4-1.4M14.4 5.6l1.4-1.4"></path></svg></button>
+ <button class="menu" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menu"><span></span><span></span><span></span></button>
+</div><!--/pre--></header>
+<main id="main">
+<div class="sec tight solo-sec"><div class="wrap">
+ <a class="tl-up" href="tools.html"><svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg> All tools</a>
+ <div class="bench solo" id="bench-app" data-unit="plant" data-solo data-live><div class="b-panel" style="--c:var(--t-energy)"><div class="b-stage" style="--k:#9c6309;--x0:0.36;--xw:0.64"><div class="b-pic"><div class="b-sc in"><picture><source media="(max-width:720px)" srcset="assets/img/bench/plant-m.webp"><img src="assets/img/bench/plant-s.webp" srcset="assets/img/bench/plant-s.webp 1280w, assets/img/bench/plant.webp 2560w" sizes="(max-width:1160px) 143vw, 1280px" alt="Illustration: Wind and solar to fuel, cut open" decoding="async"></picture></div></div><div class="b-txt"><p class="b-kick">Mass and energy balance</p><h1>Wind and solar to fuel</h1><p class="b-lede">Wind and solar power feed an electrolyzer, and the hydrogen is bound to CO₂ or to nitrogen. Wind power follows the published power curve of a reference turbine, solar power the module area; hydrogen follows the energy use you set, and the product follows stoichiometry.</p></div></div><p class="tl-wait">The calculator loads here. It needs JavaScript.</p></div></div>
+ <div class="tl-more">
+<section class="wide" id="method"><h2>How it is computed</h2>
+ <p class="b-at">The equations of this calculator, each with its value at the inputs the page opens with.</p>
+ <div class="b-eqs"><div class="b-eq"><span class="l">Wind power</span><code class="e">P = turbines × published power at this wind speed</code><span class="v">36.9 MW</span></div><div class="b-eq"><span class="l">Power in the wind</span><code class="e">P = ½ · ρ · (π D² / 4) · v³,  ρ = 1.225 kg/m³</code><span class="v">80.8 MW</span></div><div class="b-eq"><span class="l">Share of the power in the wind</span><code class="e">published power / power in the wind</code><span class="v">45.7%</span></div><div class="b-eq"><span class="l">Betz limit</span><code class="e">Cp ≤ 16/27</code><span class="v">0.593</span></div><div class="b-eq"><span class="l">Solar power</span><code class="e">P = G · A · η</code><span class="v">32.0 MW</span></div><div class="b-eq"><span class="l">Hydrogen</span><code class="e">ṁ(H₂) = P / e</code><span class="v">1,325 kg/h</span></div><div class="b-eq"><span class="l">Electrolyzer efficiency</span><code class="e">η = 39.4 kWh/kg / e  (higher heating value)</code><span class="v">75.7%</span></div><div class="b-eq"><span class="l">Methanol</span><code class="e">0.189 kg H₂ and 1.373 kg CO₂ per kg</code><span class="v">7,021 kg/h</span></div></div>
+ <div class="b-notes"></div>
+ <div class="b-def"><h3>Reactions</h3><ul class="b-rx"><li><span>Electrolysis</span><code>H₂O → H₂ + ½ O₂</code></li><li><span>Methanol synthesis</span><code>CO₂ + 3 H₂ → CH₃OH + H₂O</code></li></ul>
+ <h3>Inputs the page opens with</h3><div class="b-tv"><div class="tw"><table><tbody><tr><th scope="row">Turbine</th><td>15 MW</td></tr><tr><th scope="row">Wind speed at hub height</th><td>9.0 m/s</td></tr><tr><th scope="row">Turbines</th><td>4</td></tr><tr><th scope="row">Irradiance on the modules</th><td>800 W/m²</td></tr><tr><th scope="row">Module area</th><td>20 ha</td></tr><tr><th scope="row">Module efficiency</th><td>20.0 %</td></tr><tr><th scope="row">Electrolyzer energy use</th><td>52.0 kWh/kg H₂</td></tr><tr><th scope="row">Product</th><td>Methanol</td></tr></tbody></table></div></div></div></section>
+<section class="wide" id="checks"><h2>Checks</h2>
+ <div class="lc-tw"><table class="lc-t ck" role="table"><caption class="vh">How this tool was checked</caption><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">What</th><th scope="col" role="columnheader">Compared with</th><th scope="col" role="columnheader">Result</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">The Betz limit, 16/27</th><td role="cell" data-l="Compared with"><a href="https://doi.org/10.1260/0309-524X.37.4.441">the largest value of 4a(1 − a)², the share of the wind&#x27;s power that a rotor can take when it slows the wind by the fraction a (Betz 1920)</a></td><td role="cell" data-l="Result">0.592593 at a = 0.3333</td></tr><tr role="row"><th scope="row" role="rowheader">Largest share of the wind&#x27;s power in the three published power curves</th><td role="cell" data-l="Compared with">the Betz limit, 59.3%</td><td role="cell" data-l="Result">47.8%, DTU 10 MW at 7 m/s</td></tr><tr role="row"><th scope="row" role="rowheader">Highest power of each published curve</th><td role="cell" data-l="Compared with"><a href="https://doi.org/10.11578/dc.20210112.1">the rated power in the archive&#x27;s own specification: 3,370, 10,000, 15,000 kW</a></td><td role="cell" data-l="Result">3,370, 10,684, 14,998 kW: the curve of the DTU 10 MW turbine rises 6.8% above its rating</td></tr><tr role="row"><th scope="row" role="rowheader">The year 2025 in Western Denmark: 1,945 hours with a surplus, 1.205 TWh of surplus, 14.31 TWh of wind, 3.311 TWh of solar power and 25.44 TWh of consumption</th><td role="cell" data-l="Compared with"><a href="https://www.energidataservice.dk/tso-electricity/productionconsumptionsettlement">the 8,760 hourly values of Energinet, counted again</a></td><td role="cell" data-l="Result">the same hours, and the sums within 3.3 · 10<sup>−4</sup></td></tr><tr role="row"><th scope="row" role="rowheader">Mass in and mass out of electrolysis, methanol synthesis and ammonia synthesis</th><td role="cell" data-l="Compared with">the mass ratios of the page, from the molar masses</td><td role="cell" data-l="Result">largest difference 2.2 · 10<sup>−16</sup> kg per kg</td></tr></tbody></table></div>
+ <p class="note">The checks are public and run again with every change of this website: <a href="https://github.com/mrezajbh/mrezajbh.github.io/tree/main/tests">tests on GitHub</a>.</p></section>
+<section id="limits"><h2>Limits</h2><ul><li>The inputs are yours to set; the defaults are round example values, not data from a plant.</li><li>The year in Western Denmark is a balance, not idle power: in every hour with a surplus the region was a net exporter to its neighbours.</li><li>The reference turbines are published designs with computed power curves, not measured machines; wake losses between turbines are not counted.</li><li>With “Own” values the wind formula has no generator rating and no cut-in or cut-out speed, so it keeps rising with wind speed.</li><li>Synthesis is the stoichiometric limit.</li><li>Energy for compression, CO₂ capture and nitrogen separation is not counted.</li><li>In the archive, the power curve of the DTU 10 MW turbine rises to 10,684 kW, 6.8% above its rating of 10,000 kW. The page uses the curve as published.</li></ul></section>
+<section id="sources"><h2>Sources</h2><ol><li><a href="https://doi.org/10.2172/1603478">Gaertner et al., IEA Wind TCP Task 37: Definition of the IEA 15-megawatt offshore reference wind turbine, NREL/TP-5000-75698 (2020)</a>. Used for: the 15 MW turbine.</li><li><a href="https://orbit.dtu.dk/en/publications/the-dtu-10-mw-reference-wind-turbine/">Bak et al., The DTU 10-MW reference wind turbine, DTU Wind Energy (2013)</a>. Used for: the 10 MW turbine.</li><li><a href="https://doi.org/10.2172/1529216">Bortolotti et al., IEA Wind TCP Task 37: Systems engineering in wind energy, WP2.1 Reference wind turbines, NREL/TP-5000-73492 (2019)</a>. Used for: the 3.4 MW turbine.</li><li><a href="https://doi.org/10.11578/dc.20210112.1">Wind turbine power curve archive, turbine-models 0.2.2 (BSD-3-Clause)</a>. Used for: tables of the three power curves.</li><li><a href="https://doi.org/10.1260/0309-524X.37.4.441">Betz, The maximum of the theoretically possible exploitation of wind by means of a wind motor (1920), English translation in Wind Engineering 37 (2013) 441–446</a>. Used for: upper limit of the power coefficient, 16/27.</li><li><a href="https://www.iso.org/standard/7472.html">ISO 2533:1975, Standard Atmosphere: air density 1.225 kg/m³ at mean sea level (288.15 K, 101.325 kPa)</a>. Used for: air density.</li><li><a href="https://github.com/mrezajbh/ECM_plama_ammonia">My code for the polygeneration and plasma ammonia study, ECM_plama_ammonia (GitHub)</a>. Used for: default electrolyzer energy use, 52 kWh/kg H₂ at system level.</li><li><a href="https://webbook.nist.gov/cgi/cbook.cgi?ID=C7732185&amp;Mask=2">NIST Chemistry WebBook: standard enthalpy of formation of liquid water, −285.83 kJ/mol</a>. Used for: higher heating value of hydrogen, 39.4 kWh/kg.</li><li><a href="https://www.energidataservice.dk/tso-electricity/productionconsumptionsettlement">Energinet, Production and Consumption, Settlement: hourly values for Western Denmark (price area DK1), read on 22 December 2026</a>. Used for: wind, solar and gross consumption of every hour of 2025: 14.3 TWh of wind power, 3.31 TWh of solar power and 25.4 TWh of consumption, grid losses included.</li></ol></section>
+<section class="wide" id="related"><h2>Related on this website</h2>
+ <ul class="tl-rel"><li><a href="literature.html#x-year">The 8,760 hours of 2025 as a map</a></li><li><a href="literature.html#wind-solar">Key papers on wind and solar data</a></li><li><a href="project-plasma-co2-methanol.html">Methanol cogeneration paper</a></li><li><a href="project-geothermal-plasma-ammonia.html">Polygeneration and ammonia paper</a></li><li><a href="tool-levelized-cost.html">Tool: levelized cost of wind power, solar power and hydrogen</a></li><li><a href="tool-ammonia-plant.html">Explorer: a wind and solar ammonia plant in Denmark, sized by my model</a></li><li><a href="tool-pem-electrolyzer.html">Calculator: PEM electrolyzer</a></li></ul>
+ <h3>My LinkedIn posts on this</h3>
+ <ul class="tl-rel"><li><a href="https://www.linkedin.com/posts/mohammadreza-jahanbakhsh-9972001a7_this-project-presents-a-comprehensive-techno-economic-activity-7303048523497762816-E7pQ" rel="noopener">Techno-economic analysis of renewable energy-powered ammonia production in Denmark</a></li><li><a href="https://www.linkedin.com/posts/mohammadreza-jahanbakhsh-9972001a7_hydrogen-ammonia-plasmacatalysis-activity-7513521378814316544-AC7D" rel="noopener">Storing hydrogen in ammonia is only half of the energy balance, while releasing it again is the other half</a></li></ul></section>
+ </div>
+</div></div>
+</main>
+<footer class="ftr" id="ftr"><!--pre--><div class="wrap in">
+ <div><b>Mohammadreza Jahanbakhsh</b><br>PhD Fellow, University of Southern Denmark (SDU)<br>Sønderborg, Denmark</div>
+ <nav aria-label="Footer"><a href="index.html">Home</a><a href="research.html">Research</a><a href="projects.html">Projects</a><a href="tools.html">Tools</a><a href="publications.html">Publications</a><a href="literature.html">Literature</a><a href="designs.html">CAD lab</a><a href="posts.html">Posts</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="cv.html">CV</a></nav>
+ <nav aria-label="Profiles"><a href="https://www.linkedin.com/in/mohammadreza-jahanbakhsh-9972001a7" rel="me noopener">LinkedIn</a><a href="https://scholar.google.com/citations?user=gFLbyOYAAAAJ&amp;hl=en" rel="me noopener">Google Scholar</a><a href="https://orcid.org/0000-0001-5876-6189" rel="me noopener">ORCID</a><a href="https://www.researchgate.net/profile/Mohammad-Jahanbakhsh-2" rel="me noopener">ResearchGate</a><a href="https://github.com/mrezajbh" rel="me noopener">GitHub</a></nav>
+ <div class="fine">© 2026 Mohammadreza Jahanbakhsh. The CAD models are converted from the original STEP assemblies. Pictures rendered with Blender, live 3D with three.js.</div>
+</div><!--/pre--></footer>
+<script type="module" src="assets/js/site.js"></script>
+<script type="module" src="assets/js/bench.js"></script>
+</body>
+</html>

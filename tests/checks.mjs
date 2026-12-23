@@ -1,4 +1,4 @@
-// The numbers of the "Checks" table of every tool page. Each check compares a model of src/tools with
+// The numbers of the "Checks" table of every tool page. Each check compares a model of src/tools or src/bench with
 // something outside it: another program, a published table or a balance that must close.
 //   node tests/checks.mjs            prints the checks
 //   node tests/checks.mjs --write    stores them in assets/data/checks.json, from where the pages take them
@@ -8,6 +8,9 @@ import {fileURLToPath} from "node:url";
 import {equilibrium, reaction, gRT, R, P_REF} from "../src/tools/equilibrium.js";
 import {SPECIES} from "../src/tools/thermo.js";
 import {annuity, levelized, fromTable, LHV_H2} from "../src/tools/cost.js";
+import * as B from "../src/bench/models.js";
+import {DH_REV} from "../src/bench/units.js";
+import {TURB, DK1} from "../src/bench/measured.js";
 
 const here = f => fileURLToPath(new URL(f, import.meta.url));
 const json = f => JSON.parse(fs.readFileSync(here(f), "utf8"));
@@ -147,7 +150,175 @@ export function costChecks() {
   ];
 }
 
-export const allChecks = () => ({"reaction-equilibrium": equilibriumChecks(), "ammonia-plant": plantChecks(), "levelized-cost": costChecks()});
+/* ---------- the pages of the seven calculators of the process bench (src/bench) ---------- */
+const JANAF_CO2 = () => { const J = json("./data/janaf.json"), at = (k, T) => J.species[k].rows.find(r => r[0] === T); return {J, dH: at("CO", 298.15)[1] - at("CO2", 298.15)[1]}; };   // kJ/mol for CO2 -> CO + 1/2 O2
+const REVIEW = "https://doi.org/10.1039/C6CS00066E", CODATA = "https://physics.nist.gov/cuu/pdf/all_2018.pdf";
+const between = (rnd, lo, hi) => lo + (hi - lo) * rnd();
+
+export function microwaveChecks() {
+  const ref = json("./data/co2-cantera.json"), {J, dH} = JANAF_CO2();
+  let eq = 0, rate = 0, rest = 0, long = 0, stays = 0;
+  for (const [T, p, a, b] of ref.equilibrium) { const e = B.co2Equilibrium(T, p); eq = Math.max(eq, Math.abs(e.a - a), Math.abs(e.b - b)); }
+  for (const [T, p, a, b, wa, wb, ta, tb] of ref.rates) { const r = B.rates(a, b, T, p); rate = Math.max(rate, Math.abs(r.da - wa) / ta, Math.abs(r.db - wb) / tb); }
+  // at equilibrium every reaction runs as fast forwards as backwards
+  const hot = ref.equilibrium.filter(s => s[0] >= 1500);
+  for (const [T, p] of hot) { const e = B.co2Equilibrium(T, p), r = B.rates(e.a, e.b, T, p), c = {CO: e.CO / r.V, O: e.O / r.V, O2: e.O2 / r.V};
+    rest = Math.max(rest, Math.abs(r.r1) / (r.k1 * c.CO * c.O), Math.abs(r.r2) / (r.k2 * c.CO * c.O2), Math.abs(r.r3) / (r.k3 * c.O * c.O)); }
+  // a long stay in the hot zone ends at equilibrium
+  for (const T of [2000, 2500, 3000, 3500, 4000, 4500, 5000]) for (const p of [0.1, 0.3, 1]) { const r = B.co2Reactor({T, p, tau: 1000, q: 1e6}); long = Math.max(long, Math.abs(r.xHot - r.xEq)); stays++; }
+  // the thermal benchmark of the review: K, % converted and % efficiency when no CO is lost on cooling
+  const BENCH = [[2000, 1.5, 4.4], [3500, 80, 47]], mine = BENCH.map(([T]) => { const t = B.thermalLimit(T, 1); return [100 * t.x, 100 * t.eff]; });
+  const bench = Math.max(...BENCH.flatMap(([, x, e], i) => [Math.abs(mine[i][0] - x), Math.abs(mine[i][1] - e)]));
+  const rows = J.species.CO.rows.map(([T, , , k], i) => [T, k - J.species.CO2.rows[i][3]]);
+  const logK = Math.max(...rows.map(([T, k]) => Math.abs(Math.log10(B.Kp1(T)) - 0.5 * Math.log10(J.pressure_bar) - k)));
+  const Ts = ref.equilibrium.map(s => s[0]), ps = ref.equilibrium.map(s => s[1]), rT = ref.rates.map(s => s[0]);
+  return [
+    {id: "cantera", what: "CO and oxygen atoms at equilibrium", against: `${ref.program} with the same data: ${ref.equilibrium.length} states, ${num(Math.min(...Ts))} to ${num(Math.max(...Ts))} K, ${Math.min(...ps)} to ${Math.max(...ps)} bar`, href: "https://cantera.org",
+      value: eq, limit: 1e-10, result: `largest difference ${sci(eq)} mol per mol of CO2 fed`},
+    {id: "rates", what: "Net rates at which CO and oxygen atoms form", against: `${ref.program} with the three reactions of GRI-Mech 3.0: ${ref.rates.length} mixtures away from equilibrium, ${num(Math.round(Math.min(...rT) / 100) * 100)} to ${num(Math.round(Math.max(...rT) / 100) * 100)} K`, href: "https://cantera.org",
+      value: rate, limit: 1e-8, result: `largest difference ${sci(rate)} of the turnover of the species`},
+    {id: "rest", what: "Net rate of each reaction in the equilibrium mixture", against: `zero, in ${hot.length} states from 1,500 K: at equilibrium every reaction runs as fast forwards as backwards`, value: rest, limit: 1e-9, result: `largest net rate ${sci(rest)} of the forward rate`},
+    {id: "long", what: "Conversion after 1,000 s in the hot zone, far longer than any stay the page offers", against: `the equilibrium conversion, ${stays} cases from 2,000 to 5,000 K and 0.1 to 1 bar`, value: long, limit: 1e-9, result: `largest difference ${sci(long)}`},
+    {id: "review", what: `Conversion and efficiency without loss on cooling, at ${num(BENCH[0][0])} and ${num(BENCH[1][0])} K and 1 bar`, against: `the thermal benchmark of Snoeckx and Bogaerts (2017): ${BENCH.map(([, x, e]) => `${x}% and ${e}%`).join(", ")}`, href: REVIEW,
+      value: bench, limit: 0.5, result: `${mine.map(([x, e], i) => `${x.toFixed(i ? 0 : 1)}% and ${e.toFixed(i ? 0 : 1)}%`).join(", ")}: within ${bench.toFixed(1)} percentage points`, extra: {mine}},
+    {id: "janaf", what: "Equilibrium constant of CO2 = CO + 1/2 O2", against: "NIST-JANAF tables of CO and CO2, 298 to 3,000 K", href: "https://janaf.nist.gov", value: logK, limit: 0.01, result: `log10 K within ${logK.toFixed(3)}`},
+    {id: "enthalpy", what: `Reaction enthalpy at 298.15 K from the polynomials, ${B.DH_CO2.toFixed(2)} kJ/mol`, against: `NIST-JANAF enthalpies of formation of CO and CO2: ${dH.toFixed(3)} kJ/mol`, href: "https://janaf.nist.gov", value: Math.abs(B.DH_CO2 - dH), limit: 0.05, result: `${Math.abs(B.DH_CO2 - dH).toFixed(2)} kJ/mol apart`},
+  ];
+}
+
+export function fuelCellChecks() {
+  const ref = json("./data/opem-amphlett.json"), rnd = random(5);
+  let cell = 0, terms = 0;
+  for (const [c, pH2, pO2, lambda, j, nernst, act, ohm, , v] of ref.rows) { const r = B.pemfc({j, T: c + 273.15, pH2, pO2, lambda});
+    cell = Math.max(cell, Math.abs(r.V - v)); terms = Math.max(terms, Math.abs(r.En - nernst), Math.abs(r.act - act), Math.abs(r.ohm - ohm)); }
+  const col = i => ref.rows.map(r => r[i]), span = i => `${Math.min(...col(i))} to ${Math.max(...col(i))}`;
+  // a stack: electricity plus heat against the enthalpy of the hydrogen that reacts, and mass in against mass out
+  let energy = 0, mass = 0, runs = 0;
+  for (; runs < 1000; runs++) { const s = B.fcStack({V: between(rnd, 0.3, 1.1), j: between(rnd, 0.02, 1.4), cells: 1 + Math.floor(200 * rnd())});
+    energy = Math.max(energy, Math.abs((s.P + s.heat) / (s.h2 / B.MW.H2 / 3.6 * B.DH_H2O_LIQ) - 1));             // kW over mol/s times kJ/mol
+    const o2 = s.h2 * B.STO.o2PerH2; mass = Math.max(mass, Math.abs((s.h2Feed + o2) / (s.h2o + s.h2Feed - s.h2) - 1)); }
+  return [
+    {id: "opem", what: "Cell voltage", against: `${ref.program}, the program this model was taken from: ${num(ref.rows.length)} states, ${span(0)} °C, ${span(1)} atm of hydrogen, ${span(2)} atm of oxygen, λ from ${span(3)}, ${span(4)} A/cm²`, href: "https://doi.org/10.21105/joss.00676",
+      value: cell, limit: 1e-6, result: `largest difference ${(1e6 * cell).toFixed(2)} µV, all of it in the concentration loss: there OPEM holds 96,484.6 C/mol and 8.31447 J/(mol K), this page 96,485.33 and 8.31446`},
+    {id: "terms", what: "Nernst voltage, activation loss and ohmic loss, each alone", against: `${ref.program}, the same states`, href: "https://doi.org/10.21105/joss.00676", value: terms, limit: 1e-12, result: `largest difference ${sci(terms)} V`},
+    {id: "energy", what: "Electricity plus heat of the stack", against: `the enthalpy of the hydrogen that reacts, ${B.DH_H2O_LIQ} kJ/mol (NIST), in ${num(runs)} random stacks`, href: "https://webbook.nist.gov/cgi/cbook.cgi?ID=C7732185&Mask=2",
+      value: energy, limit: 1e-3, result: `${(100 * energy).toFixed(2)}% apart: the model counts the heat from ${B.AMPH.HHV} V, the enthalpy gives ${B.V_TN.toFixed(3)} V`},
+    {id: "mass", what: "Hydrogen and oxygen in", against: "water and unreacted hydrogen out, the same stacks", value: mass, limit: 1e-12, result: `largest difference ${sci(mass)} of the mass`},
+  ];
+}
+
+export function electrolyzerChecks() {
+  const rnd = random(3), U = Tc => B.pemwe({j: 1, Tc}).U, mV = v => (1000 * v).toFixed(0);
+  // cell voltages measured at 1 A/cm2: mean and standard deviation of five laboratories (Bender et al. 2019), and one 5 cm2 cell (Beigzadeh Arough et al. 2025)
+  const BENDER = {60: [1.787, 0.010], 80: [1.709, 0.006]}, AROUGH = {60: 1.786, 80: 1.766};
+  const dB = [60, 80].map(t => U(t) - BENDER[t][0]), dA = [60, 80].map(t => U(t) - AROUGH[t]);
+  let use = 0, energy = 0, mass = 0, runs = 0;
+  for (; runs < 1000; runs++) { const Tc = rnd() < 0.5 ? 60 : 80, j = between(rnd, 0.05, 2), r = B.pemwe({j, Tc}), s = B.stack({U: r.U, j, area_cm2: between(rnd, 25, 2000), cells: 1 + Math.floor(200 * rnd())});
+    use = Math.max(use, Math.abs(s.P / s.h2 / r.sec - 1)); energy = Math.max(energy, Math.abs((s.heat + s.h2 * B.H2_HHV) / s.P - 1)); mass = Math.max(mass, Math.abs((s.h2 + s.o2) / s.h2o - 1)); }
+  // vapour pressure of water in atm after Springer et al. (1991) as listed by Dickinson and Smith (2020), equation 18: the form in the membrane model of this site (assets/js/models.js)
+  const springer = t => 10 ** (-2.1794 + 0.02953 * t - 9.1837e-5 * t * t + 1.4454e-7 * t ** 3), vap = Math.max(...[60, 80].map(t => Math.abs(B.psatAtm(t) / springer(t) - 1)));
+  return [
+    {id: "bender", what: "Cell voltage at 1 A/cm², 60 and 80 °C", against: `the mean of five laboratories, Bender et al. (2019): ${BENDER[60][0]} ± ${BENDER[60][1].toFixed(3)} V and ${BENDER[80][0]} ± ${BENDER[80][1].toFixed(3)} V`, href: "https://doi.org/10.1016/j.ijhydene.2019.02.074",
+      value: Math.max(...dB.map(Math.abs)), limit: 0.08, result: `${U(60).toFixed(3)} V and ${U(80).toFixed(3)} V: ${mV(dB[0])} and ${mV(dB[1])} mV above the means, more than the spread between the laboratories`, extra: {model: [U(60), U(80)]}},
+    {id: "arough", what: "The same two voltages", against: `one cell of 5 cm², Beigzadeh Arough et al. (2025): ${AROUGH[60]} V and ${AROUGH[80]} V`, href: "https://doi.org/10.3390/en18092217",
+      value: Math.max(...dA.map(Math.abs)), limit: 0.08, result: `${mV(dA[0])} and ${mV(dA[1])} mV above that cell`},
+    {id: "vapour", what: "Vapour pressure of water at 60 and 80 °C, Antoine equation of the source", against: "the formula of Springer et al. (1991) as listed by Dickinson and Smith (2020)", href: "https://doi.org/10.3390/membranes10110310",
+      value: vap, limit: 2e-3, result: `${B.psatAtm(60).toFixed(4)} and ${B.psatAtm(80).toFixed(4)} atm: within ${(100 * vap).toFixed(2)}%`},
+    {id: "use", what: "Energy use of the cell, volts times 26.59 kWh/kg", against: `stack power over hydrogen flow, ${num(runs)} random stacks`, value: use, limit: 1e-12, result: `largest difference ${sci(use)}`},
+    {id: "energy", what: "Electricity into the stack", against: `heat plus the higher heating value of the hydrogen, ${B.H2_HHV.toFixed(2)} kWh/kg from the enthalpy of water (NIST), the same stacks`, value: energy, limit: 1e-12, result: `largest difference ${sci(energy)}`},
+    {id: "mass", what: "Water in", against: "hydrogen and oxygen out, the same stacks", value: mass, limit: 1e-12, result: `largest difference ${sci(mass)} of the mass`},
+  ];
+}
+
+export function captureChecks() {
+  const rnd = random(13), T = 298.15, RT = B.R * T / 1000, o = {purity: 0.99, T};
+  // House et al. 2011: air from 400 ppm down to 200 ppm, product of 99% CO2
+  let lo = 0.3, hi = 0.7; for (let i = 0; i < 60; i++) { const c = (lo + hi) / 2; if (B.minWork({y: 4e-4, capture: c, ...o}).yB > 2e-4) lo = c; else hi = c; }
+  const house = B.minWork({y: 4e-4, capture: (lo + hi) / 2, ...o}).perMol;
+  // the first trace of pure CO2 costs RT ln(1/y)
+  const ys = [4e-4, 1e-3, 0.01, 0.04, 0.12, 0.3], dilute = Math.max(...ys.map(y => Math.abs(B.minWork({y, capture: 1e-7, purity: 1 - 1e-12, T}).perMol / (RT * Math.log(1 / y)) - 1)));
+  // the same work written species by species, and its sign
+  let parts = 0, negative = 0, leaner = 0, runs = 0; const ln = x => (x > 0 ? Math.log(x) : 0);
+  for (; runs < 5000; runs++) { const y = 10 ** between(rnd, Math.log10(4e-4), Math.log10(0.3)), capture = between(rnd, 0.5, 0.99), purity = between(rnd, 0.9, 0.999), t = between(rnd, 273.15, 333.15);
+    const w = B.minWork({y, capture, purity, T: t}), co2C = y * capture, restC = co2C * (1 - purity) / purity, co2B = y - co2C, restB = 1 - y - restC, nB = co2B + restB;
+    const sum = co2B * ln(co2B / nB) + restB * ln(restB / nB) + co2C * ln(purity) + restC * ln(1 - purity) - y * ln(y) - (1 - y) * ln(1 - y);
+    parts = Math.max(parts, Math.abs(B.R * t * sum / co2C / 1000 / w.perMol - 1)); if (!(w.perMol > 0)) negative++;
+    if (!(B.minWork({y: y * 0.9, capture, purity, T: t}).perMol > w.perMol)) leaner++; }
+  return [
+    {id: "house", what: "Air from 400 ppm down to 200 ppm of CO2, product of 99% CO2, 25 °C", against: "House et al. (2011): about 20 kJ per mol of CO2", href: "https://doi.org/10.1073/pnas.1012253108", value: Math.abs(house - 20), limit: 0.5, result: `${house.toFixed(1)} kJ/mol`, extra: {house}},
+    {id: "air", what: "That work at a second-law efficiency of 5%", against: "400 kJ/mol, the estimate of House et al. (2011) for capture from air", href: "https://doi.org/10.1073/pnas.1012253108", value: Math.abs(house / 0.05 / 400 - 1), limit: 0.01, result: `${(house / 0.05).toFixed(0)} kJ/mol`},
+    {id: "dilute", what: "Work for a first trace of pure CO2", against: `RT ln(1/y), the limit of the formula, for ${100 * ys[0]}% to ${100 * ys[ys.length - 1]}% CO2 in the gas`, value: dilute, limit: 1e-5, result: `largest difference ${sci(dilute)}`},
+    {id: "species", what: "The work of the formula", against: `the same Gibbs energy written species by species for the three streams, ${num(runs)} random cases`, value: parts, limit: 1e-9, result: `largest difference ${sci(parts)}`},
+    {id: "sign", what: "Sign and trend of the work", against: "never negative (Jensen's inequality), and more work for a leaner gas: the same cases", value: negative + leaner, limit: 0, result: negative + leaner ? `${negative} cases negative, ${leaner} against the trend` : "positive in every case, and higher with 10% less CO2 in the gas in every case"},
+  ];
+}
+
+export function glidingArcChecks() {
+  const rnd = random(17), {dH} = JANAF_CO2(), viaF = B.kjmolToEv(B.VM), ideal = B.R * 298.15 / 101325 * 1000;   // eV per molecule for 1 kJ/L; L/mol at 25 °C and 1 atm
+  let balance = 0, runs = 0;
+  for (; runs < 1000; runs++) { const P_W = between(rnd, 100, 2000), Q_Lmin = between(rnd, 1, 40), x = (rnd() < 0.5 ? 0.2 : 0.4) * rnd(), m = B.plasmaMetrics({P_W, Q_Lmin, x, dH: DH_REV});
+    const co = m.nIn * x * B.MW.CO / 1000, stored = co * 1000 / B.MW.CO * DH_REV / 3600;       // kg/h of CO; kW stored in it
+    if (x > 0) balance = Math.max(balance, Math.abs(stored / (P_W / 1000) / m.eff - 1)); }
+  return [
+    {id: "ev", what: `${B.EV_PER_KJL.toFixed(3)} eV per molecule for 1 kJ/L, the factor of the review`, against: `the same from the Faraday constant and ${B.VM} L/mol: ${viaF.toFixed(4)} eV`, href: REVIEW, value: Math.abs(B.EV_PER_KJL / viaF - 1), limit: 1e-3, result: `${(100 * Math.abs(B.EV_PER_KJL / viaF - 1)).toFixed(2)}% apart`},
+    {id: "volume", what: `${B.VM} L/mol, the molar volume behind that factor`, against: `an ideal gas at 25 °C and 1 atm with the gas constant of CODATA: ${ideal.toFixed(3)} L/mol`, href: CODATA, value: Math.abs(B.VM / ideal - 1), limit: 2e-3, result: `${(100 * Math.abs(B.VM / ideal - 1)).toFixed(2)}% apart`},
+    {id: "enthalpy", what: `${DH_REV} kJ/mol, the reaction enthalpy of the review`, against: `NIST-JANAF enthalpies of formation of CO and CO2: ${dH.toFixed(3)} kJ/mol`, href: "https://janaf.nist.gov", value: Math.abs(DH_REV - dH), limit: 0.05, result: `${Math.abs(DH_REV - dH).toFixed(3)} kJ/mol apart`},
+    {id: "balance", what: "Energy efficiency", against: `the energy stored in the CO produced over the plasma power, ${num(runs)} random settings`, value: balance, limit: 1e-12, result: `largest difference ${sci(balance)}`},
+  ];
+}
+
+export function dbdChecks() {
+  const rnd = random(19), J = json("./data/janaf.json"), f298 = k => J.species[k].rows.find(r => r[0] === 298.15)[1];
+  // the design basis as it is written in my code (ECM_plama_ammonia, Untitled2.ipynb): feed, conversion, energy input, and the results stated there
+  const CODE = {feed_NLmin: 24904, X: 0.10, sei_kJL: 15, ammonia: 56.8, energy: 109.7, hydrogen: 50.0, lhv: 5.17};
+  const a = B.dbdAmmonia(CODE), basis = Math.max(Math.abs(a.mNH3 / CODE.ammonia - 1), Math.abs(a.ec / CODE.energy - 1), Math.abs(a.nH2 / CODE.hydrogen - 1));
+  // CODATA 2018: Loschmidt constant and molar volume of an ideal gas at 273.15 K and 101.325 kPa
+  const LOSCHMIDT = 2.686780111e25, VOLUME = 22.41396954, N = B.reducedField({V_kV: 10, gap_mm: 2, p_kPa: 101.325, T: 273.15}).N;
+  const lhv = (1.5 * -f298("H2O") + f298("NH3")) / B.MW.NH3 / 3.6;       // NH3 + 3/4 O2 -> 1/2 N2 + 3/2 H2O(g), kWh/kg
+  let mass = 0, energy = 0, runs = 0;
+  for (; runs < 1000; runs++) { const feed_NLmin = between(rnd, 1000, 50000), sei_kJL = between(rnd, 1, 50), X = between(rnd, 0.01, 0.3), r = B.dbdAmmonia({feed_NLmin, sei_kJL, X});
+    const gas = r.nH2 * B.MW.H2 + r.nN2 * B.MW.N2; mass = Math.max(mass, Math.abs((r.mNH3 + (1 - X) * gas) / gas - 1));
+    energy = Math.max(energy, Math.abs(sei_kJL * B.NL * 1000 / (3600 * 0.5 * X * B.MW.NH3) / r.ec - 1)); }
+  return [
+    {id: "basis", what: `Ammonia, energy per kg and hydrogen feed at the design basis: ${num(CODE.feed_NLmin)} NL/min, ${100 * CODE.X}% conversion, ${CODE.sei_kJL} kJ/L`, against: `the results written in my code: ${CODE.ammonia} kg/h, ${CODE.energy} kWh/kg and ${CODE.hydrogen.toFixed(1)} kmol/h`, href: "https://github.com/mrezajbh/ECM_plama_ammonia",
+      value: basis, limit: 1e-3, result: `${a.mNH3.toFixed(2)} kg/h, ${a.ec.toFixed(2)} kWh/kg and ${a.nH2.toFixed(2)} kmol/h: the same in the digits of the code`, extra: {ammonia: a.mNH3, energy: a.ec, hydrogen: a.nH2}},
+    {id: "loschmidt", what: "Number density of the gas at 0 °C and 101.325 kPa", against: "the Loschmidt constant of CODATA 2018, 2.686 780 111 · 10^25 per m³", href: CODATA, value: Math.abs(N / LOSCHMIDT - 1), limit: 1e-9, result: "the same in all ten digits"},
+    {id: "litre", what: `${B.NL} L/mol for a normal litre`, against: `the molar volume of an ideal gas at 0 °C and 101.325 kPa of CODATA 2018, ${VOLUME} L/mol`, href: CODATA, value: Math.abs(B.NL / VOLUME - 1), limit: 1e-5, result: `${sci(Math.abs(B.NL / VOLUME - 1))} apart`},
+    {id: "heat", what: `Heating value of ammonia in my code, ${CODE.lhv} kWh/kg`, against: `NIST-JANAF enthalpies of formation of ammonia and water vapour: ${lhv.toFixed(3)} kWh/kg`, href: "https://janaf.nist.gov", value: Math.abs(CODE.lhv / lhv - 1), limit: 1e-3, result: `${(100 * Math.abs(CODE.lhv / lhv - 1)).toFixed(2)}% apart`},
+    {id: "mass", what: "Hydrogen and nitrogen in", against: `ammonia out plus gas to recycle, ${num(runs)} random settings`, value: mass, limit: 1e-12, result: `largest difference ${sci(mass)} of the mass`},
+    {id: "energy", what: "Energy per kg of ammonia, plasma power over ammonia flow", against: "the direct formula of the chart, energy input times molar volume over the ammonia made per mol of feed: the same settings", value: energy, limit: 1e-12, result: `largest difference ${sci(energy)}`},
+  ];
+}
+
+export function windSolarChecks() {
+  // rotor diameter in m and rated power in kW as the specification files of the archive give them (turbine-models 0.2.2)
+  const SPEC = {iea34: ["IEA 3.4 MW", 130, 3370], dtu10: ["DTU 10 MW", 178.3, 10000], iea15: ["IEA 15 MW", 240, 15000]};
+  // Betz: the share 4a(1 - a)^2 of the wind's power, a the fraction by which the rotor slows the wind; its largest value by golden-section search
+  let lo = 0, hi = 0.5; const f = a => 4 * a * (1 - a) ** 2, g = (Math.sqrt(5) - 1) / 2;
+  for (let i = 0; i < 200; i++) { const x1 = hi - g * (hi - lo), x2 = lo + g * (hi - lo); if (f(x1) < f(x2)) lo = x1; else hi = x2; }
+  const betz = Math.abs(f((lo + hi) / 2) - B.BETZ);
+  let top = 0, where = "", rated = 0; const peaks = {};
+  for (const [k, [name, D, kW]] of Object.entries(SPEC)) { peaks[k] = 1000 * Math.max(...TURB[k].map(p => p[1])); rated = Math.max(rated, Math.abs(peaks[k] / kW - 1));
+    for (const [v, MW] of TURB[k]) { const share = MW / B.windPower({v, D, cp: 1}); if (share > top) { top = share; where = `${name} at ${v} m/s`; } } }
+  // the year in Western Denmark, counted again from the hourly values
+  const W = json("../assets/data/west-denmark-2025.json"), net = W.wind.map((w, i) => w + W.solar[i] - W.use[i]), TWh = a => a.reduce((x, y) => x + y, 0) / 1e6;
+  const again = {over: net.filter(x => x > 0).length, surplus: TWh(net.map(x => Math.max(0, x))), wind: TWh(W.wind), solar: TWh(W.solar), use: TWh(W.use)};
+  const year = Math.max(again.over === DK1.over && net.length === DK1.hours ? 0 : 1, ...["surplus", "wind", "solar", "use"].map(k => Math.abs(DK1[k] / again[k] - 1)));
+  const S = B.STO, mass = Math.max(Math.abs(S.h2oPerH2 - S.o2PerH2 - 1), Math.abs(S.h2PerMeOH + S.co2PerMeOH - 1 - B.MW.H2O / B.MW.CH3OH), Math.abs(S.h2PerNH3 + S.n2PerNH3 - 1));
+  return [
+    {id: "betz", what: "The Betz limit, 16/27", against: "the largest value of 4a(1 − a)², the share of the wind's power that a rotor can take when it slows the wind by the fraction a (Betz 1920)", href: "https://doi.org/10.1260/0309-524X.37.4.441", value: betz, limit: 1e-12, result: `${f((lo + hi) / 2).toFixed(6)} at a = ${((lo + hi) / 2).toFixed(4)}`},
+    {id: "curves", what: "Largest share of the wind's power in the three published power curves", against: `the Betz limit, ${(100 * B.BETZ).toFixed(1)}%`, value: top, limit: B.BETZ, result: `${(100 * top).toFixed(1)}%, ${where}`, extra: {where}},
+    {id: "rated", what: "Highest power of each published curve", against: `the rated power in the archive's own specification: ${Object.values(SPEC).map(s => num(s[2])).join(", ")} kW`, href: "https://doi.org/10.11578/dc.20210112.1", value: rated, limit: 0.07,
+      result: `${Object.keys(SPEC).map(k => num(Math.round(peaks[k]))).join(", ")} kW: the curve of the ${SPEC.dtu10[0]} turbine rises ${(100 * (peaks.dtu10 / SPEC.dtu10[2] - 1)).toFixed(1)}% above its rating`, extra: {peaks}},
+    {id: "year", what: `The year 2025 in Western Denmark: ${num(DK1.over)} hours with a surplus, ${DK1.surplus} TWh of surplus, ${DK1.wind} TWh of wind, ${DK1.solar} TWh of solar power and ${DK1.use} TWh of consumption`, against: `the ${num(net.length)} hourly values of Energinet, counted again`, href: "https://www.energidataservice.dk/tso-electricity/productionconsumptionsettlement",
+      value: year, limit: 5e-4, result: `the same hours, and the sums within ${sci(year)}`, extra: again},
+    {id: "mass", what: "Mass in and mass out of electrolysis, methanol synthesis and ammonia synthesis", against: "the mass ratios of the page, from the molar masses", value: mass, limit: 1e-12, result: `largest difference ${sci(mass)} kg per kg`},
+  ];
+}
+
+export const allChecks = () => ({"reaction-equilibrium": equilibriumChecks(), "ammonia-plant": plantChecks(), "levelized-cost": costChecks(),
+  "wind-solar-fuel": windSolarChecks(), "pem-electrolyzer": electrolyzerChecks(), "pem-fuel-cell": fuelCellChecks(), "microwave-plasma-co2": microwaveChecks(),
+  "gliding-arc-co2": glidingArcChecks(), "dbd-plasma-ammonia": dbdChecks(), "co2-capture-minimum-work": captureChecks()});
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const all = allChecks();

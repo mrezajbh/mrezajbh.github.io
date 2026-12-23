@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f3f4f6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1114" media="(prefers-color-scheme: dark)">
+<script>(function(d){d.classList.replace("no-js","js");try{var t=localStorage.getItem("theme");if(t==="dark"||t==="light")d.dataset.theme=t}catch(e){}})(document.documentElement)</script>
+<title>DBD plasma calculator: reduced electric field and ammonia loop · Mohammadreza Jahanbakhsh</title>
+<meta name="description" content="DBD plasma calculator in the browser: gas number density, electric field and reduced field E/N of a discharge gap in townsend, and the mass and energy balance of a plasma ammonia loop, beside published and measured energy use of plasma ammonia synthesis. Checked against the figures of my code and the CODATA constants.">
+<link rel="canonical" href="https://mrezajbh.dk/tool-dbd-plasma-ammonia.html">
+<meta property="og:url" content="https://mrezajbh.dk/tool-dbd-plasma-ammonia.html">
+<meta property="og:site_name" content="Mohammadreza Jahanbakhsh">
+<meta property="og:title" content="DBD plasma calculator: reduced electric field and ammonia loop · Mohammadreza Jahanbakhsh">
+<meta property="og:description" content="DBD plasma calculator in the browser: gas number density, electric field and reduced field E/N of a discharge gap in townsend, and the mass and energy balance of a plasma ammonia loop, beside published and measured energy use of plasma ammonia synthesis. Checked against the figures of my code and the CODATA constants.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://mrezajbh.dk/assets/img/photo.jpg">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48 64x64 128x128 256x256">
+<link rel="icon" href="assets/img/favicon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="alternate" type="application/atom+xml" title="Posts by Mohammadreza Jahanbakhsh" href="feed.xml">
+<link rel="preload" href="assets/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css">
+<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@type": "WebPage",
+ "@id": "https://mrezajbh.dk/tool-dbd-plasma-ammonia.html",
+ "url": "https://mrezajbh.dk/tool-dbd-plasma-ammonia.html",
+ "name": "DBD plasma",
+ "description": "DBD plasma calculator in the browser: gas number density, electric field and reduced field E/N of a discharge gap in townsend, and the mass and energy balance of a plasma ammonia loop, beside published and measured energy use of plasma ammonia synthesis. Checked against the figures of my code and the CODATA constants.",
+ "isPartOf": {
+  "@type": "WebSite",
+  "@id": "https://mrezajbh.dk/#website",
+  "name": "Mohammadreza Jahanbakhsh",
+  "url": "https://mrezajbh.dk/"
+ },
+ "mainEntity": {
+  "@type": "Person",
+  "@id": "https://mrezajbh.dk/#person",
+  "name": "Mohammadreza Jahanbakhsh",
+  "url": "https://mrezajbh.dk/"
+ }
+}</script>
+<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "Tools",
+   "item": "https://mrezajbh.dk/tools.html"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "DBD plasma"
+  }
+ ]
+}</script>
+</head>
+<body data-page="tool" data-id="dbd-plasma-ammonia">
+<a class="skip" href="#main">Skip to content</a>
+<header class="hdr" id="hdr"><!--pre--><div class="in">
+ <a class="logo" href="index.html" aria-label="Mohammadreza Jahanbakhsh, home page"><img src="assets/img/favicon.svg" alt="" width="36" height="36"><span class="fn">Mohammadreza Jahanbakhsh</span><span class="sn">M. Jahanbakhsh</span></a>
+ <nav class="nav" id="nav" aria-label="Main"><a href="index.html" class="home">Home</a><a href="research.html">Research</a><a href="projects.html">Projects</a><a href="tools.html" aria-current="page">Tools</a><a href="publications.html">Publications</a><a href="literature.html">Literature</a><a href="designs.html">CAD lab</a><a href="posts.html">Posts</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="cv.html">CV</a></nav>
+ <button class="srch" type="button" data-search="" aria-haspopup="dialog" aria-keyshortcuts="/ Control+K" aria-label="Search this website" title="Search (press /)"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.7" cy="8.7" r="5.5"></circle><path d="m12.8 12.8 4.6 4.6"></path></svg></button>
+ <button class="mode" type="button" aria-label="Switch between light and dark"><svg class="moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.6 12.2A7 7 0 0 1 7.8 3.4a7 7 0 1 0 8.8 8.8Z"></path></svg><svg class="sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.6"></circle><path d="M10 1.8v2M10 16.2v2M1.8 10h2M16.2 10h2M4.2 4.2l1.4 1.4M14.4 14.4l1.4 1.4M4.2 15.8l1.4-1.4M14.4 5.6l1.4-1.4"></path></svg></button>
+ <button class="menu" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menu"><span></span><span></span><span></span></button>
+</div><!--/pre--></header>
+<main id="main">
+<div class="sec tight solo-sec"><div class="wrap">
+ <a class="tl-up" href="tools.html"><svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg> All tools</a>
+ <div class="bench solo" id="bench-app" data-unit="dbd" data-solo data-live><div class="b-panel" style="--c:var(--t-plasma)"><div class="b-stage" style="--k:#472154;--x0:0.402;--xw:0.516"><div class="b-pic"><div class="b-sc in"><picture><source media="(max-width:720px)" srcset="assets/img/bench/dbd-m.webp"><img src="assets/img/bench/dbd-s.webp" srcset="assets/img/bench/dbd-s.webp 1280w, assets/img/bench/dbd.webp 2560w" sizes="(max-width:1160px) 143vw, 1280px" alt="Illustration: DBD plasma, cut open" decoding="async"></picture></div></div><div class="b-txt"><p class="b-kick">Reduced field and ammonia loop</p><h1>DBD plasma</h1><p class="b-lede">Two calculations from my own codes. The first gives the reduced electric field in a discharge gap, the quantity that sets the electron kinetics. The second is the mass and energy balance of a plasma ammonia loop on the design basis of my polygeneration study.</p></div></div><p class="tl-wait">The calculator loads here. It needs JavaScript.</p></div></div>
+ <div class="tl-more">
+<section class="wide" id="method"><h2>How it is computed</h2>
+ <p class="b-at">The equations of this calculator, each with its value at the inputs the page opens with.</p>
+ <div class="b-eqs"><div class="b-eq"><span class="l">Number density</span><code class="e">N = p / (k_B · T)</code><span class="v">2.44 × 10²⁵ m⁻³</span></div><div class="b-eq"><span class="l">Electric field</span><code class="e">E = V / d</code><span class="v">50.0 kV/cm</span></div><div class="b-eq"><span class="l">Reduced field</span><code class="e">E/N in townsend,  1 Td = 10⁻²¹ V·m²</code><span class="v">205 Td</span></div><div class="b-eq"><span class="l">Plasma power</span><code class="e">P (kW) = SEI (kJ/L) × feed (L/min) / 60</code><span class="v">6,225 kW</span></div><div class="b-eq"><span class="l">Ammonia</span><code class="e">ṅ(NH₃) = ⅔ · X · ṅ(H₂)</code><span class="v">56.8 kg/h</span></div><div class="b-eq"><span class="l">Recycle ratio</span><code class="e">(1 − X) / X</code><span class="v">9.00</span></div></div>
+ <div class="b-notes"><p class="b-note">My toolkit asks for the voltage across the gas gap, not the supply voltage: the dielectric barriers take part of it.</p><p class="b-note">Design basis in my code: 24,904 NL/min feed, 10% single-pass conversion and 15 kJ/L, which gives 56.8 kg/h of ammonia at 109.7 kWh/kg. These are the inputs of the study, not measured values.</p><p class="b-note">Published results: from table 1 of the review, the rows that name a yield and whose energy yield and energy cost agree. The best of them, 35.7 g/kWh, is 28 kWh per kg. Measured results: energy from the ammonia concentration, the flow and the plasma power, with 24.5 L/mol, the formula of the papers.</p></div>
+ <div class="b-def"><h3>Reactions</h3><ul class="b-rx"><li><span>Ammonia synthesis</span><code>N₂ + 3 H₂ ⇌ 2 NH₃</code></li></ul>
+ <h3>Inputs the page opens with</h3><div class="b-tv"><div class="tw"><table><tbody><tr><th scope="row">Voltage across the gas gap</th><td>10.0 kV</td></tr><tr><th scope="row">Gap width</th><td>2.0 mm</td></tr><tr><th scope="row">Pressure</th><td>101 kPa</td></tr><tr><th scope="row">Gas temperature</th><td>300 K</td></tr><tr><th scope="row">Feed, H₂ : N₂ = 3 : 1</th><td>24,900 NL/min</td></tr><tr><th scope="row">Specific energy input</th><td>15.0 kJ/L</td></tr><tr><th scope="row">Single-pass conversion</th><td>10.0 %</td></tr></tbody></table></div></div></div></section>
+<section class="wide" id="checks"><h2>Checks</h2>
+ <div class="lc-tw"><table class="lc-t ck" role="table"><caption class="vh">How this tool was checked</caption><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">What</th><th scope="col" role="columnheader">Compared with</th><th scope="col" role="columnheader">Result</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">Ammonia, energy per kg and hydrogen feed at the design basis: 24,904 NL/min, 10% conversion, 15 kJ/L</th><td role="cell" data-l="Compared with"><a href="https://github.com/mrezajbh/ECM_plama_ammonia">the results written in my code: 56.8 kg/h, 109.7 kWh/kg and 50.0 kmol/h</a></td><td role="cell" data-l="Result">56.77 kg/h, 109.67 kWh/kg and 50.00 kmol/h: the same in the digits of the code</td></tr><tr role="row"><th scope="row" role="rowheader">Number density of the gas at 0 °C and 101.325 kPa</th><td role="cell" data-l="Compared with"><a href="https://physics.nist.gov/cuu/pdf/all_2018.pdf">the Loschmidt constant of CODATA 2018, 2.686 780 111 · 10^25 per m³</a></td><td role="cell" data-l="Result">the same in all ten digits</td></tr><tr role="row"><th scope="row" role="rowheader">22.414 L/mol for a normal litre</th><td role="cell" data-l="Compared with"><a href="https://physics.nist.gov/cuu/pdf/all_2018.pdf">the molar volume of an ideal gas at 0 °C and 101.325 kPa of CODATA 2018, 22.41396954 L/mol</a></td><td role="cell" data-l="Result">1.4 · 10<sup>−6</sup> apart</td></tr><tr role="row"><th scope="row" role="rowheader">Heating value of ammonia in my code, 5.17 kWh/kg</th><td role="cell" data-l="Compared with"><a href="https://janaf.nist.gov">NIST-JANAF enthalpies of formation of ammonia and water vapour: 5.168 kWh/kg</a></td><td role="cell" data-l="Result">0.04% apart</td></tr><tr role="row"><th scope="row" role="rowheader">Hydrogen and nitrogen in</th><td role="cell" data-l="Compared with">ammonia out plus gas to recycle, 1,000 random settings</td><td role="cell" data-l="Result">largest difference 2.2 · 10<sup>−16</sup> of the mass</td></tr><tr role="row"><th scope="row" role="rowheader">Energy per kg of ammonia, plasma power over ammonia flow</th><td role="cell" data-l="Compared with">the direct formula of the chart, energy input times molar volume over the ammonia made per mol of feed: the same settings</td><td role="cell" data-l="Result">largest difference 6.7 · 10<sup>−16</sup></td></tr></tbody></table></div>
+ <p class="note">The checks are public and run again with every change of this website: <a href="https://github.com/mrezajbh/mrezajbh.github.io/tree/main/tests">tests on GitHub</a>.</p></section>
+<section id="limits"><h2>Limits</h2><ul><li>Conversion and specific energy input are inputs, not predictions.</li><li>The loop is a mass and energy balance; the plasma chemistry itself is not modelled here.</li></ul></section>
+<section id="sources"><h2>Sources</h2><ol><li><a href="https://github.com/mrezajbh/Plasma">My Plasma H₂ Parameter Toolkit (GitHub): number density, field and reduced field</a>. Used for: equations of the discharge gap.</li><li><a href="https://github.com/mrezajbh/ECM_plama_ammonia">My code for the polygeneration and plasma ammonia study, ECM_plama_ammonia (GitHub)</a>. Used for: design basis and balance of the ammonia loop, and the heating value of ammonia used in it.</li><li><a href="https://doi.org/10.1016/j.enconman.2026.121347">Jahanbakhsh, Piroozmand and Khosravi, Thermoeconomic evaluation of a geothermal-driven polygeneration system with PEM electrolysis and non-thermal plasma ammonia synthesis, Energy Convers. Manag. 356 (2026) 121347</a>. Used for: the published study this loop belongs to.</li><li><a href="https://doi.org/10.1039/d3ra05580a">Hosseini, Dielectric barrier discharge plasma catalysis as an alternative approach for the synthesis of ammonia: a review, RSC Adv. 13 (2023) 28211–28223 (CC BY 3.0)</a>. Used for: twelve published results with catalysts or packings.</li><li><a href="https://doi.org/10.1021/acssuschemeng.5c06251">Sun, Wang, Lu and Tu, Elevated pressure effects on plasma-driven ammonia synthesis: insights from experiments and kinetic modeling, ACS Sustainable Chem. Eng. 13 (2025) 15576–15587</a>. Used for: twelve measurements with plasma only at 1, 2 and 3 bar. <a href="https://doi.org/10.5281/zenodo.17787190">Open data</a>.</li><li><a href="https://doi.org/10.1016/j.cej.2025.161553">Feng et al., Enhanced ammonia synthesis using surface microdischarge with metal-loaded nickel foam electrodes, Chem. Eng. J. 510 (2025) 161553</a>. Used for: twenty measurements with nickel foam electrodes. <a href="https://doi.org/10.5281/zenodo.17804163">Open data</a>.</li><li><a href="https://doi.org/10.1021/acscatal.6c00096">Vodlan et al., A supportive support: the important role of porous supports in plasma-catalytic ammonia synthesis, ACS Catal. 16 (2026) 9887–9901</a>. Used for: 24 measurements, with porous supports, with nickel oxide on them and with plasma only. <a href="https://doi.org/10.5281/zenodo.21127479">Open data</a>.</li><li>NIST, <a href="https://physics.nist.gov/cuu/pdf/all_2018.pdf">list of the fundamental physical constants, CODATA values of 2018</a>. Used for: the Loschmidt constant and the molar volume of an ideal gas in the checks.</li><li><a href="https://janaf.nist.gov">NIST-JANAF Thermochemical Tables</a>, fourth edition (M. W. Chase, 1998). Used for: the enthalpies of formation of ammonia and water vapour in the check of the heating value.</li></ol></section>
+<section class="wide" id="related"><h2>Related on this website</h2>
+ <ul class="tl-rel"><li><a href="literature.html#plasma-ammonia">Key papers on ammonia with plasma</a></li><li><a href="literature.html#dbd">Key papers on barrier discharges</a></li><li><a href="design-tubular-dbd.html">Tubular DBD reactor CAD</a></li><li><a href="design-dbd-module-rev2.html">18-cell DBD module CAD</a></li><li><a href="project-geothermal-plasma-ammonia.html">Polygeneration and ammonia paper</a></li><li><a href="tool-reaction-equilibrium.html?s=ammonia">Tool: equilibrium of the ammonia synthesis</a></li><li><a href="tool-ammonia-plant.html">Explorer: a wind and solar ammonia plant in Denmark</a></li></ul>
+ <h3>My LinkedIn posts on this</h3>
+ <ul class="tl-rel"><li><a href="https://www.linkedin.com/posts/mohammadreza-jahanbakhsh-9972001a7_plasma-hydrogen-doe-activity-7489348946721591296-Ugtr" rel="noopener">From a voltage knob to real experimental factors</a></li><li><a href="https://www.linkedin.com/posts/mohammadreza-jahanbakhsh-9972001a7_geothermal-to-ntp-plasma-activity-7438143763207573504-7dS0" rel="noopener">Our paper on PEM electrolysis and non-thermal plasma ammonia synthesis</a></li><li><a href="https://www.linkedin.com/posts/mohammadreza-jahanbakhsh-9972001a7_plasmachemistry-dbd-reactordesign-activity-7510271837495513088-WQrY" rel="noopener">A three-dimensional reconstruction of a multi-layer DBD reactor module for plasma water splitting</a></li><li><a href="https://www.linkedin.com/posts/mohammadreza-jahanbakhsh-9972001a7_co2conversion-plasmatechnology-sustainabilitymatters-activity-7100368578293428224-KiDr" rel="noopener">Exploring Sustainable CO<sub>2</sub> Decomposition Techniques</a></li></ul></section>
+ </div>
+</div></div>
+</main>
+<footer class="ftr" id="ftr"><!--pre--><div class="wrap in">
+ <div><b>Mohammadreza Jahanbakhsh</b><br>PhD Fellow, University of Southern Denmark (SDU)<br>Sønderborg, Denmark</div>
+ <nav aria-label="Footer"><a href="index.html">Home</a><a href="research.html">Research</a><a href="projects.html">Projects</a><a href="tools.html">Tools</a><a href="publications.html">Publications</a><a href="literature.html">Literature</a><a href="designs.html">CAD lab</a><a href="posts.html">Posts</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="cv.html">CV</a></nav>
+ <nav aria-label="Profiles"><a href="https://www.linkedin.com/in/mohammadreza-jahanbakhsh-9972001a7" rel="me noopener">LinkedIn</a><a href="https://scholar.google.com/citations?user=gFLbyOYAAAAJ&amp;hl=en" rel="me noopener">Google Scholar</a><a href="https://orcid.org/0000-0001-5876-6189" rel="me noopener">ORCID</a><a href="https://www.researchgate.net/profile/Mohammad-Jahanbakhsh-2" rel="me noopener">ResearchGate</a><a href="https://github.com/mrezajbh" rel="me noopener">GitHub</a></nav>
+ <div class="fine">© 2026 Mohammadreza Jahanbakhsh. The CAD models are converted from the original STEP assemblies. Pictures rendered with Blender, live 3D with three.js.</div>
+</div><!--/pre--></footer>
+<script type="module" src="assets/js/site.js"></script>
+<script type="module" src="assets/js/bench.js"></script>
+</body>
+</html>

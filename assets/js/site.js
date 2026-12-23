@@ -15,7 +15,7 @@ const bold=a=>e(a).replace(/(M\.\s?(?:R\.\s?)?Jahanbakhsh)/g,"<b>$1</b>");
 const whole=s=>e(s).replace(/[\w₂]+(?:-[\w₂]+)+/g,m=>m.length<=18?`<span class="nb">${m}</span>`:m).replace(/\b(an?|the) /gi,"$1\u00a0").replace(/(\d) (?=(?:GHz|L\/min|kW|MW|kPa|bar|°C)(?!\w))/g,"$1\u00a0");
 const col=t=>TOP[t]?`var(--t-${t})`:"var(--t-other)";
 const page=document.body.dataset.page;
-// project or CAD design -> its unit in the process bench on the home page
+// project or CAD design -> its calculator (a unit of the process bench, which has a page of its own)
 const BENCH_OF={"plasma-co2-methanol":"plant","geothermal-plasma-ammonia":"dbd","microwave-plasma-reactor":"mw","multilayer-dbd-module":"dbd","pemfc-ceo2-tic":"fc","co2-to-co-heat-recovery":"ga","pinn-co2-amines":"cc",
  "pem-electrolyzer-ohmic-overpotential":"pem","electrolyzer-simulation-python":"pem","pem-electrolyzer-gas-crossover-julia":"pem","pem-electrolyzer-dataset-neural-networks":"pem",
  "pem-fuel-cell-model":"fc","pem-fuel-cell-temperature-simulator":"fc","fuel-cell-stack-correlations-review":"fc",
@@ -23,16 +23,20 @@ const BENCH_OF={"plasma-co2-methanol":"plant","geothermal-plasma-ammonia":"dbd",
  "co2-capture-cost-model":"cc","amine-co2-equilibrium-python":"cc","co2-absorption-amines-hysys":"cc",
  "three-pass-mw":"mw","mw-co2-plasma":"mw","reverse-vortex-gap":"ga","mrgap-five-node":"ga","planar-1lmin":"ga","planar-rev-b":"ga","tubular-dbd":"dbd","dbd-module-rev2":"dbd"};
 const BENCH_N={plant:"Wind and solar to fuel",pem:"PEM electrolyzer",fc:"PEM fuel cell",mw:"Microwave plasma",ga:"Gliding arc",dbd:"DBD plasma",cc:"CO₂ capture"};
-/* the tools that belong to a project: links above the way to the process bench */
+/* research theme -> its section of the Tools page */
+const TOOLS_AT={plasma:"plasma",h2:"h2",co2:"co2",proc:"reactions",energy:"energy"};
+/* the page of each calculator (the same names as in src/bench/units.js) */
+export const UNIT_PAGE={plant:"tool-wind-solar-fuel.html",pem:"tool-pem-electrolyzer.html",fc:"tool-pem-fuel-cell.html",mw:"tool-microwave-plasma-co2.html",ga:"tool-gliding-arc-co2.html",dbd:"tool-dbd-plasma-ammonia.html",cc:"tool-co2-capture-minimum-work.html"};
+/* the tools that belong to a project: links above the way to its calculator */
 const EQ="tool-reaction-equilibrium.html?s=";
 const TOOL_OF={"renewable-ammonia-denmark-tea":[["tool-ammonia-plant.html","Explore this plant: cost, sizes and the year"],[EQ+"ammonia","Equilibrium of the ammonia synthesis"],["tool-levelized-cost.html","Levelized cost with the same published costs"]],"ammonia-plasma-cracking-energy-balance":[[EQ+"cracking","Equilibrium of ammonia cracking"]],
  "plasma-co2-methanol":[[EQ+"methanol","Equilibrium of methanol from CO2"]],"co2-to-co-heat-recovery":[[EQ+"co2","Equilibrium of CO2 splitting"]],"solar-co2-decomposition-reactor":[[EQ+"co2","Equilibrium of CO2 splitting"]],
  "microwave-plasma-reactor":[[EQ+"dry","Equilibrium of methane and CO2 reforming"]],"methane-partial-oxidation-hydrogen-co2":[[EQ+"partial","Equilibrium of the partial oxidation of methane"]],"autothermal-reforming-carbon-capture-hysys":[[EQ+"steam","Equilibrium of steam reforming"]]};
 const toolLinks=id=>TOOL_OF[id]?`<section class="tlk"><h2>Tools for this project</h2><p class="btns">${TOOL_OF[id].map(([h,t])=>`<a class="btn" href="${h}">${t} ${ARR}</a>`).join("")}</p></section>`:"";
-/* the way to the process bench: a still of the unit at work, with the calculator behind it; the planar gliding arcs open with planar blades */
+/* the way to the calculator of a project or design: a still of the unit at work; the planar gliding arcs open with planar blades */
 const PLANAR=["planar-1lmin","planar-rev-b"];
 const benchCard=id=>{const u=BENCH_OF[id];if(!u)return"";const flat=PLANAR.includes(id),n="assets/img/bench/run/"+(u==="ga"?(flat?"ga-flat":"ga-gap"):u);
- return `<section class="bn"><a href="index.html?unit=${u}${flat?"&amp;geo=flat":""}#bench"><picture><source media="(max-width:720px)" srcset="${n}-m.webp"><img src="${n}-s.webp" srcset="${n}-s.webp 1280w, ${n}.webp 2560w" sizes="(max-width:1360px) 102vw, 1400px" alt="" width="1280" height="500" loading="lazy" decoding="async"></picture><div class="t"><p>Process bench</p><h2>Run the numbers: ${e(BENCH_N[u])}</h2><span class="btn">Open the calculator ${ARR}</span></div><span class="what">Illustration</span></a></section>`};
+ return `<section class="bn"><a href="${UNIT_PAGE[u]}${flat?"?geo=flat":""}"><picture><source media="(max-width:720px)" srcset="${n}-m.webp"><img src="${n}-s.webp" srcset="${n}-s.webp 1280w, ${n}.webp 2560w" sizes="(max-width:1360px) 102vw, 1400px" alt="" width="1280" height="500" loading="lazy" decoding="async"></picture><div class="t"><p>Calculator</p><h2>Run the numbers: ${e(BENCH_N[u])}</h2><span class="btn">Open the calculator ${ARR}</span></div><span class="what">Illustration</span></a></section>`};
 /* ---------- chemical formulas: the number stands low; the text itself stays "CO2" for search, copying and screen readers ---------- */
 const FORM=/\b(CO|CeO|HCO|CH|CuCl|NH|H|O|N)([2-4])(?=O?(?!\w))/;
 function formulas(root){
@@ -251,7 +255,7 @@ const R={
    const P=pubs.filter(p=>p[7]===t),S=pre.filter(p=>p[5]===t),C=code.filter(c=>c[4]===t),J=projects.filter(p=>p.theme===t),K=PICS[FACE[t]]||[];
    return `<section id="${t}" class="area" style="--c:${col(t)}">
    <header class="band area-hd" style="--k0:${K[0]};--k1:${K[1]};--k2:${K[2]}"><div class="shot">${pjImg(FACE[t],{sizes:"(max-width:860px) 92vw, 760px"})}</div><div class="in"><div class="txt"><h2>${e(TOP[t][0])}</h2><p>${[[P,"article"],[S,"preprint"],[C,"code release"]].filter(([l])=>l.length).map(([l,w])=>`${l.length} ${w}${l.length===1?"":"s"}`).join(", ")}</p></div></div></header>
-   ${J.length?`<div class="cards">${J.slice(0,3).map(p=>projCard(p)).join("")}</div><p class="more-pj btns">${J.length>3?`<a class="btn" href="projects.html?theme=${t}">All ${J.length} projects in this theme</a>`:""}<a class="btn" href="literature.html?theme=${t}#papers">Key papers in this theme</a></p>`:""}
+   ${J.length?`<div class="cards">${J.slice(0,3).map(p=>projCard(p)).join("")}</div><p class="more-pj btns">${J.length>3?`<a class="btn" href="projects.html?theme=${t}">All ${J.length} projects in this theme</a>`:""}<a class="btn" href="literature.html?theme=${t}#papers">Key papers in this theme</a>${TOOLS_AT[t]?`<a class="btn" href="tools.html#${TOOLS_AT[t]}">Tools in this theme</a>`:""}</p>`:""}
    ${P.length+S.length?`<div class="rows">${P.map(pubRow).join("")}${S.map(preRow).join("")}</div>`:""}
    ${C.length?`<ul class="code">${C.map(c=>codeItem(c)).join("")}</ul>`:""}</section>`}).join("");
  },
