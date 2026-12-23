@@ -29,7 +29,7 @@ const TOOLS_AT={plasma:"plasma",h2:"h2",co2:"co2",proc:"reactions",energy:"energ
 export const UNIT_PAGE={plant:"tool-wind-solar-fuel.html",pem:"tool-pem-electrolyzer.html",fc:"tool-pem-fuel-cell.html",mw:"tool-microwave-plasma-co2.html",ga:"tool-gliding-arc-co2.html",dbd:"tool-dbd-plasma-ammonia.html",cc:"tool-co2-capture-minimum-work.html"};
 /* the tools that belong to a project: links above the way to its calculator */
 const EQ="tool-reaction-equilibrium.html?s=";
-const TOOL_OF={"renewable-ammonia-denmark-tea":[["tool-ammonia-plant.html","Explore this plant: cost, sizes and the year"],[EQ+"ammonia","Equilibrium of the ammonia synthesis"],["tool-levelized-cost.html","Levelized cost with the same published costs"]],"ammonia-plasma-cracking-energy-balance":[[EQ+"cracking","Equilibrium of ammonia cracking"]],
+const TOOL_OF={"renewable-ammonia-denmark-tea":[["tool-ammonia-plant.html","Explore this plant: cost, sizes and the year","Ammonia plant explorer"],[EQ+"ammonia","Equilibrium of the ammonia synthesis"],["tool-levelized-cost.html","Levelized cost with the same published costs"]],"ammonia-plasma-cracking-energy-balance":[[EQ+"cracking","Equilibrium of ammonia cracking"]],
  "plasma-co2-methanol":[[EQ+"methanol","Equilibrium of methanol from CO2"]],"co2-to-co-heat-recovery":[[EQ+"co2","Equilibrium of CO2 splitting"]],"solar-co2-decomposition-reactor":[[EQ+"co2","Equilibrium of CO2 splitting"]],
  "microwave-plasma-reactor":[[EQ+"dry","Equilibrium of methane and CO2 reforming"]],"methane-partial-oxidation-hydrogen-co2":[[EQ+"partial","Equilibrium of the partial oxidation of methane"]],"autothermal-reforming-carbon-capture-hysys":[[EQ+"steam","Equilibrium of steam reforming"]]};
 const toolLinks=id=>TOOL_OF[id]?`<section class="tlk"><h2>Tools for this project</h2><p class="btns">${TOOL_OF[id].map(([h,t])=>`<a class="btn" href="${h}">${t} ${ARR}</a>`).join("")}</p></section>`:"";
@@ -108,16 +108,23 @@ const dCard=d=>`<a class="dcard rv" href="design-${e(d.id)}.html" style="--c:${f
  <h3>${whole(d.title)}</h3><p>${e(d.short)}</p>
  <span class="kind">${e(d.kind)}</span>
  <span class="meta"><span>${d.versions?`${d.versions.length} versions`:`${d.parts} parts`}</span>${d.envelope?`<span>${e(envTxt(d))}</span>`:""}</span></a>`;
+/* the tools of a paper or code release: those of the project that lists it, the same as on the project page.
+   ROW_TOOL: a model that runs on the project page itself. NO_ROW_TOOL: rows that carry no tool link. */
+const ROW_TOOL={"pem-electrolyzer-dataset-neural-networks":["project-pem-electrolyzer-dataset-neural-networks.html#network","Electrolyzer stack network"]};
+const NO_ROW_TOOL=["e-methanol-denmark-optimization"];
+const toolsOf=j=>{if(!j||NO_ROW_TOOL.includes(j.id))return [];const u=BENCH_OF[j.id],t=ROW_TOOL[j.id]||(TOOL_OF[j.id]||[]).map(([h,l,n])=>[h,n||l])[0];
+ return [...(t?[[t[0],"Tool: "+t[1]]]:[]),...(u?[[UNIT_PAGE[u]+(PLANAR.includes(j.id)?"?geo=flat":""),"Calculator: "+BENCH_N[u]]]:[])]};
+const toolLink=j=>toolsOf(j).map(([h,t])=>`<a class="pj" href="${h}">${e(t)}</a>`).join("");
 // a paper's project page, where a project lists that DOI among its outputs
 const projOf=doi=>projects.find(x=>x.outputs.some(o=>o[1]==="https://doi.org/"+doi));
 const projLink=j=>j?`<a class="pj" href="project-${e(j.id)}.html">Project: ${e(j.title)}</a>`:"";
 const projPic=j=>j?`<a class="pic" href="project-${e(j.id)}.html" tabindex="-1" aria-hidden="true" style="${kOf(j.id)}"><img src="assets/img/pj/s/${e(j.id)}.webp" alt="" width="600" height="450" loading="lazy" decoding="async"></a>`:"";
-const refRow=(yr,ti,au,vn,kr,doi)=>{const j=projOf(doi);return `<div class="row rv"><span class="yr">${e(yr)}</span><div><span class="ti">${e(ti)}</span><span class="au">${bold(au)}</span><span class="vn">${vn}<a href="https://doi.org/${e(doi)}">doi:${e(doi)}</a></span>${kr?`<span class="kr">${e(kr)}</span>`:""}${projLink(j)}</div>${projPic(j)}</div>`};
+const refRow=(yr,ti,au,vn,kr,doi)=>{const j=projOf(doi);return `<div class="row rv"><span class="yr">${e(yr)}</span><div><span class="ti">${e(ti)}</span><span class="au">${bold(au)}</span><span class="vn">${vn}<a href="https://doi.org/${e(doi)}">doi:${e(doi)}</a></span>${kr?`<span class="kr">${e(kr)}</span>`:""}${j?`<span class="lks">${projLink(j)}${toolLink(j)}</span>`:""}</div>${projPic(j)}</div>`};
 const pubRow=p=>refRow(p[4],p[0],p[1],`<i>${e(p[2])}</i><span>${e(p[3])}</span>`,p[8],p[5]);
 const preRow=p=>refRow(p[2],p[0],p[1],"<i>SSRN</i>",p[6],p[3]);
 // a code release with the picture of the project that lists it, or a tile in the colour of its theme with the language
 const codeItem=(c,th)=>{const j=projects.find(x=>x.outputs.some(o=>o[1]===c[5])),K=PICS[FACE[c[4]]]||[];return `<li class="rv">${j?`<span class="pic" style="${kOf(j.id)}"><img src="assets/img/pj/s/${e(j.id)}.webp" alt="" width="600" height="450" loading="lazy" decoding="async"></span>`:`<span class="pic tx" style="--k0:${K[0]};--k1:${K[1]};--k2:${K[2]}" aria-hidden="true">${e(c[2])}</span>`}
- <div><h3><a href="${e(c[5])}">${e(c[0])}</a></h3><p class="d">${fmt(c[1])}${th?` · ${e(SHORT[c[4]])}`:""} · ${e(c[2])}</p><p>${e(c[3])}</p>${j?`<a class="pj" href="project-${e(j.id)}.html">Project page</a>`:""}</div></li>`};
+ <div><h3><a href="${e(c[5])}">${e(c[0])}</a></h3><p class="d">${fmt(c[1])}${th?` · ${e(SHORT[c[4]])}`:""} · ${e(c[2])}</p><p>${e(c[3])}</p>${j?`<span class="lks"><a class="pj" href="project-${e(j.id)}.html">Project page</a>${toolLink(j)}</span>`:""}</div></li>`};
 // a project's output -> its full reference from the publication, preprint and code lists (matched by the link)
 const outRef=u=>{
  const a=pubs.find(x=>"https://doi.org/"+x[5]===u);if(a)return [a[0],`${bold(a[1])} · ${e(a[2])} ${e(a[3])} (${e(a[4])})`];

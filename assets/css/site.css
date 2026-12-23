@@ -210,6 +210,7 @@ a:hover>.pic img,a:focus-visible>.pic img{transform:scale(1.035)}
 .row .kr{display:block;margin-top:9px;font-size:15px;color:var(--ink2);max-width:74ch}
 .row .pj{display:inline-block;margin-top:11px;font-weight:620;font-size:15px;color:var(--acc-t);text-decoration:none}
 .row .pj:hover{text-decoration:underline;text-underline-offset:4px}
+.lks{display:flex;flex-wrap:wrap;column-gap:22px}
 .row .pic{border-radius:var(--rs)}
 .row a.pic:hover img{transform:scale(1.05)}
 @media(max-width:860px){.row{grid-template-columns:58px minmax(0,1fr) 116px}}

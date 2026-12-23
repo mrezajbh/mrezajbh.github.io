@@ -106,7 +106,7 @@ Rebuild after editing:
 npx esbuild src/tools/index.js --bundle --format=esm --minify --target=es2020 --outfile=assets/js/tools.js
 ```
 
-Project pages link to their tools through the table `TOOL_OF` in `assets/js/site.js`.
+Project pages link to their tools through the table `TOOL_OF` in `assets/js/site.js`. The row of a paper, preprint or code release repeats the first of these tools and the calculator of its project (`toolsOf()`), wherever such a row stands: on `publications.html`, `research.html` and the home page. `publications.html#models` leads to the Tools page and keeps the code that is only for download.
 
 ### Checks
 Every tool page has a table "Checks": what was compared, with what, and the result as a number. The numbers are not typed by hand.
