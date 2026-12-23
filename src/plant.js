@@ -204,9 +204,9 @@ function build({H,A},maps,renderer){
 /* ---------- mount ---------- */
 export async function mountPlant(host){
  const stage=host.querySelector("#stage"),dock=host.querySelector("#dock"),info=host.querySelector("#pinfo"),$=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
- let view=null,cur=null;                                                           // view = the 3D scene once it is there; cur = the open stop
+ let view=null,cur=null,stopTour=()=>{};                                           // view = the 3D scene once it is there; cur = the open stop; stopTour ends a running tour
  /* the texts work without the 3D scene */
- const show=(k,focusIt)=>{cur=k;dock.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.k===k));host.classList.toggle("sel",!!k);view&&view.go(k);
+ const show=(k,focusIt,auto)=>{if(!auto)stopTour();cur=k;dock.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.k===k));host.classList.toggle("sel",!!k);view&&view.go(k);
   if(!k){info.hidden=true;return}
   const i=UNITS.findIndex(u=>u.k===k),d=UNITS[i];info.hidden=false;info.textContent="";const h=$("h2","",d.n);h.tabIndex=-1;
   info.append($("p","no",`Stop ${i+1} of ${UNITS.length}`),h,$("p","k",d.kick),$("p","t",d.t));
@@ -235,7 +235,7 @@ export async function mountPlant(host){
  const at={t:new THREE.Vector3(...HOME.t),d:HOME.d,az:HOME.az,el:HOME.el};const place=()=>{const s=sph({t:at.t.toArray(),d:at.d,az:at.az,el:at.el});cam.position.copy(s.p);ctl.target.copy(at.t);cam.lookAt(at.t)};
  const ctl=new OrbitControls(cam,cv);ctl.enablePan=ctl.enableZoom=false;ctl.enableDamping=true;ctl.dampingFactor=.07;ctl.rotateSpeed=.55;ctl.minPolarAngle=22*rad;ctl.maxPolarAngle=84*rad;cv.style.touchAction="pan-y";
  let tw=null,hi=0,hiTo=0,mix=U.uMix.value,mixTo=mix,fl=0,flTo=0,held=false,visible=false,dirty=3,last=0,idle=0;
- ctl.addEventListener("start",()=>{held=true;tw=null;host.classList.add("held")});ctl.addEventListener("end",()=>{held=false});ctl.addEventListener("change",()=>{dirty=2});
+ ctl.addEventListener("start",()=>{held=true;tw=null;host.classList.add("held");stopTour()});ctl.addEventListener("end",()=>{held=false});ctl.addEventListener("change",()=>{dirty=2});
  const readCam=()=>{const o=cam.position.clone().sub(ctl.target);at.d=o.length();at.el=Math.asin(o.z/at.d)/rad;at.az=Math.atan2(o.x,-o.y)/rad;at.t.copy(ctl.target)};
  const go=k=>{readCam();const b=V(k),s={t:at.t.clone(),d:at.d,az:at.az,el:at.el},da=((b.az-s.az+540)%360)-180;hiTo=k&&k!=="site"?1:0;flTo=k==="site"?1:0;if(k)U.uSel.value=data.H.stn.indexOf(k);
   const e={t:new THREE.Vector3(...b.t),d:b.d,az:s.az+da,el:b.el};if(reduce.matches){Object.assign(at,{d:e.d,az:e.az,el:e.el});at.t.copy(e.t);place();hi=hiTo;fl=flTo;dirty=3;return}
@@ -247,21 +247,48 @@ export async function mountPlant(host){
  /* a switch for the turning rotors, the waves and the flows, and a hint that goes after the first drag */
  let still=false;const bar=$("div","ctl"),pause=$("button","still");pause.type="button";bar.append($("span","","Concept model, not to scale"),$("span","dr","Drag to turn"),pause);
  const setStill=v=>{still=v;pause.setAttribute("aria-label",v?"Play the animation":"Pause the animation");pause.title=v?"Play":"Pause";pause.innerHTML=`<svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor" aria-hidden="true">${v?'<path d="M4 2.2v11.6L13.5 8z"/>':'<path d="M3.5 2.5h3v11h-3zM9.5 2.5h3v11h-3z"/>'}</svg>`};setStill(false);pause.onclick=()=>{setStill(!still);dirty=3};
+ /* a guided tour: the camera flies from stop to stop until the visitor does something. A bar under the text of a stop shows how long
+    the stop stays; the animation of that bar is the clock, so the tour waits while the pointer or the focus is on the text */
+ const TOUR=8,tourB=$("button","tour");tourB.type="button";let touring=false;
+ const tourSet=()=>{tourB.setAttribute("aria-pressed",touring);tourB.setAttribute("aria-label",touring?"Stop the tour":"Play a tour of the twelve stops");tourB.title=touring?"Stop the tour":"Tour of the twelve stops";
+  tourB.innerHTML=`<svg viewBox="0 0 16 16" width="13" height="13" fill="currentColor" aria-hidden="true">${touring?'<path d="M3.5 3.5h9v9h-9z"/>':'<path d="M4 2.2v11.6L13.5 8z"/>'}</svg><b>${touring?"Stop":"Tour"}</b>`;
+  host.classList.toggle("touring",touring);info.setAttribute("aria-live",touring?"off":"polite")};
+ const tourStep=(i,left)=>{if(!touring)return;if(!left||reduce.matches){touring=false;tourSet();info.querySelector(".tbar")?.remove();show(null,false,true);return}
+  show(UNITS[i%UNITS.length].k,false,true);const b=$("i","tbar");b.style.animationDuration=TOUR+"s";b.addEventListener("animationend",()=>tourStep(i+1,left-1),{once:true});info.append(b)};
+ stopTour=()=>{if(!touring)return;touring=false;tourSet();info.querySelector(".tbar")?.remove()};
+ tourB.onclick=()=>{if(touring){stopTour();return}touring=true;tourSet();tourStep(cur?UNITS.findIndex(u=>u.k===cur)+1:0,UNITS.length)};
+ tourSet();if(!reduce.matches)bar.insertBefore(tourB,pause);
+ document.addEventListener("visibilitychange",()=>{if(document.hidden)stopTour()});
+ /* the model follows the pointer a little while no stop is open: fx and fy are a small turn of the camera about its target, in degrees */
+ const LOOK=[5.5,2.4],keep=new THREE.Vector3();let fx=0,fy=0,fxTo=0,fyTo=0;
+ host.addEventListener("pointermove",ev=>{if(ev.pointerType!=="mouse"||reduce.matches)return;const r=stage.getBoundingClientRect();
+  fxTo=-Math.max(-1,Math.min(1,(ev.clientX-r.left)/r.width*2-1))*LOOK[0];fyTo=Math.max(-1,Math.min(1,(ev.clientY-r.top)/r.height*2-1))*LOOK[1];dirty=Math.max(dirty,2)},{passive:true});
+ host.addEventListener("pointerleave",()=>{fxTo=fyTo=0;dirty=Math.max(dirty,2)});
  const q=new THREE.Vector3();const place2=()=>{const top=innerWidth>1000?84:16;for(const p of pins){q.copy(p.p).project(cam);const x=(q.x*.5+.5)*w,y=(-q.y*.5+.5)*h,out=x<16||x>w-16||y<top||y>h-16;p.b.style.translate=`${x.toFixed(1)}px ${y.toFixed(1)}px`;p.b.classList.toggle("on",p.k===cur);p.b.style.visibility=out||p.k===cur?"hidden":""}};
  const draw=now=>{const dt=Math.min(.05,(now-last)/1000);last=now;let move=false;
   if(tw){const k=Math.min(1,(now-tw.t0)/tw.ms),e=ease(k);at.t.lerpVectors(tw.s.t,tw.e.t,e);at.d=Math.exp(Math.log(tw.s.d)*(1-e)+Math.log(tw.e.d)*e);at.az=tw.s.az+(tw.e.az-tw.s.az)*e;at.el=tw.s.el+(tw.e.el-tw.s.el)*e;place();if(k>=1)tw=null;move=true}
   else if(ctl.update())move=true;
   const s=reduce.matches?1:Math.min(1,dt*4.2);if(Math.abs(hi-hiTo)>.002){hi+=(hiTo-hi)*s;move=true}else hi=hiTo;if(Math.abs(fl-flTo)>.002){fl+=(flTo-fl)*s;move=true}else fl=flTo;if(Math.abs(mix-mixTo)>.002){mix+=(mixTo-mix)*s;move=true}else mix=mixTo;
-  U.uHi.value=hi;U.uFl.value=fl;U.uMix.value=mix;const o=cam.position,t=ctl.target;U.uAz.value=(Math.atan2(o.x-t.x,-(o.y-t.y))+HOME.az*rad)/2;
+  // the turn towards the pointer: eased, applied to the camera for this picture only and taken back after it, so that the
+  // controls and the flights never see it. It rests while a stop is open, the visitor drags or the camera flies, and it
+  // stays as it is while the visitor has paused the model
+  const rest=cur||held||tw,gx=rest?0:still?fx:fxTo,gy=rest?0:still?fy:fyTo,fs=Math.min(1,dt*3.4);
+  if(Math.abs(fx-gx)>.004||Math.abs(fy-gy)>.004){fx+=(gx-fx)*fs;fy+=(gy-fy)*fs;move=true}else{fx=gx;fy=gy}
+  const turned=fx!==0||fy!==0,t=ctl.target;
+  if(turned){keep.copy(cam.position);const v=cam.position.sub(t),d=v.length(),el=Math.min(86*rad,Math.max(6*rad,Math.asin(v.z/d)+fy*rad)),az=Math.atan2(v.x,-v.y)+fx*rad;
+   cam.position.set(Math.sin(az)*Math.cos(el),-Math.cos(az)*Math.cos(el),Math.sin(el)).multiplyScalar(d).add(t);cam.lookAt(t)}
+  U.uHi.value=hi;U.uFl.value=fl;U.uMix.value=mix;const o=cam.position;U.uAz.value=(Math.atan2(o.x-t.x,-(o.y-t.y))+HOME.az*rad)/2;
   if(!reduce.matches&&!still){U.uT.value+=dt;W.hubs.forEach((b,i)=>{if(data.H.rot[i])b.w-=dt*.85*data.H.rot[i][6]})}
-  renderer.render(W.scene,cam);place2();return move};
+  renderer.render(W.scene,cam);place2();
+  if(turned){cam.position.copy(keep);cam.lookAt(t)}
+  return move};
  let slow=[],n=0;
  const loop=now=>{if(!visible||document.hidden){raf=0;return}raf=requestAnimationFrame(loop);n++;
   if(!held&&!tw&&dirty<=0){if(reduce.matches||still)return;if(n%2)return}                                                                                    // at rest: half the frame rate, or nothing with reduced motion
   if(draw(now))dirty=2;else dirty--;
   if(slow&&n>30){slow.push(now);if(slow.length>40){const d=slow.slice(1).map((t,i)=>t-slow[i]).sort((a,b)=>a-b)[20];if(d>45&&dpr>1){dpr=Math.max(1,dpr-.5);size();slow=[]}else slow=null}}};
  let raf=0;const wake=()=>{if(visible&&!document.hidden&&!raf){last=performance.now();raf=requestAnimationFrame(loop)}};
- new IntersectionObserver(es=>{visible=es[es.length-1].isIntersecting;wake()},{rootMargin:"80px"}).observe(stage);document.addEventListener("visibilitychange",wake);
+ new IntersectionObserver(es=>{visible=es[es.length-1].isIntersecting;if(!visible)stopTour();wake()},{rootMargin:"80px"}).observe(stage);document.addEventListener("visibilitychange",wake);
  const theme=()=>{mixTo=isDark()?1:0;dirty=3;wake()};addEventListener("themechange",theme);darkOS.addEventListener("change",theme);
  cv.addEventListener("webglcontextlost",e=>{e.preventDefault();host.classList.remove("live")});cv.addEventListener("webglcontextrestored",()=>{host.classList.add("live");dirty=3;wake()});
  stage.append(cv,box,bar);place();size();new ResizeObserver(()=>{size();wake()}).observe(stage);

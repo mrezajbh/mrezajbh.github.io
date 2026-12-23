@@ -1367,6 +1367,12 @@ ol.b-src{margin:0;padding-left:20px;font-size:15px;color:var(--mute);max-width:1
  .area-hd>.shot img,.bn img{scale:1.09;animation:drift linear both;animation-timeline:--pass}
  .bn a:hover img{scale:1.12}
 }}
+/* the same for the five research pictures of the home page (on screens only: on paper a tile is a small picture above its text) */
+@supports(animation-timeline:view()){@media screen and (prefers-reduced-motion:no-preference){
+ .tile{view-timeline:--pass}
+ .tile img{scale:1.09;animation:drift linear both;animation-timeline:--pass}
+ .m-on .tile.rv:not(.in)>img{scale:1.2}
+}}
 @keyframes sink{to{translate:0 8%}}
 @keyframes drift{from{translate:0 -4%}to{translate:0 4%}}
 ::view-transition-group(lbd){z-index:1}
@@ -1727,6 +1733,31 @@ ol.b-src{margin:0;padding-left:20px;font-size:15px;color:var(--mute);max-width:1
  .btn{transition:background .2s,border-color .2s,color .2s,scale .18s var(--e-out)}
  .btn:active{scale:.97}
 }
+/* the plant model of the home page: the button of the guided tour, and the bar under the text of a stop that shows how long the
+   stop stays (its animation is the clock of the tour, so the tour waits while the pointer or the focus is on the text) */
+.plant .tour{all:unset;box-sizing:border-box;pointer-events:auto;cursor:pointer;display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px 0 14px;border-radius:20px;border:1.5px solid var(--line2);color:var(--ink);font-size:14px;background:color-mix(in srgb,var(--bg) 55%,transparent)}
+.plant .tour b{font-weight:620}
+.plant .tour:hover,.plant .tour[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.plant .tour:focus-visible{outline:2.5px solid var(--acc-t);outline-offset:2px}
+/* the year of a plant explorer can be played: the button stands at the end of the chart's title line (added by the script where motion is wanted) */
+.yplay{all:unset;box-sizing:border-box;position:relative;order:1;align-self:center;margin:-4px 0 -4px auto;display:inline-flex;align-items:center;gap:7px;height:32px;padding:0 13px 0 11px;border:1.5px solid var(--line2);border-radius:16px;font-size:14px;font-weight:620;white-space:nowrap;cursor:pointer}
+.yplay::after{content:"";position:absolute;inset:-7px -2px}   /* the finger's target is 44 px high */
+.tl-yr figcaption>span{order:2;flex-basis:100%}   /* the note of the year chart always has its own line, so that the title's line has the same height with the button and without it */
+.yplay i{font-style:normal}
+@media(max-width:379px){.yplay i{display:none}}
+.yplay:hover,.yplay[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.yplay:focus-visible{outline:2.5px solid var(--acc-t);outline-offset:2px}
+.yr-veil{position:absolute;inset:0;pointer-events:none;animation:veil .3s both}
+.yr-veil>i{position:absolute;overflow:hidden}
+.yr-veil>i>i{position:absolute;inset:0;border-left:1.5px solid var(--ink);background:color-mix(in srgb,var(--bsurf) 86%,transparent)}
+.tl-ch.playing .lc-svg .hov{visibility:hidden}
+@media(max-width:600px){.tl-ch.playing .b-tt{min-width:0;padding:5px 10px}.tl-ch.playing .b-tt .x{margin:0}.tl-ch.playing .b-tt .r{display:none}}   /* on a phone the play shows the day alone, so that the four charts stay in view; a press on the chart shows the day's values */
+@keyframes veil{from{opacity:0}}
+@media print{.yplay{display:none}}
+@keyframes tour{from{scale:0 1}}
+.plant .info .tbar{display:block;height:2px;margin-top:20px;border-radius:1px;background:var(--acc);transform-origin:0 50%;animation:tour linear both}
+.plant .info:hover .tbar,.plant .info:focus-within .tbar{animation-play-state:paused}
+@media(max-width:349px){.plant .tour{width:40px;padding:0;justify-content:center;border-radius:50%}.plant .tour b{display:none}}   /* the narrowest phones: the sign alone */
 /* a calculator page: while the calculator loads, its box is a window tall, so that the text under it does not jump down when it arrives */
 .js .bench.solo:has(.tl-wait){min-height:100vh;min-height:100svh}
 /* a chart draws in from the left when it first comes into view (site.js marks its box with dw, then on, and takes both off afterwards).

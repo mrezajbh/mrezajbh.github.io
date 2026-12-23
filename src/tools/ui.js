@@ -198,6 +198,34 @@ export function yearChart(box, label, year, make) {
     over = S("g", {class: "hov", visibility: "hidden"}); svg.replaceChildren(grid, marks, over); if (hot != null) point(hot);
   }
   const off = () => { hot = null; tt.hidden = true; over?.setAttribute("visibility", "hidden"); };
+  /* The year can be played: a veil over the days to come is drawn back from the first day to the last, its edge is the pointer,
+     and the tooltip names each day as it passes. Nothing is computed for it: every value is the one the pointer shows on that day.
+     The browser moves the veil by itself (one animation per chart of the four); the script only changes the tooltip, twelve times
+     a second. The button is added only where motion is wanted. */
+  const SECS = 30, calm = typeof matchMedia === "function" ? matchMedia("(prefers-reduced-motion:reduce)") : {matches: true};
+  const cap = box.closest("figure")?.querySelector("figcaption"), btn = cap && !calm.matches ? document.createElement("button") : null;
+  let play = null;
+  const say = () => { if (!btn) return; btn.setAttribute("aria-pressed", !!play); btn.setAttribute("aria-label", play ? "Stop the play of the year" : "Play the year, day by day");
+    btn.innerHTML = `<svg viewBox="0 0 16 16" width="12" height="12" fill="currentColor" aria-hidden="true">${play ? '<path d="M3.5 3.5h9v9h-9z"/>' : '<path d="M4 2.2v11.6L13.5 8z"/>'}</svg>${play ? "Stop" : "Play<i> the year</i>"}`; };
+  const stop = () => { if (!play) return; cancelAnimationFrame(play.raf); play.el.remove(); play = null; box.classList.remove("playing"); say(); off(); };
+  function start() {
+    stop(); if (!g || calm.matches) return;
+    const k = svg.getBoundingClientRect().width / g.W, w = (g.x1 - g.x0) * k, from = hot != null && hot < 364 ? hot : 0, el = document.createElement("div"); el.className = "yr-veil";
+    const runs = g.rows.map(r => { const c = document.createElement("i"), v = document.createElement("i"); c.style.cssText = `left:${g.x0 * k}px;top:${r.y1 * k}px;width:${w}px;height:${(r.y0 - r.y1) * k}px`; c.append(v); el.append(c);
+      return v.animate([{transform: `translateX(${(from / 365 * w).toFixed(2)}px)`}, {transform: `translateX(${w.toFixed(2)}px)`}], {duration: (365 - from) / 365 * SECS * 1000, easing: "linear", fill: "forwards"}); });
+    box.insertBefore(el, tt); box.classList.add("playing"); play = {el, raf: 0}; say();
+    const step = () => { if (!play) return; const t = runs[0].currentTime ?? 0, d = Math.min(364, Math.floor(from + t / 1000 * 365 / SECS));
+      if (runs[0].playState === "finished") { stop(); return; }
+      if (d !== hot) point(d); play.raf = requestAnimationFrame(step); };
+    step();
+  }
+  if (btn) {
+    btn.type = "button"; btn.className = "yplay"; say(); cap.append(btn);
+    btn.addEventListener("click", () => (play ? stop() : start()));
+    btn.addEventListener("keydown", ev => { if (ev.key === "Escape") stop(); });
+    document.addEventListener("visibilitychange", () => { if (document.hidden) stop(); });
+    new IntersectionObserver(es => { if (!es[es.length - 1].isIntersecting) stop(); }).observe(box);
+  }
   function point(d) {
     hot = d; const x = g.sx(d); over.replaceChildren(...g.rows.map(r => S("line", {x1: x, x2: x, y1: r.y1, y2: r.y0}))); over.setAttribute("visibility", "visible");
     tt.innerHTML = `<p class="x">${dayName(d, year)}</p>` + P.tip(d).filter(Boolean).map(([c, b, t]) => `<div class="r"><i style="--c:${c}"></i><b>${b}</b><span>${t}</span></div>`).join("");
@@ -206,10 +234,11 @@ export function yearChart(box, label, year, make) {
   }
   const where = ev => { const r = svg.getBoundingClientRect(), x = (ev.clientX - r.left) / r.width * g.W; return x < g.x0 - 10 || x > g.x1 + 10 ? null : Math.max(0, Math.min(364, Math.floor((x - g.x0) / (g.x1 - g.x0) * 365))); };
   const near = ev => { if (!g) return; const d = where(ev); d == null ? off() : d !== hot && point(d); };
-  svg.addEventListener("pointermove", near); svg.addEventListener("pointerdown", near); svg.addEventListener("pointerleave", ev => { if (ev.pointerType === "mouse") off(); }); svg.addEventListener("blur", off);
-  svg.addEventListener("keydown", ev => { if (!g) return; const i = hot ?? 0, d = hot == null ? 0 : 1, to = {ArrowRight: i + d, ArrowLeft: i - d, PageDown: i + 30, PageUp: i - 30, Home: 0, End: 364}[ev.key]; if (to != null) { ev.preventDefault(); point(Math.max(0, Math.min(364, to))); } else if (ev.key === "Escape") off(); });
-  let w = box.clientWidth; new ResizeObserver(() => { if (box.clientWidth !== w) { w = box.clientWidth; off(); draw(); } }).observe(box);
-  return () => { off(); draw(); };
+  svg.addEventListener("pointermove", ev => { if (!play) near(ev); }); svg.addEventListener("pointerdown", ev => { stop(); near(ev); });
+  svg.addEventListener("pointerleave", ev => { if (ev.pointerType === "mouse" && !play) off(); }); svg.addEventListener("blur", () => { if (!play) off(); });
+  svg.addEventListener("keydown", ev => { if (!g) return; if (play) { const d = hot; stop(); if (d != null && ev.key !== "Escape") point(d); } const i = hot ?? 0, d = hot == null ? 0 : 1, to = {ArrowRight: i + d, ArrowLeft: i - d, PageDown: i + 30, PageUp: i - 30, Home: 0, End: 364}[ev.key]; if (to != null) { ev.preventDefault(); point(Math.max(0, Math.min(364, to))); } else if (ev.key === "Escape") off(); });
+  let w = box.clientWidth; new ResizeObserver(() => { if (box.clientWidth !== w) { w = box.clientWidth; stop(); off(); draw(); } }).observe(box);
+  return () => { stop(); off(); draw(); };
 }
 // round ticks for a linear axis from 0 or min to max
 export function ticks(min, max, about = 5) {

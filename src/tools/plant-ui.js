@@ -26,7 +26,7 @@ export async function mount(el) {
    <details class="b-tv"><summary>Table of this chart, with all three sets of costs</summary><div class="tw" id="pl-t1"></div></details></figure>
   <figure class="tl-fig"><figcaption><b>What a tonne costs</b><span id="pl-n3"></span></figcaption><div class="pl-bar" id="pl-bar" role="img"></div><div class="b-tv tl-tv" id="pl-t2"></div></figure>
  </div>
- <figure class="tl-fig"><figcaption><b>The year, day by day</b><span id="pl-n4"></span></figcaption><ul class="b-lg" id="pl-lg2"></ul><div class="tl-ch" id="pl-yr"></div>
+ <figure class="tl-fig tl-yr"><figcaption><b>The year, day by day</b><span id="pl-n4"></span></figcaption><ul class="b-lg" id="pl-lg2"></ul><div class="tl-ch" id="pl-yr"></div>
   <details class="b-tv"><summary>Table by month</summary><div class="tw" id="pl-t3"></div></details></figure>
 </div>`;
   const $ = id => el.querySelector("#pl-" + id), iD = $("d"), run = (s = set, i = at) => A.runs[s.id][days[i]], money = s => s.currency;

@@ -42,7 +42,7 @@ export async function mount(el) {
    <details class="b-tv"><summary>Table of this chart, with the sizes of every run</summary><div class="tw" id="mp-t1"></div></details></figure>
   <figure class="tl-fig"><figcaption><b>Where the electricity of the year goes</b><span id="mp-n5"></span></figcaption><div class="pl-bar" id="mp-use" role="img"></div><div class="b-tv tl-tv" id="mp-t4"></div></figure>
  </div>
- <figure class="tl-fig"><figcaption><b>The year, day by day</b><span id="mp-n4"></span></figcaption><ul class="b-lg" id="mp-lg2"></ul><div class="tl-ch" id="mp-yr"></div>
+ <figure class="tl-fig tl-yr"><figcaption><b>The year, day by day</b><span id="mp-n4"></span></figcaption><ul class="b-lg" id="mp-lg2"></ul><div class="tl-ch" id="mp-yr"></div>
   <details class="b-tv"><summary>Table by month</summary><div class="tw" id="mp-t3"></div></details></figure>
 </div>`;
   const $ = id => el.querySelector("#mp-" + id), iD = $("d"), iE = $("e"), run = (s = set, i = at) => A.runs[s.id][days[i]];
