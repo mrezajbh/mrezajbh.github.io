@@ -1527,7 +1527,7 @@ ol.b-src{margin:0;padding-left:20px;font-size:15px;color:var(--mute);max-width:1
 .tl-opt input:checked+span{background:var(--ink);border-color:var(--ink);color:var(--bg)}
 .tl-opt input:checked+span small{color:inherit;opacity:.78}
 .tl-opt input:focus-visible+span{outline:2.5px solid var(--acc-t);outline-offset:2px}
-.tl-hint{margin:6px 0 0;font-size:13.5px;line-height:1.45;color:var(--dim)}
+.tl-hint{margin:6px 0 14px;font-size:13.5px;line-height:1.45;color:var(--dim)}
 .tl-k.tl-3{grid-template-columns:repeat(3,minmax(0,1fr))}
 .tl-k.tl-3>div{border-top-color:var(--line2)}.tl-k.tl-3>div.on{border-top-color:var(--acc)}
 .tl-k.tl-3 dt{order:0;margin:0 0 6px}.tl-k.tl-3 dd{margin:0}
@@ -1539,4 +1539,15 @@ ol.b-src{margin:0;padding-left:20px;font-size:15px;color:var(--mute);max-width:1
 .tl-ch .lc-svg .dot{stroke:var(--bsurf);stroke-width:2}
 @media(max-width:640px){.tl-k.tl-3{grid-template-columns:1fr}}
 .tlk{margin:0 0 clamp(28px,3.4vw,44px)}.tlk h2{font-size:clamp(20px,1.9vw,26px);margin:0 0 14px}
+.lc-data td:last-child{white-space:normal;text-align:left;min-width:15em;max-width:30em;font-size:13px;line-height:1.4;color:var(--mute);overflow-wrap:anywhere}
+.lc-data thead th:last-child{text-align:left}
+.lc-data td b{font-weight:640;color:var(--ink)}
+@media(max-width:700px){
+ .lc-data thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ .lc-data tbody tr{display:grid;grid-template-columns:auto auto minmax(0,1fr);gap:3px 18px;padding:11px 0;border-bottom:1px solid var(--line)}
+ .lc-data tbody th,.lc-data tbody td{border:0;padding:0;text-align:left;white-space:normal}
+ .lc-data tbody th,.lc-data td:last-child{grid-column:1/-1;min-width:0;max-width:none}
+ .lc-data td:nth-child(2)::before{content:"Cost data ";font-size:13px;color:var(--dim)}
+ .lc-data td:nth-child(3)::before{content:"Used here ";font-size:13px;color:var(--dim)}
+}
 .tl-k dd.n.w{color:var(--ink2);border-left:2px solid var(--acc);padding-left:8px;margin-top:6px}

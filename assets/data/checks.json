@@ -121,5 +121,71 @@
    "limit": 0.001,
    "result": "largest difference 6.4 · 10^-6"
   }
+ ],
+ "levelized-cost": [
+  {
+   "id": "pypsa",
+   "what": "Annuity factor",
+   "against": "the 3 examples in the documentation of PyPSA",
+   "href": "https://github.com/PyPSA/PyPSA/blob/master/pypsa/costs.py",
+   "value": 0,
+   "limit": 0,
+   "result": "the same in all printed digits (0.0858, 0.0500, 0.0402)"
+  },
+  {
+   "id": "worth",
+   "what": "Payments of the annuity, discounted to today",
+   "against": "the investment, for 1,680 pairs of rate (0.5 to 15%) and lifetime (5 to 60 years)",
+   "value": 3.1086244689504383e-15,
+   "limit": 1e-12,
+   "result": "largest difference 3.1 · 10^-15 of the investment"
+  },
+  {
+   "id": "crf",
+   "what": "Annuity factor",
+   "against": "the capital recovery factor as the National Laboratory of the Rockies writes it, same pairs",
+   "href": "https://www.nlr.gov/analysis/tech-lcoe-documentation",
+   "value": 2.4202861936828413e-14,
+   "limit": 1e-12,
+   "result": "largest difference 2.4 · 10^-14"
+  },
+  {
+   "id": "wind",
+   "what": "Yearly cost of wind turbines per MW, with the rate of interest of my ammonia model",
+   "against": "that model, a linear program in Python with the same cost data: 16 runs",
+   "href": "tool-ammonia-plant.html",
+   "value": 0.00008521125741189906,
+   "limit": 0.0002,
+   "result": "largest difference 0.009%"
+  },
+  {
+   "id": "cell",
+   "what": "Yearly cost of electrolyzers per MW, same rate",
+   "against": "the same model: 8 runs with the electrolyzer cost of the cost data",
+   "href": "tool-ammonia-plant.html",
+   "value": 0.000049090687372466135,
+   "limit": 0.0002,
+   "result": "largest difference 0.005%"
+  },
+  {
+   "id": "lhv",
+   "what": "Lower heating value of hydrogen, 33.32 kWh per kg from the thermodynamic data of this site",
+   "against": "electricity per kg times hydrogen output in data sheet 86 of the Danish Energy Agency, 5 years: 33.30 kWh per kg",
+   "value": 0.0006063505732976093,
+   "limit": 0.002,
+   "result": "0.06% apart",
+   "extra": {
+    "site": 33.320191474090805,
+    "sheet": 33.3
+   }
+  },
+  {
+   "id": "mean",
+   "what": "Years between two years of a data sheet (2025, 2035, 2045)",
+   "against": "the mean of the neighbouring years, 21 values of investment, variable cost and lifetime in the cost data",
+   "value": 0.000030469226081519807,
+   "limit": 0.0001,
+   "result": "largest difference 3.0 · 10^-5: the cost data fill these years with the mean, and so does this page for the full-load hours"
+  }
  ]
 }

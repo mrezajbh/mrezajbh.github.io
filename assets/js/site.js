@@ -24,7 +24,7 @@ const BENCH_OF={"plasma-co2-methanol":"plant","geothermal-plasma-ammonia":"dbd",
 const BENCH_N={plant:"Wind and solar to fuel",pem:"PEM electrolyzer",fc:"PEM fuel cell",mw:"Microwave plasma",ga:"Gliding arc",dbd:"DBD plasma",cc:"CO₂ capture"};
 /* the tools that belong to a project: links above the way to the process bench */
 const EQ="tool-reaction-equilibrium.html?s=";
-const TOOL_OF={"renewable-ammonia-denmark-tea":[["tool-ammonia-plant.html","Explore this plant: cost, sizes and the year"],[EQ+"ammonia","Equilibrium of the ammonia synthesis"]],"ammonia-plasma-cracking-energy-balance":[[EQ+"cracking","Equilibrium of ammonia cracking"]],
+const TOOL_OF={"renewable-ammonia-denmark-tea":[["tool-ammonia-plant.html","Explore this plant: cost, sizes and the year"],[EQ+"ammonia","Equilibrium of the ammonia synthesis"],["tool-levelized-cost.html","Levelized cost with the same published costs"]],"ammonia-plasma-cracking-energy-balance":[[EQ+"cracking","Equilibrium of ammonia cracking"]],
  "plasma-co2-methanol":[[EQ+"methanol","Equilibrium of methanol from CO2"]],"co2-to-co-heat-recovery":[[EQ+"co2","Equilibrium of CO2 splitting"]],"solar-co2-decomposition-reactor":[[EQ+"co2","Equilibrium of CO2 splitting"]],
  "microwave-plasma-reactor":[[EQ+"dry","Equilibrium of methane and CO2 reforming"]],"methane-partial-oxidation-hydrogen-co2":[[EQ+"partial","Equilibrium of the partial oxidation of methane"]],"autothermal-reforming-carbon-capture-hysys":[[EQ+"steam","Equilibrium of steam reforming"]]};
 const toolLinks=id=>TOOL_OF[id]?`<section class="tlk"><h2>Tools for this project</h2><p class="btns">${TOOL_OF[id].map(([h,t])=>`<a class="btn" href="${h}">${t} ${ARR}</a>`).join("")}</p></section>`:"";

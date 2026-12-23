@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f3f4f6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1114" media="(prefers-color-scheme: dark)">
+<script>(function(d){d.classList.replace("no-js","js");try{var t=localStorage.getItem("theme");if(t==="dark"||t==="light")d.dataset.theme=t}catch(e){}})(document.documentElement)</script>
+<title>Levelized cost calculator for wind, solar PV and hydrogen (LCOE, LCOH) · Mohammadreza Jahanbakhsh</title>
+<meta name="description" content="Levelized cost of electricity (LCOE) and hydrogen (LCOH) in the browser: annuity of the investment, operation and full-load hours, with published costs for 2020 to 2050 from the PyPSA technology data and the Danish Energy Agency. Every value can be changed.">
+<link rel="canonical" href="https://mrezajbh.dk/tool-levelized-cost.html">
+<meta property="og:url" content="https://mrezajbh.dk/tool-levelized-cost.html">
+<meta property="og:site_name" content="Mohammadreza Jahanbakhsh">
+<meta property="og:title" content="Levelized cost calculator for wind, solar PV and hydrogen (LCOE, LCOH) · Mohammadreza Jahanbakhsh">
+<meta property="og:description" content="Levelized cost of electricity (LCOE) and hydrogen (LCOH) in the browser: annuity of the investment, operation and full-load hours, with published costs for 2020 to 2050 from the PyPSA technology data and the Danish Energy Agency. Every value can be changed.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://mrezajbh.dk/assets/img/photo.jpg">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48 64x64 128x128 256x256">
+<link rel="icon" href="assets/img/favicon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="alternate" type="application/atom+xml" title="Posts by Mohammadreza Jahanbakhsh" href="feed.xml">
+<link rel="preload" href="assets/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css">
+<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@type": "WebPage",
+ "@id": "https://mrezajbh.dk/tool-levelized-cost.html",
+ "url": "https://mrezajbh.dk/tool-levelized-cost.html",
+ "name": "Levelized cost of electricity and hydrogen",
+ "description": "Levelized cost of electricity (LCOE) and hydrogen (LCOH) in the browser: annuity of the investment, operation and full-load hours, with published costs for 2020 to 2050 from the PyPSA technology data and the Danish Energy Agency. Every value can be changed.",
+ "isPartOf": {
+  "@type": "WebSite",
+  "@id": "https://mrezajbh.dk/#website",
+  "name": "Mohammadreza Jahanbakhsh",
+  "url": "https://mrezajbh.dk/"
+ },
+ "mainEntity": {
+  "@type": "Person",
+  "@id": "https://mrezajbh.dk/#person",
+  "name": "Mohammadreza Jahanbakhsh",
+  "url": "https://mrezajbh.dk/"
+ }
+}</script>
+<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "Tools",
+   "item": "https://mrezajbh.dk/tools.html"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "Levelized cost of electricity and hydrogen"
+  }
+ ]
+}</script>
+</head>
+<body data-page="tool" data-id="levelized-cost">
+<a class="skip" href="#main">Skip to content</a>
+<header class="hdr" id="hdr"><!--pre--><div class="in">
+ <a class="logo" href="index.html" aria-label="Mohammadreza Jahanbakhsh, home page"><img src="assets/img/favicon.svg" alt="" width="36" height="36"><span class="fn">Mohammadreza Jahanbakhsh</span><span class="sn">M. Jahanbakhsh</span></a>
+ <nav class="nav" id="nav" aria-label="Main"><a href="index.html" class="home">Home</a><a href="research.html">Research</a><a href="projects.html">Projects</a><a href="tools.html" aria-current="page">Tools</a><a href="publications.html">Publications</a><a href="literature.html">Literature</a><a href="designs.html">CAD lab</a><a href="posts.html">Posts</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="cv.html">CV</a></nav>
+ <button class="mode" type="button" aria-label="Switch between light and dark"><svg class="moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.6 12.2A7 7 0 0 1 7.8 3.4a7 7 0 1 0 8.8 8.8Z"></path></svg><svg class="sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.6"></circle><path d="M10 1.8v2M10 16.2v2M1.8 10h2M16.2 10h2M4.2 4.2l1.4 1.4M14.4 14.4l1.4 1.4M4.2 15.8l1.4-1.4M14.4 5.6l1.4-1.4"></path></svg></button>
+ <button class="menu" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menu"><span></span><span></span><span></span></button>
+</div><!--/pre--></header>
+<main id="main">
+<header class="page-hd"><div class="wrap">
+ <a class="tl-up" href="tools.html"><svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg> All tools</a>
+ <h1>Levelized cost of electricity and hydrogen</h1>
+ <p class="lede">What a MWh of electricity from wind turbines or solar PV costs, and a kg of hydrogen from an electrolyzer fed by them, when the investment is spread over the lifetime. The sliders start at published costs for 2020 to 2050.</p>
+</div></header>
+<div class="sec tight"><div class="wrap">
+ <div class="tl" id="tool" data-tool="cost" data-live><p class="tl-wait">The calculator loads here. It needs JavaScript.</p></div>
+ <div class="tl-more">
+<section class="wide" id="method"><h2>How it is computed</h2>
+ <p>The investment <i>I</i> of a plant is paid in <i>n</i> equal yearly amounts, one for each year of its lifetime. At the discount rate <i>r</i>, these amounts are worth the investment today when each of them is the share <i>a</i> of it. This share is the annuity factor, also called the capital recovery factor:</p>
+ <div class="mdl-eq"><div class="eq"><math displaystyle="true"><mi>a</mi><mo>=</mo><mfrac><mrow><mi>r</mi></mrow><mrow><mn>1</mn><mo>−</mo><msup><mrow><mrow><mo>(</mo><mn>1</mn><mo>+</mo><mi>r</mi><mo>)</mo></mrow></mrow><mrow><mo>−</mo><mi>n</mi></mrow></msup></mrow></mfrac></math></div></div>
+ <p>One MWh of output then costs</p>
+ <div class="mdl-eq"><div class="eq"><math displaystyle="true"><mi>c</mi><mo>=</mo><mfrac><mrow><mi>I</mi><mrow><mo>(</mo><mi>a</mi><mo>+</mo><mi>f</mi><mo>)</mo></mrow></mrow><mrow><mi>h</mi><mi>η</mi></mrow></mfrac><mo>+</mo><mi>v</mi><mo>+</mo><mfrac><mrow><mi>p</mi></mrow><mrow><mi>η</mi></mrow></mfrac></math></div></div>
+ <p><i>f</i> is the fixed operation and maintenance of a year as a share of the investment, and <i>v</i> the variable operation and maintenance per MWh. <i>h</i> is the number of full-load hours: the energy of a year divided by the capacity, or 8,760 times the capacity factor. With <i>I</i> per MW, <i>c</i> is the cost per MWh. For wind turbines and solar PV, <i>η</i> = 1 and <i>p</i> = 0.</p>
+ <p>For the electrolyzer, <i>I</i> counts per MW of electricity, <i>η</i> is the share of the electricity that leaves as hydrogen, on the lower heating value, and <i>p</i> is the price of the electricity. A kg of hydrogen holds 33.32 kWh on the lower heating value: the heat of H<sub>2</sub> + ½ O<sub>2</sub> → H<sub>2</sub>O (gas) at 25 °C, from the data of the <a href="tool-reaction-equilibrium.html">equilibrium tool</a>. With it the page turns the cost per MWh into the cost per kg.</p>
+ <p>This is the simple levelized cost as the National Laboratory of the Rockies defines it for its calculator (source 3), and it is how the energy system model PyPSA-Eur turns the same cost data into yearly costs (source 4).</p></section>
+<section class="wide" id="data"><h2>Where the sliders start</h2>
+ <p>The sliders start at the values of the PyPSA technology data, version 0.16.0: a table of costs, lifetimes and efficiencies for 2020 to 2050 that energy system models use. The table names the source of each value, mostly the data sheets of the Danish Energy Agency, and the page prints that source next to each value. Money is in EUR of 2025.</p>
+ <p>The full-load hours are those of the same data sheets, which describe new plants at Danish sites. The discount rate starts at 7% a year, the rate that PyPSA-Eur uses where the table gives none.</p>
+ <p>For hydrogen, the price of electricity and the full-load hours start at those of the source you pick, as if the electrolyzer were as large as the wind or solar plant and took all its electricity. With a grid connection or a storage they differ, and the sliders are there for that.</p></section>
+<section class="wide" id="checks"><h2>Checks</h2>
+ <div class="lc-tw"><table class="lc-t"><caption class="vh">How this tool was checked</caption><thead><tr><th scope="col">What</th><th scope="col">Compared with</th><th scope="col">Result</th></tr></thead><tbody><tr><th scope="row">Annuity factor</th><td><a href="https://github.com/PyPSA/PyPSA/blob/master/pypsa/costs.py">the 3 examples in the documentation of PyPSA</a></td><td>the same in all printed digits (0.0858, 0.0500, 0.0402)</td></tr><tr><th scope="row">Payments of the annuity, discounted to today</th><td>the investment, for 1,680 pairs of rate (0.5 to 15%) and lifetime (5 to 60 years)</td><td>largest difference 3.1 · 10<sup>−15</sup> of the investment</td></tr><tr><th scope="row">Annuity factor</th><td><a href="https://www.nlr.gov/analysis/tech-lcoe-documentation">the capital recovery factor as the National Laboratory of the Rockies writes it, same pairs</a></td><td>largest difference 2.4 · 10<sup>−14</sup></td></tr><tr><th scope="row">Yearly cost of wind turbines per MW, with the rate of interest of my ammonia model</th><td><a href="tool-ammonia-plant.html">that model, a linear program in Python with the same cost data: 16 runs</a></td><td>largest difference 0.009%</td></tr><tr><th scope="row">Yearly cost of electrolyzers per MW, same rate</th><td><a href="tool-ammonia-plant.html">the same model: 8 runs with the electrolyzer cost of the cost data</a></td><td>largest difference 0.005%</td></tr><tr><th scope="row">Lower heating value of hydrogen, 33.32 kWh per kg from the thermodynamic data of this site</th><td>electricity per kg times hydrogen output in data sheet 86 of the Danish Energy Agency, 5 years: 33.30 kWh per kg</td><td>0.06% apart</td></tr><tr><th scope="row">Years between two years of a data sheet (2025, 2035, 2045)</th><td>the mean of the neighbouring years, 21 values of investment, variable cost and lifetime in the cost data</td><td>largest difference 3.0 · 10<sup>−5</sup>: the cost data fill these years with the mean, and so does this page for the full-load hours</td></tr></tbody></table></div>
+ <p class="note">The checks are public and run again with every change of this website: <a href="https://github.com/mrezajbh/mrezajbh.github.io/tree/main/tests">tests on GitHub</a>.</p></section>
+<section id="limits"><h2>Limits</h2><ul>
+ <li>This is a simple levelized cost. It leaves out taxes, the way a plant is financed, the construction time, the loss of output with age, the replacement of electrolyzer stacks and the end of life.</li>
+ <li>Every year of the lifetime has the same output and the same prices.</li>
+ <li>The cost data are estimates for new plants, and the data sheets describe Danish sites. At another site the full-load hours differ.</li>
+ <li>For hydrogen, compression, storage, water and a grid connection are not counted. The investment of the electrolyzer comes from another source than its efficiency and lifetime; the table on the page names both.</li>
+ <li>The cost data give no variable cost for solar PV and for the electrolyzer, and the page counts none.</li>
+ <li>Solar PV counts per kW at the grid side; the data sheets assume 1.25 kW of panels for each of them.</li>
+ <li>Wind turbines at sea are left out: their row in the cost data does not hold the grid connection.</li></ul></section>
+<section id="sources"><h2>Sources</h2><ol>
+ <li>Costs, lifetimes and efficiencies: <a href="https://doi.org/10.5281/zenodo.24315236">PyPSA technology data, version 0.16.0</a>, files <a href="https://github.com/PyPSA/technology-data/tree/v0.16.0/outputs">outputs/costs_2020.csv to costs_2050.csv</a>.</li>
+ <li>Full-load hours, and the data sheet of the electrolysis for the check: Danish Energy Agency, data sheets as distributed with source 1, files technology_data_for_el_and_dh.xlsx and data_sheets_for_renewable_fuels.xlsx in <a href="https://github.com/PyPSA/technology-data/tree/v0.16.0/inputs">inputs</a>.</li>
+ <li>National Laboratory of the Rockies, <a href="https://www.nlr.gov/analysis/tech-lcoe-documentation">Simple Levelized Cost of Energy (LCOE) Calculator Documentation</a>, as updated on 6 December 2025.</li>
+ <li>PyPSA, function <a href="https://github.com/PyPSA/PyPSA/blob/master/pypsa/costs.py">pypsa.costs.annuity</a>; PyPSA-Eur, version 2026.11.1, <a href="https://github.com/PyPSA/pypsa-eur/blob/v2026.11.1/scripts/process_cost_data.py">scripts/process_cost_data.py</a> and the discount rate in <a href="https://github.com/PyPSA/pypsa-eur/blob/v2026.11.1/config/config.default.yaml">config/config.default.yaml</a>.</li>
+ <li>Heat of reaction of hydrogen with oxygen: GRI-Mech 3.0, as in the <a href="tool-reaction-equilibrium.html#sources">equilibrium tool</a>.</li></ol></section>
+<section class="wide" id="related"><h2>Where these costs are used on this site</h2>
+ <ul class="tl-rel"><li><a href="project-renewable-ammonia-denmark-tea.html">Techno-economic analysis of renewable ammonia production in Denmark</a></li><li><a href="tool-ammonia-plant.html">Explorer: a wind and solar ammonia plant sized with the same cost data</a></li><li><a href="index.html?unit=plant#bench">Calculator: wind and solar to fuel</a></li><li><a href="index.html?unit=pem#bench">Calculator: PEM electrolyzer</a></li></ul></section>
+ </div>
+</div></div>
+</main>
+<footer class="ftr" id="ftr"><!--pre--><div class="wrap in">
+ <div><b>Mohammadreza Jahanbakhsh</b><br>PhD Fellow, University of Southern Denmark (SDU)<br>Sønderborg, Denmark</div>
+ <nav aria-label="Footer"><a href="index.html">Home</a><a href="research.html">Research</a><a href="projects.html">Projects</a><a href="tools.html">Tools</a><a href="publications.html">Publications</a><a href="literature.html">Literature</a><a href="designs.html">CAD lab</a><a href="posts.html">Posts</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="cv.html">CV</a></nav>
+ <nav aria-label="Profiles"><a href="https://www.linkedin.com/in/mohammadreza-jahanbakhsh-9972001a7" rel="me noopener">LinkedIn</a><a href="https://scholar.google.com/citations?user=gFLbyOYAAAAJ&amp;hl=en" rel="me noopener">Google Scholar</a><a href="https://orcid.org/0000-0001-5876-6189" rel="me noopener">ORCID</a><a href="https://www.researchgate.net/profile/Mohammad-Jahanbakhsh-2" rel="me noopener">ResearchGate</a><a href="https://github.com/mrezajbh" rel="me noopener">GitHub</a></nav>
+ <div class="fine">© 2026 Mohammadreza Jahanbakhsh. The CAD models are converted from the original STEP assemblies. Pictures rendered with Blender, live 3D with three.js.</div>
+</div><!--/pre--></footer>
+<script type="module" src="assets/js/site.js"></script>
+<script type="module" src="assets/js/tools.js"></script>
+</body>
+</html>

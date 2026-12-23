@@ -89,6 +89,7 @@ The home page loads `assets/js/bench.js` when the panel comes near the screen. `
 - `src/tools/equilibrium.js`: chemical equilibrium of an ideal gas with pure solids by minimising the Gibbs energy, and the standard values of a reaction. No page code, so the tests can load it.
 - `src/tools/equilibrium-ui.js`: the page "Reaction equilibrium" with its 12 reaction systems (`SYSTEMS`).
 - `src/tools/plant-ui.js`: the page "Ammonia plant explorer". It computes nothing: it shows 24 stored runs of my sizing model (`assets/data/ammonia-plant.json`, and the year of each run in daily sums in `assets/data/ammonia-plant/`). The model is the notebook `Untitled104.ipynb` in `mrezajbh/mrezajbh`. The weather files of Renewables.ninja (CC BY-NC 4.0) are not in this repository.
+- `src/tools/cost.js`: the annuity of an investment and the levelized cost of a unit of output. No page code. `src/tools/cost-ui.js`: the page "Levelized cost of electricity and hydrogen". Its sliders start at published values in `assets/data/levelized-cost.json`, which `tests/reference/technology_data.py` reads from the PyPSA technology data, version 0.16.0 (doi:10.5281/zenodo.24315236), and from the data sheets of the Danish Energy Agency in it. Each value keeps the source that the data name for it.
 - `src/tools/ui.js`: what the tool pages share: number formats, form fields, the line chart with guide, tooltip and keyboard arrows, tables, the link that keeps the inputs, and the CSV download.
 
 Rebuild after editing:
@@ -104,6 +105,7 @@ Every tool page has a table "Checks": what was compared, with what, and the resu
 
 - `tests/checks.mjs` computes them and `npm run checks` stores them in `assets/data/checks.json`, from where the pages take them.
 - `npm test` (Node 22, no packages needed) fails if a value is over its limit, if the stored file is out of date, if one of the 12 reaction systems does not converge somewhere in its range, or if an input without an answer is accepted. GitHub runs it after every change (`.github/workflows/tests.yml`).
+- The checks of the levelized cost use the examples in the documentation of PyPSA, the stored runs of my ammonia model (a linear program in Python with the same cost data) and data sheet 86 of the Danish Energy Agency.
 - `tests/data/equilibrium-cantera.json`: 1,100 reference states computed with Cantera by `tests/reference/cantera_equilibrium.py`. `tests/data/janaf.json`: formation values of five species from the NIST-JANAF tables, with the address of each table.
 
 Rule for every tool: equations and data come from a source that is named on the page, nothing is fitted, and what a tool cannot say stands under "Limits".

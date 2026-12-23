@@ -7,6 +7,7 @@ import fs from "node:fs";
 import {fileURLToPath} from "node:url";
 import {equilibrium, reaction, gRT, R, P_REF} from "../src/tools/equilibrium.js";
 import {SPECIES} from "../src/tools/thermo.js";
+import {annuity, levelized, fromTable, LHV_H2} from "../src/tools/cost.js";
 
 const here = f => fileURLToPath(new URL(f, import.meta.url));
 const json = f => JSON.parse(fs.readFileSync(here(f), "utf8"));
@@ -104,7 +105,49 @@ function nullVector(names, elements, rnd) {
 }
 const dot = (a, b) => a.reduce((t, x, i) => t + x * b[i], 0);
 
-export const allChecks = () => ({"reaction-equilibrium": equilibriumChecks(), "ammonia-plant": plantChecks()});
+/* ---------- the page "Levelized cost" ---------- */
+// the examples in the documentation of pypsa.costs.annuity: rate, lifetime and the digits printed there
+const PYPSA = [[0.07, 25, "0.0858"], [0, 20, "0.05"], [-0.02, 20, "0.040"]];
+const NOTEBOOK_RATE = 0.075;   // the rate of interest of my ammonia notebook, whose runs with published costs use the same cost table
+
+export function costChecks() {
+  const D = json("../assets/data/levelized-cost.json"), A = json("../assets/data/ammonia-plant.json"), at = y => D.years.indexOf(y);
+  const miss = PYPSA.filter(([r, n, digits]) => !annuity(r, n).toFixed(12).startsWith(digits)).length;
+  // the payments of an annuity, discounted to today, are worth the investment; and the factor as the National Laboratory of the Rockies writes it
+  let worth = 0, crf = 0, pairs = 0;
+  for (let r = 0.005; r < 0.1501; r += 0.005) for (let n = 5; n <= 60; n++) {
+    const a = annuity(r, n); let pv = 0; for (let t = 1; t <= n; t++) pv += a / (1 + r) ** t;
+    worth = Math.max(worth, Math.abs(pv - 1)); crf = Math.max(crf, Math.abs(r * (1 + r) ** n / ((1 + r) ** n - 1) / a - 1)); pairs++;
+  }
+  // the cost table fills the years between two years of a data sheet with the mean of the neighbours
+  let mean = 0, filled = 0;
+  for (const [k, rows] of [["wind", ["investment", "VOM", "lifetime"]], ["pv", ["investment", "lifetime"]], ["pv-tracking", ["investment", "lifetime"]]]) for (const row of rows) for (const y of [2025, 2035, 2045]) {
+    const v = D.tech[k][row].values; mean = Math.max(mean, Math.abs((v[at(y - 5)] + v[at(y + 5)]) / 2 / v[at(y)] - 1)); filled++;
+  }
+  // the heating value of hydrogen behind the efficiency of the electrolysis: electricity per kg times the hydrogen output of the data sheet
+  const S = D.sheet86, sheet = S.years.map((_, i) => S.electricity_kwh_per_kg[i] * S.hydrogen_output_percent[i] / 100), lhv = Math.max(...sheet.map(v => Math.abs(LHV_H2 / v - 1)));
+  // my ammonia model, a linear program in Python, with the same cost table for 2030: yearly cost of a part divided by its size
+  let wind = 0, cell = 0, windRuns = 0, cellRuns = 0;
+  const W = fromTable(D.tech.wind, at(2030)), E = fromTable(D.tech.electrolysis, at(2030));
+  for (const s of ["p692", "p1886"]) for (const d of A.days) {
+    const r = A.runs[s][d], year = json(`../assets/data/ammonia-plant/${s}-${d}.json`), hours = year.wind.reduce((a, b) => a + b, 0) / r.sizes[0];
+    const here = levelized({...W, rate: NOTEBOOK_RATE, hours}).yearly + W.vom * hours / 1000;       // EUR per kW and year, with the variable cost on all wind power
+    wind = Math.max(wind, Math.abs(here / (1000 * r.parts[0] / r.sizes[0]) - 1)); windRuns++;
+    if (s === "p1886") { cell = Math.max(cell, Math.abs(levelized({...E, rate: NOTEBOOK_RATE, hours: 8760}).yearly / (1000 * r.parts[2] / r.sizes[2]) - 1)); cellRuns++; }
+  }
+  const pct = (v, n = 2) => (100 * v).toFixed(n) + "%";
+  return [
+    {id: "pypsa", what: "Annuity factor", against: `the ${PYPSA.length} examples in the documentation of PyPSA`, href: "https://github.com/PyPSA/PyPSA/blob/master/pypsa/costs.py", value: miss, limit: 0, result: miss ? `${miss} examples differ` : `the same in all printed digits (${PYPSA.map(([r, n]) => annuity(r, n).toFixed(4)).join(", ")})`},
+    {id: "worth", what: "Payments of the annuity, discounted to today", against: `the investment, for ${num(pairs)} pairs of rate (0.5 to 15%) and lifetime (5 to 60 years)`, value: worth, limit: 1e-12, result: `largest difference ${sci(worth)} of the investment`},
+    {id: "crf", what: "Annuity factor", against: "the capital recovery factor as the National Laboratory of the Rockies writes it, same pairs", href: "https://www.nlr.gov/analysis/tech-lcoe-documentation", value: crf, limit: 1e-12, result: `largest difference ${sci(crf)}`},
+    {id: "wind", what: "Yearly cost of wind turbines per MW, with the rate of interest of my ammonia model", against: `that model, a linear program in Python with the same cost data: ${windRuns} runs`, href: "tool-ammonia-plant.html", value: wind, limit: 2e-4, result: `largest difference ${pct(wind, 3)}`},
+    {id: "cell", what: "Yearly cost of electrolyzers per MW, same rate", against: `the same model: ${cellRuns} runs with the electrolyzer cost of the cost data`, href: "tool-ammonia-plant.html", value: cell, limit: 2e-4, result: `largest difference ${pct(cell, 3)}`},
+    {id: "lhv", what: `Lower heating value of hydrogen, ${LHV_H2.toFixed(2)} kWh per kg from the thermodynamic data of this site`, against: `electricity per kg times hydrogen output in data sheet 86 of the Danish Energy Agency, ${S.years.length} years: ${sheet[0].toFixed(2)} kWh per kg`, value: lhv, limit: 2e-3, result: `${pct(lhv)} apart`, extra: {site: LHV_H2, sheet: sheet[0]}},
+    {id: "mean", what: "Years between two years of a data sheet (2025, 2035, 2045)", against: `the mean of the neighbouring years, ${filled} values of investment, variable cost and lifetime in the cost data`, value: mean, limit: 1e-4, result: `largest difference ${sci(mean)}: the cost data fill these years with the mean, and so does this page for the full-load hours`},
+  ];
+}
+
+export const allChecks = () => ({"reaction-equilibrium": equilibriumChecks(), "ammonia-plant": plantChecks(), "levelized-cost": costChecks()});
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const all = allChecks();
