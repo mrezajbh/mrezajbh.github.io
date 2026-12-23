@@ -101,6 +101,65 @@ export function plantChecks() {
   ];
 }
 
+// The e-methanol plant explorer shows stored runs of my corrected sizing program (Python, on GitHub): the program as it is, and a
+// what-if in which the plasma units take less electricity per tonne of CO. Its checks compare the stored numbers with the result
+// files of that repository, with each other, with the reaction of the synthesis and with the heat of the splitting of CO2.
+export function methanolPlantChecks() {
+  const A = json("../assets/data/e-methanol-plant.json"), G = json("./data/e-methanol-github.json"), sum = a => a.reduce((t, v) => t + v, 0);
+  const runs = A.sets.flatMap(s => A.days.map(d => [s, d, A.runs[s.id][d]])), n = runs.length, own = A.sets[0], what = A.sets.slice(1);
+  // the run of the program as it is with the days of the result files, figure by figure, to the digits that the page stores
+  const mine = A.runs[own.id][G.days], half = digits => 0.5 * 10 ** -digits + 1e-9;
+  const pairs = [[mine.cost, G.cost, 3], [mine.bound, G.bound, 3], [mine.capex, G.capex, 3], [mine.yearly, G.yearly, 3], [mine.methanol, G.methanol, 1], [mine.below, G.below, 0], [mine.hydrogen, G.hydrogen, 1], [mine.co, G.co, 1],
+    [mine.use.unused, G.unused / 1000, 1], ...G.sizes.map((v, i) => [mine.sizes[i], v, 1]), ...G.invest.map((v, i) => [mine.invest[i], v, 3])];
+  const figures = pairs.length + 1, differ = pairs.filter(([a, b, digits]) => !(Math.abs(a - b) <= half(digits))).length + (Math.abs(mine.wind + mine.sun - G.power / 1000) <= 0.1 + 1e-9 ? 0 : 1);
+  // CO + 2 H2 -> CH3OH: tonnes of hydrogen and of CO in a tonne of methanol, from the molar masses of the thermodynamic data of this website
+  const need = {hydrogen: 2 * SPECIES.H2.M / SPECIES.CH3OH.M, co: SPECIES.CO.M / SPECIES.CH3OH.M};
+  // CO2 -> CO + 1/2 O2 at 25 °C: the heat of the reaction in kJ/mol from the same data, and in MWh per tonne of CO (kJ/mol over g/mol is GJ/t)
+  const dH = reaction({CO2: -1, CO: 1, O2: 0.5}, 298.15).dH, split = dH / SPECIES.CO.M / 3.6, janaf = JANAF_CO2().dH;
+  let ratio = 0, parts = 0, broken = 0, rises = 0, dearer = 0, steps = 0, gap = null, daily = 0, energy = 0, power = 0, mass = 0, days = 0, plasma = 0, basis = Math.abs(A.split.energy / split - 1), worse = 0, pairsOfSets = 0;
+  for (const [s, d, r] of runs) {
+    const y = json(`../assets/data/e-methanol-plant/${s.id}-${d}.json`);
+    ratio = Math.max(ratio, Math.abs(1e6 * r.yearly / r.methanol / r.cost - 1));
+    parts = Math.max(parts, Math.abs(sum(r.parts) / r.yearly - 1), Math.abs(sum(r.invest) / r.capex - 1));
+    daily = Math.max(daily, Math.abs(sum(y.methanol) / r.methanol - 1));
+    // every day: what wind, sun and the battery give against what the plant, the battery and the part not used take. The stored sums are whole MWh.
+    y.wind.forEach((_, i) => { days++; energy = Math.max(energy, Math.abs(y.wind[i] + y.sun[i] + y.discharge[i] - y.electrolyzer[i] - y.plasma[i] - y.synthesis[i] - y.charge[i] - y.unused[i])); });
+    power = Math.max(power, Math.abs(sum(Object.values(r.use)) / (r.wind + r.sun) - 1));
+    mass = Math.max(mass, Math.abs(r.hydrogen / r.methanol / need.hydrogen - 1), Math.abs(r.co / r.methanol / need.co - 1));
+    plasma = Math.max(plasma, Math.abs(1000 * r.use.plasma / r.co / s.energy - 1));     // electricity of the plasma units over the CO of the year, against the electricity per tonne of the set
+    if (r.bound > r.cost || r.methanol < r.minimum - 0.05 || r.minimum !== A.full * (365 - d) || r.allowed !== 24 * d || r.below > r.allowed || sum(y.below) !== r.below || y.methanol.some(v => v > A.full + 0.05)) broken++;
+    if (!gap || (r.cost - r.bound) / r.cost > gap.share) gap = {eur: r.cost - r.bound, share: (r.cost - r.bound) / r.cost, days: d, set: s};
+  }
+  // a plant that keeps the rules with fewer days below full output keeps them with more days too
+  for (const s of A.sets) A.days.slice(1).forEach((d, i) => { const a = A.runs[s.id][A.days[i]], b = A.runs[s.id][d]; steps++; if (b.bound > a.bound) rises++; if (b.cost > a.cost) dearer++; });
+  // the what-if: each set takes the heat of the reaction over its efficiency, and a plant that runs with more electricity per tonne of CO runs with less too
+  for (const s of what) basis = Math.max(basis, Math.abs(s.energy * s.efficiency / split - 1));
+  A.sets.slice(1).forEach((s, i) => { for (const d of A.days) { pairsOfSets++; if (!(s.energy < A.sets[i].energy) || A.runs[s.id][d].cost > A.runs[A.sets[i].id][d].cost) worse++; } });
+  const kg = v => (1000 * v).toFixed(1), name = s => (s === own ? "my model" : `${Math.round(100 * s.efficiency)}% efficiency`);
+  return [
+    {id: "github", what: `Cost, lower bound, investment, sizes, methanol, hydrogen, CO, hours and electricity of the run of my model with ${G.days} days`, against: "the result files of the corrected model on GitHub", href: G.source, value: differ, limit: 0,
+      result: differ ? `${differ} of ${figures} figures differ` : `all ${figures} figures the same, to the digits that this page stores (cost ${num(mine.cost)} EUR per tonne)`},
+    {id: "ratio", what: "Cost per tonne", against: `yearly cost divided by the methanol of the year, in all ${n} runs`, value: ratio, limit: 1e-5, result: `largest difference ${sci(ratio)} of the cost`},
+    {id: "parts", what: "Parts of the cost and of the investment", against: `their sums against the yearly cost and the investment, in all ${n} runs`, value: parts, limit: 1e-5, result: `largest difference ${sci(parts)}`},
+    {id: "rules", what: "Rules of a run", against: `lower bound not above the cost, methanol of the year not below the amount asked, never more than ${num(A.full)} t a day, not more hours below full output than allowed: all ${n} runs`, value: broken, limit: 0, result: broken ? `${broken} runs break a rule` : "no run breaks a rule"},
+    {id: "gap", what: "Cost of the plant found", against: `the cost that no plant can go below under the same rules, in all ${n} runs`, value: 100 * gap.share, limit: 0.5, result: `at most ${(100 * gap.share).toFixed(2)}% above it (${gap.eur.toFixed(2)} EUR per tonne, ${name(gap.set)} with ${gap.days} days)`,
+      extra: {eur: gap.eur, percent: 100 * gap.share, days: gap.days, own: A.days.reduce((m, d) => Math.max(m, A.runs[own.id][d].cost - A.runs[own.id][d].bound), 0)}},
+    {id: "bound", what: "Lower bound with more days below full output", against: `the lower bound with fewer days, ${steps} steps`, value: rises, limit: 0, result: rises ? `it rises in ${rises} steps` : "it never rises"},
+    {id: "steps", what: "Plant found with more days below full output", against: `the plant found with fewer days, which keeps the same rules: ${steps} steps`, value: dearer, limit: 0, result: dearer ? `dearer in ${dearer} steps` : `cheaper in all ${steps} steps`},
+    {id: "mass", what: "Hydrogen and CO made per tonne of methanol", against: "the reaction CO + 2 H2 → CH3OH, from molar masses", value: 100 * mass, limit: 1,
+      result: `${kg(mine.hydrogen / mine.methanol)} kg of hydrogen and ${kg(mine.co / mine.methanol)} kg of CO in the runs; the reaction takes ${kg(need.hydrogen)} and ${kg(need.co)} kg (largest difference ${(100 * mass).toFixed(2)}%)`,
+      extra: {hydrogen: 100 * (mine.hydrogen / mine.methanol / need.hydrogen - 1), co: 100 * (mine.co / mine.methanol / need.co - 1)}},
+    {id: "split", what: `Heat of the reaction CO2 → CO + ½ O2 at 25 °C from the thermodynamic data of this website, ${dH.toFixed(2)} kJ/mol or ${split.toFixed(3)} MWh per tonne of CO`, against: `NIST-JANAF enthalpies of formation of CO and CO2: ${janaf.toFixed(3)} kJ/mol`, href: "https://janaf.nist.gov",
+      value: Math.abs(dH - janaf), limit: 0.05, result: `${Math.abs(dH - janaf).toFixed(3)} kJ/mol apart`, extra: {kJ: dH, MWh: split, own: 100 * split / own.energy, ownEnergy: own.energy}},
+    {id: "whatif", what: `Electricity of the plasma units per tonne of CO in the ${what.length} settings of the what-if`, against: "that heat of reaction divided by the energy efficiency of the setting", value: basis, limit: 1e-9, result: `largest difference ${sci(basis)}`},
+    {id: "plasma", what: "Electricity of the plasma units over the CO of the year", against: `the electricity per tonne of CO of the setting (${own.energy} MWh in my model), in all ${n} runs`, value: plasma, limit: 1e-4, result: `largest difference ${sci(plasma)}`},
+    {id: "better", what: "Cost with less electricity per tonne of CO", against: `the cost with more, same days: ${pairsOfSets} pairs of runs. A plant that runs with more runs with less too`, value: worse, limit: 0, result: worse ? `dearer in ${worse} pairs` : `cheaper in all ${pairsOfSets} pairs`},
+    {id: "power", what: "Electricity of the year by use", against: `wind and sun of the year, in all ${n} runs`, value: power, limit: 1e-4, result: `largest difference ${sci(power)}`},
+    {id: "energy", what: "Electricity of each day", against: `what the plant, the battery and the part not used take on that day: ${num(days)} days in ${n} runs`, value: energy, limit: 4, result: `largest difference ${energy} MWh (the daily sums are stored as whole MWh)`},
+    {id: "daily", what: "The year in daily sums", against: `methanol of the 365 days against the methanol of the year, in all ${n} runs`, value: daily, limit: 1e-3, result: `largest difference ${sci(daily)}`},
+  ];
+}
+
 // a random vector d with (element matrix)^T d = 0: a combination of reactions between the named species
 function nullVector(names, elements, rnd) {
   const A = names.map(k => elements.map(e => SPECIES[k].el[e] || 0)), d = names.map(() => rnd() - 0.5), E = elements.length;
@@ -480,7 +539,7 @@ export function methanolLimitChecks() {
   ];
 }
 
-export const allChecks = () => ({"reaction-equilibrium": equilibriumChecks(), "ammonia-plant": plantChecks(), "levelized-cost": costChecks(), "gas-compression": gasChecks(), "methanol-limit": methanolLimitChecks(),
+export const allChecks = () => ({"reaction-equilibrium": equilibriumChecks(), "ammonia-plant": plantChecks(), "e-methanol-plant": methanolPlantChecks(), "levelized-cost": costChecks(), "gas-compression": gasChecks(), "methanol-limit": methanolLimitChecks(),
   "wind-solar-fuel": windSolarChecks(), "pem-electrolyzer": electrolyzerChecks(), "pem-fuel-cell": fuelCellChecks(), "microwave-plasma-co2": microwaveChecks(),
   "gliding-arc-co2": glidingArcChecks(), "dbd-plasma-ammonia": dbdChecks(), "co2-capture-minimum-work": captureChecks()});
 

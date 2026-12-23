@@ -1,11 +1,10 @@
 // The page "Ammonia plant explorer": 24 runs of my corrected sizing model for a wind and solar ammonia plant in Denmark.
 // Nothing is computed here: the runs are read from assets/data/ammonia-plant.json, and the year of one run from its own file.
-import {S, chart, slider, setSlider, tiles, table, download, copyLink, readState, writeState, sig, fix, esc} from "./ui.js";
+import {S, chart, yearChart, MONTH, START, dayName, area, band, steps, slider, setSlider, tiles, table, download, copyLink, readState, writeState, sig, fix, esc} from "./ui.js";
 
 const PART = ["Wind turbines", "Solar PV", "Electrolyzers", "Battery", "Hydrogen tank", "Ammonia synthesis", "Air separation"];
 const UNIT = ["MW", "MW", "MW", "MWh", "t"], COLOUR = i => `var(--s${i + 1})`;
-const MONTH = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"], START = [0, 31, 59, 90, 120, 151, 181, 212, 243, 273, 304, 334, 365];
-const date = d => { const m = START.findIndex(s => s > d) - 1; return `${d - START[m] + 1} ${MONTH[m]} 2018`; };
+const date = d => dayName(d, 2018);
 
 export async function mount(el) {
   let A;
@@ -34,7 +33,7 @@ export async function mount(el) {
   // a plant found with fewer days below full output keeps the rules of this run too: the cheapest of them, if it costs less
   const cheaper = (s, i) => { let b = null; for (let j = 0; j < i; j++) if (run(s, j).cost < run(s, i).cost && (b == null || run(s, j).cost < run(s, b).cost)) b = j; return b; };
   const year = async (s, d) => { const k = `${s.id}-${d}`; if (!years.has(k)) years.set(k, fetch(`assets/data/ammonia-plant/${k}.json`).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })); return years.get(k); };
-  let Y = null, drawYear;
+  let Y = null;
 
   function figures() {
     const r = run(), d = days[at], cur = money(set);
@@ -53,7 +52,7 @@ export async function mount(el) {
     $("n3").textContent = `${cur} per tonne, yearly cost of each part divided by the ammonia made`;
     $("bar").setAttribute("aria-label", `Stacked bar: ${per.map((v, i) => `${PART[i]} ${fix(v)}`).join(", ")} ${cur} per tonne`);
     $("bar").innerHTML = per.map((v, i) => `<i style="--c:${COLOUR(i)};flex:${v} 0 0" title="${PART[i]}: ${fix(v)} ${cur} per tonne"></i>`).join("");
-    $("t2").innerHTML = table("Cost per tonne of ammonia by part of the plant", ["Part", `${cur} per tonne`, "Share"], [...per.map((v, i) => [`<i class="sw" style="--c:${COLOUR(i)}"></i>${PART[i]}`, fix(v, 1), fix(100 * v / total, 1) + "%"]), ["Sum", fix(total, 1), "100%"]], "pl-parts", true);
+    $("t2").innerHTML = table("Cost per tonne of ammonia by part of the plant", ["Part", `${cur} per tonne`, "Share"], [...per.map((v, i) => [`<i class="sw" style="--c:${COLOUR(i)}"></i>${PART[i]}`, fix(v, 1), fix(100 * v / total, 1) + "%"]), ["Sum", fix(total, 1), "100%"]], "pl-parts pl-hang", true);
     writeState({c: set.id === sets[0].id ? "" : set.id, d: d === 30 ? "" : d});
   }
   const chart1 = ({small}) => {
@@ -67,51 +66,19 @@ export async function mount(el) {
   const draw1 = chart($("c1"), "Line chart: cost of ammonia per tonne against the days below full output, with the lower bound", chart1, x => { at = days.indexOf(x); iD.value = at; update(); });
 
   /* the year in four panels over the same days: power, ammonia, hydrogen in the tank, charge of the battery */
-  function yearChart(box) {
-    box.innerHTML = '<svg class="lc-svg" role="img" tabindex="0" aria-label="Four charts over the 365 days of 2018: power from wind and sun and power used by the electrolyzers, ammonia made, hydrogen in the tank, and charge of the battery"></svg><div class="b-tt" hidden></div>';
-    const svg = box.firstChild, tt = box.lastChild; let g, hot = null, over;
-    function draw() {
-      const W = Math.round(box.clientWidth); if (W < 160 || !Y) return;
-      const small = W < 520, x0 = small ? 44 : 54, x1 = W - 8, ph = small ? 92 : 108, gap = 44, sx = d => x0 + (d + 0.5) / 365 * (x1 - x0), r = run();
-      const P = [
-        {name: "Power per day (GWh)", top: Math.max(...Y.wind.map((v, i) => v + Y.solar[i])) / 1000, draw: (sy, G) => { const up = Y.wind.map((v, i) => (v + Y.solar[i]) / 1000), w = Y.wind.map(v => v / 1000);
-          G.append(S("path", {d: area(w.map((v, i) => [sx(i), sy(v)]), sy(0)), style: "fill:var(--s1)"}), S("path", {d: band(up.map((v, i) => [sx(i), sy(v)]), w.map((v, i) => [sx(i), sy(v)])), style: "fill:var(--s2)"}),
-            S("path", {class: "ln thin", style: "stroke:var(--ink)", d: "M" + Y.electrolyzer.map((v, i) => sx(i).toFixed(1) + "," + sy(v / 1000).toFixed(1)).join("L")})); }},
-        {name: "Ammonia per day (t)", top: 1500, draw: (sy, G) => G.append(S("path", {d: steps(Y.ammonia.map((v, i) => [sx(i), sy(v)]), sy(0), (x1 - x0) / 365), style: "fill:var(--ink);opacity:.82"}))},
-        {name: "Hydrogen in the tank (t)", top: r.sizes[4], draw: (sy, G) => G.append(S("path", {d: band(Y.tank.map((v, i) => [sx(i), sy(v[1])]), Y.tank.map((v, i) => [sx(i), sy(v[0])])), style: "fill:var(--s5)"}))},
-        {name: "Charge of the battery (MWh)", top: r.sizes[3], draw: (sy, G) => G.append(S("path", {d: band(Y.battery.map((v, i) => [sx(i), sy(v[1])]), Y.battery.map((v, i) => [sx(i), sy(v[0])])), style: "fill:var(--s4)"}))}];
-      const H = P.length * (ph + gap) + 8; svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.setAttribute("width", W); svg.setAttribute("height", H);
-      const grid = S("g", {class: "gr"}), marks = S("g"); g = {W, H, x0, x1, sx, rows: []};
-      P.forEach((p, k) => {
-        const y1 = k * (ph + gap) + 24, y0 = y1 + ph, nice = niceTop(p.top), sy = v => y0 - v / nice * ph; g.rows.push({y0, y1});
-        for (const v of [0, nice / 2, nice]) grid.append(S("line", {x1: x0, x2: x1, y1: sy(v), y2: sy(v), class: v ? null : "ax"}), S("text", {x: x0 - 8, y: sy(v), dy: ".32em", "text-anchor": "end"}, sig(v, 3)));
-        grid.append(S("text", {class: "at", x: 0, y: y1 - 10}, p.name));
-        START.slice(0, 12).forEach((d, m) => grid.append(S("line", {x1: sx(d - 0.5), x2: sx(d - 0.5), y1: y0, y2: y0 + 4}), ...(k === P.length - 1 || !small ? [S("text", {x: sx(d + 14), y: y0 + 17, "text-anchor": "middle"}, small ? MONTH[m][0] : MONTH[m])] : [])));
-        p.draw(sy, marks);
-      });
-      over = S("g", {class: "hov", visibility: "hidden"}); svg.replaceChildren(grid, marks, over); if (hot != null) point(hot);
-    }
-    const off = () => { hot = null; tt.hidden = true; over?.setAttribute("visibility", "hidden"); };
-    function point(d) {
-      hot = d; const x = g.sx(d); over.replaceChildren(...g.rows.map(r => S("line", {x1: x, x2: x, y1: r.y1, y2: r.y0}))); over.setAttribute("visibility", "visible");
-      const row = (c, b, t) => `<div class="r"><i style="--c:${c}"></i><b>${b}</b><span>${t}</span></div>`;
-      tt.innerHTML = `<p class="x">${date(d)}</p>${row("var(--s1)", sig(Y.wind[d] / 1000, 3) + " GWh", "wind")}${row("var(--s2)", sig(Y.solar[d] / 1000, 3) + " GWh", "sun")}${row("var(--ink)", sig(Y.electrolyzer[d] / 1000, 3) + " GWh", "used by the electrolyzers")}${Y.curtailed[d] ? row("var(--axis)", sig(Y.curtailed[d] / 1000, 3) + " GWh", "not used") : ""}${row("var(--ink)", fix(Y.ammonia[d]) + " t", "ammonia")}${row("var(--s5)", `${fix(Y.tank[d][0])}–${fix(Y.tank[d][1])} t`, "hydrogen in the tank")}${row("var(--s4)", `${fix(Y.battery[d][0])}–${fix(Y.battery[d][1])} MWh`, "in the battery")}`;
-      tt.hidden = false; tt.style.left = "0px"; const k = svg.getBoundingClientRect().width / g.W, w = tt.offsetWidth, X = x * k;
-      tt.style.left = Math.max(4, X + 16 + w <= box.clientWidth - 4 ? X + 16 : X - 16 - w) + "px"; tt.style.top = "28px";
-    }
-    const where = ev => { const r = svg.getBoundingClientRect(), x = (ev.clientX - r.left) / r.width * g.W; return x < g.x0 - 10 || x > g.x1 + 10 ? null : Math.max(0, Math.min(364, Math.floor((x - g.x0) / (g.x1 - g.x0) * 365))); };
-    const near = ev => { if (!g) return; const d = where(ev); d == null ? off() : d !== hot && point(d); };
-    svg.addEventListener("pointermove", near); svg.addEventListener("pointerdown", near); svg.addEventListener("pointerleave", ev => { if (ev.pointerType === "mouse") off(); }); svg.addEventListener("blur", off);
-    svg.addEventListener("keydown", ev => { if (!g) return; const i = hot ?? 0, d = hot == null ? 0 : 1, to = {ArrowRight: i + d, ArrowLeft: i - d, PageDown: i + 30, PageUp: i - 30, Home: 0, End: 364}[ev.key]; if (to != null) { ev.preventDefault(); point(Math.max(0, Math.min(364, to))); } else if (ev.key === "Escape") off(); });
-    let w = box.clientWidth; new ResizeObserver(() => { if (box.clientWidth !== w) { w = box.clientWidth; off(); draw(); } }).observe(box);
-    return () => { off(); draw(); };
-  }
-  const niceTop = v => { const m = 10 ** Math.floor(Math.log10(v)), f = v / m; return (f <= 1 ? 1 : f <= 1.5 ? 1.5 : f <= 2 ? 2 : f <= 3 ? 3 : f <= 4 ? 4 : f <= 5 ? 5 : f <= 6 ? 6 : f <= 8 ? 8 : 10) * m; };
-  const line = pts => pts.map(p => p[0].toFixed(1) + "," + p[1].toFixed(1)).join("L");
-  const area = (pts, base) => `M${pts[0][0].toFixed(1)},${base}L${line(pts)}L${pts.at(-1)[0].toFixed(1)},${base}Z`;
-  const band = (up, low) => `M${line(up)}L${line([...low].reverse())}Z`;
-  const steps = (pts, base, w) => pts.map(([x, y]) => `M${(x - w / 2).toFixed(2)},${base}V${y.toFixed(1)}h${w.toFixed(2)}V${base}Z`).join("");
-  drawYear = yearChart($("yr"));
+  const drawYear = yearChart($("yr"), "Four charts over the 365 days of 2018: power from wind and sun and power used by the electrolyzers, ammonia made, hydrogen in the tank, and charge of the battery", 2018, ({sx, day}) => {
+    if (!Y) return null;
+    const r = run(), up = Y.wind.map((v, i) => (v + Y.solar[i]) / 1000), w = Y.wind.map(v => v / 1000);
+    return {panels: [
+      {name: "Power per day (GWh)", top: Math.max(...up), draw: (sy, G) => G.append(S("path", {d: area(w.map((v, i) => [sx(i), sy(v)]), sy(0)), style: "fill:var(--s1)"}), S("path", {d: band(up.map((v, i) => [sx(i), sy(v)]), w.map((v, i) => [sx(i), sy(v)])), style: "fill:var(--s2)"}),
+        S("path", {class: "ln thin", style: "stroke:var(--ink)", d: "M" + Y.electrolyzer.map((v, i) => sx(i).toFixed(1) + "," + sy(v / 1000).toFixed(1)).join("L")}))},
+      {name: "Ammonia per day (t)", top: 1500, draw: (sy, G) => G.append(S("path", {d: steps(Y.ammonia.map((v, i) => [sx(i), sy(v)]), sy(0), day), style: "fill:var(--ink);opacity:.82"}))},
+      {name: "Hydrogen in the tank (t)", top: r.sizes[4], draw: (sy, G) => G.append(S("path", {d: band(Y.tank.map((v, i) => [sx(i), sy(v[1])]), Y.tank.map((v, i) => [sx(i), sy(v[0])])), style: "fill:var(--s5)"}))},
+      {name: "Charge of the battery (MWh)", top: r.sizes[3], draw: (sy, G) => G.append(S("path", {d: band(Y.battery.map((v, i) => [sx(i), sy(v[1])]), Y.battery.map((v, i) => [sx(i), sy(v[0])])), style: "fill:var(--s4)"}))}],
+      tip: d => [["var(--s1)", sig(Y.wind[d] / 1000, 3) + " GWh", "wind"], ["var(--s2)", sig(Y.solar[d] / 1000, 3) + " GWh", "sun"], ["var(--ink)", sig(Y.electrolyzer[d] / 1000, 3) + " GWh", "used by the electrolyzers"],
+        Y.curtailed[d] ? ["var(--axis)", sig(Y.curtailed[d] / 1000, 3) + " GWh", "not used"] : null, ["var(--ink)", fix(Y.ammonia[d]) + " t", "ammonia"],
+        ["var(--s5)", `${fix(Y.tank[d][0])}–${fix(Y.tank[d][1])} t`, "hydrogen in the tank"], ["var(--s4)", `${fix(Y.battery[d][0])}–${fix(Y.battery[d][1])} MWh`, "in the battery"]]};
+  });
 
   async function showYear() {
     const s = set, d = days[at]; $("n4").textContent = "loading";

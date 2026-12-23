@@ -1,5 +1,5 @@
-// What the tool pages share: numbers as text, form fields, a line chart with a guide, a tooltip and a table,
-// the link that keeps the inputs, and the download of a table. No model lives here.
+// What the tool pages share: numbers as text, form fields, a line chart with a guide, a tooltip and a table, the chart of a year
+// in panels, the link that keeps the inputs, and the download of a table. No model lives here.
 const NS = "http://www.w3.org/2000/svg";
 export const S = (t, a = {}, ...k) => { const x = document.createElementNS(NS, t); for (const n in a) if (a[n] != null) x.setAttribute(n, a[n]); x.append(...k); return x; };
 export const esc = s => String(s).replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
@@ -161,6 +161,51 @@ export function chart(box, label, make, pick) {
   new ResizeObserver(() => { if (box.clientWidth !== w) { w = box.clientWidth; off(); draw(); } }).observe(box);
   addEventListener("beforeprint", () => { off(); draw(); });
   return draw;
+}
+/* ---------- a year in panels over the same 365 days ----------
+ make({W, small, sx, day}) returns nothing while there is no year to draw, or {panels: [{name, top, draw(sy, G)}], tip(d): [[colour, value as text, name]]}.
+ Every panel has its own axis from 0 to a round number at or above top. sx(d) is the middle of day d (0 to 364), day the width of a day,
+ and draw adds the marks of its panel to the group G. The pointer and the keys stop at days; the tooltip names the day and the rows of tip. */
+export const MONTH = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"], START = [0, 31, 59, 90, 120, 151, 181, 212, 243, 273, 304, 334, 365];
+export const dayName = (d, year) => { const m = START.findIndex(s => s > d) - 1; return `${d - START[m] + 1} ${MONTH[m]} ${year}`; };
+const niceTop = v => { const m = 10 ** Math.floor(Math.log10(v)), f = v / m; return (f <= 1 ? 1 : f <= 1.5 ? 1.5 : f <= 2 ? 2 : f <= 3 ? 3 : f <= 4 ? 4 : f <= 5 ? 5 : f <= 6 ? 6 : f <= 8 ? 8 : 10) * m; };
+// paths of the marks: a line through points, the area under them down to base, the band between two lines, and one bar of width w per point
+export const line = pts => pts.map(p => p[0].toFixed(1) + "," + p[1].toFixed(1)).join("L");
+export const area = (pts, base) => `M${pts[0][0].toFixed(1)},${base}L${line(pts)}L${pts.at(-1)[0].toFixed(1)},${base}Z`;
+export const band = (up, low) => `M${line(up)}L${line([...low].reverse())}Z`;
+export const steps = (pts, base, w) => pts.map(([x, y]) => `M${(x - w / 2).toFixed(2)},${base}V${y.toFixed(1)}h${w.toFixed(2)}V${base}Z`).join("");
+export function yearChart(box, label, year, make) {
+  box.innerHTML = `<svg class="lc-svg" role="img" tabindex="0" aria-label="${esc(label)}"></svg><div class="b-tt" hidden></div>`;
+  const svg = box.firstChild, tt = box.lastChild; let g, P, hot = null, over;
+  function draw() {
+    const W = Math.round(box.clientWidth); if (W < 160) return;
+    const small = W < 520, x0 = small ? 44 : 54, x1 = W - 8, ph = small ? 92 : 108, gap = 44, sx = d => x0 + (d + 0.5) / 365 * (x1 - x0);
+    const made = make({W, small, sx, day: (x1 - x0) / 365}); if (!made) return;
+    P = made; const n = P.panels.length;
+    const H = n * (ph + gap) + 8; svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.setAttribute("width", W); svg.setAttribute("height", H);
+    const grid = S("g", {class: "gr"}), marks = S("g"); g = {W, H, x0, x1, sx, rows: []};
+    P.panels.forEach((p, k) => {
+      const y1 = k * (ph + gap) + 24, y0 = y1 + ph, nice = niceTop(p.top), sy = v => y0 - v / nice * ph; g.rows.push({y0, y1});
+      for (const v of [0, nice / 2, nice]) grid.append(S("line", {x1: x0, x2: x1, y1: sy(v), y2: sy(v), class: v ? null : "ax"}), S("text", {x: x0 - 8, y: sy(v), dy: ".32em", "text-anchor": "end"}, sig(v, 3)));
+      grid.append(S("text", {class: "at", x: 0, y: y1 - 10}, p.name));
+      START.slice(0, 12).forEach((d, m) => grid.append(S("line", {x1: sx(d - 0.5), x2: sx(d - 0.5), y1: y0, y2: y0 + 4}), ...(k === n - 1 || !small ? [S("text", {x: sx(d + 14), y: y0 + 17, "text-anchor": "middle"}, small ? MONTH[m][0] : MONTH[m])] : [])));
+      p.draw(sy, marks);
+    });
+    over = S("g", {class: "hov", visibility: "hidden"}); svg.replaceChildren(grid, marks, over); if (hot != null) point(hot);
+  }
+  const off = () => { hot = null; tt.hidden = true; over?.setAttribute("visibility", "hidden"); };
+  function point(d) {
+    hot = d; const x = g.sx(d); over.replaceChildren(...g.rows.map(r => S("line", {x1: x, x2: x, y1: r.y1, y2: r.y0}))); over.setAttribute("visibility", "visible");
+    tt.innerHTML = `<p class="x">${dayName(d, year)}</p>` + P.tip(d).filter(Boolean).map(([c, b, t]) => `<div class="r"><i style="--c:${c}"></i><b>${b}</b><span>${t}</span></div>`).join("");
+    tt.hidden = false; tt.style.left = "0px"; const k = svg.getBoundingClientRect().width / g.W, w = tt.offsetWidth, X = x * k;
+    tt.style.left = Math.max(4, X + 16 + w <= box.clientWidth - 4 ? X + 16 : X - 16 - w) + "px"; tt.style.top = "28px";
+  }
+  const where = ev => { const r = svg.getBoundingClientRect(), x = (ev.clientX - r.left) / r.width * g.W; return x < g.x0 - 10 || x > g.x1 + 10 ? null : Math.max(0, Math.min(364, Math.floor((x - g.x0) / (g.x1 - g.x0) * 365))); };
+  const near = ev => { if (!g) return; const d = where(ev); d == null ? off() : d !== hot && point(d); };
+  svg.addEventListener("pointermove", near); svg.addEventListener("pointerdown", near); svg.addEventListener("pointerleave", ev => { if (ev.pointerType === "mouse") off(); }); svg.addEventListener("blur", off);
+  svg.addEventListener("keydown", ev => { if (!g) return; const i = hot ?? 0, d = hot == null ? 0 : 1, to = {ArrowRight: i + d, ArrowLeft: i - d, PageDown: i + 30, PageUp: i - 30, Home: 0, End: 364}[ev.key]; if (to != null) { ev.preventDefault(); point(Math.max(0, Math.min(364, to))); } else if (ev.key === "Escape") off(); });
+  let w = box.clientWidth; new ResizeObserver(() => { if (box.clientWidth !== w) { w = box.clientWidth; off(); draw(); } }).observe(box);
+  return () => { off(); draw(); };
 }
 // round ticks for a linear axis from 0 or min to max
 export function ticks(min, max, about = 5) {

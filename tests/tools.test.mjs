@@ -6,6 +6,8 @@
 // 4. The cost data of the page "Levelized cost" are complete, and its formula behaves as it must.
 // 5. The page "Gas compression" gives a result or a reason for every setting of its sliders, and obeys the second law.
 // 6. The limit of the methanol chart of literature.html behaves as an equilibrium must, and refuses conditions without an answer.
+// 7. The data of the e-methanol plant explorer are complete, and the helpers of the year chart that both plant explorers draw with
+//    give the dates and paths they must.
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
@@ -15,6 +17,8 @@ import {SYSTEMS} from "../src/tools/equilibrium-ui.js";
 import {annuity, levelized, synthesis, ammoniaNeeds, methanolNeeds, boilerHeat, capture, chain, methanolChain, fromTable, hoursAxis, SPAN, LHV_H2} from "../src/tools/cost.js";
 import {gas, compressor} from "../src/tools/gas.js";
 import {limit as methanolLimit, lnK as methanolLnK} from "../assets/js/methanol-limit.js";
+import {dayName, line, area, band, steps, START, MONTH} from "../src/tools/ui.js";
+import {NAME as METHANOL_PARTS, USE as METHANOL_USE} from "../src/tools/methanol-plant-ui.js";
 
 const stored = JSON.parse(fs.readFileSync(new URL("../assets/data/checks.json", import.meta.url), "utf8"));
 const fresh = allChecks();
@@ -313,4 +317,45 @@ test("methanol limit: conditions without an answer are refused", () => {
   for (const [T, p, h] of [[MEOH.T[0] - 0.01, 50, 3], [MEOH.T[1] + 0.01, 50, 3], [500, 0, 3], [500, -1, 3], [500, 50, 0], [500, 50, -3], [NaN, 50, 3], [500, NaN, 3], [500, 50, NaN], [undefined, 50, 3]])
     assert.ok(Number.isNaN(methanolLimit(MEOH, T, p, h)), `${T} K, ${p} bar, ${h}`);
   assert.ok(methanolLimit(MEOH, MEOH.T[0], 50, 3) > 0 && methanolLimit(MEOH, MEOH.T[1], 50, 3) >= 0);
+});
+
+const read = path => JSON.parse(fs.readFileSync(new URL(path, import.meta.url), "utf8"));
+
+test("e-methanol plant explorer: every run has its year in daily figures, and the page names every part and use of the data", () => {
+  const A = read("../assets/data/e-methanol-plant.json"), at = k => A.parts.indexOf(k);
+  const keys = ["battery", "below", "charge", "cotank", "discharge", "electrolyzer", "h2tank", "methanol", "plasma", "sun", "synthesis", "unused", "wind"];
+  assert.deepEqual(Object.keys(METHANOL_PARTS).sort(), [...A.parts].sort());
+  let runs = 0;
+  for (const s of A.sets) for (const d of A.days) {
+    const r = A.runs[s.id][d], Y = read(`../assets/data/e-methanol-plant/${s.id}-${d}.json`), run = `${s.id}, ${d} days`; runs++;
+    assert.deepEqual(Object.keys(Y).sort(), keys, run);
+    for (const k of keys) assert.equal(Y[k].length, 365, `${run}: ${k}`);
+    for (const [k] of METHANOL_USE) assert.ok(r.use[k] >= 0, `${run}: ${k}`);
+    assert.equal(r.sizes.length, A.parts.length, run); assert.equal(r.parts.length, A.parts.length, run); assert.equal(r.invest.length, A.parts.length, run);
+    for (let i = 0; i < 365; i++) {
+      assert.ok(Y.methanol[i] >= 0 && Y.methanol[i] <= A.full + 0.05 && Y.below[i] >= 0 && Y.below[i] <= 24, `${run}, day ${i}`);
+      // a tank and the battery stay between empty and full; the levels are stored rounded
+      for (const k of ["h2tank", "cotank", "battery"]) assert.ok(Y[k][i][0] >= 0 && Y[k][i][0] <= Y[k][i][1] && Y[k][i][1] <= r.sizes[at(k)] + 0.5, `${run}, day ${i}: ${k}`);
+    }
+  }
+  assert.equal(runs, A.sets.length * A.days.length);
+});
+
+test("e-methanol plant explorer: the first set of runs is my model, and the what-if sets follow with rising efficiency and falling electricity", () => {
+  const A = read("../assets/data/e-methanol-plant.json"), [own, ...others] = A.sets;
+  assert.equal(own.efficiency, undefined);
+  assert.ok(others.length > 0 && others.every(s => s.efficiency > 0 && s.efficiency <= 1));
+  for (let i = 1; i < others.length; i++) assert.ok(others[i].efficiency > others[i - 1].efficiency && others[i].energy < others[i - 1].energy, others[i].id);
+  assert.ok(own.energy > others[0].energy);
+  assert.ok(A.days.includes(30), "the page opens with 30 days");
+});
+
+test("plant explorers: a day of the year gets its date, and the paths of the year chart are those of their points", () => {
+  assert.deepEqual([0, 30, 31, 58, 59, 364].map(d => dayName(d, 2018)), ["1 Jan 2018", "31 Jan 2018", "1 Feb 2018", "28 Feb 2018", "1 Mar 2018", "31 Dec 2018"]);
+  assert.equal(START.length, 13); assert.equal(START[12], 365); assert.equal(MONTH.length, 12);
+  const pts = [[0, 5], [10, 2], [20, 8]];
+  assert.equal(line(pts), "0.0,5.0L10.0,2.0L20.0,8.0");
+  assert.equal(area(pts, 10), "M0.0,10L0.0,5.0L10.0,2.0L20.0,8.0L20.0,10Z");
+  assert.equal(band(pts, [[0, 9], [10, 9], [20, 9]]), "M0.0,5.0L10.0,2.0L20.0,8.0L20.0,9.0L10.0,9.0L0.0,9.0Z");
+  assert.equal(steps([[5, 2]], 10, 4), "M3.00,10V2.0h4.00V10Z");
 });

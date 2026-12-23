@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f3f4f6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1114" media="(prefers-color-scheme: dark)">
+<script>(function(d){d.classList.replace("no-js","js");try{var t=localStorage.getItem("theme");if(t==="dark"||t==="light")d.dataset.theme=t}catch(e){}})(document.documentElement)</script>
+<title>Wind and solar e-methanol plant in Denmark: cost and sizes · Mohammadreza Jahanbakhsh</title>
+<meta name="description" content="Explore 56 runs of a least-cost sizing model for a wind and solar e-methanol plant in Denmark with 1,500 t a day: cost per tonne, sizes of wind, solar PV, electrolyzers, plasma units, battery, hydrogen and CO storage, the use of the electricity, the year day by day, and a what-if on the energy efficiency of the plasma units.">
+<link rel="canonical" href="https://mrezajbh.dk/tool-e-methanol-plant.html">
+<meta property="og:url" content="https://mrezajbh.dk/tool-e-methanol-plant.html">
+<meta property="og:site_name" content="Mohammadreza Jahanbakhsh">
+<meta property="og:title" content="Wind and solar e-methanol plant in Denmark: cost and sizes · Mohammadreza Jahanbakhsh">
+<meta property="og:description" content="Explore 56 runs of a least-cost sizing model for a wind and solar e-methanol plant in Denmark with 1,500 t a day: cost per tonne, sizes of wind, solar PV, electrolyzers, plasma units, battery, hydrogen and CO storage, the use of the electricity, the year day by day, and a what-if on the energy efficiency of the plasma units.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://mrezajbh.dk/assets/img/og/tool-e-methanol-plant.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The year, day by day: a chart of the tool “E-methanol plant explorer”">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48 64x64 128x128 256x256">
+<link rel="icon" href="assets/img/favicon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="alternate" type="application/atom+xml" title="Posts by Mohammadreza Jahanbakhsh" href="feed.xml">
+<link rel="preload" href="assets/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css">
+<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@type": "WebPage",
+ "@id": "https://mrezajbh.dk/tool-e-methanol-plant.html",
+ "url": "https://mrezajbh.dk/tool-e-methanol-plant.html",
+ "name": "E-methanol plant explorer",
+ "description": "Explore 56 runs of a least-cost sizing model for a wind and solar e-methanol plant in Denmark with 1,500 t a day: cost per tonne, sizes of wind, solar PV, electrolyzers, plasma units, battery, hydrogen and CO storage, the use of the electricity, the year day by day, and a what-if on the energy efficiency of the plasma units.",
+ "isPartOf": {
+  "@type": "WebSite",
+  "@id": "https://mrezajbh.dk/#website",
+  "name": "Mohammadreza Jahanbakhsh",
+  "url": "https://mrezajbh.dk/"
+ },
+ "mainEntity": {
+  "@type": "Person",
+  "@id": "https://mrezajbh.dk/#person",
+  "name": "Mohammadreza Jahanbakhsh",
+  "url": "https://mrezajbh.dk/"
+ }
+}</script>
+<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "Tools",
+   "item": "https://mrezajbh.dk/tools.html"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "E-methanol plant explorer"
+  }
+ ]
+}</script>
+</head>
+<body data-page="tool" data-id="e-methanol-plant">
+<a class="skip" href="#main">Skip to content</a>
+<header class="hdr" id="hdr"><!--pre--><div class="in">
+ <a class="logo" href="index.html" aria-label="Mohammadreza Jahanbakhsh, home page"><img src="assets/img/favicon.svg" alt="" width="36" height="36"><span class="fn">Mohammadreza Jahanbakhsh</span><span class="sn">M. Jahanbakhsh</span></a>
+ <nav class="nav" id="nav" aria-label="Main"><a href="index.html" class="home">Home</a><a href="research.html">Research</a><a href="projects.html">Projects</a><a href="tools.html" aria-current="page">Tools</a><a href="publications.html">Publications</a><a href="literature.html">Literature</a><a href="designs.html">CAD lab</a><a href="posts.html">Posts</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="cv.html">CV</a></nav>
+ <button class="srch" type="button" data-search="" aria-haspopup="dialog" aria-keyshortcuts="/ Control+K" aria-label="Search this website" title="Search (press /)"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.7" cy="8.7" r="5.5"></circle><path d="m12.8 12.8 4.6 4.6"></path></svg></button>
+ <button class="mode" type="button" aria-label="Switch between light and dark"><svg class="moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.6 12.2A7 7 0 0 1 7.8 3.4a7 7 0 1 0 8.8 8.8Z"></path></svg><svg class="sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.6"></circle><path d="M10 1.8v2M10 16.2v2M1.8 10h2M16.2 10h2M4.2 4.2l1.4 1.4M14.4 14.4l1.4 1.4M4.2 15.8l1.4-1.4M14.4 5.6l1.4-1.4"></path></svg></button>
+ <button class="menu" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menu"><span></span><span></span><span></span></button>
+</div><!--/pre--></header>
+<main id="main">
+<header class="page-hd"><div class="wrap">
+ <a class="tl-up" href="tools.html"><svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg> All tools</a>
+ <h1>E-methanol plant explorer</h1>
+ <p class="lede">56 runs of my corrected sizing program for a wind and solar e-methanol plant in Denmark, in which electrolyzers make the hydrogen and plasma units make the CO: what a tonne costs, how large each part is, where the electricity goes and how the plant runs through the year. 8 runs are my model as it is. The others are a what-if on the energy efficiency of the plasma units.</p>
+</div></header>
+<div class="sec tight"><div class="wrap">
+ <div class="tl" id="tool" data-tool="methanol" data-live><p class="tl-wait">The calculator loads here. It needs JavaScript.</p></div>
+ <div class="tl-more">
+<section class="wide" id="method"><h2>What the model does</h2>
+ <p>A linear program sizes wind turbines, solar PV, electrolyzers, plasma units, a battery, a hydrogen tank and a CO tank so that a tonne of methanol costs least. The electrolyzers make the hydrogen, the plasma units make the CO, and the synthesis takes both. The program knows the weather of all 8,760 hours of 2018 in Denmark and asks for 1,500 t of methanol a day, except in the hours below full output that you allow.</p>
+ <p>The cost of a tonne is the cost of a year divided by the methanol of that year. The cost of a year is the sum over the parts of the plant: the annuity of each investment and a yearly share of it for upkeep.</p>
+ <p>The program works in two steps. In the first step the plant may run below full output in any hour, as long as the methanol asked of the year is reached. Its cost is one that no plant can go below. If this plant keeps the rule on the hours, it is the plant that the page shows. If not, the hours of its lowest output, 24 for each day allowed, become the only hours in which the plant may run below full output, and the sizes are found again. In the 56 runs of this page the plant shown costs at most 0.19% more than the cost of the first step; in the 8 runs of my model, at most 2.34 EUR per tonne.</p>
+ <p>The sizes may not fall below the lowest sizes of my first model, and these follow the methanol asked of the year. More days below full output therefore lower them too, and the cost falls even where the plant does not use all the hours it may: with 90 days my model runs below full output in 1,163 of 2,160 hours.</p>
+ <p><b>The what-if.</b> My model takes 60 MWh of electricity for a tonne of CO. If the CO is made from CO<sub>2</sub>, an energy efficiency of 100% means the heat of the reaction CO<sub>2</sub> → CO + ½ O<sub>2</sub>: 283 kJ/mol at 25 °C, or 2.81 MWh per tonne of CO. <a href="https://doi.org/10.1016/j.jechem.2023.07.022">Salden et al. (2023)</a> compare the energy input with this heat too, in the open PIONEER database of published CO<sub>2</sub> plasma results. Against it the 60 MWh of my model are an efficiency of 4.7%. For the other settings of the first slider the same program ran with the electricity that an efficiency of 10, 20, 30, 40, 50 and 100% gives. Nothing else was changed: the plasma units cost the same per MW, and their lowest size follows the new electricity. These 48 runs are not results of my preprint or of my corrected model. They show how much of the cost hangs on this one number. Published efficiencies are in the chart <a href="literature.html#x-plasma">What CO<sub>2</sub> plasmas achieve</a>; <a href="https://doi.org/10.1039/C6CS00066E">Snoeckx and Bogaerts (2017)</a> name 60% as the target.</p>
+ <p>Every setting of this page is one stored run of the program, 56 in all, and nothing is interpolated between them. The <a href="https://github.com/mrezajbh/mrezajbh/blob/main/emethanol_chronological_sizing.py">program</a> and the <a href="https://github.com/mrezajbh/mrezajbh/blob/main/README_emethanol.md">notes on its correction</a> are on GitHub. The program turns the ratio of cost and methanol into a linear program by the transformation of Charnes and Cooper and solves it with HiGHS. What was corrected in December 2026 is on the <a href="project-e-methanol-denmark-optimization.html">project page</a>.</p></section>
+<section class="wide" id="checks"><h2>Checks</h2>
+ <div class="lc-tw"><table class="lc-t ck" role="table"><caption class="vh">How this tool was checked</caption><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">What</th><th scope="col" role="columnheader">Compared with</th><th scope="col" role="columnheader">Result</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">Cost, lower bound, investment, sizes, methanol, hydrogen, CO, hours and electricity of the run of my model with 30 days</th><td role="cell" data-l="Compared with"><a href="https://github.com/mrezajbh/mrezajbh/tree/5294007f6ab726c69b28963b81c68aaca7f412fa/emethanol_results">the result files of the corrected model on GitHub</a></td><td role="cell" data-l="Result">all 26 figures the same, to the digits that this page stores (cost 7,288.156 EUR per tonne)</td></tr><tr role="row"><th scope="row" role="rowheader">Cost per tonne</th><td role="cell" data-l="Compared with">yearly cost divided by the methanol of the year, in all 56 runs</td><td role="cell" data-l="Result">largest difference 8.5 · 10<sup>−7</sup> of the cost</td></tr><tr role="row"><th scope="row" role="rowheader">Parts of the cost and of the investment</th><td role="cell" data-l="Compared with">their sums against the yearly cost and the investment, in all 56 runs</td><td role="cell" data-l="Result">largest difference 7.0 · 10<sup>−7</sup></td></tr><tr role="row"><th scope="row" role="rowheader">Rules of a run</th><td role="cell" data-l="Compared with">lower bound not above the cost, methanol of the year not below the amount asked, never more than 1,500 t a day, not more hours below full output than allowed: all 56 runs</td><td role="cell" data-l="Result">no run breaks a rule</td></tr><tr role="row"><th scope="row" role="rowheader">Cost of the plant found</th><td role="cell" data-l="Compared with">the cost that no plant can go below under the same rules, in all 56 runs</td><td role="cell" data-l="Result">at most 0.19% above it (2.34 EUR per tonne, 100% efficiency with 10 days)</td></tr><tr role="row"><th scope="row" role="rowheader">Lower bound with more days below full output</th><td role="cell" data-l="Compared with">the lower bound with fewer days, 49 steps</td><td role="cell" data-l="Result">it never rises</td></tr><tr role="row"><th scope="row" role="rowheader">Plant found with more days below full output</th><td role="cell" data-l="Compared with">the plant found with fewer days, which keeps the same rules: 49 steps</td><td role="cell" data-l="Result">cheaper in all 49 steps</td></tr><tr role="row"><th scope="row" role="rowheader">Hydrogen and CO made per tonne of methanol</th><td role="cell" data-l="Compared with">the reaction CO + 2 H<sub>2</sub> → CH<sub>3</sub>OH, from molar masses</td><td role="cell" data-l="Result">125.0 kg of hydrogen and 875.0 kg of CO in the runs; the reaction takes 125.8 and 874.2 kg (largest difference 0.66%)</td></tr><tr role="row"><th scope="row" role="rowheader">Heat of the reaction CO<sub>2</sub> → CO + ½ O<sub>2</sub> at 25 °C from the thermodynamic data of this website, 282.98 kJ/mol or 2.806 MWh per tonne of CO</th><td role="cell" data-l="Compared with"><a href="https://janaf.nist.gov">NIST-JANAF enthalpies of formation of CO and CO<sub>2</sub>: 282.995 kJ/mol</a></td><td role="cell" data-l="Result">0.017 kJ/mol apart</td></tr><tr role="row"><th scope="row" role="rowheader">Electricity of the plasma units per tonne of CO in the 6 settings of the what-if</th><td role="cell" data-l="Compared with">that heat of reaction divided by the energy efficiency of the setting</td><td role="cell" data-l="Result">largest difference 0</td></tr><tr role="row"><th scope="row" role="rowheader">Electricity of the plasma units over the CO of the year</th><td role="cell" data-l="Compared with">the electricity per tonne of CO of the setting (60 MWh in my model), in all 56 runs</td><td role="cell" data-l="Result">largest difference 3.4 · 10<sup>−5</sup></td></tr><tr role="row"><th scope="row" role="rowheader">Cost with less electricity per tonne of CO</th><td role="cell" data-l="Compared with">the cost with more, same days: 48 pairs of runs. A plant that runs with more runs with less too</td><td role="cell" data-l="Result">cheaper in all 48 pairs</td></tr><tr role="row"><th scope="row" role="rowheader">Electricity of the year by use</th><td role="cell" data-l="Compared with">wind and sun of the year, in all 56 runs</td><td role="cell" data-l="Result">largest difference 2.0 · 10<sup>−5</sup></td></tr><tr role="row"><th scope="row" role="rowheader">Electricity of each day</th><td role="cell" data-l="Compared with">what the plant, the battery and the part not used take on that day: 20,440 days in 56 runs</td><td role="cell" data-l="Result">largest difference 3 MWh (the daily sums are stored as whole MWh)</td></tr><tr role="row"><th scope="row" role="rowheader">The year in daily sums</th><td role="cell" data-l="Compared with">methanol of the 365 days against the methanol of the year, in all 56 runs</td><td role="cell" data-l="Result">largest difference 9.5 · 10<sup>−7</sup></td></tr></tbody></table></div>
+ <p class="note">The checks are public and run again with every change of this website: <a href="https://github.com/mrezajbh/mrezajbh.github.io/tree/main/tests">tests on GitHub</a>.</p></section>
+<section id="limits"><h2>Limits</h2><ul>
+ <li>The results hold for the weather of 2018 and for the energy and cost assumptions of my first model, which are in the code on GitHub. They are not an estimate of commercial methanol prices, and the what-if is not a forecast.</li>
+ <li>The program knows the weather of the whole year in advance.</li>
+ <li>The model has no rule on how often the synthesis may stop or how fast its load may change. With 30 days allowed, the plant of my model runs below full output in 720 hours, in 714 periods on 206 days of the year, and the synthesis stands still in 719 of these hours. Start-up, ramp limits, the power ratings of the storage and the cost of the compressors are not modeled.</li>
+ <li>The model counts the electricity that the plasma units take for a tonne of CO. It has no part for the gas that they are fed with or for the separation of the CO, and feed gases and water have no cost in it.</li>
+ <li>The lowest sizes of my first model are kept. In the 8 runs of my model the battery and the CO tank sit at them in all 8, and the plasma units in 6.</li>
+ <li>The what-if changes the electricity for a tonne of CO and nothing else. In every setting a MW of plasma units costs what it costs in my first model. The efficiencies count against the splitting of CO<sub>2</sub>; the model itself names no feed gas of the plasma units.</li>
+ <li>The amounts per tonne of methanol are rounded in the model: 0.7% less hydrogen and 0.1% more CO than the reaction CO + 2 H<sub>2</sub> → CH<sub>3</sub>OH takes.</li>
+ <li>The wind series is that of the existing Danish wind farms, 2,245 full-load hours in 2018. The Danish Energy Agency lists 3,600 for new turbines on land in 2030.</li></ul></section>
+<section id="sources"><h2>Sources</h2><ol>
+ <li>The model: my preprint <a href="https://doi.org/10.2139/ssrn.5184752">Optimal Renewable Energy System for e-Methanol Production: A Case Study for Denmark</a>, SSRN (2025). Its model was corrected in December 2026; the <a href="https://github.com/mrezajbh/mrezajbh/blob/main/emethanol_chronological_sizing.py">program of these runs</a>, the <a href="https://github.com/mrezajbh/mrezajbh/blob/main/README_emethanol.md">notes</a> and the <a href="https://github.com/mrezajbh/mrezajbh/tree/main/emethanol_results">result files</a> of the run with 30 days are on GitHub.</li>
+ <li>Weather: hourly capacity factors of Denmark for 2018 from <a href="https://www.renewables.ninja">Renewables.ninja</a>, version 1.3, CC BY-NC 4.0: S. Pfenninger and I. Staffell, <a href="https://doi.org/10.1016/j.energy.2016.08.060">Energy 114, 1251–1265 (2016)</a>; I. Staffell and S. Pfenninger, <a href="https://doi.org/10.1016/j.energy.2016.08.068">Energy 114, 1224–1239 (2016)</a>. This page shows daily sums of the results of the model, not the weather files.</li>
+ <li>A ratio as the goal of a linear program: A. Charnes and W. W. Cooper, Programming with linear fractional functionals, <a href="https://doi.org/10.1002/nav.3800090303">Naval Research Logistics Quarterly 9, 181–186 (1962)</a>.</li>
+ <li>The runs of this page were solved with HiGHS as built into SciPy 1.18.1: P. Virtanen et al., <a href="https://doi.org/10.1038/s41592-019-0686-2">Nature Methods 17, 261–272 (2020)</a>.</li>
+ <li>Energy efficiency of CO<sub>2</sub> plasmas, how it is counted: <a href="https://doi.org/10.1016/j.jechem.2023.07.022">Salden et al. (2023)</a>, Meta-analysis of CO<sub>2</sub> conversion, energy efficiency, and other performance data of plasma-catalysis reactors with the open access PIONEER database, Journal of Energy Chemistry 86, 318–342. The target of 60%: <a href="https://doi.org/10.1039/C6CS00066E">Snoeckx and Bogaerts (2017)</a>, Plasma technology – a novel solution for CO<sub>2</sub> conversion?, Chemical Society Reviews 46, 5805–5863. Published results: the chart <a href="literature.html#x-plasma">What CO<sub>2</sub> plasmas achieve</a> with its sources.</li>
+ <li>Heat of the reaction CO<sub>2</sub> → CO + ½ O<sub>2</sub> and the molar masses of the checks: the thermodynamic data of the <a href="tool-reaction-equilibrium.html#sources">reaction equilibrium tool</a>, compared with the <a href="https://janaf.nist.gov">NIST-JANAF tables</a>.</li></ol></section>
+<section class="wide" id="related"><h2>More on this plant</h2>
+ <ul class="tl-rel"><li><a href="project-e-methanol-denmark-optimization.html">Optimal renewable energy system for e-methanol production in Denmark</a></li><li><a href="tool-levelized-cost.html?t=methanol">Tool: levelized cost of methanol from hydrogen and CO<sub>2</sub>, with published cost data</a></li><li><a href="tool-ammonia-plant.html">Explorer: a wind and solar ammonia plant in Denmark, sized by my model</a></li><li><a href="literature.html#x-plasma">Chart: what CO<sub>2</sub> plasmas achieve, published conversions and energy efficiencies</a></li><li><a href="tool-wind-solar-fuel.html">Calculator: wind and solar to fuel</a></li></ul></section>
+ </div>
+</div></div>
+</main>
+<footer class="ftr" id="ftr"><!--pre--><div class="wrap in">
+ <div><b>Mohammadreza Jahanbakhsh</b><br>PhD Fellow, University of Southern Denmark (SDU)<br>Sønderborg, Denmark</div>
+ <nav aria-label="Footer"><a href="index.html">Home</a><a href="research.html">Research</a><a href="projects.html">Projects</a><a href="tools.html">Tools</a><a href="publications.html">Publications</a><a href="literature.html">Literature</a><a href="designs.html">CAD lab</a><a href="posts.html">Posts</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="cv.html">CV</a></nav>
+ <nav aria-label="Profiles"><a href="https://www.linkedin.com/in/mohammadreza-jahanbakhsh-9972001a7" rel="me noopener">LinkedIn</a><a href="https://scholar.google.com/citations?user=gFLbyOYAAAAJ&amp;hl=en" rel="me noopener">Google Scholar</a><a href="https://orcid.org/0000-0001-5876-6189" rel="me noopener">ORCID</a><a href="https://www.researchgate.net/profile/Mohammad-Jahanbakhsh-2" rel="me noopener">ResearchGate</a><a href="https://github.com/mrezajbh" rel="me noopener">GitHub</a></nav>
+ <div class="fine">© 2026 Mohammadreza Jahanbakhsh. The CAD models are converted from the original STEP assemblies. Pictures rendered with Blender, live 3D with three.js.</div>
+</div><!--/pre--></footer>
+<script type="module" src="assets/js/site.js"></script>
+<script type="module" src="assets/js/tools.js"></script>
+</body>
+</html>

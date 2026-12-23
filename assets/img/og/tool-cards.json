@@ -130,5 +130,18 @@
   "checked": "Checked against House et al. (2011), and species by species in 5,000 random cases",
   "chart": "Minimum work and published designs",
   "alt": "Minimum work and published designs: a chart of the tool “CO₂ capture”"
+ },
+ "tool-e-methanol-plant.html": {
+  "picture": "tool-e-methanol-plant.jpg",
+  "title": "E-methanol plant explorer",
+  "checked": "The run on GitHub gives its numbers; balances and rules checked in all 56 runs",
+  "chart": "The year, day by day",
+  "alt": "The year, day by day: a chart of the tool “E-methanol plant explorer”",
+  "credit": {
+   "what": "Weather data",
+   "who": "Renewables.ninja, Pfenninger and Staffell (2016)",
+   "licence": "CC BY-NC 4.0",
+   "entry": "Wind and solar power of each day in the e-methanol plant explorer"
+  }
  }
 }

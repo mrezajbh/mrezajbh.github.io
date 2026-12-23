@@ -1522,7 +1522,7 @@ ol.b-src{margin:0;padding-left:20px;font-size:15px;color:var(--mute);max-width:1
 .pl-parts .lc-of{display:inline-block;padding-left:19px;font-weight:400;color:var(--mute)}
 .tl-hint.lc-way{margin:12px 0 0;color:var(--mute)}
 .tl-two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:30px 34px}
-.tl-tv{margin:0}.tl-tv table{width:100%}
+.tl-tv{margin:0;overflow-x:auto}.tl-tv table{width:100%}
 .tl-msg{margin:0;padding:12px 14px;border-radius:8px;background:var(--soft);font-size:15px}
 .tl-msg[hidden]{display:none}
 .tl-more{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(30px,4vw,56px) clamp(28px,4vw,64px);margin-top:clamp(36px,4.6vw,64px)}
@@ -1534,8 +1534,8 @@ ol.b-src{margin:0;padding-left:20px;font-size:15px;color:var(--mute);max-width:1
 .tl-more .mdl-eq{margin:0}
 /* the index of a symbol, as in T₂ₛ or nᵢ: the font has low glyphs for digits only, so these are set small and low by hand */
 .tl-more i sub,.tl-more i+sub{font-size:.76em;line-height:0;vertical-align:-.3em;font-feature-settings:normal}
-.tl-more .lc-tw{margin-top:0}.tl-more .lc-t td,.tl-more .lc-t th{white-space:normal;text-align:left;vertical-align:top}.tl-more .lc-t tbody tr:last-child>*{font-weight:450}.tl-more .lc-t tbody th{font-weight:560;min-width:9em}
-.tl-more .lc-t td:last-child{font-weight:560;color:var(--ink)}
+.tl-more .lc-tw{margin-top:0}.tl-more .lc-t td,.tl-more .lc-t th{white-space:normal;text-align:left;vertical-align:top}.tl-more .lc-t tbody tr:last-child>td{font-weight:450}.tl-more .lc-t tbody th{font-weight:560;min-width:9em}
+.tl-more .lc-t tbody tr>td:last-child{font-weight:560;color:var(--ink)}
 .tl-rel{list-style:none;padding:0!important;display:flex;flex-wrap:wrap;gap:8px}.tl-rel li{margin:0}
 .tl-rel a{display:inline-block;padding:8px 13px;line-height:1.35;border:1.5px solid var(--line2);border-radius:8px;font-weight:560;font-size:14.5px;text-decoration:none}   /* not a flex box: that would swallow the space after a formula */
 .tl-rel a:hover{border-color:var(--ink)}
@@ -1579,6 +1579,9 @@ ol.b-src{margin:0;padding-left:20px;font-size:15px;color:var(--mute);max-width:1
 .tgrid.four{grid-template-columns:repeat(4,minmax(0,1fr))}
 @media(max-width:1180px){.tgrid.four{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:620px){.tgrid.four{grid-template-columns:minmax(0,1fr)}}
+.tgrid.five{grid-template-columns:repeat(6,minmax(0,1fr))}.tgrid.five>li{grid-column:span 2}.tgrid.five>li:nth-child(n+4){grid-column:span 3}
+@media(max-width:1180px){.tgrid.five{grid-template-columns:repeat(2,minmax(0,1fr))}.tgrid.five>li,.tgrid.five>li:nth-child(n+4){grid-column:auto}.tgrid.five>li:last-child{grid-column:1/-1}}
+@media(max-width:620px){.tgrid.five{grid-template-columns:minmax(0,1fr)}.tgrid.five>li:last-child{grid-column:auto}}
 .tgrid .tcard{position:relative;display:flex;flex-direction:column;gap:8px;min-height:190px;padding:20px 22px 18px;background:var(--panel);border-radius:var(--r);border-top:3px solid var(--k,var(--ink));transition:box-shadow .2s,transform .2s}
 .tgrid .tcard:hover{box-shadow:var(--shade);transform:translateY(-2px)}
 .tcard h3{margin:0;font-size:19.5px;line-height:1.22;letter-spacing:-.012em}
@@ -1605,10 +1608,21 @@ ol.b-src{margin:0;padding-left:20px;font-size:15px;color:var(--mute);max-width:1
 .tl-k.tl-3{grid-template-columns:repeat(3,minmax(0,1fr))}
 .tl-k.tl-3>div{border-top-color:var(--line2)}.tl-k.tl-3>div.on{border-top-color:var(--acc)}
 .tl-k.tl-3 dt{order:0;margin:0 0 6px}.tl-k.tl-3 dd{margin:0}
+.tl-wi{margin:0;padding:11px 14px;border-left:3px solid var(--acc);border-radius:0 8px 8px 0;background:color-mix(in srgb,var(--ink) 5%,transparent);font-size:14.5px;line-height:1.5;color:var(--ink2)}
+.tl-wi[hidden]{display:none}
+.tl-wi b{color:var(--ink);font-weight:640}
 .pl-bar{display:flex;gap:2px;height:30px;margin:6px 0 12px}
 .pl-bar i{background:var(--c);min-width:2px}
 .pl-bar i:first-child{border-radius:4px 0 0 4px}.pl-bar i:last-child{border-radius:0 4px 4px 0}
 .pl-parts .sw{display:inline-block;width:10px;height:10px;border-radius:2px;background:var(--c);margin-right:9px}
+/* a name that wraps stays beside its swatch; a unit that does not fit beside its number moves under it as a whole */
+.b-tv .pl-hang tbody th{padding-left:19px;text-indent:-19px}
+/* a table of parts with four columns keeps inside its box on narrow screens */
+@media(max-width:400px){.b-tv .pl-4 :is(th,td):not(:first-child){padding-inline:6px}}
+@media(max-width:374px){.b-tv .pl-4{font-size:13px}.b-tv .pl-4 :is(th,td):not(:first-child){padding-inline:4px}}
+@media(max-width:346px){.b-tv .pl-4{font-size:12px}.b-tv .pl-4 :is(th,td):not(:first-child){padding-inline:3px}}
+@media(max-width:330px){.b-tv .pl-4{font-size:11.5px}.b-tv .pl-4 :is(th,td):not(:first-child){padding-inline:2px}}
+.tl-k.tl-u dd:not(.n){display:flex;flex-wrap:wrap;align-items:baseline;column-gap:.13em}
 .pl-parts tbody tr:last-child>*{font-weight:640;color:var(--ink)}
 .tl-ch .lc-svg .dot{stroke:var(--bsurf);stroke-width:2}
 @media(max-width:640px){.tl-k.tl-3{grid-template-columns:1fr}}

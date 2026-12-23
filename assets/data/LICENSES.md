@@ -123,6 +123,14 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 - Licence of the weather files: CC BY-NC 4.0, https://creativecommons.org/licenses/by-nc/4.0/
 - Changes: the weather files are not in this repository. These values are not the source's own: they are results of my sizing model, the electricity of the wind turbines and of the solar PV of each sized plant (its size times the capacity factor of each hour), summed over each day, in MWh.
 
+## Wind and solar power of each day in the e-methanol plant explorer
+
+- Files: the keys `wind` and `sun` of the 56 files in `assets/data/e-methanol-plant/`
+- Shown in: the chart "The year, day by day" of `tool-e-methanol-plant.html`; the preview picture of that page, `assets/img/og/tool-e-methanol-plant.jpg`, which names the source
+- Source of the weather: hourly capacity factors of wind and solar power in Denmark for 2018 from Renewables.ninja, version 1.3, https://www.renewables.ninja. S. Pfenninger and I. Staffell, *Energy* 114 (2016) 1251-1265, https://doi.org/10.1016/j.energy.2016.08.060; I. Staffell and S. Pfenninger, *Energy* 114 (2016) 1224-1239, https://doi.org/10.1016/j.energy.2016.08.068
+- Licence of the weather files: CC BY-NC 4.0, https://creativecommons.org/licenses/by-nc/4.0/
+- Changes: the weather files are not in this repository. These values are not the source's own: they are results of my sizing program for the e-methanol plant, the electricity of the wind turbines and of the solar PV of each sized plant (its size times the capacity factor of each hour), summed over each day, in MWh.
+
 ## Records of papers
 
 - File: `assets/js/library.js`

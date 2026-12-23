@@ -122,6 +122,146 @@
    "result": "largest difference 6.4 · 10^-6"
   }
  ],
+ "e-methanol-plant": [
+  {
+   "id": "github",
+   "what": "Cost, lower bound, investment, sizes, methanol, hydrogen, CO, hours and electricity of the run of my model with 30 days",
+   "against": "the result files of the corrected model on GitHub",
+   "href": "https://github.com/mrezajbh/mrezajbh/tree/5294007f6ab726c69b28963b81c68aaca7f412fa/emethanol_results",
+   "value": 0,
+   "limit": 0,
+   "result": "all 26 figures the same, to the digits that this page stores (cost 7,288.156 EUR per tonne)"
+  },
+  {
+   "id": "ratio",
+   "what": "Cost per tonne",
+   "against": "yearly cost divided by the methanol of the year, in all 56 runs",
+   "value": 8.458031457436732e-7,
+   "limit": 0.00001,
+   "result": "largest difference 8.5 · 10^-7 of the cost"
+  },
+  {
+   "id": "parts",
+   "what": "Parts of the cost and of the investment",
+   "against": "their sums against the yearly cost and the investment, in all 56 runs",
+   "value": 6.990592060773793e-7,
+   "limit": 0.00001,
+   "result": "largest difference 7.0 · 10^-7"
+  },
+  {
+   "id": "rules",
+   "what": "Rules of a run",
+   "against": "lower bound not above the cost, methanol of the year not below the amount asked, never more than 1,500 t a day, not more hours below full output than allowed: all 56 runs",
+   "value": 0,
+   "limit": 0,
+   "result": "no run breaks a rule"
+  },
+  {
+   "id": "gap",
+   "what": "Cost of the plant found",
+   "against": "the cost that no plant can go below under the same rules, in all 56 runs",
+   "value": 0.1854436626747214,
+   "limit": 0.5,
+   "result": "at most 0.19% above it (2.34 EUR per tonne, 100% efficiency with 10 days)",
+   "extra": {
+    "eur": 2.3409999999998945,
+    "percent": 0.1854436626747214,
+    "days": 10,
+    "own": 2.337000000000444
+   }
+  },
+  {
+   "id": "bound",
+   "what": "Lower bound with more days below full output",
+   "against": "the lower bound with fewer days, 49 steps",
+   "value": 0,
+   "limit": 0,
+   "result": "it never rises"
+  },
+  {
+   "id": "steps",
+   "what": "Plant found with more days below full output",
+   "against": "the plant found with fewer days, which keeps the same rules: 49 steps",
+   "value": 0,
+   "limit": 0,
+   "result": "cheaper in all 49 steps"
+  },
+  {
+   "id": "mass",
+   "what": "Hydrogen and CO made per tonne of methanol",
+   "against": "the reaction CO + 2 H2 → CH3OH, from molar masses",
+   "value": 0.663517933987412,
+   "limit": 1,
+   "result": "125.0 kg of hydrogen and 875.0 kg of CO in the runs; the reaction takes 125.8 and 874.2 kg (largest difference 0.66%)",
+   "extra": {
+    "hydrogen": -0.6633831579901606,
+    "co": 0.09549307008269725
+   }
+  },
+  {
+   "id": "split",
+   "what": "Heat of the reaction CO2 → CO + ½ O2 at 25 °C from the thermodynamic data of this website, 282.98 kJ/mol or 2.806 MWh per tonne of CO",
+   "against": "NIST-JANAF enthalpies of formation of CO and CO2: 282.995 kJ/mol",
+   "href": "https://janaf.nist.gov",
+   "value": 0.016612089347290748,
+   "limit": 0.05,
+   "result": "0.017 kJ/mol apart",
+   "extra": {
+    "kJ": 282.9783879106527,
+    "MWh": 2.806323018670442,
+    "own": 4.677205031117404,
+    "ownEnergy": 60
+   }
+  },
+  {
+   "id": "whatif",
+   "what": "Electricity of the plasma units per tonne of CO in the 6 settings of the what-if",
+   "against": "that heat of reaction divided by the energy efficiency of the setting",
+   "value": 0,
+   "limit": 1e-9,
+   "result": "largest difference 0"
+  },
+  {
+   "id": "plasma",
+   "what": "Electricity of the plasma units over the CO of the year",
+   "against": "the electricity per tonne of CO of the setting (60 MWh in my model), in all 56 runs",
+   "value": 0.00003359040176664774,
+   "limit": 0.0001,
+   "result": "largest difference 3.4 · 10^-5"
+  },
+  {
+   "id": "better",
+   "what": "Cost with less electricity per tonne of CO",
+   "against": "the cost with more, same days: 48 pairs of runs. A plant that runs with more runs with less too",
+   "value": 0,
+   "limit": 0,
+   "result": "cheaper in all 48 pairs"
+  },
+  {
+   "id": "power",
+   "what": "Electricity of the year by use",
+   "against": "wind and sun of the year, in all 56 runs",
+   "value": 0.000019639034544938205,
+   "limit": 0.0001,
+   "result": "largest difference 2.0 · 10^-5"
+  },
+  {
+   "id": "energy",
+   "what": "Electricity of each day",
+   "against": "what the plant, the battery and the part not used take on that day: 20,440 days in 56 runs",
+   "value": 3,
+   "limit": 4,
+   "result": "largest difference 3 MWh (the daily sums are stored as whole MWh)"
+  },
+  {
+   "id": "daily",
+   "what": "The year in daily sums",
+   "against": "methanol of the 365 days against the methanol of the year, in all 56 runs",
+   "value": 9.481698144409023e-7,
+   "limit": 0.001,
+   "result": "largest difference 9.5 · 10^-7"
+  }
+ ],
  "levelized-cost": [
   {
    "id": "pypsa",
