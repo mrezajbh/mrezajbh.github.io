@@ -441,7 +441,7 @@ a:hover>.pic img,a:focus-visible>.pic img{transform:scale(1.035)}
 @media(max-width:860px){.ftr .in{grid-template-columns:minmax(0,1fr)}}
 
 /* ---------- appear on scroll ---------- */
-.js .rv{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.js .rv{opacity:0;transform:translateY(22px);transition:opacity .7s cubic-bezier(.3,.1,.25,1),transform .9s cubic-bezier(.2,.7,.2,1)}
 .js .rv.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none}@view-transition{navigation:none}}
 
@@ -1639,3 +1639,99 @@ ol.b-src{margin:0;padding-left:20px;font-size:15px;color:var(--mute);max-width:1
  .lc-data td:nth-child(3)::before{content:"Used here ";font-size:13px;color:var(--dim)}
 }
 .tl-k dd.n.w{color:var(--ink2);border-left:2px solid var(--acc);padding-left:8px;margin-top:6px}
+
+/* ---------- motion ----------
+ One system for what moves on the pages. The head of a page sets in line by line. Parts come one after another when they reach the
+ window (site.js gives each its turn). Section headings and large figures rise from behind a line. A card with a picture turns towards
+ the pointer and catches a light. The mark of the menu travels with the pointer and from page to page. A thin line in the header
+ shows how far the page is read. Only transform, opacity and clip-path change, which a browser draws without laying the page out again.
+ What stands in the window when a page opens starts dimmed, never invisible: it can be read from the first picture of the page on,
+ and the browser counts it as shown then (a part that fades in from nothing counts only when its fade has ended).
+ With "reduced motion" none of it runs: the rule further up switches every animation and transition off, and every hidden start
+ state below stands inside no-preference. A start state that only the script can end is tied to the class m-on, which the script
+ sets itself; so if the script never comes, nothing stays hidden. */
+:root{--e-out:cubic-bezier(.2,.7,.2,1);--e-soft:cubic-bezier(.3,.1,.25,1)}
+@keyframes rise{from{opacity:.35;translate:0 22px}}
+@keyframes show{to{opacity:1;transform:none}}
+@keyframes prog{to{scale:1 1}}
+@keyframes arrive{from{opacity:.35;scale:.972}}
+@keyframes come{from{opacity:.35;transform:translateY(22px)}}
+@keyframes pop{from{opacity:0;scale:.2}}
+@media screen and (prefers-reduced-motion:no-preference){
+ /* the head of a page. Static heads start with the first paint; a head that the script writes (project and design pages) starts
+    only when the script wrote it before the first paint (class m-go), so that nothing shown is taken away again */
+ .js :is(.page-hd>.wrap,.cadhd>.top,.mb>.wrap,.plant .intro,.post>.band .txt)>*,.m-go :is(#pd,#dd) .band:not(.area-hd) .txt>*{animation:rise .85s var(--e-out) backwards}
+ :is(.page-hd>.wrap,.cadhd>.top,.mb>.wrap,.plant .intro,.band .txt)>:nth-child(2){animation-delay:.07s}
+ :is(.page-hd>.wrap,.cadhd>.top,.mb>.wrap,.plant .intro,.band .txt)>:nth-child(3){animation-delay:.14s}
+ :is(.page-hd>.wrap,.cadhd>.top,.mb>.wrap,.plant .intro,.band .txt)>:nth-child(4){animation-delay:.21s}
+ :is(.page-hd>.wrap,.cadhd>.top,.mb>.wrap,.plant .intro,.band .txt)>:nth-child(n+5){animation-delay:.28s}
+ .js .plant .stage>img{animation:arrive 1.1s var(--e-out) backwards}
+ .js .dock li{animation:rise .7s var(--e-out) backwards;animation-delay:calc(.3s + var(--i,0)*.035s)}
+ .dock li:nth-child(2){--i:1}.dock li:nth-child(3){--i:2}.dock li:nth-child(4){--i:3}.dock li:nth-child(5){--i:4}.dock li:nth-child(6){--i:5}.dock li:nth-child(7){--i:6}
+ .dock li:nth-child(8){--i:7}.dock li:nth-child(9){--i:8}.dock li:nth-child(10){--i:9}.dock li:nth-child(11){--i:10}.dock li:nth-child(12){--i:11}
+ .plant.live .pin{animation:pop .55s var(--e-out) backwards;animation-delay:calc(.25s + var(--i,0)*.045s)}
+ .pin:nth-child(2){--i:1}.pin:nth-child(3){--i:2}.pin:nth-child(4){--i:3}.pin:nth-child(5){--i:4}.pin:nth-child(6){--i:5}.pin:nth-child(7){--i:6}.pin:nth-child(8){--i:7}.pin:nth-child(9){--i:8}.pin:nth-child(10){--i:9}.pin:nth-child(11){--i:10}
+ /* the parts that stand in the window when the page opens: shown at once, each settles when its turn comes (site.js sets m-at and --d) */
+ .m-on .rv.m-at{animation:come .8s var(--e-out) backwards;animation-delay:var(--d,0s);transition:none}
+ /* the script has not come after six seconds: show the parts that wait for it */
+ .js:not(.m-live) .rv{animation:show .5s 6s both}
+ /* the picture of a card settles while the card arrives */
+ .pic img{transition:transform .7s var(--e-out),scale 1.25s var(--e-out)}
+ .tile img{transition:transform .9s var(--e-out),scale 1.25s var(--e-out)}
+ .m-on .rv:not(.in)>.pic img,.m-on .tile.rv:not(.in)>img{scale:1.14}
+ /* a section heading rises from behind a line at its foot (site.js marks the headings with rh and takes the mark off afterwards) */
+ .m-on .rh{clip-path:inset(0 -1em 100% -1em);translate:0 100%}
+ .m-on .rh.in{clip-path:inset(-.4em -1em -.4em -1em);translate:none;transition:clip-path .85s var(--e-out),translate .85s var(--e-out)}
+ /* large figures do the same when their block arrives */
+ .m-on .stats.rv b,.m-on .figs .rv strong{clip-path:inset(0 -1em 100% -1em);translate:0 100%;transition:clip-path .9s var(--e-out) .12s,translate .9s var(--e-out) .12s}
+ .m-on .stats.rv.in b,.m-on .figs .rv.in strong{clip-path:inset(-.4em -1em -.4em -1em);translate:none}
+ .m-on .stats.rv div:nth-child(2) b{transition-delay:.2s}.m-on .stats.rv div:nth-child(3) b{transition-delay:.28s}.m-on .stats.rv div:nth-child(4) b{transition-delay:.36s}
+}
+/* the script came later than that: the parts are shown already and stay as they are (site.js sets m-late and leaves the motion off) */
+.js.m-late .rv{opacity:1;transform:none;transition:none}
+/* how far the page is read: a line along the foot of the header (where the browser can tie an animation to the scroll position) */
+@supports(animation-timeline:scroll()){@media screen and (prefers-reduced-motion:no-preference){
+ .hdr::after{content:"";position:absolute;inset:auto 0 -1px 0;height:2px;background:var(--acc);transform-origin:0 50%;scale:0 1;animation:prog linear both;animation-timeline:scroll(root);pointer-events:none}
+ .hdr.menu-open::after{display:none}
+}}
+/* the mark of the menu (site.js adds it and moves it; the class m-on on the root says that motion is on) */
+.nav-i{display:none}
+@media(min-width:1160px){
+ .m-on .nav{position:relative}
+ .m-on .nav a::after{display:none}
+ .m-on .nav-i{display:block;position:absolute;left:0;bottom:7px;height:2px;border-radius:1px;background:var(--acc);opacity:0;pointer-events:none;transition:translate .4s var(--e-out),width .4s var(--e-out),opacity .2s}
+ .m-on .nav-i.on{opacity:1;view-transition-name:navi}
+}
+::view-transition-group(navi){animation-duration:.45s;animation-timing-function:cubic-bezier(.2,.7,.2,1)}
+/* light and dark: the new look opens as a circle from the switch (site.js sets the class and draws the circle) */
+.m-theme::view-transition-old(root),.m-theme::view-transition-new(root){animation:none;mix-blend-mode:normal}
+.m-theme::view-transition-new(root){z-index:1}
+.m-theme *{view-transition-name:none!important}   /* the whole page is one picture for this change, so that no named part lies over the text */
+/* a card under the pointer: its picture turns towards the pointer and catches a light; a tool card is lit where the pointer is.
+   site.js writes the place of the pointer into --mx and --my (0 to 1) and sets the class ptr */
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+ :is(.pc,.pcard,.dcard)>.pic{transition:transform .6s var(--e-out)}
+ :is(.pc,.pcard,.dcard).ptr>.pic{transform:perspective(1000px) rotateX(calc((.5 - var(--my,.5))*7deg)) rotateY(calc((var(--mx,.5) - .5)*9deg)) scale(1.015);transition-duration:.14s;transition-timing-function:linear}
+ :is(.pc,.pcard,.dcard)>.pic::after,.tile::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .45s;background:radial-gradient(75% 75% at calc(var(--mx,.5)*100%) calc(var(--my,.5)*100%),rgba(255,255,255,.2),transparent 72%)}
+ :is(.pc,.pcard,.dcard).ptr>.pic::after,.tile.ptr::before{opacity:1}
+ .js .tile.ptr{transform:perspective(1300px) rotateX(calc((.5 - var(--my,.5))*4deg)) rotateY(calc((var(--mx,.5) - .5)*5deg));transition:opacity .7s var(--e-soft),transform .14s linear}
+ .tile::before{z-index:-1}
+ .tgrid .tcard{isolation:isolate}
+ .tgrid .tcard::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .4s;background:radial-gradient(360px circle at calc(var(--mx,.5)*100%) calc(var(--my,.5)*100%),color-mix(in srgb,var(--k,var(--ink)) 12%,transparent),transparent 68%)}
+ .tgrid .tcard.ptr::before{opacity:1}
+}
+/* small answers to the hand: the arrow of a link moves on under the pointer, a button gives a little under the press */
+@media screen and (prefers-reduced-motion:no-preference){
+ :is(.go,.btn) svg:has(path[d^="M3 8h10"]){transition:translate .3s var(--e-out)}
+ :is(a:hover .go,a.go:hover,.btn:hover) svg:has(path[d^="M3 8h10"]){translate:3px 0}
+ .btn{transition:background .2s,border-color .2s,color .2s,scale .18s var(--e-out)}
+ .btn:active{scale:.97}
+}
+/* a calculator page: while the calculator loads, its box is a window tall, so that the text under it does not jump down when it arrives */
+.js .bench.solo:has(.tl-wait){min-height:100vh;min-height:100svh}
+/* a chart draws in from the left when it first comes into view (site.js marks its box with dw, then on, and takes both off afterwards).
+   A mask and not a clip: a mask only hides, so a click or the pointer reaches every part of the chart from the first moment */
+@media screen and (prefers-reduced-motion:no-preference){
+ .dw>svg,.dw .b-svg{-webkit-mask:linear-gradient(90deg,#000 calc(100% - 48px),transparent) 0 0/0 100% no-repeat;mask:linear-gradient(90deg,#000 calc(100% - 48px),transparent) 0 0/0 100% no-repeat}
+ .dw.on>svg,.dw.on .b-svg{-webkit-mask-size:calc(100% + 48px) 100%;mask-size:calc(100% + 48px) 100%;transition:-webkit-mask-size 1.15s var(--e-soft),mask-size 1.15s var(--e-soft)}
+}

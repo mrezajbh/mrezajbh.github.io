@@ -270,7 +270,7 @@ export function mountBench(root){
     els.warn.hidden=!r.warn;els.warn.textContent=r.warn?"⚠ Check the inputs. "+r.warn:"";
     const want=[...r.charts.map(c=>["c:"+c.id,c,drawChart]),...(r.bars||[]).map(b=>["b:"+b.id,b,drawBar])];
     for(const [k,el] of els.hosts)if(!want.some(w=>w[0]===k)){el.remove();els.hosts.delete(k)}
-    for(const [k] of want)if(!els.hosts.has(k)){const el=h("figure",{class:"b-chart"});el._ht=H4;els.hosts.set(k,el);els.charts.append(el);ro.observe(el)}
+    for(const [k] of want)if(!els.hosts.has(k)){const el=h("figure",{class:"b-chart"});el._ht=H4;els.hosts.set(k,el);els.charts.append(el);ro.observe(el);el.dispatchEvent(new CustomEvent("chart:new",{bubbles:true}))}
     for(const [k,spec,draw] of want){const el=els.hosts.get(k);el._draw=()=>draw(el,el._spec);el._spec=spec;el._w=el.clientWidth;draw(el,spec)}
     els.bal.textContent="";add(els.bal,[h("div",null,h(H5,{text:"In"}),h("ul",null,r.balance.in.map(row))),h("div",null,h(H5,{text:"Out"}),h("ul",null,r.balance.out.map(row)))]);
     els.rx.textContent="";add(els.rx,u.rx(v).map(([n,e])=>h("li",null,h("span",{text:n}),h("code",{text:e}))));

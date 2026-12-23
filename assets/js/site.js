@@ -62,6 +62,15 @@ document.documentElement.classList.remove("no-js");
 const NAV=[["index.html","Home","home"],["research.html","Research","research"],["projects.html","Projects","projects"],["tools.html","Tools","tools"],["publications.html","Publications","publications"],["literature.html","Literature","literature"],["designs.html","CAD lab","designs"],["posts.html","Posts","posts"],["about.html","About","about"],["contact.html","Contact","contact"],["cv.html","CV","cv"]];
 const cur=page==="project"?"projects":page==="design"?"designs":page==="post"?"posts":page==="tool"?"tools":page;
 const hdr=$("#hdr"),root=document.documentElement;
+/* motion: MO is true unless the visitor asks for reduced motion (then nothing below moves and no extra element is made).
+   m-live tells the style sheet that this script runs, so parts that wait for it need not be shown without it. After six seconds
+   the style sheet has shown them on its own: a script that starts later (m-late) leaves them shown and moves nothing either */
+const LATE=performance.now()>6e3,MO=!calm()&&!LATE;root.classList.add("m-live");if(LATE)root.classList.add("m-late");if(MO)root.classList.add("m-on");
+/* a chart draws in from the left when it first comes into view. Every chart says "chart:new" on its box when it is made;
+   the box gets the class dw, then on, and the style sheet opens the chart */
+if(MO&&"IntersectionObserver" in window){const known=new WeakSet;
+ document.addEventListener("chart:new",ev=>{const box=ev.target;if(known.has(box))return;known.add(box);box.classList.add("dw");
+  new IntersectionObserver((es,o)=>{if(!es.some(x=>x.isIntersecting))return;o.disconnect();box.classList.add("on");setTimeout(()=>box.classList.remove("dw","on"),1600)},{rootMargin:"0px 0px -12% 0px"}).observe(box)})}
 hdr.innerHTML=`<div class="in">
  <a class="logo" href="index.html" aria-label="${e(profile.name)}, home page"><img src="assets/img/favicon.svg" alt="" width="36" height="36"><span class="fn">${e(profile.name)}</span><span class="sn">M. Jahanbakhsh</span></a>
  <nav class="nav" id="nav" aria-label="Main">${NAV.map(([h,l,k])=>`<a href="${h}"${k==="home"?' class="home"':""}${k===cur?' aria-current="page"':""}>${l}</a>`).join("")}</nav>
@@ -74,10 +83,29 @@ const menu=o=>{mb.setAttribute("aria-expanded",o);nv.classList.toggle("open",o);
 mb.addEventListener("click",()=>menu(mb.getAttribute("aria-expanded")!=="true"));
 nv.addEventListener("click",ev=>{if(ev.target.closest("a"))menu(false)});
 document.addEventListener("keydown",ev=>{if(ev.key==="Escape"&&nv.classList.contains("open")){menu(false);mb.focus()}});
+/* one mark for the whole menu: it stands under the page that is open, travels to the entry under the pointer or the keyboard focus,
+   and goes back. On a page change the browser moves it from the old entry to the new one (view transition "navi") */
+if(MO){const ind=document.createElement("i");ind.className="nav-i";ind.setAttribute("aria-hidden","true");nv.append(ind);
+ const here=nv.querySelector("[aria-current]");let at;
+ const put=(a,jump)=>{if(a===at&&!jump)return;at=a;
+  if(!a||!a.offsetParent||getComputedStyle(nv).position==="fixed"){ind.classList.remove("on");return}
+  if(jump||!ind.classList.contains("on")){ind.style.transition="none";requestAnimationFrame(()=>requestAnimationFrame(()=>ind.style.transition=""))}   // no travel from nowhere
+  ind.style.width=a.offsetWidth-22+"px";ind.style.translate=a.offsetLeft+11+"px 0";ind.classList.add("on")};
+ nv.addEventListener("pointerover",ev=>{const a=ev.target.closest("a");if(a&&ev.pointerType==="mouse")put(a)});
+ nv.addEventListener("pointerleave",()=>put(here));
+ nv.addEventListener("focusin",ev=>{const a=ev.target.closest("a");if(a&&a.matches(":focus-visible"))put(a)});
+ nv.addEventListener("focusout",()=>put(here));
+ put(here,true);new ResizeObserver(()=>put(at,true)).observe(nv);document.fonts?.ready.then(()=>put(at,true))}
 // light or dark: the visitor's system decides until the switch is used; the choice stays in this browser only
 const darkNow=()=>root.dataset.theme?root.dataset.theme==="dark":matchMedia("(prefers-color-scheme: dark)").matches;
-$(".mode").addEventListener("click",()=>{const t=darkNow()?"light":"dark";root.dataset.theme=t;try{localStorage.setItem("theme",t)}catch{}
- tint();dispatchEvent(new CustomEvent("themechange",{detail:t}))});
+$(".mode").addEventListener("click",ev=>{const t=darkNow()?"light":"dark",set=()=>{root.dataset.theme=t;try{localStorage.setItem("theme",t)}catch{}
+  tint();dispatchEvent(new CustomEvent("themechange",{detail:t}))};
+ if(!MO||!document.startViewTransition||root.classList.contains("m-theme"))return set();
+ // the new look opens as a circle from the switch
+ const r=ev.currentTarget.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,R=Math.ceil(Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y)));
+ root.classList.add("m-theme");const vt=document.startViewTransition(set);
+ vt.ready.then(()=>root.animate({clipPath:[`circle(0px at ${x}px ${y}px)`,`circle(${R}px at ${x}px ${y}px)`]},{duration:620,easing:"cubic-bezier(.3,.1,.25,1)",pseudoElement:"::view-transition-new(root)"})).catch(()=>{});
+ vt.finished.finally(()=>root.classList.remove("m-theme"))});
 const tint=()=>document.querySelectorAll('meta[name="theme-color"]').forEach(m=>m.content=darkNow()?"#0f1114":"#f3f4f6");   // the colour of a phone's browser bar follows the choice too
 if(root.dataset.theme)tint();
 matchMedia("(prefers-color-scheme: dark)").addEventListener("change",()=>{if(!root.dataset.theme)dispatchEvent(new CustomEvent("themechange",{detail:darkNow()?"dark":"light"}))});
@@ -398,6 +426,8 @@ const R={
  }
 };
 R[page]?.();
+/* a page head that this script has written sets in like the static ones, but only if nothing has been painted yet */
+const FRESH=MO&&!performance.getEntriesByType("paint").length&&performance.now()<2500;if(FRESH)root.classList.add("m-go");
 
 /* ---------- a card's picture grows into the header of the page it opens (cross-document view transition) ---------- */
 document.addEventListener("click",ev=>{const a=ev.target.closest('a[href^="project-"],a[href^="design-"],a[href^="post-"]');if(!a||ev.button||ev.metaKey||ev.ctrlKey||ev.shiftKey)return;
@@ -445,11 +475,32 @@ document.addEventListener("click",ev=>{const a=ev.target.closest(".renders a");i
 if(page!=="cv")formulas(document.body);
 
 /* ---------- reveal on scroll ---------- */
+let first=MO;   // true until the first parts have been shown
 function reveal(){
- const els=document.querySelectorAll(".rv:not(.in)");
+ const els=[...document.querySelectorAll(".rv:not(.in)")];
  if(!("IntersectionObserver" in window)){els.forEach(x=>x.classList.add("in"));return}
- io??=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add("in");io.unobserve(en.target)}}),{rootMargin:"0px 0px -8% 0px"});
+ // section headings rise from behind a line: those below the window, and all of them when nothing has been painted yet
+ if(MO){const hs=[...document.querySelectorAll("main h2:not(.vh,.rh)")].filter(h=>!h.closest(".rv,.band,.bn,[hidden]")),top=hs.map(h=>h.getBoundingClientRect().top);   // read all places first, then write
+  hs.forEach((h,i)=>{if(FRESH||top[i]>innerHeight){h.classList.add("rh");els.push(h)}})}
+ const up=x=>{x.classList.add("in");if(x.classList.contains("rh"))setTimeout(()=>x.classList.remove("rh","in"),1e3)};   // by the clock, not at "transitionend": a heading whose panel closes on the way gets no such event
+ // parts that reach the window together come one after another. The parts that stand in the window when the page opens are shown
+ // at once and only settle in turn (class m-at, their turn in --d): the browser then counts the first screen as shown without delay
+ io??=new IntersectionObserver(es=>{const on=es.filter(en=>en.isIntersecting).map(en=>en.target),step=MO?Math.min(70,420/on.length):0,open=first;first=false;
+  on.forEach((x,i)=>{io.unobserve(x);
+   if(open&&!x.classList.contains("rh")){x.style.setProperty("--d",i*step+"ms");x.classList.add("m-at","in");setTimeout(()=>{x.classList.remove("m-at");x.style.removeProperty("--d")},1500+i*step)}
+   else step&&i?setTimeout(up,i*step,x):up(x)})},{rootMargin:"0px 0px -8% 0px"});
  els.forEach(x=>io.observe(x));
+}
+/* ---------- a card under the pointer: the place of the pointer goes into --mx and --my (0 to 1), the style sheet does the rest ---------- */
+if(MO&&matchMedia("(hover:hover) and (pointer:fine)").matches){
+ let card=null,px=0,py=0,tick=0;
+ const off=()=>{if(card){card.classList.remove("ptr");card.style.removeProperty("--mx");card.style.removeProperty("--my");card=null}};
+ document.addEventListener("pointermove",ev=>{const c=ev.pointerType==="mouse"&&ev.target.closest?ev.target.closest(".pc,.pcard,.dcard,.tile,.tcard"):null;
+  if(c!==card){off();card=c;if(c)c.classList.add("ptr")}
+  if(!c)return;px=ev.clientX;py=ev.clientY;
+  tick||=requestAnimationFrame(()=>{tick=0;if(!card)return;const r=card.getBoundingClientRect();if(!r.width||!r.height)return;
+   card.style.setProperty("--mx",Math.min(1,Math.max(0,(px-r.left)/r.width)).toFixed(3));card.style.setProperty("--my",Math.min(1,Math.max(0,(py-r.top)/r.height)).toFixed(3))})},{passive:true});
+ document.documentElement.addEventListener("pointerleave",off);addEventListener("blur",off);addEventListener("scroll",off,{passive:true});
 }
 reveal();
 export {e,col,formulas,regroup,calm,ARR};   // for literature.js

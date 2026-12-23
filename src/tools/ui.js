@@ -100,9 +100,12 @@ export function download(button, name, make) {
  head(i): first line of the tooltip, now: x of the choice, bands: [[from, to]]}. pick(x) is called when a place is chosen.
  Lines that lie on each other at every point, to less than a pixel, would hide each other: they are drawn as one striped line,
  each stripe in the colour of its line, and a note under the chart names them. */
+// tells the page that a chart is new, so that the site's script can draw it in from the left when it first comes into view
+const newChart = box => box.dispatchEvent(new CustomEvent("chart:new", {bubbles: true}));
 const STRIPE = 8;                                        // length of a stripe in pixels
 export function chart(box, label, make, pick) {
   box.innerHTML = `<svg class="lc-svg" role="img" tabindex="0" aria-label="${esc(label)}"></svg><div class="b-tt" hidden></div><p class="lc-same" hidden></p>`;
+  newChart(box);
   const svg = box.firstChild, tt = svg.nextSibling, note = box.lastChild, id = box.id; let P, q, hot = null, over;
   const pos = (a, v) => (a.log ? Math.log(v / a.min) / Math.log(a.max / a.min) : (v - a.min) / (a.max - a.min));
   function draw() {
@@ -176,6 +179,7 @@ export const band = (up, low) => `M${line(up)}L${line([...low].reverse())}Z`;
 export const steps = (pts, base, w) => pts.map(([x, y]) => `M${(x - w / 2).toFixed(2)},${base}V${y.toFixed(1)}h${w.toFixed(2)}V${base}Z`).join("");
 export function yearChart(box, label, year, make) {
   box.innerHTML = `<svg class="lc-svg" role="img" tabindex="0" aria-label="${esc(label)}"></svg><div class="b-tt" hidden></div>`;
+  newChart(box);
   const svg = box.firstChild, tt = box.lastChild; let g, P, hot = null, over;
   function draw() {
     const W = Math.round(box.clientWidth); if (W < 160) return;
