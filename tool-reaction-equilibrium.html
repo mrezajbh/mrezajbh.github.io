@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f3f4f6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1114" media="(prefers-color-scheme: dark)">
+<script>(function(d){d.classList.replace("no-js","js");try{var t=localStorage.getItem("theme");if(t==="dark"||t==="light")d.dataset.theme=t}catch(e){}})(document.documentElement)</script>
+<title>Chemical equilibrium calculator for CO2, methane, ammonia and hydrogen · Mohammadreza Jahanbakhsh</title>
+<meta name="description" content="Chemical equilibrium calculator in the browser: Gibbs energy minimisation for CO2 hydrogenation, methanol, methanation, reforming, methane pyrolysis, ammonia and the splitting of CO2 and water. Checked against Cantera and the NIST-JANAF tables.">
+<link rel="canonical" href="https://mrezajbh.dk/tool-reaction-equilibrium.html">
+<meta property="og:url" content="https://mrezajbh.dk/tool-reaction-equilibrium.html">
+<meta property="og:site_name" content="Mohammadreza Jahanbakhsh">
+<meta property="og:title" content="Chemical equilibrium calculator for CO2, methane, ammonia and hydrogen · Mohammadreza Jahanbakhsh">
+<meta property="og:description" content="Chemical equilibrium calculator in the browser: Gibbs energy minimisation for CO2 hydrogenation, methanol, methanation, reforming, methane pyrolysis, ammonia and the splitting of CO2 and water. Checked against Cantera and the NIST-JANAF tables.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://mrezajbh.dk/assets/img/photo.jpg">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48 64x64 128x128 256x256">
+<link rel="icon" href="assets/img/favicon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="alternate" type="application/atom+xml" title="Posts by Mohammadreza Jahanbakhsh" href="feed.xml">
+<link rel="preload" href="assets/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css">
+<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@type": "WebPage",
+ "@id": "https://mrezajbh.dk/tool-reaction-equilibrium.html",
+ "url": "https://mrezajbh.dk/tool-reaction-equilibrium.html",
+ "name": "Reaction equilibrium",
+ "description": "Chemical equilibrium calculator in the browser: Gibbs energy minimisation for CO2 hydrogenation, methanol, methanation, reforming, methane pyrolysis, ammonia and the splitting of CO2 and water. Checked against Cantera and the NIST-JANAF tables.",
+ "isPartOf": {
+  "@type": "WebSite",
+  "@id": "https://mrezajbh.dk/#website",
+  "name": "Mohammadreza Jahanbakhsh",
+  "url": "https://mrezajbh.dk/"
+ },
+ "mainEntity": {
+  "@type": "Person",
+  "@id": "https://mrezajbh.dk/#person",
+  "name": "Mohammadreza Jahanbakhsh",
+  "url": "https://mrezajbh.dk/"
+ }
+}</script>
+<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "Tools",
+   "item": "https://mrezajbh.dk/tools.html"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "Reaction equilibrium"
+  }
+ ]
+}</script>
+</head>
+<body data-page="tool" data-id="reaction-equilibrium">
+<a class="skip" href="#main">Skip to content</a>
+<header class="hdr" id="hdr"><!--pre--><div class="in">
+ <a class="logo" href="index.html" aria-label="Mohammadreza Jahanbakhsh, home page"><img src="assets/img/favicon.svg" alt="" width="36" height="36"><span class="fn">Mohammadreza Jahanbakhsh</span><span class="sn">M. Jahanbakhsh</span></a>
+ <nav class="nav" id="nav" aria-label="Main"><a href="index.html" class="home">Home</a><a href="research.html">Research</a><a href="projects.html">Projects</a><a href="tools.html" aria-current="page">Tools</a><a href="publications.html">Publications</a><a href="literature.html">Literature</a><a href="designs.html">CAD lab</a><a href="posts.html">Posts</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="cv.html">CV</a></nav>
+ <button class="mode" type="button" aria-label="Switch between light and dark"><svg class="moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.6 12.2A7 7 0 0 1 7.8 3.4a7 7 0 1 0 8.8 8.8Z"></path></svg><svg class="sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.6"></circle><path d="M10 1.8v2M10 16.2v2M1.8 10h2M16.2 10h2M4.2 4.2l1.4 1.4M14.4 14.4l1.4 1.4M4.2 15.8l1.4-1.4M14.4 5.6l1.4-1.4"></path></svg></button>
+ <button class="menu" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menu"><span></span><span></span><span></span></button>
+</div><!--/pre--></header>
+<main id="main">
+<header class="page-hd"><div class="wrap">
+ <a class="tl-up" href="tools.html"><svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg> All tools</a>
+ <h1>Reaction equilibrium</h1>
+ <p class="lede">The mixture that a feed gas reaches at chemical equilibrium, found by minimising its Gibbs energy. Twelve reaction systems from CO<sub>2</sub> hydrogenation to ammonia, with 16 species between 300 and 3,000 K.</p>
+</div></header>
+<div class="sec tight"><div class="wrap">
+ <div class="tl" id="tool" data-tool="equilibrium" data-live><p class="tl-wait">The calculator loads here. It needs JavaScript.</p></div>
+ <div class="tl-more">
+<section class="wide" id="method"><h2>How it is computed</h2>
+ <p>At equilibrium the amounts <i>n<sub>i</sub></i> of the species make the Gibbs energy <i>G</i> of the mixture as small as the atoms of the feed allow. <i>a<sub>ij</sub></i> is the number of atoms of element <i>j</i> in species <i>i</i>, and <i>b<sub>j</sub></i> is the amount of that element in the feed.</p>
+ <div class="mdl-eq"><div class="eq"><math displaystyle="true"><mfrac><mrow><mi>G</mi></mrow><mrow><mi>R</mi><mi>T</mi></mrow></mfrac><mo>=</mo><munder><mo>∑</mo><mi>i</mi></munder><msub><mrow><mi>n</mi></mrow><mrow><mi>i</mi></mrow></msub><mfrac><mrow><msub><mrow><mi>μ</mi></mrow><mrow><mi>i</mi></mrow></msub></mrow><mrow><mi>R</mi><mi>T</mi></mrow></mfrac><mo>→</mo><mi mathvariant="normal">min</mi></math><math displaystyle="true"><mspace width="1.4em"/><munder><mo>∑</mo><mi>i</mi></munder><msub><mrow><mi>a</mi></mrow><mrow><mrow><mi>i</mi><mi>j</mi></mrow></mrow></msub><msub><mrow><mi>n</mi></mrow><mrow><mi>i</mi></mrow></msub><mo>=</mo><msub><mrow><mi>b</mi></mrow><mrow><mi>j</mi></mrow></msub></math></div></div>
+ <p>For a gas, the first equation below gives the chemical potential <i>μ<sub>i</sub></i>; for graphite, the second one. <i>N</i> is the amount of gas, <i>p</i>° = 1 atm is the reference pressure of the data, and <i>v<sub>i</sub></i> is the molar volume of graphite. The gas is ideal.</p>
+ <div class="mdl-eq"><div class="eq"><math displaystyle="true"><mfrac><mrow><msub><mrow><mi>μ</mi></mrow><mrow><mi>i</mi></mrow></msub></mrow><mrow><mi>R</mi><mi>T</mi></mrow></mfrac><mo>=</mo><mfrac><mrow><msubsup><mi>g</mi><mi>i</mi><mo>°</mo></msubsup></mrow><mrow><mi>R</mi><mi>T</mi></mrow></mfrac><mo>+</mo><mi mathvariant="normal">ln</mi><mfrac><mrow><mi>p</mi></mrow><mrow><msup><mi>p</mi><mo>°</mo></msup></mrow></mfrac><mo>+</mo><mi mathvariant="normal">ln</mi><mfrac><mrow><msub><mrow><mi>n</mi></mrow><mrow><mi>i</mi></mrow></msub></mrow><mrow><mi>N</mi></mrow></mfrac></math></div><div class="eq"><math displaystyle="true"><mfrac><mrow><msub><mrow><mi>μ</mi></mrow><mrow><mi>i</mi></mrow></msub></mrow><mrow><mi>R</mi><mi>T</mi></mrow></mfrac><mo>=</mo><mfrac><mrow><msubsup><mi>g</mi><mi>i</mi><mo>°</mo></msubsup></mrow><mrow><mi>R</mi><mi>T</mi></mrow></mfrac><mo>+</mo><mfrac><mrow><msub><mrow><mi>v</mi></mrow><mrow><mi>i</mi></mrow></msub><mrow><mo>(</mo><mi>p</mi><mo>−</mo><msup><mi>p</mi><mo>°</mo></msup><mo>)</mo></mrow></mrow><mrow><mi>R</mi><mi>T</mi></mrow></mfrac></math></div></div>
+ <p>The standard Gibbs energy <i>g<sub>i</sub></i>° = <i>h<sub>i</sub></i>° − <i>T</i> <i>s<sub>i</sub></i>° of every species comes from two NASA polynomials with seven coefficients, one for low and one for high temperatures. The key figures of a reaction with the stoichiometric numbers <i>ν<sub>i</sub></i> follow from the same data:</p>
+ <div class="mdl-eq"><div class="eq"><math displaystyle="true"><mi>K</mi><mo>=</mo><mspace width=".17em"/><mi>exp</mi><mrow><mo>(</mo><mo>−</mo><mfrac><mrow><mi mathvariant="normal">Δ</mi><msup><mi>G</mi><mo>°</mo></msup></mrow><mrow><mi>R</mi><mi>T</mi></mrow></mfrac><mo>)</mo></mrow></math><math displaystyle="true"><mspace width="1.4em"/><mi mathvariant="normal">Δ</mi><msup><mi>G</mi><mo>°</mo></msup><mo>=</mo><munder><mo>∑</mo><mi>i</mi></munder><msub><mrow><mi>ν</mi></mrow><mrow><mi>i</mi></mrow></msub><msubsup><mi>g</mi><mi>i</mi><mo>°</mo></msubsup></math></div></div>
+ <p>The search starts from the analytic centre of all amounts that the element balances allow, found with Newton’s method from an infeasible start (Boyd and Vandenberghe 2004, chapter 10). It then takes Newton steps along the extents of independent formation reactions, so that every step keeps the element balances, with a line search on <i>G</i>. It stops when no reaction between the species can lower <i>G</i>.</p></section>
+<section class="wide" id="checks"><h2>Checks</h2>
+ <div class="lc-tw"><table class="lc-t"><caption class="vh">How this tool was checked</caption><thead><tr><th scope="col">What</th><th scope="col">Compared with</th><th scope="col">Result</th></tr></thead><tbody><tr><th scope="row">Amounts at equilibrium</th><td><a href="https://cantera.org">Cantera 3.2.0 with the same data: 1,100 states of 11 systems, 300 to 3,000 K, 0.01 to 200 bar</a></td><td>largest difference 1.6 · 10<sup>−11</sup> mol per mol of mixture</td></tr><tr><th scope="row">Element balance</th><td>atoms in the feed, in the same states</td><td>largest error 2.2 · 10<sup>−15</sup> of the amount of an element</td></tr><tr><th scope="row">Minimum of the Gibbs energy</th><td>41,920 neighbouring mixtures that keep the element balances</td><td>none has a lower Gibbs energy</td></tr><tr><th scope="row">Formation constants of CO<sub>2</sub>, CO, H<sub>2</sub>O and NH<sub>3</sub></th><td><a href="https://janaf.nist.gov">NIST-JANAF tables, 298 to 3,000 K (NH<sub>3</sub> to 2,000 K)</a></td><td>log10 K within 0.006</td></tr><tr><th scope="row">Formation constant of CH<sub>4</sub></th><td><a href="https://janaf.nist.gov/tables/C-067.html">NIST-JANAF table, 298 to 3,000 K</a></td><td>log10 K within 0.047 up to 1,000 K and within 0.11 up to 3,000 K</td></tr><tr><th scope="row">Methanol from CO<sub>2</sub> alone at 250 °C, 70 bar and 3 H<sub>2</sub> per CO<sub>2</sub></th><td><a href="https://doi.org/10.1021/acs.iecr.9b01312">Cui and Kær (2019), with a real-gas equation: 26% conversion</a></td><td>26.6% conversion with ideal gases</td></tr></tbody></table></div>
+ <p class="note">The checks are public and run again with every change of this website: <a href="https://github.com/mrezajbh/mrezajbh.github.io/tree/main/tests">tests on GitHub</a>.</p></section>
+<section id="limits"><h2>Limits</h2><ul>
+ <li>The gas is ideal. At high pressure real gases differ: for methanol from CO<sub>2</sub> alone at 250 °C, 70 bar and 3 H<sub>2</sub> per CO<sub>2</sub> the tool gives 26.6% conversion, and <a href="https://doi.org/10.1021/acs.iecr.9b01312">Cui and Kær (2019)</a> found 26% with a real-gas equation.</li>
+ <li>Only the species you tick can form. Which of them form in a real reactor depends on the catalyst and on the time; equilibrium says nothing about rates.</li>
+ <li>The whole mixture has one temperature: this is thermal chemistry only.</li>
+ <li>Solid carbon is counted as graphite.</li>
+ <li>The data hold from 300 to 3,000 K. For methane, the formation constant differs from the NIST-JANAF table by up to 0.11 in log10 <i>K</i> at 3,000 K.</li></ul></section>
+<section id="sources"><h2>Sources</h2><ol>
+ <li>Data of the 15 gases: GRI-Mech 3.0 (Smith et al.), thermodynamic polynomials as distributed with Cantera 3.2.0, <a href="https://github.com/Cantera/cantera/blob/main/data/gri30.yaml">gri30.yaml</a>.</li>
+ <li>Data of graphite: McBride, Gordon and Reno, NASA TM-4513 (1993), as distributed with Cantera 3.2.0, <a href="https://github.com/Cantera/cantera/blob/main/data/graphite.yaml">graphite.yaml</a>.</li>
+ <li><a href="https://cantera.org">Cantera</a>, the program of the first check.</li>
+ <li><a href="https://janaf.nist.gov">NIST-JANAF Thermochemical Tables</a>, the tables of CO<sub>2</sub>, CO, H<sub>2</sub>O, CH₄ and NH₃.</li>
+ <li>S. Boyd and L. Vandenberghe, <a href="https://doi.org/10.1017/CBO9780511804441">Convex Optimization</a>, Cambridge University Press, 2004.</li>
+ <li>X. Cui and S. K. Kær, <a href="https://doi.org/10.1021/acs.iecr.9b01312">Industrial &amp; Engineering Chemistry Research (2019)</a>.</li></ol></section>
+<section class="wide" id="related"><h2>My projects with these reactions</h2>
+ <ul class="tl-rel"><li><a href="project-co2-to-co-heat-recovery.html">Rapid cooling and heat recovery for electrified CO₂-to-CO</a></li><li><a href="project-microwave-plasma-reactor.html">Dual-injection microwave plasma reactor</a></li><li><a href="project-solar-co2-decomposition-reactor.html">Solar concentration reactor for CO₂ decomposition in ANSYS Fluent</a></li><li><a href="project-plasma-co2-methanol.html">Plasma-driven CO<sub>2</sub>-to-methanol cogeneration</a></li><li><a href="project-methane-partial-oxidation-hydrogen-co2.html">Methane partial oxidation plant for hydrogen, power and liquid CO₂</a></li><li><a href="project-autothermal-reforming-carbon-capture-hysys.html">Autothermal reforming with carbon capture in Aspen HYSYS</a></li><li><a href="project-renewable-ammonia-denmark-tea.html">Techno-economic analysis of renewable ammonia production in Denmark</a></li><li><a href="project-ammonia-plasma-cracking-energy-balance.html">Energy balance of hydrogen release from ammonia by plasma cracking</a></li><li><a href="index.html?unit=mw#bench">Calculator: thermal CO<sub>2</sub> chemistry with rates</a></li><li><a href="literature.html#x-methanol">Chart: published methanol catalysts against this limit</a></li></ul></section>
+ </div>
+</div></div>
+</main>
+<footer class="ftr" id="ftr"><!--pre--><div class="wrap in">
+ <div><b>Mohammadreza Jahanbakhsh</b><br>PhD Fellow, University of Southern Denmark (SDU)<br>Sønderborg, Denmark</div>
+ <nav aria-label="Footer"><a href="index.html">Home</a><a href="research.html">Research</a><a href="projects.html">Projects</a><a href="tools.html">Tools</a><a href="publications.html">Publications</a><a href="literature.html">Literature</a><a href="designs.html">CAD lab</a><a href="posts.html">Posts</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="cv.html">CV</a></nav>
+ <nav aria-label="Profiles"><a href="https://www.linkedin.com/in/mohammadreza-jahanbakhsh-9972001a7" rel="me noopener">LinkedIn</a><a href="https://scholar.google.com/citations?user=gFLbyOYAAAAJ&amp;hl=en" rel="me noopener">Google Scholar</a><a href="https://orcid.org/0000-0001-5876-6189" rel="me noopener">ORCID</a><a href="https://www.researchgate.net/profile/Mohammad-Jahanbakhsh-2" rel="me noopener">ResearchGate</a><a href="https://github.com/mrezajbh" rel="me noopener">GitHub</a></nav>
+ <div class="fine">© 2026 Mohammadreza Jahanbakhsh. The CAD models are converted from the original STEP assemblies. Pictures rendered with Blender, live 3D with three.js.</div>
+</div><!--/pre--></footer>
+<script type="module" src="assets/js/site.js"></script>
+<script type="module" src="assets/js/tools.js"></script>
+</body>
+</html>

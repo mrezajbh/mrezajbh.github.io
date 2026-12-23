@@ -32,7 +32,7 @@ aside a{border-bottom:1px solid var(--rule)}aside a:hover,aside a:focus-visible{
 .sitebar nav a{font-size:15px;color:var(--mute);padding:11px 10px}
 .sitebar nav a:hover,.sitebar nav a:focus-visible{color:var(--ink)}
 .sitebar button{font:600 14.5px/1 "Archivo",system-ui,sans-serif;color:light-dark(#fff,#14171c);background:light-dark(#14171c,#eef0f3);border:0;border-radius:9px;min-height:40px;padding:0 15px;cursor:pointer;white-space:nowrap}
-@media(max-width:1040px){.sitebar nav{display:none}}
+@media(max-width:1110px){.sitebar nav{display:none}}
 @media(max-width:600px){h1{font-size:27px;font-stretch:100%}}
 @media(max-width:460px){.sitebar .me span i{display:none}.sitebar .in{height:60px}}
 .sitebar .me span i{font-style:normal}

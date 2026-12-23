@@ -1,0 +1,125 @@
+{
+ "reaction-equilibrium": [
+  {
+   "id": "cantera",
+   "what": "Amounts at equilibrium",
+   "against": "Cantera 3.2.0 with the same data: 1,100 states of 11 systems, 300 to 3,000 K, 0.01 to 200 bar",
+   "href": "https://cantera.org",
+   "value": 1.6399824504620348e-11,
+   "limit": 1e-8,
+   "result": "largest difference 1.6 · 10^-11 mol per mol of mixture",
+   "extra": {
+    "states": 1100,
+    "notConverged": 0
+   }
+  },
+  {
+   "id": "elements",
+   "what": "Element balance",
+   "against": "atoms in the feed, in the same states",
+   "value": 2.2016676428024423e-15,
+   "limit": 1e-10,
+   "result": "largest error 2.2 · 10^-15 of the amount of an element"
+  },
+  {
+   "id": "gibbs",
+   "what": "Minimum of the Gibbs energy",
+   "against": "41,920 neighbouring mixtures that keep the element balances",
+   "value": 0,
+   "limit": 0,
+   "result": "none has a lower Gibbs energy"
+  },
+  {
+   "id": "janaf",
+   "what": "Formation constants of CO2, CO, H2O and NH3",
+   "against": "NIST-JANAF tables, 298 to 3,000 K (NH3 to 2,000 K)",
+   "href": "https://janaf.nist.gov",
+   "value": 0.005767471926599654,
+   "limit": 0.01,
+   "result": "log10 K within 0.006"
+  },
+  {
+   "id": "janaf-ch4",
+   "what": "Formation constant of CH4",
+   "against": "NIST-JANAF table, 298 to 3,000 K",
+   "href": "https://janaf.nist.gov/tables/C-067.html",
+   "value": 0.11031018955771987,
+   "limit": 0.12,
+   "result": "log10 K within 0.047 up to 1,000 K and within 0.11 up to 3,000 K",
+   "extra": {
+    "to1000K": 0.04695788943426216
+   }
+  },
+  {
+   "id": "cui",
+   "what": "Methanol from CO2 alone at 250 °C, 70 bar and 3 H2 per CO2",
+   "against": "Cui and Kær (2019), with a real-gas equation: 26% conversion",
+   "href": "https://doi.org/10.1021/acs.iecr.9b01312",
+   "value": 0.5908573978793541,
+   "limit": 1,
+   "result": "26.6% conversion with ideal gases",
+   "extra": {
+    "tool": 26.590857397879354
+   }
+  }
+ ],
+ "ammonia-plant": [
+  {
+   "id": "notebook",
+   "what": "Cost and lower bound of the 4 cases that are also in my notebook",
+   "against": "the corrected notebook on GitHub",
+   "href": "https://github.com/mrezajbh/mrezajbh/blob/main/Untitled104.ipynb",
+   "value": 0.0049999999999954525,
+   "limit": 0.01,
+   "result": "the same to the cent per tonne (largest difference 0.005)"
+  },
+  {
+   "id": "ratio",
+   "what": "Cost per tonne",
+   "against": "yearly cost divided by the ammonia of the year, in all 24 runs",
+   "value": 0.0000016709240169276995,
+   "limit": 0.00001,
+   "result": "largest difference 1.7 · 10^-6 of the cost"
+  },
+  {
+   "id": "parts",
+   "what": "Parts of the cost",
+   "against": "their sum against the yearly cost, in all 24 runs",
+   "value": 0.0000025728370158795144,
+   "limit": 0.00001,
+   "result": "largest difference 2.6 · 10^-6 of the cost"
+  },
+  {
+   "id": "rules",
+   "what": "Rules of a run",
+   "against": "lower bound below the cost, ammonia of the year above the amount asked, never more than 1,500 t a day, not more days below full output than allowed: all 24 runs",
+   "value": 0,
+   "limit": 0,
+   "result": "no run breaks a rule"
+  },
+  {
+   "id": "bound",
+   "what": "Lower bound with more days below full output",
+   "against": "the lower bound with fewer days, 21 steps",
+   "value": 0,
+   "limit": 0,
+   "result": "it never rises"
+  },
+  {
+   "id": "steps",
+   "what": "Plant found with more days below full output",
+   "against": "the plant found with fewer days, which keeps the same rules: 21 steps",
+   "value": 0.35208936579300687,
+   "limit": 1,
+   "result": "cheaper in 20 steps; in 1, 0.35% dearer (electrolyzers 1,886 EUR/kW: 1,394.6 with 60 days, 1,389.7 with 45)"
+  },
+  {
+   "id": "daily",
+   "what": "The year in daily sums",
+   "against": "ammonia of the 365 days against the ammonia of the year, in all 24 runs",
+   "value": 0.0000063764012866451836,
+   "limit": 0.001,
+   "result": "largest difference 6.4 · 10^-6"
+  }
+ ]
+}

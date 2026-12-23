@@ -1,0 +1,20 @@
+# Runs the checks of the tools (tests/) after every change of the website.
+# The numbers of the "Checks" tables on the tool pages come from the same code: tests/checks.mjs.
+name: Checks of the tools
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+      - run: node --version
+      - run: npm test

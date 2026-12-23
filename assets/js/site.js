@@ -22,6 +22,12 @@ const BENCH_OF={"plasma-co2-methanol":"plant","geothermal-plasma-ammonia":"dbd",
  "co2-capture-cost-model":"cc","amine-co2-equilibrium-python":"cc","co2-absorption-amines-hysys":"cc",
  "three-pass-mw":"mw","mw-co2-plasma":"mw","reverse-vortex-gap":"ga","mrgap-five-node":"ga","planar-1lmin":"ga","planar-rev-b":"ga","tubular-dbd":"dbd","dbd-module-rev2":"dbd"};
 const BENCH_N={plant:"Wind and solar to fuel",pem:"PEM electrolyzer",fc:"PEM fuel cell",mw:"Microwave plasma",ga:"Gliding arc",dbd:"DBD plasma",cc:"CO₂ capture"};
+/* the tools that belong to a project: links above the way to the process bench */
+const EQ="tool-reaction-equilibrium.html?s=";
+const TOOL_OF={"renewable-ammonia-denmark-tea":[["tool-ammonia-plant.html","Explore this plant: cost, sizes and the year"],[EQ+"ammonia","Equilibrium of the ammonia synthesis"]],"ammonia-plasma-cracking-energy-balance":[[EQ+"cracking","Equilibrium of ammonia cracking"]],
+ "plasma-co2-methanol":[[EQ+"methanol","Equilibrium of methanol from CO2"]],"co2-to-co-heat-recovery":[[EQ+"co2","Equilibrium of CO2 splitting"]],"solar-co2-decomposition-reactor":[[EQ+"co2","Equilibrium of CO2 splitting"]],
+ "microwave-plasma-reactor":[[EQ+"dry","Equilibrium of methane and CO2 reforming"]],"methane-partial-oxidation-hydrogen-co2":[[EQ+"partial","Equilibrium of the partial oxidation of methane"]],"autothermal-reforming-carbon-capture-hysys":[[EQ+"steam","Equilibrium of steam reforming"]]};
+const toolLinks=id=>TOOL_OF[id]?`<section class="tlk"><h2>Tools for this project</h2><p class="btns">${TOOL_OF[id].map(([h,t])=>`<a class="btn" href="${h}">${t} ${ARR}</a>`).join("")}</p></section>`:"";
 /* the way to the process bench: a still of the unit at work, with the calculator behind it; the planar gliding arcs open with planar blades */
 const PLANAR=["planar-1lmin","planar-rev-b"];
 const benchCard=id=>{const u=BENCH_OF[id];if(!u)return"";const flat=PLANAR.includes(id),n="assets/img/bench/run/"+(u==="ga"?(flat?"ga-flat":"ga-gap"):u);
@@ -47,8 +53,8 @@ let io;
 document.documentElement.classList.remove("no-js");
 
 /* ---------- header and footer ---------- */
-const NAV=[["index.html","Home","home"],["research.html","Research","research"],["projects.html","Projects","projects"],["publications.html","Publications","publications"],["literature.html","Literature","literature"],["designs.html","CAD lab","designs"],["posts.html","Posts","posts"],["about.html","About","about"],["contact.html","Contact","contact"],["cv.html","CV","cv"]];
-const cur=page==="project"?"projects":page==="design"?"designs":page==="post"?"posts":page;
+const NAV=[["index.html","Home","home"],["research.html","Research","research"],["projects.html","Projects","projects"],["tools.html","Tools","tools"],["publications.html","Publications","publications"],["literature.html","Literature","literature"],["designs.html","CAD lab","designs"],["posts.html","Posts","posts"],["about.html","About","about"],["contact.html","Contact","contact"],["cv.html","CV","cv"]];
+const cur=page==="project"?"projects":page==="design"?"designs":page==="post"?"posts":page==="tool"?"tools":page;
 const hdr=$("#hdr"),root=document.documentElement;
 hdr.innerHTML=`<div class="in">
  <a class="logo" href="index.html" aria-label="${e(profile.name)}, home page"><img src="assets/img/favicon.svg" alt="" width="36" height="36"><span class="fn">${e(profile.name)}</span><span class="sn">M. Jahanbakhsh</span></a>
@@ -284,7 +290,7 @@ const R={
   const pg=$("#pg"),pgA=(x,l)=>`<a href="project-${e(x.id)}.html"><span class="pic" style="${kOf(x.id)}"><img src="assets/img/pj/s/${e(x.id)}.webp" alt="" width="600" height="450" loading="lazy" decoding="async"></span><span><small>${l}</small><b>${whole(x.title)}</b></span></a>`;
   mdl?.querySelectorAll("[data-model]").forEach(x=>soon(x,()=>import("./models.js").then(m=>m.load(x))));
   const lb=$("#lib");if(lb&&!lb.firstElementChild)import("./literature.js").then(m=>m.projectBlock(lb,p.id));   // key papers and datasets: stored in the page, written here only where they are missing
-  if(pg)pg.innerHTML=`${benchCard(p.id)}<nav class="pager" aria-label="More projects">${pgA(prev,"Previous project")}${pgA(next,"Next project")}</nav>`;
+  if(pg)pg.innerHTML=`${toolLinks(p.id)}${benchCard(p.id)}<nav class="pager" aria-label="More projects">${pgA(prev,"Previous project")}${pgA(next,"Next project")}</nav>`;
  },
  designs(){
   const bar=$("#dfilter"),grid=$("#dgrid");

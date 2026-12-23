@@ -82,6 +82,32 @@ npx esbuild src/bench/index.js --bundle --format=esm --minify --target=es2020 --
 
 The home page loads `assets/js/bench.js` when the panel comes near the screen. `index.html?unit=<unit id>#bench` opens the panel on one unit (ids: `plant`, `pem`, `fc`, `mw`, `ga`, `dbd`, `cc`); project and CAD pages link to their unit this way, with the picture of the unit (table `BENCH_OF` and `benchCard()` in `assets/js/site.js`). A choice of the unit can follow in the address: `index.html?unit=ga&geo=flat#bench`. In the model plant, "Run the numbers" at a stop opens that stop's unit (table `BENCH` in `src/plant.js`), and "Show in the 3D scene" in the bench goes back to the stop.
 
+## Tools
+`tools.html` lists every calculator, model and chart of the site by field. The newest tools have a page of their own, `tool-<id>.html`, with inputs, key figures, charts with a table under each, the equations, a table of checks, sources and limits. The inputs stand in the address of the page, so a link keeps them.
+
+- `src/tools/thermo.js`: NASA polynomials of 15 gases (GRI-Mech 3.0, `gri30.yaml`) and of graphite (`graphite.yaml`), as distributed with Cantera 3.2.0. Reference pressure 1 atm.
+- `src/tools/equilibrium.js`: chemical equilibrium of an ideal gas with pure solids by minimising the Gibbs energy, and the standard values of a reaction. No page code, so the tests can load it.
+- `src/tools/equilibrium-ui.js`: the page "Reaction equilibrium" with its 12 reaction systems (`SYSTEMS`).
+- `src/tools/plant-ui.js`: the page "Ammonia plant explorer". It computes nothing: it shows 24 stored runs of my sizing model (`assets/data/ammonia-plant.json`, and the year of each run in daily sums in `assets/data/ammonia-plant/`). The model is the notebook `Untitled104.ipynb` in `mrezajbh/mrezajbh`. The weather files of Renewables.ninja (CC BY-NC 4.0) are not in this repository.
+- `src/tools/ui.js`: what the tool pages share: number formats, form fields, the line chart with guide, tooltip and keyboard arrows, tables, the link that keeps the inputs, and the CSV download.
+
+Rebuild after editing:
+
+```
+npx esbuild src/tools/index.js --bundle --format=esm --minify --target=es2020 --outfile=assets/js/tools.js
+```
+
+Project pages link to their tools through the table `TOOL_OF` in `assets/js/site.js`.
+
+### Checks
+Every tool page has a table "Checks": what was compared, with what, and the result as a number. The numbers are not typed by hand.
+
+- `tests/checks.mjs` computes them and `npm run checks` stores them in `assets/data/checks.json`, from where the pages take them.
+- `npm test` (Node 22, no packages needed) fails if a value is over its limit, if the stored file is out of date, if one of the 12 reaction systems does not converge somewhere in its range, or if an input without an answer is accepted. GitHub runs it after every change (`.github/workflows/tests.yml`).
+- `tests/data/equilibrium-cantera.json`: 1,100 reference states computed with Cantera by `tests/reference/cantera_equilibrium.py`. `tests/data/janaf.json`: formation values of five species from the NIST-JANAF tables, with the address of each table.
+
+Rule for every tool: equations and data come from a source that is named on the page, nothing is fitted, and what a tool cannot say stands under "Limits".
+
 ## Literature and data
 - `assets/js/library.js` (generated): `PAPERS` (DOI, title, authors, journal, year, volume, pages, citations, Creative Commons licence of the published version, free copy), `DATA` (datasets: name, owner, content, terms of use, address, group, article) and `TOPICS` (theme, papers with the most cited first, datasets, projects). Every record and citation count was read from Crossref, and the free copies from OpenAlex, on the day in `AS_OF`. No abstracts are stored.
 - `assets/js/literature.js`: the page `literature.html` (tabs of the charts, papers by year, search, theme filter, topics, datasets) and the block "Key papers / Data" of each project page. `literature.html?theme=<theme>`, `?q=<words>`, `?open=1`, `#x-plasma`, `#x-methanol`, `#x-year`, `#<topic id>` and `#d-<dataset id>` lead to a part of it.
