@@ -7,12 +7,12 @@
 <meta name="theme-color" content="#0f1114" media="(prefers-color-scheme: dark)">
 <script>(function(d){d.classList.replace("no-js","js");try{var t=localStorage.getItem("theme");if(t==="dark"||t==="light")d.dataset.theme=t}catch(e){}})(document.documentElement)</script>
 <title>Compressor power and CAPEX estimate in Python · Mohammadreza Jahanbakhsh</title>
-<meta name="description" content="Python code that estimates the power consumption and the initial investment (CAPEX) of a compressor from its capacity, pressure output, efficiency and material.">
+<meta name="description" content="Python code that estimates the power consumption and the initial investment (CAPEX) of a compressor from its capacity, pressure output, efficiency and material. The code was corrected in December 2026 and now computes the work of compression of an ideal gas.">
 <link rel="canonical" href="https://mrezajbh.dk/project-compressor-power-capex-python.html">
 <meta property="og:url" content="https://mrezajbh.dk/project-compressor-power-capex-python.html">
 <meta property="og:site_name" content="Mohammadreza Jahanbakhsh">
 <meta property="og:title" content="Compressor power and CAPEX estimate in Python · Mohammadreza Jahanbakhsh">
-<meta property="og:description" content="Python code that estimates the power consumption and the initial investment (CAPEX) of a compressor from its capacity, pressure output, efficiency and material.">
+<meta property="og:description" content="Python code that estimates the power consumption and the initial investment (CAPEX) of a compressor from its capacity, pressure output, efficiency and material. The code was corrected in December 2026 and now computes the work of compression of an ideal gas.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://mrezajbh.dk/assets/img/pj/og/compressor-power-capex-python.jpg">
 <meta property="og:image:width" content="1200">
@@ -32,7 +32,7 @@
   "@id": "https://mrezajbh.dk/project-compressor-power-capex-python.html",
   "url": "https://mrezajbh.dk/project-compressor-power-capex-python.html",
   "name": "Compressor power and CAPEX estimate in Python",
-  "description": "Python code that estimates the power consumption and the initial investment (CAPEX) of a compressor from its capacity, pressure output, efficiency and material.",
+  "description": "Python code that estimates the power consumption and the initial investment (CAPEX) of a compressor from its capacity, pressure output, efficiency and material. The code was corrected in December 2026 and now computes the work of compression of an ideal gas.",
   "isPartOf": {
    "@type": "WebSite",
    "@id": "https://mrezajbh.dk/#website",
@@ -49,7 +49,7 @@
    "@type": "CreativeWork",
    "@id": "https://mrezajbh.dk/project-compressor-power-capex-python.html#project",
    "name": "Compressor power and CAPEX estimate in Python",
-   "description": "Python code that estimates the power consumption and the initial investment (CAPEX) of a compressor from its capacity, pressure output, efficiency and material.",
+   "description": "Python code that estimates the power consumption and the initial investment (CAPEX) of a compressor from its capacity, pressure output, efficiency and material. The code was corrected in December 2026 and now computes the work of compression of an ideal gas.",
    "creator": {
     "@type": "Person",
     "@id": "https://mrezajbh.dk/#person",
@@ -61,7 +61,7 @@
     {
      "@type": "SoftwareSourceCode",
      "name": "Compressor sizing and capex",
-     "description": "Compressor sizing and capital-cost estimate across gas properties.",
+     "description": "Compressor sizing and capital-cost estimate across gas properties. Corrected in December 2026, with tests.",
      "programmingLanguage": "Python",
      "codeRepository": "https://github.com/mrezajbh/mrezajbh/blob/main/Compressor%20sizing%20and%20capex",
      "author": {
@@ -121,13 +121,13 @@
    <div class="shot"><img src="assets/img/pj/s/compressor-power-capex-python.webp" srcset="assets/img/pj/s/compressor-power-capex-python.webp 600w, assets/img/pj/compressor-power-capex-python.webp 1200w" sizes="(max-width:860px) 100vw, 66vw" alt="Illustration: Compressor power and CAPEX estimate in Python" width="1200" height="900" fetchpriority="high" decoding="async"></div>
    <div class="wrap in"><div class="txt">
     <p class="trail"><a href="projects.html">Projects</a><span aria-hidden="true">/</span><a href="research.html#proc">Process and TEA</a></p>
-    <h1>Compressor power and CAPEX estimate in Python</h1><p class="lede">Python code that estimates the power consumption and the initial investment (CAPEX) of a compressor from its capacity, pressure output, efficiency and material.</p>
+    <h1>Compressor power and CAPEX estimate in Python</h1><p class="lede">Python code that estimates the power consumption and the initial investment (CAPEX) of a compressor from its capacity, pressure output, efficiency and material. The code was corrected in December 2026 and now computes the work of compression of an ideal gas.</p>
     <p class="tag"><i></i>Process design and techno-economics · 2024</p>
     
    </div><p class="what">Illustration</p></div></header>
   <div class="wrap sec pd-body">
-   <section class="sect"><h2>Features</h2><div><div class="prose"><ul><li>Inputs through prompts: capacity (air moved per minute), pressure output, efficiency and material (steel or stainless steel)</li><li>Power calculation</li><li>Cost estimate by material</li><li>Optional Matplotlib plot of the power against the capacity at different efficiency levels</li></ul></div></div></section><section class="sect"><h2>Use named in the post</h2><div><div class="prose"><p>Early-stage planning and the comparison of compressor options.</p></div></div></section>
-   <section class="sect"><h2>Outputs</h2><div><ul class="outs refs"><li><a href="https://www.linkedin.com/posts/mohammadreza-jahanbakhsh-9972001a7_this-python-code-simulates-a-compressors-activity-7176097682019500033-jAF0"><span><b>This Python code simulates a compressor's performance and cost</b><small>LinkedIn post · March 2024</small></span><span>linkedin.com</span></a></li><li><a href="https://github.com/mrezajbh/mrezajbh/blob/main/Compressor%20sizing%20and%20capex"><span><b>Compressor sizing and capex</b><small>Code · Python · Compressor sizing and capital-cost estimate across gas properties.</small></span><span>github.com</span></a></li></ul></div></section>
+   <section class="sect"><h2>Features</h2><div><div class="prose"><ul><li>Inputs through prompts: flow at the inlet (per minute), inlet and discharge pressure, inlet temperature, isentropic efficiency, the gas and the material</li><li>Power and outlet temperature of one compressor stage</li><li>Cost estimate from the cost per kW and the material factor that the user enters</li><li>Optional Matplotlib plot of the power against the capacity at different efficiency levels</li></ul></div></div></section><section class="sect"><h2>Use named in the post</h2><div><div class="prose"><p>Early-stage planning and the comparison of compressor options.</p></div></div></section><section class="sect"><h2>What was corrected</h2><div><div class="prose"><ul><li>The first version stopped with an error before it asked for the inputs.</li><li>Its power was the heat capacity ratio times the volume flow times the pressure difference, divided by the efficiency. That is not the work of compression: for air from 1 to 10 bar it gives 3.87 times the power of the corrected code. The corrected code computes one stage without heat exchange for an ideal gas with a constant heat capacity, with an isentropic efficiency.</li><li>The flow per minute was printed as kW without the division by 60, and the inlet pressure was passed in the place of the temperature.</li><li>The cost figures of the first version named no source. The cost is now computed from figures that the user enters.</li></ul></div></div></section><section class="sect"><h2>How the corrected code was checked</h2><div><div class="prose"><p>19 tests hold the code to the energy balance, to its limits and to the reference equations of state in CoolProp 8.1.0. For an inlet at 25 °C and 1 bar and a discharge of up to 20 bar, the power agrees within 0.4% for air, nitrogen, helium and hydrogen and within 3% for carbon dioxide.</p><p>The code holds for one stage and an ideal gas. For real gases, several stages, coolers and pressures up to 1,000 bar, the gas compression tool of this website computes with reference equations of state.</p></div></div></section>
+   <section class="sect"><h2>Outputs</h2><div><ul class="outs refs"><li><a href="https://www.linkedin.com/posts/mohammadreza-jahanbakhsh-9972001a7_this-python-code-simulates-a-compressors-activity-7176097682019500033-jAF0"><span><b>This Python code simulates a compressor's performance and cost</b><small>LinkedIn post · March 2024</small></span><span>linkedin.com</span></a></li><li><a href="https://github.com/mrezajbh/mrezajbh/blob/main/Compressor%20sizing%20and%20capex"><span><b>Compressor sizing and capex</b><small>Code · Python · Compressor sizing and capital-cost estimate across gas properties. Corrected in December 2026, with tests.</small></span><span>github.com</span></a></li><li><a href="https://github.com/mrezajbh/mrezajbh/blob/main/test_compressor_sizing.py"><span><b>Tests of the code (Python)</b></span><span>github.com</span></a></li><li><a href="https://github.com/mrezajbh/mrezajbh/pull/7"><span><b>The correction on GitHub (pull request 7)</b></span><span>github.com</span></a></li></ul></div></section>
    </div><!--/pre--></div>
 <div class="wrap lib" id="lib"><!--pre--><section class="sect"><h2>Key papers</h2><div><h3 class="tpk"><a href="literature.html#equipment">Sizing and cost of equipment</a><small>3 papers</small></h3>
   <ul class="outs refs"><li><a href="https://doi.org/10.1021/ie50289a025"><span><b>Design of Fractionating Columns I. Entrainment and Capacity</b><small>Souders and Brown · <i>Industrial &amp; Engineering Chemistry</i> 26, 98–103 (1934)</small></span><span class="ct">136 citations</span></a></li><li><a href="https://doi.org/10.1016/j.ijggc.2019.02.006"><span><b>Best practices and recent advances in CCS cost engineering and economic analysis</b><small>van der Spek, Roussanaly and Rubin · <i>International Journal of Greenhouse Gas Control</i> 83, 91–104 (2019)</small></span><span class="ct">133 citations</span></a></li><li><a href="https://doi.org/10.1016/j.cep.2018.01.020"><span><b>Capital cost of compressors for conceptual design</b><small>Luyben · <i>Chemical Engineering and Processing: Process Intensification</i> 126, 206–209 (2018)</small></span><span class="ct">98 citations</span></a></li></ul>
