@@ -186,6 +186,86 @@
    "value": 0.000030469226081519807,
    "limit": 0.0001,
    "result": "largest difference 3.0 · 10^-5: the cost data fill these years with the mean, and so does this page for the full-load hours"
+  },
+  {
+   "id": "sheets",
+   "what": "Wind at sea and the ammonia plant: investment and operation from data sheets 21 and 103 of the Danish Energy Agency, in money of 2025 with the yearly rise of prices of Eurostat",
+   "against": "the rows of the cost data, 35 values; for wind at sea without the installation of the grid connection, as the cost data count it",
+   "href": "https://github.com/PyPSA/technology-data/tree/v0.16.0/outputs",
+   "value": 0,
+   "limit": 0,
+   "result": "the same in all digits that the cost data print (one euro of 2015 is 1.3358 of 2025, one of 2020 is 1.2573)",
+   "extra": {
+    "values": 35,
+    "f15": 1.3358031092659506,
+    "f20": 1.2573346011408
+   }
+  },
+  {
+   "id": "asu",
+   "what": "Investment of the air separation unit as the factor of the data sheet, 9% of the ammonia plant",
+   "against": "the row \"air separation unit\" of the cost data, per tonne of nitrogen an hour, 7 years",
+   "href": "https://github.com/PyPSA/technology-data/tree/v0.16.0/outputs",
+   "value": 0.0019007409315829893,
+   "limit": 0.005,
+   "result": "0.19% apart: the data sheet rounds the size of its plant in tonnes a day"
+  },
+  {
+   "id": "power",
+   "what": "Electricity per tonne of ammonia with an electrolysis unit of 65%",
+   "against": "table 1 of the ammonia chapter of the catalogue of the Danish Energy Agency: 9,900 kWh per tonne",
+   "value": 0.005888728862605053,
+   "limit": 0.01,
+   "result": "9,842 kWh per tonne, 0.59% apart",
+   "extra": {
+    "page": 9841.70158426021,
+    "catalogue": 9900
+   }
+  },
+  {
+   "id": "air",
+   "what": "Electricity of the air separation unit for 82.3 MW of ammonia",
+   "against": "the example of the same chapter: 3.3 MW",
+   "value": 0.0036118326118325106,
+   "limit": 0.02,
+   "result": "3.29 MW, 0.36% apart",
+   "extra": {
+    "page": 3.2880809523809527,
+    "catalogue": 3.3
+   }
+  },
+  {
+   "id": "mass",
+   "what": "Hydrogen and nitrogen per tonne of ammonia in the data sheet",
+   "against": "three H2 and one N2 for two NH3, with the 98% that the data sheet assumes: 181.2 kg of hydrogen and 839 kg of nitrogen",
+   "value": 0.0006596700175949266,
+   "limit": 0.005,
+   "result": "181.3 kg and 839 kg, at most 0.07% apart",
+   "extra": {
+    "hydrogen": 181.3017344202593,
+    "nitrogen": 839
+   }
+  },
+  {
+   "id": "heat",
+   "what": "Energy in a tonne of ammonia as the data sheet counts it, 18.9 GJ",
+   "against": "the heat of NH3 + ¾ O2 → ½ N2 + 1½ H2O (gas) at 25 °C from the thermodynamic data of this site: 18.60 GJ",
+   "href": "tool-reaction-equilibrium.html",
+   "value": 0.01593212195585858,
+   "limit": 0.02,
+   "result": "1.6% apart; the page keeps the figure of the data sheet, because the costs of the data sheet are counted with it",
+   "extra": {
+    "sheet": 18.9,
+    "site": 18.603605094810842
+   }
+  },
+  {
+   "id": "chain",
+   "what": "Cost of ammonia",
+   "against": "the sum of where it comes from (electricity, electrolyzer, ammonia plant), for 168 chains: 4 sources, 7 years, three discount rates, with and without the air separation unit",
+   "value": 3.3306690738754696e-16,
+   "limit": 1e-12,
+   "result": "largest difference 3.3 · 10^-16"
   }
  ],
  "gas-compression": [

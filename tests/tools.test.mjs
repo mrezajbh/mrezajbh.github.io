@@ -12,7 +12,7 @@ import fs from "node:fs";
 import {allChecks} from "./checks.mjs";
 import {equilibrium, reaction} from "../src/tools/equilibrium.js";
 import {SYSTEMS} from "../src/tools/equilibrium-ui.js";
-import {annuity, levelized, fromTable} from "../src/tools/cost.js";
+import {annuity, levelized, synthesis, ammoniaNeeds, chain, fromTable} from "../src/tools/cost.js";
 import {gas, compressor} from "../src/tools/gas.js";
 import {limit as methanolLimit, lnK as methanolLnK} from "../assets/js/methanol-limit.js";
 
@@ -69,7 +69,12 @@ test("levelized cost: the cost data hold a number for every year, and each value
   assert.deepEqual(COST.years, [2020, 2025, 2030, 2035, 2040, 2045, 2050]);
   for (const [id, tech] of Object.entries(COST.tech)) {
     for (const row of ["investment", "FOM", "lifetime"]) assert.ok(tech[row], `${id} has no ${row}`);
-    assert.ok(tech.makes === "hydrogen" ? tech.efficiency : tech.hours, `${id}: efficiency or full-load hours`);
+    assert.ok(tech.makes === "hydrogen" ? tech.efficiency : tech.makes === "ammonia" ? tech.needs : tech.hours, `${id}: efficiency, amounts taken in or full-load hours`);
+    for (const [name, need] of Object.entries(tech.needs || {})) {
+      assert.equal(need.values.length, COST.years.length, `${id} ${name}`);
+      for (const v of need.values) assert.ok(Number.isFinite(v) && v > 0, `${id} ${name}: ${v}`);
+      assert.ok(need.source.length > 5, `${id} ${name} names no source`);
+    }
     for (const row of ["investment", "FOM", "VOM", "lifetime", "efficiency", "hours"]) if (tech[row]) {
       assert.equal(tech[row].values.length, COST.years.length, `${id} ${row}`);
       for (const v of tech[row].values) assert.ok(Number.isFinite(v) && v > 0, `${id} ${row}: ${v}`);
@@ -101,6 +106,61 @@ test("levelized cost: inputs without an answer are refused", () => {
   const x = {...fromTable(COST.tech.wind, 2), rate: 0.07};
   for (const bad of [{hours: 0}, {hours: 9000}, {lifetime: 0}, {lifetime: NaN}, {rate: -1}, {rate: Infinity}, {investment: -1}, {efficiency: 0}, {price: -5}, {fom: NaN}])
     assert.throws(() => levelized({...x, ...bad}), RangeError, JSON.stringify(bad));
+  const plant = {...fromTable(COST.tech.ammonia, 2), rate: 0.07, hours: 4000};
+  for (const bad of [{amount: -1, price: 100}, {amount: 1, price: -1}, {amount: NaN, price: 100}, {amount: 1, price: Infinity}, {amount: 1}])
+    assert.throws(() => synthesis({...plant, inputs: {hydrogen: bad}}), RangeError, JSON.stringify(bad));
+});
+
+const SOURCES = Object.keys(COST.tech).filter(k => COST.tech[k].makes === "electricity");
+const near = (a, b, what = "") => assert.ok(Math.abs(a - b) <= 1e-9 * Math.max(1, Math.abs(b)), `${what} ${a} against ${b}`);
+
+test("levelized cost: ammonia costs what its plant, its hydrogen and its electricity cost, and each step of the chain is the page of that step", () => {
+  assert.deepEqual(SOURCES, ["wind", "offshore", "pv", "pv-tracking"]);
+  for (const source of SOURCES) COST.years.forEach((_, i) => { for (const rate of [0, 0.07, 0.12]) for (const asu of [true, false]) {
+    const c = chain(COST, source, i, rate, asu), S = fromTable(COST.tech[source], i), E = fromTable(COST.tech.electrolysis, i), A = fromTable(COST.tech.ammonia, i), n = ammoniaNeeds(COST.tech.ammonia, i, asu);
+    near(c.power.total, levelized({...S, rate}).total, "electricity");
+    near(c.hydrogen.total, levelized({...E, rate, hours: S.hours, price: c.power.total}).total, "hydrogen");
+    near(c.ammonia.inputs.hydrogen, n.hydrogen * c.hydrogen.total, "hydrogen for the plant");
+    near(c.ammonia.inputs.electricity, n.electricity * c.power.total, "electricity for the plant");
+    near(c.ammonia.total, c.ammonia.capital + c.ammonia.fixed + c.ammonia.variable + c.ammonia.inputs.hydrogen + c.ammonia.inputs.electricity, "parts");
+    near(c.ammonia.capital, A.investment * n.markup * annuity(rate, A.lifetime) / (S.hours / 1000), "investment per MWh");
+    near(c.from.electricity + c.from.electrolyzer + c.from.plant, c.ammonia.total, "where it comes from");
+    near(c.electricity, n.hydrogen / E.efficiency + n.electricity, "electricity of the chain");
+    near(c.from.electricity, c.electricity * c.power.total, "cost of that electricity");
+  } });
+  const plant = {...fromTable(COST.tech.ammonia, 2), rate: 0.07, hours: 4000}, alone = levelized(plant), none = synthesis(plant);
+  near(none.total, alone.total, "a plant that buys nothing"); assert.equal(none.input, 0);
+});
+
+test("levelized cost: the amounts that the ammonia plant takes in are those of its data sheet, and no energy appears from nowhere", () => {
+  const S = COST.sheet103, row = start => S.rows[Object.keys(S.rows).find(k => k.startsWith(start))];
+  assert.deepEqual(S.years, [2020, 2030, 2040, 2050]);
+  COST.years.forEach((y, i) => {
+    const n = ammoniaNeeds(COST.tech.ammonia, i), bare = ammoniaNeeds(COST.tech.ammonia, i, false), j = S.years.indexOf(y);
+    if (j >= 0) {
+      near(n.hydrogen * row("Ammonia Output")[j], row("Hydrogen Consumption, [MWh")[j], "hydrogen");
+      near(n.synthesis * row("Ammonia Output")[j], row("Electricity Consumption")[j], "electricity");
+      near(n.markup, row("Specific investment mark-up")[j], "factor"); near(n.nitrogen, row("N2 Consumption")[j], "nitrogen"); near(3.6 * n.tonne, row("Specific energy content")[j], "energy in a tonne");
+      near(row("Hydrogen Consumption, [MWh")[j] + row("Electricity Consumption")[j], 1, "the shares of what goes in");
+    }
+    assert.ok(n.hydrogen + n.synthesis > 1, "more energy goes in than the ammonia holds");
+    assert.ok(n.air > 0 && bare.air === 0 && bare.markup === 1 && n.markup > 1, "the air separation unit adds electricity and investment");
+    near(n.electricity, n.synthesis + n.air, "electricity at the plant"); near(bare.electricity, bare.synthesis, "electricity without the unit");
+    near(n.air * n.tonne, COST.tech.ammonia.needs.asu.values[i] * n.nitrogen, "electricity of the unit per tonne of ammonia");
+  });
+  // the rise of prices that brings the data sheets to the money of the cost data
+  const P = COST.prices, since = y => { let f = 1; for (let k = y + 1; k <= P.to; k++) f *= 1 + P.percent[k] / 100; return f; };
+  near(since(2015), P.since[2015], "since 2015"); near(since(2020), P.since[2020], "since 2020"); assert.ok(since(2015) > since(2020) && since(2020) > 1);
+});
+
+test("levelized cost: a dearer input, a dearer plant or fewer hours never make ammonia cheaper", () => {
+  const i = 2, n = ammoniaNeeds(COST.tech.ammonia, i), A = {...fromTable(COST.tech.ammonia, i), rate: 0.07};
+  const at = (hydrogen, electricity, hours = 4000, investment = A.investment) => synthesis({...A, investment, hours, inputs: {hydrogen: {amount: n.hydrogen, price: hydrogen}, electricity: {amount: n.electricity, price: electricity}}}).total;
+  let last = -Infinity; for (let p = 0; p <= 400; p += 10) { const c = at(p, 40); assert.ok(c > last); last = c; }
+  last = -Infinity; for (let p = 0; p <= 200; p += 5) { const c = at(150, p); assert.ok(c > last); last = c; }
+  last = Infinity; for (let h = 500; h <= 8760; h += 20) { const c = at(150, 40, h); assert.ok(c < last); last = c; }
+  last = -Infinity; for (let k = 500; k <= 4000; k += 100) { const c = at(150, 40, 4000, k); assert.ok(c > last); last = c; }
+  for (const source of SOURCES) COST.years.forEach((_, y) => assert.ok(chain(COST, source, y, 0.07, true).ammonia.total > chain(COST, source, y, 0.07, false).ammonia.total, "the air separation unit costs something"));
 });
 
 const EOS = JSON.parse(fs.readFileSync(new URL("../assets/data/gas-eos.json", import.meta.url), "utf8")).gases;

@@ -8,7 +8,7 @@ import fs from "node:fs";
 import {fileURLToPath} from "node:url";
 import {equilibrium, reaction, gRT, R, P_REF} from "../src/tools/equilibrium.js";
 import {SPECIES} from "../src/tools/thermo.js";
-import {annuity, levelized, fromTable, LHV_H2} from "../src/tools/cost.js";
+import {annuity, levelized, fromTable, chain, ammoniaNeeds, LHV_H2, LHV_NH3} from "../src/tools/cost.js";
 import {gas, stage, compressor} from "../src/tools/gas.js";
 import {limit as methanolLimit} from "../assets/js/methanol-limit.js";
 import * as B from "../src/bench/models.js";
@@ -115,6 +115,14 @@ const dot = (a, b) => a.reduce((t, x, i) => t + x * b[i], 0);
 // the examples in the documentation of pypsa.costs.annuity: rate, lifetime and the digits printed there
 const PYPSA = [[0.07, 25, "0.0858"], [0, 20, "0.05"], [-0.02, 20, "0.040"]];
 const NOTEBOOK_RATE = 0.075;   // the rate of interest of my ammonia notebook, whose runs with published costs use the same cost table
+// Danish Energy Agency and Energinet, "Technology Data – Renewable fuels", version 0014, chapter "Ammonia from Hydrogen and
+// Air Capture", as distributed with the cost data (docu/technology_data_for_renewable_fuels.pdf):
+//   table 1 on page 244: electricity of a green ammonia plant, 9,900 kWh per tonne of ammonia with an electrolysis unit of 65%
+//   the example of the section "Datasheet" on page 251: 82.3 MW of ammonia, for which the air separation unit takes 3.3 MW
+const CATALOGUE = {efficiency: 0.65, kWhPerTonne: 9900, ammoniaMW: 82.3, airMW: 3.3};
+const MASS = 0.98;   // note B of data sheet 103: 98% of the hydrogen and the nitrogen end up in the ammonia
+// the years of the cost data from the years of a data sheet: a year between two of them is the mean of its neighbours
+const allYears = (years, sheetYears, values) => years.map(y => { const at = v => values[sheetYears.indexOf(v)]; return sheetYears.includes(y) ? at(y) : (at(y - 5) + at(y + 5)) / 2; });
 
 export function costChecks() {
   const D = json("../assets/data/levelized-cost.json"), A = json("../assets/data/ammonia-plant.json"), at = y => D.years.indexOf(y);
@@ -142,6 +150,27 @@ export function costChecks() {
     if (s === "p1886") { cell = Math.max(cell, Math.abs(levelized({...E, rate: NOTEBOOK_RATE, hours: 8760}).yearly / (1000 * r.parts[2] / r.sizes[2]) - 1)); cellRuns++; }
   }
   const pct = (v, n = 2) => (100 * v).toFixed(n) + "%";
+  // wind at sea and ammonia: the rows of the cost data from the data sheets, in money of 2025 with the yearly rise of prices of Eurostat
+  const P = D.prices, since = y => { let f = 1; for (let k = y + 1; k <= P.to; k++) f *= 1 + P.percent[k] / 100; return f; };
+  const S21 = D.sheet21, S103 = D.sheet103, r21 = k => allYears(D.years, S21.years, S21.rows[Object.keys(S21.rows).find(n => n.includes(k))]), r103 = k => allYears(D.years, S103.years, S103.rows[Object.keys(S103.rows).find(n => n.startsWith(k))]);
+  const total = r21("(*total) [M€"), install = r21("installation: grid connection"), fixed21 = r21("Fixed O&M"), invest = r103("Specific investment [M€ /MW"), fixed103 = r103("Fixed O&M"), variable = r103("Variable O&M");
+  const mine = [...D.years.flatMap((_, i) => [[1000 * (total[i] - install[i]) * since(S21.money), S21.table.investment.values[i]], [100 * fixed21[i] / (1e6 * (total[i] - install[i])), S21.table.FOM.values[i]],
+    [1000 * invest[i] * since(S103.money), D.tech.ammonia.investment.values[i]], [variable[i] * since(S103.money), D.tech.ammonia.VOM.values[i]], [100 * fixed103[i] / (1000 * invest[i]), D.tech.ammonia.FOM.values[i]]])];
+  const rows = mine.filter(([a, b]) => !(Math.abs(a - b) <= 0.5e-4 + 1e-9 * Math.abs(b))).length;       // the cost data print four digits after the point
+  // the air separation unit: the factor of the data sheet on the investment of the plant, and the row of the cost data per tonne of nitrogen an hour
+  const N = D.tech.ammonia.needs, n = D.years.map((_, i) => ammoniaNeeds(D.tech.ammonia, i));
+  const unit = Math.max(...D.years.map((_, i) => Math.abs((n[i].markup - 1) * D.tech.ammonia.investment.values[i] / (S103.asu.investment.values[i] * n[i].nitrogen / n[i].tonne / 1000) - 1)));
+  // electricity of the whole plant per tonne of ammonia with the electrolysis unit of the catalogue, and the air separation unit of its example
+  const i30 = at(2030), kWh = 1000 * (n[i30].hydrogen / CATALOGUE.efficiency + n[i30].electricity) * n[i30].tonne, airMW = CATALOGUE.ammoniaMW * n[i30].air;
+  // hydrogen and nitrogen per tonne of ammonia: three H2 and one N2 for two NH3
+  const M = SPECIES, h2kg = 1000 * n[i30].hydrogen * n[i30].tonne / LHV_H2, h2ideal = 1000 * 3 * M.H2.M / (2 * M.NH3.M) / MASS, n2ideal = M.N2.M / (2 * M.NH3.M) / MASS;
+  const mass = Math.max(Math.abs(h2kg / h2ideal - 1), Math.abs(n[i30].nitrogen / n2ideal - 1));
+  // the cost of ammonia as the sum of where it comes from
+  let sum = 0, chains = 0; const sources = Object.keys(D.tech).filter(k => D.tech[k].makes === "electricity");
+  for (const s of sources) for (const [i] of D.years.entries()) for (const asu of [true, false]) for (const rate of [0.03, 0.07, 0.11]) {
+    const c = chain(D, s, i, rate, asu); sum = Math.max(sum, Math.abs((c.from.electricity + c.from.electrolyzer + c.from.plant) / c.ammonia.total - 1)); chains++;
+  }
+  const gj = N.energy.values[i30], heat = 3.6 * LHV_NH3;
   return [
     {id: "pypsa", what: "Annuity factor", against: `the ${PYPSA.length} examples in the documentation of PyPSA`, href: "https://github.com/PyPSA/PyPSA/blob/master/pypsa/costs.py", value: miss, limit: 0, result: miss ? `${miss} examples differ` : `the same in all printed digits (${PYPSA.map(([r, n]) => annuity(r, n).toFixed(4)).join(", ")})`},
     {id: "worth", what: "Payments of the annuity, discounted to today", against: `the investment, for ${num(pairs)} pairs of rate (0.5 to 15%) and lifetime (5 to 60 years)`, value: worth, limit: 1e-12, result: `largest difference ${sci(worth)} of the investment`},
@@ -150,6 +179,13 @@ export function costChecks() {
     {id: "cell", what: "Yearly cost of electrolyzers per MW, same rate", against: `the same model: ${cellRuns} runs with the electrolyzer cost of the cost data`, href: "tool-ammonia-plant.html", value: cell, limit: 2e-4, result: `largest difference ${pct(cell, 3)}`},
     {id: "lhv", what: `Lower heating value of hydrogen, ${LHV_H2.toFixed(2)} kWh per kg from the thermodynamic data of this site`, against: `electricity per kg times hydrogen output in data sheet 86 of the Danish Energy Agency, ${S.years.length} years: ${sheet[0].toFixed(2)} kWh per kg`, value: lhv, limit: 2e-3, result: `${pct(lhv)} apart`, extra: {site: LHV_H2, sheet: sheet[0]}},
     {id: "mean", what: "Years between two years of a data sheet (2025, 2035, 2045)", against: `the mean of the neighbouring years, ${filled} values of investment, variable cost and lifetime in the cost data`, value: mean, limit: 1e-4, result: `largest difference ${sci(mean)}: the cost data fill these years with the mean, and so does this page for the full-load hours`},
+    {id: "sheets", what: "Wind at sea and the ammonia plant: investment and operation from data sheets 21 and 103 of the Danish Energy Agency, in money of 2025 with the yearly rise of prices of Eurostat", against: `the rows of the cost data, ${mine.length} values; for wind at sea without the installation of the grid connection, as the cost data count it`, href: "https://github.com/PyPSA/technology-data/tree/v0.16.0/outputs", value: rows, limit: 0, result: rows ? `${rows} values differ` : `the same in all digits that the cost data print (one euro of 2015 is ${since(2015).toFixed(4)} of 2025, one of 2020 is ${since(2020).toFixed(4)})`, extra: {values: mine.length, f15: since(2015), f20: since(2020)}},
+    {id: "asu", what: `Investment of the air separation unit as the factor of the data sheet, ${pct(N.markup.values[i30] - 1, 0)} of the ammonia plant`, against: `the row "air separation unit" of the cost data, per tonne of nitrogen an hour, ${D.years.length} years`, href: "https://github.com/PyPSA/technology-data/tree/v0.16.0/outputs", value: unit, limit: 5e-3, result: `${pct(unit)} apart: the data sheet rounds the size of its plant in tonnes a day`},
+    {id: "power", what: `Electricity per tonne of ammonia with an electrolysis unit of ${pct(CATALOGUE.efficiency, 0)}`, against: `table 1 of the ammonia chapter of the catalogue of the Danish Energy Agency: ${num(CATALOGUE.kWhPerTonne)} kWh per tonne`, value: Math.abs(kWh / CATALOGUE.kWhPerTonne - 1), limit: 1e-2, result: `${num(Math.round(kWh))} kWh per tonne, ${pct(Math.abs(kWh / CATALOGUE.kWhPerTonne - 1))} apart`, extra: {page: kWh, catalogue: CATALOGUE.kWhPerTonne}},
+    {id: "air", what: `Electricity of the air separation unit for ${CATALOGUE.ammoniaMW} MW of ammonia`, against: `the example of the same chapter: ${CATALOGUE.airMW} MW`, value: Math.abs(airMW / CATALOGUE.airMW - 1), limit: 2e-2, result: `${airMW.toFixed(2)} MW, ${pct(Math.abs(airMW / CATALOGUE.airMW - 1))} apart`, extra: {page: airMW, catalogue: CATALOGUE.airMW}},
+    {id: "mass", what: "Hydrogen and nitrogen per tonne of ammonia in the data sheet", against: `three H2 and one N2 for two NH3, with the ${pct(MASS, 0)} that the data sheet assumes: ${h2ideal.toFixed(1)} kg of hydrogen and ${(1000 * n2ideal).toFixed(0)} kg of nitrogen`, value: mass, limit: 5e-3, result: `${h2kg.toFixed(1)} kg and ${(1000 * n[i30].nitrogen).toFixed(0)} kg, at most ${pct(mass)} apart`, extra: {hydrogen: h2kg, nitrogen: 1000 * n[i30].nitrogen}},
+    {id: "heat", what: `Energy in a tonne of ammonia as the data sheet counts it, ${gj} GJ`, against: `the heat of NH3 + ¾ O2 → ½ N2 + 1½ H2O (gas) at 25 °C from the thermodynamic data of this site: ${heat.toFixed(2)} GJ`, href: "tool-reaction-equilibrium.html", value: Math.abs(gj / heat - 1), limit: 2e-2, result: `${pct(Math.abs(gj / heat - 1), 1)} apart; the page keeps the figure of the data sheet, because the costs of the data sheet are counted with it`, extra: {sheet: gj, site: heat}},
+    {id: "chain", what: "Cost of ammonia", against: `the sum of where it comes from (electricity, electrolyzer, ammonia plant), for ${num(chains)} chains: ${sources.length} sources, ${D.years.length} years, three discount rates, with and without the air separation unit`, value: sum, limit: 1e-12, result: `largest difference ${sci(sum)}`},
   ];
 }
 

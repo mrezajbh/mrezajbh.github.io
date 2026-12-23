@@ -107,6 +107,14 @@ OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 ```
 
+## Costs of wind and solar power, electrolysis and ammonia plants, 2020 to 2050
+
+- File: `assets/data/levelized-cost.json`, written by `tests/reference/technology_data.py`
+- Shown in: `tool-levelized-cost.html`
+- Source: PyPSA technology-data, version 0.16.0, https://doi.org/10.5281/zenodo.24315236: its cost tables `outputs/costs_2020.csv` to `outputs/costs_2050.csv`, and three of its input files: `inputs/technology_data_for_el_and_dh.xlsx` (data sheets "20 Onshore turbines", "21 Offshore turbines", "22 Utility-scale PV" and "22 Utility-scale PV tracker" of the Danish Energy Agency), `inputs/data_sheets_for_renewable_fuels.xlsx` (data sheets "86 AEC 100 MW" and "103 Hydrogen to Ammonia" of the Danish Energy Agency) and `inputs/prc_hicp_aind__custom_20097956_spreadsheet.xlsx` (Eurostat, harmonised index of consumer prices, annual average rate of change, all items, European Economic Area)
+- Licence: the readme of the release gives the code in its folder `scripts` under the GNU General Public License, version 3, and says that other licences and terms of use may apply to the input data. This website holds single values of these tables, each with the source that the data name for it, and none of the code.
+- Changes: only the rows that the page uses are kept. The full-load hours are read from the data sheets; for a year that a data sheet does not give, the value is the straight line between the two years next to it, which is how the cost table fills its own rows. Wind turbines at sea are not the row of the cost table: investment, operation, lifetime and full-load hours are those of data sheet 21, and its money of 2020 is brought to money of 2025 with the Eurostat rates, as the cost table does for its rows. The amounts of hydrogen, electricity and nitrogen of the ammonia plant are those of data sheet 103 and not the rows of the cost table. The page says why in its section "Where the sliders start".
+
 ## Records of papers
 
 - File: `assets/js/library.js`

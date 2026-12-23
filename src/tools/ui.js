@@ -119,7 +119,8 @@ export function chart(box, label, make, pick) {
       if (pts.length > 1) D.append(S("path", {class: "ln" + (s.thin ? " thin" : ""), style: `stroke:${s.c}`, "stroke-dasharray": s.dash, d: "M" + pts.map(([x, y]) => sx(x).toFixed(1) + "," + sy(y).toFixed(1)).join("L")}));
       else for (const [x, y] of pts) D.append(S("circle", {cx: sx(x), cy: sy(y), r: 3.5, style: `fill:${s.c}`}));
     }
-    for (const [x, y, c] of P.dots || []) D.append(S("circle", {class: "dot", cx: sx(x).toFixed(1), cy: sy(y).toFixed(1), r: 4.5, style: `fill:${c}`}));
+    // a dot is [x, y, colour]; a fourth entry that is true draws it open, for a series that is told apart by its dashes
+    for (const [x, y, c, open] of P.dots || []) D.append(S("circle", {class: open ? "dot open" : "dot", cx: sx(x).toFixed(1), cy: sy(y).toFixed(1), r: open ? 3.5 : 4.5, style: open ? `stroke:${c}` : `fill:${c}`}));
     const now = S("g", {class: "now"});
     if (P.now != null) now.append(S("line", {x1: sx(P.now), x2: sx(P.now), y1, y2: y0}));
     over = S("g", {class: "hov", visibility: "hidden"});
@@ -131,7 +132,7 @@ export function chart(box, label, make, pick) {
     hot = i; const x = q.sx(P.xs[i]), rows = P.at(i).filter(r => r[1] != null);
     over.replaceChildren(S("line", {x1: x, x2: x, y1: q.y1, y2: q.y0}), ...rows.filter(r => Number.isFinite(r[3]) && r[3] >= P.Y.min && r[3] <= P.Y.max).map(r => S("circle", {cx: x, cy: q.sy(r[3]), r: 4.5, style: `fill:${r[2]}`})));
     over.setAttribute("visibility", "visible");
-    tt.innerHTML = `<p class="x">${P.head(i)}</p>` + rows.map(([n, v, c]) => `<div class="r"><i style="--c:${c}"></i><b>${v}</b><span>${n}</span></div>`).join("");
+    tt.innerHTML = `<p class="x">${P.head(i)}</p>` + rows.map(([n, v, c, , mark]) => `<div class="r"><i${mark ? ` class="${mark}"` : ""} style="--c:${c}"></i><b>${v}</b><span>${n}</span></div>`).join("");
     tt.hidden = false; tt.style.left = "0px";
     const k = svg.getBoundingClientRect().width / q.W, w = tt.offsetWidth, h = tt.offsetHeight, X = x * k, ys = rows.map(r => r[3]).filter(Number.isFinite), Y = ys.length ? q.sy(Math.max(...ys)) * k : q.y1;
     tt.style.left = Math.max(4, X + 16 + w <= box.clientWidth - 4 ? X + 16 : X - 16 - w) + "px"; tt.style.top = Math.max(4, Math.min(box.clientHeight - h - 4, Y - h / 2)) + "px";
