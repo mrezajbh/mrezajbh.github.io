@@ -390,26 +390,36 @@
    "type": "preprint",
    "theme": "energy",
    "title": "A least-cost renewable energy system for e-methanol in Denmark",
-   "lead": "My SSRN preprint finds the least-cost configuration of a renewable energy system for e-methanol production in Denmark, with a linear optimization model solved in Gurobi.",
+   "lead": "My SSRN preprint of 2025 sizes a renewable energy system for e-methanol production in Denmark at the lowest cost. In December 2026 I corrected the public model and sized the system again on all 8,760 hours of 2018.",
    "body": [
-    "The system integrates solar PV, wind, electrolyzers, plasma units, battery storage, and hydrogen and carbon monoxide storage. Representative seasonal days capture the variability of the renewable sources, and the objective is the lowest levelized cost of methanol.",
-    "The CAPEX analysis highlights significant investments in plasma units and wind turbines. Seasonal fluctuations significantly affect renewable generation, which calls for effective storage and system design."
+    "The system integrates solar PV, wind, electrolyzers, plasma units, battery storage, and hydrogen and carbon monoxide storage. The objective is the lowest levelized cost of methanol.",
+    "In the first model the representative hours added up to 365 hours a year instead of 8,760. With the right weights, the first size limits no longer cover the energy that the plant needs, so the corrected system is larger.",
+    "The result holds for the weather of 2018 and for the cost assumptions of the first model. It is not an estimate of commercial methanol prices."
    ],
-   "points_title": "Composition of the least-cost system",
+   "points_title": "The corrected system",
    "points": [
-    "Wind 50%",
-    "Plasma units 33.3%",
-    "Solar PV 12.5%",
-    "Electrolyzers 3.9%",
-    "Battery 0.3%"
+    "Wind 11.1 GW",
+    "Solar PV 8.5 GW",
+    "Plasma units 4.5 GW",
+    "Electrolyzers 1.2 GW",
+    "Methanol 502,526 t a year",
+    "Levelized cost 7,288 EUR per tonne"
    ],
    "sources": [
     [
      "Jahanbakhsh (2025). Optimal Renewable Energy System for e-Methanol Production: A Case Study for Denmark. SSRN preprint",
      "https://doi.org/10.2139/ssrn.5184752"
+    ],
+    [
+     "Corrected model, notes and results on GitHub (December 2026)",
+     "https://github.com/mrezajbh/mrezajbh/blob/main/README_emethanol.md"
     ]
    ],
    "related": [
+    [
+     "The project page with the sizes before and after",
+     "project-e-methanol-denmark-optimization.html"
+    ],
     [
      "All preprints on the publications page",
      "publications.html#pre"

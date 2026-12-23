@@ -111,7 +111,7 @@ const dCard=d=>`<a class="dcard rv" href="design-${e(d.id)}.html" style="--c:${f
 /* the tools of a paper or code release: those of the project that lists it, the same as on the project page.
    ROW_TOOL: a model that runs on the project page itself. NO_ROW_TOOL: rows that carry no tool link. */
 const ROW_TOOL={"pem-electrolyzer-dataset-neural-networks":["project-pem-electrolyzer-dataset-neural-networks.html#network","Electrolyzer stack network"]};
-const NO_ROW_TOOL=["e-methanol-denmark-optimization"];
+const NO_ROW_TOOL=[];
 const toolsOf=j=>{if(!j||NO_ROW_TOOL.includes(j.id))return [];const u=BENCH_OF[j.id],t=ROW_TOOL[j.id]||(TOOL_OF[j.id]||[]).map(([h,l,n])=>[h,n||l])[0];
  return [...(t?[[t[0],"Tool: "+t[1]]]:[]),...(u?[[UNIT_PAGE[u]+(PLANAR.includes(j.id)?"?geo=flat":""),"Calculator: "+BENCH_N[u]]]:[])]};
 const toolLink=j=>toolsOf(j).map(([h,t])=>`<a class="pj" href="${h}">${e(t)}</a>`).join("");
