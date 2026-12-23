@@ -477,6 +477,7 @@ body:has(.plant:not(.sel)) .hdr:not(.scrolled):not(.menu-open){background:none;b
 .plant .intro-links a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:4px}
 .plant .stage{position:relative;max-width:1240px;margin-top:calc(-1*var(--hdr));min-height:clamp(380px,62vh,780px)}
 .plant .stage img,.plant .stage canvas{position:absolute;inset:0;width:100%!important;height:100%!important;display:block;-webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 97%,transparent);mask-image:linear-gradient(90deg,transparent,#000 5%,#000 97%,transparent)}
+.plant .stage picture{display:contents}   /* the picture tag only chooses the file; its img stands in the stage */
 .plant .stage img{object-fit:contain;transition:opacity .5s}
 .plant .stage canvas{opacity:0;transition:opacity .5s;touch-action:pan-y;cursor:grab}
 .plant .stage canvas:active{cursor:grabbing}
@@ -541,7 +542,7 @@ body:has(.plant:not(.sel)) .hdr:not(.scrolled):not(.menu-open){background:none;b
  .pin{width:24px;height:24px;margin:-12px 0 0 -12px;font-size:12px;background:radial-gradient(circle,#fff 10px,transparent 10.7px);box-shadow:none}
  .pin:hover,.pin.on{background:radial-gradient(circle,var(--acc) 10px,transparent 10.7px)}
  .plant .btns{gap:8px}.plant .btn{padding-inline:15px}
- .plant .ctl{font-size:12.5px;bottom:2px}.plant .ctl .dr{display:none}
+ .plant .ctl{font-size:12.5px;bottom:2px}.plant .ctl .dr{display:none}.plant .ctl span:first-child{padding:3px 7px;border-radius:6px;background:color-mix(in srgb,var(--bg) 66%,transparent)}
 }
 
 /* ---------- CAD lab page: header and viewer panels ---------- */
@@ -1671,7 +1672,7 @@ ol.b-src{margin:0;padding-left:20px;font-size:15px;color:var(--mute);max-width:1
  :is(.page-hd>.wrap,.cadhd>.top,.mb>.wrap,.plant .intro,.band .txt)>:nth-child(3){animation-delay:.14s}
  :is(.page-hd>.wrap,.cadhd>.top,.mb>.wrap,.plant .intro,.band .txt)>:nth-child(4){animation-delay:.21s}
  :is(.page-hd>.wrap,.cadhd>.top,.mb>.wrap,.plant .intro,.band .txt)>:nth-child(n+5){animation-delay:.28s}
- .js .plant .stage>img{animation:arrive 1.1s var(--e-out) backwards}
+ .js .plant .stage img{animation:arrive 1.1s var(--e-out) backwards}
  .js .dock li{animation:rise .7s var(--e-out) backwards;animation-delay:calc(.3s + var(--i,0)*.035s)}
  .dock li:nth-child(2){--i:1}.dock li:nth-child(3){--i:2}.dock li:nth-child(4){--i:3}.dock li:nth-child(5){--i:4}.dock li:nth-child(6){--i:5}.dock li:nth-child(7){--i:6}
  .dock li:nth-child(8){--i:7}.dock li:nth-child(9){--i:8}.dock li:nth-child(10){--i:9}.dock li:nth-child(11){--i:10}.dock li:nth-child(12){--i:11}
