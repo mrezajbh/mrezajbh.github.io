@@ -5,7 +5,7 @@ The values are the sources' own. Nothing is fitted or added.
 ## Published results of CO2 plasmas
 
 - Files: `assets/data/co2-plasma.csv`, `assets/data/co2-plasma.json`, constant `PIO` in `src/bench/measured.js` (and in the built `assets/js/bench.js`)
-- Shown in: the first chart of `literature.html`, the microwave and gliding arc calculators of the home page
+- Shown in: the first chart of `literature.html`; the microwave and gliding arc calculators of the home page and of `tool-microwave-plasma-co2.html` and `tool-gliding-arc-co2.html`; the preview pictures of these two pages, `assets/img/og/tool-microwave-plasma-co2.jpg` and `assets/img/og/tool-gliding-arc-co2.jpg`, which name the source
 - Source: A. Salden et al., "Meta-analysis of CO2 conversion, energy efficiency, and other performance data of plasma-catalysis reactors with the open access PIONEER database", *Journal of Energy Chemistry* 86 (2023) 318-342, https://doi.org/10.1016/j.jechem.2023.07.022, figure 7b. Database: https://db.co2pioneer.eu
 - Licence: CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
 - Changes: the positions of the points were read from the vector figure and written as conversion and energy efficiency with three significant digits; 1,329 of the 1,431 points lie inside the axes of the figure and are kept; grouped by plasma type and by use of a catalyst.
@@ -23,7 +23,7 @@ The values are the sources' own. Nothing is fitted or added.
 ## Wind power, solar power and consumption in western Denmark, 2025
 
 - Files: `assets/data/west-denmark-2025.csv`, `assets/data/west-denmark-2025.json`, constant `DK1` in `src/bench/measured.js` (and in the built `assets/js/bench.js`)
-- Shown in: the third chart of `literature.html`, the wind calculator of the home page
+- Shown in: the third chart of `literature.html`, the wind calculator of the home page and of `tool-wind-solar-fuel.html`
 - Source: Energinet, dataset "Production and Consumption - Settlement", price area DK1, read on 22 December 2026, https://www.energidataservice.dk/tso-electricity/productionconsumptionsettlement
 - Licence: contains data used under the "Conditions for use of Danish public-sector data" from the Energi Data Service portal (www.energidataservice.dk), https://www.energidataservice.dk/Conditions_for_use_of_Danish_public_sector_data-License_for_use_of_data_in_ED.pdf
 - Changes: the offshore and onshore classes of wind power are added up, and the classes of solar power with the estimate of self-consumption; whole MWh in the JSON file. `DK1` holds wind and solar power minus gross consumption, sorted by size; points that a straight line between their neighbours gives to within 0.006 GW are left out.
@@ -31,7 +31,7 @@ The values are the sources' own. Nothing is fitted or added.
 ## CO2 microwave plasma, efficiency against pressure
 
 - File: constant `MWP` in `src/bench/measured.js` (and in the built `assets/js/bench.js`)
-- Shown in: the microwave calculator of the home page
+- Shown in: the microwave calculator of the home page and of `tool-microwave-plasma-co2.html`
 - Source: A. J. Wolf et al., *The Journal of Physical Chemistry C* 124 (2020) 16806-16819, https://doi.org/10.1021/acs.jpcc.0c03637. Data: https://doi.org/10.5281/zenodo.3909487
 - Licence of the data: CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
 - Changes: the measurements at 950 W, by flow, with three significant digits.
@@ -39,7 +39,7 @@ The values are the sources' own. Nothing is fitted or added.
 ## PEM electrolysis at 30 bar, cell voltage and hydrogen in the oxygen
 
 - File: constant `PEMX` in `src/bench/measured.js` (and in the built `assets/js/bench.js`)
-- Shown in: the electrolyzer calculator of the home page
+- Shown in: the electrolyzer calculator of the home page and of `tool-pem-electrolyzer.html`; the preview picture of that page, `assets/img/og/tool-pem-electrolyzer.jpg`, which names the source
 - Source: S. Brundiers et al., *EES Catalysis* 4 (2026) 1190-1209, https://doi.org/10.1039/d6ey00106h. Data: https://doi.org/10.5281/zenodo.19361280
 - Licence of the data: CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
 - Changes: two polarization curves of the cell without a recombination catalyst; hydrogen in the oxygen from the first measuring phase of each of the four cells, as the mean of the last five readings of each step; current density in A/cm².
@@ -47,7 +47,7 @@ The values are the sources' own. Nothing is fitted or added.
 ## Ammonia from dielectric barrier discharges
 
 - File: constant `NH3` in `src/bench/measured.js` (and in the built `assets/js/bench.js`)
-- Shown in: the plasma ammonia calculator of the home page
+- Shown in: the plasma ammonia calculator of the home page and of `tool-dbd-plasma-ammonia.html`; the twelve rows of the review also in the preview picture of that page, `assets/img/og/tool-dbd-plasma-ammonia.jpg`, which names the source
 - Sources: J. Sun et al., *ACS Sustainable Chemistry & Engineering* 13 (2025) 15576-15587, https://doi.org/10.1021/acssuschemeng.5c06251, data https://doi.org/10.5281/zenodo.17787190; Y. Feng et al., *Chemical Engineering Journal* 510 (2025) 161553, https://doi.org/10.1016/j.cej.2025.161553, data https://doi.org/10.5281/zenodo.17804163; K. Vodlan et al., *ACS Catalysis* (2026), https://doi.org/10.1021/acscatal.6c00096, data https://doi.org/10.5281/zenodo.21127479; H. Hosseini, *RSC Advances* 13 (2023) 28211-28223, https://doi.org/10.1039/d3ra05580a, table 1
 - Licence: CC BY 4.0 for the three datasets, https://creativecommons.org/licenses/by/4.0/; CC BY 3.0 for the review, https://creativecommons.org/licenses/by/3.0/
 - Changes: energy in kWh per kg of ammonia, from the measured concentration, the flow and the plasma power with 24.5 L/mol, the formula of the papers, or as the inverse of the energy yield; twelve rows of table 1 of the review, those that name a yield and whose energy yield and energy cost agree.
@@ -55,7 +55,7 @@ The values are the sources' own. Nothing is fitted or added.
 ## Polarization curves of PEM fuel cells
 
 - File: constant `FC` in `src/bench/measured.js` (and in the built `assets/js/bench.js`)
-- Shown in: the fuel cell calculator of the home page
+- Shown in: the fuel cell calculator of the home page and of `tool-pem-fuel-cell.html`; the preview picture of that page, `assets/img/og/tool-pem-fuel-cell.jpg`, which names the source
 - Source: S. Hamidi, S. Haghighi and K. Askari, "Dataset of Standard Tests of Nafion 112 Membrane and Membrane Electrode Assembly (MEA) Activation Tests of Proton Exchange Membrane (PEM) Fuel Cell", `pem-dataset1` version 1.1, https://github.com/ECSIM/pem-dataset1, https://doi.org/10.26434/chemrxiv.11902023
 - Licence: CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
 - Changes: current density in A/cm² instead of mA/cm²; one of the 78 conditions repeats the numbers of another one and is left out.
@@ -70,7 +70,7 @@ The values are the sources' own. Nothing is fitted or added.
 ## Power curves of reference wind turbines
 
 - File: constant `TURB` in `src/bench/measured.js` (and in the built `assets/js/bench.js`)
-- Shown in: the wind calculator of the home page
+- Shown in: the wind calculator of the home page and of `tool-wind-solar-fuel.html`; the curve of the IEA 15 MW turbine also in the preview picture of that page, `assets/img/og/tool-wind-solar-fuel.jpg`
 - Source: wind turbine power curve archive, package `turbine-models` version 0.2.2, https://doi.org/10.11578/dc.20210112.1 (IEA 3.4 MW, DTU 10 MW and IEA 15 MW reference turbines)
 - Changes: power in MW instead of kW; points that a straight line between their neighbours gives to within 0.05% of the rated power are left out.
 - Licence:
@@ -110,10 +110,18 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 ## Costs of wind and solar power, electrolysis and ammonia plants, 2020 to 2050
 
 - File: `assets/data/levelized-cost.json`, written by `tests/reference/technology_data.py`
-- Shown in: `tool-levelized-cost.html`
+- Shown in: `tool-levelized-cost.html`; costs that the page computes from these values also in two preview pictures, `assets/img/og/tool-levelized-cost.jpg` and `assets/img/og/tools.jpg`
 - Source: PyPSA technology-data, version 0.16.0, https://doi.org/10.5281/zenodo.24315236: its cost tables `outputs/costs_2020.csv` to `outputs/costs_2050.csv`, and three of its input files: `inputs/technology_data_for_el_and_dh.xlsx` (data sheets "20 Onshore turbines", "21 Offshore turbines", "22 Utility-scale PV" and "22 Utility-scale PV tracker" of the Danish Energy Agency), `inputs/data_sheets_for_renewable_fuels.xlsx` (data sheets "86 AEC 100 MW" and "103 Hydrogen to Ammonia" of the Danish Energy Agency) and `inputs/prc_hicp_aind__custom_20097956_spreadsheet.xlsx` (Eurostat, harmonised index of consumer prices, annual average rate of change, all items, European Economic Area)
 - Licence: the readme of the release gives the code in its folder `scripts` under the GNU General Public License, version 3, and says that other licences and terms of use may apply to the input data. This website holds single values of these tables, each with the source that the data name for it, and none of the code.
 - Changes: only the rows that the page uses are kept. The full-load hours are read from the data sheets; for a year that a data sheet does not give, the value is the straight line between the two years next to it, which is how the cost table fills its own rows. Wind turbines at sea are not the row of the cost table: investment, operation, lifetime and full-load hours are those of data sheet 21, and its money of 2020 is brought to money of 2025 with the Eurostat rates, as the cost table does for its rows. The amounts of hydrogen, electricity and nitrogen of the ammonia plant are those of data sheet 103 and not the rows of the cost table. The page says why in its section "Where the sliders start".
+
+## Wind and solar power of each day in the ammonia plant explorer
+
+- Files: the keys `wind` and `solar` of the 24 files in `assets/data/ammonia-plant/`
+- Shown in: the chart "The year, day by day" of `tool-ammonia-plant.html`; the preview picture of that page, `assets/img/og/tool-ammonia-plant.jpg`, which names the source
+- Source of the weather: hourly capacity factors of wind and solar power in Denmark for 2018 from Renewables.ninja, version 1.3, https://www.renewables.ninja. S. Pfenninger and I. Staffell, *Energy* 114 (2016) 1251-1265, https://doi.org/10.1016/j.energy.2016.08.060; I. Staffell and S. Pfenninger, *Energy* 114 (2016) 1224-1239, https://doi.org/10.1016/j.energy.2016.08.068
+- Licence of the weather files: CC BY-NC 4.0, https://creativecommons.org/licenses/by-nc/4.0/
+- Changes: the weather files are not in this repository. These values are not the source's own: they are results of my sizing model, the electricity of the wind turbines and of the solar PV of each sized plant (its size times the capacity factor of each hour), summed over each day, in MWh.
 
 ## Records of papers
 

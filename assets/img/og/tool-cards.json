@@ -1,0 +1,134 @@
+{
+ "tool-reaction-equilibrium.html": {
+  "picture": "tool-reaction-equilibrium.jpg",
+  "title": "Reaction equilibrium",
+  "checked": "Checked against Cantera in 1,100 states and against the NIST-JANAF tables",
+  "chart": "Amounts at equilibrium",
+  "alt": "Amounts at equilibrium: a chart of the tool “Reaction equilibrium”"
+ },
+ "tool-levelized-cost.html": {
+  "picture": "tool-levelized-cost.jpg",
+  "title": "Levelized cost of electricity, hydrogen and ammonia",
+  "checked": "Checked against the examples of PyPSA, my ammonia model and the data sheets and catalogue of the Danish Energy Agency",
+  "chart": "Cost by year of the cost data",
+  "alt": "Cost by year of the cost data: a chart of the tool “Levelized cost of electricity, hydrogen and ammonia”"
+ },
+ "tool-pem-electrolyzer.html": {
+  "picture": "tool-pem-electrolyzer.jpg",
+  "title": "PEM electrolyzer",
+  "checked": "Compared with the cell voltages of five laboratories; balances closed in 1,000 stacks",
+  "chart": "Polarization curve",
+  "alt": "Polarization curve: a chart of the tool “PEM electrolyzer”",
+  "credit": {
+   "what": "Measured cell",
+   "who": "Brundiers et al. (2026)",
+   "licence": "CC BY 4.0",
+   "entry": "PEM electrolysis at 30 bar, cell voltage and hydrogen in the oxygen"
+  }
+ },
+ "tools.html": {
+  "picture": "tools.jpg",
+  "title": "Tools for chemical and energy engineers",
+  "fields": [
+   "Reactions and thermodynamics",
+   "Hydrogen: electrolyzers and fuel cells",
+   "Plasma",
+   "CO2 capture and use",
+   "Energy systems and cost",
+   "Water"
+  ],
+  "charts": [
+   "Reaction equilibrium",
+   "Microwave plasma",
+   "Gas compression",
+   "Levelized cost of electricity, hydrogen and ammonia"
+  ],
+  "alt": "Tools for chemical and energy engineers: charts of four of the tools (Reaction equilibrium; Microwave plasma; Gas compression; Levelized cost of electricity, hydrogen and ammonia)"
+ },
+ "tool-ammonia-plant.html": {
+  "picture": "tool-ammonia-plant.jpg",
+  "title": "Ammonia plant explorer",
+  "checked": "The cases of the notebook give its numbers; balances and rules checked in all 24 runs",
+  "chart": "The year, day by day",
+  "alt": "The year, day by day: a chart of the tool “Ammonia plant explorer”",
+  "credit": {
+   "what": "Weather data",
+   "who": "Renewables.ninja, Pfenninger and Staffell (2016)",
+   "licence": "CC BY-NC 4.0",
+   "entry": "Wind and solar power of each day in the ammonia plant explorer"
+  }
+ },
+ "tool-gas-compression.html": {
+  "picture": "tool-gas-compression.jpg",
+  "title": "Gas compression",
+  "checked": "Checked against CoolProp in 728 states and 679 whole compressors, and against a record of the US Department of Energy",
+  "chart": "Energy against the outlet pressure",
+  "alt": "Energy against the outlet pressure: a chart of the tool “Gas compression”"
+ },
+ "tool-wind-solar-fuel.html": {
+  "picture": "tool-wind-solar-fuel.jpg",
+  "title": "Wind and solar to fuel",
+  "checked": "Checked against the Betz limit, the ratings of the three turbines and the 8,760 hours of 2025",
+  "chart": "Wind farm power against wind speed",
+  "alt": "Wind farm power against wind speed: a chart of the tool “Wind and solar to fuel”"
+ },
+ "tool-pem-fuel-cell.html": {
+  "picture": "tool-pem-fuel-cell.jpg",
+  "title": "PEM fuel cell",
+  "checked": "Checked against OPEM 1.4 in 1,296 states",
+  "chart": "Polarization curve",
+  "alt": "Polarization curve: a chart of the tool “PEM fuel cell”",
+  "credit": {
+   "what": "Measured curves",
+   "who": "Hamidi, Haghighi and Askari",
+   "licence": "CC BY 4.0",
+   "entry": "Polarization curves of PEM fuel cells"
+  }
+ },
+ "tool-microwave-plasma-co2.html": {
+  "picture": "tool-microwave-plasma-co2.jpg",
+  "title": "Microwave plasma",
+  "checked": "Checked against Cantera in 123 equilibrium states and 300 mixtures, and against the NIST-JANAF tables",
+  "chart": "Your point among published results",
+  "alt": "Your point among published results: a chart of the tool “Microwave plasma”",
+  "credit": {
+   "what": "Published results",
+   "who": "Salden et al. (2023)",
+   "licence": "CC BY 4.0",
+   "entry": "Published results of CO2 plasmas"
+  }
+ },
+ "tool-gliding-arc-co2.html": {
+  "picture": "tool-gliding-arc-co2.jpg",
+  "title": "Gliding arc",
+  "checked": "Constants checked against CODATA and the NIST-JANAF tables; energy balance closed in 1,000 settings",
+  "chart": "Energy efficiency against conversion",
+  "alt": "Energy efficiency against conversion: a chart of the tool “Gliding arc”",
+  "credit": {
+   "what": "Published results",
+   "who": "Salden et al. (2023)",
+   "licence": "CC BY 4.0",
+   "entry": "Published results of CO2 plasmas"
+  }
+ },
+ "tool-dbd-plasma-ammonia.html": {
+  "picture": "tool-dbd-plasma-ammonia.jpg",
+  "title": "DBD plasma",
+  "checked": "Checked against the figures of my code, the CODATA constants and the NIST-JANAF tables",
+  "chart": "Plasma energy per kg of ammonia",
+  "alt": "Plasma energy per kg of ammonia: a chart of the tool “DBD plasma”",
+  "credit": {
+   "what": "Published results",
+   "who": "Hosseini (2023)",
+   "licence": "CC BY 3.0",
+   "entry": "Ammonia from dielectric barrier discharges"
+  }
+ },
+ "tool-co2-capture-minimum-work.html": {
+  "picture": "tool-co2-capture-minimum-work.jpg",
+  "title": "CO₂ capture",
+  "checked": "Checked against House et al. (2011), and species by species in 5,000 random cases",
+  "chart": "Minimum work and published designs",
+  "alt": "Minimum work and published designs: a chart of the tool “CO₂ capture”"
+ }
+}
