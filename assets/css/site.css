@@ -271,6 +271,7 @@ a:hover>.pic img,a:focus-visible>.pic img{transform:scale(1.035)}
 .photo{margin:0;border-radius:var(--r);overflow:hidden}
 .photo img{width:100%;aspect-ratio:4/5;object-fit:cover}
 .sum{font-size:clamp(20px,1.9vw,26px);line-height:1.42;letter-spacing:-.008em;margin:0;text-wrap:pretty}
+.sum+.sum{margin-top:.7em}
 .skillset{display:grid;gap:26px}
 .skillset h3{font-size:17px;margin:0 0 11px}
 .stats{display:grid;grid-template-columns:repeat(var(--n,4),minmax(0,1fr));gap:0 clamp(18px,3vw,44px);border-top:1px solid var(--line2)}

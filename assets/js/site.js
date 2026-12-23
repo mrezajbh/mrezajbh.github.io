@@ -248,7 +248,7 @@ const R={
   $("#places").innerHTML=ROUTE.map(([n,l,i,own,w,t,sw,st],k)=>{const [title,when]=l==="edu"?[education[i][0],education[i][2]]:[jobs[i].t,jobs[i].w];
    return `<li class="${sw} m${st}${own?" x":""}" style="--x:${w[0]};--y:${w[1]};--mx:${t[0]};--my:${t[1]};--i:${k}"><a href="#${l}-${i}"><b>${e(n)}</b><span>${e(own||title)}</span>${own?"":`<small>${e(when)}</small>`}</a></li>`}).join("");
   const rt=$("#route");if("IntersectionObserver" in window)new IntersectionObserver((q,o)=>{if(q.some(x=>x.isIntersecting)){o.disconnect();rt.classList.add("in")}},{threshold:.25}).observe(rt);else rt.classList.add("in");
-  $("#summary").textContent=profile.summary;
+  $("#summary").innerHTML=profile.summary.map(t=>`<p class="sum">${e(t)}</p>`).join("");
   $("#facts").innerHTML=[["Role","PhD Fellow, SDU"],["Location",profile.location],...languages.map(([l,v])=>[l,v])].map(([k,v])=>`<li><span>${e(k)}</span><span>${e(v)}</span></li>`).join("");
   $("#xp").innerHTML=jobs.map((j,i)=>`<li class="rv" id="xp-${i}"><span class="when">${e(j.w)}</span><div><h3>${e(j.t)}</h3><div class="org">${e(j.o)}</div>${j.b.length?`<ul>${j.b.map(x=>`<li>${e(x)}</li>`).join("")}</ul>`:""}</div></li>`).join("");
   $("#edu").innerHTML=education.map(([d,o,w],i)=>`<li class="rv" id="edu-${i}"><span class="when">${e(w)}</span><div><h3>${e(d)}</h3><div class="org">${e(o)}</div></div></li>`).join("");

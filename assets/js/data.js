@@ -70,7 +70,10 @@ const profile={
  name:"Mohammadreza Jahanbakhsh",
  role:"PhD Fellow, University of Southern Denmark (SDU)",
  focus:"Non-thermal plasma, CO2 capture and utilization, and electrolysis systems for green hydrogen and Power-to-X.",
- summary:"Chemical engineer and PhD fellow at SDU working on Power-to-X systems. Master's research at Shiraz University covered catalyst synthesis and CO2 decomposition in a plasma reactor. Works across process simulation (ANSYS FLUENT, COMSOL, Aspen, AutoCAD Plant 3D) and Python, including convolutional recurrent neural networks (CRNN) and physics-informed neural networks (PINN). Has published multiple journal papers and presented at international conferences.",
+ // summary: the "About me" text of the home page, the About page and the CV, one entry per paragraph. Written new on 23 Dec 2026 at MJ's ask; every statement comes
+ // from the experience list above, MJ's own project descriptions (20 Dec 2026) and the papers. Keep it when the data is synced with the resume (the page build also writes it into cv.html).
+ summary:["I am a chemical engineer and PhD fellow at the University of Southern Denmark (SDU) in Sønderborg. My PhD work is the catalytic synthesis of sustainable fuels in the lab and the integration of Power-to-X plants with district heating networks. I work with three kinds of plasma reactor (dielectric barrier discharge, microwave and gliding arc) that split CO2 and turn methane and CO2 into syngas. Alongside the experiments I model electrolyzers, fuel cells and whole plants with process simulation, techno-economic assessment and machine learning, and I publish the code.",
+  "Before SDU I worked on hydrogen safety and PEM fuel cells at Koç University in Istanbul. I first worked with plasma at Shiraz University, in my master's research on CO2 decomposition."],
  location:"Sønderborg, Denmark",
  links:[
   ["LinkedIn","mohammadreza-jahanbakhsh","https://www.linkedin.com/in/mohammadreza-jahanbakhsh-9972001a7"],
