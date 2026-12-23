@@ -137,6 +137,7 @@ button.chip[aria-pressed=true] small{color:inherit;opacity:.7}
 .cards.dgrid{grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr))}   /* four in a row on a wide screen: eight designs fill two rows */
 .pic{position:relative;display:block;aspect-ratio:4/3;border-radius:var(--r);overflow:hidden;background:var(--k,var(--bg2))}
 .pic img{width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+:is(.pic,.tile,.shot,.lineup,.pan,.wt,.wall-card) picture{display:contents}   /* the picture tag only chooses the file; its img stands in the frame */
 a:hover>.pic img,a:focus-visible>.pic img{transform:scale(1.035)}
 .pc,.dcard{display:flex;flex-direction:column;gap:9px;text-decoration:none;color:inherit;min-height:100%}
 .pc .tag,.dcard .tag{margin-top:8px}
@@ -159,6 +160,10 @@ a:hover>.pic img,a:focus-visible>.pic img{transform:scale(1.035)}
 .band{--sh:color-mix(in srgb,var(--k1,var(--k)) 32%,#000)}   /* a deep shade of the backdrop, behind the text */
 .band::after{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(90deg,color-mix(in srgb,var(--sh) 58%,transparent),color-mix(in srgb,var(--sh) 46%,transparent) 40%,transparent 68%)}
 @media screen and (max-width:1100px){.band::after{background:linear-gradient(90deg,color-mix(in srgb,var(--sh) 68%,transparent),color-mix(in srgb,var(--sh) 58%,transparent) 44%,transparent 74%)}.band:not(.d-hd) .trail,.band:not(.d-hd) .lede{color:#fff}}
+/* a shade under the menu, where a picture starts at the top of the page: its bright parts stay behind the words */
+.band:not(.area-hd)>.shot::after{content:"";position:absolute;inset:0 0 auto;height:calc(var(--hdr) + 84px);pointer-events:none;background:linear-gradient(180deg,color-mix(in srgb,var(--sh) 74%,transparent),color-mix(in srgb,var(--sh) 64%,transparent) 44px,color-mix(in srgb,var(--sh) 24%,transparent) 92px,transparent)}
+.d-hd:not(.dk)>.shot::after{background:linear-gradient(180deg,rgba(255,255,255,.4),rgba(255,255,255,.34) 44px,rgba(255,255,255,.12) 92px,transparent)!important}
+@media(min-width:861px){.band:not(.area-hd)>.shot::after{-webkit-mask-image:linear-gradient(90deg,transparent,#000 27%);mask-image:linear-gradient(90deg,transparent,#000 27%)}}
 .band .in{display:flex;flex-direction:column;justify-content:flex-end;min-height:min(clamp(520px,64vw,760px),max(520px,92svh));padding-top:calc(var(--hdr) + 40px);padding-bottom:clamp(34px,4.4vw,64px)}
 .band .txt{max-width:min(600px,46vw)}
 @media(min-width:1700px){.band .txt{max-width:720px}}
@@ -166,7 +171,7 @@ a:hover>.pic img,a:focus-visible>.pic img{transform:scale(1.035)}
 .band .lede{color:rgba(255,255,255,.9);font-size:clamp(16.5px,1.35vw,19px);margin-top:18px}
 .band .trail,.band .tag{color:rgba(255,255,255,.86)}
 .band .tag i{background:#fff}
-.band .what{position:absolute;right:var(--gut);bottom:18px;font-size:13px;line-height:1;padding:6px 9px;border-radius:6px;color:#fff;background:rgba(0,0,0,.44);margin:0}
+.band .what{position:absolute;right:var(--gut);bottom:18px;font-size:13px;line-height:1;padding:6px 9px;border-radius:6px;color:#fff;background:rgba(0,0,0,.6);margin:0}
 .band .btns{margin-top:26px}
 .band .btn{border-color:rgba(255,255,255,.5);color:#fff}
 .band .btn:hover{background:#fff;border-color:#fff;color:#14171c}
@@ -176,6 +181,10 @@ a:hover>.pic img,a:focus-visible>.pic img{transform:scale(1.035)}
  .band{display:flex;flex-direction:column}
  .band>.shot{position:relative;order:0;width:100%;aspect-ratio:4/3;margin-top:0}
  .band>.shot img{-webkit-mask-image:linear-gradient(180deg,#000 72%,transparent);mask-image:linear-gradient(180deg,#000 72%,transparent)}
+ .band:not(.area-hd)>.shot{margin-top:34px}   /* the picture starts lower than the menu, and its upper edge fades into the backdrop */
+ .band:not(.area-hd)>.shot img{-webkit-mask-image:linear-gradient(180deg,transparent,#000 14%,#000 72%,transparent);mask-image:linear-gradient(180deg,transparent,#000 14%,#000 72%,transparent)}
+ .band:not(.area-hd)>.shot::after{top:-34px;height:calc(var(--hdr) + 62px);background:linear-gradient(180deg,color-mix(in srgb,var(--sh) 62%,transparent),color-mix(in srgb,var(--sh) 46%,transparent) 48px,color-mix(in srgb,var(--sh) 14%,transparent) 88px,transparent)}
+ .d-hd:not(.dk)>.shot::after{background:linear-gradient(180deg,rgba(255,255,255,.3),rgba(255,255,255,.26) 48px,rgba(255,255,255,.08) 88px,transparent)!important}
  .band .in{order:1;min-height:0;max-height:none;padding-top:0;width:100%}
  .band .txt{max-width:none}
  .band .what{position:static;margin-top:20px;align-self:flex-start}
@@ -382,7 +391,7 @@ a:hover>.pic img,a:focus-visible>.pic img{transform:scale(1.035)}
 .bn h2{font-size:clamp(23px,2.7vw,38px);line-height:1.06;letter-spacing:-.024em;text-wrap:balance}
 .bn .btn{margin-top:clamp(16px,2vw,28px);border-color:rgba(255,255,255,.55);color:#fff}
 .bn a:hover .btn{background:#fff;border-color:#fff;color:#14171c}
-.bn .what{position:absolute;z-index:1;color:#fff;right:18px;bottom:16px;font-size:13px;line-height:1;padding:6px 9px;border-radius:6px;background:rgba(0,0,0,.44)}
+.bn .what{position:absolute;z-index:1;color:#fff;right:18px;bottom:16px;font-size:13px;line-height:1;padding:6px 9px;border-radius:6px;background:rgba(0,0,0,.6)}
 .bn+.pager{margin-top:clamp(12px,1.6vw,22px)}
 @media(max-width:720px){.bn a{background:var(--panel);color:var(--ink)}.bn img{aspect-ratio:1080/760}.bn a::after{display:none}.bn .t{position:static;width:auto;padding:20px 20px 24px}.bn .t p{color:var(--mute)}
  .bn .btn{border-color:var(--line2);color:var(--ink)}.bn a:hover .btn{border-color:var(--ink);background:var(--ink);color:var(--bg)}.bn .what{top:14px;right:14px;bottom:auto}}
@@ -786,6 +795,7 @@ html:has(.lb[open]){overflow:hidden}
 /* ---------- posts (pages written by tools/publish_posts.py) ---------- */
 .plist{display:grid;gap:clamp(26px,3vw,40px) clamp(16px,2vw,28px);grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr))}
 .plist>[hidden],#grid>[hidden],#dgrid>[hidden]{display:none}
+html:not(.js) #pfilter{display:none}   /* the filter needs the script */
 .pcard{display:flex;flex-direction:column;gap:9px;text-decoration:none;color:inherit;min-height:100%}
 .pcard .tag{margin-top:8px}
 .pcard h3{font-size:clamp(19px,1.45vw,21.5px)}
@@ -1320,7 +1330,7 @@ ol.b-src{margin:0;padding-left:20px;font-size:15px;color:var(--mute);max-width:1
  .sec{padding-block:6mm}
  .page-hd{padding-top:0}
  .band{display:block;color:#000;background:none}
- .band::after{display:none}
+ .band::after,.band>.shot::after{display:none!important}
  .band>.shot{position:static;width:100%;aspect-ratio:auto;margin:0 0 6mm}
  .band>.shot img{width:100%;height:84mm;object-fit:cover;-webkit-mask-image:none;mask-image:none;border-radius:6px}
  .band .in{display:block;min-height:0;max-height:none;padding:0}
@@ -1359,7 +1369,7 @@ ol.b-src{margin:0;padding-left:20px;font-size:15px;color:var(--mute);max-width:1
 @media(max-width:379px){.hdr .in{gap:10px}.logo{gap:8px;font-size:15.5px}.mode{margin-left:-8px}}
 @media(max-width:359px){.logo .sn{display:none}}
 .hdr.over.ink:not(.scrolled){color:#14171c}
-.band>.shot img{view-transition-name:shot}
+.band>.shot{view-transition-name:shot}
 ::view-transition-group(shot){animation-duration:.45s;animation-timing-function:cubic-bezier(.2,.7,.2,1)}
 /* depth: the pictures of the headers and banners move a little slower than the page (browsers with scroll-driven animations) */
 @supports(animation-timeline:view()){@media(prefers-reduced-motion:no-preference){
@@ -1372,7 +1382,7 @@ ol.b-src{margin:0;padding-left:20px;font-size:15px;color:var(--mute);max-width:1
 @supports(animation-timeline:view()){@media screen and (prefers-reduced-motion:no-preference){
  .tile{view-timeline:--pass}
  .tile img{scale:1.09;animation:drift linear both;animation-timeline:--pass}
- .m-on .tile.rv:not(.in)>img{scale:1.2}
+ .m-on .tile.rv:not(.in) img{scale:1.2}
 }}
 @keyframes sink{to{translate:0 8%}}
 @keyframes drift{from{translate:0 -4%}to{translate:0 4%}}
@@ -1685,7 +1695,7 @@ ol.b-src{margin:0;padding-left:20px;font-size:15px;color:var(--mute);max-width:1
  /* the picture of a card settles while the card arrives */
  .pic img{transition:transform .7s var(--e-out),scale 1.25s var(--e-out)}
  .tile img{transition:transform .9s var(--e-out),scale 1.25s var(--e-out)}
- .m-on .rv:not(.in)>.pic img,.m-on .tile.rv:not(.in)>img{scale:1.14}
+ .m-on .rv:not(.in)>.pic img,.m-on .tile.rv:not(.in) img{scale:1.14}
  /* a section heading rises from behind a line at its foot (site.js marks the headings with rh and takes the mark off afterwards) */
  .m-on .rh{clip-path:inset(0 -1em 100% -1em);translate:0 100%}
  .m-on .rh.in{clip-path:inset(-.4em -1em -.4em -1em);translate:none;transition:clip-path .85s var(--e-out),translate .85s var(--e-out)}

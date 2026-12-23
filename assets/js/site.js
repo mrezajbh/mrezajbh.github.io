@@ -122,8 +122,13 @@ $("#ftr").innerHTML=`<div class="wrap in">
 /* ---------- shared pieces ---------- */
 const themeCount=t=>pubs.filter(p=>p[7]===t).length+pre.filter(p=>p[5]===t).length+code.filter(c=>c[4]===t).length;
 const ARR='<svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>';
-// a project's picture (assets/img/pj): 600 px and 1200 px wide; PICS holds its backdrop colours, so the frame has the right colour before the picture loads
-const pjImg=(id,o={})=>`<img src="assets/img/pj/s/${e(id)}.webp" srcset="assets/img/pj/s/${e(id)}.webp 600w, assets/img/pj/${e(id)}.webp 1200w" sizes="${o.sizes||"(max-width:700px) 92vw, 420px"}" alt="${e(o.alt||"")}" width="1200" height="900"${o.now?' fetchpriority="high"':' loading="lazy"'} decoding="async">`;
+/* a studio picture: AVIF in up to four widths, so that it is sharp on every screen, and WebP for older browsers.
+   Projects: assets/img/pj (a/<id>-<width>.avif, <id>.webp, s/<id>.webp), CAD designs: assets/img/cad (a, shot, thumbs).
+   PICS holds the backdrop colours, so the frame has the right colour before the picture loads */
+const PIC_W=[600,900,1200,2000];
+const pic=(dir,id,o={})=>{const n=e(id),cad=dir==="cad",z=` sizes="${o.sizes||"(max-width:700px) 92vw, 420px"}"`,a=`assets/img/${dir}/a/${n}-`,big=`assets/img/${cad?"cad/shot":"pj"}/${n}.webp`,small=`assets/img/${cad?"cad/thumbs":"pj/s"}/${n}.webp`,sw=cad?800:600;
+ return `<picture><source type="image/avif" srcset="${o.thumb?`${a}600.avif`:PIC_W.map(w=>`${a}${w}.avif ${w}w`).join(", ")}"${o.thumb?"":z}><img${o.cls?` class="${o.cls}"`:""} src="${o.thumb?small:big}"${o.thumb?"":` srcset="${small} ${sw}w, ${big} 1200w"${z}`} alt="${e(o.alt||"")}" width="${o.thumb?sw:1200}" height="${o.thumb?sw*3/4:900}"${o.now?' fetchpriority="high"':o.soon?"":' loading="lazy"'} decoding="async"></picture>`};
+const pjImg=(id,o)=>pic("pj",id,o),pjT=(id,o={})=>pic("pj",id,{thumb:true,...o});
 const kOf=id=>PICS[id]?`--k:${PICS[id][1]}`:"";
 const projCard=(p,o={})=>`<a class="pc rv" href="project-${e(p.id)}.html" style="--c:${col(p.theme)}">
  <span class="pic" style="${kOf(p.id)}">${pjImg(p.id,o)}</span>
@@ -132,7 +137,7 @@ const projCard=(p,o={})=>`<a class="pc rv" href="project-${e(p.id)}.html" style=
 const famC=f=>`var(--f-${f},var(--t-other))`;
 const envTxt=d=>d.envelope?d.envelope.join(" × ")+" mm":"";
 const dCard=d=>`<a class="dcard rv" href="design-${e(d.id)}.html" style="--c:${famC(d.family)}">
- <span class="pic" style="--k:${(PICS["cad-"+d.id]||["","#c9ced4"])[1]}"><img src="assets/img/cad/thumbs/${e(d.id)}.webp" alt="Rendering of the ${e(d.title)} CAD model" width="800" height="600" loading="lazy" decoding="async"><img class="ap" src="assets/img/cad/apart/${e(d.id)}.webp" alt="" width="800" height="600" loading="lazy" decoding="async"></span>
+ <span class="pic" style="--k:${(PICS["cad-"+d.id]||["","#c9ced4"])[1]}">${pic("cad",d.id,{alt:`Rendering of the ${d.title} CAD model`,sizes:"(max-width:640px) 92vw, (max-width:1000px) 46vw, 440px"})}<img class="ap" src="assets/img/cad/apart/${e(d.id)}.webp" alt="" width="800" height="600" loading="lazy" decoding="async"></span>
  <span class="tag"><i></i>${e(FAMILIES[d.family][0])} · ${e(d.year)}</span>
  <h3>${whole(d.title)}</h3><p>${e(d.short)}</p>
  <span class="kind">${e(d.kind)}</span>
@@ -147,12 +152,12 @@ const toolLink=j=>toolsOf(j).map(([h,t])=>`<a class="pj" href="${h}">${e(t)}</a>
 // a paper's project page, where a project lists that DOI among its outputs
 const projOf=doi=>projects.find(x=>x.outputs.some(o=>o[1]==="https://doi.org/"+doi));
 const projLink=j=>j?`<a class="pj" href="project-${e(j.id)}.html">Project: ${e(j.title)}</a>`:"";
-const projPic=j=>j?`<a class="pic" href="project-${e(j.id)}.html" tabindex="-1" aria-hidden="true" style="${kOf(j.id)}"><img src="assets/img/pj/s/${e(j.id)}.webp" alt="" width="600" height="450" loading="lazy" decoding="async"></a>`:"";
+const projPic=j=>j?`<a class="pic" href="project-${e(j.id)}.html" tabindex="-1" aria-hidden="true" style="${kOf(j.id)}">${pjT(j.id)}</a>`:"";
 const refRow=(yr,ti,au,vn,kr,doi)=>{const j=projOf(doi);return `<div class="row rv"><span class="yr">${e(yr)}</span><div><span class="ti">${e(ti)}</span><span class="au">${bold(au)}</span><span class="vn">${vn}<a href="https://doi.org/${e(doi)}">doi:${e(doi)}</a></span>${kr?`<span class="kr">${e(kr)}</span>`:""}${j?`<span class="lks">${projLink(j)}${toolLink(j)}</span>`:""}</div>${projPic(j)}</div>`};
 const pubRow=p=>refRow(p[4],p[0],p[1],`<i>${e(p[2])}</i><span>${e(p[3])}</span>`,p[8],p[5]);
 const preRow=p=>refRow(p[2],p[0],p[1],"<i>SSRN</i>",p[6],p[3]);
 // a code release with the picture of the project that lists it, or a tile in the colour of its theme with the language
-const codeItem=(c,th)=>{const j=projects.find(x=>x.outputs.some(o=>o[1]===c[5])),K=PICS[FACE[c[4]]]||[];return `<li class="rv">${j?`<span class="pic" style="${kOf(j.id)}"><img src="assets/img/pj/s/${e(j.id)}.webp" alt="" width="600" height="450" loading="lazy" decoding="async"></span>`:`<span class="pic tx" style="--k0:${K[0]};--k1:${K[1]};--k2:${K[2]}" aria-hidden="true">${e(c[2])}</span>`}
+const codeItem=(c,th)=>{const j=projects.find(x=>x.outputs.some(o=>o[1]===c[5])),K=PICS[FACE[c[4]]]||[];return `<li class="rv">${j?`<span class="pic" style="${kOf(j.id)}">${pjT(j.id)}</span>`:`<span class="pic tx" style="--k0:${K[0]};--k1:${K[1]};--k2:${K[2]}" aria-hidden="true">${e(c[2])}</span>`}
  <div><h3><a href="${e(c[5])}">${e(c[0])}</a></h3><p class="d">${fmt(c[1])}${th?` · ${e(SHORT[c[4]])}`:""} · ${e(c[2])}</p><p>${e(c[3])}</p>${j?`<span class="lks"><a class="pj" href="project-${e(j.id)}.html">Project page</a>${toolLink(j)}</span>`:""}</div></li>`};
 // a project's output -> its full reference from the publication, preprint and code lists (matched by the link)
 const outRef=u=>{
@@ -176,7 +181,7 @@ function output(el,by){
   theme:order.filter(t=>items.some(i=>i.t===t)).map(t=>[SHORT[t],items.filter(i=>i.t===t),t]),
   kind:Object.keys(KIND).map(k=>[KIND[k][1],items.filter(i=>i.k===k).sort((a,b)=>order.indexOf(a.t)-order.indexOf(b.t)||(a.d<b.d?-1:1))])};
  items.forEach((i,n)=>{const j=projects.find(x=>x.outputs.some(o=>o[1]===i.u)),K=PICS[FACE[i.t]]||[],a=document.createElement("a");i.j=j;i.el=a;a.className="wt"+(j?"":" tx");a.dataset.i=n;a.tabIndex=-1;a.setAttribute("aria-label",`${KIND[i.k][0]}, ${i.y}: ${i.n}`);a.href=j?`project-${j.id}.html`:i.u;
-  a.innerHTML=(j?`<img src="assets/img/pj/s/${e(j.id)}.webp" alt="" width="600" height="450" decoding="async">`:`<span>${e(i.s)}</span>`)+`<i class="m ${i.k}"></i>`;if(!j)a.style.cssText=`--k0:${K[0]};--k1:${K[1]};--k2:${K[2]}`});
+  a.innerHTML=(j?pjT(j.id,{soon:true}):`<span>${e(i.s)}</span>`)+`<i class="m ${i.k}"></i>`;if(!j)a.style.cssText=`--k0:${K[0]};--k1:${K[1]};--k2:${K[2]}`});
  const top=Math.max(...sets.year.map(g=>g[1].length)),wall=document.createElement("div");wall.className="wall";
  const put=k=>{wall.style.cssText=`--n:${sets[k].length};--r1:${top};--r2:${Math.ceil(top/2)}`;
   wall.replaceChildren(...sets[k].map(([l,list,t])=>{const g=document.createElement("div");g.className="g"+(list.length?"":" nil");g.innerHTML=`<b>${list.length}</b><div class="st"></div><span class="wl">${t?`<i style="background:${col(t)}"></i>`:""}${e(l)}</span>`;g.children[1].append(...list.map(i=>i.el));return g}));formulas(wall)};
@@ -187,7 +192,7 @@ function output(el,by){
   regroup(items.map(i=>i.el),()=>put(b.dataset.by),{time:680,lag:7})});
  // the item under the pointer
  el.addEventListener("pointerover",ev=>{const a=ev.target.closest(".wt");if(!a||ev.pointerType!=="mouse"){card.hidden=true;return}const i=items[a.dataset.i];
-  card.innerHTML=`${i.j?`<img src="assets/img/pj/s/${e(i.j.id)}.webp" alt="" width="600" height="450">`:""}<p>${e(KIND[i.k][0])} · ${e(i.k==="cd"?fmt(i.d):i.y)}</p><h3>${whole(e(i.n))}</h3>${i.k==="art"?`<p><i>${e(i.s)}</i></p>`:i.k==="cd"?`<p>${e(i.s)}</p>`:""}`;formulas(card);card.hidden=false;
+  card.innerHTML=`${i.j?pjT(i.j.id,{soon:true}):""}<p>${e(KIND[i.k][0])} · ${e(i.k==="cd"?fmt(i.d):i.y)}</p><h3>${whole(e(i.n))}</h3>${i.k==="art"?`<p><i>${e(i.s)}</i></p>`:i.k==="cd"?`<p>${e(i.s)}</p>`:""}`;formulas(card);card.hidden=false;
   const r=a.getBoundingClientRect(),b=el.getBoundingClientRect(),w=card.offsetWidth,h=card.offsetHeight,x=r.right-b.left+12;card.style.left=(x+w<=b.width?x:r.left-b.left-w-12)+"px";card.style.top=Math.max(0,Math.min(b.height-h,r.top-b.top+r.height/2-h/2))+"px"});
  el.addEventListener("pointerleave",()=>{card.hidden=true});
  return items.length;
@@ -266,7 +271,7 @@ const soon=(x,f)=>"IntersectionObserver" in window?new IntersectionObserver((q,o
 const R={
  home(){
   $("#stats").innerHTML=stats();
-  $("#themes").innerHTML=Object.keys(FACE).map((t,i)=>`<a class="tile rv" href="research.html#${t}" style="${kOf(FACE[t])}">${pjImg(FACE[t],{sizes:i<2?"(max-width:1000px) 92vw, 700px":"(max-width:620px) 92vw, 430px"})}<h3>${e(TOP[t][0])}</h3><span>${themeCount(t)} outputs: articles, preprints and code</span></a>`).join("");
+  $("#themes").innerHTML=Object.keys(FACE).map((t,i)=>`<a class="tile rv" href="research.html#${t}" style="${kOf(FACE[t])}">${pjImg(FACE[t],{sizes:i<2?"(max-width:1000px) 100vw, 860px":"(max-width:620px) 100vw, (max-width:1000px) 60vw, 600px"})}<h3>${e(TOP[t][0])}</h3><span>${themeCount(t)} outputs: articles, preprints and code</span></a>`).join("");
   $("#featured").innerHTML=projects.filter(p=>p.outputs.some(o=>!isPost(o[1]))).slice(0,3).map(p=>projCard(p)).join("");
   const il=$("#ilinks");if(il)il.innerHTML=profile.links.map(([k,v,u])=>`<li><a href="${e(u)}" rel="me noopener">${e(k)}</a></li>`).join("");
   const cl=$("#ctalinks");if(cl)cl.innerHTML=[...profile.links,...(profile.chat||[])].map(([k,v,u,a])=>`<li><a href="${e(u)}" rel="${a?"":"me "}noopener"><b>${e(k)}</b><span>${e(v)}</span></a></li>`).join("");
@@ -290,7 +295,7 @@ const R={
   $("#areas").innerHTML=Object.keys(FACE).map(t=>{
    const P=pubs.filter(p=>p[7]===t),S=pre.filter(p=>p[5]===t),C=code.filter(c=>c[4]===t),J=projects.filter(p=>p.theme===t),K=PICS[FACE[t]]||[];
    return `<section id="${t}" class="area" style="--c:${col(t)}">
-   <header class="band area-hd" style="--k0:${K[0]};--k1:${K[1]};--k2:${K[2]}"><div class="shot">${pjImg(FACE[t],{sizes:"(max-width:860px) 92vw, 760px"})}</div><div class="in"><div class="txt"><h2>${e(TOP[t][0])}</h2><p>${[[P,"article"],[S,"preprint"],[C,"code release"]].filter(([l])=>l.length).map(([l,w])=>`${l.length} ${w}${l.length===1?"":"s"}`).join(", ")}</p></div></div></header>
+   <header class="band area-hd" style="--k0:${K[0]};--k1:${K[1]};--k2:${K[2]}"><div class="shot">${pjImg(FACE[t],{sizes:"(max-width:860px) 100vw, 66vw"})}</div><div class="in"><div class="txt"><h2>${e(TOP[t][0])}</h2><p>${[[P,"article"],[S,"preprint"],[C,"code release"]].filter(([l])=>l.length).map(([l,w])=>`${l.length} ${w}${l.length===1?"":"s"}`).join(", ")}</p></div></div></header>
    ${J.length?`<div class="cards">${J.slice(0,3).map(p=>projCard(p)).join("")}</div><p class="more-pj btns">${J.length>3?`<a class="btn" href="projects.html?theme=${t}">All ${J.length} projects in this theme</a>`:""}<a class="btn" href="literature.html?theme=${t}#papers">Key papers in this theme</a>${TOOLS_AT[t]?`<a class="btn" href="tools.html#${TOOLS_AT[t]}">Tools in this theme</a>`:""}</p>`:""}
    ${P.length+S.length?`<div class="rows">${P.map(pubRow).join("")}${S.map(preRow).join("")}</div>`:""}
    ${C.length?`<ul class="code">${C.map(c=>codeItem(c)).join("")}</ul>`:""}</section>`}).join("");
@@ -329,7 +334,7 @@ const R={
   ${mdl?keys&&`<div class="wrap sec pd-body">${keys}</div>`:`<div class="wrap sec pd-body">${keys}${text}</div>`}`;
   if(mdl)$("#pd2").innerHTML=`<div class="wrap pd-body">${text}</div>`;
   hdr.classList.add("over");
-  const pg=$("#pg"),pgA=(x,l)=>`<a href="project-${e(x.id)}.html"><span class="pic" style="${kOf(x.id)}"><img src="assets/img/pj/s/${e(x.id)}.webp" alt="" width="600" height="450" loading="lazy" decoding="async"></span><span><small>${l}</small><b>${whole(x.title)}</b></span></a>`;
+  const pg=$("#pg"),pgA=(x,l)=>`<a href="project-${e(x.id)}.html"><span class="pic" style="${kOf(x.id)}">${pjT(x.id)}</span><span><small>${l}</small><b>${whole(x.title)}</b></span></a>`;
   mdl?.querySelectorAll("[data-model]").forEach(x=>soon(x,()=>import("./models.js").then(m=>m.load(x))));
   const lb=$("#lib");if(lb&&!lb.firstElementChild)import("./literature.js").then(m=>m.projectBlock(lb,p.id));   // key papers and datasets: stored in the page, written here only where they are missing
   if(pg)pg.innerHTML=`${toolLinks(p.id)}${benchCard(p.id)}<nav class="pager" aria-label="More projects">${pgA(prev,"Previous project")}${pgA(next,"Next project")}</nav>`;
@@ -354,7 +359,7 @@ const R={
   const recon=/^Reconstruction|after a published|rebuild of a published/i.test(d.kind);
   const K=PICS["cad-"+d.id]||[],dk=d.id==="tubular-dbd";   // the glass reactor stands on a blue backdrop, the others in the grey studio
   $("#dd").innerHTML=`<header class="band d-hd${dk?" dk":""}" style="--k0:${K[0]};--k1:${K[1]};--k2:${K[2]};--c:${famC(d.family)}">
-   <div class="shot"><img src="assets/img/cad/shot/${e(d.id)}.webp" alt="Rendering of the ${e(d.title)} CAD model" width="1200" height="900" fetchpriority="high" decoding="async"></div>
+   <div class="shot">${pic("cad",d.id,{now:true,sizes:"(max-width:860px) 100vw, 66vw",alt:`Rendering of the ${d.title} CAD model`})}</div>
    <div class="wrap in"><div class="txt">
     <p class="trail"><a href="designs.html">CAD lab</a><span aria-hidden="true">/</span><span>${e(FAMILIES[d.family][0])}</span></p>
     <h1>${whole(d.title)}</h1><p class="lede">${e(d.short)}</p>
@@ -392,7 +397,7 @@ const R={
    <div class="d-end">${sect("Files",`<ul class="outs"><li><a href="${e(d.model.glb)}" download><span>Web 3D model of this design (glTF binary, opens in any glTF viewer)</span><span>Download .glb</span></a></li>${proj?`<li><a href="project-${e(proj.id)}.html"><span>Related project: ${e(proj.title)}</span><span>Open the project</span></a></li>`:""}${lit?`<li><a href="literature.html#${lit[0]}"><span>Key papers on ${lit[1]}</span><span>Open the list</span></a></li>`:""}</ul>`)}</div>
   </div>`;
   hdr.classList.add("over");if(!dk)hdr.classList.add("ink");
-  const pg=$("#pg"),pgA=(x,l)=>`<a href="design-${e(x.id)}.html"><span class="pic"><img src="assets/img/cad/thumbs/${e(x.id)}.webp" alt="" width="800" height="600" loading="lazy" decoding="async"></span><span><small>${l}</small><b>${whole(x.title)}</b></span></a>`;
+  const pg=$("#pg"),pgA=(x,l)=>`<a href="design-${e(x.id)}.html"><span class="pic">${pic("cad",x.id,{thumb:true})}</span><span><small>${l}</small><b>${whole(x.title)}</b></span></a>`;
   if(pg)pg.innerHTML=`${benchCard(d.id)}<nav class="pager" aria-label="More designs">${pgA(prev,"Previous design")}${pgA(next,"Next design")}</nav>`;
   if(APART[d.id])import("./apart.js").then(m=>m.mountApart($("#apart"),d.id,APART[d.id])).catch(err=>console.warn(err));
   import("./cad.js").then(m=>m.mountCadPage($("#vwrap"),d)).catch(err=>{console.warn(err);$("#vwrap").classList.add("noscene")});
@@ -404,12 +409,9 @@ const R={
  posts(){ // the list is static HTML written by tools/publish_posts.py; this only adds the type filter
   const bar=$("#pfilter"),cards=[...document.querySelectorAll("#plist [data-type]")];
   if(!bar)return;if(cards.length<2){bar.remove();return}
-  const T={article:"Journal articles",preprint:"Preprints",code:"Code",design:"CAD designs",project:"Projects"};
-  const n=t=>cards.filter(c=>t==="all"||c.dataset.type===t).length;
-  const ts=["all",...Object.keys(T).filter(t=>n(t))];
-  bar.innerHTML=ts.map(t=>`<button class="chip" type="button" data-t="${t}" aria-pressed="${t==="all"}">${t==="all"?"All":e(T[t])} <small>${n(t)}</small></button>`).join("");
+  const ts=[...bar.querySelectorAll("button")].map(b=>b.dataset.t);   // the buttons are written with the list (tools/publish_posts.py)
   // the first post of the list is shown large, whatever the filter
-  const lead=c=>{cards.forEach(x=>x.classList.toggle("lead",x===c));const im=c&&c.querySelector("img[data-l]");if(im){im.sizes="(max-width:860px) 94vw, 760px";im.srcset=`${im.getAttribute("src")} 600w, ${im.dataset.l}`;im.removeAttribute("data-l")}};
+  const lead=c=>{cards.forEach(x=>x.classList.toggle("lead",x===c));if(c)c.querySelectorAll(".pic [sizes]").forEach(x=>x.sizes="(max-width:860px) 94vw, 760px")};
   const show=t=>{cards.forEach(c=>c.hidden=!(t==="all"||c.dataset.type===t));lead(cards.find(c=>!c.hidden));bar.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.t===t));reveal()};
   bar.addEventListener("click",ev=>{const b=ev.target.closest("button");if(b){regroup(cards,()=>show(b.dataset.t));history.replaceState(null,"",b.dataset.t==="all"?"posts.html":"posts.html?type="+b.dataset.t)}});
   const q=new URLSearchParams(location.search).get("type");if(ts.includes(q))show(q);
@@ -433,7 +435,7 @@ const FRESH=MO&&!performance.getEntriesByType("paint").length&&performance.now()
 document.addEventListener("click",ev=>{const a=ev.target.closest('a[href^="project-"],a[href^="design-"],a[href^="post-"]');if(!a||ev.button||ev.metaKey||ev.ctrlKey||ev.shiftKey)return;
  const im=(a.closest(".row,.code li")||a).querySelector(".pic img");if(!im)return;
  document.querySelectorAll('[style*="view-transition-name"]').forEach(x=>x.style.viewTransitionName="");
- const sh=$(".band>.shot img");if(sh)sh.style.viewTransitionName="none";im.style.viewTransitionName="shot"});
+ const sh=$(".band>.shot");if(sh)sh.style.viewTransitionName="none";im.style.viewTransitionName="shot"});
 
 /* ---------- the pictures of a gallery open full screen (without this script the link opens the file) ---------- */
 let lb=null;

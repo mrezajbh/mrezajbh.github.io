@@ -22,7 +22,8 @@ const visBox=list=>{const b=new THREE.Box3();for(const m of list)if(shown(m))b.e
 const GENERIC=/^(Open CASCADE STEP translator|\(Unsaved\))/;
 
 /* ---------------- materials by part name (the same rules as the pictures of the designs); first match wins ---------------- */
-const MATS={steel:[0xd4d8dd,1,.24],satin:[0xbcc1c8,1,.4],iron:[0x4c5058,.8,.45],dark:[0x23272d,0,.45],white:[0xe2e4e7,0,.38],bone:[0xe2d9c6,0,.5],rubber:[0x1b1d21,0,.7],copper:[0xe39163,1,.3],brass:[0xf0cd86,1,.27],
+// colour, metal, roughness, then the marks of the tool: slope of the fine grooves (they stretch the reflections) and of the visible ones
+const MATS={steel:[0xd4d8dd,1,.17,.17,.05],satin:[0xbcc1c8,1,.3,.24,.06],iron:[0x4c5058,.8,.4,.14,.06],dark:[0x23272d,0,.45],white:[0xd6d9dd,0,.36,.05,.02],bone:[0xddd3bf,0,.48,.06,.03],rubber:[0x1b1d21,0,.7],copper:[0xe39163,1,.22,.15,.045],brass:[0xf0cd86,1,.2,.14,.045],
  red:[0xd93a1f,0,.32],blue:[0x1f5fd0,0,.32],paint:[0xd3d8df,0,.4],pellet:[0xffb03d,0,.5],orange:[0xff4f22,0,.45]};
 const COMMON=[["quartz seal|quartz face seal|gasket|face seal|packing|o-ring|plate seal","rubber"],["ceramic|alumina","white"],["hv conductor","red"],["return conductor","blue"],["ptfe|insulat|dielectric","white"],["magnet|copper|cu nozzle","copper"],["ground","satin"]];
 const LOOK={
@@ -45,6 +46,8 @@ function studioEnv(renderer){
    float b=mix(.62,.5,smoothstep(-1.,.2,y))+.25*smoothstep(.2,1.,y);
    b=mix(b,.09,.92*v*s(a,-1.62,.3));b=mix(b,.07,.92*v*s(a,.42,.26));b=mix(b,.12,.8*v*s(a,2.1,.24));
    b+=v*(3.1*s(a,-.86,.4)+1.9*s(a,1.12,.2)+1.5*s(a,-2.6,.42)+.9*s(a,1.72,.12))+1.9*smoothstep(.62,.95,y);
+   float r=max(max(s(a,3.05,.3),.8*s(a,2.36,.24)),.9*s(a,-2.42,.34));
+   b=mix(b,.26+smoothstep(.24,.68,y)*(1.1+2.*r),smoothstep(-.02,.2,y)*smoothstep(1.,.8,y)*s(a,3.14159,1.9));   // behind the model: tall lights that begin above the horizon, for the faces that look up: brighter in front, darker at the back
    gl_FragColor=vec4(b*vec3(1.,.985,.965),1.);}`})));
  const g=new THREE.PMREMGenerator(renderer),t=g.fromScene(sc,.012).texture;g.dispose();return t}
 function backdrop(){ // the studio wall and floor: light in the middle, darker towards the corners
@@ -55,9 +58,29 @@ function backdrop(){ // the studio wall and floor: light in the middle, darker t
 /* ---------------- stage. While something moves, one quick picture per frame. At rest the same view is drawn up to 64 times with
    the main light shifted over a disc and one light from a changing direction of the sky, and the pictures are averaged: soft
    shadows, shade in corners and gaps, smooth edges. ---------------- */
-const N=64,U={skyW:V(0,1,0),capW:V(1,0,0),capK:0,ao:{value:0},sky:{value:V(0,1,0)},up:{value:V(0,1,0)},capN:{value:V(1,0,0)},capD:{value:0},eps:{value:0},km:{value:new THREE.Matrix4()},sm:{value:new THREE.Matrix4()},pm:{value:new THREE.Matrix4()}};
+const N=64,U={skyW:V(0,1,0),capW:V(1,0,0),capK:0,ao:{value:0},sky:{value:V(0,1,0)},up:{value:V(0,1,0)},capN:{value:V(1,0,0)},capD:{value:0},eps:{value:0},km:{value:new THREE.Matrix4()},sm:{value:new THREE.Matrix4()},pm:{value:new THREE.Matrix4()},
+ g:{value:null},w:{value:null},wo:{value:0},bv:{value:V(0,1.2,16)},tx:{value:new THREE.Vector2(1,1)},px:{value:1},rnd:{value:new THREE.Vector2()},still:{value:0},fin:{value:1}};   // g = normals and distances of the picture; w = where the plane of the cut runs through material, wo = 1 when that is known; bv = radius of the broken edges in metres, its smallest and largest size in pixels; px = pixels per unit at a distance of 1
 const SHADOW=i=>`getShadow(directionalShadowMap[${i}],directionalLightShadows[${i}].shadowMapSize,directionalLightShadows[${i}].shadowIntensity,directionalLightShadows[${i}].shadowBias,directionalLightShadows[${i}].shadowRadius,`;
+let slow=false;   // a computer without a graphics unit: the browser draws in software
+const SOFT=THREE.ShaderChunk.shadowmap_pars_fragment.replaceAll("interleavedGradientNoise( gl_FragCoord.xy ) * PI2","fract(interleavedGradientNoise(gl_FragCoord.xy)+uRnd.y)*PI2");   // the grain of the shadows changes from picture to picture, so that it averages out
 const QUAD="varying vec2 u;void main(){u=uv;gl_Position=vec4(position.xy,0.,1.);}";
+// layers: 1 = solid parts (their normals round the edges), 2 = everything that the floor reflects
+const SOLID=1,MIRROR=2;
+/* normals (two numbers) and distance (two numbers, so that half floats are fine enough) of what the picture shows; the shader of the parts
+   reads its neighbours here and rounds the normal at outer edges, so that a broken edge catches the light. A cut face counts as nothing. */
+const HELP="#include <clipping_planes_pars_vertex>\nvarying vec3 n,p;void main(){vec4 mvPosition=modelViewMatrix*vec4(position,1.);n=normalMatrix*normal;p=mvPosition.xyz;gl_Position=projectionMatrix*mvPosition;\n#include <clipping_planes_vertex>\n}";
+const normals=()=>new THREE.ShaderMaterial({clipping:true,blending:THREE.NoBlending,uniforms:{uW:U.w,uWo:U.wo,uTx:U.tx},vertexShader:HELP,fragmentShader:`#include <clipping_planes_pars_fragment>
+ varying vec3 n,p;uniform sampler2D uW;uniform float uWo;uniform vec2 uTx;
+ void main(){
+  #include <clipping_planes_fragment>
+  vec3 v=normalize(gl_FrontFacing?n:-n);v/=abs(v.x)+abs(v.y)+abs(v.z);vec2 o=v.z>=0.?v.xy:(1.-abs(v.yx))*vec2(v.x>=0.?1.:-1.,v.y>=0.?1.:-1.),c=textureLod(uW,gl_FragCoord.xy*uTx,0.).rg;
+  float z=-p.z,h=floor(z*32.)/32.;bool cut=uWo>.5&&c.r-c.g>.002;gl_FragColor=cut?vec4(0.,0.,-1.,0.):vec4(o,h,z-h);}`});
+/* where the plane of the cut runs through material: behind it a line of sight leaves more solids (red) than it enters (green). This also holds where two parts of the CAD overlap. */
+const counts=()=>new THREE.ShaderMaterial({clipping:true,side:THREE.DoubleSide,depthTest:false,depthWrite:false,blending:THREE.CustomBlending,blendSrc:THREE.OneFactor,blendDst:THREE.OneFactor,vertexShader:HELP,fragmentShader:`#include <clipping_planes_pars_fragment>
+ varying vec3 n,p;
+ void main(){
+  #include <clipping_planes_fragment>
+  gl_FragColor=gl_FrontFacing?vec4(0.,1./255.,0.,0.):vec4(1./255.,0.,0.,0.);}`});
 function stage(host){
  const renderer=new THREE.WebGLRenderer({antialias:false,powerPreference:"high-performance"});
  const float=renderer.extensions.has("EXT_color_buffer_float")||renderer.extensions.has("EXT_color_buffer_half_float");
@@ -83,16 +106,23 @@ function stage(host){
  floor.rotation.x=-Math.PI/2;floor.renderOrder=-1;floor.visible=false;scene.add(floor);
  // the floor itself only darkens what stands behind it: shadow of the main light, and at rest the shade under the model
  const cu={r:{value:1},f:{value:1}},cm=new THREE.ShadowMaterial();cm.blending=THREE.CustomBlending;cm.blendSrc=THREE.DstColorFactor;cm.blendDst=THREE.ZeroFactor;cm.depthWrite=false;
- cm.onBeforeCompile=sh=>{Object.assign(sh.uniforms,{uAO:U.ao,uSkyY:cu.y={value:1},uR:cu.r,uF:cu.f});
+ cm.onBeforeCompile=sh=>{Object.assign(sh.uniforms,{uRnd:U.rnd,uAO:U.ao,uSkyY:cu.y={value:1},uR:cu.r,uF:cu.f});
   sh.vertexShader=sh.vertexShader.replace("void main() {","varying vec2 vW;\nvoid main() {").replace("#include <fog_vertex>","#include <fog_vertex>\nvW=(modelMatrix*vec4(position,1.)).xz;");
-  sh.fragmentShader=sh.fragmentShader.replace("void main() {","uniform float uAO,uSkyY,uR,uF;varying vec2 vW;\nvoid main() {").replace(/gl_FragColor = vec4\( color[^;]*;/,
+  sh.fragmentShader=("uniform vec2 uRnd;\n"+sh.fragmentShader).replace("#include <shadowmap_pars_fragment>",SOFT).replace("void main() {","uniform float uAO,uSkyY,uR,uF;varying vec2 vW;\nvoid main() {").replace(/gl_FragColor = vec4\( color[^;]*;/,
   `float k=${SHADOW(0)}vDirectionalShadowCoord[0]),d=length(vW)/uR,s=1.-.5*exp(-d*d*3.2);
    if(uAO>.5)s=mix(1.,${SHADOW(1)}vDirectionalShadowCoord[1]),smoothstep(.08,.34,uSkyY))*uSkyY*2.;   // light from near the horizon draws no long streaks
    gl_FragColor=vec4(vec3(mix(1.,k*.46+s*.54,uF*smoothstep(3.3,1.6,d))),1.);`)};
- const catcher=new THREE.Mesh(new THREE.PlaneGeometry(1,1),cm);catcher.rotation.x=-Math.PI/2;catcher.position.y=-1e-4;catcher.receiveShadow=true;catcher.renderOrder=-2;scene.add(catcher);
+ const catcher=new THREE.Mesh(new THREE.PlaneGeometry(1,1),cm);catcher.rotation.x=-Math.PI/2;catcher.position.y=-1e-4;catcher.receiveShadow=true;catcher.renderOrder=-3;scene.add(catcher);
+ // the floor has a soft gloss: the model once more, seen from below the floor, stronger at a flat angle
+ const gu={m:{value:null},k:{value:1},s:{value:U.tx.value}};
+ const gloss=new THREE.Mesh(new THREE.PlaneGeometry(1,1),new THREE.ShaderMaterial({transparent:true,depthWrite:false,uniforms:gu,
+  vertexShader:"varying vec3 e;void main(){vec4 p=modelMatrix*vec4(position,1.);e=cameraPosition-p.xyz;gl_Position=projectionMatrix*viewMatrix*p;}",
+  fragmentShader:"uniform sampler2D m;uniform float k;uniform vec2 s;varying vec3 e;void main(){vec2 u=gl_FragCoord.xy*s;u.x=1.-u.x;vec4 c=texture2D(m,u);gl_FragColor=vec4(min(c.rgb/max(c.a,1e-3),vec3(1.4)),c.a*min(.5,k*(.07+1.1*pow(1.-normalize(e).y,5.))));}"}));
+ gloss.rotation.x=-Math.PI/2;gloss.position.y=-5e-5;gloss.renderOrder=-2;scene.add(gloss);renderer.setClearColor(0,0);
+ for(const l of [key,sky,rim,head])l.layers.enable(MIRROR);
  let R0=1,H0=1,AZ=0;
  function setScale(R,h,grid,az){ // R = scene radius, h = height of the model in metres; az = azimuth of the opening camera view: the lights are set around it
-  R0=R;H0=h;AZ=az;U.eps.value=R*.0005;floor.scale.setScalar(R*8);fu.s.value=grid;fu.r.value=R*3.2;catcher.scale.setScalar(R*8);cu.r.value=R;
+  R0=R;H0=h;AZ=az;U.eps.value=R*.0005;floor.scale.setScalar(R*8);fu.s.value=grid;fu.r.value=R*3.2;catcher.scale.setScalar(R*8);gloss.scale.setScalar(R*8);cu.r.value=R;
   for(const [l,k,b] of [[key,1.75,.0025],[sky,1.95,.006]]){Object.assign(l.shadow.camera,{left:-R*k,right:R*k,top:R*k,bottom:-R*k,near:R*.05,far:R*9});l.shadow.camera.updateProjectionMatrix();l.shadow.normalBias=R*b;l.shadow.bias=-.0003;l.target.position.set(0,h*.45,0)}
   rim.position.set(Math.sin(az+Math.PI-.7)*2.8*R,1.3*R,Math.cos(az+Math.PI-.7)*2.8*R);
   camera.near=R/400;camera.far=R*60;camera.updateProjectionMatrix();
@@ -109,72 +139,134 @@ function stage(host){
  }
  // pictures: quick (multisampled), one sample, two averages
  const type=float?THREE.HalfFloatType:THREE.UnsignedByteType,rt=(o={})=>new THREE.WebGLRenderTarget(4,4,{type,generateMipmaps:false,minFilter:THREE.LinearFilter,magFilter:THREE.LinearFilter,...o});
- const Q=rt({samples:4}),C=rt(),A=[rt({depthBuffer:false}),rt({depthBuffer:false})];
+ const Q=rt({samples:4}),C=rt(),A=[rt({depthBuffer:false}),rt({depthBuffer:false})],G=rt({type:THREE.HalfFloatType,minFilter:THREE.NearestFilter,magFilter:THREE.NearestFilter}),F=rt(),I=rt({type:THREE.UnsignedByteType,depthBuffer:false,minFilter:THREE.NearestFilter,magFilter:THREE.NearestFilter});   // G: normals and distances, F: the model reflected in the floor, I: inside the material at the cut
+ const gm=normals(),im=counts(),mir=new THREE.PerspectiveCamera(),SM=new THREE.Matrix4(),FX=new THREE.Matrix4().makeScale(-1,1,1);mir.matrixAutoUpdate=mir.matrixWorldAutoUpdate=false;mir.layers.set(MIRROR);U.g.value=G.texture;U.w.value=I.texture;gu.m.value=F.texture;
+ const gl=renderer.getContext(),info=gl.getExtension("WEBGL_debug_renderer_info");slow=/swiftshader|llvmpipe|software|basic render/i.test(info?gl.getParameter(info.UNMASKED_RENDERER_WEBGL):"");
+ let edge=0,rich=float&&!slow,late=0;   // edge = radius of the broken edges in metres; rich = fast enough for edges, marks and gloss while something moves; late = slow pictures in a row
  const cam=new THREE.OrthographicCamera(-1,1,1,-1,0,1),geo=new THREE.PlaneGeometry(2,2),pass=(u,f)=>{const m=new THREE.ShaderMaterial({uniforms:u,vertexShader:QUAD,fragmentShader:"varying vec2 u;"+f,depthTest:false,depthWrite:false,toneMapped:false}),q=new THREE.Mesh(geo,m);q.frustumCulled=false;const sc=new THREE.Scene();sc.add(q);return sc};
- const au={a:{value:null},b:{value:null},k:{value:1}},avg=pass(au,"uniform sampler2D a,b;uniform float k;void main(){gl_FragColor=mix(texture2D(a,u),texture2D(b,u),k);}");
+ const au={a:{value:null},b:{value:null},k:{value:1}},avg=pass(au,"uniform sampler2D a,b;uniform float k;void main(){vec3 c=texture2D(b,u).rgb;c/=1.+max(c.r,max(c.g,c.b));gl_FragColor=vec4(mix(texture2D(a,u).rgb,c,k),1.);}");   // very bright points are squeezed before they are averaged and stretched afterwards, so that edges in the light stay smooth
  const ou={a:{value:Q.texture},b:{value:null},m:{value:0}},out=pass(ou,`uniform sampler2D a,b;uniform float m;
   vec3 tone(vec3 c){float x=min(c.r,min(c.g,c.b)),o=x<.08?x-6.25*x*x:.04;c-=o;float p=max(c.r,max(c.g,c.b));if(p<.72)return c;float d=.28,n=1.-d*d/(p+d-.72);c*=n/p;return mix(vec3(n),c,1./(.15*(p-n)+1.));}
-  void main(){vec3 c=tone(max(vec3(0.),mix(texture2D(a,u).rgb,texture2D(b,u).rgb,m)));c=mix(12.92*c,1.055*pow(c,vec3(1./2.4))-.055,step(.0031308,c));
+  void main(){vec3 e=max(vec3(0.),texture2D(b,u).rgb);e/=max(.02,1.-max(e.r,max(e.g,e.b)));vec3 c=tone(max(vec3(0.),mix(texture2D(a,u).rgb,e,m)));c=mix(12.92*c,1.055*pow(c,vec3(1./2.4))-.055,step(.0031308,c));
    c=mix(c,c*c*(3.-2.*c),.22);gl_FragColor=vec4(c+(fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))))-.5)/255.,1.);}`);
  let W=0,H=0,n=N,still=false,begun=0,last=0,batch=1,dirty=true,fresh=true,moved=true;const ticks=new Set(),post=new Set();const req=()=>{dirty=fresh=true};   // fresh: the model has changed, so the shadow must be drawn again
- function draw(to){U.up.value.set(0,1,0).transformDirection(camera.matrixWorldInverse);U.sky.value.copy(U.skyW).transformDirection(camera.matrixWorldInverse);U.capN.value.copy(U.capW).transformDirection(camera.matrixWorldInverse);
-  U.capD.value=U.capK+t0.setFromMatrixPosition(camera.matrixWorldInverse).dot(U.capN.value);U.km.value=key.shadow.matrix;U.sm.value=sky.shadow.matrix;U.pm.value=camera.projectionMatrix;renderer.setRenderTarget(to);renderer.render(scene,camera)}
- function quick(){U.ao.value=0;if(fresh||n){lights(-1);fresh=false}n=0;camera.updateMatrixWorld();draw(Q)}
- function sample(){U.ao.value=1;lights(n);camera.setViewOffset(W,H,frac(.5+n*.7548777)-.5,frac(.5+n*.5698403)-.5,W,H);draw(C);camera.clearViewOffset();
+ function view(c){const I=c.matrixWorldInverse;U.up.value.set(0,1,0).transformDirection(I);U.sky.value.copy(U.skyW).transformDirection(I);U.capN.value.copy(U.capW).transformDirection(I);
+  U.capD.value=U.capK+t0.setFromMatrixPosition(I).dot(U.capN.value);U.km.value=key.shadow.matrix;U.sm.value=sky.shadow.matrix;U.pm.value=c.projectionMatrix}
+ function draw(to,full,i){const bg=scene.background,g=full&&gu.k.value>0,b=full&&edge>0;scene.background=null;
+  U.bv.value.x=U.wo.value=0;gloss.visible=g;camera.layers.set(SOLID);
+  const cut=full&&im.clippingPlanes;if(cut){scene.overrideMaterial=im;renderer.setRenderTarget(I);renderer.render(scene,camera);U.wo.value=1}
+  if(b){scene.overrideMaterial=gm;renderer.setRenderTarget(G);renderer.render(scene,camera)}
+  scene.overrideMaterial=null;camera.layers.set(0);U.wo.value=0;
+  if(g){const a=6.28319*frac(.37+i*.5698403),r=i<0?0:.055*Math.sqrt(frac(.61+i*.7548777));SM.set(1,2*r*Math.cos(a),0,0,0,-1,0,0,0,2*r*Math.sin(a),1,0,0,0,0,1);   // mirrored at the floor; at rest leaning a little to another side each time: sharp where a part touches the floor, softer above
+   mir.matrixWorldInverse.multiplyMatrices(camera.matrixWorldInverse,SM);mir.matrixWorld.copy(mir.matrixWorldInverse).invert();mir.projectionMatrix.multiplyMatrices(FX,camera.projectionMatrix);mir.projectionMatrixInverse.copy(mir.projectionMatrix).invert();
+   view(mir);renderer.setRenderTarget(F);renderer.render(scene,mir)}
+  scene.background=bg;if(b)U.bv.value.x=edge;if(cut)U.wo.value=1;view(camera);renderer.setRenderTarget(to);renderer.render(scene,camera)}
+ function quick(){U.ao.value=U.still.value=0;U.fin.value=+rich;U.rnd.value.set(0,0);if(fresh||n){lights(-1);fresh=false}n=0;camera.updateMatrixWorld();draw(Q,rich,-1)}
+ function sample(){U.ao.value=U.still.value=U.fin.value=1;U.rnd.value.set(n*3%64/64,n*23%64/64);lights(n);camera.setViewOffset(W,H,frac(.5+n*.7548777)-.5,frac(.5+n*.5698403)-.5,W,H);draw(C,true,n);camera.clearViewOffset();
   au.a.value=A[0].texture;au.b.value=C.texture;au.k.value=1/(n+1);renderer.setRenderTarget(A[1]);renderer.render(avg,cam);A.reverse();n++}
- function show(){const t=Math.min(1,Math.max(0,(n-5)/24));ou.b.value=A[0].texture;ou.m.value=n<2?0:t*t*(3-2*t);renderer.setRenderTarget(null);renderer.render(out,cam)}
+ function show(){const t=Math.min(1,Math.max(0,rich?(n-5)/24:(n-3)/13));ou.b.value=A[0].texture;ou.m.value=n<2?0:t*t*(3-2*t);renderer.setRenderTarget(null);renderer.render(out,cam)}
  controls.addEventListener("change",()=>{dirty=true});
+ const coarse=()=>{const k=rich||slow?1:.75;Q.setSize(Math.round(W*k),Math.round(H*k))};   // a weak graphics card draws fewer points while something moves; at rest the picture is sharp
  function resize(){const w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;const pr=Math.min(devicePixelRatio,2,Math.sqrt(3.4e6/(w*h)));
-  renderer.setPixelRatio(pr);renderer.setSize(w,h,false);labels.setSize(w,h);W=renderer.domElement.width;H=renderer.domElement.height;for(const t of [Q,C,...A])t.setSize(W,H);camera.aspect=w/h;camera.updateProjectionMatrix();req()}
+  renderer.setPixelRatio(pr);renderer.setSize(w,h,false);labels.setSize(w,h);W=renderer.domElement.width;H=renderer.domElement.height;for(const t of [C,G,I,...A])t.setSize(W,H);coarse();F.setSize(Math.ceil(W/2),Math.ceil(H/2));U.tx.value.set(1/W,1/H);U.px.value=H/2/Math.tan(camera.fov*Math.PI/360);U.bv.value.set(0,1.2*pr,18*pr);camera.aspect=w/h;camera.updateProjectionMatrix();req()}
  const ro=new ResizeObserver(resize);ro.observe(host);resize();
  let visible=true;const io=new IntersectionObserver(es=>{visible=es[es.length-1].isIntersecting;if(visible)req()});io.observe(host);
  renderer.setAnimationLoop(t=>{
   if(!visible||document.hidden)return;
   let busy=controls.update();
   for(const f of ticks)if(f(t)===false)ticks.delete(f);else busy=true;
+  if(busy&&rich){late=t-last>34?late+1:Math.max(0,late-1);if(late>9){rich=false;coarse()}}else late=0;
   if(busy||dirty){dirty=false;still=false;delete host.dataset.still;quick();show();labels.render(scene,camera);moved=true}
   else if(!still&&float){const t1=performance.now();if(!n){begun=t1;batch=1}else batch=t-last<21?Math.min(6,batch+1):Math.max(1,batch-1);   // as many samples as the graphics card takes without falling behind the screen
-   for(let k=0;k<batch&&n<N&&(!k||performance.now()-t1<8);k++)sample();show();still=n>=N||(n>=24&&performance.now()-begun>6000);if(still)host.dataset.still="1"}
+   for(let k=0;k<batch&&n<N&&(!k||performance.now()-t1<8);k++)sample();show();still=n>=N||(n>=(rich?24:16)&&performance.now()-begun>6000);if(still)host.dataset.still="1"}
   if(moved){moved=false;for(const f of post)if(f())moved=true}
   last=t;
  });
  renderer.domElement.addEventListener("webglcontextrestored",req);
  function shot(name){if(n<2)quick();show();renderer.domElement.toBlob(b=>{const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=name+".png";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)},"image/png")}
- function dispose(){renderer.setAnimationLoop(null);ro.disconnect();io.disconnect();for(const t of [Q,C,...A])t.dispose();renderer.dispose();renderer.forceContextLoss();renderer.domElement.remove();labels.domElement.remove()}   // the graphics memory is free again at once, not at the next garbage collection
- return {renderer,scene,camera,controls,labels,req,ticks,post,setScale,shot,dispose,floor,shade:cu.f,resize,wake(){moved=true}};
+ function dispose(){renderer.setAnimationLoop(null);ro.disconnect();io.disconnect();for(const t of [Q,C,G,F,I,...A])t.dispose();renderer.dispose();renderer.forceContextLoss();renderer.domElement.remove();labels.domElement.remove()}   // the graphics memory is free again at once, not at the next garbage collection
+ const api={renderer,scene,camera,controls,labels,req,ticks,post,setScale,shot,dispose,floor,shade:cu.f,resize,wake(){moved=true},
+  clip(p){for(const m of [gm,im]){m.clippingPlanes=p?[p]:null;m.needsUpdate=true}gm.side=p?THREE.DoubleSide:THREE.FrontSide},   // the cut also holds for the helper pictures
+  relief(r,k){edge=float?r:0;gu.k.value=k}};   // radius of the broken edges in metres, gloss of the floor (0 to 1)
+ return api;
 }
 
 /* ---------------- model preparation: materials, parts, edges, explode, section caps ---------------- */
 const rx=s=>s?new RegExp(s,"i"):null;
-function finish(mat,cap){ // light of the studio weighed by the changing light from the sky; cut faces of solids are painted orange
+const FINISH=`uniform sampler2D uG,uW;uniform float uWo;uniform vec3 uBv;uniform vec2 uTx;uniform float uPx,uStill,uFin;varying vec3 vR;
+vec3 gX=vec3(0.),gJ=vec3(0.);float gS=0.,gU=.5;   // direction across the grooves, tilt of this picture, largest slope, random number
+#ifdef FIN
+uniform vec4 uAx;uniform vec3 uCe,uL1,uL2,uFi;
+float hs(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
+float vn(vec2 p){vec2 i=floor(p),f=p-i;f*=f*(3.-2.*f);return mix(mix(hs(i),hs(i+vec2(1.,0.)),f.x),mix(hs(i+vec2(0.,1.)),hs(i+1.),f.x),f.y)*2.-1.;}
+#endif
+vec3 seen(vec2 q,float z){return vec3((q*uTx*2.-1.+uPM[2].xy)*z/vec2(uPM[0][0],uPM[1][1]),-z);}
+`;
+const RELIEF=`vec3 dX=dFdx(vR),dY=dFdy(vR);float ig=fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))));
+ #ifdef CUT
+ if(!cut)
+ #endif
+ {
+ if(uBv.x>0.){   // broken edges: the normals of the neighbours, as long as they lie behind the plane of this face and close by
+  float z=vViewPosition.z,m=clamp(uBv.x*uPx/z,uBv.y,uBv.z),r=uStill>.5?m*sqrt(fract(ig*7.31+uRnd.y)):m*.7,a=uStill>.5?1.570796*fract(ig+uRnd.x):.785;vec3 s=vec3(0.),o=normal;
+  for(int k=0;k<4;k++){vec2 q=gl_FragCoord.xy+vec2(cos(a),sin(a))*r;a+=1.570796;vec4 g=textureLod(uG,q*uTx,0.);float w=g.z+g.w;if(w<=0.)continue;
+   vec3 v=vec3(g.xy,1.-abs(g.x)-abs(g.y)),d=seen(q,w)+vViewPosition;float t=max(-v.z,0.);v.x+=v.x>=0.?-t:t;v.y+=v.y>=0.?-t:t;v=normalize(v);float l=length(d);
+   if(dot(v,o)<.998&&dot(o,d)<-.03*l&&dot(v,d)>.03*l&&l<5.*m*z/uPx)s+=v;}
+  normal=normalize(o+s*.6);}
+ #ifdef FIN
+ if(uFin>.5){vec3 wn=(vec4(normal,0.)*viewMatrix).xyz,e=vR-uCe,ra=e-uAx.xyz*dot(e,uAx.xyz);float rr=length(ra);   // marks of the tool: round the axis of a turned part, along the length of the others
+  vec3 T=uAx.w>.5?cross(uAx.xyz,ra)/max(rr,1e-6):abs(dot(wn,uL1))>.8?uL2:uL1,X=cross(wn,T);float l=length(X);
+  if(l>.2){X/=l;float c=uAx.w>.5?(abs(dot(wn,uAx.xyz))>.7?rr:dot(e,uAx.xyz)):dot(e,X),w=abs(dot(dX,X))+abs(dot(dY,X))+1e-7,L=uFi.z;vec2 q=vec2(c,uAx.w>.5?0.:dot(e,T)*.02);
+   float a=.55*vn(q/L)*smoothstep(1.5,4.,L/w)+.34*vn(q/(L*2.9)+7.)*smoothstep(1.5,4.,L*2.9/w)+.11*vn(q/(L*8.3)+19.)*smoothstep(1.5,4.,L*8.3/w);
+   gX=(viewMatrix*vec4(X,0.)).xyz;gS=uFi.x*smoothstep(.2,.6,l);normal=normalize(normal+gX*a*uFi.y);if(uStill>.5){gU=uRnd.x;gJ=gX*gS*(4.*abs(gU-.5)-1.);}}}
+ #endif
+ }`;
+function finish(mat,cap,own){ // light of the studio weighed by the changing light from the sky; cut faces of solids are painted orange
  const C=new THREE.Color(.78,.07,.008);   // comes out as the orange of the site under the studio light
- mat.onBeforeCompile=sh=>{Object.assign(sh.uniforms,{uAO:U.ao,uSky:U.sky,uUp:U.up,uCapN:U.capN,uCapD:U.capD,uEps:U.eps,uKM:U.km,uSM:U.sm,uPM:U.pm,uCap:{value:C}});
-  sh.fragmentShader=("uniform float uAO,uCapD,uEps;uniform vec3 uSky,uUp,uCapN,uCap;uniform mat4 uKM,uSM,uPM;\n"+sh.fragmentShader)
+ mat.onBeforeCompile=sh=>{Object.assign(sh.uniforms,{uAO:U.ao,uSky:U.sky,uUp:U.up,uCapN:U.capN,uCapD:U.capD,uEps:U.eps,uKM:U.km,uSM:U.sm,uPM:U.pm,uCap:{value:C},uG:U.g,uW:U.w,uWo:U.wo,uBv:U.bv,uTx:U.tx,uPx:U.px,uRnd:U.rnd,uStill:U.still,uFin:U.fin},own);
+  sh.vertexShader=sh.vertexShader.replace("void main() {","uniform mat4 uRest;varying vec3 vR;\nvoid main() {").replace("#include <begin_vertex>","#include <begin_vertex>\nvR=(uRest*vec4(position,1.)).xyz;");
+  sh.fragmentShader=("uniform vec2 uRnd;uniform float uAO,uCapD,uEps;uniform vec3 uSky,uUp,uCapN,uCap;uniform mat4 uKM,uSM,uPM;\n"+sh.fragmentShader).replace("#include <shadowmap_pars_fragment>",SOFT).replace("void main() {",FINISH+"void main() {")
   .replace("#include <normal_fragment_maps>",`#include <normal_fragment_maps>
   vec4 kP=vec4(0.),sP=vec4(0.);
   #if NUM_DIR_LIGHT_SHADOWS > 1
   kP=vDirectionalShadowCoord[0];sP=vDirectionalShadowCoord[1];
   #endif
   ${cap?`#ifdef CUT
-  gl_FragDepth=gl_FragCoord.z;
-  if(!gl_FrontFacing){normal=uCapN;diffuseColor.rgb=uCap;metalnessFactor=0.;roughnessFactor=.8;   // a back face seen through the cut: light it as the cut face in the plane of the cut; a little nearer than a part that touches it
-   vec3 r=-vViewPosition;r*=uCapD/dot(r,uCapN);vec4 w=vec4((vec4(r-viewMatrix[3].xyz,0.)*viewMatrix).xyz,1.),q=uPM*vec4(-vViewPosition*(1.-uEps/length(vViewPosition)),1.);kP=uKM*w;sP=uSM*w;gl_FragDepth=q.z/q.w*.5+.5;}
-  #endif`:""}`)
-  .replace("#include <lights_fragment_begin>",THREE.ShaderChunk.lights_fragment_begin.replace(/vDirectionalShadowCoord\[ i \]/g,"(UNROLLED_LOOP_INDEX==0?kP:sP)"))
+  gl_FragDepth=gl_FragCoord.z;bool cut=!gl_FrontFacing,through=false;
+  if(uWo>.5){vec2 c=textureLod(uW,gl_FragCoord.xy*uTx,0.).rg;cut=through=c.r-c.g>.002;}
+  if(cut){normal=uCapN;diffuseColor.rgb=uCap;metalnessFactor=0.;roughnessFactor=.8;   // material at the plane of the cut (or, where that is not known, a back face seen through the cut): the cut face, lit in the plane of the cut
+   vec3 r=-vViewPosition;r*=uCapD/dot(r,uCapN);vec4 w=vec4((vec4(r-viewMatrix[3].xyz,0.)*viewMatrix).xyz,1.),q=uPM*vec4(through?r:-vViewPosition*(1.-uEps/length(vViewPosition)),1.);kP=uKM*w;sP=uSM*w;gl_FragDepth=q.z/q.w*.5+.5;}
+  #endif`:""}
+  ${RELIEF}`)
+  .replace("#include <lights_fragment_maps>","geometryNormal=normal;\n"+THREE.ShaderChunk.lights_fragment_maps.replace("vec3 iblRadiance = getIBLRadiance( geometryViewDir, geometryNormal, material.roughness );",   // the studio is mirrored in four directions across the grooves, at rest in four others in each picture (in software one)
+   "vec3 iblRadiance=vec3(0.);\n#ifdef SLOW\niblRadiance=getIBLRadiance(geometryViewDir,normalize(geometryNormal+gJ),material.roughness);\n#else\nif(gS==0.)iblRadiance=getIBLRadiance(geometryViewDir,geometryNormal,material.roughness);else for(int k=0;k<4;k++)iblRadiance+=.25*getIBLRadiance(geometryViewDir,normalize(geometryNormal+gX*gS*((float(k)+gU)*.5-1.)),material.roughness);\n#endif"))
+  .replace("#include <lights_fragment_begin>",THREE.ShaderChunk.lights_fragment_begin.replace("vec3 geometryNormal = normal;","vec3 geometryNormal=normalize(normal+gJ);").replace(/vDirectionalShadowCoord\[ i \]/g,"(UNROLLED_LOOP_INDEX==0?kP:sP)"))
   .replace("#include <aomap_fragment>",`#include <aomap_fragment>
   {float a=.86;
   #if NUM_DIR_LIGHT_SHADOWS > 1
   if(uAO>.5)a=(receiveShadow?${SHADOW(1)}sP):1.)*max(0.,dot(geometryNormal,uSky))*2.+.4*(1.-dot(geometryNormal,uUp));
   #endif
   reflectedLight.indirectDiffuse*=a;reflectedLight.indirectSpecular*=mix(1.,a,.85);}`)};
- mat.customProgramCacheKey=()=>cap?"solid":"other";
+ mat.customProgramCacheKey=()=>cap?"solid":"other";if(own.uFi)mat.defines.FIN="";if(slow)mat.defines.SLOW="";
 }
+// quartz: clear where one looks straight through, darker towards the rim, with full reflections on both walls
+function quartz(m){m.blending=THREE.CustomBlending;m.blendSrc=THREE.OneFactor;m.blendDst=THREE.OneMinusSrcAlphaFactor;
+ m.onBeforeCompile=sh=>{sh.fragmentShader=sh.fragmentShader.replace("#include <opaque_fragment>",`float rim=pow(1.-abs(dot(normal,normalize(vViewPosition))),2.6),al=mix(.035,.6,rim)*opacity;
+  gl_FragColor=vec4(vec3(.44,.52,.58)*al+totalEmissiveRadiance*.35+totalSpecular*opacity,al);`)};m.customProgramCacheKey=()=>"quartz"}
+// where a part stands in the assembly and how it was made: a part that is round about one of the axes was turned, the others were milled along their length
+function ownFrame(o,fi){const own={uRest:{value:o.matrixWorld.clone()}};if(!fi)return own;
+ const p=o.geometry.attributes.position,b=new THREE.Box3(),q=V();for(let i=0;i<p.count;i++)b.expandByPoint(q.fromBufferAttribute(p,i).applyMatrix4(o.matrixWorld));
+ const s=b.getSize(V()),c=b.getCenter(V()),ax=["x","y","z"],unit=k=>V(+(k==="x"),+(k==="y"),+(k==="z"));let turn=null;
+ for(const k of ax){const [u,v]=ax.filter(a=>a!==k),d=Math.max(s[u],s[v]);if(turn||!(d>0)||Math.abs(s[u]-s[v])>.015*d)continue;
+  let r=0;for(let i=0;i<p.count;i++){q.fromBufferAttribute(p,i).applyMatrix4(o.matrixWorld);r=Math.max(r,Math.hypot(q[u]-c[u],q[v]-c[v]))}if(r<.515*d)turn=k}
+ const by=[...ax].sort((a,b)=>s[b]-s[a]);
+ return Object.assign(own,{uAx:{value:new THREE.Vector4(...(turn?unit(turn).toArray():[0,0,0]),turn?1:0)},uCe:{value:c},uL1:{value:unit(by[0])},uL2:{value:unit(by[1])},uFi:{value:fi}})}
 function prepare(root,cfg={}){
  const G=rx(cfg.glass),GH=rx(cfg.ghost),SC=rx(cfg.screen),look=lookOf(cfg.id);
  root.updateMatrixWorld(true);
  const b0=new THREE.Box3().setFromObject(root);const c0=b0.getCenter(V());
  root.position.sub(V(c0.x,b0.min.y,c0.z));root.updateMatrixWorld(true);
- const box=new THREE.Box3().setFromObject(root);
+ const box=new THREE.Box3().setFromObject(root),size=box.getSize(V()).length();
  const parts=new Map(),meshes=[];let gi=0;
  root.traverse(o=>{
   if(!o.isMesh)return;
@@ -185,13 +277,13 @@ function prepare(root,cfg={}){
   const src=o.material;const col=(src.color||new THREE.Color(0x9aa6b0)).clone();
   let kind="solid";if(G&&G.test(nm))kind="glass";else if(GH&&GH.test(nm))kind="ghost";else if(SC&&SC.test(nm))kind="screen";
   let m;
-  if(kind==="glass")m=new THREE.MeshPhysicalMaterial({color:0xdfeaf2,metalness:0,roughness:0.03,transparent:true,opacity:0.13,depthWrite:false,side:THREE.DoubleSide,envMapIntensity:1.3,clearcoat:1});
+  if(kind==="glass"){m=new THREE.MeshPhysicalMaterial({color:0xdfeaf2,metalness:0,roughness:.03,ior:1.458,transparent:true,opacity:1,depthWrite:false,side:THREE.DoubleSide,envMapIntensity:1.5});quartz(m)}
   else if(kind==="ghost")m=new THREE.MeshStandardMaterial({color:col,emissive:col,emissiveIntensity:0.2,transparent:true,opacity:0.38,depthWrite:false,side:THREE.DoubleSide,roughness:0.8});
   else if(kind==="screen")m=new THREE.MeshStandardMaterial({color:col,transparent:true,opacity:0.16,depthWrite:false,side:THREE.DoubleSide,metalness:0.4,roughness:0.5});
-  else{const [c,me,ro]=look(nm);m=new THREE.MeshStandardMaterial({color:c,metalness:me,roughness:ro});finish(m,true)}
+  else{const [c,me,ro,gx,gy]=look(nm);m=new THREE.MeshStandardMaterial({color:c,metalness:me,roughness:ro});finish(m,true,ownFrame(o,gx&&V(gx,gy,Math.min(.0012,Math.max(.00015,size*.0011)))))}
   m.userData={kind,op:m.opacity,tr:m.transparent,dw:m.depthWrite,em:m.emissive.clone(),ei:m.emissiveIntensity};
   if(src.dispose)src.dispose();
-  o.material=m;o.castShadow=kind==="solid";o.receiveShadow=kind==="solid";
+  o.material=m;o.castShadow=kind==="solid";o.receiveShadow=kind==="solid";o.layers.enable(MIRROR);if(kind==="solid")o.layers.enable(SOLID);
   o.userData.part=p;meshes.push(o);
  });
  // explode vectors (local to each part's parent) from the assembly centre
@@ -205,16 +297,16 @@ function prepare(root,cfg={}){
  }
  return {root,y0:root.position.y,box,parts:[...parts.values()],meshes,size:box.getSize(V()),center:ctr};
 }
-function edgesFor(model,mat,glassMat,done){ // build CAD edge lines in idle slices
+function edgesFor(model,mat,glassMat,on){ // build CAD edge lines in idle slices
  const list=model.meshes.slice();let i=0;
  const step=dl=>{const t0=performance.now();
   while(i<list.length&&performance.now()-t0<(dl&&dl.timeRemaining?Math.max(4,dl.timeRemaining()-1):8)){
    const m=list[i++];if(m.userData.edges)continue;
    const k=m.material.userData.kind;if(k==="screen")continue;
    const g=new THREE.EdgesGeometry(m.geometry,26);const l=new THREE.LineSegments(g,k==="solid"?mat:glassMat);
-   l.raycast=()=>{};l.userData.isEdge=true;m.add(l);m.userData.edges=l;
+   l.raycast=()=>{};l.userData.isEdge=true;l.visible=on();m.add(l);m.userData.edges=l;
   }
-  if(i<list.length)(window.requestIdleCallback||setTimeout)(step);else done&&done();
+  if(i<list.length)(window.requestIdleCallback||setTimeout)(step);
  };
  step();
 }
@@ -240,10 +332,10 @@ export function mountViewer(host,design,opts={}){
   M=prepare(g.scene,cfg);scene.add(M.root);
   R=Math.max(M.size.x,M.size.y,M.size.z)*0.5||1;
   grid=Math.pow(10,Math.floor(Math.log10(R*2)))/10;const v0=cfg.view||[1,0.62,1.15];azim=Math.atan2(v0[0],v0[2]);
-  S.setScale(R*1.3,M.size.y,grid,azim);
+  S.setScale(R*1.3,M.size.y,grid,azim);S.relief(R*.005,1);
   for(const [label,re,on] of (cfg.layers||[]))if(!on)setLayer(re,false);
   frame("iso",false);swing();
-  edgesFor(M,edgeMat,edgeGlass,()=>{showEdges()});
+  edgesFor(M,edgeMat,edgeGlass,()=>edges||xray);   // built in the idle time; as long as they are not shown the picture at rest stays as it is
   buildNotes();buildDims();groupDims.visible=false;
   host.classList.remove("loading");if(prog)prog.remove();
   req();onReady&&onReady(api,M);
@@ -297,14 +389,14 @@ export function mountViewer(host,design,opts={}){
    if(isSel){mat.emissive.set(ACC);mat.emissiveIntensity=0.55}else if(isHov){mat.emissive.set(CAD);mat.emissiveIntensity=0.22}else{mat.emissive.copy(u.em);mat.emissiveIntensity=u.ei}
   }
   edgeMat.opacity=xray?0.6:0.34;edgeMat.color.set(xray?0x24405e:INK);showEdges();
-  S.shade.value=xray?.3:1; // a see-through model casts a faint shadow
+  S.shade.value=xray?.3:1;S.relief(xray?0:R*.005,xray?0:1); // a see-through model casts a faint shadow
   req();
  }
  function showEdges(){for(const m of M.meshes)if(m.userData.edges)m.userData.edges.visible=edges||xray;req()}
  function setSection(on){section=on;
   for(const m of M.meshes){const mat=m.material;mat.clippingPlanes=on?[plane]:null;mat.clipShadows=true;if(mat.userData.kind==="solid"){mat.side=on?THREE.DoubleSide:THREE.FrontSide;if(on)mat.defines.CUT="";else delete mat.defines.CUT}mat.needsUpdate=true}
   edgeMat.clippingPlanes=edgeGlass.clippingPlanes=on?[plane]:null;edgeMat.needsUpdate=edgeGlass.needsUpdate=true;
-  updPlane();req()}
+  S.clip(on?plane:null);updPlane();req()}
  function updPlane(){if(!M)return;const b=M.box,ax=secAxis;const n={x:V(-1,0,0),y:V(0,-1,0),z:V(0,0,-1)}[ax];
   const lo=b.min[ax],hi=b.max[ax];const k=lo+(hi-lo)*secT;plane.normal.copy(n);plane.constant=k;U.capW.copy(n).negate();U.capK=k;req()}
  function setLayer(re,on){const r=new RegExp(re,"i");for(const P of M.parts)if(r.test(P.name))P.node.visible=on;placeNotes();req()}

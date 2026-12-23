@@ -160,6 +160,21 @@ def picture(p):
 
 
 PICTURES = None
+LAZY, HIGH = ' loading="lazy"', ' fetchpriority="high"'
+WIDTHS = (600, 900, 1200, 2000)                              # the AVIF files of a picture: a/<id>-<width>.avif beside its WebP files
+
+
+def photo(pic, sizes=None, alt="", load=LAZY):
+    """The <picture> of a post: AVIF in the width that the screen needs, WebP for older browsers. Without sizes: the small one (thumbnails)."""
+    small, big = pic[0], pic[1]
+    folder, name = re.match(r"(assets/img/(?:pj|cad))/(?:s|thumbs)/(.+)\.webp$", small).groups()
+    a = f"{folder}/a/{name}-"
+    z = f' sizes="{sizes}"' if sizes else ""
+    files = ", ".join(f"{a}{w}.avif {w}w" for w in WIDTHS) if sizes else f"{a}600.avif"
+    source = f'<source type="image/avif" srcset="{files}"{z}>' if os.path.exists(os.path.join(ROOT, a + "600.avif")) else ""
+    many = f' srcset="{small} {width(small)}w, {big} {width(big)}w"{z}' if sizes else ""
+    size = 'width="1200" height="900"' if sizes else 'width="600" height="450"'
+    return f'<picture>{source}<img src="{big if sizes else small}"{many} alt="{alt}" {size}{load} decoding="async"></picture>'
 
 
 def whole(title):
@@ -200,14 +215,20 @@ def card(p, lead=None):
     """A post in a list. In the list of all posts (lead given) the first one is shown large; site.js moves that place when a filter is set."""
     t, c = THEMES[p["theme"]]
     pic = picture(p)
-    shot = ""
-    if pic:
-        big = f"{pic[1]} {width(pic[1])}w"
-        more = (f' srcset="{pic[0]} {width(pic[0])}w, {big}" sizes="(max-width:860px) 94vw, 760px"' if lead else f' data-l="{big}" loading="lazy"' if lead is False else ' loading="lazy"')
-        shot = f' <span class="pic"><img src="{pic[0]}" alt="" width="600" height="450"{more} decoding="async"></span>\n'
+    shot = f' <span class="pic">{photo(pic, "(max-width:860px) 94vw, " + ("760px" if lead else "430px"), load="" if lead else LAZY)}</span>\n' if pic else ""
     return formulas(f'<a class="pcard rv{" lead" if lead else ""}" href="post-{p["slug"]}.html" data-type="{p["type"]}" style="--c:{c}">\n{shot}'
             f' <span class="tag"><i></i><span>{TYPES[p["type"]]} · <time datetime="{p["_date"].isoformat()}">{fmt(p["_date"])}</time></span></span>\n'
             f' <h3>{whole(p["title"])}</h3><p>{esc(p["lead"])}</p></a>\n')
+
+
+KINDS = (("article", "Journal articles"), ("preprint", "Preprints"), ("code", "Code"), ("design", "CAD designs"), ("project", "Projects"))
+
+
+def chips(pub):
+    """The filter above the list of posts, with the number of posts of each type. site.js gives the buttons their work; without scripts they are hidden."""
+    n = {k: sum(p["type"] == k for p in pub) for k, _ in KINDS}
+    row = [("all", "All", len(pub))] + [(k, t, n[k]) for k, t in KINDS if n[k]]
+    return "".join(f'<button class="chip" type="button" data-t="{k}" aria-pressed="{str(k == "all").lower()}">{t} <small>{c}</small></button>' for k, t, c in row) if len(pub) > 1 else ""
 
 
 def src_item(label, u):
@@ -278,7 +299,7 @@ def post_page(p, older, newer, hdr, ftr):
         more = (f' <div class="btns"><a class="btn{" pri" if cad else ""}" href="{href(pic[3])}">'
                 f'{"Open it in 3D" if pic[3].startswith("design-") else "Open the project page"}</a></div>\n') if pic[3] else ""
         out.append(f'<header class="band{" d-hd" if cad else ""}{" dk" if cad and dark else ""} post-hd"{shades(pic[4])}>\n'
-                   f'<div class="shot"><img src="{pic[1]}" alt="{esc(pic[2] if pic[2] != "Illustration" else "Illustration: " + p["title"])}" width="1200" height="900" fetchpriority="high" decoding="async"></div>\n'
+                   f'<div class="shot">{photo(pic, "(max-width:860px) 100vw, 66vw", esc(pic[2] if pic[2] != "Illustration" else "Illustration: " + p["title"]), HIGH)}</div>\n'
                    f'<div class="wrap in"><div class="txt">\n {text}{more}</div>{"" if cad else f"""<p class="what">{esc(pic[2])}</p>"""}</div></header>\n')
     else:
         out.append(f'<header class="page-hd post-hd"><div class="wrap">\n {text}</div></header>\n')
@@ -301,7 +322,7 @@ def post_page(p, older, newer, hdr, ftr):
     if p.get("related"):
         out.append('<h2 class="h-s">On this site</h2>\n<ul class="outs">'
                    + "".join(f'<li><a href="{href(u)}"><span>{esc(l)}</span><span>Open</span></a></li>' for l, u in p["related"]) + "</ul>\n")
-    thumb = lambda q: (lambda k: f'<span class="pic"><img src="{k[0]}" alt="" width="600" height="450" loading="lazy" decoding="async"></span>' if k else "")(picture(q))
+    thumb = lambda q: (lambda k: f'<span class="pic">{photo(k)}</span>' if k else "")(picture(q))
     nav = []
     if older:
         nav.append(f'<a href="post-{older["slug"]}.html">{thumb(older)}<span><small>Older post</small><b>{esc(older["title"])}</b></span></a>')
@@ -386,6 +407,7 @@ def main():
             "blogPost": [{"@type": "BlogPosting", "headline": p["title"], "datePublished": p["_date"].isoformat(), "url": f"{SITE}post-{p['slug']}.html"} for p in pub]}
     items = "\n" + "".join(card(p, i == 0) for i, p in enumerate(pub)) if pub else '<p class="muted">No posts yet.</p>'
     lst = between(lst, "list", items, "posts.html")
+    lst = between(lst, "filter", chips(pub), "posts.html")
     lst = between(lst, "ld", "\n" + ld(blog), "posts.html")
     if write("posts.html", lst):
         changed.add("posts.html")

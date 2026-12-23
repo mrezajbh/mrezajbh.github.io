@@ -81,7 +81,8 @@ test("search: known queries find their page first", () => {
     ["minimum work", "tool-co2-capture-minimum-work.html"], ["reduced electric field", "tool-dbd-plasma-ammonia.html"], ["Betz limit", "tool-wind-solar-fuel.html#method"],
     ["2.45 GHz", "design-mw-co2-plasma.html"], ["Fridman", "literature.html#gliding-arc"], ["publications", "publications.html"], ["resume", "cv.html"],
   ]) assert.equal(first(query)[0], url, query);
-  assert.ok(first("gliding arc", 6).includes("literature.html#gliding-arc"), "the key papers on gliding arcs");
+  const lasting = find(index, "gliding arc").results.map(r => r.url).filter(u => !u.startsWith("post-"));   // without the posts: their number grows every day
+  assert.ok(lasting.slice(0, 6).includes("literature.html#gliding-arc"), "the key papers on gliding arcs");
   assert.ok(first("gliding arc", 6).some(u => u.startsWith("design-")), "a gliding arc design");
   assert.ok(first("exchange current density", 3).includes("project-pem-fuel-cell-model.html#hydrogen-oxidation"), "a section with an anchor");
 });
