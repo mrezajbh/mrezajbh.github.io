@@ -5,8 +5,18 @@
  <link rel="self" type="application/atom+xml" href="https://mrezajbh.dk/feed.xml"/>
  <link rel="alternate" type="text/html" href="https://mrezajbh.dk/posts.html"/>
  <id>https://mrezajbh.dk/posts.html</id>
- <updated>2026-12-22T00:00:00Z</updated>
+ <updated>2026-12-23T00:00:00Z</updated>
  <author><name>Mohammadreza Jahanbakhsh</name><uri>https://mrezajbh.dk/</uri></author>
+ <entry>
+  <title>Machine-learning optimization of CeO2–TiC-enhanced Nafion membranes for PEM fuel cells</title>
+  <link rel="alternate" type="text/html" href="https://mrezajbh.dk/post-ceo2-tic-nafion-pemfc-optimization.html"/>
+  <id>https://mrezajbh.dk/post-ceo2-tic-nafion-pemfc-optimization.html</id>
+  <published>2026-12-23T00:00:00Z</published>
+  <updated>2026-12-23T00:00:00Z</updated>
+  <category term="Journal article"/>
+  <summary>Our paper in the International Journal of Hydrogen Energy combines a semi-empirical model with a DNN-embedded MILP optimization framework for CeO2–TiC/Nafion membranes in PEM fuel cells.</summary>
+  <content type="html">&lt;p&gt;I did this work during my doctoral position at Koç University in Istanbul, in the ProSafe Doctoral Network for Improved Process Safety, supervised by Prof. Can Erkey and Prof. Erdal Aydin.&lt;/p&gt;&lt;p&gt;The paper is “Modeling and machine learning driven optimization of performance of CeO2–TiC-enhanced Nafion membranes in PEMFC” by M. Jahanbakhsh, E. Aydin, M. Vinothkannan and C. Erkey, International Journal of Hydrogen Energy 238, 154945 (2026).&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Best design: 2.0 wt% CeO2–TiC, 90 °C, 100% RH&lt;/li&gt;&lt;li&gt;0.252 W cm⁻² power density&lt;/li&gt;&lt;li&gt;51.66% efficiency&lt;/li&gt;&lt;li&gt;About 1.16 × 10⁻⁸ mol cm⁻² s⁻¹ H2 crossover&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;Sources: &lt;a href=&quot;https://doi.org/10.1016/j.ijhydene.2026.154945&quot;&gt;Jahanbakhsh, Aydin, Vinothkannan and Erkey (2026). International Journal of Hydrogen Energy 238, 154945&lt;/a&gt;&lt;/p&gt;</content>
+ </entry>
  <entry>
   <title>Plasma H₂ Parameter Toolkit: from operating points to electron kinetics</title>
   <link rel="alternate" type="text/html" href="https://mrezajbh.dk/post-plasma-h2-parameter-toolkit.html"/>
