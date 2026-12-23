@@ -538,17 +538,44 @@
    "type": "preprint",
    "theme": "energy",
    "title": "Renewable-powered ammonia in Denmark: sizing for the lowest levelized cost",
-   "lead": "My SSRN preprint is a techno-economic analysis of renewable-powered ammonia production in Denmark: wind turbines, PV arrays, electrolyzers, batteries and hydrogen storage, sized to minimise the levelized cost of ammonia (LCOA) while keeping the system reliable.",
+   "lead": "My SSRN preprint of 2025 is a techno-economic analysis of renewable-powered ammonia production in Denmark: wind turbines, PV arrays, electrolyzers, batteries and hydrogen storage, sized for the lowest levelized cost of ammonia (LCOA). In December 2026 I corrected its model.",
    "body": [
-    "The model uses meteorological data for the renewable resource assessment and evaluates multiple system configurations through parametric optimization."
+    "The first model sized the plant for 97,500 t of ammonia a year and divided its cost by 502,500 t, and its battery and hydrogen tank carried nothing from one hour to the next. The corrected model has one yearly amount and storage that works through all hours of 2018.",
+    "The corrected cost is 792 USD per tonne. It holds for the weather of 2018 and for the cost assumptions of the first model. Most of these are lower than published ones: with published data for 2030, mostly from the Danish Energy Agency, the same model gives 1,134 EUR per tonne, and 1,396 EUR with a higher published electrolyzer cost.",
+    "For comparison, Campion et al. (2023) find 842 EUR per tonne for their cheapest plant without a grid connection."
+   ],
+   "points_title": "The corrected system",
+   "points": [
+    "LCOA 792 USD per tonne",
+    "Wind 1,468 MW",
+    "Solar PV 1,700 MW",
+    "Electrolyzers 896 MW",
+    "Battery 657 MWh",
+    "Hydrogen tank 1,223 tonnes"
    ],
    "sources": [
     [
      "Jahanbakhsh (2025). Techno-Economic Analysis of Renewable Energy-Powered Ammonia Production. SSRN preprint",
      "https://doi.org/10.2139/ssrn.5166467"
+    ],
+    [
+     "Corrected model with results on GitHub (December 2026)",
+     "https://github.com/mrezajbh/mrezajbh/blob/main/Untitled104.ipynb"
+    ],
+    [
+     "Published costs: PyPSA technology-data v0.16.0 (2026), with the data sheets of the Danish Energy Agency",
+     "https://doi.org/10.5281/zenodo.24315236"
+    ],
+    [
+     "Campion et al. (2023). Techno-economic assessment of green ammonia production with different wind and solar potentials. Renewable and Sustainable Energy Reviews 173, 113057",
+     "https://doi.org/10.1016/j.rser.2022.113057"
     ]
    ],
    "related": [
+    [
+     "The project page with the sizes before and after",
+     "project-renewable-ammonia-denmark-tea.html"
+    ],
     [
      "All preprints on the publications page",
      "publications.html#pre"

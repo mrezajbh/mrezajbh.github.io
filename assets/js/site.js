@@ -87,7 +87,7 @@ const kOf=id=>PICS[id]?`--k:${PICS[id][1]}`:"";
 const projCard=(p,o={})=>`<a class="pc rv" href="project-${e(p.id)}.html" style="--c:${col(p.theme)}">
  <span class="pic" style="${kOf(p.id)}">${pjImg(p.id,o)}</span>
  <span class="tag"><i></i>${e(SHORT[p.theme])}${p.year?` · ${e(p.year)}`:""}</span>
- <h3>${whole(p.title)}</h3><p>${e(p.summary)}</p>${p.results[0]?`<span class="res">${e(p.results[0])}</span>`:""}</a>`;
+ <h3>${whole(p.title)}</h3><p>${e(p.summary)}</p>${p.card||p.results[0]?`<span class="res">${e(p.card||p.results[0])}</span>`:""}</a>`;
 const famC=f=>`var(--f-${f},var(--t-other))`;
 const envTxt=d=>d.envelope?d.envelope.join(" × ")+" mm":"";
 const dCard=d=>`<a class="dcard rv" href="design-${e(d.id)}.html" style="--c:${famC(d.family)}">
@@ -267,7 +267,7 @@ const R={
   const K=PICS[p.id]||[],own=dz||p.id==="multilayer-dbd-module";
   // models of mine that run on this page (#mdl, from the page itself) stand between the key figures and the text
   const mdl=$("#mdl"),keys=p.results.length?`<h2 class="vh">Key figures</h2><ul class="figs">${p.results.map(r=>`<li class="rv">${fig(r[0].toUpperCase()+r.slice(1))}</li>`).join("")}</ul>`:"",text=`
-   ${p.sections.map(s=>sect(e(s.h),`<div class="prose">${(s.p||[]).map(x=>`<p>${e(x)}</p>`).join("")}${s.l?`<ul>${s.l.map(x=>`<li>${e(x)}</li>`).join("")}</ul>`:""}${s.img?`<figure><img src="${e(s.img)}" alt="${e(s.cap||"")}" loading="lazy"><figcaption>${e(s.cap||"")}</figcaption></figure>`:""}</div>`)).join("")}
+   ${p.sections.map(s=>sect(e(s.h),`<div class="prose">${(s.p||[]).map(x=>`<p>${e(x)}</p>`).join("")}${s.l?`<ul>${s.l.map(x=>`<li>${e(x)}</li>`).join("")}</ul>`:""}${s.t?`<div class="lc-tw" tabindex="0" role="region" aria-label="${e(s.h)}"><table class="lc-t"><thead><tr>${s.t.head.map(x=>x?`<th scope="col">${e(x)}</th>`:"<td></td>").join("")}</tr></thead><tbody>${s.t.rows.map(([h,...v])=>`<tr><th scope="row">${e(h)}</th>${v.map(x=>`<td>${e(x)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`:""}${s.img?`<figure><img src="${e(s.img)}" alt="${e(s.cap||"")}" loading="lazy"><figcaption>${e(s.cap||"")}</figcaption></figure>`:""}</div>`)).join("")}
    ${p.outputs.length?sect("Outputs",`<ul class="outs refs">${p.outputs.map(([l,u,d])=>{const r=outRef(u)||postRef(l,u,d);return `<li><a href="${e(u)}"><span>${r?`<b>${e(r[0])}</b><small>${r[1]}</small>`:`<b>${e(l)}</b>`}</span><span>${e(new URL(u).hostname.replace("www.",""))}</span></a></li>`}).join("")}</ul>`):""}
    ${p.posted&&!p.outputs.some(o=>isPost(o[1]))?sect(`LinkedIn post${/ and /.test(p.posted)?"s":""}`,`<p class="muted">Posted by ${e(profile.name)} in ${e(p.posted)}.</p>`):""}`;
   $("#pd").innerHTML=`<header class="band" style="--k0:${K[0]};--k1:${K[1]};--k2:${K[2]}">

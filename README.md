@@ -18,8 +18,9 @@ Grants are shown only on `cv.html`.
 All text lives in `assets/js/data.js`. To add a project, copy one object in the `projects` list, give it a new `id`, and fill in:
 - `title`, `theme` (plasma, h2, co2, proc, energy, other), `year`, `summary`
 - `results`: key figures shown as tiles
+- `card` (optional): the bold line on the project card; without it the card shows the first entry of `results`
 - `outputs`: `[label, url]` pairs (papers, code)
-- `sections`: the detailed write-up, `{h: "Heading", p: ["Paragraph"], img: "assets/img/file.jpg", cap: "Caption"}`
+- `sections`: the detailed write-up, `{h: "Heading", p: ["Paragraph"], l: ["List item"], t: {head: ["", "Column"], rows: [["Row", "Value"]]}, img: "assets/img/file.jpg", cap: "Caption"}`
 
 A new project also needs a picture, see "Pictures".
 
