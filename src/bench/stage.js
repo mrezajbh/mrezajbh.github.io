@@ -4,7 +4,7 @@
 import {SCENES} from "./scenes.js";
 import {sg} from "./fmt.js";
 
-const DIR="assets/img/bench/",TAU=2*Math.PI;
+const DIR="assets/img/bench/",PHONE="(max-width:720px)",TAU=2*Math.PI;
 const VIEWS=16,CELL=.3,KINDS=["h2","o2","h2o","co2","co","n2","nh3","ch3oh","hp","o"];   // rows of the sheet molecules.webp; one cell in scene units
 const SPEED={e:1.7,hp:.5};                                                                // scene units per second, all others 0.8
 const clamp=(v,a,b)=>v<a?a:v>b?b:v;
@@ -55,9 +55,10 @@ export function makeStage({reduce=false}={}){
     glow=dotSprite([[0,"rgba(255,255,255,.95)"],[.35,"rgba(255,255,255,.4)"],[1,"rgba(255,255,255,0)"]])}
 
   /* ---------- picture of a unit ---------- */
-  function picture(name,alt,c){const p=document.createElement("picture"),s=document.createElement("source"),i=document.createElement("img");
-    s.media="(max-width:720px)";s.srcset=`${DIR}${name}-m.webp`;i.srcset=`${DIR}${name}-s.webp 1280w, ${DIR}${name}.webp 2560w`;i.sizes="(max-width:1160px) 143vw, 1280px";
-    i.alt=alt;i.decoding="async";i.draggable=false;if(c)p.className=c;i.src=`${DIR}${name}-s.webp`;p.append(s,i);return p}
+  function picture(name,alt,c){const p=document.createElement("picture"),i=document.createElement("img"),f=DIR+name;
+    for(const o of [{type:"image/avif",media:PHONE,srcset:`${f}-m.avif`},{media:PHONE,srcset:`${f}-m.webp`},{type:"image/avif",sizes:"(max-width:1160px) 143vw, 1280px",srcset:`${f}-s.avif 1280w, ${f}.avif 2560w`}])
+      p.append(Object.assign(document.createElement("source"),o));
+    i.alt=alt;i.decoding="async";i.draggable=false;if(c)p.className=c;p.append(i);i.src=`${f}-s.webp`;return p}
   function show(scene,alt){if(scene===id)return;id=scene;sc=SCENES[scene];sprites();if(sc.rot&&sc.rot.length&&!rotor){rotor=load(DIR+"rotor.webp");rotor.onload=()=>{if(still)draw()}}
     st=new Streams(scene);ready=false;const old=box;box=el("div","b-sc");box.append(picture(scene+(sc.off?"-off":""),alt));on=null;
     if(sc.off){on=picture(scene,"","on");box.append(on)}
@@ -150,5 +151,5 @@ export function makeStage({reduce=false}={}){
     if(on){on.style.opacity=(spec.lit===false?0:clamp(.3+.7*(spec.glow??1),0,1)).toFixed(3)}
     leg.textContent="";leg.append(el("b",null,`One molecule drawn stands for ${molText(st.scale)}.`)," "+(spec.note||"The numbers of molecules follow the molar flows; sizes and speeds are not to scale."));
     if(still||!raf)kick()}
-  return {el:root,bar,txt,acts,update,preload:n=>{const s=SCENES[n];if(s&&n!==id){const w=innerWidth<=720?"-m":"-s";load(`${DIR}${n}${s.off?"-off":""}${w}.webp`)}},peek:()=>st};
+  return {el:root,bar,txt,acts,update,preload:n=>{const s=SCENES[n];if(s&&n!==id)picture(n+(s.off?"-off":""),"")},peek:()=>st};
 }

@@ -9,7 +9,7 @@
      screen: regex of mesh or screen proxies drawn semi-transparent
      layers: [label, regex, shownAtStart]  toggles in the viewer
      notes:  [part-name regex, text]  pinned labels in the viewer
-     cut:    axis (x, y or z) of the section the viewer opens with, for reactors with a closed shell
+     cut:    axis (x, y or z) of the section the viewer opens with, for designs whose inside matters
 */
 const DOI = d => "https://doi.org/" + d;
 
@@ -25,7 +25,7 @@ export const DESIGNS = [
   title: "18-cell DBD discharge module, Rev 2",
   kind: "Reconstruction of a published reactor",
   short: "Upright 175-part reconstruction of the Francke, Rudolph and Miessner (2003) DBD reactor: 18 dielectric barriers, 17 internal electrodes and 36 gas gaps of 2 mm.",
-  model: { glb: "assets/models/dbd-module-rev2.glb",
+  model: { glb: "assets/models/dbd-module-rev2.glb", cut: "y",
     notes: [["^Dielectric barrier 10$", "Dielectric barrier · 245 × 370 × 2 mm"], ["^Electrode 09 HV$", "Internal electrode · 182 × 280 × 1 mm"], ["^Ground endplate 02$", "Outer ground plate · 7.5 mm (assumed)"]] },
   parts: 175, envelope: [160, 381.25, 245],
   facts: [
@@ -255,11 +255,11 @@ export const DESIGNS = [
   title: "Tubular DBD reactor with slim threaded gas ports",
   kind: "Own prototype design",
   short: "Printed inlet and outlet adapters for a 17 mm quartz tube, with direct-contact rounded internal threads that grip 6.35 mm PFA gas tubing. Includes the earlier port iterations.",
-  model: { glb: "assets/models/slim-threaded-ports.glb", view: [-0.6, 0.62, 1.15],
+  model: { glb: "assets/models/slim-threaded-ports.glb", cut: "z", view: [-0.6, 0.62, 1.15],
     notes: [["^INLET", "Inlet · quartz socket 17 OD / 13.5 ID"], ["^PART D", "Outlet · 25 mm PFA socket, 1.50 mm pitch"]] },
   versions: [
     ["Slim threaded ports, 2026-10-05", "assets/models/slim-threaded-ports.glb", {}],
-    ["Inserted tube-port layout", "assets/models/tubular-dbd-ports.glb", { glass: "^Tube ", ghost: "REFERENCE" }],
+    ["Inserted tube-port layout", "assets/models/tubular-dbd-ports.glb", { glass: "^Tube |GL14 ", ghost: "REFERENCE" }],
     ["Reinforced gas port, 60°", "assets/models/tubular-reinforced-60deg.glb", {}],
     ["Single inlet, equal diameters", "assets/models/tubular-single-inlet.glb", {}],
     ["Plasma master v8, two parts", "assets/models/tubular-v8-two-parts.glb", {}]

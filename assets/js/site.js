@@ -37,7 +37,7 @@ const toolLinks=id=>TOOL_OF[id]?`<section class="tlk"><h2>Tools for this project
 /* the way to the calculator of a project or design: a still of the unit at work; the planar gliding arcs open with planar blades */
 const PLANAR=["planar-1lmin","planar-rev-b"];
 const benchCard=id=>{const u=BENCH_OF[id];if(!u)return"";const flat=PLANAR.includes(id),n="assets/img/bench/run/"+(u==="ga"?(flat?"ga-flat":"ga-gap"):u);
- return `<section class="bn"><a href="${UNIT_PAGE[u]}${flat?"?geo=flat":""}"><picture><source media="(max-width:720px)" srcset="${n}-m.webp"><img src="${n}-s.webp" srcset="${n}-s.webp 1280w, ${n}.webp 2560w" sizes="(max-width:1360px) 102vw, 1400px" alt="" width="1280" height="500" loading="lazy" decoding="async"></picture><div class="t"><p>Calculator</p><h2>Run the numbers: ${e(BENCH_N[u])}</h2><span class="btn">Open the calculator ${ARR}</span></div><span class="what">Illustration</span></a></section>`};
+ return `<section class="bn"><a href="${UNIT_PAGE[u]}${flat?"?geo=flat":""}"><picture><source media="(max-width:720px)" type="image/avif" srcset="${n}-m.avif"><source media="(max-width:720px)" srcset="${n}-m.webp"><source type="image/avif" srcset="${n}-s.avif 1280w, ${n}.avif 2560w" sizes="(max-width:1360px) 102vw, 1400px"><img src="${n}-s.webp" alt="" width="1280" height="500" loading="lazy" decoding="async"></picture><div class="t"><p>Calculator</p><h2>Run the numbers: ${e(BENCH_N[u])}</h2><span class="btn">Open the calculator ${ARR}</span></div><span class="what">Illustration</span></a></section>`};
 /* ---------- chemical formulas: the number stands low; the text itself stays "CO2" for search, copying and screen readers ---------- */
 const FORM=/\b(CO|CeO|HCO|CH|CuCl|NH|H|O|N)([2-4])(?=O?(?!\w))/;
 function formulas(root){
@@ -357,7 +357,7 @@ const R={
   const proj=d.project&&projects.find(p=>p.id===d.project);
   const lit={dbd:["dbd","dielectric barrier discharges"],gad:["gliding-arc","gliding arc plasma"],mw:["microwave","microwave plasma"]}[d.family];
   const recon=/^Reconstruction|after a published|rebuild of a published/i.test(d.kind);
-  const K=PICS["cad-"+d.id]||[],dk=d.id==="tubular-dbd";   // the glass reactor stands on a blue backdrop, the others in the grey studio
+  const K=PICS["cad-"+d.id]||[],dk=d.id==="tubular-dbd";   // the two printed ports stand on a blue backdrop, the others in the grey studio
   $("#dd").innerHTML=`<header class="band d-hd${dk?" dk":""}" style="--k0:${K[0]};--k1:${K[1]};--k2:${K[2]};--c:${famC(d.family)}">
    <div class="shot">${pic("cad",d.id,{now:true,sizes:"(max-width:860px) 100vw, 66vw",alt:`Rendering of the ${d.title} CAD model`})}</div>
    <div class="wrap in"><div class="txt">
@@ -382,7 +382,7 @@ const R={
      <div class="v-tree"><div class="v-th"><b>Parts</b><span class="v-count"></span></div><input type="search" placeholder="Find a part" aria-label="Find a part"><ul></ul></div>
     </aside>
    </div>
-   <p class="v-hint">Drag to orbit · right-drag or two fingers to pan · scroll to zoom · click a part to select it · double-click to focus</p>
+   <p class="v-hint">Drag to orbit · right-drag or two fingers to pan · scroll to zoom · click a part to select it · double-click to focus</p><p class="v-hint">The surfaces tell the parts apart. Where the design fixes a material, the design notes name it.</p>
   </div></section>
   <div class="wrap sec d-body">
    <div class="d-cols">
