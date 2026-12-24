@@ -13,7 +13,7 @@ export async function mountApart(root,id,d){
   const inn=root.querySelector(".ap-in"),hd=root.querySelector(".ap-hd"),box=root.querySelector(".ap-l"),still=root.querySelector(".ap-still"),ratio=d.w/d.h,n=d.n;
   const svg=document.createElementNS(NS,"svg");svg.setAttribute("aria-hidden","true");box.prepend(svg);
   const labs=[...box.querySelectorAll("li")].map((li,i)=>({li,s:d.lab[i][3],x:d.lab[i][4],y:d.lab[i][5]}));
-  const line=navigator.connection,calm=matchMedia("(prefers-reduced-motion:reduce)").matches||!("IntersectionObserver" in window)||!!line&&(line.saveData||/2g|3g/.test(line.effectiveType||""))||d.w>1600&&!await avif();
+  const line=navigator.connection,calm=matchMedia("(prefers-reduced-motion:reduce)").matches||!("IntersectionObserver" in window)||!!line&&(line.saveData||/2g|3g/.test(line.effectiveType||""))||!await avif();
   let geo=null;
 
   /* ---------- names: one row above and one below the parts, pushed apart until none touches another ---------- */
@@ -65,10 +65,10 @@ export async function mountApart(root,id,d){
   const kick=()=>{if(!raf)raf=requestAnimationFrame(tick)};
 
   /* ---------- loading: both ends, then every fourth, every second, all; phones stop at every second ---------- */
-  function load(){const pw=geo&&geo.W*geo.k<=1250?1200:2000,file=x=>`assets/apart/${id}/${d.w>1600?(/\d/.test(x)?x+"-"+pw:x+"-2880")+".avif":x+".webp"}`,one=(x,done)=>{const im=new Image();im.decoding="async";im.onload=()=>{(im.decode?im.decode().catch(()=>{}):Promise.resolve()).then(()=>done(im))};im.onerror=()=>done(null);im.src=file(x)};
+  function load(){const pw=geo&&geo.W*geo.k<=1250?1200:2000,file=x=>`assets/apart/${id}/${/\d/.test(x)?x+"-"+pw:x+"-2880"}.avif`,one=(x,done)=>{const im=new Image();im.decoding="async";im.onload=()=>{(im.decode?im.decode().catch(()=>{}):Promise.resolve()).then(()=>done(im))};im.onerror=()=>done(null);im.src=file(x)};
     const step=geo&&geo.W<900?2:1,order=[0,n-1];for(let g=8;g>=step;g/=2)for(let i=0;i<n;i+=g)if(!order.includes(i))order.push(i);
     let busy=0;const next=()=>{while(busy<5&&order.length){const i=order.shift();busy++;one(String(i).padStart(2,"0"),im=>{busy--;if(im){pics[i]=im;kick()}next()})}
-      if(!busy&&!order.length&&geo&&geo.W*geo.k>(d.w>1600?2100:1700))for(const [i,x] of [[0,"start"],[n-1,"end"]])if(!big[i])one(x,im=>{if(im){big[i]=im;kick()}})};next()}
+      if(!busy&&!order.length&&geo&&geo.W*geo.k>2100)for(const [i,x] of [[0,"start"],[n-1,"end"]])if(!big[i])one(x,im=>{if(im){big[i]=im;kick()}})};next()}
   place();cur=where();draw(cur);new ResizeObserver(()=>{place();kick()}).observe(inn);addEventListener("scroll",kick,{passive:true});
   const start=()=>new IntersectionObserver((e,o)=>{if(e.some(x=>x.isIntersecting)){o.disconnect();load()}},{rootMargin:"900px"}).observe(root);
   document.readyState==="complete"?start():addEventListener("load",start,{once:true})}
