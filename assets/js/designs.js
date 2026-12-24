@@ -50,6 +50,11 @@ export const DESIGNS = [
   ],
   status: "Detailed geometric reconstruction for inspection and further design. It is not a manufacturing drawing and has no high-voltage qualification.",
   sources: [["Francke, Rudolph and Miessner (2003). Design and Operating Characteristics of a Simple and Reliable DBD Reactor for Use with Atmospheric Air. Plasma Chemistry and Plasma Processing 23, 47–57. Section 2 and Figures 1–2.", DOI("10.1023/A:1022412718224")]],
+  details: [
+    ["layers", "Stepped cut through the stack: barriers, electrodes, spacers and guides"],
+    ["bus", "Front edge: the high-voltage electrodes hook onto the upper collector bus"],
+    ["gaps", "Level cut through the stack: the 2 mm gas gaps between electrodes and barriers"]
+  ],
   renders: [
     ["overview.webp", "Overview of the revised model with the stack section"],
     ["fullmodule.webp", "Complete discharge module"],
@@ -88,6 +93,11 @@ export const DESIGNS = [
   ],
   status: "Mechanical design study: published node dimensions with independently selected housing dimensions. Requires engineering review before fabrication.",
   sources: [["O’Modhrain, Trenchev, Gorbanev and Bogaerts (2024). Upscaling Plasma-Based CO2 Conversion: Case Study of a Multi-Reactor Gliding Arc Plasmatron. ACS Engineering Au 4, 333–344. Section 4 and Figure 1 give the node dimensions.", DOI("10.1021/acsengineeringau.3c00067")]],
+  details: [
+    ["node", "One reactor node cut along its axis: cathode cup, ceramic separator and anode body"],
+    ["five", "The five nodes on their common plate, with shell, inlet head and flange bolts hidden"],
+    ["jacket", "Outlet side cut open: the channel of the water jacket around the gas chamber"]
+  ],
   renders: [["cutaway.webp", "Reconstructed assembly: longitudinal half-section, one reactor node and the five-node arrangement"]]
 },
 {
@@ -123,6 +133,11 @@ export const DESIGNS = [
     ["Vertongen, Tsonev and Bogaerts (2025). Chemical Engineering Journal 505, 159487. Afterglow cooling.", DOI("10.1016/j.cej.2025.159487")],
     ["Liu et al. (2026). Plasma Processes and Polymers 23, e70203. Magnetic field direction.", DOI("10.1002/ppap.70203")]
   ],
+  details: [
+    ["channel", "The two electrodes and the gap between them, behind the front quartz window"],
+    ["outlet", "Outlet cut open: quench core, water jacket and sample port"],
+    ["rear", "Rear side with the removable carrier of the magnet option"]
+  ],
   renders: [["cutaway-flow.webp", "Gas path section, assembly view and three-bore quench core"]]
 },
 {
@@ -148,6 +163,11 @@ export const DESIGNS = [
   ],
   status: "Mechanical design study. Not powered or flow-tested.",
   sources: [["Ivanov et al. (2023). Journal of CO2 Utilization 67, 102300. Section 2.1 and Fig. 2.", DOI("10.1016/j.jcou.2022.102300")]],
+  details: [
+    ["blades", "Inside the chamber: the electrode blades behind the quartz window, with glass and front cooling hidden"],
+    ["under", "Underside: gas inlet and the two electrical feedthroughs"],
+    ["nozzle", "Cut at the middle: the nozzle slot leads the gas into the gap between the blades"]
+  ],
   renders: [["connections.webp", "Chamber, cooling, gas connections and electrode terminals"], ["planar-head.webp", "Low-flow planar head: open channel and assembled head"]]
 },
 {
@@ -174,6 +194,11 @@ export const DESIGNS = [
   status: "The active dimensions come from a specific experimental series. Outside diameters, holder details and service interfaces need drawings for manufacture; ignition, vortex formation, pressure drop, seal temperature and conversion still need tests.",
   calc: "vortex",
   sources: [["Ramakers, Trenchev, Heijkers, Wang and Bogaerts (2017). Gliding Arc Plasmatron: Providing an Alternative Method for Carbon Dioxide Conversion. ChemSusChem 10, 2642–2652. Supported by dimensions from the group’s companion modelling paper and thesis.", DOI("10.1002/cssc.201700589")]],
+  details: [
+    ["swirl", "Swirl insert cut at half height: six tangential bores, 1.60 mm wide"],
+    ["gap", "Cut along the axis: cathode cup, swirl insert and outlet anode"],
+    ["under", "The closed head, seen from the side of the outlet"]
+  ],
   renders: [["sections.webp", "Axial cutaway and transverse inlet section"]]
 },
 {
@@ -210,6 +235,11 @@ export const DESIGNS = [
     ["Pass 3: cooled outer annulus", 7640, 0.48], ["Top product outlet", 616, 5.90]
   ],
   sources: [],
+  details: [
+    ["bed", "Reactor cut open: the catalyst bed between its hole plates, and the turn of the gas above it"],
+    ["plasma", "Plasma zone in the quartz tube, at the height of the waveguide"],
+    ["closed", "The closed reactor, from the side of the waveguide"]
+  ],
   renders: [["exterior.webp", "Exterior: STEP pressure hardware, quartz plasma tube, WR-340 interface"], ["cutaway.webp", "Half section with the flow volumes R01–R08"], ["cutaway-flow.webp", "Longitudinal cutaway of the verified flow route"], ["flow-section.webp", "Flow-stream check with the area balance"]],
   project: null
 },
@@ -248,6 +278,11 @@ export const DESIGNS = [
     ["Antunes et al. (2023). Proof of Concept for O2 Removal with Multiple LCCF Membranes Accommodated in the Effluent of a CO2 Plasma Torch. ACS Sustainable Chemistry & Engineering 11, 15984–15993.", DOI("10.1021/acssuschemeng.3c04862")],
     ["Kiefer et al. (2024). CO2 dissociation using a lab-scale microwave plasma torch: An experimental study in view of industrial application. Chemical Engineering Journal 481, 148326.", "https://opus.bibliothek.uni-augsburg.de/opus4/frontdoor/deliver/index/docId/110559/file/1-s2.0-S1385894723070584-main.pdf"]
   ],
+  details: [
+    ["core", "Reactor core: vortex head, quartz tube, resonator and membrane cross, with the enclosure frame hidden"],
+    ["line", "Microwave line, from right to left: generator, circulator with its water-cooled load, three-stub tuner and power coupler, with the side and rear panels hidden"],
+    ["gas", "Below the membrane cross: water cooler and process outlet, and to the left the sample line with filter, condensate trap, pump and gas analyzer. Frames and rear panels are hidden"]
+  ],
   renders: [["modules.webp", "Assembly overview coloured by module"], ["core.webp", "Reactor core close-up: resonator, vortex head, nozzle and membrane cross"]]
 },
 {
@@ -282,6 +317,11 @@ export const DESIGNS = [
   ],
   status: "Experimental printed fittings. Insertion torque, tube damage, pull-out resistance, leakage, creep and printing tolerances are untested, and no pressure, temperature, service-life or sealing rating is assigned. The animation illustrates the intended concept, not a recorded experiment or a verified hydrogen yield.",
   sources: [],
+  details: [
+    ["thread", "Gas port of the inlet cut open: the rounded internal thread for the 6.35 mm gas tube"],
+    ["outlet", "Outlet cut open: socket for the quartz tube with its O-ring groove, and the threaded gas port"],
+    ["ends", "The mouths of the two adapters"]
+  ],
   renders: [["slim-ports.webp", "Slim gas ports: inlet and outlet with section views of the internal thread"], ["assembled.webp", "Presentation assembly (tube length and electrodes illustrative)"], ["exploded.webp", "Exploded presentation assembly"], ["cross-section.webp", "Proposed coaxial discharge, schematic cross-section"]],
   videos: [["assets/media/tubular-dbd-rotation.mp4", "assets/media/tubular-dbd-rotation.webp", "Rotation of the presentation assembly"], ["assets/media/tubular-dbd-cutaway_flow.mp4", "assets/media/tubular-dbd-cutaway_flow.webp", "Intended inlet-to-outlet route (schematic, not CFD)"], ["assets/media/tubular-dbd-plasma_closeup.mp4", "assets/media/tubular-dbd-plasma_closeup.webp", "Plasma close-up (explanatory graphic, not a measured discharge)"]]
 }

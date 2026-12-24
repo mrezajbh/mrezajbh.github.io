@@ -137,7 +137,7 @@ const projCard=(p,o={})=>`<a class="pc rv" href="project-${e(p.id)}.html" style=
 const famC=f=>`var(--f-${f},var(--t-other))`;
 const envTxt=d=>d.envelope?d.envelope.join(" × ")+" mm":"";
 const dCard=d=>`<a class="dcard rv" href="design-${e(d.id)}.html" style="--c:${famC(d.family)}">
- <span class="pic" style="--k:${(PICS["cad-"+d.id]||["","#c9ced4"])[1]}">${pic("cad",d.id,{alt:`Rendering of the ${d.title} CAD model`,sizes:"(max-width:640px) 92vw, (max-width:1000px) 46vw, 440px"})}<img class="ap" src="assets/img/cad/apart/${e(d.id)}.webp" alt="" width="800" height="600" loading="lazy" decoding="async"></span>
+ <span class="pic" style="--k:${(PICS["cad-"+d.id]||["","#c9ced4"])[1]}">${pic("cad",d.id,{alt:`Rendering of the ${d.title} CAD model`,sizes:"(max-width:640px) 92vw, (max-width:1000px) 46vw, 440px"})}<picture><source type="image/avif" srcset="assets/img/cad/apart/a/${e(d.id)}-600.avif 600w, assets/img/cad/apart/a/${e(d.id)}-900.avif 900w" sizes="(max-width:640px) 92vw, (max-width:1000px) 46vw, 440px"><img class="ap" src="assets/img/cad/apart/${e(d.id)}.webp" alt="" width="800" height="600" loading="lazy" decoding="async"></picture></span>
  <span class="tag"><i></i>${e(FAMILIES[d.family][0])} · ${e(d.year)}</span>
  <h3>${whole(d.title)}</h3><p>${e(d.short)}</p>
  <span class="kind">${e(d.kind)}</span>
@@ -213,7 +213,7 @@ const ROUTE=[["Sirjan","edu",2,"",[.749,.872],[.806,.847],"e lo","s"],["Shiraz",
 const apart=(d,dk)=>{const a=APART[d.id];if(!a)return "";const pic=`assets/apart/${e(d.id)}/`,last=String(a.n-1).padStart(2,"0");
  return `<section class="apart${dk?" dk":""}" id="apart" aria-labelledby="apart-h" style="--bg:${a.bg}"><div class="ap-in">
    <div class="wrap ap-hd"><h2 id="apart-h">Taken apart</h2><p>${a.what?e(a.what)+" ":""}<span class="ap-go">Scroll to separate the parts. </span>Names and sizes come from the CAD files and the key dimensions below.</p></div>
-   <div class="ap-pan"><img class="ap-still" src="${pic}${last}.webp" srcset="${pic}${last}.webp ${a.w}w, ${pic}end.webp ${a.w*1.6}w" sizes="100vw" width="${a.w}" height="${a.h}" alt="Exploded view of the ${e(d.title)} CAD model, with its parts named" loading="lazy" decoding="async">
+   <div class="ap-pan">${a.w>1600?`<picture><source type="image/avif" srcset="${pic}${last}-1200.avif 1200w, ${pic}${last}-2000.avif 2000w, ${pic}end-2880.avif 2880w" sizes="100vw"><img class="ap-still" src="${pic}end.webp" width="${a.w}" height="${a.h}" alt="Exploded view of the ${e(d.title)} CAD model, with its parts named" loading="lazy" decoding="async"></picture>`:`<img class="ap-still" src="${pic}${last}.webp" srcset="${pic}${last}.webp ${a.w}w, ${pic}end.webp ${a.w*1.6}w" sizes="100vw" width="${a.w}" height="${a.h}" alt="Exploded view of the ${e(d.title)} CAD model, with its parts named" loading="lazy" decoding="async">`}
    <div class="ap-l"><ul>${a.lab.map(([n,q,t,s],i)=>`<li class="${s}" style="--i:${i}"><b>${e(n)}${q>1?` <i>× ${q}</i>`:""}</b>${t?`<span>${e(t)}</span>`:""}</li>`).join("")}</ul></div></div>
   </div></section>
   `};
@@ -384,6 +384,8 @@ const R={
    </div>
    <p class="v-hint">Drag to orbit · right-drag or two fingers to pan · scroll to zoom · click a part to select it · double-click to focus</p><p class="v-hint">The surfaces tell the parts apart. Where the design fixes a material, the design notes name it.</p>
   </div></section>
+  ${d.details?`<section class="wrap sec" aria-labelledby="cu-h"><div class="sec-hd"><div><h2 id="cu-h">Close-ups</h2><p>Renderings of my CAD model. ${d.details.some(([,c])=>/\bcut\b/i.test(c))?"Cut faces are orange. ":""}Parts in front are hidden where a picture shows the inside.</p></div></div><div class="renders cu">${d.details.map(([n,c],i)=>{const b=`assets/img/cad/c/${e(d.id)}-${e(n)}`;
+   return `<figure class="rv"><a href="${b}.webp" data-full="${b}-2000.avif"><picture><source type="image/avif" srcset="${[600,900,1200,2000].map(w=>`${b}-${w}.avif ${w}w`).join(", ")}" sizes="${i?"(max-width:799px) 92vw, 28vw":"(max-width:799px) 92vw, 63vw"}"><img src="${b}.webp" alt="${e(c)}" width="1200" height="900" loading="lazy" decoding="async"></picture></a><figcaption>${e(c)}</figcaption></figure>`}).join("")}</div></section>`:""}
   <div class="wrap sec d-body">
    <div class="d-cols">
     <div><h2 class="h-s first">Key dimensions</h2><table class="facts"><tbody>${d.facts.map(([k,v])=>`<tr><th scope="row">${e(k)}</th><td>${e(v)}</td></tr>`).join("")}</tbody></table></div>
@@ -392,7 +394,7 @@ const R={
    ${d.flow?flowChart(d):""}
    ${d.calc?calcBlock(d.calc):""}
    ${d.sources.length?`<h2 class="h-s">${recon?"Source of the reconstruction":"Sources"}</h2><ol class="srcs">${d.sources.map(([t,u])=>`<li><a href="${e(u)}">${e(t)}</a></li>`).join("")}</ol>`:""}
-   ${d.renders.length?`<h2 class="h-s">Renders from the design package</h2><div class="renders n${d.renders.length}">${d.renders.map(([f,c])=>`<figure class="rv"><a href="assets/img/cad/${e(d.id)}/${e(f)}"><img src="assets/img/cad/${e(d.id)}/${e(f)}" alt="${e(c)}" loading="lazy"></a><figcaption>${e(c)}</figcaption></figure>`).join("")}</div>`:""}
+   ${d.renders.length?`<h2 class="h-s">Sheets from the design package</h2><div class="renders n${d.renders.length}">${d.renders.map(([f,c])=>`<figure class="rv"><a href="assets/img/cad/${e(d.id)}/${e(f)}"><img src="assets/img/cad/${e(d.id)}/${e(f)}" alt="${e(c)}" loading="lazy"></a><figcaption>${e(c)}</figcaption></figure>`).join("")}</div>`:""}
    ${d.videos?`<h2 class="h-s">Presentation clips</h2><div class="vids">${d.videos.map(([v,po,c])=>`<figure class="rv"><video src="${e(v)}" poster="${e(po)}" muted loop playsinline preload="none" controls></video><figcaption>${e(c)}</figcaption></figure>`).join("")}</div>`:""}
    <div class="d-end">${sect("Files",`<ul class="outs"><li><a href="${e(d.model.glb)}" download><span>Web 3D model of this design (glTF binary, opens in any glTF viewer)</span><span>Download .glb</span></a></li>${proj?`<li><a href="project-${e(proj.id)}.html"><span>Related project: ${e(proj.title)}</span><span>Open the project</span></a></li>`:""}${lit?`<li><a href="literature.html#${lit[0]}"><span>Key papers on ${lit[1]}</span><span>Open the list</span></a></li>`:""}</ul>`)}</div>
   </div>`;
@@ -462,9 +464,10 @@ function openPics(links,first){
  const move=(thumb,f)=>{if(calm()||!document.startViewTransition)return f();
   im.style.viewTransitionName=lb.open?"":"none";if(!lb.open)thumb.style.viewTransitionName="lbi";
   document.startViewTransition(()=>{f();im.style.viewTransitionName=lb.open?"":"none";thumb.style.viewTransitionName=lb.open?"":"lbi"}).finished.finally(()=>{thumb.style.viewTransitionName=""})};
- const set=k=>{i=(k+n)%n;const a=links[i],t=a.querySelector("img");box.classList.remove("z");im.src=a.href;im.alt=t.alt;
+ const file=a=>a.dataset.full&&/\.avif$/.test(im0.currentSrc)?a.dataset.full:a.href;      // the largest picture, where the browser shows AVIF
+ const set=k=>{i=(k+n)%n;const a=links[i],t=a.querySelector("img");box.classList.remove("z");im.src=file(a);im.alt=t.alt;
   lb.querySelector("p").innerHTML=`${e(a.closest("figure").querySelector("figcaption").textContent)}${n>1?`<small>${i+1} of ${n}</small>`:""}`;formulas(lb.querySelector("p"));
-  if(n>1)for(const d of [1,-1])new Image().src=links[(i+d+n)%n].href};
+  if(n>1)for(const d of [1,-1])new Image().src=file(links[(i+d+n)%n])};
  lb.go=d=>{if(n>1)set(i+d)};
  lb.shut=()=>move(links[i].querySelector("img"),()=>lb.close());
  lb.querySelectorAll('[data-d="1"],[data-d="-1"]').forEach(b=>b.hidden=n<2);

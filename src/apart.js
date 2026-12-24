@@ -1,15 +1,19 @@
 // A CAD design taken apart while the page scrolls: a sequence of studio pictures on a canvas; the parts get their names at the end.
 // site.js writes the section with its last picture and the names; this script adds the movement and sets the names beside their parts.
-// With reduced motion, data saver or a slow line the last picture stands still, with the same names. Pictures: assets/apart/<design>/.
+// With reduced motion, data saver, a slow line or a browser without AVIF the last picture stands still, with the same names.
+// Pictures: assets/apart/<design>/<step>-<width>.avif, 2000 pixels wide, 1200 for phones; the two ends also 2880.
 const NS="http://www.w3.org/2000/svg";
 const clamp=(v,a,b)=>v<a?a:v>b?b:v,part=(p,a,b)=>clamp((p-a)/(b-a),0,1),soft=t=>t*t*(3-2*t);
 
-export function mountApart(root,id,d){
+// can this browser show AVIF? (a picture of 2 by 2 pixels)
+const avif=()=>new Promise(r=>{const i=new Image();i.onload=()=>r(i.width===2);i.onerror=()=>r(false);i.src="data:image/avif;base64,AAAAIGZ0eXBhdmlmAAAAAGF2aWZtaWYxbWlhZk1BMUIAAADrbWV0YQAAAAAAAAAhaGRscgAAAAAAAAAAcGljdAAAAAAAAAAAAAAAAAAAAAAOcGl0bQAAAAAAAQAAAB5pbG9jAAAAAEQAAAEAAQAAAAEAAAETAAAAJQAAAChpaW5mAAAAAAABAAAAGmluZmUCAAAAAAEAAGF2MDFDb2xvcgAAAABqaXBycAAAAEtpcGNvAAAAFGlzcGUAAAAAAAAAAgAAAAIAAAAQcGl4aQAAAAADCAgIAAAADGF2MUOBAAwAAAAAE2NvbHJuY2x4AAEADQAGgAAAABdpcG1hAAAAAAAAAAEAAQQBAoMEAAAALW1kYXQSAAoIGAA2iAhoNCAyFxxHh4Xd0000wsAAAJA1jjx2WQOsIJag"});
+
+export async function mountApart(root,id,d){
   if(!root||!d)return;
   const inn=root.querySelector(".ap-in"),hd=root.querySelector(".ap-hd"),box=root.querySelector(".ap-l"),still=root.querySelector(".ap-still"),ratio=d.w/d.h,n=d.n;
   const svg=document.createElementNS(NS,"svg");svg.setAttribute("aria-hidden","true");box.prepend(svg);
   const labs=[...box.querySelectorAll("li")].map((li,i)=>({li,s:d.lab[i][3],x:d.lab[i][4],y:d.lab[i][5]}));
-  const line=navigator.connection,calm=matchMedia("(prefers-reduced-motion:reduce)").matches||!("IntersectionObserver" in window)||!!line&&(line.saveData||/2g|3g/.test(line.effectiveType||""));
+  const line=navigator.connection,calm=matchMedia("(prefers-reduced-motion:reduce)").matches||!("IntersectionObserver" in window)||!!line&&(line.saveData||/2g|3g/.test(line.effectiveType||""))||d.w>1600&&!await avif();
   let geo=null;
 
   /* ---------- names: one row above and one below the parts, pushed apart until none touches another ---------- */
@@ -30,8 +34,8 @@ export function mountApart(root,id,d){
 
   /* ---------- picture: as wide as the window; on narrow windows larger than the window and moved sideways ---------- */
   const cv=document.createElement("canvas"),ctx=cv.getContext("2d"),pics=new Array(n),big={},strip=(w,h)=>{const c=document.createElement("canvas");c.width=w;c.height=h;return c.getContext("2d",{alpha:false})},wide=strip(48,1),high=strip(1,48);cv.setAttribute("aria-hidden","true");inn.prepend(cv);
-  // a fine grain hides the steps in the soft shades of the backdrop
-  const grain=(()=>{const c=strip(160,160),q=c.createImageData(160,160);for(let i=0;i<q.data.length;i+=4){const r=Math.random();q.data[i]=q.data[i+1]=q.data[i+2]=r<.5?0:255;q.data[i+3]=Math.random()*9}const t=document.createElement("canvas");t.width=t.height=160;t.getContext("2d").putImageData(q,0,0);return ctx.createPattern(t,"repeat")})();
+  // a trace of grain, about one step of brightness, hides the steps in the soft shades of the backdrop
+  const grain=(()=>{const c=strip(160,160),q=c.createImageData(160,160);for(let i=0;i<q.data.length;i+=4){const r=Math.random();q.data[i]=q.data[i+1]=q.data[i+2]=r<.5?0:255;q.data[i+3]=Math.random()*2.4}const t=document.createElement("canvas");t.width=t.height=160;t.getContext("2d").putImageData(q,0,0);return ctx.createPattern(t,"repeat")})();
   root.classList.add("run");
   let cur=0,raf=0,last=-1,then=0;
   function place(){const W=inn.clientWidth,H=inn.clientHeight;if(!W||!H)return;const k=Math.min(2,window.devicePixelRatio||1),top=parseFloat(getComputedStyle(root).getPropertyValue("--hdr"))||0,free=H-top;
@@ -61,10 +65,10 @@ export function mountApart(root,id,d){
   const kick=()=>{if(!raf)raf=requestAnimationFrame(tick)};
 
   /* ---------- loading: both ends, then every fourth, every second, all; phones stop at every second ---------- */
-  function load(){const file=x=>`assets/apart/${id}/${x}.webp`,one=(x,done)=>{const im=new Image();im.decoding="async";im.onload=()=>{(im.decode?im.decode().catch(()=>{}):Promise.resolve()).then(()=>done(im))};im.onerror=()=>done(null);im.src=file(x)};
+  function load(){const pw=geo&&geo.W*geo.k<=1250?1200:2000,file=x=>`assets/apart/${id}/${d.w>1600?(/\d/.test(x)?x+"-"+pw:x+"-2880")+".avif":x+".webp"}`,one=(x,done)=>{const im=new Image();im.decoding="async";im.onload=()=>{(im.decode?im.decode().catch(()=>{}):Promise.resolve()).then(()=>done(im))};im.onerror=()=>done(null);im.src=file(x)};
     const step=geo&&geo.W<900?2:1,order=[0,n-1];for(let g=8;g>=step;g/=2)for(let i=0;i<n;i+=g)if(!order.includes(i))order.push(i);
     let busy=0;const next=()=>{while(busy<5&&order.length){const i=order.shift();busy++;one(String(i).padStart(2,"0"),im=>{busy--;if(im){pics[i]=im;kick()}next()})}
-      if(!busy&&!order.length&&geo&&geo.W*geo.k>1700)for(const [i,x] of [[0,"start"],[n-1,"end"]])if(!big[i])one(x,im=>{if(im){big[i]=im;kick()}})};next()}
+      if(!busy&&!order.length&&geo&&geo.W*geo.k>(d.w>1600?2100:1700))for(const [i,x] of [[0,"start"],[n-1,"end"]])if(!big[i])one(x,im=>{if(im){big[i]=im;kick()}})};next()}
   place();cur=where();draw(cur);new ResizeObserver(()=>{place();kick()}).observe(inn);addEventListener("scroll",kick,{passive:true});
   const start=()=>new IntersectionObserver((e,o)=>{if(e.some(x=>x.isIntersecting)){o.disconnect();load()}},{rootMargin:"900px"}).observe(root);
   document.readyState==="complete"?start():addEventListener("load",start,{once:true})}

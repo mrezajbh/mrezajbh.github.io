@@ -33,7 +33,7 @@ const LOOK={
  "planar-1lmin":[["electrode","copper"]],
  "reverse-vortex-gap":[["cathode","steel"],["swirl","white"],["anode","copper"],["collar","satin"]],
  "three-pass-mw":[["^34_|pellet","pellet"],["waveguide|wr340","brass"],["alumina","white"],["clamp_frame","steel"],["retainer|sleeve","satin"]],
- "mw-co2-plasma":[["baseplate","satin"],["removable sheet","paint"],["waveguide|wr340|circulator|coupler|tuner","brass"],["resonator","copper"],["generator|analyzer cabinet|sheet panel|front kick","paint"],["frame","satin"],["dummy|cooler|coolant","blue"],["potting","bone"],["fibers","orange"],["pump|filter","dark"]],
+ "mw-co2-plasma":[["sample bypass","steel"],["baseplate","satin"],["removable sheet","paint"],["waveguide|wr340|circulator|coupler|tuner","brass"],["resonator","copper"],["generator|analyzer cabinet|sheet panel|front kick","paint"],["frame","satin"],["dummy|cooler|coolant","blue"],["potting","bone"],["fibers","orange"],["pump|filter","dark"]],
  "tubular-dbd":[["inserted","pfa"],["","resin"]]};   // the adapters are printed resin parts for a quartz tube
 const lookOf=id=>{const T=[...(LOOK[id]||[]),...COMMON].map(([r,m])=>[new RegExp(r,"i"),MATS[m]]);return n=>(T.find(t=>t[0].test(n))||[0,MATS.steel])[1]};
 
