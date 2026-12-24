@@ -3,7 +3,7 @@ export const HEAT=["Wood and peat stoves","Coal stoves","Oil burners","Gas boile
 export const WORK=["Mills, wood for steam","Steam engines","Electric motors, coal for steam","Electric motors, oil for steam","Electric motors, gas for steam","Electric motors, wood for steam","All electric"];
 export const TRAVEL=["Horses","Steam trains","Petrol cars and trains","Petrol cars, electric trains","Electric cars, diesel lorries","All electric"];
 export const INSUL=["As built","First step","Second step","Third step","Fourth step"];
-export const GROW=["Wait","One step: 10 years","Two steps: 20 years"];
+export const GROW=["Wait","One step: 10 years","Two steps: 20 years","Catch up with the time"];
 // [name, short name, what it does]
 export const PLANT={
  watermill:["Water mills","Water mill","Work for the mills of the farms, from streams. Denmark has few streams with enough fall."],

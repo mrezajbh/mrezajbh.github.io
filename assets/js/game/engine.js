@@ -67,6 +67,7 @@ export const pioneers=(s,t)=>TECH.map((x,i)=>i).filter(i=>!s.pio[i]&&t<TECH[i][2
 const LIFE=KINDS.map(k=>Array.isArray(G.plant[k].life)?G.plant[k].life:Array(N).fill(G.plant[k].life));
 const OM=KINDS.map(k=>Array.isArray(G.plant[k].om)?G.plant[k].om:Array(N).fill(G.plant[k].om));
 export const standing=(s,k,a,t)=>{let c=0;const o=(k*A+a)*N;for(let b=0;b<=t;b++)if(s.built[o+b]&&t-b<LIFE[k][b])c+=s.built[o+b];return c};
+export const lives=(s,k,a,b,t)=>b<=t&&t-b<LIFE[k][b]?s.built[(k*A+a)*N+b]:0;      // GW of the plants of decade b that still stand
 export const unitOf=(k,a,t)=>{const u=G.unit[KINDS[k]][a];return u.length>1?u[t]:u[0]};
 // An empty plan keeps every choice and builds nothing: {pio, h, w, r, i, d, link, n[kind*A+area] = units to build, below zero = units to close, oldest first}
 export const plan=s=>({pio:-1,h:s.h.slice(),w:s.w.slice(),r:s.r.slice(),i:s.i.slice(),d:s.d.slice(),link:s.link.slice(),n:new Int16Array(NK*A)});
@@ -120,7 +121,7 @@ export function step(S,P){
   // purse and growth asked for
   const from=S.clock,to=new Float64Array(A),mid=new Float64Array(A);let purse=0,grow=0;
   for(let a=0;a<A;a++){
-    to[a]=Math.max(from[a],Math.min(from[a]+10*s.d[a],y0+10+AHEAD,LAST));mid[a]=(from[a]+to[a])/2;
+    const go=s.d[a]===3?Math.min(20,Math.max(10,y0+10-from[a])):10*s.d[a];to[a]=Math.max(from[a],Math.min(from[a]+go,y0+10+AHEAD,LAST));mid[a]=(from[a]+to[a])/2;
     const i=income(from[a])*people[a]*10;purse+=LAW*i;const second=(to[a]-from[a])/10-1;if(second>0)grow+=second*invest(from[a])*i;
   }
   const have=purse;let fixed=grow;                                  // Rule: what is not spent stays with the people, nothing is saved or borrowed

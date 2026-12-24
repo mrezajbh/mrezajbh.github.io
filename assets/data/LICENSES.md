@@ -148,7 +148,7 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 - Municipalities: DAGI, Danish Agency for Climate Data, copy at https://github.com/Neogeografen/dagi. Neighbour countries: Natural Earth, public domain
 - People of each area: Kontur Population, https://data.humdata.org/dataset/kontur-population-dataset, CC BY 4.0
 - Wind of each area: NASA POWER (MERRA-2), https://registry.opendata.aws/nasa-power/
-- Changes: municipalities joined to 13 areas and their borders made simpler; land cover, heights and sea floor drawn as a picture with light and shade; towns, plants and cables are illustrations. The water power of an area is computed from the heights alone.
+- Changes: municipalities joined to 13 areas and their borders made simpler; land cover, heights and sea floor drawn as a picture with light and shade; towns, plants and cables are illustrations. The 3D map (`assets/models/denmark-1.bin`, `assets/img/game/world`) is made from the same data; its streets, railways, farms and ship routes are drawn by a program. The water power of an area is computed from the heights alone.
 
 ## Records of papers
 

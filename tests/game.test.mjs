@@ -10,6 +10,9 @@ import * as L from "../assets/js/game/policy.js";
 import * as C from "../assets/js/game/code.js";
 import * as W from "../assets/js/game/names.js";
 import {NEWS} from "../assets/js/game/news.js";
+import {STORY, LAST} from "../assets/js/game/story.js";
+import {ROLES, make, keep, search, solve, complete} from "../assets/js/game/council.js";
+import {look} from "../assets/js/game/look.js";
 import {played} from "./game-checks.mjs";
 import * as T from "../tools/game/trees.mjs";
 import * as S from "../tools/game/lessons.mjs";
@@ -45,7 +48,7 @@ test("a later start holds the same Denmark as the plan 'as Denmark did', and its
 });
 test("broken texts are refused", () => {
   const s = E.start();
-  for (const x of ["A", "AAA", "AAAAA", "AA!A", "zzzz", "_9AA", "OAAB", "/TAB", "_TAJ", "_UAH", "_VAG", "_WAF", "_XAD", "AZB_", "MYAB"]) assert.throws(() => C.decodeTurn(s, x), undefined, x);
+  for (const x of ["A", "AAA", "AAAAA", "AA!A", "zzzz", "_9AA", "OAAB", "/TAB", "_TAJ", "_UAH", "_VAG", "_WAF", "_XAE", "AZB_", "MYAB"]) assert.throws(() => C.decodeTurn(s, x), undefined, x);
   assert.throws(() => C.replay(Array(21).fill("").join(".")));
 });
 test("every saved game is short enough for the database and uses its letters only", () => {
@@ -98,4 +101,53 @@ test("every choice, plant and technology has its words, every plant its picture,
   assert.ok(KINDS.every(k => W.PLANT[k]?.length === 3)); assert.ok(E.TECH.every(([id, a, b]) => W.TECHS[id] && a >= 0 && a <= b && b < N));
   for (const [t, l] of Object.entries(NEWS)) for (const [x, u] of l) assert.ok(+t < N && /^\S.*\.$/.test(x) && /^https:\/\//.test(u), x);
   const pic = n => fs.existsSync(new URL(`../assets/img/game/${n}`, import.meta.url)); for (const d of ["", "n"]) for (const e of ["avif", "webp"]) { for (let i = 0; i < 7; i++) assert.ok(pic(`town${i}${d}.${e}`)); for (const x of ["plants", "rotors", "towns"]) assert.ok(pic(`${x}${d}.${e}`)); for (const w of [1200, 2400]) assert.ok(pic(`map${d}-${w}.${e}`)); }
+});
+// ---------- the story and the council
+const real = to => { let s = E.start(); while (s.t < to) s = E.step(s, L.history(s)); return s; };
+test("every decade has its letter: a thing with a picture, three choices, a place on the map and facts with a source", () => {
+  assert.equal(STORY.length, N); const pic = n => ["avif", "webp"].every(e => fs.existsSync(new URL(`../assets/img/game/chest/${n}.${e}`, import.meta.url)));
+  for (let t = 0, s = E.start(); t < N; s = E.step(s, L.history(s)), t++) {
+    const x = STORY[t], b = typeof x.text === "function" ? x.text(s) : x.text, O = x.opts(s), all = [x.thing, x.who, x.role, x.ask, b, ...(t ? [x.open(s)] : []), ...O.flatMap(o => [o.n, o.s])];
+    assert.ok(pic(x.pic), x.pic); assert.ok(x.at >= 0 && x.at < A); assert.ok(x.ask.endsWith("?")); assert.equal(O.length, 3); assert.equal(new Set(O.map(o => o.n)).size, 3);
+    assert.ok(all.every(w => typeof w === "string" && w.trim().length > 2 && !/[\u2013\u2014]|undefined|NaN/.test(w)), "words of " + t); const n = b.split(/\s+/).length; assert.ok(n >= 50 && n <= 95, `${t}: ${n} words`);
+    assert.ok(x.true.length && x.true.every(([f, u]) => /^\S.*\.$/.test(f) && /^https:\/\/\S+$/.test(u)), "sources of " + t); assert.equal(!!x.dream, t >= 18);
+  }
+  assert.ok(pic(LAST.pic));
+});
+test("each choice of a letter changes the plan as it says, and the plan can be played", () => {
+  let s = E.start();
+  for (let t = 0; t < N; t++) {
+    const plans = STORY[t].opts(s).map(o => { const x = make(s, keep(s), o.fix); if (o.fix && o.fix.pio !== undefined) assert.equal(x.plan.pio, o.fix.pio); assert.ok(x.state.t === t + 1 && Number.isFinite(x.state.last.co2.net)); return C.encodeTurn(s, x.plan, false); });
+    assert.equal(new Set(plans).size, 3, `the choices of ${1850 + 10 * t} do the same`); s = E.step(s, L.history(s));
+  }
+});
+test("the council: plans inside the budget with growing towns, the cheapest from the treasurer and the cleanest from the forester, and they survive as text", () => {
+  for (const t of [0, 8, 12]) {
+    const s = real(t), b = Object.fromEntries(ROLES.map(who => [who, solve(s, null, who)])), bill = x => x.state.last.ask / x.state.last.purse;
+    for (const who of ROLES) { const x = b[who]; assert.ok(x.fine, `${who} ${t}`); assert.ok(x.R.ask <= x.R.purse * 1.0001); const p = C.decodeTurn(s, C.encodeTurn(s, x.plan, false)), y = E.step(s, p).last; assert.ok(near(y.co2.net, x.R.co2.net, 1e-6) && near(y.ask, x.R.ask, 1e-6), "the text gives another plan"); }
+    assert.ok(bill(b.treasurer) <= bill(b.forester) + 1e-9, "treasurer " + t); assert.ok(b.forester.R.co2.net <= b.treasurer.R.co2.net + 1e-9, "forester " + t);
+  }
+});
+test("the search of the council can be read step by step and never gets worse", () => {
+  const s = real(3), g = search(s, STORY[3].opts(s)[0].fix, "engineer"); let last = Infinity, n = 0;
+  for (const b of g) { assert.ok(b.score <= last + 1e-9); last = b.score; if (++n > 400) break; } assert.ok(n > 15);
+  const e = solve(s, null, "engineer", 1); assert.ok(e.plan && complete(s, e, null).plan.pio >= -1);
+});
+test("the 3D map can show every decade of the real path and of the best game: ages, plants and flows are numbers", () => {
+  const J = JSON.parse(fs.readFileSync(new URL("../assets/data/game-lessons.json", import.meta.url), "utf8"));
+  for (const plan of [s => L.history(s), s => C.decodeTurn(s, J.full.best.g.split(".")[s.t])]) for (let s = E.start(); s.t < N;) {
+    s = E.step(s, plan(s)); const v = look(s, s.t - 1, s.last); assert.equal(v.areas.length, A); for (const a of v.areas) assert.ok(a.age >= 0 && a.age <= 6 && a.light >= 0 && a.light <= 1.5, JSON.stringify(a).slice(0, 80));
+    assert.ok([...v.flows].every(Number.isFinite) && v.green >= 0 && v.green <= 1);
+  }
+});
+test("a town that is behind can catch up with the time, at the same price for a year as any other growth", () => {
+  let s = E.start(); const slow = E.plan(s); slow.d.fill(0); s = E.step(s, slow); assert.ok(s.clock.every(c => c === 1850));
+  const asks = d => { const P = L.history(s); P.d.fill(d); return E.step(s, P); }, one = asks(1), up = asks(3), two = asks(2);
+  assert.ok(near(one.last.area[0].asked, 1860, 1e-9) && near(up.last.area[0].asked, 1870, 1e-9) && near(up.last.cost.grow, two.last.cost.grow, 1e-9) && up.last.cost.grow > 0 && one.last.cost.grow === 0);
+  const r = real(5), P = E.plan(r), Q = E.plan(r); P.d.fill(1); Q.d.fill(3); assert.deepEqual([...E.step(r, P).clock], [...E.step(r, Q).clock], "a town that is not behind takes one step");
+  assert.equal(C.decodeTurn(r, C.encodeTurn(r, Q, false)).d[4], 3);
+});
+test("the council brings towns that stayed behind back to their time when the budget allows it", () => {
+  const s = E.copy(real(7)); s.clock = s.clock.map(c => c - 2); const x = solve(s, null, "engineer");
+  assert.ok(x.fine && x.R.cost.grow > 0 && x.state.clock.every(c => c > 1929.9), [...x.state.clock].map(c => c.toFixed(1)).join(" "));
 });

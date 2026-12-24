@@ -24,7 +24,7 @@ export function decodeTurn(s,text){
     if(k===PIO){if(v>=E.TECH.length)throw new Error("technology");P.pio=v;continue}
     if(k===LINK){if(w<13||w-13>=P.link.length||v>1)throw new Error("cable");P.link[w-13]=v;continue}
     const L=w===EVERY?[...Array(A).keys()]:w<A?[w]:null;if(!L)throw new Error("area");
-    if(k>=19&&k<24){const q=SET[k-19],max=[E.HEAT.length,E.WORK.length,E.TRAVEL.length,E.INSUL.length,3][k-19];if(v>=max)throw new Error("choice");for(const a of L)P[q][a]=v;continue}
+    if(k>=19&&k<24){const q=SET[k-19],max=[E.HEAT.length,E.WORK.length,E.TRAVEL.length,E.INSUL.length,4][k-19];if(v>=max)throw new Error("choice");for(const a of L)P[q][a]=v;continue}
     const kind=k>=CLOSE?k-CLOSE:k;if(kind>=NK)throw new Error("kind");for(const a of L)P.n[kind*A+a]=k>=CLOSE?-v:v;
   }
   P.helped=helped;return P;

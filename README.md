@@ -7,7 +7,7 @@ Personal website of Mohammadreza Jahanbakhsh. Static site on GitHub Pages. Page 
 - `about.html`, `research.html`, `projects.html`, `publications.html`, `contact.html`. The wall at the top of `research.html` shows one picture for each article, preprint and code release and rearranges them by year, theme or kind (`output()` in `assets/js/site.js`); papers stand in the year they are cited with, code in the year of its first commit.
 - `project-<project id>.html`: one page per project, filled from data (`project.html?id=<project id>` forwards to it)
 - `literature.html`: three interactive charts of published data (CO₂ plasma results, CO₂-to-methanol catalysts, a year of wind and solar power by the hour), key papers by topic, and open datasets. A visitor can add a result of their own to the first two charts
-- `game.html`: "Mill to Molecule", a strategy game on the map of Denmark from 1850 to 2050; `game-lessons.html`: what the games of computer players and of visitors teach (see "The game")
+- `game.html`: "Mill to Molecule", a strategy game on a living 3D map of Denmark from 1850 to 2050, with a chest of twenty letters; `game-lessons.html`: what the games of computer players and of visitors teach (see "The game")
 - `cv.html`: the full printable CV (ATS-friendly)
 - `designs.html`: the CAD lab, a line-up of all reactor designs at one scale and a card for each
 - `design-<design id>.html`: interactive CAD viewer for one design (parts tree, explode, section, X-ray, notes, dimensions, versions); `design.html?id=<design id>` forwards to it
@@ -69,6 +69,7 @@ npm i esbuild three@0.187.0
 npx esbuild src/cad.js --bundle --format=esm --minify --target=es2020 --outfile=assets/js/cad.js
 npx esbuild src/plant.js --bundle --format=esm --minify --target=es2020 --outfile=assets/js/plant.js
 npx esbuild src/apart.js --bundle --format=esm --minify --target=es2020 --outfile=assets/js/apart.js
+npx esbuild src/world/index.js --bundle --format=esm --minify --target=es2020 --define:DEBUG=false --outfile=assets/js/game/world.js
 ```
 
 ## Process bench
@@ -142,7 +143,12 @@ Rule for every tool: equations and data come from a source that is named on the 
 - `engine.js`: `start()`, `step(state, plan)` for one decade, `result(state)`. There is no chance in it: the same plans give the same game.
 - `policy.js`: the plan of the real Denmark for each decade (`history`) and the adviser. `code.js`: a game as a short text (four characters for each choice), checked when it is read. `names.js`, `news.js`: words, and what really happened in each decade.
 - `shares.js`: how far each choice went in a game, by era or by decade. The end of a game and the program that learns use the same file. `strips.js` shows these shares beside those of the best game.
-- `ui.js`, `map.js`, `charts.js`, `store.js`: the page. `store.js` keeps an unfinished game in the browser and sends a finished one only when the visitor presses "Save my game".
+- `story.js`: the twenty letters of the chest, one for each decade: the thing (picture in `assets/img/game/chest`), the text, three choices and what each one fixes in the plan, and the true facts with their sources. The family is invented, the page says so.
+- `council.js`: the three advisers. Each one searches for a plan by playing the decade and the next one in the engine and changing one thing at a time; `guide.js` holds the first try, taken from the best games of the computer players. `ask.js` runs the search in workers (`council-worker.js`), or in short pieces on the page.
+- `ui.js`: opens the game over the whole window, follows the clicks and plays. `state.js`: what is played and planned. `views.js`: what the panel shows. `stage.js`: the map and the names of the towns; it loads the living 3D map (`world.js`, built from `src/world`) or, where the browser cannot draw it, the still map (`flat.js`, `map.js`). `look.js` says what of a game the 3D map shows.
+- `charts.js`, `icons.js`, `fmt.js`, `store.js`: charts, icons, numbers, and the storage. `store.js` keeps an unfinished game in the browser and sends a finished one only when the visitor presses "Save my game".
+
+`assets/models/denmark-1.bin` holds the 3D map (relief, coast, roads, places, 90 small models, gzip-compressed), `assets/img/game/world` its colours. They come from the same open data as the still map.
 
 Saved games go to a Cloud Firestore database in the Netherlands: a time, a version and the text of the game, no name. Its rules let anyone add and read games, but not change or delete one. The pages never read the database.
 

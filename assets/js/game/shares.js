@@ -33,7 +33,7 @@ export const LIST=[
  ["store",6,"CO₂ into the ground, for each person",14,R=>-R.co2.stored/R.pop,"t"],
  ["trees",6,"New forest, as a part of the free land",0,(R,P,s)=>stand(s,"forest",R.t)/sum(E.POT.map(x=>x.forest)),"%"],
  ["pio",7,"Pioneer technologies",0,(R,P)=>P.pio>=0?1:0,"%"],
- ["steps",7,"Steps of growth",0,(R,P)=>sum(Array.from(P.d,(d,a)=>d*R.area[a].people))/R.pop,"step"],
+ ["steps",7,"Steps of growth",0,(R,P)=>sum(Array.from(P.d,(d,a)=>(d===3?1:d)*R.area[a].people))/R.pop,"step"],
  ["use",7,"Power used by each person",3,R=>R.el/R.pop,"MWh",1],
  ["spare",7,"Wind and sun power that nobody uses",4,R=>{const p=R.power,m=p.wind+p.sea+p.sun;return m>1e-9?Math.min(1,p.cur/m):0},"%",1],
  ["share",7,"Income spent on energy",0,R=>R.share,"%",1]
