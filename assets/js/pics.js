@@ -80,4 +80,12 @@ export const PICS={"plasma-co2-methanol":["#5f376d","#562168","#5f276f"],
 "cad-tubular-dbd":["#2e5b91","#6287b7","#849ab8"],
 "co2-hydrogen-sequence-model":["#325d55","#216158","#07655b"],
 "pem-electrolyzer-adaptive-mesh":["#0f4c8e","#034d93","#0b589e"],
-"mea-ion-speciation":["#15544c","#0f5d53","#06685e"]};
+"mea-ion-speciation":["#15544c","#0f5d53","#06685e"],
+"co2-splitting-dbd-open-gap":["#54395b","#532560","#6d317d"],
+"co2-splitting-foam-packing":["#623d70","#572269","#652975"],
+"equipment-cost-ipom-process":["#823727","#903926","#973312"],
+"plasma-ammonia-equipment-sizing":["#5f396d","#58226a","#672b78"],
+"plasma-methanol-cogeneration-code":["#542c64","#58266a","#652a75"],
+"price-responsive-market-clearing":["#9f6e37","#af7101","#c38620"]};
+// the close-ups of the projects (assets/img/pj/n) and the colour that stands there until the picture is loaded
+export const NEAR={};

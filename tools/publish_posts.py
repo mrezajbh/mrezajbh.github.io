@@ -177,6 +177,15 @@ def photo(pic, sizes=None, alt="", load=LAZY):
     return f'<picture>{source}<img src="{big if sizes else small}"{many} alt="{alt}" {size}{load} decoding="async"></picture>'
 
 
+def see_all(pic, title):
+    """The label of the picture in a header: site.js opens the whole picture full screen; without scripts the link opens the file."""
+    label = pic[2] if pic[2] == "Illustration" else "Rendering of my CAD model"
+    folder, name = re.match(r"(assets/img/(?:pj|cad))/(?:s|thumbs)/(.+)\.webp$", pic[0]).groups()
+    icon = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M9.6 2.5h3.9v3.9M13.5 2.5 9.4 6.6M6.4 13.5H2.5V9.6M2.5 13.5l4.1-4.1"/></svg>'
+    return (f'<a class="what" href="{pic[1]}" data-full="{folder}/a/{name}-{WIDTHS[-1]}.avif" data-cap="{esc(label + ": " + title)}">{label}'
+            f'<span class="vh">: show the whole picture</span>{icon}</a>')
+
+
 def whole(title):
     """A title in which a short word with hyphens stays on one line (class nb, wide screens only), an article with its noun and a number with its unit."""
     t = re.sub(r"[\w₂]+(?:-[\w₂]+)+", lambda m: f'<span class="nb">{m[0]}</span>' if len(m[0]) <= 18 else m[0], esc(title))
@@ -300,7 +309,7 @@ def post_page(p, older, newer, hdr, ftr):
                 f'{"Open it in 3D" if pic[3].startswith("design-") else "Open the project page"}</a></div>\n') if pic[3] else ""
         out.append(f'<header class="band{" d-hd" if cad else ""}{" dk" if cad and dark else ""} post-hd"{shades(pic[4])}>\n'
                    f'<div class="shot">{photo(pic, "(max-width:860px) 100vw, 66vw", esc(pic[2] if pic[2] != "Illustration" else "Illustration: " + p["title"]), HIGH)}</div>\n'
-                   f'<div class="wrap in"><div class="txt">\n {text}{more}</div>{"" if cad else f"""<p class="what">{esc(pic[2])}</p>"""}</div></header>\n')
+                   f'<div class="wrap in"><div class="txt">\n {text}{more}</div>{see_all(pic, p["title"])}</div></header>\n')
     else:
         out.append(f'<header class="page-hd post-hd"><div class="wrap">\n {text}</div></header>\n')
     out.append('<div class="wrap sec post-body">\n')

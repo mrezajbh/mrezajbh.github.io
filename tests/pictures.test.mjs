@@ -31,7 +31,7 @@ function width(f) {
 test("pictures: every file of assets/ that a page names exists", () => {
   const missing = [];
   for (const p of pages) {
-    const html = read(p), names = [...attrs(html, "src"), ...attrs(html, "href"), ...attrs(html, "poster"), ...attrs(html, "content"), ...sets(html).map(x => x[0])]
+    const html = read(p), names = [...attrs(html, "src"), ...attrs(html, "href"), ...attrs(html, "data-full"), ...attrs(html, "poster"), ...attrs(html, "content"), ...sets(html).map(x => x[0])]
       .map(u => u.startsWith(SITE) ? u.slice(SITE.length) : u).filter(u => u.startsWith("assets/")).map(u => u.split(/[?#]/)[0]);
     for (const f of new Set(names)) if (!fs.existsSync(at(f))) missing.push(p + ": " + f);
   }
