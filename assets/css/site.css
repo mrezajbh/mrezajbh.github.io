@@ -148,7 +148,7 @@ a:hover>.pic img,a:focus-visible>.pic img{transform:scale(1.035)}
 .dcard .kind{font-size:14px;color:var(--dim)}
 /* pointing at a design takes it apart */
 .dcard .ap{display:none}
-@media(hover:hover){.dcard .ap{display:block;position:absolute;inset:0;opacity:0;transition:opacity .4s ease,transform .7s cubic-bezier(.2,.7,.2,1)}.dcard:hover .ap,.dcard:focus-visible .ap{opacity:1}}
+@media(hover:hover){:is(.dcard,.pc) .ap{display:block;position:absolute;inset:0;opacity:0;transition:opacity .4s ease,transform .7s cubic-bezier(.2,.7,.2,1)}.dcard:is(:hover,:focus-visible) .ap,.pc:is(:hover,:focus-visible) .ap.ok{opacity:1}}
 .dcard .meta{display:flex;flex-wrap:wrap;gap:2px 18px;font-size:14.5px;font-weight:560}
 .more-pj{margin:clamp(22px,2.6vw,32px) 0 0}
 

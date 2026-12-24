@@ -5,6 +5,7 @@
 //    picks the right one for the screen. The widths are read from the files themselves.
 // 3. The home page's model: its viewer finds its geometry and its maps.
 // 4. Posts about a CAD design: posts/pictures.json names a close-up that the design has, and the post shows it with the caption of the design page.
+// 5. Second pictures of the projects: the script fetches some of them only when they are needed (a card under the pointer), so no page names them. Every project in the table NEAR has all its files.
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
@@ -71,4 +72,17 @@ test("posts about a CAD design: the second picture is a close-up of that design,
     assert.equal(m[1], `assets/img/cad/c/${id}-${view}.webp`);
     assert.equal(m[2].replace(/<\/?sub>/g, ""), esc(found[1]));
   }
+});
+
+test("second pictures: every project in the table has its files, and the bands of the research page have one", async () => {
+  const { NEAR } = await import("../assets/js/pics.js"), names = Object.keys(NEAR), dir = "assets/img/pj/n/";
+  assert.ok(names.length > 0);
+  for (const id of names) {
+    assert.ok(fs.existsSync(at(`project-${id}.html`)), id + ": no such project page");
+    assert.equal(width(`${dir}${id}.webp`), 1200);
+    for (const w of [700, 1200, 1800, 2560]) assert.equal(width(`${dir}${id}-${w}.avif`), w, `${id}, ${w}`);
+  }
+  const band = read("assets/js/site.js").match(/const BAND=\{(.*?)\}/)[1].match(/"[^"]+"/g).map(s => s.slice(1, -1));
+  assert.equal(new Set(band).size, 5);
+  for (const id of band) assert.ok(NEAR[id], id + ": the band of a theme has no second picture");
 });
