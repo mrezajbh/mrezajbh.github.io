@@ -126,7 +126,9 @@ const ARR='<svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="c
    Projects: assets/img/pj (a/<id>-<width>.avif, <id>.webp, s/<id>.webp), CAD designs: assets/img/cad (a, shot, thumbs).
    PICS holds the backdrop colours, so the frame has the right colour before the picture loads */
 const PIC_W=[600,900,1200,2000];
-const pic=(dir,id,o={})=>{const n=e(id),cad=dir==="cad",z=` sizes="${o.sizes||"(max-width:700px) 92vw, 420px"}"`,a=`assets/img/${dir}/a/${n}-`,big=`assets/img/${cad?"cad/shot":"pj"}/${n}.webp`,small=`assets/img/${cad?"cad/thumbs":"pj/s"}/${n}.webp`,sw=cad?800:600;
+// the widths in which the pictures stand, measured on the page: the browser chooses the file by them (card in a list, large card of the home page, head of a page, picture of a row, card of a design)
+const W_CARD="(max-width:735px) 92vw, (max-width:1125px) 46vw, 410px",W_BIG="(max-width:845px) 92vw, (max-width:1285px) 46vw, 410px",W_HEAD="(max-width:860px) 100vw, (max-width:1185px) 86vw, (max-width:1535px) 1014px, (max-width:1788px) 66vw, 1180px",W_ROW="(max-width:560px) 92vw, (max-width:860px) 200px, 300px",W_DES="(max-width:602px) 92vw, (max-width:925px) 46vw, (max-width:1255px) 30vw, 300px";
+const pic=(dir,id,o={})=>{const n=e(id),cad=dir==="cad",z=` sizes="${o.sizes||W_CARD}"`,a=`assets/img/${dir}/a/${n}-`,big=`assets/img/${cad?"cad/shot":"pj"}/${n}.webp`,small=`assets/img/${cad?"cad/thumbs":"pj/s"}/${n}.webp`,sw=cad?800:600;
  return `<picture><source type="image/avif" srcset="${o.thumb?`${a}600.avif`:PIC_W.map(w=>`${a}${w}.avif ${w}w`).join(", ")}"${o.thumb?"":z}><img${o.cls?` class="${o.cls}"`:""} src="${o.thumb?small:big}"${o.thumb?"":` srcset="${small} ${sw}w, ${big} 1200w"${z}`} alt="${e(o.alt||"")}" width="${o.thumb?sw:1200}" height="${o.thumb?sw*3/4:900}"${o.now?' fetchpriority="high"':o.soon?"":' loading="lazy"'} decoding="async"></picture>`};
 const pjImg=(id,o)=>pic("pj",id,o),pjT=(id,o={})=>pic("pj",id,{thumb:true,...o});
 const kOf=id=>PICS[id]?`--k:${PICS[id][1]}`:"";
@@ -143,7 +145,7 @@ const projCard=(p,o={})=>`<a class="pc rv" href="project-${e(p.id)}.html" style=
 const famC=f=>`var(--f-${f},var(--t-other))`;
 const envTxt=d=>d.envelope?d.envelope.join(" × ")+" mm":"";
 const dCard=d=>`<a class="dcard rv" href="design-${e(d.id)}.html" style="--c:${famC(d.family)}">
- <span class="pic" style="--k:${(PICS["cad-"+d.id]||["","#c9ced4"])[1]}">${pic("cad",d.id,{alt:`Rendering of the ${d.title} CAD model`,sizes:"(max-width:640px) 92vw, (max-width:1000px) 46vw, 440px"})}<picture><source type="image/avif" srcset="assets/img/cad/apart/a/${e(d.id)}-600.avif 600w, assets/img/cad/apart/a/${e(d.id)}-900.avif 900w" sizes="(max-width:640px) 92vw, (max-width:1000px) 46vw, 440px"><img class="ap" src="assets/img/cad/apart/${e(d.id)}.webp" alt="" width="800" height="600" loading="lazy" decoding="async"></picture></span>
+ <span class="pic" style="--k:${(PICS["cad-"+d.id]||["","#c9ced4"])[1]}">${pic("cad",d.id,{alt:`Rendering of the ${d.title} CAD model`,sizes:W_DES})}<picture><source type="image/avif" srcset="assets/img/cad/apart/a/${e(d.id)}-600.avif 600w, assets/img/cad/apart/a/${e(d.id)}-900.avif 900w" sizes="${W_DES}"><img class="ap" src="assets/img/cad/apart/${e(d.id)}.webp" alt="" width="800" height="600" loading="lazy" decoding="async"></picture></span>
  <span class="tag"><i></i>${e(FAMILIES[d.family][0])} · ${e(d.year)}</span>
  <h3>${whole(d.title)}</h3><p>${e(d.short)}</p>
  <span class="kind">${e(d.kind)}</span>
@@ -162,7 +164,7 @@ const DOI="https://doi.org/",GH="https://github.com/mrezajbh/",OWN={[DOI+"10.213
  [DOI+"10.1021/acs.energyfuels.0c02116"]:"co2-splitting-dbd-open-gap",[DOI+"10.1016/j.jcou.2020.101398"]:"co2-splitting-foam-packing",[GH+"IPOM_IJHE"]:"equipment-cost-ipom-process",[GH+"ECM_plama_ammonia"]:"plasma-ammonia-equipment-sizing",[GH+"ECM_methanol"]:"plasma-methanol-cogeneration-code",[GH+"mrezajbh/blob/main/README_v3.md"]:"price-responsive-market-clearing"};
 const picOf=u=>OWN[u]||(listedIn(u)||{}).id;
 const projLink=j=>j?`<a class="pj" href="project-${e(j.id)}.html">Project: ${e(j.title)}</a>`:"";
-const rowPic=(id,to)=>id?`<a class="pic" href="${e(to)}" tabindex="-1" aria-hidden="true" style="${kOf(id)}">${pjT(id)}</a>`:"";
+const rowPic=(id,to)=>id?`<a class="pic" href="${e(to)}" tabindex="-1" aria-hidden="true" style="${kOf(id)}">${pjImg(id,{sizes:W_ROW})}</a>`:"";
 const refRow=(yr,ti,au,vn,kr,doi)=>{const j=projOf(doi),u="https://doi.org/"+doi;return `<div class="row rv"><span class="yr">${e(yr)}</span><div><span class="ti">${e(ti).replace(/\w+–\w+/g,`<span class="nb">$&</span>`)}</span><span class="au">${bold(au)}</span><span class="vn">${vn}<a href="https://doi.org/${e(doi)}">doi:${e(doi)}</a></span>${kr?`<span class="kr">${e(kr)}</span>`:""}${j?`<span class="lks">${projLink(j)}${toolLink(j)}</span>`:""}</div>${rowPic(picOf(u),j?`project-${j.id}.html`:u)}</div>`};
 const pubRow=p=>refRow(p[4],p[0],p[1],`<i>${e(p[2])}</i><span>${e(p[3])}</span>`,p[8],p[5]);
 const preRow=p=>refRow(p[2],p[0],p[1],"<i>SSRN</i>",p[6],p[3]);
@@ -277,15 +279,15 @@ function wireCalc(k){const c=CALC[k],el=document.querySelector(".calc");
 // the picture of each theme (home tiles, heads of the research page)
 const FACE={plasma:"plasma-co2-methanol",h2:"pem-electrolyzer-gas-crossover-julia",co2:"co2-absorption-amines-hysys",proc:"methane-partial-oxidation-hydrogen-co2",energy:"e-methanol-denmark-optimization"};
 // the head of a theme: its picture on the backdrop colour, its name and one line below it (research page, literature page)
-const themeHead=(t,id,line,{h="h2",cls="",sizes="(max-width:860px) 100vw, 66vw"}={})=>{const K=PICS[id]||[];
+const themeHead=(t,id,line,{h="h2",cls="",sizes="(max-width:860px) 92vw, (max-width:1285px) 60vw, 760px"}={})=>{const K=PICS[id]||[];
  return `<header class="band area-hd${cls}" style="--k0:${K[0]};--k1:${K[1]};--k2:${K[2]}"><div class="shot">${pjImg(id,{sizes})}</div><div class="in"><div class="txt"><${h}>${e(TOP[t][0])}</${h}><p>${line}</p></div></div></header>`};
 const sect=(h,b,fig="")=>`<section class="sect">${fig?`<div class="sh"><h2>${h}</h2>${fig}</div>`:`<h2>${h}</h2>`}<div>${b}</div></section>`;
 const soon=(x,f)=>"IntersectionObserver" in window?new IntersectionObserver((q,o)=>{if(q.some(z=>z.isIntersecting)){o.disconnect();f()}},{rootMargin:"500px 0px"}).observe(x):f();   // f runs once, shortly before x comes into view
 const R={
  home(){
   $("#stats").innerHTML=stats();
-  $("#themes").innerHTML=Object.keys(FACE).map((t,i)=>`<a class="tile rv" href="research.html#${t}" style="${kOf(FACE[t])}">${pjImg(FACE[t],{sizes:i<2?"(max-width:1000px) 100vw, 860px":"(max-width:620px) 100vw, (max-width:1000px) 60vw, 600px"})}<h3>${e(TOP[t][0])}</h3><span>${themeCount(t)} outputs: articles, preprints and code</span></a>`).join("");
-  $("#featured").innerHTML=projects.filter(p=>p.outputs.some(o=>!isPost(o[1]))).slice(0,3).map(p=>projCard(p)).join("");
+  $("#themes").innerHTML=Object.keys(FACE).map((t,i)=>`<a class="tile rv" href="research.html#${t}" style="${kOf(FACE[t])}">${pjImg(FACE[t],{sizes:i<2?"(max-width:620px) 104vw, (max-width:1000px) 92vw, (max-width:1400px) 54vw, 740px":"(max-width:620px) 104vw, (max-width:1000px) 62vw, (max-width:1400px) 44vw, 575px"})}<h3>${e(TOP[t][0])}</h3><span>${themeCount(t)} outputs: articles, preprints and code</span></a>`).join("");
+  $("#featured").innerHTML=projects.filter(p=>p.outputs.some(o=>!isPost(o[1]))).slice(0,3).map(p=>projCard(p,{sizes:W_BIG})).join("");
   const il=$("#ilinks");if(il)il.innerHTML=profile.links.map(([k,v,u])=>`<li><a href="${e(u)}" rel="me noopener">${e(k)}</a></li>`).join("");
   const cl=$("#ctalinks");if(cl)cl.innerHTML=[...profile.links,...(profile.chat||[])].map(([k,v,u,a])=>`<li><a href="${e(u)}" rel="${a?"":"me "}noopener"><b>${e(k)}</b><span>${e(v)}</span></a></li>`).join("");
   $("#latest").innerHTML=[...pubs].sort((a,b)=>a[6]<b[6]?1:-1).slice(0,3).map(pubRow).join("");
@@ -337,7 +339,7 @@ const R={
    ${p.outputs.length?sect("Outputs",`<ul class="outs refs">${p.outputs.map(([l,u,d])=>{const r=outRef(u)||postRef(l,u,d);return `<li><a href="${e(u)}"><span>${r?`<b>${e(r[0])}</b><small>${r[1]}</small>`:`<b>${e(l)}</b>`}</span><span>${e(new URL(u).hostname.replace("www.",""))}</span></a></li>`}).join("")}</ul>`,p.outputs.filter(o=>OWN[o[1]]&&!p.sections.some(s=>s.pic)).map(o=>sideFig(OWN[o[1]],(code.find(c=>c[5]===o[1])||[o[0]])[0])).join("")):""}
    ${p.posted&&!p.outputs.some(o=>isPost(o[1]))?sect(`LinkedIn post${/ and /.test(p.posted)?"s":""}`,`<p class="muted">Posted by ${e(profile.name)} in ${e(p.posted)}.</p>`):""}`;
   $("#pd").innerHTML=`<header class="band" style="--k0:${K[0]};--k1:${K[1]};--k2:${K[2]}">
-   <div class="shot">${pjImg(p.id,{now:true,sizes:"(max-width:860px) 100vw, 66vw",alt:(own?"Rendering of my CAD model: ":"Illustration: ")+p.title})}</div>
+   <div class="shot">${pjImg(p.id,{now:true,sizes:W_HEAD,alt:(own?"Rendering of my CAD model: ":"Illustration: ")+p.title})}</div>
    <div class="wrap in"><div class="txt">
     <p class="trail"><a href="projects.html">Projects</a><span aria-hidden="true">/</span><a href="${FACE[p.theme]?"research.html#":"projects.html?theme="}${e(p.theme)}">${e(SHORT[p.theme])}</a></p>
     <h1>${whole(p.title)}</h1><p class="lede">${e(p.summary)}</p>
@@ -372,7 +374,7 @@ const R={
   const recon=/^Reconstruction|after a published|rebuild of a published/i.test(d.kind);
   const K=PICS["cad-"+d.id]||[],dk=d.id==="tubular-dbd";   // the two printed ports stand on a blue backdrop, the others in the grey studio
   $("#dd").innerHTML=`<header class="band d-hd${dk?" dk":""}" style="--k0:${K[0]};--k1:${K[1]};--k2:${K[2]};--c:${famC(d.family)}">
-   <div class="shot">${pic("cad",d.id,{now:true,sizes:"(max-width:860px) 100vw, 66vw",alt:`Rendering of the ${d.title} CAD model`})}</div>
+   <div class="shot">${pic("cad",d.id,{now:true,sizes:W_HEAD,alt:`Rendering of the ${d.title} CAD model`})}</div>
    <div class="wrap in"><div class="txt">
     <p class="trail"><a href="designs.html">CAD lab</a><span aria-hidden="true">/</span><span>${e(FAMILIES[d.family][0])}</span></p>
     <h1>${whole(d.title)}</h1><p class="lede">${e(d.short)}</p>
@@ -398,7 +400,7 @@ const R={
    <p class="v-hint">Drag to orbit · right-drag or two fingers to pan · scroll to zoom · click a part to select it · double-click to focus</p><p class="v-hint">The surfaces tell the parts apart. Where the design fixes a material, the design notes name it.</p>
   </div></section>
   ${d.details?`<section class="wrap sec" aria-labelledby="cu-h"><div class="sec-hd"><div><h2 id="cu-h">Close-ups</h2><p>Renderings of my CAD model. ${d.details.some(([,c])=>/\bcut\b/i.test(c))?"Cut faces are orange. ":""}Parts in front are hidden where a picture shows the inside.</p></div></div><div class="renders cu">${d.details.map(([n,c],i)=>{const b=`assets/img/cad/c/${e(d.id)}-${e(n)}`;
-   return `<figure class="rv"><a href="${b}.webp" data-full="${b}-2000.avif"><picture><source type="image/avif" srcset="${[600,900,1200,2000].map(w=>`${b}-${w}.avif ${w}w`).join(", ")}" sizes="${i?"(max-width:799px) 92vw, 28vw":"(max-width:799px) 92vw, 63vw"}"><img src="${b}.webp" alt="${e(c)}" width="1200" height="900" loading="lazy" decoding="async"></picture></a><figcaption>${e(c)}</figcaption></figure>`}).join("")}</div></section>`:""}
+   return `<figure class="rv"><a href="${b}.webp" data-full="${b}-2000.avif"><picture><source type="image/avif" srcset="${[600,900,1200,2000].map(w=>`${b}-${w}.avif ${w}w`).join(", ")}" sizes="${i?"(max-width:799px) 92vw, (max-width:1370px) 28vw, 384px":"(max-width:799px) 92vw, (max-width:1000px) 760px, (max-width:1400px) 70vw, 950px"}"><img src="${b}.webp" alt="${e(c)}" width="1200" height="900" loading="lazy" decoding="async"></picture></a><figcaption>${e(c)}</figcaption></figure>`}).join("")}</div></section>`:""}
   <div class="wrap sec d-body">
    <div class="d-cols">
     <div><h2 class="h-s first">Key dimensions</h2><table class="facts"><tbody>${d.facts.map(([k,v])=>`<tr><th scope="row">${e(k)}</th><td>${e(v)}</td></tr>`).join("")}</tbody></table></div>
@@ -426,7 +428,7 @@ const R={
   if(!bar)return;if(cards.length<2){bar.remove();return}
   const ts=[...bar.querySelectorAll("button")].map(b=>b.dataset.t);   // the buttons are written with the list (tools/publish_posts.py)
   // the first post of the list is shown large, whatever the filter
-  const lead=c=>{cards.forEach(x=>x.classList.toggle("lead",x===c));if(c)c.querySelectorAll(".pic [sizes]").forEach(x=>x.sizes="(max-width:860px) 94vw, 760px")};
+  const lead=c=>{cards.forEach(x=>x.classList.toggle("lead",x===c));if(c)c.querySelectorAll(".pic [sizes]").forEach(x=>x.sizes="(max-width:860px) 92vw, (max-width:1380px) 53vw, 716px")};
   const show=t=>{cards.forEach(c=>c.hidden=!(t==="all"||c.dataset.type===t));lead(cards.find(c=>!c.hidden));bar.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.t===t));reveal()};
   bar.addEventListener("click",ev=>{const b=ev.target.closest("button");if(b){regroup(cards,()=>show(b.dataset.t));history.replaceState(null,"",b.dataset.t==="all"?"posts.html":"posts.html?type="+b.dataset.t)}});
   const q=new URLSearchParams(location.search).get("type");if(ts.includes(q))show(q);

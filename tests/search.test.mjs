@@ -2,7 +2,7 @@
 // The search box of the site (assets/js/search.js) and its index (assets/data/search.json, written by
 // tools/search_index.py from the pages).
 // 1. The index is the one that the pages give today, and it is whole: every page of sitemap.xml has an entry, every
-//    entry opens a file that exists, and every anchor is an id of that file.
+//    entry opens a file that exists, every anchor is an id of that file, and every entry has a small picture.
 // 2. The comparison of words behaves as it must: marks, low numbers, spelling, plurals, numbers.
 // 3. Known queries find the page they must find, and every word of a query must be found.
 import test from "node:test";
@@ -52,6 +52,15 @@ test("search index: the collections are whole, and the resume is found by its ti
   const cv = data.entries.find(e => e.u === "cv.html");
   assert.deepEqual([cv.d, cv.s], ["", []]);
   for (const e of data.entries) if (/^(project|design|post|tool)-[^#?]*$/.test(e.u)) assert.ok(e.s.some(s => s[2].length > 40), `${e.u}: no text`);
+});
+
+test("search index: every entry names the small picture of its page, and the picture is there", () => {
+  for (const e of data.entries) {
+    assert.match(e.p || "", /^(pj|cad|tl|page)-[a-z0-9-]+$/, `${e.u}: no picture`);
+    for (const t of ["avif", "webp"]) assert.ok(fs.existsSync(new URL(`assets/img/xs/${e.p}.${t}`, root)), `${e.u}: no file ${e.p}.${t}`);
+  }
+  const is = (u, p) => assert.equal(data.entries.find(e => e.u === u)?.p, p);
+  is("project-hydrogen-tank-explosion.html", "pj-hydrogen-tank-explosion"); is("design-three-pass-mw.html", "cad-three-pass-mw"); is("tool-gas-compression.html", "tl-gas-compression"); is("./", "page-home");
 });
 
 test("search: text is compared without marks, case and low numbers, and keeps its length", () => {

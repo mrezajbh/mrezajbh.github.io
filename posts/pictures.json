@@ -22,5 +22,29 @@
  "polyurethane-foam-packing-plasma-co2": "co2-decomposition-dbd-plasma",
  "fuel-cell-stack-correlations-review": "fuel-cell-stack-correlations-review",
  "neutron-imaging-plasma-dbd-reactor-psi": "neutron-imaging-psi",
- "low-temperature-co2-splitting-dbd-plasma": "co2-decomposition-dbd-plasma"
+ "low-temperature-co2-splitting-dbd-plasma": "co2-decomposition-dbd-plasma",
+ "dbd-module-18-cells-36-gas-gaps": {
+  "detail": "gaps"
+ },
+ "three-pass-microwave-catalytic-reactor": {
+  "detail": "bed"
+ },
+ "microwave-co2-plasma-torch-oxygen-membrane": {
+  "detail": "core"
+ },
+ "mrgap-five-node-gliding-arc-plasmatron": {
+  "detail": "node"
+ },
+ "planar-co2-reactor-first-layout": {
+  "detail": "nozzle"
+ },
+ "reverse-vortex-gliding-arc-head": {
+  "detail": "swirl"
+ },
+ "tubular-dbd-printed-threaded-gas-ports": {
+  "detail": "thread"
+ },
+ "planar-gliding-arc-rev-b": {
+  "detail": "outlet"
+ }
 }

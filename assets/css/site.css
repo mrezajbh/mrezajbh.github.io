@@ -1390,7 +1390,7 @@ ol.b-src{margin:0;padding-left:20px;font-size:15px;color:var(--mute);max-width:1
 @supports(animation-timeline:view()){@media(prefers-reduced-motion:no-preference){
  .band:not(.area-hd)>.shot img{animation:sink linear both;animation-timeline:scroll(root);animation-range:0 100vh}
  .area-hd,.bn,.near{view-timeline:--pass}
- .area-hd>.shot img,.bn img,.near img{scale:1.09;animation:drift linear both;animation-timeline:--pass}
+ .area-hd>.shot img,.bn img,.near:not(.cad) img{scale:1.09;animation:drift linear both;animation-timeline:--pass}
  .bn a:hover img{scale:1.12}
 }}
 /* the same for the five research pictures of the home page (on screens only: on paper a tile is a small picture above its text) */
@@ -1422,6 +1422,10 @@ ol.b-src{margin:0;padding-left:20px;font-size:15px;color:var(--mute);max-width:1
 .near .what{position:absolute;right:18px;bottom:16px;display:inline-flex;align-items:center;gap:8px;padding:9px 11px;border-radius:6px;font-size:13px;line-height:1;color:#fff;background:rgba(0,0,0,.6);transition:background .2s,color .2s}
 .near a:hover .what{background:#fff;color:#14171c}
 @media(max-width:700px){.near a{aspect-ratio:4/3}.near .what{right:12px;bottom:12px}}
+.post-in .near{margin:28px 0 0;max-width:700px}
+.post-in .near a{border-radius:var(--rs)}
+.near.cad a{aspect-ratio:4/3}
+.near figcaption{padding-top:9px;font-size:14.5px;line-height:1.45;color:var(--mute)}
 .pd-body:not(:has(*)):has(+.wrap>.near){padding:0}
 :has(>.wrap>.near)+.lib>.sect:first-child{margin-top:clamp(6px,1vw,14px);border-top:0}
 .sect .prose>:first-child{margin-top:0}

@@ -4,6 +4,7 @@
 // 2. A picture that is offered in several widths (srcset) really has the width that the page states, so that the browser
 //    picks the right one for the screen. The widths are read from the files themselves.
 // 3. The home page's model: its viewer finds its geometry and its maps.
+// 4. Posts about a CAD design: posts/pictures.json names a close-up that the design has, and the post shows it with the caption of the design page.
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
@@ -54,4 +55,20 @@ test("home page model: the geometry can be read and the maps are there", () => {
   const stops = [...src.matchAll(/\{k:"([a-z]+)",n:/g)].map(m => m[1]);
   assert.equal(stops.length, 12);
   for (const k of stops) assert.ok(k === "site" || head.anch[k], "no pin for the stop " + k);
+});
+
+test("posts about a CAD design: the second picture is a close-up of that design, with the caption of its design page", async () => {
+  const { DESIGNS } = await import("../assets/js/designs.js"), json = JSON.parse(read("posts/posts.json")), views = JSON.parse(read("posts/pictures.json"));
+  const posts = (Array.isArray(json) ? json : json.posts).filter(p => p.image), esc = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  assert.ok(posts.length > 0);
+  for (const p of posts) {
+    const id = p.image.match(/([a-z0-9-]+)\.webp$/)[1], view = views[p.slug]?.detail, found = DESIGNS.find(d => d.id === id)?.details.find(d => d[0] === view);
+    assert.ok(found, `${p.slug}: the design ${id} has no close-up "${view}"`);
+    const page = `post-${p.slug}.html`;
+    if (!fs.existsSync(at(page))) continue;                                              // not published yet
+    const m = read(page).match(/<figure class="near cad[^"]*"[^>]*><a href="([^"]+)".*?<figcaption>(.*?)<\/figcaption>/s);
+    assert.ok(m, page + ": no second picture");
+    assert.equal(m[1], `assets/img/cad/c/${id}-${view}.webp`);
+    assert.equal(m[2].replace(/<\/?sub>/g, ""), esc(found[1]));
+  }
 });

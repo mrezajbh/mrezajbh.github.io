@@ -5,7 +5,8 @@ The index is made from the pages themselves, as they stand in the repository: ev
 read, so the index holds nothing that a page does not show. Each page gives one entry with its title, its description
 and its text in sections; a section that has an anchor can be opened directly. Two pages are collections, and their
 parts become entries of their own: the topics of the literature page (each with its key papers) and the tools of the
-Tools page that live on another page.
+Tools page that live on another page. An entry also names the small picture that stands beside it in the results ("p", a
+file of assets/img/xs/): the one that the page opens with, the one of the tool's card, or the one of the topic's theme.
 
 Run it after the pages are written (tools/publish_posts.py, and the snapshot of the texts that site.js renders):
 
@@ -267,12 +268,39 @@ def tools_of(src, pages):
     return out
 
 
+# a page without a picture of a project, design or tool in its head: the part of its share picture that stands for it
+PAGE_PICTURES = {"index.html": "home", "cv.html": "about"}
+
+
+def small(kind_, name):
+    """The key of a small picture of the search box (assets/img/xs/<key>.avif and .webp), or "" where there is none."""
+    key = f"{kind_}-{name}"
+    return key if os.path.exists(os.path.join(ROOT, "assets", "img", "xs", key + ".avif")) else ""
+
+
+def theme_picture(src, anchor):
+    """The key of the picture of the theme that a topic of the literature page stands under."""
+    m = re.findall(r'<img [^>]*src="assets/img/pj/([a-z0-9-]+)\.webp"', src[:src.index(f' id="{anchor}"')])
+    return small("pj", m[-1]) if m else ""
+
+
+def picture_of(name, src, tools):
+    """The key of the picture that a page opens with. A tool has the one of its card on the Tools page."""
+    if name in tools:
+        return tools[name]
+    if kind(name) == "Page":
+        return small("page", PAGE_PICTURES.get(name, name[:-5]))
+    m = re.search(r'<img [^>]*src="assets/img/(pj|cad/shot)/([a-z0-9-]+)\.webp"', src[src.find("<main"):])
+    return small(m.group(1)[:3].rstrip("/"), m.group(2)) if m else ""
+
+
 def build():
     names = [u or "index.html" for u in re.findall(r"<loc>" + re.escape(SITE) + r"([^<]*)</loc>", read("sitemap.xml"))]
     if not names:
         sys.exit("search_index: sitemap.xml lists no pages")
     pages = set(names)
     entries, extra = [], []
+    tools = {html.unescape(u): small("tl", i) for i, u in re.findall(r'<li class="tcard.*?src="assets/img/tl/([a-z0-9-]+)\.webp".*?<h3><a href="([^"]+)"', read("tools.html"), re.S)}
     for name in names:
         src = read(name)
         title, desc = meta(src)
@@ -281,13 +309,13 @@ def build():
         secs = []
         for anchor, heading, text, cls in [] if name in TITLE_ONLY else sections_of(name, src):
             if name == "literature.html" and "tp" in cls and anchor:   # every topic with its papers is an entry of its own
-                extra.append({"u": name + "#" + anchor, "k": "Papers", "t": heading, "d": "", "s": [["", "", text]]})
+                extra.append({"u": name + "#" + anchor, "k": "Papers", "t": heading, "d": "", "p": theme_picture(src, anchor), "s": [["", "", text]]})
             else:
                 secs.append([anchor, "" if not secs and heading == title else heading, text])
         entries.append({"u": "./" if name == "index.html" else name, "k": kind(name), "t": title,
-                        "d": "" if name in TITLE_ONLY else desc, "s": secs})
+                        "d": "" if name in TITLE_ONLY else desc, "p": picture_of(name, src, tools), "s": secs})
         if name == "tools.html":
-            extra += tools_of(strip(src), pages)
+            extra += [{**e, "p": tools.get(e["u"], "")} for e in tools_of(strip(src), pages)]
     return {"about": "Index of the search box of mrezajbh.dk, written by tools/search_index.py from the pages in sitemap.xml.",
             "entries": entries + extra}
 

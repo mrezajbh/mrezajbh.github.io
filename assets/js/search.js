@@ -50,7 +50,7 @@ function hit(p, w) {
 /** The index as the search uses it: every text also in its plain form. */
 export function prepare(data) {
   return data.entries.map((e, i) => ({
-    i, url: e.u, kind: e.k, title: e.t, crumb: e.c || "", desc: e.d || "",
+    i, url: e.u, kind: e.k, title: e.t, crumb: e.c || "", desc: e.d || "", pic: e.p || "",
     pt: plain(e.t), pc: plain(e.c || ""), pd: plain((e.d || "") + (e.x ? " " + e.x : "")),
     nt: plain(e.t).split(" ").filter(Boolean).length,
     secs: e.s.map(([anchor, heading, text]) => ({anchor, heading, text, ph: plain(heading), px: plain(text)})),
@@ -148,6 +148,9 @@ let dlg, box, list, note, index = null, failed = false, sheet = null, loading = 
 
 const el = (tag, cls, text) => { const x = document.createElement(tag); if (cls) x.className = cls; if (text != null) x.textContent = text; return x; };
 const home = () => new URL("../../", import.meta.url);
+/** The small picture beside a result: the one that its page opens with. It says nothing that the text beside it does not say. */
+const picture = key => { const s = el("span", "sr-p"), p = document.createElement("picture"), a = document.createElement("source"), i = new Image(336, 252), f = new URL("../img/xs/" + key, import.meta.url).href;
+  a.type = "image/avif"; a.srcset = f + ".avif"; i.loading = "lazy"; i.decoding = "async"; i.alt = ""; p.append(a, i); i.src = f + ".webp"; s.append(p); return s; };
 
 function styles() {
   return sheet || (sheet = new Promise(done => {
@@ -180,6 +183,7 @@ function formulas(root) {
 function row(r, q, phrase) {
   const e = r.entry, a = el("a", "sr-r"), s = r.sec || (!e.desc && e.secs[0]) || null;   // a topic has no description: its first papers are shown
   let url = new URL(r.url, home()).href, said = null;
+  if (e.pic) { a.classList.add("sr-wp"); a.append(picture(e.pic)); }
   a.append(el("span", "sr-kd", (KIND[e.kind] || e.kind) + (e.crumb ? " · " + e.crumb : "")));
   const t = el("span", "sr-t"); t.append(...shown(e.title, e.pt, q)); a.append(t);
   const line = el("span", "sr-s");
@@ -231,7 +235,7 @@ function build() {
 <p class="sr-n" id="sr-n" role="status"></p>
 <div class="sr-b"><ul class="sr-l" id="sr-l" aria-label="Results"></ul>
  <div class="sr-e"><p>For example</p><div></div></div></div>
-<p class="sr-k" aria-hidden="true"><span><kbd>↑</kbd><kbd>↓</kbd> move</span><span><kbd>Enter</kbd> open</span><span><kbd>Esc</kbd> close</span></p>`;
+<p class="sr-k" aria-hidden="true"><span><kbd>↑</kbd><kbd>↓</kbd> move</span><span><kbd>Enter</kbd> open</span><span><kbd>Esc</kbd> close</span><span class="sr-i">Pictures: illustrations and renderings of my CAD models</span></p>`;
   box = dlg.querySelector(".sr-q"); list = dlg.querySelector(".sr-l"); note = dlg.querySelector(".sr-n");
   if (matchMedia("(max-width:480px)").matches) box.placeholder = "Search this website";   // the long line does not fit a phone
   const ex = dlg.querySelector(".sr-e div");

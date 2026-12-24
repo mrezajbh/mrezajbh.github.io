@@ -177,13 +177,39 @@ def photo(pic, sizes=None, alt="", load=LAZY):
     return f'<picture>{source}<img src="{big if sizes else small}"{many} alt="{alt}" {size}{load} decoding="async"></picture>'
 
 
+def close_up(p):
+    """The second picture of a post, below its text: the scene of the project from close by (assets/img/pj/n), or the close-up of the CAD design
+    that posts/pictures.json names ("detail"), with its caption from the design page (assets/js/designs.js)."""
+    pic = picture(p)
+    if not pic:
+        return ""
+    if pic[4].startswith("cad-"):
+        design, view = pic[4][4:], PICTURES.get(p["slug"], {}).get("detail")
+        m = view and re.search(r'^  id: "' + re.escape(design) + r'".*?\["' + re.escape(view) + r'", ("(?:[^"\\]|\\.)*")\]', read("assets/js/designs.js"), re.S | re.M)
+        k = re.search(r'"' + re.escape(pic[4]) + r'":\["#\w+","(#\w+)"', read("assets/js/pics.js"))
+        base, widths, high, sizes, label, note = f"assets/img/cad/c/{design}-{view}", WIDTHS, 900, "(max-width:760px) 92vw, 700px", "Rendering of my CAD model", m and json.loads(m[1])
+    else:
+        m = k = re.search(r'\bNEAR=\{[^}]*"' + re.escape(pic[4]) + r'":"(#\w+)"', read("assets/js/pics.js"))
+        base, widths, high, sizes, label, note = f"assets/img/pj/n/{pic[4]}", (700, 1200, 1800, 2560), 600, "(max-width:700px) 150vw, 760px", "Illustration, close-up", None
+    if not m or not os.path.exists(os.path.join(ROOT, base + ".webp")):
+        return ""
+    text = esc(f"{label}: {note or p['title']}")
+    files = ", ".join(f"{base}-{w}.avif {w}w" for w in widths)
+    return (f'<figure class="near{" cad" if note else ""} rv" style="--k:{k[1] if k else "#c9ced4"}"><a href="{base}.webp" data-full="{base}-{widths[-1]}.avif" data-cap="{text}"><picture>'
+            f'<source type="image/avif" srcset="{files}" sizes="{sizes}"><img src="{base}.webp" alt="{text}" width="1200" height="{high}" loading="lazy" decoding="async"></picture>'
+            f'<span class="what">{label}<span class="vh">: show the whole picture</span>{LARGER}</span></a>'
+            + (f"<figcaption>{esc(note)}</figcaption>" if note else "") + "</figure>\n")
+
+
+LARGER = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M9.6 2.5h3.9v3.9M13.5 2.5 9.4 6.6M6.4 13.5H2.5V9.6M2.5 13.5l4.1-4.1"/></svg>'
+
+
 def see_all(pic, title):
     """The label of the picture in a header: site.js opens the whole picture full screen; without scripts the link opens the file."""
     label = pic[2] if pic[2] == "Illustration" else "Rendering of my CAD model"
     folder, name = re.match(r"(assets/img/(?:pj|cad))/(?:s|thumbs)/(.+)\.webp$", pic[0]).groups()
-    icon = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M9.6 2.5h3.9v3.9M13.5 2.5 9.4 6.6M6.4 13.5H2.5V9.6M2.5 13.5l4.1-4.1"/></svg>'
     return (f'<a class="what" href="{pic[1]}" data-full="{folder}/a/{name}-{WIDTHS[-1]}.avif" data-cap="{esc(label + ": " + title)}">{label}'
-            f'<span class="vh">: show the whole picture</span>{icon}</a>')
+            f'<span class="vh">: show the whole picture</span>{LARGER}</a>')
 
 
 def whole(title):
@@ -224,7 +250,7 @@ def card(p, lead=None):
     """A post in a list. In the list of all posts (lead given) the first one is shown large; site.js moves that place when a filter is set."""
     t, c = THEMES[p["theme"]]
     pic = picture(p)
-    shot = f' <span class="pic">{photo(pic, "(max-width:860px) 94vw, " + ("760px" if lead else "430px"), load="" if lead else LAZY)}</span>\n' if pic else ""
+    shot = f' <span class="pic">{photo(pic, "(max-width:860px) 92vw, (max-width:1380px) 53vw, 716px" if lead else "(max-width:735px) 92vw, (max-width:1125px) 46vw, 410px", load="" if lead else LAZY)}</span>\n' if pic else ""
     return formulas(f'<a class="pcard rv{" lead" if lead else ""}" href="post-{p["slug"]}.html" data-type="{p["type"]}" style="--c:{c}">\n{shot}'
             f' <span class="tag"><i></i><span>{TYPES[p["type"]]} · <time datetime="{p["_date"].isoformat()}">{fmt(p["_date"])}</time></span></span>\n'
             f' <h3>{whole(p["title"])}</h3><p>{esc(p["lead"])}</p></a>\n')
@@ -308,7 +334,7 @@ def post_page(p, older, newer, hdr, ftr):
         more = (f' <div class="btns"><a class="btn{" pri" if cad else ""}" href="{href(pic[3])}">'
                 f'{"Open it in 3D" if pic[3].startswith("design-") else "Open the project page"}</a></div>\n') if pic[3] else ""
         out.append(f'<header class="band{" d-hd" if cad else ""}{" dk" if cad and dark else ""} post-hd"{shades(pic[4])}>\n'
-                   f'<div class="shot">{photo(pic, "(max-width:860px) 100vw, 66vw", esc(pic[2] if pic[2] != "Illustration" else "Illustration: " + p["title"]), HIGH)}</div>\n'
+                   f'<div class="shot">{photo(pic, "(max-width:860px) 100vw, (max-width:1185px) 86vw, (max-width:1535px) 1014px, (max-width:1788px) 66vw, 1180px", esc(pic[2] if pic[2] != "Illustration" else "Illustration: " + p["title"]), HIGH)}</div>\n'
                    f'<div class="wrap in"><div class="txt">\n {text}{more}</div>{see_all(pic, p["title"])}</div></header>\n')
     else:
         out.append(f'<header class="page-hd post-hd"><div class="wrap">\n {text}</div></header>\n')
@@ -316,6 +342,7 @@ def post_page(p, older, newer, hdr, ftr):
     out.append('<div class="post-in">\n')
     if p.get("body"):
         out.append('<div class="prose">' + "".join(f"<p>{esc(x)}</p>" for x in p["body"]) + "</div>\n")
+    out.append(close_up(p))
     if p.get("points"):
         out.append(f'<aside class="post-kf" aria-labelledby="kf-h"><h2 class="h-s" id="kf-h">{esc(p.get("points_title") or "Key figures")}</h2>\n<ul class="figs">'
                    + "".join(f"<li>{figure(x)}</li>" for x in p["points"]) + "</ul></aside>\n")
