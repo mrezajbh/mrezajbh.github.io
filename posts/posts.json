@@ -199,9 +199,9 @@
    "type": "design",
    "theme": "plasma",
    "title": "Three passes in one vessel: a microwave catalytic reactor concept",
-   "lead": "My own concept design, rev 2.0: the gas rises through a quartz microwave plasma tube, turns down through a sealed annular catalyst bed, then rises through a counter-currently cooled outer annulus.",
+   "lead": "My own concept design, rev 2.0: the gas rises through a quartz microwave plasma tube, turns down through a sealed annular catalyst bed, then rises through an outer annulus cooled by a jacket.",
    "body": [
-    "Feed enters the bottom nozzle and rises through the 68 mm-ID quartz microwave/plasma tube. At the sealed internal cap it turns 180° and flows down through the catalyst cartridge. Beneath the lower retainer it turns outward and rises through the outer process annulus, where a separate counter-current coolant jacket removes heat before the product leaves through the top nozzle.",
+    "Feed enters the bottom nozzle and rises through the 68 mm-ID quartz microwave/plasma tube. At the sealed internal cap it turns 180° and flows down through the catalyst cartridge. Beneath the lower retainer it turns outward and rises through the outer process annulus, where a separate coolant jacket removes heat before the product leaves through the top nozzle.",
     "Two solid radial sleeves close the inner and outer edge gaps of the catalyst, so the second-pass gas goes through the bed rather than around it. Four alternating half-ring baffles guide the coolant from the low inlet to the high outlet.",
     "The model has 42 named products in an AP242 STEP, including a WR-340 waveguide interface, an alumina microwave window, a sapphire OES viewport and three closed-end axial thermowells."
    ],

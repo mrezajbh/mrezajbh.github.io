@@ -17,7 +17,7 @@ const UNITS=[
   m:"CAD: quartz tube and GL14 ports from my tubular DBD design. Electrodes and discharge are illustrative.",
   links:[["Open the CAD","design-tubular-dbd.html"],["Neutron imaging","project-neutron-imaging-psi.html"]]},
  {k:"mw",n:"Microwave plasma reactor",kick:"Plasma · reactor design",
-  t:"Project: dual-injection microwave plasma reactor for CO₂-to-syngas and green methanol precursors. The CAD shows my three-pass microwave catalytic reactor concept: up through a quartz microwave plasma tube, down through a sealed annular catalyst bed, then up a counter-currently cooled outer annulus.",
+  t:"Project: dual-injection microwave plasma reactor for CO₂-to-syngas and green methanol precursors. The CAD shows my three-pass microwave catalytic reactor concept: up through a quartz microwave plasma tube, down through a sealed annular catalyst bed, then up an outer annulus cooled by a jacket.",
   m:"CAD: three-pass microwave reactor, rev 2.0, cut open; only some of the catalyst pellets are drawn. Waveguide run, generator and plasma glow are illustrative.",
   links:[["Open the CAD","design-three-pass-mw.html"],["Project","project-microwave-plasma-reactor.html"]]},
  {k:"pem",n:"PEM electrolyzer stack",kick:"Hydrogen · models",

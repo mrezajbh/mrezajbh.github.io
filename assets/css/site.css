@@ -756,7 +756,8 @@ html:has(.lb[open]){overflow:hidden}
 @media(max-width:560px){.lb-b{flex-direction:column;align-items:stretch}.lb-b div{justify-content:flex-end}.lb-b button{min-width:46px;height:44px}}
 .renders figcaption,.vids figcaption{font-size:14.5px;color:var(--mute);padding-top:9px}
 .vids{display:grid;gap:clamp(16px,2vw,28px);grid-template-columns:repeat(auto-fill,minmax(min(100%,460px),1fr))}
-.vids video{display:block;width:100%;height:auto;aspect-ratio:1280/514;background:#0c1622;border-radius:var(--rs)}
+.vids figure:last-child:nth-child(odd){grid-column:1/-1}
+.vids video{display:block;width:100%;height:auto;background:#0c1622;border-radius:var(--rs)}
 
 /* flow-area chart (single series) */
 .fchart{margin:0;position:relative;border-radius:var(--r);background:var(--panel);padding:clamp(18px,2vw,26px)}

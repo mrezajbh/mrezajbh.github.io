@@ -58,12 +58,12 @@ export const DESIGNS = [
     ["gaps", "Level cut through the stack: the 2 mm gas gaps between electrodes and barriers"]
   ],
   renders: [
-    ["overview.webp", "Overview of the revised model with the stack section"],
-    ["fullmodule.webp", "Complete discharge module"],
-    ["section.webp", "Section through the stack: barriers, spacers and electrodes"],
-    ["slot_detail.webp", "Mechanical slot: construction detail"],
-    ["exploded.webp", "Mechanical slot exploded: two barriers, two spacers, one electrode, two PTFE guides"],
-    ["electrical_cell.webp", "Single electrical cell: one barrier between opposite-potential electrodes"]
+    ["overview.webp", "Overview of the revised model with the stack section", 2400, 1500, "#e7ecef"],
+    ["fullmodule.webp", "Complete discharge module", 2000, 1800, "#f8faf9"],
+    ["section.webp", "Section through the stack: barriers, spacers and electrodes", 2000, 1800, "#f8faf9"],
+    ["slot_detail.webp", "Mechanical slot: construction detail", 2000, 1800, "#f8faf9"],
+    ["exploded.webp", "Mechanical slot exploded: two barriers, two spacers, one electrode, two PTFE guides", 2000, 1800, "#f8faf9"],
+    ["electrical_cell.webp", "Single electrical cell: one barrier between opposite-potential electrodes", 2000, 1800, "#f8faf9"]
   ],
   project: "multilayer-dbd-module"
 },
@@ -100,7 +100,7 @@ export const DESIGNS = [
     ["five", "The five nodes on their common plate, with shell, inlet head and flange bolts hidden"],
     ["jacket", "Outlet side cut open: the channel of the water jacket around the gas chamber"]
   ],
-  renders: [["cutaway.webp", "Reconstructed assembly: longitudinal half-section, one reactor node and the five-node arrangement"]]
+  renders: [["cutaway.webp", "Reconstructed assembly: longitudinal half-section, one reactor node and the five-node arrangement", 2000, 1400]]
 },
 {
   id: "planar-rev-b", nick: "Planar gliding arc, Rev B", family: "gad", year: "2026",
@@ -140,7 +140,7 @@ export const DESIGNS = [
     ["outlet", "Outlet cut open: quench core, water jacket and sample port"],
     ["rear", "Rear side with the removable carrier of the magnet option"]
   ],
-  renders: [["cutaway-flow.webp", "Gas path section, assembly view and three-bore quench core"]]
+  renders: [["cutaway-flow.webp", "Gas path section, assembly view and three-bore quench core", 2400, 1450]]
 },
 {
   id: "planar-1lmin", nick: "Planar CO2 reactor", family: "gad", year: "2026",
@@ -170,7 +170,7 @@ export const DESIGNS = [
     ["under", "Underside: gas inlet and the two electrical feedthroughs"],
     ["nozzle", "Cut at the middle: the nozzle slot leads the gas into the gap between the blades"]
   ],
-  renders: [["connections.webp", "Chamber, cooling, gas connections and electrode terminals"], ["planar-head.webp", "Low-flow planar head: open channel and assembled head"]]
+  renders: [["connections.webp", "Chamber, cooling, gas connections and electrode terminals", 1640, 1080], ["planar-head.webp", "Low-flow planar head: open channel and assembled head", 1862, 1184]]
 },
 {
   id: "reverse-vortex-gap", nick: "Reverse-vortex head", family: "gad", year: "2026",
@@ -201,13 +201,13 @@ export const DESIGNS = [
     ["gap", "Cut along the axis: cathode cup, swirl insert and outlet anode"],
     ["under", "The closed head, seen from the side of the outlet"]
   ],
-  renders: [["sections.webp", "Axial cutaway and transverse inlet section"]]
+  renders: [["sections.webp", "Axial cutaway and transverse inlet section", 1600, 960]]
 },
 {
   id: "three-pass-mw", nick: "Three-pass MW reactor", family: "mw", year: "2026",
   title: "Three-pass microwave catalytic reactor, rev 2.0",
   kind: "Own concept design",
-  short: "Serpentine gas path: up through a quartz microwave plasma tube, down through a sealed annular catalyst bed, then up a counter-currently cooled outer annulus. 42 named products in an AP242 STEP.",
+  short: "Serpentine gas path: up through a quartz microwave plasma tube, down through a sealed annular catalyst bed, then up an outer annulus cooled by a jacket. 42 named products in an AP242 STEP.",
   model: { glb: "assets/models/three-pass-mw.glb", lift: ["^(18|21|32|34)_", "^31_"], cut: "z",
     glass: "QUARTZ_PLASMA_RISER|SAPPHIRE_WINDOW", ghost: "^R0\\d_",
     layers: [["Flow regions R01–R08", "^R0\\d_", false], ["Pressure shell and jacket", "^(01_PRESSURE_SHELL|20_EXTERNAL_COOLING_JACKET|21_COOLING|22_COOLING)", true], ["Catalyst pellets", "PELLETS", true]],
@@ -226,7 +226,7 @@ export const DESIGNS = [
     ["Overall envelope", "418 × 253 × 590 mm"]
   ],
   notes: [
-    "Feed enters the bottom nozzle and rises through the 68 mm-ID quartz microwave/plasma tube. At the sealed internal cap the hot gas turns 180° and flows down through the sealed annular catalyst cartridge. Beneath the lower retainer it turns outward and rises through the outer process annulus, where a separate counter-current coolant jacket removes heat before the product leaves through the top nozzle.",
+    "Feed enters the bottom nozzle and rises through the 68 mm-ID quartz microwave/plasma tube. At the sealed internal cap the hot gas turns 180° and flows down through the sealed annular catalyst cartridge. Beneath the lower retainer it turns outward and rises through the outer process annulus, where a separate coolant jacket removes heat before the product leaves through the top nozzle.",
     "Two solid radial sleeves close the inner and outer edge gaps of the catalyst, so the second-pass gas goes through the bed rather than around it. Four alternating half-ring baffles guide the coolant from the low inlet to the high outlet.",
     "Added detail: WR-340 waveguide and flange, alumina microwave window and clamp frame, sapphire OES viewport, three closed-end axial thermowells with compression glands, flanged coolant nozzles, conical lower-turn flow guide, three-point stand and representative ring pellets. Bodies R01–R08 are analysis volumes; switch on “Flow regions” to see them."
   ],
@@ -242,7 +242,7 @@ export const DESIGNS = [
     ["plasma", "Plasma zone in the quartz tube, at the height of the waveguide"],
     ["closed", "The closed reactor, from the side of the waveguide"]
   ],
-  renders: [["exterior.webp", "Exterior: STEP pressure hardware, quartz plasma tube, WR-340 interface"], ["cutaway.webp", "Half section with the flow volumes R01–R08"], ["cutaway-flow.webp", "Longitudinal cutaway of the verified flow route"], ["flow-section.webp", "Flow-stream check with the area balance"]],
+  renders: [["exterior.webp", "Exterior: pressure hardware, cooling circuit and WR-340 interface", 3200, 2400], ["cutaway.webp", "Half section with the flow volumes R01–R08", 3200, 2400], ["cutaway-flow.webp", "Longitudinal cutaway of the verified flow route", 3200, 2400], ["flow-section.webp", "Flow-stream check with the area balance", 3279, 2274, "#f4f8f9"]],
   project: null
 },
 {
@@ -285,7 +285,7 @@ export const DESIGNS = [
     ["line", "Microwave line, from right to left: generator, circulator with its water-cooled load, three-stub tuner and power coupler, with the side and rear panels hidden"],
     ["gas", "Below the membrane cross: water cooler and process outlet, and to the left the sample line with filter, condensate trap, pump and gas analyzer. Frames and rear panels are hidden"]
   ],
-  renders: [["modules.webp", "Assembly overview coloured by module"], ["core.webp", "Reactor core close-up: resonator, vortex head, nozzle and membrane cross"]]
+  renders: [["modules.webp", "Assembly overview coloured by module", 3200, 2200], ["core.webp", "Reactor core close-up: resonator, vortex head, nozzle and membrane cross", 3200, 2200]]
 },
 {
   id: "tubular-dbd", nick: "Tubular DBD ports", family: "dbd", year: "2026",
@@ -324,8 +324,8 @@ export const DESIGNS = [
     ["outlet", "Outlet cut open: socket for the quartz tube with its O-ring groove, and the threaded gas port"],
     ["ends", "The mouths of the two adapters"]
   ],
-  renders: [["slim-ports.webp", "Slim gas ports: inlet and outlet with section views of the internal thread"], ["assembled.webp", "Presentation assembly (tube length and electrodes illustrative)"], ["exploded.webp", "Exploded presentation assembly"], ["cross-section.webp", "Proposed coaxial discharge, schematic cross-section"]],
-  videos: [["assets/media/tubular-dbd-rotation.mp4", "assets/media/tubular-dbd-rotation.webp", "Rotation of the presentation assembly"], ["assets/media/tubular-dbd-cutaway_flow.mp4", "assets/media/tubular-dbd-cutaway_flow.webp", "Intended inlet-to-outlet route (schematic, not CFD)"], ["assets/media/tubular-dbd-plasma_closeup.mp4", "assets/media/tubular-dbd-plasma_closeup.webp", "Plasma close-up (explanatory graphic, not a measured discharge)"]]
+  renders: [["slim-ports.webp", "Slim gas ports: inlet and outlet with section views of the internal thread", 1800, 1430, "#f4f8f9"], ["assembled.webp", "Presentation assembly (tube length and electrodes illustrative)", 3840, 1540, "#0c192a"], ["exploded.webp", "Exploded presentation assembly", 3840, 1540], ["cross-section.webp", "Proposed coaxial discharge, schematic cross-section", 2000, 2000]],
+  videos: [["assets/media/tubular-dbd-rotation.mp4", "assets/media/tubular-dbd-rotation.webp", "Rotation of the presentation assembly", 1920, 770], ["assets/media/tubular-dbd-cutaway_flow.mp4", "assets/media/tubular-dbd-cutaway_flow.webp", "Intended inlet-to-outlet route (schematic, not CFD)", 1920, 770], ["assets/media/tubular-dbd-plasma_closeup.mp4", "assets/media/tubular-dbd-plasma_closeup.webp", "Plasma close-up (explanatory graphic, not a measured discharge)", 1920, 580]]
 }
 ];
 

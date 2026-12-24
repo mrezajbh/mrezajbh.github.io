@@ -121,6 +121,8 @@ $("#ftr").innerHTML=`<div class="wrap in">
 
 /* ---------- shared pieces ---------- */
 const themeCount=t=>pubs.filter(p=>p[7]===t).length+pre.filter(p=>p[5]===t).length+code.filter(c=>c[4]===t).length;
+/* width of a drawing sheet on a design page: alone, two beside each other, or as many as fit (see .renders in site.css) */
+const sheetSizes=n=>n===1?"(max-width:980px) 92vw, 900px":n===2||n===4?"(max-width:799px) 92vw, (max-width:1370px) 45vw, 620px":"(max-width:799px) 92vw, (max-width:1240px) 45vw, 400px";
 const ARR='<svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>';
 /* a studio picture: AVIF in up to four widths, so that it is sharp on every screen, and WebP for older browsers.
    Projects: assets/img/pj (a/<id>-<width>.avif, <id>.webp, s/<id>.webp), CAD designs: assets/img/cad (a, shot, thumbs).
@@ -414,8 +416,9 @@ const R={
    ${d.flow?flowChart(d):""}
    ${d.calc?calcBlock(d.calc):""}
    ${d.sources.length?`<h2 class="h-s">${recon?"Source of the reconstruction":"Sources"}</h2><ol class="srcs">${d.sources.map(([t,u])=>`<li><a href="${e(u)}">${e(t)}</a></li>`).join("")}</ol>`:""}
-   ${d.renders.length?`<h2 class="h-s">Sheets from the design package</h2><div class="renders n${d.renders.length}">${d.renders.map(([f,c])=>`<figure class="rv"><a href="assets/img/cad/${e(d.id)}/${e(f)}"><img src="assets/img/cad/${e(d.id)}/${e(f)}" alt="${e(c)}" loading="lazy"></a><figcaption>${e(c)}</figcaption></figure>`).join("")}</div>`:""}
-   ${d.videos?`<h2 class="h-s">Presentation clips</h2><div class="vids">${d.videos.map(([v,po,c])=>`<figure class="rv"><video src="${e(v)}" poster="${e(po)}" muted loop playsinline preload="none" controls></video><figcaption>${e(c)}</figcaption></figure>`).join("")}</div>`:""}
+   ${d.renders.length?`<h2 class="h-s">Sheets from the design package</h2><div class="renders n${d.renders.length}">${d.renders.map(([f,c,w,h,g])=>{const b=`assets/img/cad/${e(d.id)}/${e(f.slice(0,-5))}`,s=[700,1200].filter(x=>x<w*.65).concat(w);      // a sheet at the size of the original file; g: colour of its ground, for the box around it
+    return `<figure class="rv"><a href="${b}.webp" data-full="${b}-${w}.avif"><picture><source type="image/avif" srcset="${s.map(x=>`${b}-${x}.avif ${x}w`).join(", ")}" sizes="${sheetSizes(d.renders.length)}"><img src="${b}.webp" alt="${e(c)}" width="${w}" height="${h}"${g?` style="background:${g}"`:""} loading="lazy" decoding="async"></picture></a><figcaption>${e(c)}</figcaption></figure>`}).join("")}</div>`:""}
+   ${d.videos?`<h2 class="h-s">Presentation clips</h2><div class="vids">${d.videos.map(([v,po,c,w,h])=>`<figure class="rv"><video width="${w}" height="${h}" poster="${e(po)}" muted loop playsinline preload="none" controls><source src="${e(v.slice(0,-4))}.av1.mp4" type='video/mp4; codecs="av01.0.08M.10"'><source src="${e(v)}" type="video/mp4"></video><figcaption>${e(c)}</figcaption></figure>`).join("")}</div>`:""}
    <div class="d-end">${sect("Files",`<ul class="outs"><li><a href="${e(d.model.glb)}" download><span>Web 3D model of this design (glTF binary, opens in any glTF viewer)</span><span>Download .glb</span></a></li>${proj?`<li><a href="project-${e(proj.id)}.html"><span>Related project: ${e(proj.title)}</span><span>Open the project</span></a></li>`:""}${lit?`<li><a href="literature.html#${lit[0]}"><span>Key papers on ${lit[1]}</span><span>Open the list</span></a></li>`:""}</ul>`)}</div>
   </div>`;
   hdr.classList.add("over");if(!dk)hdr.classList.add("ink");
