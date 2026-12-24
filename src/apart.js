@@ -57,8 +57,8 @@ export async function mountApart(root,id,d){
     if(Y>0)row(0,0,Y+1);if(Y+h<CH)row(ih-3,Y+h-1,CH);
     ctx.drawImage(im,X,Y,w,h);
     if(X>0){col(X+1,0,X+1);col(X+w-5,X+w-1,CW)}
-    if(dark&&seen)dim(.8*seen,0,geo.hb,geo.hb+Math.min(260,H*.3));
-    if(lit&&geo.low)dim(lit,H,geo.y+geo.low-14,geo.y+geo.low-14-geo.ph*.34);
+    if(dark&&seen)dim(.62*seen,0,geo.hb,geo.hb+Math.min(260,H*.3));
+    if(lit&&geo.low)dim(.55*lit,H,geo.y+geo.low-14,geo.y+geo.low-14-geo.ph*.34);
     ctx.fillStyle=grain;ctx.fillRect(0,0,CW,CH)}
   const where=()=>{const r=root.getBoundingClientRect();return clamp(-r.top/Math.max(1,r.height-inn.clientHeight),0,1)};
   function tick(now){raf=0;const to=where(),dt=then?Math.min(60,now-then):16;then=now;cur+=(to-cur)*(1-Math.exp(-dt/75));if(Math.abs(to-cur)<.0005)cur=to;draw(cur);if(cur!==to)raf=requestAnimationFrame(tick);else then=0}

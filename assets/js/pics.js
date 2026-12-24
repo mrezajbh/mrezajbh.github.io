@@ -77,4 +77,7 @@ export const PICS={"plasma-co2-methanol":["#5f376d","#562168","#5f276f"],
 "cad-reverse-vortex-gap":["#b8bfc7","#bec5cd","#c2c6cb"],
 "cad-three-pass-mw":["#aeb5bd","#bbc2cb","#c2c7cd"],
 "cad-mw-co2-plasma":["#b8bfc7","#bec5cd","#c5c9cd"],
-"cad-tubular-dbd":["#2e5b91","#6287b7","#849ab8"]};
+"cad-tubular-dbd":["#2e5b91","#6287b7","#849ab8"],
+"co2-hydrogen-sequence-model":["#325d55","#216158","#07655b"],
+"pem-electrolyzer-adaptive-mesh":["#0f4c8e","#034d93","#0b589e"],
+"mea-ion-speciation":["#15544c","#0f5d53","#06685e"]};

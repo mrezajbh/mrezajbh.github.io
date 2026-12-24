@@ -700,7 +700,7 @@ body:has(.plant:not(.sel)) .hdr:not(.scrolled):not(.menu-open){background:none;b
 .apart.run .ap-l svg{opacity:0;transition:opacity .3s}.apart.run.on .ap-l svg{opacity:1;transition-delay:.12s}
 .apart.tiny .ap-l li{font-size:12px;max-width:118px}.apart.tiny .ap-l span,.apart.tiny .ap-hd p{display:none}.apart.tiny .ap-hd{padding-top:10px}.apart.tiny .ap-hd h2{font-size:22px}
 .apart.calm{height:auto}.apart.calm .ap-go{display:none}.apart.calm .ap-still{-webkit-mask-image:linear-gradient(transparent,#000 14%);mask-image:linear-gradient(transparent,#000 14%)}
-.apart.dk.calm .ap-l::before{content:"";position:absolute;inset:0;background:linear-gradient(to top,#749cbb,#779ebd 22%,#bacedd 42%,#fff 62%);mix-blend-mode:multiply}   /* the light goes down behind the white names */
+.apart.dk.calm .ap-l::before{content:"";position:absolute;inset:0;background:linear-gradient(to top,#b3c9da,#b4cada 22%,#d9e4ec 42%,#fff 62%);mix-blend-mode:multiply}   /* the light goes down behind the white names */
 @media(max-width:1180px){.ap-l li{font-size:13px;max-width:146px}}
 @media(max-width:900px){.apart.calm .ap-pan{overflow-x:auto}.apart.calm .ap-still{width:980px;max-width:none}.apart.run .ap-hd{padding-top:18px}.ap-hd p{font-size:16px}}
 .d-meta{display:flex;flex-wrap:wrap;gap:6px 22px;margin:20px 0 0}
@@ -1243,9 +1243,13 @@ ol.b-src{margin:0;padding-left:20px;font-size:15px;color:var(--mute);max-width:1
 @media(max-width:860px){.sh-t{width:auto;padding-bottom:24px}.sh-in>*{grid-area:auto}.shelf{pointer-events:none}.lt-f{grid-template-columns:minmax(0,1fr)}}
 /* topics with their papers */
 .tps{margin-top:clamp(38px,4.6vw,60px)}
-.tps-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;padding-bottom:13px;border-bottom:2px solid var(--c);font-size:clamp(23px,2.1vw,30px);letter-spacing:-.02em;font-stretch:112%}
-.tps-h i{align-self:center;width:12px;height:12px;border-radius:50%;background:var(--c)}
-.tps-h small{margin-left:auto;font-size:15px;font-weight:450;letter-spacing:0;font-stretch:100%;color:var(--mute)}
+/* the head of a theme: the band of the research page, lower, with the whole object in view */
+.tps-h{margin:0}
+.tps-h .in{min-height:clamp(212px,18.6vw,268px);padding:clamp(18px,2vw,30px) clamp(20px,2.4vw,36px)}
+.tps-h.band>.shot{width:min(42%,440px)}
+.area-hd.tps-h h3{margin:0;font-size:clamp(26px,2.9vw,42px);line-height:1.04;letter-spacing:-.024em;font-stretch:112%;max-width:17ch;text-wrap:balance}
+.tps-h p{margin-top:9px;font-size:16px;font-variant-numeric:tabular-nums}
+@media(max-width:860px){.tps-h .in{min-height:0;padding-top:0}.tps-h.band>.shot{width:100%;aspect-ratio:16/9}}
 .tpg{columns:2;column-gap:clamp(28px,4vw,60px)}
 .tp{break-inside:avoid;padding:24px 0 8px;scroll-margin-top:calc(var(--hdr) + 10px)}
 .tp h3{font-size:19.5px;margin:0 0 8px}
@@ -1358,10 +1362,10 @@ ol.b-src{margin:0;padding-left:20px;font-size:15px;color:var(--mute);max-width:1
  .apart{height:auto!important}.apart.run,.ap-l{display:none!important}.ap-hd p{display:none}
  .lt-f,.lt-m,.shelf,.lc-c,.lc-r{display:none!important}.sh-t{width:auto;padding:0}.lt-hd{display:block}.lt-hd p{margin-top:2mm}
  .lc{display:block;min-height:0;background:none}.lc-s{padding:0 0 3mm;border:0}.lc-l{grid-template-columns:repeat(4,minmax(0,1fr));gap:0 4mm;margin:0}.lc-l button,.lc-l button[aria-pressed=true]{min-height:0;padding:1mm 0;color:#000;background:none}.lc-l button[aria-pressed=true] b{opacity:1}.lc-p{padding:0;break-inside:avoid}.lc-n{grid-template-columns:repeat(3,minmax(0,1fr));gap:5mm;break-inside:avoid}.lc-tw{overflow:visible}.lc-t{font-size:9pt}.lc-t th,.lc-t td{padding:1.2mm 2mm}
- .tps{margin-top:8mm}.tpg{columns:2;column-gap:8mm}.tp{break-inside:auto;padding:4mm 0 1mm}.tp h3,.tps-h{break-after:avoid}.tp dl{break-before:avoid;break-inside:avoid}.tp li{grid-template-columns:minmax(0,1fr);padding:1.6mm 0}.tp li a{font-size:11pt}.tp .ct{grid-column:1;grid-row:auto;padding:0}.tp .by,.tp .ct,.tp dl{font-size:9pt}.tp .by i{font-size:9.5pt}
+ .tps{margin-top:8mm}.tps-h .shot{display:none}.area-hd.tps-h h3{max-width:none;font-size:15pt}.tps-h{border-bottom:1.2pt solid var(--c);border-radius:0;padding-bottom:2mm}.tpg{columns:2;column-gap:8mm}.tp{break-inside:auto;padding:4mm 0 1mm}.tp h3,.tps-h{break-after:avoid}.tp dl{break-before:avoid;break-inside:avoid}.tp li{grid-template-columns:minmax(0,1fr);padding:1.6mm 0}.tp li a{font-size:11pt}.tp .ct{grid-column:1;grid-row:auto;padding:0}.tp .by,.tp .ct,.tp dl{font-size:9pt}.tp .by i{font-size:9.5pt}
  .dsets{grid-template-columns:repeat(3,minmax(0,1fr));gap:5mm}.dsets li{padding:0;background:none}.dsets h4{font-size:11.5pt}.dsets p,.dsets .ow,.dsets .li,.dsets .to{font-size:9pt}
  /* the marks of the charts carry data, so they are printed although backgrounds are off */
- .wall *,.wall-key *,.fc-row *,.lc *,.tps-h i,.tag i,.d-body .sw{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .wall *,.wall-key *,.fc-row *,.lc *,.tag i,.d-body .sw{-webkit-print-color-adjust:exact;print-color-adjust:exact}
  .js .rv{opacity:1;transform:none}
 }
 
@@ -1604,7 +1608,8 @@ ol.b-src{margin:0;padding-left:20px;font-size:15px;color:var(--mute);max-width:1
 .tgrid.five{grid-template-columns:repeat(6,minmax(0,1fr))}.tgrid.five>li{grid-column:span 2}.tgrid.five>li:nth-child(n+4){grid-column:span 3}
 @media(max-width:1180px){.tgrid.five{grid-template-columns:repeat(2,minmax(0,1fr))}.tgrid.five>li,.tgrid.five>li:nth-child(n+4){grid-column:auto}.tgrid.five>li:last-child{grid-column:1/-1}}
 @media(max-width:620px){.tgrid.five{grid-template-columns:minmax(0,1fr)}.tgrid.five>li:last-child{grid-column:auto}}
-.tgrid .tcard{position:relative;display:flex;flex-direction:column;gap:8px;min-height:190px;padding:0 22px 18px;background:var(--panel);border-radius:var(--r);transition:box-shadow .2s,transform .2s}
+.tgrid .tcard{position:relative;background:var(--panel);border-radius:var(--r);transition:box-shadow .2s,transform .2s}
+.tcard .in{display:flex;flex-direction:column;gap:8px;height:100%;min-height:190px;padding:0 22px 18px}
 .tgrid .tcard:hover{box-shadow:var(--shade);transform:translateY(-2px)}
 .tcard .tcp{display:block;overflow:hidden;aspect-ratio:1.6;margin:0 -22px 10px;border-radius:var(--r) var(--r) 0 0;background:var(--k,var(--line))}
 .tcard .tcp picture{display:contents}
@@ -1617,6 +1622,21 @@ ol.b-src{margin:0;padding-left:20px;font-size:15px;color:var(--mute);max-width:1
 .tcard .k{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:640;letter-spacing:.06em;text-transform:uppercase;color:var(--dim)}
 .tcard.new .k::after{content:"New";padding:2px 7px;border-radius:5px;background:var(--acc);color:var(--on-acc);letter-spacing:.04em}
 .tcard .ck{font-size:13.5px;color:var(--ink2)}
+/* the groups of the Tools page: no card stands alone in a row. The first one takes the room that is left over; a wide card has its picture beside the text */
+.tsec{container:tsec/inline-size}
+.tgrid.rows{grid-template-columns:minmax(0,1fr)}
+.tgrid.rows>li{container-type:inline-size}
+@container tsec (602px <= width < 914px){.tgrid.rows{grid-template-columns:repeat(2,minmax(0,1fr))}.tgrid.rows>li:first-child:nth-last-child(odd){grid-column:1/-1}}
+@container tsec (914px <= width < 1180px){.tgrid.rows{grid-template-columns:repeat(6,minmax(0,1fr))}.tgrid.rows>li{grid-column:span 2}.tgrid.rows>li:first-child:nth-last-child(3n+1){grid-column:1/-1}.tgrid.rows>li:first-child:nth-last-child(3n+2),.tgrid.rows>li:first-child:nth-last-child(3n+2)+li{grid-column:span 3}}
+@container tsec (width >= 1180px){.tgrid.rows{grid-template-columns:repeat(4,minmax(0,1fr))}.tgrid.rows>li:first-child:nth-last-child(4n+1){grid-column:1/-1}.tgrid.rows>li:first-child:nth-last-child(4n+2),.tgrid.rows>li:first-child:nth-last-child(4n+2)+li,.tgrid.rows>li:first-child:nth-last-child(4n+3){grid-column:span 2}}
+@container (min-width:578px){
+ .rows .in{display:grid;grid-template-columns:minmax(0,45%) minmax(0,1fr);grid-template-rows:1fr repeat(5,auto) 1fr;gap:0 clamp(22px,4cqi,56px);min-height:clamp(236px,27cqi,340px);padding:0 clamp(20px,3cqi,40px) 0 0}
+ .rows .in>*{grid-column:2;margin:0 0 9px}
+ .rows .in>.tcp{grid-area:1/1/-1/2;position:relative;margin:0;aspect-ratio:auto;border-radius:var(--r) 0 0 var(--r)}
+ .rows .tcp img{position:absolute;inset:0}
+ .rows .k{grid-row:2}.rows h3{grid-row:3}.rows .in>p:not(.k,.ck){grid-row:4}.rows .ck{grid-row:5}.rows .tcard .go{grid-row:6;margin:0;justify-self:start}
+}
+@container (min-width:860px){.rows h3{font-size:clamp(23px,2.5cqi,31px)}.rows .in>p:not(.k,.ck){font-size:17px;max-width:58ch}.rows .ck{font-size:15px;max-width:62ch}}
 .tgrid .tcard .go{display:inline-flex;align-items:center;gap:7px;margin-top:auto;padding-top:8px;font-weight:620;font-size:14.5px;color:var(--acc-t)}
 @media(prefers-reduced-motion:reduce){.tgrid .tcard{transition:none}.tgrid .tcard:hover{transform:none}}
 /* the head of a tool page: a band in the backdrop colour of the tool's picture, like the stage of the calculators */

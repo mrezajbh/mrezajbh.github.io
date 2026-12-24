@@ -2,9 +2,12 @@
 // Papers, topics and datasets come from library.js; the charts of the page are in charts.js.
 import {SITE} from "./data.js";
 import {PAPERS,DATA,TOPICS,AS_OF} from "./library.js";
-import {e,col,formulas,regroup,calm,ARR,UNIT_PAGE} from "./site.js";
+import {e,col,formulas,regroup,calm,ARR,UNIT_PAGE,themeHead} from "./site.js";
 const {TOP,SHORT,projects}=SITE;
 const ORDER=["plasma","h2","co2","proc","energy","other"];
+// the project whose picture stands at the head of each theme (others than on the research page)
+const HEAD={plasma:"co2-decomposition-dbd-plasma",h2:"pem-fuel-cell-temperature-simulator",co2:"co2-capture-cost-model",proc:"steel-green-hydrogen-biomass",energy:"renewable-ammonia-denmark-tea",other:"heat-exchanger-cfd-fluent"};
+const count=(T,P)=>`${many(T,"topic")}, ${many(P,"paper")}`;
 const num=v=>v.toLocaleString("en-US");
 const day=(([y,m,d])=>`${d} ${["January","February","March","April","May","June","July","August","September","October","November","December"][m-1]} ${y}`)(AS_OF.split("-").map(Number));
 const many=(n,w)=>`${num(n)} ${w}${n===1?"":"s"}`;
@@ -42,7 +45,7 @@ function topicCard(t){
  ${J.length?`<div><dt>${J.length>1?"Projects":"Project"}</dt><dd>${J.map(p=>`<a href="project-${e(p.id)}.html">${e(p.title)}</a>`).join("")}</dd></div>`:""}</dl></section>`}
 function lists(){
  const box=document.getElementById("topics"),dl=document.getElementById("datasets");
- if(!box.querySelector(".tp"))box.innerHTML=ORDER.map(th=>[th,TOPICS.filter(t=>t[2]===th)]).filter(([,T])=>T.length).map(([th,T])=>`<div class="tps" data-t="${th}" style="--c:${col(th)}"><h3 class="tps-h"><i></i>${e(TOP[th][0])}<small>${many(T.length,"topic")}, ${many(papersOf(T).length,"paper")}</small></h3><div class="tpg">${T.map(topicCard).join("")}</div></div>`).join("");
+ if(!box.querySelector(".tp"))box.innerHTML=ORDER.map(th=>[th,TOPICS.filter(t=>t[2]===th)]).filter(([,T])=>T.length).map(([th,T])=>`<div class="tps" data-t="${th}" style="--c:${col(th)}">${themeHead(th,HEAD[th],count(T.length,papersOf(T).length),{h:"h3",cls:" tps-h",sizes:"(max-width:860px) 100vw, 440px"})}<div class="tpg">${T.map(topicCard).join("")}</div></div>`).join("");
  let g="";if(!dl.querySelector("li"))dl.innerHTML=Object.entries(DATA).map(([k,d])=>{const head=d[5]===g?"":`<li class="gh"><h3>${e(g=d[5])}</h3></li>`,T=TOPICS.filter(t=>t[4].includes(k)),u=USED[k];
   return head+`<li id="d-${k}"${u?' class="on"':""}><h4><a href="${e(d[4])}">${e(d[0])}</a></h4><p class="ow">${e(d[1])}</p><p>${e(d[2])}.</p>${d[3]||d[6]?`<p class="li">${[d[3]?e(d[3]):"",d[6]?`Article: <a href="https://doi.org/${e(d[6][0])}">${e(d[6][1])}</a>`:""].filter(Boolean).join(" · ")}</p>`:""}${u?`<p class="us">Used on this website: ${u}</p>`:""}<p class="to">${T.map(t=>`<a href="#${e(t[0])}">${topicName(t)}</a>`).join("")}</p></li>`}).join("");
 }
@@ -96,7 +99,7 @@ function finder(){
    c.hidden=!any;if(any)nt++});
   // the counts beside the names follow the filter
   for(const c of cards){const s=c.querySelector("h3 small");if(s)s.textContent=many(c.querySelectorAll("li:not([hidden])").length,"paper")}
-  for(const x of themes){const V=[...x.querySelectorAll(".tp")].filter(c=>!c.hidden);x.hidden=!V.length;x.querySelector(".tps-h small").textContent=`${many(V.length,"topic")}, ${many(new Set(V.flatMap(c=>[...c.querySelectorAll("li:not([hidden])")].map(l=>l.dataset.p))).size,"paper")}`}
+  for(const x of themes){const V=[...x.querySelectorAll(".tp")].filter(c=>!c.hidden);x.hidden=!V.length;x.querySelector(".tps-h p").textContent=count(V.length,new Set(V.flatMap(c=>[...c.querySelectorAll("li:not([hidden])")].map(l=>l.dataset.p))).size)}
   sh?.querySelectorAll("button").forEach(b=>b.classList.toggle("off",!on.has(+b.dataset.p)));
   out.textContent=`${many(on.size,"paper")} in ${many(nt,"topic")}`;none.hidden=nt>0;
   cards.forEach(c=>{if(w.length&&nt<13&&!c.hidden){if(!c.classList.contains("open"))unfold(c,true,true)}else if(c.classList.contains("auto"))unfold(c,false)});

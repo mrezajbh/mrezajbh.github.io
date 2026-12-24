@@ -150,14 +150,16 @@ const toolsOf=j=>{if(!j||NO_ROW_TOOL.includes(j.id))return [];const u=BENCH_OF[j
  return [...(t?[[t[0],"Tool: "+t[1]]]:[]),...(u?[[UNIT_PAGE[u]+(PLANAR.includes(j.id)?"?geo=flat":""),"Calculator: "+BENCH_N[u]]]:[])]};
 const toolLink=j=>toolsOf(j).map(([h,t])=>`<a class="pj" href="${h}">${e(t)}</a>`).join("");
 // a paper's project page, where a project lists that DOI among its outputs
-const projOf=doi=>projects.find(x=>x.outputs.some(o=>o[1]==="https://doi.org/"+doi));
+const listedIn=u=>projects.find(x=>x.outputs.some(o=>o[1]===u)),projOf=doi=>listedIn("https://doi.org/"+doi);
+// works without a project page have a picture of their own: address -> name of the picture in assets/img/pj
+const OWN={"https://doi.org/10.2139/ssrn.4778877":"co2-hydrogen-sequence-model","https://github.com/mrezajbh/mrezajbh/blob/main/o2amiveMEA":"mea-ion-speciation","https://github.com/mrezajbh/mrezajbh/blob/main/pem_electrolyzer_complete.py":"pem-electrolyzer-adaptive-mesh"};
 const projLink=j=>j?`<a class="pj" href="project-${e(j.id)}.html">Project: ${e(j.title)}</a>`:"";
-const projPic=j=>j?`<a class="pic" href="project-${e(j.id)}.html" tabindex="-1" aria-hidden="true" style="${kOf(j.id)}">${pjT(j.id)}</a>`:"";
-const refRow=(yr,ti,au,vn,kr,doi)=>{const j=projOf(doi);return `<div class="row rv"><span class="yr">${e(yr)}</span><div><span class="ti">${e(ti)}</span><span class="au">${bold(au)}</span><span class="vn">${vn}<a href="https://doi.org/${e(doi)}">doi:${e(doi)}</a></span>${kr?`<span class="kr">${e(kr)}</span>`:""}${j?`<span class="lks">${projLink(j)}${toolLink(j)}</span>`:""}</div>${projPic(j)}</div>`};
+const rowPic=(id,to)=>id?`<a class="pic" href="${e(to)}" tabindex="-1" aria-hidden="true" style="${kOf(id)}">${pjT(id)}</a>`:"";
+const refRow=(yr,ti,au,vn,kr,doi)=>{const j=projOf(doi),u="https://doi.org/"+doi;return `<div class="row rv"><span class="yr">${e(yr)}</span><div><span class="ti">${e(ti)}</span><span class="au">${bold(au)}</span><span class="vn">${vn}<a href="https://doi.org/${e(doi)}">doi:${e(doi)}</a></span>${kr?`<span class="kr">${e(kr)}</span>`:""}${j?`<span class="lks">${projLink(j)}${toolLink(j)}</span>`:""}</div>${j?rowPic(j.id,`project-${j.id}.html`):rowPic(OWN[u],u)}</div>`};
 const pubRow=p=>refRow(p[4],p[0],p[1],`<i>${e(p[2])}</i><span>${e(p[3])}</span>`,p[8],p[5]);
 const preRow=p=>refRow(p[2],p[0],p[1],"<i>SSRN</i>",p[6],p[3]);
-// a code release with the picture of the project that lists it, or a tile in the colour of its theme with the language
-const codeItem=(c,th)=>{const j=projects.find(x=>x.outputs.some(o=>o[1]===c[5])),K=PICS[FACE[c[4]]]||[];return `<li class="rv">${j?`<span class="pic" style="${kOf(j.id)}">${pjT(j.id)}</span>`:`<span class="pic tx" style="--k0:${K[0]};--k1:${K[1]};--k2:${K[2]}" aria-hidden="true">${e(c[2])}</span>`}
+// a code release with the picture of the project that lists it or with its own, else a tile in the colour of its theme with the language
+const codeItem=(c,th)=>{const j=listedIn(c[5]),id=j?j.id:OWN[c[5]],K=PICS[FACE[c[4]]]||[];return `<li class="rv">${id?`<span class="pic" style="${kOf(id)}">${pjT(id)}</span>`:`<span class="pic tx" style="--k0:${K[0]};--k1:${K[1]};--k2:${K[2]}" aria-hidden="true">${e(c[2])}</span>`}
  <div><h3><a href="${e(c[5])}">${e(c[0])}</a></h3><p class="d">${fmt(c[1])}${th?` · ${e(SHORT[c[4]])}`:""} · ${e(c[2])}</p><p>${e(c[3])}</p>${j?`<span class="lks"><a class="pj" href="project-${e(j.id)}.html">Project page</a>${toolLink(j)}</span>`:""}</div></li>`};
 // a project's output -> its full reference from the publication, preprint and code lists (matched by the link)
 const outRef=u=>{
@@ -180,8 +182,8 @@ function output(el,by){
  const sets={year:years.map(y=>[y,items.filter(i=>i.y===y)]),
   theme:order.filter(t=>items.some(i=>i.t===t)).map(t=>[SHORT[t],items.filter(i=>i.t===t),t]),
   kind:Object.keys(KIND).map(k=>[KIND[k][1],items.filter(i=>i.k===k).sort((a,b)=>order.indexOf(a.t)-order.indexOf(b.t)||(a.d<b.d?-1:1))])};
- items.forEach((i,n)=>{const j=projects.find(x=>x.outputs.some(o=>o[1]===i.u)),K=PICS[FACE[i.t]]||[],a=document.createElement("a");i.j=j;i.el=a;a.className="wt"+(j?"":" tx");a.dataset.i=n;a.tabIndex=-1;a.setAttribute("aria-label",`${KIND[i.k][0]}, ${i.y}: ${i.n}`);a.href=j?`project-${j.id}.html`:i.u;
-  a.innerHTML=(j?pjT(j.id,{soon:true}):`<span>${e(i.s)}</span>`)+`<i class="m ${i.k}"></i>`;if(!j)a.style.cssText=`--k0:${K[0]};--k1:${K[1]};--k2:${K[2]}`});
+ items.forEach((i,n)=>{const j=listedIn(i.u),K=PICS[FACE[i.t]]||[],a=document.createElement("a");i.id=j?j.id:OWN[i.u];i.el=a;a.className="wt"+(i.id?"":" tx");a.dataset.i=n;a.tabIndex=-1;a.setAttribute("aria-label",`${KIND[i.k][0]}, ${i.y}: ${i.n}`);a.href=j?`project-${j.id}.html`:i.u;
+  a.innerHTML=(i.id?pjT(i.id,{soon:true}):`<span>${e(i.s)}</span>`)+`<i class="m ${i.k}"></i>`;if(!i.id)a.style.cssText=`--k0:${K[0]};--k1:${K[1]};--k2:${K[2]}`});
  const top=Math.max(...sets.year.map(g=>g[1].length)),wall=document.createElement("div");wall.className="wall";
  const put=k=>{wall.style.cssText=`--n:${sets[k].length};--r1:${top};--r2:${Math.ceil(top/2)}`;
   wall.replaceChildren(...sets[k].map(([l,list,t])=>{const g=document.createElement("div");g.className="g"+(list.length?"":" nil");g.innerHTML=`<b>${list.length}</b><div class="st"></div><span class="wl">${t?`<i style="background:${col(t)}"></i>`:""}${e(l)}</span>`;g.children[1].append(...list.map(i=>i.el));return g}));formulas(wall)};
@@ -192,7 +194,7 @@ function output(el,by){
   regroup(items.map(i=>i.el),()=>put(b.dataset.by),{time:680,lag:7})});
  // the item under the pointer
  el.addEventListener("pointerover",ev=>{const a=ev.target.closest(".wt");if(!a||ev.pointerType!=="mouse"){card.hidden=true;return}const i=items[a.dataset.i];
-  card.innerHTML=`${i.j?pjT(i.j.id,{soon:true}):""}<p>${e(KIND[i.k][0])} · ${e(i.k==="cd"?fmt(i.d):i.y)}</p><h3>${whole(e(i.n))}</h3>${i.k==="art"?`<p><i>${e(i.s)}</i></p>`:i.k==="cd"?`<p>${e(i.s)}</p>`:""}`;formulas(card);card.hidden=false;
+  card.innerHTML=`${i.id?pjT(i.id,{soon:true}):""}<p>${e(KIND[i.k][0])} · ${e(i.k==="cd"?fmt(i.d):i.y)}</p><h3>${whole(e(i.n))}</h3>${i.k==="art"?`<p><i>${e(i.s)}</i></p>`:i.k==="cd"?`<p>${e(i.s)}</p>`:""}`;formulas(card);card.hidden=false;
   const r=a.getBoundingClientRect(),b=el.getBoundingClientRect(),w=card.offsetWidth,h=card.offsetHeight,x=r.right-b.left+12;card.style.left=(x+w<=b.width?x:r.left-b.left-w-12)+"px";card.style.top=Math.max(0,Math.min(b.height-h,r.top-b.top+r.height/2-h/2))+"px"});
  el.addEventListener("pointerleave",()=>{card.hidden=true});
  return items.length;
@@ -266,6 +268,9 @@ function wireCalc(k){const c=CALC[k],el=document.querySelector(".calc");
 /* ---------- pages ---------- */
 // the picture of each theme (home tiles, heads of the research page)
 const FACE={plasma:"plasma-co2-methanol",h2:"pem-electrolyzer-gas-crossover-julia",co2:"co2-absorption-amines-hysys",proc:"methane-partial-oxidation-hydrogen-co2",energy:"e-methanol-denmark-optimization"};
+// the head of a theme: its picture on the backdrop colour, its name and one line below it (research page, literature page)
+const themeHead=(t,id,line,{h="h2",cls="",sizes="(max-width:860px) 100vw, 66vw"}={})=>{const K=PICS[id]||[];
+ return `<header class="band area-hd${cls}" style="--k0:${K[0]};--k1:${K[1]};--k2:${K[2]}"><div class="shot">${pjImg(id,{sizes})}</div><div class="in"><div class="txt"><${h}>${e(TOP[t][0])}</${h}><p>${line}</p></div></div></header>`};
 const sect=(h,b)=>`<section class="sect"><h2>${h}</h2><div>${b}</div></section>`;
 const soon=(x,f)=>"IntersectionObserver" in window?new IntersectionObserver((q,o)=>{if(q.some(z=>z.isIntersecting)){o.disconnect();f()}},{rootMargin:"500px 0px"}).observe(x):f();   // f runs once, shortly before x comes into view
 const R={
@@ -291,11 +296,11 @@ const R={
  },
  research(){
   const total=output($("#wall"),$("#wallby"));
-  $("#walllead").textContent=`Each picture is one article, preprint or code release, ${total} in all.`;
+  $("#walllead").textContent=`Each picture is one article, preprint or code release, ${total} in all. The pictures are illustrations.`;
   $("#areas").innerHTML=Object.keys(FACE).map(t=>{
-   const P=pubs.filter(p=>p[7]===t),S=pre.filter(p=>p[5]===t),C=code.filter(c=>c[4]===t),J=projects.filter(p=>p.theme===t),K=PICS[FACE[t]]||[];
+   const P=pubs.filter(p=>p[7]===t),S=pre.filter(p=>p[5]===t),C=code.filter(c=>c[4]===t),J=projects.filter(p=>p.theme===t);
    return `<section id="${t}" class="area" style="--c:${col(t)}">
-   <header class="band area-hd" style="--k0:${K[0]};--k1:${K[1]};--k2:${K[2]}"><div class="shot">${pjImg(FACE[t],{sizes:"(max-width:860px) 100vw, 66vw"})}</div><div class="in"><div class="txt"><h2>${e(TOP[t][0])}</h2><p>${[[P,"article"],[S,"preprint"],[C,"code release"]].filter(([l])=>l.length).map(([l,w])=>`${l.length} ${w}${l.length===1?"":"s"}`).join(", ")}</p></div></div></header>
+   ${themeHead(t,FACE[t],[[P,"article"],[S,"preprint"],[C,"code release"]].filter(([l])=>l.length).map(([l,w])=>`${l.length} ${w}${l.length===1?"":"s"}`).join(", "))}
    ${J.length?`<div class="cards">${J.slice(0,3).map(p=>projCard(p)).join("")}</div><p class="more-pj btns">${J.length>3?`<a class="btn" href="projects.html?theme=${t}">All ${J.length} projects in this theme</a>`:""}<a class="btn" href="literature.html?theme=${t}#papers">Key papers in this theme</a>${TOOLS_AT[t]?`<a class="btn" href="tools.html#${TOOLS_AT[t]}">Tools in this theme</a>`:""}</p>`:""}
    ${P.length+S.length?`<div class="rows">${P.map(pubRow).join("")}${S.map(preRow).join("")}</div>`:""}
    ${C.length?`<ul class="code">${C.map(c=>codeItem(c)).join("")}</ul>`:""}</section>`}).join("");
@@ -508,4 +513,4 @@ if(MO&&matchMedia("(hover:hover) and (pointer:fine)").matches){
  document.documentElement.addEventListener("pointerleave",off);addEventListener("blur",off);addEventListener("scroll",off,{passive:true});
 }
 reveal();
-export {e,col,formulas,regroup,calm,ARR};   // for literature.js
+export {e,col,formulas,regroup,calm,ARR,themeHead};   // for literature.js
