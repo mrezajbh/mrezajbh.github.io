@@ -1,0 +1,5 @@
+{
+ "source": "Danish Energy Agency, Energistatistik 2024, tables (https://ens.dk/en/analyses-and-statistics/annual-and-monthly-statistics), read 24 December 2026",
+ "windPowerTWh": {"2000": 5.9, "2010": 12.4},
+ "note": "mean of the ten years, wind on land and at sea"
+}

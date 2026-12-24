@@ -59,7 +59,7 @@ let io;
 document.documentElement.classList.remove("no-js");
 
 /* ---------- header and footer ---------- */
-const NAV=[["index.html","Home","home"],["research.html","Research","research"],["projects.html","Projects","projects"],["tools.html","Tools","tools"],["publications.html","Publications","publications"],["literature.html","Literature","literature"],["designs.html","CAD lab","designs"],["posts.html","Posts","posts"],["about.html","About","about"],["contact.html","Contact","contact"],["cv.html","CV","cv"]];
+const NAV=[["index.html","Home","home"],["research.html","Research","research"],["projects.html","Projects","projects"],["tools.html","Tools","tools"],["game.html","Game","game"],["publications.html","Publications","publications"],["literature.html","Literature","literature"],["designs.html","CAD lab","designs"],["posts.html","Posts","posts"],["about.html","About","about"],["contact.html","Contact","contact"],["cv.html","CV","cv"]];
 const cur=page==="project"?"projects":page==="design"?"designs":page==="post"?"posts":page==="tool"?"tools":page;
 const hdr=$("#hdr"),root=document.documentElement;
 /* motion: MO is true unless the visitor asks for reduced motion (then nothing below moves and no extra element is made).
@@ -498,6 +498,9 @@ function openPics(links,first){
 }
 document.addEventListener("click",ev=>{const a=ev.target.closest(".renders a,.bfig a,.near a,a.what");if(!a||ev.button||ev.metaKey||ev.ctrlKey||ev.shiftKey||!window.HTMLDialogElement)return;
  ev.preventDefault();const g=a.closest(".renders");openPics(g?[...g.querySelectorAll("a")]:[a],a)});
+
+/* ---------- the game on the home page: the line between the map of 1850 and the map of 2050 ---------- */
+const gmp=$(".gm-p");if(gmp)gmp.querySelector("input").addEventListener("input",e=>{gmp.classList.add("gm-d");gmp.style.setProperty("--gmx",e.target.value+"%")});
 
 /* ---------- chemical formulas in everything written above ---------- */
 if(page!=="cv")formulas(document.body);

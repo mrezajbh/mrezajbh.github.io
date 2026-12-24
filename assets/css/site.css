@@ -80,7 +80,7 @@ sub{font-size:inherit;line-height:inherit;vertical-align:baseline;font-feature-s
 .menu span{display:block;width:20px;height:2px;border-radius:1px;background:currentColor;margin:3px auto;transition:transform .2s,opacity .2s}
 /* over a coloured picture band the header is clear and white until the page is scrolled */
 .hdr.over:not(.scrolled){background:none;backdrop-filter:none;-webkit-backdrop-filter:none;color:#fff}
-@media(max-width:1159px){
+@media(max-width:1223px){
  .menu{display:block}.srch{margin-left:auto}
  .nav{position:fixed;inset:var(--hdr) 0 auto 0;height:calc(100dvh - var(--hdr));margin:0;flex-direction:column;align-items:stretch;gap:0;padding:14px var(--gut) 40px;overflow:auto;background:var(--bg);color:var(--ink);visibility:hidden;opacity:0;transition:opacity .2s,visibility .2s}
  .nav.open{visibility:visible;opacity:1}
@@ -1315,6 +1315,22 @@ ol.b-src{margin:0;padding-left:20px;font-size:15px;color:var(--mute);max-width:1
 .lit-p svg{display:block;width:100%;height:auto}
 .lit-p small{display:flex;justify-content:space-between;margin-top:4px;font-size:13.5px;color:var(--mute);font-variant-numeric:tabular-nums}
 @media(max-width:860px){.lit-bn{grid-template-columns:minmax(0,1fr)}}
+/* the game on the home page: the map of 1850 and of 2050 with a line to move */
+@property --gmx{syntax:"<percentage>";inherits:true;initial-value:46%}
+.gm-bn{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);overflow:hidden;border-radius:var(--r);background:var(--panel)}
+.gm-t{align-self:center;padding:clamp(22px,2.8vw,40px)}.gm-t p{margin:14px 0 24px;color:var(--mute);max-width:46ch}
+.gm-p{--gmx:46%;position:relative;aspect-ratio:4/3;overflow:hidden;-webkit-user-select:none;user-select:none}
+.gm-p img{position:absolute;inset:0;width:100%;height:100%}.gm-p .af img{clip-path:inset(0 0 0 var(--gmx))}.gm-p .nt{display:none}
+.gm-p b{position:absolute;bottom:14px;left:14px;padding:3px 11px 4px;border-radius:6px;background:#14171c;color:#fff;font:640 15px/1.35 var(--sans);font-variant-numeric:tabular-nums}.gm-p b+b{left:auto;right:14px}
+.gm-p input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
+.gm-p i{position:absolute;top:0;bottom:0;left:var(--gmx);width:3px;margin-left:-1.5px;background:#fff;pointer-events:none}
+.gm-p i svg{position:absolute;top:50%;left:50%;translate:-50% -50%;box-sizing:content-box;padding:11px;border-radius:50%;background:#fff;color:#14171c;box-shadow:0 2px 10px rgba(10,14,22,.35)}
+.gm-p input:focus-visible+i svg{outline:3px solid var(--acc);outline-offset:3px}
+.gm-n{margin:10px 0 0;font-size:14px;color:var(--mute)}
+:root[data-theme=dark] .gm-p .nt{display:block}:root[data-theme=dark] .gm-p .dy{display:none}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .gm-p .nt{display:block}:root:not([data-theme=light]) .gm-p .dy{display:none}}
+.m-on .gm-bn.rv:not(.in) .gm-p{--gmx:97%}.m-on .gm-bn.in .gm-p:not(.gm-d){transition:--gmx 2.2s var(--e-out) .35s}
+@media(max-width:860px){.gm-bn{grid-template-columns:minmax(0,1fr)}.gm-t p{max-width:none}}
 /* project page: key papers and datasets */
 .lib .sect{border-top:1px solid var(--line)}
 .lib>.sect:first-child{margin-top:clamp(30px,3.8vw,56px)}
@@ -1380,7 +1396,7 @@ ol.b-src{margin:0;padding-left:20px;font-size:15px;color:var(--mute);max-width:1
 @media(min-width:480px){.nb{white-space:nowrap}}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .logo .sn{display:none}
-@media(max-width:500px),(min-width:1160px) and (max-width:1271px){.logo .fn{display:none}.logo .sn{display:inline}}   /* also where ten links and the search stand beside the name */
+@media(max-width:500px),(min-width:1224px) and (max-width:1335px){.logo .fn{display:none}.logo .sn{display:inline}}   /* also where eleven links and the search stand beside the name */
 /* narrow phones: the three buttons stand closer; below 360 px the mark alone stands for the name */
 @media(max-width:379px){.hdr .in{gap:10px}.logo{gap:8px;font-size:15.5px}.mode{margin-left:-8px}}
 @media(max-width:359px){.logo .sn{display:none}}
@@ -1787,7 +1803,7 @@ ol.b-src{margin:0;padding-left:20px;font-size:15px;color:var(--mute);max-width:1
 }}
 /* the mark of the menu (site.js adds it and moves it; the class m-on on the root says that motion is on) */
 .nav-i{display:none}
-@media(min-width:1160px){
+@media(min-width:1224px){
  .m-on .nav{position:relative}
  .m-on .nav a::after{display:none}
  .m-on .nav-i{display:block;position:absolute;left:0;bottom:7px;height:2px;border-radius:1px;background:var(--acc);opacity:0;pointer-events:none;transition:translate .4s var(--e-out),width .4s var(--e-out),opacity .2s}

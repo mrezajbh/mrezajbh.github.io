@@ -29,14 +29,14 @@ aside a{border-bottom:1px solid var(--rule)}aside a:hover,aside a:focus-visible{
 .sitebar .me{display:flex;align-items:center;gap:11px;font-weight:640;font-size:17px;margin-right:auto;white-space:nowrap}
 .sitebar .me img{display:block;border-radius:8px}
 .sitebar nav{display:flex;gap:2px}
-.sitebar nav a{font-size:15px;color:var(--mute);padding:11px 8px}
+.sitebar nav a{font-size:15px;color:var(--mute);padding:11px 7px}
 .sitebar nav a:hover,.sitebar nav a:focus-visible{color:var(--ink)}
 .sitebar button{font:600 14.5px/1 "Archivo",system-ui,sans-serif;color:light-dark(#fff,#14171c);background:light-dark(#14171c,#eef0f3);border:0;border-radius:9px;min-height:40px;padding:0 15px;cursor:pointer;white-space:nowrap}
 ::target-text{background:light-dark(rgba(255,79,34,.26),rgba(255,106,61,.3));color:inherit}
 .sitebar .srch{width:44px;min-height:44px;padding:0;margin-right:-8px;background:none;color:inherit;display:grid;place-items:center}
 .sitebar .srch:hover{background:light-dark(rgba(20,23,28,.08),rgba(238,240,243,.1))}
 .sitebar .srch svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
-@media(max-width:1239px){.sitebar nav{display:none}}
+@media(max-width:1271px){.sitebar nav{display:none}}
 @media(max-width:600px){h1{font-size:27px;font-stretch:100%}}
 @media(max-width:579px){.sitebar .me span i{display:none}}   /* the first name alone, and on a phone the mark alone: the search stands beside it */
 @media(max-width:460px){.sitebar .in{height:60px}}

@@ -1,0 +1,37 @@
+// A game as a short text: only what the player changed, decade by decade. Every saved game is played again from this text, so nobody can write a result by hand.
+// One action has four characters: who (area 0-12, cable 13-36, all areas 63), what, value (two digits of base 64). Decades are divided by ".",
+// "~" at the start of a decade: the plan of that decade came from the adviser or from the button "as Denmark did".
+import * as E from "./engine.js";
+export const VERSION=1;
+const D="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_",V=Object.fromEntries([...D].map((c,i)=>[c,i]));
+const {A,NK,N}=E,SET=["h","w","r","i","d"],LINK=24,PIO=25,CLOSE=32,EVERY=63;
+const act=(who,what,v)=>D[who]+D[what]+D[v>>6]+D[v&63];
+export function encodeTurn(s,P,helped=false){
+  const Q=E.plan(s),o=[];
+  if(P.pio>=0)o.push(act(0,PIO,P.pio));
+  SET.forEach((k,j)=>{const c=[];for(let a=0;a<A;a++)if(P[k][a]!==Q[k][a])c.push(a);
+    if(c.length===A&&P[k].every(v=>v===P[k][0]))o.push(act(EVERY,19+j,P[k][0]));else for(const a of c)o.push(act(a,19+j,P[k][a]))});
+  for(let l=0;l<P.link.length;l++)if(P.link[l]!==Q.link[l])o.push(act(13+l,LINK,P.link[l]));
+  for(let k=0;k<NK;k++){const n=[];for(let a=0;a<A;a++)n.push(P.n[k*A+a]);
+    if(n[0]>0&&n.every(v=>v===n[0]))o.push(act(EVERY,k,n[0]));else n.forEach((v,a)=>{if(v>0)o.push(act(a,k,v));else if(v<0)o.push(act(a,CLOSE+k,Math.min(4095,-v)))})}
+  return(helped?"~":"")+o.join("");
+}
+export function decodeTurn(s,text){
+  const P=E.plan(s);let i=0,helped=false;if(text[0]==="~"){helped=true;i=1}
+  if((text.length-i)%4)throw new Error("length");
+  for(;i<text.length;i+=4){
+    const[w,k,x,y]=[0,1,2,3].map(j=>V[text[i+j]]);if([w,k,x,y].some(v=>v===undefined))throw new Error("character");const v=x*64+y;
+    if(k===PIO){if(v>=E.TECH.length)throw new Error("technology");P.pio=v;continue}
+    if(k===LINK){if(w<13||w-13>=P.link.length||v>1)throw new Error("cable");P.link[w-13]=v;continue}
+    const L=w===EVERY?[...Array(A).keys()]:w<A?[w]:null;if(!L)throw new Error("area");
+    if(k>=19&&k<24){const q=SET[k-19],max=[E.HEAT.length,E.WORK.length,E.TRAVEL.length,E.INSUL.length,3][k-19];if(v>=max)throw new Error("choice");for(const a of L)P[q][a]=v;continue}
+    const kind=k>=CLOSE?k-CLOSE:k;if(kind>=NK)throw new Error("kind");for(const a of L)P.n[kind*A+a]=k>=CLOSE?-v:v;
+  }
+  P.helped=helped;return P;
+}
+// Play a text from 1850; returns the state after its last decade
+export function replay(text,each){
+  const T=text.split(".");if(T.length>N)throw new Error("decades");let s=E.start();
+  for(const x of T){const P=decodeTurn(s,x);s=E.step(s,P);if(each)each(s,P)}
+  return s;
+}

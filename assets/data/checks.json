@@ -1027,5 +1027,57 @@
    "limit": 0,
    "result": "positive in every case, and higher with 10% less CO2 in the gas in every case"
   }
+ ],
+ "game": [
+  {
+   "id": "history",
+   "what": "CO2 of 1860 to 2029 with the choices of the real Denmark",
+   "against": "the emissions of Denmark from fuels (Our World in Data with the Global Carbon Budget, without cement)",
+   "href": "https://github.com/owid/co2-data",
+   "value": 0.003350530014538222,
+   "limit": 0.03,
+   "result": "4,182 million tonnes in the game, 4,196 in reality (−0.3%)"
+  },
+  {
+   "id": "decades",
+   "what": "CO2 of each decade from the 1870s to the 2020s, the same choices",
+   "against": "the same data",
+   "value": 0.14763241496409996,
+   "limit": 0.2,
+   "result": "9 of 16 decades within 8%; the largest difference is 15% in the 1910s"
+  },
+  {
+   "id": "wind",
+   "what": "Wind power in the 2000s and 2010s, with the turbines of the real Denmark",
+   "against": "the energy statistics of the Danish Energy Agency",
+   "href": "https://ens.dk/en/analyses-and-statistics/annual-and-monthly-statistics",
+   "value": 0.9681261445021221,
+   "limit": 1.5,
+   "result": "5.9 against 5.9 TWh a year in the 2000s, 11.4 against 12.4 TWh a year in the 2010s"
+  },
+  {
+   "id": "balance",
+   "what": "Power from all sources against its use, hydrogen and surplus",
+   "against": "the balance must close: 830 decades of 60 random games",
+   "value": 2.5493876208933727e-11,
+   "limit": 1e-9,
+   "result": "largest error 2.5 · 10^-11 of the need"
+  },
+  {
+   "id": "hours",
+   "what": "Hours at full power of the stretched wind and sun curves of 2025",
+   "against": "the hours in the data sheets, for wind on land, at sea and sun in both parts of the country",
+   "value": 2.6479263226519834e-11,
+   "limit": 0.000001,
+   "result": "within 2.6 · 10^-11"
+  },
+  {
+   "id": "replay",
+   "what": "Games saved as a text and played again",
+   "against": "the same 60 random games as they were played",
+   "value": 0,
+   "limit": 0,
+   "result": "no difference in any number"
+  }
  ]
 }

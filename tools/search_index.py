@@ -29,7 +29,7 @@ SITE = "https://mrezajbh.dk/"
 NAME = "Mohammadreza Jahanbakhsh"
 
 # the kind of a page, by the start of its file name
-KINDS = (("project-", "Project"), ("design-", "CAD design"), ("post-", "Post"), ("tool-", "Tool"))
+KINDS = (("project-", "Project"), ("design-", "CAD design"), ("post-", "Post"), ("tool-", "Tool"), ("game", "Game"))
 # pages that list what other pages hold: found by title, description and headings; their cards are not read
 LISTS = {"index.html", "projects.html", "posts.html", "designs.html", "research.html", "tools.html"}
 # the resume repeats the other pages: found by its title only
@@ -288,7 +288,7 @@ def picture_of(name, src, tools):
     """The key of the picture that a page opens with. A tool has the one of its card on the Tools page."""
     if name in tools:
         return tools[name]
-    if kind(name) == "Page":
+    if kind(name) in ("Page", "Game"):
         return small("page", PAGE_PICTURES.get(name, name[:-5]))
     m = re.search(r'<img [^>]*src="assets/img/(pj|cad/shot)/([a-z0-9-]+)\.webp"', src[src.find("<main"):])
     return small(m.group(1)[:3].rstrip("/"), m.group(2)) if m else ""

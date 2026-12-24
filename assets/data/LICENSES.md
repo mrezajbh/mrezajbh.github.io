@@ -131,6 +131,25 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 - Licence of the weather files: CC BY-NC 4.0, https://creativecommons.org/licenses/by-nc/4.0/
 - Changes: the weather files are not in this repository. These values are not the source's own: they are results of my sizing program for the e-methanol plant, the electricity of the wind turbines and of the solar PV of each sized plant (its size times the capacity factor of each hour), summed over each day, in MWh.
 
+## Numbers of the strategy game
+
+- Files: `assets/js/game/data.js`, with the rules in `assets/js/game/engine.js` and the plan of the real Denmark in `assets/js/game/policy.js`
+- Shown in: `game.html`, `game-lessons.html`
+- Source: every number has its source on `game.html#sources`. The power series of 2025 (field `series`) is Energinet, dataset "Production and Consumption - Settlement", https://www.energidataservice.dk/tso-electricity/productionconsumptionsettlement
+- Licence: the power series contains data used under the "Conditions for use of Danish public-sector data" from the Energi Data Service portal, https://www.energidataservice.dk/Conditions_for_use_of_Danish_public_sector_data-License_for_use_of_data_in_ED.pdf. Of all other sources this repository holds only single values and means over ten years, no data file. The licences of the sources stay in force: data shown through Our World in Data belong to their makers, and the Global Macro Database (https://github.com/KMueller-Lab/Global-Macro-Database) is for research and may not be hosted again.
+- Changes: means over ten years, with straight lines between the years that have data. The power series is averaged over three hours, divided by its largest value and kept in one byte a step.
+
+## Map of the strategy game
+
+- Files: `assets/img/game/map*`, `assets/img/game/home-*`, `assets/js/game/map.js`, `assets/img/og/game.jpg`, `assets/img/xs/page-game.*`, and in `assets/js/game/data.js` the area, the farm land, the forest, the streams and the wind of the 13 areas
+- Shown in: `game.html`, `index.html`
+- Land cover: © ESA WorldCover project 2021, contains modified Copernicus Sentinel data (2021) processed by the ESA WorldCover consortium, https://zenodo.org/records/7254221, CC BY 4.0
+- Heights and sea floor: terrain tiles of the AWS Open Data programme, https://registry.opendata.aws/terrain-tiles/. For this map: SRTM and GMTED2010 (U.S. Geological Survey), EU-DEM layers (produced using Copernicus data and information funded by the European Union) and ETOPO1 (NOAA)
+- Municipalities: DAGI, Danish Agency for Climate Data, copy at https://github.com/Neogeografen/dagi. Neighbour countries: Natural Earth, public domain
+- People of each area: Kontur Population, https://data.humdata.org/dataset/kontur-population-dataset, CC BY 4.0
+- Wind of each area: NASA POWER (MERRA-2), https://registry.opendata.aws/nasa-power/
+- Changes: municipalities joined to 13 areas and their borders made simpler; land cover, heights and sea floor drawn as a picture with light and shade; towns, plants and cables are illustrations. The water power of an area is computed from the heights alone.
+
 ## Records of papers
 
 - File: `assets/js/library.js`

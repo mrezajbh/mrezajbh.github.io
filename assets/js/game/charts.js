@@ -1,0 +1,39 @@
+// The two charts of the game: bars by decade with the real Denmark beside them, and power by source. Each has a note on hover and a table.
+const NS="http://www.w3.org/2000/svg";
+const S=(t,a={},...k)=>{const x=document.createElementNS(NS,t);for(const n in a)x.setAttribute(n,a[n]);x.append(...k);return x};
+const step=m=>{const r=m/4,e=10**Math.floor(Math.log10(r));return[1,2,2.5,5,10].find(x=>x*e>=r*.999)*e};
+function frame(el,o){
+  const cap=el.querySelector("figcaption"),box=document.createElement("div"),tt=document.createElement("div");box.className="g-cv";tt.className="g-tt";tt.hidden=true;el.replaceChildren(cap,box);
+  if(o.key)box.insertAdjacentHTML("beforebegin",`<ul class="g-key">${o.key.map(([n,c])=>`<li><i class="${c}"></i>${n}</li>`).join("")}</ul>`);
+  const d=document.createElement("details");d.className="g-tab";d.innerHTML=`<summary>Table</summary><div><table><thead><tr>${o.head.map(h=>`<th scope="col">${h}</th>`).join("")}</tr></thead><tbody>${o.rows.map(r=>`<tr>${r.map((v,i)=>i?`<td>${v}</td>`:`<th scope="row">${v}</th>`).join("")}</tr>`).join("")}</tbody></table></div>`;el.append(d);
+  const svg=S("svg",{role:"img",tabindex:0,"aria-label":o.label});box.append(svg,tt);let at=-1,q;
+  const st=step(Math.max(o.hi-o.lo,1e-9)),lo=Math.floor(o.lo/st+1e-9)*st,hi=Math.max(st,Math.ceil(o.hi/st-1e-9)*st);
+  function draw(){
+    const W=box.clientWidth,H=Math.round(Math.max(150,Math.min(210,W*.5)));if(W<120)return;const x0=38,x1=W-4,y0=H-22,y1=10,b=(x1-x0)/o.x.length,X=i=>x0+i*b,Y=v=>y0-(v-lo)/(hi-lo)*(y0-y1);q={X,Y,b,W,y0,y1};
+    svg.setAttribute("viewBox",`0 0 ${W} ${H}`);svg.setAttribute("height",H);const g=S("g",{class:"gr"});
+    for(let v=lo;v<=hi+st/2;v+=st)g.append(S("line",{x1:x0,x2:x1,y1:Y(v),y2:Y(v),class:Math.abs(v)<st/9?"ax":""}),S("text",{x:x0-7,y:Y(v),dy:".32em","text-anchor":"end"},(+v.toPrecision(3)).toLocaleString("en-US",{maximumFractionDigits:6}).replace("-","−")));
+    o.x.forEach((v,i)=>{if(v%50===0)g.append(S("text",{x:X(i),y:H-5},String(v)))});svg.replaceChildren(g,S("rect",{class:"hv",x:0,y:y1,width:b,height:y0-y1,visibility:"hidden"}));o.draw(q,svg);show(at);
+  }
+  function show(i){at=i;const r=svg.querySelector(".hv"),T=i<0?"":o.tip(i);if(!T){tt.hidden=true;r?.setAttribute("visibility","hidden");return}r.setAttribute("x",q.X(i));r.setAttribute("visibility","visible");tt.innerHTML=T;tt.hidden=false;const w=tt.offsetWidth,x=q.X(i)+q.b/2;tt.style.left=Math.max(0,Math.min(q.W-w,x<q.W/2?x+q.b:x-q.b-w))+"px"}
+  const find=e=>{const r=svg.getBoundingClientRect(),i=Math.floor((e.clientX-r.left-q.X(0))/q.b);show(i>=0&&i<o.x.length?i:-1)};
+  svg.addEventListener("pointermove",find);svg.addEventListener("pointerdown",find);svg.addEventListener("pointerleave",()=>show(-1));svg.addEventListener("blur",()=>show(-1));
+  svg.addEventListener("keydown",e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(!d)return;e.preventDefault();let i=at<0&&d<0?o.x.length:at;do i+=d;while(i>=0&&i<o.x.length&&!o.tip(i));if(i>=0&&i<o.x.length)show(i)});
+  draw();let w=box.clientWidth;new ResizeObserver(()=>{if(box.clientWidth!==w){w=box.clientWidth;draw()}}).observe(box);
+}
+// a bar with a round end away from the zero line
+const bar=(x,w,a,b)=>{const r=Math.min(3,w/2,Math.abs(a-b)),d=b<a?1:-1;return`M${x},${a}V${b+d*r}Q${x},${b} ${x+r},${b}H${x+w-r}Q${x+w},${b} ${x+w},${b+d*r}V${a}Z`};
+export function columns(el,{x,you,real,unit,f,name=["Your Denmark","The real Denmark"]}){
+  const all=[0,...you,...real.filter(v=>v!==null)];
+  frame(el,{x,lo:Math.min(...all),hi:Math.max(...all),label:"Bars for each decade of the game, and a line at the value of the real Denmark. The table below holds the values.",key:[[name[0],"c1"],[name[1],"re"]],
+    head:["Decade",name[0],name[1]],rows:x.map((v,i)=>[`${v} to ${v+9}`,you[i]===undefined?"":f(you[i]),real[i]===null?"":f(real[i])]).filter(r=>r[1]||r[2]),
+    draw(q,s){const w=Math.max(3,q.b-3);you.forEach((v,i)=>s.append(S("path",{class:"c1",d:bar(q.X(i)+1.5,w,q.Y(0),q.Y(v))})));real.forEach((v,i)=>{if(v!==null)s.append(S("line",{class:"re",x1:q.X(i)+.5,x2:q.X(i)+q.b-.5,y1:q.Y(v),y2:q.Y(v)}))})},
+    tip:i=>you[i]===undefined&&real[i]===null?"":`<b>${x[i]} to ${x[i]+9}</b>${you[i]===undefined?"":`<span><i class="c1"></i>${name[0]}: ${f(you[i])}</span>`}${real[i]===null?"":`<span><i class="re"></i>${name[1]}: ${f(real[i])}</span>`}<small>${unit}</small>`});
+}
+export function stack(el,{x,names,rows,unit,f}){
+  const used=names.map((n,k)=>rows.some(r=>r[k]>1e-6)),sum=rows.map(r=>r.reduce((a,b)=>a+b,0));
+  if(!used.some(Boolean)){el.insertAdjacentHTML("beforeend",'<p class="g-hint">No power station yet.</p>');return}
+  frame(el,{x,lo:0,hi:Math.max(.001,...sum),label:"Stacked bars of the power of each decade by source. The table below holds the values.",key:names.map((n,k)=>[n,"p"+k]).filter((_,k)=>used[k]),
+    head:["Decade",...names.filter((_,k)=>used[k]),"Sum"],rows:rows.map((r,i)=>[`${x[i]} to ${x[i]+9}`,...r.filter((_,k)=>used[k]).map(f),f(sum[i])]),
+    draw(q,s){const w=Math.max(3,q.b-3);rows.forEach((r,i)=>{let a=0;r.forEach((v,k)=>{const h=q.Y(a)-q.Y(a+v);if(h>.4)s.append(S("rect",{class:"p"+k,x:q.X(i)+1.5,width:w,y:q.Y(a+v),height:Math.max(.6,h-(h>4?1.5:.3))}));a+=v})})},
+    tip:i=>!rows[i]||sum[i]<=0?"":`<b>${x[i]} to ${x[i]+9}: ${f(sum[i])} ${unit}</b>${names.map((n,k)=>rows[i][k]>1e-6?`<span><i class="p${k}"></i>${n}: ${f(rows[i][k])}</span>`:"").reverse().join("")}`});
+}

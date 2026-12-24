@@ -141,7 +141,7 @@ export function quote(text, p, at, most = 4) {
 
 /* ---------- the dialog ---------- */
 
-const KIND = {"Page": "Page", "Project": "Project", "CAD design": "CAD design", "Post": "Post", "Tool": "Tool", "Papers": "Key papers"};
+const KIND = {"Page": "Page", "Project": "Project", "CAD design": "CAD design", "Post": "Post", "Tool": "Tool", "Game": "Game", "Papers": "Key papers"};
 const EXAMPLES = ["methanol", "PEM electrolyzer", "gliding arc", "levelized cost", "ammonia"];
 const ICON = '<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.7" cy="8.7" r="5.5"/><path d="m12.8 12.8 4.6 4.6"/></svg>';
 let dlg, box, list, note, index = null, failed = false, sheet = null, loading = null;

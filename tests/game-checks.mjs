@@ -1,0 +1,49 @@
+// Checks of the game "Mill to Molecule" (assets/js/game): its numbers against statistics, its balances, and saved games against played ones.
+import fs from "node:fs";
+import {G} from "../assets/js/game/data.js";
+import * as E from "../assets/js/game/engine.js";
+import * as L from "../assets/js/game/policy.js";
+import * as C from "../assets/js/game/code.js";
+import {randomPlan} from "../tools/game/random.mjs";
+const ref = JSON.parse(fs.readFileSync(new URL("./data/game-denmark.json", import.meta.url)));
+export const GAMES = 60;
+function random(seed) { return () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+const num = v => Math.round(v).toLocaleString("en-US"), pct = (v, d = 0) => (100 * v).toFixed(d) + "%", sum = v => v.reduce((a, b) => a + b, 0);
+
+// the real Denmark's choices, decade by decade. Peat is left out where the statistics of CO2 leave it out: outside the two wars.
+export function realPath() {
+  let s = E.start(); const rows = [];
+  while (s.t <= L.LASTREAL) { s = E.step(s, L.history(s)); const R = s.last, x = R.co2, t = R.t;
+    rows.push({t, year: 1850 + 10 * t, game: x.coal + x.oil + x.gas + (t === 6 || t === 9 ? x.peat : 0) - R.flights, real: G.real[t] - G.cement[t], wind: R.power.wind + R.power.sea, R}); }
+  return {rows, s};
+}
+let games = null;
+export function played() {
+  if (games) return games; games = [];
+  for (let n = 0; n < GAMES; n++) { const rnd = random(100 + n), T = [], steps = []; let s = E.start();
+    while (s.t < E.N) { const P = randomPlan(s, rnd), helped = rnd() < .2; T.push(C.encodeTurn(s, P, helped)); const was = s; s = E.step(s, P); steps.push([was, s, P]); }
+    games.push({text: T.join("."), s, steps}); }
+  return games;
+}
+export function gameChecks() {
+  const {rows} = realPath(), from = rows.filter(r => r.year >= 1860), g = 10 * sum(from.map(r => r.game)), r = 10 * sum(from.map(q => q.real));
+  const late = rows.filter(q => q.year >= 1870), off = late.map(q => q.game / q.real - 1), worst = Math.max(...off.map(Math.abs)), near = off.filter(x => Math.abs(x) <= .08).length, at = late[off.findIndex(x => Math.abs(x) === worst)].year;
+  const wind = Object.entries(ref.windPowerTWh).map(([y, v]) => [y, rows.find(q => q.year === +y).wind, v]), dw = Math.max(...wind.map(([, a, b]) => Math.abs(a - b)));
+  const P = played(); let bal = 0, nb = 0, wrong = 0, below = 0;
+  for (const x of P) { const q = C.replay(x.text); if (q.deg !== x.s.deg || q.wel !== x.s.wel || q.co2.some((v, i) => v !== x.s.co2[i]) || q.clock.some((v, i) => v !== x.s.clock[i])) wrong++;
+    for (const [, s] of x.steps) { const R = s.last, p = R.power, t = R.t; let bat = 0; for (let a = 0; a < E.A; a++) for (let b = 0; b <= t; b++) bat += s.built[(L.K.battery * E.A + a) * E.N + b];
+      if (bat || !R.el) continue; nb++; const made = p.water + p.wind + p.sea + p.sun + p.wood + p.h2 + p.gas + p.oil + p.coal, used = R.el - p.miss + p.cur + sum(R.grid.map(o => o.h2)) / G.plant.electro.eff[t]; bal = Math.max(bal, Math.abs(made - used) / R.el); }
+  }
+  const hours = Math.max(...[["wind", 1000], ["wind", 3400], ["sea", 3067], ["sea", 4900], ["sun", 1343], ["sun", 1515]].flatMap(([k, h]) => [0, 1].map(e => Math.abs(sum([...E.shape(k, e, h)]) * 3 / h - 1))));
+  return [
+    {id: "history", what: "CO2 of 1860 to 2029 with the choices of the real Denmark", against: "the emissions of Denmark from fuels (Our World in Data with the Global Carbon Budget, without cement)", href: "https://github.com/owid/co2-data",
+      value: Math.abs(g / r - 1), limit: .03, result: `${num(g)} million tonnes in the game, ${num(r)} in reality (${g < r ? "−" : "+"}${pct(Math.abs(g / r - 1), 1)})`},
+    {id: "decades", what: "CO2 of each decade from the 1870s to the 2020s, the same choices", against: "the same data", value: worst, limit: .2,
+      result: `${near} of ${late.length} decades within 8%; the largest difference is ${pct(worst)} in the ${at}s`},
+    {id: "wind", what: "Wind power in the 2000s and 2010s, with the turbines of the real Denmark", against: "the energy statistics of the Danish Energy Agency", href: "https://ens.dk/en/analyses-and-statistics/annual-and-monthly-statistics", value: dw, limit: 1.5,
+      result: wind.map(([y, a, b]) => `${a.toFixed(1)} against ${b.toFixed(1)} TWh a year in the ${y}s`).join(", ")},
+    {id: "balance", what: "Power from all sources against its use, hydrogen and surplus", against: `the balance must close: ${num(nb)} decades of ${GAMES} random games`, value: bal, limit: 1e-9, result: `largest error ${bal.toExponential(1).replace("e-", " · 10^-").replace("e+", " · 10^")} of the need`},
+    {id: "hours", what: "Hours at full power of the stretched wind and sun curves of 2025", against: "the hours in the data sheets, for wind on land, at sea and sun in both parts of the country", value: hours, limit: 1e-6, result: `within ${hours.toExponential(1).replace("e-", " · 10^-")}`},
+    {id: "replay", what: "Games saved as a text and played again", against: `the same ${GAMES} random games as they were played`, value: wrong, limit: 0, result: wrong ? `${wrong} games differ` : "no difference in any number"},
+  ];
+}
