@@ -241,6 +241,16 @@ function charts(){
   columns(q("#gc1"),{x:T,you:log.map(l=>l.net),real:T.map((_,t)=>REAL(t)),unit:"Mt a year",f:mt});
   const S=[["Wood and straw",p=>p.wood],["Wind",p=>p.wind+p.sea],["Sun",p=>p.sun],["Water and hydrogen",p=>p.water+p.h2],["Gas",p=>p.gas],["Coal",p=>p.coal],["Oil",p=>p.oil]];
   stack(q("#gc2"),{x:T,names:S.map(s=>s[0]),rows:g.power.map(p=>S.map(x=>x[1](p))),unit:"TWh",f:x=>sig(x,2)});
+  if(g.phase==="end")beside(el);
+}
+// the choices of the finished game beside those of the best game of the computer players (or, for that game itself, beside the real Denmark)
+async function beside(el){
+  const T=g.turns.slice(),n0=T.findIndex(x=>x[0]!=="~"),late=n0>=17;let F,Z,J;
+  try{[F,Z,J]=await Promise.all([import("./shares.js"),import("./strips.js"),fetch("assets/data/game-lessons.json").then(r=>{if(!r.ok)throw new Error(r.status);return r.json()})])}catch{return}
+  if(g.phase!=="end"||g.turns.join()!==T.join()||el.querySelector(".g-cmp"))return;
+  const top=(late&&J.late||J.full).best,same=top.g===T.join("."),a=F.decades(s=>C.decodeTurn(s,T[s.t])),b=same?J.real.strip:top.strip,A1=n0<0?"The real Denmark":g.shown?"This game":"Your Denmark",B1=same?"The real Denmark":`Best game from ${late&&J.late?2020:1850}`,L=same?[]:Z.ahead(a,b,Math.max(0,n0)).slice(0,4);
+  const f=document.createElement("figure");f.className="g-ch g-cmp";f.innerHTML=`<figcaption>Choice by choice beside ${same?"the real Denmark":"the best game of the computer players"}</figcaption>${L.length?`<p>The best game was earlier here: ${L.map(x=>`${x.name.replace(/^(?!Power|CO)./,c=>c.toLowerCase())} ${x.there?`in the ${x.there}s`:`before ${1850+10*n0}`} (${n0<0?"Denmark":g.shown?"this game":"you"}: ${x.here?`${x.here}s`:"never"})`).join(", ")}. Counted is the decade in which a choice reaches half of its scale.</p>`:""}${Z.table(a,b,A1,B1)}<p>Share of the need, or of the power made. <a href="game-lessons.html">What the games teach</a></p>`;
+  el.append(f);Z.notes(f);
 }
 function draw(){hud();map();panel();time()}
 const say=x=>{q("#g-say").textContent=x};

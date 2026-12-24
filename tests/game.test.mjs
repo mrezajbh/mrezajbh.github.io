@@ -13,8 +13,9 @@ import {NEWS} from "../assets/js/game/news.js";
 import {played} from "./game-checks.mjs";
 import * as T from "../tools/game/trees.mjs";
 import * as S from "../tools/game/lessons.mjs";
-import {FULL, LIST, OUT, ERAS} from "../tools/game/features.mjs";
+import {FULL, LIST, OUT, ERAS, decades} from "../tools/game/features.mjs";
 import {study, table} from "../tools/game/learn.mjs";
+import * as Z from "../assets/js/game/strips.js";
 const {A, N, NK, KINDS} = E, sum = v => v.reduce((a, b) => a + b, 0), near = (a, b, e = 1e-9) => Math.abs(a - b) <= e * Math.max(1, Math.abs(a), Math.abs(b));
 
 test("the rules hold in every decade of 60 random games", () => {
@@ -72,6 +73,25 @@ test("findings are taken only from games that did well, and the table names what
   const n = 400, F = FULL.length, X = new Float32Array(n * F), Y = new Float32Array(n * OUT.length), R = T.dice(9);
   for (let i = 0; i < n; i++) { for (let j = 0; j < F; j++) X[i * F + j] = R(); const good = i % 2; Y.set([good ? 2 - X[i * F] : .1, good ? 1 : .2, 5, good ? 13 : 0, .05, 0, .05], i * OUT.length); }
   const W1 = S.which(Y, S.well); assert.equal(W1.length, 200); const c = S.common(X, Y, FULL, W1, .1).sort((a, b) => Math.abs(b.gap) - Math.abs(a.gap)); assert.equal(c[0].j, 0); assert.ok(c[0].top > .9);
+});
+test("the best games of the page of findings play again to the same end, and the strips show their shares", () => {
+  const J = JSON.parse(fs.readFileSync(new URL("../assets/data/game-lessons.json", import.meta.url), "utf8")); assert.equal(J.v, C.VERSION);
+  for (const m of ["full", "late"]) {
+    const b = J[m].best, T = b.g.split("."), r = E.result(C.replay(b.g)), d = decades(s => C.decodeTurn(s, T[s.t]));
+    assert.ok(Math.abs(r.deg - b.deg) < 1e-4 && Math.abs(r.wel - b.wel) < 1e-4 && r.cities === b.cities, m);
+    for (const k in b.strip) b.strip[k].forEach((x, t) => assert.ok(x === null ? d[k][t] === null : Math.abs(x - d[k][t]) < 6e-4, `${m} ${k} ${t}`));
+  }
+});
+test("the comparison at the end of a game names the choices in which the best game was earlier", () => {
+  const J = JSON.parse(fs.readFileSync(new URL("../assets/data/game-lessons.json", import.meta.url), "utf8"));
+  const flat = o => Object.fromEntries(Object.keys(J.real.strip).map(k => [k, Array.from({length: N}, (_, t) => (k in o && t >= o[k] ? 0.6 : 0))]));
+  const early = flat({land: 5}), later = flat({land: 10}), never = flat({});
+  assert.deepEqual(Z.ahead(never, early), [{name: "Wind on land", there: 1900, here: 0, lag: 16}]);
+  assert.deepEqual(Z.ahead(later, early), [{name: "Wind on land", there: 1900, here: 1950, lag: 5}]);
+  assert.deepEqual(Z.ahead(later, early, 6), [{name: "Wind on land", there: 0, here: 1950, lag: 4}]);
+  assert.deepEqual([Z.ahead(early, later), Z.ahead(early, early), Z.ahead(later, early, 10)], [[], [], []]);
+  const h = Z.table(J.real.strip, J.full.best.strip, "One", "Other"), n = h.match(/class="gl-s"/g).length;
+  assert.ok(n > 30 && n % 2 === 0); assert.equal(h.match(/data-v="[^"]*"/g).filter(x => x.split(",").length === N).length, n);
 });
 test("every choice, plant and technology has its words, every plant its picture, and every fact of history its source", () => {
   assert.deepEqual([W.HEAT.length, W.WORK.length, W.TRAVEL.length, W.INSUL.length], [E.HEAT.length, E.WORK.length, E.TRAVEL.length, E.INSUL.length]);

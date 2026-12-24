@@ -141,11 +141,12 @@ Rule for every tool: equations and data come from a source that is named on the 
 - `data.js`: the numbers (people, needs, prices, plants, the 13 areas, wind, sun and use of power of 2025 every three hours). Every number has a source on the page.
 - `engine.js`: `start()`, `step(state, plan)` for one decade, `result(state)`. There is no chance in it: the same plans give the same game.
 - `policy.js`: the plan of the real Denmark for each decade (`history`) and the adviser. `code.js`: a game as a short text (four characters for each choice), checked when it is read. `names.js`, `news.js`: words, and what really happened in each decade.
+- `shares.js`: how far each choice went in a game, by era or by decade. The end of a game and the program that learns use the same file. `strips.js` shows these shares beside those of the best game.
 - `ui.js`, `map.js`, `charts.js`, `store.js`: the page. `store.js` keeps an unfinished game in the browser and sends a finished one only when the visitor presses "Save my game".
 
 Saved games go to a Cloud Firestore database in the Netherlands: a time, a version and the text of the game, no name. Its rules let anyone add and read games, but not change or delete one. The pages never read the database.
 
-`tools/game/` learns from games: `features.mjs` (what a game chose in each era), `trees.mjs` (boosted decision trees and the worth of a choice), `lessons.mjs` (the numbers that the page shows), `random.mjs` (games by chance). `node tools/game/learn.mjs` reads the saved games, plays each one again as a check and writes `assets/data/game-players.json`; `--csv <file>` also writes a table of all choices, for other models. The workflow "What the games teach" runs it once a day. `assets/data/game-lessons.json` holds the findings from the games of the computer players.
+`tools/game/` learns from games: `features.mjs` (what a game chose in each era, from `shares.js`), `trees.mjs` (boosted decision trees and the worth of a choice), `lessons.mjs` (the numbers that the page shows), `random.mjs` (games by chance). `node tools/game/learn.mjs` reads the saved games, plays each one again as a check and writes `assets/data/game-players.json`; `--csv <file>` also writes a table of all choices, for other models. The workflow "What the games teach" runs it once a day. `assets/data/game-lessons.json` holds the findings from the games of the computer players.
 
 Checks: `tests/game-checks.mjs` (the numbers on the page: CO₂ of the real path against the statistics, power balance, replay) and `tests/game.test.mjs`. Map data, sources and licences: `game.html#sources` and `assets/data/LICENSES.md`.
 

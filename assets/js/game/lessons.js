@@ -1,20 +1,12 @@
 // The page "What the games teach": notes on hover for the strips and planes, the chart of the best game, and the games of the visitors.
 // The numbers are in assets/data/game-lessons.json (computer players) and assets/data/game-players.json (visitors, written once a day).
 import {columns} from "./charts.js";
+import {hide,notes,show} from "./strips.js";
 const q=(s,e=document)=>e.querySelector(s),all=(s,e=document)=>[...e.querySelectorAll(s)],get=u=>fetch(u).then(r=>{if(!r.ok)throw new Error(u);return r.json()});
 const n=x=>x.toLocaleString("en-US"),f1=(x,k=1)=>x.toFixed(k).replace("-","−"),mt=x=>Math.abs(x)<.05?"0":f1(x);
 let lessons=null;const data=()=>lessons=lessons||get("assets/data/game-lessons.json");
 
-// ---------- one note for all strips and planes
-const tip=document.createElement("div");tip.className="g-tt gl-tt";tip.hidden=true;document.body.append(tip);
-const show=(html,x,y)=>{if(!html){tip.hidden=true;return}tip.innerHTML=html;tip.hidden=false;const w=tip.offsetWidth,h=tip.offsetHeight;tip.style.left=Math.max(6,Math.min(innerWidth-w-6,x-w/2))+"px";tip.style.top=(y-h-14<4?y+18:y-h-14)+"px"};
-const hide=()=>show("");addEventListener("scroll",hide,{passive:true});
-for(const s of all(".gl-s")){
-  const v=s.dataset.v.split(","),name=s.closest(".gl-r").querySelector("b").textContent,who=s.getAttribute("aria-label").split(":")[0];
-  const on=e=>{const r=s.getBoundingClientRect(),i=Math.floor((e.clientX-r.left)/r.width*20);if(i<0||i>19)return hide();
-    show(`<b>${1850+10*i} to ${1859+10*i}</b><span>${name}: ${v[i]===""?"not known yet":s.dataset.k==="store"?f1(+v[i])+" t a person":Math.round(100*v[i])+"%"}</span><small>${who}</small>`,r.left+(i+.5)*r.width/20,r.top)};
-  s.addEventListener("pointermove",on);s.addEventListener("pointerdown",on);s.addEventListener("pointerleave",hide);
-}
+notes();
 for(const f of all(".gl-p")){
   const svg=q("svg",f);let cells=null;
   svg.addEventListener("pointerenter",async()=>{if(cells)return;const P=(await data()).full.plane;cells={P,m:new Map(P[f.dataset.p].map(([x,y,c])=>[x+","+y,c]))}});
