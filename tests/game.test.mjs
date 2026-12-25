@@ -89,6 +89,15 @@ test("the best games of the page of findings play again to the same end, and the
     for (const k in b.strip) b.strip[k].forEach((x, t) => assert.ok(x === null ? d[k][t] === null : Math.abs(x - d[k][t]) < 6e-4, `${m} ${k} ${t}`));
   }
 });
+test("the bars of the findings: with less choice no search found a better game than the best one, and no bar is worse than one of its own searches", () => {
+  const J = JSON.parse(fs.readFileSync(new URL("../assets/data/game-lessons.json", import.meta.url), "utf8"));
+  for (const [k, m] of [["full", "full"], ["late", "late"], ["only", "full"], ["now", "late"]]) for (const x of J["without_" + k].list) {
+    const id = `${k} ${x.id}`, e = 6e-5;
+    assert.ok(x.deg >= J[m].best.deg - e, `${id}: better than the best game`); assert.ok(x.before >= x.deg - e, `${id}: the last round`);
+    assert.ok(x.runs.length > 3 && x.runs.length === x.ok.length && x.runs.every((d, i) => !x.ok[i] || d >= x.deg - e), `${id}: a search was better`);
+    if (k === "full" || k === "late") assert.ok(x.cities === 13 && x.wel >= .99 - e && x.second >= x.deg - e, `${id}: the goals and the second search`); else assert.ok(x.deg <= J.real.deg + e, `${id}: worse than to change nothing`);
+  }
+});
 test("the comparison at the end of a game names the choices in which the best game was earlier", () => {
   const J = JSON.parse(fs.readFileSync(new URL("../assets/data/game-lessons.json", import.meta.url), "utf8"));
   const flat = o => Object.fromEntries(Object.keys(J.real.strip).map(k => [k, Array.from({length: N}, (_, t) => (k in o && t >= o[k] ? 0.6 : 0))]));
