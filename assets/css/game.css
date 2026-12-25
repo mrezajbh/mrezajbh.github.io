@@ -523,7 +523,7 @@ html.gm-play,html.gm-play body{overflow:hidden}
 .g-aft{display:block;font-size:13.5px;color:var(--ink2)}
 .g-see .g-face{--d:31px}.g-see button{height:50px;align-content:end;padding-bottom:3px}
 /* the mayors on the map, in the plan of a town, and where the towns say how it went */
-.g-may{display:block;cursor:pointer;font-style:normal}.g-may .g-face{--d:27px;box-shadow:0 1px 4px rgba(8,18,30,.35)}.g-may.halt .g-face{background:#f3b2aa;box-shadow:0 0 0 2px #b3261e}.g-sub{align-items:flex-end}.g-names.crews .g-may{display:none}
+.g-may{display:block;cursor:pointer;font-style:normal}.g-may .g-face{--d:27px;box-shadow:0 1px 4px rgba(8,18,30,.35)}.g-may.halt .g-face{background:#f3b2aa;box-shadow:0 0 0 2px #b3261e}.g-sub{align-items:flex-end}.g-names.crews .g-may{display:none}.g-nm b{position:relative;z-index:1}.g-sub:has(.g-may){margin-top:5px}
 .g-up.fc{padding:0;background:none;box-shadow:none;border-radius:50%}.g-up.fc .g-face{--d:38px;box-shadow:0 2px 8px rgba(8,18,30,.4)}
 .g-md{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:15px}.g-md>.g-face{--d:66px;grid-row:1/3;margin-top:22px}.g-md>h2{align-self:end}.g-md>:is(p:not(.g-q),details){grid-column:1/-1}.g-place .g-q{font:450 17px/1.35 var(--serif);color:var(--ink)}.g-md>p:not(.g-q){margin-top:9px}
 .g-wish .g-face{--d:36px;margin-top:9px}
@@ -549,7 +549,7 @@ html.gm-play,html.gm-play body{overflow:hidden}
  .play[data-phase=plan][data-view=map][data-sheet=peek]:not(.hand,.arm,.lyr,.auto,.wds) .g-heads:not([hidden]){position:absolute;z-index:3;right:8px;top:calc(100px + env(safe-area-inset-top));display:block}
  .g-heads button{display:flex;gap:16px;padding:16px 15px 8px 11px;border:0;border-radius:18px;background:var(--panel);box-shadow:var(--g-up);cursor:pointer}.g-heads .g-face{--d:36px}.g-heads .g-star{width:19px;height:19px;right:-9px}.g-heads .g-fe{left:-8px;top:-12px;width:20px;height:20px}
  .g-bub.talk:has(>.g-face){padding-left:68px;min-height:56px}.g-bub>.g-face{--d:44px;left:12px;top:18px}
- .g-may .g-face{--d:23px}.g-up.fc .g-face{--d:32px}.g-tri{gap:15px;padding-top:7px}
+ .g-may .g-face{--d:23px}.play[data-phase=run][data-sheet=peek] .g-panel{height:calc(192px + env(safe-area-inset-bottom))}.play[data-phase=run][data-sheet=peek] .g-cap{bottom:calc(198px + env(safe-area-inset-bottom))}.play[data-phase=run][data-sheet=peek] .g-men{--w:62px;padding-top:5px}.play[data-phase=run][data-sheet=peek] .g-men .g-std{--w:62px}.g-up.fc .g-face{--d:32px}.g-tri{gap:15px;padding-top:7px}
  .g-race li{grid-template-columns:minmax(0,158px) minmax(0,1fr)}
 }
 @media(prefers-reduced-motion:no-preference){
