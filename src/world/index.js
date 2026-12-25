@@ -71,7 +71,7 @@ export async function createWorld(canvas,o={}){
     const at=(k,a,c,norm)=>{const b=new InstancedBufferAttribute(a,c,norm);b.setUsage(DynamicDrawUsage);g.setAttribute(k,b);return b},l={n,cap,g,P:at("iP",new Float32Array(cap*4),4),R:at("iR",new Float32Array(cap*4),4),A:at("iA",new Uint8Array(cap*4),4,true),B:at("iB",new Uint8Array(cap*4),4,true),c:0};
     const[m,d]=n==="cloud"?[mat(S.MODELV,S.CLOUDF,pm),null]:matOf(n);l.m=mesh(g,m,n==="cloud"?9:0);if(d&&!FL.has(n)&&!dyn)l.d=mesh(g,d,0,Mesh,cast);g.instanceCount=0;return lists[n]=l;
   }
-  const BIG=new Set(["mill","sails","watermill","wheel","hydro","power1","coal","oilst","gasst","woodst","h2st","tower","towersea","blades","tower0","vanes","solar","battery","electro","efuel","ammonia","capture","dac","biogas","platform","sailship","steamship","cargo","greenship","ferry","fishing","tree1","tree2","pine","farm","nuclear","abroad","solheat","geo","soec","char"]);
+  const BIG=new Set(["mill","sails","watermill","wheel","hydro","power1","coal","oilst","gasst","woodst","h2st","tower","towersea","blades","tower0","vanes","solar","battery","electro","efuel","ammonia","capture","dac","biogas","platform","sailship","steamship","cargo","greenship","ferry","fishing","tree1","tree2","pine","farm","nuclear","abroad","solheat","geo","soec","char","pawn"]);
   const push=(l,x,y,z,s,a,t0,t1,CA,CB,t,seed)=>{if(BIG.has(l.n))t+=32;const i=l.c++;l.P.array.set([x,y,z,s],i*4);l.R.array.set([Math.cos(a),Math.sin(a),t0,t1],i*4);l.A.array.set([CA[0]*255,CA[1]*255,CA[2]*255,seed*255],i*4);l.B.array.set([CB[0]*255,CB[1]*255,CB[2]*255,t],i*4)};
   const SHARED=["position","aN","aC","aK","aS","aU"],drop=l=>{scene.remove(l.m);l.d&&cast.remove(l.d);l.g.setIndex(null);for(const k of SHARED)l.g.deleteAttribute(k);l.g.dispose()};      // the points of the models are shared: only the list itself goes
   const flush=l=>{l.g.instanceCount=l.c;for(const k of["P","R","A","B"])l[k].needsUpdate=true;l.m.visible=l.c>0;if(l.d)l.d.visible=l.c>0};
@@ -188,7 +188,7 @@ export async function createWorld(canvas,o={}){
   function people(){
     if(cur.d>150)return;const T=U.uT.value;let b=-1,bd=1e9;map.towns.forEach((t,i)=>{const d=Math.hypot(cur.x-t.c[0]/100,cur.y-t.c[1]/100)/(t.R/100);if(d<bd){bd=d;b=i}});
     const v=view.areas[b],key=bd<2.2?[b,v.age,blocksOf(map.towns[b],v),v.k.coal?1:0,view.t<8].join():"";if(key!==folkKey){folkKey=key;folk=key?walkers(map.towns[b],v,b,small):[]}
-    const big=clamp(cur.d/62,1,1.75);if(folk.length){const L={man:dyn("man",140),woman:dyn("woman",140)};for(const w of folk){const q=placeOf(w,T);if(!q||L[w.m].c>=L[w.m].cap)continue;push(L[w.m],q[0],q[1],q[2],w.k*big*clamp(q[4],.2,1),q[3],-9,0,w.c,WHITE,13,.5)}}
+    const big=clamp(cur.d/62,1,1.75);if(folk.length){for(const w of folk){const q=placeOf(w,T),l=dyn(w.m,140);if(!q||l.c>=l.cap)continue;push(l,q[0],q[1],q[2],w.k*big*clamp(q[4],.2,1),q[3],-9,0,w.c,WHITE,13,.5)}}
     let n=0;for(const s of works){if(n>8)break;const x=items.get(s.k);if(!x||x.t0<T)continue;if(Math.hypot(s.x-cur.x,s.y-cur.y)>cur.d*.5)continue;n++;const h=rand(s.n,3)*6.28;if(!s.tree)push(dyn("crane",24),s.x+1.25*Math.cos(h),s.y+1.25*Math.sin(h),s.z,1.15,T*.22+h,-9,0,WHITE,WHITE,13,.5);
       for(let j=0;j<4;j++){const a=h+j*1.7+.55*Math.sin(T*.35+j*2.1),r=1.15+.3*Math.sin(T*.5+j);push(dyn("builder",60),s.x+r*Math.cos(a),s.y+r*Math.sin(a),s.z+.02+.02*Math.abs(Math.sin(T*6+j)),big*1.05,a+1.57*Math.sign(Math.cos(T*.35+j*2.1)),-9,0,WHITE,WHITE,13,.5)}}
   }
@@ -198,11 +198,11 @@ export async function createWorld(canvas,o={}){
   function hold(kind,t){
     const P=(kind==="wind"?t>=13?[["tower"],["blades",0,-.21,3.05]]:[["tower0"],["vanes",0,-.2,1.92]]:PIECE[kind]||[[kind]]).map(([m,x=0,y=0,z=0,s=1])=>({m,x,y,z,s}));if(P.some(p=>!H.models[p.m])){held=null;return false}
     let h=0,w=0;for(const p of P){const[a,b]=sizeOf(H,A,p.m);h=Math.max(h,p.z+a*p.s);w=Math.max(w,Math.hypot(p.x,p.y)+b*p.s)}const seen=new Map();for(const p of P)seen.set(p.m,(seen.get(p.m)||0)+1);for(const[m,n]of seen)if(!lists["h$"+m]){const keep=lists[m],l=list(m,n+4,true);l.dyn=true;lists["h$"+m]=l;if(keep)lists[m]=keep;else delete lists[m]}
-    held={P,big:Math.max(h,w*1.25),w:h>w*3?1.45:1,x:cur.x,y:cur.y,gx:0,gy:0,k:0,on:false,new:true,to:null};ask();return true;
+    held={P,big:Math.max(h,w*1.25)*(kind==="crew"?1.22:1),w:h>w*3?1.45:1,x:cur.x,y:cur.y,gx:0,gy:0,k:0,on:false,new:true,to:null,yaw:kind==="crew"?-1.32:.5};ask();return true;      // the builders look to who carries them
   }
   function carry(dt){
     const h=held;if(!h)return;const T=U.uT.value,quick=still?1:1-Math.exp(-dt*26);h.k+=((h.on?1:0)-h.k)*(still?1:1-Math.exp(-dt*15));if(h.on){h.x=lerp(h.x,h.gx,quick);h.y=lerp(h.y,h.gy,quick)}
-    const px=.48*Math.hypot(cam.position.x-h.x,cam.position.y-h.y,cam.position.z)/Ht,yaw=.5+(still?0:.22*Math.sin(T*1.4));let s=(small?64:78)*h.w*px/h.big*Math.max(.001,h.k),x=h.x,y=h.y,z=.7+s*h.big*(still?.12:.12+.03*Math.sin(T*5)),r=px*(small?17:21)*h.k;
+    const px=.48*Math.hypot(cam.position.x-h.x,cam.position.y-h.y,cam.position.z)/Ht,yaw=h.yaw+(still?0:.22*Math.sin(T*1.4));let s=(small?64:78)*h.w*px/h.big*Math.max(.001,h.k),x=h.x,y=h.y,z=.7+s*h.big*(still?.12:.12+.03*Math.sin(T*5)),r=px*(small?17:21)*h.k;
     if(h.to){h.p=Math.min(1,(h.p||0)+(still?1:dt*3.2));const e=h.p*h.p*(3-2*h.p);x=lerp(x,h.to.x,e);y=lerp(y,h.to.y,e);z=lerp(z,h.to.z,h.p*h.p);s=lerp(s,h.to.s,e);r*=1-e;if(h.p>=1){held=null;return}}
     else if(!h.on&&h.k<.02&&h.end){held=null;return}
     const c=Math.cos(yaw),n=Math.sin(yaw);for(const p of h.P){const l=lists["h$"+p.m];if(l&&l.c<l.cap)push(l,x+(p.x*c-p.y*n)*s,y+(p.x*n+p.y*c)*s,z+p.z*s,s*p.s,yaw,-9,0,WHITE,WHITE,13,.5)}

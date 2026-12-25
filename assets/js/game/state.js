@@ -3,10 +3,11 @@ import {G} from "./data.js";
 import * as E from "./engine.js";
 import * as L from "./policy.js";
 import {eur,mt,pow,plus,sum} from "./fmt.js";
+import {check,count} from "./goals.js";
 export const {N,A,KINDS,NK,TECH,TI,REQ}=E,{K,ALL}=L,AREA=G.areas.map(a=>a.name);
 // auto: the agent that plays on by itself (pilot.js); hand: who has played a decade in the place of the player;
 // phase: intro, letter, council, plan, run, report, end; mode: story or engineer; opt: the choice of the letter; who: the adviser whose plan is taken
-export const g={S:E.start(),P:null,R:null,last:null,turns:[],power:[],gas:[],undo:[],helped:false,at:-1,tab:"homes",view:"map",phase:"intro",mode:"story",opt:-1,who:"",own:false,said:[],adv:{},watch:0,sent:false,shown:false,path:[],degs:[],real:0,realIn:0,race:null,seen:"",wish:[],auto:"",hand:{}};
+export const g={S:E.start(),P:null,R:null,last:null,turns:[],power:[],gas:[],undo:[],stars:[],helped:false,at:-1,tab:"homes",view:"map",phase:"intro",mode:"story",opt:-1,who:"",own:false,said:[],adv:{},watch:0,sent:false,shown:false,path:[],degs:[],rstars:[],real:0,realIn:0,race:null,seen:"",wish:[],auto:"",hand:{}};
 export const copyP=P=>({...P,h:P.h.slice(),w:P.w.slice(),r:P.r.slice(),i:P.i.slice(),d:P.d.slice(),f:P.f.slice(),link:P.link.slice(),n:P.n.slice(),...(P.crew?{crew:P.crew.slice()}:{})});
 export const people=t=>E.PEOPLE.map(p=>p[t]),trial=P=>E.step(g.S,P),scope=()=>g.at<0?ALL:[g.at],open=(k,know)=>scope().some(a=>E.unitOf(k,a,g.S.t)>0&&E.NEEDOF(k,a).every(i=>know[i]));
 // can this kind stand in area a now, or does it stand there already?
@@ -15,6 +16,8 @@ export const calc=()=>{g.R=trial(g.P);g.last=g.R.last};
 export const AGES=["Water and wind","Steam","Electricity","Oil","Oil and gas","Wind and sun","Power-to-X"];
 export const era=(t,know)=>know[TI.efuel]&&know[TI.electro]&&t>=15?6:t>=14?5:t>=12?4:t>=10?3:know[TI.power]?2:know[TI.steam]&&t>=1?1:0;
 export const stops=R=>R.area.filter(r=>r.asked>r.from+.01&&r.to<r.asked-.05).length,grows=R=>R.area.filter(r=>r.to>r.from+.95||r.to>=E.LAST-.05).length;
+// does the growth of town a stop in this plan?
+export const halts=a=>{const r=g.last.area[a];return r.asked>r.from+.01&&r.to<r.asked-.05};
 // what a change does to this decade: money, greenhouse gases, towns that stop growing, missing power
 export function effect(P){
   const R=trial(P).last,D=g.last,dm=R.ask-D.ask,dc=R.co2.net-D.co2.net,dt=stops(R)-stops(D),miss=sum(R.grid.map(x=>x.peak))-sum(D.grid.map(x=>x.peak)),few=sum(R.grid.map(x=>x.need))/8760,o=[];
@@ -25,6 +28,6 @@ export function effect(P){
 // the real Denmark, decade by decade: its greenhouse gases, and the warming if everyone had lived so. Computed when the game opens.
 export function past(){
   const w=E.world(),run=(w,f)=>{let h=E.start(w);while(h.t<N){h=E.step(h,L.history(h));f&&f(h)}return h.deg};
-  if(!g.path.length)g.real=run(0,h=>{g.path.push(h.last.co2.net);g.degs.push(h.deg)});g.realIn=w?run(w):g.real;E.enter(w);
+  if(!g.path.length)g.real=run(0,h=>{g.path.push(h.last.co2.net);g.degs.push(h.deg);g.rstars.push(count(check(h,g.path)))});g.realIn=w?run(w):g.real;E.enter(w);
 }
 export const REAL=t=>t<=L.LASTREAL?g.path[t]:null,bill=t=>E.BILL[Math.min(t,E.BILL.length-1)];

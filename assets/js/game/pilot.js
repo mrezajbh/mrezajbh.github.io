@@ -5,6 +5,7 @@ import * as E from "./engine.js";
 import {count} from "./pieces.js";
 import {mt} from "./fmt.js";
 import {NAME} from "./mates.js";
+import {face} from "./cast.js";
 import {g,copyP,calc,REAL} from "./state.js";
 const year=t=>1850+10*t,rest=ms=>new Promise(r=>setTimeout(r,ms)),looked=async()=>{while(document.hidden)await rest(500)};            // nothing is played while nobody can see it
 export function createPilot(o){                                         // o: panel, mates, own (the plan of an agent for this decade), play, land, next, draw, stopped, on (is the plan open?), calm, small, say
@@ -12,7 +13,7 @@ export function createPilot(o){                                         // o: pa
   el.className="g-pil";el.setAttribute("role","group");el.setAttribute("aria-label","An agent plays");el.hidden=true;o.panel.append(el);
   function show(){
     const w=g.auto;el.hidden=!w;o.panel.parentNode.classList.toggle("auto",!!w);if(!w||el.dataset.w===w+quick)return;const f=el.contains(document.activeElement)?document.activeElement.dataset.f:null;el.dataset.w=w+quick;
-    el.innerHTML=`<i class="g-face ${w}">${ic(w,21)}</i><b><span>The </span>${w} plays</b><button type="button" class="g-b sq" data-do="quick" data-f="quick" aria-pressed="${quick}" aria-label="Faster" title="Faster">${ic("fast",21)}</button><button type="button" class="btn" data-do="halt" data-f="halt">Take over</button>`;if(f)el.querySelector(`[data-f="${f}"]`)?.focus({preventScroll:true});
+    el.innerHTML=`${face(w)}<b><span>The </span>${w} plays</b><button type="button" class="g-b sq" data-do="quick" data-f="quick" aria-pressed="${quick}" aria-label="Faster" title="Faster">${ic("fast",21)}</button><button type="button" class="btn" data-do="halt" data-f="halt">Take over</button>`;if(f)el.querySelector(`[data-f="${f}"]`)?.focus({preventScroll:true});
   }
   // from the page that is open: a plan of the player for this decade makes room, and "Undo" brings it back
   function go(who){
