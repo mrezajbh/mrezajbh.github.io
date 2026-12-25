@@ -245,7 +245,7 @@ const DO={
   async send(v,b){b.disabled=true;b.textContent="Saving";try{await Store.send(text());g.sent=true;panel();say("Saved.")}catch(e){b.disabled=false;b.textContent="Try again";say("The game could not be saved. Please try again later.")}},
   async copy(v,b){const u=location.origin+location.pathname+"#g="+text();try{await navigator.clipboard.writeText(u);b.textContent="Link copied"}catch(e){history.replaceState(history.state,"","#g="+text());b.textContent="The link is in the address bar"}}
 };
-Object.assign(DO,dock.DO);
+for(const k in dock.DO){if(k in DO)throw new Error("Two actions are called "+k);DO[k]=dock.DO[k]}
 const FREE=new Set(["over","area","why","night","near","far","whole","close","menu","shut"]);       // these do not stop a film
 app.addEventListener("click",e=>{const b=e.target.closest("[data-do]");if(!b||b.tagName==="SELECT"||b.disabled)return;const n=b.dataset.do;if(!FREE.has(n)&&g.watch){g.watch=0;clearTimeout(g.timer)}DO[n](b.dataset.v,b)});
 app.addEventListener("change",e=>{const b=e.target.closest("select[data-do]");if(b)DO[b.dataset.do](b.value,b)});

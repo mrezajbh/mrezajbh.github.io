@@ -96,3 +96,13 @@ test("the page holds the pictures and the words of how to play", () => {
   for (const n of ["drag", "crew", "agent", "race"]) for (const t of ["", "-n"]) for (const e of ["avif", "webp"]) { const f = `assets/img/game/play/${n}${t}.${e}`; assert.ok(html.includes(f), f); assert.ok(fs.existsSync(new URL("../" + f, import.meta.url)), f); }
   assert.equal(NK, 26);
 });
+
+test("every button of the game has one action",()=>{
+  const dir=new URL("../assets/js/game/",import.meta.url),read=f=>fs.readFileSync(new URL(f,dir),"utf8"),used=new Set;
+  for(const f of fs.readdirSync(dir))if(/\.js$/.test(f)&&f!=="world.js")for(const m of read(f).matchAll(/data-do="(\w+)"|dataset\.do="(\w+)"/g))used.add(m[1]||m[2]);
+  const ui=read("ui.js"),dock=read("dock.js"),A=ui.slice(ui.indexOf("const DO={"),ui.indexOf("for(const k in dock.DO)")),B=dock.slice(dock.indexOf("DO:{"));
+  const has=(s,n)=>new RegExp("[{,\\s]"+n+"(:|\\(|,)").test(s);
+  assert.ok(used.size>30);for(const n of used)assert.ok(has(A,n)||has(B,n),"no action for "+n);
+  // the build bar and the page do not use one name for two things
+  const bar=[...B.slice(0,B.indexOf("\n",B.indexOf("redo:"))).matchAll(/[{,](\w+):\(?[\w,]*\)?=>/g)].map(m=>m[1]);assert.ok(bar.includes("shelf")&&bar.includes("piece"));for(const n of bar)assert.ok(!new RegExp("[{,\\s]"+n+":").test(A),n+" is used twice");
+});
