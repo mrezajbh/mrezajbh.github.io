@@ -8,7 +8,7 @@ export const people=t=>PEOPLE.map(p=>p[t]);
 // add gw of a kind in the areas L, by weight, in whole units: the area that is furthest behind its share gets the next unit
 export function add(P,k,L,gw,t,weight){
   let w=0;for(const a of L)w+=weight[a];if(!(gw>0&&w>0))return;let left=gw;const want=L.map(a=>gw*weight[a]/w),u=L.map(a=>E.unitOf(k,a,t));
-  L.forEach((a,i)=>{const n=Math.min(4000,Math.floor(want[i]/u[i]+1e-6));P.n[k*A+a]+=n;want[i]-=n*u[i];left-=n*u[i]});
+  L.forEach((a,i)=>{if(!(u[i]>0)){want[i]=0;return}const n=Math.min(4000,Math.floor(want[i]/u[i]+1e-6));P.n[k*A+a]+=n;want[i]-=n*u[i];left-=n*u[i]});
   for(let n=0;n<60&&left>1e-9;n++){let b=-1;for(let i=0;i<L.length;i++)if(want[i]>1e-12&&(b<0||want[i]/u[i]>want[b]/u[b]))b=i;if(b<0)break;P.n[k*A+L[b]]++;left-=u[b];want[b]-=u[b]}
 }
 export const total=(s,k,t=s.t)=>ALL.reduce((c,a)=>c+E.standing(s,k,a,t),0);
@@ -51,9 +51,12 @@ const HEAT=[[[0,1]],[[0,.675],[1,.325]],[[0,.6],[1,.4]],[[0,.49],[1,.51]],[[0,.3
 const WORK=[[[0,1]],[[0,.77],[1,.23]],[[0,.62],[1,.38]],[[0,.46],[1,.54]],[[0,.29],[1,.69],[2,.02]],[[1,.81],[2,.19]],[[1,.65],[2,.35]],[[1,.49],[2,.51]],[[1,.33],[2,.67]],[[1,.17],[2,.83]],[[2,.65],[3,.35]],
 [[2,.34],[3,.66]],[[3,.82],[2,.18]],[[3,.57],[2,.28],[5,.09],[4,.06]],[[4,.42],[3,.3],[2,.21],[5,.07]],[[4,.45],[2,.23],[3,.23],[5,.09]],[[4,.54],[2,.22],[5,.14],[3,.1]],[[4,.54],[5,.21],[3,.14],[2,.11]]];
 // New stations: fuel for power in each decade (Energy Agency from 1972); GW of wind and sun: mean of the decade; GW of oil, gas and wood stations: so that they give the real shares of the power from stations
-const FIRE=[0,0,0,0,[["coal",1]],[["coal",1]],[["coal",1]],[["coal",.95],["oilst",.05]],[["coal",.95],["oilst",.05]],[["coal",.95],["oilst",.05]],[["coal",.6],["oilst",.4]],[["coal",.25],["oilst",.75]],[["coal",.85],["oilst",.15]],[["coal",1]],[["coal",1]],[["coal",1]],[["coal",1]],[["coal",1]]];
-const STAND={13:{wind:.073,oilst:.18},14:{wind:.78,oilst:.33,gasst:.38,woodst:.04},15:{wind:2.655,sea:.351,oilst:.2,gasst:.75,woodst:.25},16:{wind:3.729,sea:1.241,sun:.55,oilst:.04,gasst:.4,woodst:.6},17:{wind:4.752,sea:2.284,sun:2.45,oilst:0,gasst:.15,woodst:1.35}};
-const PIONEER={0:"rail",4:"power"};
+export const FIRE=[0,0,0,0,[["coal",1]],[["coal",1]],[["coal",1]],[["coal",.95],["oilst",.05]],[["coal",.95],["oilst",.05]],[["coal",.95],["oilst",.05]],[["coal",.6],["oilst",.4]],[["coal",.25],["oilst",.75]],[["coal",.85],["oilst",.15]],[["coal",1]],[["coal",1]],[["coal",1]],[["coal",1]],[["coal",1]]];
+export const STAND={13:{wind:.073,oilst:.18},14:{wind:.78,oilst:.33,gasst:.38,woodst:.04,biogas:.055},15:{wind:2.655,sea:.351,oilst:.2,gasst:.75,woodst:.25,biogas:.113},16:{wind:3.729,sea:1.241,sun:.55,oilst:.04,gasst:.4,woodst:.6,biogas:.25},17:{wind:4.752,sea:2.284,sun:2.45,oilst:0,gasst:.15,woodst:1.35,biogas:.89}};
+// Cables abroad, GW by area at the end of the decade: before 1965 twice the mean net import (Statistics Denmark), then the links as they came: Konti-Skan 1965 and 1988, Skagerrak 1977, 1993 and 2014, Kontek 1995,
+// COBRA 2019, Kriegers Flak 2021, Viking 2023; the alternating current links to Scania and Germany with the capacity of today from the 1970s (rule).
+export const SEA={6:{11:.006},7:{11:.01},8:{11:.015},9:{11:.035},10:{11:.055},11:{11:.1,0:.25},12:{11:1.7,0:.25,2:.5,7:1.78},13:{11:1.7,0:.55,2:.5,7:1.78,12:.06},14:{11:1.7,0:.55,2:.94,7:1.78,12:.06,10:.6},15:{11:1.7,0:.74,2:.94,7:1.78,12:.06,10:.6},16:{11:1.7,0:.74,2:1.7,7:1.78,12:.06,10:.6,5:.7},17:{11:1.7,0:.74,2:1.7,7:1.78,12:.06,10:1,5:2.1}};
+const PIONEER={0:"rail",4:"power",6:"cable"};
 // The shares above are those of the middle of a decade. A change takes its ten years (engine.js), so the plan of a decade aims at the shares of its end: half way to the next decade.
 const ahead=(T,t,ok)=>{const c={},b=T[Math.min(T.length-1,t+1)];for(const[o,x]of[...T[t],...b])if(ok(o))c[o]=(c[o]||0)+x/2;return Object.entries(c).map(([o,x])=>[+o,x])};
 export const LASTREAL=17;
@@ -61,24 +64,26 @@ export function history(s){
   const P=E.plan(s),t=Math.min(s.t,LASTREAL);                 // after 2029: nothing changes any more, old plants are replaced by new ones of the same kind
   if(PIONEER[s.t])P.pio=TI[PIONEER[s.t]];
   const know=E.knows(s,s.t,P.pio),ok=L=>o=>L[o].every(i=>know[i]);
-  P.h.set(spread(ahead(HEAT,t,ok(E.REQ.h)),s.t));P.w.set(spread(ahead(WORK,t,ok(E.REQ.w)),s.t));P.r.fill(t<1?0:t<7?1:t<14?2:3);P.i.fill(t<12?0:t<16?1:2);P.d.fill(1);P.link.fill(t>=8?1:0);
+  P.h.set(spread(ahead(HEAT,t,ok(E.REQ.h)),s.t));P.w.set(spread(ahead(WORK,t,ok(E.REQ.w)),s.t));P.r.fill(t<1?0:t<7?1:t<14?2:3);P.i.fill(t<12?0:t<16?1:2);P.f.fill(0);P.d.fill(1);P.link.fill(t>=8?1:0);
   mills(s,P);
   const km=G.areas.map(a=>a.km2),p=people(s.t),net=p.map((x,a)=>P.h[a]>=5?x:0),any=net.some(x=>x);
   const gw={};for(const x of[STAND[t],STAND[Math.min(LASTREAL,t+1)]])for(const k in x||{})gw[k]=(gw[k]||0)+x[k]/2;             // what stands at the end of the decade
   for(const k in gw)if(E.PNEED[K[k]].every(i=>know[i]))bring(s,P,K[k],gw[k],k==="sea"?POT.map(x=>x.sea):k==="wind"||k==="sun"?km:any?net:p);
+  for(const a in SEA[t]||{})if(E.NEEDOF(K.abroad,+a).every(i=>know[i])){const gw=SEA[t][a]-E.standing(s,K.abroad,+a,s.t);if(gw>1e-6)P.n[K.abroad*A+ +a]+=Math.round(gw/E.unitOf(K.abroad,+a,s.t))}
   if(FIRE[t])fill(s,P,FIRE[t].map(([k,x])=>[K[k],x]));
   return P;
 }
 
 // ---------- help on the page: where new plants of a kind go, and one step more or less for the whole country
-const STATION=new Set(["coal","oilst","gasst","woodst","h2st","electro","capture"].map(k=>K[k]));
+const STATION=new Set(["coal","oilst","gasst","woodst","h2st","electro","capture","nuclear","solheat","geo"].map(k=>K[k]));
 export function weights(s,P,k){
   const n=KINDS[k],p=people(s.t);
   if(n==="wind")return G.areas.map(a=>a.km2*a.wind**2);
-  if(n==="sea"||n==="biogas"||n==="forest"||n==="turbine"||n==="watermill")return POT.map(x=>x[n]);
+  if(n==="sea"||n==="biogas"||n==="forest"||n==="turbine"||n==="watermill"||n==="char"||n==="wet")return POT.map(x=>x[n]);
+  if(n==="abroad"){const know=E.knows(s,s.t,P.pio);return POT.map((x,a)=>E.NEEDOF(k,a).every(i=>know[i])?x.abroad:0)}
   if(n==="sun")return G.areas.map(a=>a.km2);
   if(n==="windmill")return G.areas.map(a=>a.farm);
-  const net=p.map((x,a)=>P.h[a]>=5?x:0);return STATION.has(k)&&net.some(x=>x)?net:p;
+  const net=p.map((x,a)=>P.h[a]>=5&&(n!=="geo"||G.areas[a].geo)?x:0);return STATION.has(k)&&net.some(x=>x)?net:p;
 }
 // gw more (or less, below zero) in the areas L; less takes back what is planned first and then closes plants
 export function change(s,P,k,L,gw){

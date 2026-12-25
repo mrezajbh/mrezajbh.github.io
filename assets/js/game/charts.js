@@ -22,18 +22,21 @@ function frame(el,o){
 }
 // a bar with a round end away from the zero line
 const bar=(x,w,a,b)=>{const r=Math.min(3,w/2,Math.abs(a-b)),d=b<a?1:-1;return`M${x},${a}V${b+d*r}Q${x},${b} ${x+r},${b}H${x+w-r}Q${x+w},${b} ${x+w},${b+d*r}V${a}Z`};
-export function columns(el,{x,you,real,unit,f,name=["Your Denmark","The real Denmark"]}){
+export function columns(el,{x,you,real,unit,f,name=["Your Denmark","With the real choices"]}){
   const all=[0,...you,...real.filter(v=>v!==null)];
-  frame(el,{x,lo:Math.min(...all),hi:Math.max(...all),label:"Bars for each decade of the game, and a line at the value of the real Denmark. The table below holds the values.",key:[[name[0],"c1"],[name[1],"re"]],
+  frame(el,{x,lo:Math.min(...all),hi:Math.max(...all),label:"Bars for each decade of the game, and a line at the value with the real choices of Denmark. The table below holds the values.",key:[[name[0],"c1"],[name[1],"re"]],
     head:["Decade",name[0],name[1]],rows:x.map((v,i)=>[`${v} to ${v+9}`,you[i]===undefined?"":f(you[i]),real[i]===null?"":f(real[i])]).filter(r=>r[1]||r[2]),
     draw(q,s){const w=Math.max(3,q.b-3);you.forEach((v,i)=>s.append(S("path",{class:"c1",d:bar(q.X(i)+1.5,w,q.Y(0),q.Y(v))})));real.forEach((v,i)=>{if(v!==null)s.append(S("line",{class:"re",x1:q.X(i)+.5,x2:q.X(i)+q.b-.5,y1:q.Y(v),y2:q.Y(v)}))})},
     tip:i=>you[i]===undefined&&real[i]===null?"":`<b>${x[i]} to ${x[i]+9}</b>${you[i]===undefined?"":`<span><i class="c1"></i>${name[0]}: ${f(you[i])}</span>`}${real[i]===null?"":`<span><i class="re"></i>${name[1]}: ${f(real[i])}</span>`}<small>${unit}</small>`});
 }
-export function stack(el,{x,names,rows,unit,f}){
-  const used=names.map((n,k)=>rows.some(r=>r[k]>1e-6)),sum=rows.map(r=>r.reduce((a,b)=>a+b,0));
-  if(!used.some(Boolean)){el.insertAdjacentHTML("beforeend",'<p class="g-hint">No power station yet.</p>');return}
-  frame(el,{x,lo:0,hi:Math.max(.001,...sum),label:"Stacked bars of the power of each decade by source. The table below holds the values.",key:names.map((n,k)=>[n,"p"+k]).filter((_,k)=>used[k]),
-    head:["Decade",...names.filter((_,k)=>used[k]),"Sum"],rows:rows.map((r,i)=>[`${x[i]} to ${x[i]+9}`,...r.filter((_,k)=>used[k]).map(f),f(sum[i])]),
-    draw(q,s){const w=Math.max(3,q.b-3);rows.forEach((r,i)=>{let a=0;r.forEach((v,k)=>{const h=q.Y(a)-q.Y(a+v);if(h>.4)s.append(S("rect",{class:"p"+k,x:q.X(i)+1.5,width:w,y:q.Y(a+v),height:Math.max(.6,h-(h>4?1.5:.3))}));a+=v})})},
-    tip:i=>!rows[i]||sum[i]<=0?"":`<b>${x[i]} to ${x[i]+9}: ${f(sum[i])} ${unit}</b>${names.map((n,k)=>rows[i][k]>1e-6?`<span><i class="p${k}"></i>${n}: ${f(rows[i][k])}</span>`:"").reverse().join("")}`});
+// names = [label, class]; a row can hold values below zero (what is taken out of the air), they hang under the line. real = the net of the real Denmark
+export function stack(el,{x,names,rows,unit,f,real,label="Stacked bars of the power of each decade by source. The table below holds the values.",none="No power station yet."}){
+  const used=names.map((n,k)=>rows.some(r=>Math.abs(r[k])>1e-6)),sum=rows.map(r=>r.reduce((a,b)=>a+b,0)),up=rows.map(r=>r.reduce((a,b)=>a+Math.max(0,b),0)),R=(real||[]).filter(v=>v!==null);
+  if(!used.some(Boolean)){el.insertAdjacentHTML("beforeend",`<p class="g-hint">${none}</p>`);return}
+  const low=Math.min(0,...rows.map(r=>r.reduce((a,b)=>a+Math.min(0,b),0))),key=names.filter((_,k)=>used[k]);if(real)key.push(["With the real choices, all together","re"]);
+  frame(el,{x,lo:low,hi:Math.max(.001,...up,...R),label,key,
+    head:["Decade",...names.filter((_,k)=>used[k]).map(n=>n[0]),"Sum",...real?["With the real choices"]:[]],rows:rows.map((r,i)=>[`${x[i]} to ${x[i]+9}`,...r.filter((_,k)=>used[k]).map(f),f(sum[i]),...real?[real[i]===null?"":f(real[i])]:[]]),
+    draw(q,s){const w=Math.max(3,q.b-3);rows.forEach((r,i)=>{let a=0,b=0;r.forEach((v,k)=>{const h=Math.abs(q.Y(0)-q.Y(v));if(h>.4)s.append(S("rect",{class:names[k][1],x:q.X(i)+1.5,width:w,y:v>0?q.Y(a+v):q.Y(b),height:Math.max(.6,h-(h>4?1.5:.3))}));if(v>0)a+=v;else b+=v})});
+      (real||[]).forEach((v,i)=>{if(v!==null)s.append(S("line",{class:"re",x1:q.X(i)+.5,x2:q.X(i)+q.b-.5,y1:q.Y(v),y2:q.Y(v)}))})},
+    tip:i=>{const you=rows[i]&&(up[i]>0||sum[i]<0);if(!you&&(!real||real[i]===null))return"";return`<b>${x[i]} to ${x[i]+9}${you?`: ${f(sum[i])} ${unit}`:""}</b>${you?names.map((n,k)=>Math.abs(rows[i][k])>1e-6?`<span><i class="${n[1]}"></i>${n[0]}: ${f(rows[i][k])}</span>`:"").reverse().join(""):""}${real&&real[i]!==null?`<span><i class="re"></i>With the real choices: ${f(real[i])}</span>`:""}`}});
 }

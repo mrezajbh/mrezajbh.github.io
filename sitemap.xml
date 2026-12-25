@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://mrezajbh.dk/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://mrezajbh.dk/</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://mrezajbh.dk/about.html</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://mrezajbh.dk/research.html</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://mrezajbh.dk/projects.html</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://mrezajbh.dk/publications.html</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://mrezajbh.dk/literature.html</loc><lastmod>2026-12-24</lastmod></url>
-  <url><loc>https://mrezajbh.dk/posts.html</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://mrezajbh.dk/posts.html</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://mrezajbh.dk/designs.html</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://mrezajbh.dk/cv.html</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://mrezajbh.dk/contact.html</loc><lastmod>2026-12-24</lastmod></url>
@@ -18,14 +18,17 @@
   <url><loc>https://mrezajbh.dk/design-reverse-vortex-gap.html</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://mrezajbh.dk/design-three-pass-mw.html</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://mrezajbh.dk/design-tubular-dbd.html</loc><lastmod>2026-12-24</lastmod></url>
-  <url><loc>https://mrezajbh.dk/game-lessons.html</loc><lastmod>2026-12-24</lastmod></url>
-  <url><loc>https://mrezajbh.dk/game.html</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://mrezajbh.dk/game-book.html</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://mrezajbh.dk/game-desk.html</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://mrezajbh.dk/game-lessons.html</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://mrezajbh.dk/game.html</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://mrezajbh.dk/post-ceo2-tic-nafion-pemfc-optimization.html</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://mrezajbh.dk/post-dbd-module-18-cells-36-gas-gaps.html</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://mrezajbh.dk/post-machine-learning-co2-capture-amines.html</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://mrezajbh.dk/post-market-depth-test-electricity-optimization.html</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://mrezajbh.dk/post-plasma-co2-to-methanol-4e-assessment.html</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://mrezajbh.dk/post-plasma-h2-parameter-toolkit.html</loc><lastmod>2026-12-24</lastmod></url>
-  <url><loc>https://mrezajbh.dk/post-three-pass-microwave-catalytic-reactor.html</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://mrezajbh.dk/post-three-pass-microwave-catalytic-reactor.html</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://mrezajbh.dk/project-adsorption-column-dehydration.html</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://mrezajbh.dk/project-amine-co2-equilibrium-python.html</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://mrezajbh.dk/project-ammonia-plasma-cracking-energy-balance.html</loc><lastmod>2026-12-24</lastmod></url>
@@ -77,7 +80,7 @@
   <url><loc>https://mrezajbh.dk/project-pem-fuel-cell-model.html</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://mrezajbh.dk/project-pem-fuel-cell-temperature-simulator.html</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://mrezajbh.dk/project-pemfc-ceo2-tic.html</loc><lastmod>2026-12-24</lastmod></url>
-  <url><loc>https://mrezajbh.dk/project-pinn-co2-amines.html</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://mrezajbh.dk/project-pinn-co2-amines.html</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://mrezajbh.dk/project-pinn-mass-transfer-equation.html</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://mrezajbh.dk/project-plasma-co2-methanol.html</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://mrezajbh.dk/project-plasma-experimental-factors-toolkit.html</loc><lastmod>2026-12-24</lastmod></url>

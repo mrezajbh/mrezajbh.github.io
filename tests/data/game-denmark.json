@@ -1,5 +1,37 @@
 {
- "source": "Danish Energy Agency, Energistatistik 2024, tables (https://ens.dk/en/analyses-and-statistics/annual-and-monthly-statistics), read 24 December 2026",
- "windPowerTWh": {"2000": 5.9, "2010": 12.4},
- "note": "mean of the ten years, wind on land and at sea"
+ "source": {
+  "fuel": "Danish Energy Agency, Energistatistik 2024 (https://ens.dk/en/analyses-and-statistics/annual-and-monthly-statistics)",
+  "gases": "Aarhus University, official inventory, tables of January 2026 (https://envs.au.dk/fileadmin/envs/Emission_inventories/GHG/GHG_table.htm)"
+ },
+ "note": "Means of the years of a decade that the source holds: fuel and wind from 1972 to 2024, gases from 1990 to 2024. Written by a script on 24 December 2026.",
+ "windPowerTWh": {
+  "2000": 5.91,
+  "2010": 12.38
+ },
+ "ownFuelMt": {
+  "1970": 1.12,
+  "1980": 1.12,
+  "1990": 1.83,
+  "2000": 2.38,
+  "2010": 2.16,
+  "2020": 1.68
+ },
+ "powerSoldTWh": {
+  "1970": -1.15,
+  "1980": -3.2,
+  "1990": 2.49,
+  "2000": 1.81,
+  "2010": -3.59,
+  "2020": -3.99
+ },
+ "coalForPowerSoldMt": {
+  "1990": 2.15,
+  "2000": 1.44
+ },
+ "allGasesMt": {
+  "1990": 86.09,
+  "2000": 76.83,
+  "2010": 54.93,
+  "2020": 41.08
+ }
 }

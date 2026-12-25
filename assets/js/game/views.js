@@ -7,12 +7,13 @@ import {NEWS,WAR} from "./news.js";
 import {STORY,LAST} from "./story.js";
 import {ic} from "./icons.js";
 import {ageOf,green} from "./look.js";
+import * as H from "./how.js";
 import {esc,sig,eur,pow,mt,pct,plus,dec,sum,amount,nice} from "./fmt.js";
 import {g,N,A,KINDS,NK,TECH,TI,REQ,K,ALL,AREA,copyP,people,trial,open,scope,effect,stops,grows,REAL,bill,AGES,era} from "./state.js";
-const year=t=>1850+10*t,low=s=>s.replace(/^(?!Power|CO)./,c=>c.toLowerCase());
+const year=t=>1850+10*t,low=s=>s.replace(/^(?!Power-|CO)./,c=>c.toLowerCase());
 const shot=(n,alt,cls="")=>`<picture class="${cls}"><source type="image/avif" srcset="assets/img/game/chest/${n}.avif"><img src="assets/img/game/chest/${n}.webp" alt="${esc(alt)}" width="1120" height="840" decoding="async"></picture>`;
 // ---------- the bar: decade and the state of the country
-export const MEAN={money:"Money for energy in these ten years. A country can spend 11% of its income on energy and still grow. What is left stays with the people.",co2:"The CO₂ of all fuels in a year, less what new forests take up and what is stored in the ground. The goal: nothing left in the 2040s.",heat:"The warming of the Earth since 1850 if every person of the world had the CO₂ of a person in your Denmark. The goal: less than 1.5 °C.",life:"The income that is left after the energy bill, beside that of the real Danes, since 1850. The goal: 99% or more.",town:"Towns that live as well as their time allows. The goal: all 13 reach the life of today."};
+export const MEAN={money:"Money for energy in these ten years. A country can spend 11% of its income on energy and still grow. What is left stays with the people.",co2:"All greenhouse gases of a year, counted as CO₂: fuels, cement, farms, waste and soils, less what new forests take up and what is stored in the ground. The goal: nothing left in the 2040s.",heat:"The warming of the Earth since 1850 if every person of the world gave off what a person in your Denmark does. The goal: less than 1.5 °C.",life:"The income that is left after the energy bill, beside that of the real Danes, since 1850. The goal: 99% or more.",town:"Towns that live as well as their time allows. The goal: all 13 reach the life of today."};
 export function bar(){
   const plan=g.phase==="plan"||(g.phase==="council"&&g.R),R=plan?g.last:g.S.last,s=plan?g.R:g.S,t=Math.min(N-1,g.phase==="report"||g.phase==="run"||g.phase==="end"?g.S.t-1:g.S.t),behind=[...g.S.clock].filter(c=>c<Math.min(2020,1850+10*g.S.t)-.05).length;
   const m=(k,n,v,bad,part)=>`<button type="button" class="g-m${bad?" bad":""}" data-do="why" data-v="${k}" data-f="m${k}">${ic(k,18)}<span>${n}</span><b>${v}</b>${part===undefined?"":`<i class="g-ln"><i style="width:${(100*Math.min(1,Math.max(0,part))).toFixed(1)}%"></i></i>`}</button>`,w=s.ref?s.wel/s.ref:1;
@@ -23,12 +24,12 @@ export function bar(){
 <button type="button" class="g-ib" data-do="chest" data-f="chest" aria-label="Open the chest: the letters so far" title="The chest"${g.mode==="story"?"":" hidden"}>${ic("chest")}</button><button type="button" class="g-ib" data-do="menu" data-f="menu" aria-label="Menu" title="Menu">${ic("menu")}</button>`;
 }
 export const time=()=>Array.from({length:N},(_,i)=>`<li class="${i<g.S.t?"done":i===g.S.t&&g.phase!=="end"?"now":""}"${i===g.S.t&&g.phase!=="end"?' aria-current="step"':""}><span>${i%5===0?year(i):""}</span><i class="vh">${dec(i)}${i<g.S.t?", played":""}</i></li>`).join("")+`<li class="e" aria-hidden="true"><span>2050</span></li>`;
-const METER={money:"Budget used",co2:"CO₂ a year",heat:"Warming",life:"Living standard",town:"Towns on time"};
-export const why=k=>`<h2 tabindex="-1" data-f="head">${METER[k]}</h2><p>${MEAN[k]}</p><div class="g-chs"></div>`;
+const METER={money:"Budget used",co2:"Greenhouse gases a year",heat:"Warming",life:"Living standard",town:"Towns on time"};
+export const why=k=>`<h2 tabindex="-1" data-f="head">${METER[k]}</h2><p>${MEAN[k]}</p><div class="g-chs"></div>${k==="co2"?H.chips(()=>1,"co2","methane","out"):""}`;
 // the year whose life each town has reached
 export const clocks=()=>`<table class="g-clk"><thead><tr><th scope="col">Town</th><th scope="col">Lives like Denmark in</th></tr></thead><tbody>${ALL.map(a=>[AREA[a],g.S.clock[a]]).sort((x,y)=>y[1]-x[1]||x[0].localeCompare(y[0])).map(([n,c])=>`<tr><th scope="row">${n}</th><td><i style="width:${((c-1850)/(E.LAST-1850)*100).toFixed(1)}%"></i><b>${Math.floor(c)}</b></td></tr>`).join("")}</tbody></table>`;
 // a town that was clicked while no plan is open
-export function tip(a){const s=g.S,t=Math.min(N-1,s.t);return`<b>${esc(AREA[a])}</b> lives like Denmark in <b>${Math.floor(s.clock[a])}</b>. ${(+(E.PEOPLE[a][t]*1e6).toPrecision(2)).toLocaleString("en-US")} people. Homes: ${low(W.HEAT[s.h[a]])}. Work: ${low(W.WORK[s.w[a]])}. Travel: ${low(W.TRAVEL[s.r[a]])}.`}
+export function tip(a){const s=g.S,t=Math.min(N-1,s.t);return`<b>${esc(AREA[a])}</b> lives like Denmark in <b>${Math.floor(s.clock[a])}</b>. ${(+(E.PEOPLE[a][t]*1e6).toPrecision(2)).toLocaleString("en-US")} people. Homes: ${low(W.HEAT[s.h[a]])}. Work: ${low(W.WORK[s.w[a]])}. Travel: ${low(W.TRAVEL[s.r[a]])}. Farms: ${low(W.FARM[s.f[a]])}.`}
 // ---------- the letter of the decade
 const written=(t,s)=>{const x=STORY[t],b=typeof x.text==="function"?x.text(s):x.text;return`<div class="g-txt">${x.open&&t?`<p>${esc(x.open(s))}</p>`:""}<p>${esc(b)}</p><p class="g-sig">${x.who}<span>${x.role}, ${year(t)}s</span></p></div>`};
 const truth=t=>{const x=STORY[t];return`<details class="g-true"><summary>${x.dream?"An imagined letter. What is known today":"What is true in it"}</summary><ul>${x.true.map(([a,u])=>`<li>${esc(a)} <a href="${u}" rel="noopener" target="_blank">Source</a></li>`).join("")}</ul><p>The family is invented.</p></details>`};
@@ -41,20 +42,20 @@ ${written(t,g.S)}${truth(t)}
 <h3 class="g-ask">${esc(x.ask)}</h3><div class="g-picks">${O.map((o,i)=>`<button type="button" class="g-pick" data-do="pick" data-v="${i}" data-f="pick${i}"><b>${esc(o.n)}</b><span>${esc(o.s)}</span>${ic("next",20)}</button>`).join("")}</div></div>`;
 }
 // ---------- what a plan does, in a few lines
-const PRE={h:"Homes",w:"Work",r:"Travel",i:"Walls"},IC={h:"homes",w:"work",r:"travel",i:"walls"},NAME={h:W.HEAT,w:W.WORK,r:W.TRAVEL,i:W.INSUL.map((x,i)=>i?`insulation, ${low(x)}`:"as built")};
+const PRE={h:"Homes",w:"Work",r:"Travel",i:"Walls",f:"Farms"},IC={h:"homes",w:"work",r:"travel",i:"walls",f:"land"},NAME={h:W.HEAT,w:W.WORK,r:W.TRAVEL,f:W.FARM,i:W.INSUL.map((x,i)=>i?`insulation, ${low(x)}`:"as built")};
 const where=L1=>L1.length===A?"":L1.length>2?` in ${L1.length} areas`:` in ${L1.map(a=>AREA[a]).join(" and ")}`;
 export function gist(S,P,most=5){
   const o=[],t=S.t,p=people(t),all=sum(p);
-  for(const k of["h","w","r","i"]){const c={};for(const a of ALL)if(P[k][a]!==S[k][a])(c[P[k][a]]=c[P[k][a]]||[]).push(a);
+  for(const k of["h","w","r","i","f"]){const c={};for(const a of ALL)if(P[k][a]!==S[k][a])(c[P[k][a]]=c[P[k][a]]||[]).push(a);
     const l=Object.entries(c).map(([v,L1])=>[+v,L1,sum(L1.map(a=>p[a]))/all]).sort((x,y)=>y[2]-x[2]);if(l.length)o.push([IC[k],`${PRE[k]}: ${low(NAME[k][l[0][0]])}${where(l[0][1])}`,.5+l[0][2]])}
   const L1=[...P.link].filter(Boolean).length,L0=[...S.link].filter(Boolean).length;if(L1!==L0)o.push(["power",L1>L0?`${L1-L0} new cables between the areas`:`${L0-L1} cables fewer`,.8]);
-  const B=[];for(let k=0;k<NK;k++){let gw=0,shut=0;for(const a of ALL){const x=P.n[k*A+a]*E.unitOf(k,a,t);if(x>0)gw+=x;else shut-=x}if(gw>1e-9)B.push([k,gw,E.price(k,t,gw)]);if(shut>1e-9&&!gw)B.push([k,-shut,0])}
-  const cost=sum(B.map(x=>x[2]))||1;B.sort((x,y)=>y[2]-x[2]);for(const[k,gw,c]of B.slice(0,3)){const n=KINDS[k],m=W.PLANT[n][0].toLowerCase().replace("co₂","CO₂");o.push([n==="forest"?"forester":["electro","efuel","ammonia","h2st","capture","dac","biogas"].includes(n)?"ptx":"power",gw<0?`${amount(k,-gw)} of ${m} close`:n==="forest"?`${amount(k,gw)} of new forest`:`${amount(k,gw)} of ${m}`,.35+1.2*c/cost])}
+  const B=[];for(let k=0;k<NK;k++){let gw=0,shut=0,eu=0;for(const a of ALL){const x=P.n[k*A+a]*E.unitOf(k,a,t);if(x>0){gw+=x;eu+=E.price(k,t,x,a)+10*(k===K.wet?E.upkeep(k,t,x,a):0)}else shut-=x}if(gw>1e-9)B.push([k,gw,eu]);if(shut>1e-9&&!gw)B.push([k,-shut,0])}
+  const cost=sum(B.map(x=>x[2]))||1;B.sort((x,y)=>y[2]-x[2]);for(const[k,gw,c]of B.slice(0,3)){const n=KINDS[k],m=W.PLANT[n][0].toLowerCase().replace("co₂","CO₂");o.push([["forest","wet","char","biogas"].includes(n)?"land":["solheat","geo"].includes(n)?"homes":["electro","soec","efuel","ammonia","h2st","capture","dac"].includes(n)?"ptx":"power",gw<0?`${amount(k,-gw)} of ${m} close`:n==="forest"?`${amount(k,gw)} of new forest`:`${amount(k,gw)} of ${m}`,.35+1.2*c/cost])}
   o.sort((x,y)=>y[2]-x[2]);const r=o.slice(0,P.pio>=0?most-1:most);if(P.pio>=0)r.push(["research",`Pioneer: ${low(W.TECHS[TECH[P.pio][0]])}`]);
   if(!r.length)r.push(["check","Everything stays as it is"]);return r;
 }
 // ---------- the council
-export const WHO={treasurer:["Treasurer","The smallest energy bill of twenty years."],engineer:["Engineer","Less CO₂, and a life as good as that of the real Danes."],forester:["Forester","The least CO₂ of twenty years, whatever it costs."],own:["Your own plan","Changed by you."]};
+export const WHO={treasurer:["Treasurer","The smallest energy bill of twenty years."],engineer:["Engineer","Less greenhouse gas, and a life as good as that of the real Danes."],forester:["Forester","The least greenhouse gas of twenty years, whatever it costs."],own:["Your own plan","Changed by you."]};
 export function council(){
   const t=g.S.t,o=g.mode==="story"&&g.opt>=0?STORY[t].opts(g.S)[g.opt]:null,seen=[];
   const card=who=>{
@@ -63,7 +64,7 @@ export function council(){
     const R=x.R||(x.R=trial(x.plan).last),S=g.S.last,co=S?R.co2.net-S.co2.net:0,gr=A-stops(R),key=JSON.stringify([R.ask.toFixed(1),R.co2.net.toFixed(3)]),same=seen.find(y=>y[1]===key);seen.push([n,key]);
     return`<button type="button" class="g-plan${on?" on":""}" aria-pressed="${on}" data-do="take" data-v="${who}" data-f="w${who}"><span class="ic">${ic(who)}</span><span class="t"><b>${n}</b><i>${same?`Proposes the same plan as the ${same[0].toLowerCase()}.`:say}</i></span>
 ${same?"":`<span class="g-gist">${gist(g.S,x.plan).map(([i,s])=>`<span>${ic(i,17)}${esc(s)}</span>`).join("")}</span>`}
-<span class="g-num"><span><em>Budget</em><b class="${R.ask>R.purse*1.0001?"dn":""}">${pct(R.ask/R.purse)}</b></span><span><em>CO₂ a year</em><b>${mt(R.co2.net)} Mt</b>${S&&Math.abs(co)>.0005?`<u class="${co>0?"up":"do"}">${plus(co,mt)}</u>`:""}</span><span><em>Towns that grow</em><b class="${gr<A?"dn":""}">${gr} of ${A}</b></span></span></button>`;
+<span class="g-num"><span><em>Budget</em><b class="${R.ask>R.purse*1.0001?"dn":""}">${pct(R.ask/R.purse)}</b></span><span><em>Gases a year</em><b>${mt(R.co2.net)} Mt</b>${S&&Math.abs(co)>.0005?`<u class="${co>0?"up":"do"}">${plus(co,mt)}</u>`:""}</span><span><em>Towns that grow</em><b class="${gr<A?"dn":""}">${gr} of ${A}</b></span></span></button>`;
   };
   return`<div class="g-body g-cou">${o?`<div class="g-chosen"><span>${esc(STORY[t].ask)}</span><b>${esc(o.n)}</b><button type="button" class="g-lnk" data-do="unpick" data-f="unpick">Change</button></div>`:""}
 <h2 tabindex="-1" data-f="head">${o?"Three plans for it":`Three plans for the ${year(t)}s`}</h2>${WAR[t]?`<p class="g-warn">${WAR[t]}</p>`:""}
@@ -72,8 +73,9 @@ ${same?"":`<span class="g-gist">${gist(g.S,x.plan).map(([i,s])=>`<span>${ic(i,17
 <div class="g-foot"><button type="button" class="btn g-play" data-do="play" data-f="play"${g.who?"":" disabled"}>${g.who?`Play the ${year(t)}s`:"Choose a plan"}</button></div>`;
 }
 // ---------- the plan in detail
-const TABS=[["homes","Homes"],["work","Work"],["travel","Travel"],["power","Power"],["ptx","Power-to-X"],["research","Research"],["grow","Growth"]];
-export const POWERK=["windmill","watermill","turbine","coal","oilst","gasst","woodst","wind","sea","sun","battery"].map(k=>K[k]),PTX=["electro","efuel","ammonia","h2st","capture","dac","biogas","forest"].map(k=>K[k]);
+const TABS=[["homes","Homes"],["work","Work"],["travel","Travel"],["land","Land"],["power","Power"],["ptx","Power-to-X"],["research","Research"],["grow","Growth"]];
+const MILLS=["windmill","watermill"].map(k=>K[k]),FIRES=["coal","gasst","oilst","woodst"].map(k=>K[k]),CLEAN=["wind","sea","sun","nuclear","turbine"].map(k=>K[k]),CALM=["battery","abroad"].map(k=>K[k]),
+  PTX=["electro","soec","efuel","ammonia","h2st","capture","dac"].map(k=>K[k]),LAND=["biogas","forest","wet","char"].map(k=>K[k]),PIPES=["solheat","geo"].map(k=>K[k]);
 const most=k=>{const c={};for(const a of scope())c[g.P[k][a]]=(c[g.P[k][a]]||0)+1;return c};
 function choice(key,names){
   const know=g.last.known,c=most(key),n=scope().length,o=[],later=[];
@@ -87,22 +89,24 @@ function choice(key,names){
 }
 // what is not known yet, by the decade in which it becomes common; pioneers can have most of it earlier (tab Research)
 const soon=L1=>!L1.length?"":`<p class="g-later">Comes later: ${L1.map(([x,l])=>[x,Math.max(...l.map(j=>TECH[j][2]))]).sort((a,b)=>a[1]-b[1]).map(([x,c])=>`${x} (${year(c)}s)`).join(", ")}. Pioneers can be earlier.</p>`;
+// can this kind stand in area a now, or does it stand there already?
+const may=(k,a)=>E.unitOf(k,a,g.S.t)>0&&(E.NEEDOF(k,a).every(i=>g.last.known[i])||E.standing(g.S,k,a,g.S.t)>0);
 export function stepOf(k){
   const t=g.S.t;if(g.at>=0)return E.unitOf(k,g.at,t);
-  const u=Math.min(...ALL.map(a=>E.unitOf(k,a,t))),big=sum(ALL.map(a=>E.unitOf(k,a,t)));return Math.max(u,nice(big));
+  const U=(k===K.abroad?ALL.filter(a=>may(k,a)):ALL).map(a=>E.unitOf(k,a,t)),u=Math.min(...U),big=sum(U);return k===K.nuclear?Math.max(u,.2):Math.max(u,nice(big));       // one reactor at a time, in the 1950s four small ones
 }
 function plant(k){
   const n=KINDS[k],t=g.S.t,L0=scope(),stands=sum(L0.map(a=>E.standing(g.S,k,a,t))),adds=sum(L0.map(a=>E.standing(g.R,k,a,t)-E.standing(g.S,k,a,t))),asked=sum(L0.map(a=>g.P.n[k*A+a]*E.unitOf(k,a,t)));
-  const lim=E.POT[0][n]!==undefined&&n!=="windmill"?sum(L0.map(a=>E.POT[a][n])):null,room=lim===null?null:Math.max(0,lim-stands-Math.max(0,adds)),st=stepOf(k),P=copyP(g.P);
-  if(lim!==null&&lim<=1e-9)return"";
+  const lim=E.POT[0][n]!==undefined&&n!=="windmill"?sum(L0.map(a=>may(k,a)?E.POT[a][n]:0)):null,room=lim===null?null:Math.max(0,lim-stands-Math.max(0,adds)),st=stepOf(k),P=copyP(g.P);
+  if((lim!==null&&lim<=1e-9)||L0.every(a=>E.unitOf(k,a,t)<=0))return"";
   L.change(g.S,P,k,L0,st);const can=room===null||room>1e-9;
-  return`<li class="g-pl"><i class="g-tok k-${n}" style="--i:${k}" aria-hidden="true"></i><div class="t"><b>${W.PLANT[n][0]}</b><span>${stands>1e-9?"Standing: "+amount(k,stands):"None yet"}${room!==null?" · room for "+amount(k,room):""}</span><span class="fx">${can?`${amount(k,st)} more: ${effect(P)}`:"No room for more"}</span><details><summary>What it does</summary>${W.PLANT[n][2]}</details></div>
+  return`<li class="g-pl"><i class="g-tok k-${n}" style="--i:${k}" aria-hidden="true"></i><div class="t"><b>${W.PLANT[n][0]}</b><span>${stands>1e-9?"Standing: "+amount(k,stands):"None yet"}${room!==null?" · room for "+amount(k,room):""}</span><span class="fx">${can?`${amount(k,st)} more: ${effect(P)}`:"No room for more"}</span><details><summary>What it does</summary>${W.PLANT[n][2]} <button type="button" class="g-how" data-do="how" data-v="${H.PLANT[n]}" data-f="how${k}">How it works</button></details></div>
 <div class="s"><button type="button" data-do="less" data-k="${k}" data-f="l${k}" aria-label="Less: ${W.PLANT[n][0]}"${stands<=1e-9&&asked<=1e-9?" disabled":""}>−</button><output class="${asked>1e-9?"up":asked<-1e-9?"dn":""}">${asked>1e-9?"+"+amount(k,asked):asked<-1e-9?"−"+amount(k,-asked):"0"}</output><button type="button" data-do="more" data-k="${k}" data-f="m${k}" aria-label="More: ${W.PLANT[n][0]}"${can?"":" disabled"}>+</button></div></li>`;
 }
-function plants(list){
-  const know=g.last.known,on=[],later=[];
-  for(const k of list){if(open(k,know)||sum(scope().map(a=>E.standing(g.S,k,a,g.S.t)))>1e-9)on.push(plant(k));else later.push([W.PLANT[KINDS[k]][0],E.PNEED[k].filter(i=>!know[i])])}
-  return`<ul class="g-pls">${on.join("")}</ul>${soon(later)}`;
+// lists of plants, each under its heading, and below them what comes later
+function plants(...groups){
+  const know=g.last.known,later=[],html=groups.map(([head,list])=>{const on=[];for(const k of list){if(open(k,know)||sum(scope().map(a=>E.standing(g.S,k,a,g.S.t)))>1e-9)on.push(plant(k));else if(scope().some(a=>E.unitOf(k,a,g.S.t)>0)){const m=scope().map(a=>E.NEEDOF(k,a).filter(i=>!know[i])).sort((x,y)=>x.length-y.length)[0];if(m.length)later.push([W.PLANT[KINDS[k]][0],m])}}return on.length?`${head?`<h3>${head}</h3>`:""}<ul class="g-pls">${on.join("")}</ul>`:""});
+  return html.join("")+soon(later);
 }
 function cables(){
   if(!g.last.known[TI.power])return"";
@@ -112,7 +116,7 @@ function cables(){
   return`<div class="g-cab col"><b>Cables from ${AREA[g.at]}</b><div class="g-lk">${l.map(([x,i])=>{const to=AREA[x[0]===g.at?x[1]:x[0]];return`<button type="button" class="g-chip" aria-pressed="${!!g.P.link[i]}" data-do="link" data-v="${i}" data-f="k${i}">${to}<small>${x[2]} km</small></button>`}).join("")}</div></div>`;
 }
 // what a technology opens: every choice and plant that needs it
-const gives=i=>{const l=[...KINDS.map((k,n)=>E.PNEED[n].includes(i)?W.PLANT[k][0]:""),...[["h",W.HEAT],["w",W.WORK],["r",W.TRAVEL],["i",W.INSUL]].flatMap(([k,names])=>names.map((x,j)=>REQ[k][j].includes(i)?x:""))].filter(Boolean);return l.slice(0,3).join(", ")+(l.length>3?" and more":"")};
+const gives=i=>{const l=[...KINDS.map((k,n)=>E.PNEED[n].includes(i)?W.PLANT[k][0]:""),...[["h",W.HEAT],["w",W.WORK],["r",W.TRAVEL],["i",W.INSUL],["f",W.FARM]].flatMap(([k,names])=>names.map((x,j)=>REQ[k][j].includes(i)?x:""))].filter(Boolean);if(i===TI.hvdc)l.unshift("Long cables to Norway, Germany and Great Britain");return l.slice(0,3).join(", ")+(l.length>3?" and more":"")};
 function research(){
   const t=g.S.t,l=E.pioneers(g.S,t);
   return`<p class="g-hint">One pioneer technology in each decade. Pioneers pay the price of the first plants; without them the technology comes when it became common.</p><div class="g-opts" role="radiogroup"><button type="button" role="radio" aria-checked="${g.P.pio<0}" class="g-opt${g.P.pio<0?" on":""}" data-do="pio" data-v="-1" data-f="p-1"><span class="n">None</span></button>${l.map(i=>`<button type="button" role="radio" aria-checked="${g.P.pio===i}" class="g-opt${g.P.pio===i?" on":""}" data-do="pio" data-v="${i}" data-f="p${i}"><span class="n">${W.TECHS[TECH[i][0]]}</span><span class="fx">${gives(i)}. For everyone from the ${year(TECH[i][2])}s</span></button>`).join("")}</div>`;
@@ -126,8 +130,9 @@ function advice(){
   const R=g.last,o=[],miss=sum(R.grid.map(x=>x.miss)),need=sum(R.grid.map(x=>x.need)),t=g.S.t,w=R.war;
   if(w&&w.cov<.995)o.push(["bad",`Fuel is short. The plan needs ${sig(w.want,2)} TWh a year, ships bring ${sig(w.allow,2)}, and wood, peat and brown coal add ${sig(w.extra,2)}. ${pct(1-w.cov)} is missing. Wind turbines, insulation and wood save fuel from abroad.`]);
   if(R.ask>R.purse*1.0001)o.push(["bad",`This plan costs ${eur(R.ask)}, but there are only ${eur(R.purse)}. A part of the needs will not be covered.`]);
-  if(need>0&&miss>need*1e-4){const know=R.known,f=[["coal","Coal"],["oilst","Oil"],["gasst","Gas"],["woodst","Wood"]].filter(([k])=>open(K[k],know));o.push(["bad",`Power is missing: ${pct(miss/need,miss/need<.1?1:0)} of the need. Cover the rest with stations that burn`,f.map(([k,x])=>`<button type="button" class="g-chip" data-do="fill" data-v="${k}" data-f="f${k}">${x}</button>`).join("")])}
-  const by={};R.area.forEach((r,a)=>{if(r.asked>r.from+.01&&r.to<r.asked-.05&&!(miss>need*1e-4&&["light","work","boil","heat"].includes(r.stop)&&R.ask<=R.purse))(by[r.stop]=by[r.stop]||[]).push(a)});
+  if(need>0&&miss>need*5e-4){const know=R.known,f=[["coal","Coal"],["oilst","Oil"],["gasst","Gas"],["woodst","Wood"]].filter(([k])=>open(K[k],know));o.push(["bad",`Power is missing: ${pct(miss/need,miss/need<.1?1:0)} of the need. Cover the rest with stations that burn`,f.map(([k,x])=>`<button type="button" class="g-chip" data-do="fill" data-v="${k}" data-f="f${k}">${x}</button>`).join("")])}
+  if(R.wood<.97)o.push(["warn",`There is not enough wood and straw. The stations that burn it run at ${pct(R.wood)} of their power, and other stations take over.`]);
+  const by={};R.area.forEach((r,a)=>{if(r.asked>r.from+.01&&r.to<r.asked-.05&&!(miss>need*5e-4&&["light","work","boil","heat"].includes(r.stop)&&R.ask<=R.purse))(by[r.stop]=by[r.stop]||[]).push(a)});
   const milled=(by.work||[]).filter(a=>g.P.w[a]===0),more=milled.some(a=>R.area[a].need.mill<E.MILL*E.PEOPLE[a][t]*.999);   // can more mills help, or is the work too much for mills?
   for(const k in by)o.push(["warn",`${by[k].length===A?"All towns stop":by[k].length>3?by[k].length+" towns stop":by[k].map(a=>AREA[a]).join(", ")+(by[k].length>1?" stop":" stops")} growing: there is not enough ${W.NEED[k]}.${k==="work"&&milled.length&&!more?" Mills cannot do more. Take steam engines or electric motors.":""}`,k==="work"&&more?`<button type="button" class="g-chip" data-do="mills" data-f="mills">Build windmills for it</button>`:`<button type="button" class="g-chip" data-do="tab" data-v="${{heat:"homes",light:"power",work:"work",boil:"work",travel:"travel",ships:"ptx"}[k]}">Look at it</button>`]);
   if(WAR[t]&&!(w&&w.cov<.995))o.push(["info",WAR[t]]);
@@ -140,18 +145,19 @@ function advice(){
 }
 // how many different plans the decade allows: every known choice in 13 areas, plants in whole units as far as the money reaches, cables and pioneers
 function plansCount(){
-  const know=g.last.known,t=g.S.t,ok=k=>REQ[k].filter(l=>l.every(i=>know[i])).length;let e=A*Math.log10(ok("h")*ok("w")*ok("r")*ok("i")*3);
-  for(let k=0;k<NK;k++)if(open(k,know))for(const a of ALL){const u=E.unitOf(k,a,t),l=E.POT[a][KINDS[k]];if(u>0&&l!==0)e+=Math.log10(1+Math.floor(Math.min(g.last.purse/E.price(k,t,u),l===undefined?1e9:l/u)))}
+  const know=g.last.known,t=g.S.t,ok=k=>REQ[k].filter(l=>l.every(i=>know[i])).length;let e=A*Math.log10(ok("h")*ok("w")*ok("r")*ok("i")*ok("f")*3);
+  for(let k=0;k<NK;k++)if(open(k,know))for(const a of ALL){const u=E.unitOf(k,a,t),l=E.POT[a][KINDS[k]];if(u>0&&l!==0&&E.NEEDOF(k,a).every(i=>know[i]))e+=Math.log10(1+Math.floor(Math.min(g.last.purse/Math.max(1e-9,E.price(k,t,u,a)),l===undefined?1e9:l/u)))}
   if(know[TI.power])e+=G.links.length*Math.log10(2);return Math.floor(e+Math.log10(1+E.pioneers(g.S,t).length));
 }
 function town(){
   const a=g.at;if(a<0)return`<p class="g-hint">Your choices go to all 13 areas. Click a town on the map to plan it alone.</p>`;
-  const s=g.S,p=E.POT[a],x=G.areas[a],res=[["Wind on land",pow(p.wind)],p.sea>0&&["Wind at sea",pow(p.sea)],["Sun",pow(p.sun)],["Biogas",pow(p.biogas)],["Streams",pow(p.turbine)],["Land for forest",sig(p.forest,2)+" km²"]].filter(Boolean);
+  const s=g.S,p=E.POT[a],x=G.areas[a],res=[["Wind on land",pow(p.wind)],p.sea>0&&["Wind at sea",pow(p.sea)],["Sun",pow(p.sun)],["Biogas",pow(p.biogas)],["Streams",pow(p.turbine)],p.abroad>0&&["Cables abroad",pow(p.abroad)],["Land for forest",sig(p.forest,2)+" km²"],["Drained peat soils",sig(p.wet,2)+" km²"],["Straw for biochar",amount(K.char,p.char)],["Warm rock below",x.geo?"yes":"not known"]].filter(Boolean);
   return`<div class="g-place"><h2>${esc(AREA[a])}</h2><p>Lives like Denmark in <b>${Math.floor(s.clock[a])}</b>. ${(+(E.PEOPLE[a][Math.min(N-1,s.t)]*1e6).toPrecision(2)).toLocaleString("en-US")} people, ${x.km2.toLocaleString("en-US")} km².</p><details class="g-res"><summary>Natural resources</summary><dl>${res.map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join("")}</dl></details></div>`;
 }
 export function plan(){
+  const how=(...l)=>H.chips(x=>g.last.known[TI[x]],...l);
   const t=g.S.t,slow="Homes, engines and cars change one after the other over the ten years. So half of the effect shows in this decade and all of it in the next one.",story=g.mode==="story";
-  const bodies={homes:()=>`<h3>Heat</h3>${choice("h",W.HEAT)}<h3>Insulation</h3>${choice("i",W.INSUL)}<p class="g-hint">${slow}</p>`,work:()=>`<h3>Farms and factories</h3>${choice("w",W.WORK)}<p class="g-hint">${slow}</p>`,travel:()=>`<h3>Travel and transport</h3>${choice("r",W.TRAVEL)}<p class="g-hint">${slow}</p>`,power:()=>plants(t<5?POWERK:[...POWERK.slice(2),...POWERK.slice(0,2)])+cables()+`<p class="g-hint">Plants are built one after the other. In their first decade half of the new ones run, later all of them.</p>`,ptx:()=>`<p class="g-hint">Power-to-X makes hydrogen from power, and fuels and fertiliser from hydrogen. In their first decade half of the new plants run.</p>${plants(PTX)}`,research,grow:growth};
+  const bodies={homes:()=>`<h3>Heat</h3>${choice("h",W.HEAT)}<h3>Insulation</h3>${choice("i",W.INSUL)}${plants(["Heat for the pipes",PIPES])}<p class="g-hint">Solar heat and earth heat reach only homes with district heating. ${slow}</p>${how("stove","insulation ins1","heatpump hp","network net","chp net")}`,land:()=>`<h3>Cows, pigs and fields</h3>${choice("f",W.FARM)}<p class="g-hint">Animals give off methane, fertilised fields nitrous oxide. Acid in the slurry store takes ${pct(G.farm.acid)} off the gases of the slurry, feed ${pct(G.farm.feed)} off the methane of the animals, careful fertiliser ${pct(G.farm.field)} off the nitrous oxide of the fields.</p>${plants(["What the land gives",LAND])}${how("cow","slurry","field")}`,work:()=>`<h3>Farms and factories</h3>${choice("w",W.WORK)}<p class="g-hint">${slow}</p>${how("engine steam","motor power")}`,travel:()=>`<h3>Travel and transport</h3>${choice("r",W.TRAVEL)}<p class="g-hint">${slow}</p>${how("train rail","motorcar cars","ecar ecar","ships efuel")}`,power:()=>{const M=["Mills",MILLS],F=["Stations that burn",FIRES],C=["Power without fire",CLEAN],D=["For hours without wind and sun",CALM];return plants(...(t<5?[M,F,C,D]:t<12?[F,C,D,M]:[C,F,D,M]))+cables()+`<p class="g-hint">Plants are built one after the other. In their first decade half of the new ones run, later all of them.</p>${how("cables power","dc cable","chp net")}`},ptx:()=>`<p class="g-hint">Power-to-X makes hydrogen from power, and fuels and fertiliser from hydrogen. In their first decade half of the new plants run.</p>${plants(["",PTX])}${how("storage ccs","plasma efuel")}`,research,grow:growth};
   return`<div class="g-top"><label class="g-sel"><span class="vh">Plan for</span><select data-do="scope" data-f="scope"><option value="-1">All of Denmark</option>${AREA.map((n,i)=>`<option value="${i}"${g.at===i?" selected":""}>${esc(n)}</option>`).join("")}</select></label><button type="button" class="g-b sq" data-do="undo" data-f="undo" aria-label="Undo" title="Undo"${g.undo.length?"":" disabled"}>${ic("undo")}</button><button type="button" class="g-b" data-do="reset" data-f="reset" title="Take back everything planned for this decade">Clear</button>${t<=L.LASTREAL?`<button type="button" class="g-b" data-do="real" data-f="real" title="Plan this decade as the real Denmark did">As Denmark did</button>`:""}<button type="button" class="g-b" data-do="ask" data-f="council">${story?"Back to the council":"Ask the council"}</button></div>
 <div class="g-body">${town()}${advice()}<div class="g-tabs" role="tablist" aria-label="Parts of the plan">${TABS.map(([k,n])=>`<button type="button" role="tab" id="tab-${k}" aria-selected="${g.tab===k}" aria-controls="g-tabp" tabindex="${g.tab===k?0:-1}" data-do="tab" data-v="${k}" data-f="tab${k}"${k==="research"&&g.P.pio<0&&E.pioneers(g.S,t).length?' class="dot"':""}>${ic(k)}<span>${n}</span></button>`).join("")}</div>
 <div class="g-tabp" id="g-tabp" role="tabpanel" aria-labelledby="tab-${g.tab}">${bodies[g.tab]()}</div><p class="g-count">About 10<sup>${plansCount()}</sup> different plans are possible in this decade.</p></div>
@@ -159,12 +165,13 @@ export function plan(){
 }
 export const TABKEYS=TABS.map(x=>x[0]);
 // ---------- report of a decade
+const sources=R=>Object.entries(R.co2).filter(([k,x])=>k!=="net"&&x>.0005).sort((x,y)=>y[1]-x[1]).slice(0,3).map(([k,x])=>`${low(W.GAS[k])} ${mt(x)}`).join(", ")||"none";
 const pic=(n,dark)=>`<picture><source type="image/avif" srcset="assets/img/game/town${n}${dark?"n":""}.avif"><img src="assets/img/game/town${n}${dark?"n":""}.webp" alt="" width="1280" height="858" decoding="async"></picture>`;
 export function report(dark){
-  const s=g.S,R=s.last,t=R.t,grown=R.area.filter(r=>r.to-r.from>=9.95||r.to>=E.LAST-.05).length,less=R.area.filter(r=>r.asked>r.from+.01&&r.to<r.asked-.05),re=REAL(t),new1=TECH.map((x,i)=>i).filter(i=>TECH[i][2]===t+1&&!s.pio[i]).map(i=>W.TECHS[TECH[i][0]]),pi=TECH.map((x,i)=>i).filter(i=>TECH[i][1]===t+1&&TECH[i][2]>t+1).map(i=>W.TECHS[TECH[i][0]]),news=NEWS[t]||[],main=Math.max(...ALL.map(a=>ageOf(s,a)));
+  const s=g.S,R=s.last,t=R.t,grown=R.area.filter(r=>r.to-r.from>=9.95||r.to>=E.LAST-.05).length,less=R.area.filter(r=>r.asked>r.from+.01&&r.to<r.asked-.05),re=REAL(t),tec=i=>`<button type="button" class="g-lnk" data-do="how" data-v="${H.TEC[TECH[i][0]]}" data-f="new${i}">${W.TECHS[TECH[i][0]]}</button>`,new1=TECH.map((x,i)=>i).filter(i=>TECH[i][2]===t+1&&!s.pio[i]).map(tec),pi=TECH.map((x,i)=>i).filter(i=>TECH[i][1]===t+1&&TECH[i][2]>t+1).map(tec),news=NEWS[t]||[],main=Math.max(...ALL.map(a=>ageOf(s,a)));
   return`<div class="g-body g-rep"><figure class="g-big">${pic(main,dark)}</figure><h2 tabindex="-1" data-f="head">${dec(t)}</h2>
 <ul class="g-facts"><li class="${less.length?"warn":"ok"}">${less.length?`${less.length} of ${A} towns could not grow as planned: ${[...new Set(less.map(r=>W.NEED[r.stop]))].join(", ")}.`:R.area.every(r=>r.to>=E.LAST-.05)?`All 13 towns live like Denmark in ${E.LAST}, the last year with data.`:grown===A?"All 13 towns are ten years ahead in life.":`${grown} of ${A} towns are ten years ahead in life.`}</li>
-<li>CO₂: <b>${mt(R.co2.net)} Mt a year</b>${re!==null?`, the real Denmark ${mt(re)}`:""}.</li><li>Energy took <b>${pct(R.share,1)}</b> of the income${t<E.BILL.length?`, of the real Danes ${pct(bill(t),1)}`:""}.</li>${R.co2.stored<-.0005?`<li>${mt(-R.co2.stored)} Mt of CO₂ a year went into the ground.</li>`:""}${R.fuel.efuel>.0005?`<li>E-fuels gave ${sig(R.fuel.efuel,2)} TWh a year.</li>`:""}${WAR[t]?`<li>${WAR[t]}</li>`:""}</ul>
+<li>Greenhouse gases: <b>${mt(R.co2.net)} Mt a year</b>${re!==null?`, with the real choices ${mt(re)}`:""}. The largest sources: ${sources(R)}.</li><li>Energy took <b>${pct(R.share,1)}</b> of the income${t<E.BILL.length?`, with the real choices ${pct(bill(t),1)}`:""}.</li>${R.co2.stored<-.0005?`<li>${mt(-R.co2.stored)} Mt of CO₂ a year went into the ground.</li>`:""}${R.power.nuclear>.0005?`<li>Reactors gave ${pct(R.power.nuclear/Object.entries(R.power).reduce((c,[k,x])=>["cur","miss","exp","imp"].includes(k)?c:c+x,0))} of the power made in Denmark.</li>`:""}${R.power.imp+R.power.exp>.02*R.el?`<li>Power from abroad: ${sig(R.power.imp,2)} TWh a year, sold: ${sig(R.power.exp,2)} TWh.</li>`:""}${R.fuel.efuel>.0005?`<li>E-fuels gave ${sig(R.fuel.efuel,2)} TWh a year.</li>`:""}${WAR[t]?`<li>${WAR[t]}</li>`:""}</ul>
 ${news.length?`<div class="g-news"><h3>In the real Denmark</h3>${news.map(([x,u])=>`<p>${x} <a href="${u}" rel="noopener" target="_blank">Source</a></p>`).join("")}</div>`:""}
 ${new1.length||pi.length?`<div class="g-new"><h3>New from ${year(t+1)}</h3>${new1.length?`<p><b>For everyone:</b> ${new1.join(", ")}.</p>`:""}${pi.length?`<p><b>For pioneers:</b> ${pi.join(", ")}.</p>`:""}</div>`:""}
 ${g.watch?"":`<button type="button" class="g-lnk" data-do="back" data-f="back">Play this decade again</button>`}</div>
@@ -173,11 +180,11 @@ ${g.watch?"":`<button type="button" class="g-lnk" data-do="back" data-f="back">P
 // ---------- while the ten years pass
 export const run=()=>`<div class="g-body g-run"><h2 tabindex="-1" data-f="head">${dec(g.S.t-1)}</h2><p>Ten years pass.</p><i class="g-ln"><i></i></i></div><div class="g-foot"><button type="button" class="g-b g-wide" data-do="skip" data-f="play">Skip</button></div>`;
 // ---------- the end
-const GOAL=["All 13 towns reach the life of today","A living standard like the real Danes","No CO₂ left in the 2040s","Less than 1.5 °C if the whole world lived so"];
+const GOAL=["All 13 towns reach the life of today","A living standard like the real Danes","No greenhouse gas left over in the 2040s","Less than 1.5 °C if the whole world lived so"];
 export function ending(app,dark){
   const r=E.result(g.S),n0=g.turns.findIndex(x=>x[0]!=="~"),lost=n0>0&&g.degs[n0-1]>=1.5,best=n0===0?app.dataset.best:n0===17?app.dataset.late:"",v=[`${r.cities} of ${A}`,pct(r.wel,1),`${mt(r.net)} Mt a year`,`${r.deg.toFixed(2)} °C`],story=g.mode==="story"&&!g.shown&&n0===0;
   return`<div class="g-body g-end">${story?`<figure class="g-obj">${shot("scoop","A scoop of grain")}<figcaption><b>The chest is open</b> Illustration</figcaption></figure><div class="g-txt"><p>${esc(LAST.text(r,g.S))}</p><p class="g-sig">Alma<span>2050, an imagined letter</span></p></div>`:`<figure class="g-big">${pic(green(g.S,E.PEOPLE.reduce((b,p,a)=>p[N-1]>E.PEOPLE[b][N-1]?a:b,0))?6:5,dark)}</figure>`}
-<h2 tabindex="-1" data-f="head">Denmark, 2050</h2><p class="g-score"><b>${r.deg.toFixed(2)} °C</b><span>of warming if the whole world had lived like your Denmark. With the real choices of Denmark until the 2020s and no change after that: ${g.real.toFixed(2)} °C.${best&&!g.shown?` The best game of the computer players from ${n0?2020:1850}: ${best} °C.`:""}</span></p>
+<h2 tabindex="-1" data-f="head">Denmark, 2050</h2>${g.early1?`<p class="g-warn">This game was saved with the rules of the first edition. Its choices were played again with the rules of today, so its numbers have changed.</p>`:""}<p class="g-score"><b>${r.deg.toFixed(2)} °C</b><span>of warming if the whole world had lived like your Denmark. With the real choices of Denmark until the 2020s and no change after that: ${g.real.toFixed(2)} °C.${best&&!g.shown?` The best game of the computer players from ${n0?2020:1850}: ${best} °C.`:""}</span></p>
 <ul class="g-goals">${GOAL.map((x,i)=>`<li class="${r.marks[i]?"yes":"no"}"><b>${r.marks[i]?"Reached":i===3&&lost?"Lost before you came":"Missed"}</b> ${x} <span>${v[i]}</span></li>`).join("")}</ul>
 <div class="g-save">${g.shown?"":g.sent?`<p class="ok">Saved. Thank you: your game is now part of the open data. It is read within a day.</p>`:`<p><b>Give this game to the research.</b> Only your choices are saved, without a name. Models are trained on the games to find out which strategies work.</p><button type="button" class="btn" data-do="send" data-f="send">Save my game</button>`}</div>
 <div class="g-charts"></div>
@@ -196,4 +203,4 @@ const START=[[0,1850],[5,1900],[10,1950],[14,1990],[17,2020]];
 export const menu=still=>`<h2 tabindex="-1" data-f="head">Menu</h2><div class="g-start">
 <button type="button" class="g-b" data-do="mode" data-v="${g.mode==="story"?"engineer":"story"}"${g.phase==="end"?" hidden":""}>${g.mode==="story"?"Go on in Engineer mode: all controls, no letters":"Go on in Story mode: a letter and three plans in each decade"}</button>
 <button type="button" class="g-b" data-do="story">New story from 1850</button><h3>New game in Engineer mode</h3><div class="r">${START.map(([t,y])=>`<button type="button" class="g-b" data-do="start" data-v="${t}">${y}</button>`).join("")}</div><p class="g-hint">A later start takes over the real Denmark of that year. From 2020 the game is short, three decades, but the past counts: the last goal is out of reach by then.</p>
-<button type="button" class="g-b" data-do="watch">Watch the real Denmark</button><button type="button" class="g-b" data-do="still">${still?"Use the living 3D map":"Use a still map, for slow devices"}</button></div>`;
+<button type="button" class="g-b" data-do="how" data-v="">Technology book</button><button type="button" class="g-b" data-do="desk" data-v="">The engineer’s desk: eight experiments</button><button type="button" class="g-b" data-do="watch">Watch the real Denmark</button><button type="button" class="g-b" data-do="still">${still?"Use the living 3D map":"Use a still map, for slow devices"}</button></div>`;

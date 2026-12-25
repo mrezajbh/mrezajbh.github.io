@@ -14,6 +14,7 @@ import {make,keep} from "./council.js";
 import {columns,stack} from "./charts.js";
 import {sig,mt,pct,dec,sum} from "./fmt.js";
 import {ic} from "./icons.js";
+import {entry,bench} from "./how.js";
 import {g,N,A,K,ALL,AREA,TI,copyP,open,scope,calc,past,REAL,bill} from "./state.js";
 const root=document.documentElement,app=document.getElementById("g-app"),q=(s,e=app)=>e.querySelector(s),Q=s=>[...app.querySelectorAll(s)];
 const calm=()=>matchMedia("(prefers-reduced-motion:reduce)").matches,dark=()=>root.dataset.theme?root.dataset.theme==="dark":matchMedia("(prefers-color-scheme: dark)").matches,small=()=>innerWidth<760;
@@ -69,9 +70,10 @@ function leave(){
 if(history.state&&history.state.gm)history.replaceState(null,"");
 addEventListener("popstate",()=>{if(inside&&!(history.state&&history.state.gm))leave()});
 // ---------- the decades
-const save=()=>{if(!g.watch&&!g.shown)Store.keep(g.S.t<N&&g.turns.length?{g:g.turns.join("."),m:g.mode,o:g.said.map(x=>x<0||x===undefined?"x":x).join("")}:null)};
-function step(P,helped,option=-1){g.turns.push(C.encodeTurn(g.S,P,helped));g.said.push(option);g.S=E.step(g.S,P);g.power.push(g.S.last.power);save()}
-const wipe=o=>{clearTimeout(g.timer);quiet();Object.assign(g,{S:E.start(),P:null,R:null,last:null,turns:[],said:[],power:[],at:-1,tab:"homes",watch:0,sent:false,shown:false,script:null,opt:-1,who:"",mine:null,adv:{},...o});asked=-1};
+const save=()=>{if(!g.watch&&!g.shown)Store.keep(g.S.t<N&&g.turns.length?{g:C.join(g.turns),m:g.mode,o:g.said.map(x=>x<0||x===undefined?"x":x).join("")}:null)};
+function step(P,helped,option=-1){g.turns.push(C.encodeTurn(g.S,P,helped));g.said.push(option);g.S=E.step(g.S,P);note(g.S);save()}
+const note=s=>{g.power.push(s.last.power);g.gas.push(s.last.co2)};
+const wipe=o=>{clearTimeout(g.timer);quiet();Object.assign(g,{S:E.start(),P:null,R:null,last:null,turns:[],said:[],power:[],gas:[],early1:false,at:-1,tab:"homes",watch:0,sent:false,shown:false,script:null,opt:-1,who:"",mine:null,adv:{},...o});asked=-1};
 g.read=(s,x)=>C.decodeTurn(s,x);
 function begin(to,mode){wipe({mode});enter();while(g.S.t<to)step(L.history(g.S),true);next()}
 function next(){
@@ -99,16 +101,17 @@ function pass(was){
 }
 function land(){
   clearTimeout(g.timer);stage.swing(0);if(g.S.t>=N){finish();return}
-  lift("half",g.watch);turnTo("report",g.watch?1.6:.3);const R=g.S.last;say(`${dec(R.t)} played. ${mt(R.co2.net)} million tonnes of CO₂ a year.`);if(g.watch)g.timer=setTimeout(auto,calm()?4200:3400);
+  lift("half",g.watch);turnTo("report",g.watch?1.6:.3);const R=g.S.last;say(`${dec(R.t)} played. ${mt(R.co2.net)} million tonnes of greenhouse gases a year.`);if(g.watch)g.timer=setTimeout(auto,calm()?4200:3400);
 }
 function finish(){
-  const r=E.result(g.S);g.at=-1;if(!g.shown&&!g.watch)Store.done({g:g.turns.join("."),deg:+r.deg.toFixed(3),stars:r.stars});if(g.watch){g.watch=0;g.shown=true}lift("full");turnTo("end",.6);say("The game is over.");
+  const r=E.result(g.S);g.at=-1;if(!g.shown&&!g.watch)Store.done({g:C.join(g.turns),deg:+r.deg.toFixed(3),stars:r.stars});if(g.watch){g.watch=0;g.shown=true}lift("full");turnTo("end",.6);say("The game is over.");
 }
 // the real Denmark, or a finished game, decade by decade
 function watch(script){wipe({mode:"engineer",script,watch:1});enter();stage.home();auto()}
 function auto(){if(!g.watch)return;const x=g.script&&g.script[g.S.t];step(x?C.decodeTurn(g.S,x):L.history(g.S),x?x[0]==="~":true);pass(g.S)}
 function resume(text,show,o){
-  const T=text.split(".");wipe({mode:o&&o.m||"engineer",shown:!!show});T.forEach((x,i)=>{const P=C.decodeTurn(g.S,x);g.turns.push(x);g.said.push(o&&o.o&&/\d/.test(o.o[i])?+o.o[i]:-1);g.S=E.step(g.S,P);g.power.push(g.S.last.power)});enter();if(g.S.t>=N)finish();else next();
+  const{version,turns:T}=C.split(text);wipe({mode:o&&o.m||"engineer",shown:!!show,early1:version<C.VERSION});   // a game of the first edition: its choices are played with the rules of today
+  T.forEach((x,i)=>{const P=C.decodeTurn(g.S,x,version);g.turns.push(version<C.VERSION?C.encodeTurn(g.S,P,P.helped):x);g.said.push(o&&o.o&&/\d/.test(o.o[i])?+o.o[i]:-1);g.S=E.step(g.S,P);note(g.S)});enter();if(g.S.t>=N)finish();else next();
 }
 // ---------- the plan by hand
 function change(f,kept){g.undo.push([copyP(g.P),g.helped]);if(g.undo.length>60)g.undo.shift();f(g.P);if(!kept)g.helped=false;g.own=true;calc();draw()}
@@ -121,8 +124,9 @@ function touch(i){                                              // a click on th
 function tip(){const e=q(".g-tip"),on=tipOf>=0&&inside&&g.phase!=="plan";e.hidden=!on;if(on)e.innerHTML=V.tip(tipOf)}
 // ---------- charts, and what a number means
 const T20=Array.from({length:N},(_,t)=>year(t)),fig=(el,cap)=>{const f=document.createElement("figure");f.className="g-ch";f.innerHTML=`<figcaption>${cap}</figcaption>`;el.append(f);return f};
-const co2Chart=el=>columns(fig(el,"CO₂, million tonnes a year"),{x:T20,you:g.S.log.map(l=>l.net),real:T20.map((_,t)=>REAL(t)),unit:"Mt a year",f:mt});
-const powerChart=el=>{const S=[["Wood and straw",p=>p.wood],["Wind",p=>p.wind+p.sea],["Sun",p=>p.sun],["Water and hydrogen",p=>p.water+p.h2],["Gas",p=>p.gas],["Coal",p=>p.coal],["Oil",p=>p.oil]];stack(fig(el,"Power by source, TWh a year"),{x:T20,names:S.map(s=>s[0]),rows:g.power.map(p=>S.map(x=>x[1](p))),unit:"TWh",f:x=>sig(x,2)})};
+const GAS=[["Farms","p0",x=>x.farms],["Soils and old forests","p1",x=>x.land],["Natural gas","p4",x=>x.gas],["Coal and peat","p5",x=>x.coal+x.peat],["Cement, waste, and what comes from abroad","p3",x=>x.cement+x.waste+x.abroad+x.fertiliser],["Oil","p6",x=>x.oil],["Taken up by forests and soils, or stored","pn",x=>x.forest+x.char+x.wet+x.stored]];
+const co2Chart=el=>stack(fig(el,"Greenhouse gases, million tonnes a year counted as CO₂"),{x:T20,names:GAS,rows:g.gas.map(x=>GAS.map(n=>n[2](x))),real:T20.map((_,t)=>REAL(t)),unit:"Mt a year",f:mt,label:"Stacked bars of the greenhouse gases of each decade by source, and a line at the sum with the real choices of Denmark. The table below holds the values.",none:"No decade played yet."});
+const powerChart=el=>{const S=[["Wood and straw","p0",p=>p.wood],["Wind","p1",p=>p.wind+p.sea],["Nuclear","p7",p=>p.nuclear],["Sun","p2",p=>p.sun],["Streams, hydrogen, and from abroad","p3",p=>p.water+p.h2+p.imp],["Oil","p6",p=>p.oil],["Coal","p5",p=>p.coal],["Gas","p4",p=>p.gas]];stack(fig(el,"Power by source, TWh a year"),{x:T20,names:S,rows:g.power.map(p=>S.map(x=>x[2](p))),unit:"TWh",f:x=>sig(x,2)})};
 const WHY={
   money:el=>columns(fig(el,"Budget used, %"),{x:T20,you:g.S.log.map(l=>100*l.cost/l.purse),real:T20.map((_,t)=>t<E.BILL.length?100*bill(t)/E.LAW:null),unit:"% of the budget",f:x=>sig(x,2)}),
   co2:el=>{co2Chart(el);powerChart(el)},
@@ -134,8 +138,8 @@ function charts(){const el=q(".g-charts",box);if(!el||el.childElementCount)retur
 async function beside(el){
   const T=g.turns.slice(),n0=T.findIndex(x=>x[0]!=="~"),late=n0>=17;let F,Z,J;
   try{[F,Z,J]=await Promise.all([import("./shares.js"),import("./strips.js"),lessons()])}catch(e){return}
-  if(g.phase!=="end"||g.turns.join()!==T.join()||!el.isConnected||el.querySelector(".g-cmp"))return;
-  const top=(late&&J.late||J.full).best,same=top.g===T.join("."),a=F.decades(s=>C.decodeTurn(s,T[s.t])),b=same?J.real.strip:top.strip,A1=n0<0?"The real Denmark":g.shown?"This game":"Your Denmark",B1=same?"The real Denmark":`Best game from ${late&&J.late?2020:1850}`,D=same?[]:Z.ahead(a,b,Math.max(0,n0)).slice(0,4);
+  if(g.phase!=="end"||C.join(g.turns)!==C.join(T)||!el.isConnected||el.querySelector(".g-cmp"))return;
+  const top=(late&&J.late||J.full).best,same=top.g===C.join(T),a=F.decades(s=>C.decodeTurn(s,T[s.t])),b=same?J.real.strip:top.strip,A1=n0<0?"The real Denmark":g.shown?"This game":"Your Denmark",B1=same?"The real Denmark":`Best game from ${late&&J.late?2020:1850}`,D=same?[]:Z.ahead(a,b,Math.max(0,n0)).slice(0,4);
   const f=document.createElement("figure");f.className="g-ch g-cmp";f.innerHTML=`<figcaption>Choice by choice beside ${same?"the real Denmark":"the best game of the computer players"}</figcaption>${D.length?`<p>The best game was earlier here: ${D.map(x=>`${x.name.replace(/^(?!Power|CO)./,c=>c.toLowerCase())} ${x.there?`in the ${x.there}s`:`before ${year(n0)}`} (${n0<0?"Denmark":g.shown?"this game":"you"}: ${x.here?`${x.here}s`:"never"})`).join(", ")}. Counted is the decade in which a choice reaches half of its scale.</p>`:""}${Z.table(a,b,A1,B1)}<p>Share of the need, or of the power made. <a href="game-lessons.html">What the games teach</a></p>`;
   el.append(f);Z.notes(f);
 }
@@ -144,13 +148,23 @@ let lessonsOf=null;const lessons=()=>lessonsOf=lessonsOf||fetch("assets/data/gam
 function show(html,cls){
   dlg.className="g-dlg d-"+cls;q(".g-dc",dlg).innerHTML=html;if(!dlg.open)dlg.showModal();q(".g-dc",dlg).scrollTop=0;q('[data-f="head"]',dlg)?.focus({preventScroll:true});
 }
+let bookN=0;
+async function how(id){
+  const n=++bookN,late=setTimeout(()=>n===bookN&&show('<h2 tabindex="-1" data-f="head">The technology book</h2><p>Opening the book.</p>',"how"),250);
+  try{const h=await entry(id);if(n===bookN)show(h,"how")}catch(e){if(n===bookN)show('<h2 tabindex="-1" data-f="head">The technology book</h2><p>The page did not arrive. <a href="game-book.html" target="_blank" rel="noopener">Open it here</a>.</p>',"how")}clearTimeout(late);
+}
+async function desk(id){
+  const n=++bookN,head='<h2 tabindex="-1" data-f="head">The engineer’s desk</h2>',late=setTimeout(()=>n===bookN&&show(head+"<p>One moment.</p>","desk"),250);
+  try{const b=await bench(id);if(n===bookN){show(b.html,"desk");b.put(dlg);q('[data-f="head"]',dlg)?.focus({preventScroll:true})}}catch(e){if(n===bookN)show(head+'<p>The page did not arrive. <a href="game-desk.html" target="_blank" rel="noopener">Open it here</a>.</p>',"desk")}clearTimeout(late);
+}
+dlg.addEventListener("close",()=>bookN++);
 dlg.addEventListener("click",e=>{if(e.target===dlg)dlg.close()});
 const shut=()=>{if(dlg.open)dlg.close()};
 // ---------- what the buttons do
 const DO={
   story:()=>{shut();begin(0,"story")},start:v=>{shut();begin(+v,"engineer")},resume:()=>{const k=Store.load();resume(k.g,false,k)},watch:()=>{shut();watch(null)},film:()=>watch(g.turns.slice()),
   close:()=>{if(history.state&&history.state.gm)history.back();else leave()},shut,
-  menu:()=>show(V.menu(plain()),"menu"),chest:()=>show(V.chest(),"chest"),read:v=>show(V.old(+v),"read"),why:v=>{show(V.why(v),"why");const el=q(".g-chs",dlg);if(g.S.log.length||v==="town")WHY[v](el)},
+  menu:()=>show(V.menu(plain()),"menu"),chest:()=>show(V.chest(),"chest"),how,desk,read:v=>show(V.old(+v),"read"),why:v=>{show(V.why(v),"why");const el=q(".g-chs",dlg);if(g.S.log.length||v==="town")WHY[v](el)},
   mode:v=>{shut();g.mode=v;g.said.length=g.turns.length;save();next()},still:()=>{try{plain()?localStorage.removeItem("game1-map"):localStorage.setItem("game1-map","still")}catch(e){}location.reload()},
   night:()=>{stage.night(!stage.dark);nightButton()},near:()=>stage.zoom(.72),far:()=>stage.zoom(1.38),whole:()=>{tipOf=-1;if(g.phase==="plan"&&g.at>=0)pick(-1);else{stage.home();tip()}},
   pick:v=>{g.opt=+v;g.who="";g.mine=null;hurry(+v);if(small())lift("full");stage.home();toCouncil();say(`You chose: ${STORY[g.S.t].opts(g.S)[g.opt].n}.`)},
@@ -159,7 +173,7 @@ const DO={
   detail:()=>{if(!g.P){const x=g.opt>=0?STORY[g.S.t].opts(g.S)[g.opt].fix:null;if(g.mine)takePlan(g.mine);else if(x)takePlan(make(g.S,keep(g.S),x).plan);else fresh()}g.own=g.who==="own";turnTo("plan")},
   ask:()=>{g.at=-1;stage.home();g.mine=g.own?copyP(g.P):null;g.who=g.own?"own":g.who;if(!g.own&&!g.who)g.P=g.R=g.last=null;if(asked!==g.S.t){g.opt=-1;council([-1])}toCouncil()},
   play,skip:()=>land(),next:()=>next(),over:()=>{g.watch=0;clearTimeout(g.timer);g.said=g.turns.map(()=>-1);save();next()},
-  back:()=>{const T=g.turns.slice(0,-1),o=g.said.slice(0,-1),m=g.mode;let s=E.start();const pw=[];T.forEach(x=>{s=E.step(s,C.decodeTurn(s,x));pw.push(s.last.power)});wipe({mode:m,turns:T,said:o,power:pw,S:s});save();next()},
+  back:()=>{const T=g.turns.slice(0,-1),o=g.said.slice(0,-1),m=g.mode;let s=E.start();const pw=[],gs=[];T.forEach(x=>{s=E.step(s,C.decodeTurn(s,x));pw.push(s.last.power);gs.push(s.last.co2)});wipe({mode:m,turns:T,said:o,power:pw,gas:gs,S:s});save();next()},
   area:v=>touch(+v),scope:v=>pick(+v),
   tab:v=>{g.tab=v;panel();const b=q(".g-body",box),up=q("#g-tabp").getBoundingClientRect().top-q(".g-tabs").getBoundingClientRect().bottom;if(up<0)b.scrollTop+=up-6},
   set:(v,b)=>change(P=>{for(const a of scope())P[b.dataset.k][a]=+v}),
@@ -170,8 +184,8 @@ const DO={
   real:()=>{change(P=>{Object.assign(P,L.history(g.S))},true);g.helped=true;panel()},reset:()=>change(P=>{Object.assign(P,E.plan(g.S))}),
   undo:()=>{const u=g.undo.pop();if(u){[g.P,g.helped]=u;calc();draw()}},
   again:()=>DO.menu(),
-  async send(v,b){b.disabled=true;b.textContent="Saving";try{await Store.send(g.turns.join("."));g.sent=true;panel();say("Saved.")}catch(e){b.disabled=false;b.textContent="Try again";say("The game could not be saved. Please try again later.")}},
-  async copy(v,b){const u=location.origin+location.pathname+"#g="+g.turns.join(".");try{await navigator.clipboard.writeText(u);b.textContent="Link copied"}catch(e){history.replaceState(history.state,"","#g="+g.turns.join("."));b.textContent="The link is in the address bar"}}
+  async send(v,b){b.disabled=true;b.textContent="Saving";try{await Store.send(C.join(g.turns));g.sent=true;panel();say("Saved.")}catch(e){b.disabled=false;b.textContent="Try again";say("The game could not be saved. Please try again later.")}},
+  async copy(v,b){const u=location.origin+location.pathname+"#g="+C.join(g.turns);try{await navigator.clipboard.writeText(u);b.textContent="Link copied"}catch(e){history.replaceState(history.state,"","#g="+C.join(g.turns));b.textContent="The link is in the address bar"}}
 };
 const FREE=new Set(["over","area","why","night","near","far","whole","close","menu","shut"]);       // these do not stop a film
 app.addEventListener("click",e=>{const b=e.target.closest("[data-do]");if(!b||b.tagName==="SELECT"||b.disabled)return;const n=b.dataset.do;if(!FREE.has(n)&&g.watch){g.watch=0;clearTimeout(g.timer)}DO[n](b.dataset.v,b)});
@@ -188,12 +202,12 @@ new ResizeObserver(()=>pads()).observe(app);
 
 // ---------- before the game: the buttons know a game that was left, and on large screens the best game of the computer players passes over the map
 function hero(){
-  q(".g-eng").open=false;  const k=Store.load(),n=k&&k.g?k.g.split(".").length:0,b=q('.g-hero [data-do="resume"]');b.hidden=!n;if(n)b.textContent=`Go on in the ${year(n)}s`;q('.g-hero [data-do="story"]').classList.toggle("pri",!n);showBest();
+  q(".g-eng").open=false;  const k=Store.load(),n=k&&k.g?C.split(k.g).turns.length:0,b=q('.g-hero [data-do="resume"]');b.hidden=!n;if(n)b.textContent=`Go on in the ${year(n)}s`;q('.g-hero [data-do="story"]').classList.toggle("pri",!n);showBest();
 }
 const rest=ms=>new Promise(r=>setTimeout(r,ms)),idle=()=>new Promise(r=>"requestIdleCallback"in window?requestIdleCallback(r,{timeout:4000}):setTimeout(r,1500));
 async function showBest(){
   const my=++film;if(small()||calm()||plain()||navigator.connection?.saveData)return;await rest(900);await idle();if(my!==film||!can3d())return;
-  const S=[];try{const J=await lessons();let s=E.start();for(const x of J.full.best.g.split(".")){s=E.step(s,C.decodeTurn(s,x));S.push(s);await rest(8)}}catch(e){return}
+  const S=[];try{const J=await lessons();let s=E.start();const B=C.split(J.full.best.g);for(const x of B.turns){s=E.step(s,C.decodeTurn(s,x,B.version));S.push(s);await rest(8)}}catch(e){return}
   if(my!==film)return;stage.show({s:S[19],t:19,R:S[19].last},0);stage.view(10,1.25,{el:23,az:14});await stage.live();if(stage.flat)return;pads();const cap=q(".g-cap");cap.dataset.y="2040s";await rest(5200);if(my!==film)return;stage.home();
   for(const t of[0,2,4,6,8,10,12,14,16,17,18,19]){while(document.hidden||away){await rest(600);if(my!==film)return}if(my!==film)return;stage.show({s:S[t],t,R:S[t].last},1.7);cap.dataset.y=`${year(t)}s`;await rest(t===19?5200:2900)}
 }

@@ -1032,36 +1032,45 @@
   {
    "id": "history",
    "what": "CO2 of 1860 to 2029 with the choices of the real Denmark",
-   "against": "the emissions of Denmark from fuels (Our World in Data with the Global Carbon Budget, without cement)",
+   "against": "the emissions of Denmark from fuels (Our World in Data with the Global Carbon Budget, without cement), less 139 million tonnes that the game leaves out: the own fuel of oil and gas fields and refineries, and coal for power sold abroad (Danish Energy Agency)",
    "href": "https://github.com/owid/co2-data",
-   "value": 0.003350530014538222,
+   "value": 0.0023855960621985695,
    "limit": 0.03,
-   "result": "4,182 million tonnes in the game, 4,196 in reality (−0.3%)"
+   "result": "4,047 million tonnes in the game, 4,057 in reality (−0.2%)"
   },
   {
    "id": "decades",
    "what": "CO2 of each decade from the 1870s to the 2020s, the same choices",
    "against": "the same data",
-   "value": 0.14763241496409996,
+   "value": 0.1476868360719502,
    "limit": 0.2,
-   "result": "9 of 16 decades within 8%; the largest difference is 15% in the 1910s"
+   "result": "12 of 16 decades within 8%; the largest difference is 15% in the 1910s"
+  },
+  {
+   "id": "gases",
+   "what": "All greenhouse gases of the 1990s to the 2020s, with land and forest, the same choices",
+   "against": "the official inventory of Denmark (Aarhus University). The game takes its gases of farms, waste and land from it, but not the CO2 of fuels",
+   "href": "https://envs.au.dk/fileadmin/envs/Emission_inventories/GHG/GHG_table.htm",
+   "value": 0.062228814968163904,
+   "limit": 0.1,
+   "result": "81.0 against 86.1 (1990s), 72.0 against 76.8 (2000s), 53.9 against 54.9 (2010s), 43.0 against 41.1 (2020s) Mt CO2e a year"
   },
   {
    "id": "wind",
    "what": "Wind power in the 2000s and 2010s, with the turbines of the real Denmark",
    "against": "the energy statistics of the Danish Energy Agency",
    "href": "https://ens.dk/en/analyses-and-statistics/annual-and-monthly-statistics",
-   "value": 0.9681261445021221,
+   "value": 0.4142320759982674,
    "limit": 1.5,
-   "result": "5.9 against 5.9 TWh a year in the 2000s, 11.4 against 12.4 TWh a year in the 2010s"
+   "result": "6.2 against 5.9 TWh a year in the 2000s, 12.0 against 12.4 TWh a year in the 2010s"
   },
   {
    "id": "balance",
    "what": "Power from all sources against its use, hydrogen and surplus",
-   "against": "the balance must close: 830 decades of 60 random games",
-   "value": 2.5493876208933727e-11,
+   "against": "cables abroad included; the balance must close: 762 decades of 60 random games",
+   "value": 1.6133101323537612e-11,
    "limit": 1e-9,
-   "result": "largest error 2.5 · 10^-11 of the need"
+   "result": "largest error 1.6 · 10^-11 of the need"
   },
   {
    "id": "hours",
@@ -1078,6 +1087,61 @@
    "value": 0,
    "limit": 0,
    "result": "no difference in any number"
+  }
+ ],
+ "desk": [
+  {
+   "id": "betz",
+   "what": "The most that a rotor can take from the wind",
+   "against": "the limit of Betz, 16/27, where the air leaves with a third of its speed",
+   "href": "https://arxiv.org/pdf/2201.00181",
+   "value": 4.444592471841702e-9,
+   "limit": 1e-7,
+   "result": "59.26% at 0.333, searched in 5,001 steps"
+  },
+  {
+   "id": "engines",
+   "what": "Limit of Carnot and engine at full power for three stations",
+   "against": "the values printed for West Thurrock, CANDU and Larderello after Curzon and Ahlborn",
+   "href": "https://en.wikipedia.org/wiki/Endoreversible_thermodynamics",
+   "value": 0.0050453980693873635,
+   "limit": 0.0051,
+   "result": "largest difference 0.5 points; the values are printed with two digits"
+  },
+  {
+   "id": "neutral",
+   "what": "Neutral voltage of steam electrolysis at 800 °C",
+   "against": "1.29 V in Hauch et al. (2020)",
+   "href": "https://doi.org/10.1126/science.aba6118",
+   "value": 0.003253235387441711,
+   "limit": 0.005,
+   "result": "1.287 V"
+  },
+  {
+   "id": "least",
+   "what": "Fall of the least voltage from water at 25 °C to steam at 800 °C",
+   "against": "20 to 30% in Hauch et al. (2020)",
+   "href": "https://doi.org/10.1126/science.aba6118",
+   "value": 0.04484989835132691,
+   "limit": 0.05,
+   "result": "20.5%"
+  },
+  {
+   "id": "house",
+   "what": "Least work to take half of the CO2 out of air with 400 ppm",
+   "against": "about 20 kJ for each mol in House et al. (2011)",
+   "href": "https://doi.org/10.1073/pnas.1012253108",
+   "value": 0.015678235253457018,
+   "limit": 0.1,
+   "result": "20.0 kJ for each mol"
+  },
+  {
+   "id": "hess",
+   "what": "Two ways from CO2 to CO",
+   "against": "the law of Hess: splitting CO2 takes the same heat as splitting steam and the reverse shift reaction together",
+   "value": 4.263256414560601e-14,
+   "limit": 1e-9,
+   "result": "283.0 = 241.8 + 41.2 kJ for each mol"
   }
  ]
 }

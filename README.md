@@ -7,7 +7,7 @@ Personal website of Mohammadreza Jahanbakhsh. Static site on GitHub Pages. Page 
 - `about.html`, `research.html`, `projects.html`, `publications.html`, `contact.html`. The wall at the top of `research.html` shows one picture for each article, preprint and code release and rearranges them by year, theme or kind (`output()` in `assets/js/site.js`); papers stand in the year they are cited with, code in the year of its first commit.
 - `project-<project id>.html`: one page per project, filled from data (`project.html?id=<project id>` forwards to it)
 - `literature.html`: three interactive charts of published data (CO₂ plasma results, CO₂-to-methanol catalysts, a year of wind and solar power by the hour), key papers by topic, and open datasets. A visitor can add a result of their own to the first two charts
-- `game.html`: "Mill to Molecule", a strategy game on a living 3D map of Denmark from 1850 to 2050, with a chest of twenty letters; `game-lessons.html`: what the games of computer players and of visitors teach (see "The game")
+- `game.html`: "Mill to Molecule", a strategy game on a living 3D map of Denmark from 1850 to 2050, with a chest of twenty letters; `game-book.html`: the technology book, 43 entries on how each plant and choice of the game works; `game-desk.html`: the engineer's desk, eight experiments; `game-lessons.html`: what the games of computer players and of visitors teach (see "The game")
 - `cv.html`: the full printable CV (ATS-friendly)
 - `designs.html`: the CAD lab, a line-up of all reactor designs at one scale and a card for each
 - `design-<design id>.html`: interactive CAD viewer for one design (parts tree, explode, section, X-ray, notes, dimensions, versions); `design.html?id=<design id>` forwards to it
@@ -139,22 +139,27 @@ Rule for every tool: equations and data come from a source that is named on the 
 
 ## The game
 `game.html` runs in the browser alone. All rules are in `assets/js/game/`, without page code, so that Node plays the same game:
-- `data.js`: the numbers (people, needs, prices, plants, the 13 areas, wind, sun and use of power of 2025 every three hours). Every number has a source on the page.
-- `engine.js`: `start()`, `step(state, plan)` for one decade, `result(state)`. There is no chance in it: the same plans give the same game.
-- `policy.js`: the plan of the real Denmark for each decade (`history`) and the adviser. `code.js`: a game as a short text (four characters for each choice), checked when it is read. `names.js`, `news.js`: words, and what really happened in each decade.
+- `data.js`: the numbers (people, needs, greenhouse gases, prices, plants, farms, the 13 areas, wind, sun, use and price of power of 2025 every three hours). Every number has a source on the page.
+- `engine.js`: `start()`, `step(state, plan)` for one decade, `result(state)`. It counts the energy, the money and all greenhouse gases of a decade, and the warming they would cause if the whole world lived that way. There is no chance in it: the same plans give the same game.
+- `policy.js`: the plan of the real Denmark for each decade (`history`) and the adviser. `code.js`: a game as a short text (the version of the rules, then four characters for each choice), checked when it is read. Texts of the first edition are read too and played with the rules of today. `names.js`, `news.js`: words, and what really happened in each decade.
 - `shares.js`: how far each choice went in a game, by era or by decade. The end of a game and the program that learns use the same file. `strips.js` shows these shares beside those of the best game.
-- `story.js`: the twenty letters of the chest, one for each decade: the thing (picture in `assets/img/game/chest`), the text, three choices and what each one fixes in the plan, and the true facts with their sources. The family is invented, the page says so.
+- `story.js`: the twenty letters of the chest, one for each decade: the thing (picture in `assets/img/game/chest`), the text, three or four choices and what each one fixes in the plan, and the true facts with their sources. The family is invented, the page says so.
 - `council.js`: the three advisers. Each one searches for a plan by playing the decade and the next one in the engine and changing one thing at a time; `guide.js` holds the first try, taken from the best games of the computer players. `ask.js` runs the search in workers (`council-worker.js`), or in short pieces on the page.
 - `ui.js`: opens the game over the whole window, follows the clicks and plays. `state.js`: what is played and planned. `views.js`: what the panel shows. `stage.js`: the map and the names of the towns; it loads the living 3D map (`world.js`, built from `src/world`) or, where the browser cannot draw it, the still map (`flat.js`, `map.js`). `look.js` says what of a game the 3D map shows.
 - `charts.js`, `icons.js`, `fmt.js`, `store.js`: charts, icons, numbers, and the storage. `store.js` keeps an unfinished game in the browser and sends a finished one only when the visitor presses "Save my game".
+- `how.js`: "How it works" in the game: takes an entry out of the page `game-book.html` and shows it over the map, so that each text stands in one place only. `book.js`: the list of entries on that page. `desk.js`, built from `src/desk`: the eight experiments, on `game-desk.html` and in the game; `src/desk/math.js` holds the equations without page code:
 
-`assets/models/denmark-1.bin` holds the 3D map (relief, coast, roads, places, 90 small models, gzip-compressed), `assets/img/game/world` its colours. They come from the same open data as the still map.
+```
+npx esbuild src/desk/index.js --bundle --format=esm --minify --target=es2020 --outfile=assets/js/game/desk.js
+```
+
+`assets/models/denmark-2.bin` holds the 3D map (relief, coast, roads, places, 98 small models, gzip-compressed), `assets/img/game/world` its colours. They come from the same open data as the still map.
 
 Saved games go to a Cloud Firestore database in the Netherlands: a time, a version and the text of the game, no name. Its rules let anyone add and read games, but not change or delete one. The pages never read the database.
 
 `tools/game/` learns from games: `features.mjs` (what a game chose in each era, from `shares.js`), `trees.mjs` (boosted decision trees and the worth of a choice), `lessons.mjs` (the numbers that the page shows), `random.mjs` (games by chance). `node tools/game/learn.mjs` reads the saved games, plays each one again as a check and writes `assets/data/game-players.json`; `--csv <file>` also writes a table of all choices, for other models. The workflow "What the games teach" runs it once a day. `assets/data/game-lessons.json` holds the findings from the games of the computer players.
 
-Checks: `tests/game-checks.mjs` (the numbers on the page: CO₂ of the real path against the statistics, power balance, replay) and `tests/game.test.mjs`. Map data, sources and licences: `game.html#sources` and `assets/data/LICENSES.md`.
+Checks: `tests/game-checks.mjs` (the numbers on the page: CO₂ and all greenhouse gases of the real path against the statistics, power balance, replay; `tests/data/game-denmark.json` holds the statistics) and `tests/game.test.mjs`; `tests/desk-checks.mjs` (the experiments of the desk against known results) and `tests/book.test.mjs` (every plant and technology of the game has its entry, every experiment starts unsolved and can be solved). Map data, sources and licences: `game.html#sources` and `assets/data/LICENSES.md`.
 
 ## Posts
 Posts are written in `posts/posts.json`. Each post has a `day` number, a type (`article`, `preprint`, `code`, `design`, `project`), a theme, its text, key figures, optional `math` (arithmetic on the numbers in the sources), optional `lit` (facts quoted from cited papers), and its `sources` as `[label, url]` pairs. Every number in a post comes from the sources listed with it.

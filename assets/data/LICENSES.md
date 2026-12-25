@@ -4,8 +4,8 @@ The values are the sources' own. Nothing is fitted or added.
 
 ## Published results of CO2 plasmas
 
-- Files: `assets/data/co2-plasma.csv`, `assets/data/co2-plasma.json`, constant `PIO` in `src/bench/measured.js` (and in the built `assets/js/bench.js`)
-- Shown in: the first chart of `literature.html`; the microwave and gliding arc calculators of the home page and of `tool-microwave-plasma-co2.html` and `tool-gliding-arc-co2.html`; the preview pictures of these two pages, `assets/img/og/tool-microwave-plasma-co2.jpg` and `assets/img/og/tool-gliding-arc-co2.jpg`, which name the source
+- Files: `assets/data/co2-plasma.csv`, `assets/data/co2-plasma.json`, constant `PIO` in `src/bench/measured.js` (and in the built `assets/js/bench.js`), and the points of three kinds of plasma without a catalyst in `src/desk/published.js` (and in the built `assets/js/game/desk.js`)
+- Shown in: the first chart of `literature.html`; the microwave and gliding arc calculators of the home page and of `tool-microwave-plasma-co2.html` and `tool-gliding-arc-co2.html`; the plasma experiment of `game-desk.html` and of the desk in the game; the preview pictures of the two tool pages, `assets/img/og/tool-microwave-plasma-co2.jpg` and `assets/img/og/tool-gliding-arc-co2.jpg`, which name the source
 - Source: A. Salden et al., "Meta-analysis of CO2 conversion, energy efficiency, and other performance data of plasma-catalysis reactors with the open access PIONEER database", *Journal of Energy Chemistry* 86 (2023) 318-342, https://doi.org/10.1016/j.jechem.2023.07.022, figure 7b. Database: https://db.co2pioneer.eu
 - Licence: CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
 - Changes: the positions of the points were read from the vector figure and written as conversion and energy efficiency with three significant digits; 1,329 of the 1,431 points lie inside the axes of the figure and are kept; grouped by plasma type and by use of a catalyst.
@@ -134,10 +134,10 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 ## Numbers of the strategy game
 
 - Files: `assets/js/game/data.js`, with the rules in `assets/js/game/engine.js` and the plan of the real Denmark in `assets/js/game/policy.js`
-- Shown in: `game.html`, `game-lessons.html`
-- Source: every number has its source on `game.html#sources`. The power series of 2025 (field `series`) is Energinet, dataset "Production and Consumption - Settlement", https://www.energidataservice.dk/tso-electricity/productionconsumptionsettlement
-- Licence: the power series contains data used under the "Conditions for use of Danish public-sector data" from the Energi Data Service portal, https://www.energidataservice.dk/Conditions_for_use_of_Danish_public_sector_data-License_for_use_of_data_in_ED.pdf. Of all other sources this repository holds only single values and means over ten years, no data file. The licences of the sources stay in force: data shown through Our World in Data belong to their makers, and the Global Macro Database (https://github.com/KMueller-Lab/Global-Macro-Database) is for research and may not be hosted again.
-- Changes: means over ten years, with straight lines between the years that have data. The power series is averaged over three hours, divided by its largest value and kept in one byte a step.
+- Shown in: `game.html`, `game-lessons.html`, `game-book.html`
+- Source: every number has its source on `game.html#sources`; the numbers that only the technology book uses have theirs at the end of each entry of `game-book.html`. The power series of 2025 (field `series`) is Energinet, dataset "Production and Consumption - Settlement", https://www.energidataservice.dk/tso-electricity/productionconsumptionsettlement. The prices at the neighbours (`series.north`, `series.south`) are Energinet, datasets "Elspot Prices" and "Day-Ahead Prices", https://www.energidataservice.dk/tso-electricity/DayAheadPrices. Methane, nitrous oxide and land use before 1990: M. W. Jones and others, https://zenodo.org/records/14054503, CC BY 4.0
+- Licence: the series of power and prices contain data used under the "Conditions for use of Danish public-sector data" from the Energi Data Service portal, https://www.energidataservice.dk/Conditions_for_use_of_Danish_public_sector_data-License_for_use_of_data_in_ED.pdf. Of all other sources this repository holds only single values and means over ten years, no data file. The licences of the sources stay in force: data shown through Our World in Data belong to their makers, and the Global Macro Database (https://github.com/KMueller-Lab/Global-Macro-Database) is for research and may not be hosted again.
+- Changes: means over ten years, with straight lines between the years that have data. The series are averaged over three hours and kept in one byte a step, the power divided by its largest value, the prices as a mean of the zones by the capacity of today's cables. The gases before 1990 are brought to the level of the official inventory of 1990.
 
 ## Map of the strategy game
 
@@ -148,7 +148,7 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 - Municipalities: DAGI, Danish Agency for Climate Data, copy at https://github.com/Neogeografen/dagi. Neighbour countries: Natural Earth, public domain
 - People of each area: Kontur Population, https://data.humdata.org/dataset/kontur-population-dataset, CC BY 4.0
 - Wind of each area: NASA POWER (MERRA-2), https://registry.opendata.aws/nasa-power/
-- Changes: municipalities joined to 13 areas and their borders made simpler; land cover, heights and sea floor drawn as a picture with light and shade; towns, plants and cables are illustrations. The 3D map (`assets/models/denmark-1.bin`, `assets/img/game/world`) is made from the same data; its streets, railways, farms and ship routes are drawn by a program. The water power of an area is computed from the heights alone.
+- Changes: municipalities joined to 13 areas and their borders made simpler; land cover, heights and sea floor drawn as a picture with light and shade; towns, plants and cables are illustrations. The 3D map (`assets/models/denmark-2.bin`, `assets/img/game/world`) is made from the same data; its streets, railways, farms and ship routes are drawn by a program. The water power of an area is computed from the heights alone.
 
 ## Records of papers
 

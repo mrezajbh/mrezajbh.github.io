@@ -1,10 +1,12 @@
 // Numbers and small helpers for the pages of the game.
 import * as E from "./engine.js";
+import {G} from "./data.js";
 export const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 export const sig=(x,n=2)=>{if(!x)return"0";const d=Math.max(0,n-1-Math.floor(Math.log10(Math.abs(x))));return(+x.toFixed(Math.min(6,d))).toLocaleString("en-US",{maximumFractionDigits:Math.min(6,d)}).replace("-","−")};
 export const eur=m=>Math.abs(m)>=999.5?sig(m/1000,Math.abs(m)>=99950?3:2)+" bn €":Math.abs(m)<.05?"0 €":sig(m,2)+" m €";
 export const pow=g=>g>=.9995?sig(g,g>=10?3:2)+" GW":g>=.0009995?sig(g*1e3,2)+" MW":g>1e-9?sig(g*1e6,2)+" kW":"0";
 export const mt=x=>Math.abs(x)<.0005?"0":sig(x,Math.abs(x)>=10?3:2),pct=(x,d=0)=>(100*x).toFixed(d).replace("-","−")+"%";
 export const plus=(x,f)=>(x>0?"+":"")+f(x),dec=t=>`${1850+10*t} to ${1859+10*t}`,sum=v=>v.reduce((a,b)=>a+b,0);
-export const amount=(k,v)=>{const n=E.KINDS[k];return n==="forest"?sig(v,2)+" km²":n==="capture"||n==="dac"?sig(v*8.76e-3,2)+" Mt a year":pow(v)};
+const STRAW=14.5/3.6;                                        // MWh in a tonne of straw at 15% water
+export const amount=(k,v)=>{const n=E.KINDS[k];return n==="forest"||n==="wet"?sig(v,2)+" km²":n==="capture"||n==="dac"?sig(v*8.76e-3,2)+" Mt a year":n==="char"?sig(v*G.plant.char.flh/1000/STRAW,2)+" Mt of straw a year":n==="solheat"||n==="geo"?pow(v)+" of heat":pow(v)};
 export const nice=x=>{const e=Math.pow(10,Math.floor(Math.log10(x))),m=x/e;return(m>=5?5:m>=2?2:1)*e};

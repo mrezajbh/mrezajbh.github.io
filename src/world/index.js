@@ -1,6 +1,6 @@
 // The living map of the game "Mill to Molecule": Denmark as a 3D model with sea, light and weather.
 // The land follows the height data (drawn 20 times too high), the towns, plants, lines and ships are drawings of the state of the game.
-// Bundled by esbuild into assets/js/game/world.js (see README). Data: assets/models/denmark-1.bin, assets/img/game/world/*.
+// Bundled by esbuild into assets/js/game/world.js (see README). Data: assets/models/denmark-2.bin, assets/img/game/world/*.
 import {WebGLRenderer,Scene,PerspectiveCamera,Matrix4,Vector2,Vector3,Vector4,BufferGeometry,InstancedBufferGeometry,BufferAttribute,InstancedBufferAttribute,DynamicDrawUsage,RawShaderMaterial,GLSL3,Mesh,LineSegments,Texture,DataTexture,WebGLRenderTarget,DepthTexture,RedFormat,RGBAFormat,FloatType,UnsignedByteType,UnsignedShortType,NearestFilter,LinearFilter,LinearMipmapLinearFilter,RepeatWrapping,LessEqualCompare,LinearSRGBColorSpace,NoColorSpace,CustomBlending,OneFactor,OneMinusSrcAlphaFactor,DoubleSide,FrontSide,Sphere} from "three";
 import * as S from "./shaders.js";
 import {compose,rand,CARS,WHITE} from "./town.js";
@@ -8,7 +8,7 @@ const asset=p=>new URL("../../"+p,import.meta.url).href;
 const lerp=(a,b,t)=>a+(b-a)*t,clamp=(x,a,b)=>x<a?a:x>b?b:x,sm=(a,b,x)=>{const t=clamp((x-a)/(b-a),0,1);return t*t*(3-2*t)};
 
 async function readMap(){
-  const r=await fetch(asset("models/denmark-1.bin"));if(!r.ok||!r.body)throw new Error("map "+r.status);
+  const r=await fetch(asset("models/denmark-2.bin"));if(!r.ok||!r.body)throw new Error("map "+r.status);
   const buf=await new Response(r.body.pipeThrough(new DecompressionStream("gzip"))).arrayBuffer(),hl=new DataView(buf).getUint32(0,true),H=JSON.parse(new TextDecoder().decode(new Uint8Array(buf,4,hl))),A={};let off=4+hl,t0=performance.now();
   const rest=async()=>{if(performance.now()-t0>9){await new Promise(f=>setTimeout(f));t0=performance.now()}};     // unpacked in short turns, so that the page stays quick meanwhile
   for(const a of H.arrays){await rest();const n=a.len,by=a.k==="i"?3:a.k==="s"?2:1;
@@ -33,7 +33,7 @@ export async function createWorld(canvas,o={}){
   const R=new WebGLRenderer({canvas,antialias:true,alpha:false,powerPreference:"high-performance",stencil:false});R.outputColorSpace=LinearSRGBColorSpace;R.autoClear=true;R.setClearColor(0x9fc4d6,1);R.info.autoReset=true;R.sortObjects=true;
   const gl=R.getContext(),map={...H.map,hub:{}};for(const k in H.models)if(H.models[k].hub)map.hub[k]=H.models[k].hub;map.ccs=[[-118,96],[-150,30],[-96,150]];
   const v3=a=>new Vector3(...a),U={uT:{value:0},uMix:{value:o.night?1:0},uPx:{value:1},uSun:{value:v3(DAY.sun).normalize()},uSunC:{value:v3(DAY.sunC)},uSkyC:{value:v3(DAY.sky)},uGndC:{value:v3(DAY.gnd)},uHaze:{value:v3(DAY.haze)},uEye:{value:new Vector3()},uFog:{value:new Vector2(300,900)},uShF:{value:new Matrix4()},uShN:{value:new Matrix4()},uShP:{value:new Vector4(1/2048,0,.0009,.12)},uMapF:{value:null},uMapN:{value:null},uCloud:{value:CC.map(()=>new Vector4())},uVP:{value:new Matrix4()},uLight:{value:new Float32Array(14)},uRight:{value:new Vector3()},uUp:{value:new Vector3()},uWind:{value:new Vector2(.94,-.34)},
-    uScale:{value:new Vector3(450,450,8)},uBox:{value:new Vector4(-190,-172,200,205)},uBoxS:{value:new Vector4(-430,-330,440,232)},uSel:{value:0},uFar:{value:0},uTown:{value:map.towns.map(t=>new Vector4(t.c[0]/100,t.c[1]/100,4,0))},uFrame:{value:new Vector4(...map.frame.map(x=>x/100))},uWay:{value:Array.from({length:15},()=>new Vector4())},uLink:{value:new Float32Array(22)},uFlow:{value:new Float32Array(22)},uCl:{value:1}};
+    uScale:{value:new Vector3(450,450,8)},uBox:{value:new Vector4(-190,-172,200,205)},uBoxS:{value:new Vector4(-430,-330,440,232)},uSel:{value:0},uFar:{value:0},uTown:{value:map.towns.map(t=>new Vector4(t.c[0]/100,t.c[1]/100,4,0))},uFrame:{value:new Vector4(...map.frame.map(x=>x/100))},uWay:{value:Array.from({length:15},()=>new Vector4())},uLink:{value:new Float32Array(32)},uFlow:{value:new Float32Array(32)},uCl:{value:1}};
   const tex=(im,f,mip,gen)=>{const t=new Texture(im);t.format=f;t.flipY=false;t.colorSpace=NoColorSpace;t.minFilter=mip?LinearMipmapLinearFilter:LinearFilter;t.magFilter=LinearFilter;t.generateMipmaps=!!mip;t.anisotropy=small?2:4;t.needsUpdate=true;return t};
   U.uMask={value:tex(mask,RedFormat,true)};U.uBase={value:tex(base,RGBAFormat,true)};U.uSea={value:tex(sea,RedFormat,false)};
   const P=new Float32Array(64*4);H.pal.forEach((h,i)=>P.set([...lin(h),1],i*4));const pt=new DataTexture(P,64,1,RGBAFormat,FloatType);pt.needsUpdate=true;U.uPal={value:pt};
@@ -66,7 +66,7 @@ export async function createWorld(canvas,o={}){
     const at=(k,a,c,norm)=>{const b=new InstancedBufferAttribute(a,c,norm);b.setUsage(DynamicDrawUsage);g.setAttribute(k,b);return b},l={n,cap,g,P:at("iP",new Float32Array(cap*4),4),R:at("iR",new Float32Array(cap*4),4),A:at("iA",new Uint8Array(cap*4),4,true),B:at("iB",new Uint8Array(cap*4),4,true),c:0};
     const[m,d]=n==="cloud"?[mat(S.MODELV,S.CLOUDF,pm),null]:matOf(n);l.m=mesh(g,m,n==="cloud"?9:0);if(d&&!FL.has(n)&&!dyn)l.d=mesh(g,d,0,Mesh,cast);g.instanceCount=0;return lists[n]=l;
   }
-  const BIG=new Set(["mill","sails","watermill","wheel","hydro","power1","coal","oilst","gasst","woodst","h2st","tower","towersea","blades","tower0","vanes","solar","battery","electro","efuel","ammonia","capture","dac","biogas","platform","sailship","steamship","cargo","greenship","ferry","fishing","tree1","tree2","pine","farm"]);
+  const BIG=new Set(["mill","sails","watermill","wheel","hydro","power1","coal","oilst","gasst","woodst","h2st","tower","towersea","blades","tower0","vanes","solar","battery","electro","efuel","ammonia","capture","dac","biogas","platform","sailship","steamship","cargo","greenship","ferry","fishing","tree1","tree2","pine","farm","nuclear","abroad","solheat","geo","soec","char"]);
   const push=(l,x,y,z,s,a,t0,t1,CA,CB,t,seed)=>{if(BIG.has(l.n))t+=32;const i=l.c++;l.P.array.set([x,y,z,s],i*4);l.R.array.set([Math.cos(a),Math.sin(a),t0,t1],i*4);l.A.array.set([CA[0]*255,CA[1]*255,CA[2]*255,seed*255],i*4);l.B.array.set([CB[0]*255,CB[1]*255,CB[2]*255,t],i*4)};
   const SHARED=["position","aN","aC","aK","aS","aU"],drop=l=>{scene.remove(l.m);l.d&&cast.remove(l.d);l.g.setIndex(null);for(const k of SHARED)l.g.deleteAttribute(k);l.g.dispose()};      // the points of the models are shared: only the list itself goes
   const flush=l=>{l.g.instanceCount=l.c;for(const k of["P","R","A","B"])l[k].needsUpdate=true;l.m.visible=l.c>0;if(l.d)l.d.visible=l.c>0};
@@ -79,12 +79,12 @@ export async function createWorld(canvas,o={}){
   {const V=[],W=[],I=[];map.ways.forEach((w,i)=>{const Q=w.p;for(const[off,hw,kind]of[[0,.30,0],[.78,.27,1]]){let o0=-1,u=0;for(let k=0;k<Q.length;k++){const a=Q[Math.max(0,k-1)],b=Q[Math.min(Q.length-1,k+1)],p=Q[k];let dx=b[0]-a[0],dy=b[1]-a[1];const l=Math.hypot(dx,dy)||1;dx/=l;dy/=l;if(k)u+=Math.hypot(p[0]-Q[k-1][0],p[1]-Q[k-1][1])/100;const x=p[0]/100-dy*off,y=p[1]/100+dx*off,z=p[2]/100+(p[3]?.10:.045),n=V.length/3,wt=p[3]?3:0;V.push(x+dy*hw,y-dx*hw,z,x-dy*hw,y+dx*hw,z);W.push(u,-1,i,kind+wt*0,u,1,i,kind+wt*0);if(o0>=0&&!(p[3]&&Q[k-1][3]&&false))I.push(o0,n,n+1,o0,n+1,o0+1);o0=n}}});
     const g=new BufferGeometry();g.setAttribute("position",new BufferAttribute(new Float32Array(V),3));g.setAttribute("aW",new BufferAttribute(new Float32Array(W),4));g.setIndex(I);mesh(g,mat(S.WAYV,S.WAYF,{...pm,side:DoubleSide}),4)}
   const masts=[];
-  {const L=[],LI=[],F=[],FA=[],FI=[];map.cables.forEach((c,i)=>{let u=0;for(const[land,...p]of c.s){const Q=p.map(q=>[q[0]/100,q[1]/100,q[2]/100]);
+  {const L=[],LI=[],F=[],FA=[],FI=[];map.cables.forEach((c,i)=>{let u=0;for(const[ground,...p]of c.s){const land=ground===1,Q=p.map(q=>[q[0]/100,q[1]/100,q[2]/100]);
       const rib=(a,b,za,zb,e0,e1)=>{const dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy)||1,w=land?.22:.34,nx=dy/l*w,ny=-dx/l*w,n=F.length/3;F.push(a[0]+nx,a[1]+ny,za,a[0]-nx,a[1]-ny,za,b[0]+nx,b[1]+ny,zb,b[0]-nx,b[1]-ny,zb);FA.push(u,-1,i,e0,u,1,i,e0,u+l,-1,i,e1,u+l,1,i,e1);FI.push(n,n+2,n+3,n,n+3,n+1);u+=l};
       if(land){Q.forEach((q,k)=>{const a=Q[Math.max(0,k-1)],b=Q[Math.min(Q.length-1,k+1)];masts.push([i,q[0],q[1],q[2],Math.atan2(b[1]-a[1],b[0]-a[0])+Math.PI/2])});
         for(let k=1;k<Q.length;k++){const a=Q[k-1],b=Q[k],dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy)||1,n=6;for(const s of[-.34,.34]){const px=-dy/l*s,py=dx/l*s;for(let j=0;j<n;j++){const f=j/n,g=(j+1)/n,h=x=>lerp(a[2],b[2],x)+.93-4*.30*x*(1-x);L.push(a[0]+dx*f+px,a[1]+dy*f+py,h(f),a[0]+dx*g+px,a[1]+dy*g+py,h(g));LI.push(i,i)}}
           for(let j=0;j<4;j++){const f=j/4,g=(j+1)/4,h=x=>lerp(a[2],b[2],x)+1.0-4*.30*x*(1-x),q0=[a[0]+dx*f,a[1]+dy*f],q1=[a[0]+dx*g,a[1]+dy*g];rib(q0,q1,h(f),h(g),1,1)}}}
-      else{const a=Q[0],b=Q[1],n=Math.max(1,Math.round(Math.hypot(b[0]-a[0],b[1]-a[1])/4)),out=c.e&&i===20||c.e&&i===21;for(let j=0;j<n;j++){const f=j/n,g=(j+1)/n;rib([lerp(a[0],b[0],f),lerp(a[1],b[1],f)],[lerp(a[0],b[0],g),lerp(a[1],b[1],g)],.06,.06,c.e&&c.s.indexOf(c.s.find(q=>q[1]===p[0]))>0?1-f:1,c.e&&c.s.indexOf(c.s.find(q=>q[1]===p[0]))>0?1-g:1)}}
+      else{const a=Q[0],b=Q[1],n=Math.max(1,Math.round(Math.hypot(b[0]-a[0],b[1]-a[1])/4)),out=ground===2||(c.e&&c.s.indexOf(c.s.find(q=>q[1]===p[0]))>0);for(let j=0;j<n;j++){const f=j/n,g=(j+1)/n;rib([lerp(a[0],b[0],f),lerp(a[1],b[1],f)],[lerp(a[0],b[0],g),lerp(a[1],b[1],g)],.06,.06,out?1-f:1,out?1-g:1)}}
     }});
     const g=new BufferGeometry();g.setAttribute("position",new BufferAttribute(new Float32Array(L),3));g.setAttribute("aL",new BufferAttribute(new Float32Array(LI),1));mesh(g,mat(S.WIREV,S.WIREF,pm),5,LineSegments);
     const f=new BufferGeometry();f.setAttribute("position",new BufferAttribute(new Float32Array(F),3));f.setAttribute("aF",new BufferAttribute(new Float32Array(FA),4));f.setIndex(FI);mesh(f,mat(S.FLOWV,S.FLOWF,{...pm,side:DoubleSide}),6)}
@@ -123,7 +123,7 @@ export async function createWorld(canvas,o={}){
     view=v;src=c.smoke;glows=c.glow;
     v.areas.forEach((a,i)=>{U.uLight.value[i]=a.light;const t=map.towns[i],n=Math.max(2,Math.round(t.b.length*[.28,.42,.56,.70,.86,.95,1][a.age]));let r=0;for(let k=0;k<Math.min(n,t.b.length);k++)r=Math.max(r,Math.hypot(t.b[k][0]-t.c[0],t.b[k][1]-t.c[1])/100);U.uTown.value[i].z=r+1.5;U.uTown.value[i].w=clamp((a.age-1)/3,0,.8)});U.uLight.value[13]=.7;
     map.ways.forEach((w,i)=>{const a=v.areas[w.a],b=v.areas[w.b];U.uWay.value[i].set(a.rail&&b.rail?1:0,a.cars&&b.cars?2:1,0,1)});
-    for(let i=0;i<22;i++){U.uLink.value[i]=v.links[i]?1:0;U.uFlow.value[i]=v.flows[i]||0}
+    for(let i=0;i<32;i++){U.uLink.value[i]=v.links[i]?1:0;U.uFlow.value[i]=v.flows[i]||0}
     rebuild();traffic();dirty=2;ask();
   }
   let until=0;

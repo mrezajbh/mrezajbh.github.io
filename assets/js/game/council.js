@@ -7,24 +7,24 @@ import * as L from "./policy.js";
 import {GUIDE} from "./guide.js";
 const {A,N,KINDS,TI,TECH,POT,PEOPLE,REQ}=E,{K,ALL}=L;
 export const CITY=G.areas.map((a,i)=>a.city?i:-1).filter(i=>i>=0);
-const SET=["h","w","r","i","d"],FIRE=["woodst","gasst","oilst","coal"],BURN=new Set([...FIRE,"h2st"].map(k=>K[k]));
-const W={wind:G.areas.map(a=>a.km2*a.wind**2),sun:G.areas.map(a=>a.km2),windmill:G.areas.map(a=>a.farm)};for(const k of["sea","biogas","forest","turbine"])W[k]=POT.map(x=>x[k]);
-const ALLPOT=k=>POT.reduce((c,x)=>c+x[k],0);
+const FIRE=["woodst","gasst","oilst","coal"],BURN=new Set([...FIRE,"h2st"].map(k=>K[k]));
+const W={wind:G.areas.map(a=>a.km2*a.wind**2),sun:G.areas.map(a=>a.km2),windmill:G.areas.map(a=>a.farm)};for(const k of["sea","biogas","forest","turbine","char","wet"])W[k]=POT.map(x=>x[k]);
+const ALLPOT=k=>POT.reduce((c,x)=>c+x[k],0),NET=new Set(["electro","capture","nuclear","solheat","geo"]),abroad=know=>POT.map((x,a)=>E.NEEDOF(K.abroad,a).every(i=>know[i])?x.abroad:0);
 // A strategy for one decade: a choice for every area, what should stand in the country at its end (GW, km2 for forest), and the fuel that fills gaps
-const twin=q=>({...q,h:q.h.slice(),w:q.w.slice(),r:q.r.slice(),i:q.i.slice(),d:q.d.slice(),gw:{...q.gw}});
+const twin=q=>({...q,h:q.h.slice(),w:q.w.slice(),r:q.r.slice(),i:q.i.slice(),d:q.d.slice(),f:q.f.slice(),gw:{...q.gw}});
 const STOVES=12;             // from the 1970s on the council proposes no stoves for homes any more
-export const keep=(s,fire="coal")=>({pio:-1,h:s.h.map(v=>s.t>=STOVES&&v<2?2:v),w:s.w.slice(),r:s.r.slice(),i:s.i.slice(),d:new Uint8Array(A).fill(1),link:s.link.some(Boolean)?1:0,gw:{},fire});
+export const keep=(s,fire="coal")=>({pio:-1,h:s.h.map(v=>s.t>=STOVES&&v<2?2:v),w:s.w.slice(),r:s.r.slice(),i:s.i.slice(),d:new Uint8Array(A).fill(1),f:s.f.slice(),link:s.link.some(Boolean)?1:0,gw:{},fire});
 // The strategy as a plan of the game; fix(P,s,know) is what the hard choice of the letter demands
 export function make(s,q,fix){
   const t=s.t,P=E.plan(s);P.pio=q.pio;if(fix&&fix.pio!==undefined)P.pio=fix.pio;
   const know=E.knows(s,t,P.pio),ok=(k,v)=>REQ[k][v].every(i=>know[i]);
-  for(const a of ALL){for(const k of["h","w","r"])if(ok(k,q[k][a]))P[k][a]=q[k][a];let i=Math.max(s.i[a],q.i[a]);while(i>s.i[a]&&!ok("i",i))i--;P.i[a]=i;P.d[a]=q.d[a]}
+  for(const a of ALL){for(const k of["h","w","r"])if(ok(k,q[k][a]))P[k][a]=q[k][a];let i=Math.max(s.i[a],q.i[a]);while(i>s.i[a]&&!ok("i",i))i--;P.i[a]=i;P.d[a]=q.d[a];if(ok("f",q.f[a]))P.f[a]=q.f[a]}
   if(q.link!==null&&know[TI.power])P.link.fill(q.link);
   const gw={...q.gw},can=k=>E.PNEED[K[k]].every(i=>know[i]);if(fix&&fix.set)fix.set(P,s,know,gw,()=>E.step(s,P).last);
   let S=null;const st=()=>S||(S=E.step(s,P));
   if(P.w.includes(0)){const R=st().last;for(const a of ALL){const x=R.area[a].need,work=Math.min(x.work,E.MILL*PEOPLE[a][t]);if(R.w[a]===0&&work>x.mill*1.0001){P.n[K.windmill*A+a]+=Math.min(4000,Math.ceil((work-x.mill)/G.plant.windmill.flh*1000*2.002/E.unitOf(K.windmill,a,t)-1e-6));S=null}}}
   const p=L.people(t),heat=p.map((x,a)=>P.h[a]>=5?x:0),net=heat.some(x=>x)?heat:p;
-  for(const k in gw)if(gw[k]>0&&can(k)){const c=L.total(s,K[k]);if(gw[k]>c+1e-9){L.add(P,K[k],ALL,gw[k]-c,t,W[k]||(BURN.has(K[k])||k==="electro"||k==="capture"?net:p));S=null}}
+  for(const k in gw)if(gw[k]>0&&can(k)){const c=L.total(s,K[k]);if(gw[k]>c+1e-9){const w=k==="abroad"?abroad(know):W[k]||(BURN.has(K[k])||NET.has(k)?net:p);L.add(P,K[k],ALL,gw[k]-c,t,k==="geo"?w.map((x,a)=>x*G.areas[a].geo):w);S=null}}
   if(know[TI.power]){
     const f=can(q.fire)?q.fire:"coal";
     for(let n=0;n<2;n++){let miss=false;for(const g of st().last.grid)if(g.peak>1e-7&&g.miss>g.need*1e-4){miss=true;L.add(P,K[f],g.L,g.peak*2.04,t,g.L.some(a=>heat[a])?heat:p)}if(!miss)break;S=null}
@@ -65,7 +65,7 @@ function* moves(s,best,fix){
   }
   // plants: one step up the ladder and one more while it helps, else one step down
   function*ladder(k,unit,steps){
-    if(!free(k))return;const w=way(E.PNEED[K[k]]);if(!w)return;const top=k==="wind"?16.5:k==="biogas"||k==="forest"?ALLPOT(k):1e9;
+    if(!free(k))return;const w=way(E.PNEED[K[k]]);if(!w)return;const top=k==="wind"?16.5:k==="abroad"?abroad(know).reduce((a,b)=>a+b,0):["biogas","forest","char","wet"].includes(k)?ALLPOT(k):1e9;
     for(const dir of[1,-1])for(let n=0;n<steps.length;n++){
       const was=best(),now=level(was.q,k),u=unit(was.R),l=steps.map(x=>Math.min(top,x*u)),x=dir>0?l.find(x=>x>now*1.05+1e-9):[...l].reverse().find(x=>x<now*.95-1e-9);
       if(x===undefined||(dir<0&&now<=stand(k)+1e-9))break;yield q=>{q.gw[k]=Math.max(x,stand(k));q.pio=w(q)};if(best()===was)break;
@@ -76,16 +76,22 @@ function* moves(s,best,fix){
   if(over(R)>1e-4)yield*less();
   for(const k of["r","w","h"].sort((x,y)=>first[y]-first[x]))if(free(k))yield*choices(k);
   if(free("i"))for(let v=0;v<REQ.i.length;v++){const w=way(REQ.i[v]);if(w&&s.i.some(x=>x<=v))yield setAll("i",v,w)}
+  if(free("f"))for(let v=0;v<REQ.f.length;v++){const w=way(REQ.f[v]);if(w)yield setAll("f",v,w)}
   if(free("fire"))for(const f of FIRE){const w=way(E.PNEED[K[f]]);if(w)yield n=>{if(n.fire===f)return false;n.fire=f;n.pio=w(n)}}
   if(free("link")&&know[TI.power]&&!s.link.some(Boolean))yield n=>{n.link=n.link?0:1};           // cables that stand are kept
   yield*ladder("wind",el("wind"),[.1,.25,.45,.7,1,1.5]);yield*ladder("sea",el("sea"),[.15,.35,.7,1.2]);yield*ladder("sun",el("sun"),[.08,.2,.4]);
   yield*ladder("forest",()=>ALLPOT("forest"),[.1,.25,.5,1]);yield*ladder("woodst",R=>R.el/8.76,[.15,.35,.7]);yield*ladder("biogas",()=>ALLPOT("biogas"),[.25,.5,1]);
-  yield*ladder("capture",R=>(R.fuel.coal*G.co2.coal+R.fuel.wood*.3667)*1000/8.76,[.4,1]);
+  yield*ladder("capture",R=>(R.fuel.coal*G.co2.coal+R.fuel.wood*.3667+R.co2.cement)*1000/8.76,[.4,1]);
+  // cables abroad, reactors in whole units, steady heat for the pipes, wet peat soils and straw ovens
+  const warm=R=>R.area.reduce((c,r,a)=>c+(R.h[a]>=5?r.need.useful:0),0)/8.76;
+  yield*ladder("abroad",()=>abroad(know).reduce((a,b)=>a+b,0),[.03,.1,.25,.5,1]);yield*ladder("nuclear",()=>E.unitOf(K.nuclear,0,t),t<18?[1,2,3,4,5,6,8]:[2,4,7,10,14,20]);
+  yield*ladder("solheat",warm,[.1,.25,.45]);yield*ladder("geo",warm,[.15,.35,.6]);yield*ladder("wet",()=>ALLPOT("wet"),[.25,.5,1]);yield*ladder("char",()=>ALLPOT("char"),[.25,.5,1]);
   // fuels and fertiliser from hydrogen come with their electrolysers (4,000 hours a year) and with the wind that feeds them
-  const feed=(n,h)=>{n.gw.electro=level(n,"electro")+h/4;if(know[TI.sea])n.gw.sea=level(n,"sea")+h/pl.sea.flh[t]*1000;else n.gw.wind=Math.min(16.5,level(n,"wind")+h/pl.wind.flh[t]*1000)};
+  const so=know[TI.soec],EL=so?"soec":"electro",hy=so?pl.soec.eff[t]/(1+pl.soec.steam[t]):pl.electro.eff[t];        // solid oxide cells once they are known
+  const feed=(n,h)=>{n.gw[EL]=level(n,EL)+h/4;if(know[TI.sea])n.gw.sea=level(n,"sea")+h/pl.sea.flh[t]*1000;else n.gw.wind=Math.min(16.5,level(n,"wind")+h/pl.wind.flh[t]*1000)};
   for(const[k,list,need,h2]of[["efuel",[.12,.3,.6,1],R=>ships(R)/8.76,pl.efuel.h2],["ammonia",[.5,1],R=>nitro(R)*17/14*5.1667/1000/8.76,pl.ammonia.h2]]){
     const w=free(k)&&way(E.PNEED[K[k]]);if(!w)continue;
-    for(const x of list){const was=best();yield n=>{const c=level(n,k),e=x*need(best().R);if(e<c*1.05+1e-9)return false;n.gw[k]=e;feed(n,(e-c)*8.76*h2/pl.electro.eff[t]);n.pio=w(n)};if(best()===was)break}
+    for(const x of list){const was=best();yield n=>{const c=level(n,k),e=x*need(best().R);if(e<c*1.05+1e-9)return false;n.gw[k]=e;feed(n,(e-c)*8.76*h2/hy);n.pio=w(n)};if(best()===was)break}
   }
   yield*ladder("dac",()=>10e3/8.76,[.25,.5,1]);yield*ladder("battery",R=>R.el/8.76,[.3,1]);
   if(over(R0())<=1e-4)yield*less();
@@ -100,15 +106,15 @@ export function guided(s,g){
   if(pio<0&&can.length)pio=can.sort((x,y)=>TECH[y][2]-TECH[x][2])[0];
   q.pio=pio;const know=E.knows(s,t,pio),ok=(k,v)=>REQ[k][v].every(i=>know[i]);
   for(const k of["h","w","r"])for(const a of ALL){const v=e[k][a];q[k][a]=ok(k,v)?v:(SAFE[k][v]||[]).find(x=>ok(k,x))??s[k][a]}
-  for(const a of ALL){let i=e.i[a];while(i&&!ok("i",i))i--;q.i[a]=Math.max(s.i[a],i);q.d[a]=e.d[a]}
+  for(const a of ALL){let i=e.i[a];while(i&&!ok("i",i))i--;q.i[a]=Math.max(s.i[a],i);q.d[a]=e.d[a];if(e.f){let f=e.f[a];while(f>1&&!ok("f",f))f--;q.f[a]=f===1&&e.f[a]!==1?0:f}}
   q.link=know[TI.power]?1:0;q.gw={...e.gw};q.fire=e.fire;return q;
 }
 export const ROLES=["treasurer","engineer","forester"];
 // A search that can be asked for one step at a time, so that a worker can answer in between
-const sign=q=>[q.pio,q.link,q.fire,q.h.join(""),q.w.join(""),q.r.join(""),q.i.join(""),q.d.join(""),...Object.entries(q.gw).map(([k,v])=>k+v.toPrecision(4)).sort()].join("|");
+const sign=q=>[q.pio,q.link,q.fire,q.h.join(""),q.w.join(""),q.r.join(""),q.i.join(""),q.d.join(""),q.f.join(""),...Object.entries(q.gw).map(([k,v])=>k+v.toPrecision(4)).sort()].join("|");
 export function* search(s,fix,who){
   const one=q=>({...q,d:new Uint8Array(A).fill(1)}),seeds=[...GUIDE.slice(0,s.t>=L.LASTREAL?2:1).map(g=>one(guided(s,g))),...FIRE.map(f=>keep(s,f))],seen=new Set();
-  if(s.t<=L.LASTREAL){const H=L.history(s),q=keep(s);for(const k of["h","w","r","i"])q[k]=H[k].slice();q.pio=H.pio;q.link=H.link.some(Boolean)?1:0;seeds.splice(1,0,q)}
+  if(s.t<=L.LASTREAL){const H=L.history(s),q=keep(s);for(const k of["h","w","r","i","f"])q[k]=H[k].slice();q.pio=H.pio;q.link=H.link.some(Boolean)?1:0;seeds.splice(1,0,q)}
   let b=null;const look=q=>{const k=sign(q);if(seen.has(k))return;seen.add(k);const x=judge(s,q,fix,who,b);if(!b||x.score<b.score-1e-6)b=x};
   for(const q of seeds){look(q);yield b}
   for(let round=0;round<4;round++){

@@ -5,8 +5,18 @@
  <link rel="self" type="application/atom+xml" href="https://mrezajbh.dk/feed.xml"/>
  <link rel="alternate" type="text/html" href="https://mrezajbh.dk/posts.html"/>
  <id>https://mrezajbh.dk/posts.html</id>
- <updated>2026-12-24T00:00:00Z</updated>
+ <updated>2026-12-25T00:00:00Z</updated>
  <author><name>Mohammadreza Jahanbakhsh</name><uri>https://mrezajbh.dk/</uri></author>
+ <entry>
+  <title>Machine learning for CO2 capture in amine solvents and amine-impregnated solids</title>
+  <link rel="alternate" type="text/html" href="https://mrezajbh.dk/post-machine-learning-co2-capture-amines.html"/>
+  <id>https://mrezajbh.dk/post-machine-learning-co2-capture-amines.html</id>
+  <published>2026-12-25T00:00:00Z</published>
+  <updated>2026-12-25T00:00:00Z</updated>
+  <category term="Preprint"/>
+  <summary>My SSRN preprint reports a leakage-controlled machine-learning workflow for two carbon-capture screening tasks: the CO2 loading of aqueous amine solvents, and the CO2 uptake of amine-impregnated solid adsorbents.</summary>
+  <content type="html">&lt;p&gt;Solvents: the open ccs-98 benchmark, a single-source dataset of 98 amine and N-heterocyclic molecules measured as 30 wt% aqueous solutions. Because it is a fixed-condition absorption-capacity dataset, the preprint treats it as a molecular loading model and gives the thermodynamic equations needed to extend it to true vapour–liquid equilibrium solubility.&lt;/p&gt;&lt;p&gt;Adsorbents: the 2025 amine-impregnated adsorbent dataset, sanitized for unit consistency and evaluated with validation grouped by publication DOI, to test extrapolation to literature sources the model has not seen.&lt;/p&gt;&lt;p&gt;Changes from the previous draft include explicit partial-pressure conversion, correction of unit artifacts in nitrogen content and pore volume, removal of target-derived leakage features, and a log-transformed non-negative target.&lt;/p&gt;&lt;p&gt;The stricter DOI-grouped split gives lower apparent accuracy than random cross-validation, but the preprint states it is more representative for predicting new functionalized amine and material systems from the literature.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;ccs-98 benchmark: 98 molecules&lt;/li&gt;&lt;li&gt;XGBoost on ccs-98: RMSE 0.259 mol CO2/mol amine, R² 0.436&lt;/li&gt;&lt;li&gt;Adsorbents, DOI-grouped holdout: RMSE 0.737 mmol/g, R² 0.759&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;Sources: &lt;a href=&quot;https://doi.org/10.2139/ssrn.6743562&quot;&gt;Jahanbakhsh (2026). Physics-Informed Machine Learning for CO₂ Loading in Aqueous Amines and Adsorption on Amine-Impregnated Solids. SSRN preprint&lt;/a&gt;&lt;/p&gt;</content>
+ </entry>
  <entry>
   <title>Three passes in one vessel: a microwave catalytic reactor concept</title>
   <link rel="alternate" type="text/html" href="https://mrezajbh.dk/post-three-pass-microwave-catalytic-reactor.html"/>

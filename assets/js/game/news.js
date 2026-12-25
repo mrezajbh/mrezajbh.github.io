@@ -15,9 +15,9 @@ export const NEWS={
  10:[["1957: the Gedser wind turbine starts with 200 kW. It runs for about ten years without major repairs.",lab]],
  11:[["1965: oil heats 47% of the homes, district heating 19%.","https://dst.dk/pubfile/19592/c2folk1970"]],
  12:[["1973: the oil crisis meets a country that takes more than 90% of its energy from imported oil.","https://www.irena.org/-/media/Files/IRENA/Agency/Publication/2013/GWEC/GWEC_Denmark.pdf"]],
- 13:[["1985: the parliament decides against nuclear power. That is why the game has none.","https://www.irena.org/-/media/Files/IRENA/Agency/Publication/2013/GWEC/GWEC_Denmark.pdf"]],
+ 13:[["1985: the parliament decides that Denmark plans without nuclear power.","https://www.irena.org/-/media/Files/IRENA/Agency/Publication/2013/GWEC/GWEC_Denmark.pdf"]],
  14:[["1991: the wind farm Vindeby starts at sea, with 4.95 MW.",park]],
- 15:[["2002: the wind farm Horns Rev starts in the North Sea, with 160 MW.",park]],
+ 15:[["2000 to 2002: the Skjern River gets its bends and wet meadows back.","https://vbn.aau.dk/ws/files/145630831/10_years_after_the_largest_river_restoration_project_in_Northern_Europe.pdf"],["2002: the wind farm Horns Rev starts in the North Sea, with 160 MW.",park]],
  16:[["December 2013: wind power covers more than half of the electricity of a month for the first time.",lab]],
  17:[["2025: the e-methanol plant in Kassø opens, with electrolysers of 52 MW.","https://europeanenergy.com/kasso/"]],
  18:[["The goal by law: 70% less greenhouse gas in 2030 than in 1990, and no more out than in by 2050.","https://climate-laws.org/geographies/denmark/laws/the-climate-act"]]};

@@ -184,11 +184,11 @@ void main(){float px=fwidth(vU.y),a=abs(vU.y);vec3 C;float al=1.;
  float sh=shade(vP,vec3(0.,0.,1.))*cloudy(vP);vec3 c=C*lit(vec3(0.,0.,1.),.95,sh);o=vec4(out3(haze(c,vP))*al,al);}`;
 /* wires and the light that runs along them */
 export const WIREV=`${HEAD}
-in vec3 position;in float aL;uniform mat4 uVP;uniform float uLink[22];out vec3 vP;void main(){vP=position;gl_Position=uVP*vec4(position,1.);if(uLink[int(aL+.5)]<.5)gl_Position=vec4(2.,2.,2.,1.);}`;
+in vec3 position;in float aL;uniform mat4 uVP;uniform float uLink[32];out vec3 vP;void main(){vP=position;gl_Position=uVP*vec4(position,1.);if(uLink[int(aL+.5)]<.5)gl_Position=vec4(2.,2.,2.,1.);}`;
 export const WIREF=`${HEAD}
 in vec3 vP;out vec4 o;void main(){float a=.75;o=vec4(out3(haze(mix(vec3(.10,.115,.13),vec3(.22,.27,.36),uMix)*.9,vP))*a,a);}`;
 export const FLOWV=`${HEAD}
-in vec3 position;in vec4 aF;uniform mat4 uVP;uniform float uLink[22],uFlow[22];out vec3 vP;out vec2 vU;flat out float vF;out float vE;
+in vec3 position;in vec4 aF;uniform mat4 uVP;uniform float uLink[32],uFlow[32];out vec3 vP;out vec2 vU;flat out float vF;out float vE;
 void main(){vP=position;vU=aF.xy;int i=int(aF.z+.5);vF=uFlow[i];vE=aF.w;gl_Position=uVP*vec4(position,1.);if(uLink[i]<.5)gl_Position=vec4(2.,2.,2.,1.);}`;
 export const FLOWF=`${HEAD}
 in vec3 vP;in vec2 vU;flat in float vF;in float vE;out vec4 o;

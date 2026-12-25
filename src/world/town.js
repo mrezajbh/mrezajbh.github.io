@@ -72,6 +72,9 @@ export function compose(map,view,small){
     const K=v.k,sl=tw.s;
     for(const[kind,j0]of[["coal",0],["gasst",1],["woodst",2],["oilst",3]]){const q=K[kind];if(!q)continue;const[cnt,sc,old]=q;for(let j=0;j<cnt;j++)one(kind,old?"power1":kind,sl.S,j0+4*j,old?sc*1.05:sc,(v.burn[kind]||0)*SMOKY[kind],{coal:.62,oilst:.55,gasst:.08,woodst:.18}[kind])}
     for(const[kind,j0,st]of[["electro",0,7],["efuel",1,7],["battery",2,7],["ammonia",3,0],["h2st",4,0],["capture",5,0],["dac",6,0]]){const q=K[kind];if(!q)continue;for(let j=0;j<Math.min(q[0],st?2:1);j++)one(kind,kind,sl.X,j0+j*st,q[1])}
+    // the plants of the second rules have places of their own
+    for(const[kind,L]of[["nuclear",sl.N],["abroad",sl.C],["solheat",sl.T],["geo",sl.G],["soec",sl.Y],["char",sl.K]]){const q=K[kind];if(!q||!L)continue;for(let j=0;j<Math.min(q[0],L.length);j++)one(kind,kind,L,j,q[1])}
+    for(let j=0;j<(K.wet||0);j++)one("wet","wet",sl.L,j,1);
     if(v.net)one("net",v.net==="hp"?"heatpumps":v.net==="wood"?"woodst":v.net==="gas"?"gasst":"power1",sl.X,sl.X.length-1,v.net==="hp"?1:.62,v.net==="hp"?0:.35,v.net==="coal"?.6:.15);
     for(let j=0;j<(K.windmill||0);j++){const p=one("mill","mill",sl.M,j,1);if(p)put(`mills${i}.${j}`,"sails",p[0]+Math.sin(p[3])*.36,p[1]-Math.cos(p[3])*.36,p[2]+1.62,1,p[3],WHITE,WHITE,i,rand(S0,j+5))}
     for(let j=0;j<(K.watermill||0);j++){const p=one("wm","watermill",sl.R,j,1.05);if(p)put(`wmw${i}.${j}`,"wheel",p[0]-.63*Math.cos(p[3]),p[1]-.63*Math.sin(p[3]),p[2]+.21,1.05,p[3],WHITE,WHITE,i,rand(S0,j+5))}

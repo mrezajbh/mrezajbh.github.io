@@ -15,10 +15,10 @@ for(const f of all(".gl-p")){
   svg.addEventListener("pointermove",on);svg.addEventListener("pointerdown",on);svg.addEventListener("pointerleave",hide);
 }
 // ---------- the best game against the real Denmark
-data().then(J=>{const c=q("#gl-c");if(c)columns(c,{x:Array.from({length:20},(_,t)=>1850+10*t),you:J.full.best.co2,real:J.real.co2,unit:"Mt a year",f:mt,name:["Best game","The real Denmark"]})}).catch(()=>{});
+data().then(J=>{const c=q("#gl-c");if(c)columns(c,{x:Array.from({length:20},(_,t)=>1850+10*t),you:J.full.best.co2,real:J.real.co2,unit:"Mt a year",f:mt,name:["Best game","With the real choices"]})}).catch(()=>{});
 
 // ---------- the games of the visitors
-const GOAL=["All 13 towns reach the life of today","A living standard like the real Danes","No CO₂ left in the 2040s","Less than 1.5 °C"];
+const GOAL=["All 13 towns reach the life of today","A living standard like the real Danes","No greenhouse gas left over in the 2040s","Less than 1.5 °C"];
 get("assets/data/game-players.json").then(P=>{
   const v=q("#gl-v");q("#gl-n").textContent=n(P.games);if(!P.games)return;
   const top=Math.max(...P.warm.n),day=new Date(P.made+"T12:00:00Z").toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric",timeZone:"UTC"}),first=Object.entries(P.first).map(([y,c])=>`${n(c)} from ${y}`).join(", ");
@@ -26,7 +26,7 @@ get("assets/data/game-players.json").then(P=>{
   v.innerHTML=`<p>${n(P.games)} saved game${P.games>1?"s":""} until ${day} (${first}). Each one was played again from its text.</p>
 <div class="gl-two"><div><h3>Goals reached</h3><ul class="gl-g">${GOAL.map((g,i)=>`<li><span>${g}</span><b>${n(P.goals[i])} of ${n(P.games)}</b></li>`).join("")}<li><span>All four goals</span><b>${n(P.goals[4])} of ${n(P.games)}</b></li></ul></div>
 <div><h3>Warming at the end</h3><div class="gl-w" role="img" aria-label="Games by warming: ${bins.map((c,i)=>`${i*P.warm.step} to ${(i+1)*P.warm.step} °C ${c}`).join(", ")}">${bins.map((c,i)=>`<i style="height:${c?Math.max(3,100*c/top):0}%"></i>`).join("")}</div><div class="gl-wx" aria-hidden="true">${bins.map((_,i)=>`<span>${i%2?"":(i*P.warm.step).toFixed(1)}</span>`).join("")}</div><p class="note">°C, if the whole world lived so</p></div></div>
-<h3>The greenest games</h3><ol class="gl-o">${P.best.slice(0,5).map(b=>`<li><b>${b.deg.toFixed(2)} °C</b><span>living standard ${f1(100*b.wel,1)}%, ${b.cities} of 13 towns, ${mt(b.net)} Mt of CO₂ a year in the 2040s, own choices from ${b.first}</span><a href="game.html#g=${b.g}">Open</a></li>`).join("")}</ol>`;
+<h3>The greenest games</h3><ol class="gl-o">${P.best.slice(0,5).map(b=>`<li><b>${b.deg.toFixed(2)} °C</b><span>living standard ${f1(100*b.wel,1)}%, ${b.cities} of 13 towns, ${mt(b.net)} Mt of greenhouse gases a year in the 2040s, own choices from ${b.first}</span><a href="game.html#g=${b.g}">Open</a></li>`).join("")}</ol>`;
   for(const s of all(".gl-w i",v))s.addEventListener("pointerenter",e=>{const i=[...s.parentElement.children].indexOf(s),r=s.getBoundingClientRect();show(`<b>${n(P.warm.n[i])} game${P.warm.n[i]===1?"":"s"}</b><span>${i*P.warm.step} to ${(i+1)*P.warm.step} °C</span>`,r.left+r.width/2,r.top)}),s.addEventListener("pointerleave",hide);
   if(P.model||P.common)more(P,v);
 }).catch(()=>{});

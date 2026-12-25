@@ -34,12 +34,13 @@ export async function read(now=new Date()){
 }
 
 // ---------- playing again: a text that breaks a rule, a double and a game without an own choice do not count
+// A game of the first edition is played again too, with the rules of today: its choices count, not what came out of them then.
 export function study(list){
   const seen=new Set(),games=[];let refused=0,doubles=0,empty=0;
   for(const{id,v,g}of list){
-    if(v!==C.VERSION){refused++;continue}if(seen.has(g)){doubles++;continue}seen.add(g);
-    const T=g.split("."),own=T.filter(x=>x[0]!=="~").length;if(T.length!==N){refused++;continue}if(!own){empty++;continue}
-    try{const r=record(s=>C.decodeTurn(s,T[s.t]));games.push({id,g,own,first:T.findIndex(x=>x[0]!=="~"),row:r.row,out:r.out})}catch(e){refused++}
+    const{version,turns:T}=C.split(g);if(v!==version){refused++;continue}if(seen.has(g)){doubles++;continue}seen.add(g);
+    const own=T.filter(x=>x[0]!=="~").length;if(T.length!==N){refused++;continue}if(!own){empty++;continue}
+    try{const r=record(s=>C.decodeTurn(s,T[s.t],version));games.push({id,g,own,first:T.findIndex(x=>x[0]!=="~"),row:r.row,out:r.out})}catch(e){refused++}
   }
   const F=FULL.length,X=new Float32Array(games.length*F),Y=new Float32Array(games.length*OUT.length);games.forEach((x,i)=>{X.set(x.row,i*F);Y.set(x.out,i*OUT.length)});
   const all=games.map((_,i)=>i),well=S.which(Y,S.well),n3=x=>+x.toFixed(3),o=(i,k)=>S.out(Y,i,k),rank=i=>(o(i,"cities")<13?10:0)+(o(i,"wel")<.99?5:0)+(o(i,"net")>0?2:0)+o(i,"deg");
@@ -54,7 +55,7 @@ export const table=games=>[["id","first_decade","own_decades",...OUT,...FULL.map
 
 if(import.meta.url===pathToFileURL(process.argv[1]||"").href){
   const arg=k=>{const i=process.argv.indexOf(k);return i<0?null:process.argv[i+1]},file=arg("--file");
-  const{R,games}=study(file?fs.readFileSync(file,"utf8").split("\n").filter(Boolean).map((g,i)=>({id:String(i),v:C.VERSION,g})):await read());
+  const{R,games}=study(file?fs.readFileSync(file,"utf8").split("\n").filter(Boolean).map((g,i)=>({id:String(i),v:C.split(g).version,g})):await read());
   if(arg("--csv"))fs.writeFileSync(arg("--csv"),table(games));
   if(file)console.log(JSON.stringify(R));
   else{

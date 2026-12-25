@@ -3,8 +3,8 @@ import {G} from "./data.js";
 import * as E from "./engine.js";
 import {MAP} from "./map.js";
 import {ageOf} from "./look.js";
-const {A,KINDS,NK}=E,SLOT={coal:0,woodst:1,gasst:2,oilst:3,electro:4,battery:5,h2st:6,efuel:7,ammonia:8,capture:9,dac:10,turbine:11,watermill:12,windmill:13,biogas:14,sun:15,wind:16,forest:18};
-const BIG={coal:.05,oilst:.05,gasst:.05,woodst:.05,electro:.05,battery:.05,h2st:.05,efuel:.02,ammonia:.02,capture:5,dac:5,turbine:.001,watermill:.0003,windmill:.001,biogas:.02,sun:.1,wind:.1,sea:.2,forest:60};
+const {A,KINDS,NK}=E,SLOT={coal:0,woodst:1,gasst:2,oilst:3,electro:4,battery:5,h2st:6,efuel:7,ammonia:8,capture:9,dac:10,turbine:11,watermill:12,windmill:13,biogas:14,sun:15,wind:16,forest:18,nuclear:1,abroad:5,solheat:8,geo:9,soec:4,char:14,wet:18};
+const BIG={coal:.05,oilst:.05,gasst:.05,woodst:.05,electro:.05,battery:.05,h2st:.05,efuel:.02,ammonia:.02,capture:5,dac:5,turbine:.001,watermill:.0003,windmill:.001,biogas:.02,sun:.1,wind:.1,sea:.2,forest:60,nuclear:.05,abroad:.2,solheat:.02,geo:.02,soec:.05,char:.02,wet:15};
 function cable([x,y,u,v],i){
   const far=G.links[i].indexOf(A-1);if(far===0||far===1){if(!far)[x,y,u,v]=[u,v,x,y];u=MAP.inset[0]+MAP.inset[2]*(x>u-80?.42:.2);v=MAP.inset[1]+MAP.inset[3]+2}
   return`<path data-l="${i}"${far>=0&&far<2?' class="sea"':""} d="M${x},${y-8} Q${(x+u)/2},${(y+v)/2-8-Math.hypot(x-u,y-v)*.09} ${u},${v-(far>=0&&far<2?0:8)}"/>`;
@@ -14,6 +14,7 @@ export function createFlat(el,o){
   const base=()=>{const d=night?"n":"";q(".g-map").innerHTML=`<picture><source type="image/avif" srcset="assets/img/game/map${d}-1200.avif 1200w, assets/img/game/map${d}-2400.avif 2400w" sizes="100vw"><img src="assets/img/game/map${d}-1200.webp" alt="" width="2400" height="1800" decoding="async"></picture>`;el.classList.toggle("nt",night)};
   el.innerHTML=`<div class="g-fit"><div class="g-world"><div class="g-map"></div><svg class="g-svg" viewBox="0 0 1000 750" aria-hidden="true"><g class="ar">${MAP.areas.map((a,i)=>`<path data-a="${i}" d="${a.path.map(p=>"M"+p.map((v,j)=>v+(j%2?" ":",")).join("")+"Z").join("")}"/>`).join("")}</g><g class="ln">${MAP.links.map((l,i)=>cable(l,i)).join("")}</g></svg><div class="g-tokens"></div><div class="g-towns">${MAP.areas.map((a,i)=>`<i class="g-town" data-a="${i}" style="left:${a.town[0]/10}%;top:${a.town[1]/7.5}%"></i>`).join("")}</div></div></div>`;
   el.hidden=false;base();const w=q(".g-world");
+  w.addEventListener("transitionend",e=>{if(e.target===w&&o.onFrame)o.onFrame(api)});       // the names stand right also when a slow device starts the movement late
   w.addEventListener("click",e=>{const p=e.target.closest("[data-a]");if(p&&o.onPick)o.onPick(+p.dataset.a)});
   function zoom(){
     if(sel<0){w.style.transform="";w.style.setProperty("--z",1);z=1}else{const a=MAP.areas[sel],[x0,y0,x1,y1]=a.box,cx=(x0+x1)/2,cy=(y0+y1)/2,cl=(v,m)=>Math.min(0,Math.max(m*(1-z),v));z=Math.max(1.45,Math.min(2.5,.62*1000/(x1-x0+60),.62*750/(y1-y0+60)));w.style.setProperty("--z",z);w.style.transform=`translate(${(cl(500-cx*z,1000)/10).toFixed(2)}%,${(cl(375-cy*z,750)/7.5).toFixed(2)}%) scale(${z.toFixed(3)})`}
@@ -21,8 +22,8 @@ export function createFlat(el,o){
   }
   const api={flat:true,
     show({s,t,before}){
-      const H=[];for(let a=0;a<A;a++){const m=MAP.areas[a],L=[];for(let k=0;k<NK;k++){const n=KINDS[k],c=E.standing(s,k,a,t);if(c<=1e-9)continue;const was=before?E.standing(before,k,a,t):c;L.push([n,c/BIG[n],c>was+1e-9])}L.sort((x,y)=>y[1]-x[1]);let land=0;
-        for(const[n,x,add]of L){const count=n==="sea"?Math.min(m.sea.length,1+Math.floor(Math.log2(1+x))):n==="wind"||n==="forest"?(x>4?2:1):1;for(let i=0;i<count;i++){let p;if(n==="sea")p=m.sea[i];else{if(land>=(sel===a?12:7))break;land++;p=m.land[SLOT[n]+i]}if(p)H.push(`<i class="g-tok k-${n}${add?" add":""}${x<.35?" sm":""}" style="left:${p[0]/10}%;top:${p[1]/7.5}%;--i:${KINDS.indexOf(n)}"></i>`)}}}
+      const H=[];for(let a=0;a<A;a++){const m=MAP.areas[a],L=[];for(let k=0;k<NK;k++){const n=KINDS[k],c=E.standing(s,k,a,t);if(c<=1e-9)continue;const was=before?E.standing(before,k,a,t):c;L.push([n,c/BIG[n],c>was+1e-9])}L.sort((x,y)=>y[1]-x[1]);const used=new Set();let land=0;
+        for(const[n,x,add]of L){const count=n==="sea"?Math.min(m.sea.length,1+Math.floor(Math.log2(1+x))):n==="wind"||n==="forest"?(x>4?2:1):1;for(let i=0;i<count;i++){let p;if(n==="sea")p=m.sea[i];else{if(land>=(sel===a?12:7))break;land++;let j=SLOT[n]+i;for(let q=0;q<m.land.length&&used.has(j);q++)j=(j+1)%m.land.length;used.add(j);p=m.land[j]}if(p)H.push(`<i class="g-tok k-${n}${add?" add":""}${x<.35?" sm":""}" style="left:${p[0]/10}%;top:${p[1]/7.5}%;--i:${KINDS.indexOf(n)}"></i>`)}}}
       q(".g-tokens").innerHTML=H.join("");const most=Math.max(...E.PEOPLE.map(p=>p[t]));
       el.querySelectorAll(".g-town").forEach((b,a)=>{b.style.setProperty("--a",ageOf(before||s,a));b.style.setProperty("--k",(.8+.5*Math.sqrt(E.PEOPLE[a][t]/most)).toFixed(3))});
       el.querySelectorAll(".ln path").forEach((p,l)=>p.classList.toggle("on",!!s.link[l]));o.onFrame&&o.onFrame(api)},
