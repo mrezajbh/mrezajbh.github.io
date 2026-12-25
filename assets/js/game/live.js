@@ -9,16 +9,19 @@
 //           the time knows and the treasury can pay (habit 1 and 2; 0 = they rest).
 //  behind:  towns that live behind their time take two steps in ten years: at the turn as many as a part of the income pays for (REACH), the most backward ones first, and at the end of the ten years
 //           as many more as the rest of the treasury pays for, where the energy of the town carries it.
+//  land:    each town has one treasure (land.js): a crew opens it in two years, and then one kind of work takes a year less in the whole network, or the crews travel faster, or money comes earlier.
+//  gifts:   at each new age the player takes one of three gifts of the council: one more crew, the money of one more year at the start of every ten years, or a library that is a year faster.
 //  library: one pioneer technology in ten years (engine.js). The more towns, the faster it is learnt. When nobody chooses, the scholars learn what the real Denmark learnt early: railways, power, cables.
 // No page here: the module runs in tests as it does in the browser.
 import {G} from "./data.js";
 import * as E from "./engine.js";
 import * as H from "./policy.js";
 import {encodeTurn,HANDS} from "./code.js";
+import {LAND,helps,HARBOUR,SOUND} from "./land.js";
 const {A,NK,N,KINDS,TECH,TI,SETS,TICKS,LATER}=E,K=H.K,ALL=[...Array(A).keys()];
 export const TOWNS=[5,9,13,13,13,13,13],START=3;                             // how many towns the network can have in each age; with how many it begins
 const LONG={coal:3,oilst:3,gasst:3,woodst:3,h2st:3,sea:3,abroad:3,electro:3,soec:3,efuel:3,ammonia:3,capture:3,dac:3,char:3,nuclear:5};
-export const years=p=>p.k==="n"?LONG[KINDS[p.v]]||2:2;                         // how long a crew needs
+export const years=p=>p.k==="n"?LONG[KINDS[p.v]]||2:2;                         // how long a crew needs, before a treasure of the land helps
 export const learn=n=>8-5*(n-1)/(A-1);                                       // years for one technology with n towns
 const KM=[250,500,800];export const far=(a,b)=>Math.hypot((G.areas[a].lon-G.areas[b].lon)*62.2,(G.areas[a].lat-G.areas[b].lat)*111.2);   // kilometres a year on the road: by cart, by train, by lorry; a degree at 56 degrees north
 export const near=a=>[...new Set(G.links.filter(l=>l[0]===a||l[1]===a).map(l=>l[0]===a?l[1]:l[0]))].sort((x,y)=>far(a,x)-far(a,y));
@@ -28,8 +31,10 @@ export const copyP=P=>({...P,h:P.h.slice(),w:P.w.slice(),r:P.r.slice(),i:P.i.sli
 export const REST=.4,REACH=.3;                                               // years after which an idle crew looks for work; the most that the towns behind their time get of the income
 const HELP={heat:"h",boil:"w",work:"w",travel:"r"},POWERS=["coal","oilst","gasst","woodst","turbine","wind","sea"].map(n=>K[n]);
 
-export function createLive({S,home=8,towns=null,marks=0,library=null,waiting=[],habit=1,age=()=>0,on=()=>{}}){
+export function createLive({S,home=8,towns=null,marks=0,library=null,waiting=[],land=[],gifts=null,habit=1,age=()=>0,on=()=>{}}){
   let mine=false,s=S,y=0,base,P,Pn,nowS=null,allS=null,sigma=0,own=0,inv0=0,invOf="",baseN=0,pio=-1,hold=-1,n=0,stale=true,seek=null,rev=0,quiet=0;const tried=new Map;
+  const has=new Uint8Array(A),given={money:0,school:0,...gifts};for(const a of land)has[a]=1;      // has: the treasures that are open; given: the gifts of the council
+  const took=p=>Math.max(1,years(p)-(ALL.some(a=>has[a]&&helps(a,p,KINDS))?1:0)),study1=n=>Math.max(2,learn(n)-given.school),early=()=>Math.min(.9,.1*given.money+(has[SOUND]?.2:0));
   const joined=new Uint8Array(A),crews=[],orders=[];let run=[];             // run: what stands or is being built in these ten years [{job, tick}]
   for(const a of towns||(s.t>0&&!towns?ALL:joinedAt(home)))joined[a]=1;
   const count=()=>joined.reduce((c,x)=>c+x,0),start=()=>1850+10*s.t,Y=()=>start()+y,hire=a=>crews.push({id:crews.length,at:a,job:null,from:a,to:a,t0:0,t1:0,state:"idle"});
@@ -40,10 +45,10 @@ export function createLive({S,home=8,towns=null,marks=0,library=null,waiting=[],
   // ---------- the plan of these ten years: what the towns outside the network do as in reality, and what the crews have made
   function open(){
     baseN++;base=E.plan(s);base.at=E.times();if(ALL.some(a=>!joined[a])){const R=H.history(s);for(const a of ALL)if(!joined[a]){for(const k of["h","w","r","i","f","d"])base[k][a]=R[k][a];for(let k=0;k<NK;k++)base.n[k*A+a]=R.n[k*A+a]}G.links.forEach((l,i)=>{if(R.link[i]&&!(joined[l[0]]&&joined[l[1]]))base.link[i]=1})}
-    const p=E.PEOPLE.map(x=>x[s.t]),c=p.reduce((x,z)=>x+z,0);own=ALL.reduce((x,a)=>x+(joined[a]?p[a]:0),0)/c;run=[];sigma=0;y=0;pio=-1;mine=false;tried.clear();seek=null;quiet=0;
+    const p=E.PEOPLE.map(x=>x[s.t]),c=p.reduce((x,z)=>x+z,0);own=ALL.reduce((x,a)=>x+(joined[a]?p[a]:0),0)/c;run=[];sigma=own*early();y=0;pio=-1;mine=false;tried.clear();seek=null;quiet=0;
   }
   function put(Q,j,tick){                                                  // one piece of work into a plan
-    const p=j.p;if(p.k==="join")return;if(p.k==="link"){Q.link[j.i]=1;return}
+    const p=j.p;if(p.k==="join"||p.k==="land")return;if(p.k==="link"){Q.link[j.i]=1;return}
     if(p.k==="n"){const q=p.v*A+j.a,old=Math.max(0,Q.n[q]),t0=Q.at[q];Q.n[q]=old+j.n;if(tick!==LATER)Q.at[q]=old&&t0!==LATER?Math.round((t0*old+tick*j.n)/(old+j.n)):tick;return}
     Q[p.k][j.a]=p.v;Q.at[(NK+SETS.indexOf(p.k))*A+j.a]=tick;
   }
@@ -70,7 +75,7 @@ export function createLive({S,home=8,towns=null,marks=0,library=null,waiting=[],
     if(!jobs.length){if(stale)reckon();return null}return enlist(jobs,p,first);
   }
   function enlist(jobs,p,first){
-    const o={id:++n,p:p||jobs[0].p,jobs,done:0,at:Y()};for(const j of jobs){j.o=o;j.id=++n;j.state="wait";j.years=years(j.p);price(j)}
+    const o={id:++n,p:p||jobs[0].p,jobs,done:0,at:Y()};for(const j of jobs){j.o=o;j.id=++n;j.state="wait";j.years=took(j.p);price(j)}
     // a new choice for a town takes the place of an older one that has not begun
     for(const j of jobs)if(SETS.includes(j.p.k))for(const q of orders)for(const x of q.jobs.slice())if(x.state==="wait"&&x.p.k===j.p.k&&x.a===j.a)drop(x);
     first?orders.unshift(o):orders.push(o);tidy();stale=true;reckon();quiet=0;send();return o;
@@ -79,6 +84,9 @@ export function createLive({S,home=8,towns=null,marks=0,library=null,waiting=[],
   const room=()=>TOWNS[Math.min(TOWNS.length-1,age(s.t,now().last.known))]-count()-orders.reduce((c,o)=>c+(o.p.k==="join"?o.jobs.length:0),0);
   const canJoin=a=>!joined[a]&&!orders.some(o=>o.p.k==="join"&&o.jobs.some(j=>j.a===a))&&near(a).some(b=>joined[b]);
   function join(a){if(!canJoin(a)||room()<=0)return null;return enlist([{p:{id:"join",k:"join",v:0},a}],null,true)}
+  // the treasure of a town: a crew opens it. No money, only time
+  const canDig=a=>!!joined[a]&&!has[a]&&!orders.some(o=>o.p.k==="land"&&o.jobs.some(j=>j.a===a)),dig=a=>canDig(a)?enlist([{p:{id:"land"+a,k:"land",v:a},a}],null,true):null;
+  function gift(k){if(k==="crew"){if(crews.length<HANDS)hire(seat());send()}else given[k]++;stale=true}
   function drop(j){                                                        // work that has not begun is taken off the list; what is begun is finished
     if(j.state!=="wait"&&j.state!=="go")return false;for(const c of crews)if(c.job===j){c.job=null;c.state="idle";c.at=c.to}j.o.jobs.splice(j.o.jobs.indexOf(j),1);stale=true;return true;
   }
@@ -94,13 +102,15 @@ export function createLive({S,home=8,towns=null,marks=0,library=null,waiting=[],
     const i=lib.i;lib.i=-1;lib.p=0;if(pio<0&&s.t>=TECH[i][1]){pio=i;stale=true;reckon();on("known",{i})}else{hold=i;on("held",{i})}
   }
   // ---------- crews: each takes the nearest work of the first order that has some
-  const speed=(a,b)=>{const r=Math.min(s.r[a],s.r[b]);return KM[r>=2?2:r]};
+  const speed=(a,b)=>{const r=Math.min(s.r[a],s.r[b]);return KM[r>=2?2:r]*(has[HARBOUR]?2:1)};
+  // what a piece of work needs and nobody knows yet: it waits until the library has learnt it
+  const lacking=j=>{const p=j.p,know=now().last.known;return(p.k==="n"?E.NEEDOF(p.v,j.a):p.k==="link"?[TI.power]:SETS.includes(p.k)?E.REQ[p.k][p.v]:[]).filter(i=>!know[i])};
   // does this work mend what its town would lack with what is begun so far?
   const MAKES=new Set([...POWERS,K.h2st,K.nuclear,K.abroad]);
   function urgent(j){const a=j.a,p=j.p,dark=x=>x&&x.peak>1e-7;if(p.k==="join")return true;if(p.k==="n"&&MAKES.has(p.v))return dark(now().last.grid.find(x=>x.L.includes(a)));const r=now().last.area[a];if(!(r.asked>r.from+.01&&r.to<r.asked-.05))return false;return HELP[r.stop]===p.k||r.stop==="work"&&p.k==="n"&&p.v===K.windmill}
   function send(){
     look();let idle=crews.filter(c=>c.state==="idle");if(!idle.length)return;let m=money()-crews.reduce((c,x)=>c+(x.state==="go"||x.state==="wait"?x.job.cost:0),0),blocked=false;const most=free()*(1-y/10)*own+m,T=Y();
-    const give=L=>{while(L.length&&idle.length){
+    const give=L=>{L=L.filter(j=>{const x=lacking(j);j.dumb=x.length?x[0]:-1;return!x.length});while(L.length&&idle.length){
       let best=null;for(const j of L)for(const c of idle){const d=far(c.at,j.a);if(!best||d<best.d)best={j,c,d}}
       const{j,c,d}=best;L.splice(L.indexOf(j),1);j.dear=j.cost>most+1e-9;if(j.cost>0&&(blocked||j.cost>m)){if(!j.dear)blocked=true;j.poor=true;continue}j.poor=false;m-=j.cost;
       j.state="go";c.job=j;c.state="go";c.from=c.at;c.to=j.a;c.t0=T;c.t1=T+(d<1?0:.12+d/speed(c.at,j.a));idle=idle.filter(x=>x!==c);
@@ -108,12 +118,12 @@ export function createLive({S,home=8,towns=null,marks=0,library=null,waiting=[],
     give(orders.flatMap(o=>o.jobs.filter(j=>j.state==="wait"&&urgent(j))));for(const o of orders){if(!idle.length)break;give(o.jobs.filter(j=>j.state==="wait"))}
   }
   function begin(c){
-    const j=c.job,T=Y();if(j.cost>0&&j.cost>money()+1e-6){c.state="wait";return}c.state="work";c.at=j.a;c.t0=T;c.t1=T+j.years;j.state="work";j.t0=T;j.t1=c.t1;j.crew=c.id;
-    if(j.p.k!=="join"){run.push({job:j,tick:Math.min(TICKS,Math.round((c.t1-start())*TICKS/10))});stale=true;reckon()}on("begin",{j,c});
+    const j=c.job,T=Y();if(j.cost>0&&j.cost>money()+1e-6){c.state="wait";return}c.state="work";c.at=j.a;c.t0=T;j.years=took(j.p);c.t1=T+j.years;j.state="work";j.t0=T;j.t1=c.t1;j.crew=c.id;
+    if(j.p.k!=="join"&&j.p.k!=="land"){run.push({job:j,tick:Math.min(TICKS,Math.round((c.t1-start())*TICKS/10))});stale=true;reckon()}on("begin",{j,c});
   }
   function finish(c){
     const j=c.job;c.job=null;c.state="idle";j.state="done";j.o.done++;if(j.b!==undefined)c.at=j.b;
-    if(j.p.k==="join"){joined[j.a]=1;const p=E.PEOPLE.map(x=>x[s.t]),q=p.reduce((x,z)=>x+z,0);own+=p[j.a]/q;hire(j.a);stale=true;reckon();on("join",{a:j.a,c})}else on("done",{j,c});
+    if(j.p.k==="join"){joined[j.a]=1;const p=E.PEOPLE.map(x=>x[s.t]),q=p.reduce((x,z)=>x+z,0);own+=p[j.a]/q;hire(j.a);stale=true;reckon();on("join",{a:j.a,c})}else if(j.p.k==="land"){has[j.a]=1;on("land",{a:j.a,c})}else on("done",{j,c});
     if(j.o.jobs.every(x=>x.state==="done"))on("order",{o:j.o});tidy();quiet=0;
   }
   // what stands today: the state and the work that was finished since
@@ -159,6 +169,8 @@ export function createLive({S,home=8,towns=null,marks=0,library=null,waiting=[],
     }
     quiet=Y()+1;                                                           // nothing to mend: look again in a year, or when something has changed
   }
+  // the towns that live behind their time catch up, as far as a part of the income reaches
+  const chase=()=>{stale=true;reckon();for(const a of ALL.filter(a=>s.clock[a]<Math.min(E.LAST,start())-.5).sort((a,b)=>s.clock[a]-s.clock[b])){base.d[a]=3;const R=E.step(s,base).last;if(R.cost.grow>REACH*R.purse){base.d[a]=1;break}}baseN++;stale=true};
   // ---------- ten years are over: what is built or being built is the plan of these years
   function turn(){
     for(const x of run)if(x.job.state==="work"){x.tick=TICKS;x.job.booked=true}stale=true;reckon();
@@ -167,32 +179,31 @@ export function createLive({S,home=8,towns=null,marks=0,library=null,waiting=[],
     const was=s,plan=Pn,text=encodeTurn(s,plan,!mine&&run.every(x=>x.job.o.auto));s=E.step(s,plan);
     const left=Math.max(0,s.last.purse-s.last.ask);if(s.t>=N){y=10;on("turn",{was,plan,text,S:s,left,end:true});return}
     open();if(hold>=0){if(s.t<TECH[hold][2]){pio=hold}hold=-1}if(lib.i>=0&&s.t>=TECH[lib.i][2]){on("common",{i:lib.i});lib.i=-1;lib.p=0}
-    // the towns that live behind their time catch up, as far as a part of the income reaches
-    stale=true;reckon();for(const a of ALL.filter(a=>s.clock[a]<Math.min(E.LAST,start())-.5).sort((a,b)=>s.clock[a]-s.clock[b])){base.d[a]=3;const R=E.step(s,base).last;if(R.cost.grow>REACH*R.purse){base.d[a]=1;break}}baseN++;
+    chase();
     // what is still to do: with the prices of the new decade, and only what is still possible
     stale=true;reckon();for(const o of orders)for(const j of o.jobs.slice())if(j.state==="wait"||j.state==="go"){if(!fits(j))drop(j);else price(j)}tidy();stale=true;reckon();
     own0();on("turn",{was,plan,text,S:s,left,end:false});send();
   }
   function fits(j){
-    const p=j.p,know=now().last.known;if(p.k==="join")return!joined[j.a];if(p.k==="link")return!s.link[j.i];if(p.k==="i")return p.v>s.i[j.a]&&E.REQ.i[p.v].every(i=>know[i]);if(p.k!=="n")return E.REQ[p.k][p.v].every(i=>know[i])&&s[p.k][j.a]!==p.v;
-    const n=KINDS[p.v];return E.unitOf(p.v,j.a,s.t)>0&&E.NEEDOF(p.v,j.a).every(i=>know[i])&&(E.POT[j.a][n]===undefined||n==="windmill"||E.standing(s,p.v,j.a,s.t)<E.POT[j.a][n]-1e-9);
+    const p=j.p;if(p.k==="join")return!joined[j.a];if(p.k==="land")return!has[j.a];if(p.k==="link")return!s.link[j.i];if(lacking(j).some(i=>i!==lib.i))return false;if(p.k==="i")return p.v>s.i[j.a];if(p.k!=="n")return s[p.k][j.a]!==p.v;
+    const n=KINDS[p.v];return E.unitOf(p.v,j.a,s.t)>0&&(E.POT[j.a][n]===undefined||n==="windmill"||E.standing(s,p.v,j.a,s.t)<E.POT[j.a][n]-1e-9);
   }
   // ---------- the clock: d years go by
   function tick(d,looks=1){
     if(habit&&y<8.5&&!seek&&Y()>=quiet&&y>=REST&&(crews.some(c=>c.state==="idle"&&Y()-c.t1>=REST)||lacks().length))seek=find();for(let i=0;seek&&i<looks;i++)if(seek.next().done)seek=null;
     while(d>1e-9&&s.t<N){
-      const e=Math.min(d,.05,10-y);d-=e;y+=e;sigma+=own*e/10;
-      if(lib.i>=0){lib.p+=e/learn(count());if(lib.p>=1)learnt()}const T=Y();let more=false;
+      const e=Math.min(d,.05,10-y);d-=e;y+=e;sigma=Math.min(Math.max(sigma,own),sigma+own*e/10);
+      if(lib.i>=0){lib.p+=e/study1(count());if(lib.p>=1)learnt()}const T=Y();let more=false;
       for(const c of crews){if(c.state==="go"&&T>=c.t1-1e-9||c.state==="wait")begin(c);else if(c.state==="work"&&T>=c.t1-1e-9){finish(c);more=true}}
       if(more||orders.some(o=>o.jobs.some(j=>j.state==="wait"))&&crews.some(c=>c.state==="idle"))send();
       if(y>=10-1e-9){turn();if(s.t>=N)return}
     }
   }
-  open();if(library&&library.pio>=0)pio=library.pio;reckon();own0();for(const w of waiting){const o=change(Q=>{if(w.k==="n")Q.n[w.v*A+w.a]=Math.max(0,Q.n[w.v*A+w.a])+Math.max(1,Math.round(w.gw/E.unitOf(w.v,w.a,s.t)));else if(w.k==="link")Q.link[w.i]=1;else Q[w.k][w.a]=w.v});if(o&&w.auto)o.auto=true}
+  open();if(library&&library.pio>=0)pio=library.pio;if(towns&&s.t)chase();reckon();own0();for(const w of waiting){const o=w.k==="land"?dig(w.a):change(Q=>{if(w.k==="n")Q.n[w.v*A+w.a]=Math.max(0,Q.n[w.v*A+w.a])+Math.max(1,Math.round(w.gw/E.unitOf(w.v,w.a,s.t)));else if(w.k==="link")Q.link[w.i]=1;else Q[w.k][w.a]=w.v});if(o&&w.auto)o.auto=true}
   const his=f=>(...x)=>{const r=f(...x);if(r)mine=true;return r};             // what the player does
-  return{tick,change(...x){look();const v=rev,o=change(...x);if(o||rev!==v)mine=true;return o},lacks,stand,get habit(){return habit},set habit(x){habit=x;quiet=0;seek=null},join:his(join),canJoin,room,cancel,raise,study:his(study),choices,hire(){if(crews.length<HANDS)hire(seat());send()},mends,mend:his(mend),today,
+  return{tick,change(...x){look();const v=rev,o=change(...x);if(o||rev!==v)mine=true;return o},lacks,stand,get habit(){return habit},set habit(x){habit=x;quiet=0;seek=null},join:his(join),canJoin,room,cancel,raise,study:his(study),choices,canDig,dig:his(dig),gift,lacking,years:took,learn:study1,hire(){if(crews.length<HANDS)hire(seat());send()},mends,mend:his(mend),today,
     get S(){return s},get y(){return y},get year(){return Y()},get P(){look();return P},get now(){return now()},get all(){return all()},get rev(){look();return rev},get joined(){return joined},get count(){return count()},get crews(){return crews},get orders(){return orders},
-    get money(){return money()},get flow(){return own*free()/10},get own(){return own},get library(){return{i:lib.i,p:lib.p,auto:!!lib.auto,left:lib.i<0?0:(1-lib.p)*learn(count()),pio,hold}},get works(){return run},
+    get money(){return money()},get land(){return has},get gifts(){return given},get flow(){return sigma>=own?0:own*free()/10},get own(){return own},get library(){return{i:lib.i,p:lib.p,auto:!!lib.auto,left:lib.i<0?0:(1-lib.p)*study1(count()),pio,hold}},get works(){return run},
     // what a game that was left needs to go on from the beginning of its decade
-    save:()=>({towns:ALL.filter(a=>joined[a]),marks:crews.length-count(),library:lib.i<0&&pio<0?null:{i:lib.i,p:+lib.p.toFixed(2),pio},waiting:orders.flatMap(o=>o.jobs.filter(j=>j.state==="wait"&&j.p.k!=="join").map(j=>({k:j.p.k,v:j.p.v,a:j.a,...(j.gw?{gw:+j.gw.toPrecision(5)}:{}),...(j.i!==undefined?{i:j.i}:{}),...(o.auto?{auto:1}:{})})))})};
+    save:()=>({towns:ALL.filter(a=>joined[a]),marks:crews.length-count(),land:ALL.filter(a=>has[a]),gifts:{...given},library:lib.i<0&&pio<0?null:{i:lib.i,p:+lib.p.toFixed(2),pio},waiting:orders.flatMap(o=>o.jobs.filter(j=>j.state==="wait"&&j.p.k!=="join").map(j=>({k:j.p.k,v:j.p.v,a:j.a,...(j.gw?{gw:+j.gw.toPrecision(5)}:{}),...(j.i!==undefined?{i:j.i}:{}),...(o.auto?{auto:1}:{})})))})};
 }

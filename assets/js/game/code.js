@@ -11,7 +11,8 @@ const {A,NK,N}=E,SET=["h","w","r","i","d","f"],MAX=[E.HEAT.length,E.WORK.length,
 // what the second character means: 0 and up a kind of plant to build, then the choices, a cable inside Denmark, a pioneer, and a kind of plant to close
 const NEW={kinds:28,set:28,sets:6,link:34,pio:35,close:36,crew:62},OLD={kinds:19,set:19,sets:5,link:24,pio:25,close:32,crew:-1};
 const ROW={h:NK,w:NK+1,r:NK+2,i:NK+3,f:NK+4};                              // where the times of a choice stand in P.at (engine.js)
-// Rule of the games by the clock: a crew needs two years for a thing, and there are never more than HANDS crews. So in the first m steps of a decade no more things can be ready than these crews can make.
+// Rule of the games by the clock: a crew needs two years for a thing, one year (WORKS steps) where a treasure of the land helps, and there are never more than HANDS crews.
+// So in the first m steps of a decade no more things can be ready than these crews can make.
 export const HANDS=20,WORKS=6;
 export const isLive=text=>/(^|\.)~?r/.test(text);
 export function encodeTurn(s,P,helped=false){

@@ -8,6 +8,7 @@ import {g,calc,era,past} from "./state.js";
 import {check,count} from "./goals.js";
 import {facts,reached,old} from "./marks.js";
 import {start} from "./begin.js";
+import {GIFTS} from "./land.js";
 const games=new Map,CLEAN={forester:2,engineer:2,treasurer:1};
 function create(m){
   const x={T:[],marks:{},stars:0,at:-1,out:null};past();
@@ -25,6 +26,9 @@ export function* live(m){
   while(!x.out){
     if(L.library.i<0||L.library.auto){const c=L.choices(false);if(c.length&&L.library.i<0)L.study(c[0])}
     if(L.room()>0){let b=-1;for(let a=0;a<E.A;a++)if(L.canJoin(a)&&(b<0||E.PEOPLE[a][S.t]>E.PEOPLE[b][S.t]))b=a;if(b>=0)L.join(b)}
+    // the treasure of a town when a crew has nothing else to do; and at a new age, or when the game begins in a later year, the gift of its own kind
+    if(L.crews.some(c=>c.state==="idle")&&!L.orders.some(o=>o.jobs.some(j=>j.state==="wait"&&!j.poor&&!(j.dumb>=0)))){const a=[...Array(E.A).keys()].find(L.canDig);if(a>=0)L.dig(a)}
+    const e=era(L.S.t,L.now.last.known);if(x.age===undefined){x.age=e;if(m.from)L.gift(GIFTS[m.who])}while(x.age<e){x.age++;L.gift(GIFTS[m.who])}
     L.tick(.1,9);yield null;
   }
   const s=x.out;return{t:s.t,deg:s.deg,wel:s.wel/s.ref,stars:x.stars,marks:{...x.marks},towns:L.count,text:x.T.at(-1),net:s.last.co2.net};

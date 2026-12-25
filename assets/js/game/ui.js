@@ -29,7 +29,7 @@ import {ic} from "./icons.js";
 import {entry,bench} from "./how.js";
 import {g,N,A,K,ALL,AREA,TI,copyP,open,scope,calc,past,halts,REAL,bill} from "./state.js";
 const root=document.documentElement,app=document.getElementById("g-app"),q=(s,e=app)=>e.querySelector(s),Q=s=>[...app.querySelectorAll(s)];
-const calm=()=>matchMedia("(prefers-reduced-motion:reduce)").matches,dark=()=>root.dataset.theme?root.dataset.theme==="dark":matchMedia("(prefers-color-scheme: dark)").matches,small=()=>innerWidth<760;
+const calm=()=>matchMedia("(prefers-reduced-motion:reduce)").matches,dark=()=>root.dataset.theme?root.dataset.theme==="dark":matchMedia("(prefers-color-scheme: dark)").matches,small=()=>innerWidth<760&&!app.classList.contains("lie");
 const year=t=>1850+10*t,story=()=>g.mode==="story",say=x=>{q("#g-say").textContent=x},panelEl=q(".g-panel"),box=q(".g-pc"),dlg=q(".g-dlg");
 try{if(localStorage.getItem("game1-view")==="list")g.view="list"}catch(e){}
 const plain=()=>{try{return localStorage.getItem("game1-map")==="still"}catch(e){return false}};
@@ -49,7 +49,7 @@ const coach=createCoach({app,dock,say:x=>say(x),t:()=>g.S.t,on:()=>onMap()&&!bus
 const pilot=createPilot({panel:panelEl,mates,own:who=>own(who),play:()=>play(),land:()=>land(),next:()=>next(),draw:sec=>draw(sec),on:onMap,calm,small,say:x=>say(x),
   stopped:()=>{clearTimeout(g.timer);save();if(g.phase==="plan"){draw(.3);mates.wishes();dock.words("<b>You play again</b><span class=\"wy\">What lies on the map stays there. Change what you like, or play the decade.</span>",6000)}else{dock.gone();if(g.phase==="report"){if(small())lift("half");panel()}}}});
 // the layers of the map: people, needs, plants, wind and room, of the plan or of the Denmark that is shown
-const layers=createLayers({stage,close:ic("close",18),words:(h,ms,end)=>dock.words(h,ms,end),hush:()=>dock.gone(),signs:()=>signs(),moved:()=>{app.classList.toggle("lyr",!!layers.on);pads(small())},say:x=>say(x),x:()=>{if(g.phase==="plan"||clock)return{now:g.S,S:g.R,R:g.last,t:g.S.t};const S=other()?.S||g.S;return{now:S,S,R:S.last,t:Math.max(0,S.t-1)}}});
+const layers=createLayers({stage,close:ic("close",18),words:(h,ms,end)=>dock.words(h,ms,end),hush:()=>dock.gone(),signs:()=>signs(),moved:()=>{app.classList.toggle("lyr",!!layers.on);if(layers.on)app.classList.remove("opn");pads(small())},say:x=>say(x),x:()=>{if(g.phase==="plan"||clock)return{now:g.S,S:g.R,R:g.last,t:g.S.t};const S=other()?.S||g.S;return{now:S,S,R:S.last,t:Math.max(0,S.t-1)}}});
 // ---------- the picture of the state: bar, line of time, panel, map
 function bar(){const f=focused(q(".g-bar"));q(".g-bar").innerHTML=V.bar(other());q(".g-time").innerHTML=V.time();refocus(q(".g-bar"),f)}
 const focused=el=>el.contains(document.activeElement)?document.activeElement.dataset.f:null,refocus=(el,f)=>f&&el.querySelector(`[data-f="${f}"]`)?.focus({preventScroll:true});
@@ -135,7 +135,7 @@ let kit=null;const halt1=()=>{const c=clock;clock=null;c&&c.stop()};
 const bring=()=>kit=kit||Promise.all([import("./play.js"),new Promise(ok=>{const l=document.createElement("link");l.rel="stylesheet";l.href="assets/css/live.css";l.onload=l.onerror=ok;document.head.append(l)})]).then(x=>x[0]).catch(e=>{kit=null;throw e});
 async function live(x){
   shut();wipe({mode:"live"});g.view="map";g.phase=app.dataset.phase="live";enter();box.innerHTML="";note1.hidden=heads.hidden=doors.hidden=q(".g-out").hidden=true;app.classList.remove("seen");tipOf=-1;dock.hide();mates.stop();waits.length=0;stage.home();const my=++film;let P;try{P=await bring()}catch(e){say("The page did not arrive.");leave();return}if(!inside||my!==film)return;
-  clock=P.createPlay({app,stage,dock,small,calm,dlg,shut,show,say:x=>say(x),amount,medals,medal:k=>V.won1(k),why:v=>DO.why(v),chart:(k,el)=>k==="power"&&g.power.length&&powerChart(el),finish:()=>{halt1();finish()},
+  clock=P.createPlay({app,stage,dock,small,calm,dlg,shut,show,say:x=>say(x),amount,medals,medal:k=>V.won1(k),why:v=>DO.why(v),chart:(k,el)=>k==="power"&&g.power.length&&powerChart(el),finish:()=>{halt1();finish()},council:who=>{if(asked!==g.S.t)council([g.opt]);return own(who).then(x=>x.plan)},
     save:l=>Store.keep(g.S.t<N&&g.turns.length?{g:text(),m:"live",o:"",l}:null)});clock.open(x);
 }
 const wipe=o=>{halt1();clearTimeout(g.timer);quiet();Object.assign(g,{S:E.start(o.world||0),P:null,R:null,last:null,turns:[],said:[],power:[],gas:[],stars:[],facts:[],won:{},fresh:[],was:null,early1:false,race:null,wish:[],at:-1,tab:"homes",watch:0,sent:false,shown:false,script:null,opt:-1,who:"",mine:null,adv:{},auto:"",hand:{},...o});asked=-1;V.rest();M.calmDown();pilot.show()};

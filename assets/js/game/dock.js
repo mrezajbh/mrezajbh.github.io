@@ -7,10 +7,11 @@ import {ic} from "./icons.js";
 import {esc,amount,plus,mt,eur} from "./fmt.js";
 import {g,K,KINDS,ALL,AREA,copyP,effect} from "./state.js";
 import {minds,trio,after} from "./faces.js";
+import {LAND as GEMS} from "./land.js";
 const SHEET={h:0,w:9,r:16,i:22,f:27},CREW={crew:0,man:1,link:2,d:3};          // where the pictures of a kind begin in the sheets ways and crews
-export const pic=(p,cls="")=>p.k==="join"?`<i class="lv-t flag ${cls}" aria-hidden="true"></i>`:p.k==="pio"?`<i class="g-pi ${cls}" aria-hidden="true">${pic(B.sign(p.v))}<i>${ic("research",14)}</i></i>`:p.k==="n"?`<i class="g-tok k-${KINDS[p.v]} ${cls}" style="--i:${p.v}" aria-hidden="true"></i>`:SHEET[p.k]!==undefined?`<i class="g-way ${cls}" style="--x:${(SHEET[p.k]+p.v)%8};--y:${SHEET[p.k]+p.v>>3}" aria-hidden="true"></i>`:`<i class="g-way crw ${cls}" style="--x:${CREW[p.k]+p.v}" aria-hidden="true"></i>`;
+export const pic=(p,cls="")=>p.k==="land"?`<i class="lv-gm ${cls}" style="--i:${p.v}" aria-hidden="true"></i>`:p.k==="join"?`<i class="lv-t flag ${cls}" aria-hidden="true"></i>`:p.k==="pio"?`<i class="g-pi ${cls}" aria-hidden="true">${pic(B.sign(p.v))}<i>${ic("research",14)}</i></i>`:p.k==="n"?`<i class="g-tok k-${KINDS[p.v]} ${cls}" style="--i:${p.v}" aria-hidden="true"></i>`:SHEET[p.k]!==undefined?`<i class="g-way ${cls}" style="--x:${(SHEET[p.k]+p.v)%8};--y:${SHEET[p.k]+p.v>>3}" aria-hidden="true"></i>`:`<i class="g-way crw ${cls}" style="--x:${CREW[p.k]+p.v}" aria-hidden="true"></i>`;
 const SHORT={h:["Wood stoves","Coal stoves","Oil burners","Gas boilers","Heat pumps","District heating, coal","District heating, wood","District heating, gas","District heating, pumps"],w:["Mills and wood","Steam engines","Motors, coal steam","Motors, oil steam","Motors, gas steam","Motors, wood steam","All electric"],r:["Horses","Steam trains","Petrol cars","Petrol cars, electric trains","Electric cars","Electric cars and lorries"],i:["As built","Insulation, step 1","Insulation, step 2","Insulation, step 3","Insulation, step 4"],f:["Farms as in their time","Half the animals","Clean slurry","Clean slurry, feed, fields","Clean, half the animals"],d:["Wait","Grow one step","Grow two steps","Catch up"]};
-export const short=p=>p.k==="n"?W.PLANT[KINDS[p.v]][1]:p.k==="link"?"Cables":p.k==="crew"?"Builders":p.k==="join"?"Invite a town":p.k==="pio"?B.nameOf(p).slice(9):SHORT[p.k][p.v];
+export const short=p=>p.k==="n"?W.PLANT[KINDS[p.v]][1]:p.k==="link"?"Cables":p.k==="crew"?"Builders":p.k==="join"?"Invite a town":p.k==="land"?GEMS[p.v].name:p.k==="pio"?B.nameOf(p).slice(9):SHORT[p.k][p.v];
 const LAND=/^(forest|wet)$/;
 // a piece in a sentence: "1 GW of wind turbines at sea"
 export const phrase=(p,a,size)=>{const n=B.nameOf(p),low=n.replace(/^(?!Power-|CO)./,c=>c.toLowerCase());if(p.k==="n"){const s=B.say(p,a,size);return LAND.test(KINDS[p.v])?`${s} of ${low}`:/ of /.test(s)?`${low}, ${s}`:`${s} of ${low}`}return p.k==="d"||p.k==="join"?short(p):p.k==="crew"?p.src===undefined?"A crew of builders":"The builders of "+AREA[p.src]:n};
@@ -125,10 +126,10 @@ export function createDock(o){                                          // o.liv
   }
   const find=c=>B.cards(tab).find(p=>p.id===c.dataset.v);
   el.addEventListener("pointerdown",e=>{const c=e.target.closest(".g-card:not(.act)");if(c)start(find(c),e)});
-  // below the name of a town: its builders and what is planned there. Both can be dragged to another town; a tap takes them in the hand, and the next tap says where they go
+  // below the name of a town: its builders and what is planned there. Both can be dragged to another town; a tap takes them in the hand, and the next tap says where they go. By the clock they only show what is built
   const SIGN=".g-cr,.g-pp",sign=c=>{const a=+c.closest(".g-nm").dataset.v;return c.matches(".g-cr")?{...B.CREWS,src:a}:B.lifted(c.dataset.p,a,c.dataset.s==="1")};
-  stage.names0.addEventListener("pointerdown",e=>{const c=e.target.closest(SIGN);if(c&&!armed&&!e.button&&o.ready())start(sign(c),e,c)});
-  stage.names0.addEventListener("click",e=>{const c=e.target.closest(SIGN);if(!c||skip||armed||!o.ready())return;const p=sign(c);if(p.k==="crew"&&g.P.crew&&!g.P.crew[p.src])return;e.stopPropagation();e.preventDefault();arm(p)},true);
+  stage.names0.addEventListener("pointerdown",e=>{const c=!live()&&e.target.closest(SIGN);if(c&&!armed&&!e.button&&o.ready())start(sign(c),e,c)});
+  stage.names0.addEventListener("click",e=>{const c=!live()&&e.target.closest(SIGN);if(!c||skip||armed||!o.ready())return;const p=sign(c);if(p.k==="crew"&&g.P.crew&&!g.P.crew[p.src])return;e.stopPropagation();e.preventDefault();arm(p)},true);
   for(const n of[el,stage.names0]){n.addEventListener("touchmove",e=>{if(d&&d.on&&e.cancelable)e.preventDefault()},{passive:false});n.addEventListener("click",e=>{if(skip){e.stopPropagation();e.preventDefault()}},true);n.addEventListener("dragstart",e=>e.preventDefault());n.addEventListener("contextmenu",e=>{if(e.target.closest(".g-card,"+SIGN))e.preventDefault()})}
   return{el,draw,place,tap,hover,disarm,gone,words,change,teach,get armed(){return armed},get size(){return size},get tab(){return tab},set tab(v){tab=v;shown=""},get busy(){return!!(d&&d.on)},
     // where the dock lives: below the map on large screens, inside the sheet on small ones

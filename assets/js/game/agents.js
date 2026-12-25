@@ -28,8 +28,8 @@ export function apply(P,x){
 }
 // The best step of an agent whose own plan is Q; null when nothing of its plan helps any more. Some steps help only together (electric cars and the wind that drives them):
 // when no step alone helps but the whole plan does, the agent begins with the step that costs least on the way
-export function* move(s,P,Q,who){
-  g.S=s;g.P=P;calc();let b=null;const v0=rate(s,P,who),L1=steps(s,P,Q).slice(0,18);for(const x of L1){const v=rate(s,apply(copyP(P),x),who);if(!b||v<b.v)b={v,x};yield null}
+export function* move(s,P,Q,who,not=[]){                                    // not: what was proposed already and is not wanted
+  g.S=s;g.P=P;calc();let b=null;const v0=rate(s,P,who),L1=steps(s,P,Q).filter(x=>!not.includes(x.id)).slice(0,18);for(const x of L1){const v=rate(s,apply(copyP(P),x),who);if(!b||v<b.v)b={v,x};yield null}
   if(!b)return null;if(b.v<v0-1e-6)return{...b.x,gain:v0-b.v};const all=copyP(P);for(const x of L1)apply(all,x);return rate(s,all,who)<v0-1e-4?{...b.x,gain:0}:null;
 }
 // ---------- the mayors
@@ -53,4 +53,4 @@ export function* crews(s,P){
 }
 // ---------- the race: one of the three plays the next decade of its own game; answers the state after it and its choices as text
 export function* race(s,who){const f=search(s,null,who);let r=f.next(),b=r.value;while(!r.done){yield null;r=f.next();if(r.value)b=r.value}const P=complete(s,b,null).plan;return{S:E.step(s,P),x:encodeTurn(s,P)}}
-export const JOBS={race:m=>race(m.s,m.who),move:(m)=>move(m.s,m.P,m.Q,m.who),wish:m=>wish(m.s,m.P),crews:m=>crews(m.s,m.P)};
+export const JOBS={race:m=>race(m.s,m.who),move:m=>move(m.s,m.P,m.Q,m.who,m.not),wish:m=>wish(m.s,m.P),crews:m=>crews(m.s,m.P)};
