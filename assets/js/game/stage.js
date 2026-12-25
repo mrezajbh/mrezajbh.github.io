@@ -28,7 +28,7 @@ export function createStage(root,o){
     }
   }
   // the place that the map shows: the whole country, one town ([town, how near, more]), or a list of towns ([null, list])
-  const point=i=>map.mark?map.mark(i):map.select(i),stay=now=>{!place?map.home(now):place[0]===null?map.frame?map.frame(place[1],now):map.home(now):map.visit(place[0],place[1],now,place[2]);if(sel>=0)point(sel)};
+  const point=i=>map.mark?map.mark(i):map.select(i),stay=now=>{!place?map.home(now):place[0]==="st"?map.street(place[1],now):place[0]==="at"?map.look(...place.slice(1)):place[0]===null?map.frame?map.frame(place[1],now):map.home(now):map.visit(place[0],place[1],now,place[2]);if(sel>=0)point(sel)};
   const room=()=>map.flat?{...pads,t:pads.t+22}:pads;                  // the still map ends at the island of Bornholm: room for the name above it
   function apply(first){
     if(!map)return;map.pad(room(),first);if(!map.flat){map.free(free);map.night(night,first)}else map.night(night);
@@ -45,7 +45,8 @@ export function createStage(root,o){
     return going=(async()=>{
       if(!o.flat&&can3d())try{
         const{createWorld}=await import("./world.js");canvas.hidden=false;
-        map=await createWorld(canvas,{small:innerWidth<760,night,still:o.calm(),onSlow:()=>{lazy=true},onPick:(i,x,y)=>free&&o.onPick(i,x,y),onHover:(i,x,y)=>{tag.forEach((b,a)=>b.classList.toggle("hov",a===i));canvas.style.cursor=i>=0&&free?"pointer":"";free&&o.onHover&&o.onHover(i,x,y)},onFrame:follow,onLost:()=>{map=null;going=null;shown=null;canvas.hidden=true;root.classList.remove("live");o.flat=true;live()}});
+        map=await createWorld(canvas,{small:innerWidth<760,night,still:o.calm(),onSlow:()=>{lazy=true},onPick:(i,x,y)=>free&&o.onPick(i,x,y),onHover:(i,x,y)=>{tag.forEach((b,a)=>b.classList.toggle("hov",a===i));canvas.style.cursor=i>=0&&free?"pointer":"";free&&o.onHover&&o.onHover(i,x,y)},onFrame:follow,onLost:()=>{map=null;going=null;shown=null;canvas.hidden=true;root.classList.remove("live");o.flat=true;live()},
+          figure:n=>import("./actor.js").then(F=>F.figure(n)),onHero:id=>{free&&o.onHero&&o.onHero(id)}});
         apply(true);root.classList.add("live");o.onLive&&o.onLive(true);return map;
       }catch(e){console.warn(e);canvas.hidden=true;map=null}
       const{createFlat}=await import("./flat.js");map=createFlat(flat,{night,calm:o.calm(),onPick:(i,x,y)=>free&&o.onPick(i,x,y),onHover:(i,x,y)=>free&&o.onHover&&o.onHover(i,x,y),onFrame:follow});apply(true);root.classList.add("live","still");o.onLive&&o.onLive(false);return map;
@@ -54,14 +55,18 @@ export function createStage(root,o){
   return{live,names0:names,get map(){return map},get flat(){return!!(map&&map.flat)},
     show:(x,sec=.9)=>draw(x,o.calm()||lazy?0:sec),
     // the game by the clock: what stands today (b), and beside it as light copies what is ordered (x)
-    today(b,x,t,sec=.9){now={s:b,t,R:b.last};shown=null;if(!map)return;if(map.flat)map.show(now);else map.set(look(b,t,b.last),o.calm()||lazy?0:sec,false,x&&look({...x,clock:b.clock},t,x.last))},
+    // (more: how many models of a kind stand in a town at least, now and with what is ordered)
+    today(b,x,t,sec=.9,more=[]){now={s:b,t,R:b.last};shown=null;if(!map)return;if(map.flat)map.show(now);else map.set(look(b,t,b.last,more[0]),o.calm()||lazy?0:sec,false,x&&look({...x,clock:b.clock},t,x.last,more[1]))},
     select(i){sel=i;if(map)map.select(i);tag.forEach((b,a)=>b.classList.toggle("on",a===i));if(i>=0){place=[i,1];map&&map.visit(i,1)}},
     // the towns of a list fill the free part of the map; mark: a town is chosen, and the map stays where it is; near: a town from nearby, which stays the chosen one
     frame(l,now=false){place=[null,l];if(map){stay(now)}},mark(i){sel=i;if(map)point(i);tag.forEach((b,a)=>b.classList.toggle("on",a===i))},near(i,k){place=[i,k];if(map)map.visit(i,k)},
     home(){sel=-1;place=null;tag.forEach(b=>b.classList.remove("on"));if(map){map.select(-1);map.home()}},
     visit(i,k=1.5){sel=-1;place=[i,k];tag.forEach(b=>b.classList.remove("on"));if(map){map.select(-1);map.visit(i,k)}},
     view(i,k,more){sel=-1;place=[i,k,more];if(map){map.select(-1);map.visit(i,k,false,more)}},
-    pad(p,soft){if(soft&&map&&map.strayed)return;pads={...pads,...p};if(map){map.pad(room());stay(false)}},
+    // into the streets of a town, where its people and the persons of the game are (3D map only). slow: how fast the camera flies
+    lookAt(x,y,d){place=["at",x,y,d];if(map&&!map.flat)map.look(x,y,d)},
+    street(i,slow){sel=-1;place=["st",i];tag.forEach(b=>b.classList.remove("on"));if(map&&!map.flat){map.select(-1);map.street(i);if(slow)map.glide(slow)}},
+    pad(p,soft){if(soft&&map&&map.strayed)return;pads={...pads,...p};if(map){map.pad(room());if(!(map.strayed&&place&&(place[0]==="st"||place[0]==="at")))stay(false)}},
     // one picture of the whole country, w by h pixels, for the postcard; null where only the still map can be drawn. The view of the player comes back in the same moment
     async photo(w,h,dark){
       const m=await live();if(!m||m.flat)return null;const c=document.createElement("canvas"),css=canvas.style.cssText,goal={...m.goal},cur={...m.cur},mark=m.U.uSel.value;c.width=w;c.height=h;

@@ -602,3 +602,14 @@ html.gm-play,html.gm-play body{overflow:hidden}
 /* the veil under the text of the first page: the fields of the new picture are lighter */
 @media(min-width:1180px){.g-shade{background:linear-gradient(90deg,rgba(7,20,33,.90),rgba(7,20,33,.80) 30%,rgba(7,20,33,.62) 42%,rgba(7,20,33,.44) 50%,rgba(7,20,33,.14) 58%,rgba(7,20,33,0) 66%)}.g-hero p{max-width:30.5em}.g-hero .sm{max-width:36em}}
 @media(min-width:760px) and (max-width:1179px){.g-hero .sm{max-width:31.5em}}
+/* the persons that move (act.js): the picture under them fades when they are there */
+.g-act{position:relative;display:block;font-style:normal}.g-acv{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .28s}.g-act.on>.g-acv{opacity:1}.g-act>:not(.g-acv){transition:opacity .28s}.g-act.on>:not(.g-acv){opacity:0}
+.g-act.bust{width:var(--w,112px);height:var(--w,112px)}.g-act.full{flex:none;width:var(--w,62px);aspect-ratio:160/258}.g-act.full>.g-std{width:100%;height:100%;aspect-ratio:auto}
+.g-std{aspect-ratio:160/258}
+/* who speaks stands in the bubble and looks out of it */
+.g-bub.talk:has(>.g-act){padding-left:116px;min-height:104px;align-content:center;box-sizing:border-box}.g-bub>.g-act{--w:124px;position:absolute;left:-4px;bottom:0;-webkit-clip-path:inset(-40px 0 0 round 0 0 0 13px);clip-path:inset(-40px 0 0 round 0 0 0 13px)}
+/* the player's own person in the menu */
+.g-ysel{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 16px;align-items:end}.g-ysel>.g-act{--w:92px}.g-ysel .g-yous{grid-template-columns:repeat(auto-fill,minmax(44px,1fr))}
+@media(min-width:760px){.g-cast.g-act{position:absolute}.g-hero .g-go{max-width:min(620px,47%)}}@media(min-width:760px) and (max-width:1100px) and (orientation:portrait){.g-hero .g-go{max-width:none}}.g-cast.g-act>.g-acv{pointer-events:auto}.g-cast picture{display:block}
+@media(max-width:759px){.g-bub.talk:has(>.g-act){padding-left:102px;min-height:98px}.g-bub>.g-act{--w:112px;left:-6px}}
+@media(prefers-reduced-motion:reduce){.g-acv,.g-act>:not(.g-acv){transition:none}}

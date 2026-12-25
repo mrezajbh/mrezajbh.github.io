@@ -1,6 +1,6 @@
 // The foreman shows a new player the first steps, one at a time: a piece on the map, the faces of the advisers, the money, the button to play, and in a later decade the builders.
 // Each step comes once. Where the player stands is kept in this browser, and "No more tips" ends it.
-import {face,speak} from "./cast.js";
+import {face,speak,speaker} from "./cast.js";
 import {star} from "./faces.js";
 const KEY="game1-coach",END=9,year=t=>1850+10*t;
 // what the foreman says, and what a ring points at meanwhile (the first of them that can be seen)
@@ -23,7 +23,7 @@ export function createCoach(o){                                         // o: ap
     const x=STEPS[at](o.t());shown=at;if(!x.ring){o.dock.teach(html(x));o.say("Foreman: "+x.text);return}
     if(at===4)o.people();o.dock.words(html(x),0,off);point(x.ring);clearInterval(tick);tick=setInterval(()=>point(x.ring),250);speak(q(".g-bub .g-fg"),2200);o.say("Foreman: "+x.text);
   }
-  const html=x=>`${face("foreman",at===3?"glad":"calm")}<b>Foreman</b><span class="am">${x.text}</span>${x.faces?`<span class="g-cf">${["treasurer","engineer","forester"].map((w,i)=>`<i class="g-hd">${face(w,["glad","calm","sad"][i])}${star(!i)}</i>`).join("")}</span>`:""}${x.on?`<span class="r"><button type="button" class="g-b" data-do="coach" data-v="on" data-f="cogo">${x.on}</button><button type="button" class="g-lnk" data-do="coach" data-v="off" data-f="cono">No more tips</button></span>`:""}`;
+  const html=x=>`${speaker("foreman",at===3?"glad":"calm")}<b>Foreman</b><span class="am">${x.text}</span>${x.faces?`<span class="g-cf">${["treasurer","engineer","forester"].map((w,i)=>`<i class="g-hd">${face(w,["glad","calm","sad"][i])}${star(!i)}</i>`).join("")}</span>`:""}${x.on?`<span class="r"><button type="button" class="g-b" data-do="coach" data-v="on" data-f="cogo">${x.on}</button><button type="button" class="g-lnk" data-do="coach" data-v="off" data-f="cono">No more tips</button></span>`:""}`;
   return{
     // plan: a plan is open; change: the player has placed a piece; crew: has moved a crew; play: plays the decade
     see(what){

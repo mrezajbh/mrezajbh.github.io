@@ -6,7 +6,7 @@ import {phrase} from "./dock.js";
 import {ic} from "./icons.js";
 import {esc,amount,plus,mt,eur,sum} from "./fmt.js";
 import * as E from "./engine.js";
-import {face,speak} from "./cast.js";
+import {face,speaker,speak} from "./cast.js";
 import * as W from "./names.js";
 import {g,A,ALL,AREA,KINDS,copyP,halts} from "./state.js";
 export const NAME={treasurer:"Treasurer",engineer:"Engineer",forester:"Forester",foreman:"Foreman"};
@@ -19,7 +19,7 @@ export function told(x,t=g.S.t){
 export function createMates(o){                                         // o: dock, stage, change, draw, say, calm, small, app, council (asks for the plans of the three), on (is the plan open?), panel
   const{dock,stage}=o;let n=0,skip=false,later=0;
   // who: an adviser, the foreman, "" for the player, or [town, decade] for a mayor; look: the mood of the face
-  const talk=(who,name,text,fx="",buttons="",ms=0,look="calm")=>{dock.words(`${face(who,look)}<b>${esc(name)}</b><span class="am">${text}</span>${fx?`<span class="fx">${fx}</span>`:""}${buttons?`<span class="r">${buttons}</span>`:""}`,ms);if(look!=="think")speak(o.app.querySelector(".g-bub .g-fg"),Math.min(2200,500+28*text.length))};
+  const talk=(who,name,text,fx="",buttons="",ms=0,look="calm")=>{dock.words(`${speaker(who,look)}<b>${esc(name)}</b><span class="am">${text}</span>${fx?`<span class="fx">${fx}</span>`:""}${buttons?`<span class="r">${buttons}</span>`:""}`,ms);if(look!=="think")speak(o.app.querySelector(".g-bub .g-fg"),Math.min(2200,500+28*text.length))};
   // carries one step to the map: the piece flies to the largest town that gets it, then it stands everywhere
   async function carry(who,x,ms,doIt,on=()=>true){
     const p=B.parse(x.id),big=x.areas.length?x.areas.slice().sort((a,b)=>p.k==="n"&&x.n?x.n[x.areas.indexOf(b)]*E.unitOf(p.v,b,g.S.t)-x.n[x.areas.indexOf(a)]*E.unitOf(p.v,a,g.S.t):E.PEOPLE[b][g.S.t]-E.PEOPLE[a][g.S.t])[0]:-1,r=dock.el.getBoundingClientRect(),x0=r.left+r.width*.5,y0=r.top+10;

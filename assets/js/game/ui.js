@@ -135,7 +135,7 @@ let kit=null;const halt1=()=>{const c=clock;clock=null;c&&c.stop()};
 const bring=()=>kit=kit||Promise.all([import("./play.js"),new Promise(ok=>{const l=document.createElement("link");l.rel="stylesheet";l.href="assets/css/live.css";l.onload=l.onerror=ok;document.head.append(l)})]).then(x=>x[0]).catch(e=>{kit=null;throw e});
 async function live(x){
   shut();wipe({mode:"live"});g.view="map";g.phase=app.dataset.phase="live";enter();box.innerHTML="";note1.hidden=heads.hidden=doors.hidden=q(".g-out").hidden=true;app.classList.remove("seen");tipOf=-1;dock.hide();mates.stop();waits.length=0;stage.home();const my=++film;let P;try{P=await bring()}catch(e){say("The page did not arrive.");leave();return}if(!inside||my!==film)return;
-  clock=P.createPlay({app,stage,dock,small,calm,dlg,shut,show,say:x=>say(x),amount,medals,medal:k=>V.won1(k),why:v=>DO.why(v),chart:(k,el)=>k==="power"&&g.power.length&&powerChart(el),finish:()=>{halt1();finish()},council:who=>{if(asked!==g.S.t)council([g.opt]);return own(who).then(x=>x.plan)},
+  clock=P.createPlay({app,stage,dock,small,calm,dlg,shut,show,dark:x=>{stage.night(x);nightButton()},say:x=>say(x),amount,medals,medal:k=>V.won1(k),why:v=>DO.why(v),chart:(k,el)=>k==="power"&&g.power.length&&powerChart(el),finish:()=>{halt1();finish()},council:who=>{if(asked!==g.S.t)council([g.opt]);return own(who).then(x=>x.plan)},
     save:l=>Store.keep(g.S.t<N&&g.turns.length?{g:text(),m:"live",o:"",l}:null)});clock.open(x);
 }
 const wipe=o=>{halt1();clearTimeout(g.timer);quiet();Object.assign(g,{S:E.start(o.world||0),P:null,R:null,last:null,turns:[],said:[],power:[],gas:[],stars:[],facts:[],won:{},fresh:[],was:null,early1:false,race:null,wish:[],at:-1,tab:"homes",watch:0,sent:false,shown:false,script:null,opt:-1,who:"",mine:null,adv:{},auto:"",hand:{},...o});asked=-1;V.rest();M.calmDown();pilot.show()};
@@ -272,7 +272,7 @@ const DO={
   close:()=>{if(history.state&&history.state.gm)history.back();else leave()},shut,
   menu:()=>show(V.menu(plain()),"menu"),chest:()=>show(V.chest(),"chest"),how,desk,read:v=>show(V.old(+v),"read"),why:v=>{show(V.why(v),"why");const el=q(".g-chs",dlg);if(g.S.log.length||v==="town")WHY[v](el)},
   mode:v=>{shut();g.mode=v;g.said.length=g.turns.length;save();next()},still:()=>{try{plain()?localStorage.removeItem("game1-map"):localStorage.setItem("game1-map","still")}catch(e){}location.reload()},
-  night:()=>{stage.night(!stage.dark);nightButton()},near:()=>stage.zoom(.72),far:()=>stage.zoom(1.38),whole:()=>{if(clock){clock.whole();return}tipOf=-1;if(g.phase==="plan"&&g.at>=0)pick(-1);else{stage.home();tip()}},
+  night:()=>{stage.night(!stage.dark);nightButton();if(clock)clock.night(stage.dark)},near:()=>stage.zoom(.72),far:()=>stage.zoom(1.38),whole:()=>{if(clock){clock.whole();return}tipOf=-1;if(g.phase==="plan"&&g.at>=0)pick(-1);else{stage.home();tip()}},
   pick:v=>{g.opt=+v;g.who="";g.mine=null;hurry(+v);if(small())lift("full");stage.home();toCouncil();say(`You chose: ${options(g.S)[g.opt].n}.`)},
   unpick:()=>{g.P=g.R=g.last=null;g.who="";g.mine=null;turnTo("letter");const a=q(".g-ask",box);a&&a.scrollIntoView({block:"start"});q(`[data-f="pick${g.opt}"]`,box)?.focus({preventScroll:true})},
   // a plan of the council is laid out on the map; with the list of controls it is taken as before
@@ -319,9 +319,11 @@ app.addEventListener("keydown",e=>{
 });
 addEventListener("keydown",e=>{if(clock&&inside&&e.target===document.body)clock.key(e)});          // after a touch of the map nothing has the focus
 const nightButton=()=>{app.classList.toggle("dim",stage.dark);const b=q('.g-mapb [data-do="night"]');b.innerHTML=ic(stage.dark?"sun":"moon",20);b.setAttribute("aria-label",stage.dark?"Show the map by day":"Show the map by night");b.title=b.getAttribute("aria-label")};
-const theme=()=>{stage.night(dark());nightButton();if(inside)panel()};addEventListener("themechange",theme);matchMedia("(prefers-color-scheme: dark)").addEventListener("change",theme);
+const theme=()=>{if(clock)return;stage.night(dark());nightButton();if(inside)panel()};addEventListener("themechange",theme);matchMedia("(prefers-color-scheme: dark)").addEventListener("change",theme);
 new ResizeObserver(()=>pads()).observe(app);
 F.alive(app,calm);
+// the persons that move come after everything else on the page: not on a slow or dear line, not with a still map, not when the visitor asks for less motion
+const moving=()=>!calm()&&!plain()&&!navigator.connection?.saveData;if(moving())(document.readyState==="complete"?Promise.resolve():new Promise(ok=>addEventListener("load",ok,{once:true}))).then(()=>rest(350)).then(()=>idle()).then(()=>import("./act.js")).then(x=>{x.start(app,{on:moving,calm});F.enliven(x)}).catch(()=>{});
 
 // the figures one can be, on the first page and in the menu
 const yous=()=>{for(const e of Q(".g-yous")){const f=focused(e);e.innerHTML=V.figures();refocus(e,f)}};
