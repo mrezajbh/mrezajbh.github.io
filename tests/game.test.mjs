@@ -63,7 +63,7 @@ test("the program that learns plays every game again, counts doubles once and re
   const {R, games} = study(list), own = P.filter(p => C.split(p.text).turns.some(x => x[0] !== "~")).length;
   assert.equal(R.games, own + 1); assert.equal(R.doubles, 1); assert.equal(R.refused, 4); assert.equal(R.empty, 1 + 12 - own);
   for (const [i, g] of games.entries()) { const r = E.result(P.find(p => p.text === g.g)?.s || C.replay(g.g)); assert.equal(g.out[0], r.deg); assert.equal(g.out[1], r.wel); assert.equal(g.out[2], r.net); assert.equal(g.row.length, FULL.length); assert.ok(g.row.every(Number.isFinite), "row " + i); }
-  assert.equal(sum(R.warm.n), R.games); assert.equal(R.model, null); assert.equal(table(games).trim().split("\n").length, R.games + 1); assert.equal(table(games).split("\n")[0].split(",").length, 3 + OUT.length + FULL.length);
+  assert.equal(sum(R.warm.n), R.games); assert.equal(R.model, null); assert.equal(table(games).trim().split("\n").length, R.games + 1); assert.equal(table(games).split("\n")[0].split(",").length, 4 + OUT.length + FULL.length);
 });
 test("shares in the description of a game stay between 0 and 1", () => {
   const {games} = study(played().map((p, i) => ({id: "g" + i, v: C.VERSION, g: p.text})));

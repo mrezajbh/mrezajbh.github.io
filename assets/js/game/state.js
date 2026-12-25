@@ -9,7 +9,7 @@ export const {N,A,KINDS,NK,TECH,TI,REQ}=E,{K,ALL}=L,AREA=G.areas.map(a=>a.name);
 // auto: the agent that plays on by itself (pilot.js); hand: who has played a decade in the place of the player; facts, rfacts: what the medals look at, in this game and in the real Denmark; won: the medals of this game; fresh: those that are new in the cabinet;
 // phase: intro, letter, council, plan, run, report, end; mode: story or engineer; opt: the choice of the letter; who: the adviser whose plan is taken
 export const g={S:E.start(),P:null,R:null,last:null,turns:[],power:[],gas:[],undo:[],stars:[],helped:false,at:-1,tab:"homes",view:"map",phase:"intro",mode:"story",opt:-1,who:"",own:false,said:[],adv:{},watch:0,sent:false,shown:false,path:[],degs:[],rstars:[],real:0,realIn:0,race:null,seen:"",wish:[],auto:"",hand:{},facts:[],rfacts:[],won:{},fresh:[]};
-export const copyP=P=>({...P,h:P.h.slice(),w:P.w.slice(),r:P.r.slice(),i:P.i.slice(),d:P.d.slice(),f:P.f.slice(),link:P.link.slice(),n:P.n.slice(),...(P.crew?{crew:P.crew.slice()}:{})});
+export const copyP=P=>({...P,h:P.h.slice(),w:P.w.slice(),r:P.r.slice(),i:P.i.slice(),d:P.d.slice(),f:P.f.slice(),link:P.link.slice(),n:P.n.slice(),...(P.crew?{crew:P.crew.slice()}:{}),...(P.at?{at:P.at.slice()}:{})});
 export const people=t=>E.PEOPLE.map(p=>p[t]),trial=P=>E.step(g.S,P),scope=()=>g.at<0?ALL:[g.at],open=(k,know)=>scope().some(a=>E.unitOf(k,a,g.S.t)>0&&E.NEEDOF(k,a).every(i=>know[i]));
 // can this kind stand in area a now, or does it stand there already?
 export const may=(k,a)=>E.unitOf(k,a,g.S.t)>0&&(E.NEEDOF(k,a).every(i=>g.last.known[i])||E.standing(g.S,k,a,g.S.t)>0);

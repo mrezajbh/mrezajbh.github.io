@@ -27,10 +27,12 @@ export function createStage(root,o){
       if(m!==how[i]){how[i]=m;tag[i].classList.toggle("cut",m===CUT);tag[i].classList.toggle("bare",m===BARE);stand(api,i)}
     }
   }
+  // the place that the map shows: the whole country, one town ([town, how near, more]), or a list of towns ([null, list])
+  const point=i=>map.mark?map.mark(i):map.select(i),stay=now=>{!place?map.home(now):place[0]===null?map.frame?map.frame(place[1],now):map.home(now):map.visit(place[0],place[1],now,place[2]);if(sel>=0)point(sel)};
   const room=()=>map.flat?{...pads,t:pads.t+22}:pads;                  // the still map ends at the island of Bornholm: room for the name above it
   function apply(first){
     if(!map)return;map.pad(room(),first);if(!map.flat){map.free(free);map.night(night,first)}else map.night(night);
-    if(now)draw(now,0);if(sel>=0){map.select(sel)}place?map.visit(place[0],place[1],first,place[2]):map.home(first);
+    if(now)draw(now,0);stay(first);
   }
   // a plan (x.before = the state it starts from) stands on the map as light copies beside what is there already; x.crews: how soon the builders of a town are ready
   function draw(x,sec){
@@ -51,11 +53,15 @@ export function createStage(root,o){
   }
   return{live,names0:names,get map(){return map},get flat(){return!!(map&&map.flat)},
     show:(x,sec=.9)=>draw(x,o.calm()||lazy?0:sec),
+    // the game by the clock: what stands today (b), and beside it as light copies what is ordered (x)
+    today(b,x,t,sec=.9){now={s:b,t,R:b.last};shown=null;if(!map)return;if(map.flat)map.show(now);else map.set(look(b,t,b.last),o.calm()||lazy?0:sec,false,x&&look({...x,clock:b.clock},t,x.last))},
     select(i){sel=i;if(map)map.select(i);tag.forEach((b,a)=>b.classList.toggle("on",a===i));if(i>=0){place=[i,1];map&&map.visit(i,1)}},
+    // the towns of a list fill the free part of the map; mark: a town is chosen, and the map stays where it is; near: a town from nearby, which stays the chosen one
+    frame(l,now=false){place=[null,l];if(map){stay(now)}},mark(i){sel=i;if(map)point(i);tag.forEach((b,a)=>b.classList.toggle("on",a===i))},near(i,k){place=[i,k];if(map)map.visit(i,k)},
     home(){sel=-1;place=null;tag.forEach(b=>b.classList.remove("on"));if(map){map.select(-1);map.home()}},
     visit(i,k=1.5){sel=-1;place=[i,k];tag.forEach(b=>b.classList.remove("on"));if(map){map.select(-1);map.visit(i,k)}},
     view(i,k,more){sel=-1;place=[i,k,more];if(map){map.select(-1);map.visit(i,k,false,more)}},
-    pad(p,soft){if(soft&&map&&map.strayed)return;pads={...pads,...p};if(map){map.pad(room());place?map.visit(place[0],place[1],false,place[2]):map.home()}},
+    pad(p,soft){if(soft&&map&&map.strayed)return;pads={...pads,...p};if(map){map.pad(room());stay(false)}},
     // one picture of the whole country, w by h pixels, for the postcard; null where only the still map can be drawn. The view of the player comes back in the same moment
     async photo(w,h,dark){
       const m=await live();if(!m||m.flat)return null;const c=document.createElement("canvas"),css=canvas.style.cssText,goal={...m.goal},cur={...m.cur},mark=m.U.uSel.value;c.width=w;c.height=h;
@@ -73,6 +79,6 @@ export function createStage(root,o){
     below(L,mode){names.classList.toggle("crews",!!mode);tag.forEach((b,i)=>{const e=subs[i],h=L?L[i]:"";if(e.dataset.h!==h){e.dataset.h=h;e.innerHTML=h;wide=null}});if(!wide&&map){seen=0;follow(map)}},
     pop(i,html,cls=""){const e=document.createElement("span");e.className="g-up "+cls;e.innerHTML=html;tag[i].append(e);setTimeout(()=>e.remove(),o.calm()?1800:2300)},
     // what the names say: for each area {stop, say}
-    names(L){state=L;tag.forEach((b,i)=>{const x=L[i]||{};b.classList.toggle("stop",!!x.stop);b.setAttribute("aria-label",x.say||AREA[i]);b.title=x.say||AREA[i];b.setAttribute("aria-pressed",i===sel)})},
+    names(L){state=L;tag.forEach((b,i)=>{const x=L[i]||{};b.classList.toggle("stop",!!x.stop);b.classList.toggle("lv-far",!!x.out);b.setAttribute("aria-label",x.say||AREA[i]);b.title=x.say||AREA[i];b.setAttribute("aria-pressed",i===sel)})},
     rise(L){if(o.calm())return;tag.forEach((b,i)=>{const d=L[i];if(!d)return;const e=document.createElement("span");e.className="g-up"+(d<0?" dn":"");e.textContent=(d>0?"+":"−")+Math.abs(d)+" years";b.append(e);setTimeout(()=>e.remove(),2300)})}};
 }

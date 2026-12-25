@@ -1,10 +1,11 @@
 // The living map of the game "Mill to Molecule": Denmark as a 3D model with sea, light and weather.
 // The land follows the height data (drawn 20 times too high), the towns, plants, lines and ships are drawings of the state of the game.
 // Bundled by esbuild into assets/js/game/world.js (see README). Data: assets/models/denmark-2.bin, assets/img/game/world/*.
-import {WebGLRenderer,Scene,PerspectiveCamera,Matrix4,Vector2,Vector3,Vector4,BufferGeometry,InstancedBufferGeometry,BufferAttribute,InstancedBufferAttribute,DynamicDrawUsage,RawShaderMaterial,GLSL3,Mesh,LineSegments,Texture,DataTexture,WebGLRenderTarget,DepthTexture,RedFormat,RGBAFormat,FloatType,UnsignedByteType,UnsignedShortType,NearestFilter,LinearFilter,LinearMipmapLinearFilter,RepeatWrapping,LessEqualCompare,LinearSRGBColorSpace,NoColorSpace,CustomBlending,OneFactor,OneMinusSrcAlphaFactor,DoubleSide,FrontSide,Sphere} from "three";
+import {WebGLRenderer,Scene,PerspectiveCamera,Matrix4,Vector2,Vector3,Vector4,BufferGeometry,InstancedBufferGeometry,BufferAttribute,InstancedBufferAttribute,DynamicDrawUsage,RawShaderMaterial,GLSL3,Mesh,LineSegments,Texture,DataTexture,WebGLRenderTarget,DepthTexture,RedFormat,RGFormat,RGBAFormat,FloatType,UnsignedByteType,UnsignedShortType,NearestFilter,LinearFilter,LinearMipmapLinearFilter,RepeatWrapping,LessEqualCompare,LinearSRGBColorSpace,NoColorSpace,CustomBlending,OneFactor,OneMinusSrcAlphaFactor,DoubleSide,FrontSide,Sphere} from "three";
 import * as S from "./shaders.js";
 import {compose,rand,blocksOf,CARS,WHITE} from "./town.js";
 import {figures,sizeOf,walkers,placeOf} from "./folk.js";
+import {createRealm,createRoutes,RW,RH} from "./realm.js";
 const asset=p=>new URL("../../"+p,import.meta.url).href;
 const lerp=(a,b,t)=>a+(b-a)*t,clamp=(x,a,b)=>x<a?a:x>b?b:x,sm=(a,b,x)=>{const t=clamp((x-a)/(b-a),0,1);return t*t*(3-2*t)};
 
@@ -34,7 +35,7 @@ export async function createWorld(canvas,o={}){
   const R=new WebGLRenderer({canvas,antialias:true,alpha:false,powerPreference:"high-performance",stencil:false});R.outputColorSpace=LinearSRGBColorSpace;R.autoClear=true;R.setClearColor(0x9fc4d6,1);R.info.autoReset=true;R.sortObjects=true;
   const gl=R.getContext(),map={...H.map,hub:{}};for(const k in H.models)if(H.models[k].hub)map.hub[k]=H.models[k].hub;map.ccs=[[-118,96],[-150,30],[-96,150]];
   const v3=a=>new Vector3(...a),U={uT:{value:0},uMix:{value:o.night?1:0},uPx:{value:1},uSun:{value:v3(DAY.sun).normalize()},uSunC:{value:v3(DAY.sunC)},uSkyC:{value:v3(DAY.sky)},uGndC:{value:v3(DAY.gnd)},uHaze:{value:v3(DAY.haze)},uEye:{value:new Vector3()},uFog:{value:new Vector2(300,900)},uShF:{value:new Matrix4()},uShN:{value:new Matrix4()},uShP:{value:new Vector4(1/2048,0,.0009,.12)},uMapF:{value:null},uMapN:{value:null},uCloud:{value:CC.map(()=>new Vector4())},uVP:{value:new Matrix4()},uLight:{value:new Float32Array(14)},uRight:{value:new Vector3()},uUp:{value:new Vector3()},uWind:{value:new Vector2(.94,-.34)},
-    uScale:{value:new Vector3(450,450,8)},uBox:{value:new Vector4(-190,-172,200,205)},uBoxS:{value:new Vector4(-430,-330,440,232)},uSel:{value:0},uFar:{value:0},uTown:{value:map.towns.map(t=>new Vector4(t.c[0]/100,t.c[1]/100,4,0))},uFrame:{value:new Vector4(...map.frame.map(x=>x/100))},uWay:{value:Array.from({length:15},()=>new Vector4())},uLink:{value:new Float32Array(32)},uFlow:{value:new Float32Array(32)},uCl:{value:1},uLev:{value:new Float32Array(13).fill(-1)},uPaint:{value:0},uHov:{value:-1}};
+    uScale:{value:new Vector3(450,450,8)},uBox:{value:new Vector4(-190,-172,200,205)},uBoxS:{value:new Vector4(-430,-330,440,232)},uSel:{value:0},uFar:{value:0},uTown:{value:map.towns.map(t=>new Vector4(t.c[0]/100,t.c[1]/100,4,0))},uFrame:{value:new Vector4(...map.frame.map(x=>x/100))},uWay:{value:Array.from({length:15},()=>new Vector4())},uLink:{value:new Float32Array(32)},uFlow:{value:new Float32Array(32)},uCl:{value:1},uLev:{value:new Float32Array(13).fill(-1)},uPaint:{value:0},uHov:{value:-1},uReal:{value:0},uRealK:{value:1}};
   const tex=(im,f,mip,gen)=>{const t=new Texture(im);t.format=f;t.flipY=false;t.colorSpace=NoColorSpace;t.minFilter=mip?LinearMipmapLinearFilter:LinearFilter;t.magFilter=LinearFilter;t.generateMipmaps=!!mip;t.anisotropy=small?2:4;t.needsUpdate=true;return t};
   U.uMask={value:tex(mask,RedFormat,true)};U.uBase={value:tex(base,RGBAFormat,true)};U.uSea={value:tex(sea,RedFormat,false)};
   const P=new Float32Array(64*4);H.pal.forEach((h,i)=>P.set([...lin(h),1],i*4));const pt=new DataTexture(P,64,1,RGBAFormat,FloatType);pt.needsUpdate=true;U.uPal={value:pt};
@@ -46,6 +47,7 @@ export async function createWorld(canvas,o={}){
   U.uTile={value:bake(S.TILEF,1024)};U.uWave={value:bake(S.WAVEF,512)};
   const SW=512,SH=Math.round(512*377/390),selD=new Uint8Array(SW*SH),selT=new DataTexture(selD,SW,SH,RedFormat,UnsignedByteType);selT.minFilter=selT.magFilter=LinearFilter;selT.unpackAlignment=1;selT.needsUpdate=true;U.uSelT={value:selT};
   const AW=1024,AH=990,areaD=new Uint8Array(AW*AH),areaT=new DataTexture(areaD,AW,AH,RedFormat,UnsignedByteType);areaT.minFilter=areaT.magFilter=NearestFilter;areaT.unpackAlignment=1;U.uAreaT={value:areaT};let areaOn=false;
+  const realmD=new Uint8Array(RW*RH*2),realmT=new DataTexture(realmD,RW,RH,RGFormat,UnsignedByteType);realmT.minFilter=realmT.magFilter=LinearFilter;realmT.unpackAlignment=1;realmT.needsUpdate=true;U.uRealT={value:realmT};U.uRealG={value:0};
   function areaMap(){                                               // which area each point of the map belongs to; drawn once, when it is first needed
     if(areaOn)return;areaOn=true;map.areas.forEach((L,i)=>{for(const p of L)for(let r=0;r<AH;r++){const y=205-(r+.5)/AH*377,X=[];for(let a=0,n=p.length/2,b=n-1;a<n;b=a++){const y0=p[2*b+1]/10,y1=p[2*a+1]/10;if((y0>y)!==(y1>y))X.push((p[2*b]+(p[2*a]-p[2*b])*(y-y0)/(y1-y0))/10)}X.sort((a,b)=>a-b);
       for(let k=0;k+1<X.length;k+=2)for(let c=Math.max(0,Math.ceil((X[k]+190)/390*AW-.5));c<=Math.min(AW-1,Math.floor((X[k+1]+190)/390*AW-.5));c++)areaD[r*AW+c]=i+1}});areaT.needsUpdate=true}
@@ -119,15 +121,17 @@ export async function createWorld(canvas,o={}){
   }
   // ---------- the state: what stands, what comes, what goes
   const items=new Map(),plotI=new Map();let dying=[],src=[],glows=[],view=null,moving=[];
-  // plan: what the state before did not have stands as a light copy until a state without plan is set. pace: for each area the part of the time after which its new things stand
+  // plan: what the state before did not have stands as a light copy until a state without plan is set. more: a second look whose plants stand as light copies beside those of v (the game by the clock). pace: for each area the part of the time after which its new things stand
   let fixed=new Set();const PLANT=/^(coal|gasst|woodst|oilst|electro|efuel|battery|ammonia|h2st|capture|dac|nuclear|abroad|solheat|geo|soec|char|wet|net|mills?|wmw?|hy|bio|pv|w[tb]|o[tb]|wo|ccs)(\d+)/;
-  function set(v,sec=0,plan=false){
+  function set(v,sec=0,plan=false,more=null){
     const now=U.uT.value,c=compose(map,v,small),seen=new Set(),life=k=>{if(!sec)return-9;const r=rand(k.length*31+k.charCodeAt(k.length-1)*7+k.charCodeAt(1)*13+k.charCodeAt(k.length>>1)*17,5),m=v.pace&&PLANT.exec(k);return now+.1+(m&&m[1]!=="ccs"?v.pace[+m[2]]*(.15+.85*r):r)*sec};
     for(const x of c.out){seen.add(x.key);const y=items.get(x.key);if(y&&y.m===x.m&&Math.hypot(y.x-x.x,y.y-x.y)<.02){y.s=x.s;y.a=x.a;y.A=x.A;y.B=x.B;if(!plan&&y.t1<0){y.t0=life(x.key);if(!sec)y.t1=0}continue}
       if(plan&&PLANT.test(x.key)&&!fixed.has(x.key)){if(y){y.t1=.001;dying.push(y)}items.set(x.key,{...x,t0:1e9,t1:-(sec?now+2:2)});continue}
       const t0=life(x.key);if(y){y.t1=sec?t0:.001;dying.push(y)}items.set(x.key,{...x,t0,t1:0})}
+    if(!plan)fixed=new Set(seen);
+    if(more)for(const x of compose(map,more,small).out)if(PLANT.test(x.key)&&!seen.has(x.key)){seen.add(x.key);const y=items.get(x.key);if(y&&y.t1<0){y.x=x.x;y.y=x.y;y.z=x.z;y.s=x.s;continue}if(y){y.t1=.001;dying.push(y)}items.set(x.key,{...x,t0:1e9,t1:-(sec?now+2:2)})}
     for(const[k,y]of items)if(!seen.has(k)){if(sec){if(y.t1<0)y.t0=-9;y.t1=y.t1<0||plan?now+.02:life(k);dying.push(y)}items.delete(k)}
-    if(!plan)fixed=new Set(items.keys());works=plan||sec?sites():[];
+    works=plan||sec||more?sites():[];
     dying=sec?dying.filter(y=>y.t1>now-1):[];
     const ps=new Set();for(const p of c.plots){ps.add(p.key);const y=plotI.get(p.key);if(y)Object.assign(y,p);else plotI.set(p.key,{...p,t0:sec?life(p.key)*1-.1:-9})}for(const k of plotI.keys())if(!ps.has(k))plotI.delete(k);
     view=v;src=c.smoke;glows=c.glow;
@@ -178,7 +182,7 @@ export async function createWorld(canvas,o={}){
       push(l,q[0],q[1],q[2],x.k,q[3]+(d<0?Math.PI:0),-9,0,x.c||WHITE,WHITE,13,.5);
       if(x.train){const wl=lists["$"+(x.m==="loco"?"wagon":"etrain")],st=x.m==="loco"?.60:1.2;for(let j=1;j<x.train;j++){const r=spot(x.p,x.s-d*j*st*x.k,0);wl&&push(wl,r[0],r[1],r[2],x.k,r[3]+(d<0?Math.PI:0)+(x.m==="etrain"?Math.PI:0),-9,0,x.m==="loco"?wag[j%4]:WHITE,WHITE,13,.5)}}
     }
-    people();carry(dt);for(const n in lists)if(lists[n].dyn)flush(lists[n]);
+    people();crewsNow();carry(dt);for(const n in lists)if(lists[n].dyn)flush(lists[n]);
   }
   const turn=(a,b,k)=>{let d=(b-a+Math.PI*3)%(Math.PI*2)-Math.PI;return a+d*Math.min(1,k)};
   // ---------- people: who walks in the town in view, and the builders and cranes beside what is planned
@@ -208,6 +212,32 @@ export async function createWorld(canvas,o={}){
     const c=Math.cos(yaw),n=Math.sin(yaw);for(const p of h.P){const l=lists["h$"+p.m];if(l&&l.c<l.cap)push(l,x+(p.x*c-p.y*n)*s,y+(p.x*n+p.y*c)*s,z+p.z*s,s*p.s,yaw,-9,0,WHITE,WHITE,13,.5)}
     if(r>.05)push(dyn("ring",2),x,y,.95,r,0,-9,0,WHITE,WHITE,13,.5);
   }
+  // ---------- the game by the clock: the realm of the player, and its crews as pieces that are seen from afar
+  let field=null,realGoal=0,realKey="",ahead=["",null],routes=null,team=null;
+  const plan13=J=>Array.from(J,x=>x?1:0).join("");
+  function fieldOf(J){const k=plan13(J);if(ahead[0]!==k){areaMap();field=field||createRealm(areaD,AW,AH,A["nb.P"],A["nb.I"]);ahead=[k,field(J)]}return ahead[1]}
+  function realm(J,now){                                           // J: for each town whether it belongs to the player; null: the border goes away
+    if(!J){realGoal=0;realKey="";if(now)U.uReal.value=0;ask();return}const k=plan13(J);if(k===realKey)return;const f=fieldOf(J),first=!realKey||now;U.uRealG.value=[...realKey].some((x,i)=>x==="1"&&k[i]==="0")?1:0;realKey=k;
+    for(let i=0;i<f.length;i++){realmD[2*i]=first?f[i]:realmD[2*i+1];realmD[2*i+1]=f[i]}realmT.needsUpdate=true;U.uRealK.value=first?1:0;realGoal=1;if(now)U.uReal.value=1;ask();
+  }
+  const TALL={},dims=m=>TALL[m]=TALL[m]||sizeOf(H,A,m);
+  // where the crews of a town stand: on its own land, outside its houses, seen from afar and from near
+  const SIDE=[],sideOf=i=>{if(SIDE[i]!==undefined)return SIDE[i];const t=map.towns[i],R=U.uTown.value[i].z-1.5;let b=-.52,best=-1;for(const w of[-.52,-.95,-.1,-1.4,.3,-1.9,-2.4,-2.9,3])for(const f of[1]){let n=0;for(const[k,d]of[[1.9,.6],[1.9,2],[1,.6],[1.9,3.4]])if(inArea(t.c[0]/100+(R*k+d)*Math.cos(w),t.c[1]/100+(R*k+d)*Math.sin(w))===i)n+=f;if(n>best){best=n;b=w}}return SIDE[i]=b};
+  function crewsNow(){
+    if(!team)return;const T=U.uT.value,at={},tan=2*Math.tan(cam.fov*Math.PI/360)/Ht;
+    for(const c of team){
+      if(c.state==="go"&&c.a!==c.b){
+        const R=(routes=routes||createRoutes(map,path))(c.a,c.b);let s=clamp(c.f,0,1)*R.len,leg=R.L[R.L.length-1];for(const l of R.L){if(s<=l.p.len){leg=l;break}s-=l.p.len}
+        const q=spot(leg.p,leg.back?leg.p.len-s:s,0),wet=leg.sea||q[4],m=wet?view.t<3?"sailship":"steamship":c.kind===2?"lorry":c.kind===1?"loco":"cart",u=tan*Math.hypot(cam.position.x-q[0],cam.position.y-q[1],cam.position.z),k=Math.max(wet?1:c.kind===1?1.35:1.8,(wet?small?26:32:c.kind===1?small?17:22:small?25:32)*u/(2*dims(m)[1]));
+        const yaw=c.yaw=turn(c.yaw??q[3]+(leg.back?Math.PI:0),q[3]+(leg.back?Math.PI:0),.14);push(dyn(m,40),q[0],q[1],wet?0:q[2],k,yaw,-9,0,m==="lorry"?CARS[6]:WHITE,WHITE,13,.5);
+        let on=[q[0],q[1],(wet?.55:.8)*dims(m)[0]*k+(wet?0:q[2])];if(m==="loco"){const r=spot(leg.p,(leg.back?leg.p.len-s:s)-(leg.back?-1:1)*.66*k,0);push(dyn("wagon",80),r[0],r[1],r[2],k,yaw,-9,0,wag[c.id%2],WHITE,13,.5);on=[r[0],r[1],r[2]+.8*dims("wagon")[0]*k]}
+        push(dyn("pawn",40),on[0],on[1],on[2],(small?12:16)*u/dims("pawn")[0]/(1+U.uFar.value),-1.45+(still?0:.08*Math.sin(T*3+c.id)),-9,0,WHITE,WHITE,13,.5);          // the builders ride on it
+        continue}
+      const t=map.towns[c.a],n=at[c.a]=(at[c.a]??-1)+1,w=sideOf(c.a)+Math.ceil(n/2)*.62*(n%2?-1:1),TW=U.uTown.value[c.a],r=(TW.z-1.5)*(1+.95*U.uFar.value)+.6+n*.4,x=t.c[0]/100+r*Math.cos(w),y=t.c[1]/100+r*Math.sin(w),z=t.c[2]/100,u=tan*Math.hypot(cam.position.x-x,cam.position.y-y,cam.position.z);
+      if(c.state==="work"){const h=dims("crane")[0],k=Math.max(1.3,(small?32:42)*u/h);push(dyn("crane",40),x,y,z,k,T*.45+c.id*2,-9,0,WHITE,WHITE,13,.5)}
+      const big=1+U.uFar.value,h=dims("pawn")[0],k=Math.max(.5,(c.state==="work"?small?20:27:small?15:20)*u/h/big),o=c.state==="work"?.9*k*h*big:0;push(dyn("pawn",40),x+o,y-o*.5,z+(c.state==="work"?.10*k*h*Math.abs(Math.sin(T*5+c.id)):0),k,-1.45+(c.state==="work"?.35*Math.sin(T*2.6+c.id):.12*Math.sin(T*.8+c.id)),-9,0,WHITE,WHITE,13,.5);
+    }
+  }
   // ---------- choice of an area: a soft mask of its outline
   let sel=-1,selGoal=0,paintGoal=0;
   function outline(i){
@@ -229,6 +259,13 @@ export async function createWorld(canvas,o={}){
   }
   const cur={x:-13,y:14,d:800,az:0,el:53},goal={...cur};let fly=null;
   const elOf=d=>lerp(33,53,sm(45,330,d));
+  // the towns of a list fill the free part of the window
+  function frameOf(L){
+    const Q=L.flatMap(i=>map.areas[i].flatMap(p=>{const o=[];for(let j=0;j<p.length;j+=16)o.push([p[j]/10,p[j+1]/10]);return o})),fw=Math.max(120,W-pad.l-pad.r)*.94,fh=Math.max(120,Ht-pad.t-pad.b)*.90,F=Ht/(2*Math.tan(cam.fov*Math.PI/360));let x=0,y=0,d=300,el=50;
+    for(const[X,Y]of Q){x+=X/Q.length;y+=Y/Q.length}
+    for(let n=0;n<14;n++){el=elOf(d);const se=Math.sin(el*Math.PI/180),ce=Math.cos(el*Math.PI/180);let u0=9,u1=-9,v0=9,v1=-9;for(const[X,Y]of Q){const q=Math.max(20,d+ce*(Y-y)),u=(X-x)/q,v=se*(Y-y)/q;u0=Math.min(u0,u);u1=Math.max(u1,u);v0=Math.min(v0,v);v1=Math.max(v1,v)}x+=(u0+u1)/2*d;y+=(v0+v1)/2*d/se;d*=Math.max((u1-u0)*F/fw,(v1-v0)*F/fh)}
+    const h=HOME();return d>h.d*.96?h:{x,y,d:Math.max(60,d),az:0,el};
+  }
   let strayed=false;                                             // the visitor has moved the map since the last home or visit
   const home=now=>{strayed=false;Object.assign(goal,HOME());if(now){Object.assign(cur,goal)}sel=-1;selGoal=0;ask()};
   function visit(i,k=1,now=false,more){strayed=false;const t=map.towns[i],fw=Math.max(120,W-pad.l-pad.r),fh=Math.max(120,Ht-pad.t-pad.b),tan=Math.tan(cam.fov*Math.PI/360),r=Math.max(t.R/100,7)+4;const d=Math.max(2.15*r*Ht/(2*tan)/fw,2.0*r*.62*Ht/(2*tan)/fh)*k;Object.assign(goal,{x:t.c[0]/100,y:t.c[1]/100,d,az:0,el:elOf(d)-3},more);if(now)Object.assign(cur,goal);ask()}
@@ -264,7 +301,7 @@ export async function createWorld(canvas,o={}){
   function draw(dt){
     U.uT.value+=dt;const T=U.uT.value,k=1-Math.exp(-dt*(o.glide||4.2));
     if(still){Object.assign(cur,goal);night=nightGoal}
-    cur.d*=Math.exp(Math.log(goal.d/cur.d)*k);cur.x=lerp(cur.x,goal.x,k);cur.y=lerp(cur.y,goal.y,k);cur.az=lerp(cur.az,goal.az,k);cur.el=lerp(cur.el,goal.el,k);{const f=still?1:k,x=(pad.r-pad.l)/2,y=(pad.b-pad.t)/2;off=[lerp(off[0],x,f),lerp(off[1],y,f)]}night=Math.abs(nightGoal-night)<.004?nightGoal:lerp(night,nightGoal,1-Math.exp(-dt*3));U.uSel.value=lerp(U.uSel.value,selGoal,still?1:1-Math.exp(-dt*7));U.uPaint.value=lerp(U.uPaint.value,paintGoal,still?1:1-Math.exp(-dt*11));if(U.uPaint.value<.004&&!paintGoal)U.uPaint.value=0;sky();
+    cur.d*=Math.exp(Math.log(goal.d/cur.d)*k);cur.x=lerp(cur.x,goal.x,k);cur.y=lerp(cur.y,goal.y,k);cur.az=lerp(cur.az,goal.az,k);cur.el=lerp(cur.el,goal.el,k);{const f=still?1:k,x=(pad.r-pad.l)/2,y=(pad.b-pad.t)/2;off=[lerp(off[0],x,f),lerp(off[1],y,f)]}night=Math.abs(nightGoal-night)<.004?nightGoal:lerp(night,nightGoal,1-Math.exp(-dt*3));U.uSel.value=lerp(U.uSel.value,selGoal,still?1:1-Math.exp(-dt*7));U.uPaint.value=lerp(U.uPaint.value,paintGoal,still?1:1-Math.exp(-dt*11));if(U.uPaint.value<.004&&!paintGoal)U.uPaint.value=0;U.uReal.value=lerp(U.uReal.value,realGoal,still?1:1-Math.exp(-dt*2.4));if(U.uReal.value<.004&&!realGoal)U.uReal.value=0;U.uRealK.value=still?1:Math.min(1,U.uRealK.value+dt/1.7);sky();
     CC.forEach((c,i)=>{const x=((c[0]+T*.42*(1+.2*i%3)+230)%470)-230;cl.P.array[i*4]=x;U.uCloud.value[i].set(x,c[1],c[2]*1.05,U.uCl.value*(1-U.uMix.value*.6))});cl.P.needsUpdate=true;U.uFar.value=.95*sm(150,460,cur.d);U.uCl.value=sm(170,420,cur.d)*(view&&view.clouds===0?0:.93);cl.m.visible=U.uCl.value>.01;
     if(view)run(still?0:dt);place();
     if(T<until&&!still){if(!dirty&&((T*30|0)%4===0))dirty=1;if(T-farT>.35)dirty=2}else if(until&&T>=until){until=0;dirty=2;const b=dying.length;dying=[];if(b)rebuild()}
@@ -292,9 +329,10 @@ export async function createWorld(canvas,o={}){
     hold,holdAt(px,py){if(!held)return;const g=ground(px,py);held.on=!!g;if(g){held.gx=g[0];held.gy=g[1];if(held.new){held.x=g[0];held.y=g[1];held.new=false}}ask()},
     // the hand opens: the thing goes to the place that begins with key (of the last set), or to the town, or it is put back
     letGo(a,key){if(!held)return;held.end=true;if(a===undefined||a<0){held.on=false;ask();return}let t=null;if(key)for(const[k,x]of items)if(k.startsWith(key)&&x.t1<0){t=x;if(!held.first)break}const c=map.towns[a].c;held.to=t?{x:t.x,y:t.y,z:t.z,s:t.s}:{x:c[0]/100,y:c[1]/100,z:1,s:.4};ask()},
+    realm,prepare:J=>{fieldOf(J)},crews(L){team=L;if(!L)ask()},frame(L,now){strayed=false;Object.assign(goal,frameOf(L));if(now)Object.assign(cur,goal);sel=-1;selGoal=0;ask()},
     get folk(){return folk.length},get works(){return works.length},
     // where the name of a town stands on the screen: above its roofs, or (low) at its southern edge
-    town(i,low){const t=map.towns[i],a=view?view.areas[i].age:0;low?v.set(t.c[0]/100,t.c[1]/100-3.4,.4):v.set(t.c[0]/100,t.c[1]/100+2.2,1.5+[1.5,1.8,2.4,2.4,3,3.4,4][a]);v.project(cam);return[(v.x*.5+.5)*W,(.5-v.y*.5)*Ht,v.z<1]},
+    town(i,low){const t=map.towns[i],a=view?view.areas[i].age:0;low?v.set(t.c[0]/100,t.c[1]/100-3.4-U.uFar.value*(U.uTown.value[i].z-1.5)*.9,.4):v.set(t.c[0]/100,t.c[1]/100+2.2+U.uFar.value*(U.uTown.value[i].z-1.5)*.8,1.5+[1.5,1.8,2.4,2.4,3,3.4,4][a]*(1+U.uFar.value));v.project(cam);return[(v.x*.5+.5)*W,(.5-v.y*.5)*Ht,v.z<1]},
     project(x,y,z){v.set(x,y,z).project(cam);return[(v.x*.5+.5)*W,(.5-v.y*.5)*Ht]},
     step(dt,n=1){for(let i=0;i<n;i++)draw(dt)},get puffs(){return smG.instanceCount},smS,smQ,renderer:R,U};
   if(DEBUG)api.heldInfo=()=>held&&{k:held.k,on:held.on,x:held.x,y:held.y,big:held.big,P:held.P.map(q=>[q.m,!!lists['h$'+q.m],lists['h$'+q.m]?.c,lists['h$'+q.m]?.cap,lists['h$'+q.m]?.m.visible])};

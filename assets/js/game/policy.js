@@ -56,7 +56,7 @@ export const STAND={13:{wind:.073,oilst:.18},14:{wind:.78,oilst:.33,gasst:.38,wo
 // Cables abroad, GW by area at the end of the decade: before 1965 twice the mean net import (Statistics Denmark), then the links as they came: Konti-Skan 1965 and 1988, Skagerrak 1977, 1993 and 2014, Kontek 1995,
 // COBRA 2019, Kriegers Flak 2021, Viking 2023; the alternating current links to Scania and Germany with the capacity of today from the 1970s (rule).
 export const SEA={6:{11:.006},7:{11:.01},8:{11:.015},9:{11:.035},10:{11:.055},11:{11:.1,0:.25},12:{11:1.7,0:.25,2:.5,7:1.78},13:{11:1.7,0:.55,2:.5,7:1.78,12:.06},14:{11:1.7,0:.55,2:.94,7:1.78,12:.06,10:.6},15:{11:1.7,0:.74,2:.94,7:1.78,12:.06,10:.6},16:{11:1.7,0:.74,2:1.7,7:1.78,12:.06,10:.6,5:.7},17:{11:1.7,0:.74,2:1.7,7:1.78,12:.06,10:1,5:2.1}};
-const PIONEER={0:"rail",4:"power",6:"cable"};
+export const PIONEER={0:"rail",4:"power",6:"cable"};
 // The shares above are those of the middle of a decade. A change takes its ten years (engine.js), so the plan of a decade aims at the shares of its end: half way to the next decade.
 const ahead=(T,t,ok)=>{const c={},b=T[Math.min(T.length-1,t+1)];for(const[o,x]of[...T[t],...b])if(ok(o))c[o]=(c[o]||0)+x/2;return Object.entries(c).map(([o,x])=>[+o,x])};
 export const LASTREAL=17;

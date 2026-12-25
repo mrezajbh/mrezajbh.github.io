@@ -34,7 +34,8 @@ const year=t=>1850+10*t,story=()=>g.mode==="story",say=x=>{q("#g-say").textConte
 try{if(localStorage.getItem("game1-view")==="list")g.view="list"}catch(e){}
 const plain=()=>{try{return localStorage.getItem("game1-map")==="still"}catch(e){return false}};
 const stage=createStage(q(".g-stage"),{calm,night:dark(),flat:plain(),onPick:(i,x,y)=>{if(!dock.tap(i,x,y))touch(i)},onHover:(i,x,y)=>dock.hover(i,x,y),onLive:()=>{pads();if(inside)world(0)}});
-const onMap=()=>g.phase==="plan"&&g.view==="map",dock=createDock({app,stage,small,calm,say:x=>say(x),change:f=>change(f),ready:()=>onMap()&&!busy,placed:p=>coach.see(p.k==="crew"?"crew":"change"),onTake:()=>{if(g.auto){pilot.stop(true);mates.stop();save();panel()}if(small())lift("peek")},onShelf:()=>signs(),onWords:x=>{if(x!==low){low=x;app.classList.toggle("wds",x);if(small())pads(true)}}});
+let clock=null;                                                    // the game by the clock while it runs (play.js)
+const onMap=()=>g.phase==="plan"&&g.view==="map",dock=createDock({app,stage,small,calm,live:()=>clock&&clock.L?clock:null,say:x=>say(x),change:(f,p,a)=>clock?clock.change(f,p,a):change(f),ready:()=>clock?clock.ready():onMap()&&!busy,placed:p=>clock?clock.placed(p):coach.see(p.k==="crew"?"crew":"change"),onTake:()=>{if(clock)return;if(g.auto){pilot.stop(true);mates.stop();save();panel()}if(small())lift("peek")},onShelf:()=>signs(),onWords:x=>{if(x!==low){low=x;app.classList.toggle("wds",x);if(small())pads(true)}}});
 const note1=document.createElement("button");note1.type="button";note1.className="g-note";note1.dataset.do="sheet";note1.dataset.f="note";note1.hidden=true;app.append(note1);
 const heads=document.createElement("div");heads.className="g-heads";heads.hidden=true;app.append(heads);
 const doors=document.createElement("div");doors.className="g-see";doors.setAttribute("role","group");doors.setAttribute("aria-label","Whose Denmark the page shows");doors.hidden=true;app.append(doors);
@@ -48,7 +49,7 @@ const coach=createCoach({app,dock,say:x=>say(x),t:()=>g.S.t,on:()=>onMap()&&!bus
 const pilot=createPilot({panel:panelEl,mates,own:who=>own(who),play:()=>play(),land:()=>land(),next:()=>next(),draw:sec=>draw(sec),on:onMap,calm,small,say:x=>say(x),
   stopped:()=>{clearTimeout(g.timer);save();if(g.phase==="plan"){draw(.3);mates.wishes();dock.words("<b>You play again</b><span class=\"wy\">What lies on the map stays there. Change what you like, or play the decade.</span>",6000)}else{dock.gone();if(g.phase==="report"){if(small())lift("half");panel()}}}});
 // the layers of the map: people, needs, plants, wind and room, of the plan or of the Denmark that is shown
-const layers=createLayers({stage,close:ic("close",18),words:(h,ms,end)=>dock.words(h,ms,end),hush:()=>dock.gone(),signs:()=>signs(),moved:()=>{app.classList.toggle("lyr",!!layers.on);pads(small())},say:x=>say(x),x:()=>{if(g.phase==="plan")return{now:g.S,S:g.R,R:g.last,t:g.S.t};const S=other()?.S||g.S;return{now:S,S,R:S.last,t:Math.max(0,S.t-1)}}});
+const layers=createLayers({stage,close:ic("close",18),words:(h,ms,end)=>dock.words(h,ms,end),hush:()=>dock.gone(),signs:()=>signs(),moved:()=>{app.classList.toggle("lyr",!!layers.on);pads(small())},say:x=>say(x),x:()=>{if(g.phase==="plan"||clock)return{now:g.S,S:g.R,R:g.last,t:g.S.t};const S=other()?.S||g.S;return{now:S,S,R:S.last,t:Math.max(0,S.t-1)}}});
 // ---------- the picture of the state: bar, line of time, panel, map
 function bar(){const f=focused(q(".g-bar"));q(".g-bar").innerHTML=V.bar(other());q(".g-time").innerHTML=V.time();refocus(q(".g-bar"),f)}
 const focused=el=>el.contains(document.activeElement)?document.activeElement.dataset.f:null,refocus=(el,f)=>f&&el.querySelector(`[data-f="${f}"]`)?.focus({preventScroll:true});
@@ -80,7 +81,7 @@ function world(sec=.9){
 // below the names while one plans: the builders of a town, and small pictures of what is new there, plants first; both can be dragged to another town (dock.js)
 const sign=x=>`<i class="g-pp${x.gw<0?" shut":""}" data-p="${x.p.id}"${x.gw<0?' data-s="1"':""} title="${x.gw<0?"Closes: ":""}${short(x.p)}${x.p.k==="n"?", "+amount(x.p.v,Math.abs(x.gw)):""}">${/^[nhwrif]$/.test(x.p.k)?pic(x.p):`<i class="g-bg">${ic(B.iconOf(x.p),13)}</i>`}</i>`;
 function signs(){
-  if(layers.on){layers.again();return}
+  if(layers.on){layers.again();return}if(clock){clock.signs();return}
   if(!onMap()){stage.below(null);return}const men=dock.tab==="people",idle=new Set(B.idle()),want=new Set((!g.auto&&g.wish||[]).map(x=>x.a)),many=ALL.filter(halts).length,halt=a=>many<=A/2&&halts(a);      // when most towns stop, the country lacks something: then the words beside the map say it
   stage.below(ALL.map(a=>{const c=g.P.crew?g.P.crew[a]:1,l=B.list(a).filter(x=>x.p.k!=="crew").sort((x,y)=>(y.p.k==="n")-(x.p.k==="n")),m=small()?2:3,off=!c&&!idle.has(a)&&B.busy().includes(a);
     return(men||c!==1?`<i class="g-cr${idle.has(a)?" idle":""}${c?"":" none"}${off?" off":""}">${ic("crew",men?18:14)}${c===1?"":c}</i>`:"")+(halt(a)||want.has(a)?`<i class="g-may${halt(a)?" halt":""}">${F.face([a,g.S.t],halt(a)?"sad":"calm")}</i>`:"")+(l.length?`<i class="g-bs">${l.slice(0,m).map(sign).join("")}${l.length>m?`<b>+${l.length-m}</b>`:""}</i>`:"")}),men);
@@ -92,6 +93,7 @@ function turnTo(phase,sec){if(phase!=="plan"){dock.hide();mates.stop();waits.len
 // ---------- the free part of the map, and the sheet of small screens
 const PEEK=232;                                                   // height of the sheet that holds the build bar and the button to play (game.css: --peek)
 function pads(soft){
+  if(clock&&inside){clock.pads(soft);return}
   const w=app.clientWidth,h=app.clientHeight;
   if(!inside){stage.pad(w>=760?{l:Math.min(w*.42,660),r:w*.01,t:14,b:26}:{l:0,r:0,t:10,b:h*.46});return}
   const t=q(".g-bar").offsetHeight+10;
@@ -112,7 +114,7 @@ function enter(){
   past();stage.free(true);stage.live();
 }
 function leave(){
-  if(!inside)return;inside=false;clearTimeout(g.timer);g.watch=0;pilot.stop(true);mates.stop();quiet();if(dlg.open)dlg.close();root.classList.remove("gm-play");app.classList.remove("play");for(const e of others())e.inert=false;delete app.dataset.phase;
+  if(!inside)return;inside=false;halt1();clearTimeout(g.timer);g.watch=0;pilot.stop(true);mates.stop();quiet();if(dlg.open)dlg.close();root.classList.remove("gm-play");app.classList.remove("play");for(const e of others())e.inert=false;delete app.dataset.phase;
   g.phase="intro";box.innerHTML="";stage.free(false);stage.home();pads();hero();scrollTo(0,0);if(/^#(g=|world-)/.test(location.hash))history.replaceState(null,"",location.pathname);q(".g-hero .btn")?.focus({preventScroll:true});
 }
 if(history.state&&history.state.gm)history.replaceState(null,"");
@@ -128,7 +130,15 @@ function medals(){
   g.fresh=[];if(g.watch||g.shown)return;const mine=t=>!!g.turns[t]&&g.turns[t][0]!=="~",end=g.S.t>=N;
   g.won=Medal.won(g.facts,mine,g.rfacts);if(end)Object.assign(g.won,Medal.finals({F:g.facts,own:mine,mode:g.mode,world:g.S.world,deg:g.S.deg,real:g.realIn,rivals:RIVALS.map(w=>g.race&&g.race[w].S.t>=N?g.race[w].S.deg:undefined)}));g.fresh=Medal.keep(g.won,end?g.S.deg:null);
 }
-const wipe=o=>{clearTimeout(g.timer);quiet();Object.assign(g,{S:E.start(o.world||0),P:null,R:null,last:null,turns:[],said:[],power:[],gas:[],stars:[],facts:[],won:{},fresh:[],was:null,early1:false,race:null,wish:[],at:-1,tab:"homes",watch:0,sent:false,shown:false,script:null,opt:-1,who:"",mine:null,adv:{},auto:"",hand:{},...o});asked=-1;V.rest();M.calmDown();pilot.show()};
+// the game by the clock comes with its own modules and style sheet, only when somebody plays it
+let kit=null;const halt1=()=>{const c=clock;clock=null;c&&c.stop()};
+const bring=()=>kit=kit||Promise.all([import("./play.js"),new Promise(ok=>{const l=document.createElement("link");l.rel="stylesheet";l.href="assets/css/live.css";l.onload=l.onerror=ok;document.head.append(l)})]).then(x=>x[0]).catch(e=>{kit=null;throw e});
+async function live(x){
+  shut();wipe({mode:"live"});g.view="map";g.phase=app.dataset.phase="live";enter();box.innerHTML="";note1.hidden=heads.hidden=doors.hidden=q(".g-out").hidden=true;app.classList.remove("seen");tipOf=-1;dock.hide();mates.stop();waits.length=0;stage.home();const my=++film;let P;try{P=await bring()}catch(e){say("The page did not arrive.");leave();return}if(!inside||my!==film)return;
+  clock=P.createPlay({app,stage,dock,small,calm,dlg,shut,show,say:x=>say(x),amount,medals,medal:k=>V.won1(k),why:v=>DO.why(v),chart:(k,el)=>k==="power"&&g.power.length&&powerChart(el),finish:()=>{halt1();finish()},
+    save:l=>Store.keep(g.S.t<N&&g.turns.length?{g:text(),m:"live",o:"",l}:null)});clock.open(x);
+}
+const wipe=o=>{halt1();clearTimeout(g.timer);quiet();Object.assign(g,{S:E.start(o.world||0),P:null,R:null,last:null,turns:[],said:[],power:[],gas:[],stars:[],facts:[],won:{},fresh:[],was:null,early1:false,race:null,wish:[],at:-1,tab:"homes",watch:0,sent:false,shown:false,script:null,opt:-1,who:"",mine:null,adv:{},auto:"",hand:{},...o});asked=-1;V.rest();M.calmDown();pilot.show()};
 g.read=(s,x)=>C.decodeTurn(s,x);
 function begin(to,mode,world=0,auto=""){wipe({mode,world,auto});enter();while(g.S.t<to)step(L.history(g.S),true);next()}
 function next(){
@@ -194,6 +204,7 @@ function change(f,kept){g.undo.push([copyP(g.P),g.helped]);if(g.undo.length>60)g
 function pick(i){g.at=i;q(".g-out").hidden=i<0;i<0?stage.home():stage.select(i);if(i>=0&&small()&&sheet==="full")lift("half");draw()}
 let tipOf=-1;
 function touch(i){                                              // a click on the map: plan the town alone, or just say how it lives
+  if(clock){clock.touch(i);return}
   if(dock.armed){dock.tap(i);return}if(onMap()&&(busy||g.auto))return;
   if(g.phase==="plan"){pick(i<0||i===g.at?-1:i);return}
   tipOf=i===tipOf?-1:i;if(tipOf>=0)stage.select(i);else stage.home();tip();
@@ -255,18 +266,20 @@ const DO={
   worlds:()=>room("worlds",put=>import("./worldpage.js").then(m=>m.gallery(put))),world:v=>room("world",put=>import("./worldpage.js").then(m=>m.page(+v,put))),
   board:()=>{show('<h2 tabindex="-1" data-f="head">Games side by side</h2><div class="g-bd"><p class="g-hint">One moment.</p></div>',"board");import("./board.js").then(m=>m.board(q(".g-bd",dlg),g.phase==="end"&&!g.shown?text():null))},
   card:()=>{const s=g.S,from=Math.max(0,g.turns.findIndex(x=>x[0]!=="~"));show('<h2 tabindex="-1" data-f="head">A postcard of this game</h2><div class="g-postb"></div>',"card");import("./card.js").then(m=>m.card(q(".g-postb",dlg),{s,from,mine:!g.shown,tally:M.tally(),medals:g.shown?[]:Medal.KEYS.flatMap((k,i)=>g.won[k]===undefined?[]:[i]),figure:F.mine(),you:g.gas.map(x=>x.net),path:g.path,real:s.world?g.realIn:g.real,dark:stage.dark,is3d:!stage.flat,photo:stage.photo}))},
-  resume:()=>{const k=Store.load();resume(k.g,false,k)},watch:()=>{shut();watch(null)},film:()=>watch(g.turns.slice(),g.S.world),
+  // the game by the clock: live = a new game from a decade; lv = everything that its bars and windows do
+  live:v=>live({from:+v||0}),lv:v=>clock&&clock.act(v),
+  resume:()=>{const k=Store.load();k.m==="live"&&k.l?live({save:k}):resume(k.g,false,k)},watch:()=>{shut();watch(null)},film:()=>watch(g.turns.slice(),g.S.world),
   close:()=>{if(history.state&&history.state.gm)history.back();else leave()},shut,
   menu:()=>show(V.menu(plain()),"menu"),chest:()=>show(V.chest(),"chest"),how,desk,read:v=>show(V.old(+v),"read"),why:v=>{show(V.why(v),"why");const el=q(".g-chs",dlg);if(g.S.log.length||v==="town")WHY[v](el)},
   mode:v=>{shut();g.mode=v;g.said.length=g.turns.length;save();next()},still:()=>{try{plain()?localStorage.removeItem("game1-map"):localStorage.setItem("game1-map","still")}catch(e){}location.reload()},
-  night:()=>{stage.night(!stage.dark);nightButton()},near:()=>stage.zoom(.72),far:()=>stage.zoom(1.38),whole:()=>{tipOf=-1;if(g.phase==="plan"&&g.at>=0)pick(-1);else{stage.home();tip()}},
+  night:()=>{stage.night(!stage.dark);nightButton()},near:()=>stage.zoom(.72),far:()=>stage.zoom(1.38),whole:()=>{if(clock){clock.whole();return}tipOf=-1;if(g.phase==="plan"&&g.at>=0)pick(-1);else{stage.home();tip()}},
   pick:v=>{g.opt=+v;g.who="";g.mine=null;hurry(+v);if(small())lift("full");stage.home();toCouncil();say(`You chose: ${options(g.S)[g.opt].n}.`)},
   unpick:()=>{g.P=g.R=g.last=null;g.who="";g.mine=null;turnTo("letter");const a=q(".g-ask",box);a&&a.scrollIntoView({block:"start"});q(`[data-f="pick${g.opt}"]`,box)?.focus({preventScroll:true})},
   // a plan of the council is laid out on the map; with the list of controls it is taken as before
   take:v=>{const x=v==="own"?{plan:g.mine}:g.adv[g.opt][v];x.taken=true;g.who=v;g.own=false;if(g.view==="list"){takePlan(x.plan);draw(1.1);say(`${V.WHO[v][0]}: plan chosen.`);return}takePlan(E.plan(g.S));toPlan();mates.lay(x.plan,v)},
   // auto: an agent plays on from here; demo: it plays a new game from 1850
   auto:v=>{g.view="map";pilot.go(v)},demo:v=>{shut();g.view="map";begin(0,"engineer",0,v)},halt:()=>pilot.stop(),quick:()=>pilot.faster(),
-  layers:()=>{if(!g.S.t&&g.phase!=="plan")return;dock.disarm();if(small()&&g.phase!=="plan"&&!layers.on)lift("peek");layers.toggle()},layer:v=>layers.show(v),
+  layers:()=>{if(clock?!clock.L:!g.S.t&&g.phase!=="plan")return;dock.disarm();if(small()&&!clock&&g.phase!=="plan"&&!layers.on)lift("peek");layers.toggle()},layer:v=>layers.show(v),
   figure:v=>{F.choose(+v);yous();if(inside){bar();if(g.phase!=="plan")panel()}say(`Figure ${+v+1} is yours.`)},mates:()=>dock.words(V.mates()),coach:v=>coach.go(v),stars:()=>show(V.stars(),"stars"),medals:()=>{past();show(V.medals(),"medals")},hush:()=>dock.gone(),agent:v=>mates.move(v),
   rival:v=>{const r=g.race,x=r&&r[v];if(!x||x.S.t<N)return;const T=g.turns.slice(0,r.from).map(y=>y[0]==="~"?y:"~"+y),w=g.S.world;watch([...T,...x.T],w)},
   see,
@@ -289,7 +302,7 @@ const DO={
   cables:()=>change(P=>{const all=[...P.link].every(Boolean);P.link.fill(all?0:1)}),link:v=>change(P=>{P.link[+v]^=1}),
   pio:v=>change(P=>{P.pio=+v}),fill:v=>change(P=>{L.fill(g.S,P,[[K[v],1]],3)},true),mills:()=>change(P=>{L.mills(g.S,P)},true),
   real:()=>{change(P=>{Object.assign(P,L.history(g.S));delete P.crew},true);g.helped=true;panel()},reset:()=>change(P=>{Object.assign(P,E.plan(g.S));delete P.crew}),
-  undo:()=>{const u=g.undo.pop();dock.gone();if(u){const b=M.base();[g.P,g.helped]=u;calc();M.react(b);dock.fresh();draw()}},
+  undo:()=>{if(clock){clock.undo();return}const u=g.undo.pop();dock.gone();if(u){const b=M.base();[g.P,g.helped]=u;calc();M.react(b);dock.fresh();draw()}},
   again:()=>DO.menu(),
   async send(v,b){b.disabled=true;b.textContent="Saving";try{await Store.send(text());g.sent=true;panel();say("Saved.")}catch(e){b.disabled=false;b.textContent="Try again";say("The game could not be saved. Please try again later.")}},
   async copy(v,b){const u=location.origin+location.pathname+"#g="+text();try{await navigator.clipboard.writeText(u);b.textContent="Link copied"}catch(e){history.replaceState(history.state,"","#g="+text());b.textContent="The link is in the address bar"}}
@@ -300,10 +313,11 @@ app.addEventListener("click",e=>{const b=e.target.closest("[data-do]");if(!b||b.
 app.addEventListener("change",e=>{const b=e.target.closest("select[data-do]");if(b)DO[b.dataset.do](b.value,b)});
 app.addEventListener("pointerdown",()=>{press=true});for(const n of["pointerup","pointercancel"])addEventListener(n,()=>setTimeout(()=>{press=false},60));
 app.addEventListener("keydown",e=>{
-  const t=e.target.closest('[role="tab"]'),r=e.target.closest('[role="radio"]'),d={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[e.key];
+  if(clock&&inside&&clock.key(e))return;const t=e.target.closest('[role="tab"]'),r=e.target.closest('[role="radio"]'),d={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[e.key];
   if(e.key==="Escape"&&inside&&!dlg.open){if(g.auto)pilot.stop();else if(dock.armed)dock.DO.unarm();else if(g.seen)see("");else if(g.phase==="plan"&&g.at>=0)pick(-1);else if(tipOf>=0)touch(tipOf);return}if(!d||!(t||r))return;e.preventDefault();
   if(t&&t.dataset.do==="shelf"){const l=B.TABKEYS,n=l[(l.indexOf(dock.tab)+d+l.length)%l.length];DO.shelf(n);q(`[data-f="sh${n}"]`)?.focus()}else if(t){const i=V.TABKEYS.indexOf(g.tab),n=V.TABKEYS[(i+d+V.TABKEYS.length)%V.TABKEYS.length];DO.tab(n);q(`[data-f="tab${n}"]`)?.focus()}else{const o=r.parentElement,l=o.children,n=([...l].indexOf(r)+d+l.length)%l.length;if(r.dataset.do==="figure")DO.figure(n);l[n].focus()}
 });
+addEventListener("keydown",e=>{if(clock&&inside&&e.target===document.body)clock.key(e)});          // after a touch of the map nothing has the focus
 const nightButton=()=>{app.classList.toggle("dim",stage.dark);const b=q('.g-mapb [data-do="night"]');b.innerHTML=ic(stage.dark?"sun":"moon",20);b.setAttribute("aria-label",stage.dark?"Show the map by day":"Show the map by night");b.title=b.getAttribute("aria-label")};
 const theme=()=>{stage.night(dark());nightButton();if(inside)panel()};addEventListener("themechange",theme);matchMedia("(prefers-color-scheme: dark)").addEventListener("change",theme);
 new ResizeObserver(()=>pads()).observe(app);
@@ -313,7 +327,7 @@ F.alive(app,calm);
 const yous=()=>{for(const e of Q(".g-yous")){const f=focused(e);e.innerHTML=V.figures();refocus(e,f)}};
 // ---------- before the game: the buttons know a game that was left, and on large screens the best game of the computer players passes over the map
 function hero(){
-  q(".g-eng").open=false;  const k=Store.load(),n=k&&k.g?C.split(k.g).turns.length:0,b=q('.g-hero [data-do="resume"]');b.hidden=!n;if(n)b.textContent=`Go on in the ${year(n)}s${C.split(k.g).world?`: ${WORLDS[C.split(k.g).world].name}`:""}`;q('.g-hero [data-do="story"]').classList.toggle("pri",!n);yous();const m=V.owned(),e=q(".g-hero .g-myl");if(e){e.hidden=!m;e.textContent=`Your medals: ${m} of ${Medal.KEYS.length}`}showBest();
+  q(".g-eng").open=false;  const k=Store.load(),n=k&&k.g?C.split(k.g).turns.length:0,b=q('.g-hero [data-do="resume"]');b.hidden=!n;if(n)b.textContent=`Go on in the ${year(n)}s${C.split(k.g).world?`: ${WORLDS[C.split(k.g).world].name}`:""}`;q('.g-hero [data-do="live"]').classList.toggle("pri",!n);yous();const m=V.owned(),e=q(".g-hero .g-myl");if(e){e.hidden=!m;e.textContent=`Your medals: ${m} of ${Medal.KEYS.length}`}showBest();
 }
 const rest=ms=>new Promise(r=>setTimeout(r,ms)),idle=()=>new Promise(r=>"requestIdleCallback"in window?requestIdleCallback(r,{timeout:4000}):setTimeout(r,1500));
 async function showBest(){

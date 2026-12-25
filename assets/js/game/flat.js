@@ -10,7 +10,7 @@ function cable([x,y,u,v],i){
   return`<path data-l="${i}"${far>=0&&far<2?' class="sea"':""} d="M${x},${y-8} Q${(x+u)/2},${(y+v)/2-8-Math.hypot(x-u,y-v)*.09} ${u},${v-(far>=0&&far<2?0:8)}"/>`;
 }
 export function createFlat(el,o){
-  const q=s=>el.querySelector(s);let sel=-1,night=!!o.night,z=1,tick=0;
+  const q=s=>el.querySelector(s);let sel=-1,near=-1,night=!!o.night,z=1,tick=0;
   const base=()=>{const d=night?"n":"";q(".g-map").innerHTML=`<picture><source type="image/avif" srcset="assets/img/game/map${d}-1200.avif 1200w, assets/img/game/map${d}-2400.avif 2400w" sizes="100vw"><img src="assets/img/game/map${d}-1200.webp" alt="" width="2400" height="1800" decoding="async"></picture>`;el.classList.toggle("nt",night)};
   el.innerHTML=`<div class="g-fit"><div class="g-world"><div class="g-map"></div><svg class="g-svg" viewBox="0 0 1000 750" aria-hidden="true"><g class="ar">${MAP.areas.map((a,i)=>`<path data-a="${i}" d="${a.path.map(p=>"M"+p.map((v,j)=>v+(j%2?" ":",")).join("")+"Z").join("")}"/>`).join("")}</g><g class="ln">${MAP.links.map((l,i)=>cable(l,i)).join("")}</g></svg><div class="g-tokens"></div><div class="g-towns">${MAP.areas.map((a,i)=>`<i class="g-town" data-a="${i}" style="left:${a.town[0]/10}%;top:${a.town[1]/7.5}%"></i>`).join("")}</div></div></div>`;
   el.hidden=false;base();const w=q(".g-world");
@@ -19,7 +19,7 @@ export function createFlat(el,o){
   el.addEventListener("click",e=>{const p=e.target.closest("[data-a]");o.onPick&&o.onPick(p?+p.dataset.a:-1,...rel(e))});
   el.addEventListener("pointermove",e=>{if(e.pointerType==="mouse"&&o.onHover){const p=e.target.closest("[data-a]");o.onHover(p?+p.dataset.a:-1,...rel(e))}});
   function zoom(){
-    if(sel<0){w.style.transform="";w.style.setProperty("--z",1);z=1}else{const a=MAP.areas[sel],[x0,y0,x1,y1]=a.box,cx=(x0+x1)/2,cy=(y0+y1)/2,cl=(v,m)=>Math.min(0,Math.max(m*(1-z),v));z=Math.max(1.45,Math.min(2.5,.62*1000/(x1-x0+60),.62*750/(y1-y0+60)));w.style.setProperty("--z",z);w.style.transform=`translate(${(cl(500-cx*z,1000)/10).toFixed(2)}%,${(cl(375-cy*z,750)/7.5).toFixed(2)}%) scale(${z.toFixed(3)})`}
+    if(near<0){w.style.transform="";w.style.setProperty("--z",1);z=1}else{const a=MAP.areas[near],[x0,y0,x1,y1]=a.box,cx=(x0+x1)/2,cy=(y0+y1)/2,cl=(v,m)=>Math.min(0,Math.max(m*(1-z),v));z=Math.max(1.45,Math.min(2.5,.62*1000/(x1-x0+60),.62*750/(y1-y0+60)));w.style.setProperty("--z",z);w.style.transform=`translate(${(cl(500-cx*z,1000)/10).toFixed(2)}%,${(cl(375-cy*z,750)/7.5).toFixed(2)}%) scale(${z.toFixed(3)})`}
     clearInterval(tick);const end=performance.now()+(o.calm?0:680);tick=setInterval(()=>{o.onFrame&&o.onFrame(api);if(performance.now()>end)clearInterval(tick)},30);o.onFrame&&o.onFrame(api);
   }
   const api={flat:true,
@@ -29,8 +29,10 @@ export function createFlat(el,o){
       q(".g-tokens").innerHTML=H.join("");const most=Math.max(...E.PEOPLE.map(p=>p[t]));
       el.querySelectorAll(".g-town").forEach((b,a)=>{b.style.setProperty("--a",ageOf(before||s,a));b.style.setProperty("--k",(.8+.5*Math.sqrt(E.PEOPLE[a][t]/most)).toFixed(3))});
       el.querySelectorAll(".ln path").forEach((p,l)=>p.classList.toggle("on",!!s.link[l]));o.onFrame&&o.onFrame(api)},
-    select(i){sel=i;el.querySelectorAll(".ar path").forEach((p,a)=>{p.classList.toggle("on",i===a);p.classList.toggle("off",i>=0&&i!==a)});zoom()},
-    home(){sel=-1;el.querySelectorAll(".ar path").forEach(p=>p.classList.remove("on","off"));zoom()},visit(i){sel=i;zoom()},zoom(){},free(){},swing(){},
+    // mark: a town is chosen, and the map stays where it is
+    mark(i){sel=i;paths().forEach((p,a)=>{p.classList.toggle("on",i===a);p.classList.remove("off")})},
+    select(i){sel=near=i;el.querySelectorAll(".ar path").forEach((p,a)=>{p.classList.toggle("on",i===a);p.classList.toggle("off",i>=0&&i!==a)});zoom()},
+    home(){sel=near=-1;el.querySelectorAll(".ar path").forEach(p=>p.classList.remove("on","off"));zoom()},visit(i){sel=near=i;zoom()},zoom(){},free(){},swing(){},
     // while a piece is carried: the areas that can have it, the brighter the better (from 2 to 3: a layer of the map, which is stronger), and the one below the hand (or the nearest that can have it, for the sea)
     paint(L){paths().forEach((p,a)=>{const v=L?L[a]:-1;p.classList.toggle("can",v>=0);p.classList.toggle("not",!!L&&v<0);p.style.setProperty("--lv",v>=2?(.12+.76*(v-2)).toFixed(3):(.18+.55*Math.max(0,v)).toFixed(3))})},
     hover(i){paths().forEach((p,a)=>p.classList.toggle("over",a===i))},
