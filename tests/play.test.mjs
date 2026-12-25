@@ -8,7 +8,7 @@ import * as C from "../assets/js/game/code.js";
 import * as B from "../assets/js/game/pieces.js";
 import * as Ag from "../assets/js/game/agents.js";
 import {ROLES, rate, solve} from "../assets/js/game/council.js";
-import {g, calc, copyP, ALL} from "../assets/js/game/state.js";
+import {g, calc, copyP, ALL, KINDS, TECH, TI, REQ} from "../assets/js/game/state.js";
 import {OUT} from "../tools/game/features.mjs";
 import {study} from "../tools/game/learn.mjs";
 const {A, N, NK, CREW} = E, sum = v => v.reduce((a, b) => a + b, 0), near = (a, b, e = 1e-9) => Math.abs(a - b) <= e * Math.max(1, Math.abs(a), Math.abs(b));
@@ -93,16 +93,64 @@ test("well-sent builders make even the best games of the computer players a litt
 
 test("the page holds the pictures and the words of how to play", () => {
   const html = fs.readFileSync(new URL("../game.html", import.meta.url), "utf8"); assert.ok(html.includes('id="how-to-play"'));
-  for (const n of ["drag", "crew", "agent", "race"]) for (const t of ["", "-n"]) for (const e of ["avif", "webp"]) { const f = `assets/img/game/play/${n}${t}.${e}`; assert.ok(html.includes(f), f); assert.ok(fs.existsSync(new URL("../" + f, import.meta.url)), f); }
+  for (const n of ["drag", "crew", "agent", "tree", "race", "visit"]) for (const t of ["", "-n"]) for (const e of ["avif", "webp"]) { const f = `assets/img/game/play/${n}${t}.${e}`; assert.ok(html.includes(f), f); assert.ok(fs.existsSync(new URL("../" + f, import.meta.url)), f); }
   assert.equal(NK, 26);
 });
 
-test("every button of the game has one action",()=>{
-  const dir=new URL("../assets/js/game/",import.meta.url),read=f=>fs.readFileSync(new URL(f,dir),"utf8"),used=new Set;
-  for(const f of fs.readdirSync(dir))if(/\.js$/.test(f)&&f!=="world.js")for(const m of read(f).matchAll(/data-do="(\w+)"|dataset\.do="(\w+)"/g))used.add(m[1]||m[2]);
-  const ui=read("ui.js"),dock=read("dock.js"),A=ui.slice(ui.indexOf("const DO={"),ui.indexOf("for(const k in dock.DO)")),B=dock.slice(dock.indexOf("DO:{"));
-  const has=(s,n)=>new RegExp("[{,\\s]"+n+"(:|\\(|,)").test(s);
-  assert.ok(used.size>30);for(const n of used)assert.ok(has(A,n)||has(B,n),"no action for "+n);
+test("a planned piece can be carried from town to town, and off the plan again", () => {
+  for (const [t, who] of [[3, "treasurer"], [9, "engineer"], [14, "engineer"], [17, "forester"], [18, "engineer"]]) {
+    const s = real(t), plan = solve(s, null, who, 300).plan, year = 1850 + 10 * t; open(s, copyP(plan)); const quiet = E.plan(s); let moves = 0, off = 0;
+    const all = (P, k) => sum(ALL.map(a => Math.max(0, P.n[k * A + a]) * E.unitOf(k, a, t))), told = P => C.encodeTurn(s, P);
+    for (const a of ALL) for (const x of B.list(a)) {
+      if (x.p.k === "crew") continue; const p = B.lifted(x.p.id, a, x.gw < 0), name = `${B.nameOf(p)} in ${a}, ${year}`; open(s, copyP(plan));
+      assert.equal(B.can(p, a), false); assert.equal(typeof B.why(p, a), "string"); assert.ok(B.canAll(p));
+      B.put(g.P, p, -1); assert.ok(!B.list(a).some(y => y.p.id === p.id && y.gw < 0 === x.gw < 0), name + " is still planned"); off++;
+      if (p.k !== "link") { const back = copyP(plan); p.k === "n" ? back.n[p.v * A + a] = 0 : back[p.k][a] = quiet[p.k][a]; assert.equal(told(g.P), told(back), name + ": something else has changed"); }
+      for (const b of ALL) {
+        if (b !== a && (a + b) % 2) continue; open(s, copyP(plan)); if (!B.can(p, b)) continue; assert.ok(b !== a && !p.shut && p.k !== "link"); B.put(g.P, p, b); moves++;
+        assert.equal(told(C.decodeTurn(s, told(g.P))), told(g.P)); const P = copyP(plan);
+        if (p.k === "n") {
+          const k = p.v, u = Math.max(E.unitOf(k, a, t), E.unitOf(k, b, t)), cap = E.POT[b][KINDS[k]]; assert.ok(Math.abs(all(g.P, k) - all(plan, k)) <= u * (1 + 1e-9), `${name} to ${b}: ${all(plan, k)} became ${all(g.P, k)}`);
+          if (cap !== undefined && KINDS[k] !== "windmill") assert.ok(E.standing(s, k, b, t) + g.P.n[k * A + b] * E.unitOf(k, b, t) <= cap * (1 + 1e-9) + 1e-9, name + ": more than there is room for");
+          for (const c of [a, b]) P.n[k * A + c] = g.P.n[k * A + c];
+        } else { assert.equal(g.P[p.k][b], p.v); assert.equal(g.P[p.k][a], quiet[p.k][a]); for (const c of [a, b]) P[p.k][c] = g.P[p.k][c]; }
+        assert.equal(told(g.P), told(P), `${name} to ${b}: something else has changed`);
+      }
+    }
+    assert.ok(off > 12 && moves > 40, `only ${off} pieces and ${moves} moves in ${year}`);
+  }
+});
+
+test("the technology tree shows every technology once, with what the rules ask for", async () => {
+  const T = await import("../assets/js/game/tree.js"), ids = T.LANES.flatMap(l => l[2]), seen = new Set; assert.equal(new Set(ids).size, TECH.length); assert.equal(ids.length, TECH.length);
+  for (const id of ids) {
+    const i = TI[id]; assert.ok(i >= 0, id); const O = T.opens(i); assert.ok(O.length > 0, id + " opens nothing"); assert.ok(O.some(p => p.id === B.sign(i).id), id + ": its picture shows a piece that it does not open"); O.forEach(p => seen.add(p.id));
+    // what it needs comes earlier, for pioneers and for everybody, so there is no circle; and the tree shows both directions of the same line
+    for (const n of T.needs(i)) { assert.ok(TECH[n][1] <= TECH[i][1] && TECH[n][2] <= TECH[i][2] && n !== i, `${id} needs ${TECH[n][0]}`); assert.ok(T.leads(n).includes(i)); }
+    // a piece that needs this technology needs all that the tree names as well
+    if (id !== "hvdc") for (const p of O) for (const n of T.needs(i)) assert.ok(B.wants(p).includes(n), `${p.id} does not need ${TECH[n][0]}`);
+  }
+  // pieces that no technology opens need none
+  for (const k of KINDS.keys()) if (!seen.has("k" + k)) assert.equal(B.wants(B.parse("k" + k)).length, 0, KINDS[k]);
+  for (const k of ["h", "w", "r", "i", "f"]) REQ[k].forEach((_, v) => { if (!seen.has(k + v)) assert.equal(B.wants(B.parse(k + v)).length, 0, k + v); });
+});
+
+test("a visit shows the numbers of the Denmark that is visited", async () => {
+  const V = await import("../assets/js/game/views.js"), from = real(17), S = {}, was = {}; g.race = {from: 17};
+  for (const who of ROLES) { const y = answer(Ag.race(from, who)); S[who] = {S: y.S, was: from, x: y.x}; g.race[who] = {S: y.S, was: from, T: [y.x], log: [[y.S.deg, y.S.wel / y.S.ref]]}; }
+  S.real = {S: real(18), was: from}; const mine = E.step(from, E.plan(from)); g.S = mine; g.P = null; g.phase = "report"; g.turns = [C.encodeTurn(from, E.plan(from))]; g.gas = [mine.last.co2];
+  for (const w of [...ROLES, "real"]) {
+    g.seen = w; const text = V.report(false, S[w]).replace(/<[^>]+>/g, " "), top = V.bar(S[w]).replace(/<[^>]+>/g, " ");
+    assert.ok(text.includes(V.whose(w).replace("The real Denmark", "real Denmark")), w); assert.ok(top.includes(V.whose(w)), w); const n = Math.abs(S[w].S.last.co2.net), has = x => [3, 2].some(d => x.includes(String(Number(n.toPrecision(d))))); assert.ok(has(top) && has(text), `${w}: ${n} is not shown`);
+  }
+  g.seen = ""; g.race = null; g.phase = "plan"; g.turns = []; g.gas = [];
+});
+
+test("every button of the game has one action", () => {
+  const dir = new URL("../assets/js/game/", import.meta.url), read = f => fs.readFileSync(new URL(f, dir), "utf8"), used = new Set;
+  for (const f of fs.readdirSync(dir)) if (/\.js$/.test(f) && f !== "world.js") for (const m of read(f).matchAll(/data-do="(\w+)"|dataset\.do="(\w+)"/g)) used.add(m[1] || m[2]);
+  const ui = read("ui.js"), dock = read("dock.js"), page = ui.slice(ui.indexOf("const DO={"), ui.indexOf("for(const k in dock.DO)")), bar = dock.slice(dock.indexOf("DO:{")), has = (x, n) => new RegExp("[{,\\s]" + n + "(:|\\(|,)").test(x);
+  assert.ok(used.size > 30); for (const n of used) assert.ok(has(page, n) || has(bar, n), "no action for " + n);
   // the build bar and the page do not use one name for two things
-  const bar=[...B.slice(0,B.indexOf("\n",B.indexOf("redo:"))).matchAll(/[{,](\w+):\(?[\w,]*\)?=>/g)].map(m=>m[1]);assert.ok(bar.includes("shelf")&&bar.includes("piece"));for(const n of bar)assert.ok(!new RegExp("[{,\\s]"+n+":").test(A),n+" is used twice");
+  const names = [...bar.slice(0, bar.indexOf("\n", bar.indexOf("redo:"))).matchAll(/[{,](\w+):\(?[\w,]*\)?=>/g)].map(m => m[1]); assert.ok(names.includes("shelf") && names.includes("piece")); for (const n of names) assert.ok(!new RegExp("[{,\\s]" + n + ":").test(page), n + " is used twice");
 });

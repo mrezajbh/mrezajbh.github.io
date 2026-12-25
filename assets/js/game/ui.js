@@ -13,11 +13,11 @@ import {createStage,can3d} from "./stage.js";
 import {ask,hurry,quiet} from "./ask.js";
 import {make,keep} from "./council.js";
 import * as B from "./pieces.js";
-import {createDock,pic} from "./dock.js";
+import {createDock,pic,short} from "./dock.js";
 import {createMates} from "./mates.js";
 import {think} from "./think.js";
 import {columns,stack,curves} from "./charts.js";
-import {sig,mt,pct,dec,sum} from "./fmt.js";
+import {sig,mt,pct,dec,sum,amount} from "./fmt.js";
 import {ic} from "./icons.js";
 import {entry,bench} from "./how.js";
 import {g,N,A,K,ALL,AREA,TI,copyP,open,scope,calc,past,REAL,bill} from "./state.js";
@@ -29,43 +29,57 @@ const plain=()=>{try{return localStorage.getItem("game1-map")==="still"}catch(e)
 const stage=createStage(q(".g-stage"),{calm,night:dark(),flat:plain(),onPick:(i,x,y)=>{if(!dock.tap(i,x,y))touch(i)},onHover:(i,x,y)=>dock.hover(i,x,y),onLive:()=>{pads();if(inside)world(0)}});
 const onMap=()=>g.phase==="plan"&&g.view==="map",dock=createDock({app,stage,small,calm,say:x=>say(x),change:f=>change(f),ready:()=>onMap()&&!busy,onTake:()=>{if(small())lift("peek")},onShelf:()=>signs(),onWords:x=>{if(x!==low){low=x;if(small())pads(true)}}});
 const note1=document.createElement("button");note1.type="button";note1.className="g-note";note1.dataset.do="sheet";note1.dataset.f="note";note1.hidden=true;app.append(note1);
+const doors=document.createElement("div");doors.className="g-see";doors.setAttribute("role","group");doors.setAttribute("aria-label","Whose Denmark the page shows");doors.hidden=true;app.append(doors);
 let inside=false,sheet="half",asked=-1,later=0,press=false,film=0,busy=0,low=false;
 
 // the agents that play beside the player
 const mates=createMates({dock,stage,app,small,calm,say:x=>say(x),on:onMap,lift:x=>lift(x),change:f=>change(f),draw:sec=>draw(sec),set:P=>{g.P=P;calc()},busy:x=>x===undefined?busy:busy=x,council:who=>own(who),heard:()=>{signs();const u=q(".g-wish",box);if(u){u.innerHTML=V.wanted();q(".g-wh",box).hidden=!u.innerHTML}}});
 // ---------- the picture of the state: bar, line of time, panel, map
-function bar(){const f=focused(q(".g-bar"));q(".g-bar").innerHTML=V.bar();q(".g-time").innerHTML=V.time();refocus(q(".g-bar"),f)}
+function bar(){const f=focused(q(".g-bar"));q(".g-bar").innerHTML=V.bar(other());q(".g-time").innerHTML=V.time();refocus(q(".g-bar"),f)}
 const focused=el=>el.contains(document.activeElement)?document.activeElement.dataset.f:null,refocus=(el,f)=>f&&el.querySelector(`[data-f="${f}"]`)?.focus({preventScroll:true});
 const SHOW={letter:V.letter,council:V.council,plan:V.plan,run:V.run,report:()=>V.report(dark()),end:()=>V.ending(app,dark())};
 let shownAs="";
 function panel(){
-  if(!SHOW[g.phase])return;const f=focused(box),as=g.phase+g.S.t+g.tab,at=q(".g-body",box)?.scrollTop||0;
-  box.innerHTML=SHOW[g.phase]();app.dataset.phase=g.phase;
+  if(!SHOW[g.phase])return;const f=focused(box),o=other(),as=g.phase+g.S.t+g.tab+g.seen,at=q(".g-body",box)?.scrollTop||0;
+  box.innerHTML=o?V.report(dark(),o):SHOW[g.phase]();app.dataset.phase=g.phase;
   const tb=q(".g-tabs",box),on=tb&&tb.querySelector("[aria-selected=true]");if(tb&&tb.scrollWidth>tb.clientWidth+1)tb.scrollLeft=on.offsetLeft-(tb.clientWidth-on.offsetWidth)/2;   // narrow windows: the open tab stays in view
-  if(as===shownAs)q(".g-body",box).scrollTop=at;shownAs=as;refocus(box,f);if(g.phase==="end")charts();
+  if(as===shownAs)q(".g-body",box).scrollTop=at;shownAs=as;refocus(box,f);if(g.phase==="end"&&!o)charts();
 }
+// a visit: while a report or the end is open, bar, panel and map show the Denmark of an agent in the race, or the real one: {S: the state, was: the state ten years before, x: its choices}
+const visits=()=>g.race&&!g.watch&&!g.shown&&["report","end"].includes(g.phase),ready=w=>!w||w==="real"||g.race[w].S.t===g.S.t&&!!g.race[w].was;let real=null,left=0;
+function other(){
+  const w=g.seen;if(!w||!visits()||!ready(w))return null;if(w!=="real"){const x=g.race[w];return{S:x.S,was:x.was,x:x.T.at(-1)}}
+  if(real?.S.t!==g.S.t){let s=E.start(),b=s;while(s.t<g.S.t){b=s;s=E.step(s,L.history(s))}real={S:s,was:b}}return real;
+}
+function see(w){
+  if(!visits()||!ready(w)||w===g.seen)return;const b=q(".g-body",box);if(!g.seen)left=b.scrollTop;g.seen=w;if(small())lift(w?"peek":"half",true);draw(1.1);pads();
+  q(".g-body",box).scrollTop=w?0:left;say(w?`${V.whose(w)}. ${mt(other().S.last.co2.net)} million tonnes of greenhouse gases a year.`:"Your Denmark.");
+}
+function gates(){const on=!!visits();doors.hidden=!on;app.classList.toggle("seen",on&&!!g.seen);if(!on)return;const f=focused(doors);doors.innerHTML=V.doors(ready);refocus(doors,f)}
 function world(sec=.9){
+  const o=other();if(o){stage.show({s:o.S,t:o.S.t-1,R:o.S.last},sec);stage.names(ALL.map(a=>({say:`${AREA[a]}: lives like Denmark in ${Math.floor(o.S.clock[a])}`})));return}
   const plan=!!g.R&&(g.phase==="plan"||g.phase==="council"),S=g.S,t=S.t;
   stage.show(plan?{s:g.R,t,R:g.last,before:S}:{s:S,t:Math.max(0,t-1),R:S.last,crews:sec>1.9?g.crews:null},sec);
   stage.names(ALL.map(a=>{const r=plan?g.last.area[a]:null,stop=!!r&&r.asked>r.from+.01&&r.to<r.asked-.05;return{stop,say:`${AREA[a]}: lives like Denmark in ${Math.floor(S.clock[a])}${stop?", its growth stops: "+W.NEED[r.stop]:""}`}}));
 }
-// below the names while one plans: the builders of a town, and small pictures of what is new there, plants first
+// below the names while one plans: the builders of a town, and small pictures of what is new there, plants first; both can be dragged to another town (dock.js)
+const sign=x=>`<i class="g-pp${x.gw<0?" shut":""}" data-p="${x.p.id}"${x.gw<0?' data-s="1"':""} title="${x.gw<0?"Closes: ":""}${short(x.p)}${x.p.k==="n"?", "+amount(x.p.v,Math.abs(x.gw)):""}">${/^[nhwrif]$/.test(x.p.k)?pic(x.p):`<i class="g-bg">${ic(B.iconOf(x.p),13)}</i>`}</i>`;
 function signs(){
   if(!onMap()){stage.below(null);return}const men=dock.tab==="people",idle=new Set(B.idle()),want=new Set((g.wish||[]).map(x=>x.a));
   stage.below(ALL.map(a=>{const c=g.P.crew?g.P.crew[a]:1,l=B.list(a).filter(x=>x.p.k!=="crew").sort((x,y)=>(y.p.k==="n")-(x.p.k==="n")),m=small()?2:3,off=!c&&!idle.has(a)&&B.busy().includes(a);
-    return(men||c!==1?`<i class="g-cr${idle.has(a)?" idle":""}${c?"":" none"}${off?" off":""}">${ic("crew",men?18:14)}${c===1?"":c}</i>`:"")+(want.has(a)?`<i class="g-bg want">${ic("mayor",15)}</i>`:"")+(l.length?`<i class="g-bs">${l.slice(0,m).map(x=>/[nhwrif]/.test(x.p.k)&&x.p.k.length<2?pic(x.p):`<i class="g-bg">${ic(B.iconOf(x.p),13)}</i>`).join("")}${l.length>m?`<b>+${l.length-m}</b>`:""}</i>`:"")}),men);
+    return(men||c!==1?`<i class="g-cr${idle.has(a)?" idle":""}${c?"":" none"}${off?" off":""}">${ic("crew",men?18:14)}${c===1?"":c}</i>`:"")+(want.has(a)?`<i class="g-bg want">${ic("mayor",15)}</i>`:"")+(l.length?`<i class="g-bs">${l.slice(0,m).map(sign).join("")}${l.length>m?`<b>+${l.length-m}</b>`:""}</i>`:"")}),men);
 }
 q(".g-names").addEventListener("click",e=>{if(onMap()&&!busy&&!dock.armed&&e.target.closest(".want")&&mates.ask(+e.target.closest(".g-nm").dataset.v)){e.stopPropagation();e.preventDefault()}},true);
-function draw(sec){bar();panel();world(sec);tip();app.dataset.view=g.view;dock.settle(box);if(onMap())dock.draw();signs();const n=onMap()?V.note():"";note1.hidden=!n;note1.innerHTML=n}
+function draw(sec){bar();panel();world(sec);gates();tip();app.dataset.view=g.view;dock.settle(box);if(onMap())dock.draw();signs();const n=onMap()?V.note():"";note1.hidden=!n;note1.innerHTML=n}
 // a new page of the panel: from its first line, with the heading in focus
-function turnTo(phase,sec){if(phase!=="plan"){dock.hide();mates.stop();waits.length=0}g.phase=phase;tipOf=-1;draw(sec);pads();const b=q(".g-body",box);if(b)b.scrollTop=0;q('[data-f="head"]',box)?.focus({preventScroll:true});q(".g-out").hidden=phase!=="plan"||g.at<0}
+function turnTo(phase,sec){if(phase!=="plan"){dock.hide();mates.stop();waits.length=0}g.phase=phase;g.seen="";tipOf=-1;draw(sec);pads();const b=q(".g-body",box);if(b)b.scrollTop=0;q('[data-f="head"]',box)?.focus({preventScroll:true});q(".g-out").hidden=phase!=="plan"||g.at<0}
 // ---------- the free part of the map, and the sheet of small screens
 const PEEK=232;                                                   // height of the sheet that holds the build bar and the button to play (game.css: --peek)
 function pads(soft){
   const w=app.clientWidth,h=app.clientHeight;
   if(!inside){stage.pad(w>=760?{l:Math.min(w*.42,660),r:w*.01,t:14,b:26}:{l:0,r:0,t:10,b:h*.46});return}
   const t=q(".g-bar").offsetHeight+10;
-  if(small())stage.pad({l:0,r:0,t:t+4+(low&&onMap()?84:0),b:sheet==="peek"?onMap()?PEEK:116:Math.round(h*(g.phase==="letter"?.62:.54))},soft===true);
+  if(small())stage.pad({l:0,r:0,t:t+4+(low&&onMap()?84:0)+(g.seen?52:0),b:sheet==="peek"?onMap()?PEEK:116:Math.round(h*(g.phase==="letter"?.62:.54))},soft===true);
   else{const line=q(".g-time");stage.pad({l:0,r:panelEl.offsetWidth+22,t:onMap()?line.offsetTop+line.offsetHeight+4:t,b:onMap()?dock.el.offsetHeight+18:46})}
 }
 function lift(x,quietly){if(x===sheet&&app.dataset.sheet===x)return;sheet=x;app.dataset.sheet=x;if(small()&&x!=="full"&&!quietly)pads()}
@@ -110,7 +124,7 @@ function race(){
   for(const w of RIVALS)run(g.race,w);
 }
 async function run(r,w){
-  const x=r[w];if(x.on)return;x.on=true;while(g.race===r&&x.S.t<g.S.t){const y=await think("race:"+w,{s:x.S,who:w});if(g.race!==r)return;x.S=y.S;x.T.push(y.x);x.log.push([y.S.deg,y.S.wel/y.S.ref]);if(["report","end"].includes(g.phase)&&x.S.t===g.S.t)ranked()}x.on=false;
+  const x=r[w];if(x.on)return;x.on=true;while(g.race===r&&x.S.t<g.S.t){const y=await think("race:"+w,{s:x.S,who:w});if(g.race!==r)return;x.was=x.S;x.S=y.S;x.T.push(y.x);x.log.push([y.S.deg,y.S.wel/y.S.ref]);if(["report","end"].includes(g.phase)&&x.S.t===g.S.t){ranked();gates()}}x.on=false;
 }
 function ranked(){const e=q(".g-race",box);if(e){const d=document.createElement("div");d.innerHTML=V.race(g.phase==="end");const f=focused(e);e.replaceWith(d.firstChild);refocus(box,f)}}
 // ---------- the council calculates away from the page
@@ -158,7 +172,7 @@ function touch(i){                                              // a click on th
   if(g.phase==="plan"){pick(i<0||i===g.at?-1:i);return}
   tipOf=i===tipOf?-1:i;if(tipOf>=0)stage.select(i);else stage.home();tip();
 }
-function tip(){const e=q(".g-tip"),on=tipOf>=0&&inside&&g.phase!=="plan";e.hidden=!on;if(on)e.innerHTML=V.tip(tipOf)}
+function tip(){const e=q(".g-tip"),on=tipOf>=0&&inside&&g.phase!=="plan";e.hidden=!on;if(on)e.innerHTML=V.tip(tipOf,other()?.S)}
 // ---------- charts, and what a number means
 const T20=Array.from({length:N},(_,t)=>year(t)),fig=(el,cap)=>{const f=document.createElement("figure");f.className="g-ch";f.innerHTML=`<figcaption>${cap}</figcaption>`;el.append(f);return f};
 const GAS=[["Farms","p0",x=>x.farms],["Soils and old forests","p1",x=>x.land],["Natural gas","p4",x=>x.gas],["Coal and peat","p5",x=>x.coal+x.peat],["Cement, waste, and what comes from abroad","p3",x=>x.cement+x.waste+x.abroad+x.fertiliser],["Oil","p6",x=>x.oil],["Taken up by forests and soils, or stored","pn",x=>x.forest+x.char+x.wet+x.stored]];
@@ -194,10 +208,11 @@ let lessonsOf=null;const lessons=()=>lessonsOf=lessonsOf||fetch("assets/data/gam
 function show(html,cls){
   dlg.className="g-dlg d-"+cls;q(".g-dc",dlg).innerHTML=html;if(!dlg.open)dlg.showModal();q(".g-dc",dlg).scrollTop=0;q('[data-f="head"]',dlg)?.focus({preventScroll:true});
 }
-let bookN=0;
+let bookN=0,back="";                                               // back: the way from the book to the technology tree, when one came from there
 async function how(id){
+  if(dlg.classList.contains("d-tree"))back=`<button type="button" class="g-lnk" data-do="tree" data-v="${q('.gt-n[aria-pressed=true]',dlg)?.dataset.v??""}" data-f="hback">Back to the technology tree</button>`;
   const n=++bookN,late=setTimeout(()=>n===bookN&&show('<h2 tabindex="-1" data-f="head">The technology book</h2><p>Opening the book.</p>',"how"),250);
-  try{const h=await entry(id);if(n===bookN)show(h,"how")}catch(e){if(n===bookN)show('<h2 tabindex="-1" data-f="head">The technology book</h2><p>The page did not arrive. <a href="game-book.html" target="_blank" rel="noopener">Open it here</a>.</p>',"how")}clearTimeout(late);
+  try{const h=await entry(id);if(n===bookN)show(back+h,"how")}catch(e){if(n===bookN)show('<h2 tabindex="-1" data-f="head">The technology book</h2><p>The page did not arrive. <a href="game-book.html" target="_blank" rel="noopener">Open it here</a>.</p>',"how")}clearTimeout(late);
 }
 async function desk(id){
   const n=++bookN,head='<h2 tabindex="-1" data-f="head">The engineer’s desk</h2>',late=setTimeout(()=>n===bookN&&show(head+"<p>One moment.</p>","desk"),250);
@@ -205,7 +220,7 @@ async function desk(id){
 }
 // a window that is filled in two steps: at once, and again when the results of the computer players have arrived
 function room(cls,f){const n=++bookN;f((h,again)=>{if(n!==bookN)return;if(!again)return show(h,cls);const b=q(".g-dc",dlg),y=b.scrollTop,x=focused(b);b.innerHTML=h;b.scrollTop=y;refocus(b,x)})}
-dlg.addEventListener("close",()=>{bookN++;if(location.hash.startsWith("#world-"))history.replaceState(null,"",location.pathname)});  // the same link opens the page of the world again
+dlg.addEventListener("close",()=>{bookN++;back="";if(location.hash.startsWith("#world-"))history.replaceState(null,"",location.pathname)});  // the same link opens the page of the world again
 dlg.addEventListener("click",e=>{if(e.target===dlg)dlg.close()});
 const shut=()=>{if(dlg.open)dlg.close()};
 // ---------- what the buttons do
@@ -225,6 +240,11 @@ const DO={
   take:v=>{const x=v==="own"?{plan:g.mine}:g.adv[g.opt][v];x.taken=true;g.who=v;g.own=false;if(g.view==="list"){takePlan(x.plan);draw(1.1);say(`${V.WHO[v][0]}: plan chosen.`);return}takePlan(E.plan(g.S));toPlan();mates.lay(x.plan,v)},
   mates:()=>dock.words(V.mates()),hush:()=>dock.gone(),agent:v=>mates.move(v),
   rival:v=>{const r=g.race,x=r&&r[v];if(!x||x.S.t<N)return;const T=g.turns.slice(0,r.from).map(y=>y[0]==="~"?y:"~"+y),w=g.S.world;watch([...T,...x.T],w)},
+  see,
+  // the technology tree: tech = one is looked at, pioneer = it is chosen for this decade, fetch = one of its pieces goes to the map
+  tree:v=>room("tree",put=>import("./tree.js").then(m=>{put(m.tree(v===undefined||v===""?-1:+v));m.mount(q(".g-dc",dlg))})),tech:v=>import("./tree.js").then(m=>m.pick(q(".g-dc",dlg),+v)),
+  pioneer:v=>{change(P=>{P.pio=P.pio===+v?-1:+v});const e=q(".g-dc",dlg),w=q(".gt-w",e),at=[w.scrollLeft,w.scrollTop],f=focused(e);import("./tree.js").then(m=>{e.innerHTML=m.tree(+v);m.mount(e,at);refocus(e,f);say(g.P.pio<0?"No pioneer.":`${B.nameOf(B.parse("p"+v))}.`)})},
+  fetch:v=>{shut();lift(small()?"peek":sheet);dock.fetch(v)},
   foreman:()=>mates.foreman(),wish:v=>mates.wish(+v),
   view:v=>{g.view=v;try{v==="list"?localStorage.setItem("game1-view","list"):localStorage.removeItem("game1-view")}catch(e){}dock.hide();toPlan()},sheet:()=>lift(sheet==="peek"?"half":"peek"),
   drop:(v,b)=>change(P=>B.takeBack(P,v,g.at,b.dataset.s==="1")),
@@ -252,7 +272,7 @@ app.addEventListener("change",e=>{const b=e.target.closest("select[data-do]");if
 app.addEventListener("pointerdown",()=>{press=true});for(const n of["pointerup","pointercancel"])addEventListener(n,()=>setTimeout(()=>{press=false},60));
 app.addEventListener("keydown",e=>{
   const t=e.target.closest('[role="tab"]'),r=e.target.closest('[role="radio"]'),d={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[e.key];
-  if(e.key==="Escape"&&inside&&!dlg.open){if(dock.armed)dock.DO.unarm();else if(g.phase==="plan"&&g.at>=0)pick(-1);else if(tipOf>=0)touch(tipOf);return}if(!d||!(t||r))return;e.preventDefault();
+  if(e.key==="Escape"&&inside&&!dlg.open){if(dock.armed)dock.DO.unarm();else if(g.seen)see("");else if(g.phase==="plan"&&g.at>=0)pick(-1);else if(tipOf>=0)touch(tipOf);return}if(!d||!(t||r))return;e.preventDefault();
   if(t&&t.dataset.do==="shelf"){const l=B.TABKEYS,n=l[(l.indexOf(dock.tab)+d+l.length)%l.length];DO.shelf(n);q(`[data-f="sh${n}"]`)?.focus()}else if(t){const i=V.TABKEYS.indexOf(g.tab),n=V.TABKEYS[(i+d+V.TABKEYS.length)%V.TABKEYS.length];DO.tab(n);q(`[data-f="tab${n}"]`)?.focus()}else{const l=[...r.parentElement.children];l[(l.indexOf(r)+d+l.length)%l.length].focus()}
 });
 const nightButton=()=>{const b=q('.g-mapb [data-do="night"]');b.innerHTML=ic(stage.dark?"sun":"moon",20);b.setAttribute("aria-label",stage.dark?"Show the map by day":"Show the map by night");b.title=b.getAttribute("aria-label")};

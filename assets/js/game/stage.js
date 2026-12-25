@@ -10,12 +10,22 @@ export function createStage(root,o){
   let map=null,going=null,now=null,shown=null,sel=-1,free=false,lazy=false,night=!!o.night,pads={l:0,r:0,t:0,b:0},place=null,state=[];
   names.innerHTML=AREA.map((n,i)=>`<button type="button" class="g-nm" data-do="area" data-v="${i}" data-f="t${i}"><b>${esc(SHORT[i])}</b><span class="g-sub"></span></button>`).join("");
   const tag=[...names.children],subs=tag.map(b=>b.querySelector(".g-sub")),order=[...Array(A).keys()].sort((x,y)=>E.PEOPLE[y][19]-E.PEOPLE[x][19]);let wide=null,seen=0,xy=[];
-  const measure=()=>{wide=tag.map(b=>[b.offsetWidth,b.offsetHeight])};
-  // the names follow the map; where two would lie on each other, the larger town keeps its name
+  // ---------- the names follow the map. A name stands above its town, or below it where there is no room above. Where neither fits, only the small signs of the town stay (its builders, what is
+  // planned there), and no name lies on the signs of another town. First comes the chosen town, then the towns with signs, then the larger ones
+  const UP=0,LOW=1,BARE=2,CUT=3,how=new Uint8Array(A),meet=(a,b)=>a[0]<b[2]&&a[2]>b[0]&&a[1]<b[3]&&a[3]>b[1];
+  const measure=()=>{wide=tag.map((b,i)=>{const n=b.firstChild,w=subs[i].offsetWidth,h=subs[i].offsetHeight&&subs[i].offsetHeight+2;return[Math.max(n.offsetWidth,w),n.offsetHeight+4+h,w,h]})};
+  const box=(i,m)=>{const[w,h,u,v]=wide[i];return m===LOW?[-w/2,0,w/2,h]:m===UP?[-w/2,-h,w/2,0]:[-u/2,-v,u/2,0]};
+  const stand=(api,i)=>{const l=how[i]===LOW,[x,y]=xy[i]=api.town(i,l);tag[i].style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px) translate(-50%,${l?0:-100}%)`};
   function follow(api){
-    xy=tag.map((b,i)=>api.town(i));tag.forEach((b,i)=>{const[x,y]=xy[i];b.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px) translate(-50%,-100%)`});
-    const t=performance.now();if(t-seen<180&&!o.calm())return;seen=t;if(!wide||!wide[0][0])measure();
-    const W=root.clientWidth,H=root.clientHeight,put=[];for(const i of sel>=0?[sel,...order.filter(x=>x!==sel)]:order){const[x,y,ok]=xy[i],[w,h]=wide[i],b=[x-w/2-3,y-h-2,x+w/2+3,y+2],cut=!ok||x<pads.l-10||x>W-pads.r+10||y<pads.t||y-h>H-pads.b||put.some(p=>b[0]<p[2]&&b[2]>p[0]&&b[1]<p[3]&&b[3]>p[1]);tag[i].classList.toggle("cut",cut);if(!cut)put.push(b)}
+    for(let i=0;i<A;i++)stand(api,i);const t=performance.now();if(t-seen<180&&!o.calm())return;seen=t;if(!wide||!wide[0][0])measure();
+    const W=root.clientWidth,H=root.clientHeight,put=[],signs=new Map,rank=i=>i===sel?2:wide[i][3]?1:0;
+    const at=(i,m,more=0)=>{const l=m===LOW,[x,y,ok]=l===(how[i]===LOW)?xy[i]:api.town(i,l),r=box(i,m);return ok&&x>=pads.l-10&&x<=W-pads.r+10&&y+r[m===BARE?3:1]>=pads.t-4&&y+r[m===BARE?1:3]<=H-pads.b+4?[x+r[0]-3-more,y+r[1]-2-more,x+r[2]+3+more,y+r[3]+2+more]:null};
+    for(let i=0;i<A;i++)if(wide[i][3]){const b=at(i,BARE);b&&signs.set(i,b)}
+    for(const i of order.slice().sort((a,b)=>rank(b)-rank(a))){
+      const own=signs.get(i);signs.delete(i);const free=b=>b&&!put.some(p=>meet(b,p))&&![...signs.values()].some(p=>meet(b,p));
+      const m=free(at(i,UP,how[i]===LOW?5:0))?UP:free(at(i,LOW))?LOW:own?BARE:CUT;if(m!==CUT)put.push(at(i,m));
+      if(m!==how[i]){how[i]=m;tag[i].classList.toggle("cut",m===CUT);tag[i].classList.toggle("bare",m===BARE);stand(api,i)}
+    }
   }
   const room=()=>map.flat?{...pads,t:pads.t+22}:pads;                  // the still map ends at the island of Bornholm: room for the name above it
   function apply(first){
@@ -56,11 +66,11 @@ export function createStage(root,o){
     swing:s=>map&&!o.calm()&&!lazy&&map.swing(s),stop:x=>map&&map.stop&&map.stop(x),
     // ---------- a hand over the map (dock.js); x and y are points of the window
     paint(L){map&&map.paint&&map.paint(L)},hover(i){map&&map.hover&&map.hover(i);tag.forEach((b,a)=>b.classList.toggle("hov",a===i))},
-    at(x,y,ok,reach){if(!map||!map.at)return{a:-1};const r=root.getBoundingClientRect(),X=x-r.left,Y=y-r.top;if(wide)for(let i=0;i<A;i++){const[a,b]=xy[i]||[],[w,h]=wide[i];if(!tag[i].classList.contains("cut")&&Math.abs(X-a)<w/2+4&&Y<b+4&&Y>b-h-4)return{a:i}}return map.at(X,Y,ok,reach)},
+    at(x,y,ok,reach){if(!map||!map.at)return{a:-1};const r=root.getBoundingClientRect(),X=x-r.left,Y=y-r.top;if(!wide||!wide[0][0])measure();for(let i=0;i<A;i++)if(xy[i]&&how[i]!==CUT){const[a,b]=xy[i],r=box(i,how[i]);if(X>a+r[0]-4&&X<a+r[2]+4&&Y>b+r[1]-4&&Y<b+r[3]+4)return{a:i}}return map.at(X,Y,ok,reach)},
     hold:(kind,t)=>!!(map&&!map.flat&&map.hold(kind,t)),holdAt(x,y){if(map&&!map.flat){const r=root.getBoundingClientRect();map.holdAt(x-r.left,y-r.top)}},letGo(a,key){map&&!map.flat&&map.letGo(a,key)},
     town(i){const r=root.getBoundingClientRect(),p=map?map.town(i):[r.width/2,r.height/2,false];return[p[0]+r.left,p[1]+r.top,p[2]]},
     // what stands below the name of a town: its builders and small signs of what is planned; L[a] = html, mode = crews are shown large
-    below(L,mode){tag.forEach((b,i)=>{const e=subs[i],h=L?L[i]:"";if(e.dataset.h!==h){e.dataset.h=h;e.innerHTML=h;wide=null}});names.classList.toggle("crews",!!mode)},
+    below(L,mode){names.classList.toggle("crews",!!mode);tag.forEach((b,i)=>{const e=subs[i],h=L?L[i]:"";if(e.dataset.h!==h){e.dataset.h=h;e.innerHTML=h;wide=null}});if(!wide&&map){seen=0;follow(map)}},
     pop(i,html,cls=""){const e=document.createElement("span");e.className="g-up "+cls;e.innerHTML=html;tag[i].append(e);setTimeout(()=>e.remove(),o.calm()?1800:2300)},
     // what the names say: for each area {stop, say}
     names(L){state=L;tag.forEach((b,i)=>{const x=L[i]||{};b.classList.toggle("stop",!!x.stop);b.setAttribute("aria-label",x.say||AREA[i]);b.title=x.say||AREA[i];b.setAttribute("aria-pressed",i===sel)})},

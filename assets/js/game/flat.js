@@ -39,6 +39,6 @@ export function createFlat(el,o){
       const b=w.getBoundingClientRect(),x=(px+r.left-b.left)/b.width*1000,y=(py+r.top-b.top)/b.height*750;let n=-1,bd=45;
       MAP.areas.forEach((m,a)=>{if(ok&&!ok[a])return;for(const q of[m.town,...m.sea]){const d=Math.hypot(q[0]-x,q[1]-y);if(d<bd){bd=d;n=a}}});return{a:n>=0?n:i}},
     pad(p){for(const k in p)el.style.setProperty("--p"+k,p[k]+"px");o.onFrame&&o.onFrame(api)},night(x){if(x!==night){night=x;base()}},
-    town(i){const b=el.querySelectorAll(".g-town")[i].getBoundingClientRect(),r=el.getBoundingClientRect();return[b.left+b.width/2-r.left,b.top+b.height*.12-r.top,true]}};
+    town(i,low){const b=el.querySelectorAll(".g-town")[i].getBoundingClientRect(),r=el.getBoundingClientRect();return[b.left+b.width/2-r.left,b.top+b.height*(low?.86:.12)-r.top,true]}};
   return api;
 }

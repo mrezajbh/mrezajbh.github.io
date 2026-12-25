@@ -293,7 +293,8 @@ export async function createWorld(canvas,o={}){
     // the hand opens: the thing goes to the place that begins with key (of the last set), or to the town, or it is put back
     letGo(a,key){if(!held)return;held.end=true;if(a===undefined||a<0){held.on=false;ask();return}let t=null;if(key)for(const[k,x]of items)if(k.startsWith(key)&&x.t1<0){t=x;if(!held.first)break}const c=map.towns[a].c;held.to=t?{x:t.x,y:t.y,z:t.z,s:t.s}:{x:c[0]/100,y:c[1]/100,z:1,s:.4};ask()},
     get folk(){return folk.length},get works(){return works.length},
-    town(i){const t=map.towns[i],a=view?view.areas[i].age:0;v.set(t.c[0]/100,t.c[1]/100+2.2,1.5+[1.5,1.8,2.4,2.4,3,3.4,4][a]).project(cam);return[(v.x*.5+.5)*W,(.5-v.y*.5)*Ht,v.z<1]},
+    // where the name of a town stands on the screen: above its roofs, or (low) at its southern edge
+    town(i,low){const t=map.towns[i],a=view?view.areas[i].age:0;low?v.set(t.c[0]/100,t.c[1]/100-3.4,.4):v.set(t.c[0]/100,t.c[1]/100+2.2,1.5+[1.5,1.8,2.4,2.4,3,3.4,4][a]);v.project(cam);return[(v.x*.5+.5)*W,(.5-v.y*.5)*Ht,v.z<1]},
     project(x,y,z){v.set(x,y,z).project(cam);return[(v.x*.5+.5)*W,(.5-v.y*.5)*Ht]},
     step(dt,n=1){for(let i=0;i<n;i++)draw(dt)},get puffs(){return smG.instanceCount},smS,smQ,renderer:R,U};
   if(DEBUG)api.heldInfo=()=>held&&{k:held.k,on:held.on,x:held.x,y:held.y,big:held.big,P:held.P.map(q=>[q.m,!!lists['h$'+q.m],lists['h$'+q.m]?.c,lists['h$'+q.m]?.cap,lists['h$'+q.m]?.m.visible])};
