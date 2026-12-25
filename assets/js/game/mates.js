@@ -41,7 +41,7 @@ export function createMates(o){                                         // o: do
     finally{setTimeout(()=>{app.removeEventListener("pointerdown",stop,true);app.removeEventListener("click",stop,true);removeEventListener("keydown",key,true)},skip?350:0);o.busy(0)}
     if(my!==n||!o.on())return;o.set(copyP(goal));o.draw(.3);done(who,goal,start,auto);
   }
-  function done(who,goal,start,auto){if(auto){talk(who,NAME[who],`${auto.tried?`I compared ${auto.tried.toLocaleString("en-US")} plans. `:""}This one stands on the map now.`,dock.change(start));return}talk(who==="own"?"":who,NAME[who]||"Your plan","My plan stands on the map. Change what you like, or play the decade.",start?dock.change(start):"","",7000,"glad");wishes();const my=n;setTimeout(()=>{if(my===n&&o.on()&&!o.busy())dock.teach()},4200)}
+  function done(who,goal,start,auto){if(auto){talk(who,NAME[who],`${auto.tried?`I compared ${auto.tried.toLocaleString("en-US")} plans. `:""}This one stands on the map now.`,dock.change(start));return}talk(who==="own"?"":who,NAME[who]||"Your plan","My plan stands on the map. Change what you like, or play the decade.",start?dock.change(start):"","",7000,"glad");wishes();const my=n;setTimeout(()=>{if(my===n&&o.on()&&!o.busy())o.teach()},4200)}
   // ---------- the foreman
   async function foreman(auto){
     if(!o.on()||o.busy())return;const my=++n;dock.disarm();if(o.small())o.lift("peek");talk("foreman",NAME.foreman,"counts the builders.","","",0,"think");const c=await think("crews",{s:g.S,P:g.P});if(my!==n||!o.on())return;

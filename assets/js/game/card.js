@@ -6,10 +6,10 @@ import {pct,mt} from "./fmt.js";
 export const W=1600,H=1130;
 const {A,N}=E,SITE="mrezajbh.dk/game.html",SANS='"Archivo",system-ui,sans-serif',SERIF='"STIX Two Text",Georgia,serif',C={paper:"#fbf6ea",ink:"#241f15",soft:"#665d4b",line:"#dccfb2",good:"#137245",miss:"#8a5a00",you:"#257de0",real:"#7d7463",link:"#b8330a",mark:"#3b4a63"};
 // what the card says. Everything comes from the played game, the same numbers as on the end page
-export function words({s,real,from,mine=true}){
+export function words({s,real,from,mine=true,tally=null}){
   const r=E.result(s),w=s.world;
   return{title:`${mine?"My Denmark":"Denmark"}, 2050`,from:from>0?`The real Denmark until ${1849+10*from}, then ${mine?"my":"other"} choices`:`${mine?"My choices":"Played"} from 1850 on`,world:w?`World: ${WORLDS[w].name}`:"",
-    deg:`${r.deg.toFixed(2)} °C`,sub:`of warming if the whole world had lived like this Denmark. With the choices of the real Denmark${w?" in this world":""}: ${real.toFixed(2)} °C.`,
+    deg:`${r.deg.toFixed(2)} °C`,sub:`of warming if the whole world had lived like this Denmark. With the choices of the real Denmark${w?" in this world":""}: ${real.toFixed(2)} °C.`,stars:tally&&tally.of?`${tally.n} of ${tally.of} stars from the three advisers`:"",
     goals:[[r.marks[0],`${r.cities} of ${A} towns reach the life of today`],[r.marks[1],`Living standard: ${pct(r.wel,1)} of the real Danes`],[r.marks[2],`Greenhouse gases in the 2040s: ${mt(r.net)} Mt a year`],[r.marks[3],"Less than 1.5 °C of warming"]]};
 }
 const wrap=(c,text,w)=>{const out=[];let l="";for(const x of text.split(/\s+/).filter(Boolean)){const n=l?l+" "+x:x;if(l&&c.measureText(n).width>w){out.push(l);l=x}else l=n}if(l)out.push(l);return out};
@@ -33,12 +33,19 @@ function lines(c,x,y,w,h,you,real){                                // greenhouse
     const hit=([x1,y1])=>[you,real].reduce((n,v)=>{for(let i=0;i<v.length-1;i++)for(let k=0;k<=1;k+=.05){const a=X(i)+(X(i+1)-X(i))*k,b=Y(v[i])+(Y(v[i+1])-Y(v[i]))*k;if(a>x1-lw-8&&a<x1+8&&b>y1-lh-5&&b<y1+8)n++}return n},0)+(x1-lw<x||y1>y+h+4?99:0);
     return L.map(p=>[hit(p),p]).sort((a,b)=>a[0]-b[0])[0][1]}};
 }
+// a star as in the game (faces.js), r = its size
+function star(c,x,y,r,on){c.beginPath();for(let i=0;i<10;i++){const a=Math.PI*(i/5-.5),q=i%2?r*.48:r;c.lineTo(x+q*Math.cos(a),y+q*Math.sin(a))}c.closePath();c.lineJoin="round";c.lineWidth=r*.24;c.strokeStyle="#8a5a00";c.stroke();c.fillStyle=on?"#ffc531":C.paper;c.fill()}
+// the medals of the game hang from the upper edge of the picture, the figure of the player stands in its corner
+function pinned(c,o,x0,py,pw,ph){
+  const l=o.medals||[],im=o.sheet;c.save();c.shadowColor="rgba(8,18,30,.5)";c.shadowBlur=9;c.shadowOffsetX=3;c.shadowOffsetY=5;if(im&&l.length){const w=84,h=112,step=Math.min(78,(pw-300)/Math.max(1,l.length-1));l.forEach((n,i)=>c.drawImage(im,(n%5)*im.width/5,Math.floor(n/5)*im.height/3,im.width/5,im.height/3,x0+18+i*step,py-5,w,h))}c.restore();
+  if(o.you1){const f=o.you1,w=248,x=x0+pw-w-4,y=py+ph-400+18;c.save();c.translate(x+w/2+14,y+377);c.scale(1,.2);const g=c.createRadialGradient(0,0,60,0,0,122);g.addColorStop(0,"rgba(8,18,30,.55)");g.addColorStop(1,"rgba(8,18,30,0)");c.fillStyle=g;c.fillRect(-130,-130,260,260);c.restore();c.drawImage(f,o.figure*w,0,w,400,x,y,w,400)}
+}
 // draws the card. o: words(), photo (canvas or picture), stamp (picture on the stamp), glass, note (a line of the player), you, real (gases by decade)
 export function paint(o){
   const cv=document.createElement("canvas");cv.width=W;cv.height=H;const c=cv.getContext("2d"),t=o.words;c.fillStyle=C.paper;c.fillRect(0,0,W,H);c.textBaseline="alphabetic";
   const x0=48,pw=996,ph=747,py=168,rx=1088,rw=W-48-rx;
   c.fillStyle=C.ink;c.font=`650 92px ${SERIF}`;c.fillText(t.title,x0-4,104);c.font=`450 24px ${SANS}`;c.fillStyle=C.soft;c.fillText([t.from,t.world].filter(Boolean).join(" · "),x0,151,pw);
-  c.save();box(c,x0,py,pw,ph,8);c.clip();cover(c,o.photo,x0,py,pw,ph);c.restore();
+  c.save();box(c,x0,py,pw,ph,8);c.clip();cover(c,o.photo,x0,py,pw,ph);c.restore();pinned(c,o,x0,py,pw,ph);
   // the line of the player, in the hand of a letter
   const note=(o.note||"").trim();let fs=46,l;do{c.font=`italic 450 ${fs}px ${SERIF}`;l=wrap(c,note,pw);fs-=2}while(fs>18&&(l.length>2||l.some(q=>c.measureText(q).width>pw)));
   if(note){c.fillStyle=C.ink;l.slice(0,2).forEach((q,i)=>c.fillText(q,x0,py+ph+(l.length>1?46:62)+i*46))}
@@ -47,10 +54,11 @@ export function paint(o){
   const sw=236,sh=191,sx=W-48-sw,st=stamp(o.stamp,sw,sh);c.save();c.shadowColor="rgba(40,30,10,.35)";c.shadowBlur=9;c.shadowOffsetY=3;c.drawImage(st,sx,40);c.restore();postmark(c,sx-86,146,82);
   // the result
   let y=376;c.fillStyle=C.ink;c.font=`760 112px ${SANS}`;c.textAlign="left";c.fillText(t.deg,rx-6,y);c.font=`450 26px ${SERIF}`;y+=44;for(const q of wrap(c,t.sub,rw)){c.fillText(q,rx,y);y+=33}
+  if(t.stars){y+=14;for(let i=0;i<3;i++)star(c,rx+13+i*30,y-7,12,true);c.fillStyle=C.ink;c.font=`600 21px ${SANS}`;c.fillText(t.stars,rx+102,y,rw-102);y+=26}
   y+=16;for(const[ok,q]of t.goals){c.beginPath();c.arc(rx+13,y-7,13,0,7);c.fillStyle=ok?C.good:C.paper;c.fill();c.lineWidth=2.4;c.strokeStyle=ok?C.good:C.miss;c.stroke();c.lineCap=c.lineJoin="round";c.lineWidth=3.2;c.strokeStyle=ok?"#fff":C.miss;c.beginPath();if(ok){c.moveTo(rx+7,y-7);c.lineTo(rx+11.5,y-2);c.lineTo(rx+19.5,y-12)}else{c.moveTo(rx+8.5,y-11.5);c.lineTo(rx+17.5,y-2.5);c.moveTo(rx+17.5,y-11.5);c.lineTo(rx+8.5,y-2.5)}c.stroke();
     c.fillStyle=C.ink;c.font=`500 21px ${SANS}`;c.fillText(q,rx+38,y,rw-38);y+=39}
   // the gases
-  y+=8;c.font=`650 19px ${SANS}`;c.fillStyle=C.ink;c.fillText("Greenhouse gases, million tonnes of CO₂e a year",rx,y,rw);const top=y+34,ch=176,q=lines(c,rx,top,rw,ch,o.you,o.real);
+  y+=8;c.font=`650 19px ${SANS}`;c.fillStyle=C.ink;c.fillText("Greenhouse gases, million tonnes of CO₂e a year",rx,y,rw);const top=y+34,ch=t.stars?138:176,q=lines(c,rx,top,rw,ch,o.you,o.real);
   c.font=`600 18px ${SANS}`;c.textAlign="right";
   const name=(text,k,L)=>{const w=c.measureText(text).width,[a,b]=q.free(w+32,16,L);c.fillStyle=C.ink;c.fillText(text,a,b);c.strokeStyle=k;c.lineWidth=4.5;c.lineCap="round";c.beginPath();c.moveTo(a-w-30,b-6);c.lineTo(a-w-10,b-6);c.stroke()},k=o.real.indexOf(Math.max(...o.real)),b=o.you[q.T],X=q.X,Y=q.Y;
   name(`the real Denmark ${mt(o.real[k])}`,C.real,[[X(k)-16,Y(o.real[k])+5],[X(k)-40,Y(o.real[k])+5],[X(k)-70,Y(o.real[k])+5],[X(k)-100,Y(o.real[k])+8]]);
@@ -61,7 +69,7 @@ export function paint(o){
   return cv;
 }
 const load=u=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=u});
-// the window. o: s (state at the end), you (gases by decade), path (gases of the real Denmark), real (its warming), from (first own decade), mine, photo(w,h,dark), dark, is3d
+// the window. o: s (state at the end), you (gases by decade), path (gases of the real Denmark), real (its warming), from (first own decade), mine, tally (stars), medals (their numbers), figure (of the player), photo(w,h,dark), dark, is3d
 export async function card(el,o){
   const w=WORLDS[o.s.world],t=words(o),shots={},you=o.you,real=o.path.slice(0,L.LASTREAL+1);let how=o.is3d?o.dark?"night":"day":"glass",url="",file=null,n=0,wait=0;
   el.innerHTML=`<figure class="g-post"><img alt="" width="${W}" height="${H}"><figcaption class="g-hint">One moment.</figcaption></figure>
@@ -70,12 +78,12 @@ ${o.is3d?`<div class="r g-postw" role="group" aria-label="Picture on the card">$
 <div class="g-start"><a class="btn" download="denmark-2050.jpg">Save the picture</a><button type="button" class="g-b" data-share hidden>Share the picture</button></div><p class="g-hint">The card is made in your browser. Your line is neither saved nor sent.</p>`;
   const q=s=>el.querySelector(s),img=q("img"),note=q("input"),save=q("a"),share=q("[data-share]");
   await Promise.all([`650 92px "STIX Two Text"`,`italic 450 46px "STIX Two Text"`,`700 24px "Archivo"`].map(f=>document.fonts.load(f).catch(()=>{})));
-  const pic=n=>load(new URL(`../../img/game/${n}.webp`,import.meta.url)).catch(()=>null),[im,town]=await Promise.all([pic("worlds/"+w.id),pic("town6")]);
+  const pic=n=>load(new URL(`../../img/game/${n}.webp`,import.meta.url)).catch(()=>null),[im,town,sheet,you1]=await Promise.all([pic("worlds/"+w.id),pic("town6"),o.medals?.length?pic("cast/medals"):null,o.mine?pic("cast/you-big"):null]);
   async function make(){
     const my=++n;el.querySelectorAll("[data-k]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.k===how));
     if(!shots[how])shots[how]=(how==="glass"?im:await o.photo(1494,1120,how==="night"))||im;if(my!==n||!el.isConnected||!shots[how])return;
-    const b=await new Promise(r=>paint({words:t,photo:shots[how],stamp:shots[how]===im?town:im,glass:shots[how]===im,note:note.value,you,real}).toBlob(r,"image/jpeg",.9));if(my!==n||!el.isConnected||!b)return;
-    if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(b);file=new File([b],"denmark-2050.jpg",{type:"image/jpeg"});img.src=save.href=url;img.alt=`Postcard. ${t.title}: ${t.deg} ${t.sub} ${t.goals.map(([ok,x])=>`${ok?"Reached":"Missed"}: ${x}.`).join(" ")}`;q("figcaption").textContent="Illustration";
+    const b=await new Promise(r=>paint({words:t,photo:shots[how],stamp:shots[how]===im?town:im,glass:shots[how]===im,note:note.value,you,real,sheet,you1,medals:o.medals,figure:o.figure}).toBlob(r,"image/jpeg",.9));if(my!==n||!el.isConnected||!b)return;
+    if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(b);file=new File([b],"denmark-2050.jpg",{type:"image/jpeg"});img.src=save.href=url;img.alt=`Postcard. ${t.title}: ${t.deg} ${t.sub} ${t.stars?t.stars+". ":""}${t.goals.map(([ok,x])=>`${ok?"Reached":"Missed"}: ${x}.`).join(" ")}`;q("figcaption").textContent="Illustration";
     try{share.hidden=!navigator.canShare?.({files:[file]})}catch(e){share.hidden=true}
   }
   el.addEventListener("click",e=>{const b=e.target.closest("[data-k]");if(b){how=b.dataset.k;make()}});note.addEventListener("input",()=>{clearTimeout(wait);wait=setTimeout(make,260)});

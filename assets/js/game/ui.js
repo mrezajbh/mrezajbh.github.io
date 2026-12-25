@@ -16,9 +16,11 @@ import * as B from "./pieces.js";
 import * as F from "./cast.js";
 import * as M from "./faces.js";
 import {check,count} from "./goals.js";
+import * as Medal from "./medals.js";
 import {createDock,pic,short} from "./dock.js";
 import {createMates} from "./mates.js";
 import {createPilot} from "./pilot.js";
+import {createCoach} from "./coach.js";
 import {createLayers} from "./layers.js";
 import {think} from "./think.js";
 import {columns,stack,curves} from "./charts.js";
@@ -32,14 +34,16 @@ const year=t=>1850+10*t,story=()=>g.mode==="story",say=x=>{q("#g-say").textConte
 try{if(localStorage.getItem("game1-view")==="list")g.view="list"}catch(e){}
 const plain=()=>{try{return localStorage.getItem("game1-map")==="still"}catch(e){return false}};
 const stage=createStage(q(".g-stage"),{calm,night:dark(),flat:plain(),onPick:(i,x,y)=>{if(!dock.tap(i,x,y))touch(i)},onHover:(i,x,y)=>dock.hover(i,x,y),onLive:()=>{pads();if(inside)world(0)}});
-const onMap=()=>g.phase==="plan"&&g.view==="map",dock=createDock({app,stage,small,calm,say:x=>say(x),change:f=>change(f),ready:()=>onMap()&&!busy,onTake:()=>{if(g.auto){pilot.stop(true);mates.stop();save();panel()}if(small())lift("peek")},onShelf:()=>signs(),onWords:x=>{if(x!==low){low=x;app.classList.toggle("wds",x);if(small())pads(true)}}});
+const onMap=()=>g.phase==="plan"&&g.view==="map",dock=createDock({app,stage,small,calm,say:x=>say(x),change:f=>change(f),ready:()=>onMap()&&!busy,placed:p=>coach.see(p.k==="crew"?"crew":"change"),onTake:()=>{if(g.auto){pilot.stop(true);mates.stop();save();panel()}if(small())lift("peek")},onShelf:()=>signs(),onWords:x=>{if(x!==low){low=x;app.classList.toggle("wds",x);if(small())pads(true)}}});
 const note1=document.createElement("button");note1.type="button";note1.className="g-note";note1.dataset.do="sheet";note1.dataset.f="note";note1.hidden=true;app.append(note1);
 const heads=document.createElement("div");heads.className="g-heads";heads.hidden=true;app.append(heads);
 const doors=document.createElement("div");doors.className="g-see";doors.setAttribute("role","group");doors.setAttribute("aria-label","Whose Denmark the page shows");doors.hidden=true;app.append(doors);
 let inside=false,sheet="half",asked=-1,later=0,press=false,film=0,busy=0,low=false;
 
 // the agents that play beside the player
-const mates=createMates({dock,stage,app,small,calm,say:x=>say(x),on:onMap,lift:x=>lift(x),change:f=>change(f),draw:sec=>draw(sec),set:P=>{g.P=P;calc()},busy:x=>x===undefined?busy:busy=x,council:who=>own(who).then(x=>x.plan),heard:()=>{signs();const u=q(".g-wish",box);if(u){u.innerHTML=V.wanted();q(".g-wh",box).hidden=!u.innerHTML}}});
+const mates=createMates({dock,stage,app,small,calm,teach:()=>coach.see("plan"),say:x=>say(x),on:onMap,lift:x=>lift(x),change:f=>change(f),draw:sec=>draw(sec),set:P=>{g.P=P;calc()},busy:x=>x===undefined?busy:busy=x,council:who=>own(who).then(x=>x.plan),heard:()=>{signs();const u=q(".g-wish",box);if(u){u.innerHTML=V.wanted();q(".g-wh",box).hidden=!u.innerHTML}}});
+// the foreman shows a new player the first steps
+const coach=createCoach({app,dock,say:x=>say(x),t:()=>g.S.t,on:()=>onMap()&&!busy&&!g.auto&&!dlg.open&&!dock.armed,known:()=>{try{return +localStorage.getItem("game1-hand")>2}catch(e){return true}},idle:()=>g.turns.length>0&&B.idle().length>0&&B.idle().length<A,people:()=>DO.shelf("people")});
 // one of them plays on by itself, decade after decade, until the player takes over
 const pilot=createPilot({panel:panelEl,mates,own:who=>own(who),play:()=>play(),land:()=>land(),next:()=>next(),draw:sec=>draw(sec),on:onMap,calm,small,say:x=>say(x),
   stopped:()=>{clearTimeout(g.timer);save();if(g.phase==="plan"){draw(.3);mates.wishes();dock.words("<b>You play again</b><span class=\"wy\">What lies on the map stays there. Change what you like, or play the decade.</span>",6000)}else{dock.gone();if(g.phase==="report"){if(small())lift("half");panel()}}}});
@@ -116,9 +120,15 @@ addEventListener("popstate",()=>{if(inside&&!(history.state&&history.state.gm))l
 // ---------- the decades
 const text=()=>C.join(g.turns,g.S.world);
 const save=()=>{if(!g.watch&&!g.shown&&!(g.auto&&g.turns.every(x=>x[0]==="~")))Store.keep(g.S.t<N&&g.turns.length?{g:text(),m:g.mode,o:g.said.map(x=>x<0||x===undefined?"x":x).join("")}:null)};
-function step(P,helped,option=-1){g.turns.push(C.encodeTurn(g.S,P,helped));g.said.push(option);g.S=E.step(g.S,P);note(g.S);save();race()}
-const note=s=>{g.power.push(s.last.power);g.gas.push(s.last.co2);g.stars.push(check(s,g.path))};
-const wipe=o=>{clearTimeout(g.timer);quiet();Object.assign(g,{S:E.start(o.world||0),P:null,R:null,last:null,turns:[],said:[],power:[],gas:[],stars:[],was:null,early1:false,race:null,wish:[],at:-1,tab:"homes",watch:0,sent:false,shown:false,script:null,opt:-1,who:"",mine:null,adv:{},auto:"",hand:{},...o});asked=-1;V.rest();M.calmDown();pilot.show()};
+function step(P,helped,option=-1){g.turns.push(C.encodeTurn(g.S,P,helped));g.said.push(option);go(P);save();race()}
+// ten years: the crews are looked at before, the rest after them
+const go=P=>{const hands=!!P.crew&&!B.idle(P).length,s=g.S=E.step(g.S,P);g.power.push(s.last.power);g.gas.push(s.last.co2);g.stars.push(check(s,g.path));g.facts.push(Medal.facts(s,g.path,hands))};
+// the medals of this game, and which of them are new in the cabinet. Who watches, or looks at the game of another, wins none
+function medals(){
+  g.fresh=[];if(g.watch||g.shown)return;const mine=t=>!!g.turns[t]&&g.turns[t][0]!=="~",end=g.S.t>=N;
+  g.won=Medal.won(g.facts,mine,g.rfacts);if(end)Object.assign(g.won,Medal.finals({F:g.facts,own:mine,mode:g.mode,world:g.S.world,deg:g.S.deg,real:g.realIn,rivals:RIVALS.map(w=>g.race&&g.race[w].S.t>=N?g.race[w].S.deg:undefined)}));g.fresh=Medal.keep(g.won,end?g.S.deg:null);
+}
+const wipe=o=>{clearTimeout(g.timer);quiet();Object.assign(g,{S:E.start(o.world||0),P:null,R:null,last:null,turns:[],said:[],power:[],gas:[],stars:[],facts:[],won:{},fresh:[],was:null,early1:false,race:null,wish:[],at:-1,tab:"homes",watch:0,sent:false,shown:false,script:null,opt:-1,who:"",mine:null,adv:{},auto:"",hand:{},...o});asked=-1;V.rest();M.calmDown();pilot.show()};
 g.read=(s,x)=>C.decodeTurn(s,x);
 function begin(to,mode,world=0,auto=""){wipe({mode,world,auto});enter();while(g.S.t<to)step(L.history(g.S),true);next()}
 function next(){
@@ -128,7 +138,7 @@ function next(){
   if(story()){const x=letterOf(g.S);if(x.at!==undefined&&!calm())stage.visit(x.at,x.near||1.6);council(options(g.S).map((o,i)=>o.no?-1:i).filter(i=>i>=0));lift("half");turnTo("letter",.9);F.speak(q(".g-wr .g-fg",box),2800);F.load("team","teams","mayor"+F.times(g.S.t)+"s","stand");say(`The letter of the ${year(g.S.t)}s.`)}else{fresh();council([-1]);toPlan();first()}
 }
 const toPlan=()=>{lift(g.view==="map"?"peek":"half");dock.fresh();turnTo("plan");if(g.view==="map"&&!g.auto){mates.wishes();if(!g.adv[g.opt])council([g.opt])}};
-const first=()=>setTimeout(()=>{if(onMap()&&!busy)dock.teach()},1600);              // a hand shows the first plan how it goes
+const first=()=>coach.see("plan");                                       // the foreman shows how it goes
 function fresh(){g.P=E.plan(g.S);g.undo=[];g.helped=false;g.own=false;calc();if(g.tab==="ptx"&&!V.PTX.some(k=>open(k,g.last.known)))g.tab="homes"}
 // ---------- the race: three agents play the decades that the player has played, one after the other, each in its own game
 const RIVALS=["treasurer","engineer","forester"];
@@ -138,8 +148,10 @@ function race(){
   for(const w of RIVALS)run(g.race,w);
 }
 async function run(r,w){
-  const x=r[w];if(x.on)return;x.on=true;while(g.race===r&&x.S.t<g.S.t){const y=await think("race:"+w,{s:x.S,who:w});if(g.race!==r)return;x.was=x.S;x.S=y.S;x.T.push(y.x);x.log.push([y.S.deg,y.S.wel/y.S.ref,count(check(y.S,g.path))]);if(["report","end"].includes(g.phase)&&x.S.t===g.S.t){ranked();gates()}}x.on=false;
+  const x=r[w];if(x.on)return;x.on=true;while(g.race===r&&x.S.t<g.S.t){const y=await think("race:"+w,{s:x.S,who:w});if(g.race!==r)return;x.was=x.S;x.S=y.S;x.T.push(y.x);x.log.push([y.S.deg,y.S.wel/y.S.ref,count(check(y.S,g.path))]);if(["report","end"].includes(g.phase)&&x.S.t===g.S.t){ranked();gates()}}x.on=false;if(g.race===r&&g.phase==="end")honours();
 }
+// the agents may still be playing when the game ends: the medal for the race comes when all three are home
+function honours(){const old=g.fresh;medals();g.fresh=[...new Set([...old,...g.fresh])];const e=q(".g-mrow",box);if(e){const f=focused(e);e.outerHTML=V.honours();refocus(box,f)}}
 function ranked(){const e=q(".g-race",box);if(e){const d=document.createElement("div");d.innerHTML=V.race(g.phase==="end");const f=focused(e);e.replaceWith(d.firstChild);refocus(box,f);V.walk(box,calm())}}
 // ---------- the council calculates away from the page
 function council(list){g.adv={};asked=g.S.t;ask(g.S,list,hear)}
@@ -155,7 +167,7 @@ function toCouncil(){g.ready=false;turnTo("council");setTimeout(()=>{g.ready=tru
 function takePlan(P){g.P=copyP(P);g.helped=false;g.undo=[];calc()}
 // ---------- a decade passes
 function play(){
-  if(!g.P||g.phase==="run")return;const was=g.S;quiet();g.crews=g.P.crew||null;step(g.P,g.helped,story()?g.opt:-1);if(g.auto&&g.S.t<N){g.opt=-1;council([-1])}else if(story())g.early=V.early(g.S.t);pass(was);
+  if(!g.P||g.phase==="run")return;const was=g.S;coach.see("play");quiet();g.crews=g.P.crew||null;step(g.P,g.helped,story()?g.opt:-1);medals();if(g.auto&&g.S.t<N){g.opt=-1;council([-1])}else if(story())g.early=V.early(g.S.t);pass(was);
 }
 function pass(was){
   g.at=-1;g.R=null;g.was=was;stage.home();clearTimeout(g.timer);const R=g.S.last;
@@ -175,7 +187,7 @@ function watch(script,world=0){wipe({mode:"engineer",script,world,watch:1});ente
 function auto(){if(!g.watch)return;const x=g.script&&g.script[g.S.t],P=x?C.decodeTurn(g.S,x):L.history(g.S);g.crews=P.crew||null;step(P,x?x[0]==="~":true);pass(g.S)}
 function resume(text,show,o){
   const{version,world,turns:T}=C.split(text);wipe({mode:o&&o.m||"engineer",shown:!!show,early1:version<C.VERSION,world});past();   // a game of the first edition: its choices are played with the rules of today
-  T.forEach((x,i)=>{const P=C.decodeTurn(g.S,x,version);g.turns.push(version<C.VERSION?C.encodeTurn(g.S,P,P.helped):x);g.said.push(o&&o.o&&/\d/.test(o.o[i])?+o.o[i]:-1);g.S=E.step(g.S,P);note(g.S)});enter();race();if(g.S.t>=N)finish();else next();
+  T.forEach((x,i)=>{const P=C.decodeTurn(g.S,x,version);g.turns.push(version<C.VERSION?C.encodeTurn(g.S,P,P.helped):x);g.said.push(o&&o.o&&/\d/.test(o.o[i])?+o.o[i]:-1);go(P)});enter();race();if(g.S.t>=N){medals();finish()}else next();
 }
 // ---------- the plan by hand
 function change(f,kept){g.undo.push([copyP(g.P),g.helped]);if(g.undo.length>60)g.undo.shift();const b=M.base();f(g.P);if(!kept)g.helped=false;g.own=true;calc();M.react(b);draw();if(onMap()&&!g.auto)mates.wishes()}
@@ -242,7 +254,7 @@ const DO={
   story:v=>{shut();begin(0,"story",+v||0)},start:(v,b)=>{shut();begin(+v,"engineer",+b.dataset.w||0)},
   worlds:()=>room("worlds",put=>import("./worldpage.js").then(m=>m.gallery(put))),world:v=>room("world",put=>import("./worldpage.js").then(m=>m.page(+v,put))),
   board:()=>{show('<h2 tabindex="-1" data-f="head">Games side by side</h2><div class="g-bd"><p class="g-hint">One moment.</p></div>',"board");import("./board.js").then(m=>m.board(q(".g-bd",dlg),g.phase==="end"&&!g.shown?text():null))},
-  card:()=>{const s=g.S,from=Math.max(0,g.turns.findIndex(x=>x[0]!=="~"));show('<h2 tabindex="-1" data-f="head">A postcard of this game</h2><div class="g-postb"></div>',"card");import("./card.js").then(m=>m.card(q(".g-postb",dlg),{s,from,mine:!g.shown,you:g.gas.map(x=>x.net),path:g.path,real:s.world?g.realIn:g.real,dark:stage.dark,is3d:!stage.flat,photo:stage.photo}))},
+  card:()=>{const s=g.S,from=Math.max(0,g.turns.findIndex(x=>x[0]!=="~"));show('<h2 tabindex="-1" data-f="head">A postcard of this game</h2><div class="g-postb"></div>',"card");import("./card.js").then(m=>m.card(q(".g-postb",dlg),{s,from,mine:!g.shown,tally:M.tally(),medals:g.shown?[]:Medal.KEYS.flatMap((k,i)=>g.won[k]===undefined?[]:[i]),figure:F.mine(),you:g.gas.map(x=>x.net),path:g.path,real:s.world?g.realIn:g.real,dark:stage.dark,is3d:!stage.flat,photo:stage.photo}))},
   resume:()=>{const k=Store.load();resume(k.g,false,k)},watch:()=>{shut();watch(null)},film:()=>watch(g.turns.slice(),g.S.world),
   close:()=>{if(history.state&&history.state.gm)history.back();else leave()},shut,
   menu:()=>show(V.menu(plain()),"menu"),chest:()=>show(V.chest(),"chest"),how,desk,read:v=>show(V.old(+v),"read"),why:v=>{show(V.why(v),"why");const el=q(".g-chs",dlg);if(g.S.log.length||v==="town")WHY[v](el)},
@@ -255,7 +267,7 @@ const DO={
   // auto: an agent plays on from here; demo: it plays a new game from 1850
   auto:v=>{g.view="map";pilot.go(v)},demo:v=>{shut();g.view="map";begin(0,"engineer",0,v)},halt:()=>pilot.stop(),quick:()=>pilot.faster(),
   layers:()=>{if(!g.S.t&&g.phase!=="plan")return;dock.disarm();if(small()&&g.phase!=="plan"&&!layers.on)lift("peek");layers.toggle()},layer:v=>layers.show(v),
-  figure:v=>{F.choose(+v);yous();if(inside){bar();if(g.phase!=="plan")panel()}say(`Figure ${+v+1} is yours.`)},mates:()=>dock.words(V.mates()),stars:()=>show(V.stars(),"stars"),hush:()=>dock.gone(),agent:v=>mates.move(v),
+  figure:v=>{F.choose(+v);yous();if(inside){bar();if(g.phase!=="plan")panel()}say(`Figure ${+v+1} is yours.`)},mates:()=>dock.words(V.mates()),coach:v=>coach.go(v),stars:()=>show(V.stars(),"stars"),medals:()=>{past();show(V.medals(),"medals")},hush:()=>dock.gone(),agent:v=>mates.move(v),
   rival:v=>{const r=g.race,x=r&&r[v];if(!x||x.S.t<N)return;const T=g.turns.slice(0,r.from).map(y=>y[0]==="~"?y:"~"+y),w=g.S.world;watch([...T,...x.T],w)},
   see,
   // the technology tree: tech = one is looked at, pioneer = it is chosen for this decade, fetch = one of its pieces goes to the map
@@ -301,7 +313,7 @@ F.alive(app,calm);
 const yous=()=>{for(const e of Q(".g-yous")){const f=focused(e);e.innerHTML=V.figures();refocus(e,f)}};
 // ---------- before the game: the buttons know a game that was left, and on large screens the best game of the computer players passes over the map
 function hero(){
-  q(".g-eng").open=false;  const k=Store.load(),n=k&&k.g?C.split(k.g).turns.length:0,b=q('.g-hero [data-do="resume"]');b.hidden=!n;if(n)b.textContent=`Go on in the ${year(n)}s${C.split(k.g).world?`: ${WORLDS[C.split(k.g).world].name}`:""}`;q('.g-hero [data-do="story"]').classList.toggle("pri",!n);yous();showBest();
+  q(".g-eng").open=false;  const k=Store.load(),n=k&&k.g?C.split(k.g).turns.length:0,b=q('.g-hero [data-do="resume"]');b.hidden=!n;if(n)b.textContent=`Go on in the ${year(n)}s${C.split(k.g).world?`: ${WORLDS[C.split(k.g).world].name}`:""}`;q('.g-hero [data-do="story"]').classList.toggle("pri",!n);yous();const m=V.owned(),e=q(".g-hero .g-myl");if(e){e.hidden=!m;e.textContent=`Your medals: ${m} of ${Medal.KEYS.length}`}showBest();
 }
 const rest=ms=>new Promise(r=>setTimeout(r,ms)),idle=()=>new Promise(r=>"requestIdleCallback"in window?requestIdleCallback(r,{timeout:4000}):setTimeout(r,1500));
 async function showBest(){

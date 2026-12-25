@@ -1318,7 +1318,7 @@ ol.b-src{margin:0;padding-left:20px;font-size:15px;color:var(--mute);max-width:1
 /* the game on the home page: the map of 1850 and of 2050 with a line to move */
 @property --gmx{syntax:"<percentage>";inherits:true;initial-value:46%}
 .gm-bn{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);overflow:hidden;border-radius:var(--r);background:var(--panel)}
-.gm-t{align-self:center;padding:clamp(22px,2.8vw,40px)}.gm-t p{margin:14px 0 24px;color:var(--mute);max-width:46ch}
+.gm-t{display:flex;flex-direction:column;padding:clamp(22px,2.8vw,40px) clamp(22px,2.8vw,40px) 0}.gm-t h2{margin-top:auto}.gm-t p{margin:14px 0 24px;color:var(--mute);max-width:46ch}.gm-f{width:min(272px,100%);margin:auto auto -5px 0;padding-top:16px}.gm-f img{display:block;width:100%;height:auto}
 .gm-p{--gmx:46%;position:relative;aspect-ratio:4/3;overflow:hidden;-webkit-user-select:none;user-select:none}
 .gm-p img{position:absolute;inset:0;width:100%;height:100%}.gm-p .af img{clip-path:inset(0 0 0 var(--gmx))}.gm-p .nt{display:none}
 .gm-p b{position:absolute;bottom:14px;left:14px;padding:3px 11px 4px;border-radius:6px;background:#14171c;color:#fff;font:640 15px/1.35 var(--sans);font-variant-numeric:tabular-nums}.gm-p b+b{left:auto;right:14px}
@@ -1330,7 +1330,8 @@ ol.b-src{margin:0;padding-left:20px;font-size:15px;color:var(--mute);max-width:1
 :root[data-theme=dark] .gm-p .nt{display:block}:root[data-theme=dark] .gm-p .dy{display:none}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .gm-p .nt{display:block}:root:not([data-theme=light]) .gm-p .dy{display:none}}
 .m-on .gm-bn.rv:not(.in) .gm-p{--gmx:97%}.m-on .gm-bn.in .gm-p:not(.gm-d){transition:--gmx 2.2s var(--e-out) .35s}
-@media(max-width:860px){.gm-bn{grid-template-columns:minmax(0,1fr)}.gm-t p{max-width:none}}
+@media(min-width:861px){.gm-p{aspect-ratio:auto}.gm-p::before{content:"";display:block;padding-top:75%}.gm-p img{object-fit:cover}}
+@media(max-width:860px){.gm-bn{grid-template-columns:minmax(0,1fr)}.gm-t p{max-width:none}.gm-f{margin:0 auto -4px}}@media(min-width:560px) and (max-width:860px){.gm-f{margin:-58px 0 -4px auto;padding:0}}
 /* project page: key papers and datasets */
 .lib .sect{border-top:1px solid var(--line)}
 .lib>.sect:first-child{margin-top:clamp(30px,3.8vw,56px)}

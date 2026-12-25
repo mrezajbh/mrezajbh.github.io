@@ -70,15 +70,15 @@ export function createDock(o){
     if(moved(p)&&armed)disarm();const text=moved(p)?a<0?`${p.shut?"Stays open":"Off the plan"} in ${AREA[p.home]}: ${phrase(p,a,size)}`:`${cap(phrase(p,a,size))}: from ${AREA[p.home]} to ${AREA[a]}`:p.k==="crew"?`Builders go from ${AREA[p.src]} to ${AREA[a]}`:p.k==="pio"?B.nameOf(p):`${phrase(p,a,size)} ${a<0?"for all of Denmark":"in "+AREA[a]}`,was=g.last;last=moved(p)?null:{p,a};
     o.change(P=>B.put(P,p,a,size));known.clear();const dc=g.last.co2.net-was.co2.net;
     if(a>=0&&p.k!=="pio"){stage.letGo(a,p.k==="n"?(KEY[KINDS[p.v]]||KINDS[p.v])+a+".":"");stage.pop(a,Math.abs(dc)>=.0005?`${plus(dc,mt)} Mt`:p.k==="crew"?"+1 crew":ic("check",15),dc>.0005?"dn":"")}else stage.letGo(-1);held=false;
-    o.say(`${text}. ${change(was).replace(/ · /g,", ")}`);if(armed){repaint();card()}else toast(p,a,text,was);draw();
+    o.say(`${text}. ${change(was).replace(/ · /g,", ")}`);if(armed){repaint();card()}else toast(p,a,text,was);draw();o.placed&&o.placed(p);
   }
   const refuse=t=>{clear();bub.className="g-bub done";bub.hidden=false;o.onWords&&o.onWords(true);bub.innerHTML=`<span class="wy no">${t}</span>`;clearTimeout(soft);soft=setTimeout(()=>armed?card():gone(),2600);o.say(t)};
   const repaint=()=>stage.paint(armed?B.levels(armed,size):null);
   // ---------- the first time: a hand carries the first card to the map again and again, until somebody takes a card or the page changes
   let hint=null;const SEEN="game1-hand";
-  function teach(){
+  function teach(html){                                                // html: what the bubble says meanwhile
     try{if(+localStorage.getItem(SEEN)>2)return;localStorage.setItem(SEEN,1+(+localStorage.getItem(SEEN)||0))}catch(e){return}if(hint||armed||d||!o.ready()||el.contains(document.activeElement))return;
-    const p=B.cards(tab).find(p=>!p.from),c=p&&strip.querySelector(`[data-v="${p.id}"]`);if(!c)return;words('<b>Drag a card onto the map</b><span class="wy">Or tap a card, then a town. The brighter a part of the map, the better the piece stands there.</span>');hint="words";if(calm())return;
+    const p=B.cards(tab).find(p=>!p.from),c=p&&strip.querySelector(`[data-v="${p.id}"]`);if(!c)return;words(html);hint="words";if(calm())return;
     const r=c.getBoundingClientRect(),[x,y]=stage.town(small()?4:8);hint=document.createElement("div");hint.className="g-hnd";hint.setAttribute("aria-hidden","true");hint.style.cssText=`--x0:${Math.round(r.left+r.width/2)}px;--y0:${Math.round(r.top+r.height*.4)}px;--x1:${Math.round(x)}px;--y1:${Math.round(y+(small()?90:0))}px`;hint.innerHTML=pic(p)+ic("hand",38);app.append(hint);
   }
   function learnt(used=true){if(!hint)return;if(hint!=="words")hint.remove();hint=null;gone();if(used)try{localStorage.setItem(SEEN,9)}catch(e){}}
