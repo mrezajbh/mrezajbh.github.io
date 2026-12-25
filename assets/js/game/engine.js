@@ -1,6 +1,7 @@
 // The rules of the game "Mill to Molecule", second edition: Denmark from 1850 to 2050 in 20 decades. No chance anywhere: the same plan gives the same result.
 // step(state, plan) plays one decade. All numbers come from data.js; what is a rule of the game and not a number from a source says so here ("Rule").
 import {G} from "./data.js";
+import {WORLDS} from "./worlds.js";
 
 export const N=20,A=G.areas.length,YEAR=t=>1850+10*t;
 export const KINDS=["watermill","windmill","turbine","coal","oilst","gasst","woodst","wind","sea","sun","biogas","battery","electro","efuel","ammonia","capture","dac","h2st","forest","nuclear","abroad","solheat","geo","soec","char","wet"];
@@ -29,7 +30,7 @@ const Q={};for(const k in G.need)Q[k]=tab(G.need[k]);const INCOME=tab(G.inc),INV
 const GAS={};for(const k in G.gas.per)GAS[k]=tab(G.gas.per[k]);
 export const income=c=>at(INCOME,c),need=(k,c)=>at(Q[k],c),invest=c=>at(INVEST,c)/100;
 // Rule: people move in a straight line from the land's share of 1850 to the share of today
-export const PEOPLE=G.areas.map(a=>Float64Array.from({length:N},(_,t)=>G.pop[t]*(a.s0+(a.s1-a.s0)*Math.min(1,(10*t+5)/175))));
+export const PEOPLE=G.areas.map(()=>new Float64Array(N));
 export const LAW=.11;       // share of income a country can spend on energy and still grow (Fizaine and Court 2016)
 export const LAST=2024,AHEAD=10;
 // Energy bill of the real Denmark as a share of income, decade by decade: the plan "as Denmark did" (policy.js) played in this engine
@@ -39,7 +40,7 @@ const TCRE=.45e-6;          // degrees per million tonnes of CO2 (IPCC AR6 WGI, 
 // over 20 years (GWP*, Smith and others 2021): 1.13 x (0.25 x flow + 0.75 x change x 100/20), with 27.2 for methane of farms and soils and 29.8 for that of fuels and waste.
 export const GWP={ch4:28,n2o:265};const WN=273,MF=27.2,MW=29.8,MG=1.13,MS=.25,MH=5;
 const N_CO2=17/14*2.4e-3;   // Mt of CO2 per thousand tonnes of nitrogen made abroad from natural gas (IEA, 2.4 t per t of ammonia)
-const REMOVE=5000/9439.6;     // Mt a year per million people: the world can take 5 Gt a year out through plants with capture and 5 Gt from the air by 2050 (Fuss et al. 2018), shared equally
+export const REMOVE=5000/9439.6;     // Mt a year per million people: the world can take 5 Gt a year out through plants with capture and 5 Gt from the air by 2050 (Fuss et al. 2018), shared equally
 const SHIPS=.15;            // part of "ships, planes and machines" that ships and fishing boats use (Energistatistik 2024)
 const STEAM=.905,PEAK=2.728/8.76,WPEAK=1.414/8.76; // boilers of today; GW per TWh of heat and of work at the highest step
 export const POT=G.areas.map(a=>({watermill:G.watermax*a.river,windmill:1e9,turbine:G.turbmax*a.river,wind:16.5*a.km2/43038,sea:a.sea/1000,sun:a.km2*.01/13.75,biogas:G.biomax*a.farm/8.76,forest:Math.max(0,.25*a.km2-.151*43038*a.tree/8630),abroad:0,geo:a.geo?undefined:0,char:G.straw[N-1]*a.farm/(G.plant.char.flh/1000),wet:740*a.farm}));
@@ -61,22 +62,43 @@ export function shape(kind,east,hours){
 }
 // Part of the heat need that a steady flow of waste heat can cover, for a flow of x times the mean need
 const GX=(()=>{const o=new Float64Array(301);for(let k=0;k<=300;k++){let s=0;const x=k/100;for(let i=0;i<H;i++)s+=Math.min(x,WARM[i]);o[k]=s/H}return o})();
-const waste=x=>{if(x>=3)return 1;const k=x*100|0;return GX[k]+(GX[k+1]-GX[k])*(x*100-k)};
+const steadyPart=(x,T=GX)=>{if(x>=3)return 1;const k=x*100|0;return T[k]+(T[k+1]-T[k])*(x*100-k)};
+// The heat need of a year with a hard winter: x times the need of the year, and all of the rest falls into December, January and February
+const COLD={},WINTER=b=>b<59*8||b>=334*8;
+function cold(x){
+  if(COLD[x])return COLD[x];let w=0;for(let b=0;b<H;b++)if(WINTER(b))w+=WARM[b];
+  const W=Float64Array.from(WARM,(v,b)=>v*(WINTER(b)?1+(x-1)*H/w:1)/x),T=new Float64Array(301);
+  for(let k=0;k<=300;k++){let s=0;for(let b=0;b<H;b++)s+=Math.min(k/100,W[b]);T[k]=s/H}
+  return COLD[x]={W,T};
+}
+// The coldest stretch of the year, n steps long
+const LONG={},stretch=n=>{if(LONG[n]!==undefined)return LONG[n];let s=0,m=0,at=0;for(let b=0;b<H;b++){s+=WARM[b];if(b>=n)s-=WARM[b-n];if(b>=n-1&&s>m){m=s;at=b-n+1}}return LONG[n]=at};
+let WM=WARM;                // the heat need that the power balance reads: of 2025, or of a hard winter
 
 // Prices at the neighbours in 2025, euros per MWh; before the power exchange (rule): the mean of their water power, which costs nothing to run, and half the fuel of a Danish coal station
 const PN=["north","south"].map(n=>{const x=G.series[n],s=atob(x.b64),o=new Float64Array(H);for(let i=0;i<H;i++)o[i]=x.lo+s.charCodeAt(i)*(x.hi-x.lo)/255;return o}),EXCHANGE=15;
 
 // ---------- state
-export function start(){
-  const s={t:0,clock:new Float64Array(A).fill(1850),paid:0,earned:0,built:new Float64Array(NK*A*N),h:new Uint8Array(A),w:new Uint8Array(A),r:new Uint8Array(A),i:new Uint8Array(A),d:new Uint8Array(A).fill(1),f:new Uint8Array(A),m:[],link:new Uint8Array(G.links.length),pio:new Uint8Array(TECH.length),imp:0,co2:[],deg:0,wel:0,ref:0,log:[]};
+export function start(w=0){
+  enter(w);const s={world:w,t:0,clock:new Float64Array(A).fill(1850),paid:0,earned:0,built:new Float64Array(NK*A*N),h:new Uint8Array(A),w:new Uint8Array(A),r:new Uint8Array(A),i:new Uint8Array(A),d:new Uint8Array(A).fill(1),f:new Uint8Array(A),m:[],link:new Uint8Array(G.links.length),pio:new Uint8Array(TECH.length),imp:0,co2:[],deg:0,wel:0,ref:0,log:[]};
   for(let a=0;a<A;a++){s.built[K.watermill*A*N+a*N]=.72*G.watermax*G.areas[a].river;s.built[K.windmill*A*N+a*N]=.021*G.areas[a].farm} // 1850: 7,200 HP of water mills, 21 MW of windmills
   return s;
 }
 export const copy=s=>({...s,clock:s.clock.slice(),built:s.built.slice(),h:s.h.slice(),w:s.w.slice(),r:s.r.slice(),i:s.i.slice(),d:s.d.slice(),f:s.f.slice(),m:s.m.slice(),link:s.link.slice(),pio:s.pio.slice(),co2:s.co2.slice(),log:s.log.slice()});
-export const knows=(s,t,pick=-1)=>TECH.map((x,i)=>s.pio[i]||t>=x[2]||(i===pick&&t>=x[1])?1:0);
-export const pioneers=(s,t)=>TECH.map((x,i)=>i).filter(i=>!s.pio[i]&&t<TECH[i][2]&&t>=TECH[i][1]);
-const LIFE=KINDS.map(k=>Array.isArray(G.plant[k].life)?G.plant[k].life:Array(N).fill(G.plant[k].life));
-const OM=KINDS.map(k=>Array.isArray(G.plant[k].om)?G.plant[k].om:Array(N).fill(G.plant[k].om));
+export const knows=(s,t,pick=-1)=>(enter(s.world||0),TECH).map((x,i)=>s.pio[i]||t>=x[2]||(i===pick&&t>=x[1])?1:0);
+export const pioneers=(s,t)=>(enter(s.world||0),TECH).map((x,i)=>i).filter(i=>!s.pio[i]&&t<TECH[i][2]&&t>=TECH[i][1]);
+const LIFE=[],OM=[],long=x=>Array.isArray(x)?x:Array(N).fill(x);
+// ---------- worlds (worlds.js): the same rules with other numbers. The tables are changed where they stand, so every part of the game reads the world that is played.
+let NOW=-1;const UNDO=[],put=(o,k,v)=>{UNDO.push([o,k,o[k]]);o[k]=v};
+export const world=()=>NOW;
+export function enter(w=0){
+  if(w===NOW)return;if(!WORLDS[w])throw new Error("world");
+  while(UNDO.length){const[o,k,v]=UNDO.pop();o[k]=v}
+  NOW=w;if(WORLDS[w].change)WORLDS[w].change(put,{G,TECH,POT,N});
+  G.areas.forEach((a,i)=>{for(let t=0;t<N;t++)PEOPLE[i][t]=G.pop[t]*(a.s0+(a.s1-a.s0)*Math.min(1,(10*t+5)/175))});
+  KINDS.forEach((k,i)=>{LIFE[i]=long(G.plant[k].life);OM[i]=long(G.plant[k].om)});
+}
+enter(0);
 export const standing=(s,k,a,t)=>{let c=0;const o=(k*A+a)*N;for(let b=0;b<=t;b++)if(s.built[o+b]&&t-b<LIFE[k][b])c+=s.built[o+b];return c};
 export const lives=(s,k,a,b,t)=>b<=t&&t-b<LIFE[k][b]?s.built[(k*A+a)*N+b]:0;      // GW of the plants of decade b that still stand
 export const unitOf=(k,a,t)=>{const u=G.unit[KINDS[k]][a];return u.length>1?u[t]:u[0]};
@@ -93,7 +115,7 @@ const V=new Float64Array(H),EE=new Float64Array(H),HH=new Float64Array(H),PR=new
 function credit(q){
   const {base,warm,flat,wood,bat,elz,ab,buy}=q,full=bat*4;let soc=full/2,acc=0;
   for(let b=0;b<H;b++){
-    const s=V[b]-base*USE[b]-warm*WARM[b]-flat;
+    const s=V[b]-base*USE[b]-warm*WM[b]-flat;
     if(s>0){let x=s;if(bat){const c=Math.min(x,bat,(full-soc)/2.85);soc+=c*2.85;x-=c}x-=x<elz?x:elz;acc+=x<ab?x:ab}
     else{let x=-s;if(bat){const c=Math.min(x,bat,soc/3);soc-=c*3;x-=c}x-=x<wood?x:wood;acc-=Math.min(x,ab,acc)}
     acc+=buy;
@@ -103,7 +125,7 @@ function credit(q){
 function balance(q){
   const {base,warm,flat,wood,gas,oil,coal,h2,bat,elz,ab,buy}=q,full=bat*4;let acc=ab?credit(q):0,im=0,ex=0,iv=0,xv=0,soc=full/2,ew=0,eg=0,eo=0,ec=0,eh=0,u=0,g2=0,o2=0,c2=0,u2=0,ez=0,cur=0,um=0,hw=0;
   for(let b=0;b<H;b++){
-    let s=V[b]-base*USE[b]-warm*WARM[b]-flat,e=0,h=0;
+    let s=V[b]-base*USE[b]-warm*WM[b]-flat,e=0,h=0;
     if(s>0){
       if(bat){const c=Math.min(s,bat,(full-soc)/2.85);soc+=c*2.85;s-=c}
       if(elz){e=s<elz?s:elz;ez+=e;s-=e}
@@ -128,7 +150,7 @@ function balance(q){
 // Grids with stations only
 function fired(q){
   const {base,warm,flat}=q,w=q.wood,x=w+q.gas,o=x+q.oil,c=o+q.coal;let s0=0,s1=0,s2=0,s3=0,s4=0,um=0,hw=0;
-  for(let b=0;b<H;b++){const d=base*USE[b]+warm*WARM[b]+flat;s0+=d;if(d>w)hw++;s1+=d<w?d:w;s2+=d<x?d:x;s3+=d<o?d:o;s4+=d<c?d:c;if(d-c>um)um=d-c}
+  for(let b=0;b<H;b++){const d=base*USE[b]+warm*WM[b]+flat;s0+=d;if(d>w)hw++;s1+=d<w?d:w;s2+=d<x?d:x;s3+=d<o?d:o;s4+=d<c?d:c;if(d-c>um)um=d-c}
   const f=3/1000;return{im:0,ex:0,iv:0,xv:0,ew:s1*f,eg:(s2-s1)*f,eo:(s3-s2)*f,ec:(s4-s3)*f,eh:0,u:(s0-s4)*f,g2:0,o2:0,c2:0,u2:0,ez:0,cur:0,um,hw:hw*f};
 }
 
@@ -137,7 +159,9 @@ function fired(q){
 // plants are built, closed and worn out one after the other, so on average half of them run in that decade.
 // What comes new and replaces nothing counts at once: engines beside the mills, the first trains, the first cars. So do cables.
 const both=(o,n,now)=>o===n||now?[[n,1]]:[[o,.5],[n,.5]],trips=(o,n)=>both(o,n,o===0||(o===1&&n===2));
-export function step(S,P){
+// bad: a year in which something goes wrong (trials.js). Without it the step is the plain one.
+export function step(S,P,bad){
+  enter(S.world||0);const hard=bad&&bad.heat?cold(bad.heat):null,waste=x=>steadyPart(x,hard?hard.T:GX),wd=bad&&bad.wind||1,dry=bad&&bad.dry||1,nk=bad&&bad.nuclear||1,over=bad&&bad.over;WM=hard?hard.W:WARM;
   const s=copy(S),t=s.t,g=G,pl=g.plant,dv=g.dev,y0=YEAR(t),know=knows(s,t,P.pio),ok=L=>L.every(i=>know[i]);
   if(P.pio>=0&&know[P.pio]&&t<TECH[P.pio][2])s.pio[P.pio]=1;
   const R={t,h:s.h,w:s.w,r:s.r,i:s.i,farm:s.f,cost:{},co2:{},area:[],grid:[]},people=PEOPLE.map(p=>p[t]);
@@ -159,8 +183,8 @@ export function step(S,P){
     if(!ok(NEEDOF(k,a)))continue;
     const u=unitOf(k,a,t),lim=POT[a][KINDS[k]];let gw=n*u;
     if(lim!==undefined){const old=k===K.turbine?standing(s,k,a,t)+standing(s,K.watermill,a,t)*1.5:standing(s,k,a,t);gw=Math.min(gw,Math.max(0,lim-old))}
-    const c=price(k,t,gw,a);if(fixed+spent+c>have&&c>0)gw*=Math.max(0,have-fixed-spent)/c;
-    spent+=price(k,t,gw,a);s.built[(k*A+a)*N+t]+=gw;
+    const up=over&&over[KINDS[k]]||1,c=price(k,t,gw,a);if(bad)gw=bad.built[(k*A+a)*N+t];else if(fixed+spent+c>have&&c>0)gw*=Math.max(0,have-fixed-spent)/c; // in a bad year the same is built as in the good one, and the money is missing elsewhere
+    spent+=up*price(k,t,gw,a);s.built[(k*A+a)*N+t]+=gw;
   }
   R.cost.build=spent;fixed+=spent;
   const runs=(k,a,b)=>{const o=(k*A+a)*N+b,x=S.built[o]+s.built[o];if(!x)return 0;const y=t-b-LIFE[k][b];return y<0?x/2:y===0?x/4:0};      // GW of the plants of decade b that run, mean of the ten years
@@ -173,7 +197,7 @@ export function step(S,P){
   let coal=0,oil=0,gas=0,stove=0,wood=0,dev=0,net=0,ins=0,dist=0,road=0;const cov=[];
   const devc=(d,gw)=>gw*dv[d].cap[t]*(10/dv[d].life+10*(Array.isArray(dv[d].om)?dv[d].om[t]:dv[d].om));
   for(let a=0;a<A;a++){
-    const p=people[a],m=mid[a],q={};for(const k in Q)q[k]=at(Q[k],m)*p;need1.push(q);
+    const p=people[a],m=mid[a],q={};for(const k in Q)q[k]=at(Q[k],m)*p;if(hard)q.heat*=bad.heat;need1.push(q);
     const h0=q.heat,warmth=h0*(g.ins[S.i[a]]+g.ins[s.i[a]])/2;q.useful=warmth;
     for(let j=S.i[a]+1;j<=s.i[a];j++)ins+=g.insc[j]*h0*(g.ins[j-1]-g.ins[j]);
     // homes and services
@@ -187,7 +211,7 @@ export function step(S,P){
     }
     base[a]+=q.light;
     // work and steam for factories and farms
-    const mill=Math.min(MILL*p,C[K.watermill*A+a]*pl.watermill.flh/1000+C[K.windmill*A+a]*pl.windmill.flh/1000),rest=Math.max(0,q.work-mill);q.mill=mill;
+    const mill=Math.min(MILL*p,C[K.watermill*A+a]*pl.watermill.flh/1000+C[K.windmill*A+a]*pl.windmill.flh/1000*wd),rest=Math.max(0,q.work-mill);q.mill=mill;
     for(const[w,x]of both(S.w[a],s.w[a],S.w[a]===0)){if(w===1){const e=rest*x/dv.steam.eff[t];coal+=e;dev+=devc("steam",rest*x/3)}else if(w>=2)base[a]+=rest*x}
     for(const[w,x]of both(S.w[a],s.w[a])){
       const st=q.boil*STEAM*x;
@@ -216,7 +240,7 @@ export function step(S,P){
   // steady heat for the town networks: reactors, solar heat with a pit store, earth heat. A reactor that gives heat makes less power, earth heat needs power for its pumps.
   const steady=z();dhp.fill(1);
   for(let a=0;a<A;a++){
-    if(!dh[a])continue;const n=C[K.nuclear*A+a]*pl.nuclear.flh/1000*pl.nuclear.heat,g0=C[K.geo*A+a]*pl.geo.flh/1000,w=steady[a]=n+g0+C[K.solheat*A+a]*8.76;
+    if(!dh[a])continue;const n=C[K.nuclear*A+a]*pl.nuclear.flh/1000*pl.nuclear.heat*nk,g0=C[K.geo*A+a]*pl.geo.flh/1000,w=steady[a]=n+g0+C[K.solheat*A+a]*8.76;
     if(w){const u=waste(w/dh[a]);dhp[a]=1-u;flat[a]+=u*dh[a]*(n*pl.nuclear.cv+g0*pl.geo.el[t])/w/8.76}
   }
   // grids: areas joined by cables
@@ -225,9 +249,9 @@ export function step(S,P){
   const grids={};for(let a=0;a<A;a++)(grids[root(a)]=grids[root(a)]||[]).push(a);
   // what the land gives: biogas, straw for the ovens, wood of the new forests; wood from abroad: at most 10 GJ per person, from the 2000s
   const pop=people.reduce((a,b)=>a+b,0),wMax=t>=15?pop*10/3.6:0;let bio=0,straw=0,forest=0,sink=0;
-  for(let a=0;a<A;a++){bio+=C[K.biogas*A+a]*8.76;straw+=C[K.char*A+a]*pl.char.flh/1000}straw=Math.min(straw,g.straw[t]);
+  for(let a=0;a<A;a++){bio+=C[K.biogas*A+a]*8.76;straw+=C[K.char*A+a]*pl.char.flh/1000}straw=Math.min(straw,g.straw[t]*dry);
   for(let a=0;a<A;a++)for(let b=0;b<t;b++){const k=s.built[(K.forest*A+a)*N+b];if(!k)continue;const age=t-b;sink+=k*5.4e-4*(age<=4?1:age===5?.76:0);if(age>=2)forest+=k*1.43e-3}
-  const homeW=g.wood[t]+g.straw[t]-straw+forest,sD=stove+homeW+wMax,wAll=(sD+Math.sqrt(Math.max(0,sD*sD-4*stove*homeW)))/2-stove;      // all the wood that can be burnt outside the stoves
+  const homeW=g.wood[t]+g.straw[t]*dry-straw+forest,sD=stove+homeW+wMax,wAll=(sD+Math.sqrt(Math.max(0,sD*sD-4*stove*homeW)))/2-stove;      // all the wood that can be burnt outside the stoves
   let covE,impE,wooE,stack,woodC,gasC,nh3,el,cav,vom,fuelF,trade,bought,netin,power,list,woodK=1;const was=[coal,oil,gas,wood,dist],dhp0=dhp.slice();
   // Wood stations share the wood that is left: when it does not reach, they run with a part of their power and the other stations take over. More power burns more wood, but less and less
   // (the load is not always there), so Newton's steps never pass the limit, nor does the part that would be right if they ran at every hour.
@@ -237,7 +261,7 @@ export function step(S,P){
   for(const key in grids){
     const L=grids[key],sum=k=>{let c=0;for(const a of L)c+=C[k*A+a];return c},add=(b)=>{let c=0;for(const a of L)c+=b[a];return c};
     const q={base:add(base)/8.76,warm:0,flat:add(flat),wood:woodK*sum(K.woodst),gas:sum(K.gasst),oil:sum(K.oilst),coal:sum(K.coal),h2:sum(K.h2st),bat:sum(K.battery),elz:sum(K.electro)+sum(K.soec),ab:0,buy:0};
-    const E1=sum(K.electro),O1=sum(K.soec),N1=sum(K.nuclear)*pl.nuclear.flh/8760,X=[0,0];for(const a of L)if(C[K.abroad*A+a])X[g.abroad.area[a][2]]+=C[K.abroad*A+a];q.ab=X[0]+X[1];
+    const E1=sum(K.electro),O1=sum(K.soec),N1=sum(K.nuclear)*pl.nuclear.flh/8760*nk,X=[0,0];if(!(bad&&bad.alone))for(const a of L)if(C[K.abroad*A+a])X[g.abroad.area[a][2]]+=C[K.abroad*A+a];q.ab=X[0]+X[1];
     if(q.ab)for(let i=0;i<H;i++)PR[i]=t<EXCHANGE?5*g.price.coal[t]/pl.coal.eff[t]/10:(X[0]*PN[0][i]+X[1]*PN[1][i])/q.ab;
     // hydrogen per unit of power. Solid oxide cells need steam too: from the heat of the ammonia and fuel works, the rest from an electric boiler
     let he=pl.electro.eff[t];if(O1){
@@ -245,10 +269,15 @@ export function step(S,P){
       he=(E1*he+O1*so/(1+pl.soec.steam[t]*(1-r)/dv.eboil.eff))/(E1+O1);
     }
     const green=sum(K.wind)+sum(K.sea)+sum(K.sun)+sum(K.turbine),W=sum(K.turbine)*pl.turbine.flh/8760;
-    let ewi=0,ese=0,esu=0;V.fill(W+N1);
+    let ewi=0,ese=0,esu=0;V.fill(W+N1);const dark=bad&&bad.dark,d0=dark?stretch(dark.days*8):0,d1=dark?d0+dark.days*8:0,inD=[0,0,0];
     if(green>0)for(const[k,n]of[[K.wind,"wind"],[K.sea,"sea"],[K.sun,"sun"]])for(let e=0;e<2;e++)for(let b=0;b<=t;b++){
       let c=0;for(const a of L){if(g.areas[a].east!==e)continue;const x=runs(k,a,b);if(x)c+=x*(n==="wind"?g.areas[a].wind:n==="sea"?g.areas[a].seaf:1)}
-      if(!c)continue;const f=shape(n,n==="sun"?0:e,pl[n].flh[b]);let q=0;for(let i=0;i<H;i++){const v=c*f[i];V[i]+=v;q+=v}q*=.003;if(k===K.wind)ewi+=q;else if(k===K.sea)ese+=q;else esu+=q;
+      if(!c)continue;const f=shape(n,n==="sun"?0:e,n==="sun"?pl.sun.flh[b]:pl[n].flh[b]*wd);let q=0;for(let i=0;i<H;i++){const v=c*f[i];V[i]+=v;q+=v}q*=.003;if(k===K.wind)ewi+=q;else if(k===K.sea)ese+=q;else esu+=q;
+      if(dark){let w=0;for(let i=d0;i<d1;i++)w+=c*f[i];inD[k===K.wind?0:k===K.sea?1:2]+=w*.003}
+    }
+    if(dark){                                  // weeks without much wind and sun: in the coldest stretch both together give only a part of their mean of the year
+      const w=inD[0]+inD[1]+inD[2],x=w>0?Math.min(1,dark.part*(ewi+ese+esu)*(d1-d0)/H/w):1;
+      for(let i=d0;i<d1;i++)V[i]=W+N1+(V[i]-W-N1)*x;ewi-=inD[0]*(1-x);ese-=inD[1]*(1-x);esu-=inD[2]*(1-x);
     }
     const hpn=L.filter(a=>ways[a*4+3]),cop=dv.nhp.eff[t]*(1-g.grid.lost);
     if(q.base+q.flat+(add(warm)+hpn.reduce((c,a)=>c+ways[a*4+3]/cop,0))/8.76<=0)continue;
@@ -308,7 +337,7 @@ export function step(S,P){
   // cables
   let cable=0;for(let l=0;l<s.link.length;l++)if(s.link[l]){
     const[x,y,km,wet]=g.links[l],size=a=>{let c=0;for(const k of[K.turbine,K.coal,K.oilst,K.gasst,K.woodst,K.wind,K.sea,K.sun,K.h2st,K.nuclear,K.abroad])c+=C[k*A+a];return Math.max(c,1.414*(base[a]+warm[a])/8.76+flat[a])},gw=Math.min(size(x),size(y));
-    cable+=gw*(g.grid.over*(km-wet)/1000*(.25+.15)+(wet?(g.grid.sea*wet/1000*(.25+.25)+g.grid.conv*(.25+.15)):0));
+    cable+=(over?over.cable:1)*gw*(g.grid.over*(km-wet)/1000*(.25+.15)+(wet?(g.grid.sea*wet/1000*(.25+.25)+g.grid.conv*(.25+.15)):0));
   }
   // gas: home-made biogas first, then the gas of the straw ovens
   const bioUsed=Math.min(bio,gas),charG=Math.min(gas-bioUsed,straw*pl.char.gas);vom+=10*(bio*pl.biogas.vom[t]+straw*pl.char.vom);
@@ -321,7 +350,7 @@ export function step(S,P){
   let fos=0,green=0,air=0;for(let a=0;a<A;a++){const c=Math.min(C[K.capture*A+a]*8.76e-3,pl.capture.rate[t]*stack[a]),b=stack[a]>0?(woodC[a]+gasC[a]*(gas>0?bioUsed/gas:0))/stack[a]:0;fos+=c*(1-b);green+=c*b;air+=C[K.dac*A+a]*8.76e-3}
   const cdx=bio*pl.biogas.co2;let need=Math.min(fuelF,(fos+green+air+cdx)/pl.efuel.co2)*pl.efuel.co2;const fu=need/pl.efuel.co2;
   for(const k of[0,1,2,3]){const v=[cdx,green,air,fos][k],u=Math.min(v,need);need-=u;if(k===0){green+=cdx-u}else if(k===1)green-=u;else if(k===2)air-=u;else fos-=u}
-  const stored=know[TI.ccs]?fos+Math.min(green,REMOVE*pop)+Math.min(air,REMOVE*pop):0;
+  const stored=know[TI.ccs]&&!g.nostore?fos+Math.min(green,REMOVE*pop)+Math.min(air,REMOVE*pop):0;
   const nT=nh3/5.1667*1000*14/17,nOwn=Math.min(N0,nT),nShip=Math.max(0,nT-N0)*17/14*5.1667/1000,shipA=Math.min(nShip,SHIPS*S0),shipF=Math.min(fu,S0-shipA),roadF=Math.min(fu-shipF,oil),oilS=S0-shipA-shipF;
   oil+=oilS-roadF;const charO=Math.min(oil,straw*pl.char.oil);oil-=charO;
   // wood and peat
@@ -348,7 +377,7 @@ export function step(S,P){
   rest+=bio*3600*g.gas.loss[t]/g.gas.ch4;          // methane lost by the biogas plants, thousand tonnes
   const L0=g.gas.land,ch4=dig+man+rest+L0.m[t],n2o=nma+nso+nre+L0.n[t];
   // money
-  const pr=g.price,fuel=10*(coal*pr.coal[t]+oil*pr.oil[t]+gasW*pr.gas[t]+(own*D+woodIn+straw)*pr.wood[t]+peatAll*pr.peat[t])+10*(N0-nOwn)*17/14*2.4/.0571/3.6*pr.gas[t]/1000;
+  const pf=bad&&bad.fuel,pr=pf?Object.fromEntries(Object.entries(g.price).map(([k,v])=>[k,pf[k]?v.map(x=>x*pf[k]):v])):g.price,fuel=10*(coal*pr.coal[t]+oil*pr.oil[t]+gasW*pr.gas[t]+(own*D+woodIn+straw)*pr.wood[t]+peatAll*pr.peat[t])+10*(N0-nOwn)*17/14*2.4/.0571/3.6*pr.gas[t]/1000;
   const keep=ins+om+dev+net+dist+cable+road+cav,run=Math.max(1e-6,fuel+vom+trade+10*stored*g.store[t]);fixed+=keep+farm;
   R.cost={grow,build:spent,keep:om,insulation:ins,devices:dev+road,network:net,cables:dist+cable+cav,fuel:fuel,run:vom+10*stored*g.store[t],farm,trade};
   const total=fixed+run,f=total<=have?1:Math.max(0,(have-fixed)/run);

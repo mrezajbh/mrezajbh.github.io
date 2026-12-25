@@ -1,18 +1,18 @@
-// The two charts of the game: bars by decade with the real Denmark beside them, and power by source. Each has a note on hover and a table.
+// The charts of the game: bars by decade with the real Denmark beside them, power by source, and lines by decade. Each has a note on hover and a table.
 const NS="http://www.w3.org/2000/svg";
 const S=(t,a={},...k)=>{const x=document.createElementNS(NS,t);for(const n in a)x.setAttribute(n,a[n]);x.append(...k);return x};
 const step=m=>{const r=m/4,e=10**Math.floor(Math.log10(r));return[1,2,2.5,5,10].find(x=>x*e>=r*.999)*e};
 function frame(el,o){
   const cap=el.querySelector("figcaption"),box=document.createElement("div"),tt=document.createElement("div");box.className="g-cv";tt.className="g-tt";tt.hidden=true;el.replaceChildren(cap,box);
   if(o.key)box.insertAdjacentHTML("beforebegin",`<ul class="g-key">${o.key.map(([n,c])=>`<li><i class="${c}"></i>${n}</li>`).join("")}</ul>`);
-  const d=document.createElement("details");d.className="g-tab";d.innerHTML=`<summary>Table</summary><div><table><thead><tr>${o.head.map(h=>`<th scope="col">${h}</th>`).join("")}</tr></thead><tbody>${o.rows.map(r=>`<tr>${r.map((v,i)=>i?`<td>${v}</td>`:`<th scope="row">${v}</th>`).join("")}</tr>`).join("")}</tbody></table></div>`;el.append(d);
+  const d=document.createElement("details");d.className="g-tab";d.innerHTML=`<summary>Table</summary><div><table><thead><tr>${o.head.map(h=>`<th scope="col">${h}</th>`).join("")}</tr></thead><tbody>${o.rows.map(r=>`<tr>${r.map((v,i)=>i?`<td>${v}</td>`:`<th scope="row">${v}</th>`).join("")}</tr>`).join("")}</tbody></table></div>`;if(!o.mini)el.append(d);
   const svg=S("svg",{role:"img",tabindex:0,"aria-label":o.label});box.append(svg,tt);let at=-1,q;
   const st=step(Math.max(o.hi-o.lo,1e-9)),lo=Math.floor(o.lo/st+1e-9)*st,hi=Math.max(st,Math.ceil(o.hi/st-1e-9)*st);
   function draw(){
-    const W=box.clientWidth,H=Math.round(Math.max(150,Math.min(210,W*.5)));if(W<120)return;const x0=38,x1=W-4,y0=H-22,y1=10,b=(x1-x0)/o.x.length,X=i=>x0+i*b,Y=v=>y0-(v-lo)/(hi-lo)*(y0-y1);q={X,Y,b,W,y0,y1};
+    const W=box.clientWidth,H=o.mini?112:Math.round(Math.max(150,Math.min(o.high||210,W*.5)));if(W<120)return;const x0=38,x1=W-4,y0=H-22,y1=10,b=(x1-x0)/o.x.length,X=i=>x0+i*b,Y=v=>y0-(v-lo)/(hi-lo)*(y0-y1);q={X,Y,b,W,y0,y1};
     svg.setAttribute("viewBox",`0 0 ${W} ${H}`);svg.setAttribute("height",H);const g=S("g",{class:"gr"});
     for(let v=lo;v<=hi+st/2;v+=st)g.append(S("line",{x1:x0,x2:x1,y1:Y(v),y2:Y(v),class:Math.abs(v)<st/9?"ax":""}),S("text",{x:x0-7,y:Y(v),dy:".32em","text-anchor":"end"},(+v.toPrecision(3)).toLocaleString("en-US",{maximumFractionDigits:6}).replace("-","−")));
-    o.x.forEach((v,i)=>{if(v%50===0)g.append(S("text",{x:X(i),y:H-5},String(v)))});svg.replaceChildren(g,S("rect",{class:"hv",x:0,y:y1,width:b,height:y0-y1,visibility:"hidden"}));o.draw(q,svg);show(at);
+    o.x.forEach((v,i)=>{if(v%(b*5<34?100:50)===0)g.append(S("text",{x:X(i),y:H-5},String(v)))});svg.replaceChildren(g,S("rect",{class:"hv",x:0,y:y1,width:b,height:y0-y1,visibility:"hidden"}));o.draw(q,svg);show(at);
   }
   function show(i){at=i;const r=svg.querySelector(".hv"),T=i<0?"":o.tip(i);if(!T){tt.hidden=true;r?.setAttribute("visibility","hidden");return}r.setAttribute("x",q.X(i));r.setAttribute("visibility","visible");tt.innerHTML=T;tt.hidden=false;const w=tt.offsetWidth,x=q.X(i)+q.b/2;tt.style.left=Math.max(0,Math.min(q.W-w,x<q.W/2?x+q.b:x-q.b-w))+"px"}
   const find=e=>{const r=svg.getBoundingClientRect(),i=Math.floor((e.clientX-r.left-q.X(0))/q.b);show(i>=0&&i<o.x.length?i:-1)};
@@ -22,9 +22,10 @@ function frame(el,o){
 }
 // a bar with a round end away from the zero line
 const bar=(x,w,a,b)=>{const r=Math.min(3,w/2,Math.abs(a-b)),d=b<a?1:-1;return`M${x},${a}V${b+d*r}Q${x},${b} ${x+r},${b}H${x+w-r}Q${x+w},${b} ${x+w},${b+d*r}V${a}Z`};
-export function columns(el,{x,you,real,unit,f,name=["Your Denmark","With the real choices"]}){
-  const all=[0,...you,...real.filter(v=>v!==null)];
-  frame(el,{x,lo:Math.min(...all),hi:Math.max(...all),label:"Bars for each decade of the game, and a line at the value with the real choices of Denmark. The table below holds the values.",key:[[name[0],"c1"],[name[1],"re"]],
+// range = a common scale for charts side by side; mini = a small one without a table of its own
+export function columns(el,{x,you,real,unit,f,name=["Your Denmark","With the real choices"],range,mini}){
+  const all=range||[0,...you,...real.filter(v=>v!==null)];
+  frame(el,{x,mini,lo:Math.min(...all),hi:Math.max(...all),label:mini?"Bars for each decade of the game.":"Bars for each decade of the game, and a line at the value with the real choices of Denmark. The table below holds the values.",key:mini?null:[[name[0],"c1"],[name[1],"re"]],
     head:["Decade",name[0],name[1]],rows:x.map((v,i)=>[`${v} to ${v+9}`,you[i]===undefined?"":f(you[i]),real[i]===null?"":f(real[i])]).filter(r=>r[1]||r[2]),
     draw(q,s){const w=Math.max(3,q.b-3);you.forEach((v,i)=>s.append(S("path",{class:"c1",d:bar(q.X(i)+1.5,w,q.Y(0),q.Y(v))})));real.forEach((v,i)=>{if(v!==null)s.append(S("line",{class:"re",x1:q.X(i)+.5,x2:q.X(i)+q.b-.5,y1:q.Y(v),y2:q.Y(v)}))})},
     tip:i=>you[i]===undefined&&real[i]===null?"":`<b>${x[i]} to ${x[i]+9}</b>${you[i]===undefined?"":`<span><i class="c1"></i>${name[0]}: ${f(you[i])}</span>`}${real[i]===null?"":`<span><i class="re"></i>${name[1]}: ${f(real[i])}</span>`}<small>${unit}</small>`});
@@ -39,4 +40,12 @@ export function stack(el,{x,names,rows,unit,f,real,label="Stacked bars of the po
     draw(q,s){const w=Math.max(3,q.b-3);rows.forEach((r,i)=>{let a=0,b=0;r.forEach((v,k)=>{const h=Math.abs(q.Y(0)-q.Y(v));if(h>.4)s.append(S("rect",{class:names[k][1],x:q.X(i)+1.5,width:w,y:v>0?q.Y(a+v):q.Y(b),height:Math.max(.6,h-(h>4?1.5:.3))}));if(v>0)a+=v;else b+=v})});
       (real||[]).forEach((v,i)=>{if(v!==null)s.append(S("line",{class:"re",x1:q.X(i)+.5,x2:q.X(i)+q.b-.5,y1:q.Y(v),y2:q.Y(v)}))})},
     tip:i=>{const you=rows[i]&&(up[i]>0||sum[i]<0);if(!you&&(!real||real[i]===null))return"";return`<b>${x[i]} to ${x[i]+9}${you?`: ${f(sum[i])} ${unit}`:""}</b>${you?names.map((n,k)=>Math.abs(rows[i][k])>1e-6?`<span><i class="${n[1]}"></i>${n[0]}: ${f(rows[i][k])}</span>`:"").reverse().join(""):""}${real&&real[i]!==null?`<span><i class="re"></i>With the real choices: ${f(real[i])}</span>`:""}`}});
+}
+// lines by decade: rows = [{name, tag, cls, v, from, at: [decade, value, anchor]}]; a line with "from" leaves the first line of the list there and has no values of its own before
+export function curves(el,{x,rows,unit,f,label}){
+  const all=rows.flatMap(r=>r.v),own=(r,i)=>i>(r.from??-1);
+  frame(el,{x,high:264,lo:Math.min(0,...all),hi:Math.max(...all),label,key:rows.map(r=>[r.name,r.cls]),head:["Decade",...rows.map(r=>r.name)],rows:x.map((v,i)=>[`${v} to ${v+9}`,...rows.map(r=>own(r,i)?f(r.v[i]):"")]),
+    draw(q,s){const X=i=>q.X(i)+q.b/2,n=x.length-1;for(const r of rows.slice().reverse()){const d="M"+r.v.map((v,i)=>[i,v]).slice(r.from||0).map(([i,v])=>`${X(i).toFixed(1)},${q.Y(v).toFixed(1)}`).join("L");s.append(S("path",{class:"lu",d}),S("path",{class:"ln "+r.cls,d}))}
+      for(const r of rows){const[i,v,a]=r.at;s.append(S("circle",{class:"ld "+r.cls,cx:X(n),cy:q.Y(r.v[n]),r:4.5}),S("text",{class:"lt",x:X(i),y:q.Y(v),"text-anchor":a},r.tag))}},
+    tip:i=>`<b>${x[i]} to ${x[i]+9}</b>${rows.filter(r=>own(r,i)).map(r=>`<span><i class="${r.cls}"></i>${r.name}: ${f(r.v[i])}</span>`).join("")}<small>${unit}</small>`});
 }

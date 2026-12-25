@@ -4,6 +4,7 @@ import {G} from "../assets/js/game/data.js";
 import * as E from "../assets/js/game/engine.js";
 import * as L from "../assets/js/game/policy.js";
 import * as C from "../assets/js/game/code.js";
+import {GROUPS} from "../assets/js/game/follow.js";
 import {randomPlan} from "../tools/game/random.mjs";
 const ref = JSON.parse(fs.readFileSync(new URL("./data/game-denmark.json", import.meta.url)));
 export const GAMES = 60;
@@ -38,6 +39,7 @@ export function gameChecks() {
       if (bat || !R.el) continue; nb++; const made = p.water + p.nuclear + p.wind + p.sea + p.sun + p.wood + p.h2 + p.gas + p.oil + p.coal + p.imp, used = R.el - p.miss + p.cur + p.exp + sum(R.grid.map(o => o.ez)); bal = Math.max(bal, Math.abs(made - used) / R.el); }
   }
   const hours = Math.max(...[["wind", 1000], ["wind", 3400], ["sea", 3067], ["sea", 4900], ["sun", 1343], ["sun", 1515]].flatMap(([k, h]) => [0, 1].map(e => Math.abs(sum([...E.shape(k, e, h)]) * 3 / h - 1))));
+  const earth = sum(GROUPS[GROUPS.length - 1].real.slice(0, 17));      // decades of the 1850s to the 2010s
   return [
     {id: "history", what: "CO2 of 1860 to 2029 with the choices of the real Denmark", against: `the emissions of Denmark from fuels (Our World in Data with the Global Carbon Budget, without cement), less ${num(left)} million tonnes that the game leaves out: the own fuel of oil and gas fields and refineries, and coal for power sold abroad (Danish Energy Agency)`, href: "https://github.com/owid/co2-data",
       value: Math.abs(g / r - 1), limit: .03, result: `${num(g)} million tonnes in the game, ${num(r)} in reality (${g < r ? "−" : "+"}${pct(Math.abs(g / r - 1), 1)})`},
@@ -45,6 +47,7 @@ export function gameChecks() {
       result: `${near} of ${late.length} decades within 8%; the largest difference is ${pct(worst)} in the ${at}s`},
     {id: "gases", what: "All greenhouse gases of the 1990s to the 2020s, with land and forest, the same choices", against: "the official inventory of Denmark (Aarhus University). The game takes its gases of farms, waste and land from it, but not the CO2 of fuels", href: "https://envs.au.dk/fileadmin/envs/Emission_inventories/GHG/GHG_table.htm", value: dg, limit: .1,
       result: gases.map(([y, a, b]) => `${a.toFixed(1)} against ${b.toFixed(1)} (${y}s)`).join(", ") + " Mt CO2e a year"},
+    {id: "earth", what: "Warming until 2020 by the greenhouse gases of all countries, with the equation of the game", against: "the assessment for the mean of 2015 to 2024: 1.51 °C, with a range of 1.0 to 2.0 °C (Forster et al. 2025, table 6)", href: "https://doi.org/10.5194/essd-17-2641-2025", value: Math.abs(earth - 1.51), limit: .5, result: `${earth.toFixed(2)} °C`},
     {id: "wind", what: "Wind power in the 2000s and 2010s, with the turbines of the real Denmark", against: "the energy statistics of the Danish Energy Agency", href: "https://ens.dk/en/analyses-and-statistics/annual-and-monthly-statistics", value: dw, limit: 1.5,
       result: wind.map(([y, a, b]) => `${a.toFixed(1)} against ${b.toFixed(1)} TWh a year in the ${y}s`).join(", ")},
     {id: "balance", what: "Power from all sources against its use, hydrogen and surplus", against: `cables abroad included; the balance must close: ${num(nb)} decades of ${GAMES} random games`, value: bal, limit: 1e-9, result: `largest error ${bal.toExponential(1).replace("e-", " · 10^-").replace("e+", " · 10^")} of the need`},

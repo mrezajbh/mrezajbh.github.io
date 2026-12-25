@@ -9,8 +9,8 @@ function hire(){
 }
 let last=null;
 async function onPage(m){
-  const[{search,complete},{STORY}]=await Promise.all([import("./council.js"),import("./story.js")]),my=m.n,wait=()=>new Promise(r=>setTimeout(r,4));
-  for(const i of m.list)for(const who of ROLES){const fix=i<0?null:STORY[m.s.t].opts(m.s)[i].fix,g=search(m.s,fix,who);let r=g.next(),t=performance.now();while(!r.done){if(performance.now()-t>9){await wait();if(my!==n)return;t=performance.now()}const x=g.next();r=x.done?{done:true,value:x.value||r.value}:x}const b=complete(m.s,r.value,fix);hear({n:my,i,who,plan:b.plan,fine:b.fine,done:true})}
+  const[{search,complete,learn},{options}]=await Promise.all([import("./council.js"),import("./story.js")]),my=m.n,wait=()=>new Promise(r=>setTimeout(r,4));await learn(m.s.world);if(my!==n)return;
+  for(const i of m.list)for(const who of ROLES){const fix=i<0?null:options(m.s)[i].fix,g=search(m.s,fix,who);let r=g.next(),t=performance.now();while(!r.done){if(performance.now()-t>9){await wait();if(my!==n)return;t=performance.now()}const x=g.next();r=x.done?{done:true,value:x.value||r.value}:x}const b=complete(m.s,r.value,fix);hear({n:my,i,who,plan:b.plan,fine:b.fine,done:true})}
 }
 // list = the choices of the letter that need plans (-1: no letter); f(answer) is called for every better plan
 export function ask(s,list,f){

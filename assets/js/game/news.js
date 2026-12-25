@@ -1,5 +1,7 @@
 // What really happened, one or two lines for each decade, each with its source, and what the wars and oil crises change in the rules.
 import {G} from "./data.js";
+import * as E from "./engine.js";
+import {WID} from "./worlds.js";
 const wind="https://core.ac.uk/download/428294211.pdf",lab="https://videnskab.dk/forskerzonen/teknologi-innovation/vindmoellens-historie-saadan-taemmede-danskerne-vindens-energi",park="https://www.wind-energy-the-facts.org/index-44.html";
 export const NEWS={
  0:[["1853: the first gasworks of Denmark opens in Odense.","https://lex.dk/gasv%C3%A6rk"]],
@@ -21,9 +23,10 @@ export const NEWS={
  16:[["December 2013: wind power covers more than half of the electricity of a month for the first time.",lab]],
  17:[["2025: the e-methanol plant in Kassø opens, with electrolysers of 52 MW.","https://europeanenergy.com/kasso/"]],
  18:[["The goal by law: 70% less greenhouse gas in 2030 than in 1990, and no more out than in by 2050.","https://climate-laws.org/geographies/denmark/laws/the-climate-act"]]};
-const x=t=>(G.price.oil[t]/G.price.oil[11]).toFixed(1);
-export const WAR={
+const WAR={
  6:`World War I: ships bring at most ${G.war[6].toFixed(2)} times the fuel of the decade before. Wood and peat fill the gap.`,
- 9:`World War II: ships bring at most ${Math.round(G.war[9]*100)}% of the fuel of the decade before. Wood, straw, peat and brown coal fill the gap.`,
- 12:`Oil crisis: oil costs ${x(12)} times as much as in the 1960s.`,
- 13:`Second oil crisis: oil costs ${x(13)} times as much as in the 1960s.`};
+ 9:`World War II: ships bring at most ${Math.round(G.war[9]*100)}% of the fuel of the decade before. Wood, straw, peat and brown coal fill the gap.`},OIL={12:"Oil crisis",13:"Second oil crisis"};
+export function war(t){
+  if(WAR[t])return WAR[t];if(t<12||t>=E.N)return"";const f=G.price.oil[t]/G.price.oil[11],n=OIL[t]||(E.world()===WID.dear?"The oil crisis goes on":"");
+  return n&&f>1.5?`${n}: oil costs ${f.toFixed(1)} times as much as in the 1960s.`:"";
+}

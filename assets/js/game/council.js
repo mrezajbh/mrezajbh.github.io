@@ -5,6 +5,7 @@ import {G} from "./data.js";
 import * as E from "./engine.js";
 import * as L from "./policy.js";
 import {GUIDE} from "./guide.js";
+import {split,decodeTurn} from "./code.js";
 const {A,N,KINDS,TI,TECH,POT,PEOPLE,REQ}=E,{K,ALL}=L;
 export const CITY=G.areas.map((a,i)=>a.city?i:-1).filter(i=>i>=0);
 const FIRE=["woodst","gasst","oilst","coal"],BURN=new Set([...FIRE,"h2st"].map(k=>K[k]));
@@ -109,11 +110,23 @@ export function guided(s,g){
   for(const a of ALL){let i=e.i[a];while(i&&!ok("i",i))i--;q.i[a]=Math.max(s.i[a],i);q.d[a]=e.d[a];if(e.f){let f=e.f[a];while(f>1&&!ok("f",f))f--;q.f[a]=f===1&&e.f[a]!==1?0:f}}
   q.link=know[TI.power]?1:0;q.gw={...e.gw};q.fire=e.fire;return q;
 }
+// The other worlds have best games of their own (assets/data/game-worlds.json). Each is played once and read like guide.js
+const BOOK={};
+const lines=text=>{let s=E.start(split(text).world);const o=[];for(const x of split(text).turns){
+  const P=decodeTurn(s,x);s=E.step(s,P);const gw={},n=FIRE.map(f=>ALL.reduce((c,a)=>c+Math.max(0,P.n[K[f]*A+a]),0)),m=Math.max(...n);
+  for(let k=0;k<E.NK;k++){const c=L.total(s,k,s.t-1);if(c>1e-6&&!["watermill","windmill","oilst","coal"].includes(KINDS[k]))gw[KINDS[k]]=c}
+  o.push({pio:P.pio,h:s.h,w:s.w,r:s.r,i:s.i,f:s.f,d:P.d,fire:m?FIRE[n.indexOf(m)]:"woodst",gw})}return o};
+export async function learn(w){
+  if(!w||BOOK[w])return;
+  try{const r=await fetch(new URL("../../data/game-worlds.json",import.meta.url));if(!r.ok)throw new Error(r.status);const x=(await r.json()).worlds[w];BOOK[w]=[lines(x.g)]}catch(e){BOOK[w]=[]}
+}
+export const know=(w,text)=>{BOOK[w]=[lines(text)]};                      // for tests, without a page
+const guides=s=>[...(BOOK[s.world||0]||[]),...GUIDE.slice(0,s.t>=L.LASTREAL?2:1)];
 export const ROLES=["treasurer","engineer","forester"];
 // A search that can be asked for one step at a time, so that a worker can answer in between
 const sign=q=>[q.pio,q.link,q.fire,q.h.join(""),q.w.join(""),q.r.join(""),q.i.join(""),q.d.join(""),q.f.join(""),...Object.entries(q.gw).map(([k,v])=>k+v.toPrecision(4)).sort()].join("|");
 export function* search(s,fix,who){
-  const one=q=>({...q,d:new Uint8Array(A).fill(1)}),seeds=[...GUIDE.slice(0,s.t>=L.LASTREAL?2:1).map(g=>one(guided(s,g))),...FIRE.map(f=>keep(s,f))],seen=new Set();
+  const one=q=>({...q,d:new Uint8Array(A).fill(1)}),seeds=[...guides(s).map(g=>one(guided(s,g))),...FIRE.map(f=>keep(s,f))],seen=new Set();
   if(s.t<=L.LASTREAL){const H=L.history(s),q=keep(s);for(const k of["h","w","r","i","f"])q[k]=H[k].slice();q.pio=H.pio;q.link=H.link.some(Boolean)?1:0;seeds.splice(1,0,q)}
   let b=null;const look=q=>{const k=sign(q);if(seen.has(k))return;seen.add(k);const x=judge(s,q,fix,who,b);if(!b||x.score<b.score-1e-6)b=x};
   for(const q of seeds){look(q);yield b}
@@ -124,5 +137,5 @@ export function* search(s,fix,who){
   return b;
 }
 // One pioneer a decade costs nothing: when the plan needs none, take the next one of the best computer game, so that it is there later
-export function complete(s,b,fix){if(b.plan.pio<0&&!(fix&&fix.pio!==undefined)){const i=guided(s,GUIDE[0]).pio;if(i>=0)b.plan.pio=i}return b}
+export function complete(s,b,fix){if(b.plan.pio<0&&!(fix&&fix.pio!==undefined)){const i=guided(s,guides(s)[0]).pio;if(i>=0)b.plan.pio=i}return b}
 export function solve(s,fix,who,ms=1e9){const t0=performance.now(),g=search(s,fix,who);let r=g.next(),b=r.value;while(!r.done&&performance.now()-t0<ms){r=g.next();b=r.value}return complete(s,b,fix)}

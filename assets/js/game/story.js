@@ -3,7 +3,8 @@
 import {G} from "./data.js";
 import * as E from "./engine.js";
 import * as L from "./policy.js";
-const {A,TI,POT}=E,{K,ALL}=L,CITY=G.areas.map((a,i)=>a.city?i:-1).filter(i=>i>=0),inCity=a=>CITY.includes(a);
+import {OTHER} from "./other.js";
+const {A,N,TI,POT}=E,{K,ALL}=L,CITY=G.areas.map((a,i)=>a.city?i:-1).filter(i=>i>=0),inCity=a=>CITY.includes(a);
 // ---------- what the choices do to a plan
 const all=(P,k,v)=>P[k].fill(v),forestAll=POT.reduce((c,x)=>c+x.forest,0),bioAll=POT.reduce((c,x)=>c+x.biogas,0),PL=G.plant;
 const up=(s,gw,k,v)=>{gw[k]=Math.max(gw[k]||0,L.total(s,K[k])+v)},ins=(s,P,know,v)=>{while(v&&!E.REQ.i[v].every(i=>know[i]))v--;for(const a of ALL)P.i[a]=Math.max(s.i[a],v)};
@@ -111,7 +112,7 @@ export const STORY=[
  open:s=>gwOf(s,"nuclear")>1.7?"The reactors hum behind their fence. At breakfast nobody talks about them any more, and I have put my badge into a drawer.":windShare(s)>.15?"There is hardly a village without its wind turbine now, and hardly one without a quarrel about it.":most(s,"h")===6?"We burn our straw now. The whole country smells of harvest.":most(s,"h")===3?"The gas burns blue and clean, and everybody thinks that we are done.":"I have my first job, and it is on the water.",
  text:"Eleven wind turbines stand in the sea off Vindeby. They are the first in the world. We sailed out with this chart, and I was sick all the way. Mother came to see them, old as she is. She took her slide rule out of her pocket, held it against the horizon and closed one eye. Then she said: now we can begin.",
  ask:"Where do we go from here?",
- opts:s=>[{n:"Out to sea",s:"A fifth of the power from wind turbines at sea.",fix:{...(known(s,"sea")?{}:{pio:TI.sea}),lock:"sea",set:(P,s,k,gw,n)=>up(s,gw,"sea",twh(n,"sea",.2,s.t))}},{n:"More on land",s:"Cheaper than at sea, and closer to the kitchen window.",fix:{lock:"wind",set:(P,s,k,gw,n)=>up(s,gw,"wind",twh(n,"wind",.3,s.t))}},{n:"To the chimneys",s:"Catch the CO₂ of the stations and put it into the ground.",fix:{...(known(s,"ccs")?{}:{pio:TI.ccs}),lock:"capture",set:(P,s,k,gw,n)=>{const f=n().fuel;up(s,gw,"capture",.5*(f.coal*G.co2.coal+f.wood*.3667+f.gas*G.co2.gas*.5)*1000/8.76)}}}],
+ opts:s=>[{n:"Out to sea",s:"A fifth of the power from wind turbines at sea.",fix:{...(known(s,"sea")?{}:{pio:TI.sea}),lock:"sea",set:(P,s,k,gw,n)=>up(s,gw,"sea",twh(n,"sea",.2,s.t))}},{n:"More on land",s:"Cheaper than at sea, and closer to the kitchen window.",fix:{lock:"wind",set:(P,s,k,gw,n)=>up(s,gw,"wind",twh(n,"wind",.3,s.t))}},{n:"To the chimneys",s:"Catch the CO₂ of the stations and put it into the ground.",store:1,fix:{...(known(s,"ccs")?{}:{pio:TI.ccs}),lock:"capture",set:(P,s,k,gw,n)=>{const f=n().fuel;up(s,gw,"capture",.5*(f.coal*G.co2.coal+f.wood*.3667+f.gas*G.co2.gas*.5)*1000/8.76)}}}],
  true:[["1991: Vindeby, the first wind farm at sea in the world, with 11 turbines of 0.45 MW.",U.vind]]},
 {pic:"seacable",at:8,thing:"A piece of a sea cable",who:"Lone",role:"engineer",
  open:s=>gwOf(s,"sea")>.1?"From the beach one can count the red lights at night.":gwOf(s,"capture")>1?"We catch the smoke before it leaves the chimney. Mother calls it a hat with a lid.":windShare(s)>.3?"On some nights the wind makes more power than we can use.":"The new century has begun, and we still live from the old one.",
@@ -135,13 +136,13 @@ export const STORY=[
  open:s=>most(s,"f")===3?"My brother's cows chew something new, and his slurry no longer burns in the nose. One gets used to clean air quickly.":gwOf(s,"efuel")>.1?"There are ships now that leave no smoke. People still wave at them.":gwOf(s,"ammonia")>.05?"The bread is made with wind now. One cannot taste it.":gwOf(s,"h2st")>.1?"On still nights our lamps burn with hydrogen, as Marie's did.":"The bottle stands on my desk. It has become a paperweight.",
  text:"This sandstone comes from 1,800 metres below the North Sea. It once held oil. In 2023 the first CO₂ went down there. I have held the core in my hands, and one can see nothing at all, and that is the point. My daughter Alma is seven. She asks why we put into the ground what we do not have to make in the first place. She does not let go of it, and I have promised her an answer.",
  ask:"What do we do with the last smoke?",
- opts:()=>[{n:"Put it into the ground",s:"Capture at every chimney that is left.",fix:{lock:"capture",set:(P,s,k,gw,n)=>{const f=n().fuel;up(s,gw,"capture",(f.coal*G.co2.coal+f.wood*.3667+f.gas*G.co2.gas*.5)*1000/8.76)}}},{n:"Use it again",s:"CO₂ and hydrogen become fuel for ships, planes and machines.",fix:{lock:"efuel electro",set:(P,s,k,gw)=>{const t=s.t,e=.5*shipsNeed(s)/8.76,h=e*8.76*PL.efuel.h2/PL.electro.eff[t];up(s,gw,"efuel",Math.max(0,e-L.total(s,K.efuel)));up(s,gw,"electro",h/4);up(s,gw,"sea",h/PL.sea.flh[t]*1000);up(s,gw,"capture",e*8.76*PL.efuel.co2*1000/8.76)}}},{n:"Put the fire out",s:"Heat pumps, electric factories, electric cars and lorries.",fix:{lock:"h w r",set:(P,s)=>{for(const a of ALL)P.h[a]=s.h[a]>=5?8:4;all(P,"w",6);all(P,"r",5)}}},{n:"Look into the stables too",s:"Half the animals, and clean slurry for the others. Methane has no chimney.",fix:{lock:"f",set:P=>all(P,"f",4)}}],
+ opts:()=>[{n:"Put it into the ground",s:"Capture at every chimney that is left.",store:1,fix:{lock:"capture",set:(P,s,k,gw,n)=>{const f=n().fuel;up(s,gw,"capture",(f.coal*G.co2.coal+f.wood*.3667+f.gas*G.co2.gas*.5)*1000/8.76)}}},{n:"Use it again",s:"CO₂ and hydrogen become fuel for ships, planes and machines.",fix:{lock:"efuel electro",set:(P,s,k,gw)=>{const t=s.t,e=.5*shipsNeed(s)/8.76,h=e*8.76*PL.efuel.h2/PL.electro.eff[t];up(s,gw,"efuel",Math.max(0,e-L.total(s,K.efuel)));up(s,gw,"electro",h/4);up(s,gw,"sea",h/PL.sea.flh[t]*1000);up(s,gw,"capture",e*8.76*PL.efuel.co2*1000/8.76)}}},{n:"Put the fire out",s:"Heat pumps, electric factories, electric cars and lorries.",fix:{lock:"h w r",set:(P,s)=>{for(const a of ALL)P.h[a]=s.h[a]>=5?8:4;all(P,"w",6);all(P,"r",5)}}},{n:"Look into the stables too",s:"Half the animals, and clean slurry for the others. Methane has no chimney.",fix:{lock:"f",set:P=>all(P,"f",4)}}],
  true:[["2023: the first CO₂ is stored in the Nini field, about 1,800 m below the seabed of the North Sea.",U.green],["The law: 70% less greenhouse gas in 2030 than in 1990.",U.law]]},
 {pic:"acorn",at:2,thing:"Two acorns",who:"Alma",role:"daughter of Freja",dream:true,
  open:s=>most(s,"f")===4||most(s,"f")===1?"There are fewer cows now. Uncle Mads says that he knows each of them by her name.":gwOf(s,"capture")>500?"Mother gave me her answer: because we were late. I accepted it.":s.w.every(x=>x===6)?"Mother gave me her answer: she put the fire out.":"Mother still owes me an answer. She says that it is in the numbers.",
  text:"The mill belongs to me now, and on Sundays the stream still turns the stones for the visitors. I have read all nineteen letters in one night. Everyone in them was sure that the hardest choice was theirs. The plan is zero by 2045, and people ask whether that is the end. I have put two acorns into the chest. The next one will need wood.",
  ask:"Is zero enough?",
- opts:()=>[{n:"Zero is enough",s:"No machines for the air. The money stays with the people.",fix:{lock:"dac"}},{n:"Plant every free field",s:"New forest on all the land that can carry it.",fix:{lock:"forest",set:(P,s,k,gw)=>{gw.forest=forestAll}}},{n:"Take back what we put up",s:"Plants that draw CO₂ out of the air.",fix:{lock:"dac",set:(P,s,k,gw)=>up(s,gw,"dac",.6*10e3/8.76)}},{n:"Give the carbon back to the fields",s:"Straw becomes char, and the char stays in the soil. Gas and oil come out as well.",fix:{lock:"char",set:(P,s,k,gw)=>{gw.char=POT.reduce((c,x)=>c+x.char,0)}}}],
+ opts:()=>[{n:"Zero is enough",s:"No machines for the air. The money stays with the people.",fix:{lock:"dac"}},{n:"Plant every free field",s:"New forest on all the land that can carry it.",fix:{lock:"forest",set:(P,s,k,gw)=>{gw.forest=forestAll}}},{n:"Take back what we put up",s:"Plants that draw CO₂ out of the air.",store:1,fix:{lock:"dac",set:(P,s,k,gw)=>up(s,gw,"dac",.6*10e3/8.76)}},{n:"Give the carbon back to the fields",s:"Straw becomes char, and the char stays in the soil. Gas and oil come out as well.",fix:{lock:"char",set:(P,s,k,gw)=>{gw.char=POT.reduce((c,x)=>c+x.char,0)}}}],
  true:[["2024: a plant of 20 MW in Vrå starts to make biochar, from what a biogas plant leaves.",U.char],["The aim of the government: no more greenhouse gas out than in by 2045.",U.aim]]}];
 const shipsNeed=s=>ALL.reduce((c,a)=>c+E.need("ships",s.clock[a]+5)*E.PEOPLE[a][s.t],0),nitroNeed=s=>ALL.reduce((c,a)=>c+E.need("nitro",s.clock[a]+5)*E.PEOPLE[a][s.t],0);
 // The last letter, 2050: Alma opens the chest. Which of the four is read depends on the marks of the game (engine.js, result)
@@ -152,3 +153,33 @@ export const LAST={pic:"scoop",who:"Alma",dream:true,text(r,s){
   if(zero)return"I opened the chest today, two hundred years after Niels closed it. We have stopped the smoke. It took us long, and the sky does not forget. What went up in the time of Svend and Lone is still there, and it warms us. I read their letters without anger, because they did not know what I know. The ones who read mine will not be able to say that.";
   return"I opened the chest today, two hundred years after Niels closed it. There is still smoke over the sea. All of them wrote it down, one after the other: the coal, the peat, the oil, the Sundays without cars. We read it and said that it was beautiful. I have put a new sheet of paper into the chest. Whoever finds it may begin again in 1850. It is all in here.";
 }};
+// ---------- the letter and its choices in the world that is played
+const said=(x,s)=>typeof x.text==="function"?x.text(s):x.text,opened=(x,s)=>x.open?x.open(s):"";
+export function letterOf(s,t=s.t){
+  const x=STORY[t],y=(OTHER[s.world||0]||{})[t];if(!y)return{...x,said:said(x,s),opened:opened(x,s)};
+  return{...x,...y,said:y.text?y.text(said(x,s)):said(x,s),opened:y.open?y.open(s,opened(x,s)):opened(x,s),other:true};
+}
+// choices that take the place of those which a world does not have yet
+const MORE={
+  walls:s=>({n:"Into the walls",s:"The second step of insulation for every home.",fix:{...(known(s,"ins2")?{}:{pio:known(s,"ins1")?TI.ins2:TI.ins1}),lock:"i",set:(P,s,k)=>ins(s,P,k,2)}}),
+  straw:()=>STORY[13].opts()[1],glass:s=>STORY[16].opts(s)[0],slurry:()=>({n:"Clean slurry",s:"Acid in the slurry stores. Farms give off more than a fourth of our gases.",fix:{lock:"f",set:P=>all(P,"f",2)}})};
+// What a choice needs and what is not known yet: the pioneer it names, the plants it fixes, and the ways to heat, work, travel, build and farm it asks for
+function lacks(o,s,know){
+  const f=o.fix||{},Q=E.plan(s),P=E.plan(s),need=new Set(f.pio>=0?[f.pio]:[]);
+  for(const k of(f.lock||"").split(" "))if(k in K&&k!=="wind"&&k!=="coal")for(const i of E.PNEED[K[k]])need.add(i);
+  if(f.set){f.set(P,s,know,{},()=>E.step(s,P).last);for(const k of["h","w","r","f"])for(const a of ALL)if(P[k][a]!==Q[k][a])for(const i of E.REQ[k][P[k][a]])need.add(i)}
+  return[...need].filter(i=>!know[i]);
+}
+// In another world a choice can be out of reach (no = why), or it is open to pioneers only. If hardly anything is left, one can also decide nothing.
+export function options(s){
+  const x=letterOf(s),O=x.opts(s);if(!s.world)return O;
+  for(const k of(x.more||"").split(" ").filter(Boolean))O.push(MORE[k](s));
+  const L=O.map(o=>{
+    if(o.store&&G.nostore)return{...o,no:"In this world the ground stays closed."};
+    const f=o.fix||{},miss=lacks(o,s,E.knows(s,s.t,f.pio??-1));if(!miss.length)return o;
+    if(f.pio===undefined&&miss.length===1&&E.pioneers(s,s.t).includes(miss[0]))return{...o,fix:{...f,pio:miss[0]}};
+    return{...o,no:miss.some(i=>E.TECH[i][1]>N)?"Not in this world.":"In this world it is not invented yet."};
+  });
+  const open=L.filter(o=>!o.no);if(open.length<2)L.push({n:"No law this time",s:"The council plans with what there is.",fix:{}});
+  return L.length>4?[...L.filter(o=>!o.no),...L.filter(o=>o.no)].slice(0,4):L;
+}

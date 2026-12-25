@@ -7,11 +7,12 @@ import * as C from "./code.js";
 import * as W from "./names.js";
 import * as Store from "./store.js";
 import * as V from "./views.js";
-import {STORY} from "./story.js";
+import {WORLDS} from "./worlds.js";
+import {options,letterOf} from "./story.js";
 import {createStage,can3d} from "./stage.js";
 import {ask,hurry,quiet} from "./ask.js";
 import {make,keep} from "./council.js";
-import {columns,stack} from "./charts.js";
+import {columns,stack,curves} from "./charts.js";
 import {sig,mt,pct,dec,sum} from "./fmt.js";
 import {ic} from "./icons.js";
 import {entry,bench} from "./how.js";
@@ -65,20 +66,21 @@ function enter(){
 }
 function leave(){
   if(!inside)return;inside=false;clearTimeout(g.timer);g.watch=0;quiet();if(dlg.open)dlg.close();root.classList.remove("gm-play");app.classList.remove("play");for(const e of others())e.inert=false;delete app.dataset.phase;
-  g.phase="intro";box.innerHTML="";stage.free(false);stage.home();pads();hero();scrollTo(0,0);if(location.hash.startsWith("#g="))history.replaceState(null,"",location.pathname);q(".g-hero .btn")?.focus({preventScroll:true});
+  g.phase="intro";box.innerHTML="";stage.free(false);stage.home();pads();hero();scrollTo(0,0);if(/^#(g=|world-)/.test(location.hash))history.replaceState(null,"",location.pathname);q(".g-hero .btn")?.focus({preventScroll:true});
 }
 if(history.state&&history.state.gm)history.replaceState(null,"");
 addEventListener("popstate",()=>{if(inside&&!(history.state&&history.state.gm))leave()});
 // ---------- the decades
-const save=()=>{if(!g.watch&&!g.shown)Store.keep(g.S.t<N&&g.turns.length?{g:C.join(g.turns),m:g.mode,o:g.said.map(x=>x<0||x===undefined?"x":x).join("")}:null)};
+const text=()=>C.join(g.turns,g.S.world);
+const save=()=>{if(!g.watch&&!g.shown)Store.keep(g.S.t<N&&g.turns.length?{g:text(),m:g.mode,o:g.said.map(x=>x<0||x===undefined?"x":x).join("")}:null)};
 function step(P,helped,option=-1){g.turns.push(C.encodeTurn(g.S,P,helped));g.said.push(option);g.S=E.step(g.S,P);note(g.S);save()}
 const note=s=>{g.power.push(s.last.power);g.gas.push(s.last.co2)};
-const wipe=o=>{clearTimeout(g.timer);quiet();Object.assign(g,{S:E.start(),P:null,R:null,last:null,turns:[],said:[],power:[],gas:[],early1:false,at:-1,tab:"homes",watch:0,sent:false,shown:false,script:null,opt:-1,who:"",mine:null,adv:{},...o});asked=-1};
+const wipe=o=>{clearTimeout(g.timer);quiet();Object.assign(g,{S:E.start(o.world||0),P:null,R:null,last:null,turns:[],said:[],power:[],gas:[],early1:false,at:-1,tab:"homes",watch:0,sent:false,shown:false,script:null,opt:-1,who:"",mine:null,adv:{},...o});asked=-1};
 g.read=(s,x)=>C.decodeTurn(s,x);
-function begin(to,mode){wipe({mode});enter();while(g.S.t<to)step(L.history(g.S),true);next()}
+function begin(to,mode,world=0){wipe({mode,world});enter();while(g.S.t<to)step(L.history(g.S),true);next()}
 function next(){
   stage.home();Object.assign(g,{at:-1,P:null,R:null,last:null,opt:-1,who:"",mine:null,adv:{},undo:[],helped:false,own:false});asked=-1;
-  if(story()){const x=STORY[g.S.t];if(x.at!==undefined&&!calm())stage.visit(x.at,x.near||1.6);council(x.opts(g.S).map((_,i)=>i));lift("half");turnTo("letter",.9);say(`The letter of the ${year(g.S.t)}s.`)}else{fresh();lift("half");turnTo("plan")}
+  if(story()){const x=letterOf(g.S);if(x.at!==undefined&&!calm())stage.visit(x.at,x.near||1.6);council(options(g.S).map((o,i)=>o.no?-1:i).filter(i=>i>=0));lift("half");turnTo("letter",.9);say(`The letter of the ${year(g.S.t)}s.`)}else{fresh();lift("half");turnTo("plan")}
 }
 function fresh(){g.P=E.plan(g.S);g.undo=[];g.helped=false;g.own=false;calc();if(g.tab==="ptx"&&!V.PTX.some(k=>open(k,g.last.known)))g.tab="homes"}
 // ---------- the council calculates away from the page
@@ -104,13 +106,13 @@ function land(){
   lift("half",g.watch);turnTo("report",g.watch?1.6:.3);const R=g.S.last;say(`${dec(R.t)} played. ${mt(R.co2.net)} million tonnes of greenhouse gases a year.`);if(g.watch)g.timer=setTimeout(auto,calm()?4200:3400);
 }
 function finish(){
-  const r=E.result(g.S);g.at=-1;if(!g.shown&&!g.watch)Store.done({g:C.join(g.turns),deg:+r.deg.toFixed(3),stars:r.stars});if(g.watch){g.watch=0;g.shown=true}lift("full");turnTo("end",.6);say("The game is over.");
+  const r=E.result(g.S);g.at=-1;if(!g.shown&&!g.watch)Store.done({g:text(),deg:+r.deg.toFixed(3),stars:r.stars,at:Date.now()});if(g.watch){g.watch=0;g.shown=true}lift("full");turnTo("end",.6);say("The game is over.");
 }
 // the real Denmark, or a finished game, decade by decade
-function watch(script){wipe({mode:"engineer",script,watch:1});enter();stage.home();auto()}
+function watch(script,world=0){wipe({mode:"engineer",script,world,watch:1});enter();stage.home();auto()}
 function auto(){if(!g.watch)return;const x=g.script&&g.script[g.S.t];step(x?C.decodeTurn(g.S,x):L.history(g.S),x?x[0]==="~":true);pass(g.S)}
 function resume(text,show,o){
-  const{version,turns:T}=C.split(text);wipe({mode:o&&o.m||"engineer",shown:!!show,early1:version<C.VERSION});   // a game of the first edition: its choices are played with the rules of today
+  const{version,world,turns:T}=C.split(text);wipe({mode:o&&o.m||"engineer",shown:!!show,early1:version<C.VERSION,world});   // a game of the first edition: its choices are played with the rules of today
   T.forEach((x,i)=>{const P=C.decodeTurn(g.S,x,version);g.turns.push(version<C.VERSION?C.encodeTurn(g.S,P,P.helped):x);g.said.push(o&&o.o&&/\d/.test(o.o[i])?+o.o[i]:-1);g.S=E.step(g.S,P);note(g.S)});enter();if(g.S.t>=N)finish();else next();
 }
 // ---------- the plan by hand
@@ -133,13 +135,22 @@ const WHY={
   heat:el=>{let c=0;columns(fig(el,"Warming since 1850, °C"),{x:T20,you:g.S.log.map(l=>c+=l.deg),real:T20.map((_,t)=>t<=L.LASTREAL?g.degs[t]:null),unit:"°C",f:x=>x.toFixed(2)})},
   life:el=>columns(fig(el,"Income left after the energy bill, more or less than that of the real Danes, %"),{x:T20,you:g.S.log.map(l=>100*(l.wel-1)),real:T20.map(()=>null),unit:"% of the real Danes",f:x=>(x>0?"+":"")+x.toFixed(1).replace("-","−")}),
   town:el=>el.insertAdjacentHTML("beforeend",V.clocks())};
-function charts(){const el=q(".g-charts",box);if(!el||el.childElementCount)return;co2Chart(el);powerChart(el);beside(el)}
+function charts(){const el=q(".g-charts",box);if(!el||el.childElementCount)return;co2Chart(el);powerChart(el);beside(el);beyond()}
+// who follows, and the stress test: loaded and computed when the end page is open and one scrolls to them
+let trial=null;
+async function beyond(){
+  trial&&trial();trial=null;const who=q(".g-who",box),trl=q(".g-trl",box),T=text(),w=g.S.world,n0=g.turns.findIndex(x=>x[0]!=="~"),M=await import("./after.js"),B=await import("./worldpage.js").then(x=>x.best()).then(x=>x[w]).catch(()=>null);
+  if(g.phase!=="end"||!who.isConnected||text()!==T)return;M.question(who,g.S,Math.max(0,n0),g.shown?"this Denmark":"your Denmark");
+  if(w&&B&&!g.shown){const e=q(".g-bst",box);if(e)e.textContent=` The best game of the computer players in this world: ${B.deg.toFixed(2)} °C.`}
+  const go=()=>{trial=M.stress(trl,T,{beside:B?`The best game of the computer players holds in ${B.holds}, the real choices of Denmark in ${B.realHolds}.`:"",mine:!g.shown,end:n=>{if(!g.shown)Store.mark(T,{holds:n})}})};
+  const see=new IntersectionObserver(e=>{if(e.some(x=>x.isIntersecting)){see.disconnect();if(trl.isConnected)go()}},{root:q(".g-body",box),rootMargin:"200px"});M.promise(trl);see.observe(trl);
+}
 // the choices of the finished game beside those of the best game of the computer players (or, for that game itself, beside the real Denmark)
 async function beside(el){
   const T=g.turns.slice(),n0=T.findIndex(x=>x[0]!=="~"),late=n0>=17;let F,Z,J;
-  try{[F,Z,J]=await Promise.all([import("./shares.js"),import("./strips.js"),lessons()])}catch(e){return}
-  if(g.phase!=="end"||C.join(g.turns)!==C.join(T)||!el.isConnected||el.querySelector(".g-cmp"))return;
-  const top=(late&&J.late||J.full).best,same=top.g===C.join(T),a=F.decades(s=>C.decodeTurn(s,T[s.t])),b=same?J.real.strip:top.strip,A1=n0<0?"The real Denmark":g.shown?"This game":"Your Denmark",B1=same?"The real Denmark":`Best game from ${late&&J.late?2020:1850}`,D=same?[]:Z.ahead(a,b,Math.max(0,n0)).slice(0,4);
+  const w=g.S.world;try{[F,Z,J]=await Promise.all([import("./shares.js"),import("./strips.js"),lessons()]);if(w){const B=(await(await import("./worldpage.js")).best())[w];J={...J,late:null,full:{best:{g:B.g,strip:B.strip}}}}}catch(e){return}
+  if(g.phase!=="end"||text()!==C.join(T,w)||!el.isConnected||el.querySelector(".g-cmp"))return;
+  const top=(late&&J.late||J.full).best,same=top.g===C.join(T,w),a=F.decades(s=>C.decodeTurn(s,T[s.t]),w),b=same?J.real.strip:top.strip,A1=n0<0?"The real Denmark":g.shown?"This game":"Your Denmark",B1=same?"The real Denmark":w?"Best game here":`Best game from ${late&&J.late?2020:1850}`,D=same?[]:Z.ahead(a,b,Math.max(0,n0)).slice(0,4);
   const f=document.createElement("figure");f.className="g-ch g-cmp";f.innerHTML=`<figcaption>Choice by choice beside ${same?"the real Denmark":"the best game of the computer players"}</figcaption>${D.length?`<p>The best game was earlier here: ${D.map(x=>`${x.name.replace(/^(?!Power|CO)./,c=>c.toLowerCase())} ${x.there?`in the ${x.there}s`:`before ${year(n0)}`} (${n0<0?"Denmark":g.shown?"this game":"you"}: ${x.here?`${x.here}s`:"never"})`).join(", ")}. Counted is the decade in which a choice reaches half of its scale.</p>`:""}${Z.table(a,b,A1,B1)}<p>Share of the need, or of the power made. <a href="game-lessons.html">What the games teach</a></p>`;
   el.append(f);Z.notes(f);
 }
@@ -157,23 +168,29 @@ async function desk(id){
   const n=++bookN,head='<h2 tabindex="-1" data-f="head">The engineer’s desk</h2>',late=setTimeout(()=>n===bookN&&show(head+"<p>One moment.</p>","desk"),250);
   try{const b=await bench(id);if(n===bookN){show(b.html,"desk");b.put(dlg);q('[data-f="head"]',dlg)?.focus({preventScroll:true})}}catch(e){if(n===bookN)show(head+'<p>The page did not arrive. <a href="game-desk.html" target="_blank" rel="noopener">Open it here</a>.</p>',"desk")}clearTimeout(late);
 }
-dlg.addEventListener("close",()=>bookN++);
+// a window that is filled in two steps: at once, and again when the results of the computer players have arrived
+function room(cls,f){const n=++bookN;f((h,again)=>{if(n!==bookN)return;if(!again)return show(h,cls);const b=q(".g-dc",dlg),y=b.scrollTop,x=focused(b);b.innerHTML=h;b.scrollTop=y;refocus(b,x)})}
+dlg.addEventListener("close",()=>{bookN++;if(location.hash.startsWith("#world-"))history.replaceState(null,"",location.pathname)});  // the same link opens the page of the world again
 dlg.addEventListener("click",e=>{if(e.target===dlg)dlg.close()});
 const shut=()=>{if(dlg.open)dlg.close()};
 // ---------- what the buttons do
 const DO={
-  story:()=>{shut();begin(0,"story")},start:v=>{shut();begin(+v,"engineer")},resume:()=>{const k=Store.load();resume(k.g,false,k)},watch:()=>{shut();watch(null)},film:()=>watch(g.turns.slice()),
+  story:v=>{shut();begin(0,"story",+v||0)},start:(v,b)=>{shut();begin(+v,"engineer",+b.dataset.w||0)},
+  worlds:()=>room("worlds",put=>import("./worldpage.js").then(m=>m.gallery(put))),world:v=>room("world",put=>import("./worldpage.js").then(m=>m.page(+v,put))),
+  board:()=>{show('<h2 tabindex="-1" data-f="head">Games side by side</h2><div class="g-bd"><p class="g-hint">One moment.</p></div>',"board");import("./board.js").then(m=>m.board(q(".g-bd",dlg),g.phase==="end"&&!g.shown?text():null))},
+  card:()=>{const s=g.S,from=Math.max(0,g.turns.findIndex(x=>x[0]!=="~"));show('<h2 tabindex="-1" data-f="head">A postcard of this game</h2><div class="g-postb"></div>',"card");import("./card.js").then(m=>m.card(q(".g-postb",dlg),{s,from,mine:!g.shown,you:g.gas.map(x=>x.net),path:g.path,real:s.world?g.realIn:g.real,dark:stage.dark,is3d:!stage.flat,photo:stage.photo}))},
+  resume:()=>{const k=Store.load();resume(k.g,false,k)},watch:()=>{shut();watch(null)},film:()=>watch(g.turns.slice(),g.S.world),
   close:()=>{if(history.state&&history.state.gm)history.back();else leave()},shut,
   menu:()=>show(V.menu(plain()),"menu"),chest:()=>show(V.chest(),"chest"),how,desk,read:v=>show(V.old(+v),"read"),why:v=>{show(V.why(v),"why");const el=q(".g-chs",dlg);if(g.S.log.length||v==="town")WHY[v](el)},
   mode:v=>{shut();g.mode=v;g.said.length=g.turns.length;save();next()},still:()=>{try{plain()?localStorage.removeItem("game1-map"):localStorage.setItem("game1-map","still")}catch(e){}location.reload()},
   night:()=>{stage.night(!stage.dark);nightButton()},near:()=>stage.zoom(.72),far:()=>stage.zoom(1.38),whole:()=>{tipOf=-1;if(g.phase==="plan"&&g.at>=0)pick(-1);else{stage.home();tip()}},
-  pick:v=>{g.opt=+v;g.who="";g.mine=null;hurry(+v);if(small())lift("full");stage.home();toCouncil();say(`You chose: ${STORY[g.S.t].opts(g.S)[g.opt].n}.`)},
+  pick:v=>{g.opt=+v;g.who="";g.mine=null;hurry(+v);if(small())lift("full");stage.home();toCouncil();say(`You chose: ${options(g.S)[g.opt].n}.`)},
   unpick:()=>{g.P=g.R=g.last=null;g.who="";g.mine=null;turnTo("letter");const a=q(".g-ask",box);a&&a.scrollIntoView({block:"start"});q(`[data-f="pick${g.opt}"]`,box)?.focus({preventScroll:true})},
   take:v=>{const x=v==="own"?{plan:g.mine}:g.adv[g.opt][v];x.taken=true;g.who=v;g.own=false;takePlan(x.plan);draw(1.1);say(`${V.WHO[v][0]}: plan chosen.`)},
-  detail:()=>{if(!g.P){const x=g.opt>=0?STORY[g.S.t].opts(g.S)[g.opt].fix:null;if(g.mine)takePlan(g.mine);else if(x)takePlan(make(g.S,keep(g.S),x).plan);else fresh()}g.own=g.who==="own";turnTo("plan")},
+  detail:()=>{if(!g.P){const x=g.opt>=0?options(g.S)[g.opt].fix:null;if(g.mine)takePlan(g.mine);else if(x)takePlan(make(g.S,keep(g.S),x).plan);else fresh()}g.own=g.who==="own";turnTo("plan")},
   ask:()=>{g.at=-1;stage.home();g.mine=g.own?copyP(g.P):null;g.who=g.own?"own":g.who;if(!g.own&&!g.who)g.P=g.R=g.last=null;if(asked!==g.S.t){g.opt=-1;council([-1])}toCouncil()},
   play,skip:()=>land(),next:()=>next(),over:()=>{g.watch=0;clearTimeout(g.timer);g.said=g.turns.map(()=>-1);save();next()},
-  back:()=>{const T=g.turns.slice(0,-1),o=g.said.slice(0,-1),m=g.mode;let s=E.start();const pw=[],gs=[];T.forEach(x=>{s=E.step(s,C.decodeTurn(s,x));pw.push(s.last.power);gs.push(s.last.co2)});wipe({mode:m,turns:T,said:o,power:pw,gas:gs,S:s});save();next()},
+  back:()=>{const T=g.turns.slice(0,-1),o=g.said.slice(0,-1),m=g.mode,world=g.S.world;let s=E.start(world);const pw=[],gs=[];T.forEach(x=>{s=E.step(s,C.decodeTurn(s,x));pw.push(s.last.power);gs.push(s.last.co2)});wipe({mode:m,world,turns:T,said:o,power:pw,gas:gs,S:s});save();next()},
   area:v=>touch(+v),scope:v=>pick(+v),
   tab:v=>{g.tab=v;panel();const b=q(".g-body",box),up=q("#g-tabp").getBoundingClientRect().top-q(".g-tabs").getBoundingClientRect().bottom;if(up<0)b.scrollTop+=up-6},
   set:(v,b)=>change(P=>{for(const a of scope())P[b.dataset.k][a]=+v}),
@@ -184,8 +201,8 @@ const DO={
   real:()=>{change(P=>{Object.assign(P,L.history(g.S))},true);g.helped=true;panel()},reset:()=>change(P=>{Object.assign(P,E.plan(g.S))}),
   undo:()=>{const u=g.undo.pop();if(u){[g.P,g.helped]=u;calc();draw()}},
   again:()=>DO.menu(),
-  async send(v,b){b.disabled=true;b.textContent="Saving";try{await Store.send(C.join(g.turns));g.sent=true;panel();say("Saved.")}catch(e){b.disabled=false;b.textContent="Try again";say("The game could not be saved. Please try again later.")}},
-  async copy(v,b){const u=location.origin+location.pathname+"#g="+C.join(g.turns);try{await navigator.clipboard.writeText(u);b.textContent="Link copied"}catch(e){history.replaceState(history.state,"","#g="+C.join(g.turns));b.textContent="The link is in the address bar"}}
+  async send(v,b){b.disabled=true;b.textContent="Saving";try{await Store.send(text());g.sent=true;panel();say("Saved.")}catch(e){b.disabled=false;b.textContent="Try again";say("The game could not be saved. Please try again later.")}},
+  async copy(v,b){const u=location.origin+location.pathname+"#g="+text();try{await navigator.clipboard.writeText(u);b.textContent="Link copied"}catch(e){history.replaceState(history.state,"","#g="+text());b.textContent="The link is in the address bar"}}
 };
 const FREE=new Set(["over","area","why","night","near","far","whole","close","menu","shut"]);       // these do not stop a film
 app.addEventListener("click",e=>{const b=e.target.closest("[data-do]");if(!b||b.tagName==="SELECT"||b.disabled)return;const n=b.dataset.do;if(!FREE.has(n)&&g.watch){g.watch=0;clearTimeout(g.timer)}DO[n](b.dataset.v,b)});
@@ -202,7 +219,7 @@ new ResizeObserver(()=>pads()).observe(app);
 
 // ---------- before the game: the buttons know a game that was left, and on large screens the best game of the computer players passes over the map
 function hero(){
-  q(".g-eng").open=false;  const k=Store.load(),n=k&&k.g?C.split(k.g).turns.length:0,b=q('.g-hero [data-do="resume"]');b.hidden=!n;if(n)b.textContent=`Go on in the ${year(n)}s`;q('.g-hero [data-do="story"]').classList.toggle("pri",!n);showBest();
+  q(".g-eng").open=false;  const k=Store.load(),n=k&&k.g?C.split(k.g).turns.length:0,b=q('.g-hero [data-do="resume"]');b.hidden=!n;if(n)b.textContent=`Go on in the ${year(n)}s${C.split(k.g).world?`: ${WORLDS[C.split(k.g).world].name}`:""}`;q('.g-hero [data-do="story"]').classList.toggle("pri",!n);showBest();
 }
 const rest=ms=>new Promise(r=>setTimeout(r,ms)),idle=()=>new Promise(r=>"requestIdleCallback"in window?requestIdleCallback(r,{timeout:4000}):setTimeout(r,1500));
 async function showBest(){
@@ -213,6 +230,12 @@ async function showBest(){
 }
 let away=false;new IntersectionObserver(e=>{away=!e[0].isIntersecting;if(!inside)stage.stop(away)}).observe(app);
 
+// ---------- the chart beside "What the games teach": the gases of the best games and of the real Denmark, drawn when it comes near
+{const el=document.querySelector(".g-tw");if(el)new IntersectionObserver((e,o)=>{if(!e[0].isIntersecting)return;o.disconnect();const[real,late,full]=JSON.parse(el.dataset.y);
+  curves(el,{x:real.map((_,t)=>year(t)),unit:"million tonnes of CO₂e a year",f:mt,label:"Lines by decade: the greenhouse gases with the real choices, in the best game from 2020 and in the best game from 1850. The table below holds the values.",rows:[{name:"The real choices",tag:"the real choices",cls:"re",v:real,at:[11,79,"end"]},{name:"Best game from 2020",tag:"from 2020",cls:"p3",v:late,from:16,at:[16,40,"end"]},{name:"Best game from 1850",tag:"from 1850",cls:"c1",v:full,at:[12,14,"middle"]}]})},{rootMargin:"400px"}).observe(el)}
+
 // ---------- start
 nightButton();lift("half",true);pads();hero();app.classList.add("ready");
 const m=/^#g=([A-Za-z0-9_.~-]+)$/.exec(location.hash);if(m)try{resume(m[1],true)}catch(e){console.warn(e);leave()}
+// a link to a world opens its page: game.html#world-alone
+const toWorld=()=>{const x=/^#world-([a-z]+)$/.exec(location.hash),w=x?WORLDS.findIndex(y=>y.id===x[1]):-1;if(w>=0&&!inside)DO.world(w)};addEventListener("hashchange",toWorld);toWorld();

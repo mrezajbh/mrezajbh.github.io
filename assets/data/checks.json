@@ -1056,6 +1056,15 @@
    "result": "81.0 against 86.1 (1990s), 72.0 against 76.8 (2000s), 53.9 against 54.9 (2010s), 43.0 against 41.1 (2020s) Mt CO2e a year"
   },
   {
+   "id": "earth",
+   "what": "Warming until 2020 by the greenhouse gases of all countries, with the equation of the game",
+   "against": "the assessment for the mean of 2015 to 2024: 1.51 °C, with a range of 1.0 to 2.0 °C (Forster et al. 2025, table 6)",
+   "href": "https://doi.org/10.5194/essd-17-2641-2025",
+   "value": 0.06140699999999999,
+   "limit": 0.5,
+   "result": "1.57 °C"
+  },
+  {
    "id": "wind",
    "what": "Wind power in the 2000s and 2010s, with the turbines of the real Denmark",
    "against": "the energy statistics of the Danish Energy Agency",

@@ -59,4 +59,4 @@ export function record(next,s0=E.start(),cols=FULL){
 }
 // the same decade by decade: {id: [value of the 1850s, ...]}, null where a choice is not known yet
 const DEC=columns(Array.from({length:N},(_,t)=>[String(1850+10*t),t,t+1]));
-export function decades(next){const{row}=record(next,E.start(),DEC),o={};DEC.forEach((c,j)=>{(o[c.id]=o[c.id]||Array(N).fill(null))[c.e]=row[j]});return o}
+export function decades(next,world=0){const{row}=record(next,E.start(world),DEC),o={};DEC.forEach((c,j)=>{(o[c.id]=o[c.id]||Array(N).fill(null))[c.e]=row[j]});return o}

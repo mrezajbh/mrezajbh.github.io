@@ -40,6 +40,12 @@ export function createStage(root,o){
     visit(i,k=1.5){sel=-1;place=[i,k];tag.forEach(b=>b.classList.remove("on"));if(map){map.select(-1);map.visit(i,k)}},
     view(i,k,more){sel=-1;place=[i,k,more];if(map){map.select(-1);map.visit(i,k,false,more)}},
     pad(p){pads={...pads,...p};if(map){map.pad(pads);place?map.visit(place[0],place[1],false,place[2]):map.home()}},
+    // one picture of the whole country, w by h pixels, for the postcard; null where only the still map can be drawn. The view of the player comes back in the same moment
+    async photo(w,h,dark){
+      const m=await live();if(!m||m.flat)return null;const c=document.createElement("canvas"),css=canvas.style.cssText,goal={...m.goal},cur={...m.cur},mark=m.U.uSel.value;c.width=w;c.height=h;
+      canvas.style.cssText=`inset:auto;left:0;top:0;width:${w/m.ratio}px;height:${h/m.ratio}px`;m.size();m.pad({l:0,r:0,t:8,b:22},true);m.night(dark,true);m.home(true);m.U.uSel.value=0;m.step(0);c.getContext("2d").drawImage(canvas,0,0,w,h);
+      canvas.style.cssText=css;m.size();m.pad(pads,true);m.night(night,true);if(sel>=0)m.select(sel);Object.assign(m.goal,goal);Object.assign(m.cur,cur);m.U.uSel.value=mark;m.step(0);return c;
+    },
     zoom:f=>map&&map.zoom(f),free(x){free=x;root.classList.toggle("free",x);map&&map.free(x)},night(x){night=x;map&&map.night(x)},get dark(){return night},
     swing:s=>map&&!o.calm()&&!lazy&&map.swing(s),stop:x=>map&&map.stop&&map.stop(x),
     // what the names say: for each area {stop, say}

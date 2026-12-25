@@ -1,7 +1,7 @@
 // A game as a short text: only what the player changed, decade by decade. Every saved game is played again from this text, so nobody can write a result by hand.
 // One action has four characters: who (area 0-12, cable 13-36, all areas 63), what, value (two digits of base 64). Decades are divided by ".",
 // "~" at the start of a decade: the plan of that decade came from the adviser or from the button "as Denmark did".
-// Texts of the second edition begin with "v2."; a text without it comes from the first edition and is read with its numbers.
+// Texts of the second edition begin with "v2.", or with "v2w3." when the game was played in world 3 (worlds.js); a text without it comes from the first edition and is read with its numbers.
 import * as E from "./engine.js";
 export const VERSION=2,HEAD="v2.";
 const D="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_",V=Object.fromEntries([...D].map((c,i)=>[c,i]));
@@ -33,11 +33,11 @@ export function decodeTurn(s,text,version=VERSION){
   P.helped=helped;return P;
 }
 // A whole game: its decades joined to one text, and the text taken apart again
-export const join=T=>HEAD+T.join(".");
-export const split=text=>text.startsWith(HEAD)?{version:2,turns:text.length>HEAD.length?text.slice(HEAD.length).split("."):[""]}:{version:1,turns:text.split(".")};
-// Play a text from 1850; returns the state after its last decade
+export const join=(T,world=0)=>(world?`v2w${world}.`:HEAD)+T.join(".");
+export const split=text=>{const m=/^v2(?:w([1-9]))?\./.exec(text);return m?{version:2,world:+(m[1]||0),turns:text.length>m[0].length?text.slice(m[0].length).split("."):[""]}:{version:1,world:0,turns:text.split(".")}};
+// Play a text from 1850 in its world; returns the state after its last decade
 export function replay(text,each){
-  const{version,turns}=split(text);if(turns.length>N)throw new Error("decades");let s=E.start();
+  const{version,world,turns}=split(text);if(turns.length>N)throw new Error("decades");let s=E.start(world);
   for(const x of turns){const P=decodeTurn(s,x,version);s=E.step(s,P);if(each)each(s,P)}
   return s;
 }

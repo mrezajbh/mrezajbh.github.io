@@ -5,7 +5,7 @@ import * as L from "./policy.js";
 import {eur,mt,pow,plus,sum} from "./fmt.js";
 export const {N,A,KINDS,NK,TECH,TI,REQ}=E,{K,ALL}=L,AREA=G.areas.map(a=>a.name);
 // phase: intro, letter, council, plan, run, report, end; mode: story or engineer; opt: the choice of the letter; who: the adviser whose plan is taken
-export const g={S:E.start(),P:null,R:null,last:null,turns:[],power:[],gas:[],undo:[],helped:false,at:-1,tab:"homes",phase:"intro",mode:"story",opt:-1,who:"",own:false,said:[],adv:{},watch:0,sent:false,shown:false,path:[],degs:[],real:0};
+export const g={S:E.start(),P:null,R:null,last:null,turns:[],power:[],gas:[],undo:[],helped:false,at:-1,tab:"homes",phase:"intro",mode:"story",opt:-1,who:"",own:false,said:[],adv:{},watch:0,sent:false,shown:false,path:[],degs:[],real:0,realIn:0};
 export const copyP=P=>({...P,h:P.h.slice(),w:P.w.slice(),r:P.r.slice(),i:P.i.slice(),d:P.d.slice(),f:P.f.slice(),link:P.link.slice(),n:P.n.slice()});
 export const people=t=>E.PEOPLE.map(p=>p[t]),trial=P=>E.step(g.S,P),scope=()=>g.at<0?ALL:[g.at],open=(k,know)=>scope().some(a=>E.unitOf(k,a,g.S.t)>0&&E.NEEDOF(k,a).every(i=>know[i]));
 export const calc=()=>{g.R=trial(g.P);g.last=g.R.last};
@@ -20,5 +20,8 @@ export function effect(P){
   return o.length?o.join(" · "):"no change";
 }
 // the real Denmark, decade by decade: its greenhouse gases, and the warming if everyone had lived so. Computed when the game opens.
-export function past(){if(g.path.length)return;let h=E.start();while(h.t<N){h=E.step(h,L.history(h));g.path.push(h.last.co2.net);g.degs.push(h.deg)}g.real=h.deg}
+export function past(){
+  const w=E.world(),run=(w,f)=>{let h=E.start(w);while(h.t<N){h=E.step(h,L.history(h));f&&f(h)}return h.deg};
+  if(!g.path.length)g.real=run(0,h=>{g.path.push(h.last.co2.net);g.degs.push(h.deg)});g.realIn=w?run(w):g.real;E.enter(w);
+}
 export const REAL=t=>t<=L.LASTREAL?g.path[t]:null,bill=t=>E.BILL[Math.min(t,E.BILL.length-1)];
