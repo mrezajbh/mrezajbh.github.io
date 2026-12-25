@@ -36,7 +36,7 @@ test("a game text keeps the crews and refuses wrong ones", () => {
   const plain = E.plan(s); assert.equal(C.encodeTurn(s, {...plain, crew: ones()}), C.encodeTurn(s, plain));
   const bad = E.plan(s); bad.crew = ones(); bad.crew[5] = 3; assert.throws(() => C.decodeTurn(s, C.encodeTurn(s, bad)), /crews/);
   // a whole game with crews, as a visitor saves it: the daily program plays it again and counts it
-  const T = []; let y = E.start(); while (y.t < N) { const Q = L.history(y); if (y.t === 17) Q.crew = P.crew; T.push(C.encodeTurn(y, Q, y.t !== 17)); y = E.step(y, Q); }
+  const T = []; let y = E.start(); while (y.t < N) { const Q = L.history(y); if (y.t === 17) Q.crew = P.crew; T.push(C.encodeTurn(y, Q, y.t < 17)); y = E.step(y, Q); }
   const {R, games} = study([{id: "1", v: C.VERSION, g: C.join(T, 0)}]); assert.equal(R.refused, 0); assert.equal(R.games, 1); assert.ok(near(games[0].out[OUT.indexOf("deg")], y.deg, 1e-6));
 });
 
@@ -93,7 +93,7 @@ test("well-sent builders make even the best games of the computer players a litt
 
 test("the page holds the pictures and the words of how to play", () => {
   const html = fs.readFileSync(new URL("../game.html", import.meta.url), "utf8"); assert.ok(html.includes('id="how-to-play"'));
-  for (const n of ["drag", "crew", "agent", "tree", "race", "visit"]) for (const t of ["", "-n"]) for (const e of ["avif", "webp"]) { const f = `assets/img/game/play/${n}${t}.${e}`; assert.ok(html.includes(f), f); assert.ok(fs.existsSync(new URL("../" + f, import.meta.url)), f); }
+  for (const n of ["drag", "crew", "layers", "agent", "auto", "tree", "race", "visit"]) for (const t of ["", "-n"]) for (const e of ["avif", "webp"]) { const f = `assets/img/game/play/${n}${t}.${e}`; assert.ok(html.includes(f), f); assert.ok(fs.existsSync(new URL("../" + f, import.meta.url)), f); }
   assert.equal(NK, 26);
 });
 
@@ -144,6 +144,41 @@ test("a visit shows the numbers of the Denmark that is visited", async () => {
     assert.ok(text.includes(V.whose(w).replace("The real Denmark", "real Denmark")), w); assert.ok(top.includes(V.whose(w)), w); const n = Math.abs(S[w].S.last.co2.net), has = x => [3, 2].some(d => x.includes(String(Number(n.toPrecision(d))))); assert.ok(has(top) && has(text), `${w}: ${n} is not shown`);
   }
   g.seen = ""; g.race = null; g.phase = "plan"; g.turns = []; g.gas = [];
+});
+
+test("a game that an agent has played for the most part does not count among the games of players", () => {
+  // three games from 1950 with the real choices until the 2020s: the player plays all ten decades, seven of them, or four
+  const game = own => { const T = []; let s = E.start(); while (s.t < N) { const P = L.history(s); if (s.t >= 10) P.d.fill(1); T.push(C.encodeTurn(s, P, s.t < 10 || s.t >= 10 + own)); s = E.step(s, P); } return {id: String(own), v: C.VERSION, g: C.join(T, 0)}; };
+  const {R, games} = study([10, 7, 4].map(game)); assert.equal(R.refused, 0); assert.equal(R.games, 2); assert.equal(R.aided, 1); assert.deepEqual(games.map(x => x.own).sort(), [10, 7]);
+});
+
+test("the layers of the map show the numbers of the rules", async () => {
+  const {LAYERS, layer} = await import("../assets/js/game/layers.js"), K = k => KINDS.indexOf(k), at = t => ({now: g.S, S: g.R, R: g.last, t});
+  for (const t of [0, 3, 10, 17, 19]) {
+    const s = real(t); open(s, t > 2 ? L.history(s) : E.plan(s)); const x = at(t), get = id => layer(id, x);
+    for (const [id] of LAYERS) { const y = get(id), hi = Math.max(...y.v); assert.equal(y.v.length, A); assert.ok(y.say.every(w => typeof w === "string" && w.length > 0 && !/NaN|undefined/.test(w)), id + ": " + y.say); assert.ok(y.tint.every(v => v === -1 || v >= 0 && v <= 1), id); if (y.ends[0] !== y.ends[1]) assert.ok(near(y.tint[y.v.indexOf(hi)], 1)); }
+    assert.ok(near(sum(get("people").v), 1e6 * sum(E.PEOPLE.map(p => p[t])))); assert.deepEqual(get("life").v, [...s.clock]);
+    // the room that is left is the room of the build bar, also with a plan on the map
+    for (const k of ["sea", "forest"]) get(k).v.forEach((v, a) => assert.ok(Math.abs(v - B.room(K(k), a)) <= 1e-6 * Math.max(1, v), `${k} in ${a}, ${1850 + 10 * t}: ${v}, ${B.room(K(k), a)}`));
+    get("chimneys").v.forEach((v, a) => assert.equal(v, g.last.area[a].stack));
+    assert.equal(/technology comes by 2000/.test(get("sea").text), !g.last.known[TI.sea]);
+  }
+});
+
+test("an agent that plays on by itself plays the game that it plays in the race, marks its decades, and stops when it is told", async () => {
+  const {createPilot} = await import("../assets/js/game/pilot.js"), was = {doc: globalThis.document, time: globalThis.setTimeout}, el = () => ({classList: {toggle() {}}, dataset: {}, setAttribute() {}, append() {}, contains: () => false, querySelector: () => null, parentNode: {classList: {toggle() {}}}});
+  globalThis.document = {createElement: el, hidden: false, activeElement: null}; globalThis.setTimeout = f => was.time(f, 0);
+  try {
+    const who = "forester"; let turns = [], over = null, done, calls = 0; const end = new Promise(r => { done = r; });
+    const o = {panel: el(), on: () => g.phase === "plan", calm: () => false, small: () => false, say() {}, draw() {}, land() {}, stopped: w => { over = w; }, mates: {talk() {}, hurry() {}, stop() {}, lay: async goal => { g.P = copyP(goal); }, foreman: async () => {}},
+      own: async w => { calls++; return solve(g.S, null, w); }, next() { g.P = E.plan(g.S); g.helped = false; g.phase = "plan"; calc(); pilot.turn(); }, play() { turns.push(C.encodeTurn(g.S, g.P, g.helped)); g.S = E.step(g.S, g.P); g.phase = "report"; g.S.t < N ? pilot.landed() : done(); }};
+    const pilot = createPilot(o); g.S = real(17); g.phase = "plan"; g.P = E.plan(g.S); g.undo = []; g.hand = {}; g.auto = ""; calc(); pilot.go(who); await end;
+    assert.equal(turns.length, 3); assert.ok(turns.every(x => x[0] === "~"), "a decade is not marked"); assert.deepEqual(g.hand, {17: who, 18: who, 19: who});
+    let r = real(17); while (r.t < N) r = answer(Ag.race(r, who)).S; assert.equal(key(g.S), key(r));
+    // it is told to stop while it thinks: nothing more is played, and the plan of the player is one step back
+    turns = []; calls = 0; g.S = real(18); g.phase = "plan"; g.P = E.plan(g.S); B.put(g.P, B.parse("k" + KINDS.indexOf("wind")), 5); const mine = C.encodeTurn(g.S, g.P); g.undo = []; g.hand = {}; g.auto = ""; calc(); pilot.go(who); assert.equal(C.encodeTurn(g.S, g.undo[0][0]), mine); pilot.stop();
+    await new Promise(f => was.time(f, 60)); assert.equal(calls, 1); assert.equal(turns.length, 0); assert.equal(over, who); assert.equal(g.auto, "");
+  } finally { globalThis.document = was.doc; globalThis.setTimeout = was.time; Object.assign(g, {auto: "", hand: {}, undo: [], phase: "plan"}); }
 });
 
 test("every button of the game has one action", () => {

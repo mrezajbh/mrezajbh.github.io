@@ -15,6 +15,8 @@ import {make,keep} from "./council.js";
 import * as B from "./pieces.js";
 import {createDock,pic,short} from "./dock.js";
 import {createMates} from "./mates.js";
+import {createPilot} from "./pilot.js";
+import {createLayers} from "./layers.js";
 import {think} from "./think.js";
 import {columns,stack,curves} from "./charts.js";
 import {sig,mt,pct,dec,sum,amount} from "./fmt.js";
@@ -27,13 +29,18 @@ const year=t=>1850+10*t,story=()=>g.mode==="story",say=x=>{q("#g-say").textConte
 try{if(localStorage.getItem("game1-view")==="list")g.view="list"}catch(e){}
 const plain=()=>{try{return localStorage.getItem("game1-map")==="still"}catch(e){return false}};
 const stage=createStage(q(".g-stage"),{calm,night:dark(),flat:plain(),onPick:(i,x,y)=>{if(!dock.tap(i,x,y))touch(i)},onHover:(i,x,y)=>dock.hover(i,x,y),onLive:()=>{pads();if(inside)world(0)}});
-const onMap=()=>g.phase==="plan"&&g.view==="map",dock=createDock({app,stage,small,calm,say:x=>say(x),change:f=>change(f),ready:()=>onMap()&&!busy,onTake:()=>{if(small())lift("peek")},onShelf:()=>signs(),onWords:x=>{if(x!==low){low=x;if(small())pads(true)}}});
+const onMap=()=>g.phase==="plan"&&g.view==="map",dock=createDock({app,stage,small,calm,say:x=>say(x),change:f=>change(f),ready:()=>onMap()&&!busy,onTake:()=>{if(g.auto){pilot.stop(true);mates.stop();save();panel()}if(small())lift("peek")},onShelf:()=>signs(),onWords:x=>{if(x!==low){low=x;if(small())pads(true)}}});
 const note1=document.createElement("button");note1.type="button";note1.className="g-note";note1.dataset.do="sheet";note1.dataset.f="note";note1.hidden=true;app.append(note1);
 const doors=document.createElement("div");doors.className="g-see";doors.setAttribute("role","group");doors.setAttribute("aria-label","Whose Denmark the page shows");doors.hidden=true;app.append(doors);
 let inside=false,sheet="half",asked=-1,later=0,press=false,film=0,busy=0,low=false;
 
 // the agents that play beside the player
-const mates=createMates({dock,stage,app,small,calm,say:x=>say(x),on:onMap,lift:x=>lift(x),change:f=>change(f),draw:sec=>draw(sec),set:P=>{g.P=P;calc()},busy:x=>x===undefined?busy:busy=x,council:who=>own(who),heard:()=>{signs();const u=q(".g-wish",box);if(u){u.innerHTML=V.wanted();q(".g-wh",box).hidden=!u.innerHTML}}});
+const mates=createMates({dock,stage,app,small,calm,say:x=>say(x),on:onMap,lift:x=>lift(x),change:f=>change(f),draw:sec=>draw(sec),set:P=>{g.P=P;calc()},busy:x=>x===undefined?busy:busy=x,council:who=>own(who).then(x=>x.plan),heard:()=>{signs();const u=q(".g-wish",box);if(u){u.innerHTML=V.wanted();q(".g-wh",box).hidden=!u.innerHTML}}});
+// one of them plays on by itself, decade after decade, until the player takes over
+const pilot=createPilot({panel:panelEl,mates,own:who=>own(who),play:()=>play(),land:()=>land(),next:()=>next(),draw:sec=>draw(sec),on:onMap,calm,small,say:x=>say(x),
+  stopped:()=>{clearTimeout(g.timer);save();if(g.phase==="plan"){draw(.3);mates.wishes();dock.words("<b>You play again</b><span class=\"wy\">What lies on the map stays there. Change what you like, or play the decade.</span>",6000)}else{dock.gone();if(g.phase==="report"){if(small())lift("half");panel()}}}});
+// the layers of the map: people, needs, plants, wind and room, of the plan or of the Denmark that is shown
+const layers=createLayers({stage,close:ic("close",18),words:(h,ms,end)=>dock.words(h,ms,end),hush:()=>dock.gone(),signs:()=>signs(),moved:()=>{app.classList.toggle("lyr",!!layers.on);pads(small())},say:x=>say(x),x:()=>{if(g.phase==="plan")return{now:g.S,S:g.R,R:g.last,t:g.S.t};const S=other()?.S||g.S;return{now:S,S,R:S.last,t:Math.max(0,S.t-1)}}});
 // ---------- the picture of the state: bar, line of time, panel, map
 function bar(){const f=focused(q(".g-bar"));q(".g-bar").innerHTML=V.bar(other());q(".g-time").innerHTML=V.time();refocus(q(".g-bar"),f)}
 const focused=el=>el.contains(document.activeElement)?document.activeElement.dataset.f:null,refocus=(el,f)=>f&&el.querySelector(`[data-f="${f}"]`)?.focus({preventScroll:true});
@@ -65,22 +72,23 @@ function world(sec=.9){
 // below the names while one plans: the builders of a town, and small pictures of what is new there, plants first; both can be dragged to another town (dock.js)
 const sign=x=>`<i class="g-pp${x.gw<0?" shut":""}" data-p="${x.p.id}"${x.gw<0?' data-s="1"':""} title="${x.gw<0?"Closes: ":""}${short(x.p)}${x.p.k==="n"?", "+amount(x.p.v,Math.abs(x.gw)):""}">${/^[nhwrif]$/.test(x.p.k)?pic(x.p):`<i class="g-bg">${ic(B.iconOf(x.p),13)}</i>`}</i>`;
 function signs(){
-  if(!onMap()){stage.below(null);return}const men=dock.tab==="people",idle=new Set(B.idle()),want=new Set((g.wish||[]).map(x=>x.a));
+  if(layers.on){layers.again();return}
+  if(!onMap()){stage.below(null);return}const men=dock.tab==="people",idle=new Set(B.idle()),want=new Set((!g.auto&&g.wish||[]).map(x=>x.a));
   stage.below(ALL.map(a=>{const c=g.P.crew?g.P.crew[a]:1,l=B.list(a).filter(x=>x.p.k!=="crew").sort((x,y)=>(y.p.k==="n")-(x.p.k==="n")),m=small()?2:3,off=!c&&!idle.has(a)&&B.busy().includes(a);
     return(men||c!==1?`<i class="g-cr${idle.has(a)?" idle":""}${c?"":" none"}${off?" off":""}">${ic("crew",men?18:14)}${c===1?"":c}</i>`:"")+(want.has(a)?`<i class="g-bg want">${ic("mayor",15)}</i>`:"")+(l.length?`<i class="g-bs">${l.slice(0,m).map(sign).join("")}${l.length>m?`<b>+${l.length-m}</b>`:""}</i>`:"")}),men);
 }
 q(".g-names").addEventListener("click",e=>{if(onMap()&&!busy&&!dock.armed&&e.target.closest(".want")&&mates.ask(+e.target.closest(".g-nm").dataset.v)){e.stopPropagation();e.preventDefault()}},true);
 function draw(sec){bar();panel();world(sec);gates();tip();app.dataset.view=g.view;dock.settle(box);if(onMap())dock.draw();signs();const n=onMap()?V.note():"";note1.hidden=!n;note1.innerHTML=n}
 // a new page of the panel: from its first line, with the heading in focus
-function turnTo(phase,sec){if(phase!=="plan"){dock.hide();mates.stop();waits.length=0}g.phase=phase;g.seen="";tipOf=-1;draw(sec);pads();const b=q(".g-body",box);if(b)b.scrollTop=0;q('[data-f="head"]',box)?.focus({preventScroll:true});q(".g-out").hidden=phase!=="plan"||g.at<0}
+function turnTo(phase,sec){if(phase!=="plan"){dock.hide();mates.stop();waits.length=0}g.phase=phase;g.seen="";tipOf=-1;draw(sec);pads();const b=q(".g-body",box);if(b)b.scrollTop=0;if(!document.activeElement?.closest(".g-pil"))q('[data-f="head"]',box)?.focus({preventScroll:true});q(".g-out").hidden=phase!=="plan"||g.at<0}
 // ---------- the free part of the map, and the sheet of small screens
 const PEEK=232;                                                   // height of the sheet that holds the build bar and the button to play (game.css: --peek)
 function pads(soft){
   const w=app.clientWidth,h=app.clientHeight;
   if(!inside){stage.pad(w>=760?{l:Math.min(w*.42,660),r:w*.01,t:14,b:26}:{l:0,r:0,t:10,b:h*.46});return}
   const t=q(".g-bar").offsetHeight+10;
-  if(small())stage.pad({l:0,r:0,t:t+4+(low&&onMap()?84:0)+(g.seen?52:0),b:sheet==="peek"?onMap()?PEEK:116:Math.round(h*(g.phase==="letter"?.62:.54))},soft===true);
-  else{const line=q(".g-time");stage.pad({l:0,r:panelEl.offsetWidth+22,t:onMap()?line.offsetTop+line.offsetHeight+4:t,b:onMap()?dock.el.offsetHeight+18:46})}
+  if(small())stage.pad({l:0,r:0,t:t+4+(low&&onMap()?layers.on?Math.max(h<=700?0:152,q(".g-bub").offsetHeight+8):84:0)+(g.seen?52:0),b:sheet==="peek"?onMap()?PEEK:116:Math.round(h*(g.phase==="letter"?.62:.54))},soft===true);
+  else{const line=q(".g-time");stage.pad({l:layers.on&&w>1100?324:0,r:panelEl.offsetWidth+22,t:onMap()?line.offsetTop+line.offsetHeight+4:t,b:onMap()?dock.el.offsetHeight+18+(layers.on&&w<=1100?q(".g-bub").offsetHeight+48:0):46})}
 }
 function lift(x,quietly){if(x===sheet&&app.dataset.sheet===x)return;sheet=x;app.dataset.sheet=x;if(small()&&x!=="full"&&!quietly)pads()}
 {const grip=q(".g-grip");let d=null;
@@ -96,24 +104,26 @@ function enter(){
   past();stage.free(true);stage.live();
 }
 function leave(){
-  if(!inside)return;inside=false;clearTimeout(g.timer);g.watch=0;quiet();if(dlg.open)dlg.close();root.classList.remove("gm-play");app.classList.remove("play");for(const e of others())e.inert=false;delete app.dataset.phase;
+  if(!inside)return;inside=false;clearTimeout(g.timer);g.watch=0;pilot.stop(true);mates.stop();quiet();if(dlg.open)dlg.close();root.classList.remove("gm-play");app.classList.remove("play");for(const e of others())e.inert=false;delete app.dataset.phase;
   g.phase="intro";box.innerHTML="";stage.free(false);stage.home();pads();hero();scrollTo(0,0);if(/^#(g=|world-)/.test(location.hash))history.replaceState(null,"",location.pathname);q(".g-hero .btn")?.focus({preventScroll:true});
 }
 if(history.state&&history.state.gm)history.replaceState(null,"");
 addEventListener("popstate",()=>{if(inside&&!(history.state&&history.state.gm))leave()});
 // ---------- the decades
 const text=()=>C.join(g.turns,g.S.world);
-const save=()=>{if(!g.watch&&!g.shown)Store.keep(g.S.t<N&&g.turns.length?{g:text(),m:g.mode,o:g.said.map(x=>x<0||x===undefined?"x":x).join("")}:null)};
+const save=()=>{if(!g.watch&&!g.shown&&!(g.auto&&g.turns.every(x=>x[0]==="~")))Store.keep(g.S.t<N&&g.turns.length?{g:text(),m:g.mode,o:g.said.map(x=>x<0||x===undefined?"x":x).join("")}:null)};
 function step(P,helped,option=-1){g.turns.push(C.encodeTurn(g.S,P,helped));g.said.push(option);g.S=E.step(g.S,P);note(g.S);save();race()}
 const note=s=>{g.power.push(s.last.power);g.gas.push(s.last.co2)};
-const wipe=o=>{clearTimeout(g.timer);quiet();Object.assign(g,{S:E.start(o.world||0),P:null,R:null,last:null,turns:[],said:[],power:[],gas:[],early1:false,race:null,wish:[],at:-1,tab:"homes",watch:0,sent:false,shown:false,script:null,opt:-1,who:"",mine:null,adv:{},...o});asked=-1};
+const wipe=o=>{clearTimeout(g.timer);quiet();Object.assign(g,{S:E.start(o.world||0),P:null,R:null,last:null,turns:[],said:[],power:[],gas:[],early1:false,race:null,wish:[],at:-1,tab:"homes",watch:0,sent:false,shown:false,script:null,opt:-1,who:"",mine:null,adv:{},auto:"",hand:{},...o});asked=-1;pilot.show()};
 g.read=(s,x)=>C.decodeTurn(s,x);
-function begin(to,mode,world=0){wipe({mode,world});enter();while(g.S.t<to)step(L.history(g.S),true);next()}
+function begin(to,mode,world=0,auto=""){wipe({mode,world,auto});enter();while(g.S.t<to)step(L.history(g.S),true);next()}
 function next(){
-  stage.home();Object.assign(g,{at:-1,P:null,R:null,last:null,opt:-1,who:"",mine:null,adv:{},undo:[],helped:false,own:false});asked=-1;
+  const ahead=g.auto&&asked===g.S.t;                                    // the agents have been thinking since the last decade ended
+  stage.home();Object.assign(g,{at:-1,P:null,R:null,last:null,opt:-1,who:"",mine:null,adv:ahead?g.adv:{},undo:[],helped:false,own:false});if(!ahead)asked=-1;
+  if(g.auto){fresh();if(!ahead)council([-1]);toPlan();pilot.turn();return}
   if(story()){const x=letterOf(g.S);if(x.at!==undefined&&!calm())stage.visit(x.at,x.near||1.6);council(options(g.S).map((o,i)=>o.no?-1:i).filter(i=>i>=0));lift("half");turnTo("letter",.9);say(`The letter of the ${year(g.S.t)}s.`)}else{fresh();council([-1]);toPlan();first()}
 }
-const toPlan=()=>{lift(g.view==="map"?"peek":"half");dock.fresh();turnTo("plan");if(g.view==="map"){mates.wishes();if(!g.adv[g.opt])council([g.opt])}};
+const toPlan=()=>{lift(g.view==="map"?"peek":"half");dock.fresh();turnTo("plan");if(g.view==="map"&&!g.auto){mates.wishes();if(!g.adv[g.opt])council([g.opt])}};
 const first=()=>setTimeout(()=>{if(onMap()&&!busy)dock.teach()},1600);              // a hand shows the first plan how it goes
 function fresh(){g.P=E.plan(g.S);g.undo=[];g.helped=false;g.own=false;calc();if(g.tab==="ptx"&&!V.PTX.some(k=>open(k,g.last.known)))g.tab="homes"}
 // ---------- the race: three agents play the decades that the player has played, one after the other, each in its own game
@@ -130,31 +140,31 @@ function ranked(){const e=q(".g-race",box);if(e){const d=document.createElement(
 // ---------- the council calculates away from the page
 function council(list){g.adv={};asked=g.S.t;ask(g.S,list,hear)}
 function hear(m){
-  const o=g.adv[m.i]=g.adv[m.i]||{},x=o[m.who];if(x&&(x.taken||x.done))return;o[m.who]={plan:m.plan,fine:m.fine,done:m.done};
+  const o=g.adv[m.i]=g.adv[m.i]||{},x=o[m.who];if(x&&(x.taken||x.done))return;o[m.who]={plan:m.plan,fine:m.fine,done:m.done,tried:m.tried};
   for(let i=waits.length-1;i>=0;i--){const P=waits[i][0]();if(P)waits.splice(i,1)[0][1](P)}if(g.phase==="council"&&g.opt===m.i)soon();
 }
 // the plan of a member of the council for this decade, as soon as it is found
 const waits=[];
-const own=who=>new Promise(ok=>{const have=()=>{const x=g.adv[g.opt]?.[who];return x&&(x.done||x.taken)?x.plan:null},P=have();if(P)return ok(P);waits.push([have,ok]);if(asked!==g.S.t||!g.adv[g.opt])council([g.opt])});
+const own=who=>new Promise(ok=>{const have=()=>{const x=g.adv[g.opt]?.[who];return x&&(x.done||x.taken)?x:null},P=have();if(P)return ok(P);waits.push([have,ok]);if(asked!==g.S.t||!g.adv[g.opt])council([g.opt])});
 const soon=()=>{if(later)return;later=setTimeout(()=>{later=0;if(g.phase!=="council")return;if(press){soon();return}panel()},140)};
 function toCouncil(){g.ready=false;turnTo("council");setTimeout(()=>{g.ready=true;if(g.phase==="council")soon()},1300)}
 function takePlan(P){g.P=copyP(P);g.helped=false;g.undo=[];calc()}
 // ---------- a decade passes
 function play(){
-  if(!g.P||g.phase==="run")return;const was=g.S;quiet();g.crews=g.P.crew||null;step(g.P,g.helped,story()?g.opt:-1);if(story())g.early=V.early(g.S.t);pass(was);
+  if(!g.P||g.phase==="run")return;const was=g.S;quiet();g.crews=g.P.crew||null;step(g.P,g.helped,story()?g.opt:-1);if(g.auto&&g.S.t<N){g.opt=-1;council([-1])}else if(story())g.early=V.early(g.S.t);pass(was);
 }
 function pass(was){
   g.at=-1;g.R=null;stage.home();clearTimeout(g.timer);const R=g.S.last;
-  if(calm()||g.watch){land(was);return}
+  if(calm()||g.watch||g.auto&&pilot.quick){land(was);return}
   lift("peek");turnTo("run",2.3);stage.swing(3.3);stage.rise(ALL.map(a=>Math.round(g.S.clock[a]-was.clock[a])));g.timer=setTimeout(()=>land(was),stage.flat?1500:3500);
   say(`${dec(R.t)}: ten years pass.`);
 }
 function land(){
   clearTimeout(g.timer);stage.swing(0);if(g.S.t>=N){finish();return}
-  lift("half",g.watch);turnTo("report",g.watch?1.6:.3);const R=g.S.last;say(`${dec(R.t)} played. ${mt(R.co2.net)} million tonnes of greenhouse gases a year.`);if(g.watch)g.timer=setTimeout(auto,calm()?4200:3400);
+  lift(g.auto&&small()?"peek":"half",g.watch);turnTo("report",g.watch||g.auto&&pilot.quick?1.6:.3);const R=g.S.last;say(`${dec(R.t)} played. ${mt(R.co2.net)} million tonnes of greenhouse gases a year.`);if(g.watch)g.timer=setTimeout(auto,calm()?4200:3400);else if(g.auto)pilot.landed();
 }
 function finish(){
-  const r=E.result(g.S);g.at=-1;if(!g.shown&&!g.watch)Store.done({g:text(),deg:+r.deg.toFixed(3),stars:r.stars,at:Date.now()});if(g.watch){g.watch=0;g.shown=true}lift("full");turnTo("end",.6);say("The game is over.");
+  const r=E.result(g.S);g.at=-1;if(g.auto){if(g.turns.every(x=>x[0]==="~"))g.shown=true;pilot.stop(true);dock.gone()}if(!g.shown&&!g.watch)Store.done({g:text(),deg:+r.deg.toFixed(3),stars:r.stars,at:Date.now()});if(g.watch){g.watch=0;g.shown=true}lift("full");turnTo("end",.6);say("The game is over.");
 }
 // the real Denmark, or a finished game, decade by decade
 function watch(script,world=0){wipe({mode:"engineer",script,world,watch:1});enter();stage.home();auto()}
@@ -164,11 +174,11 @@ function resume(text,show,o){
   T.forEach((x,i)=>{const P=C.decodeTurn(g.S,x,version);g.turns.push(version<C.VERSION?C.encodeTurn(g.S,P,P.helped):x);g.said.push(o&&o.o&&/\d/.test(o.o[i])?+o.o[i]:-1);g.S=E.step(g.S,P);note(g.S)});enter();race();if(g.S.t>=N)finish();else next();
 }
 // ---------- the plan by hand
-function change(f,kept){g.undo.push([copyP(g.P),g.helped]);if(g.undo.length>60)g.undo.shift();f(g.P);if(!kept)g.helped=false;g.own=true;calc();draw();if(onMap())mates.wishes()}
+function change(f,kept){g.undo.push([copyP(g.P),g.helped]);if(g.undo.length>60)g.undo.shift();f(g.P);if(!kept)g.helped=false;g.own=true;calc();draw();if(onMap()&&!g.auto)mates.wishes()}
 function pick(i){g.at=i;q(".g-out").hidden=i<0;i<0?stage.home():stage.select(i);if(i>=0&&small()&&sheet==="full")lift("half");draw()}
 let tipOf=-1;
 function touch(i){                                              // a click on the map: plan the town alone, or just say how it lives
-  if(dock.armed){dock.tap(i);return}if(onMap()&&busy)return;
+  if(dock.armed){dock.tap(i);return}if(onMap()&&(busy||g.auto))return;
   if(g.phase==="plan"){pick(i<0||i===g.at?-1:i);return}
   tipOf=i===tipOf?-1:i;if(tipOf>=0)stage.select(i);else stage.home();tip();
 }
@@ -238,6 +248,9 @@ const DO={
   unpick:()=>{g.P=g.R=g.last=null;g.who="";g.mine=null;turnTo("letter");const a=q(".g-ask",box);a&&a.scrollIntoView({block:"start"});q(`[data-f="pick${g.opt}"]`,box)?.focus({preventScroll:true})},
   // a plan of the council is laid out on the map; with the list of controls it is taken as before
   take:v=>{const x=v==="own"?{plan:g.mine}:g.adv[g.opt][v];x.taken=true;g.who=v;g.own=false;if(g.view==="list"){takePlan(x.plan);draw(1.1);say(`${V.WHO[v][0]}: plan chosen.`);return}takePlan(E.plan(g.S));toPlan();mates.lay(x.plan,v)},
+  // auto: an agent plays on from here; demo: it plays a new game from 1850
+  auto:v=>{g.view="map";pilot.go(v)},demo:v=>{shut();g.view="map";begin(0,"engineer",0,v)},halt:()=>pilot.stop(),quick:()=>pilot.faster(),
+  layers:()=>{if(!g.S.t&&g.phase!=="plan")return;dock.disarm();if(small()&&g.phase!=="plan"&&!layers.on)lift("peek");layers.toggle()},layer:v=>layers.show(v),
   mates:()=>dock.words(V.mates()),hush:()=>dock.gone(),agent:v=>mates.move(v),
   rival:v=>{const r=g.race,x=r&&r[v];if(!x||x.S.t<N)return;const T=g.turns.slice(0,r.from).map(y=>y[0]==="~"?y:"~"+y),w=g.S.world;watch([...T,...x.T],w)},
   see,
@@ -267,15 +280,15 @@ const DO={
 };
 for(const k in dock.DO){if(k in DO)throw new Error("Two actions are called "+k);DO[k]=dock.DO[k]}
 const FREE=new Set(["over","area","why","night","near","far","whole","close","menu","shut"]);       // these do not stop a film
-app.addEventListener("click",e=>{const b=e.target.closest("[data-do]");if(!b||b.tagName==="SELECT"||b.disabled)return;const n=b.dataset.do;if(!FREE.has(n)&&g.watch){g.watch=0;clearTimeout(g.timer)}DO[n](b.dataset.v,b)});
+app.addEventListener("click",e=>{const b=e.target.closest("[data-do]");if(!b||b.tagName==="SELECT"||b.disabled)return;const n=b.dataset.do;if(!FREE.has(n)){if(g.watch){g.watch=0;clearTimeout(g.timer)}if(n!=="quick"&&n!=="halt")pilot.stop()}DO[n](b.dataset.v,b)});
 app.addEventListener("change",e=>{const b=e.target.closest("select[data-do]");if(b)DO[b.dataset.do](b.value,b)});
 app.addEventListener("pointerdown",()=>{press=true});for(const n of["pointerup","pointercancel"])addEventListener(n,()=>setTimeout(()=>{press=false},60));
 app.addEventListener("keydown",e=>{
   const t=e.target.closest('[role="tab"]'),r=e.target.closest('[role="radio"]'),d={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[e.key];
-  if(e.key==="Escape"&&inside&&!dlg.open){if(dock.armed)dock.DO.unarm();else if(g.seen)see("");else if(g.phase==="plan"&&g.at>=0)pick(-1);else if(tipOf>=0)touch(tipOf);return}if(!d||!(t||r))return;e.preventDefault();
+  if(e.key==="Escape"&&inside&&!dlg.open){if(g.auto)pilot.stop();else if(dock.armed)dock.DO.unarm();else if(g.seen)see("");else if(g.phase==="plan"&&g.at>=0)pick(-1);else if(tipOf>=0)touch(tipOf);return}if(!d||!(t||r))return;e.preventDefault();
   if(t&&t.dataset.do==="shelf"){const l=B.TABKEYS,n=l[(l.indexOf(dock.tab)+d+l.length)%l.length];DO.shelf(n);q(`[data-f="sh${n}"]`)?.focus()}else if(t){const i=V.TABKEYS.indexOf(g.tab),n=V.TABKEYS[(i+d+V.TABKEYS.length)%V.TABKEYS.length];DO.tab(n);q(`[data-f="tab${n}"]`)?.focus()}else{const l=[...r.parentElement.children];l[(l.indexOf(r)+d+l.length)%l.length].focus()}
 });
-const nightButton=()=>{const b=q('.g-mapb [data-do="night"]');b.innerHTML=ic(stage.dark?"sun":"moon",20);b.setAttribute("aria-label",stage.dark?"Show the map by day":"Show the map by night");b.title=b.getAttribute("aria-label")};
+const nightButton=()=>{app.classList.toggle("dim",stage.dark);const b=q('.g-mapb [data-do="night"]');b.innerHTML=ic(stage.dark?"sun":"moon",20);b.setAttribute("aria-label",stage.dark?"Show the map by day":"Show the map by night");b.title=b.getAttribute("aria-label")};
 const theme=()=>{stage.night(dark());nightButton();if(inside)panel()};addEventListener("themechange",theme);matchMedia("(prefers-color-scheme: dark)").addEventListener("change",theme);
 new ResizeObserver(()=>pads()).observe(app);
 

@@ -40,9 +40,9 @@ export function createDock(o){
   const fade=()=>{strip.classList.toggle("more",strip.scrollLeft+strip.clientWidth<strip.scrollWidth-4);strip.classList.toggle("less",strip.scrollLeft>4)};strip.addEventListener("scroll",fade,{passive:true});
   strip.addEventListener("wheel",e=>{if(Math.abs(e.deltaY)>Math.abs(e.deltaX)&&strip.scrollWidth>strip.clientWidth){strip.scrollLeft+=e.deltaY;e.preventDefault()}},{passive:false});
   // ---------- the bubble: the town below the hand, how much, what it changes and why
-  const gone=()=>{clearTimeout(soft);bub.hidden=true;bub.className="g-bub";o.onWords&&o.onWords(false)};
+  let ending=null;const clear=()=>{const f=ending;ending=null;f&&f()},gone=()=>{clear();clearTimeout(soft);bub.hidden=true;bub.className="g-bub";o.onWords&&o.onWords(false)};
   function tell(p,a,hand){                                           // a: town, -1 all of Denmark, -2 nowhere
-    clearTimeout(think);clearTimeout(soft);const key=[p.id,p.src,p.home,p.shut,a,size].join(),ok=a===-1?B.canAll(p,size):a>=0&&B.can(p,a,size),head=a===-1?moved(p)?p.shut?"Stays open":"Off the plan":"All of Denmark":a>=0?AREA[a]:short(p);
+    clear();clearTimeout(think);clearTimeout(soft);const key=[p.id,p.src,p.home,p.shut,a,size].join(),ok=a===-1?B.canAll(p,size):a>=0&&B.can(p,a,size),head=a===-1?moved(p)?p.shut?"Stays open":"Off the plan":"All of Denmark":a>=0?AREA[a]:short(p);
     if(a===-2&&hand){bub.innerHTML=`<b>${esc(head)}</b><span class="wy">${moved(p)?p.shut?"Take it to “Keep it open”.":p.k==="link"?"Take them to “Take it off”.":"Take it to another town, or to “Take it off”.":p.k==="crew"?"Take them to a town with new things.":p.k==="pio"?"Let go over Denmark.":"The brighter a part of Denmark, the better it stands there."}</span>`;bub.className="g-bub hand";bub.hidden=false;o.onWords&&o.onWords(true);return}
     const why=a>=0?B.why(p,a):"",put=fx=>{bub.innerHTML=`<b>${esc(head)}</b>${ok?`<span class="am">${esc(phrase(p,a,size))}</span><span class="fx">${fx}</span>`:""}${why?`<span class="wy${ok?"":" no"}">${why}</span>`:""}`};
     bub.className="g-bub"+(hand?" hand":"");bub.hidden=false;o.onWords&&o.onWords(true);const k=known.get(key);if(k||!ok){put(k||"");return}put("…");
@@ -50,17 +50,17 @@ export function createDock(o){
   }
   const what=p=>p.k==="n"?W.PLANT[KINDS[p.v]][2]:p.k==="link"?"Joined towns share their power. Put it on a town: cables run to all its neighbours.":p.k==="d"?"A step takes a town ten years ahead in life. It then needs more energy.":p.k==="crew"?"Every town has one crew. A second crew has the new things of a town ready in half the time. Take an idle crew there.":p.k==="pio"?"Pioneers pay the price of the first plants, and the technology comes earlier.":"";
   function card(){                                                       // a piece was chosen with a tap or a key: now it needs a town
-    const p=armed;clearTimeout(think);clearTimeout(soft);bub.className="g-bub arm";bub.hidden=false;o.onWords&&o.onWords(true);const a=moved(p)?-1:at0(),can=p.k==="crew"&&a<0?false:a<0?B.canAll(p,size):B.can(p,a,size),key=[p.id,p.src,p.home,p.shut,a,size].join(),k=known.get(key),book=p.k==="n"?H.PLANT[KINDS[p.v]]:"";
+    const p=armed;clear();clearTimeout(think);clearTimeout(soft);bub.className="g-bub arm";bub.hidden=false;o.onWords&&o.onWords(true);const a=moved(p)?-1:at0(),can=p.k==="crew"&&a<0?false:a<0?B.canAll(p,size):B.can(p,a,size),key=[p.id,p.src,p.home,p.shut,a,size].join(),k=known.get(key),book=p.k==="n"?H.PLANT[KINDS[p.v]]:"";
     const put=fx=>{const f=bub.contains(document.activeElement)?document.activeElement.dataset.f:null;bub.innerHTML=`<button type="button" class="g-bx" data-do="unarm" data-f="unarm" aria-label="${moved(p)?"Leave it where it is":"Put it back"}">${ic("close",18)}</button><b>${esc(phrase(p,a,size))}${moved(p)?`${p.shut?" closes":""} in ${AREA[p.home]}`:""}</b><span class="wy">${what(p)}</span>${can?"":a>=0?`<span class="wy no">${B.why(p,a)}</span>`:""}${can?`<span class="r"><button type="button" class="g-b" data-do="everywhere" data-f="ev">${moved(p)?OFF(p):a<0?"All of Denmark":"Put it in "+esc(AREA[a])}</button><span class="fx">${fx}</span></span>`:""}<span class="r2"><em>${moved(p)?p.shut||p.k==="link"?"":"or tap another town":p.k==="pio"?"or tap the map":can?"or tap a town":"Tap a town"}</em>${book?`<button type="button" class="g-lnk" data-do="how" data-v="${book}" data-f="bkh">How it works</button>`:""}</span>`;if(f)bub.querySelector(`[data-f="${f}"]`)?.focus({preventScroll:true})};
     if(k||!can){put(k||"");return}put("…");think=setTimeout(()=>{const P=copyP(g.P);B.put(P,p,a,size);const fx=effect(P);known.set(key,fx);if(armed===p)put(fx)},16);
   }
   function toast(p,a,text,was){                                      // what the last drop did, with a way back
-    clearTimeout(think);bub.className="g-bub done";bub.hidden=false;o.onWords&&o.onWords(true);const more=p.k==="n"&&!moved(p)&&(a<0?B.canAll(p,size):B.can(p,a,size));
+    clear();clearTimeout(think);bub.className="g-bub done";bub.hidden=false;o.onWords&&o.onWords(true);const more=p.k==="n"&&!moved(p)&&(a<0?B.canAll(p,size):B.can(p,a,size));
     bub.innerHTML=`<b>${esc(text)}</b><span class="fx">${change(was)}</span><span class="r">${more?'<button type="button" class="g-b" data-do="redo" data-f="redo">Once more</button>':""}<button type="button" class="g-b" data-do="undo" data-f="tundo">${ic("undo",17)}Undo</button></span>`;soft=setTimeout(()=>{if(bub.matches(":hover,:focus-within"))return soft=setTimeout(gone,2500);gone()},small()?4200:6000);
   }
   const change=was=>{const R=g.last,dm=R.ask-was.ask,dc=R.co2.net-was.co2.net,o=[];if(Math.abs(dm)>=.05)o.push(plus(dm,eur));if(Math.abs(dc)>=.0005)o.push(`${plus(dc,mt)} Mt CO₂e a year`);return o.join(" · ")||"no change yet"};
-  // words of the game or of an agent in the same place; ms = how long they stay (0: until something else happens)
-  function words(html,ms=0){clearTimeout(think);clearTimeout(soft);bub.className="g-bub done talk";bub.hidden=false;o.onWords&&o.onWords(true);bub.innerHTML=html;if(ms)soft=setTimeout(()=>{if(bub.matches(":hover,:focus-within"))return soft=setTimeout(gone,2500);gone()},ms)}
+  // words of the game or of an agent in the same place; ms = how long they stay (0: until something else happens); end: called when they go
+  function words(html,ms=0,end=null){clear();ending=end;clearTimeout(think);clearTimeout(soft);bub.className="g-bub done talk";bub.hidden=false;o.onWords&&o.onWords(true);const f=bub.contains(document.activeElement)?document.activeElement.dataset.f:null;bub.innerHTML=html;if(f)bub.querySelector(`[data-f="${f}"]`)?.focus({preventScroll:true});if(ms)soft=setTimeout(()=>{if(bub.matches(":hover,:focus-within"))return soft=setTimeout(gone,2500);gone()},ms)}
   let last=null;
   // ---------- the piece stands
   function place(p,a){
@@ -70,7 +70,7 @@ export function createDock(o){
     if(a>=0&&p.k!=="pio"){stage.letGo(a,p.k==="n"?(KEY[KINDS[p.v]]||KINDS[p.v])+a+".":"");stage.pop(a,Math.abs(dc)>=.0005?`${plus(dc,mt)} Mt`:p.k==="crew"?"+1 crew":ic("check",15),dc>.0005?"dn":"")}else stage.letGo(-1);held=false;
     o.say(`${text}. ${change(was).replace(/ · /g,", ")}`);if(armed){repaint();card()}else toast(p,a,text,was);draw();
   }
-  const refuse=t=>{bub.className="g-bub done";bub.hidden=false;o.onWords&&o.onWords(true);bub.innerHTML=`<span class="wy no">${t}</span>`;clearTimeout(soft);soft=setTimeout(()=>armed?card():gone(),2600);o.say(t)};
+  const refuse=t=>{clear();bub.className="g-bub done";bub.hidden=false;o.onWords&&o.onWords(true);bub.innerHTML=`<span class="wy no">${t}</span>`;clearTimeout(soft);soft=setTimeout(()=>armed?card():gone(),2600);o.say(t)};
   const repaint=()=>stage.paint(armed?B.levels(armed,size):null);
   // ---------- the first time: a hand carries the first card to the map again and again, until somebody takes a card or the page changes
   let hint=null;const SEEN="game1-hand";
@@ -82,7 +82,7 @@ export function createDock(o){
   function learnt(used=true){if(!hint)return;if(hint!=="words")hint.remove();hint=null;gone();if(used)try{localStorage.setItem(SEEN,9)}catch(e){}}
   // ---------- chosen by a tap or a key
   function arm(p){
-    learnt();    if(p.from){gone();const pio=B.cards("research").length;refuse(`${short(p)}: everybody has it from ${p.from}.${pio?" A pioneer may have it earlier (Research).":""}`);return}
+    learnt();clear();    if(p.from){gone();const pio=B.cards("research").length;refuse(`${short(p)}: everybody has it from ${p.from}.${pio?" A pioneer may have it earlier (Research).":""}`);return}
     if(armed&&armed.id===p.id&&armed.src===p.src&&armed.home===p.home){disarm();return}if(held){stage.letGo(-1);held=false}armed=p;app.classList.add("arm");repaint();card();draw();o.say(moved(p)?`${phrase(p,-1,size)} in ${AREA[p.home]}. Choose another town, or take it off.`:`${phrase(p,at0(),size)}. Choose a town.`);
   }
   function disarm(){if(!armed)return;armed=null;app.classList.remove("arm");if(held){stage.letGo(-1);held=false}stage.paint(null);stage.hover(-1);gone();draw()}
@@ -106,7 +106,7 @@ export function createDock(o){
     if(!d.on){if(d.p.from||!(d.touch?d.p.src!==undefined||moved(d.p)?Math.hypot(dx,dy)>7:-dy>9&&-dy>Math.abs(dx)*.7:Math.hypot(dx,dy)>4))return;take()}carry();
   }
   function take(){
-    const p=d.p;if(armed){armed=null;app.classList.remove("arm");draw()}d.on=true;if(held)stage.letGo(-1);held=false;app.classList.add("hand");if(d.from)d.from.classList.add("lift");getSelection()?.removeAllRanges();known.clear();
+    const p=d.p;clear();if(armed){armed=null;app.classList.remove("arm");draw()}d.on=true;if(held)stage.letGo(-1);held=false;app.classList.add("hand");if(d.from)d.from.classList.add("lift");getSelection()?.removeAllRanges();known.clear();
     const L=B.levels(p,size);d.ok=L.map(x=>x>=0);d.all=B.canAll(p,size);stage.paint(L);d.model=stage.hold(p.k==="n"?KINDS[p.v]:p.k,g.S.t);
     ghost.innerHTML=pic(p);ghost.classList.add("on");all.hidden=!d.all;all.innerHTML=moved(p)?ic("undo",18)+OFF(p):`${ic("whole",18)}All of Denmark`;d.dock=el.getBoundingClientRect();d.pill=d.all?all.getBoundingClientRect():null;tell(p,-2,true);o.onTake&&o.onTake(p);
   }

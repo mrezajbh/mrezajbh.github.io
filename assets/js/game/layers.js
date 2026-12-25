@@ -1,0 +1,34 @@
+// The layers of the map: one number of every town, as a tint of its area and in figures under its name. The numbers are those that the rules use (engine.js); nothing is estimated here.
+import {G} from "./data.js";
+import * as E from "./engine.js";
+import {K,KINDS,TECH,TI,ALL,AREA} from "./state.js";
+import {sig,pow,mt,sum} from "./fmt.js";
+const STATIONS=["watermill","windmill","turbine","wind","sea","sun","nuclear","coal","oilst","gasst","woodst","h2st"].filter(k=>K[k]!==undefined&&!/mill$/.test(k)).map(k=>K[k]);
+const people=x=>(+x.toPrecision(2)).toLocaleString("en-US"),beside=x=>{const p=Math.round(100*(x-1));return(p>0?"+":p<0?"−":"")+Math.abs(p)+"%"};
+const NEED=["useful","light","work","boil","travel","ships"];                 // terawatt hours a year of useful energy (engine.js, step)
+// id, name, what it says, the number of area a in x = {now: the state, S: what stands when the plan is played, R: the decade that is shown, t: which one it is}, its words, whether the scale begins at zero, and the technology that uses it
+export const LAYERS=[
+  ["people","People","Where many people live, much energy is needed.",(a,x)=>E.PEOPLE[a][x.t]*1e6,people,1],
+  ["life","Life",`The year whose life a town has reached. The goal everywhere: ${E.LAST}.`,(a,x)=>x.now.clock[a],v=>String(Math.floor(v+1e-9)),0],
+  ["need","Energy need","Useful energy for heat, light, work, travel and ships, a year.",(a,x)=>x.R?sum(NEED.map(k=>x.R.area[a].need[k]||0)):0,v=>sig(v,2)+" TWh",1],
+  ["plants","Power plants","All plants that make power here, with those that are planned.",(a,x)=>sum(STATIONS.map(k=>E.standing(x.S,k,a,x.t))),v=>v>1e-9?pow(v):"none",1],
+  ["chimneys","Chimneys","CO₂ from the chimneys of stations and town heating, a year. Only there CO₂ capture can stand.",(a,x)=>x.R?x.R.area[a].stack:0,v=>v>5e-4?mt(v)+" Mt":"none",1,"ccs"],
+  ["wind","Wind on land","The power of a turbine here beside the mean of Denmark.",a=>G.areas[a].wind,beside,0],
+  ["sea","Wind at sea","Room that is left for turbines at sea.",(a,x)=>left("sea",a,x),v=>v>1e-6?pow(v):"none",1,"sea"],
+  ["forest","New forest","Land that is left for new forest.",(a,x)=>left("forest",a,x),v=>v>1e-6?sig(v,2)+" km²":"none",1]];
+const left=(k,a,x)=>Math.max(0,E.POT[a][k]-E.standing(x.S,K[k],a,x.t));
+// the numbers of a layer, their words, and a tint from 0 (least) to 1 (most); below zero: nothing here
+export function layer(id,x){
+  const[,name,words,f,say,zero,tec]=LAYERS.find(l=>l[0]===id),late=tec&&x.R&&!x.R.known[TI[tec]],text=words+(late?` The technology comes by ${1850+10*TECH[TI[tec]][2]}.`:""),v=ALL.map(a=>f(a,x)),hi=Math.max(...v),lo=zero?0:Math.min(...v);
+  return{id,name,text,v,say:v.map(say),tint:v.map(y=>hi<=lo?.5:zero&&y<=hi*1e-6?-1:(y-lo)/(hi-lo)),ends:[say(lo===0&&zero?0:lo),say(hi)],top:v.indexOf(hi),low:v.indexOf(Math.min(...v))};
+}
+export function createLayers(o){                                        // o: words and hush (the bubble), stage, signs, x (whose numbers), moved (the bubble needs room), say, close
+  let on="";
+  const html=L=>`<button type="button" class="g-bx" data-do="hush" data-f="hush" aria-label="Close the layers">${o.close}</button><b>Layers of the map</b><div class="g-ly" role="group" aria-label="Layers">${LAYERS.map(([k,n])=>`<button type="button" class="g-chip" data-do="layer" data-v="${k}" data-f="ly${k}" aria-pressed="${k===on}">${n}</button>`).join("")}</div>${L?`<span class="wy">${L.text}</span><span class="g-lgd">${L.ends[0]===L.ends[1]?`<span>${L.ends[1]==="none"?"none so far":"everywhere "+L.ends[1]}</span>`:`<span>${L.ends[0]}</span><i></i><span>${L.ends[1]}</span>`}</span>`:""}`;
+  function show(id){
+    const was=on;on=id;const L=layer(id,o.x()),h=html(L),row=()=>document.querySelector(".g-bub .g-ly"),x=was?row()?.scrollLeft||0:0;on="";o.words(h,0,end);on=id;put(L);row().scrollLeft=x;if(!was)o.moved();o.say(`${L.name}. Most: ${AREA[L.top]}, ${L.say[L.top]}. Least: ${AREA[L.low]}, ${L.say[L.low]}.`);
+  }
+  const put=L=>{o.stage.paint(L.tint.map(v=>v<0?-2:2+v));o.stage.below(L.say.map(s=>`<i class="g-vl">${s}</i>`))};
+  function end(){if(!on)return;on="";o.stage.paint(null);o.signs();o.moved()}
+  return{get on(){return on},show,toggle(){on?o.hush():show("people")},again(){if(on)put(layer(on,o.x()))}};
+}

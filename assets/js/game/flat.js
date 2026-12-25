@@ -31,8 +31,8 @@ export function createFlat(el,o){
       el.querySelectorAll(".ln path").forEach((p,l)=>p.classList.toggle("on",!!s.link[l]));o.onFrame&&o.onFrame(api)},
     select(i){sel=i;el.querySelectorAll(".ar path").forEach((p,a)=>{p.classList.toggle("on",i===a);p.classList.toggle("off",i>=0&&i!==a)});zoom()},
     home(){sel=-1;el.querySelectorAll(".ar path").forEach(p=>p.classList.remove("on","off"));zoom()},visit(i){sel=i;zoom()},zoom(){},free(){},swing(){},
-    // while a piece is carried: the areas that can have it, the brighter the better, and the one below the hand (or the nearest that can have it, for the sea)
-    paint(L){paths().forEach((p,a)=>{p.classList.toggle("can",!!L&&L[a]>=0);p.classList.toggle("not",!!L&&L[a]<0);p.style.setProperty("--lv",L?Math.max(0,L[a]).toFixed(2):0)})},
+    // while a piece is carried: the areas that can have it, the brighter the better (from 2 to 3: a layer of the map, which is stronger), and the one below the hand (or the nearest that can have it, for the sea)
+    paint(L){paths().forEach((p,a)=>{const v=L?L[a]:-1;p.classList.toggle("can",v>=0);p.classList.toggle("not",!!L&&v<0);p.style.setProperty("--lv",v>=2?(.12+.76*(v-2)).toFixed(3):(.18+.55*Math.max(0,v)).toFixed(3))})},
     hover(i){paths().forEach((p,a)=>p.classList.toggle("over",a===i))},
     at(px,py,ok){
       const r=el.getBoundingClientRect(),h=document.elementsFromPoint(px+r.left,py+r.top).find(e=>e.matches&&e.matches(".ar path")),i=h?+h.dataset.a:-1;if(i>=0&&(!ok||ok[i]))return{a:i};

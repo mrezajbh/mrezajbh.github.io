@@ -3,7 +3,7 @@ import {search,complete,learn} from "./council.js";
 import {enter} from "./engine.js";
 import {options} from "./story.js";
 let jobs=[],n=0,first=-1,s=null,on=false;
-const send=j=>postMessage({n,i:j.i,who:j.who,plan:j.b.plan,fine:j.b.fine,done:j.done});
+const send=j=>postMessage({n,i:j.i,who:j.who,plan:j.b.plan,fine:j.b.fine,done:j.done,tried:j.b.tried});
 export const fixOf=(s,i)=>i<0?null:options(s)[i].fix;
 function run(){
   const j=jobs.find(x=>!x.done&&x.i===first)||jobs.find(x=>!x.done);if(!j){on=false;return}

@@ -139,7 +139,7 @@ export function* search(s,fix,who){
     const was=b.score;for(const f of moves(s,()=>b,fix)){const n=twin(b.q);if(f(n)===false)continue;look(n);yield b}
     if(was-b.score<1e-4)break;
   }
-  return b;
+  b.tried=seen.size;return b;                                                              // so many different plans were compared
 }
 // One pioneer a decade costs nothing: when the plan needs none, take the next one of the best computer game, so that it is there later
 export function complete(s,b,fix){if(b.plan.pio<0&&!(fix&&fix.pio!==undefined)){const i=guided(s,guides(s)[0]).pio;if(i>=0)b.plan.pio=i}return b}
