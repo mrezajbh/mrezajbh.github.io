@@ -15,7 +15,9 @@ export function createFlat(el,o){
   el.innerHTML=`<div class="g-fit"><div class="g-world"><div class="g-map"></div><svg class="g-svg" viewBox="0 0 1000 750" aria-hidden="true"><g class="ar">${MAP.areas.map((a,i)=>`<path data-a="${i}" d="${a.path.map(p=>"M"+p.map((v,j)=>v+(j%2?" ":",")).join("")+"Z").join("")}"/>`).join("")}</g><g class="ln">${MAP.links.map((l,i)=>cable(l,i)).join("")}</g></svg><div class="g-tokens"></div><div class="g-towns">${MAP.areas.map((a,i)=>`<i class="g-town" data-a="${i}" style="left:${a.town[0]/10}%;top:${a.town[1]/7.5}%"></i>`).join("")}</div></div></div>`;
   el.hidden=false;base();const w=q(".g-world");
   w.addEventListener("transitionend",e=>{if(e.target===w&&o.onFrame)o.onFrame(api)});       // the names stand right also when a slow device starts the movement late
-  w.addEventListener("click",e=>{const p=e.target.closest("[data-a]");if(p&&o.onPick)o.onPick(+p.dataset.a)});
+  const rel=e=>{const r=el.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]},paths=()=>el.querySelectorAll(".ar path");
+  el.addEventListener("click",e=>{const p=e.target.closest("[data-a]");o.onPick&&o.onPick(p?+p.dataset.a:-1,...rel(e))});
+  el.addEventListener("pointermove",e=>{if(e.pointerType==="mouse"&&o.onHover){const p=e.target.closest("[data-a]");o.onHover(p?+p.dataset.a:-1,...rel(e))}});
   function zoom(){
     if(sel<0){w.style.transform="";w.style.setProperty("--z",1);z=1}else{const a=MAP.areas[sel],[x0,y0,x1,y1]=a.box,cx=(x0+x1)/2,cy=(y0+y1)/2,cl=(v,m)=>Math.min(0,Math.max(m*(1-z),v));z=Math.max(1.45,Math.min(2.5,.62*1000/(x1-x0+60),.62*750/(y1-y0+60)));w.style.setProperty("--z",z);w.style.transform=`translate(${(cl(500-cx*z,1000)/10).toFixed(2)}%,${(cl(375-cy*z,750)/7.5).toFixed(2)}%) scale(${z.toFixed(3)})`}
     clearInterval(tick);const end=performance.now()+(o.calm?0:680);tick=setInterval(()=>{o.onFrame&&o.onFrame(api);if(performance.now()>end)clearInterval(tick)},30);o.onFrame&&o.onFrame(api);
@@ -29,6 +31,13 @@ export function createFlat(el,o){
       el.querySelectorAll(".ln path").forEach((p,l)=>p.classList.toggle("on",!!s.link[l]));o.onFrame&&o.onFrame(api)},
     select(i){sel=i;el.querySelectorAll(".ar path").forEach((p,a)=>{p.classList.toggle("on",i===a);p.classList.toggle("off",i>=0&&i!==a)});zoom()},
     home(){sel=-1;el.querySelectorAll(".ar path").forEach(p=>p.classList.remove("on","off"));zoom()},visit(i){sel=i;zoom()},zoom(){},free(){},swing(){},
+    // while a piece is carried: the areas that can have it, the brighter the better, and the one below the hand (or the nearest that can have it, for the sea)
+    paint(L){paths().forEach((p,a)=>{p.classList.toggle("can",!!L&&L[a]>=0);p.classList.toggle("not",!!L&&L[a]<0);p.style.setProperty("--lv",L?Math.max(0,L[a]).toFixed(2):0)})},
+    hover(i){paths().forEach((p,a)=>p.classList.toggle("over",a===i))},
+    at(px,py,ok){
+      const r=el.getBoundingClientRect(),h=document.elementsFromPoint(px+r.left,py+r.top).find(e=>e.matches&&e.matches(".ar path")),i=h?+h.dataset.a:-1;if(i>=0&&(!ok||ok[i]))return{a:i};
+      const b=w.getBoundingClientRect(),x=(px+r.left-b.left)/b.width*1000,y=(py+r.top-b.top)/b.height*750;let n=-1,bd=45;
+      MAP.areas.forEach((m,a)=>{if(ok&&!ok[a])return;for(const q of[m.town,...m.sea]){const d=Math.hypot(q[0]-x,q[1]-y);if(d<bd){bd=d;n=a}}});return{a:n>=0?n:i}},
     pad(p){for(const k in p)el.style.setProperty("--p"+k,p[k]+"px");o.onFrame&&o.onFrame(api)},night(x){if(x!==night){night=x;base()}},
     town(i){const b=el.querySelectorAll(".g-town")[i].getBoundingClientRect(),r=el.getBoundingClientRect();return[b.left+b.width/2-r.left,b.top+b.height*.12-r.top,true]}};
   return api;

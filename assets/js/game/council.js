@@ -49,6 +49,11 @@ function judge(s,q,fix,who,b){
   if(s.t<N-1){const y=make(x.state,then(q,x.state)).state.last;score+=(who==="forester"?1.6:1)*GOAL[who](y,e)+bad(y,.3)}
   return{...x,q,R,score,fine:lag(R)<.05&&over(R)<1e-4};
 }
+// the same measure for any plan, also for one that the player made: less is better
+export function rate(s,P,who,far=true){
+  const x=E.step(s,P),R=x.last,e=worth(s)*(s.t>=17?2:1);let v=GOAL[who](R,e)+bad(R,1);
+  if(far&&s.t<N-1){const y=make(x,then(keep(x),x)).state.last;v+=(who==="forester"?1.6:1)*GOAL[who](y,e)+bad(y,.3)}return v;
+}
 // ---------- one thing at a time: each move changes a strategy, or answers false when it has nothing to change
 const setAll=(k,v,pio,L1=ALL)=>n=>{let c=0;for(const a of L1)if(n[k][a]!==v){n[k][a]=v;c=1}if(!c)return false;n.pio=pio(n)};
 function* moves(s,best,fix){

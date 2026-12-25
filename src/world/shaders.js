@@ -21,10 +21,11 @@ vec3 octn(vec2 e){vec3 n=vec3(e,1.-abs(e.x)-abs(e.y));if(n.z<0.)n.xy=(1.-abs(n.y
 /* models that stand on the map many times. iP: place and size, iR: direction (cos, sin), born, gone; iA, iB: colours of walls and roof, seed, town */
 export const MODELV=`${HEAD}
 in vec3 position;in vec2 aN;in float aC,aK,aS;in vec2 aU;in vec4 iP,iR,iA,iB;uniform mat4 uVP;uniform sampler2D uPal;uniform float uLight[14],uFar;
-out vec3 vP,vN,vC;out vec2 vU;out float vS;flat out float vK,vL,vH;out vec3 vQ;
+out vec3 vP,vN,vC;out vec2 vU;out float vS;flat out float vK,vL,vH,vG;out vec3 vQ;
 float ease(float x){x=clamp(x,0.,1.);float s=1.-x;return 1.-s*s*s*(1.-2.2*x*1.0);}
 void main(){
  vec3 p=position*8.,n=octn(aN);float g=iR.w>0.&&uT>iR.w?1.-smoothstep(0.,.5,uT-iR.w):ease((uT-iR.z)*1.35);
+ vG=iR.w<0.&&uT<iR.z?1.:0.;if(vG>.5)g=ease((uT+iR.w+2.)*1.8);      /* planned, not built yet */
 #ifdef ROTOR
  float w=uT*ROTOR+iA.w*40.,c=cos(w),s=sin(w);
  #ifdef WHEEL
@@ -48,7 +49,7 @@ void main(){
  gl_Position=uVP*vec4(vP,1.);if(g<.002)gl_Position=vec4(2.,2.,2.,1.);
 }`;
 export const MODELF=`${HEAD}
-in vec3 vP,vN,vC,vQ;in vec2 vU;in float vS;flat in float vK,vL,vH;out vec4 o;
+in vec3 vP,vN,vC,vQ;in vec2 vU;in float vS;flat in float vK,vL,vH,vG;out vec4 o;
 float bar(float x,float w,float px){return smoothstep(w+px,w-px,abs(x));}
 void main(){
  vec3 N=normalize(vN);if(!gl_FrontFacing)N=-N;vec3 V=normalize(uEye-vP),C=vC,E=vec3(0.);float gl=0.,ao=vS;int k=int(vK+.5);
@@ -81,6 +82,8 @@ void main(){
  vec3 c=C*L+E;
  if(gl>0.){vec3 R=reflect(-V,N);float F=.05+.95*pow(1.-max(dot(N,V),0.),5.);vec3 sky=mix(uHaze*1.05,uSkyC*1.15,smoothstep(-.1,.8,R.z));c=mix(c,sky*ao,clamp(F*gl*1.3+.10*gl,0.,.8)*(k==4?1.:.75))+uSunC*pow(max(dot(R,uSun),0.),90.)*sh*gl*2.2;}
  else c+=uSunC*.018*pow(max(dot(reflect(-V,N),uSun),0.),12.)*sh;
+ /* a plan is no building: every second point is left out, and the rest is light */
+ if(vG>.5){if(mod(floor(gl_FragCoord.x)+floor(gl_FragCoord.y),2.)<.5)discard;c=mix(c,vec3(.62,.92,1.25)*(.9+.12*sin(uT*3.))*mix(1.,.6,uMix),.58);}
  o=vec4(out3(haze(c,vP)),1.);
 }`;
 export const DEPTHF=`precision highp float;out vec4 o;void main(){o=vec4(1.);}`;
@@ -98,7 +101,7 @@ void main(){vP=position*uScale;vS=aS*1.7;
 #endif
  gl_Position=uVP*vec4(vP,1.);}`;
 export const LANDF=`${HEAD}
-in vec3 vP,vN;in float vS;out vec4 o;uniform sampler2D uMask,uBase,uTile,uSelT;uniform vec4 uBox;uniform float uSel,uFar;uniform vec4 uTown[13];
+in vec3 vP,vN;in float vS;out vec4 o;uniform sampler2D uMask,uBase,uTile,uSelT,uAreaT;uniform vec4 uBox;uniform float uSel,uFar,uLev[13],uPaint;uniform int uHov;uniform vec4 uTown[13];
 void main(){
  vec2 uv=(vP.xy-uBox.xy)/(uBox.zw-uBox.xy);uv.y=1.-uv.y;vec3 N=normalize(vN);float px=length(fwidth(vP.xy)),ao=clamp(vS,0.,1.2);vec3 C;
 #ifdef WALL
@@ -131,6 +134,12 @@ void main(){
  float sh=shade(vP,N)*cloudy(vP);vec3 c=C*lit(N,ao,sh);
 #ifndef QUIET
  float s=texture(uSelT,uv).r,e=fwidth(s);if(uSel>0.){float in2=smoothstep(.5-e,.5+e,s);c=mix(mix(vec3(dot(c,vec3(.3,.55,.15))),c,.55)*.66,c*1.06,mix(1.-uSel,1.,in2));c=mix(c,vec3(1.,.95,.85)*mix(1.,.55,uMix),smoothstep(.10+e,.05,abs(s-.5))*uSel*.75);}
+ /* something is carried over the map: where it can stand the land is lit, the better the place the more gold; the area below the hand has an orange line */
+ if(uPaint>0.){float t0=texture(uAreaT,uv).r,g=dot(c,vec3(.3,.55,.15)),day=mix(1.,.42,uMix);int id=int(t0*255.+.5)-1;vec3 q=mix(vec3(g),c,.30)*.50;
+  if(id>=0){float L=uLev[id];if(L>=0.)q=mix(c*1.04,vec3(1.35,.86,.20)*(.42*day+g*.75),.10+.55*L);if(id==uHov)q=mix(q,vec3(1.25,1.1,.8)*day,L>=0.?.24:.05);
+   vec2 w=max(fwidth(uv)*(id==uHov?2.4:.9),vec2(.7/1024.,.7/990.));float n=step(.002,abs(texture(uAreaT,uv+vec2(w.x,0.)).r-t0))+step(.002,abs(texture(uAreaT,uv-vec2(w.x,0.)).r-t0))+step(.002,abs(texture(uAreaT,uv+vec2(0.,w.y)).r-t0))+step(.002,abs(texture(uAreaT,uv-vec2(0.,w.y)).r-t0));
+   if(n>0.)q=id==uHov?(L>=0.?vec3(1.7,.12,.015):vec3(.5)):mix(q,vec3(1.),.45*day);}
+  c=mix(c,q,uPaint);}
 #endif
  c=haze(c,vP);
 #ifdef QUIET

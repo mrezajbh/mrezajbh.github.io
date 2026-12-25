@@ -1,0 +1,131 @@
+// The pieces of the build bar: what can be dragged onto the map, how much one piece is, where it can stand, how well it stands there, and what it changes in the plan.
+// Every hint comes from the numbers of the rules (engine.js, data.js). Nothing here changes a rule.
+// A piece is {id, k, v}: k = h, w, r, i, f, d (a choice for a town; v = which one), n (a plant; v = its kind), link (cables), pio (a pioneer; v = the technology), crew (builders; src = the town they come from).
+import {G} from "./data.js";
+import * as E from "./engine.js";
+import * as L from "./policy.js";
+import * as W from "./names.js";
+import {sig,pct,amount,nice,sum} from "./fmt.js";
+import {g,A,NK,K,ALL,AREA,KINDS,TECH,TI,REQ,may} from "./state.js";
+const {POT,CREW}=E,year=t=>1850+10*t,plant=n=>({id:"k"+K[n],k:"n",v:K[n],n}),way=(k,v)=>({id:k+v,k,v});
+export const TABS=[["homes","Homes"],["work","Work"],["travel","Travel"],["land","Land"],["power","Power"],["ptx","Power-to-X"],["research","Research"],["people","People"]],TABKEYS=TABS.map(x=>x[0]);
+const SETS={homes:["h","i"],work:["w"],travel:["r"],land:["f"]};
+const SHELF={homes:["solheat","geo"],land:["biogas","forest","wet","char"],ptx:["electro","soec","efuel","ammonia","h2st","capture","dac"]};
+const POWER=[["windmill","watermill","coal","turbine","oilst","wind","gasst","woodst","abroad","sea","sun","nuclear","battery"],["coal","oilst","wind","gasst","woodst","turbine","abroad","nuclear","windmill","watermill","sea","sun","battery"],["wind","sea","sun","battery","abroad","nuclear","gasst","woodst","coal","oilst","turbine","windmill","watermill"]];
+export const LINK={id:"link",k:"link",v:0},CREWS={id:"crew",k:"crew",v:0};
+const NAMES={h:W.HEAT,w:W.WORK,r:W.TRAVEL,i:W.INSUL.map((x,i)=>i?"Insulation, "+x.toLowerCase():"As built"),f:W.FARM,d:W.GROW};
+export const nameOf=p=>p.k==="n"?W.PLANT[KINDS[p.v]][0]:p.k==="link"?"Cables between towns":p.k==="crew"?"Builders":p.k==="pio"?"Pioneer: "+W.TECHS[TECH[p.v][0]]:NAMES[p.k][p.v];
+const wants=p=>p.k==="n"?E.PNEED[p.v]:p.k==="link"?[TI.power]:p.k==="pio"||p.k==="crew"||p.k==="d"?[]:REQ[p.k][p.v];
+// the first decade in which everybody knows what a piece needs
+const common=p=>{const l=wants(p);return l.length?Math.max(...l.map(i=>TECH[i][2])):0};
+export const known=p=>wants(p).every(i=>g.last.known[i])||p.k==="n"&&ALL.some(a=>E.standing(g.S,p.v,a,g.S.t)>1e-9);
+export const parse=id=>id==="link"?LINK:id==="crew"?CREWS:/^k\d/.test(id)?plant(KINDS[+id.slice(1)]):/^p\d/.test(id)?{id,k:"pio",v:+id.slice(1)}:way(id[0],+id.slice(1));
+// The cards of a tab: what can be used now, the newest first, and after it what comes later {…piece, from: the year in which everybody has it}
+export function cards(tab){
+  const t=g.S.t,all=[];
+  if(tab==="research")return E.pioneers(g.S,t).map(v=>({id:"p"+v,k:"pio",v}));
+  if(tab==="people")return[CREWS,...[1,2,3,0].filter(v=>v!==3||g.S.clock.some(c=>c<=year(t)-.1)).map(v=>way("d",v))];
+  for(const k of SETS[tab]||[])for(const v of k==="h"?[4,8,6,7,5,3,2,1,0]:REQ[k].map((_,v)=>v))if(k!=="i"||v>Math.min(...g.S.i))all.push(way(k,v));
+  for(const n of tab==="power"?POWER[t<5?0:t<12?1:2]:SHELF[tab]||[])if(ALL.some(a=>E.unitOf(K[n],a,t)>0&&(POT[a][n]===undefined||POT[a][n]>0)))all.push(plant(n));
+  if(tab==="power")all.splice(5,0,LINK);
+  const on=all.filter(known),off=all.filter(p=>!known(p)&&common(p)<E.N).map(p=>({...p,from:year(common(p))})).sort((x,y)=>x.from-y.from),turn=p=>p.k==="n"||p.k==="link"?0:p.k==="i"?-.5:-1-common(p);          // the newest first, insulation after the ways to heat
+  return[...(SETS[tab]?on.slice().sort((x,y)=>turn(x)-turn(y)):on),...off];
+}
+
+// ---------- how much one piece is
+// About a tenth of what the country uses of that kind, in round numbers. A help of the page, no rule: the amount can be changed with "Size" and afterwards.
+const PART={sea:2,wind:.5,sun:.5,forest:.5,abroad:.5,solheat:.5,electro:.5,soec:.5,wet:2};
+const step=k=>{const t=g.S.t,U=(k===K.abroad?ALL.filter(a=>may(k,a)):ALL).map(a=>E.unitOf(k,a,t)).filter(x=>x>0);return U.length?k===K.nuclear?Math.max(Math.min(...U),.2):Math.max(Math.min(...U),nice(sum(U))*(PART[KINDS[k]]||1)):0};
+export const dose=(k,size=1)=>step(k)*size;
+const planned=(k,a)=>Math.max(0,g.P.n[k*A+a])*E.unitOf(k,a,g.S.t);
+// room for more of a kind in an area: its potential, and for the capture plants the CO2 of the chimneys there
+export function room(k,a){
+  const n=KINDS[k],t=g.S.t;let lim=POT[a][n];if(k===K.capture)lim=G.plant.capture.rate[t]*g.last.area[a].stack/8.76e-3;else if(n==="windmill"||lim===undefined)return 1e9;
+  return Math.max(0,lim-E.standing(g.S,k,a,t)-planned(k,a));
+}
+const lack=a=>{const q=g.last.area[a].need;return g.R.w[a]===0?Math.max(0,Math.min(q.work,E.MILL*E.PEOPLE[a][g.S.t])-q.mill):0};           // work that mills could do in a town and do not
+// what a drop on area a adds, in the unit of the kind; 0 = it cannot stand there
+export function drop(k,a,size=1){
+  const u=E.unitOf(k,a,g.S.t);if(!(u>0)||!may(k,a)||(k===K.solheat||k===K.geo)&&g.P.h[a]<5||k===K.geo&&!G.areas[a].geo)return 0;
+  let x=dose(k,size);if(k===K.windmill&&lack(a)>1e-9)x=Math.max(x,lack(a)/G.plant.windmill.flh*1000*2.002);
+  return Math.min(Math.max(1,Math.ceil(x/u-1e-6)),Math.floor(room(k,a)/u+1e-6),4000-Math.max(0,g.P.n[k*A+a]))*u;
+}
+const wide=(k,size)=>{let c=0;for(const a of ALL)c+=drop(k,a,1e6)>0?room(k,a):0;return Math.min(c,5*dose(k,size))};                      // a drop on the whole country: five pieces
+// ---------- where it can stand
+const crews=a=>g.P.crew?g.P.crew[a]:1,ties=a=>G.links.map((l,i)=>[l,i]).filter(([l])=>l[0]===a||l[1]===a);
+export function can(p,a,size=1){
+  if(p.k==="n")return drop(p.v,a,size)>0;
+  if(p.k==="link")return g.last.known[TI.power]&&ties(a).some(([,i])=>!g.P.link[i]);
+  if(p.k==="crew")return a!==p.src&&crews(a)<CREW.length-1;
+  if(p.k==="pio")return g.P.pio!==p.v;
+  return known(p)&&g.P[p.k][a]!==p.v&&!(p.k==="i"&&p.v<=g.S.i[a]);
+}
+export const canAll=(p,size=1)=>p.k==="crew"?false:p.k==="pio"?g.P.pio!==p.v:p.k==="n"?wide(p.v,size)>1e-9:ALL.some(a=>can(p,a,size));
+const grid=a=>g.last.grid.find(x=>x.L.includes(a)),dark=x=>x&&x.miss>x.need*5e-4,STATION=new Set(["coal","oilst","gasst","woodst","h2st","nuclear"].map(n=>K[n])),MAKES=new Set([...STATION,...["wind","sea","sun","turbine","abroad"].map(n=>K[n])]),heated=a=>g.P.h[a]>=5;
+// how well a plant stands in an area, larger is better
+function worth(k,a){
+  const n=KINDS[k],x=grid(a);if(MAKES.has(k)&&g.last.grid.some(dark))return dark(x)?2:n==="wind"?G.areas[a].wind/2:.5;
+  if(n==="wind")return G.areas[a].wind;if(n==="sea")return G.areas[a].seaf;if(STATION.has(k))return heated(a)?1:.4;
+  if(n==="electro")return(heated(a)?.5:.2)+(x&&x.cur>x.need*1e-3?.4:0);if(n==="soec"||n==="battery")return x&&x.cur>x.need*1e-3?1:.6;
+  if(n==="efuel"||n==="ammonia")return x&&x.h2>0?1:.6;if(n==="capture")return g.last.area[a].stack;if(n==="windmill")return lack(a)>1e-9?1:.4;if(n==="dac")return 1;
+  if(n==="solheat"||n==="geo")return g.last.area[a].need.useful||1;return Math.min(room(k,a),1e6);
+}
+// for each area 0.25 (it can stand there) to 1 (best place), below zero: not possible
+export function levels(p,size=1){
+  const ok=ALL.map(a=>can(p,a,size));if(p.k!=="n"){if(p.k!=="crew")return ok.map(x=>x?.6:-1);const w=new Set(busy());return ok.map((x,a)=>x?w.has(a)?1-.25*crews(a):.25:-1)}
+  const v=ALL.map(a=>ok[a]?worth(p.v,a):0),l=v.filter((x,a)=>ok[a]),lo=Math.min(...l),hi=Math.max(...l);return v.map((x,a)=>ok[a]?hi-lo>1e-9*hi?.25+.75*(x-lo)/(hi-lo):.7:-1);
+}
+// ---------- one line that says why this place is good or bad for it
+const more=x=>{const p=Math.round(100*(x-1));return p>0?`${p}% more power here than the mean of Denmark`:p<0?`${-p}% less power here than the mean of Denmark`:"as much power here as the mean of Denmark"};
+export function why(p,a){
+  if(p.k==="crew"){const n=crews(a);return n>=CREW.length-1?"Three crews are the most a town can use.":!busy().includes(a)?"Nothing new is planned here.":`${n+1} crew${n?"s":""} finish${n?"":"es"} the new things here in ${n>1?"a third of the":n?"half of the":"the"} ten years.`}
+  if(p.k==="link"){const t=ties(a).filter(([,i])=>!g.P.link[i]);return t.length?`To ${t.map(([l])=>AREA[l[0]===a?l[1]:l[0]]).join(", ")}: ${sum(t.map(([l])=>l[2]))} km.`:"All its cables are there."}
+  if(p.k!=="n")return p.k==="i"&&p.v<=g.S.i[a]?"The homes here have it already.":p.k!=="pio"&&g.P[p.k][a]===p.v?"It is so here already.":"";
+  const k=p.v,n=KINDS[k],x=G.areas[a],r=room(k,a),R=g.last.area[a];
+  if(n==="sea"&&!(POT[a].sea>0))return"No open water here.";if(n==="geo"&&!x.geo)return"No warm rock is known below.";if((n==="solheat"||n==="geo")&&!heated(a))return"The homes here have no heat network.";
+  if(k===K.abroad&&!(POT[a].abroad>0))return"No neighbour across the water or the border.";if(k===K.capture&&!(R.stack>1e-6))return"No chimneys here that give off CO₂.";if(!may(k,a))return"Not yet possible here.";
+  if(POT[a][n]!==undefined&&n!=="windmill"&&drop(k,a)<=0)return n==="watermill"||n==="turbine"?"The streams here carry no more.":"No room left here.";
+  if(MAKES.has(k)&&dark(grid(a)))return"Power is missing here.";
+  if(n==="wind"||n==="sea")return`They give ${more(n==="wind"?x.wind:x.seaf)}.`;if(STATION.has(k)||n==="electro")return heated(a)?"The waste heat warms homes here.":"No heat network here: the waste heat is lost.";
+  if(k===K.capture)return`The chimneys here give off ${sig(R.stack,2)} Mt of CO₂ a year.`;if(n==="windmill")return lack(a)>1e-9?"The town has more work than its mills can do.":"Mills work only for their own town.";
+  return POT[a][n]!==undefined?`There is room for ${amount(k,r)}.`:"";
+}
+// ---------- the drop: changes the plan P. a = area, -1 = all of Denmark
+export function put(P,p,a,size=1){
+  if(p.k==="pio")P.pio=p.v;else if(p.k==="link"){for(const[,i]of a<0?G.links.map((l,i)=>[l,i]):ties(a))P.link[i]=1}
+  else if(p.k==="crew"){const c=P.crew=P.crew||new Uint8Array(A).fill(1);const from=p.src??source(a);if(from>=0&&c[from]>0&&c[a]<CREW.length-1){c[from]--;c[a]++}if(c.every(x=>x===1))delete P.crew}
+  else if(p.k==="n"){
+    const k=p.v,t=g.S.t;if(a>=0){const n=Math.round(drop(k,a,size)/E.unitOf(k,a,t));P.n[k*A+a]=P.n[k*A+a]<0?0:P.n[k*A+a]+n;return P}
+    for(const b of ALL)if(P.n[k*A+b]<0)P.n[k*A+b]=0;const w=L.weights(g.S,P,k),free=ALL.map(b=>drop(k,b,1e6)>0?room(k,b):0),x=wide(k,size);let left=x;                                                             // first by the weight of the areas, as far as there is room, then where room is left
+    for(let turn=0;turn<4&&left>1e-9;turn++){const ok=ALL.filter(b=>free[b]>1e-9&&(w[b]>0||turn>2)),c=sum(ok.map(b=>turn>2?free[b]:w[b]));if(!c)continue;const was=ok.map(b=>P.n[k*A+b]),W1=ALL.map(b=>ok.includes(b)?Math.min(free[b],left*(turn>2?free[b]:w[b])/c):0),s1=sum(W1);L.add(P,k,ok,s1,t,W1);ok.forEach((b,i)=>{const d=(P.n[k*A+b]-was[i])*E.unitOf(k,b,t);free[b]-=d;left-=d})}
+  }else for(const b of a<0?ALL:[a])if(a>=0||known(p)&&!(p.k==="i"&&p.v<g.S.i[b]))P[p.k][b]=p.v;
+  return P;
+}
+export const say=(p,a,size=1)=>p.k==="n"?amount(p.v,a<0?wide(p.v,size):drop(p.v,a,size)):"";
+
+// ---------- what is planned: compared with a decade in which nothing is changed
+const quiet=()=>E.plan(g.S);
+// new things that builders make in an area: another way to heat, work, travel or farm, insulation, new plants
+export function busy(P=g.P){const S=g.S,o=[];for(const a of ALL){let c=["h","w","r","i","f"].some(k=>P[k][a]!==S[k][a]);for(let k=0;k<NK&&!c;k++)c=P.n[k*A+a]>0;if(c)o.push(a)}return o}
+// where a crew for town a comes from when nobody says it: from a town where the builders have nothing new to make, the nearest first
+export function source(a){const l=[...new Set(idle())].filter(x=>x!==a);if(!l.length)return-1;const d=b=>G.links.some(x=>x.includes(a)&&x.includes(b))?0:1;return l.sort((x,y)=>d(x)-d(y))[0]}
+export const idle=(P=g.P)=>{const b=new Set(busy(P)),o=[];for(const a of ALL)if(!b.has(a))for(let i=0;i<(P.crew?P.crew[a]:1);i++)o.push(a);return o};
+const ICON={h:"homes",w:"work",r:"travel",i:"walls",f:"land",d:"grow"},GROUP=n=>["forest","wet","char","biogas"].includes(n)?"land":["solheat","geo"].includes(n)?"homes":["electro","soec","efuel","ammonia","h2st","capture","dac"].includes(n)?"ptx":"power";
+export const iconOf=p=>p.k==="n"?GROUP(KINDS[p.v]):p.k==="link"?"power":p.k==="pio"?"research":p.k==="crew"?"crew":ICON[p.k];
+// the list of a plan: [{piece, areas, gw (below zero: closes)}], for one town or for all
+export function list(at=-1,P=g.P,Q=quiet()){
+  const o=[],t=g.S.t,L1=at<0?ALL:[at];if(at<0&&P.pio>=0)o.push({p:{id:"p"+P.pio,k:"pio",v:P.pio},areas:[]});
+  for(const k of["h","i","w","r","f","d"]){const c=new Map;for(const a of L1)if(P[k][a]!==Q[k][a]){const v=P[k][a];if(!c.has(v))c.set(v,[]);c.get(v).push(a)}for(const[v,areas]of c)o.push({p:way(k,v),areas})}
+  {const l=[...P.link].map((x,i)=>x-Q.link[i]&&(at<0||G.links[i][0]===at||G.links[i][1]===at)?i+1:0).filter(Boolean).map(i=>i-1);if(l.length)o.push({p:LINK,areas:[],links:l,off:P.link[l[0]]<Q.link[l[0]]})}
+  for(let k=0;k<NK;k++)for(const sign of[1,-1]){const areas=L1.filter(a=>P.n[k*A+a]*sign>0);if(areas.length)o.push({p:plant(KINDS[k]),areas,gw:sum(areas.map(a=>P.n[k*A+a]*E.unitOf(k,a,t)))})}
+  if(P.crew){const l=L1.filter(a=>P.crew[a]!==1);if(l.length)o.push({p:CREWS,areas:l.filter(a=>P.crew[a]>1),from:l.filter(a=>P.crew[a]<1)})}
+  return o;
+}
+// take one line of the list back
+export function takeBack(P,id,at=-1,shut=false){
+  const p=parse(id),Q=quiet(),L1=at<0?ALL:[at];
+  if(p.k==="pio")P.pio=-1;else if(p.k==="crew")delete P.crew;else if(p.k==="link")G.links.forEach((l,i)=>{if(at<0||l[0]===at||l[1]===at)P.link[i]=Q.link[i]});
+  else if(p.k==="n"){for(const a of L1)if(shut?P.n[p.v*A+a]<0:P.n[p.v*A+a]>0)P.n[p.v*A+a]=0}else for(const a of L1)if(P[p.k][a]===p.v)P[p.k][a]=Q[p.k][a];
+  return P;
+}
+export const count=P=>list(-1,P).length;

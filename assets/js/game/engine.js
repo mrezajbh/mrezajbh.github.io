@@ -158,13 +158,16 @@ function fired(q){
 // Rule: a change takes its ten years. Homes, boilers, engines, trains and cars are replaced one after the other, so on average half of the need of the decade is still covered the old way;
 // plants are built, closed and worn out one after the other, so on average half of them run in that decade.
 // What comes new and replaces nothing counts at once: engines beside the mills, the first trains, the first cars. So do cables.
-const both=(o,n,now)=>o===n||now?[[n,1]]:[[o,.5],[n,.5]],trips=(o,n)=>both(o,n,o===0||(o===1&&n===2));
+// Rule: every town has one crew of builders, and crews can be sent to other towns, up to three to one town (P.crew, crews by town). Two crews finish everything that is new in their town in half of the
+// ten years, so on average three quarters of it count in that decade; c crews: 1 - 1/(2c). In a town without a crew the new things count from the next decade on.
+export const CREW=[0,1/2,3/4,5/6];
+const both=(o,n,f,now)=>o===n||now?[[n,1]]:[[o,1-f],[n,f]],trips=(o,n,f)=>both(o,n,f,o===0||(o===1&&n===2));
 // bad: a year in which something goes wrong (trials.js). Without it the step is the plain one.
 export function step(S,P,bad){
   enter(S.world||0);const hard=bad&&bad.heat?cold(bad.heat):null,waste=x=>steadyPart(x,hard?hard.T:GX),wd=bad&&bad.wind||1,dry=bad&&bad.dry||1,nk=bad&&bad.nuclear||1,over=bad&&bad.over;WM=hard?hard.W:WARM;
   const s=copy(S),t=s.t,g=G,pl=g.plant,dv=g.dev,y0=YEAR(t),know=knows(s,t,P.pio),ok=L=>L.every(i=>know[i]);
   if(P.pio>=0&&know[P.pio]&&t<TECH[P.pio][2])s.pio[P.pio]=1;
-  const R={t,h:s.h,w:s.w,r:s.r,i:s.i,farm:s.f,cost:{},co2:{},area:[],grid:[]},people=PEOPLE.map(p=>p[t]);
+  const R={t,h:s.h,w:s.w,r:s.r,i:s.i,farm:s.f,cost:{},co2:{},area:[],grid:[]},people=PEOPLE.map(p=>p[t]),F=Float64Array.from({length:A},(_,a)=>CREW[P.crew?P.crew[a]:1]);
   // choices: an unknown one falls back to what the town has
   for(let a=0;a<A;a++){if(ok(HR[P.h[a]]))s.h[a]=P.h[a];if(ok(WR[P.w[a]]))s.w[a]=P.w[a];if(ok(TR[P.r[a]]))s.r[a]=P.r[a];if(P.i[a]>=S.i[a]&&ok(IR[P.i[a]]))s.i[a]=P.i[a];if(ok(FR[P.f[a]]))s.f[a]=P.f[a];s.d[a]=P.d[a]}
   for(let l=0;l<s.link.length;l++)s.link[l]=know[TI.power]?P.link[l]:0;
@@ -187,7 +190,7 @@ export function step(S,P,bad){
     spent+=up*price(k,t,gw,a);s.built[(k*A+a)*N+t]+=gw;
   }
   R.cost.build=spent;fixed+=spent;
-  const runs=(k,a,b)=>{const o=(k*A+a)*N+b,x=S.built[o]+s.built[o];if(!x)return 0;const y=t-b-LIFE[k][b];return y<0?x/2:y===0?x/4:0};      // GW of the plants of decade b that run, mean of the ten years
+  const runs=(k,a,b)=>{const o=(k*A+a)*N+b,x=S.built[o]+s.built[o];if(!x)return 0;const y=t-b-LIFE[k][b];return y<0?b===t?x*F[a]:x/2:y===0?x/4:0};      // GW of the plants of decade b that run, mean of the ten years
   const C=new Float64Array(NK*A);let om=0;
   for(let k=0;k<NK;k++)for(let a=0;a<A;a++){let c=0;for(let b=0;b<=t;b++)c+=runs(k,a,b);C[k*A+a]=c;if(c)om+=10*upkeep(k,t,c,a)}
   R.cost.keep=om;
@@ -198,10 +201,10 @@ export function step(S,P,bad){
   const devc=(d,gw)=>gw*dv[d].cap[t]*(10/dv[d].life+10*(Array.isArray(dv[d].om)?dv[d].om[t]:dv[d].om));
   for(let a=0;a<A;a++){
     const p=people[a],m=mid[a],q={};for(const k in Q)q[k]=at(Q[k],m)*p;if(hard)q.heat*=bad.heat;need1.push(q);
-    const h0=q.heat,warmth=h0*(g.ins[S.i[a]]+g.ins[s.i[a]])/2;q.useful=warmth;
+    const h0=q.heat,warmth=h0*(g.ins[S.i[a]]*(1-F[a])+g.ins[s.i[a]]*F[a]);q.useful=warmth;
     for(let j=S.i[a]+1;j<=s.i[a];j++)ins+=g.insc[j]*h0*(g.ins[j-1]-g.ins[j]);
     // homes and services
-    for(const[h,x]of both(S.h[a],s.h[a])){
+    for(const[h,x]of both(S.h[a],s.h[a],F[a])){
       const hh=warmth*x;
       if(h===0)stove+=hh/g.stove;else if(h===1)coal+=hh/g.coalstove[t];
       else if(h===2){oil+=hh/dv.oilb.eff[t];dev+=devc("oilb",hh*PEAK)}
@@ -212,8 +215,8 @@ export function step(S,P,bad){
     base[a]+=q.light;
     // work and steam for factories and farms
     const mill=Math.min(MILL*p,C[K.watermill*A+a]*pl.watermill.flh/1000+C[K.windmill*A+a]*pl.windmill.flh/1000*wd),rest=Math.max(0,q.work-mill);q.mill=mill;
-    for(const[w,x]of both(S.w[a],s.w[a],S.w[a]===0)){if(w===1){const e=rest*x/dv.steam.eff[t];coal+=e;dev+=devc("steam",rest*x/3)}else if(w>=2)base[a]+=rest*x}
-    for(const[w,x]of both(S.w[a],s.w[a])){
+    for(const[w,x]of both(S.w[a],s.w[a],F[a],S.w[a]===0)){if(w===1){const e=rest*x/dv.steam.eff[t];coal+=e;dev+=devc("steam",rest*x/3)}else if(w>=2)base[a]+=rest*x}
+    for(const[w,x]of both(S.w[a],s.w[a],F[a])){
       const st=q.boil*STEAM*x;
       if(w===0){stove+=st/dv.solid.eff;dev+=devc("solid",st*WPEAK)}
       else if(w<=2){coal+=st/dv.solid.eff;dev+=devc("solid",st*WPEAK)}
@@ -223,7 +226,7 @@ export function step(S,P,bad){
       else{base[a]+=st/2/dv.eboil.eff+st/2/dv.ihp.eff[t];dev+=devc("eboil",st/2*WPEAK)+devc("ihp",st/2*WPEAK)}
     }
     // travel, at the wheel
-    for(const[r,x]of trips(S.r[a],s.r[a])){
+    for(const[r,x]of trips(S.r[a],s.r[a],F[a])){
       const T=q.travel*x,ra=at(RAIL,m)*T,ro=T-ra,mix=g.road.people*g.road.petrol+(1-g.road.people)*g.road.lorry,fuel=ro/mix;
       if(r===1)coal+=T/g.strain[t];
       else if(r>=2){
@@ -367,7 +370,7 @@ export function step(S,P,bad){
   const I0=people.reduce((c,p,a)=>c+p*income(from[a]),0),fr=g.farm;let dig=0,man=0,nma=0,nso=0,rest=0,nre=0,fga=0,farm=0,wet=0;
   for(let a=0;a<A;a++){
     const m=mid[a],n=pop*g.areas[a].farm,b=1-g.gas.digest*Math.min(1,C[K.biogas*A+a]/POT[a].biogas),d0=at(GAS.dig,m)*n,m0=at(GAS.man,m)*n*b,n0=at(GAS.nman,m)*n*b,s0=at(GAS.nsoil,m)*n;
-    for(const[k,x]of both(S.f[a],s.f[a])){
+    for(const[k,x]of both(S.f[a],s.f[a],F[a])){
       const h=k===1||k===4?.5:1,ac=k>=2?fr.acid*(1-.45*Math.min(1,C[K.biogas*A+a]/POT[a].biogas)):0,fe=k>=3?fr.feed:0,fi=k>=3?fr.field:0;
       dig+=d0*x*h*(1-fe);man+=m0*x*h*(1-ac);nma+=n0*x*h*(1-ac);nso+=s0*x*(1-fi);
       farm+=10*x*(((m0*GWP.ch4+n0*GWP.n2o)*h*ac*fr.cacid+d0*GWP.ch4*h*fe*fr.cfeed+s0*GWP.n2o*fi*fr.cfield)/1000+(h<1?fr.half[t]*I0*g.areas[a].farm:0));
@@ -386,15 +389,15 @@ export function step(S,P,bad){
   const kinds=["heat","light","work","boil","travel","ships"];
   for(let a=0;a<A;a++){
     const q=need1[a],e=covE[a]*(1-impE[a]*(1-covI)-wooE[a]*(1-covW)),c={},mean=(M,F)=>M.reduce((c,[k,x])=>c+x*F(k),0);
-    c.heat=mean(both(S.h[a],s.h[a]),h=>h===0?covS:h===6?covW:h===4||h===8?e:covI)*f;
+    c.heat=mean(both(S.h[a],s.h[a],F[a]),h=>h===0?covS:h===6?covW:h===4||h===8?e:covI)*f;
     c.light=q.light>1e-9?e*f:1;
-    c.work=q.work>q.mill?(q.mill+(q.work-q.mill)*mean(both(S.w[a],s.w[a],S.w[a]===0),w=>w===0?0:w===1?covI:e))/q.work*f:1;
-    c.boil=mean(both(S.w[a],s.w[a]),w=>w===0?covS:w===5?covW:w===6?e:covI)*f;
-    c.travel=q.travel>1e-9?mean(trips(S.r[a],s.r[a]),r=>r===0?0:r===5?e:r>=3?Math.min(e,covI):covI)*f:1;
+    c.work=q.work>q.mill?(q.mill+(q.work-q.mill)*mean(both(S.w[a],s.w[a],F[a],S.w[a]===0),w=>w===0?0:w===1?covI:e))/q.work*f:1;
+    c.boil=mean(both(S.w[a],s.w[a],F[a]),w=>w===0?covS:w===5?covW:w===6?e:covI)*f;
+    c.travel=q.travel>1e-9?mean(trips(S.r[a],s.r[a],F[a]),r=>r===0?0:r===5?e:r>=3?Math.min(e,covI):covI)*f:1;
     c.ships=q.ships>1e-9?covI*f:1;
     let gr=1,stop="";for(const k of kinds){if(c[k]>.995)continue;const n1=at(Q[k],from[a]),n2=at(Q[k],mid[a]),rho=n2>0?Math.min(.9,n1/n2):.9;const v=Math.max(-1,(c[k]-rho)/(1-rho));if(v<gr){gr=v;stop=k}}
     const d=to[a]-from[a];s.clock[a]=Math.min(LAST,Math.max(1850,gr>=0?from[a]+d*gr:from[a]+10*gr));
-    cov.push(c);R.area.push({people:people[a],from:from[a],to:s.clock[a],asked:to[a],cover:c,stop,need:q,waste:dh[a]?1-dhp[a]:0});
+    cov.push(c);R.area.push({people:people[a],from:from[a],to:s.clock[a],asked:to[a],cover:c,stop,need:q,waste:dh[a]?1-dhp[a]:0,stack:stack[a]});
   }
   // Greenhouse gases, million tonnes of CO2e a year as the Danish law counts them; "land" is the real forests, fields and drained soils of that decade
   const x=R.co2={coal:coal*g.co2.coal*f,oil:oil*g.co2.oil*f,gas:gasW*g.co2.gas*f,peat:peatAll*g.co2.peat*f,abroad:bought,fertiliser:(N0-nOwn)*N_CO2,cement,farms:((dig+man)*GWP.ch4+(nma+nso)*GWP.n2o)/1000,waste:(rest*GWP.ch4+nre*GWP.n2o)/1000+fga,

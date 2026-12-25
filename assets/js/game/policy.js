@@ -88,7 +88,7 @@ export function weights(s,P,k){
 // gw more (or less, below zero) in the areas L; less takes back what is planned first and then closes plants
 export function change(s,P,k,L,gw){
   const u=a=>E.unitOf(k,a,s.t);let plan=0;const w=new Float64Array(A);for(const a of L)if(P.n[k*A+a]>0){w[a]=P.n[k*A+a]*u(a);plan+=w[a]}
-  if(gw>0){let shut=0;for(const a of L)if(P.n[k*A+a]<0)shut-=P.n[k*A+a];if(shut){for(const a of L)P.n[k*A+a]=0;return P}add(P,k,L,gw,s.t,weights(s,P,k));return P}
+  if(gw>0){let shut=0;for(const a of L)if(P.n[k*A+a]<0)shut-=P.n[k*A+a];if(shut){for(const a of L)P.n[k*A+a]=0;return P}let W=weights(s,P,k);if(!L.some(a=>W[a]>0))W=ALL.map(a=>u(a)>0?1:0);add(P,k,L,gw,s.t,W);return P}   // a town alone: also a station where no heat network can use its heat
   if(plan>1e-9){for(const a of L)P.n[k*A+a]=0;const left=plan+gw;if(left>1e-9)add(P,k,L,left,s.t,w);return P}
   for(const a of L){const c=E.standing(s,k,a,s.t),all=Math.round(c/u(a)),n=Math.max(1,Math.round(-gw/u(a)/L.length));if(all>0)P.n[k*A+a]=Math.max(-all,P.n[k*A+a]-(L.length===1?1:n))}
   return P;

@@ -3,7 +3,8 @@
 // Bundled by esbuild into assets/js/game/world.js (see README). Data: assets/models/denmark-2.bin, assets/img/game/world/*.
 import {WebGLRenderer,Scene,PerspectiveCamera,Matrix4,Vector2,Vector3,Vector4,BufferGeometry,InstancedBufferGeometry,BufferAttribute,InstancedBufferAttribute,DynamicDrawUsage,RawShaderMaterial,GLSL3,Mesh,LineSegments,Texture,DataTexture,WebGLRenderTarget,DepthTexture,RedFormat,RGBAFormat,FloatType,UnsignedByteType,UnsignedShortType,NearestFilter,LinearFilter,LinearMipmapLinearFilter,RepeatWrapping,LessEqualCompare,LinearSRGBColorSpace,NoColorSpace,CustomBlending,OneFactor,OneMinusSrcAlphaFactor,DoubleSide,FrontSide,Sphere} from "three";
 import * as S from "./shaders.js";
-import {compose,rand,CARS,WHITE} from "./town.js";
+import {compose,rand,blocksOf,CARS,WHITE} from "./town.js";
+import {figures,sizeOf,walkers,placeOf} from "./folk.js";
 const asset=p=>new URL("../../"+p,import.meta.url).href;
 const lerp=(a,b,t)=>a+(b-a)*t,clamp=(x,a,b)=>x<a?a:x>b?b:x,sm=(a,b,x)=>{const t=clamp((x-a)/(b-a),0,1);return t*t*(3-2*t)};
 
@@ -29,11 +30,11 @@ const DAY={sun:[-.52,.36,.80],sunC:[2.55,2.28,1.86],sky:[.62,.76,.98],gnd:[.36,.
 const CC=[[-150,150,9],[-95,-150,8],[60,150,8],[175,40,9],[70,-20,6.5],[-10,-155,8],[-170,20,8]];                    // the clouds: place and size
 
 export async function createWorld(canvas,o={}){
-  const small=!!o.small,[{H,A},mask,base,sea]=await Promise.all([readMap(),picture("mask"),picture("base"),picture("sea")]);
+  const small=!!o.small,[{H,A},mask,base,sea]=await Promise.all([readMap(),picture("mask"),picture("base"),picture("sea")]);figures(H,A);
   const R=new WebGLRenderer({canvas,antialias:true,alpha:false,powerPreference:"high-performance",stencil:false});R.outputColorSpace=LinearSRGBColorSpace;R.autoClear=true;R.setClearColor(0x9fc4d6,1);R.info.autoReset=true;R.sortObjects=true;
   const gl=R.getContext(),map={...H.map,hub:{}};for(const k in H.models)if(H.models[k].hub)map.hub[k]=H.models[k].hub;map.ccs=[[-118,96],[-150,30],[-96,150]];
   const v3=a=>new Vector3(...a),U={uT:{value:0},uMix:{value:o.night?1:0},uPx:{value:1},uSun:{value:v3(DAY.sun).normalize()},uSunC:{value:v3(DAY.sunC)},uSkyC:{value:v3(DAY.sky)},uGndC:{value:v3(DAY.gnd)},uHaze:{value:v3(DAY.haze)},uEye:{value:new Vector3()},uFog:{value:new Vector2(300,900)},uShF:{value:new Matrix4()},uShN:{value:new Matrix4()},uShP:{value:new Vector4(1/2048,0,.0009,.12)},uMapF:{value:null},uMapN:{value:null},uCloud:{value:CC.map(()=>new Vector4())},uVP:{value:new Matrix4()},uLight:{value:new Float32Array(14)},uRight:{value:new Vector3()},uUp:{value:new Vector3()},uWind:{value:new Vector2(.94,-.34)},
-    uScale:{value:new Vector3(450,450,8)},uBox:{value:new Vector4(-190,-172,200,205)},uBoxS:{value:new Vector4(-430,-330,440,232)},uSel:{value:0},uFar:{value:0},uTown:{value:map.towns.map(t=>new Vector4(t.c[0]/100,t.c[1]/100,4,0))},uFrame:{value:new Vector4(...map.frame.map(x=>x/100))},uWay:{value:Array.from({length:15},()=>new Vector4())},uLink:{value:new Float32Array(32)},uFlow:{value:new Float32Array(32)},uCl:{value:1}};
+    uScale:{value:new Vector3(450,450,8)},uBox:{value:new Vector4(-190,-172,200,205)},uBoxS:{value:new Vector4(-430,-330,440,232)},uSel:{value:0},uFar:{value:0},uTown:{value:map.towns.map(t=>new Vector4(t.c[0]/100,t.c[1]/100,4,0))},uFrame:{value:new Vector4(...map.frame.map(x=>x/100))},uWay:{value:Array.from({length:15},()=>new Vector4())},uLink:{value:new Float32Array(32)},uFlow:{value:new Float32Array(32)},uCl:{value:1},uLev:{value:new Float32Array(13).fill(-1)},uPaint:{value:0},uHov:{value:-1}};
   const tex=(im,f,mip,gen)=>{const t=new Texture(im);t.format=f;t.flipY=false;t.colorSpace=NoColorSpace;t.minFilter=mip?LinearMipmapLinearFilter:LinearFilter;t.magFilter=LinearFilter;t.generateMipmaps=!!mip;t.anisotropy=small?2:4;t.needsUpdate=true;return t};
   U.uMask={value:tex(mask,RedFormat,true)};U.uBase={value:tex(base,RGBAFormat,true)};U.uSea={value:tex(sea,RedFormat,false)};
   const P=new Float32Array(64*4);H.pal.forEach((h,i)=>P.set([...lin(h),1],i*4));const pt=new DataTexture(P,64,1,RGBAFormat,FloatType);pt.needsUpdate=true;U.uPal={value:pt};
@@ -44,6 +45,10 @@ export async function createWorld(canvas,o={}){
   const cam=new PerspectiveCamera(27,1,1,4000);cam.up.set(0,0,1);
   U.uTile={value:bake(S.TILEF,1024)};U.uWave={value:bake(S.WAVEF,512)};
   const SW=512,SH=Math.round(512*377/390),selD=new Uint8Array(SW*SH),selT=new DataTexture(selD,SW,SH,RedFormat,UnsignedByteType);selT.minFilter=selT.magFilter=LinearFilter;selT.unpackAlignment=1;selT.needsUpdate=true;U.uSelT={value:selT};
+  const AW=1024,AH=990,areaD=new Uint8Array(AW*AH),areaT=new DataTexture(areaD,AW,AH,RedFormat,UnsignedByteType);areaT.minFilter=areaT.magFilter=NearestFilter;areaT.unpackAlignment=1;U.uAreaT={value:areaT};let areaOn=false;
+  function areaMap(){                                               // which area each point of the map belongs to; drawn once, when it is first needed
+    if(areaOn)return;areaOn=true;map.areas.forEach((L,i)=>{for(const p of L)for(let r=0;r<AH;r++){const y=205-(r+.5)/AH*377,X=[];for(let a=0,n=p.length/2,b=n-1;a<n;b=a++){const y0=p[2*b+1]/10,y1=p[2*a+1]/10;if((y0>y)!==(y1>y))X.push((p[2*b]+(p[2*a]-p[2*b])*(y-y0)/(y1-y0))/10)}X.sort((a,b)=>a-b);
+      for(let k=0;k+1<X.length;k+=2)for(let c=Math.max(0,Math.ceil((X[k]+190)/390*AW-.5));c<=Math.min(AW-1,Math.floor((X[k+1]+190)/390*AW-.5));c++)areaD[r*AW+c]=i+1}});areaT.needsUpdate=true}
   // ---------- land, coast, sea
   const n16=(a,c)=>new BufferAttribute(a,c,true),i8=(a,c)=>new BufferAttribute(a,c,true);
   const depthM=(def,v,uni)=>new RawShaderMaterial({glslVersion:GLSL3,uniforms:{...U,uVP:DV,...uni},vertexShader:v,fragmentShader:S.DEPTHF,defines:def,side:DoubleSide,colorWrite:false}),DV={value:new Matrix4()};
@@ -114,10 +119,15 @@ export async function createWorld(canvas,o={}){
   }
   // ---------- the state: what stands, what comes, what goes
   const items=new Map(),plotI=new Map();let dying=[],src=[],glows=[],view=null,moving=[];
-  function set(v,sec=0){
-    const now=U.uT.value,c=compose(map,v,small),seen=new Set(),life=k=>sec?now+.1+rand(k.length*31+k.charCodeAt(k.length-1)*7+k.charCodeAt(1)*13+k.charCodeAt(k.length>>1)*17,5)*sec:-9;
-    for(const x of c.out){seen.add(x.key);const y=items.get(x.key);if(y&&y.m===x.m&&Math.hypot(y.x-x.x,y.y-x.y)<.02){y.s=x.s;y.a=x.a;y.A=x.A;y.B=x.B;continue}const t0=life(x.key);if(y){y.t1=sec?t0:.001;dying.push(y)}items.set(x.key,{...x,t0,t1:0})}
-    for(const[k,y]of items)if(!seen.has(k)){if(sec){y.t1=life(k);dying.push(y)}items.delete(k)}
+  // plan: what the state before did not have stands as a light copy until a state without plan is set. pace: for each area the part of the time after which its new things stand
+  let fixed=new Set();const PLANT=/^(coal|gasst|woodst|oilst|electro|efuel|battery|ammonia|h2st|capture|dac|nuclear|abroad|solheat|geo|soec|char|wet|net|mills?|wmw?|hy|bio|pv|w[tb]|o[tb]|wo|ccs)(\d+)/;
+  function set(v,sec=0,plan=false){
+    const now=U.uT.value,c=compose(map,v,small),seen=new Set(),life=k=>{if(!sec)return-9;const r=rand(k.length*31+k.charCodeAt(k.length-1)*7+k.charCodeAt(1)*13+k.charCodeAt(k.length>>1)*17,5),m=v.pace&&PLANT.exec(k);return now+.1+(m&&m[1]!=="ccs"?v.pace[+m[2]]*(.15+.85*r):r)*sec};
+    for(const x of c.out){seen.add(x.key);const y=items.get(x.key);if(y&&y.m===x.m&&Math.hypot(y.x-x.x,y.y-x.y)<.02){y.s=x.s;y.a=x.a;y.A=x.A;y.B=x.B;if(!plan&&y.t1<0){y.t0=life(x.key);if(!sec)y.t1=0}continue}
+      if(plan&&PLANT.test(x.key)&&!fixed.has(x.key)){if(y){y.t1=.001;dying.push(y)}items.set(x.key,{...x,t0:1e9,t1:-(sec?now+2:2)});continue}
+      const t0=life(x.key);if(y){y.t1=sec?t0:.001;dying.push(y)}items.set(x.key,{...x,t0,t1:0})}
+    for(const[k,y]of items)if(!seen.has(k)){if(sec){if(y.t1<0)y.t0=-9;y.t1=y.t1<0||plan?now+.02:life(k);dying.push(y)}items.delete(k)}
+    if(!plan)fixed=new Set(items.keys());works=plan||sec?sites():[];
     dying=sec?dying.filter(y=>y.t1>now-1):[];
     const ps=new Set();for(const p of c.plots){ps.add(p.key);const y=plotI.get(p.key);if(y)Object.assign(y,p);else plotI.set(p.key,{...p,t0:sec?life(p.key)*1-.1:-9})}for(const k of plotI.keys())if(!ps.has(k))plotI.delete(k);
     view=v;src=c.smoke;glows=c.glow;
@@ -134,7 +144,7 @@ export async function createWorld(canvas,o={}){
     for(const n in by){let l=lists[n];const L=by[n],extra=n==="tree1"?lists.w0.L:n==="tree2"?lists.w1.L:n==="pine"?lists.w2.L:null,need=L.length+(extra?extra.length:0);
       if(!l||l.cap<need){if(l&&l.g)drop(l);l=list(n,Math.ceil(need*1.5)+8)}l.c=0;
       if(extra)for(const i of extra)push(l,TR[4*i]/100,TR[4*i+1]/100,TR[4*i+2]/100-.03,1.25+.75*rand(i,2),0,-9,0,WHITE,WHITE,13,rand(i,3));
-      for(const x of L){push(l,x.x,x.y,x.z,x.s,x.a,x.t0,x.t1,x.A,x.B,x.t,x.seed);until=Math.max(until,x.t0+1.2,x.t1+.6)}flush(l)}
+      for(const x of L){push(l,x.x,x.y,x.z,x.s,x.a,x.t0,x.t1,x.A,x.B,x.t,x.seed);until=Math.max(until,x.t0<1e8?x.t0+1.2:-x.t1,x.t1+.6)}flush(l)}
     for(const n in lists){const l=lists[n];if(l.g&&!by[n]&&n!=="cloud"&&!l.dyn){l.c=0;flush(l)}}
     let i=0;for(const p of plotI.values()){if(i>=PC)break;pP.array.set([p.x-(p.s*0),p.y,p.z,p.s],i*4);pR.array.set([Math.cos(p.a),Math.sin(p.a),p.t0,0],i*4);pA.array.set([p.age,p.zone,p.seed*255,p.t],i*4);i++}
     // the quarter is drawn around the middle of the block: its inner corner
@@ -168,17 +178,46 @@ export async function createWorld(canvas,o={}){
       push(l,q[0],q[1],q[2],x.k,q[3]+(d<0?Math.PI:0),-9,0,x.c||WHITE,WHITE,13,.5);
       if(x.train){const wl=lists["$"+(x.m==="loco"?"wagon":"etrain")],st=x.m==="loco"?.60:1.2;for(let j=1;j<x.train;j++){const r=spot(x.p,x.s-d*j*st*x.k,0);wl&&push(wl,r[0],r[1],r[2],x.k,r[3]+(d<0?Math.PI:0)+(x.m==="etrain"?Math.PI:0),-9,0,x.m==="loco"?wag[j%4]:WHITE,WHITE,13,.5)}}
     }
-    for(const n in lists)if(lists[n].dyn)flush(lists[n]);
+    people();carry(dt);for(const n in lists)if(lists[n].dyn)flush(lists[n]);
   }
   const turn=(a,b,k)=>{let d=(b-a+Math.PI*3)%(Math.PI*2)-Math.PI;return a+d*Math.min(1,k)};
+  // ---------- people: who walks in the town in view, and the builders and cranes beside what is planned
+  let folk=[],folkKey="",works=[];
+  const dyn=(n,cap)=>{const k="$"+n;if(lists[k])return lists[k];const keep=lists[n],l=list(n,cap,true);l.dyn=true;lists[k]=l;if(keep)lists[n]=keep;else delete lists[n];return l};
+  function sites(){const o=[],has={};for(const[k,x]of items){if(!(x.t1<0)||x.m==="blades"||x.m==="vanes"||x.m==="sails"||x.m==="wheel")continue;const m=PLANT.exec(k);if(!m||m[1]==="wo"&&!k.endsWith(".0")||m[1]==="ccs"||m[1][0]==="o"&&m[1]!=="oilst")continue;const q=m[1]+m[2];if((has[q]=(has[q]||0)+1)>2)continue;o.push({x:x.x,y:x.y,z:x.z,a:+m[2],k,tree:m[1]==="wo"||m[1]==="wet",n:o.length})}return o}
+  function people(){
+    if(cur.d>150)return;const T=U.uT.value;let b=-1,bd=1e9;map.towns.forEach((t,i)=>{const d=Math.hypot(cur.x-t.c[0]/100,cur.y-t.c[1]/100)/(t.R/100);if(d<bd){bd=d;b=i}});
+    const v=view.areas[b],key=bd<2.2?[b,v.age,blocksOf(map.towns[b],v),v.k.coal?1:0,view.t<8].join():"";if(key!==folkKey){folkKey=key;folk=key?walkers(map.towns[b],v,b,small):[]}
+    const big=clamp(cur.d/62,1,1.75);if(folk.length){const L={man:dyn("man",140),woman:dyn("woman",140)};for(const w of folk){const q=placeOf(w,T);if(!q||L[w.m].c>=L[w.m].cap)continue;push(L[w.m],q[0],q[1],q[2],w.k*big*clamp(q[4],.2,1),q[3],-9,0,w.c,WHITE,13,.5)}}
+    let n=0;for(const s of works){if(n>8)break;const x=items.get(s.k);if(!x||x.t0<T)continue;if(Math.hypot(s.x-cur.x,s.y-cur.y)>cur.d*.5)continue;n++;const h=rand(s.n,3)*6.28;if(!s.tree)push(dyn("crane",24),s.x+1.25*Math.cos(h),s.y+1.25*Math.sin(h),s.z,1.15,T*.22+h,-9,0,WHITE,WHITE,13,.5);
+      for(let j=0;j<4;j++){const a=h+j*1.7+.55*Math.sin(T*.35+j*2.1),r=1.15+.3*Math.sin(T*.5+j);push(dyn("builder",60),s.x+r*Math.cos(a),s.y+r*Math.sin(a),s.z+.02+.02*Math.abs(Math.sin(T*6+j)),big*1.05,a+1.57*Math.sign(Math.cos(T*.35+j*2.1)),-9,0,WHITE,WHITE,13,.5)}}
+  }
+  // ---------- what a hand carries over the map: a model as large as a game piece, and a ring on the ground below it
+  const PIECE={windmill:[["mill"],["sails",0,-.36,1.62]],watermill:[["watermill"],["wheel",-.6,0,.2]],turbine:[["hydro"]],sea:[["towersea"],["blades",0,-.21,3.45]],sun:[["solar"]],forest:[["tree1",0,0,0,2],["pine",.34,.1,0,1.9],["tree2",-.32,.17,0,1.8],["tree1",.1,-.33,0,1.7],["pine",-.22,-.28,0,1.6]],crew:[["pawn"]]};
+  let held=null;
+  function hold(kind,t){
+    const P=(kind==="wind"?t>=13?[["tower"],["blades",0,-.21,3.05]]:[["tower0"],["vanes",0,-.2,1.92]]:PIECE[kind]||[[kind]]).map(([m,x=0,y=0,z=0,s=1])=>({m,x,y,z,s}));if(P.some(p=>!H.models[p.m])){held=null;return false}
+    let h=0,w=0;for(const p of P){const[a,b]=sizeOf(H,A,p.m);h=Math.max(h,p.z+a*p.s);w=Math.max(w,Math.hypot(p.x,p.y)+b*p.s)}const seen=new Map();for(const p of P)seen.set(p.m,(seen.get(p.m)||0)+1);for(const[m,n]of seen)if(!lists["h$"+m]){const keep=lists[m],l=list(m,n+4,true);l.dyn=true;lists["h$"+m]=l;if(keep)lists[m]=keep;else delete lists[m]}
+    held={P,big:Math.max(h,w*1.25),w:h>w*3?1.45:1,x:cur.x,y:cur.y,gx:0,gy:0,k:0,on:false,new:true,to:null};ask();return true;
+  }
+  function carry(dt){
+    const h=held;if(!h)return;const T=U.uT.value,quick=still?1:1-Math.exp(-dt*26);h.k+=((h.on?1:0)-h.k)*(still?1:1-Math.exp(-dt*15));if(h.on){h.x=lerp(h.x,h.gx,quick);h.y=lerp(h.y,h.gy,quick)}
+    const px=.48*Math.hypot(cam.position.x-h.x,cam.position.y-h.y,cam.position.z)/Ht,yaw=.5+(still?0:.22*Math.sin(T*1.4));let s=(small?64:78)*h.w*px/h.big*Math.max(.001,h.k),x=h.x,y=h.y,z=.7+s*h.big*(still?.12:.12+.03*Math.sin(T*5)),r=px*(small?17:21)*h.k;
+    if(h.to){h.p=Math.min(1,(h.p||0)+(still?1:dt*3.2));const e=h.p*h.p*(3-2*h.p);x=lerp(x,h.to.x,e);y=lerp(y,h.to.y,e);z=lerp(z,h.to.z,h.p*h.p);s=lerp(s,h.to.s,e);r*=1-e;if(h.p>=1){held=null;return}}
+    else if(!h.on&&h.k<.02&&h.end){held=null;return}
+    const c=Math.cos(yaw),n=Math.sin(yaw);for(const p of h.P){const l=lists["h$"+p.m];if(l&&l.c<l.cap)push(l,x+(p.x*c-p.y*n)*s,y+(p.x*n+p.y*c)*s,z+p.z*s,s*p.s,yaw,-9,0,WHITE,WHITE,13,.5)}
+    if(r>.05)push(dyn("ring",2),x,y,.95,r,0,-9,0,WHITE,WHITE,13,.5);
+  }
   // ---------- choice of an area: a soft mask of its outline
-  let sel=-1,selGoal=0;
+  let sel=-1,selGoal=0,paintGoal=0;
   function outline(i){
     const f=new Float32Array(SW*SH),B=[-190,-172,200,205];for(const p of map.areas[i])for(let r=0;r<SH;r++){const y=B[3]-(r+.5)/SH*377,X=[];for(let a=0,n=p.length/2,b=n-1;a<n;b=a++){const y0=p[2*b+1]/10,y1=p[2*a+1]/10;if((y0>y)!==(y1>y))X.push((p[2*b]+(p[2*a]-p[2*b])*(y-y0)/(y1-y0))/10)}X.sort((a,b)=>a-b);for(let k=0;k+1<X.length;k+=2){const x0=(X[k]+190)/390*SW,x1=(X[k+1]+190)/390*SW;for(let c=Math.max(0,Math.floor(x0));c<=Math.min(SW-1,Math.floor(x1));c++)f[r*SW+c]=Math.max(f[r*SW+c],Math.min(c+1,x1)-Math.max(c,x0))}}
     const h=new Float32Array(SW*SH);for(let n=0;n<2;n++){for(let r=0;r<SH;r++)for(let c=0;c<SW;c++){const i=r*SW+c;h[i]=(f[r*SW+Math.max(0,c-1)]+f[i]*2+f[r*SW+Math.min(SW-1,c+1)])/4}for(let r=0;r<SH;r++)for(let c=0;c<SW;c++){const i=r*SW+c;f[i]=(h[Math.max(0,r-1)*SW+c]+h[i]*2+h[Math.min(SH-1,r+1)*SW+c])/4}}
     for(let i=0;i<f.length;i++)selD[i]=f[i]*255;selT.needsUpdate=true;
   }
   const inArea=(x,y)=>{x*=10;y*=10;for(let i=0;i<13;i++)for(const p of map.areas[i]){let c=false;for(let a=0,n=p.length/2,b=n-1;a<n;b=a++)if((p[2*a+1]>y)!==(p[2*b+1]>y)&&x<(p[2*b]-p[2*a])*(y-p[2*a+1])/(p[2*b+1]-p[2*a+1])+p[2*a])c=!c;if(c)return i}return-1};
+  // the area a thing belongs to that is let go at (x, y): the one below it, or the nearest of the allowed ones within reach (for the sea and the edges of the coast)
+  function nearest(x,y,ok,reach=9){const i=inArea(x,y);if(i>=0&&(!ok||ok[i]))return i;let b=-1,bd=reach*10;x*=10;y*=10;for(let a=0;a<13;a++){if(ok&&!ok[a])continue;for(const p of map.areas[a])for(let q=0;q<p.length;q+=4){const d=Math.hypot(p[q]-x,p[q+1]-y);if(d<bd){bd=d;b=a}}for(const o of map.towns[a].s.O){const d=Math.hypot(o[0]/10-x,o[1]/10-y)*.8;if(d<bd){bd=d;b=a}}}return b>=0?b:i}
   // ---------- camera: a place on the ground, distance, direction, height; it glides to its goal
   let W=2,Ht=2,pad={l:0,r:0,t:0,b:0},off=[0,0];// the whole country with the frame of Bornholm fits into the free part of the canvas
   const EDGE=[...map.areas.flatMap(a=>a.flatMap(p=>{const o=[];for(let i=0;i<p.length;i+=16)o.push([p[i]/10,p[i+1]/10]);return o})),[U.uFrame.value.x,U.uFrame.value.y],[U.uFrame.value.x,U.uFrame.value.w],[U.uFrame.value.z,U.uFrame.value.y],[U.uFrame.value.z,U.uFrame.value.w]];
@@ -190,8 +229,9 @@ export async function createWorld(canvas,o={}){
   }
   const cur={x:-13,y:14,d:800,az:0,el:53},goal={...cur};let fly=null;
   const elOf=d=>lerp(33,53,sm(45,330,d));
-  const home=now=>{Object.assign(goal,HOME());if(now){Object.assign(cur,goal)}sel=-1;selGoal=0;ask()};
-  function visit(i,k=1,now=false,more){const t=map.towns[i],fw=Math.max(120,W-pad.l-pad.r),fh=Math.max(120,Ht-pad.t-pad.b),tan=Math.tan(cam.fov*Math.PI/360),r=Math.max(t.R/100,7)+4;const d=Math.max(2.15*r*Ht/(2*tan)/fw,2.0*r*.62*Ht/(2*tan)/fh)*k;Object.assign(goal,{x:t.c[0]/100,y:t.c[1]/100,d,az:0,el:elOf(d)-3},more);if(now)Object.assign(cur,goal);ask()}
+  let strayed=false;                                             // the visitor has moved the map since the last home or visit
+  const home=now=>{strayed=false;Object.assign(goal,HOME());if(now){Object.assign(cur,goal)}sel=-1;selGoal=0;ask()};
+  function visit(i,k=1,now=false,more){strayed=false;const t=map.towns[i],fw=Math.max(120,W-pad.l-pad.r),fh=Math.max(120,Ht-pad.t-pad.b),tan=Math.tan(cam.fov*Math.PI/360),r=Math.max(t.R/100,7)+4;const d=Math.max(2.15*r*Ht/(2*tan)/fw,2.0*r*.62*Ht/(2*tan)/fh)*k;Object.assign(goal,{x:t.c[0]/100,y:t.c[1]/100,d,az:0,el:elOf(d)-3},more);if(now)Object.assign(cur,goal);ask()}
   function limit(){const h=HOME();goal.d=clamp(goal.d,22,h.d*1.12);const f=1-clamp(goal.d/h.d,0,1);goal.x=clamp(goal.x,lerp(h.x,-185,f**.6),lerp(h.x,185,f**.6));goal.y=clamp(goal.y,lerp(h.y,-165,f**.6),lerp(h.y,195,f**.6))}
   function place(){
     const a=cur.az*Math.PI/180,e=cur.el*Math.PI/180,x=cur.x-Math.sin(a)*Math.cos(e)*cur.d,y=cur.y-Math.cos(a)*Math.cos(e)*cur.d,z=Math.sin(e)*cur.d+1;cam.position.set(x,y,z);cam.up.set(0,0,1);cam.lookAt(cur.x,cur.y,1);cam.near=Math.max(.5,cur.d*.06);cam.far=cur.d*9+500;cam.aspect=W/Ht;
@@ -204,16 +244,16 @@ export async function createWorld(canvas,o={}){
   const rel=e=>{const b=canvas.getBoundingClientRect();return[e.clientX-b.left,e.clientY-b.top]};
   const down=e=>{if(!free)return;canvas.setPointerCapture?.(e.pointerId);ptr.set(e.pointerId,rel(e));moved=0;pinch=null;fly=null;canvas.classList.add("drag")};
   const move=e=>{
-    const p=rel(e);if(!ptr.has(e.pointerId)){if(e.pointerType==="mouse"&&o.onHover){const g=ground(...p);o.onHover(g?inArea(...g):-1)}return}
+    const p=rel(e);if(!ptr.has(e.pointerId)){if(e.pointerType==="mouse"&&o.onHover){const g=ground(...p);o.onHover(g?inArea(...g):-1,...p)}return}
     const q=ptr.get(e.pointerId);
     if(ptr.size===1){const dx=p[0]-q[0],dy=p[1]-q[1];moved+=Math.abs(dx)+Math.abs(dy);if(moved<5&&e.pointerType!=="mouse"){return}
       if(e.buttons&2||e.shiftKey){goal.az=clamp(goal.az+dx*.25,-70,70);goal.el=clamp(goal.el+dy*.18,22,74);cur.az=goal.az;cur.el=goal.el}
       else{const a=ground(...q),b=ground(...p);if(a&&b){goal.x+=a[0]-b[0];goal.y+=a[1]-b[1];limit();cur.x=goal.x;cur.y=goal.y}}
       ptr.set(e.pointerId,p)}
     else if(ptr.size===2){const other=[...ptr].find(([k])=>k!==e.pointerId)[1],D=Math.hypot(p[0]-other[0],p[1]-other[1]),D0=Math.hypot(q[0]-other[0],q[1]-other[1])||1,an=Math.atan2(p[1]-other[1],p[0]-other[0]),a0=Math.atan2(q[1]-other[1],q[0]-other[0]);moved+=9;const c=[(p[0]+other[0])/2,(p[1]+other[1])/2],g=ground(...c);zoom(D0/D,g,true);let da=(an-a0)*180/Math.PI;if(da>180)da-=360;if(da<-180)da+=360;goal.az=clamp(goal.az+da*.8,-70,70);cur.az=goal.az;ptr.set(e.pointerId,p)}
-    ask()};
-  function zoom(f,g,now){const d0=goal.d;goal.d*=f;limit();const k=1-goal.d/d0;if(g&&k>0){goal.x+=(g[0]-goal.x)*k;goal.y+=(g[1]-goal.y)*k}limit();if(Math.abs(goal.az)<71)goal.el=elOf(goal.d);if(now)Object.assign(cur,goal);ask()}
-  const up=e=>{if(!ptr.has(e.pointerId))return;const p=rel(e);ptr.delete(e.pointerId);canvas.classList.remove("drag");if(moved<6&&free&&o.onPick){const g=ground(...p);if(g){let best=-1,bd=1e9;map.towns.forEach((t,i)=>{const d=Math.hypot(g[0]-t.c[0]/100,g[1]-t.c[1]/100-1)/(t.R/100);if(d<bd){bd=d;best=i}});o.onPick(bd<1.15?best:inArea(...g))}}};
+    if(moved>=5)strayed=true;ask()};
+  function zoom(f,g,now){const d0=goal.d;goal.d*=f;limit();const k=1-goal.d/d0;if(g&&k>0){goal.x+=(g[0]-goal.x)*k;goal.y+=(g[1]-goal.y)*k}limit();if(Math.abs(goal.az)<71)goal.el=elOf(goal.d);if(now)Object.assign(cur,goal);strayed=true;ask()}
+  const up=e=>{if(!ptr.has(e.pointerId))return;const p=rel(e);ptr.delete(e.pointerId);canvas.classList.remove("drag");if(moved<6&&free&&o.onPick){const g=ground(...p);if(g){let best=-1,bd=1e9;map.towns.forEach((t,i)=>{const d=Math.hypot(g[0]-t.c[0]/100,g[1]-t.c[1]/100-1)/(t.R/100);if(d<bd){bd=d;best=i}});o.onPick(bd<1.15?best:inArea(...g),...p)}}};
   const wheel=e=>{if(!free)return;e.preventDefault();zoom(Math.exp(clamp(e.deltaY,-120,120)*(e.ctrlKey?.006:.0016)),ground(...rel(e)))};
   canvas.addEventListener("pointerdown",down);canvas.addEventListener("pointermove",move);canvas.addEventListener("pointerup",up);canvas.addEventListener("pointercancel",e=>{ptr.delete(e.pointerId);canvas.classList.remove("drag")});canvas.addEventListener("pointerleave",()=>o.onHover&&o.onHover(-1));canvas.addEventListener("wheel",wheel,{passive:false});canvas.addEventListener("contextmenu",e=>free&&e.preventDefault());
   // ---------- pictures: every frame while something moves, one picture at rest when the visitor wants no motion
@@ -224,7 +264,7 @@ export async function createWorld(canvas,o={}){
   function draw(dt){
     U.uT.value+=dt;const T=U.uT.value,k=1-Math.exp(-dt*(o.glide||4.2));
     if(still){Object.assign(cur,goal);night=nightGoal}
-    cur.d*=Math.exp(Math.log(goal.d/cur.d)*k);cur.x=lerp(cur.x,goal.x,k);cur.y=lerp(cur.y,goal.y,k);cur.az=lerp(cur.az,goal.az,k);cur.el=lerp(cur.el,goal.el,k);{const f=still?1:k,x=(pad.r-pad.l)/2,y=(pad.b-pad.t)/2;off=[lerp(off[0],x,f),lerp(off[1],y,f)]}night=Math.abs(nightGoal-night)<.004?nightGoal:lerp(night,nightGoal,1-Math.exp(-dt*3));U.uSel.value=lerp(U.uSel.value,selGoal,still?1:1-Math.exp(-dt*7));sky();
+    cur.d*=Math.exp(Math.log(goal.d/cur.d)*k);cur.x=lerp(cur.x,goal.x,k);cur.y=lerp(cur.y,goal.y,k);cur.az=lerp(cur.az,goal.az,k);cur.el=lerp(cur.el,goal.el,k);{const f=still?1:k,x=(pad.r-pad.l)/2,y=(pad.b-pad.t)/2;off=[lerp(off[0],x,f),lerp(off[1],y,f)]}night=Math.abs(nightGoal-night)<.004?nightGoal:lerp(night,nightGoal,1-Math.exp(-dt*3));U.uSel.value=lerp(U.uSel.value,selGoal,still?1:1-Math.exp(-dt*7));U.uPaint.value=lerp(U.uPaint.value,paintGoal,still?1:1-Math.exp(-dt*11));if(U.uPaint.value<.004&&!paintGoal)U.uPaint.value=0;sky();
     CC.forEach((c,i)=>{const x=((c[0]+T*.42*(1+.2*i%3)+230)%470)-230;cl.P.array[i*4]=x;U.uCloud.value[i].set(x,c[1],c[2]*1.05,U.uCl.value*(1-U.uMix.value*.6))});cl.P.needsUpdate=true;U.uFar.value=.95*sm(150,460,cur.d);U.uCl.value=sm(170,420,cur.d)*(view&&view.clouds===0?0:.93);cl.m.visible=U.uCl.value>.01;
     if(view)run(still?0:dt);place();
     if(T<until&&!still){if(!dirty&&((T*30|0)%4===0))dirty=1;if(T-farT>.35)dirty=2}else if(until&&T>=until){until=0;dirty=2;const b=dying.length;dying=[];if(b)rebuild()}
@@ -241,14 +281,22 @@ export async function createWorld(canvas,o={}){
   document.addEventListener("visibilitychange",()=>{alive=!document.hidden;last=0;if(alive)ask()});
   canvas.addEventListener("webglcontextlost",e=>{e.preventDefault();stopped=true;o.onLost&&o.onLost()});
   const v=new Vector3();
-  const api={map,set,home,visit,zoom,cur,goal,info:()=>R.info.render,get ratio(){return ratio},
+  const api={map,set,home,visit,zoom,cur,goal,info:()=>R.info.render,get strayed(){return strayed},get ratio(){return ratio},
     size,pad(p,now){pad={...pad,...p};if(now)off=[(pad.r-pad.l)/2,(pad.b-pad.t)/2];ask()},free(x){free=x;canvas.style.touchAction=x?"none":""},still(x){still=x;last=0;ask()},stop(x){stopped=x;last=0;if(!x)ask()},
     night(x,now){nightGoal=x?1:0;if(now)night=nightGoal;ask()},swing(d){swing=d&&!still?{t:U.uT.value,d}:null},
     select(i){if(i>=0){if(i!==sel)outline(i);selGoal=1}else selGoal=0;sel=i;ask()},
     clouds(x){U.uCl.value=x},
+    // while something is carried: which areas can have it and how well it stands there (levels 0 to 1, below zero: not possible), and the one below the hand
+    paint(L){if(L){areaMap();U.uLev.value.set(L);U.uHov.value=-1}paintGoal=L?1:0;ask()},hover(i){U.uHov.value=i;ask()},
+    at(px,py,ok,reach){const g=ground(px,py);return g?{a:nearest(g[0],g[1],ok,reach),x:g[0],y:g[1]}:{a:-1}},
+    hold,holdAt(px,py){if(!held)return;const g=ground(px,py);held.on=!!g;if(g){held.gx=g[0];held.gy=g[1];if(held.new){held.x=g[0];held.y=g[1];held.new=false}}ask()},
+    // the hand opens: the thing goes to the place that begins with key (of the last set), or to the town, or it is put back
+    letGo(a,key){if(!held)return;held.end=true;if(a===undefined||a<0){held.on=false;ask();return}let t=null;if(key)for(const[k,x]of items)if(k.startsWith(key)&&x.t1<0){t=x;if(!held.first)break}const c=map.towns[a].c;held.to=t?{x:t.x,y:t.y,z:t.z,s:t.s}:{x:c[0]/100,y:c[1]/100,z:1,s:.4};ask()},
+    get folk(){return folk.length},get works(){return works.length},
     town(i){const t=map.towns[i],a=view?view.areas[i].age:0;v.set(t.c[0]/100,t.c[1]/100+2.2,1.5+[1.5,1.8,2.4,2.4,3,3.4,4][a]).project(cam);return[(v.x*.5+.5)*W,(.5-v.y*.5)*Ht,v.z<1]},
     project(x,y,z){v.set(x,y,z).project(cam);return[(v.x*.5+.5)*W,(.5-v.y*.5)*Ht]},
     step(dt,n=1){for(let i=0;i<n;i++)draw(dt)},get puffs(){return smG.instanceCount},smS,smQ,renderer:R,U};
+  if(DEBUG)api.heldInfo=()=>held&&{k:held.k,on:held.on,x:held.x,y:held.y,big:held.big,P:held.P.map(q=>[q.m,!!lists['h$'+q.m],lists['h$'+q.m]?.c,lists['h$'+q.m]?.cap,lists['h$'+q.m]?.m.visible])};
   if(DEBUG)api.put=out=>{view=view||{links:[],t:0,areas:[]};view={...view,links:[]};items.clear();plotI.clear();src=[];glows=[];moving=[];out.forEach((x,i)=>items.set("d"+i,{key:"d"+i,z:0,s:1,a:0,A:WHITE,B:WHITE,t:13,seed:.5,t0:-9,t1:0,...x}));for(const x of out)if(x.smoke)src.push({m:x.m,x:x.x,y:x.y,z:0,a:x.a||0,s:x.s||1,p:x.smoke,d:x.dark||0});rebuild()},api.models=H.models;
   home(true);return api;
 }
