@@ -43,7 +43,7 @@ export function compose(map,view,small){
         const m=pick.slice(1),[x,y,z]=loc(b,0,0),wide=["factory","hall","hallpv"].includes(m),a=tw.a/1000+(wide?(rand(sd,9)<.5?0:Math.PI):qa);
         if(wide){const[x1,y1]=loc(b,0,.42);put(kp+"b",m,x1,y1,z,.98,a,wall(0),roof(0),i,rand(sd,3));const[x2,y2]=loc(b,-.7,-.95);put(kp+"b2",age<3?"workshop":age<6?"tanks":"battery",x2,y2,z,age<3?.8:.62,tw.a/1000,wall(1),roof(1),i,rand(sd,4))}
         else put(kp+"b",m,x,y,z,m==="farm"?1:.98,a,wall(0),roof(0),i,rand(sd,3));
-        if(SMOKY[m]&&v.stack>0)smoke.push({m,x,y,z,a,s:.98,p:v.stack*SMOKY[m],d:v.stackd,w:[x,y]});
+        if(SMOKY[m]&&v.stack>0)smoke.push({i,m,x,y,z,a,s:.98,p:v.stack*SMOKY[m],d:v.stackd,w:[x,y]});
         if(m==="farm")for(let j=0;j<2;j++){const[x3,y3,z3]=loc(b,-1.1+2.2*j,-1.05+rand(sd,j)*.5);put(kp+"t"+j,"tree1",x3,y3,z3,1,0,WHITE,WHITE,i,rand(sd,j+20))}
         continue}
       if(pick[0]==="="&&full){for(let j=0;j<2;j++){const[x,y,z]=loc(b,0,j?.66:-.60);put(kp+"b"+j,pick.slice(1),x,y,z,.98,tw.a/1000,wall(j),roof(j),i,rand(sd,j+3))}for(let j=0;j<4;j++){const[x3,y3,z3]=loc(b,-1+j*.66,.05);put(kp+"t"+j,"tree1",x3,y3,z3,.85,0,WHITE,WHITE,i,rand(sd,j))}continue}
@@ -51,8 +51,8 @@ export function compose(map,view,small){
         if(!(b[4]>>e&1))continue;let m=opt[Math.floor(rand(sd,e*11+ag*3+2)*opt.length)].replace(/^[+=]/,"");if(["block","terrace","farm","factory","hall","hallpv","slab"].includes(m))m=zn===4?(ag<3?"workshop":"silo"):opt.find(o=>!/^[+=.]/.test(o))||"house1";
         const j0=ag===0?.22:.05,[x,y,z]=loc(b,C4[e][0]+(rand(sd,e+30)-.5)*j0,C4[e][1]+(rand(sd,e+34)-.5)*j0),turn=ag===0?(rand(sd,e+50)-.5)*1.1:0,a=tw.a/1000+(e<2?0:Math.PI)+turn;
         if(m==="."){for(let j=0;j<(small?1:3);j++)put(kp+e+"g"+j,rand(sd,j+e*5)<.5?"tree1":"tree2",x+(rand(sd,j+e*9+90)-.5)*.9,y+(rand(sd,j+e*9+95)-.5)*.9,z,.85+.4*rand(sd,j+70),0,WHITE,WHITE,i,rand(sd,j+71));continue}
-        put(kp+e,m,x,y,z,ag===0?1.04:.98,a,wall(e),roof(e),i,rand(sd,e+13));if(SMOKY[m]&&v.stack>0)smoke.push({m,x,y,z,a,s:.98,p:v.stack*SMOKY[m],d:v.stackd});
-        if(e===0&&v.hearth>0&&ag<5&&(k&1)===0)smoke.push({x:x+.15*c,y:y+.15*s,z:z+[.82,.95,1.45,1.3,1.3][ag],r:.055,p:v.hearth,d:v.hearthd});
+        put(kp+e,m,x,y,z,ag===0?1.04:.98,a,wall(e),roof(e),i,rand(sd,e+13));if(SMOKY[m]&&v.stack>0)smoke.push({i,m,x,y,z,a,s:.98,p:v.stack*SMOKY[m],d:v.stackd});
+        if(e===0&&v.hearth>0&&ag<5&&(k&1)===0)smoke.push({i,x:x+.15*c,y:y+.15*s,z:z+[.82,.95,1.45,1.3,1.3][ag],r:.055,p:v.hearth,d:v.hearthd});
         if(!small&&(age===0||age>4||(e===1&&zn>1))){const[x3,y3,z3]=loc(b,C4[e][0]*1.86,C4[e][1]*1.86);put(kp+e+"t",age===0?"tree2":"tree1",x3,y3,z3,.62+.3*rand(sd,e+44),0,WHITE,WHITE,i,rand(sd,e+45))}
       }
     }
@@ -65,10 +65,10 @@ export function compose(map,view,small){
     H(tw.jetty,"jetty",1);
     tw.moor.forEach((p,j)=>{const t=view.t,m=j===2&&t>3?"ferry":t<3?"sailship":t<10?"steamship":rand(S0+view.t*3,j)<view.green?"greenship":"cargo",f=tw.front;put(`moor${i}.${j}`,m,p[0]/100+f[0]*(m==="cargo"||m==="greenship"?.12:0),p[1]/100+f[1]*(m==="cargo"||m==="greenship"?.12:0),0,1,p[2]/1000+(rand(S0,j+4)<.5?0:Math.PI),WHITE,WHITE,i,.5)});
     // farms of the country
-    tw.s.H.forEach((p,j)=>{const x=p[0]/100,y=p[1]/100,z=p[2]/100,a=p[3]/1000;put(`f${i}.${j}`,"farm",x,y,z,.95,a,WALL[0][j%5],WHITE,i,rand(S0,j+90));if(age>3)put(`fs${i}.${j}`,"silo",x+1.35,y+.3,z,.6,a,WHITE,WHITE,i);for(let q=0;q<(small?2:4);q++)put(`ft${i}.${j}.${q}`,"tree1",x-1.3+rand(S0+j,q)*.4,y-.9+q*.55,z,1.15,0,WHITE,WHITE,i,rand(S0+j,q+9))});
+    tw.s.H.forEach((p,j)=>{const x=p[0]/100,y=p[1]/100,z=p[2]/100,a=p[3]/1000;put(`f${i}.${j}`,"farm",x,y,z,.95,a,WALL[0][j%3],age>1&&rand(S0,j+77)<.18+age*.12?ROOF[1][j%3?0:1]:WHITE,i,rand(S0,j+90));if(age>3)put(`fs${i}.${j}`,"silo",x+1.35,y+.3,z,.6,a,WHITE,WHITE,i);for(let q=0;q<(small?2:4);q++)put(`ft${i}.${j}.${q}`,"tree1",x-1.3+rand(S0+j,q)*.4,y-.9+q*.55,z,1.15,0,WHITE,WHITE,i,rand(S0+j,q+9))});
     // plants
     const at=(L,j)=>{const p=L[j];return p&&[p[0]/100,p[1]/100,(p[2]??0)/100,(p[3]??0)/1000]};
-    const one=(kind,m,L,j,sc,burn=0,dark=0)=>{const p=at(L,j);if(!p)return;put(`${kind}${i}.${j}`,m,p[0],p[1],p[2],sc,p[3],WALL[1][3],WHITE,i,rand(S0,j));if(burn>0)smoke.push({m,x:p[0],y:p[1],z:p[2],a:p[3],s:sc,p:burn,d:dark});return p};
+    const one=(kind,m,L,j,sc,burn=0,dark=0)=>{const p=at(L,j);if(!p)return;put(`${kind}${i}.${j}`,m,p[0],p[1],p[2],sc,p[3],WALL[1][3],WHITE,i,rand(S0,j));if(burn>0)smoke.push({i,m,x:p[0],y:p[1],z:p[2],a:p[3],s:sc,p:burn,d:dark});return p};
     const K=v.k,sl=tw.s;
     for(const[kind,j0]of[["coal",0],["gasst",1],["woodst",2],["oilst",3]]){const q=K[kind];if(!q)continue;const[cnt,sc,old]=q;for(let j=0;j<cnt;j++)one(kind,old?"power1":kind,sl.S,j0+4*j,old?sc*1.05:sc,(v.burn[kind]||0)*SMOKY[kind],{coal:.62,oilst:.55,gasst:.08,woodst:.18}[kind])}
     for(const[kind,j0,st]of[["electro",0,7],["efuel",1,7],["battery",2,7],["ammonia",3,0],["h2st",4,0],["capture",5,0],["dac",6,0]]){const q=K[kind];if(!q)continue;for(let j=0;j<Math.min(q[0],st?2:1);j++)one(kind,kind,sl.X,j0+j*st,q[1])}

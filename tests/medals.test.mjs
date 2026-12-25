@@ -52,7 +52,7 @@ test("the cabinet keeps what was won first and lets nothing else in", () => {
 test("the page shows the same medals and rules as the game", () => {
   const i = page.indexOf('id="medals"'), part = page.slice(i, page.indexOf("</section>", i)); assert.ok(i > 0); let last = 0;
   for (const [, , name, rule] of MEDALS) { const j = part.indexOf(`<b>${name}</b><span>${rule}</span>`); assert.ok(j > last, name); last = j; } assert.equal(part.split('class="g-mdl"').length, 16);
-  assert.match(page, /no coal means less than 0\.05 TWh in a year/); assert.match(read("assets/js/game/medals.js"), /NONE=\.05;/); assert.match(page, /your figure and your medals are kept there/);
+  assert.match(page, /no coal means less than 0\.05 TWh in a year/); assert.match(read("assets/js/game/medals.js"), /NONE=\.05;/); assert.match(page, /your figure, your medals and the speed of the clock are kept there/);
 });
 
 test("the foreman's steps come one after the other, wait while something is under way, and end for good", async () => {

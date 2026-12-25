@@ -25,7 +25,7 @@ export function createPlay(o){
   const{app,stage,dock,small,calm,say,dlg}=o,all=make("lv-all"),top=make("lv-top",D.bar(),"header"),side=make("lv-side",'<div class="lv-al"></div><div class="lv lv-or"></div>'),card=make("lv lv-card","","section"),tools=make("lv-tools"),note=make("lv lv-note"),cer=make("lv-cer"),cue=make("g-cue");
   top.setAttribute("aria-label","State of the game");card.setAttribute("aria-label","Town");card.hidden=note.hidden=cer.hidden=cue.hidden=true;cue.setAttribute("aria-hidden","true");all.append(top,side,card,tools,note,cer,cue);app.append(all);app.classList.add("live");
   const T=n=>top.querySelector(`[data-k="${n}"]`),alerts=side.firstChild,list=side.lastChild;
-  let L=null,m=null,marks={},rival={},speed=+get(SPEED,1)||1,paused=false,pick=-1,raf=0,last=0,textAt=0,mapAt=0,slowAt=0,cheap="",deep="",drawn=-1,seenRev=-1,age=0,over=false,late=null,pressed=false,winId="",mendOf="",mendIs=null,dear=-1,tip=+get(TIPS,0)||0,tipAt=0,news=-1,worker=null,gone=false;
+  let L=null,m=null,marks={},spots={},rival={},speed=+get(SPEED,1)||1,paused=false,pick=-1,raf=0,last=0,textAt=0,mapAt=0,slowAt=0,cheap="",deep="",drawn=-1,seenRev=-1,age=0,over=false,late=null,pressed=false,winId="",mendOf="",mendIs=null,dear=-1,tip=+get(TIPS,0)||0,tipAt=0,news=-1,worker=null,gone=false;
   // ---------- the state for the rest of the page: what is planned and what stands (state.js)
   function sync(){if(L.rev===seenRev&&g.S===L.S)return false;seenRev=L.rev;g.S=L.S;g.P=L.P;g.R=L.all;g.last=L.all.last;return true}
   const now=()=>L.year,running=()=>!!L&&!over&&!paused&&!dlg.open&&stage.map;
@@ -46,13 +46,13 @@ export function createPlay(o){
   }
   const log=s=>{g.power.push(s.last.power);g.gas.push(s.last.co2);g.stars.push(check(s,g.path));g.facts.push(facts(s,g.path,false))};
   function create(S,v){
-    L=createLive({S,home:m.home,towns:v?v.towns:null,marks:v?v.marks:0,library:v?v.library:null,waiting:v?v.waiting:[],habit:v&&v.habit!==undefined?v.habit:1,age:era,on:hear});for(const k of M.old(L.S,L.joined))if(marks[k]===undefined)marks[k]=0;
+    L=createLive({S,home:m.home,towns:v?v.towns:null,marks:v?v.marks:0,library:v?v.library:null,waiting:v?v.waiting:[],habit:v&&v.habit!==undefined?v.habit:1,age:era,on:hear});for(const k of M.old(L.S,L.joined))if(marks[k]===undefined)marks[k]=0;for(const k of M.KEYS.filter(k=>marks[k]>0&&spots[k]===undefined).sort((a,b)=>marks[a]-marks[b]))spots[k]=M.spot(spots,L.joined,m.home);
     g.join=L.joined;g.guest=no;age=era(L.S.t,L.now.last.known);g.at=-1;for(const w of ROLES)rival[w]={log:[],marks:{},told:{},on:false,was:v&&v.foes&&v.foes[w]||null};ask();sync();dock.shelf("people");dock.fresh();frameAll(false);realm(true);repaint(true);if(!raf)raf=requestAnimationFrame(loop);tipAt=performance.now()+900;
     const mine=L;stage.live().then(x=>{if(!x||gone||L!==mine||x.flat)return;realm(true);frameAll(true);repaint(true)});              // the 3D map can come later than the game
     say(`${year()}. The clock runs.`);
   }
   function again(k){                                                      // a game that was left goes on from the beginning of its decade
-    const x=k.l;m={home:x.home,from:x.from,id:x.id};marks=x.marks||{};let s=E.start(0);for(const t of C.split(k.g).turns){g.turns.push(t);g.said.push(-1);s=E.step(s,C.decodeTurn(s,t));log(s)}
+    const x=k.l;m={home:x.home,from:x.from,id:x.id};marks=x.marks||{};spots=x.spots||{};let s=E.start(0);for(const t of C.split(k.g).turns){g.turns.push(t);g.said.push(-1);s=E.step(s,C.decodeTurn(s,t));log(s)}
     app.classList.remove("pick");create(s,{...x.save,habit:x.habit,foes:x.foes});paused=true;repaint(true);tell(`${D.tok("book")}<span><b>Welcome back to ${year()}.</b> The clock stands still. Press the button, or the space bar, when you are ready.</span>`,9000);
   }
   const year=()=>Math.floor(Math.min(2049,now())+1e-6);
@@ -61,10 +61,13 @@ export function createPlay(o){
     if(gone)return;raf=requestAnimationFrame(loop);const dt=Math.min(.1,Math.max(0,t-last)/1000);last=t;if(!L||over)return;
     if(running()){L.tick(dt*speed*(dock.busy||dock.armed||!card.hidden?SLOW:1)/SEC,1);if(over)return}
     if(sync()){textAt=0;mapAt=Math.min(mapAt,t-900)}
-    if(!calm()||t-slowAt>900){slowAt=t;crews()}if(t-textAt>240){textAt=t;text()}if(t-mapAt>1200){mapAt=t;picture()}if(tip<END&&t>tipAt)hint(t);
+    if(!calm()||t-slowAt>900){slowAt=t;crews();stones()}if(t-textAt>240){textAt=t;text()}if(t-mapAt>1200){mapAt=t;picture()}if(tip<END&&t>tipAt)hint(t);
   }
   const ROAD=(a,b)=>{const r=Math.min(L.S.r[a],L.S.r[b]);return r>=2?2:r};
   function crews(){if(!stage.map?.crews)return;const Y=now();stage.map.crews(L.crews.map(c=>({id:c.id,a:c.from,b:c.state==="go"?c.to:c.at,f:c.state==="go"?Math.min(1,(Y-c.t0)/Math.max(1e-6,c.t1-c.t0)):1,state:c.state==="wait"?"idle":c.state,kind:c.state==="go"?ROAD(c.from,c.to):0})))}
+  // gold for a landmark that the player reached first, silver when an adviser was there before
+  const early=(w,k)=>{const r=rival[w],y=r.marks[k]??r.was?.marks?.[k];return y>0&&y<marks[k]-1e-9};
+  function stones(){if(stage.map?.marks)stage.map.marks(Object.keys(spots).map(k=>({a:spots[k],k,first:!ROLES.some(w=>early(w,k))})))}
   const realm=x=>{if(stage.map?.realm)stage.map.realm(L.joined,x)};
   // the towns and plants on the map are drawn again only when something that one can see has changed
   const seen=v=>JSON.stringify([v.t,v.links,v.store,v.areas.map(a=>[a.age,a.k,a.rail,a.cars,a.net,Math.round(a.light*4),Math.round(a.hearth*4),a.stack>0])]);
@@ -128,8 +131,8 @@ export function createPlay(o){
   }
   function reach(R){                                                      // landmarks that stand now
     for(const k of M.reached(M.facts(L.S,L.joined,R?null:L.stand(),R),marks)){
-      const Y=marks[k]=+now().toFixed(1),x=M.MARKS.find(y=>y[0]===k),was=ROLES.filter(w=>rival[w].marks[k]>0&&rival[w].marks[k]<Y).sort((p,q)=>rival[p].marks[k]-rival[q].marks[k])[0],n=L.crews.length;L.hire();const more=L.crews.length>n;
-      tell(`${D.tok("laurel","big")}<span><b>Landmark: ${x[2]}.</b> ${was?`The ${was} was there in ${Math.floor(rival[was].marks[k])}${more?", but one more crew is yours":""}.`:`You are the first: ${M.POINTS} points${more?" and one more crew":""}.`}</span>`,4600,"gold");
+      const Y=marks[k]=+now().toFixed(1),at=spots[k]=M.spot(spots,L.joined,m.home),x=M.MARKS.find(y=>y[0]===k),was=ROLES.filter(w=>rival[w].marks[k]>0&&rival[w].marks[k]<Y).sort((p,q)=>rival[p].marks[k]-rival[q].marks[k])[0],n=L.crews.length;L.hire();const more=L.crews.length>n;
+      tell(`${D.tok("laurel","big")}<span><b>Landmark: ${x[2]}.</b> ${was?`The ${was} was there in ${Math.floor(rival[was].marks[k])}${more?", but one more crew is yours":""}.`:`You are the first: ${M.POINTS} points${more?" and one more crew":""}.`} It stands beside ${AREA[at]} now.</span>`,5200,"gold");
     }
   }
   function turn(d){
@@ -138,7 +141,7 @@ export function createPlay(o){
     if(d.end){over=true;save();last1();return}const w=war(d.S.t);if(w)tell(`${D.tok("cloud")}<span>${esc(w)}</span>`,5600);
     news=-1;save();ask();dock.fresh();
   }
-  const save=()=>{const t=L.S.t-m.from,foes={};for(const w of ROLES){const r=rival[w],x=r.log[t-1];foes[w]=x?{stars:x.stars,deg:x.deg,marks:Object.fromEntries(Object.entries(r.marks).filter(([,y])=>y<=1850+10*L.S.t))}:r.was}o.save({home:m.home,from:m.from,id:m.id,marks,habit:L.habit,save:L.save(),foes})};
+  const save=()=>{const t=L.S.t-m.from,foes={};for(const w of ROLES){const r=rival[w],x=r.log[t-1];foes[w]=x?{stars:x.stars,deg:x.deg,marks:Object.fromEntries(Object.entries(r.marks).filter(([,y])=>y<=1850+10*L.S.t))}:r.was}o.save({home:m.home,from:m.from,id:m.id,marks,spots,habit:L.habit,save:L.save(),foes})};
   function what(Y){                                                       // in the middle of the years: what really happened then; and a new age
     const x=era(L.S.t,L.now.last.known);if(x>age){age=x;ceremony();dock.fresh()}
     const R=L.now.last;if(dear!==L.S.t&&R.f<.97&&L.y>1&&!till){dear=L.S.t;tell(`${F.face("treasurer","sad")}<span><b>Too dear.</b> Energy costs ${eur(R.short)} more in these ten years than the towns can pay, so everybody gets only ${pct(R.f)} of what they need. Look for cheaper ways.</span>`,6200)}
@@ -157,7 +160,7 @@ export function createPlay(o){
     if(small()){dock.gone();dock.disarm()}town(true);card.hidden=false;const b=card.querySelector(".bd");if(b)b.scrollTop=0;pads();if(small()&&stage.map?.visit)stage.near(a,2.1);dock.fresh();say(card.querySelector(".hd").textContent);
   }
   // ---------- windows. The clock stands still while one is open
-  const LOW={library:()=>D.library(L),marks:()=>D.landmarks({mine:marks,others:Object.fromEntries(ROLES.map(w=>[w,rival[w].marks])),facts:M.facts(L.S,L.joined,L.stand(),L.all.last),year:now()}),rank:()=>D.ranking(rows(),over),ages:()=>D.ages(age),orders:()=>why("crews"),crews:()=>why("crews"),money:()=>why("money"),power:()=>why("power")};
+  const LOW={library:()=>D.library(L),marks:()=>D.landmarks({mine:marks,spots,others:Object.fromEntries(ROLES.map(w=>[w,rival[w].marks])),facts:M.facts(L.S,L.joined,L.stand(),L.all.last),year:now()}),rank:()=>D.ranking(rows(),over),ages:()=>D.ages(age),orders:()=>why("crews"),crews:()=>why("crews"),money:()=>why("money"),power:()=>why("power")};
   function why(k){const R=L.all.last,[need,cover]=share(R),purse=R.purse*L.own;return D.why[k](L,{money:L.money,flow:L.flow,purse,short:R.short,f:R.f,runs:Math.max(0,purse-10*L.flow),need,cover,list:L.orders.length?`<h3>Orders</h3>${D.orders(L.orders,99)}`:""})}
   function win(k){winId=k;o.show(LOW[k](),"lv"+(["library","marks"].includes(k)?" wide":""));if(k==="power")o.chart("power",dlg.querySelector(".g-chs"));if(k==="rank")for(const e of dlg.querySelectorAll(".lv-ra .lv-p i"))e.style.transition="none"}
   function refill(){                                                      // the open window after a choice in it: the same place, the same focus
@@ -191,7 +194,7 @@ export function createPlay(o){
     if(small()){const t=top.offsetHeight+14;stage.pad({l:0,r:0,t:pick>=0?66:t,b:!card.hidden?card.offsetHeight+8:pick>=0?210:168},soft===true)}
     else{const up=h>w&&!card.hidden;stage.pad({l:w>1100&&pick<0?262:10,r:card.hidden||up?10:card.offsetWidth+22,t:up&&pick>=0?card.offsetTop+card.offsetHeight+10:top.offsetHeight+22,b:pick>=0?24:dock.el.offsetHeight+22},soft===true)}
   }
-  function repaint(all){picture(true);textAt=0;text();pads();if(all)crews()}
+  function repaint(all){picture(true);textAt=0;text();pads();if(all){crews();stones()}}
   // ---------- what the buttons do
   const ACT={
     pause(){paused=!paused;textAt=0;text();say(paused?"The clock stands still.":"The clock runs.");did(5)},speed(v){speed=+v;keep(SPEED,v);paused=false;text();say(`${v} times.`);did(5)},faster(){if(paused){paused=false;text();return}ACT.speed({1:2,2:4,4:1}[speed])},

@@ -3,6 +3,7 @@
 // From the age of electricity on they need all 13 towns in the network.
 import * as E from "./engine.js";
 import {K,ALL} from "./policy.js";
+import {far} from "./live.js";
 const {A}=E,all=(x,f)=>x.joined.every((j,a)=>j&&f(a)),many=(x,f)=>ALL.filter(a=>x.joined[a]&&f(a)).length;
 export const POINTS=3,FOREST=.05*43038;                                      // km2: a twentieth of Denmark
 // key, picture, name, what it takes, the test. The tests with R look at the results of ten years, the others at what stands today
@@ -36,5 +37,7 @@ export const reached=(x,have={})=>MARKS.filter(m=>have[m[0]]===undefined&&m[4](x
 export const old=(S,joined)=>S.t?reached(facts(S,joined,null,S.last)):[];
 // the year in which the real Denmark has them, at the end of the ten years in which it happens
 export function real(states){const o={},joined=new Uint8Array(A).fill(1);for(const s of states)for(const k of reached(facts(s,joined,null,s.last),o))o[k]=1850+10*s.t;return o}
+// beside which town the next landmark stands: first the home town, then the nearest one of the network that has none; no town gets a second before all have one. spots: {key: town} of those that stand
+export function spot(spots,joined,home){const n=new Array(A).fill(0);for(const k in spots)n[spots[k]]++;let b=home;for(const a of[...ALL].sort((x,y)=>far(home,x)-far(home,y)))if(joined[a]&&n[a]<n[b])b=a;return b}
 // points of a game: a star is one, a landmark three. A landmark counts for everyone who is there first or in the same year
 export const points=(stars,mine,others)=>stars+POINTS*KEYS.filter(k=>mine[k]!==undefined&&mine[k]>0&&others.every(o=>o[k]===undefined||mine[k]<=o[k]+1e-9)).length;

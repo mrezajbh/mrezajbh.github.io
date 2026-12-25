@@ -12,6 +12,9 @@ import {live} from "../assets/js/game/rivals.js";
 import {ROLES} from "../assets/js/game/council.js";
 import {g, era, ALL, KINDS} from "../assets/js/game/state.js";
 import {study} from "../tools/game/learn.mjs";
+import {things, STATUE} from "../src/world/things.js";
+import {readFileSync} from "node:fs";
+import {gunzipSync} from "node:zlib";
 const {A, N, NK, TICKS} = E, near = (a, b, e = 1e-9) => Math.abs(a - b) <= e * Math.max(1, Math.abs(a), Math.abs(b));
 const real = t => { let s = E.start(); while (s.t < t) s = E.step(s, H.history(s)); return s; }, key = s => JSON.stringify([s.deg, s.wel, [...s.clock], [...s.built], s.last.co2, s.last.ask]);
 const dice = n => () => (n = Math.imul(n ^ n >>> 15, 0x2c1b3c6d) + 0x9e3779b9 | 0, ((n ^ n >>> 13) >>> 0) / 2 ** 32);
@@ -97,6 +100,17 @@ test("landmarks: what the real Denmark reached, who gets the points, and what st
   assert.equal(M.points(7, {rail: 1870}, [{rail: 1870}, {}, {}]), 10); assert.equal(M.points(7, {rail: 1871}, [{rail: 1870}, {}, {}]), 7); assert.equal(M.points(7, {rail: 0}, [{}, {}, {}]), 7); assert.equal(M.points(7, {}, [{rail: 1870}]), 7);
   const all = new Uint8Array(A).fill(1); assert.deepEqual(M.old(real(0), all), []); assert.ok(M.old(real(17), all).includes("sea")); assert.ok(!M.old(real(17), all).includes("zero"));
   const {marks, L} = game({home: 8, from: 0}, {seed: 9, orders: .4}); assert.ok(Object.keys(marks).length >= 1); assert.equal(L.crews.length, Math.min(C.HANDS, L.count + Object.keys(marks).length));
+});
+
+test("every landmark has its figure, and the figures spread over the towns of the player", () => {
+  const bin = gunzipSync(readFileSync(new URL("../assets/models/denmark-2.bin", import.meta.url))), H = JSON.parse(bin.subarray(4, 4 + bin.readUInt32LE(0)).toString()), have = new Set(Object.keys(H.models)), none = () => {};
+  things({make: n => have.add(n), box: none, round: none, tube: none, rod: none, face: none, lean: none, hue: () => 0}); assert.ok(have.has("plinth"));
+  assert.deepEqual(Object.keys(STATUE).sort(), M.KEYS.slice().sort()); for (const k in STATUE) for (const [n] of STATUE[k]) assert.ok(have.has(n), `${k}: ${n}`);
+  for (const home of ALL) {
+    const joined = new Uint8Array(A), J = V.joinedAt(home), spots = {}; for (const a of J) joined[a] = 1;
+    const at = M.KEYS.slice(0, 4).map(k => spots[k] = M.spot(spots, joined, home)); assert.equal(at[0], home); assert.deepEqual(at.slice(0, 3).sort(), J.slice().sort()); assert.equal(at[3], home);
+    joined.fill(1); for (const k of M.KEYS.slice(4)) spots[k] = M.spot(spots, joined, home); const n = ALL.map(a => Object.values(spots).filter(x => x === a).length); assert.deepEqual([Math.min(...n), Math.max(...n)], [1, 2]);
+  }
 });
 
 test("a game that was left goes on from the beginning of its ten years", () => {
