@@ -8,6 +8,7 @@ import {kit} from "./kit.js";
 import {figures,sizeOf,walkers,placeOf,anybody,HANDS} from "./folk.js";
 import {createCrowd,createHero,STAND,WALK,WORK,CHEER,DIG,WAVE,RIDE,CYCLE} from "./crowd.js";
 import {vehicles,lanesOf,fleetOf,drive} from "./drive.js";
+import {docks,shipOf,dockers} from "./port.js";
 import {things,STATUE} from "./things.js";
 import {createRealm,createRoutes,RW,RH} from "./realm.js";
 const asset=p=>new URL("../../"+p,import.meta.url).href;
@@ -37,7 +38,7 @@ const SWELL=[[0,0,.95],[0,0,.95],[0,0,.95],[0,0,.95],[-1,0,.95],[2,2,.95],[-1,1.
 const CC=[[-150,150,9],[-95,-150,8],[60,150,8],[175,40,9],[70,-20,6.5],[-10,-155,8],[-170,20,8]];                    // the clouds: place and size
 
 export async function createWorld(canvas,o={}){
-  const small=!!o.small,[{H,A},mask,base,sea]=await Promise.all([readMap(),picture("mask"),picture("base"),picture("sea")]);{const k=kit(H,A);figures(k);things(k);vehicles(k);k.done()}
+  const small=!!o.small,[{H,A},mask,base,sea]=await Promise.all([readMap(),picture("mask"),picture("base"),picture("sea")]);{const k=kit(H,A);figures(k);things(k);vehicles(k);docks(k);k.done()}
   const R=new WebGLRenderer({canvas,antialias:true,alpha:false,powerPreference:"high-performance",stencil:false});R.outputColorSpace=LinearSRGBColorSpace;R.autoClear=true;R.setClearColor(0x9fc4d6,1);R.info.autoReset=true;R.sortObjects=true;
   const gl=R.getContext(),map={...H.map,hub:{}};for(const k in H.models)if(H.models[k].hub)map.hub[k]=H.models[k].hub;map.ccs=[[-118,96],[-150,30],[-96,150]];
   const v3=a=>new Vector3(...a),U={uT:{value:0},uMix:{value:o.night?1:0},uPx:{value:1},uSun:{value:v3(DAY.sun).normalize()},uSunC:{value:v3(DAY.sunC)},uSkyC:{value:v3(DAY.sky)},uGndC:{value:v3(DAY.gnd)},uHaze:{value:v3(DAY.haze)},uEye:{value:new Vector3()},uFog:{value:new Vector2(300,900)},uShF:{value:new Matrix4()},uShN:{value:new Matrix4()},uShP:{value:new Vector4(1/2048,0,.0009,.12)},uMapF:{value:null},uMapN:{value:null},uCloud:{value:CC.map(()=>new Vector4())},uVP:{value:new Matrix4()},uLight:{value:new Float32Array(14)},uRight:{value:new Vector3()},uUp:{value:new Vector3()},uWind:{value:new Vector2(.94,-.34)},
@@ -77,7 +78,7 @@ export async function createWorld(canvas,o={}){
   {const g=new BufferGeometry(),r=2600;g.setAttribute("position",new BufferAttribute(new Float32Array([-r,-r,0,r,-r,0,r,r,0,-r,r,0]),3));g.setIndex([0,1,2,0,2,3]);mesh(g,mat(S.SEAV,S.SEAF),2)}
   // ---------- models that stand on the map many times: one list for each kind
   const MP=n16(A["m.P"],3),MN=i8(A["m.N"],2),MC=new BufferAttribute(A["m.C"],1),MK=new BufferAttribute(A["m.K"],1),MS=n16(A["m.S"],1),MU=new BufferAttribute(A["m.U"],2),MI=A["m.I"];
-  const SPIN={sails:"0.75",blades:"1.15",vanes:"1.7",wheel:"0.9"},FL=new Set(["sailship","steamship","cargo","greenship","ferry","fishing"]),mats={};
+  const SPIN={sails:"0.75",blades:"1.15",vanes:"1.7",wheel:"0.9"},FL=new Set(["sailship","steamship","motorship","cargo","greenship","ferry","fishing"]),mats={};
   const matOf=n=>{const k=SPIN[n]?n:FL.has(n)?"float":"solid";return mats[k]||(mats[k]=[k==="solid"?{}:k==="float"?{FLOATS:1}:{ROTOR:SPIN[n],...(n==="wheel"?{WHEEL:1}:{})}].map(d=>[mat(S.MODELV,S.MODELF,{defines:d,side:DoubleSide}),depthM(d,S.MODELV)])[0])};
   const lists={};
   function list(n,cap,dyn){
@@ -85,7 +86,7 @@ export async function createWorld(canvas,o={}){
     const at=(k,a,c,norm)=>{const b=new InstancedBufferAttribute(a,c,norm);b.setUsage(DynamicDrawUsage);g.setAttribute(k,b);return b},l={n,cap,g,P:at("iP",new Float32Array(cap*4),4),R:at("iR",new Float32Array(cap*4),4),A:at("iA",new Uint8Array(cap*4),4,true),B:at("iB",new Uint8Array(cap*4),4,true),c:0};
     const[m,d]=n==="cloud"?[mat(S.MODELV,S.CLOUDF,pm),null]:matOf(n);l.m=mesh(g,m,n==="cloud"?9:0);if(d&&!FL.has(n)&&!dyn)l.d=mesh(g,d,0,Mesh,cast);g.instanceCount=0;return lists[n]=l;
   }
-  const BIG=new Set(["mill","sails","watermill","wheel","hydro","power1","coal","oilst","gasst","woodst","h2st","tower","towersea","blades","tower0","vanes","solar","battery","electro","efuel","ammonia","capture","dac","biogas","platform","sailship","steamship","cargo","greenship","ferry","fishing","tree1","tree2","pine","farm","nuclear","abroad","solheat","geo","soec","char"]);
+  const BIG=new Set(["mill","sails","watermill","wheel","hydro","power1","coal","oilst","gasst","woodst","h2st","tower","towersea","blades","tower0","vanes","solar","battery","electro","efuel","ammonia","capture","dac","biogas","platform","sailship","steamship","motorship","cargo","greenship","ferry","fishing","tree1","tree2","pine","farm","nuclear","abroad","solheat","geo","soec","char"]);
   const push=(l,x,y,z,s,a,t0,t1,CA,CB,t,seed)=>{if(BIG.has(l.n))t+=32;const i=l.c++;l.P.array.set([x,y,z,s],i*4);l.R.array.set([Math.cos(a),Math.sin(a),t0,t1],i*4);l.A.array.set([CA[0]*255,CA[1]*255,CA[2]*255,seed*255],i*4);l.B.array.set([CB[0]*255,CB[1]*255,CB[2]*255,t],i*4)};
   const SHARED=["position","aN","aC","aK","aS","aU"],drop=l=>{scene.remove(l.m);l.d&&cast.remove(l.d);l.g.setIndex(null);for(const k of SHARED)l.g.deleteAttribute(k);l.g.dispose()};      // the points of the models are shared: only the list itself goes
   const flush=l=>{l.g.instanceCount=l.c;for(const k of["P","R","A","B"])l[k].needsUpdate=true;l.m.visible=l.c>0;if(l.d)l.d.visible=l.c>0};
@@ -176,9 +177,9 @@ export async function createWorld(canvas,o={}){
   const path=(Q,z)=>{const L=[0];for(let i=1;i<Q.length;i++)L.push(L[i-1]+Math.hypot(Q[i][0]-Q[i-1][0],Q[i][1]-Q[i-1][1])/100);return{Q,L,len:L[L.length-1],z}},lanes=map.lanes.map(q=>path(q)),ports=map.port.map(q=>path(q.p)),rails=map.ways.map(w=>path(w.p,1));
   const spot=(p,s,off=0)=>{const L=p.L;s=clamp(s,0,p.len-.001);let a=0,b=L.length-1;while(b-a>1){const m=a+b>>1;if(L[m]<=s)a=m;else b=m}const q=p.Q[a],r=p.Q[a+1],f=(s-L[a])/(L[a+1]-L[a]||1),dx=r[0]-q[0],dy=r[1]-q[1],l=Math.hypot(dx,dy)||1;return[(q[0]+dx*f)/100-dy/l*off,(q[1]+dy*f)/100+dx/l*off,p.z?lerp(q[2],r[2],f)/100+.05:0,Math.atan2(dy,dx),q[3]]};
   function traffic(){
-    moving=[];const t=view.t,ship=j=>t<3?"sailship":t<10?"steamship":rand(j*7+t,3)<view.green?"greenship":"cargo";
+    moving=[];const t=view.t,ship=j=>shipOf(t,rand(j*7+t,3),view.green);
     lanes.forEach((p,i)=>{const n=Math.max(1,Math.round(p.len/(t<3?95:t<10?75:58)));for(let j=0;j<n;j++)moving.push({m:ship(i*31+j),p,s:p.len*(j+rand(i,j))/n,v:(rand(i,j+50)<.5?1:-1)*(t<3?.9:1.35),k:1.15,o:.9,sea:1})});
-    ports.forEach((p,i)=>{moving.push({m:i%3===1&&t>3?"ferry":t<3?"sailship":t<10?"steamship":"ferry",p,s:p.len*rand(i,8),v:1.1,k:.95,back:1,sea:1,o:.4});if(i%2===0)moving.push({m:t<8?"sailship":"fishing",p,s:p.len*rand(i,18),v:.7,k:t<8?.75:1.05,back:1,sea:1,o:-1})});
+    ports.forEach((p,i)=>{const K=map.towns[map.port[i].t].kai;moving.push({m:t>3&&(i%3===1||t>11&&(i%3===0||K.L<6))?"ferry":shipOf(t,rand(i*7+t,5),view.green),p,s:p.len*rand(i,8)*rand(i,9),v:1.1,k:.95,back:1,sea:1,o:.4,quay:1,lie:K.a/1000});if(i%2===0)moving.push({m:t<8?"sailship":"fishing",p,s:p.len*rand(i,18),v:.7,k:t<8?.75:1.05,back:1,sea:1,o:-1,s0:6})});
     rails.forEach((p,i)=>{const w=map.ways[i],a=view.areas[w.a],b=view.areas[w.b];
       if(a.rail&&b.rail){const steam=a.rail===1||b.rail===1;const n=p.len>60?2:1;for(let j=0;j<n;j++)moving.push({m:steam?"loco":"etrain",p,s:p.len*(j+rand(i,4))/n,v:(j?-1:1)*(steam?2.1:3.4),k:1.35,back:1,train:steam?4:2,rail:1})}
       const cars=a.cars&&b.cars,n=Math.round(p.len/(cars?7.5:17)*(small?.6:1));for(let j=0;j<n;j++){const d=rand(i,j+30)<.5?1:-1;moving.push({m:cars?(rand(i,j)<.25?"lorry":"car"):"cart",p,s:p.len*rand(i,j+7),v:d*(cars?2.2+rand(i,j+9):.42),k:cars?1.7:1.9,back:1,o:.78+(d>0?-.12:.12),c:CARS[Math.floor(rand(i,j+2)*8)],road:1})}
@@ -187,12 +188,13 @@ export async function createWorld(canvas,o={}){
     for(const n in cnt)if(!lists["$"+n]||lists["$"+n].cap<cnt[n]){const keep=lists[n],old=lists["$"+n];if(old)drop(old);const l=list(n,cnt[n]+24,true);l.dyn=true;lists["$"+n]=l;if(keep)lists[n]=keep;else delete lists[n]}
   }
   const wag=[[.70,.25,.18],[.92,.86,.70],[.24,.40,.30],[.70,.25,.18]];
+  const aside=x=>(x.o||0)*(x.quay?clamp((x.s-2)/6,0,1):1);                 // at the quay a ship keeps to its line exactly
   function run(dt){
     blobs=0;if(crowd)crowd.clear();for(const n in lists)if(lists[n].dyn)lists[n].c=0;const near2=cur.d<150;
     for(const x of moving){
-      x.s+=x.v*dt;const L=x.p.len;if(x.back){if(x.s>L){x.s=L;x.v=-Math.abs(x.v)}if(x.s<0){x.s=0;x.v=Math.abs(x.v)}}else x.s=(x.s+L)%L;
-      if(x.road&&!near2)continue;const l=lists["$"+x.m];if(!l)continue;const d=x.v<0?-1:1,edge=x.sea&&!x.back?clamp(Math.min(x.s,L-x.s)/6,0,1):1,q=spot(x.p,x.s,(x.o||0)*(x.road?1:d));if(q[4]&&x.road)continue;
-      if(x.sea){const f=spot(x.p,x.s+d*1.2,(x.o||0)*d);x.yaw=turn(x.yaw??Math.atan2(f[1]-q[1],f[0]-q[0]),Math.atan2(f[1]-q[1],f[0]-q[0]),dt*1.2);push(l,q[0],q[1],0,x.k*edge,x.yaw,-9,0,WHITE,WHITE,13,rand(l.c,1));continue}
+      const L=x.p.len,low=x.s0||0;if(x.rest>0)x.rest-=dt;else x.s+=x.v*dt*(x.quay?clamp(.16+x.s/5,0,1):1);if(x.back){if(x.s>L){x.s=L;x.v=-Math.abs(x.v)}if(x.s<low){x.s=low;x.v=Math.abs(x.v);if(x.quay)x.rest=9+7*rand(x.p.Q.length,1)}}else x.s=(x.s+L)%L;
+      if(x.road&&!near2)continue;const l=lists["$"+x.m];if(!l)continue;const d=x.v<0?-1:1,edge=x.sea&&!x.back?clamp(Math.min(x.s,L-x.s)/6,0,1):1,q=spot(x.p,x.s,aside(x)*(x.road?1:d));if(q[4]&&x.road)continue;
+      if(x.sea){const astern=x.quay&&d>0&&x.s<4.2?-1:1,e=astern*d,f=spot(x.p,x.s+e*1.2>0?x.s+e*1.2:x.s+1.2,aside(x)*d);let g=x.s+e*1.2>0?Math.atan2(f[1]-q[1],f[0]-q[0]):Math.atan2(q[1]-f[1],q[0]-f[0]);if(x.quay&&x.s<1.4&&x.yaw!==undefined)g=Math.cos(x.yaw-x.lie)<0?x.lie+Math.PI:x.lie;x.yaw=turn(x.yaw??g,g,dt*1.2);push(l,q[0],q[1],0,x.k*edge,x.yaw,-9,0,WHITE,WHITE,13,rand(l.c,1));continue}
       push(l,q[0],q[1],q[2],x.road?x.k*lerp(1.5,1,sm(34,110,cur.d)):x.k,q[3]+(d<0?Math.PI:0),-9,0,x.c||WHITE,WHITE,13,.5);
       if(x.train){const wl=lists["$"+(x.m==="loco"?"wagon":"etrain")],st=x.m==="loco"?.60:1.2;for(let j=1;j<x.train;j++){const r=spot(x.p,x.s-d*j*st*x.k,0);wl&&push(wl,r[0],r[1],r[2],x.k,r[3]+(d<0?Math.PI:0)+(x.m==="etrain"?Math.PI:0),-9,0,x.m==="loco"?wag[j%4]:WHITE,WHITE,13,.5)}}
     }
@@ -245,7 +247,7 @@ export async function createWorld(canvas,o={}){
   }
   function people(dt){
     near3.length=0;town3=-1;if(cur.d>150)return;fetchCrowd();if(!crowd)return;const T=U.uT.value;let b=-1,bd=1e9;map.towns.forEach((t,i)=>{const d=Math.hypot(cur.x-t.c[0]/100,cur.y-t.c[1]/100)/(t.R/100);if(d<bd){bd=d;b=i}});
-    const v=view.areas[b],key=bd<2.2?[b,v.age,view.t,blocksOf(map.towns[b],v),v.k.coal?1:0].join():"";if(key!==folkKey){folkKey=key;folk=key?walkers(map.towns[b],v,b,small,view.t,dry,dryWay):[]}
+    const v=view.areas[b],key=bd<2.2?[b,v.age,view.t,blocksOf(map.towns[b],v),v.k.coal?1:0].join():"";if(key!==folkKey){folkKey=key;folk=key?[...walkers(map.towns[b],v,b,small,view.t,dry,dryWay),...dockers(map.towns[b],v,b,view.t,rand,small)]:[]}
     {const n=key?blocksOf(map.towns[b],v):0,k=key?[b,n,view.t,v.ride||0].join():"";if(k!==fleetKey){fleetKey=k;fleet=k?fleetOf(lanesOf(map.towns[b],n,dry),b,view.t,v.ride||0,small):[]}}
     const h=manHigh();if(folk.length){const glad=T<joy[b];town3=b;for(const w of folk){const q=heeds(w,T,placeOf(w,T));if(!q)continue;const H=h*w.k*clamp(q[4],.2,1);near3.push([w,q[0],q[1],q[2],H,q[6]]);crowd.add(w.m,q[0],q[1],q[2],H,q[3],glad?CHEER:q[6],glad?T*7+w.phase:q[6]===WALK?q[5]*9.6/h:T*(q[6]===WAVE?5:4)+w.phase,w.c,b);blob(q[0],q[1],q[2],.24*H)}}town3=b;wheels(dt,T,h,b);feastNow(T,h,b);
     const busy=team&&team.filter(c=>c.site&&c.state==="work");let n=0;for(const s of works){if(n>8)break;const x=items.get(s.k);if(!x||x.t0<T||busy&&!busy.some(c=>s.k.startsWith(c.site)))continue;if(Math.hypot(s.x-cur.x,s.y-cur.y)>cur.d*.5)continue;n++;const g=rand(s.n,3)*6.28;if(!s.tree)push(dyn("crane",24),s.x+1.25*Math.cos(g),s.y+1.25*Math.sin(g),s.z,1.15,T*.22+g,-9,0,WHITE,WHITE,13,.5);
@@ -447,7 +449,7 @@ export async function createWorld(canvas,o={}){
     town(i,low){const m=midOf(i),a=view?view.areas[i].age:0;low?v.set(m[0],m[1]-3.4-U.uFar.value*(U.uTown.value[i].z-1.5)*.9,.4):v.set(m[0],m[1]+2.2+U.uFar.value*(U.uTown.value[i].z-1.5)*.8,1.5+[1.5,1.8,2.4,2.4,3,3.4,4][a]*(1+U.uFar.value));v.project(cam);return[(v.x*.5+.5)*W,(.5-v.y*.5)*Ht,v.z<1]},
     project(x,y,z){v.set(x,y,z).project(cam);return[(v.x*.5+.5)*W,(.5-v.y*.5)*Ht]},
     step(dt,n=1){for(let i=0;i<n;i++)draw(dt)},get puffs(){return smG.instanceCount},smS,smQ,renderer:R,U};
-  if(DEBUG)api.items=()=>items;
+  if(DEBUG)api.items=()=>items,api.moving=()=>moving;
   if(DEBUG)api.heldInfo=()=>held&&{k:held.k,on:held.on,x:held.x,y:held.y,big:held.big,P:held.P.map(q=>[q.m,!!lists['h$'+q.m],lists['h$'+q.m]?.c,lists['h$'+q.m]?.cap,lists['h$'+q.m]?.m.visible])};
   if(DEBUG)api.put=out=>{view={...view,links:[]};items.clear();plotI.clear();src=[];glows=[];moving=[];out.forEach((x,i)=>items.set("d"+i,{key:"d"+i,z:0,s:1,a:0,A:WHITE,B:WHITE,t:13,seed:.5,t0:-9,t1:0,...x}));for(const x of out)if(x.smoke)src.push({m:x.m,x:x.x,y:x.y,z:0,a:x.a||0,s:x.s||1,p:x.smoke,d:x.dark||0});rebuild()},api.models=H.models,api.scene=scene;
   home(true);return api;

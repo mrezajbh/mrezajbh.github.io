@@ -1,5 +1,6 @@
 // What stands where on the living map: turns the state of the game into a list of things (model, place, size, direction, colours).
 // The plans of the towns come with the packed map (layout of the game, not the real streets). The same state always gives the same picture.
+import {harbour} from "./port.js";
 const rnd=n=>{let x=Math.imul(n^n>>>15,2246822519);x=Math.imul(x^x>>>13,3266489917);return((x^x>>>16)>>>0)/4294967296};
 export const rand=(s,k)=>rnd(Math.imul(s+1,73856093)^Math.imul(k+7,19349663));
 const hex=h=>[parseInt(h.slice(1,3),16)/255,parseInt(h.slice(3,5),16)/255,parseInt(h.slice(5,7),16)/255];
@@ -62,11 +63,7 @@ export function compose(map,view,small){
     // tall things that give each town its outline
     if(age>1){const b=tw.b[Math.min(N-1,Math.round(N*.55))];if(b[3]<4&&n>N*.55){const[x,y,z]=loc(b,1.36,1.36);put(`w${i}`,"watertower",x,y,z,1.05,0,WHITE,WHITE,i)}}
     if(age>3&&N>12){const[x,y,z]=loc(tw.b[Math.min(n,N)-1],-1.3,1.3);put(`tv${i}`,"mast",x,y,z,1.2,.4,WHITE,WHITE,i)}
-    // the harbour
-    const H=(L,m,s=1,A=WHITE,B=WHITE)=>L.forEach((p,j)=>put(`${m}${i}.${j}`,m,p[0]/100,p[1]/100,.64,s,p[2]/1000,A,B,i,rand(S0,j)));
-    if(age>0){H(tw.quay,"quay",1.02);H(tw.ware.slice(0,age>4?1:3),"ware",.95,WALL[1][3]);if(age<4)H(tw.crane,"crane1",1.05);else{H(tw.crane.slice(0,N>14?3:2),"crane2",.85);H(tw.store.slice(0,1),"boxes",.95)}if(age>2)H(tw.store.slice(-1),age<6?"oiltanks":"tanks",.72)}
-    H(tw.jetty,"jetty",1);
-    tw.moor.forEach((p,j)=>{const t=view.t,m=j===2&&t>3?"ferry":t<3?"sailship":t<10?"steamship":rand(S0+view.t*3,j)<view.green?"greenship":"cargo",f=tw.front;put(`moor${i}.${j}`,m,p[0]/100+f[0]*(m==="cargo"||m==="greenship"?.12:0),p[1]/100+f[1]*(m==="cargo"||m==="greenship"?.12:0),0,1,p[2]/1000+(rand(S0,j+4)<.5?0:Math.PI),WHITE,WHITE,i,.5)});
+    harbour(tw,v,view,i,put,rand,small);
     // farms of the country
     tw.s.H.forEach((p,j)=>{const x=p[0]/100,y=p[1]/100,z=p[2]/100,a=p[3]/1000;put(`f${i}.${j}`,"farm",x,y,z,.95,a,WALL[0][j%3],age>1&&rand(S0,j+77)<.18+age*.12?ROOF[1][j%3?0:1]:WHITE,i,rand(S0,j+90));if(age>3)put(`fs${i}.${j}`,"silo",x+1.35,y+.3,z,.6,a,WHITE,WHITE,i);for(let q=0;q<(small?2:4);q++)put(`ft${i}.${j}.${q}`,"tree1",x-1.3+rand(S0+j,q)*.4,y-.9+q*.55,z,1.15,0,WHITE,WHITE,i,rand(S0+j,q+9))});
     // plants

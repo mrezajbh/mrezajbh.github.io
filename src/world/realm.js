@@ -1,5 +1,6 @@
 // The realm of the game by the clock: which land belongs to the network of the player, and the crews of builders that travel through it.
 // The border is a field of distances: above the middle inside, below it outside. The shaders draw the bright line, the glow and the mist from it (function realm in shaders.js).
+import {berthOf} from "./port.js";
 const W=400,H=387,X0=-190,X1=200,Y0=-172,Y1=205,CELL=(X1-X0)/W,DEEP=14,SEA=9;           // the box of the land, one cell, how deep the field is, how far the realm reaches over the sea
 export{W as RW,H as RH};
 // nearest distance to a marked cell, exact (Felzenszwalb and Huttenlocher 2012: lower envelope of parabolas), in cells
@@ -31,7 +32,7 @@ export function createRoutes(map,path){
   const ways=map.ways.map(w=>({a:w.a,b:w.b,L:[path(w.p,1)]})),known=new Map;
   const T=map.towns.map(t=>[t.c[0],t.c[1],t.c[2]]);
   // Copenhagen to Rønne: by ship out to the open sea in the south-east, and then through the small picture of Bornholm, which stands in a frame of its own
-  const m=map.towns[12].moor[0],f=map.frame;ways.push({a:11,b:12,sea:true,L:[path([T[11],[14350,-4100,0],[15100,-5600,0],[17200,-7600,0]],1),path([[f[0]+480,m[1]-650,0],[m[0]-420,m[1]-60,0],[m[0]-60,m[1],0]],1)]});for(const w of ways)w.len=w.L.reduce((c,x)=>c+x.len,0);
+  const m=berthOf(map.towns[12].kai).map(x=>x*100),f=map.frame;ways.push({a:11,b:12,sea:true,L:[path([T[11],[14350,-4100,0],[15100,-5600,0],[17200,-7600,0]],1),path([[f[0]+480,m[1]-650,0],[m[0]-420,m[1]-60,0],[m[0]-60,m[1],0]],1)]});for(const w of ways)w.len=w.L.reduce((c,x)=>c+x.len,0);
   return(a,b)=>{
     const key=a*16+b;if(known.has(key))return known.get(key);const D=T.map(()=>1e9),from=[],open=new Set([a]);D[a]=0;
     while(open.size){let q=-1;for(const x of open)if(q<0||D[x]<D[q])q=x;open.delete(q);if(q===b)break;for(const w of ways){const o=w.a===q?w.b:w.b===q?w.a:-1;if(o<0)continue;const d=D[q]+w.len;if(d<D[o]){D[o]=d;from[o]=[w,q];open.add(o)}}}
