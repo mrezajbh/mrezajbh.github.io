@@ -115,8 +115,8 @@ function enter(){
   past();stage.free(true);stage.live();
 }
 function leave(){
-  if(!inside)return;inside=false;halt1();clearTimeout(g.timer);g.watch=0;pilot.stop(true);mates.stop();quiet();if(dlg.open)dlg.close();root.classList.remove("gm-play");app.classList.remove("play");for(const e of others())e.inert=false;delete app.dataset.phase;
-  g.phase="intro";box.innerHTML="";stage.free(false);stage.home();pads();hero();scrollTo(0,0);if(/^#(g=|world-|mission-|lab)/.test(location.hash))history.replaceState(null,"",location.pathname);q(".g-hero .btn")?.focus({preventScroll:true});
+  if(!inside)return;if(coast){coast.back();return}if(seas){const x=seas;seas=null;x.back();return}inside=false;halt1();clearTimeout(g.timer);g.watch=0;pilot.stop(true);mates.stop();quiet();if(dlg.open)dlg.close();root.classList.remove("gm-play");app.classList.remove("play");for(const e of others())e.inert=false;delete app.dataset.phase;
+  g.phase="intro";box.innerHTML="";stage.free(false);stage.home();pads();hero();scrollTo(0,0);if(/^#(g=|world-|mission-|lab|earth|flood)/.test(location.hash))history.replaceState(null,"",location.pathname);q(".g-hero .btn")?.focus({preventScroll:true});
 }
 if(history.state&&history.state.gm)history.replaceState(null,"");
 addEventListener("popstate",()=>{if(inside&&!(history.state&&history.state.gm))leave()});
@@ -136,7 +136,7 @@ let kit=null;const halt1=()=>{const c=clock;clock=null;c&&c.stop()};
 const bring=()=>kit=kit||Promise.all([import("./play.js"),new Promise(ok=>{const l=document.createElement("link");l.rel="stylesheet";l.href="assets/css/live.css";l.onload=l.onerror=ok;document.head.append(l)})]).then(x=>x[0]).catch(e=>{kit=null;throw e});
 async function live(x){
   shut();wipe({mode:"live"});g.view="map";g.phase=app.dataset.phase="live";enter();box.innerHTML="";note1.hidden=heads.hidden=doors.hidden=q(".g-out").hidden=true;app.classList.remove("seen");tipOf=-1;dock.hide();mates.stop();waits.length=0;stage.home();const my=++film;let P;try{P=await bring()}catch(e){say("The page did not arrive.");leave();return}if(!inside||my!==film)return;
-  clock=P.createPlay({app,stage,dock,small,calm,dlg,shut,show,dark:x=>{stage.night(x);nightButton()},say:x=>say(x),sound:()=>DO.sound(),lab:v=>lab(v),amount,medals,medal:k=>V.won1(k),why:v=>DO.why(v),chart:(k,el)=>k==="power"&&g.power.length&&powerChart(el),finish:()=>{halt1();finish()},saved:()=>!!Store.load(),council:who=>{if(asked!==g.S.t)council([g.opt]);return own(who).then(x=>x.plan)},
+  clock=P.createPlay({app,stage,dock,small,calm,dlg,shut,show,dark:x=>{stage.night(x);nightButton()},say:x=>say(x),sound:()=>DO.sound(),lab:v=>lab(v),flood:(id,x)=>flood(id,x),amount,medals,medal:k=>V.won1(k),why:v=>DO.why(v),chart:(k,el)=>k==="power"&&g.power.length&&powerChart(el),finish:()=>{halt1();finish()},saved:()=>!!Store.load(),council:who=>{if(asked!==g.S.t)council([g.opt]);return own(who).then(x=>x.plan)},
     save:l=>Store.keep(g.S.t<N&&g.turns.length?{g:text(),m:"live",o:"",l}:null)});clock.open(x);
 }
 const wipe=o=>{halt1();clearTimeout(g.timer);quiet();Object.assign(g,{S:E.start(o.world||0),P:null,R:null,last:null,turns:[],said:[],power:[],gas:[],stars:[],facts:[],won:{},fresh:[],was:null,early1:false,race:null,wish:[],at:-1,tab:"homes",watch:0,sent:false,shown:false,script:null,opt:-1,who:"",mine:null,adv:{},auto:"",hand:{},...o});asked=-1;V.rest();M.calmDown();pilot.show()};
@@ -205,6 +205,7 @@ function change(f,kept){g.undo.push([copyP(g.P),g.helped]);if(g.undo.length>60)g
 function pick(i){g.at=i;q(".g-out").hidden=i<0;i<0?stage.home():stage.select(i);if(i>=0&&small()&&sheet==="full")lift("half");draw()}
 let tipOf=-1;
 function touch(i){                                              // a click on the map: plan the town alone, or just say how it lives
+  if(seas||coast)return;
   if(clock){clock.touch(i);return}
   if(dock.armed){dock.tap(i);return}if(onMap()&&(busy||g.auto))return;
   if(g.phase==="plan"){pick(i<0||i===g.at?-1:i);return}
@@ -266,7 +267,32 @@ async function lab(id){
     trying=m.begin(q(".la-w",dlg),id,{calm,plain:()=>false,won:(i,k)=>clock?clock.learned(i,k):0,brings:k=>clock?clock.brings(k):"",go:lab,back:clock?"Back to the game":"Close",end:()=>{if(!dlg.open||!q(".la-w",dlg))stage.stop(false)}});
   }catch(e){console.warn(e);labs=null;if(n===bookN)show('<h2 tabindex="-1" data-f="head">The laboratory</h2><p>It did not arrive. Please try again.</p>',"how")}
 }
-dlg.addEventListener("close",()=>{bookN++;back="";if(trying){trying.gone();trying=null;q(".g-dc",dlg).innerHTML=""}if(/^#(world-|lab)/.test(location.hash))history.replaceState(null,"",location.pathname)});  // the same link opens the page of the world or the experiment again
+// the Earth of the game: all people live like the Danes of this game (earth.js). The sea on the map: sea.js
+const sheets={},styles=n=>sheets[n]=sheets[n]||new Promise(ok=>{const l=document.createElement("link");l.rel="stylesheet";l.href=`assets/css/${n}.css`;l.onload=l.onerror=ok;document.head.append(l)});
+let earths=null;
+async function earth(){
+  const n=++bookN,late=setTimeout(()=>n===bookN&&show('<h2 tabindex="-1" data-f="head">The Earth of your Denmark</h2><p>One moment: the Earth is computed 500 times.</p>',"earth"),200);earths=earths||Promise.all([import("./earth.js"),styles("earth")]).then(async([m])=>{await m.load();return m});
+  try{const m=await earths,left=!inside&&!clock&&Store.load(),T=inside||clock?text():left&&C.split(left.g).turns.length?left.g:"",who=!T?"real":inside&&g.shown?"it":"you";if(n!==bookN)return;trying?.gone();trying=null;show(m.page(who,T,!stage.flat),"earth");stage.stop(true);
+    trying=m.begin(q(".er",dlg),{text:T||m.danes(),who,calm,src:"assets/img/game/globe",sea:(x,m)=>sea(x,{m,words:who==="you"?"your Earth":"this Earth"}),coast:m=>flood("1872",{own:{m,words:who==="you"?"your Earth":"this Earth"},sea:m,back:()=>earth()})});const end=trying;trying={gone(){end.gone();stage.stop(false)}};
+  }catch(e){console.warn(e);earths=null;if(n===bookN)show('<h2 tabindex="-1" data-f="head">The Earth of your Denmark</h2><p>It did not arrive. Please try again.</p>',"how")}clearTimeout(late);
+}
+// the sea on the map (sea.js): all other things of the game are out of sight and its clock stands still, until one goes back. Without a game the map shows the real Denmark of a decade
+let seas=null,coast=null;
+const under=t=>{if(!inside){enter();app.dataset.phase="sea";let s=E.start(0);while(s.t<=t)s=E.step(s,L.history(s));stage.show({s,t:s.t-1,R:s.last},0)}app.classList.add("insea")},up=was=>{app.classList.remove("insea");if(!was)leave();else if(clock){clock.whole();pads()}else{pads();stage.home()}};
+async function sea(deg=null,tide=null){
+  if(seas||coast)return;const was=inside,again=dlg.open;shut();let M;try{[M]=await Promise.all([import("./sea.js"),styles("earth")])}catch(e){say("The page did not arrive.");return}if(seas)return;
+  under(L.LASTREAL);const pad=({r,b})=>stage.pad({l:0,r,t:16,b},true);
+  seas=M.openSea({app,stage,calm,deg,tide,say,pad,play:(id,own)=>flood(id,{own}),see:l=>l?stage.frame(l):stage.home(),back(){seas=null;up(was);if(again)earth()}});
+  const m=await stage.live();if(!seas)return;if(m.flat){seas.back();show('<h2 tabindex="-1" data-f="head">The sea on the map</h2><p>It needs the living map in 3D, which this browser does not show.</p>',"how");return}
+  seas.pad();stage.home();setTimeout(()=>seas&&!coast&&seas.first(),calm()?0:700);
+}
+// a storm flood of the past comes, and the player defends the coast (flood.js). x: {own: the sea of the player's Earth, ask, home, won: what it brings in the game by the clock, back}
+async function flood(id,x={}){
+  if(coast)return;const was=inside;shut();let M;try{[M]=await Promise.all([import("./flood.js"),styles("earth")])}catch(e){say("The page did not arrive.");return}if(coast||!M.PLAYS[id])return;
+  under(id==="1872"?2:L.LASTREAL);if(seas)seas.hide(true);stage.stop(false);
+  coast=M.openFlood({app,stage,id,calm,say,own:x.own||null,sea:x.sea||0,ask:x.ask,won:x.won,home:x.home,pass:x.pass,pad:({r,b})=>stage.pad({l:10,r:r+10,t:Math.min(96,app.clientHeight*.13),b},true),see:l=>stage.frame(l),back(r){coast=null;if(seas)seas.hide(false);else up(was);x.back&&x.back(r)}});await stage.live();
+}
+dlg.addEventListener("close",()=>{bookN++;back="";if(trying){trying.gone();trying=null;q(".g-dc",dlg).innerHTML=""}if(/^#(world-|lab|earth)/.test(location.hash))history.replaceState(null,"",location.pathname)});  // the same link opens the page of the world or the experiment again
 dlg.addEventListener("click",e=>{if(e.target===dlg)dlg.close()});
 const shut=()=>{if(dlg.open)dlg.close()};
 // ---------- what the buttons do
@@ -278,7 +304,7 @@ const DO={
   // the game by the clock: live = a new game from a decade; lv = everything that its bars and windows do
   live:v=>live({from:+v||0}),lv:v=>clock&&clock.act(v),
   // the missions: the list of them (quest.js), and one of them by its name
-  lab:v=>lab(v),missions:()=>room("mis",put=>import("./quest.js").then(m=>put(m.list(clock&&clock.mission)))),mission:v=>live({mission:v}),
+  earth:()=>earth(),sea:()=>sea(),flood:v=>flood(v),lab:v=>lab(v),missions:()=>room("mis",put=>import("./quest.js").then(m=>put(m.list(clock&&clock.mission)))),mission:v=>live({mission:v}),
   resume:()=>{const k=Store.load();k.m==="live"&&k.l?live({save:k}):resume(k.g,false,k)},watch:()=>{shut();watch(null)},film:()=>watch(g.turns.slice(),g.S.world),
   close:()=>{if(history.state&&history.state.gm)history.back();else leave()},shut,
   sound:()=>{sound.set(!sound.on);soundButton();const b=q(".g-snd",dlg);if(b)b.innerHTML=V.loud();say(sound.on?"Sound on.":"Sound off.")},menu:()=>show(V.menu(plain()),"menu"),chest:()=>show(V.chest(),"chest"),how,desk,read:v=>show(V.old(+v),"read"),why:v=>{show(V.why(v),"why");const el=q(".g-chs",dlg);if(g.S.log.length||v==="town")WHY[v](el)},
@@ -328,7 +354,7 @@ app.addEventListener("keydown",e=>{
   if(e.key==="Escape"&&inside&&!dlg.open){if(g.auto)pilot.stop();else if(dock.armed)dock.DO.unarm();else if(g.seen)see("");else if(g.phase==="plan"&&g.at>=0)pick(-1);else if(tipOf>=0)touch(tipOf);return}if(!d||!(t||r))return;e.preventDefault();
   if(t&&t.dataset.do==="shelf"){const l=B.TABKEYS,n=l[(l.indexOf(dock.tab)+d+l.length)%l.length];DO.shelf(n);q(`[data-f="sh${n}"]`)?.focus()}else if(t){const i=V.TABKEYS.indexOf(g.tab),n=V.TABKEYS[(i+d+V.TABKEYS.length)%V.TABKEYS.length];DO.tab(n);q(`[data-f="tab${n}"]`)?.focus()}else{const o=r.parentElement,l=o.children,n=([...l].indexOf(r)+d+l.length)%l.length;if(r.dataset.do==="figure")DO.figure(n);l[n].focus()}
 });
-addEventListener("keydown",e=>{if(clock&&inside&&e.target===document.body)clock.key(e)});          // after a touch of the map nothing has the focus
+addEventListener("keydown",e=>{if(clock&&inside&&!seas&&!coast&&e.target===document.body)clock.key(e)});          // after a touch of the map nothing has the focus
 const soundButton=()=>{const b=q('.g-mapb [data-do="sound"]');if(!b)return;b.hidden=!sound.can;b.innerHTML=ic(sound.on?"loud":"mute",20);b.setAttribute("aria-pressed",sound.on);b.setAttribute("aria-label",b.title=sound.on?"Switch the sound off":"Switch the sound on")};
 const nightButton=()=>{app.classList.toggle("dim",stage.dark);const b=q('.g-mapb [data-do="night"]');b.innerHTML=ic(stage.dark?"sun":"moon",20);b.setAttribute("aria-label",stage.dark?"Show the map by day":"Show the map by night");b.title=b.getAttribute("aria-label")};
 const theme=()=>{if(clock)return;stage.night(dark());nightButton();if(inside)panel()};addEventListener("themechange",theme);matchMedia("(prefers-color-scheme: dark)").addEventListener("change",theme);
@@ -361,7 +387,7 @@ nightButton();soundButton();lift("half",true);pads();hero();app.classList.add("r
 const m=/^#g=([A-Za-z0-9_.~-]+)$/.exec(location.hash);if(m)try{resume(m[1],true)}catch(e){console.warn(e);leave()}
 // a link to a world opens its page: game.html#world-alone
 const toWorld=()=>{const x=/^#world-([a-z]+)$/.exec(location.hash),w=x?WORLDS.findIndex(y=>y.id===x[1]):-1;if(w>=0&&!inside)DO.world(w)};addEventListener("hashchange",toWorld);toWorld();
-// a link to the laboratory or to one experiment: game.html#lab, game.html#lab-steam
+// a link to the laboratory, to one experiment or to the Earth: game.html#lab, game.html#lab-steam, game.html#earth
 // a link to a mission opens it: game.html#mission-rails
-const toLab=()=>{const x=/^#lab(?:-([a-z]+))?$/.exec(location.hash);if(x&&!inside)lab(x[1]||"")};addEventListener("hashchange",toLab);toLab();
+const toLab=()=>{const x=/^#lab(?:-([a-z]+))?$/.exec(location.hash);if(x&&!inside)lab(x[1]||"");else if(location.hash==="#earth"&&!inside)earth();else{const y=/^#flood-(1872|2023)$/.exec(location.hash);if(y&&!inside)flood(y[1])}};addEventListener("hashchange",toLab);toLab();
 const toMission=()=>{const x=/^#mission-([a-z]+)$/.exec(location.hash);if(x&&!inside)import("./missions.js").then(m=>{if(m.BY[x[1]]&&!inside)DO.mission(x[1])}).catch(()=>{})};addEventListener("hashchange",toMission);toMission();

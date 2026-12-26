@@ -12,6 +12,7 @@ import {docks,shipOf,dockers} from "./port.js";
 import {things,STATUE} from "./things.js";
 import {seasonOf,SUMMER} from "./season.js";
 import {createRealm,createRoutes,RW,RH} from "./realm.js";
+import {createRise} from "./rise.js";
 const asset=p=>new URL("../../"+p,import.meta.url).href;
 const lerp=(a,b,t)=>a+(b-a)*t,clamp=(x,a,b)=>x<a?a:x>b?b:x,sm=(a,b,x)=>{const t=clamp((x-a)/(b-a),0,1);return t*t*(3-2*t)};
 
@@ -43,7 +44,7 @@ export async function createWorld(canvas,o={}){
   const R=new WebGLRenderer({canvas,antialias:true,alpha:false,powerPreference:"high-performance",stencil:false});R.outputColorSpace=LinearSRGBColorSpace;R.autoClear=true;R.setClearColor(0x9fc4d6,1);R.info.autoReset=true;R.sortObjects=true;
   const gl=R.getContext(),map={...H.map,hub:{}};for(const k in H.models)if(H.models[k].hub)map.hub[k]=H.models[k].hub;map.ccs=[[-118,96],[-150,30],[-96,150]];
   const v3=a=>new Vector3(...a),U={uT:{value:0},uMix:{value:o.night?1:0},uPx:{value:1},uSun:{value:v3(DAY.sun).normalize()},uSunC:{value:v3(DAY.sunC)},uSkyC:{value:v3(DAY.sky)},uGndC:{value:v3(DAY.gnd)},uHaze:{value:v3(DAY.haze)},uEye:{value:new Vector3()},uFog:{value:new Vector2(300,900)},uShF:{value:new Matrix4()},uShN:{value:new Matrix4()},uShP:{value:new Vector4(1/2048,0,.0009,.12)},uMapF:{value:null},uMapN:{value:null},uCloud:{value:CC.map(()=>new Vector4())},uVP:{value:new Matrix4()},uLight:{value:new Float32Array(14)},uRight:{value:new Vector3()},uUp:{value:new Vector3()},uWind:{value:new Vector2(.94,-.34)},
-    uScale:{value:new Vector3(450,450,8)},uBox:{value:new Vector4(-190,-172,200,205)},uBoxS:{value:new Vector4(-430,-330,440,232)},uSel:{value:0},uFar:{value:0},uTown:{value:map.towns.map(t=>new Vector4(t.c[0]/100,t.c[1]/100,4,0))},uSwell:{value:SWELL.map(v3)},uNear:{value:1},uFrame:{value:new Vector4(...map.frame.map(x=>x/100))},uWay:{value:Array.from({length:15},()=>new Vector4())},uLink:{value:new Float32Array(32)},uFlow:{value:new Float32Array(32)},uCl:{value:1},uLev:{value:new Float32Array(13).fill(-1)},uPaint:{value:0},uHov:{value:-1},uReal:{value:0},uOld:{value:0},uRealK:{value:1},uYa:{value:new Vector4()},uYb:{value:new Vector2()},uFl:{value:new Vector4(0,0,0,100)},uFk:{value:new Vector2()}};
+    uScale:{value:new Vector3(450,450,8)},uBox:{value:new Vector4(-190,-172,200,205)},uBoxS:{value:new Vector4(-430,-330,440,232)},uSel:{value:0},uFar:{value:0},uRs:{value:new Vector4()},uTown:{value:map.towns.map(t=>new Vector4(t.c[0]/100,t.c[1]/100,4,0))},uSwell:{value:SWELL.map(v3)},uNear:{value:1},uFrame:{value:new Vector4(...map.frame.map(x=>x/100))},uWay:{value:Array.from({length:15},()=>new Vector4())},uLink:{value:new Float32Array(32)},uFlow:{value:new Float32Array(32)},uCl:{value:1},uLev:{value:new Float32Array(13).fill(-1)},uPaint:{value:0},uHov:{value:-1},uReal:{value:0},uOld:{value:0},uRealK:{value:1},uYa:{value:new Vector4()},uYb:{value:new Vector2()},uFl:{value:new Vector4(0,0,0,100)},uFk:{value:new Vector2()}};
   const tex=(im,f,mip,gen)=>{const t=new Texture(im);t.format=f;t.flipY=false;t.colorSpace=NoColorSpace;t.minFilter=mip?LinearMipmapLinearFilter:LinearFilter;t.magFilter=LinearFilter;t.generateMipmaps=!!mip;t.anisotropy=small?1:2;t.needsUpdate=true;return t};
   U.uMask={value:tex(mask,RedFormat,true)};U.uBase={value:tex(base,RGBAFormat,true)};U.uSea={value:tex(sea,RedFormat,false)};
   const P=new Float32Array(128*4);H.pal.forEach((h,i)=>P.set([...lin(h),1],i*4));const pt=new DataTexture(P,128,1,RGBAFormat,FloatType);pt.needsUpdate=true;U.uPal={value:pt};
@@ -63,20 +64,20 @@ export async function createWorld(canvas,o={}){
   // ---------- land, coast, sea
   const n16=(a,c)=>new BufferAttribute(a,c,true),i8=(a,c)=>new BufferAttribute(a,c,true);
   const depthM=(def,v,uni)=>new RawShaderMaterial({glslVersion:GLSL3,uniforms:{...U,uVP:DV,...uni},vertexShader:v,fragmentShader:S.DEPTHF,defines:def,side:DoubleSide,colorWrite:false}),DV={value:new Matrix4()};
-  const above=new Scene();
+  const above=new Scene(),shore=[];                          // shore: what changes when the sea rises (rise.js)
   for(const[n,q]of[["dk",0],["nb",1]]){
-    const g=new BufferGeometry();g.setIndex(new BufferAttribute(A[n+".I"],1));g.setAttribute("position",n16(A[n+".P"],3));g.setAttribute("aN",i8(A[n+".N"],2));g.setAttribute("aS",n16(A[n+".S"],1));const def=q?{QUIET:1}:{};mesh(g,mat(S.LANDV,S.LANDF,{defines:def}),1);mesh(g,mat(S.COASTV,S.COASTF,{depthTest:false,depthWrite:false,side:DoubleSide}),0,Mesh,above);if(!q)mesh(g,depthM({},S.LANDV),0,Mesh,cast);
+    const g=new BufferGeometry();g.setIndex(new BufferAttribute(A[n+".I"],1));g.setAttribute("position",n16(A[n+".P"],3));g.setAttribute("aN",i8(A[n+".N"],2));g.setAttribute("aS",n16(A[n+".S"],1));const def=q?{QUIET:1}:{};{const m=mesh(g,mat(S.LANDV,S.LANDF,{defines:def}),1);if(!q)shore.push(m)}mesh(g,mat(S.COASTV,S.COASTF,{depthTest:false,depthWrite:false,side:DoubleSide}),0,Mesh,above);if(!q)mesh(g,depthM({},S.LANDV),0,Mesh,cast);
     // the walls of the coast
     const E=A[n+".E"],p=A[n+".P"],m=E.length/2,W=new Float32Array(m*12),N=new Float32Array(m*12),I=new Uint32Array(m*6),s=[450/32767,450/32767,8/32767];
     for(let e=0;e<m;e++){const a=E[2*e]*3,b=E[2*e+1]*3,x0=p[a]*s[0],y0=p[a+1]*s[1],z0=p[a+2]*s[2],x1=p[b]*s[0],y1=p[b+1]*s[1],z1=p[b+2]*s[2],l=Math.hypot(x1-x0,y1-y0)||1,nx=(y1-y0)/l,ny=(x0-x1)/l;W.set([x0,y0,z0,x1,y1,z1,x1,y1,-.3,x0,y0,-.3],e*12);for(let i=0;i<4;i++)N.set([nx,ny,.12],e*12+i*3);I.set([e*4,e*4+2,e*4+1,e*4,e*4+3,e*4+2],e*6)}
-    const w=new BufferGeometry();w.setIndex(new BufferAttribute(I,1));w.setAttribute("position",new BufferAttribute(W,3));w.setAttribute("aW",new BufferAttribute(N,3));const Uw={...U,uScale:{value:new Vector3(1,1,1)}};mesh(w,new RawShaderMaterial({glslVersion:GLSL3,uniforms:Uw,vertexShader:S.LANDV.replace("in vec2 aN;in float aS;","").replace("vS=aS*1.7;","vS=1.;"),fragmentShader:S.LANDF,defines:{...def,WALL:1},side:DoubleSide}),1);
+    const w=new BufferGeometry();w.setIndex(new BufferAttribute(I,1));w.setAttribute("position",new BufferAttribute(W,3));w.setAttribute("aW",new BufferAttribute(N,3));const Uw={...U,uScale:{value:new Vector3(1,1,1)}};const cliff=mesh(w,new RawShaderMaterial({glslVersion:GLSL3,uniforms:Uw,vertexShader:S.LANDV.replace("in vec2 aN;in float aS;","").replace("vS=aS*1.7;","vS=1.;"),fragmentShader:S.LANDF,defines:{...def,WALL:1},side:DoubleSide}),1);if(!q)shore.push(cliff);
     if(!q)mesh(w,new RawShaderMaterial({glslVersion:GLSL3,uniforms:{...Uw,uVP:DV},vertexShader:S.LANDV.replace("in vec2 aN;in float aS;","").replace("vS=aS*1.7;","vS=1.;"),fragmentShader:S.DEPTHF,defines:{WALL:1},side:DoubleSide,colorWrite:false}),0,Mesh,cast);
   }
   // all land drawn once from above: where it is and how high, and made soft for the beaches
   let landT=null,landD=null;const dry=(x,y)=>{const w=1024,h=990,B=U.uBox.value;if(!landD){landD=new Uint8Array(w*h*4);R.setRenderTarget(landT);gl.readPixels(0,0,w,h,gl.RGBA,gl.UNSIGNED_BYTE,landD);R.setRenderTarget(null)}const c=Math.floor((x-B.x)/(B.z-B.x)*w),r=Math.floor((B.w-y)/(B.w-B.y)*h);return c>=0&&r>=0&&c<w&&r<h&&landD[4*(r*w+c)]>127},dryWay=(a,b)=>{const n=Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])/.3);for(let i=0;i<=n;i++)if(!dry(a[0]+(b[0]-a[0])*i/n,a[1]+(b[1]-a[1])*i/n))return false;return true};
   {const to=f=>{const t=new WebGLRenderTarget(1024,990,{format:f,type:UnsignedByteType,minFilter:LinearFilter,magFilter:LinearFilter,depthBuffer:false});t.texture.colorSpace=NoColorSpace;return t},c=to(RGFormat),a=to(RedFormat),b=to(RedFormat),g=new BufferGeometry();g.setAttribute("position",new BufferAttribute(new Float32Array([-1,-1,0,3,-1,0,-1,3,0]),3));
     const u={uIn:{value:null},uStep:{value:new Vector2()}},s=new Scene();mesh(g,mat(S.FULLV,S.SOFTF,{depthTest:false,depthWrite:false,uniforms:u}),0,Mesh,s);R.setClearColor(0,1);R.setRenderTarget(c);R.clear();R.render(above,cam);for(const[i,t,x,y]of[[c,b,1/1024,0],[b,a,0,1/990]]){u.uIn.value=i.texture;u.uStep.value.set(x,y);R.setRenderTarget(t);R.render(s,cam)}R.setRenderTarget(null);R.setClearColor(0x9fc4d6,1);U.uCoast.value=a.texture;U.uHigh.value=c.texture;landT=c;b.dispose()}
-  {const g=new BufferGeometry(),r=2600;g.setAttribute("position",new BufferAttribute(new Float32Array([-r,-r,0,r,-r,0,r,r,0,-r,r,0]),3));g.setIndex([0,1,2,0,2,3]);mesh(g,mat(S.SEAV,S.SEAF),2)}
+  {const g=new BufferGeometry(),r=2600;g.setAttribute("position",new BufferAttribute(new Float32Array([-r,-r,0,r,-r,0,r,r,0,-r,r,0]),3));g.setIndex([0,1,2,0,2,3]);shore.push(mesh(g,mat(S.SEAV,S.SEAF),2))}
   // ---------- models that stand on the map many times: one list for each kind
   const MP=n16(A["m.P"],3),MN=i8(A["m.N"],2),MC=new BufferAttribute(A["m.C"],1),MK=new BufferAttribute(A["m.K"],1),MS=n16(A["m.S"],1),MU=new BufferAttribute(A["m.U"],2),MI=A["m.I"];
   const SPIN={sails:"0.75",blades:"1.15",vanes:"1.7",wheel:"0.9"},FL=new Set(["sailship","steamship","motorship","cargo","greenship","ferry","fishing"]),COLD=new Set(["snowman","fir"]),mats={};          // what is there only while snow lies
@@ -95,11 +96,11 @@ export async function createWorld(canvas,o={}){
   const inst=(g,k,cap,c,norm)=>{const b=new InstancedBufferAttribute(norm?new Uint8Array(cap*c):new Float32Array(cap*c),c,!!norm);b.setUsage(DynamicDrawUsage);g.setAttribute(k,b);return b};
   // streets and yards: a quarter of a block each; the inner corner of the quarter lies in the middle of the block
   const plotG=new InstancedBufferGeometry();plotG.setAttribute("position",new BufferAttribute(new Float32Array([-1.02,-1.02,0,0,-1.02,0,0,0,0,-1.02,0,0]),3));plotG.setIndex([0,1,2,0,2,3]);
-  const PC=1400,pP=inst(plotG,"iP",PC,4),pR=inst(plotG,"iR",PC,4),pA=inst(plotG,"iA",PC,4,true);mesh(plotG,mat(S.PLOTV,S.PLOTF,{...pm}),3);
+  const PC=1400,pP=inst(plotG,"iP",PC,4),pR=inst(plotG,"iR",PC,4),pA=inst(plotG,"iA",PC,4,true);shore.push(mesh(plotG,mat(S.PLOTV,S.PLOTF,{...pm}),3));
   // ---------- railways, roads, wires
   // a road goes on to the middle of the town; what lies inside the town is left out, so that it reaches the last houses of a small village, too
   {const V=[],W=[],I=[];map.ways.forEach((w,i)=>{const into=(p,t)=>{const c=map.towns[t].c,n=Math.ceil(Math.hypot(c[0]-p[0],c[1]-p[1])/60);return Array.from({length:n},(_,j)=>[lerp(p[0],c[0],(j+1)/n),lerp(p[1],c[1],(j+1)/n),p[2],0])},N0=w.p.length,A0=into(w.p[0],w.a).reverse(),long=[...A0,...w.p,...into(w.p[N0-1],w.b)];for(const[off,hw,kind]of[[0,.30,0],[.78,.27,1]]){const Q=kind?long:w.p,tag=k=>!kind?0:k<=A0.length?16*(w.a+1):k>=A0.length+N0-1?16*(w.b+1):0;let o0=-1,u=0;for(let k=0;k<Q.length;k++){const a=Q[Math.max(0,k-1)],b=Q[Math.min(Q.length-1,k+1)],p=Q[k];let dx=b[0]-a[0],dy=b[1]-a[1];const l=Math.hypot(dx,dy)||1;dx/=l;dy/=l;if(k)u+=Math.hypot(p[0]-Q[k-1][0],p[1]-Q[k-1][1])/100;const x=p[0]/100-dy*off,y=p[1]/100+dx*off,z=p[2]/100+(p[3]?.10:.045),n=V.length/3,wt=p[3]?3:0;V.push(x+dy*hw,y-dx*hw,z,x-dy*hw,y+dx*hw,z);W.push(u,-1,i+tag(k),kind,u,1,i+tag(k),kind);if(o0>=0&&!(p[3]&&Q[k-1][3]&&false))I.push(o0,n,n+1,o0,n+1,o0+1);o0=n}}});
-    const g=new BufferGeometry();g.setAttribute("position",new BufferAttribute(new Float32Array(V),3));g.setAttribute("aW",new BufferAttribute(new Float32Array(W),4));g.setIndex(I);mesh(g,mat(S.WAYV,S.WAYF,{...pm,side:DoubleSide}),4)}
+    const g=new BufferGeometry();g.setAttribute("position",new BufferAttribute(new Float32Array(V),3));g.setAttribute("aW",new BufferAttribute(new Float32Array(W),4));g.setIndex(I);shore.push(mesh(g,mat(S.WAYV,S.WAYF,{...pm,side:DoubleSide}),4))}
   const masts=[];
   {const L=[],LI=[],F=[],FA=[],FI=[];map.cables.forEach((c,i)=>{let u=0;for(const[ground,...p]of c.s){const land=ground===1,Q=p.map(q=>[q[0]/100,q[1]/100,q[2]/100]);
       const rib=(a,b,za,zb,e0,e1)=>{const dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy)||1,w=land?.22:.34,nx=dy/l*w,ny=-dx/l*w,n=F.length/3;F.push(a[0]+nx,a[1]+ny,za,a[0]-nx,a[1]-ny,za,b[0]+nx,b[1]+ny,zb,b[0]-nx,b[1]-ny,zb);FA.push(u,-1,i,e0,u,1,i,e0,u+l,-1,i,e1,u+l,1,i,e1);FI.push(n,n+2,n+3,n,n+3,n+1);u+=l};
@@ -363,9 +364,9 @@ export async function createWorld(canvas,o={}){
   }
   const cur={x:-13,y:14,d:800,az:0,el:53},goal={...cur};let fly=null;
   const elOf=d=>d<45?lerp(26,33,sm(22,45,d)):lerp(33,53,sm(45,330,d));
-  // the towns of a list fill the free part of the window
+  // the towns of a list (or points [x, y]) fill the free part of the window
   function frameOf(L){
-    const Q=L.flatMap(i=>map.areas[i].flatMap(p=>{const o=[];for(let j=0;j<p.length;j+=16)o.push([p[j]/10,p[j+1]/10]);return o})),fw=Math.max(120,W-pad.l-pad.r)*.94,fh=Math.max(120,Ht-pad.t-pad.b)*.90,F=Ht/(2*Math.tan(cam.fov*Math.PI/360));let x=0,y=0,d=300,el=50;
+    const Q=L.flatMap(i=>Array.isArray(i)?[i]:map.areas[i].flatMap(p=>{const o=[];for(let j=0;j<p.length;j+=16)o.push([p[j]/10,p[j+1]/10]);return o})),fw=Math.max(120,W-pad.l-pad.r)*.94,fh=Math.max(120,Ht-pad.t-pad.b)*.90,F=Ht/(2*Math.tan(cam.fov*Math.PI/360));let x=0,y=0,d=300,el=50;
     for(const[X,Y]of Q){x+=X/Q.length;y+=Y/Q.length}
     for(let n=0;n<14;n++){el=elOf(d);const se=Math.sin(el*Math.PI/180),ce=Math.cos(el*Math.PI/180);let u0=9,u1=-9,v0=9,v1=-9;for(const[X,Y]of Q){const q=Math.max(20,d+ce*(Y-y)),u=(X-x)/q,v=se*(Y-y)/q;u0=Math.min(u0,u);u1=Math.max(u1,u);v0=Math.min(v0,v);v1=Math.max(v1,v)}x+=(u0+u1)/2*d;y+=(v0+v1)/2*d/se;d*=Math.max((u1-u0)*F/fw,(v1-v0)*F/fh)}
     const h=HOME();return d>h.d*.96?h:{x,y,d:Math.max(60,d),az:0,el};
@@ -414,7 +415,7 @@ export async function createWorld(canvas,o={}){
     U.uT.value+=dt;const T=U.uT.value,k=1-Math.exp(-dt*(paceTo?pace:4.2));
     if(still){Object.assign(cur,goal);night=nightGoal}
     const rise=paceTo?.42*Math.hypot(goal.x-cur.x,goal.y-cur.y):0;cur.d*=Math.exp(Math.log((goal.d+rise)/cur.d)*k);     // on the way to another town the camera rises
-    cur.x=lerp(cur.x,goal.x,k);cur.y=lerp(cur.y,goal.y,k);cur.az=lerp(cur.az,goal.az,k);cur.el=lerp(cur.el,rise>1?elOf(goal.d+rise):goal.el,k);{const f=still?1:k,x=(pad.r-pad.l)/2,y=(pad.b-pad.t)/2;off=[lerp(off[0],x,f),lerp(off[1],y,f)]}night=Math.abs(nightGoal-night)<.004?nightGoal:lerp(night,nightGoal,1-Math.exp(-dt*3));U.uSel.value=lerp(U.uSel.value,selGoal,still?1:1-Math.exp(-dt*7));U.uPaint.value=lerp(U.uPaint.value,paintGoal,still?1:1-Math.exp(-dt*11));if(U.uPaint.value<.004&&!paintGoal)U.uPaint.value=0;U.uReal.value=lerp(U.uReal.value,realGoal,still?1:1-Math.exp(-dt*2.4));if(U.uReal.value<.004&&!realGoal)U.uReal.value=0;U.uOld.value=lerp(U.uOld.value,oldGoal,still?1:1-Math.exp(-dt*(realGoal&&!oldGoal?.7:2.4)));if(U.uOld.value<.004&&!oldGoal)U.uOld.value=0;U.uRealK.value=still?1:Math.min(1,U.uRealK.value+dt/1.7);sky();seasons(dt);
+    cur.x=lerp(cur.x,goal.x,k);cur.y=lerp(cur.y,goal.y,k);cur.az=lerp(cur.az,goal.az,k);cur.el=lerp(cur.el,rise>1?elOf(goal.d+rise):goal.el,k);{const f=still?1:k,x=(pad.r-pad.l)/2,y=(pad.b-pad.t)/2;off=[lerp(off[0],x,f),lerp(off[1],y,f)]}night=Math.abs(nightGoal-night)<.004?nightGoal:lerp(night,nightGoal,1-Math.exp(-dt*3));U.uSel.value=lerp(U.uSel.value,selGoal,still?1:1-Math.exp(-dt*7));U.uPaint.value=lerp(U.uPaint.value,paintGoal,still?1:1-Math.exp(-dt*11));if(U.uPaint.value<.004&&!paintGoal)U.uPaint.value=0;tide.step(dt,still);U.uReal.value=lerp(U.uReal.value,tide.on?0:realGoal,still?1:1-Math.exp(-dt*2.4));if(U.uReal.value<.004&&!realGoal)U.uReal.value=0;U.uOld.value=lerp(U.uOld.value,oldGoal,still?1:1-Math.exp(-dt*(realGoal&&!oldGoal?.7:2.4)));if(U.uOld.value<.004&&!oldGoal)U.uOld.value=0;U.uRealK.value=still?1:Math.min(1,U.uRealK.value+dt/1.7);sky();seasons(dt);
     CC.forEach((c,i)=>{const x=((c[0]+T*.42*(1+.2*i%3)+230)%470)-230;cl.P.array[i*4]=x;U.uCloud.value[i].set(x,c[1],c[2]*1.05,U.uCl.value*(1-U.uMix.value*.6))});cl.P.needsUpdate=true;U.uFar.value=.95*sm(150,460,cur.d);U.uCl.value=sm(170,420,cur.d)*(view&&view.clouds===0?0:.93);cl.m.visible=U.uCl.value>.01;
     if(view)run(still?0:dt);place();
     if(T<until&&!still){if(!dirty&&((T*30|0)%4===0))dirty=1;if(T-farT>.35)dirty=2}else if(until&&T>=until){until=0;dirty=2;const b=dying.length;dying=[];if(b)rebuild()}
@@ -430,13 +431,15 @@ export async function createWorld(canvas,o={}){
   ratio=o.ratio||Math.min(devicePixelRatio||1,small?1.75:1.5);size();new ResizeObserver(()=>{size();limit()}).observe(canvas);
   document.addEventListener("visibilitychange",()=>{alive=!document.hidden;last=0;if(alive)ask()});
   canvas.addEventListener("webglcontextlost",e=>{e.preventDefault();stopped=true;o.onLost&&o.onLost()});
-  const v=new Vector3();
+  const v=new Vector3(),tide=createRise({R,U,cam,picture,texture:im=>tex(im,RedFormat,true),meshes:shore,ask});
   const STEEP=()=>view?view.t>9?8:view.t>4?5:0:0;                    // over higher houses the camera looks down more steeply, into the streets
   const api={map,set,home,visit,zoom,cur,goal,info:()=>R.info.render,get strayed(){return strayed},get ratio(){return ratio},
     size,pad(p,now){pad={...pad,...p};if(now)off=[(pad.r-pad.l)/2,(pad.b-pad.t)/2];ask()},free(x){free=x;canvas.style.touchAction=x?"none":""},still(x){still=x;last=0;ask()},stop(x){stopped=x;last=0;if(!x)ask()},
     // the time of the year, 0 to 1 from the first day of spring; below zero: summer (season.js)
     // round(d): from summer once through the year in d seconds
     round(d){round=d&&!still?{t:U.uT.value,d}:null;if(!round)yearGoal=SUMMER;ask()},season(x,now){round=null;yearGoal=seasonOf(x);if(now)year=yearGoal;if(year!==yearGoal||now)ask()},get year(){return year},
+    // the sea that rises: rise.to(metres, {at, cells}) (rise.js)
+    rise:tide,
     night(x,now){nightGoal=x?1:0;if(now)night=nightGoal;ask()},swing(d){swing=d&&!still?{t:U.uT.value,d}:null},
     select(i){if(i>=0){if(i!==sel)outline(i);selGoal=1}else selGoal=0;sel=i;ask()},
     clouds(x){U.uCl.value=x},

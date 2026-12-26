@@ -16,6 +16,7 @@ export const SOUNDS={
   moment:[["bell",67,0,1.2,.13],["bell",71,.12,1.2,.13],["bell",74,.24,1.2,.13],["bell",79,.36,1.8,.16],["tone",43,0,1.6,.11]],
   go:[["hit",480,0,.05,.5],["hit",560,.19,.05,.44],["hit",480,.38,.05,.36],["hit",560,.57,.05,.26]],
   horn:[["brass",45,0,.9,.16],["brass",52,.02,.9,.10]],
+  burst:[["hit",170,0,.7,.5],["hit",420,.04,1.1,.36],["hit",900,.16,1.3,.18],["tone",38,0,.7,.4,24]],
   star:[["bell",76,0,.4,.15],["bell",80,.09,.4,.15],["bell",83,.18,.4,.15],["bell",88,.27,1.2,.18]],
   gold:[["brass",60,0,.18,.14],["brass",60,.2,.18,.14],["brass",67,.4,.75,.16],["bell",84,.42,1.4,.16],["bell",88,.55,1.4,.12]],
   age:[["brass",48,0,1.9,.12],["brass",55,.14,1.8,.10],["brass",60,.28,1.7,.11],["brass",64,.42,1.6,.10],["bell",79,.6,1.6,.14],["bell",84,.78,2,.14]],
@@ -65,7 +66,12 @@ export function createSound(){
     if(work&&now>next){next=now+300+420*Math.random()+(Math.random()<.22?1500:0);play("knock",0)}if(!night&&!cold&&now>birds){if(birds)play("bird",0);birds=now+2500+6500*Math.random()}
     if(now>roads){const l=[ride<2?"hoof":ride<4||ride===4&&Math.random()<.4?"engine":"motor",...(t>4?["ring"]:[])];if(roads)play(l[Math.floor(l.length*Math.random())],0);roads=now+2600+(night?9000:4600)*Math.random()}
   }
-  const set=x=>{on=!!x;write(on);if(on)play("heart",0);else if(air){air.v=0;air.g.gain.setTargetAtTime(0,C.currentTime,.08)}return on};
-  return{play,talk,near,set,get on(){return on},can:!!(globalThis.AudioContext||globalThis.webkitAudioContext),quiet(){if(air&&air.v){air.v=0;air.g.gain.setTargetAtTime(0,C.currentTime,.2)}}};
+  // a storm over the map (flood.js), from 0 to 1: noise that howls, higher and louder with its force
+  let gust=null;function gale(v){
+    if(!gust){if(!v||!on||!start())return;const b=C.createBufferSource(),q=C.createBiquadFilter(),g=C.createGain(),l=C.createOscillator(),m=C.createGain();b.buffer=hiss;b.loop=true;q.type="bandpass";q.Q.value=.9;q.frequency.value=300;g.gain.value=0;l.frequency.value=.23;m.gain.value=120;l.connect(m);m.connect(q.frequency);b.connect(q);q.connect(g);g.connect(out);b.start();l.start();gust={g,q}}
+    if(on||!v){if(v)wake();gust.g.gain.setTargetAtTime(on?.15*v:0,C.currentTime,.8);gust.q.frequency.setTargetAtTime(260+260*v,C.currentTime,1.2)}
+  }
+  const set=x=>{on=!!x;if(!on&&gust)gust.g.gain.setTargetAtTime(0,C.currentTime,.08);write(on);if(on)play("heart",0);else if(air){air.v=0;air.g.gain.setTargetAtTime(0,C.currentTime,.08)}return on};
+  return{play,talk,near,gale,set,get on(){return on},can:!!(globalThis.AudioContext||globalThis.webkitAudioContext),quiet(){if(air&&air.v){air.v=0;air.g.gain.setTargetAtTime(0,C.currentTime,.2)}}};
 }
 export const sound=createSound();

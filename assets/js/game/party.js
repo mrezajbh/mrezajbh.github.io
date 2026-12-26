@@ -112,6 +112,8 @@ export function createParty(o){
   // a work is finished in town a: in the town in view the heart comes by itself, elsewhere it waits at the name
   function thank(a){if(quiet>0){quiet--;return}if(street.at===a){const[x,y]=stage.town(a);T.thank();fly(x,y)}else wait[a]=1}
   function collect(a){if(!wait[a])return false;wait[a]=0;T.thank();const[x,y]=stage.town(a);fly(x,y);o.fresh();o.did("heart");return true}
+  // thanks for something else than a work: n hearts from town a
+  function give(a,n){if(n<1||!L())return;T.thank(n);const[x,y]=stage.town(a);fly(x,y,n);o.fresh()}
   // all hearts that wait come in one flight
   function gather(){if(dlg.open)o.shut();wait.forEach((w,a)=>w&&setTimeout(()=>{if(L())collect(a)},calm()?0:60*a))}
   function hands(){
@@ -149,7 +151,7 @@ export function createParty(o){
     const p=stage.map&&stage.map.folkAt&&stage.map.folkAt();if(!p||street.at<0){hush();return}const w=app.clientWidth,h=sp.offsetHeight,W2=sp.offsetWidth/2+8,x=Math.max(W2,Math.min(w-W2,p[0]));sp.style.transform=`translate(${x.toFixed(1)}px,${Math.max(h+8,p[1]-8).toFixed(1)}px) translate(-50%,-100%)`;sp.style.setProperty("--dx",(p[0]-x).toFixed(0)+"px");
   }
   function frame(t){if(!talk)return;if(t>talk){hush();return}place()}
-  return{el,sp,begin,tick,watch,frame,strip,alerts,age,under,tools,ring,thank,collect,hands,send,stay,join,folk,open,WIN:window1,skill:v=>SKILL[v],calls:a=>on().some(m=>m.a===a),here,
+  return{el,sp,begin,tick,watch,frame,strip,alerts,age,under,tools,ring,thank,give,collect,hands,send,stay,join,folk,open,WIN:window1,skill:v=>SKILL[v],calls:a=>on().some(m=>m.a===a),here,
     hero:id=>meet(id),there:id=>year(T.end(id).y<0?L().year:T.end(id).y),when:(id,a)=>year(T.when(id,a,L().year)),get list(){return T?T.list:[]},get next(){return on().find(m=>!T.list.some(x=>T.end(x.id).a===m.a))},get waits(){return wait.some(Boolean)},
     ACT:{who:id=>{if(dlg.open)o.shut();meet(id)},arm:id=>{dock.pick("t"+id)},send:(id,a)=>{if(dlg.open)o.shut();dock.gone();send(id,+a)},moment:id=>open(BYID[id]),take,page:id=>{page=page===id?"":id;o.refill()},album:()=>{page="";o.win("album")},hearts:()=>hands(),hands,gather},
     // the window of a moment is gone: the people of the town celebrate for a while longer

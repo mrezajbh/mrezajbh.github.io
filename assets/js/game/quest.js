@@ -8,6 +8,7 @@ import {ic} from "./icons.js";
 import {star} from "./faces.js";
 import {esc,mt,sig} from "./fmt.js";
 import {AREA} from "./state.js";
+import {held} from "./storms.js";
 const KEY="game1-missions",PATH="assets/img/game/moments/",{MISSIONS,BY}=Q;
 export const read=()=>{try{const x=JSON.parse(localStorage.getItem(KEY)||"{}");return Object.fromEntries(MISSIONS.filter(m=>[1,2,3].includes(x[m.id])).map(m=>[m.id,x[m.id]]))}catch(e){return{}}};
 export const tally=()=>Object.values(read()).reduce((a,b)=>a+b,0);
@@ -18,12 +19,15 @@ const many=(n,u)=>`${n} ${u}${n===1?"":"s"}`,photo=(id,lazy)=>`<picture><source 
 const but=(d,v,t,cls="g-b")=>`<button type="button" class="${cls}" data-do="${d}" data-v="${v}" data-f="${d}${v}">${t}</button>`,links=s=>s.map(([n,u])=>`<a href="${u}" target="_blank" rel="noopener">${esc(n)}</a>`).join(", ");
 const row=(n,cls="",of=3)=>`<span class="g-3s ${cls}" role="img" aria-label="${n} of ${of} stars">${[0,1,2].map(i=>star(i<n)).join("")}</span>`;
 export const span=x=>`${Q.start(x)} to ${Q.ends(x)}`;
+// two storm floods that really happened: the player defends the coast (flood.js)
+const COAST=[["1872","flood","13 November 1872",10,2,"Seven places, three crews. The Baltic Sea rises by up to 3.8 metres."],["2023","surge","20 October 2023",7,17,"Four places, two crews. The highest water in Aabenraa: 2.16 metres."]];
+const coasts=()=>{const got=held();return`<h3 class="g-msh">Defend the coast</h3><p>Two storm floods that really happened. Your crews raise the dikes while the water climbs to the heights that were measured.</p><ol class="g-mis">${COAST.map(([id,pic,day,a,t,x])=>`<li><button type="button" class="${got[id]?"got":""}" data-do="flood" data-v="${id}" data-f="fl${id}"><i class="ph">${photo(pic,true)}${F.face([a,t],"sad")}</i><span class="yr">${day}</span><b>${id==="1872"?"The Baltic Sea comes back":"The night of the long tube"}</b><span class="am">${x}</span>${row(got[id]||0)}</button></li>`).join("")}</ol>`};
 // ---------- the list: twelve cards, and what the player is called by now
 export function list(now=""){
   const got=read(),n=tally(),next=Q.RANKS.find(r=>r[0]>n),first=MISSIONS.find(x=>!got[x.id]);
   return`<h2 tabindex="-1" data-f="head">Twelve missions</h2><p>Somebody asks for your help. One aim, a few years, a few minutes. The sooner it is done, the more stars.</p>
 <div class="g-mrk">${F.whole("",n?"glad":"calm")}<div><b>${n?Q.rank(n):"Your first mission waits"}</b><span>${n} of ${3*MISSIONS.length} stars${next&&n?`, ${next[0]-n} more to ${next[1]}`:""}</span><i class="g-mbr" style="--p:${(n/(3*MISSIONS.length)).toFixed(3)}"></i></div></div>
-<ol class="g-mis">${MISSIONS.map(x=>`<li><button type="button" class="${got[x.id]?"got":x===first?"nx":""}${x.id===now?" on":""}" data-do="mission" data-v="${x.id}" data-f="ms${x.id}"><i class="ph">${photo(Q.event(x).id,true)}${F.face(NOW(x),"calm")}</i><span class="yr">${span(x)}${x.hard?"<em>hard</em>":""}</span><b>${x.t}</b><span class="am">${x.aim}</span>${row(got[x.id]||0)}</button></li>`).join("")}</ol>
+<ol class="g-mis">${MISSIONS.map(x=>`<li><button type="button" class="${got[x.id]?"got":x===first?"nx":""}${x.id===now?" on":""}" data-do="mission" data-v="${x.id}" data-f="ms${x.id}"><i class="ph">${photo(Q.event(x).id,true)}${F.face(NOW(x),"calm")}</i><span class="yr">${span(x)}${x.hard?"<em>hard</em>":""}</span><b>${x.t}</b><span class="am">${x.aim}</span>${row(got[x.id]||0)}</button></li>`).join("")}</ol>${coasts()}
 <p class="g-hint">The pictures are illustrations. The missions, who asks for them and the stars are rules of this game. Beside each stands something that really happened, with its source: you read it at the end. The stars stay in this browser.</p>`;
 }
 // ---------- one mission while it runs. v: {x, m: how far it is, a: how far it will be with all that is ordered, years: that have passed, end: "" while it runs, "won" or "lost", stars}

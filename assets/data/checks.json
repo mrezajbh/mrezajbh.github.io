@@ -1065,6 +1065,33 @@
    "result": "1.57 °C"
   },
   {
+   "id": "fair",
+   "what": "The climate model of the Earth window, on a made path of all gases up and down",
+   "against": "the Python package of the model, fair 2.2.5 (Leach et al. 2021), with the same parameters: 10 of the 500 sets, 41 years between 1799 and 2199",
+   "href": "https://doi.org/10.5194/gmd-14-3007-2021",
+   "value": 0.00007513610839859908,
+   "limit": 0.0003,
+   "result": "at most 0.00008 °C and 0.003 ppm of CO2 apart"
+  },
+  {
+   "id": "stop",
+   "what": "How the warming goes on in 50 years after CO2 stops at 3,667 billion tonnes, mean of 500 calculated Earths",
+   "against": "18 climate models: between −0.36 and 0.29 °C, mean −0.07 °C (MacDougall et al. 2020)",
+   "href": "https://doi.org/10.5194/bg-17-2987-2020",
+   "value": 0.08273965990543367,
+   "limit": 0.2,
+   "result": "+0.01 °C, 90 of 100 between −0.12 and +0.25 °C"
+  },
+  {
+   "id": "tcre",
+   "what": "Warming for each 1,000 billion tonnes of CO2 in the same runs, middle of 500",
+   "against": "the assessment of the IPCC (2021): 0.45 °C, likely 0.27 to 0.63 °C",
+   "href": "https://www.ipcc.ch/report/ar6/wg1/chapter/summary-for-policymakers/",
+   "value": 0.07279176985108954,
+   "limit": 0.18,
+   "result": "0.38 °C, two of three between 0.31 and 0.47 °C"
+  },
+  {
    "id": "wind",
    "what": "Wind power in the 2000s and 2010s, with the turbines of the real Denmark",
    "against": "the energy statistics of the Danish Energy Agency",

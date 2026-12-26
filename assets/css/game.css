@@ -632,3 +632,8 @@ html.gm-play,html.gm-play body{overflow:hidden}
 /* the six experiments of the laboratory on the page */
 .g-rlb img{aspect-ratio:1.6/1;object-fit:cover}@media(min-width:760px){.g-reel.g-rlb{grid-auto-flow:row;grid-auto-columns:auto;grid-template-rows:none;grid-template-columns:repeat(3,minmax(0,1fr));margin-right:0;padding:2px 2px 4px;overflow:visible}}
 @media(min-width:641px){.tl-more .g-tl6 td{width:auto!important;white-space:normal!important}.tl-more .g-tl6 td:nth-child(2),.tl-more .g-tl6 td:nth-child(3){width:33%!important}.tl-more .g-tl6 th:first-child{width:10em}}
+/* the Earth of the game on the page: four pictures, on a phone side by side to swipe */
+@media(max-width:760px){.tl-more ol.g-eh{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:min(84%,340px);gap:16px;margin-right:calc(-1*var(--gut,18px));padding:2px 18px 6px 0;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;scrollbar-width:none}.g-eh::-webkit-scrollbar{display:none}.g-eh li{scroll-snap-align:start}}
+.g-eh picture.nt{display:none}
+/* the storm floods under the list of the missions, and the way to the Earth from the window of the warming */
+.g-dlg .g-msh{margin:24px 0 4px;font-size:21px;line-height:1.2}.g-dlg .g-erb{margin:14px 0 2px}

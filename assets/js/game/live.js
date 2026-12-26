@@ -106,6 +106,8 @@ export function createLive({S,home=8,towns=null,marks=0,library=null,ahead=0,wai
   function advance(n){const x=n*own/10,k=Math.max(0,Math.min(x,own-sigma));sigma+=k;later=Math.min(.5,later+(own>0?(x-k)/own:0));send()}
   // everything that is in work is ready at once. Gives the number of works
   function rush(){const T=Y(),tick=Math.max(1,Math.min(TICKS,Math.round((T-start())*TICKS/10)));let n=0;for(const c of crews)if(c.state==="work"){c.t1=T;const x=run.find(x=>x.job===c.job);if(x)x.tick=Math.min(x.tick,tick);n++}if(n)stale=true;return n}
+  // a storm flood (play.js): what is in work in the towns of the list waits for x years. Gives the number of works
+  function halt(towns,x){let n=0;for(const c of crews)if(c.state==="work"&&towns.includes(c.at)){c.t1+=x;if(c.job){c.job.t1=c.t1;const r=run.find(r=>r.job===c.job);if(r&&r.tick<TICKS)r.tick=Math.min(TICKS,r.tick+Math.round(x*TICKS/10))}n++}if(n)stale=true;return n}
   function learnt(){
     const i=lib.i;lib.i=-1;lib.p=0;if(pio<0&&s.t>=TECH[i][1]){pio=i;stale=true;reckon();on("known",{i})}else{hold=i;on("held",{i})}
   }
@@ -216,7 +218,7 @@ export function createLive({S,home=8,towns=null,marks=0,library=null,ahead=0,wai
   }
   open();if(library&&library.pio>=0)pio=library.pio;if(towns&&s.t)chase();reckon();own0();for(const w of waiting){const o=w.k==="land"?dig(w.a):change(Q=>{if(w.k==="n")Q.n[w.v*A+w.a]=Math.max(0,Q.n[w.v*A+w.a])+Math.max(1,Math.round(w.gw/E.unitOf(w.v,w.a,s.t)));else if(w.k==="link")Q.link[w.i]=1;else Q[w.k][w.a]=w.v});if(o&&w.auto)o.auto=true}
   const his=f=>(...x)=>{const r=f(...x);if(r)mine=true;return r};             // what the player does
-  return{tick,change(...x){look();const v=rev,o=change(...x);if(o||rev!==v)mine=true;return o},lacks,stand,get habit(){return habit},set habit(x){habit=x;quiet=0;seek=null},join:his(join),canJoin,room,cancel,raise,study:his(study),choices,canDig,dig:his(dig),gift,boost,advance,rush,lacking,years:took,learn:study1,hire(){if(crews.length<HANDS)hire(seat());send()},mends,mend:his(mend),today,rate,view,
+  return{tick,change(...x){look();const v=rev,o=change(...x);if(o||rev!==v)mine=true;return o},lacks,stand,get habit(){return habit},set habit(x){habit=x;quiet=0;seek=null},join:his(join),canJoin,room,cancel,raise,study:his(study),choices,canDig,dig:his(dig),gift,boost,advance,rush,halt,lacking,years:took,learn:study1,hire(){if(crews.length<HANDS)hire(seat());send()},mends,mend:his(mend),today,rate,view,
     get S(){return s},get y(){return y},get year(){return Y()},get P(){look();return P},get now(){return now()},get all(){return all()},get rev(){look();return rev},get joined(){return joined},get count(){return count()},get crews(){return crews},get orders(){return orders},
     get money(){return money()},get land(){return has},get gifts(){return given},get flow(){return sigma>=own?0:own*free()/10},get own(){return own},get library(){return{i:lib.i,p:lib.p,auto:!!lib.auto,left:lib.i<0?0:(1-lib.p)*study1(count()),pio,hold}},get works(){return run},
     // what a game that was left needs to go on from the beginning of its decade

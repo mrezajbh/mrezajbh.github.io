@@ -47,7 +47,7 @@ export function createPlay(o){
   let L=null,m=null,marks={},spots={},rival={},speed=+get(SPEED,1)||1,paused=false,pick=-1,raf=0,last=0,textAt=0,mapAt=0,slowAt=0,cheap="",deep="",drawn=-1,seenRev=-1,age=0,over=false,late=null,pressed=false,winId="",mendOf="",mendIs=null,mis=null,rest=0,dear=-1,tipAt=0,news=-1,worker=null,gone=false,met={},starAt={},most=0,fits=0,due=0,dueAt=Infinity,first=false,calls=null,rung="";
   // ---------- the state for the rest of the page: what is planned and what stands (state.js)
   function sync(){if(L.rev===seenRev&&g.S===L.S)return false;seenRev=L.rev;g.S=L.S;g.P=L.P;g.R=L.all;g.last=L.all.last;return true}
-  const now=()=>L.year,running=()=>!!L&&!over&&!paused&&!dlg.open&&stage.map;
+  const now=()=>L.year,running=()=>!!L&&!over&&!paused&&!dlg.open&&!app.classList.contains("insea")&&stage.map;
   const no=a=>L.joined[a]?"This town belongs to your Denmark already.":L.orders.some(o=>o.p.k==="join"&&o.jobs.some(j=>j.a===a))?"A crew is on its way there.":L.room()<=0?L.count+L.orders.filter(o=>o.p.k==="join").length>=A?"All towns belong to your Denmark.":`Your Denmark has room for ${TOWNS[age]} towns in this age. The next age brings more.`:L.canJoin(a)?"":"It is not beside one of your towns.";
   // ---------- the start: the first town is chosen on the map
   // the map of this game begins by day, whatever the colours of the page are; the button with the moon changes it, and the browser remembers that
@@ -90,7 +90,7 @@ export function createPlay(o){
   }]);
   const log=s=>{g.power.push(s.last.power);g.gas.push(s.last.co2);g.stars.push(check(s,g.path));g.facts.push(facts(s,g.path,false))};
   function create(S,v){
-    rest=0;calls=createCalls(TI,v&&v.lab);rung="";team.begin(m.home,1850+10*m.from,v&&v.team||null);L=createLive({S,home:m.home,towns:v?v.towns:null,marks:v?v.marks:0,library:v?v.library:null,ahead:v&&v.ahead||0,waiting:v?v.waiting:[],land:v&&v.land||[],gifts:v&&v.gifts||null,habit:v&&v.habit!==undefined?v.habit:1,age:era,help:a=>team.here(a),on:hear});for(const k of M.old(L.S,L.joined))if(marks[k]===undefined)marks[k]=0;for(const k of M.KEYS.filter(k=>marks[k]>0&&spots[k]===undefined).sort((a,b)=>marks[a]-marks[b]))spots[k]=M.spot(spots,L.joined,m.home);
+    rest=0;came={};calls=createCalls(TI,v&&v.lab);rung="";team.begin(m.home,1850+10*m.from,v&&v.team||null);L=createLive({S,home:m.home,towns:v?v.towns:null,marks:v?v.marks:0,library:v?v.library:null,ahead:v&&v.ahead||0,waiting:v?v.waiting:[],land:v&&v.land||[],gifts:v&&v.gifts||null,habit:v&&v.habit!==undefined?v.habit:1,age:era,help:a=>team.here(a),on:hear});for(const k of M.old(L.S,L.joined))if(marks[k]===undefined)marks[k]=0;for(const k of M.KEYS.filter(k=>marks[k]>0&&spots[k]===undefined).sort((a,b)=>marks[a]-marks[b]))spots[k]=M.spot(spots,L.joined,m.home);
     g.join=L.joined;g.guest=no;g.walk=(id,a)=>team.stay(id,a);g.calls=a=>team.calls(a);age=v&&v.age!==undefined?v.age:era(L.S.t,L.now.last.known);g.at=-1;met={};base0={};made={};due=v&&v.due!==undefined?v.due:!v&&m.from?1:0;first=!v&&!!m.from;dueAt=due?performance.now()+1600:Infinity;for(const w of ROLES)rival[w]={log:[],marks:{},told:{},on:false,was:v&&v.foes&&v.foes[w]||null};ask();sync();dock.shelf(mis?mis.x.shelf:first1()?"power":"people");dock.fresh();street.leave();street.here=m.home;frameAll(false);realm(true);repaint(true);troupe.show(team.list);if(!due)descend(700);if(!raf)raf=requestAnimationFrame(loop);tipAt=performance.now()+900;last=performance.now();
     const mine=L;stage.live().then(x=>{if(!x||gone||L!==mine||x.flat)return;realm(true);if(street.at<0)frameAll(true);repaint(true);troupe.show(team.list);if(!due&&street.at<0)descend(900)});              // the 3D map can come later than the game
     say(`${year()}. The clock runs.`);
@@ -110,6 +110,18 @@ export function createPlay(o){
     if(running()){L.tick(dt*speed*(dock.busy||dock.armed||!card.hidden?SLOW:1)/SEC,1);if(over)return;team.tick(L.year)}if(mis&&!mis.end){judge();if(mis.m.done)ending("won");else if(mis.years>=mis.x.years-1e-6)ending("lost")}stage.season((L.y/10+.09)%1);team.frame(t);
     if(sync()){textAt=0;mapAt=Math.min(mapAt,t-900)}
     if(!calm()||t-slowAt>900){slowAt=t;crews();stones()}if(t-textAt>240){textAt=t;text()}if(t-mapAt>1200){mapAt=t;picture()}if(tips&&t>tipAt)hint(t);if(t>dueAt&&due>0&&!dlg.open&&!dock.busy&&!dock.armed&&!pressed){dueAt=Infinity;win("gifts")}
+    if(running()&&!dock.busy&&!dock.armed&&!pressed&&dueAt===Infinity)surge();
+  }
+  // ---------- the storm floods of 1872 and 2023 come on their day (flood.js): the clock stands still, and the player can defend the coast. Rules of the game: each place that holds brings a heart;
+  // where a dike breaks, everything that is in work in that town waits for half a year. Who lets the storm pass is hit everywhere, as it was in those days
+  const SURGE=[["1872",1872.87,10,[6,7,8,9,10,11]],["2023",2023.8,7,[7,10]]];let came={};
+  function surge(){
+    if(mis||over||get("game1-storms","1")==="0")return;const Y=now(),x=SURGE.find(([id,y])=>!came[id]&&Y>=y&&Y<y+1.5);if(!x)return;const[id,,a,all]=x,l=L;came[id]=true;if(!card.hidden)see(-1);street.leave();hush();sound.play("call");
+    const hit=r=>(r?r.lost:all).filter(b=>l.joined[b]),and=T=>T.map(b=>AREA[b]).join(", ").replace(/, ([^,]*)$/," and $1"),waits=H=>H.some(b=>l.crews.some(c=>c.state==="work"&&c.at===b))?` What is in work in ${and(H.filter(b=>l.crews.some(c=>c.state==="work"&&c.at===b)))} waits for half a year.`:"";
+    o.flood(id,{pass:"Let it pass",home:"Back to your game",ask:`<p class="df-sp">${F.face([a,L.S.t],"sad")}<span>“The sea is coming! Send us your crews.”<small>The mayor of ${AREA[a]}</small></span></p>`,
+      won:r=>r.held?`${D.tok("heart")}<span><b>${r.held} heart${r.held>1?"s":""}</b> from ${r.held>1?"the places":"the place"} that you saved.${waits(hit(r))}</span>`:`<span>The coast is under water.${waits(hit(r))}</span>`,
+      back(r){if(gone||over||L!==l)return;const H=hit(r),n=l.halt(H,.5);textAt=0;pads();if(r&&r.held)setTimeout(()=>{if(!gone&&L===l)team.give(a,r.held)},calm()?0:500);
+        tell(r?`${D.tok(r.held?"heart":"cloud")}<span><b>${r.held===r.of?"The whole coast held.":`${r.held} of ${r.of} places held.`}</b>${n?` ${n} work${n>1?"s":""} in the flooded towns wait for half a year.`:" The clock runs again."}</span>`:`${D.tok("cloud")}<span><b>The storm has passed.</b> ${n?`${n} work${n>1?"s":""} on the flooded coasts wait for half a year.`:"Your towns begin to clean up."}</span>`,4200,r&&r.stars?"gold":"")}});
   }
   const ROAD=(a,b)=>{const r=Math.min(L.S.r[a],L.S.r[b]);return r>=2?2:r};
   function crews(){if(!stage.map?.crews)return;const Y=now();stage.map.crews(L.crews.map(c=>({id:c.id,a:c.from,b:c.state==="go"?c.to:c.at,f:c.state==="go"?Math.min(1,(Y-c.t0)/Math.max(1e-6,c.t1-c.t0)):1,state:c.state==="wait"?"idle":c.state,kind:c.state==="go"?ROAD(c.from,c.to):0,site:c.job&&c.job.p.k==="n"?dock.key(c.job.p)+c.job.a+".":""})))}
