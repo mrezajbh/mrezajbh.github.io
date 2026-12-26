@@ -30,7 +30,7 @@ export function look(s,t,R,more){
     const pw=R?R.power:null,tot=pw?["water","wind","sea","sun","nuclear","imp","wood","h2","gas","oil","coal"].reduce((c,x)=>c+pw[x],0):1,burn={};
     if(pw)for(const[x,y]of[["coal","coal"],["gasst","gas"],["oilst","oil"],["woodst","wood"]])burn[x]=k[x]?Math.min(1,.25+1.6*pw[y]/(tot||1)):0;else for(const x of["coal","gasst","oilst","woodst"])burn[x]=k[x]?.8:0;
     areas.push({age,grown:people[a]/E.PEOPLE[a][E.N-1],k,burn,light:power?Math.min(1,.35+.65*(life-1885)/75)*Math.max(.25,cover||1):0,
-      rail:r===0?0:r===1||(r===2&&T<11)?1:2,cars:r>=2?1:0,
+      rail:r===0?0:r===1||(r===2&&T<11)?1:2,cars:r>=2?1:0,ride:r,
       hearth:h===0?.34:h===1?.72:h===2?.30:0,hearthd:h===0?.10:h===1?.66:.32,stack:w===0?(age>0?.4:0):w<=2?1:w===3?.75:w===4?.28:w===5?.4:0,stackd:w<=2&&w>0?.72:w===3?.55:.12,
       net:h>=5?["coal","wood","gas","hp"][h-5]:""});
   }

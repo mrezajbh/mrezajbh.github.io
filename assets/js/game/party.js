@@ -136,8 +136,10 @@ export function createParty(o){
     const w=T.list.find(x=>x.id!=="you"&&x.a===a&&x.b===undefined);if(w)out.push(`I have met the ${w.id}. Now everything here goes faster.`);
     return out;
   }
+  // who drives or cycles speaks first of that
+  const RIDE={cart:["Easy now, my horse! The load must be there before evening.","Two hands for the reins, and the whole day for the way."],bike:["Mind the bell! I must be at work in time.","By bicycle I need nothing but my legs."],boxbike:["My little one has the best seat in town.","In front the child, behind the bag, and off we go."]};
   function folk(x){                                                       // x: {a: town}; the map knows where the person stands
-    if(!L()||!stage.map.folkAt)return;const l=lines(x.a),n=line[x.a]=((line[x.a]??-1)+1)%Math.max(1,l.length),t=l[n]||`Good day! Life goes on in ${AREA[x.a]}.`,key=x.a+","+L().S.t;
+    if(!L()||!stage.map.folkAt)return;const R=x.ride&&RIDE[x.ride],r=R?line[x.ride]=(line[x.ride]??-1)+1:9,l=R&&r<R.length?[]:lines(x.a),n=line[x.a]=l.length?((line[x.a]??-1)+1)%l.length:line[x.a]??-1,t=R&&R[r]||l[n]||`Good day! Life goes on in ${AREA[x.a]}.`,key=x.a+","+L().S.t;
     sound.talk(/^(girl|boy)/.test(x.m)?285:/^woman/.test(x.m)?205:/old/.test(x.m)?104:128,350+30*t.length);sp.innerHTML=`<span>${esc(t)}</span>`;sp.hidden=false;talk=performance.now()+Math.min(6500,2600+45*t.length);say(`Somebody in ${AREA[x.a]} says: ${t}`);place();
     if(!met.has(key)){met.add(key);T.thank();const p=stage.map.folkAt(),r=stage.root.getBoundingClientRect();if(p)fly(p[0]+r.left,p[1]+r.top);o.fresh()}o.did("folk");
   }

@@ -2,7 +2,7 @@
 // who are the same figures as in the windows of the page (actor.js) and move with the same bones. All of them are drawings: no figure stands for a counted number of people.
 import {BufferAttribute,InterleavedBuffer,InterleavedBufferAttribute,BufferGeometry,InstancedBufferGeometry,InstancedBufferAttribute,DynamicDrawUsage,Vector4} from "three";
 import * as S from "./shaders.js";
-export const STAND=0,WALK=1,WORK=2,CHEER=3,DIG=4,WAVE=5,RIDE=6;
+export const STAND=0,WALK=1,WORK=2,CHEER=3,DIG=4,WAVE=5,RIDE=6,CYCLE=7;
 const FLOOR=-4.96,TALL=6.2;                                            // the figures stand on this height and are about so tall, in their own units
 // H: a figure file that actor.js has unpacked
 export function createCrowd(H,{mesh,own,small}){

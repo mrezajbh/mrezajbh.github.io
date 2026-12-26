@@ -21,10 +21,15 @@ export const SOUNDS={
   age:[["brass",48,0,1.9,.12],["brass",55,.14,1.8,.10],["brass",60,.28,1.7,.11],["brass",64,.42,1.6,.10],["bell",79,.6,1.6,.14],["bell",84,.78,2,.14]],
   hands:[["bell",72,0,.4,.13],["bell",76,.08,.4,.13],["bell",79,.16,.4,.13],["bell",84,.24,.4,.13],["bell",88,.32,1.5,.16],["brass",48,.1,1,.08]],
   knock:[["hit",1300,0,.03,.3],["tone",50,0,.05,.2,43]],
-  bird:[["tone",98,0,.07,.042,103],["tone",101,.11,.06,.042,96],["tone",99,.21,.09,.037,105]]
+  bird:[["tone",98,0,.07,.042,103],["tone",101,.11,.06,.042,96],["tone",99,.21,.09,.037,105]],
+  // what drives by: a horse, a bicycle, an engine, a motor
+  hoof:[["hit",620,0,.035,.16],["hit",760,.15,.03,.12],["hit",620,.34,.035,.13],["hit",760,.49,.03,.1]],
+  ring:[["bell",95,0,.3,.05],["bell",98,.015,.3,.04],["bell",95,.15,.5,.05],["bell",98,.165,.5,.04]],
+  engine:[["hit",150,0,.06,.09],["hit",150,.09,.06,.15],["hit",155,.18,.06,.21],["hit",160,.27,.06,.25],["hit",165,.36,.06,.25],["hit",165,.45,.06,.22],["hit",160,.54,.06,.17],["hit",155,.63,.06,.12],["hit",150,.72,.06,.08]],
+  motor:[["tone",57,0,1.5,.028,62],["tone",64,.1,1.3,.014,69]]
 };
 export function createSound(){
-  let C=null,out=null,hiss=null,air=null,on=read(),last={},next=0,birds=0;
+  let C=null,out=null,hiss=null,air=null,on=read(),last={},next=0,birds=0,roads=0;
   function start(){
     if(C)return C;const A=globalThis.AudioContext||globalThis.webkitAudioContext;if(!A)return null;C=new A;out=C.createGain();out.gain.value=.55;const k=C.createDynamicsCompressor();out.connect(k);k.connect(C.destination);
     // a little of the echo of a square between houses: noise that fades within a second
@@ -53,11 +58,12 @@ export function createSound(){
     for(let i=0;i<n;i++){if(i&&i<n-1&&Math.random()<.16)continue;const t=t0+i*.115+.02*Math.random(),f=pitch*(1.12-.2*i/n+.16*(Math.random()-.5)),v=VOWEL[Math.floor(5*Math.random())],e=env(t,.105,.5,out,.018),o=C.createOscillator();o.type="sawtooth";o.frequency.setValueAtTime(f,t);o.frequency.linearRampToValueAtTime(f*.93,t+.1);for(const[k,y]of v.entries()){const q=C.createBiquadFilter();q.type="bandpass";q.frequency.value=y*(pitch>200?1.17:1);q.Q.value=k?7:5;o.connect(q);q.connect(e)}o.start(t);o.stop(t+.14)}
     return true;
   }
-  // what lies in the air of a town: wind, by day birds, and the hammers of the crews at work
-  function near(yes,{night=false,work=0}={},now=performance.now()){
+  // what lies in the air of a town: wind, by day birds, the hammers of the crews at work, and what drives by (ride: how the town travels, t: the decade)
+  function near(yes,{night=false,work=0,ride=0,t=0}={},now=performance.now()){
     if(!on||!C){return}const want=yes&&!document.hidden?.016:0;if(!air&&want){const b=C.createBufferSource(),q=C.createBiquadFilter(),g=C.createGain(),l=C.createOscillator(),m=C.createGain();b.buffer=hiss;b.loop=true;q.type="lowpass";q.frequency.value=420;g.gain.value=0;l.frequency.value=.11;m.gain.value=150;l.connect(m);m.connect(q.frequency);b.connect(q);q.connect(g);g.connect(out);b.start();l.start();air={g,b,l,v:0}}
     if(air&&air.v!==want){air.v=want;air.g.gain.setTargetAtTime(want,C.currentTime,.7)}if(!want)return;
     if(work&&now>next){next=now+300+420*Math.random()+(Math.random()<.22?1500:0);play("knock",0)}if(!night&&now>birds){if(birds)play("bird",0);birds=now+2500+6500*Math.random()}
+    if(now>roads){const l=[ride<2?"hoof":ride<4||ride===4&&Math.random()<.4?"engine":"motor",...(t>4?["ring"]:[])];if(roads)play(l[Math.floor(l.length*Math.random())],0);roads=now+2600+(night?9000:4600)*Math.random()}
   }
   const set=x=>{on=!!x;write(on);if(on)play("heart",0);else if(air){air.v=0;air.g.gain.setTargetAtTime(0,C.currentTime,.08)}return on};
   return{play,talk,near,set,get on(){return on},can:!!(globalThis.AudioContext||globalThis.webkitAudioContext),quiet(){if(air&&air.v){air.v=0;air.g.gain.setTargetAtTime(0,C.currentTime,.2)}}};

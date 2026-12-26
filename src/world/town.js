@@ -7,7 +7,7 @@ const pal=l=>l.map(hex),WHITE=[1,1,1];
 // colours of walls and roofs by age
 const WALL=[pal(["#f3ede0","#f6f1e6","#efe3c8","#e5c48f","#e9d9c4"]),pal(["#b9634a","#c97a5c","#e2c07c","#f0e6d2","#a9543f"]),pal(["#b25a43","#d8b46e","#c27a5e","#e9d8b4","#9c4f3d","#dcb9a0"]),pal(["#f1ece0","#e6cf95","#f4f1ea","#d9b98c","#c98f72"]),pal(["#e9e4d8","#d8d3c8","#c9a98c","#eadfc6","#b8c4c8"]),pal(["#f3f1ea","#d9d4ca","#b9c9cf","#c9a27c","#ece7db"]),pal(["#f6f4ec","#dfe9dc","#d9b88c","#f0ead9","#cfe0e2"])];
 const ROOF=[pal(["#b5543c"]),pal(["#b5543c","#b9543a","#5c6670","#a94c37"]),pal(["#b5543c","#a94c37","#b9543a","#5c6670","#b5543c"]),pal(["#ad5039","#5c6670","#a94c37","#b9543a"]),pal(["#b5563b","#8a5a48","#5d636b","#a65a42","#ad5039"]),pal(["#4f565e","#a65a42","#b5563b","#6a7078","#ad5039"]),pal(["#86ab5d","#b5563b","#4f565e","#7fa05c","#a65a42"])];
-const CARS=pal(["#d9dde1","#33475b","#b23a2e","#e8e4da","#5a7f9c","#2c2f34","#d8a13a","#6d8f6a"]);
+const BIKES=pal(["#c23b32","#2f6fa8","#2c2f34","#3f8a5a","#e0a53a"]),CARS=pal(["#d9dde1","#33475b","#b23a2e","#e8e4da","#5a7f9c","#2c2f34","#d8a13a","#6d8f6a"]);
 // houses of a block by zone (1 inner town, 2 streets around it, 3 outskirts, 4 industry) and age; "+" = one model for the whole block, "=" = two long ones
 const Z={1:["cottage1 cottage2 cottage1 smithy","row2 house2 row2 house1","+block +block row3 corner","+block corner row3 funkis","+block row3 =slab corner","office +block office eco","sky +terrace office eco"],
 2:["cottage1 cottage2 . cottage1","house1 house2 house1 .","row3 house2 row2 +block","funkis row3 funkis house2","=slab tower1 funkis funkis","eco funkis office tower1","eco +terrace eco office"],
@@ -35,7 +35,9 @@ export function compose(map,view,small){
         const[x,y,z]=loc(b,.05,.72);put(kp+"c",age>1&&N>14?"church2":"church",x,y,z,.92,tw.a/1000,WHITE,WHITE,i);
         const[x2,y2,z2]=loc(b,0,-.55);if(age<4)put(kp+"m","market",x2,y2,z2,1.05,tw.a/1000,WHITE,WHITE,i);else put(kp+"m","statue",x2,y2,z2,1.1,0,WHITE,WHITE,i);
         for(let j=0;j<(small?3:6);j++){const[x3,y3,z3]=loc(b,-1.05+j*.42,-1.08);put(kp+"t"+j,"tree1",x3,y3,z3,.62,0,WHITE,WHITE,i,rand(sd,j))}
+        if(view.t>4)for(let j=0,m=Math.abs(c)>.707;j<5;j++){const[x4,y4,z4]=m?loc(b,.98,-.98+j*.16):loc(b,-.98+j*.16,-.98);put(kp+"y"+j,j%2?"bikeb":"bike",x4,y4,z4,.56,tw.a/1000+(m?0:-Math.PI/2)+(rand(sd,j+91)-.5)*.3,BIKES[Math.floor(rand(sd,j+92)*BIKES.length)],WHITE,i,rand(sd,j))}
         continue}
+      if(v.ride>3&&zone<4&&full&&k%3===1){const[x4,y4,z4]=loc(b,1.17,k%2?.58:-.58);put(kp+"ch","charger",x4,y4,z4,1.15,tw.a/1000,WHITE,WHITE,i)}      // posts at which cars are charged
       if(zone===5&&v.rail){const[x,y,z]=loc(b,0,.25);put(kp+"s","station",x,y,z,1,tw.a/1000,WHITE,WHITE,i);const[x2,y2,z2]=loc(b,-.75,-.75);put(kp+"h",age<2?"house1":age<4?"row3":"funkis",x2,y2,z2,.95,tw.a/1000,wall(1),roof(1),i,rand(sd,3));const[x3,y3,z3]=loc(b,.75,-.72);put(kp+"h2",age<2?"house2":age<5?"row2":"office",x3,y3,z3,.95,tw.a/1000,wall(2),roof(2),i,rand(sd,4));continue}
       const zn=zone===5?2:zone,opt=Z[zn][ag].split(" "),pick=opt[Math.floor(rand(sd,ag*7+1)*opt.length)],qa=Math.floor(rand(sd,5)*4)*Math.PI/2;
       if(k===2&&age>1&&zn===1&&full&&N>9){const[x,y,z]=loc(b,0,.5);put(kp+"th","townhall",x,y,z,1.25,tw.a/1000,WHITE,WHITE,i,rand(sd,2));for(let j=0;j<4;j++){const[x3,y3,z3]=loc(b,-.9+j*.6,-.75);put(kp+"t"+j,"tree2",x3,y3,z3,.7,0,WHITE,WHITE,i,rand(sd,j))}continue}
@@ -43,6 +45,7 @@ export function compose(map,view,small){
         const m=pick.slice(1),[x,y,z]=loc(b,0,0),wide=["factory","hall","hallpv"].includes(m),a=tw.a/1000+(wide?(rand(sd,9)<.5?0:Math.PI):qa);
         if(wide){const[x1,y1]=loc(b,0,.42);put(kp+"b",m,x1,y1,z,.98,a,wall(0),roof(0),i,rand(sd,3));const[x2,y2]=loc(b,-.7,-.95);put(kp+"b2",age<3?"workshop":age<6?"tanks":"battery",x2,y2,z,age<3?.8:.62,tw.a/1000,wall(1),roof(1),i,rand(sd,4))}
         else put(kp+"b",m,x,y,z,m==="farm"?1:.98,a,wall(0),roof(0),i,rand(sd,3));
+        if(m==="block")for(let j=0;j<(small?1:3);j++){const q=rand(sd,j+50)*6.3,[x3,y3,z3]=loc(b,(.12+.2*j)*Math.cos(q),(.12+.2*j)*Math.sin(q));put(kp+"t"+j,j===1?"tree2":"tree1",x3,y3,z3,.62+.3*rand(sd,j+53),0,WHITE,WHITE,i,rand(sd,j+56))}      // the trees of the yard
         if(SMOKY[m]&&v.stack>0)smoke.push({i,m,x,y,z,a,s:.98,p:v.stack*SMOKY[m],d:v.stackd,w:[x,y]});
         if(m==="farm")for(let j=0;j<2;j++){const[x3,y3,z3]=loc(b,-1.1+2.2*j,-1.05+rand(sd,j)*.5);put(kp+"t"+j,"tree1",x3,y3,z3,1,0,WHITE,WHITE,i,rand(sd,j+20))}
         continue}

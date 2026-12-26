@@ -6,7 +6,8 @@ import * as S from "./shaders.js";
 import {compose,rand,blocksOf,CARS,WHITE} from "./town.js";
 import {kit} from "./kit.js";
 import {figures,sizeOf,walkers,placeOf,anybody,HANDS} from "./folk.js";
-import {createCrowd,createHero,STAND,WALK,WORK,CHEER,DIG,WAVE} from "./crowd.js";
+import {createCrowd,createHero,STAND,WALK,WORK,CHEER,DIG,WAVE,RIDE,CYCLE} from "./crowd.js";
+import {vehicles,lanesOf,fleetOf,drive} from "./drive.js";
 import {things,STATUE} from "./things.js";
 import {createRealm,createRoutes,RW,RH} from "./realm.js";
 const asset=p=>new URL("../../"+p,import.meta.url).href;
@@ -36,7 +37,7 @@ const SWELL=[[0,0,.95],[0,0,.95],[0,0,.95],[0,0,.95],[-1,0,.95],[2,2,.95],[-1,1.
 const CC=[[-150,150,9],[-95,-150,8],[60,150,8],[175,40,9],[70,-20,6.5],[-10,-155,8],[-170,20,8]];                    // the clouds: place and size
 
 export async function createWorld(canvas,o={}){
-  const small=!!o.small,[{H,A},mask,base,sea]=await Promise.all([readMap(),picture("mask"),picture("base"),picture("sea")]);{const k=kit(H,A);figures(k);things(k);k.done()}
+  const small=!!o.small,[{H,A},mask,base,sea]=await Promise.all([readMap(),picture("mask"),picture("base"),picture("sea")]);{const k=kit(H,A);figures(k);things(k);vehicles(k);k.done()}
   const R=new WebGLRenderer({canvas,antialias:true,alpha:false,powerPreference:"high-performance",stencil:false});R.outputColorSpace=LinearSRGBColorSpace;R.autoClear=true;R.setClearColor(0x9fc4d6,1);R.info.autoReset=true;R.sortObjects=true;
   const gl=R.getContext(),map={...H.map,hub:{}};for(const k in H.models)if(H.models[k].hub)map.hub[k]=H.models[k].hub;map.ccs=[[-118,96],[-150,30],[-96,150]];
   const v3=a=>new Vector3(...a),U={uT:{value:0},uMix:{value:o.night?1:0},uPx:{value:1},uSun:{value:v3(DAY.sun).normalize()},uSunC:{value:v3(DAY.sunC)},uSkyC:{value:v3(DAY.sky)},uGndC:{value:v3(DAY.gnd)},uHaze:{value:v3(DAY.haze)},uEye:{value:new Vector3()},uFog:{value:new Vector2(300,900)},uShF:{value:new Matrix4()},uShN:{value:new Matrix4()},uShP:{value:new Vector4(1/2048,0,.0009,.12)},uMapF:{value:null},uMapN:{value:null},uCloud:{value:CC.map(()=>new Vector4())},uVP:{value:new Matrix4()},uLight:{value:new Float32Array(14)},uRight:{value:new Vector3()},uUp:{value:new Vector3()},uWind:{value:new Vector2(.94,-.34)},
@@ -192,14 +193,14 @@ export async function createWorld(canvas,o={}){
       x.s+=x.v*dt;const L=x.p.len;if(x.back){if(x.s>L){x.s=L;x.v=-Math.abs(x.v)}if(x.s<0){x.s=0;x.v=Math.abs(x.v)}}else x.s=(x.s+L)%L;
       if(x.road&&!near2)continue;const l=lists["$"+x.m];if(!l)continue;const d=x.v<0?-1:1,edge=x.sea&&!x.back?clamp(Math.min(x.s,L-x.s)/6,0,1):1,q=spot(x.p,x.s,(x.o||0)*(x.road?1:d));if(q[4]&&x.road)continue;
       if(x.sea){const f=spot(x.p,x.s+d*1.2,(x.o||0)*d);x.yaw=turn(x.yaw??Math.atan2(f[1]-q[1],f[0]-q[0]),Math.atan2(f[1]-q[1],f[0]-q[0]),dt*1.2);push(l,q[0],q[1],0,x.k*edge,x.yaw,-9,0,WHITE,WHITE,13,rand(l.c,1));continue}
-      push(l,q[0],q[1],q[2],x.k,q[3]+(d<0?Math.PI:0),-9,0,x.c||WHITE,WHITE,13,.5);
+      push(l,q[0],q[1],q[2],x.road?x.k*lerp(1.5,1,sm(34,110,cur.d)):x.k,q[3]+(d<0?Math.PI:0),-9,0,x.c||WHITE,WHITE,13,.5);
       if(x.train){const wl=lists["$"+(x.m==="loco"?"wagon":"etrain")],st=x.m==="loco"?.60:1.2;for(let j=1;j<x.train;j++){const r=spot(x.p,x.s-d*j*st*x.k,0);wl&&push(wl,r[0],r[1],r[2],x.k,r[3]+(d<0?Math.PI:0)+(x.m==="etrain"?Math.PI:0),-9,0,x.m==="loco"?wag[j%4]:WHITE,WHITE,13,.5)}}
     }
-    people();marksNow();crewsNow();heroesNow(dt);carry(dt);if(crowd)crowd.flush();for(const n in lists)if(lists[n].dyn)flush(lists[n]);blG.instanceCount=blobs;blS.needsUpdate=true;
+    people(dt);marksNow();crewsNow();heroesNow(dt);carry(dt);if(crowd)crowd.flush();for(const n in lists)if(lists[n].dyn)flush(lists[n]);blG.instanceCount=blobs;blS.needsUpdate=true;
   }
   const turn=(a,b,k)=>{let d=(b-a+Math.PI*3)%(Math.PI*2)-Math.PI;return a+d*Math.min(1,k)};
   // ---------- people: who walks in the town in view, and the builders and cranes beside what is planned. The figures are fetched when the map is near enough for them, or when there are crews
-  let folk=[],folkKey="",works=[],crowd=null,crowdAsked=false;const joy=new Float32Array(13).fill(-9);
+  let folk=[],folkKey="",fleet=[],fleetKey="",calmK=1,works=[],crowd=null,crowdAsked=false;const joy=new Float32Array(13).fill(-9);
   const fetchCrowd=()=>{if(crowdAsked||!o.figure)return;crowdAsked=true;o.figure("folk").then(F=>{crowd=createCrowd(F,{mesh,own,small});ask()}).catch(()=>{})};
   const dyn=(n,cap)=>{const k="$"+n;if(lists[k])return lists[k];const keep=lists[n],l=list(n,cap,true);l.dyn=true;lists[k]=l;if(keep)lists[n]=keep;else delete lists[n];return l};
   const manHigh=()=>clamp(.60*cur.d/40,.60,1.15);                  // how tall people are drawn: half as high as a house, larger when the map is farther away
@@ -210,7 +211,7 @@ export async function createWorld(canvas,o={}){
   let asked=null,town3=-1;const near3=[];
   const heeds=(w,T,q)=>{if(!asked||asked.w!==w||!q)return q;if(T<asked.t1){const p=asked.q;return[p[0],p[1],p[2],Math.atan2(cam.position.y-p[1],cam.position.x-p[0]),1,0,T<asked.t0+1.5?WAVE:STAND]}if(w.phase!==undefined&&!w.stay)w.phase-=asked.t1-asked.t0;asked=null;return w.stay?q:placeOf(w,T)||q};
   function hitFolk(px,py){let b=null,bd=1;if(cur.d>70)return b;for(const n of near3){const[,x,y,z,h]=n,[X,Y]=api.project(x,y,z+h*.5),r=h/2/(2*Math.tan(cam.fov*Math.PI/360)/Ht*Math.hypot(cam.position.x-x,cam.position.y-y,cam.position.z-z)),d=Math.max(Math.abs(px-X)/Math.max(15,r*.7),Math.abs(py-Y)/Math.max(20,r*1.15));if(d<bd){bd=d;b=n}}return b}
-  function askFolk(n){const T=U.uT.value,[w,x,y,z]=n;if(asked&&asked.w!==w&&!asked.w.stay&&asked.w.phase!==undefined)asked.w.phase-=Math.min(T,asked.t1)-asked.t0;asked={w,q:[x,y,z],h:n[4],t0:T,t1:T+7};ask();return{a:town3,m:w.m}}
+  function askFolk(n){const T=U.uT.value,[w,x,y,z]=n;if(asked&&asked.w!==w&&!asked.w.stay&&asked.w.phase!==undefined)asked.w.phase-=Math.min(T,asked.t1)-asked.t0;asked={w,q:[x,y,z],h:n[4],t0:T,t1:T+7};ask();return{a:town3,m:w.m,ride:w.ride}}
   // a moment in a town (kind 1: something to celebrate, 2: people who need help): its people come and stand around the place of the persons
   let feast=null;
   function setFeast(i,kind=1){
@@ -228,10 +229,25 @@ export async function createWorld(canvas,o={}){
     for(const w of F.P){const e=clamp((T-F.t0-w.late)/1.7,0,1);if(e<=0)continue;const f=still?1:out?1-out:e,go=f<1&&f>0;let q=[lerp(w.far[0],w.x,f),lerp(w.far[1],w.y,f),w.z,w.a+(out?Math.PI:0),1,0,go?WALK:w.act];q=heeds(w,T,q);const H=h*1.06*w.k*clamp(f*4,.2,1);near3.push([w,q[0],q[1],q[2],H]);crowd.add(w.m,q[0],q[1],q[2],H,q[3],q[6],q[6]===WALK?T*7+w.phase:q[6]===CHEER?T*6+w.phase:T*4.4+w.phase,w.c,b);blob(q[0],q[1],q[2],.24*H)}
     const s=h*1.12;F.F.forEach((p,i)=>{const e=(still?1:clamp((T-F.t0-.12*i)/.5,0,1))*(1-out);if(e>0)push(dyn("dannebrog",10),p[0],p[1],p[2]-(1-e)*2.8*s,s,.22*Math.sin(T*1.7+i*1.3)+.10*Math.sin(T*4.1+i),-9,0,WHITE,WHITE,13,.5)});
   }
-  function people(){
+  // what drives in the streets (drive.js); it stays away while the town celebrates or mourns
+  const lane=n=>{const k="st$"+n;if(lists[k])return lists[k];const keep=lists[n],l=list(n,n==="puff"?140:60,true);l.dyn=true;lists[k]=l;if(keep)lists[n]=keep;else delete lists[n];return l};
+  function wheels(dt,T,h,b){
+    const away=feast&&feast.i===b&&!feast.t1;calmK=still?away?0:1:calmK+((away?0:1)-calmK)*(1-Math.exp(-dt*2.6));if(!fleet.length)return;
+    drive(fleet,dt,near3.filter(n=>n[5]===WALK),v=>!!asked&&asked.w===v.who&&T<asked.t1);const seen=(1-sm(78,116,cur.d))*calmK;if(seen<.02)return;
+    for(const v of fleet){
+      const[x,y,a]=v.p,z=v.z+.045,c=Math.cos(a),n=Math.sin(a),e=seen*(still?1:v.big),w=v.who||(v.who=Object.assign(anybody(view.t,v.id,view.areas[b].age),{stay:true,ride:v.k==='bikeb'?'bike':v.k}));let H=h*w.k*e;
+      if(v.k.includes("bike")){const box=v.k==="boxbike",back=box?.165:.09;H=h*(.95+.10*(w.phase/9))*e;push(lane(v.k),x,y,z,H,a,-9,0,v.c,WHITE,b,.5);crowd.add(w.m,x-c*back*H,y-n*back*H,z,H,a,CYCLE,v.way*3.1/H,w.c,b);blob(x,y,z-.02,-.27*H);near3.push([w,x,y,z+.10,H,CYCLE]);
+        if(box)crowd.add(v.id%2?"girl0":"boy3",x+c*.27*H,y+n*.27*H,z+.13*H,H*.60,a,RIDE,0,v.c,b);continue}
+      const s=v.size*e;push(lane(v.k),x,y,z,s,a,-9,0,v.c,WHITE,b,.5);for(const o of v.len>.8?[-.27,.27]:[0])blob(x+c*o*v.len,y+n*o*v.len,z-.02,-(v.len>.8?.30:.32)*e);
+      if(v.k==="cart"){crowd.add(w.m,x-c*.062*s,y-n*.062*s,z+.093*s,H*.96,a,RIDE,0,w.c,b);near3.push([w,x-c*.062*s,y-n*.062*s,z+.06*s,H,RIDE])}
+      if(v.smoke&&cur.d<72)for(let j=0;j<4;j++){const t=((still?.2:T*.8)+j/4+v.id*.37)%1,o=v.len*.5+.015+t*(.06+.20*v.now),g=(v.k==="lorry"||v.k==="bus"?.40:.56)+.26*t;push(lane("puff"),x-c*o+.02*Math.sin(t*9+v.id),y-n*o+.02*Math.cos(t*8+v.id),z+.05+.17*t,(.024+.040*t)*Math.min(1,(1-t)*2.4)*e,0,-9,0,[g,g*.985,g*.96],WHITE,b,.5)}
+    }
+  }
+  function people(dt){
     near3.length=0;town3=-1;if(cur.d>150)return;fetchCrowd();if(!crowd)return;const T=U.uT.value;let b=-1,bd=1e9;map.towns.forEach((t,i)=>{const d=Math.hypot(cur.x-t.c[0]/100,cur.y-t.c[1]/100)/(t.R/100);if(d<bd){bd=d;b=i}});
     const v=view.areas[b],key=bd<2.2?[b,v.age,view.t,blocksOf(map.towns[b],v),v.k.coal?1:0].join():"";if(key!==folkKey){folkKey=key;folk=key?walkers(map.towns[b],v,b,small,view.t,dry,dryWay):[]}
-    const h=manHigh();if(folk.length){const glad=T<joy[b];town3=b;for(const w of folk){const q=heeds(w,T,placeOf(w,T));if(!q)continue;const H=h*w.k*clamp(q[4],.2,1);near3.push([w,q[0],q[1],q[2],H]);crowd.add(w.m,q[0],q[1],q[2],H,q[3],glad?CHEER:q[6],glad?T*7+w.phase:q[6]===WALK?q[5]*9.6/h:T*(q[6]===WAVE?5:4)+w.phase,w.c,b);blob(q[0],q[1],q[2],.24*H)}}town3=b;feastNow(T,h,b);
+    {const n=key?blocksOf(map.towns[b],v):0,k=key?[b,n,view.t,v.ride||0].join():"";if(k!==fleetKey){fleetKey=k;fleet=k?fleetOf(lanesOf(map.towns[b],n,dry),b,view.t,v.ride||0,small):[]}}
+    const h=manHigh();if(folk.length){const glad=T<joy[b];town3=b;for(const w of folk){const q=heeds(w,T,placeOf(w,T));if(!q)continue;const H=h*w.k*clamp(q[4],.2,1);near3.push([w,q[0],q[1],q[2],H,q[6]]);crowd.add(w.m,q[0],q[1],q[2],H,q[3],glad?CHEER:q[6],glad?T*7+w.phase:q[6]===WALK?q[5]*9.6/h:T*(q[6]===WAVE?5:4)+w.phase,w.c,b);blob(q[0],q[1],q[2],.24*H)}}town3=b;wheels(dt,T,h,b);feastNow(T,h,b);
     const busy=team&&team.filter(c=>c.site&&c.state==="work");let n=0;for(const s of works){if(n>8)break;const x=items.get(s.k);if(!x||x.t0<T||busy&&!busy.some(c=>s.k.startsWith(c.site)))continue;if(Math.hypot(s.x-cur.x,s.y-cur.y)>cur.d*.5)continue;n++;const g=rand(s.n,3)*6.28;if(!s.tree)push(dyn("crane",24),s.x+1.25*Math.cos(g),s.y+1.25*Math.sin(g),s.z,1.15,T*.22+g,-9,0,WHITE,WHITE,13,.5);
       const K=HANDS(view.t);for(let j=0;j<5;j++){const a=g+.9+j*1.13+.10*Math.sin(T*.3+j*2.1),r=1.05+.28*rand(s.n*7+j,4),X=s.x+r*Math.cos(a),Y=s.y+r*Math.sin(a);crowd.add(K[(s.n+j)%3],X,Y,s.z+.02,h*1.05,a+Math.PI+.25*(rand(j,s.n)-.5),s.tree||j%3===2?DIG:WORK,T*(4.6+rand(j,5))+j*2.2);blob(X,Y,s.z+.02,.25*h)}}
   }
@@ -403,6 +419,7 @@ export async function createWorld(canvas,o={}){
   document.addEventListener("visibilitychange",()=>{alive=!document.hidden;last=0;if(alive)ask()});
   canvas.addEventListener("webglcontextlost",e=>{e.preventDefault();stopped=true;o.onLost&&o.onLost()});
   const v=new Vector3();
+  const STEEP=()=>view?view.t>9?8:view.t>4?5:0:0;                    // over higher houses the camera looks down more steeply, into the streets
   const api={map,set,home,visit,zoom,cur,goal,info:()=>R.info.render,get strayed(){return strayed},get ratio(){return ratio},
     size,pad(p,now){pad={...pad,...p};if(now)off=[(pad.r-pad.l)/2,(pad.b-pad.t)/2];ask()},free(x){free=x;canvas.style.touchAction=x?"none":""},still(x){still=x;last=0;ask()},stop(x){stopped=x;last=0;if(!x)ask()},
     night(x,now){nightGoal=x?1:0;if(now)night=nightGoal;ask()},swing(d){swing=d&&!still?{t:U.uT.value,d}:null},
@@ -416,7 +433,7 @@ export async function createWorld(canvas,o={}){
     letGo(a,key){if(!held)return;held.end=true;if(a===undefined||a<0){held.on=false;ask();return}let t=null;if(key)for(const[k,x]of items)if(k.startsWith(key)&&x.t1<0){t=x;if(!held.first)break}const c=midOf(a);held.to=t?{x:t.x,y:t.y,z:t.z,s:t.s}:{x:c[0],y:c[1],z:1,s:.4};ask()},
     heroes:setHeroes,heroAt(id){const h=heroes.get(id);if(!h||!h.at)return null;const[x,y,z,k]=h.at,a=api.project(x,y,z),b=api.project(x,y,z+k);return[b[0],b[1],a[1]-b[1],x,y,z,k]},hit,
     // into the streets of a town: the camera comes down in front of the place where the persons stand
-    street(i,now=false,d=0,more){strayed=false;d=d||clamp(28*Ht/844,17,31);const p=spotOf(i,0);Object.assign(goal,{x:p[0],y:p[1]+1.4,d,az:0,el:elOf(d)},more);if(now)Object.assign(cur,goal);sel=-1;selGoal=0;ask()},spots,
+    street(i,now=false,d=0,more){strayed=false;d=d||clamp(28*Ht/844,17,31);const p=spotOf(i,0);Object.assign(goal,{x:p[0],y:p[1]+1.4,d,az:0,el:elOf(d)+STEEP()},more);if(now)Object.assign(cur,goal);sel=-1;selGoal=0;ask()},spots,
     // a flight with its own speed; the camera to a place on the ground; the first thing whose key begins with these letters
     glide(k){pace=0;paceTo=k},look(x,y,d,more){strayed=false;Object.assign(goal,{x,y,d,az:0,el:elOf(d)},more);ask()},find(k){let b=null;for(const[n,x]of items)if(n.startsWith(k)&&x.m!=="blades"&&x.m!=="vanes"&&x.m!=="sails"&&x.m!=="wheel"&&(!b||x.t1<0)){b=x;if(x.t1<0)break}return b&&[b.x,b.y,b.z]},
     realm,prepare:J=>{fieldOf(J)},crews(L){team=L;if(!L)ask()},

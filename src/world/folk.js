@@ -39,12 +39,14 @@ export function walkers(tw,v,i,small,t=0,dry=()=>true,dryWay=()=>true){
   for(let j=0;j<most;j++){
     const h=home[Math.floor(rand(i*97+j,11)*home.length)],a=h.q[Math.floor(rand(i*97+j,12)*4)],field=rand(i*97+j,13)<(v.age<2?.42:v.age<4?.18:.07)&&sites.length;let w=null,end=null;
     if(field){end=sites[Math.floor(rand(i*97+j,14)*sites.length)];let bd=1e9;for(const q of T.all){const d=Math.hypot(q.x-end[0],q.y-end[1]);if(d<bd){bd=d;w=q}}if(!w||!dryWay([w.x,w.y],end))continue}else w=work[Math.floor(rand(i*97+j,15)*work.length)].q[Math.floor(rand(i*97+j,16)*4)];
-    const R=route(a,w);if(!R||R.length+(end?1:0)<2)continue;const side=(rand(i*97+j,17)-.5)*.5,p=R.map((q,k)=>{const e=R[Math.min(R.length-1,k+1)],b=R[Math.max(0,k-1)],l=Math.hypot(e.x-b.x,e.y-b.y)||1;return[q.x-(e.y-b.y)/l*side,q.y+(e.x-b.x)/l*side,q.z]});if(end)p.push([end[0]+(rand(j,18)-.5)*1.2,end[1]+(rand(j,19)-.5)*1.2,end[2]]);
+    const R=route(a,w);if(!R||R.length+(end?1:0)<2)continue;const side=(rand(i*97+j,17)<.5?-1:1)*(.30+.08*rand(i*97+j,37)),p=R.map((q,k)=>{const e=R[Math.min(R.length-1,k+1)],b=R[Math.max(0,k-1)],l=Math.hypot(e.x-b.x,e.y-b.y)||1;return[q.x-(e.y-b.y)/l*side,q.y+(e.x-b.x)/l*side,q.z]});if(end)p.push([end[0]+(rand(j,18)-.5)*1.2,end[1]+(rand(j,19)-.5)*1.2,end[2]]);
     const L=[0];for(let k=1;k<p.length;k++)L.push(L[k-1]+Math.hypot(p[k][0]-p[k-1][0],p[k][1]-p[k-1][1]));const len=L[L.length-1];
     const m=field&&t<5?"farmer":WHO[time(t)][Math.floor(rand(j,20)*6)];out.push({m,p,L,len,v:.46+.24*rand(j,21),rest:3+7*rand(j,22),s:0,phase:rand(i*97+j,23)*(2*len/.6+16),c:C[Math.floor(rand(j,24)*C.length)],k:(/girl|boy/.test(m)?.68:.95)+.12*rand(j,25)});
   }
-  // some stand at the corners and talk
-  if(T.all.length)for(let j=0;j<(small?7:12);j++){const q=T.all[Math.floor(rand(i*53+j,31)*T.all.length)],a=6.283*rand(i*53+j,32),r=.30,x=q.x+.55*Math.cos(a+2),y=q.y+.55*Math.sin(a+2);if(!dry(x+.4*Math.cos(a),y+.4*Math.sin(a))||!dry(x-.4*Math.cos(a),y-.4*Math.sin(a)))continue;for(const s of[1,-1])out.push({m:WHO[time(t)][Math.floor(rand(j*2+(s>0?1:0),33)*5)],at:[x+s*r*Math.cos(a),y+s*r*Math.sin(a),q.z+.05,a+(s>0?Math.PI:0)],phase:9*rand(j*2+(s>0?1:0),34),c:C[Math.floor(rand(j*2+(s>0?1:0),35)*C.length)],k:.95+.12*rand(j,36)})}
+  // some stand on the pavement near a corner and talk
+  const ca=Math.cos(tw.a/1000),sa=Math.sin(tw.a/1000);
+  if(T.all.length)for(let j=0;j<(small?7:12);j++){const q=T.all[Math.floor(rand(i*53+j,31)*T.all.length)],e=rand(i*53+j,32)<.5?-1:1,f=rand(i*53+j,38)<.5?-1:1,turned=rand(i*53+j,39)<.5,at=l=>{const u=turned?f*l:e*.345,v=turned?e*.345:f*l;return[q.x+u*ca-v*sa,q.y+u*sa+v*ca]},A=at(.62),B=at(1.10);if(!dry(...A)||!dry(...B))continue;
+    const a=Math.atan2(B[1]-A[1],B[0]-A[0]);for(const s of[1,-1]){const p=s>0?A:B;out.push({m:WHO[time(t)][Math.floor(rand(j*2+(s>0?1:0),33)*5)],at:[p[0],p[1],q.z+.05,a+(s>0?0:Math.PI)],phase:9*rand(j*2+(s>0?1:0),34),c:C[Math.floor(rand(j*2+(s>0?1:0),35)*C.length)],k:.95+.12*rand(j,36)})}}
   return out;
 }
 // somebody of the time t: the figure, the colour of the clothes and the height
