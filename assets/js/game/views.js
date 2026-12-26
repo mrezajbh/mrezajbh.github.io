@@ -285,6 +285,7 @@ export const menu=still=>`<h2 tabindex="-1" data-f="head">Menu</h2><div class="g
 ${sound.can?`<button type="button" class="g-b g-snd" data-do="sound" data-f="snd">${loud()}</button>`:""}
 <button type="button" class="g-b" data-do="medals" data-f="medals3">${ic("medal",18)}Your medals: ${owned()} of ${KEYS.length}</button>
 <button type="button" class="g-b" data-do="missions" data-f="mmis">Twelve missions of a few minutes</button>
+<button type="button" class="g-b" data-do="lab" data-v="" data-f="mlab">The laboratory: six experiments with your own hands</button>
 <button type="button" class="g-b" data-do="live" data-v="0">New game in real time from 1850</button>
 <button type="button" class="g-b" data-do="mode" data-v="${g.mode==="story"?"engineer":"story"}"${g.phase==="end"||g.mode==="live"?" hidden":""}>${g.mode==="story"?"Go on in Engineer mode: all controls, no letters":"Go on in Story mode: a letter and three plans in each decade"}</button>
 <button type="button" class="g-b" data-do="story">New story from 1850</button><button type="button" class="g-b" data-do="worlds">New game in one of ten worlds</button><h3>New game in Engineer mode</h3><div class="r">${START.map(([t,y])=>`<button type="button" class="g-b" data-do="start" data-v="${t}">${y}</button>`).join("")}</div><p class="g-hint">A later start takes over the real Denmark of that year. From 2020 the game is short, three decades, but the past counts: the last goal is out of reach by then.</p>

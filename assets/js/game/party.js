@@ -115,7 +115,7 @@ export function createParty(o){
   // all hearts that wait come in one flight
   function gather(){if(dlg.open)o.shut();wait.forEach((w,a)=>w&&setTimeout(()=>{if(L())collect(a)},calm()?0:60*a))}
   function hands(){
-    const l=L(),n=need(l.crews.length),W1=l.crews.filter(c=>c.state==="work");if(T.hearts<n||!W1.length){o.win("hearts");return}
+    const l=L();if(!l)return;const n=need(l.crews.length),W1=l.crews.filter(c=>c.state==="work");if(T.hearts<n||!W1.length){o.win("hearts");return}
     const A1=[...new Set(W1.map(c=>c.at))];T.spend(n);if(dlg.open)o.shut();sound.play("hands");quiet=W1.length;l.rush();if(street.at<0||A1.some(a=>a!==street.at)){street.leave();o.whole()}A1.forEach((a,i)=>setTimeout(()=>{if(L())o.joy(a)},calm()?0:300+i*160));
     tell(`${D.tok("heart","big")}<span><b>The whole country lends a hand.</b> ${W1.length} ${W1.length>1?"works are":"work is"} ready at once.</span>`,4600,"gold");o.fresh();o.did("heart");
   }
