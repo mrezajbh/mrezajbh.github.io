@@ -134,10 +134,12 @@ export function createLive({S,home=8,towns=null,marks=0,library=null,ahead=0,wai
     if(j.p.k==="join"){joined[j.a]=1;const p=E.PEOPLE.map(x=>x[s.t]),q=p.reduce((x,z)=>x+z,0);own+=p[j.a]/q;hire(j.a);stale=true;reckon();on("join",{a:j.a,c})}else if(j.p.k==="land"){has[j.a]=1;on("land",{a:j.a,c})}else on("done",{j,c});
     if(j.o.jobs.every(x=>x.state==="done"))on("order",{o:j.o});tidy();quiet=0;
   }
+  // the work that was finished in these ten years; ahead: with everything that is in work or ordered
+  const works=ahead=>[...run.filter(x=>ahead||x.job.state==="done").map(x=>x.job),...(ahead?orders.flatMap(o=>o.jobs.filter(j=>!j.booked&&(j.state==="wait"||j.state==="go"))):[])];
   // what stands today: the state and the work that was finished since
-  function stand(){
+  function stand(ahead=false){
     const o={h:s.h.slice(),w:s.w.slice(),r:s.r.slice(),i:s.i.slice(),f:s.f.slice(),link:s.link.slice()},m=new Map;
-    for(const{job:j}of run){if(j.state!=="done")continue;if(j.p.k==="link")o.link[j.i]=1;else if(j.p.k==="n"){const q=j.p.v*A+j.a;m.set(q,(m.get(q)||0)+j.n*E.unitOf(j.p.v,j.a,s.t))}else o[j.p.k][j.a]=j.p.v}
+    for(const j of works(ahead)){if(j.p.k==="join"||j.p.k==="land")continue;if(j.p.k==="link")o.link[j.i]=1;else if(j.p.k==="n"){const q=j.p.v*A+j.a;m.set(q,(m.get(q)||0)+j.n*E.unitOf(j.p.v,j.a,s.t))}else o[j.p.k][j.a]=j.p.v}
     return{...o,n:(k,a)=>m.get(k*A+a)||0};
   }
   // ---------- crews without orders look for work
@@ -167,6 +169,11 @@ export function createLive({S,home=8,towns=null,marks=0,library=null,ahead=0,wai
     const D=run.filter(x=>x.job.state==="done"),key=[s.t,baseN,pio,D.length].join();if(key!==todayOf){todayOf=key;const Q=copyP(base);Q.pio=pio;for(const x of D)put(Q,x.job,x.tick);todayS=E.step(s,Q)}
     const e=now().clock;return{...todayS,clock:s.clock.map((c,a)=>c+(e[a]-c)*y/10)};
   }
+  // a year as it is with what stands today, as if it had stood there in all of the ten years: for the aim of a mission (missions.js)
+  const rates=[null,null],rateOf=["",""];
+  function rate(ahead=false){const i=+ahead,W=works(ahead),key=[s.t,baseN,pio,W.length,ahead?rev:0].join();if(key!==rateOf[i]){rateOf[i]=key;const Q=copyP(base);Q.pio=pio;for(const j of W)put(Q,j,0);rates[i]=E.step(s,Q)}return rates[i]}
+  // the country of a mission: as it stands today, or with everything that is ordered
+  const view=ahead=>{look();const J=joined.slice();if(ahead)for(const o of orders)if(o.p.k==="join")for(const j of o.jobs)J[j.a]=1;return{S:s,joined:J,stand:()=>stand(ahead),rate:()=>rate(ahead)}};
   // looks at one way after another, one with each call, so that no picture of the page waits for it
   function*find(){
     for(const x of lacks()){
@@ -209,7 +216,7 @@ export function createLive({S,home=8,towns=null,marks=0,library=null,ahead=0,wai
   }
   open();if(library&&library.pio>=0)pio=library.pio;if(towns&&s.t)chase();reckon();own0();for(const w of waiting){const o=w.k==="land"?dig(w.a):change(Q=>{if(w.k==="n")Q.n[w.v*A+w.a]=Math.max(0,Q.n[w.v*A+w.a])+Math.max(1,Math.round(w.gw/E.unitOf(w.v,w.a,s.t)));else if(w.k==="link")Q.link[w.i]=1;else Q[w.k][w.a]=w.v});if(o&&w.auto)o.auto=true}
   const his=f=>(...x)=>{const r=f(...x);if(r)mine=true;return r};             // what the player does
-  return{tick,change(...x){look();const v=rev,o=change(...x);if(o||rev!==v)mine=true;return o},lacks,stand,get habit(){return habit},set habit(x){habit=x;quiet=0;seek=null},join:his(join),canJoin,room,cancel,raise,study:his(study),choices,canDig,dig:his(dig),gift,boost,advance,rush,lacking,years:took,learn:study1,hire(){if(crews.length<HANDS)hire(seat());send()},mends,mend:his(mend),today,
+  return{tick,change(...x){look();const v=rev,o=change(...x);if(o||rev!==v)mine=true;return o},lacks,stand,get habit(){return habit},set habit(x){habit=x;quiet=0;seek=null},join:his(join),canJoin,room,cancel,raise,study:his(study),choices,canDig,dig:his(dig),gift,boost,advance,rush,lacking,years:took,learn:study1,hire(){if(crews.length<HANDS)hire(seat());send()},mends,mend:his(mend),today,rate,view,
     get S(){return s},get y(){return y},get year(){return Y()},get P(){look();return P},get now(){return now()},get all(){return all()},get rev(){look();return rev},get joined(){return joined},get count(){return count()},get crews(){return crews},get orders(){return orders},
     get money(){return money()},get land(){return has},get gifts(){return given},get flow(){return sigma>=own?0:own*free()/10},get own(){return own},get library(){return{i:lib.i,p:lib.p,auto:!!lib.auto,left:lib.i<0?0:(1-lib.p)*study1(count()),pio,hold}},get works(){return run},
     // what a game that was left needs to go on from the beginning of its decade

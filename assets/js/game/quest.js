@@ -1,0 +1,60 @@
+// What one sees of the missions: the list of all twelve, the words of the one who asks, the strip that shows how far one is, and the end with its stars. The rules and the texts stand in missions.js,
+// the game that runs behind in play.js. What the browser remembers: the stars of each mission.
+import * as F from "./cast.js";
+import * as D from "./hud.js";
+import * as Q from "./missions.js";
+import {NEWS} from "./news.js";
+import {ic} from "./icons.js";
+import {star} from "./faces.js";
+import {esc,mt,sig} from "./fmt.js";
+import {AREA} from "./state.js";
+const KEY="game1-missions",PATH="assets/img/game/moments/",{MISSIONS,BY}=Q;
+export const read=()=>{try{const x=JSON.parse(localStorage.getItem(KEY)||"{}");return Object.fromEntries(MISSIONS.filter(m=>[1,2,3].includes(x[m.id])).map(m=>[m.id,x[m.id]]))}catch(e){return{}}};
+export const tally=()=>Object.values(read()).reduce((a,b)=>a+b,0);
+// the best result of a mission stays. Gives what the player is called before and after it
+export function keep(id,n){const x=read(),was=tally();if(n>(x[id]||0)){x[id]=n;try{localStorage.setItem(KEY,JSON.stringify(x))}catch(e){}}return{was:Q.rank(was),now:Q.rank(tally()),stars:tally()}}
+export const NOW=x=>x.who==="mayor"?[x.home,x.from]:x.who,giver=x=>x.who==="mayor"?`The mayor of ${AREA[x.home]}`:`The ${x.who}`;
+const many=(n,u)=>`${n} ${u}${n===1?"":"s"}`,photo=(id,lazy)=>`<picture><source type="image/avif" srcset="${PATH}${id}.avif"><img src="${PATH}${id}.webp" width="960" height="480" alt="" decoding="async"${lazy?' loading="lazy"':""}></picture>`;
+const but=(d,v,t,cls="g-b")=>`<button type="button" class="${cls}" data-do="${d}" data-v="${v}" data-f="${d}${v}">${t}</button>`,links=s=>s.map(([n,u])=>`<a href="${u}" target="_blank" rel="noopener">${esc(n)}</a>`).join(", ");
+const row=(n,cls="",of=3)=>`<span class="g-3s ${cls}" role="img" aria-label="${n} of ${of} stars">${[0,1,2].map(i=>star(i<n)).join("")}</span>`;
+export const span=x=>`${Q.start(x)} to ${Q.ends(x)}`;
+// ---------- the list: twelve cards, and what the player is called by now
+export function list(now=""){
+  const got=read(),n=tally(),next=Q.RANKS.find(r=>r[0]>n),first=MISSIONS.find(x=>!got[x.id]);
+  return`<h2 tabindex="-1" data-f="head">Twelve missions</h2><p>Somebody asks for your help. One aim, a few years, a few minutes. The sooner it is done, the more stars.</p>
+<div class="g-mrk">${F.whole("",n?"glad":"calm")}<div><b>${n?Q.rank(n):"Your first mission waits"}</b><span>${n} of ${3*MISSIONS.length} stars${next&&n?`, ${next[0]-n} more to ${next[1]}`:""}</span><i class="g-mbr" style="--p:${(n/(3*MISSIONS.length)).toFixed(3)}"></i></div></div>
+<ol class="g-mis">${MISSIONS.map(x=>`<li><button type="button" class="${got[x.id]?"got":x===first?"nx":""}${x.id===now?" on":""}" data-do="mission" data-v="${x.id}" data-f="ms${x.id}"><i class="ph">${photo(Q.event(x).id,true)}${F.face(NOW(x),"calm")}</i><span class="yr">${span(x)}${x.hard?"<em>hard</em>":""}</span><b>${x.t}</b><span class="am">${x.aim}</span>${row(got[x.id]||0)}</button></li>`).join("")}</ol>
+<p class="g-hint">The pictures are illustrations. The missions, who asks for them and the stars are rules of this game. Beside each stands something that really happened, with its source: you read it at the end. The stars stay in this browser.</p>`;
+}
+// ---------- one mission while it runs. v: {x, m: how far it is, a: how far it will be with all that is ordered, years: that have passed, end: "" while it runs, "won" or "lost", stars}
+const big=x=>x>=100?String(Math.round(x)):sig(x,x<10?2:3),amount=(x,v)=>x.u==="towns"?String(v):x.u==="Mt"?mt(v):x.u.startsWith("%")?String(Math.floor(v+1e-6)):x.u==="km²"?String(Math.round(v)):big(v);
+// "3 of 5 towns", or for a number that must go down "124 TWh, aim 90"
+export const far=(x,m)=>x.less?`${amount(x,m.have)} ${x.u}, aim ${amount(x,m.need)}`:x.also&&m.have>=m.need-1e-9?`${m.and} of ${x.also.goal} ${x.also.u}`:`${amount(x,m.have)}${x.u.startsWith("%")?`% of ${Math.ceil(m.need)}%`:` of ${amount(x,m.need)} ${x.u}`}`;
+const pc=f=>(100*Math.max(0,Math.min(1,f))).toFixed(0)+"%";
+// the strip: it is drawn once, then only its words and widths change (tell)
+export const strip=x=>D.act("brief",`${F.face(NOW(x),"calm")}<span class="tx"><b>${x.s}</b><i class="lv-qb"><i class="ah"></i><i class="on"></i></i><small><span data-q="far"></span><u data-q="ah"></u></small></span><span class="st">${[0,1,2].map(()=>star(true)).join("")}<small data-q="till"></small></span>`,"lv-qs",`Mission: ${x.aim}. Tap to read it again`);
+export function tell(box,v){
+  const e=box.querySelector(".lv-qs");if(!e)return;const put=(n,t)=>{const y=e.querySelector(`[data-q="${n}"]`);if(y.textContent!==t)y.textContent=t},{x,m,a}=v,n=v.end?v.stars:Q.stars(x,v.years);
+  put("far",far(x,m));put("ah",!m.done&&a.f>m.f+.005?a.done?"all of it is ordered":`${x.less?amount(x,a.have):x.also&&a.have>=a.need-1e-9?a.and:amount(x,a.have)+(x.u.startsWith("%")?"%":"")} with your orders`:"");put("till",v.end==="won"?"done":`until ${Q.until(x,v.years)}`);
+  e.querySelector(".on").style.width=pc(m.f);e.querySelector(".ah").style.width=pc(Math.max(a.f,m.f));e.classList.toggle("hurry",!v.end&&Q.until(x,v.years)-Q.start(x)-v.years<1);[...e.querySelectorAll(".st .g-star")].forEach((s,i)=>s.classList.toggle("on",i<n));
+}
+const head=(x,mood,when,stars="")=>{const y=Q.event(x);return`<div class="ph">${photo(y.id)}<i class="il">Illustration</i><div class="fs">${x.who==="mayor"?F.face(NOW(x),mood,"","fg-big"):F.whole(x.who,mood)}</div></div>${stars}<p class="wh">${when}</p>`};
+const said=(x,t)=>`<p class="lv-qt">“${t}” <small>${giver(x)}</small></p>`;
+// what is asked for: before it begins, and when one taps the strip
+export function brief(v){
+  const{x,m}=v,[p,q]=x.y,s=Q.start(x),i=v.years>0||v.begun;
+  return`<div class="lv-mo lv-qw">${head(x,"calm",`<b>${span(x)}</b> ${x.few?`${esc(AREA[x.home])} and two neighbours`:"the whole of Denmark"}`)}<h2 tabindex="-1" data-f="head">${x.t}</h2>${said(x,x.says)}
+<div class="lv-qa"><p><span>Your aim</span><b>${x.aim}</b></p><ol>${[[3,s+p],[2,s+q],[1,s+x.years]].map(([n,y])=>`<li${i&&v.years>y-s?' class="no"':""}>${row(n)}<span>before ${y}</span></li>`).join("")}</ol></div>
+${i?`<p class="lv-qh">So far: <b>${far(x,m)}</b>.</p>`:""}
+<div class="lv-qr">${i?D.act("shut1",`${ic("play",18)}Go on`,"g-b lv-b1"):D.act("start1",`${ic("play",18)}Begin`,"g-b lv-b1")}${i?but("mission",x.id,"From the start"):""}${but("missions","","All missions","g-lnk")}</div>${i?`<h3 class="lv-qi">What helps</h3><ul class="lv-ql">${x.help.map(h=>`<li>${h[0]}</li>`).join("")}</ul>`:""}</div>`;
+}
+const LOST=f=>f>=.75?"So close! Once more, and we have it.":f>=.35?"We are on the way, but the years went by too fast. Let us try it once more.":"Oh dear, the years are over. I still believe in you. Shall we begin again?";
+// the end. more: {was, now: what the player is called, stars: all together, saved: another game waits}
+export function finish(v,more){
+  const{x,m,stars:n}=v,e=Q.event(x),next=MISSIONS.slice(x.i+1).concat(MISSIONS.slice(0,x.i)).find(y=>!read()[y.id]),k=x.n&&NEWS[x.n[0]][x.n[1]],won=v.end==="won",up=won&&more.was!==more.now;
+  return`<div class="lv-mo lv-qw end">${head(x,won?"glad":"calm",`<b>${x.t}</b> ${won?`done in ${Math.floor(Q.start(x)+v.years+1e-6)}, after ${many(Math.max(1,Math.ceil(v.years-1e-6)),"year")}`:`${x.years} years are over`}`,row(n,"big"))}<h2 tabindex="-1" data-f="head">${won?["One star","Two stars","Three stars"][n-1]:"Not this time"}</h2>${said(x,won?x.glad:LOST(m.f))}
+${won?"":`<p class="lv-qh">You reached ${far(x,m)}.${n?"":" Tip: "+x.help[0][0]}</p>`}${up?`<p class="lv-qu">${D.tok("laurel")}<span>Your new title: <b>${more.now}</b>. You have ${more.stars} of ${3*MISSIONS.length} stars.</span></p>`:""}
+<div class="lv-qf"><h3>What really happened</h3><p><b>${e.y}. ${e.t}.</b> ${e.x} <span class="sr">Source: ${links(e.s)}</span></p>${k?`<p>${esc(k[0])} <span class="sr"><a href="${k[1]}" target="_blank" rel="noopener">Source</a></span></p>`:""}</div>
+<div class="lv-qr">${won&&next?but("mission",next.id,`${ic("play",18)}Next: ${next.t}`,"g-b lv-b1"):""}${but("mission",x.id,won?n<3?"Again, for three stars":"Once more":`${ic("play",18)}Try again`,won&&next?"g-b":"g-b lv-b1")}${D.act("free","Play on from here","g-b")}${but("missions","","All missions","g-lnk")}</div>${more.saved?'<p class="g-hint">If you play on from here, this game takes the place of the one that you left.</p>':""}</div>`;
+}
+export{BY};

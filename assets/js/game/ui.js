@@ -116,7 +116,7 @@ function enter(){
 }
 function leave(){
   if(!inside)return;inside=false;halt1();clearTimeout(g.timer);g.watch=0;pilot.stop(true);mates.stop();quiet();if(dlg.open)dlg.close();root.classList.remove("gm-play");app.classList.remove("play");for(const e of others())e.inert=false;delete app.dataset.phase;
-  g.phase="intro";box.innerHTML="";stage.free(false);stage.home();pads();hero();scrollTo(0,0);if(/^#(g=|world-)/.test(location.hash))history.replaceState(null,"",location.pathname);q(".g-hero .btn")?.focus({preventScroll:true});
+  g.phase="intro";box.innerHTML="";stage.free(false);stage.home();pads();hero();scrollTo(0,0);if(/^#(g=|world-|mission-)/.test(location.hash))history.replaceState(null,"",location.pathname);q(".g-hero .btn")?.focus({preventScroll:true});
 }
 if(history.state&&history.state.gm)history.replaceState(null,"");
 addEventListener("popstate",()=>{if(inside&&!(history.state&&history.state.gm))leave()});
@@ -136,7 +136,7 @@ let kit=null;const halt1=()=>{const c=clock;clock=null;c&&c.stop()};
 const bring=()=>kit=kit||Promise.all([import("./play.js"),new Promise(ok=>{const l=document.createElement("link");l.rel="stylesheet";l.href="assets/css/live.css";l.onload=l.onerror=ok;document.head.append(l)})]).then(x=>x[0]).catch(e=>{kit=null;throw e});
 async function live(x){
   shut();wipe({mode:"live"});g.view="map";g.phase=app.dataset.phase="live";enter();box.innerHTML="";note1.hidden=heads.hidden=doors.hidden=q(".g-out").hidden=true;app.classList.remove("seen");tipOf=-1;dock.hide();mates.stop();waits.length=0;stage.home();const my=++film;let P;try{P=await bring()}catch(e){say("The page did not arrive.");leave();return}if(!inside||my!==film)return;
-  clock=P.createPlay({app,stage,dock,small,calm,dlg,shut,show,dark:x=>{stage.night(x);nightButton()},say:x=>say(x),sound:()=>DO.sound(),amount,medals,medal:k=>V.won1(k),why:v=>DO.why(v),chart:(k,el)=>k==="power"&&g.power.length&&powerChart(el),finish:()=>{halt1();finish()},council:who=>{if(asked!==g.S.t)council([g.opt]);return own(who).then(x=>x.plan)},
+  clock=P.createPlay({app,stage,dock,small,calm,dlg,shut,show,dark:x=>{stage.night(x);nightButton()},say:x=>say(x),sound:()=>DO.sound(),amount,medals,medal:k=>V.won1(k),why:v=>DO.why(v),chart:(k,el)=>k==="power"&&g.power.length&&powerChart(el),finish:()=>{halt1();finish()},saved:()=>!!Store.load(),council:who=>{if(asked!==g.S.t)council([g.opt]);return own(who).then(x=>x.plan)},
     save:l=>Store.keep(g.S.t<N&&g.turns.length?{g:text(),m:"live",o:"",l}:null)});clock.open(x);
 }
 const wipe=o=>{halt1();clearTimeout(g.timer);quiet();Object.assign(g,{S:E.start(o.world||0),P:null,R:null,last:null,turns:[],said:[],power:[],gas:[],stars:[],facts:[],won:{},fresh:[],was:null,early1:false,race:null,wish:[],at:-1,tab:"homes",watch:0,sent:false,shown:false,script:null,opt:-1,who:"",mine:null,adv:{},auto:"",hand:{},...o});asked=-1;V.rest();M.calmDown();pilot.show()};
@@ -269,6 +269,8 @@ const DO={
   card:()=>{const s=g.S,from=Math.max(0,g.turns.findIndex(x=>x[0]!=="~"));show('<h2 tabindex="-1" data-f="head">A postcard of this game</h2><div class="g-postb"></div>',"card");import("./card.js").then(m=>m.card(q(".g-postb",dlg),{s,from,mine:!g.shown,tally:M.tally(),medals:g.shown?[]:Medal.KEYS.flatMap((k,i)=>g.won[k]===undefined?[]:[i]),figure:F.mine(),you:g.gas.map(x=>x.net),path:g.path,real:s.world?g.realIn:g.real,dark:stage.dark,is3d:!stage.flat,photo:stage.photo}))},
   // the game by the clock: live = a new game from a decade; lv = everything that its bars and windows do
   live:v=>live({from:+v||0}),lv:v=>clock&&clock.act(v),
+  // the missions: the list of them (quest.js), and one of them by its name
+  missions:()=>room("mis",put=>import("./quest.js").then(m=>put(m.list(clock&&clock.mission)))),mission:v=>live({mission:v}),
   resume:()=>{const k=Store.load();k.m==="live"&&k.l?live({save:k}):resume(k.g,false,k)},watch:()=>{shut();watch(null)},film:()=>watch(g.turns.slice(),g.S.world),
   close:()=>{if(history.state&&history.state.gm)history.back();else leave()},shut,
   sound:()=>{sound.set(!sound.on);soundButton();const b=q(".g-snd",dlg);if(b)b.innerHTML=V.loud();say(sound.on?"Sound on.":"Sound off.")},menu:()=>show(V.menu(plain()),"menu"),chest:()=>show(V.chest(),"chest"),how,desk,read:v=>show(V.old(+v),"read"),why:v=>{show(V.why(v),"why");const el=q(".g-chs",dlg);if(g.S.log.length||v==="town")WHY[v](el)},
@@ -331,7 +333,7 @@ const moving=()=>!calm()&&!plain()&&!navigator.connection?.saveData;if(moving())
 const yous=()=>{for(const e of Q(".g-yous")){const f=focused(e);e.innerHTML=V.figures();refocus(e,f)}};
 // ---------- before the game: the buttons know a game that was left, and on large screens the best game of the computer players passes over the map
 function hero(){
-  q(".g-eng").open=false;  const k=Store.load(),n=k&&k.g?C.split(k.g).turns.length:0,b=q('.g-hero [data-do="resume"]');b.hidden=!n;if(n)b.textContent=`Go on in the ${year(n)}s${C.split(k.g).world?`: ${WORLDS[C.split(k.g).world].name}`:""}`;q('.g-hero [data-do="live"]').classList.toggle("pri",!n);yous();const m=V.owned(),e=q(".g-hero .g-myl");if(e){e.hidden=!m;e.textContent=`Your medals: ${m} of ${Medal.KEYS.length}`}showBest();
+  q(".g-eng").open=false;  const k=Store.load(),n=k&&k.g?C.split(k.g).turns.length:0,b=q('.g-hero [data-do="resume"]');b.hidden=!n;if(n)b.textContent=`Go on in the ${year(n)}s${C.split(k.g).world?`: ${WORLDS[C.split(k.g).world].name}`:""}`;q('.g-hero [data-do="live"]').classList.toggle("pri",!n);yous();let st=0;try{for(const n of Object.values(JSON.parse(localStorage.getItem("game1-missions")||"{}")))st+=n}catch(e){}const ms=q('.g-hero [data-do="missions"]');if(ms)ms.innerHTML=st?`Missions <em>${st} ${st===1?"star":"stars"}</em>`:"Missions";const m=V.owned(),e=q(".g-hero .g-myl");if(e){e.hidden=!m;e.textContent=`Your medals: ${m} of ${Medal.KEYS.length}`}showBest();
 }
 const rest=ms=>new Promise(r=>setTimeout(r,ms)),idle=()=>new Promise(r=>"requestIdleCallback"in window?requestIdleCallback(r,{timeout:4000}):setTimeout(r,1500));
 async function showBest(){
@@ -351,3 +353,5 @@ nightButton();soundButton();lift("half",true);pads();hero();app.classList.add("r
 const m=/^#g=([A-Za-z0-9_.~-]+)$/.exec(location.hash);if(m)try{resume(m[1],true)}catch(e){console.warn(e);leave()}
 // a link to a world opens its page: game.html#world-alone
 const toWorld=()=>{const x=/^#world-([a-z]+)$/.exec(location.hash),w=x?WORLDS.findIndex(y=>y.id===x[1]):-1;if(w>=0&&!inside)DO.world(w)};addEventListener("hashchange",toWorld);toWorld();
+// a link to a mission opens it: game.html#mission-rails
+const toMission=()=>{const x=/^#mission-([a-z]+)$/.exec(location.hash);if(x&&!inside)import("./missions.js").then(m=>{if(m.BY[x[1]]&&!inside)DO.mission(x[1])}).catch(()=>{})};addEventListener("hashchange",toMission);toMission();

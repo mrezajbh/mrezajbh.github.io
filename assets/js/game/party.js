@@ -23,14 +23,14 @@ const photo=m=>`<picture><source type="image/avif" srcset="${file(m.id,"avif")}"
 const read=()=>{try{return new Set((localStorage.getItem(ALBUM)||"").split(",").filter(x=>BYID[x]))}catch(e){return new Set}},src=m=>m.s.map(([n,u])=>`<a href="${u}" target="_blank" rel="noopener">${esc(n)}</a>`).join(", ");
 
 // o: app, stage, street, troupe, dock, dlg, small, calm, say, tell, joy, fill(e, html), L(): the rules while they run, free(): a window may open by itself, win(name), shut(): the window goes,
-//    fresh(): the bars are filled again at once, aim(who): what an adviser asks for, in words, see(-1): the card of a town goes, road(a, b), did(step)
+//    still(): no moments, fresh(): the bars are filled again at once, aim(who): what an adviser asks for, in words, see(-1): the card of a town goes, road(a, b), did(step)
 export function createParty(o){
   const{app,stage,street,troupe,dock,dlg,small,calm,say,tell}=o,L=()=>o.L(),el=document.createElement("div"),sp=document.createElement("div");
   el.className="lv-hs";el.setAttribute("role","group");el.setAttribute("aria-label","Your team");sp.className="lv-sp";sp.setAttribute("aria-hidden","true");sp.hidden=true;
   let T=null,book=read(),heard=new Set,later=new Set,which="",page="",follow="",soon=0,rest=0,quiet=0,talk=null,said=0,met=new Set,line={};const wait=new Uint8Array(13);
   // ---------- the team
   function begin(home,from,save){T=createTeam({home,from,how:(a,b)=>walk(far(a,b),o.road(a,b)),save});heard=new Set;later=new Set;met=new Set;line={};wait.fill(0);which=page=follow="";soon=quiet=0;hush();return T}
-  const here=a=>!!T&&T.here(a).length>0,year=y=>Math.floor(y+1e-6),on=()=>T.open(L().year);
+  const here=a=>!!T&&T.here(a).length>0,year=y=>Math.floor(y+1e-6),on=()=>o.still()?[]:T.open(L().year);     // in a mission no town calls
   function tick(Y){for(const x of T.tick(Y))arrive(x)}
   function arrive(x){
     o.fresh();dock.fresh();if(follow===x.id){follow="";if(!dlg.open&&!dock.busy&&!dock.armed&&street.deep&&!stage.map.strayed)street.enter(x.a)}
@@ -154,5 +154,7 @@ export function createParty(o){
     ACT:{who:id=>{if(dlg.open)o.shut();meet(id)},arm:id=>{dock.pick("t"+id)},send:(id,a)=>{if(dlg.open)o.shut();dock.gone();send(id,+a)},moment:id=>open(BYID[id]),take,page:id=>{page=page===id?"":id;o.refill()},album:()=>{page="";o.win("album")},hearts:()=>hands(),hands,gather},
     // the window of a moment is gone: the people of the town celebrate for a while longer
     closed(){if(!which)return;which="";clearTimeout(rest);rest=setTimeout(()=>stage.map?.feast?.(-1),calm()?0:7000)},
+    // a picture that was won in another way: the end of a mission
+    found(id){if(!BYID[id])return;book.add(id);try{localStorage.setItem(ALBUM,[...book].join())}catch(e){}},
     save:()=>T.save(),end(){stage.map?.feast?.(-1);clearTimeout(rest);clearTimeout(soon);soon=0;hush();T=null},left};
 }
