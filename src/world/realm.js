@@ -1,5 +1,5 @@
 // The realm of the game by the clock: which land belongs to the network of the player, and the crews of builders that travel through it.
-// The border is a field of distances: above the middle inside, below it outside. The shaders draw the bright line, the glow and the mist from it (function realm in shaders.js).
+// The border is a field of distances: above the middle inside, below it outside. The shaders draw the bright line, its glow and the old map outside from it (function realm in shaders.js).
 import {berthOf} from "./port.js";
 const W=400,H=387,X0=-190,X1=200,Y0=-172,Y1=205,CELL=(X1-X0)/W,DEEP=14,SEA=9;           // the box of the land, one cell, how deep the field is, how far the realm reaches over the sea
 export{W as RW,H as RH};

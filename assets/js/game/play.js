@@ -106,7 +106,7 @@ export function createPlay(o){
   // ---------- the clock
   function loop(t){
     if(gone)return;raf=requestAnimationFrame(loop);const dt=Math.min(.1,Math.max(0,t-last)/1000);last=t;if(!L||over)return;
-    if(running()){L.tick(dt*speed*(dock.busy||dock.armed||!card.hidden?SLOW:1)/SEC,1);if(over)return;team.tick(L.year)}if(mis&&!mis.end){judge();if(mis.m.done)ending("won");else if(mis.years>=mis.x.years-1e-6)ending("lost")}stage.season(L.y/10);team.frame(t);
+    if(running()){L.tick(dt*speed*(dock.busy||dock.armed||!card.hidden?SLOW:1)/SEC,1);if(over)return;team.tick(L.year)}if(mis&&!mis.end){judge();if(mis.m.done)ending("won");else if(mis.years>=mis.x.years-1e-6)ending("lost")}stage.season((L.y/10+.09)%1);team.frame(t);
     if(sync()){textAt=0;mapAt=Math.min(mapAt,t-900)}
     if(!calm()||t-slowAt>900){slowAt=t;crews();stones()}if(t-textAt>240){textAt=t;text()}if(t-mapAt>1200){mapAt=t;picture()}if(tips&&t>tipAt)hint(t);if(t>dueAt&&due>0&&!dlg.open&&!dock.busy&&!dock.armed&&!pressed){dueAt=Infinity;win("gifts")}
   }
@@ -189,7 +189,7 @@ export function createPlay(o){
     sound.play({done:"done",land:"gold",join:"star",known:"learn",held:"learn"}[e],900);
     if(e==="done"){if(d.j.p.k==="n"){const q=d.j.p.v*A+d.j.a;made[q]=(made[q]||0)+1}if(d.j.a===street.at)joy(d.j.a);stage.pop(d.j.a,`${pic(d.j.p)}${ic("check",15)}${brings(d.j)}`,"lv-up");team.thank(d.j.a);reach(null)}
     else if(e==="land"){const x=LAND[d.a];tell(`${D.gem(d.a,"big")}<span><b>${esc(AREA[d.a])}: ${x.name}.</b> ${x.gives}</span>`,5200,"gold");stage.pop(d.a,D.gem(d.a),"lv-up");burst(d.a);dock.fresh()}
-    else if(e==="join"){tell(`${F.face([d.a,L.S.t],"glad")}<span><b>${esc(AREA[d.a])} joins your Denmark.</b> Its people pay into the treasury, and its crew builds with you.</span>`,3600);realm(false);if(!stage.map?.strayed&&street.at<0)frameAll();reach(null)}
+    else if(e==="join"){tell(`${F.face([d.a,L.S.t],"glad")}<span><b>${esc(AREA[d.a])} joins your Denmark.</b> ${L.count===ALL.length?"All thirteen towns are yours. The old map is gone, and the whole country is alive.":"Its people pay into the treasury, and its crew builds with you."}</span>`,L.count===ALL.length?6400:3600);realm(false);if(!stage.map?.strayed&&street.at<0)frameAll();reach(null)}
     else if(e==="begin"&&d.j.p.k==="join"){const J=L.joined.slice();J[d.j.a]=1;stage.map?.prepare?.(J)}
     else if(e==="begin"){if(d.j.p.k==="n")street.look(d.j.a,dock.key(d.j.p)+d.j.a+".")}
     else if(e==="known"){tell(`${pic(B.sign(d.i))}<span><b>${sub(d.i)}: learnt.</b> Your crews can use it now.</span>`,3600);dock.fresh()}
