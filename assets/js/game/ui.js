@@ -183,11 +183,11 @@ function play(){
 function pass(was){
   g.at=-1;g.R=null;g.was=was;stage.home();clearTimeout(g.timer);const R=g.S.last;
   if(calm()||g.watch||g.auto&&pilot.quick){land(was);return}
-  lift("peek");turnTo("run",2.3);stage.swing(3.3);stage.rise(ALL.map(a=>Math.round(g.S.clock[a]-was.clock[a])));g.timer=setTimeout(()=>land(was),stage.flat?1500:3500);
+  lift("peek");turnTo("run",2.3);stage.swing(3.3);stage.round(3.3);stage.rise(ALL.map(a=>Math.round(g.S.clock[a]-was.clock[a])));g.timer=setTimeout(()=>land(was),stage.flat?1500:3500);
   say(`${dec(R.t)}: ten years pass.`);
 }
 function land(){
-  clearTimeout(g.timer);stage.swing(0);if(g.S.t>=N){finish();return}
+  clearTimeout(g.timer);stage.swing(0);stage.round(0);if(g.S.t>=N){finish();return}
   lift(g.auto&&small()?"peek":"half",g.watch);turnTo("report",g.watch||g.auto&&pilot.quick?1.6:.3);const R=g.S.last;say(`${dec(R.t)} played. ${mt(R.co2.net)} million tonnes of greenhouse gases a year.`);if(!g.watch&&!pilot.quick)R.area.forEach((r,a)=>{const on=r.to-r.from>=9.95||r.to>=E.LAST-.05,no=r.asked>r.from+.01&&r.to<r.asked-.05;if(on||no)setTimeout(()=>g.phase==="report"&&!g.seen&&stage.pop(a,F.face([a,R.t],on?"glad":"sad"),"fc"),calm()?0:120*((a*5)%13))});if(g.watch)g.timer=setTimeout(auto,calm()?4200:3400);else if(g.auto)pilot.landed();
 }
 function finish(){

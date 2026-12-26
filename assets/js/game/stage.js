@@ -7,7 +7,7 @@ const {A}=E,AREA=G.areas.map(a=>a.name),SHORT=AREA.map(n=>n.replace("Nykøbing F
 export const can3d=()=>{try{const c=document.createElement("canvas"),g=c.getContext("webgl2",{failIfMajorPerformanceCaveat:false});if(!g)return false;g.getExtension("WEBGL_lose_context")?.loseContext();return typeof DecompressionStream!=="undefined"}catch(e){return false}};
 export function createStage(root,o){
   const q=s=>root.querySelector(s),names=q(".g-names"),canvas=q(".g-canvas"),flat=q(".g-flat");
-  let map=null,going=null,now=null,shown=null,sel=-1,free=false,lazy=false,night=!!o.night,pads={l:0,r:0,t:0,b:0},place=null,state=[];
+  let map=null,going=null,now=null,shown=null,sel=-1,free=false,lazy=false,night=!!o.night,pads={l:0,r:0,t:0,b:0},place=null,state=[],yr=-1;
   names.innerHTML=AREA.map((n,i)=>`<button type="button" class="g-nm" data-do="area" data-v="${i}" data-f="t${i}"><b>${esc(SHORT[i])}</b><span class="g-sub"></span></button>`).join("");
   const tag=[...names.children],subs=tag.map(b=>b.querySelector(".g-sub")),order=[...Array(A).keys()].sort((x,y)=>E.PEOPLE[y][19]-E.PEOPLE[x][19]);let wide=null,seen=0,xy=[];
   // ---------- the names follow the map. A name stands above its town, or below it where there is no room above. Where neither fits, only the small signs of the town stay (its builders, what is
@@ -31,7 +31,7 @@ export function createStage(root,o){
   const point=i=>map.mark?map.mark(i):map.select(i),stay=now=>{!place?map.home(now):place[0]==="st"?map.street(place[1],now):place[0]==="at"?map.look(...place.slice(1)):place[0]===null?map.frame?map.frame(place[1],now):map.home(now):map.visit(place[0],place[1],now,place[2]);if(sel>=0)point(sel)};
   const room=()=>map.flat?{...pads,t:pads.t+22}:pads;                  // the still map ends at the island of Bornholm: room for the name above it
   function apply(first){
-    if(!map)return;map.pad(room(),first);if(!map.flat){map.free(free);map.night(night,first)}else map.night(night);
+    if(!map)return;map.pad(room(),first);if(!map.flat){map.free(free);map.night(night,first);map.season(yr,first)}else map.night(night);
     if(now)draw(now,0);stay(first);
   }
   // a plan (x.before = the state it starts from) stands on the map as light copies beside what is there already; x.crews: how soon the builders of a town are ready
@@ -74,7 +74,9 @@ export function createStage(root,o){
       canvas.style.cssText=css;m.size();m.pad(pads,true);m.night(night,true);if(sel>=0)m.select(sel);Object.assign(m.goal,goal);Object.assign(m.cur,cur);m.U.uSel.value=mark;m.step(0);return c;
     },
     zoom:f=>map&&map.zoom(f),free(x){free=x;root.classList.toggle("free",x);map&&map.free(x)},night(x){night=x;map&&map.night(x)},get dark(){return night},
-    swing:s=>map&&!o.calm()&&!lazy&&map.swing(s),stop:x=>map&&map.stop&&map.stop(x),
+    swing:s=>map&&!o.calm()&&!lazy&&map.swing(s),
+    // the time of the year on the map: 0 to 1 from the first day of spring, below zero a summer that stays, as on a map that stands still; and once through the year in s seconds
+    season(x){if(o.calm()||lazy)x=-1;if(x===yr)return;yr=x;if(map&&!map.flat)map.season(x)},round:s=>map&&!map.flat&&!o.calm()&&!lazy&&map.round(s),stop:x=>map&&map.stop&&map.stop(x),
     // ---------- a hand over the map (dock.js); x and y are points of the window
     paint(L){map&&map.paint&&map.paint(L)},hover(i){map&&map.hover&&map.hover(i);tag.forEach((b,a)=>b.classList.toggle("hov",a===i))},
     at(x,y,ok,reach){if(!map||!map.at)return{a:-1};const r=root.getBoundingClientRect(),X=x-r.left,Y=y-r.top;if(!wide||!wide[0][0])measure();for(let i=0;i<A;i++)if(xy[i]&&how[i]!==CUT){const[a,b]=xy[i],r=box(i,how[i]);if(X>a+r[0]-4&&X<a+r[2]+4&&Y>b+r[1]-4&&Y<b+r[3]+4)return{a:i}}return map.at(X,Y,ok,reach)},

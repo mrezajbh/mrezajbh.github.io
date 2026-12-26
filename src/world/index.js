@@ -10,6 +10,7 @@ import {createCrowd,createHero,STAND,WALK,WORK,CHEER,DIG,WAVE,RIDE,CYCLE} from "
 import {vehicles,lanesOf,fleetOf,drive} from "./drive.js";
 import {docks,shipOf,dockers} from "./port.js";
 import {things,STATUE} from "./things.js";
+import {seasonOf,SUMMER} from "./season.js";
 import {createRealm,createRoutes,RW,RH} from "./realm.js";
 const asset=p=>new URL("../../"+p,import.meta.url).href;
 const lerp=(a,b,t)=>a+(b-a)*t,clamp=(x,a,b)=>x<a?a:x>b?b:x,sm=(a,b,x)=>{const t=clamp((x-a)/(b-a),0,1);return t*t*(3-2*t)};
@@ -42,7 +43,7 @@ export async function createWorld(canvas,o={}){
   const R=new WebGLRenderer({canvas,antialias:true,alpha:false,powerPreference:"high-performance",stencil:false});R.outputColorSpace=LinearSRGBColorSpace;R.autoClear=true;R.setClearColor(0x9fc4d6,1);R.info.autoReset=true;R.sortObjects=true;
   const gl=R.getContext(),map={...H.map,hub:{}};for(const k in H.models)if(H.models[k].hub)map.hub[k]=H.models[k].hub;map.ccs=[[-118,96],[-150,30],[-96,150]];
   const v3=a=>new Vector3(...a),U={uT:{value:0},uMix:{value:o.night?1:0},uPx:{value:1},uSun:{value:v3(DAY.sun).normalize()},uSunC:{value:v3(DAY.sunC)},uSkyC:{value:v3(DAY.sky)},uGndC:{value:v3(DAY.gnd)},uHaze:{value:v3(DAY.haze)},uEye:{value:new Vector3()},uFog:{value:new Vector2(300,900)},uShF:{value:new Matrix4()},uShN:{value:new Matrix4()},uShP:{value:new Vector4(1/2048,0,.0009,.12)},uMapF:{value:null},uMapN:{value:null},uCloud:{value:CC.map(()=>new Vector4())},uVP:{value:new Matrix4()},uLight:{value:new Float32Array(14)},uRight:{value:new Vector3()},uUp:{value:new Vector3()},uWind:{value:new Vector2(.94,-.34)},
-    uScale:{value:new Vector3(450,450,8)},uBox:{value:new Vector4(-190,-172,200,205)},uBoxS:{value:new Vector4(-430,-330,440,232)},uSel:{value:0},uFar:{value:0},uTown:{value:map.towns.map(t=>new Vector4(t.c[0]/100,t.c[1]/100,4,0))},uSwell:{value:SWELL.map(v3)},uNear:{value:1},uFrame:{value:new Vector4(...map.frame.map(x=>x/100))},uWay:{value:Array.from({length:15},()=>new Vector4())},uLink:{value:new Float32Array(32)},uFlow:{value:new Float32Array(32)},uCl:{value:1},uLev:{value:new Float32Array(13).fill(-1)},uPaint:{value:0},uHov:{value:-1},uReal:{value:0},uRealK:{value:1}};
+    uScale:{value:new Vector3(450,450,8)},uBox:{value:new Vector4(-190,-172,200,205)},uBoxS:{value:new Vector4(-430,-330,440,232)},uSel:{value:0},uFar:{value:0},uTown:{value:map.towns.map(t=>new Vector4(t.c[0]/100,t.c[1]/100,4,0))},uSwell:{value:SWELL.map(v3)},uNear:{value:1},uFrame:{value:new Vector4(...map.frame.map(x=>x/100))},uWay:{value:Array.from({length:15},()=>new Vector4())},uLink:{value:new Float32Array(32)},uFlow:{value:new Float32Array(32)},uCl:{value:1},uLev:{value:new Float32Array(13).fill(-1)},uPaint:{value:0},uHov:{value:-1},uReal:{value:0},uRealK:{value:1},uYa:{value:new Vector4()},uYb:{value:new Vector2()},uFl:{value:new Vector4(0,0,0,100)},uFk:{value:new Vector2()}};
   const tex=(im,f,mip,gen)=>{const t=new Texture(im);t.format=f;t.flipY=false;t.colorSpace=NoColorSpace;t.minFilter=mip?LinearMipmapLinearFilter:LinearFilter;t.magFilter=LinearFilter;t.generateMipmaps=!!mip;t.anisotropy=small?1:2;t.needsUpdate=true;return t};
   U.uMask={value:tex(mask,RedFormat,true)};U.uBase={value:tex(base,RGBAFormat,true)};U.uSea={value:tex(sea,RedFormat,false)};
   const P=new Float32Array(128*4);H.pal.forEach((h,i)=>P.set([...lin(h),1],i*4));const pt=new DataTexture(P,128,1,RGBAFormat,FloatType);pt.needsUpdate=true;U.uPal={value:pt};
@@ -78,13 +79,13 @@ export async function createWorld(canvas,o={}){
   {const g=new BufferGeometry(),r=2600;g.setAttribute("position",new BufferAttribute(new Float32Array([-r,-r,0,r,-r,0,r,r,0,-r,r,0]),3));g.setIndex([0,1,2,0,2,3]);mesh(g,mat(S.SEAV,S.SEAF),2)}
   // ---------- models that stand on the map many times: one list for each kind
   const MP=n16(A["m.P"],3),MN=i8(A["m.N"],2),MC=new BufferAttribute(A["m.C"],1),MK=new BufferAttribute(A["m.K"],1),MS=n16(A["m.S"],1),MU=new BufferAttribute(A["m.U"],2),MI=A["m.I"];
-  const SPIN={sails:"0.75",blades:"1.15",vanes:"1.7",wheel:"0.9"},FL=new Set(["sailship","steamship","motorship","cargo","greenship","ferry","fishing"]),mats={};
-  const matOf=n=>{const k=SPIN[n]?n:FL.has(n)?"float":"solid";return mats[k]||(mats[k]=[k==="solid"?{}:k==="float"?{FLOATS:1}:{ROTOR:SPIN[n],...(n==="wheel"?{WHEEL:1}:{})}].map(d=>[mat(S.MODELV,S.MODELF,{defines:d,side:DoubleSide}),depthM(d,S.MODELV)])[0])};
+  const SPIN={sails:"0.75",blades:"1.15",vanes:"1.7",wheel:"0.9"},FL=new Set(["sailship","steamship","motorship","cargo","greenship","ferry","fishing"]),COLD=new Set(["snowman","fir"]),mats={};          // what is there only while snow lies
+  const matOf=(n,dyn)=>{const k=SPIN[n]?n:FL.has(n)?"float":COLD.has(n)?"cold":dyn?"moves":"solid";return mats[k]||(mats[k]=[k==="solid"?{}:k==="float"?{FLOATS:1}:k==="cold"?{WINTER:1,MOVES:1}:k==="moves"?{MOVES:1}:{ROTOR:SPIN[n],...(n==="wheel"?{WHEEL:1}:{})}].map(d=>[mat(S.MODELV,S.MODELF,{defines:d,side:DoubleSide}),depthM(d,S.MODELV)])[0])};
   const lists={};
   function list(n,cap,dyn){
     const h=H.models[n],g=new InstancedBufferGeometry();g.setIndex(new BufferAttribute(MI.subarray(h.i[0],h.i[0]+h.i[1]),1));g.setAttribute("position",MP);g.setAttribute("aN",MN);g.setAttribute("aC",MC);g.setAttribute("aK",MK);g.setAttribute("aS",MS);g.setAttribute("aU",MU);
     const at=(k,a,c,norm)=>{const b=new InstancedBufferAttribute(a,c,norm);b.setUsage(DynamicDrawUsage);g.setAttribute(k,b);return b},l={n,cap,g,P:at("iP",new Float32Array(cap*4),4),R:at("iR",new Float32Array(cap*4),4),A:at("iA",new Uint8Array(cap*4),4,true),B:at("iB",new Uint8Array(cap*4),4,true),c:0};
-    const[m,d]=n==="cloud"?[mat(S.MODELV,S.CLOUDF,pm),null]:matOf(n);l.m=mesh(g,m,n==="cloud"?9:0);if(d&&!FL.has(n)&&!dyn)l.d=mesh(g,d,0,Mesh,cast);g.instanceCount=0;return lists[n]=l;
+    const[m,d]=n==="cloud"?[mat(S.MODELV,S.CLOUDF,pm),null]:matOf(n,dyn);l.m=mesh(g,m,n==="cloud"?9:0);if(d&&!FL.has(n)&&!dyn)l.d=mesh(g,d,0,Mesh,cast);g.instanceCount=0;return lists[n]=l;
   }
   const BIG=new Set(["mill","sails","watermill","wheel","hydro","power1","coal","oilst","gasst","woodst","h2st","tower","towersea","blades","tower0","vanes","solar","battery","electro","efuel","ammonia","capture","dac","biogas","platform","sailship","steamship","motorship","cargo","greenship","ferry","fishing","tree1","tree2","pine","farm","nuclear","abroad","solheat","geo","soec","char"]);
   const push=(l,x,y,z,s,a,t0,t1,CA,CB,t,seed)=>{if(BIG.has(l.n))t+=32;const i=l.c++;l.P.array.set([x,y,z,s],i*4);l.R.array.set([Math.cos(a),Math.sin(a),t0,t1],i*4);l.A.array.set([CA[0]*255,CA[1]*255,CA[2]*255,seed*255],i*4);l.B.array.set([CB[0]*255,CB[1]*255,CB[2]*255,t],i*4)};
@@ -112,6 +113,8 @@ export async function createWorld(canvas,o={}){
   const smG=quad(),SC=small?1300:3600,smS=inst(smG,"iS",SC,4),smQ=inst(smG,"iQ",SC,4);mesh(smG,mat(S.SMOKEV,S.SMOKEF,pm),8);smG.instanceCount=0;
   const blG=quad(),BC=320,blS=inst(blG,"iS",BC,4);mesh(blG,mat(S.BLOBV,S.BLOBF,pm),4.5);blG.instanceCount=0;let blobs=0;const blob=(x,y,z,r)=>{if(blobs<BC)blS.array.set([x,y,z,r],4*blobs++)};
   const glG=quad(),GC=260,glS=inst(glG,"iS",GC,4);mesh(glG,mat(S.GLOWV,S.GLOWF,{...pm,depthTest:false}),7);glG.instanceCount=0;
+  // what falls from the sky
+  const FC=small?300:520,flG=quad(),flS=inst(flG,"iS",FC,4);for(let i=0;i<FC;i++)flS.array.set([rand(i,61),rand(i,62),rand(i,63),rand(i,64)],i*4);flS.needsUpdate=true;flG.instanceCount=FC;const flM=mesh(flG,mat(S.FALLV,S.FALLF,{...pm,depthTest:false}),10);flM.visible=false;
   // trees of the woods: they stand there from the beginning
   const TR=map.trees,nT=TR.length/4;
   for(const[k,m]of["tree1","tree2","pine"].entries()){const L=[];for(let i=0;i<nT;i++)if(TR[4*i+3]===k&&(!small||i%2===0))L.push(i);list("woods"+k in lists?m:m,L.length+1500);lists["w"+k]={m,L}}
@@ -399,12 +402,18 @@ export async function createWorld(canvas,o={}){
   const mixC=(a,b,k,to)=>to.set(lerp(a[0],b[0],k),lerp(a[1],b[1],k),lerp(a[2],b[2],k));
   function sky(){let k=night;if(swing){const f=(U.uT.value-swing.t)/swing.d;if(f>=1)swing=null;else{const b=sm(.18,.42,f)*(1-sm(.66,.92,f));k=night<.5?b*.92:1-b}}
     U.uMix.value=k;mixC(DAY.sunC,NIGHT.sunC,sm(0,.8,k),U.uSunC.value);mixC(DAY.sky,NIGHT.sky,k,U.uSkyC.value);mixC(DAY.gnd,NIGHT.gnd,k,U.uGndC.value);mixC(DAY.haze,NIGHT.haze,k,U.uHaze.value);if(k>.02&&k<.98){const d=Math.sin(k*Math.PI);U.uSunC.value.multiply(new Vector3(1+.10*d,1-.18*d,1-.42*d));U.uHaze.value.multiply(new Vector3(1+.30*d,1-.02*d,1-.18*d))}}
+  // the season glides to its goal; the light of winter is colder, and the snow lights things from below
+  let year=SUMMER,yearGoal=SUMMER,round=null;
+  function seasons(dt){if(round){const f=(U.uT.value-round.t)/round.d;yearGoal=f<1?seasonOf((.36+f)%1):SUMMER;if(f>=1)round=null}
+    if(year!==yearGoal){const k=still?1:1-Math.exp(-dt*(round?9:2.2));let far=0;year=year.map((x,i)=>{const d=yearGoal[i]-x;far=Math.max(far,Math.abs(d));return x+d*k});if(far<.002||still)year=yearGoal}
+    const[a,b,c,w,f,snow,leaf]=year;U.uYa.value.set(a,b,c,w);U.uYb.value.set(f,0);if(w>0){const d=1-U.uMix.value;U.uSunC.value.multiply(new Vector3(1-.13*w,1-.07*w,1+.03*w));U.uGndC.value.multiplyScalar(1+.75*w);U.uSkyC.value.multiply(new Vector3(1-.06*w*d,1-.02*w*d,1+.03*w*d))}
+    const dry1=leaf*.30*clamp((95-cur.d)/40,0,1),fall=still?0:Math.max(snow*(cur.d>200?.7:1),dry1);flM.visible=fall>.01;if(fall>.01){U.uFk.value.set(fall,snow>=dry1?0:1);U.uFl.value.set(cur.x,cur.y,0,clamp(cur.d*1.35,16,470))}}
   function draw(dt){
     if(paceTo){pace+=(paceTo-pace)*(1-Math.exp(-dt*2.2));if(Math.abs(Math.log(goal.d/cur.d))<.012&&Math.hypot(goal.x-cur.x,goal.y-cur.y)<cur.d*.01)paceTo=0}
     U.uT.value+=dt;const T=U.uT.value,k=1-Math.exp(-dt*(paceTo?pace:4.2));
     if(still){Object.assign(cur,goal);night=nightGoal}
     const rise=paceTo?.42*Math.hypot(goal.x-cur.x,goal.y-cur.y):0;cur.d*=Math.exp(Math.log((goal.d+rise)/cur.d)*k);     // on the way to another town the camera rises
-    cur.x=lerp(cur.x,goal.x,k);cur.y=lerp(cur.y,goal.y,k);cur.az=lerp(cur.az,goal.az,k);cur.el=lerp(cur.el,rise>1?elOf(goal.d+rise):goal.el,k);{const f=still?1:k,x=(pad.r-pad.l)/2,y=(pad.b-pad.t)/2;off=[lerp(off[0],x,f),lerp(off[1],y,f)]}night=Math.abs(nightGoal-night)<.004?nightGoal:lerp(night,nightGoal,1-Math.exp(-dt*3));U.uSel.value=lerp(U.uSel.value,selGoal,still?1:1-Math.exp(-dt*7));U.uPaint.value=lerp(U.uPaint.value,paintGoal,still?1:1-Math.exp(-dt*11));if(U.uPaint.value<.004&&!paintGoal)U.uPaint.value=0;U.uReal.value=lerp(U.uReal.value,realGoal,still?1:1-Math.exp(-dt*2.4));if(U.uReal.value<.004&&!realGoal)U.uReal.value=0;U.uRealK.value=still?1:Math.min(1,U.uRealK.value+dt/1.7);sky();
+    cur.x=lerp(cur.x,goal.x,k);cur.y=lerp(cur.y,goal.y,k);cur.az=lerp(cur.az,goal.az,k);cur.el=lerp(cur.el,rise>1?elOf(goal.d+rise):goal.el,k);{const f=still?1:k,x=(pad.r-pad.l)/2,y=(pad.b-pad.t)/2;off=[lerp(off[0],x,f),lerp(off[1],y,f)]}night=Math.abs(nightGoal-night)<.004?nightGoal:lerp(night,nightGoal,1-Math.exp(-dt*3));U.uSel.value=lerp(U.uSel.value,selGoal,still?1:1-Math.exp(-dt*7));U.uPaint.value=lerp(U.uPaint.value,paintGoal,still?1:1-Math.exp(-dt*11));if(U.uPaint.value<.004&&!paintGoal)U.uPaint.value=0;U.uReal.value=lerp(U.uReal.value,realGoal,still?1:1-Math.exp(-dt*2.4));if(U.uReal.value<.004&&!realGoal)U.uReal.value=0;U.uRealK.value=still?1:Math.min(1,U.uRealK.value+dt/1.7);sky();seasons(dt);
     CC.forEach((c,i)=>{const x=((c[0]+T*.42*(1+.2*i%3)+230)%470)-230;cl.P.array[i*4]=x;U.uCloud.value[i].set(x,c[1],c[2]*1.05,U.uCl.value*(1-U.uMix.value*.6))});cl.P.needsUpdate=true;U.uFar.value=.95*sm(150,460,cur.d);U.uCl.value=sm(170,420,cur.d)*(view&&view.clouds===0?0:.93);cl.m.visible=U.uCl.value>.01;
     if(view)run(still?0:dt);place();
     if(T<until&&!still){if(!dirty&&((T*30|0)%4===0))dirty=1;if(T-farT>.35)dirty=2}else if(until&&T>=until){until=0;dirty=2;const b=dying.length;dying=[];if(b)rebuild()}
@@ -424,6 +433,9 @@ export async function createWorld(canvas,o={}){
   const STEEP=()=>view?view.t>9?8:view.t>4?5:0:0;                    // over higher houses the camera looks down more steeply, into the streets
   const api={map,set,home,visit,zoom,cur,goal,info:()=>R.info.render,get strayed(){return strayed},get ratio(){return ratio},
     size,pad(p,now){pad={...pad,...p};if(now)off=[(pad.r-pad.l)/2,(pad.b-pad.t)/2];ask()},free(x){free=x;canvas.style.touchAction=x?"none":""},still(x){still=x;last=0;ask()},stop(x){stopped=x;last=0;if(!x)ask()},
+    // the time of the year, 0 to 1 from the first day of spring; below zero: summer (season.js)
+    // round(d): from summer once through the year in d seconds
+    round(d){round=d&&!still?{t:U.uT.value,d}:null;if(!round)yearGoal=SUMMER;ask()},season(x,now){round=null;yearGoal=seasonOf(x);if(now)year=yearGoal;if(year!==yearGoal||now)ask()},get year(){return year},
     night(x,now){nightGoal=x?1:0;if(now)night=nightGoal;ask()},swing(d){swing=d&&!still?{t:U.uT.value,d}:null},
     select(i){if(i>=0){if(i!==sel)outline(i);selGoal=1}else selGoal=0;sel=i;ask()},
     clouds(x){U.uCl.value=x},
@@ -449,7 +461,7 @@ export async function createWorld(canvas,o={}){
     town(i,low){const m=midOf(i),a=view?view.areas[i].age:0;low?v.set(m[0],m[1]-3.4-U.uFar.value*(U.uTown.value[i].z-1.5)*.9,.4):v.set(m[0],m[1]+2.2+U.uFar.value*(U.uTown.value[i].z-1.5)*.8,1.5+[1.5,1.8,2.4,2.4,3,3.4,4][a]*(1+U.uFar.value));v.project(cam);return[(v.x*.5+.5)*W,(.5-v.y*.5)*Ht,v.z<1]},
     project(x,y,z){v.set(x,y,z).project(cam);return[(v.x*.5+.5)*W,(.5-v.y*.5)*Ht]},
     step(dt,n=1){for(let i=0;i<n;i++)draw(dt)},get puffs(){return smG.instanceCount},smS,smQ,renderer:R,U};
-  if(DEBUG)api.items=()=>items,api.moving=()=>moving;
+  if(DEBUG)api.items=()=>items,api.moving=()=>moving,api.blobs=()=>Array.from({length:blG.instanceCount},(_,i)=>Array.from(blS.array.slice(4*i,4*i+4))),api.fleet=()=>fleet;
   if(DEBUG)api.heldInfo=()=>held&&{k:held.k,on:held.on,x:held.x,y:held.y,big:held.big,P:held.P.map(q=>[q.m,!!lists['h$'+q.m],lists['h$'+q.m]?.c,lists['h$'+q.m]?.cap,lists['h$'+q.m]?.m.visible])};
   if(DEBUG)api.put=out=>{view={...view,links:[]};items.clear();plotI.clear();src=[];glows=[];moving=[];out.forEach((x,i)=>items.set("d"+i,{key:"d"+i,z:0,s:1,a:0,A:WHITE,B:WHITE,t:13,seed:.5,t0:-9,t1:0,...x}));for(const x of out)if(x.smoke)src.push({m:x.m,x:x.x,y:x.y,z:0,a:x.a||0,s:x.s||1,p:x.smoke,d:x.dark||0});rebuild()},api.models=H.models,api.scene=scene;
   home(true);return api;

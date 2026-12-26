@@ -36,6 +36,7 @@ export function compose(map,view,small){
         const[x,y,z]=loc(b,.05,.72);put(kp+"c",age>1&&N>14?"church2":"church",x,y,z,.92,tw.a/1000,WHITE,WHITE,i);
         const[x2,y2,z2]=loc(b,0,-.55);if(age<4)put(kp+"m","market",x2,y2,z2,1.05,tw.a/1000,WHITE,WHITE,i);else put(kp+"m","statue",x2,y2,z2,1.1,0,WHITE,WHITE,i);
         for(let j=0;j<(small?3:6);j++){const[x3,y3,z3]=loc(b,-1.05+j*.42,-1.08);put(kp+"t"+j,"tree1",x3,y3,z3,.62,0,WHITE,WHITE,i,rand(sd,j))}
+        if(view.t>5){const[x5,y5,z5]=loc(b,-.88,.06);put(kp+"x","fir",x5,y5,z5,1,0,WHITE,WHITE,i,.5)}
         if(view.t>4)for(let j=0,m=Math.abs(c)>.707;j<5;j++){const[x4,y4,z4]=m?loc(b,.98,-.98+j*.16):loc(b,-.98+j*.16,-.98);put(kp+"y"+j,j%2?"bikeb":"bike",x4,y4,z4,.56,tw.a/1000+(m?0:-Math.PI/2)+(rand(sd,j+91)-.5)*.3,BIKES[Math.floor(rand(sd,j+92)*BIKES.length)],WHITE,i,rand(sd,j))}
         continue}
       if(v.ride>3&&zone<4&&full&&k%3===1){const[x4,y4,z4]=loc(b,1.17,k%2?.58:-.58);put(kp+"ch","charger",x4,y4,z4,1.15,tw.a/1000,WHITE,WHITE,i)}      // posts at which cars are charged
@@ -51,6 +52,7 @@ export function compose(map,view,small){
         if(m==="farm")for(let j=0;j<2;j++){const[x3,y3,z3]=loc(b,-1.1+2.2*j,-1.05+rand(sd,j)*.5);put(kp+"t"+j,"tree1",x3,y3,z3,1,0,WHITE,WHITE,i,rand(sd,j+20))}
         continue}
       if(pick[0]==="="&&full){for(let j=0;j<2;j++){const[x,y,z]=loc(b,0,j?.66:-.60);put(kp+"b"+j,pick.slice(1),x,y,z,.98,tw.a/1000,wall(j),roof(j),i,rand(sd,j+3))}for(let j=0;j<4;j++){const[x3,y3,z3]=loc(b,-1+j*.66,.05);put(kp+"t"+j,"tree1",x3,y3,z3,.85,0,WHITE,WHITE,i,rand(sd,j))}continue}
+      if(full&&zn>0&&zn<4&&rand(sd,71)<(small?.45:.7)){const[x,y,z]=loc(b,(rand(sd,72)-.5)*.34,(rand(sd,73)-.5)*.34);put(kp+"sn","snowman",x,y,z,.80,rand(sd,74)*1.6-.8,WHITE,WHITE,i,.5)}        // in the gardens, while snow lies
       for(let e=0;e<4;e++){
         if(!(b[4]>>e&1))continue;let m=opt[Math.floor(rand(sd,e*11+ag*3+2)*opt.length)].replace(/^[+=]/,"");if(["block","terrace","farm","factory","hall","hallpv","slab"].includes(m))m=zn===4?(ag<3?"workshop":"silo"):opt.find(o=>!/^[+=.]/.test(o))||"house1";
         const j0=ag===0?.22:.05,[x,y,z]=loc(b,C4[e][0]+(rand(sd,e+30)-.5)*j0,C4[e][1]+(rand(sd,e+34)-.5)*j0),turn=ag===0?(rand(sd,e+50)-.5)*1.1:0,a=tw.a/1000+(e<2?0:Math.PI)+turn;

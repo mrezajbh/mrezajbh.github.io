@@ -59,10 +59,10 @@ export function createSound(){
     return true;
   }
   // what lies in the air of a town: wind, by day birds, the hammers of the crews at work, and what drives by (ride: how the town travels, t: the decade)
-  function near(yes,{night=false,work=0,ride=0,t=0}={},now=performance.now()){
+  function near(yes,{night=false,cold=false,work=0,ride=0,t=0}={},now=performance.now()){
     if(!on||!C){return}const want=yes&&!document.hidden?.016:0;if(!air&&want){const b=C.createBufferSource(),q=C.createBiquadFilter(),g=C.createGain(),l=C.createOscillator(),m=C.createGain();b.buffer=hiss;b.loop=true;q.type="lowpass";q.frequency.value=420;g.gain.value=0;l.frequency.value=.11;m.gain.value=150;l.connect(m);m.connect(q.frequency);b.connect(q);q.connect(g);g.connect(out);b.start();l.start();air={g,b,l,v:0}}
     if(air&&air.v!==want){air.v=want;air.g.gain.setTargetAtTime(want,C.currentTime,.7)}if(!want)return;
-    if(work&&now>next){next=now+300+420*Math.random()+(Math.random()<.22?1500:0);play("knock",0)}if(!night&&now>birds){if(birds)play("bird",0);birds=now+2500+6500*Math.random()}
+    if(work&&now>next){next=now+300+420*Math.random()+(Math.random()<.22?1500:0);play("knock",0)}if(!night&&!cold&&now>birds){if(birds)play("bird",0);birds=now+2500+6500*Math.random()}
     if(now>roads){const l=[ride<2?"hoof":ride<4||ride===4&&Math.random()<.4?"engine":"motor",...(t>4?["ring"]:[])];if(roads)play(l[Math.floor(l.length*Math.random())],0);roads=now+2600+(night?9000:4600)*Math.random()}
   }
   const set=x=>{on=!!x;write(on);if(on)play("heart",0);else if(air){air.v=0;air.g.gain.setTargetAtTime(0,C.currentTime,.08)}return on};
