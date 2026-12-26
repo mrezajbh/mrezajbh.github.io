@@ -11,6 +11,8 @@
 //           as many more as the rest of the treasury pays for, where the energy of the town carries it.
 //  land:    each town has one treasure (land.js): a crew opens it in two years, and then one kind of work takes a year less in the whole network, or the crews travel faster, or money comes earlier.
 //  gifts:   at each new age the player takes one of three gifts of the council: one more crew, the money of one more year at the start of every ten years, or a library that is a year faster.
+//  team:    where a person of the player's team stands (team.js, help), every work that begins there takes one year less. What the team brings from a real event is learning (boost), money of the
+//           coming years at once (advance), or thankful people, who one day finish everything that is in work (rush).
 //  library: one pioneer technology in ten years (engine.js). The more towns, the faster it is learnt. When nobody chooses, the scholars learn what the real Denmark learnt early: railways, power, cables.
 // No page here: the module runs in tests as it does in the browser.
 import {G} from "./data.js";
@@ -31,21 +33,21 @@ export const copyP=P=>({...P,h:P.h.slice(),w:P.w.slice(),r:P.r.slice(),i:P.i.sli
 export const REST=.4,REACH=.3;                                               // years after which an idle crew looks for work; the most that the towns behind their time get of the income
 const HELP={heat:"h",boil:"w",work:"w",travel:"r"},POWERS=["coal","oilst","gasst","woodst","turbine","wind","sea"].map(n=>K[n]);
 
-export function createLive({S,home=8,towns=null,marks=0,library=null,waiting=[],land=[],gifts=null,habit=1,age=()=>0,on=()=>{}}){
+export function createLive({S,home=8,towns=null,marks=0,library=null,ahead=0,waiting=[],land=[],gifts=null,habit=1,age=()=>0,help=()=>false,on=()=>{}}){
   let mine=false,s=S,y=0,base,P,Pn,nowS=null,allS=null,sigma=0,own=0,inv0=0,invOf="",baseN=0,pio=-1,hold=-1,n=0,stale=true,seek=null,rev=0,quiet=0;const tried=new Map;
   const has=new Uint8Array(A),given={money:0,school:0,...gifts};for(const a of land)has[a]=1;      // has: the treasures that are open; given: the gifts of the council
-  const took=p=>Math.max(1,years(p)-(ALL.some(a=>has[a]&&helps(a,p,KINDS))?1:0)),study1=n=>Math.max(2,learn(n)-given.school),early=()=>Math.min(.9,.1*given.money+(has[SOUND]?.2:0));
+  let later=ahead,used=0;const took=(p,a=-1)=>Math.max(1,years(p)-(ALL.some(b=>has[b]&&helps(b,p,KINDS))?1:0)-(a>=0&&help(a)?1:0)),study1=n=>Math.max(2,learn(n)-given.school),early=()=>Math.min(.9,.1*given.money+(has[SOUND]?.2:0));
   const joined=new Uint8Array(A),crews=[],orders=[];let run=[];             // run: what stands or is being built in these ten years [{job, tick}]
   for(const a of towns||(s.t>0&&!towns?ALL:joinedAt(home)))joined[a]=1;
   const count=()=>joined.reduce((c,x)=>c+x,0),start=()=>1850+10*s.t,Y=()=>start()+y,hire=a=>crews.push({id:crews.length,at:a,job:null,from:a,to:a,t0:0,t1:0,state:"idle"});
   // a crew more finds its home in the town that has the fewest, and of these in the one with the most people
   const seat=()=>ALL.filter(a=>joined[a]).map(a=>[crews.filter(c=>c.at===a).length,-E.PEOPLE[a][s.t],a]).sort((p,q)=>p[0]-q[0]||p[1]-q[1])[0][2];
   for(const a of ALL)if(joined[a])hire(a);for(let i=0;i<marks&&crews.length<HANDS;i++)hire(seat());
-  const lib={i:library?library.i:-1,p:library?library.p:0};
+  const lib={i:library?library.i:-1,p:library?library.p:0,more:library&&library.more||0};
   // ---------- the plan of these ten years: what the towns outside the network do as in reality, and what the crews have made
   function open(){
     baseN++;base=E.plan(s);base.at=E.times();if(ALL.some(a=>!joined[a])){const R=H.history(s);for(const a of ALL)if(!joined[a]){for(const k of["h","w","r","i","f","d"])base[k][a]=R[k][a];for(let k=0;k<NK;k++)base.n[k*A+a]=R.n[k*A+a]}G.links.forEach((l,i)=>{if(R.link[i]&&!(joined[l[0]]&&joined[l[1]]))base.link[i]=1})}
-    const p=E.PEOPLE.map(x=>x[s.t]),c=p.reduce((x,z)=>x+z,0);own=ALL.reduce((x,a)=>x+(joined[a]?p[a]:0),0)/c;run=[];sigma=own*early();y=0;pio=-1;mine=false;tried.clear();seek=null;quiet=0;
+    const p=E.PEOPLE.map(x=>x[s.t]),c=p.reduce((x,z)=>x+z,0);own=ALL.reduce((x,a)=>x+(joined[a]?p[a]:0),0)/c;run=[];sigma=own*Math.min(.9,early()+later);used=later;later=0;y=0;pio=-1;mine=false;tried.clear();seek=null;quiet=0;
   }
   function put(Q,j,tick){                                                  // one piece of work into a plan
     const p=j.p;if(p.k==="join"||p.k==="land")return;if(p.k==="link"){Q.link[j.i]=1;return}
@@ -75,7 +77,7 @@ export function createLive({S,home=8,towns=null,marks=0,library=null,waiting=[],
     if(!jobs.length){if(stale)reckon();return null}return enlist(jobs,p,first);
   }
   function enlist(jobs,p,first){
-    const o={id:++n,p:p||jobs[0].p,jobs,done:0,at:Y()};for(const j of jobs){j.o=o;j.id=++n;j.state="wait";j.years=took(j.p);price(j)}
+    const o={id:++n,p:p||jobs[0].p,jobs,done:0,at:Y()};for(const j of jobs){j.o=o;j.id=++n;j.state="wait";j.years=took(j.p,j.a);price(j)}
     // a new choice for a town takes the place of an older one that has not begun
     for(const j of jobs)if(SETS.includes(j.p.k))for(const q of orders)for(const x of q.jobs.slice())if(x.state==="wait"&&x.p.k===j.p.k&&x.a===j.a)drop(x);
     first?orders.unshift(o):orders.push(o);tidy();stale=true;reckon();quiet=0;send();return o;
@@ -96,8 +98,14 @@ export function createLive({S,home=8,towns=null,marks=0,library=null,waiting=[],
   // ---------- the library
   // what the scholars can learn: what somebody in the world has already, and, for the ten years after these, what comes then. One technology can be used in these ten years, one waits for the next
   const choices=(soon=true)=>[...new Set([...(pio<0||hold<0?E.pioneers(s,s.t):[]),...(soon&&hold<0&&s.t+1<N?E.pioneers(s,s.t+1):[])])].filter(i=>i!==pio&&i!==hold);
-  const own0=()=>{const i=H.PIONEER[s.t];if(lib.i<0&&pio<0&&i!==undefined&&choices().includes(TI[i])){lib.i=TI[i];lib.p=0;lib.auto=true}};
-  function study(i){if(i<0){lib.i=-1;lib.p=0;return true}if(!choices().includes(i))return false;if(lib.i!==i){lib.i=i;lib.p=0}lib.auto=false;return true}
+  const own0=()=>{const i=H.PIONEER[s.t];if(lib.i<0&&pio<0&&i!==undefined&&choices().includes(TI[i])){lib.i=TI[i];lib.p=lib.more||0;lib.more=0;lib.auto=true}};
+  function study(i){if(i<0){lib.i=-1;lib.p=0;return true}if(!choices().includes(i))return false;if(lib.i!==i){lib.i=i;lib.p=lib.more||0;lib.more=0}lib.auto=false;return true}
+  // the library gets ahead by x of a technology: of the one that it learns, or of the next one
+  function boost(x){if(lib.i>=0)lib.p+=x;else lib.more=Math.min(.9,(lib.more||0)+x)}
+  // the money of n of the coming years comes at once. What these ten years no longer have waits for the next ones
+  function advance(n){const x=n*own/10,k=Math.max(0,Math.min(x,own-sigma));sigma+=k;later=Math.min(.5,later+(own>0?(x-k)/own:0));send()}
+  // everything that is in work is ready at once. Gives the number of works
+  function rush(){const T=Y(),tick=Math.max(1,Math.min(TICKS,Math.round((T-start())*TICKS/10)));let n=0;for(const c of crews)if(c.state==="work"){c.t1=T;const x=run.find(x=>x.job===c.job);if(x)x.tick=Math.min(x.tick,tick);n++}if(n)stale=true;return n}
   function learnt(){
     const i=lib.i;lib.i=-1;lib.p=0;if(pio<0&&s.t>=TECH[i][1]){pio=i;stale=true;reckon();on("known",{i})}else{hold=i;on("held",{i})}
   }
@@ -118,7 +126,7 @@ export function createLive({S,home=8,towns=null,marks=0,library=null,waiting=[],
     give(orders.flatMap(o=>o.jobs.filter(j=>j.state==="wait"&&urgent(j))));for(const o of orders){if(!idle.length)break;give(o.jobs.filter(j=>j.state==="wait"))}
   }
   function begin(c){
-    const j=c.job,T=Y();if(j.cost>0&&j.cost>money()+1e-6){c.state="wait";return}c.state="work";c.at=j.a;c.t0=T;j.years=took(j.p);c.t1=T+j.years;j.state="work";j.t0=T;j.t1=c.t1;j.crew=c.id;
+    const j=c.job,T=Y();if(j.cost>0&&j.cost>money()+1e-6){c.state="wait";return}c.state="work";c.at=j.a;c.t0=T;j.years=took(j.p,j.a);c.t1=T+j.years;j.state="work";j.t0=T;j.t1=c.t1;j.crew=c.id;
     if(j.p.k!=="join"&&j.p.k!=="land"){run.push({job:j,tick:Math.min(TICKS,Math.round((c.t1-start())*TICKS/10))});stale=true;reckon()}on("begin",{j,c});
   }
   function finish(c){
@@ -201,9 +209,9 @@ export function createLive({S,home=8,towns=null,marks=0,library=null,waiting=[],
   }
   open();if(library&&library.pio>=0)pio=library.pio;if(towns&&s.t)chase();reckon();own0();for(const w of waiting){const o=w.k==="land"?dig(w.a):change(Q=>{if(w.k==="n")Q.n[w.v*A+w.a]=Math.max(0,Q.n[w.v*A+w.a])+Math.max(1,Math.round(w.gw/E.unitOf(w.v,w.a,s.t)));else if(w.k==="link")Q.link[w.i]=1;else Q[w.k][w.a]=w.v});if(o&&w.auto)o.auto=true}
   const his=f=>(...x)=>{const r=f(...x);if(r)mine=true;return r};             // what the player does
-  return{tick,change(...x){look();const v=rev,o=change(...x);if(o||rev!==v)mine=true;return o},lacks,stand,get habit(){return habit},set habit(x){habit=x;quiet=0;seek=null},join:his(join),canJoin,room,cancel,raise,study:his(study),choices,canDig,dig:his(dig),gift,lacking,years:took,learn:study1,hire(){if(crews.length<HANDS)hire(seat());send()},mends,mend:his(mend),today,
+  return{tick,change(...x){look();const v=rev,o=change(...x);if(o||rev!==v)mine=true;return o},lacks,stand,get habit(){return habit},set habit(x){habit=x;quiet=0;seek=null},join:his(join),canJoin,room,cancel,raise,study:his(study),choices,canDig,dig:his(dig),gift,boost,advance,rush,lacking,years:took,learn:study1,hire(){if(crews.length<HANDS)hire(seat());send()},mends,mend:his(mend),today,
     get S(){return s},get y(){return y},get year(){return Y()},get P(){look();return P},get now(){return now()},get all(){return all()},get rev(){look();return rev},get joined(){return joined},get count(){return count()},get crews(){return crews},get orders(){return orders},
     get money(){return money()},get land(){return has},get gifts(){return given},get flow(){return sigma>=own?0:own*free()/10},get own(){return own},get library(){return{i:lib.i,p:lib.p,auto:!!lib.auto,left:lib.i<0?0:(1-lib.p)*study1(count()),pio,hold}},get works(){return run},
     // what a game that was left needs to go on from the beginning of its decade
-    save:()=>({towns:ALL.filter(a=>joined[a]),marks:crews.length-count(),land:ALL.filter(a=>has[a]),gifts:{...given},library:lib.i<0&&pio<0?null:{i:lib.i,p:+lib.p.toFixed(2),pio},waiting:orders.flatMap(o=>o.jobs.filter(j=>j.state==="wait"&&j.p.k!=="join").map(j=>({k:j.p.k,v:j.p.v,a:j.a,...(j.gw?{gw:+j.gw.toPrecision(5)}:{}),...(j.i!==undefined?{i:j.i}:{}),...(o.auto?{auto:1}:{})})))})};
+    save:()=>({towns:ALL.filter(a=>joined[a]),marks:crews.length-count(),land:ALL.filter(a=>has[a]),gifts:{...given},library:lib.i<0&&pio<0&&!lib.more?null:{i:lib.i,p:+lib.p.toFixed(2),pio,...(lib.more?{more:+lib.more.toFixed(2)}:{})},...(used+later?{ahead:+Math.min(.5,used+later).toFixed(3)}:{}),waiting:orders.flatMap(o=>o.jobs.filter(j=>j.state==="wait"&&j.p.k!=="join").map(j=>({k:j.p.k,v:j.p.v,a:j.a,...(j.gw?{gw:+j.gw.toPrecision(5)}:{}),...(j.i!==undefined?{i:j.i}:{}),...(o.auto?{auto:1}:{})})))})};
 }

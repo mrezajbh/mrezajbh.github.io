@@ -8,32 +8,35 @@ import {esc} from "./fmt.js";
 import {ALL,AREA} from "./state.js";
 const NEAR=88,FAR=150;                                                       // how far the camera is, in km: nearer than the one the view belongs to a town, farther than the other to the whole country
 const LACK={heat:"Not enough heat",light:"Not enough power",work:"Too much work by hand",boil:"Not enough steam",travel:"Too few ways to travel"};
-// o: app, stage, calm, game(): the rules while they run (live.js), hidden(): no room for the sign, moved(town): the view belongs to another town (-1: to the country)
+// o: app, stage, calm, game(): the rules while they run (live.js), hidden(): no room for the sign, moved(town): the view belongs to another town (-1: to the country),
+// guest(town): a person of the team stands there, so the view can go there too, calls(town): a moment calls there (party.js)
 export function createStreet(o){
   const{app,stage}=o,el=document.createElement("div");el.className="lv lv-wh";el.hidden=true;el.setAttribute("role","group");el.setAttribute("aria-label","The town in view");
   let at=-1,here=-1,drawn="",still=0;const deep=()=>!!stage.map&&!stage.map.flat,L=()=>o.game();
-  // the towns of the player from west to east
-  const mine=()=>{const T=stage.map.map.towns;return ALL.filter(a=>L().joined[a]).sort((a,b)=>T[a].c[0]-T[b].c[0])};
+  const ok=a=>!!L().joined[a]||!!o.guest&&o.guest(a);
+  // the towns of the player from west to east, and those where somebody of the team is
+  const mine=()=>{const T=stage.map.map.towns;return ALL.filter(ok).sort((a,b)=>T[a].c[0]-T[b].c[0])};
   // what goes on in a town, in a few words
   function news(a,bell){
+    if(o.calls&&o.calls(a))return"A moment calls here";if(!L().joined[a])return"Not yet in your Denmark";
     const J=L().orders.flatMap(x=>x.jobs).filter(j=>j.a===a),W=J.filter(j=>j.state==="work").sort((x,y)=>x.t1-y.t1);
     if(W.length)return`<i class="ps">${W.slice(0,3).map(j=>pic(j.p)).join("")}</i>ready in ${Math.floor(W[0].t1+1e-6)}`;if(J.some(j=>j.state==="go"))return"A crew is on its way";
     const x=bell.find(x=>x.a===a);return x?LACK[x.kind]||"Something is missing":J.length?"Waits for a crew or for money":"All is well";
   }
   function draw(bell=L()?L().lacks():[]){
-    const l=L(),off=!l||!deep()||o.hidden();if(el.hidden!==off)el.hidden=off;if(off)return;if(here<0||!l.joined[here])here=mine()[0];
+    const l=L(),off=!l||!deep()||o.hidden();if(el.hidden!==off)el.hidden=off;if(off)return;if(here<0||!ok(here))here=mine()[0];
     const n=at>=0?at:here,sad=bell.some(x=>x.a===n),many=mine().length>1,h=`${at>=0?D.act("rise",ic("map",20),"mp","The whole map"):""}${many?D.act("step:-1",ic("next",18),"ar b","The town to the west"):""}${D.act(at>=0?"town:"+n:"go:"+n,`${F.face([n,l.S.t],sad?"sad":"glad")}<span><b>${esc(AREA[n])}</b><em>${at>=0?news(n,bell):"Go into the streets"}</em></span>`,"nm",at>=0?AREA[n]+": open its card":"Go into the streets of "+AREA[n])}${many?D.act("step:1",ic("next",18),"ar","The town to the east"):""}`;
     if(h!==drawn){const f=el.contains(document.activeElement)?document.activeElement.dataset.v:null;drawn=h;el.innerHTML=h;if(f)el.querySelector(`[data-v="${f}"]`)?.focus({preventScroll:true})}
   }
   const to=a=>{const was=at;at=a;if(a>=0)here=a;app.classList.toggle("lv-in",a>=0);if(was!==a)o.moved(a);if(L())draw()};
   // slow: the first flight down is slower
-  function enter(a,slow){if(!deep()||!L()||!L().joined[a])return false;to(a);stage.street(a,slow?1.5:2.6);return true}
+  function enter(a,slow){if(!deep()||!L()||!ok(a))return false;to(a);stage.street(a,slow?1.5:2.6);return true}
   const leave=()=>{if(at>=0)to(-1)};
   function step(d){const m=mine(),i=m.indexOf(at>=0?at:here);enter(m[(i+d+m.length)%m.length])}
   // the player moves the map: the view belongs to the town below the camera, or to the country when the camera is high
   function watch(bell){
     if(!L()||!deep()){draw(bell);return}const m=stage.map,g=m.goal;
-    if(m.strayed){if(g.d>FAR)leave();else if(g.d<NEAR||at>=0){let b=-1,bd=1e9;m.map.towns.forEach((t,i)=>{const d=Math.hypot(t.c[0]/100-g.x,t.c[1]/100-g.y);if(d<bd){bd=d;b=i}});if(b!==at&&L().joined[b]&&bd<14)to(b)}}
+    if(m.strayed){if(g.d>FAR)leave();else if(g.d<NEAR||at>=0){let b=-1,bd=1e9;m.map.towns.forEach((t,i)=>{const d=Math.hypot(t.c[0]/100-g.x,t.c[1]/100-g.y);if(d<bd){bd=d;b=i}});if(b!==at&&ok(b)&&bd<14)to(b)}}
     draw(bell);
   }
   // the camera looks at a building site of the town in view, when the player has not moved the map meanwhile

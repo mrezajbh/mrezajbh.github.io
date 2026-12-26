@@ -3,7 +3,7 @@
 import * as A from "./actor.js";
 import {mine} from "./cast.js";
 // the same cameras as those of the pictures, so nothing jumps when the figure takes the place of its picture
-const VIEW={bust:{z:-.17,half:1.898,el:5,az:-17,d:17.4},full:{z:-1.78,half:3.513,el:7,az:-17,d:32.2},group:{z:-2.02,half:3.30,el:6,az:0}};
+const VIEW={bust:{z:-.17,half:1.898,el:5,az:-17,d:17.4},full:{z:-1.78,half:3.513,el:7,az:-17,d:32.2},group:{z:-2.02,half:3.30,el:6,az:0},wide:{z:-1.93,half:3.39,el:6,az:0}};
 // where the persons of a group stand: x, y (towards the viewer below zero), turn
 const STAND=[[[0,0,0]],[[-1.5,0,10],[1.5,0,-10]],[[-3,.5,14],[0,-.4,0],[3,.5,-14]],[[-3.95,.7,14],[-1.30,-.9,4],[1.45,.2,-5],[4.05,.8,-14]],[[-4.65,.4,16],[-2.30,1.5,8],[0,-1,0],[2.35,.9,-6],[4.70,.4,-16]]];
 let on=()=>false,calm=()=>false,raf=0,wait=0,last=0,odd=0,seen=0,px=0,py=0,top=null;const places=new Map,persons=new Map;
@@ -47,7 +47,7 @@ function tick(t){
   raf=0;const gap=t-last,dt=Math.min(.1,Math.max(0,gap)/1000);last=t;let n=0;const skip=test||level>0&&(odd=(odd+1)%(level+1))>0;
   for(const[e,p]of places){
     if(!e.isConnected){places.delete(e);continue}if(!p.c)continue;const r=show(p.c);if(!r)continue;n++;
-    const V=VIEW[e.dataset.view]||VIEW.bust,k=Math.min(devicePixelRatio||1,SHARP[level]||1),w=Math.round(r.width*k),h=Math.round(r.height*k);if(p.c.width!==w||p.c.height!==h){p.c.width=w;p.c.height=h}
+    const V=VIEW[p.P?.length>4?"wide":e.dataset.view]||VIEW.bust,k=Math.min(devicePixelRatio||1,SHARP[level]||1),w=Math.round(r.width*k),h=Math.round(r.height*k);if(p.c.width!==w||p.c.height!==h){p.c.width=w;p.c.height=h}
     const u=2*V.half/r.height,m=t<seen;for(const q of p.P){const x=r.left+r.width/2+q.x*Math.cos(V.az*Math.PI/180)/u,y=r.top+r.height/2+V.z/u;q.lookTo=m?[Math.max(-34,Math.min(34,(px-x)*.16))-V.az*.4,Math.max(-16,Math.min(16,(y-py)*.09))]:[-V.az*.45,0];q.run(dt,calm())}
     if(skip&&e.classList.contains("on"))continue;if(!A.draw(p.c,p.P,V,calm())){e.classList.remove("on");continue}if(!e.classList.contains("on"))e.classList.add("on");
   }

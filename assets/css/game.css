@@ -613,3 +613,8 @@ html.gm-play,html.gm-play body{overflow:hidden}
 @media(min-width:760px){.g-cast.g-act{position:absolute}.g-hero .g-go{max-width:min(620px,47%)}}@media(min-width:760px) and (max-width:1100px) and (orientation:portrait){.g-hero .g-go{max-width:none}}.g-cast.g-act>.g-acv{pointer-events:auto}.g-cast picture{display:block}
 @media(max-width:759px){.g-bub.talk:has(>.g-act){padding-left:102px;min-height:98px}.g-bub>.g-act{--w:112px;left:-6px}}
 @media(prefers-reduced-motion:reduce){.g-acv,.g-act>:not(.g-acv){transition:none}}
+/* the reel of the moments below the game */
+.g-reel{display:grid;grid-auto-flow:column;grid-template-rows:repeat(2,auto);grid-auto-columns:min(316px,76vw);gap:16px 14px;margin:14px 0 0;padding:2px 2px 16px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;scrollbar-width:thin;scrollbar-color:var(--line2) transparent}.tl-more .g-reel figure{margin:0;scroll-snap-align:start}.g-reel img{display:block;width:100%;height:auto;aspect-ratio:2/1;border:1px solid var(--line);border-radius:14px;background:var(--line)}.tl-more .g-reel figcaption{margin:8px 2px 0;font-size:15px;line-height:1.35;color:var(--ink)}.g-reel figcaption b{margin-right:4px;font-variant-numeric:tabular-nums}.g-reel figcaption span{display:block;font-size:13px;color:var(--mute)}
+@media(max-width:760px){.g-reel{grid-template-rows:auto;grid-auto-columns:min(300px,80vw);margin-right:calc(-1*var(--gut));padding-right:var(--gut)}}
+/* the thumb of an adviser in the bubble: its sign was as red as its ground */
+.g-bub .g-fe,.g-bub .g-fe.no{color:#fff}[data-theme=dark] .g-bub .g-fe,[data-theme=dark] .g-bub .g-fe.no{color:#10212a}

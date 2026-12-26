@@ -5,7 +5,7 @@ import {WebGLRenderer,Scene,PerspectiveCamera,Matrix4,Vector2,Vector3,Vector4,Bu
 import * as S from "./shaders.js";
 import {compose,rand,blocksOf,CARS,WHITE} from "./town.js";
 import {kit} from "./kit.js";
-import {figures,sizeOf,walkers,placeOf,HANDS} from "./folk.js";
+import {figures,sizeOf,walkers,placeOf,anybody,HANDS} from "./folk.js";
 import {createCrowd,createHero,STAND,WALK,WORK,CHEER,DIG,WAVE} from "./crowd.js";
 import {things,STATUE} from "./things.js";
 import {createRealm,createRoutes,RW,RH} from "./realm.js";
@@ -206,15 +206,37 @@ export async function createWorld(canvas,o={}){
   // a crew: three builders of their time, h tall
   function trio(x,y,z,h,yaw,act,f,shade=1){if(!crowd)return;const K=HANDS(view?view.t:0),c=Math.cos(yaw),n=Math.sin(yaw),w=.46*h;for(let i=0;i<3;i++){const u=i?-.30*h:.18*h,v=i?(i===1?-w:w):0,X=x+u*c-v*n,Y=y+u*n+v*c;crowd.add(K[i],X,Y,z,h*(i===1?.96:1),yaw+(act===STAND?(i-1)*.18:0),act,f+i*1.9);if(shade)blob(X,Y,z,.24*h)}}
   function sites(){const o=[],has={};for(const[k,x]of items){if(!(x.t1<0)||x.m==="blades"||x.m==="vanes"||x.m==="sails"||x.m==="wheel")continue;const m=PLANT.exec(k);if(!m||m[1]==="wo"&&!k.endsWith(".0")||m[1]==="ccs"||m[1][0]==="o"&&m[1]!=="oilst")continue;const q=m[1]+m[2];if((has[q]=(has[q]||0)+1)>2)continue;o.push({x:x.x,y:x.y,z:x.z,a:+m[2],k,tree:m[1]==="wo"||m[1]==="wet",n:o.length})}return o}
+  // somebody in the street who was tapped stops, looks at the visitor and waves; near3: who can be seen now [person, x, y, z, height]
+  let asked=null,town3=-1;const near3=[];
+  const heeds=(w,T,q)=>{if(!asked||asked.w!==w||!q)return q;if(T<asked.t1){const p=asked.q;return[p[0],p[1],p[2],Math.atan2(cam.position.y-p[1],cam.position.x-p[0]),1,0,T<asked.t0+1.5?WAVE:STAND]}if(w.phase!==undefined&&!w.stay)w.phase-=asked.t1-asked.t0;asked=null;return w.stay?q:placeOf(w,T)||q};
+  function hitFolk(px,py){let b=null,bd=1;if(cur.d>70)return b;for(const n of near3){const[,x,y,z,h]=n,[X,Y]=api.project(x,y,z+h*.5),r=h/2/(2*Math.tan(cam.fov*Math.PI/360)/Ht*Math.hypot(cam.position.x-x,cam.position.y-y,cam.position.z-z)),d=Math.max(Math.abs(px-X)/Math.max(15,r*.7),Math.abs(py-Y)/Math.max(20,r*1.15));if(d<bd){bd=d;b=n}}return b}
+  function askFolk(n){const T=U.uT.value,[w,x,y,z]=n;if(asked&&asked.w!==w&&!asked.w.stay&&asked.w.phase!==undefined)asked.w.phase-=Math.min(T,asked.t1)-asked.t0;asked={w,q:[x,y,z],h:n[4],t0:T,t1:T+7};ask();return{a:town3,m:w.m}}
+  // a moment in a town (kind 1: something to celebrate, 2: people who need help): its people come and stand around the place of the persons
+  let feast=null;
+  function setFeast(i,kind=1){
+    if(!(i>=0)){if(feast&&!feast.t1)feast.t1=U.uT.value;ask();return}if(!view||feast&&feast.i===i&&!feast.t1)return;
+    // the free places around the persons, on the squares and in the streets; the best ones are near, behind the persons and not behind a house
+    const c=spotOf(i,0),t=map.towns[i],B=t.b.slice(0,blocksOf(t,view.areas[i])),ca=Math.cos(t.a/1000),sa=Math.sin(t.a/1000),S=spots(i).slice(0,4),L=[],P=[],F=[],most=small?18:26,far=(l,x,y,r)=>l.every(q=>Math.hypot(q[0]-x,q[1]-y)>r);
+    for(let n=0,v=-3;v<=4.4;v+=.38)for(let u=-4.4;u<=4.4;u+=.38,n++){const x=c[0]+u+.2*(rand(n,51)-.5),y=c[1]+v+.2*(rand(n,52)-.5),r=Math.hypot(x-c[0],y-c[1]);if(r<1.05||r>4.6||!dry(x,y))continue;let s=r+(v<0?-1.1*v:0),ok=true;
+      for(const b of B){const dx=x-b[0]/100,dy=y-b[1]/100;if(Math.max(Math.abs(dx*ca+dy*sa),Math.abs(dy*ca-dx*sa))<1.24){ok=false;break}if(Math.abs(dx)<1.5&&dy>0&&dy<3.6)s+=(3.6-dy)*.7}if(ok&&far(S,x,y,.55))L.push([x,y,s])}
+    L.sort((a,b)=>a[2]-b[2]);if(kind!==2)for(const[x,y]of L){if(F.length>4)break;const d=Math.hypot(x-c[0],y-c[1]);if(d>1.5&&y>c[1]-.4&&far(F,x,y,1.35))F.push([x,y,high(x,y)])}
+    for(const[x,y]of L){if(P.length>=most)break;if(!far(P,x,y,.5)||!far(F,x,y,.36))continue;const j=P.length,a=Math.atan2(y-c[1],x-c[0]);P.push(Object.assign([x,y],anybody(view.t,j+37*i,view.areas[i].age),{stay:true,x,y,z:high(x,y)+.03,a:a+Math.PI,far:[x+1.9*Math.cos(a),y+1.9*Math.sin(a)],act:kind===2?STAND:[CHEER,WAVE,STAND,CHEER,WAVE][j%5],late:.9*rand(j,53)}))}
+    feast={i,P,F,t0:U.uT.value};ask();
+  }
+  function feastNow(T,h,b){
+    if(!feast)return;const F=feast,out=F.t1?clamp((T-F.t1)/1.8,0,1):0;if(out>=1){feast=null;return}if(F.i!==b)return;
+    for(const w of F.P){const e=clamp((T-F.t0-w.late)/1.7,0,1);if(e<=0)continue;const f=still?1:out?1-out:e,go=f<1&&f>0;let q=[lerp(w.far[0],w.x,f),lerp(w.far[1],w.y,f),w.z,w.a+(out?Math.PI:0),1,0,go?WALK:w.act];q=heeds(w,T,q);const H=h*1.06*w.k*clamp(f*4,.2,1);near3.push([w,q[0],q[1],q[2],H]);crowd.add(w.m,q[0],q[1],q[2],H,q[3],q[6],q[6]===WALK?T*7+w.phase:q[6]===CHEER?T*6+w.phase:T*4.4+w.phase,w.c,b);blob(q[0],q[1],q[2],.24*H)}
+    const s=h*1.12;F.F.forEach((p,i)=>{const e=(still?1:clamp((T-F.t0-.12*i)/.5,0,1))*(1-out);if(e>0)push(dyn("dannebrog",10),p[0],p[1],p[2]-(1-e)*2.8*s,s,.22*Math.sin(T*1.7+i*1.3)+.10*Math.sin(T*4.1+i),-9,0,WHITE,WHITE,13,.5)});
+  }
   function people(){
-    if(cur.d>150)return;fetchCrowd();if(!crowd)return;const T=U.uT.value;let b=-1,bd=1e9;map.towns.forEach((t,i)=>{const d=Math.hypot(cur.x-t.c[0]/100,cur.y-t.c[1]/100)/(t.R/100);if(d<bd){bd=d;b=i}});
+    near3.length=0;town3=-1;if(cur.d>150)return;fetchCrowd();if(!crowd)return;const T=U.uT.value;let b=-1,bd=1e9;map.towns.forEach((t,i)=>{const d=Math.hypot(cur.x-t.c[0]/100,cur.y-t.c[1]/100)/(t.R/100);if(d<bd){bd=d;b=i}});
     const v=view.areas[b],key=bd<2.2?[b,v.age,view.t,blocksOf(map.towns[b],v),v.k.coal?1:0].join():"";if(key!==folkKey){folkKey=key;folk=key?walkers(map.towns[b],v,b,small,view.t,dry,dryWay):[]}
-    const h=manHigh();if(folk.length){const glad=T<joy[b];for(const w of folk){const q=placeOf(w,T);if(!q)continue;const H=h*w.k*clamp(q[4],.2,1);crowd.add(w.m,q[0],q[1],q[2],H,q[3],glad?CHEER:q[6],glad?T*7+w.phase:q[6]===WALK?q[5]*9.6/h:T*(q[6]===WAVE?5:4)+w.phase,w.c,b);blob(q[0],q[1],q[2],.24*H)}}
+    const h=manHigh();if(folk.length){const glad=T<joy[b];town3=b;for(const w of folk){const q=heeds(w,T,placeOf(w,T));if(!q)continue;const H=h*w.k*clamp(q[4],.2,1);near3.push([w,q[0],q[1],q[2],H]);crowd.add(w.m,q[0],q[1],q[2],H,q[3],glad?CHEER:q[6],glad?T*7+w.phase:q[6]===WALK?q[5]*9.6/h:T*(q[6]===WAVE?5:4)+w.phase,w.c,b);blob(q[0],q[1],q[2],.24*H)}}town3=b;feastNow(T,h,b);
     const busy=team&&team.filter(c=>c.site&&c.state==="work");let n=0;for(const s of works){if(n>8)break;const x=items.get(s.k);if(!x||x.t0<T||busy&&!busy.some(c=>s.k.startsWith(c.site)))continue;if(Math.hypot(s.x-cur.x,s.y-cur.y)>cur.d*.5)continue;n++;const g=rand(s.n,3)*6.28;if(!s.tree)push(dyn("crane",24),s.x+1.25*Math.cos(g),s.y+1.25*Math.sin(g),s.z,1.15,T*.22+g,-9,0,WHITE,WHITE,13,.5);
       const K=HANDS(view.t);for(let j=0;j<5;j++){const a=g+.9+j*1.13+.10*Math.sin(T*.3+j*2.1),r=1.05+.28*rand(s.n*7+j,4),X=s.x+r*Math.cos(a),Y=s.y+r*Math.sin(a);crowd.add(K[(s.n+j)%3],X,Y,s.z+.02,h*1.05,a+Math.PI+.25*(rand(j,s.n)-.5),s.tree||j%3===2?DIG:WORK,T*(4.6+rand(j,5))+j*2.2);blob(X,Y,s.z+.02,.25*h)}}
   }
   // ---------- what a hand carries over the map: a model as large as a game piece, and a ring on the ground below it
-  const PIECE={windmill:[["mill"],["sails",0,-.36,1.62]],watermill:[["watermill"],["wheel",-.6,0,.2]],turbine:[["hydro"]],sea:[["towersea"],["blades",0,-.21,3.45]],sun:[["solar"]],forest:[["tree1",0,0,0,2],["pine",.34,.1,0,1.9],["tree2",-.32,.17,0,1.8],["tree1",.1,-.33,0,1.7],["pine",-.22,-.28,0,1.6]]};
+  const PIECE={flag:[["dannebrog"]],windmill:[["mill"],["sails",0,-.36,1.62]],watermill:[["watermill"],["wheel",-.6,0,.2]],turbine:[["hydro"]],sea:[["towersea"],["blades",0,-.21,3.45]],sun:[["solar"]],forest:[["tree1",0,0,0,2],["pine",.34,.1,0,1.9],["tree2",-.32,.17,0,1.8],["tree1",.1,-.33,0,1.7],["pine",-.22,-.28,0,1.6]]};
   let held=null;
   function hold(kind,t){
     if(kind==="crew"){fetchCrowd();held={P:[],crew:true,big:1.18,w:1,x:cur.x,y:cur.y,gx:0,gy:0,k:0,on:false,new:true,to:null,yaw:-1.32};ask();return true}
@@ -351,7 +373,7 @@ export async function createWorld(canvas,o={}){
     else if(ptr.size===2){const other=[...ptr].find(([k])=>k!==e.pointerId)[1],D=Math.hypot(p[0]-other[0],p[1]-other[1]),D0=Math.hypot(q[0]-other[0],q[1]-other[1])||1,an=Math.atan2(p[1]-other[1],p[0]-other[0]),a0=Math.atan2(q[1]-other[1],q[0]-other[0]);moved+=9;const c=[(p[0]+other[0])/2,(p[1]+other[1])/2],g=ground(...c);zoom(D0/D,g,true);let da=(an-a0)*180/Math.PI;if(da>180)da-=360;if(da<-180)da+=360;goal.az=clamp(goal.az+da*.8,-70,70);cur.az=goal.az;ptr.set(e.pointerId,p)}
     if(moved>=5)strayed=true;ask()};
   function zoom(f,g,now){const d0=goal.d;goal.d*=f;limit();const k=1-goal.d/d0;if(g&&k>0){goal.x+=(g[0]-goal.x)*k;goal.y+=(g[1]-goal.y)*k}limit();if(Math.abs(goal.az)<71)goal.el=elOf(goal.d);if(now)Object.assign(cur,goal);strayed=true;ask()}
-  const up=e=>{if(!ptr.has(e.pointerId))return;const p=rel(e);ptr.delete(e.pointerId);canvas.classList.remove("drag");if(moved<6&&free&&o.onHero){const w=hit(...p);if(w){o.onHero(w);return}}if(moved<6&&free&&o.onPick){const g=ground(...p);if(g){let best=-1,bd=1e9;map.towns.forEach((t,i)=>{const m=midOf(i),d=Math.hypot(g[0]-m[0],g[1]-m[1]-1)/(t.R/100);if(d<bd){bd=d;best=i}});o.onPick(bd<1.15?best:inArea(...g),...p)}}};
+  const up=e=>{if(!ptr.has(e.pointerId))return;const p=rel(e);ptr.delete(e.pointerId);canvas.classList.remove("drag");if(moved<6&&free&&o.onHero){const w=hit(...p);if(w){o.onHero(w);return}}if(moved<6&&free&&o.onFolk){const n=hitFolk(...p);if(n){o.onFolk(askFolk(n));return}}if(moved<6&&free&&o.onPick){const g=ground(...p);if(g){let best=-1,bd=1e9;map.towns.forEach((t,i)=>{const m=midOf(i),d=Math.hypot(g[0]-m[0],g[1]-m[1]-1)/(t.R/100);if(d<bd){bd=d;best=i}});o.onPick(bd<1.15?best:inArea(...g),...p)}}};
   const wheel=e=>{if(!free)return;e.preventDefault();zoom(Math.exp(clamp(e.deltaY,-120,120)*(e.ctrlKey?.006:.0016)),ground(...rel(e)))};
   canvas.addEventListener("pointerdown",down);canvas.addEventListener("pointermove",move);canvas.addEventListener("pointerup",up);canvas.addEventListener("pointercancel",e=>{ptr.delete(e.pointerId);canvas.classList.remove("drag")});canvas.addEventListener("pointerleave",()=>o.onHover&&o.onHover(-1));canvas.addEventListener("wheel",wheel,{passive:false});canvas.addEventListener("contextmenu",e=>free&&e.preventDefault());
   // ---------- pictures: every frame while something moves, one picture at rest when the visitor wants no motion
@@ -400,6 +422,8 @@ export async function createWorld(canvas,o={}){
     realm,prepare:J=>{fieldOf(J)},crews(L){team=L;if(!L)ask()},
     // the landmarks that stand: [{a: town, k: key (marks.js), first: gold or silver}]
     marks(L){stones=L||[];ask()},frame(L,now){strayed=false;Object.assign(goal,frameOf(L));if(now)Object.assign(cur,goal);sel=-1;selGoal=0;ask()},
+    // who was tapped in the street: the place above the head on the screen while the person listens; for scripts: the persons that can be seen
+    folkAt(){if(!asked||U.uT.value>asked.t1)return null;const q=asked.q;return api.project(q[0],q[1],q[2]+asked.h*1.12)},get near(){return near3},askFolk,feast:setFeast,
     // the people of a town are glad for some seconds
     cheer(i,s=5){joy[i]=U.uT.value+s;ask()},get folk(){return folk.length},get crowd(){return crowd},get works(){return works.length},
     // where the name of a town stands on the screen: above its roofs, or (low) at its southern edge

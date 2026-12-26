@@ -1,5 +1,5 @@
 // People of the living map: they walk from home to work and back along the streets of the town in view, and some stand and talk. The figures themselves are in crowd.js; here are also a crane for the building
-// sites and a ring. They are drawings of the game. How many people walk follows the size of the town; no figure stands for a counted number of people.
+// sites, a ring and a flag. They are drawings of the game. How many people walk follows the size of the town; no figure stands for a counted number of people.
 import {rand,blocksOf} from "./town.js";
 import {STAND,WALK,WAVE} from "./crowd.js";
 const clamp=(x,a,b)=>x<a?a:x>b?b:x;
@@ -8,6 +8,8 @@ const clamp=(x,a,b)=>x<a?a:x>b?b:x;
 export function figures({box,quad,make}){
   make("crane",()=>{box(-.10,.10,-.10,.10,0,.08,8);box(-.045,.045,-.045,.045,.08,2.1,28);box(-.07,.07,-.07,.07,2.1,2.28,11);box(-1.35,.55,-.03,.03,2.28,2.35,28);box(.36,.56,-.07,.07,2.12,2.28,9);box(-.03,.03,-.03,.03,2.35,2.62,28);box(-1.0,-.985,-.008,.008,1.35,2.28,10);box(-1.06,-.92,-.05,.05,1.25,1.36,53)});
   make("ring",()=>{const n=28,r0=.80,r1=1;for(let i=0;i<n;i++){const a=i/n*6.28319,b=(i+1)/n*6.28319,c=Math.cos,s=Math.sin;quad([[r0*c(a),r0*s(a),0],[r1*c(a),r1*s(a),0],[r1*c(b),r1*s(b),0],[r0*c(b),r0*s(b),0]],[0,0],29,0,[255,255,255,255])}});
+  // the flag of Denmark on a white pole
+  make("dannebrog",()=>{box(-.022,.022,-.022,.022,0,2.62,0);box(-.04,.04,-.04,.04,2.62,2.70,50);const x0=.03,z0=1.86,w=.94,h=.71,a=.30,b=.12;for(const[p,q,r,s]of[[0,a,0,(h-b)/2],[0,a,(h+b)/2,h],[a+b,w,0,(h-b)/2],[a+b,w,(h+b)/2,h]])box(x0+p,x0+q,-.012,.012,z0+r,z0+s,27,0,0,235);box(x0+a,x0+a+b,-.014,.014,z0,z0+h,0,0,0,240);box(x0,x0+w,-.013,.013,z0+(h-b)/2,z0+(h+b)/2,0,0,0,240)});
 }
 // height and half width of a model, for things that are carried over the map
 export function sizeOf(H,A,n){
@@ -45,6 +47,8 @@ export function walkers(tw,v,i,small,t=0,dry=()=>true,dryWay=()=>true){
   if(T.all.length)for(let j=0;j<(small?7:12);j++){const q=T.all[Math.floor(rand(i*53+j,31)*T.all.length)],a=6.283*rand(i*53+j,32),r=.30,x=q.x+.55*Math.cos(a+2),y=q.y+.55*Math.sin(a+2);if(!dry(x+.4*Math.cos(a),y+.4*Math.sin(a))||!dry(x-.4*Math.cos(a),y-.4*Math.sin(a)))continue;for(const s of[1,-1])out.push({m:WHO[time(t)][Math.floor(rand(j*2+(s>0?1:0),33)*5)],at:[x+s*r*Math.cos(a),y+s*r*Math.sin(a),q.z+.05,a+(s>0?Math.PI:0)],phase:9*rand(j*2+(s>0?1:0),34),c:C[Math.floor(rand(j*2+(s>0?1:0),35)*C.length)],k:.95+.12*rand(j,36)})}
   return out;
 }
+// somebody of the time t: the figure, the colour of the clothes and the height
+export const anybody=(t,j,age=0)=>{const m=WHO[time(t)][Math.floor(rand(j,40)*6)],C=COLS[age<2?0:age<4?1:2];return{m,c:C[Math.floor(rand(j,41)*C.length)],k:(/girl|boy/.test(m)?.68:.95)+.12*rand(j,42),phase:9*rand(j,43)}};
 // where a walker is at time T: home, on the way, at work, on the way back; null while it is inside. Gives the place, the direction, how much of it comes out of a door, the way so far, and what it does
 export function placeOf(w,T){
   if(w.at)return[...w.at,1,0,Math.sin(T*.37+w.phase*3)>.72?WAVE:STAND];

@@ -33,7 +33,7 @@ const calm=()=>matchMedia("(prefers-reduced-motion:reduce)").matches,dark=()=>ro
 const year=t=>1850+10*t,story=()=>g.mode==="story",say=x=>{q("#g-say").textContent=x},panelEl=q(".g-panel"),box=q(".g-pc"),dlg=q(".g-dlg");
 try{if(localStorage.getItem("game1-view")==="list")g.view="list"}catch(e){}
 const plain=()=>{try{return localStorage.getItem("game1-map")==="still"}catch(e){return false}};
-const stage=createStage(q(".g-stage"),{calm,night:dark(),flat:plain(),onPick:(i,x,y)=>{if(!dock.tap(i,x,y))touch(i)},onHover:(i,x,y)=>dock.hover(i,x,y),onLive:()=>{pads();if(inside)world(0)}});
+const stage=createStage(q(".g-stage"),{calm,night:dark(),flat:plain(),onPick:(i,x,y)=>{if(!dock.tap(i,x,y))touch(i)},onHover:(i,x,y)=>dock.hover(i,x,y),onHero:id=>clock&&clock.hero(id),onFolk:x=>clock&&clock.folk(x),onLive:()=>{pads();if(inside)world(0)}});
 let clock=null;                                                    // the game by the clock while it runs (play.js)
 const onMap=()=>g.phase==="plan"&&g.view==="map",dock=createDock({app,stage,small,calm,live:()=>clock&&clock.L?clock:null,say:x=>say(x),change:(f,p,a)=>clock?clock.change(f,p,a):change(f),ready:()=>clock?clock.ready():onMap()&&!busy,placed:p=>clock?clock.placed(p):coach.see(p.k==="crew"?"crew":"change"),onTake:()=>{if(clock)return;if(g.auto){pilot.stop(true);mates.stop();save();panel()}if(small())lift("peek")},onShelf:()=>signs(),onWords:x=>{if(x!==low){low=x;app.classList.toggle("wds",x);if(small())pads(true)}}});
 const note1=document.createElement("button");note1.type="button";note1.className="g-note";note1.dataset.do="sheet";note1.dataset.f="note";note1.hidden=true;app.append(note1);

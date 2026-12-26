@@ -46,13 +46,13 @@ export function createStage(root,o){
       if(!o.flat&&can3d())try{
         const{createWorld}=await import("./world.js");canvas.hidden=false;
         map=await createWorld(canvas,{small:innerWidth<760,night,still:o.calm(),onSlow:()=>{lazy=true},onPick:(i,x,y)=>free&&o.onPick(i,x,y),onHover:(i,x,y)=>{tag.forEach((b,a)=>b.classList.toggle("hov",a===i));canvas.style.cursor=i>=0&&free?"pointer":"";free&&o.onHover&&o.onHover(i,x,y)},onFrame:follow,onLost:()=>{map=null;going=null;shown=null;canvas.hidden=true;root.classList.remove("live");o.flat=true;live()},
-          figure:n=>import("./actor.js").then(F=>F.figure(n)),onHero:id=>{free&&o.onHero&&o.onHero(id)}});
+          figure:n=>import("./actor.js").then(F=>F.figure(n)),onHero:id=>{free&&o.onHero&&o.onHero(id)},onFolk:o.onFolk&&(x=>{free&&o.onFolk(x)})});
         apply(true);root.classList.add("live");o.onLive&&o.onLive(true);return map;
       }catch(e){console.warn(e);canvas.hidden=true;map=null}
       const{createFlat}=await import("./flat.js");map=createFlat(flat,{night,calm:o.calm(),onPick:(i,x,y)=>free&&o.onPick(i,x,y),onHover:(i,x,y)=>free&&o.onHover&&o.onHover(i,x,y),onFrame:follow});apply(true);root.classList.add("live","still");o.onLive&&o.onLive(false);return map;
     })();
   }
-  return{live,names0:names,get map(){return map},get flat(){return!!(map&&map.flat)},
+  return{live,root,names0:names,get map(){return map},get flat(){return!!(map&&map.flat)},
     show:(x,sec=.9)=>draw(x,o.calm()||lazy?0:sec),
     // the game by the clock: what stands today (b), and beside it as light copies what is ordered (x)
     // (more: how many models of a kind stand in a town at least, now and with what is ordered)

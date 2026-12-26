@@ -1,6 +1,8 @@
 // The pieces of the build bar: what can be dragged onto the map, how much one piece is, where it can stand, how well it stands there, and what it changes in the plan.
 // Every hint comes from the numbers of the rules (engine.js, data.js). Nothing here changes a rule.
 // A piece is {id, k, v}: k = h, w, r, i, f, d (a choice for a town; v = which one), n (a plant; v = its kind), link (cables), pio (a pioneer; v = the technology), crew (builders; src = the town they come from).
+// who = a person of the player's team, who goes to a town (v = you, treasurer, engineer or forester; only in the game by the clock, party.js: g.walk = why they cannot go there, g.calls = whether
+// a moment calls from a town). They are no cards of the bar: their faces stand at the edge of the map.
 // join = a town is asked to join the network (only in the game by the clock, live.js; there g.join says which towns belong to it, and pieces stand in these towns only).
 // A piece that is planned already has a home, the town where it stands, and can go to another town or off the plan again; shut = it is a plant that is to close.
 import {G} from "./data.js";
@@ -17,15 +19,15 @@ const ours=a=>!g.join||!!g.join[a],LANDS=()=>g.join?ALL.filter(ours):ALL;
 const SETS={homes:["h","i"],work:["w"],travel:["r"],land:["f"]};
 const SHELF={homes:["solheat","geo"],land:["biogas","forest","wet","char"],ptx:["electro","soec","efuel","ammonia","h2st","capture","dac"]};
 const POWER=[["windmill","watermill","coal","turbine","oilst","wind","gasst","woodst","abroad","sea","sun","nuclear","battery"],["coal","oilst","wind","gasst","woodst","turbine","abroad","nuclear","windmill","watermill","sea","sun","battery"],["wind","sea","sun","battery","abroad","nuclear","gasst","woodst","coal","oilst","turbine","windmill","watermill"]];
-export const LINK={id:"link",k:"link",v:0},CREWS={id:"crew",k:"crew",v:0},JOIN={id:"join",k:"join",v:0};
+export const LINK={id:"link",k:"link",v:0},CREWS={id:"crew",k:"crew",v:0},JOIN={id:"join",k:"join",v:0},WHO=v=>({id:"t"+v,k:"who",v});
 const NAMES={h:W.HEAT,w:W.WORK,r:W.TRAVEL,i:W.INSUL.map((x,i)=>i?"Insulation, "+x.toLowerCase():"As built"),f:W.FARM,d:W.GROW};
-export const nameOf=p=>p.k==="n"?W.PLANT[KINDS[p.v]][0]:p.k==="link"?"Cables between towns":p.k==="crew"?"Builders":p.k==="join"?"Invite a town":p.k==="pio"?"Pioneer: "+W.TECHS[TECH[p.v][0]]:NAMES[p.k][p.v];
-export const wants=p=>p.k==="n"?E.PNEED[p.v]:p.k==="link"?[TI.power]:["pio","crew","d","join"].includes(p.k)?[]:REQ[p.k][p.v];
+export const nameOf=p=>p.k==="n"?W.PLANT[KINDS[p.v]][0]:p.k==="link"?"Cables between towns":p.k==="crew"?"Builders":p.k==="join"?"Invite a town":p.k==="who"?p.v==="you"?"You":p.v.replace(/^./,c=>c.toUpperCase()):p.k==="pio"?"Pioneer: "+W.TECHS[TECH[p.v][0]]:NAMES[p.k][p.v];
+export const wants=p=>p.k==="n"?E.PNEED[p.v]:p.k==="link"?[TI.power]:["pio","crew","d","join","who"].includes(p.k)?[]:REQ[p.k][p.v];
 // the first decade in which everybody knows what a piece needs
 const common=p=>{const l=wants(p);return l.length?Math.max(...l.map(i=>TECH[i][2])):0};
 export const known=p=>wants(p).every(i=>g.last.known[i])||p.k==="n"&&ALL.some(a=>E.standing(g.S,p.v,a,g.S.t)>1e-9);
 export const lifted=(id,home,shut=false)=>({...parse(id),home,shut});
-export const parse=id=>id==="link"?LINK:id==="crew"?CREWS:id==="join"?JOIN:/^k\d/.test(id)?plant(KINDS[+id.slice(1)]):/^p\d/.test(id)?{id,k:"pio",v:+id.slice(1)}:way(id[0],+id.slice(1));
+export const parse=id=>id==="link"?LINK:id==="crew"?CREWS:id==="join"?JOIN:/^t[a-z]/.test(id)?WHO(id.slice(1)):/^k\d/.test(id)?plant(KINDS[+id.slice(1)]):/^p\d/.test(id)?{id,k:"pio",v:+id.slice(1)}:way(id[0],+id.slice(1));
 // the picture of a technology is that of a piece which it opens
 const SIGN={steam:"w1",coal:"h1",oil:"h2",gas:"h3",power:"w2",wind:"k7",cable:"k20",nuclear:"k19",hvdc:"k20",sun:"k9",sea:"k8",battery:"k11",net:"h5",hp:"h4",ins1:"i1",ins2:"i2",geo:"k22",solheat:"k21",ins3:"i3",rail:"r1",etrain:"r3",cars:"r2",ecar:"r4",ework:"w6",elorry:"r5",biogas:"k10",acid:"f2",wet:"k25",feed:"f3",char:"k24",electro:"k12",ammonia:"k14",ccs:"k15",h2st:"k17",efuel:"k13",dac:"k16",soec:"k23"};
 export const sign=i=>parse(SIGN[TECH[i][0]]);
@@ -63,7 +65,7 @@ const wide=(k,size)=>{let c=0;for(const a of ALL)c+=drop(k,a,1e6)>0?room(k,a):0;
 // ---------- where it can stand
 const crews=a=>g.P.crew?g.P.crew[a]:1,ties=a=>G.links.map((l,i)=>[l,i]).filter(([l])=>l[0]===a||l[1]===a);
 export function can(p,a,size=1){
-  if(p.k==="join")return!!g.guest&&!g.guest(a);if(!ours(a))return false;
+  if(p.k==="join")return!!g.guest&&!g.guest(a);if(p.k==="who")return!!g.walk&&!g.walk(p.v,a);if(!ours(a))return false;
   if(p.home!==undefined&&(a===p.home||p.shut||p.k==="link"))return false;if(p.home!==undefined&&p.k==="n")return drop(p.v,a,1,stock(p))>0;
   if(p.k==="n")return drop(p.v,a,size)>0;
   if(p.k==="link")return g.last.known[TI.power]&&ties(a).some(([l,i])=>!g.P.link[i]&&ours(l[0])&&ours(l[1]));
@@ -71,7 +73,7 @@ export function can(p,a,size=1){
   if(p.k==="pio")return g.P.pio!==p.v;
   return known(p)&&g.P[p.k][a]!==p.v&&!(p.k==="i"&&p.v<=g.S.i[a]);
 }
-export const canAll=(p,size=1)=>p.home!==undefined?true:p.k==="crew"||p.k==="join"?false:p.k==="pio"?g.P.pio!==p.v:p.k==="n"?wide(p.v,size)>1e-9:ALL.some(a=>can(p,a,size));
+export const canAll=(p,size=1)=>p.home!==undefined?true:p.k==="crew"||p.k==="join"||p.k==="who"?false:p.k==="pio"?g.P.pio!==p.v:p.k==="n"?wide(p.v,size)>1e-9:ALL.some(a=>can(p,a,size));
 const grid=a=>g.last.grid.find(x=>x.L.includes(a)),dark=x=>x&&x.miss>x.need*5e-4,STATION=new Set(["coal","oilst","gasst","woodst","h2st","nuclear"].map(n=>K[n])),MAKES=new Set([...STATION,...["wind","sea","sun","turbine","abroad"].map(n=>K[n])]),heated=a=>g.P.h[a]>=5;
 // how well a plant stands in an area, larger is better
 function worth(k,a){
@@ -84,13 +86,13 @@ function worth(k,a){
 // for each area 0.25 (it can stand there) to 1 (best place), below zero: not possible
 export function levels(p,size=1){const l=spots(p,size);if(p.home!==undefined)l[p.home]=.25;return l}                                      // back where it came from is always possible
 function spots(p,size){
-  const ok=ALL.map(a=>can(p,a,size));if(p.k!=="n"){if(p.k!=="crew")return ok.map(x=>x?.6:-1);const w=new Set(busy());return ok.map((x,a)=>x?w.has(a)?1-.25*crews(a):.25:-1)}
+  const ok=ALL.map(a=>can(p,a,size));if(p.k==="who")return ok.map((x,a)=>x?g.calls&&g.calls(a)?1:.35:-1);if(p.k!=="n"){if(p.k!=="crew")return ok.map(x=>x?.6:-1);const w=new Set(busy());return ok.map((x,a)=>x?w.has(a)?1-.25*crews(a):.25:-1)}
   const v=ALL.map(a=>ok[a]?worth(p.v,a):0),l=v.filter((x,a)=>ok[a]),lo=Math.min(...l),hi=Math.max(...l);return v.map((x,a)=>ok[a]?hi-lo>1e-9*hi?.25+.75*(x-lo)/(hi-lo):.7:-1);
 }
 // ---------- one line that says why this place is good or bad for it
 const count1=x=>(+(x*1e6).toPrecision(2)).toLocaleString("en-US"),more=x=>{const p=Math.round(100*(x-1));return p>0?`${p}% more power here than the mean of Denmark`:p<0?`${-p}% less power here than the mean of Denmark`:"as much power here as the mean of Denmark"};
 export function why(p,a){
-  if(p.k==="join")return g.guest(a)||`${count1(E.PEOPLE[a][g.S.t])} people live here.`;if(!ours(a))return"This town has not joined yet.";
+  if(p.k==="who")return g.walk(p.v,a);if(p.k==="join")return g.guest(a)||`${count1(E.PEOPLE[a][g.S.t])} people live here.`;if(!ours(a))return"This town has not joined yet.";
   if(p.home!==undefined){if(a===p.home)return p.shut?"It closes here.":"It stands here.";if(p.shut)return"It can only stay open where it stands.";if(p.k==="link")return"Cables join two towns. They can be taken off the plan."}
   if(p.k==="crew"){const n=crews(a);return n>=CREW.length-1?"Three crews are the most a town can use.":!busy().includes(a)?"Nothing new is planned here.":`${n+1} crew${n?"s":""} finish${n?"":"es"} the new things here in ${n>1?"a third of the":n?"half of the":"the"} ten years.`}
   if(p.k==="link"){const t=ties(a).filter(([l,i])=>!g.P.link[i]&&ours(l[0])&&ours(l[1]));return t.length?`To ${t.map(([l])=>AREA[l[0]===a?l[1]:l[0]]).join(", ")}: ${sum(t.map(([l])=>l[2]))} km.`:"All its cables are there."}
