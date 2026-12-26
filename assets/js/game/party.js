@@ -1,5 +1,6 @@
 // The player among the people, in the game by the clock: the team at the edge of the map, the moments that call from the towns, the hearts of the thankful, and what somebody in the street says.
 // The rules stand in team.js, the events in moments.js. The events are real, and each names its source. The team, the people in the streets, what they say and what a visit brings are invented for this game.
+import {sound} from "./sound.js";
 import * as D from "./hud.js";
 import * as F from "./cast.js";
 import * as W from "./names.js";
@@ -79,7 +80,7 @@ export function createParty(o){
   function gain(w,n){const f=L().flow;return w==="learn"?`${tech()}: ${pct(GAIN.learn*n)} further`:w==="money"?f>1e-3?`${eur(GAIN.money*n*f)} at once`:"More money in the next ten years":`${GAIN.hearts*n} hearts`}
   function take(w){
     const m=BYID[which],r=m&&T.take(m,w,L().year);if(!r)return;o.shut();book.add(m.id);try{localStorage.setItem(ALBUM,[...book].join())}catch(e){}
-    const words=gain(w,r.n);if(w==="learn")L().boost(r.gain);if(w==="money")L().advance(r.gain);if(w==="hearts"){const[x,y]=stage.town(m.a);fly(x,y,r.gain)}
+    const words=gain(w,r.n);if(w==="learn"){L().boost(r.gain);sound.play("learn")}if(w==="money"){L().advance(r.gain);sound.play("coin")}if(w==="hearts"){const[x,y]=stage.town(m.a);fly(x,y,r.gain)}
     troupe.feel(r.who,"glad",4200);if(!m.people)o.joy(m.a);const n=Object.keys(T.seen).length;tell(`${thumb(m)}<span><b>${m.t}.</b> ${words}. ${n===1?"This is the first picture":`${n} pictures`} in your album.</span>`,4600,"gold");o.fresh();dock.fresh();o.did("first");
   }
   const window1={
@@ -104,7 +105,7 @@ export function createParty(o){
   const counter=()=>app.querySelector('.lv-tb[data-v="hearts"]');
   // n hearts fly from a point of the window to the counter
   function fly(x0,y0,n=1){
-    const c=counter(),b=app.getBoundingClientRect(),r=c&&c.getBoundingClientRect();if(!r||!r.width)return;const bump=()=>{c.classList.remove("bump");void c.offsetWidth;c.classList.add("bump")};if(calm()){bump();return}
+    const c=counter(),b=app.getBoundingClientRect(),r=c&&c.getBoundingClientRect();if(!r||!r.width)return;sound.play("heart",140);const bump=()=>{c.classList.remove("bump");void c.offsetWidth;c.classList.add("bump")};if(calm()){bump();return}
     for(let i=0;i<Math.min(6,n);i++){const e=document.createElement("i");e.className="lv-fh";e.setAttribute("aria-hidden","true");app.append(e);const x1=r.left+r.width/2-b.left,y1=r.top+r.height*.4-b.top,x=x0-b.left+(i-(n-1)/2)*15,y=y0-b.top-10*(i%2),mx=(x+x1)/2+(x<x1?-1:1)*30,my=Math.min(y,y1)-70-12*i;
       const a=e.animate([{transform:`translate(${x}px,${y}px) scale(.2)`,opacity:0},{transform:`translate(${x}px,${y-26}px) scale(1.25)`,opacity:1,offset:.22},{transform:`translate(${mx}px,${my}px) scale(1.1)`,offset:.6},{transform:`translate(${x1}px,${y1}px) scale(.55)`,opacity:.9}],{duration:1050,delay:i*110,easing:"ease-in-out",fill:"both"});a.onfinish=()=>{e.remove();bump()};a.oncancel=()=>e.remove()}
   }
@@ -115,7 +116,7 @@ export function createParty(o){
   function gather(){if(dlg.open)o.shut();wait.forEach((w,a)=>w&&setTimeout(()=>{if(L())collect(a)},calm()?0:60*a))}
   function hands(){
     const l=L(),n=need(l.crews.length),W1=l.crews.filter(c=>c.state==="work");if(T.hearts<n||!W1.length){o.win("hearts");return}
-    const A1=[...new Set(W1.map(c=>c.at))];T.spend(n);if(dlg.open)o.shut();quiet=W1.length;l.rush();if(street.at<0||A1.some(a=>a!==street.at)){street.leave();o.whole()}A1.forEach((a,i)=>setTimeout(()=>{if(L())o.joy(a)},calm()?0:300+i*160));
+    const A1=[...new Set(W1.map(c=>c.at))];T.spend(n);if(dlg.open)o.shut();sound.play("hands");quiet=W1.length;l.rush();if(street.at<0||A1.some(a=>a!==street.at)){street.leave();o.whole()}A1.forEach((a,i)=>setTimeout(()=>{if(L())o.joy(a)},calm()?0:300+i*160));
     tell(`${D.tok("heart","big")}<span><b>The whole country lends a hand.</b> ${W1.length} ${W1.length>1?"works are":"work is"} ready at once.</span>`,4600,"gold");o.fresh();o.did("heart");
   }
   const tools=()=>{const n=need(L().crews.length),h=T.hearts,k=Object.keys(T.seen).length;return`${D.act("hearts",`<i class="lv-ring"></i>${D.tok("heart")}<b>${h}</b><span>Hearts</span>`,"lv-tb lv-hc"+(h>=n&&L().crews.some(c=>c.state==="work")?" call":""),h>=n?"Helping hands: everything in work is ready at once":`Hearts: ${h} of ${n}`)}${D.act("album",`${D.tok("album")}<b>${k}</b><span>Album</span>`,"lv-tb",`Album: ${k} of ${MOMENTS.length} moments, and your team`)}`};
@@ -137,7 +138,7 @@ export function createParty(o){
   }
   function folk(x){                                                       // x: {a: town}; the map knows where the person stands
     if(!L()||!stage.map.folkAt)return;const l=lines(x.a),n=line[x.a]=((line[x.a]??-1)+1)%Math.max(1,l.length),t=l[n]||`Good day! Life goes on in ${AREA[x.a]}.`,key=x.a+","+L().S.t;
-    sp.innerHTML=`<span>${esc(t)}</span>`;sp.hidden=false;talk=performance.now()+Math.min(6500,2600+45*t.length);say(`Somebody in ${AREA[x.a]} says: ${t}`);place();
+    sound.talk(/^(girl|boy)/.test(x.m)?285:/^woman/.test(x.m)?205:/old/.test(x.m)?104:128,350+30*t.length);sp.innerHTML=`<span>${esc(t)}</span>`;sp.hidden=false;talk=performance.now()+Math.min(6500,2600+45*t.length);say(`Somebody in ${AREA[x.a]} says: ${t}`);place();
     if(!met.has(key)){met.add(key);T.thank();const p=stage.map.folkAt(),r=stage.root.getBoundingClientRect();if(p)fly(p[0]+r.left,p[1]+r.top);o.fresh()}o.did("folk");
   }
   const hush=()=>{if(talk){talk=null;sp.hidden=true}};

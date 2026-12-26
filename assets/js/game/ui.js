@@ -1,5 +1,6 @@
 // The page of the game "Mill to Molecule": opens the game over the whole window, follows the clicks, plays the decades and moves the map.
 // What the panel shows stands in views.js, the map in stage.js, the council in council.js, the story in story.js, the rules in engine.js.
+import {sound} from "./sound.js";
 import {G} from "./data.js";
 import * as E from "./engine.js";
 import * as L from "./policy.js";
@@ -135,7 +136,7 @@ let kit=null;const halt1=()=>{const c=clock;clock=null;c&&c.stop()};
 const bring=()=>kit=kit||Promise.all([import("./play.js"),new Promise(ok=>{const l=document.createElement("link");l.rel="stylesheet";l.href="assets/css/live.css";l.onload=l.onerror=ok;document.head.append(l)})]).then(x=>x[0]).catch(e=>{kit=null;throw e});
 async function live(x){
   shut();wipe({mode:"live"});g.view="map";g.phase=app.dataset.phase="live";enter();box.innerHTML="";note1.hidden=heads.hidden=doors.hidden=q(".g-out").hidden=true;app.classList.remove("seen");tipOf=-1;dock.hide();mates.stop();waits.length=0;stage.home();const my=++film;let P;try{P=await bring()}catch(e){say("The page did not arrive.");leave();return}if(!inside||my!==film)return;
-  clock=P.createPlay({app,stage,dock,small,calm,dlg,shut,show,dark:x=>{stage.night(x);nightButton()},say:x=>say(x),amount,medals,medal:k=>V.won1(k),why:v=>DO.why(v),chart:(k,el)=>k==="power"&&g.power.length&&powerChart(el),finish:()=>{halt1();finish()},council:who=>{if(asked!==g.S.t)council([g.opt]);return own(who).then(x=>x.plan)},
+  clock=P.createPlay({app,stage,dock,small,calm,dlg,shut,show,dark:x=>{stage.night(x);nightButton()},say:x=>say(x),sound:()=>DO.sound(),amount,medals,medal:k=>V.won1(k),why:v=>DO.why(v),chart:(k,el)=>k==="power"&&g.power.length&&powerChart(el),finish:()=>{halt1();finish()},council:who=>{if(asked!==g.S.t)council([g.opt]);return own(who).then(x=>x.plan)},
     save:l=>Store.keep(g.S.t<N&&g.turns.length?{g:text(),m:"live",o:"",l}:null)});clock.open(x);
 }
 const wipe=o=>{halt1();clearTimeout(g.timer);quiet();Object.assign(g,{S:E.start(o.world||0),P:null,R:null,last:null,turns:[],said:[],power:[],gas:[],stars:[],facts:[],won:{},fresh:[],was:null,early1:false,race:null,wish:[],at:-1,tab:"homes",watch:0,sent:false,shown:false,script:null,opt:-1,who:"",mine:null,adv:{},auto:"",hand:{},...o});asked=-1;V.rest();M.calmDown();pilot.show()};
@@ -270,7 +271,7 @@ const DO={
   live:v=>live({from:+v||0}),lv:v=>clock&&clock.act(v),
   resume:()=>{const k=Store.load();k.m==="live"&&k.l?live({save:k}):resume(k.g,false,k)},watch:()=>{shut();watch(null)},film:()=>watch(g.turns.slice(),g.S.world),
   close:()=>{if(history.state&&history.state.gm)history.back();else leave()},shut,
-  menu:()=>show(V.menu(plain()),"menu"),chest:()=>show(V.chest(),"chest"),how,desk,read:v=>show(V.old(+v),"read"),why:v=>{show(V.why(v),"why");const el=q(".g-chs",dlg);if(g.S.log.length||v==="town")WHY[v](el)},
+  sound:()=>{sound.set(!sound.on);soundButton();const b=q(".g-snd",dlg);if(b)b.innerHTML=V.loud();say(sound.on?"Sound on.":"Sound off.")},menu:()=>show(V.menu(plain()),"menu"),chest:()=>show(V.chest(),"chest"),how,desk,read:v=>show(V.old(+v),"read"),why:v=>{show(V.why(v),"why");const el=q(".g-chs",dlg);if(g.S.log.length||v==="town")WHY[v](el)},
   mode:v=>{shut();g.mode=v;g.said.length=g.turns.length;save();next()},still:()=>{try{plain()?localStorage.removeItem("game1-map"):localStorage.setItem("game1-map","still")}catch(e){}location.reload()},
   night:()=>{stage.night(!stage.dark);nightButton();if(clock)clock.night(stage.dark)},near:()=>stage.zoom(.72),far:()=>stage.zoom(1.38),whole:()=>{if(clock){clock.whole();return}tipOf=-1;if(g.phase==="plan"&&g.at>=0)pick(-1);else{stage.home();tip()}},
   pick:v=>{g.opt=+v;g.who="";g.mine=null;hurry(+v);if(small())lift("full");stage.home();toCouncil();say(`You chose: ${options(g.S)[g.opt].n}.`)},
@@ -308,8 +309,8 @@ const DO={
   async copy(v,b){const u=location.origin+location.pathname+"#g="+text();try{await navigator.clipboard.writeText(u);b.textContent="Link copied"}catch(e){history.replaceState(history.state,"","#g="+text());b.textContent="The link is in the address bar"}}
 };
 for(const k in dock.DO){if(k in DO)throw new Error("Two actions are called "+k);DO[k]=dock.DO[k]}
-const FREE=new Set(["figure","stars","over","area","why","night","near","far","whole","close","menu","shut"]);       // these do not stop a film
-app.addEventListener("click",e=>{const b=e.target.closest("[data-do]");if(!b||b.tagName==="SELECT"||b.disabled)return;const n=b.dataset.do;if(!FREE.has(n)){if(g.watch){g.watch=0;clearTimeout(g.timer)}if(n!=="quick"&&n!=="halt")pilot.stop()}DO[n](b.dataset.v,b)});
+const FREE=new Set(["sound","figure","stars","over","area","why","night","near","far","whole","close","menu","shut"]);       // these do not stop a film
+app.addEventListener("click",e=>{const b=e.target.closest("[data-do]");if(!b||b.tagName==="SELECT"||b.disabled)return;if(b.dataset.do!=="sound")sound.play("tap",90);const n=b.dataset.do;if(!FREE.has(n)){if(g.watch){g.watch=0;clearTimeout(g.timer)}if(n!=="quick"&&n!=="halt")pilot.stop()}DO[n](b.dataset.v,b)});
 app.addEventListener("change",e=>{const b=e.target.closest("select[data-do]");if(b)DO[b.dataset.do](b.value,b)});
 app.addEventListener("pointerdown",()=>{press=true});for(const n of["pointerup","pointercancel"])addEventListener(n,()=>setTimeout(()=>{press=false},60));
 app.addEventListener("keydown",e=>{
@@ -318,6 +319,7 @@ app.addEventListener("keydown",e=>{
   if(t&&t.dataset.do==="shelf"){const l=B.TABKEYS,n=l[(l.indexOf(dock.tab)+d+l.length)%l.length];DO.shelf(n);q(`[data-f="sh${n}"]`)?.focus()}else if(t){const i=V.TABKEYS.indexOf(g.tab),n=V.TABKEYS[(i+d+V.TABKEYS.length)%V.TABKEYS.length];DO.tab(n);q(`[data-f="tab${n}"]`)?.focus()}else{const o=r.parentElement,l=o.children,n=([...l].indexOf(r)+d+l.length)%l.length;if(r.dataset.do==="figure")DO.figure(n);l[n].focus()}
 });
 addEventListener("keydown",e=>{if(clock&&inside&&e.target===document.body)clock.key(e)});          // after a touch of the map nothing has the focus
+const soundButton=()=>{const b=q('.g-mapb [data-do="sound"]');if(!b)return;b.hidden=!sound.can;b.innerHTML=ic(sound.on?"loud":"mute",20);b.setAttribute("aria-pressed",sound.on);b.setAttribute("aria-label",b.title=sound.on?"Switch the sound off":"Switch the sound on")};
 const nightButton=()=>{app.classList.toggle("dim",stage.dark);const b=q('.g-mapb [data-do="night"]');b.innerHTML=ic(stage.dark?"sun":"moon",20);b.setAttribute("aria-label",stage.dark?"Show the map by day":"Show the map by night");b.title=b.getAttribute("aria-label")};
 const theme=()=>{if(clock)return;stage.night(dark());nightButton();if(inside)panel()};addEventListener("themechange",theme);matchMedia("(prefers-color-scheme: dark)").addEventListener("change",theme);
 new ResizeObserver(()=>pads()).observe(app);
@@ -345,7 +347,7 @@ let away=false;new IntersectionObserver(e=>{away=!e[0].isIntersecting;if(!inside
   curves(el,{x:real.map((_,t)=>year(t)),unit:"million tonnes of CO₂e a year",f:mt,label:"Lines by decade: the greenhouse gases with the real choices, in the best game from 2020 and in the best game from 1850. The table below holds the values.",rows:[{name:"The real choices",tag:"the real choices",cls:"re",v:real,at:[11,79,"end"]},{name:"Best game from 2020",tag:"from 2020",cls:"p3",v:late,from:16,at:[16,40,"end"]},{name:"Best game from 1850",tag:"from 1850",cls:"c1",v:full,at:[12,14,"middle"]}]})},{rootMargin:"400px"}).observe(el)}
 
 // ---------- start
-nightButton();lift("half",true);pads();hero();app.classList.add("ready");
+nightButton();soundButton();lift("half",true);pads();hero();app.classList.add("ready");
 const m=/^#g=([A-Za-z0-9_.~-]+)$/.exec(location.hash);if(m)try{resume(m[1],true)}catch(e){console.warn(e);leave()}
 // a link to a world opens its page: game.html#world-alone
 const toWorld=()=>{const x=/^#world-([a-z]+)$/.exec(location.hash),w=x?WORLDS.findIndex(y=>y.id===x[1]):-1;if(w>=0&&!inside)DO.world(w)};addEventListener("hashchange",toWorld);toWorld();

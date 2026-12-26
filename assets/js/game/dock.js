@@ -9,6 +9,7 @@ import {g,K,KINDS,ALL,AREA,copyP,effect} from "./state.js";
 import {minds,trio,after} from "./faces.js";
 import {LAND as GEMS} from "./land.js";
 import {face} from "./cast.js";
+import {sound} from "./sound.js";
 const SHEET={h:0,w:9,r:16,i:22,f:27},CREW={crew:0,man:1,link:2,d:3};          // where the pictures of a kind begin in the sheets ways and crews
 export const pic=(p,cls="")=>p.k==="who"?`<i class="lv-wf ${cls}">${face(p.v==="you"?"":p.v)}</i>`:p.k==="land"?`<i class="lv-gm ${cls}" style="--i:${p.v}" aria-hidden="true"></i>`:p.k==="join"?`<i class="lv-t flag ${cls}" aria-hidden="true"></i>`:p.k==="pio"?`<i class="g-pi ${cls}" aria-hidden="true">${pic(B.sign(p.v))}<i>${ic("research",14)}</i></i>`:p.k==="n"?`<i class="g-tok k-${KINDS[p.v]} ${cls}" style="--i:${p.v}" aria-hidden="true"></i>`:SHEET[p.k]!==undefined?`<i class="g-way ${cls}" style="--x:${(SHEET[p.k]+p.v)%8};--y:${SHEET[p.k]+p.v>>3}" aria-hidden="true"></i>`:`<i class="g-way crw ${cls}" style="--x:${CREW[p.k]+p.v}" aria-hidden="true"></i>`;
 const SHORT={h:["Wood stoves","Coal stoves","Oil burners","Gas boilers","Heat pumps","District heating, coal","District heating, wood","District heating, gas","District heating, pumps"],w:["Mills and wood","Steam engines","Motors, coal steam","Motors, oil steam","Motors, gas steam","Motors, wood steam","All electric"],r:["Horses","Steam trains","Petrol cars","Petrol cars, electric trains","Electric cars","Electric cars and lorries"],i:["As built","Insulation, step 1","Insulation, step 2","Insulation, step 3","Insulation, step 4"],f:["Farms as in their time","Half the animals","Clean slurry","Clean slurry, feed, fields","Clean, half the animals"],d:["Wait","Grow one step","Grow two steps","Catch up"]};
@@ -75,11 +76,11 @@ export function createDock(o){                                          // o.liv
   function place(p,a){
     if(p.k==="crew"&&p.src===undefined){const src=B.source(a);if(src<0)return refuse("All builders have new things to make. Take a crew from the map to move it.");p={...p,src}}
     if(moved(p)&&armed)disarm();const text=moved(p)?a<0?`${p.shut?"Stays open":"Off the plan"} in ${AREA[p.home]}: ${phrase(p,a,size)}`:`${cap(phrase(p,a,size))}: from ${AREA[p.home]} to ${AREA[a]}`:p.k==="crew"?`Builders go from ${AREA[p.src]} to ${AREA[a]}`:p.k==="pio"?B.nameOf(p):p.k==="who"?going(p,a):p.k==="join"?`${AREA[a]} is invited`:`${phrase(p,a,size)} ${a<0?live()?"for all my towns":"for all of Denmark":"in "+AREA[a]}`,was=g.last;last=moved(p)?null:{p,a};
-    if(o.change(P=>B.put(P,p,a,size),p,a)===false){draw();return refuse("There is nothing to do here.")}known.clear();const dc=g.last.co2.net-was.co2.net;
+    if(o.change(P=>B.put(P,p,a,size),p,a)===false){draw();return refuse("There is nothing to do here.")}known.clear();sound.play(p.k==="who"?"go":"put");const dc=g.last.co2.net-was.co2.net;
     if(a>=0&&p.k!=="pio"){stage.letGo(a,p.k==="n"?(KEY[KINDS[p.v]]||KINDS[p.v])+a+".":"");stage.pop(a,Math.abs(dc)>=.0005&&!live()?`${plus(dc,mt)} Mt`:p.k==="crew"?"+1 crew":ic("check",15),dc>.0005?"dn":"")}else stage.letGo(-1);held=false;
     o.say(`${text}. ${change(was).replace(/ · /g,", ")}`);if(armed&&(close()||p.k==="who"||live()?.first))disarm();if(armed){repaint();card()}else toast(p,a,text,was);draw();o.placed&&o.placed(p);
   }
-  const refuse=t=>{clear();bub.className="g-bub done";bub.hidden=false;o.onWords&&o.onWords(true);bub.innerHTML=`<span class="wy no">${t}</span>`;clearTimeout(soft);soft=setTimeout(()=>armed?card():gone(),2600);o.say(t)};
+  const refuse=t=>{sound.play("no");clear();bub.className="g-bub done";bub.hidden=false;o.onWords&&o.onWords(true);bub.innerHTML=`<span class="wy no">${t}</span>`;clearTimeout(soft);soft=setTimeout(()=>armed?card():gone(),2600);o.say(t)};
   const repaint=()=>stage.paint(armed&&!close()?B.levels(armed,size):null);
   // ---------- the first time: a hand carries the first card to the map again and again, until somebody takes a card or the page changes
   let hint=null;const SEEN="game1-hand";
@@ -90,7 +91,7 @@ export function createDock(o){                                          // o.liv
   }
   function learnt(used=true){if(!hint)return;if(hint!=="words")hint.remove();hint=null;gone();if(used)try{localStorage.setItem(SEEN,9)}catch(e){}}
   // ---------- chosen by a tap or a key
-  function arm(p){
+  function arm(p){sound.play("pick");
     learnt();clear();    if(p.from){gone();const pio=B.cards("research").length;refuse(`${short(p)}: everybody has it from ${p.from}.${pio?live()?" The library may have it earlier.":" A pioneer may have it earlier (Research).":""}`);return}
     if(armed&&armed.id===p.id&&armed.src===p.src&&armed.home===p.home){disarm();return}if(close()&&live().soon(p)){place(p,at0());return}if(held){stage.letGo(-1);held=false}armed=p;app.classList.add("arm");if(lone(p))live()?.rise(p);repaint();card();draw();o.say(moved(p)?`${phrase(p,-1,size)} in ${AREA[p.home]}. Choose another town, or take it off.`:`${phrase(p,at0(),size)}. Choose a town.`);
   }

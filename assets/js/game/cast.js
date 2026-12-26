@@ -1,3 +1,4 @@
+import {sound} from "./sound.js";
 // The persons of the game: people of 1850 to 2050, and three advisers, who are programs and wear a brass wheel. A program has modelled and drawn them (illustrations), and all of them are invented.
 // Sheets in assets/img/game/cast: team = 7 moods x 4 persons, you = 8 persons x 4 moods (yous: small and calm), one strip of 4 frames for the writer of each letter,
 // family = 20 small faces, mayor0-3 = 13 areas x 3 moods for four times (s: small), stand = whole persons. The advisers, the foreman and the player also exist as figures that move: act.js.
@@ -49,7 +50,10 @@ export function alive(root,calm){
     if(!document.hidden&&!calm()){const l=[...root.querySelectorAll('.g-fg[data-m="calm"]:not([data-t])')].filter(e=>kind(e)&&seen(e));for(let i=0;i<Math.min(2,l.length);i++){const e=l[Math.floor(Math.random()*l.length)];put(e,"blink");setTimeout(()=>e.dataset.t||put(e),130)}}next();
   },1300+1900*Math.random())})();
 }
+// how high the voice of each person is, in Hz (sound.js)
+const PITCH={treasurer:212,engineer:186,forester:112,foreman:126};
 export function speak(e,ms){                                            // the mouth moves for a while
+  if(e)sound.talk(PITCH[(e.closest(".g-act")||e.querySelector(".g-act"))?.dataset.act]||150,ms);
   if(!e||live?.say(e,ms)||!FRAME[kind(e)]?.talk||matchMedia("(prefers-reduced-motion:reduce)").matches)return;const end=performance.now()+ms;e.dataset.t=1;let on=false;
   (function next(){if(!e.isConnected)return;if(performance.now()>end){delete e.dataset.t;put(e);return}on=!on;put(e,on?"talk":"");setTimeout(next,90+90*Math.random())})();
 }

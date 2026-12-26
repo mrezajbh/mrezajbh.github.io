@@ -1,4 +1,5 @@
 // What the panel of the game shows in each phase: letter, council, plan, report, end. Only words and buttons; the actions stand in ui.js.
+import {sound} from "./sound.js";
 import {G} from "./data.js";
 import * as E from "./engine.js";
 import * as L from "./policy.js";
@@ -279,7 +280,9 @@ export function old(t){
 const START=[[0,1850],[5,1900],[10,1950],[14,1990],[17,2020]];
 // the eight figures that a player can be
 export const figures=()=>Array.from({length:F.YOURS},(_,n)=>`<button type="button" role="radio" aria-checked="${n===F.mine()}" tabindex="${n===F.mine()?0:-1}" data-do="figure" data-v="${n}" data-f="fg${n}" aria-label="Figure ${n+1} of ${F.YOURS}"><i class="g-face you">${F.tiny(n)}</i></button>`).join("");
+export const loud=()=>`${ic(sound.on?"loud":"mute",18)}${sound.on?"Sound is on":"Sound is off"}`;
 export const menu=still=>`<h2 tabindex="-1" data-f="head">Menu</h2><div class="g-start"><div class="g-ysel">${F.whole("","calm")}<div><h3 id="g-ys">Your figure</h3><div class="g-yous" role="radiogroup" aria-labelledby="g-ys">${figures()}</div></div></div>
+${sound.can?`<button type="button" class="g-b g-snd" data-do="sound" data-f="snd">${loud()}</button>`:""}
 <button type="button" class="g-b" data-do="medals" data-f="medals3">${ic("medal",18)}Your medals: ${owned()} of ${KEYS.length}</button>
 <button type="button" class="g-b" data-do="live" data-v="0">New game in real time from 1850</button>
 <button type="button" class="g-b" data-do="mode" data-v="${g.mode==="story"?"engineer":"story"}"${g.phase==="end"||g.mode==="live"?" hidden":""}>${g.mode==="story"?"Go on in Engineer mode: all controls, no letters":"Go on in Story mode: a letter and three plans in each decade"}</button>
