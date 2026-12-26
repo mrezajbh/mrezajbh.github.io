@@ -5,8 +5,18 @@
  <link rel="self" type="application/atom+xml" href="https://mrezajbh.dk/feed.xml"/>
  <link rel="alternate" type="text/html" href="https://mrezajbh.dk/posts.html"/>
  <id>https://mrezajbh.dk/posts.html</id>
- <updated>2026-12-25T00:00:00Z</updated>
+ <updated>2026-12-26T00:00:00Z</updated>
  <author><name>Mohammadreza Jahanbakhsh</name><uri>https://mrezajbh.dk/</uri></author>
+ <entry>
+  <title>aspen-energy-exergy: energy and exergy balances from saved Aspen Plus results</title>
+  <link rel="alternate" type="text/html" href="https://mrezajbh.dk/post-aspen-energy-exergy-python-library.html"/>
+  <id>https://mrezajbh.dk/post-aspen-energy-exergy-python-library.html</id>
+  <published>2026-12-26T00:00:00Z</published>
+  <updated>2026-12-26T00:00:00Z</updated>
+  <category term="Code"/>
+  <summary>My Python library for steady-state energy and exergy analysis of saved Aspen Plus results. Version 0.5.1, GPL-3.0.</summary>
+  <content type="html">&lt;p&gt;It calculates stream enthalpy; physical, chemical and total exergy; equipment and subsystem balances; signed exergy destruction; entropy generation; and selected product performance. Every stream records the source and quality of its exergy split.&lt;/p&gt;&lt;p&gt;There are two balance engines: the built-in one, and an imported-state engine that uses ExerPy 0.2.2 and TESPy 0.12.0.post1.&lt;/p&gt;&lt;p&gt;The native reader supports Aspen Plus 41.0 archives (.apwz or .bkp). Recognised equipment includes heaters, two-sided HEATX units, pumps, compressors, valves, mixers, splitters, separators, FLASH2, RADFRAC and selected reactors. Unsupported versions, units or layouts produce an explicit error.&lt;/p&gt;&lt;p&gt;The included example is an ideal-gas hydrogen heater: its first-law residual is zero within numerical precision, and its signed exergy destruction is about 0.122 kW.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Version 0.5.1, GPL-3.0&lt;/li&gt;&lt;li&gt;Python 3.10 or later&lt;/li&gt;&lt;li&gt;ExerPy 0.2.2 and TESPy 0.12.0.post1&lt;/li&gt;&lt;li&gt;Example heater: about 0.122 kW exergy destruction&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;Sources: &lt;a href=&quot;https://github.com/mrezajbh/aspen-energy-exergy&quot;&gt;Code: aspen-energy-exergy&lt;/a&gt;&lt;/p&gt;</content>
+ </entry>
  <entry>
   <title>Machine learning for CO2 capture in amine solvents and amine-impregnated solids</title>
   <link rel="alternate" type="text/html" href="https://mrezajbh.dk/post-machine-learning-co2-capture-amines.html"/>
