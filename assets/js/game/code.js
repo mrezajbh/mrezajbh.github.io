@@ -45,7 +45,7 @@ export function decodeTurn(s,text,version=VERSION){
 }
 // A whole game: its decades joined to one text, and the text taken apart again
 export const join=(T,world=0)=>(world?`v2w${world}.`:HEAD)+T.join(".");
-export const split=text=>{const m=/^v2(?:w([1-9]))?\./.exec(text);return m?{version:2,world:+(m[1]||0),turns:text.length>m[0].length?text.slice(m[0].length).split("."):[""]}:{version:1,world:0,turns:text.split(".")}};
+export const split=text=>{const m=/^v2(?:w([1-9]\d?))?\./.exec(text);return m?{version:2,world:+(m[1]||0),turns:text.length>m[0].length?text.slice(m[0].length).split("."):[""]}:{version:1,world:0,turns:text.split(".")}};
 // Play a text from 1850 in its world; returns the state after its last decade
 export function replay(text,each){
   const{version,world,turns}=split(text);if(turns.length>N)throw new Error("decades");let s=E.start(world);

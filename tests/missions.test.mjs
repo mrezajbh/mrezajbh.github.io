@@ -103,7 +103,7 @@ test("stars go with the years, and a year that is named as the last one is still
 });
 
 test("a title for the stars: it only rises, and the last one takes them all", () => {
-  assert.equal(Q.RANKS[0][0], 0); assert.equal(Q.RANKS.at(-1)[0], 3 * M.length); assert.ok(Q.RANKS.every((r, i) => i === 0 || r[0] > Q.RANKS[i - 1][0])); assert.equal(Q.rank(0), Q.RANKS[0][1]); assert.equal(Q.rank(36), Q.RANKS.at(-1)[1]); assert.equal(Q.rank(35), Q.RANKS.at(-2)[1]);
+  assert.equal(Q.RANKS[0][0], 0); assert.equal(Q.RANKS.at(-1)[0], 3 * (M.length + Q.QUESTIONS.length)); assert.ok(Q.RANKS.every((r, i) => i === 0 || r[0] > Q.RANKS[i - 1][0])); assert.equal(Q.rank(0), Q.RANKS[0][1]); assert.equal(Q.rank(51), Q.RANKS.at(-1)[1]); assert.equal(Q.rank(50), Q.RANKS.at(-2)[1]);
 });
 
 test("the aims on the greenhouse gases come from the Climate Act and from the real Denmark of the 1990s", () => {

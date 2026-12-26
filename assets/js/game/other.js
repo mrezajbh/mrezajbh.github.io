@@ -32,5 +32,15 @@ export const OTHER={
   15:{text:x=>x+" There are many still nights."}},
  [WID.full]:{
   4:{text:with0("I teach at the school in Askov.","I teach at the school in Askov. Every year it has more children than chairs.")},
-  16:{text:with0("Six of ten hectares of Denmark are fields like mine.","We are as many as the Dutch, and all want land.")}}
+  16:{text:with0("Six of ten hectares of Denmark are fields like mine.","We are as many as the Dutch, and all want land.")}},
+ [WID.learn]:{
+  17:{text:first("Each solar module that we built made the next one cheaper, so nobody waits any more.")}},
+ [WID.limit]:{
+  17:{text:first("Ships with new wings wait in line before our harbour, and nobody can build them faster.")}},
+ [WID.enough]:{
+  17:{text:first("My brother has sold his car. He says that he has more time now.")},
+  19:{text:with0("for the visitors.","for the visitors, who come by train and by bicycle.")}},
+ [WID.amoc]:{
+  18:{text:with0("My daughter Alma is seven.","My daughter Alma is seven. She has learnt to skate on the sea.")},
+  19:{text:with0("the stream still turns the stones for the visitors.","the stream turns the stones for the visitors, if it is not frozen.")}}
 };

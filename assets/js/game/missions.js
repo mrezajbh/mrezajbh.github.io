@@ -7,6 +7,7 @@ import {K,ALL} from "./policy.js";
 import {limit} from "./goals.js";
 import {joinedAt} from "./live.js";
 import {BYID} from "./moments.js";
+import {WID} from "./worlds.js";
 let real=null;const {A}=E,n=f=>ALL.filter(f).length,year=L=>L.rate().last,share=(x,y)=>y>0?100*x/y:0;
 // what stands of a kind of plant today, in the whole country or in one town
 const stands=(L,k,a=-1)=>{const st=L.stand(),one=a=>E.standing(L.S,k,a,L.S.t)+st.n(k,a);return a<0?ALL.reduce((c,a)=>c+one(a),0):one(a)};
@@ -72,19 +73,60 @@ export const MISSIONS=[
    says:"Everybody knows how to begin. But nine tenths less, with the farms, the ships and the old soils? I have twenty crews for you and twenty-five years. I believe that it can be done.",
    glad:"Do you hear it? Hardly a motor, hardly a chimney, only the wind and the people. What is left we will find as well.",
    help:[["First what helps at once: wind turbines at sea, heat pumps, electric cars, fewer animals.","power","k8"],["Wet peat soils need time. Begin early.","land","k25"],["Let the library learn how CO₂ is captured and stored.","library","ccs"],["Now the chimneys that are left can catch their CO₂.","ptx","k15","ccs"],["And do not let the library sleep. Clean farms and ovens for biochar take away what is left.","library",""]]}];
-export const BY=Object.fromEntries(MISSIONS.map((x,i)=>[x.id,Object.assign(x,{i})]));
+// ---------- five questions of science. They are missions like the others, but the world in which they are played comes from a paper (worlds.js), and each has an instrument of its own (gauge.js).
+// world: the number of the world; steps: [years, what may be left of the greenhouse gases of the 1990s], one star for each that is reached in time; f: how far it is, where the thing that is counted jumps
+// the price of the next piece as a part of that of 2020, with everything that stands today (Wright's law, engine.js)
+export const left=(L,k)=>{const t=L.S.t,x=E.lesson(K[k],t);if(!x)return 1;const st=L.stand();let v=E.made(x,L.S,t);for(const q of x.kin)for(const a of ALL)v+=st.n(K[q],a)*1000*x.h/G.pop[t];return(v/x.had)**-x.b};
+export const MARK={sun:.5,wind:.75,battery:.5,electro:.25};                    // the marks to which the four prices are to fall
+const green=L=>{const R=year(L);return share(R.power.wind+R.power.sea+R.power.sun,R.el)};
+export const cold=L=>({bare:n(a=>bare(L,a)),cover:cover(L)});
+const PAPER={
+ glenk:["Glenk, Meier and Reichelstein 2021","https://link.springer.com/article/10.1007/s41471-021-00114-8"],owid:["Our World in Data: IRENA, Nemet, Farmer and Lafond","https://ourworldindata.org/grapher/solar-pv-prices-vs-cumulative-capacity"],
+ cherp:["Cherp and others 2021","https://research.chalmers.se/en/publication/525222"],chalmers:["Chalmers University","https://www.chalmers.se/en/current/news/see-expansion-of-wind-and-solar-power-too-slow-to-stop-climate-change/"],
+ clever:["Wiese and others 2024","https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11490562/"],data:["CLEVER, data for Denmark","https://zenodo.org/records/11546125"],
+ amoc:["van Westen and Baatsen 2025","https://www.uu.nl/en/publication/what-will-happen-to-europe-if-the-gulf-stream-weakens-significantly"],amocd:["their data","https://zenodo.org/records/15490235"],dmi:["Danish Meteorological Institute 2025","https://ft.dk/samling/20241/almdel/KEF/bilag/159/2978421.pdf"],
+ act:["Argus Media, September 2026","https://www.argusmedia.com/en/news-and-insights/latest-market-news/2884877-denmark-clear-it-will-hit-2030-2035-climate-goals"],eu:["European Commission","https://climate.ec.europa.eu/areas-action/climate-strategies-targets/2040-climate-target_en"]};
+export const QUESTIONS=[
+  {id:"learn",world:WID.learn,e:{id:"q-learn",y:2021,a:7,t:"What is built makes the next one cheaper",x:"Each time the world had built twice as much, solar modules cost 21% less, wind turbines 9%, battery packs 20% and electrolysers 10%.",s:[PAPER.glenk]},
+   from:17,years:14,y:[9,11],home:7,more:3,who:"treasurer",t:"Does waiting pay?",aim:"Bring four prices down to their marks",s:"Prices at their mark",now:L=>Object.keys(MARK).filter(k=>left(L,k)<=MARK[k]+1e-9).length,goal:4,u:"prices",
+   f:L=>Object.keys(MARK).reduce((c,k)=>c+Math.min(1,(1-left(L,k))/(1-MARK[k])),0)/4,shelf:"power",
+   says:"Everybody tells me to wait until it gets cheaper. But in this world nothing gets cheaper while we wait. Only what we build makes the next one cheaper. Shall we begin?",
+   glad:"I paid for the first ones with tears in my eyes. And now look at my books: the last ones cost half. Who waits, pays more!",
+   help:[["Solar cells on the whole country. Watch the price tag fall when you order.","power","k9"],["Now wind turbines, twice. Their price falls more slowly, so it takes more of them.","power","k7"],["Batteries.","power","k11"],["And electrolysers. There are so few in the world that a handful changes the price.","ptx","k12"]]},
+  {id:"limit",world:WID.limit,e:{id:"q-limit",y:2021,a:5,t:"The fastest countries",x:"At their fastest, countries added wind power of 0.8% of all their power a year, and solar power of 0.6%. Ireland with 2.6% and Chile with 1.8% were the fastest of all.",s:[PAPER.cherp,PAPER.chalmers]},
+   from:15,years:24,y:[18,20],home:5,who:"engineer",t:"How fast can it go?",aim:"80% of all power from the wind and the sun",s:"Power from wind and sun",now:green,goal:80,u:"% of the power",shelf:"power",
+   says:"We have money, crews and wind. But permits, harbours and factories take time. No country was ever faster than Ireland with the wind and Chile with the sun. How far do we get at that speed?",
+   glad:"Not one day was lost, that is the whole secret. Who starts late cannot catch up, because nobody can build faster than this.",
+   help:[["Order more wind turbines than you can build. They wait in line, and no year is lost.","power","k7"],["The sun has a speed limit of its own. Let the library learn solar cells.","library","sun"],["They know it! Now solar cells, again and again.","power","k9","sun"]]},
+  {id:"enough",world:WID.enough,e:{id:"q-enough",y:2024,a:8,t:"Half of the energy",x:"In this scenario Europe needs half as much energy in 2050 as in 2019. At least 40% of what is saved comes from needing less, the rest from better machines and buildings.",s:[PAPER.clever,PAPER.data]},
+   from:17,years:20,y:[15,17],home:8,more:7,who:"forester",t:"How much is enough?",aim:"90% less greenhouse gas than in the 1990s",s:"Greenhouse gas in a year",now:L=>year(L).co2.net,goal:()=>limit(17,real)/3,u:"Mt",less:true,shelf:"power",
+   says:"This time the people help us: more trains and bicycles, fewer flights, shorter showers. And they say that life is still good. How much do we still have to build?",
+   glad:"Did you see it? Whatever nobody needs, nobody has to build. The best power station is the one that never stands in my forest.",
+   help:[["Let the library learn how CO₂ is captured and stored.","library","ccs"],["The farms and the wet peat soils need time. Begin with them.","land","k25"],["Then power from the sea, heat pumps and wood and straw for the factories.","power","k8"],["Clean farms, electric lorries and ovens for biochar take away what is left.","land","f4","feed"]]},
+  {id:"amoc",world:WID.amoc,e:{id:"q-amoc",y:2025,a:0,t:"A colder Denmark on a warmer Earth",x:"In this climate model the current has stopped and the Earth is 2 °C warmer. The winters in Denmark then have −4.5 °C on average, and in March there is ice on the sea at most of the 13 towns.",s:[PAPER.amoc,PAPER.amocd]},
+   from:18,years:13,y:[8,10],home:0,who:"mayor",t:"What if the current stops?",aim:"All 13 towns warm without coal, oil and gas, and power for the cold",s:"Warm without coal and oil",now:L=>n(a=>bare(L,a)),goal:A,u:"towns",also:{now:cover,goal:99.5,u:"% of the power"},f:L=>n(a=>bare(L,a))/A,shelf:"homes",
+   says:"Our harbour is frozen. The warm water from the south has stopped. Bring us heat without coal and oil, and power for the coldest nights.",
+   glad:"Outside it is as cold as ever, but there is light in every window, and no smoke above the roofs. Come in, the soup is hot!",
+   help:[["Heat pumps for the whole country. They need power on the coldest days.","homes","h4"],["Wood and straw for the factories.","work","w5"],["Now the power: wind turbines at sea and on land.","power","k8"],["Thick walls need less of everything.","homes","i3"]]},
+  {id:"steps",world:0,e:{id:"q-steps",y:2026,a:11,t:"The law of Denmark, and the law of Europe",x:"The Climate Act asks for 70% less in 2030 and 82% less in 2035, compared with 1990, and the law of the European Union for 90% less in 2040. For 2025 the government estimates about 57% less.",s:[PAPER.act,PAPER.eu]},
+   from:17,years:20,y:[10,15],steps:[[10,.3],[15,.18],[20,.1]],home:11,more:7,who:"mayor",t:"Can we keep the law?",aim:"Three steps of the law, each of them in time",s:"Greenhouse gas in a year",now:L=>year(L).co2.net,goal:(k=0)=>[.3,.18,.1][Math.min(2,k)]*real[14],u:"Mt",less:true,hard:true,shelf:"work",
+   says:"It is easy to write a law. This one has three dates. The first is ten years away, and after it there are five years for each. I give you all the crews of the country. Do not come late!",
+   glad:"Three dates, three times in time. I will hang the law on the wall, beside your picture.",some:"The first step was in time, that is more than many believed. But the law does not wait, and the next date has passed. Shall we begin again?",
+   help:[["Take large pieces for the whole country: the button for the size stands at the left. Begin with wood and straw for the factories and heat pumps for the homes.","work","w5"],["Then the power for all of it: wind turbines at sea, many of them.","power","k8"],["Electric lorries need the library. So do the capture of CO₂ and biochar.","library","ccs"],["Wet the peat soils again, and ask the farms for fewer animals.","land","k25"],["What is left at the end the air has to give back: CO₂ from the air.","ptx","k16","dac"]]}];
+export const BY=Object.fromEntries([...MISSIONS.map((x,i)=>[x.id,Object.assign(x,{i})]),...QUESTIONS.map((x,i)=>[x.id,Object.assign(x,{i})])]);
 export const event=x=>x.e||BYID[x.m];
 // the greenhouse gases of the real Denmark are worked out once (the page has them already: state.js)
 export const path=x=>{real=x};
-export const goal=x=>typeof x.goal==="function"?x.goal():x.goal,towns=x=>x.few?joinedAt(x.home):null,start=x=>1850+10*x.from,ends=x=>start(x)+x.years;
+// k: how many steps are done already, in a mission with steps
+export const goal=(x,k=0)=>typeof x.goal==="function"?x.goal(k):x.goal,towns=x=>x.few?joinedAt(x.home):null,start=x=>1850+10*x.from,ends=x=>start(x)+x.years;
 // how far a mission is. was: what was measured at its beginning. Gives {f: 0 to 1, done, have, need, and}
-export function measure(x,L,was=null){
-  const need=goal(x),have=x.now(L),w=was?was.have:x.less?have:0,part=x.less?(w-have)/Math.max(1e-9,w-need):x.u.startsWith("%")?(have-w)/Math.max(1e-9,need-w):have/need,ok=x.less?have<=need+1e-9:have>=need-1e-9,clip=v=>Math.max(0,Math.min(1,v));
-  if(!x.also)return{f:ok?1:Math.min(.99,clip(part)),done:ok,have,need};
-  const have2=x.also.now(L),ok2=have2>=x.also.goal-1e-9;return{f:ok&&ok2?1:Math.min(.99,(clip(part)+clip(have2/x.also.goal))/2),done:ok&&ok2,have,need,and:have2};
+export function measure(x,L,was=null,k=0){
+  const need=goal(x,k),have=x.now(L),w=was?was.have:x.less?have:0,part=x.less?(w-have)/Math.max(1e-9,w-need):x.u.startsWith("%")?(have-w)/Math.max(1e-9,need-w):have/need,ok=x.less?have<=need+1e-9:have>=need-1e-9,clip=v=>Math.max(0,Math.min(1,v));
+  if(!x.also)return{f:ok?1:Math.min(.99,clip(x.f?x.f(L):part)),done:ok,have,need};
+  const have2=x.also.now(L),ok2=have2>=x.also.goal-1e-9;return{f:ok&&ok2?1:Math.min(.99,x.f?clip(x.f(L)):(clip(part)+clip(have2/x.also.goal))/2),done:ok&&ok2,have,need,and:have2};
 }
 // stars for the years that it took, and the year in which the next one is lost
-export const stars=(x,years)=>years<=x.y[0]+1e-6?3:years<=x.y[1]+1e-6?2:years<=x.years+1e-6?1:0;
-export const until=(x,years)=>start(x)+[x.years,x.years,x.y[1],x.y[0]][stars(x,years)];
+export const stars=(x,years,k=0)=>x.steps?k:years<=x.y[0]+1e-6?3:years<=x.y[1]+1e-6?2:years<=x.years+1e-6?1:0;
+export const until=(x,years,k=0)=>x.steps?start(x)+x.steps[Math.min(k,x.steps.length-1)][0]:start(x)+[x.years,x.years,x.y[1],x.y[0]][stars(x,years)];
 // what the player is called by the stars of all missions
-export const RANKS=[[0,"Apprentice"],[3,"Mill hand"],[8,"Engine driver"],[14,"Master builder"],[21,"Chief engineer"],[29,"Captain of the wind"],[36,"Keeper of the climate"]],rank=n=>RANKS.filter(r=>n>=r[0]).at(-1)[1];
+export const RANKS=[[0,"Apprentice"],[3,"Mill hand"],[9,"Engine driver"],[17,"Master builder"],[27,"Chief engineer"],[39,"Captain of the wind"],[51,"Keeper of the climate"]],rank=n=>RANKS.filter(r=>n>=r[0]).at(-1)[1];

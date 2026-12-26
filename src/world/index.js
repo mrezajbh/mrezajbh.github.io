@@ -405,10 +405,10 @@ export async function createWorld(canvas,o={}){
   function sky(){let k=night;if(swing){const f=(U.uT.value-swing.t)/swing.d;if(f>=1)swing=null;else{const b=sm(.18,.42,f)*(1-sm(.66,.92,f));k=night<.5?b*.92:1-b}}
     U.uMix.value=k;mixC(DAY.sunC,NIGHT.sunC,sm(0,.8,k),U.uSunC.value);mixC(DAY.sky,NIGHT.sky,k,U.uSkyC.value);mixC(DAY.gnd,NIGHT.gnd,k,U.uGndC.value);mixC(DAY.haze,NIGHT.haze,k,U.uHaze.value);if(k>.02&&k<.98){const d=Math.sin(k*Math.PI);U.uSunC.value.multiply(new Vector3(1+.10*d,1-.18*d,1-.42*d));U.uHaze.value.multiply(new Vector3(1+.30*d,1-.02*d,1-.18*d))}}
   // the season glides to its goal; the light of winter is colder, and the snow lights things from below
-  let year=SUMMER,yearGoal=SUMMER,round=null;
-  function seasons(dt){if(round){const f=(U.uT.value-round.t)/round.d;yearGoal=f<1?seasonOf((.36+f)%1):SUMMER;if(f>=1)round=null}
+  let year=SUMMER,yearGoal=SUMMER,round=null,cold=false;
+  function seasons(dt){if(round){const f=(U.uT.value-round.t)/round.d;yearGoal=f<1?seasonOf((.36+f)%1,cold):SUMMER;if(f>=1)round=null}
     if(year!==yearGoal){const k=still?1:1-Math.exp(-dt*(round?9:2.2));let far=0;year=year.map((x,i)=>{const d=yearGoal[i]-x;far=Math.max(far,Math.abs(d));return x+d*k});if(far<.002||still)year=yearGoal}
-    const[a,b,c,w,f,snow,leaf]=year;U.uYa.value.set(a,b,c,w);U.uYb.value.set(f,0);if(w>0){const d=1-U.uMix.value;U.uSunC.value.multiply(new Vector3(1-.13*w,1-.07*w,1+.03*w));U.uGndC.value.multiplyScalar(1+.75*w);U.uSkyC.value.multiply(new Vector3(1-.06*w*d,1-.02*w*d,1+.03*w*d))}
+    const[a,b,c,w,f,snow,leaf,ice]=year;U.uYa.value.set(a,b,c,w);U.uYb.value.set(f,ice);if(w>0){const d=1-U.uMix.value;U.uSunC.value.multiply(new Vector3(1-.13*w,1-.07*w,1+.03*w));U.uGndC.value.multiplyScalar(1+.75*w);U.uSkyC.value.multiply(new Vector3(1-.06*w*d,1-.02*w*d,1+.03*w*d))}
     const dry1=leaf*.30*clamp((95-cur.d)/40,0,1),fall=still?0:Math.max(snow*(cur.d>200?.7:1),dry1);flM.visible=fall>.01;if(fall>.01){U.uFk.value.set(fall,snow>=dry1?0:1);U.uFl.value.set(cur.x,cur.y,0,clamp(cur.d*1.35,16,470))}}
   function draw(dt){
     if(paceTo){pace+=(paceTo-pace)*(1-Math.exp(-dt*2.2));if(Math.abs(Math.log(goal.d/cur.d))<.012&&Math.hypot(goal.x-cur.x,goal.y-cur.y)<cur.d*.01)paceTo=0}
@@ -436,8 +436,8 @@ export async function createWorld(canvas,o={}){
   const api={map,set,home,visit,zoom,cur,goal,info:()=>R.info.render,get strayed(){return strayed},get ratio(){return ratio},
     size,pad(p,now){pad={...pad,...p};if(now)off=[(pad.r-pad.l)/2,(pad.b-pad.t)/2];ask()},free(x){free=x;canvas.style.touchAction=x?"none":""},still(x){still=x;last=0;ask()},stop(x){stopped=x;last=0;if(!x)ask()},
     // the time of the year, 0 to 1 from the first day of spring; below zero: summer (season.js)
-    // round(d): from summer once through the year in d seconds
-    round(d){round=d&&!still?{t:U.uT.value,d}:null;if(!round)yearGoal=SUMMER;ask()},season(x,now){round=null;yearGoal=seasonOf(x);if(now)year=yearGoal;if(year!==yearGoal||now)ask()},get year(){return year},
+    // round(d): from summer once through the year in d seconds. c: the long winter with ice on the sea
+    round(d,c){cold=!!c;round=d&&!still?{t:U.uT.value,d}:null;if(!round)yearGoal=SUMMER;ask()},season(x,now,c){round=null;cold=!!c;yearGoal=seasonOf(x,cold);if(now)year=yearGoal;if(year!==yearGoal||now)ask()},get year(){return year},
     // the sea that rises: rise.to(metres, {at, cells}) (rise.js)
     rise:tide,
     night(x,now){nightGoal=x?1:0;if(now)night=nightGoal;ask()},swing(d){swing=d&&!still?{t:U.uT.value,d}:null},

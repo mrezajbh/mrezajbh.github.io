@@ -147,6 +147,8 @@ export function createDock(o){                                          // o.liv
     hide(){learnt(false);disarm();gone();known.clear()},fresh(){known.clear();shown="";draw()},
     DO:{shelf:v=>{tab=v;disarm();shown="";draw();o.onShelf&&o.onShelf(v)},size:()=>{size={1:2,2:5,5:1}[size];known.clear();if(armed){repaint();card()}draw();o.say(`One piece is now ${size} times the size.`)},piece:(v,b)=>arm(find(b)),unarm:()=>{const id=armed&&armed.id;disarm();el.querySelector(`[data-f="cd${id}"]`)?.focus({preventScroll:true})},everywhere:()=>{if(!armed)return;const p=armed;if(p.k==="pio")disarm();place(p,moved(p)?-1:at0())},everyone:()=>{if(armed)place(armed,-1)},redo:()=>{if(last)place(last.p,last.a)}},
     // a piece from another place of the page: its shelf opens and it lies in the hand
+    // a card that a tip speaks of comes into view
+    reveal(sel){const c=strip.querySelector(sel);if(!c)return;const r=c.getBoundingClientRect(),b=strip.getBoundingClientRect();if(r.width&&(r.right>b.right-4||r.left<b.left+4))strip.scrollLeft+=r.left-b.left-(b.width-r.width)/2},
     fetch(id){const t=B.TABKEYS.find(t=>B.cards(t).some(p=>p.id===id&&!p.from));if(!t)return;disarm();tab=t;shown="";draw();o.onShelf&&o.onShelf(t);arm(B.cards(t).find(p=>p.id===id));strip.querySelector(`[data-v="${id}"]`)?.scrollIntoView({inline:"center",block:"nearest"})},
     shelf(v){tab=v;shown="";draw()},
     // a piece that an agent carries: from a point of the window to a town

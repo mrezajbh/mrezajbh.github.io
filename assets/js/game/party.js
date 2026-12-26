@@ -30,7 +30,7 @@ export function createParty(o){
   let T=null,book=read(),heard=new Set,later=new Set,which="",page="",follow="",soon=0,rest=0,quiet=0,talk=null,said=0,met=new Set,line={};const wait=new Uint8Array(13);
   // ---------- the team
   function begin(home,from,save){T=createTeam({home,from,how:(a,b)=>walk(far(a,b),o.road(a,b)),save});heard=new Set;later=new Set;met=new Set;line={};wait.fill(0);which=page=follow="";soon=quiet=0;hush();return T}
-  const here=a=>!!T&&T.here(a).length>0,year=y=>Math.floor(y+1e-6),on=()=>o.still()?[]:T.open(L().year);     // in a mission no town calls
+  const here=a=>!!T&&T.here(a).length>0,year=y=>Math.floor(y+1e-6),on=()=>o.still()||!L()?[]:T.open(L().year);     // in a mission no town calls
   function tick(Y){for(const x of T.tick(Y))arrive(x)}
   function arrive(x){
     o.fresh();dock.fresh();if(follow===x.id){follow="";if(!dlg.open&&!dock.busy&&!dock.armed&&street.deep&&!stage.map.strayed)street.enter(x.a)}

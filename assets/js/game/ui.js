@@ -8,7 +8,7 @@ import * as C from "./code.js";
 import * as W from "./names.js";
 import * as Store from "./store.js";
 import * as V from "./views.js";
-import {WORLDS} from "./worlds.js";
+import {WORLDS,icy} from "./worlds.js";
 import {options,letterOf} from "./story.js";
 import {createStage,can3d} from "./stage.js";
 import {ask,hurry,quiet} from "./ask.js";
@@ -183,7 +183,7 @@ function play(){
 function pass(was){
   g.at=-1;g.R=null;g.was=was;stage.home();clearTimeout(g.timer);const R=g.S.last;
   if(calm()||g.watch||g.auto&&pilot.quick){land(was);return}
-  lift("peek");turnTo("run",2.3);stage.swing(3.3);stage.round(3.3);stage.rise(ALL.map(a=>Math.round(g.S.clock[a]-was.clock[a])));g.timer=setTimeout(()=>land(was),stage.flat?1500:3500);
+  lift("peek");turnTo("run",2.3);stage.swing(3.3);stage.round(3.3,icy(was));stage.rise(ALL.map(a=>Math.round(g.S.clock[a]-was.clock[a])));g.timer=setTimeout(()=>land(was),stage.flat?1500:3500);
   say(`${dec(R.t)}: ten years pass.`);
 }
 function land(){
@@ -302,7 +302,7 @@ const DO={
   board:()=>{show('<h2 tabindex="-1" data-f="head">Games side by side</h2><div class="g-bd"><p class="g-hint">One moment.</p></div>',"board");import("./board.js").then(m=>m.board(q(".g-bd",dlg),g.phase==="end"&&!g.shown?text():null))},
   card:()=>{const s=g.S,from=Math.max(0,g.turns.findIndex(x=>x[0]!=="~"));show('<h2 tabindex="-1" data-f="head">A postcard of this game</h2><div class="g-postb"></div>',"card");import("./card.js").then(m=>m.card(q(".g-postb",dlg),{s,from,mine:!g.shown,tally:M.tally(),medals:g.shown?[]:Medal.KEYS.flatMap((k,i)=>g.won[k]===undefined?[]:[i]),figure:F.mine(),you:g.gas.map(x=>x.net),path:g.path,real:s.world?g.realIn:g.real,dark:stage.dark,is3d:!stage.flat,photo:stage.photo}))},
   // the game by the clock: live = a new game from a decade; lv = everything that its bars and windows do
-  live:v=>live({from:+v||0}),lv:v=>clock&&clock.act(v),
+  live:(v,b)=>live({from:+v||0,world:+(b&&b.dataset.w)||0}),lv:v=>clock&&clock.act(v),
   // the missions: the list of them (quest.js), and one of them by its name
   earth:()=>earth(),sea:()=>sea(),flood:v=>flood(v),lab:v=>lab(v),missions:()=>room("mis",put=>import("./quest.js").then(m=>put(m.list(clock&&clock.mission)))),mission:v=>live({mission:v}),
   resume:()=>{const k=Store.load();k.m==="live"&&k.l?live({save:k}):resume(k.g,false,k)},watch:()=>{shut();watch(null)},film:()=>watch(g.turns.slice(),g.S.world),
@@ -365,9 +365,15 @@ const moving=()=>!calm()&&!plain()&&!navigator.connection?.saveData;if(moving())
 
 // the figures one can be, on the first page and in the menu
 const yous=()=>{for(const e of Q(".g-yous")){const f=focused(e);e.innerHTML=V.figures();refocus(e,f)}};
+// the question of science on the first page: the first one that has no star yet, then the first one that has less than three
+function teaser(){
+  const e=q(".g-nq");if(!e)return;let S={};try{S=JSON.parse(localStorage.getItem("game1-missions")||"{}")||{}}catch(x){}
+  const L=JSON.parse(e.dataset.q),i=Math.max(0,[1,3].map(n=>L.findIndex(([id])=>!(S[id]>=n))).find(n=>n>=0)??0),[id,name]=L[i];
+  if(id!==e.dataset.v){const p=`assets/img/game/moments/q-${id}-s`;e.dataset.v=id;e.querySelector("source").srcset=p+".avif";e.querySelector("img").src=p+".webp";e.querySelector("b").textContent=name;e.querySelector("small").textContent=`Question of science, ${i+1} of ${L.length}`}
+}
 // ---------- before the game: the buttons know a game that was left, and on large screens the best game of the computer players passes over the map
 function hero(){
-  q(".g-eng").open=false;  const k=Store.load(),n=k&&k.g?C.split(k.g).turns.length:0,b=q('.g-hero [data-do="resume"]');b.hidden=!n;if(n)b.textContent=`Go on in the ${year(n)}s${C.split(k.g).world?`: ${WORLDS[C.split(k.g).world].name}`:""}`;q('.g-hero [data-do="live"]').classList.toggle("pri",!n);yous();for(const[k,d,name]of[["game1-missions","missions","Missions"],["game1-lab","lab","Laboratory"]]){let n=0;try{for(const x of Object.values(JSON.parse(localStorage.getItem(k)||"{}")))n+=+x||0}catch(e){}const b=q(`.g-hero [data-do="${d}"]`);if(b)b.innerHTML=n?`${name} <em>${n} ★<span class="vh">${n===1?"star":"stars"}</span></em>`:name}const m=V.owned(),e=q(".g-hero .g-myl");if(e){e.hidden=!m;e.textContent=`Your medals: ${m} of ${Medal.KEYS.length}`}showBest();
+  q(".g-eng").open=false;  const k=Store.load(),n=k&&k.g?C.split(k.g).turns.length:0,b=q('.g-hero [data-do="resume"]');b.hidden=!n;if(n)b.textContent=`Go on in the ${year(n)}s${C.split(k.g).world?`: ${WORLDS[C.split(k.g).world].name}`:""}`;q('.g-hero [data-do="live"]').classList.toggle("pri",!n);yous();for(const[k,d,name]of[["game1-missions","missions","Missions"],["game1-lab","lab","Laboratory"]]){let n=0;try{for(const x of Object.values(JSON.parse(localStorage.getItem(k)||"{}")))n+=+x||0}catch(e){}const b=q(`.g-hero [data-do="${d}"]`);if(b)b.innerHTML=n?`${name} <em>${n} ★<span class="vh">${n===1?"star":"stars"}</span></em>`:name}const m=V.owned(),e=q(".g-hero .g-myl");if(e){e.hidden=!m;e.textContent=`Your medals: ${m} of ${Medal.KEYS.length}`}teaser();showBest();
 }
 const rest=ms=>new Promise(r=>setTimeout(r,ms)),idle=()=>new Promise(r=>"requestIdleCallback"in window?requestIdleCallback(r,{timeout:4000}):setTimeout(r,1500));
 async function showBest(){

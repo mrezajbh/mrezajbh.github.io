@@ -13,7 +13,7 @@ export const MEDALS=[
   ["wind","silver","Wind first","Half of the power from the wind, earlier than in the real Denmark."],
   ["coal","silver","Coal stays in the ground","A decade after 1900 in which no coal is burnt."],
   ["ten","silver","Ten golden decades","Three stars in ten decades of one game."],
-  ["world","silver","Another world","Play to 2050 in one of the nine other worlds."],
+  ["world","silver","Another world","Play to 2050 in one of the thirteen other worlds."],
   ["towns","gold","Ahead of time","All 13 towns live like Denmark in 2024, earlier than the real Denmark."],
   ["race","gold","First home","End with less warming than each of the three AI agents."],
   ["zero","gold","Nothing left over","No more greenhouse gas goes out than forests, soils and stores take in."],

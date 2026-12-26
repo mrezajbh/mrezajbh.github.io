@@ -24,12 +24,14 @@ import {createTroupe} from "./troupe.js";
 import {createParty} from "./party.js";
 import * as MS from "./missions.js";
 import * as QU from "./quest.js";
+import * as GA from "./gauge.js";
+import {icy} from "./worlds.js";
 import {BYID} from "./moments.js";
 import {createCalls,SHARE} from "./lab/calls.js";
 import {star} from "./faces.js";
 import {ic} from "./icons.js";
 import {esc,eur,mt,pct,plus,sig,sum} from "./fmt.js";
-import {g,A,N,K,KINDS,ALL,AREA,AGES,TECH,TI,copyP,era} from "./state.js";
+import {g,A,N,K,KINDS,ALL,AREA,AGES,TECH,TI,copyP,era,past as reals} from "./state.js";
 const SEC=6,SLOW=.25,SPEED="game1-speed",NIGHT="game1-night",TIPS="game1-steps",OFF="off";       // seconds for a year at normal speed; how much slower while a piece is in the hand
 const TOLD=new Set([0,1,2,3,4,5,9,10,13,14,15,17,18]);                    // decades whose news is told by a moment (moments.js)
 const make=(cls,html="",tag="div")=>{const e=document.createElement(tag);e.className=cls;e.innerHTML=html;return e},put=(e,x)=>{if(e&&e.textContent!==x)e.textContent=x},html=(e,x)=>{if(e.dataset.h!==x){e.dataset.h=x;e.innerHTML=x;return true}return false};
@@ -52,8 +54,8 @@ export function createPlay(o){
   // ---------- the start: the first town is chosen on the map
   // the map of this game begins by day, whatever the colours of the page are; the button with the moon changes it, and the browser remembers that
   const lamp=stage.dark;o.dark(get(NIGHT,"0")==="1");
-  function open(x){                                                       // x: {from} a new game, or {save: a game that was left}
-    m={home:8,from:x.from||0,id:Date.now()%1e9};app.dataset.phase=g.phase="live";F.load("team","teams","mayor0s","stand");stage.home();dock.gone();
+  function open(x){                                                       // x: {from, world} a new game, or {save: a game that was left}
+    m={home:8,from:x.from||0,world:x.world||0,id:Date.now()%1e9};app.dataset.phase=g.phase="live";F.load("team","teams","mayor0s","stand");stage.home();dock.gone();
     if(x.mission)return quest(MS.BY[x.mission]);if(x.save)return again(x.save);if(m.from){const s=begin();whole(true);return s}
     pick=8;g.S=start(m).S;app.classList.add("pick");stage.season(.09);stage.below(ALL.map(a=>`<i class="lv-gf">${D.gem(a)}</i>`));stage.show({s:g.S,t:0,R:null},0);html(tools,"");choose(8);stage.live().then(()=>{if(pick>=0)choose(pick)});requestAnimationFrame(loop);
   }
@@ -61,26 +63,29 @@ export function createPlay(o){
     pick=a;const J=new Uint8Array(A);for(const b of joinedAt(a))J[b]=1;html(card,D.first(a));card.hidden=false;stage.map?.realm?.(J);stage.mark(a);if(small())stage.below(ALL.map(b=>J[b]?`<i class="lv-gf">${D.gem(b)}</i>`:""));stage.names(ALL.map(b=>({out:!J[b],say:`${AREA[b]}${b===a?", your first town":J[b]?", beside your first town":""}`})));pads();say(`${AREA[a]}. Your Denmark begins here and in ${joinedAt(a).slice(1).map(b=>AREA[b]).join(" and ")}.`);
   }
   function begin(save){
-    m.home=pick>=0?pick:m.home;pick=-1;app.classList.remove("pick");card.hidden=true;stage.mark(-1);const st=start(m);if(!save&&m.from){for(const t of past(m.from).T)g.turns.push(t),g.said.push(-1)}
-    if(!save&&m.from){let s=E.start(0);for(const t of g.turns){s=E.step(s,C.decodeTurn(s,t));log(s)}}
+    m.home=pick>=0?pick:m.home;pick=-1;app.classList.remove("pick");card.hidden=true;stage.mark(-1);const st=start(m);if(m.world)reals();if(!save&&m.from){for(const t of past(m.from,m.world).T)g.turns.push(t),g.said.push(-1)}
+    if(!save&&m.from){let s=E.start(m.world);for(const t of g.turns){s=E.step(s,C.decodeTurn(s,t));log(s)}}
     create(save?save.S:st.S,save||(mis?{towns:MS.towns(mis.x),marks:mis.x.more,habit:0}:undefined));
   }
   // ---------- a mission: one aim and a few years. The one who asks speaks first; the clock stands still until the player gives the first order
   function quest(x){
-    MS.path(g.path);mis={x,years:0,begun:false,wait:false,end:"",stars:0,key:"",m:null,a:null,was:null,had:new Set,steps:hints(x)};m.home=x.home;m.from=x.from;app.classList.add("mis");begin();paused=true;if(x.who!=="mayor")team.join(x.who);whole(true);text();win("brief");
+    MS.path(g.path);mis={x,years:0,begun:false,wait:false,end:"",stars:0,key:"",m:null,a:null,was:null,had:new Set,steps:hints(x),step:0,log:[]};app.classList.toggle("qsc",GA.has(x));m.home=x.home;m.from=x.from;m.world=x.world||0;app.classList.add("mis");begin();paused=true;if(x.who!=="mayor")team.join(x.who);whole(true);text();win("brief");
   }
   // how far it is, and how far it will be with everything that is ordered: worked out again only when something was finished or ordered
   function judge(){
-    const{x}=mis,V=L.view(),key=[L.S.t,L.rev,L.count,L.works.filter(w=>w.job.state==="done").length].join();mis.years=Math.min(x.years,Math.max(0,L.year-MS.start(x)));if(mis.key===key)return;mis.key=key;mis.was=mis.was||MS.measure(x,V);const f=mis.m?mis.m.f:0;mis.m=MS.measure(x,V,mis.was);mis.a=mis.m.done?mis.m:MS.measure(x,L.view(true),mis.was);
+    const{x}=mis,V=L.view(),key=[L.S.t,L.rev,L.count,L.works.filter(w=>w.job.state==="done").length].join();mis.years=Math.min(x.years,Math.max(0,L.year-MS.start(x)));if(mis.key===key)return;mis.key=key;mis.was=mis.was||MS.measure(x,V);const f=mis.m?mis.m.f:0;mis.m=MS.measure(x,V,mis.was,mis.step);if(mis.log.at(-1)?.[1]!==mis.m.have)mis.log.push([mis.years,mis.m.have]);
+    // a law with several dates: a step that is reached in time is a star, and the next one begins
+    if(x.steps&&mis.m.done&&mis.step<x.steps.length&&mis.begun){mis.step++;if(mis.step<x.steps.length){sound.play("star");tell(`${D.tok("laurel")}<span><b>The step of ${MS.start(x)+x.steps[mis.step-1][0]} is done, in ${year()}.</b> The next one: ${Math.round(100-100*x.steps[mis.step][1])}% less in ${MS.start(x)+x.steps[mis.step][0]}.</span>`,5200,"gold");mis.m=MS.measure(x,V,mis.was,mis.step);if(mis.m.done){mis.key="";return judge()}}}
+    mis.a=mis.m.done?mis.m:MS.measure(x,L.view(true),mis.was,mis.step);
     if(mis.begun&&f<.5&&mis.m.f>=.5&&!mis.m.done)tell(`${F.face(QU.NOW(x),"glad")}<span><b>Half of it is done.</b> ${QU.far(x,mis.m)}, and it is only ${year()}.</span>`,3400,"gold");
   }
   function ending(how){
-    const{x}=mis,won=how==="won";mis.end=how;paused=true;mis.stars=won?MS.stars(x,mis.years):0;const e=MS.event(x);mis.more={...won?QU.keep(x.id,mis.stars):{was:"",now:""},saved:!!o.saved()};if(won)team.found(e.id);hush();dock.disarm();dock.gone();cue.hidden=true;if(!card.hidden)see(-1);street.leave();whole();text();
+    const{x}=mis,won=how==="won";mis.end=how;paused=true;mis.stars=won?MS.stars(x,mis.years,mis.step):0;const e=MS.event(x);mis.more={...won?QU.keep(x.id,mis.stars):{was:"",now:""},saved:!!o.saved()};if(won)team.found(e.id);hush();dock.disarm();dock.gone();cue.hidden=true;if(!card.hidden)see(-1);street.leave();whole();text();
     if(won){sound.play("gold");ALL.filter(a=>L.joined[a]).forEach((a,i)=>setTimeout(()=>{if(!gone&&L)joy(a)},calm()?0:140*i))}setTimeout(()=>{if(!gone&&mis&&mis.end&&!dlg.open)win("finish")},calm()?300:won?2700:900);
   }
   // the player goes on with this Denmark as in any other game: what stands already is no landmark any more, the advisers begin to play, and moments call
   function free(){
-    if(!mis)return;mis=null;rest=L.year+1.5;app.classList.remove("mis");hush();shut1();for(const k of M.reached(M.facts(L.S,L.joined,L.stand(),null),marks))marks[k]=0;L.habit=1;delete aim.dataset.h;age=Math.max(age,era(L.S.t,L.now.last.known));cheap=deep="";ask();paused=false;text();pads();dock.fresh();tell(`${D.tok("flag")}<span><b>Your Denmark goes on.</b> The advisers and their aims are back, and so are the landmarks and the towns that call.</span>`,5200);
+    if(!mis)return;mis=null;rest=L.year+1.5;app.classList.remove("mis","qsc");hush();shut1();for(const k of M.reached(M.facts(L.S,L.joined,L.stand(),null),marks))marks[k]=0;L.habit=1;delete aim.dataset.h;age=Math.max(age,era(L.S.t,L.now.last.known));cheap=deep="";ask();paused=false;text();pads();dock.fresh();tell(`${D.tok("flag")}<span><b>Your Denmark goes on.</b> The advisers and their aims are back, and so are the landmarks and the towns that call.</span>`,5200);
   }
   // what the one who asks says while one plays: one thing after the other, each until it is done
   const idOf=p=>p.k==="n"?"k"+p.v:p.k==="join"||p.k==="link"?p.k:p.k+p.v,hints=x=>x.help.map(([words,shelf,id,after,again],i)=>["m"+i,()=>{let text=words;
@@ -100,14 +105,14 @@ export function createPlay(o){
   // a new game from 1850: the first step is a windmill for the first town, when it has more work than its mills can do
   const first1=()=>!mis&&L.S.t===0&&!gotit("mill")&&L.mends(m.home)?.list.some(x=>x.what.some(w=>w.id==="k"+K.windmill));
   function again(k){                                                      // a game that was left goes on from the beginning of its decade
-    const x=k.l;m={home:x.home,from:x.from,id:x.id};marks=x.marks||{};spots=x.spots||{};let s=E.start(0);for(const t of C.split(k.g).turns){g.turns.push(t);g.said.push(-1);s=E.step(s,C.decodeTurn(s,t));log(s)}
+    const x=k.l,world=C.split(k.g).world;m={home:x.home,from:x.from,world,id:x.id};marks=x.marks||{};spots=x.spots||{};let s=E.start(world);for(const t of C.split(k.g).turns){g.turns.push(t);g.said.push(-1);s=E.step(s,C.decodeTurn(s,t));log(s)}if(world)reals();
     app.classList.remove("pick");create(s,{...x.save,habit:x.habit,foes:x.foes});paused=true;repaint(true);tell(`${D.tok("book")}<span><b>Welcome back to ${year()}.</b> The clock stands still. Press the button, or the space bar, when you are ready.</span>`,9000);
   }
   const year=()=>Math.floor(Math.min(2049,now())+1e-6);
   // ---------- the clock
   function loop(t){
     if(gone)return;raf=requestAnimationFrame(loop);const dt=Math.min(.1,Math.max(0,t-last)/1000);last=t;if(!L||over)return;
-    if(running()){L.tick(dt*speed*(dock.busy||dock.armed||!card.hidden?SLOW:1)/SEC,1);if(over)return;team.tick(L.year)}if(mis&&!mis.end){judge();if(mis.m.done)ending("won");else if(mis.years>=mis.x.years-1e-6)ending("lost")}stage.season((L.y/10+.09)%1);team.frame(t);
+    if(running()){L.tick(dt*speed*(dock.busy||dock.armed||!card.hidden?SLOW:1)/SEC,1);if(over)return;team.tick(L.year)}if(mis&&!mis.end){judge();const S=mis.x.steps;if(S?mis.step>=S.length:mis.m.done)ending("won");else if(mis.years>=(S?S[mis.step][0]:mis.x.years)-1e-6)ending(S&&mis.step?"won":"lost")}{const ice=icy(L.S);stage.season((L.y/10+(ice?.84:.09))%1,ice)}team.frame(t);
     if(sync()){textAt=0;mapAt=Math.min(mapAt,t-900)}
     if(!calm()||t-slowAt>900){slowAt=t;crews();stones()}if(t-textAt>240){textAt=t;text()}if(t-mapAt>1200){mapAt=t;picture()}if(tips&&t>tipAt)hint(t);if(t>dueAt&&due>0&&!dlg.open&&!dock.busy&&!dock.armed&&!pressed){dueAt=Infinity;win("gifts")}
     if(running()&&!dock.busy&&!dock.armed&&!pressed&&dueAt===Infinity)surge();
@@ -153,7 +158,7 @@ export function createPlay(o){
     for(const e of all.querySelectorAll("[data-o]")){const x=O.find(o=>o.id===+e.dataset.o);if(!x)continue;put(e.querySelector("[data-s]"),`${D.where(x)}: ${D.state(x,Y,true)}`);e.querySelector(".lv-p i").style.width=(100*D.part(x,Y)).toFixed(0)+"%"}
     if(dlg.open)for(const e of dlg.querySelectorAll("[data-o]")){const x=O.find(o=>o.id===+e.dataset.o);if(x){put(e.querySelector("[data-s]"),`${D.where(x)}: ${D.state(x,Y)}`);e.querySelector(".lv-p i").style.width=(100*D.part(x,Y)).toFixed(0)+"%"}}
     const bell=bells();fill(alerts,(due>0&&dueAt===Infinity&&!dlg.open?D.act("gifts",`${F.face("engineer","glad")}<i class="lv-n1">${D.tok("laurel")}</i>`,"lv-a1 gift","The council still has a gift for you"):"")+lab1()+team.alerts(small()&&!lies()?3:2)+bell.slice(0,most1()).map(x=>D.act("town:"+x.a,`${F.face([x.a,L.S.t],"sad")}${need1(x.kind)}`,"lv-a1",`${AREA[x.a]}: not enough ${W.NEED[x.kind]}`)).join("")+(bell.length>most1()?`<span>+${bell.length-most1()}</span>`:""));
-    if(sound.on)sound.near(street.at>=0&&street.deep&&running(),{night:stage.dark,work:L.works.some(x=>x.job.state==="work"&&x.job.a===street.at),ride:L.S.r[street.at],t:L.S.t,cold:L.y>7.4||L.y<.4});team.age(alerts,Y);const lib=L.library,can=L.choices().length,won=M.KEYS.filter(k=>marks[k]>0).length;fill(tools,`${D.act("library",`${D.tok("book")}<i class="lv-ring"></i><span>Library<small>${lib.i<0?can?"Choose what to learn":"Nothing new now":esc(W.TECHS[TECH[lib.i][0]])}</small></span>`,"lv-tb"+(lib.i<0&&can?" call":""),lib.i<0?can?"Library: choose what to learn":"Library":`Library: ${W.TECHS[TECH[lib.i][0]]}`)}${D.act("lab",`${D.tok("flask")}<span>Laboratory</span>`,"lv-tb"+(rung?" call":""),"The laboratory: experiments with your own hands")}${D.act("marks",`${D.tok("laurel")}<b>${won}</b><span>Landmarks</span>`,"lv-tb",`Landmarks: ${won} of 14`)}${D.act("aims",`${D.tok("plan")}<b>${ROLES.reduce((n,w)=>n+(met[w]?1:0),0)}</b><span>Aims</span>`,"lv-tb lv-t3",`Aims: ${ROLES.reduce((n,w)=>n+(met[w]?1:0),0)} of 3 stars as things stand`)}${team.tools()}`);tools.style.setProperty("--p",lib.i<0?0:lib.p.toFixed(3));team.ring(tools);
+    if(sound.on)sound.near(street.at>=0&&street.deep&&running(),{night:stage.dark,work:L.works.some(x=>x.job.state==="work"&&x.job.a===street.at),ride:L.S.r[street.at],t:L.S.t,cold:icy(L.S)?L.y>7.6||L.y<2.4:L.y>7.4||L.y<.4});team.age(alerts,Y);const lib=L.library,can=L.choices().length,won=M.KEYS.filter(k=>marks[k]>0).length;fill(tools,`${D.act("library",`${D.tok("book")}<i class="lv-ring"></i><span>Library<small>${lib.i<0?can?"Choose what to learn":"Nothing new now":esc(W.TECHS[TECH[lib.i][0]])}</small></span>`,"lv-tb"+(lib.i<0&&can?" call":""),lib.i<0?can?"Library: choose what to learn":"Library":`Library: ${W.TECHS[TECH[lib.i][0]]}`)}${D.act("lab",`${D.tok("flask")}<span>Laboratory</span>`,"lv-tb"+(rung?" call":""),"The laboratory: experiments with your own hands")}${D.act("marks",`${D.tok("laurel")}<b>${won}</b><span>Landmarks</span>`,"lv-tb",`Landmarks: ${won} of 14`)}${D.act("aims",`${D.tok("plan")}<b>${ROLES.reduce((n,w)=>n+(met[w]?1:0),0)}</b><span>Aims</span>`,"lv-tb lv-t3",`Aims: ${ROLES.reduce((n,w)=>n+(met[w]?1:0),0)} of 3 stars as things stand`)}${team.tools()}`);tools.style.setProperty("--p",lib.i<0?0:lib.p.toFixed(3));team.ring(tools);
     if(drawn!==seenRev||Y-late>.5){drawn=seenRev;late=Y;signs(bell);if(!pressed)dock.draw()}bar2(bell);if(!card.hidden)town();foes();what(Y);street.watch(bell);team.watch(Y);
   }
   // the experiment that the engineer has ready: said once, then a face at the side
@@ -168,7 +173,7 @@ export function createPlay(o){
     for(const[k,id,name]of M.MARKS){if(marks[k]!==undefined)continue;const[have,need,u]=M.PART[k](f);if(!(need>0))continue;const r=Math.min(1,have/need);if(!best||r>best.r+1e-9){const w=ROLES.filter(w=>rival[w].marks[k]>0).sort((p,q)=>rival[p].marks[k]-rival[q].marks[k])[0];best={r,k,id,name,have,need,u,who:w||"",year:w?Math.floor(rival[w].marks[k]):0}}}
     return{t:L.S.t,left:10-L.y,on,x:aims(L.all,g.path),fresh:Object.fromEntries(ROLES.map(w=>[w,t-(starAt[w]??-1e9)<1200])),next:best,doom:y<2050?Math.floor(y):0};
   }
-  const goals1=deg=>{if(mis){if(!mis.m)judge();if(fill(aim,QU.strip(mis.x)))most=5;QU.tell(aim,mis);return}if(fill(aim,D.aims(goals2(deg))))most=5};
+  const goals1=deg=>{if(mis){if(!mis.m)judge();if(fill(aim,QU.strip(mis.x)+(GA.has(mis.x)?D.act("paper",'<span data-q="row"></span>',"lv-qg","The instrument: tap for the chart, the law behind it and the paper"):"")))most=5;QU.tell(aim,mis);const r=aim.querySelector('[data-q="row"]');if(r){const h=GA.row(L,mis);if(r.dataset.h!==h){r.dataset.h=h;html(r,h);r.closest(".lv-qg").setAttribute("aria-label",`Instruments. ${GA.spoken(L,mis)}. Tap for the chart, the law behind it and the paper`)}}return}if(fill(aim,D.aims(goals2(deg))))most=5};
   // the towns that lack something. In a mission only those call that have to do with its aim
   const bells=()=>{const b=mis?mis.x.bell:true;return b?L.lacks().filter(x=>b===true||x.kind===b):[]};
   // as many orders stand in the list as the column at the left has room for above the build bar
@@ -182,7 +187,7 @@ export function createPlay(o){
   }
   // ---------- the points: the player and the three agents
   function ask(){                                                         // the agents play ahead of the player, two decades at most
-    if(mis)return;const t=()=>L.S.t-m.from;for(const w of ROLES){const r=rival[w];if(r.on||r.log.length>=Math.min(N-m.from,t()+2))continue;r.on=true;send({who:w,home:m.home,from:m.from,id:m.id})}
+    if(mis)return;const t=()=>L.S.t-m.from;for(const w of ROLES){const r=rival[w];if(r.on||r.log.length>=Math.min(N-m.from,t()+2))continue;r.on=true;send({who:w,home:m.home,from:m.from,world:m.world,id:m.id})}
   }
   const got=(w,x)=>{if(gone||!L)return;const r=rival[w];r.on=false;if(!x)return;r.log.push(x);r.marks=x.marks;ask();if(over)last1()};
   function send(q){
@@ -255,9 +260,9 @@ export function createPlay(o){
     app.classList.remove("opn");if(small()){dock.gone();dock.disarm()}town(true);card.hidden=false;const b=card.querySelector(".bd");if(b)b.scrollTop=0;pads();if(street.at>=0&&L.joined[a]){if(street.at!==a)street.enter(a)}else if(small()&&stage.map?.visit){street.leave();stage.near(a,2.1)}dock.fresh();say(card.querySelector(".hd").textContent);
   }
   // ---------- windows. The clock stands still while one is open
-  const LOW={library:()=>D.library(L),marks:()=>D.landmarks({mine:marks,spots,others:Object.fromEntries(ROLES.map(w=>[w,rival[w].marks])),facts:M.facts(L.S,L.joined,L.stand(),L.all.last),year:now()}),rank:()=>D.ranking(rows(),over),ages:()=>D.ages(age),orders:()=>why("crews"),aims:()=>D.goals(goals2(L.S.deg+(L.all.deg-L.S.deg)*L.y/10)),gifts:()=>D.gifts(L,{age,first,team:team.list.map(x=>x.id),year:1850+10*L.S.t,room:!first&&TOWNS[age]>TOWNS[age-1]?TOWNS[age]:0}),crews:()=>why("crews"),money:()=>why("money"),power:()=>why("power"),brief:()=>QU.brief(mis),finish:()=>QU.finish(mis,mis.more),...team.WIN};
+  const LOW={library:()=>D.library(L),marks:()=>D.landmarks({mine:marks,spots,others:Object.fromEntries(ROLES.map(w=>[w,rival[w].marks])),facts:M.facts(L.S,L.joined,L.stand(),L.all.last),year:now()}),rank:()=>D.ranking(rows(),over),ages:()=>D.ages(age),orders:()=>why("crews"),aims:()=>D.goals(goals2(L.S.deg+(L.all.deg-L.S.deg)*L.y/10)),gifts:()=>D.gifts(L,{age,first,team:team.list.map(x=>x.id),year:1850+10*L.S.t,room:!first&&TOWNS[age]>TOWNS[age-1]?TOWNS[age]:0}),crews:()=>why("crews"),money:()=>why("money"),power:()=>why("power"),brief:()=>QU.brief({...mis,row:GA.has(mis.x)?GA.row(L,mis):""}),finish:()=>QU.finish(mis,mis.more),paper:()=>GA.paper(L,mis),...team.WIN};
   function why(k){const R=L.all.last,[need,cover]=share(R),purse=R.purse*L.own;return D.why[k](L,{money:L.money,flow:L.flow,purse,short:R.short,f:R.f,runs:Math.max(0,purse-10*L.flow),need,cover,list:L.orders.length?`<h3>Orders</h3>${D.orders(L.orders,99)}`:""})}
-  function win(k){winId=k;if(k==="moment"||k==="brief"&&!mis.begun)sound.play("moment");if(k==="finish"&&mis.stars)sound.play("star");o.show(LOW[k](),"lv"+(["library","marks"].includes(k)?" wide":k==="gifts"?" cnc":k==="moment"?" mom":["brief","finish"].includes(k)?" mom qst":k==="album"?" alb":""));if(k==="moment")scene(true);if(k==="power")o.chart("power",dlg.querySelector(".g-chs"));if(k==="rank")for(const e of dlg.querySelectorAll(".lv-ra .lv-p i"))e.style.transition="none"}
+  function win(k){winId=k;if(k==="moment"||k==="brief"&&!mis.begun)sound.play("moment");if(k==="finish"&&mis.stars)sound.play("star");o.show(LOW[k](),"lv"+(["library","marks"].includes(k)?" wide":k==="gifts"?" cnc":k==="moment"?" mom":["brief","finish","paper"].includes(k)?" mom qst":k==="album"?" alb":""));if(k==="moment")scene(true);if(k==="paper")GA.draw(dlg,L,mis);if(k==="power")o.chart("power",dlg.querySelector(".g-chs"));if(k==="rank")for(const e of dlg.querySelectorAll(".lv-ra .lv-p i"))e.style.transition="none"}
   function refill(){                                                      // the open window after a choice in it: the same place, the same focus
     if(!dlg.open)return;const b=dlg.querySelector(".g-dc"),y=b.scrollTop,f=b.contains(document.activeElement)?document.activeElement.dataset.f:null;b.innerHTML=LOW[winId]();b.scrollTop=y;(b.querySelector(`[data-f="${f}"]`)||b.querySelector('[data-f="head"]'))?.focus({preventScroll:true});
   }
@@ -294,7 +299,8 @@ export function createPlay(o){
   // on a phone the street stays in view above the window of a moment
   function scene(x){if(x&&small()&&street.at>=0){app.dataset.scene="1";stage.pad({l:0,r:0,t:top.offsetHeight+6,b:Math.min(innerHeight-250,dlg.offsetHeight)})}else if(!x&&app.dataset.scene){delete app.dataset.scene;pads()}}
   // the words of a mission are gone: the map is free, and the first help comes
-  const closed=()=>{scene(false);team.closed();if(!mis||gone)return;if(!mis.begun){mis.begun=mis.wait=true;tipAt=performance.now()+(mis.x.few&&!calm()?1900:700);if(!tips)tell("<span>The clock starts with your first order.</span>",4200);descend(300)}textAt=0};dlg.addEventListener("close",closed);
+  let done=false;const finish=()=>{if(done||gone)return;done=true;if(dlg.open)dlg.close();o.finish()};           // also when the last window is closed by its cross
+  const closed=()=>{scene(false);team.closed();if(over&&!mis&&winId==="rank"){finish();return}if(!mis||gone)return;if(!mis.begun){mis.begun=mis.wait=true;tipAt=performance.now()+(mis.x.few&&!calm()?1900:700);if(!tips)tell(`<span>The clock starts with your first order.${GA.has(mis.x)?" Tap the instruments to see the law behind them.":""}</span>`,GA.has(mis.x)?6000:4200);descend(300)}textAt=0};dlg.addEventListener("close",closed);
   // ---------- the first steps: the foreman says what comes next, one thing at a time. The first of them that fits is shown, and each is said once
   const STEPS=[
     ["mill",()=>L.S.t||!L.mends(m.home)?.list.some(x=>x.what.some(w=>w.id==="k"+K.windmill))?false:street.deep&&street.at<0&&L.y<.8?"wait":{text:`Welcome to ${AREA[m.home]}! I am the foreman. The town has more work than its mills can do. ${street.at>=0?"Tap the windmill, and we build it here.":`Tap the windmill, then tap ${AREA[m.home]}.`}`,ring:`.g-card[data-v="k${K.windmill}"]`,tab:"power"}],
@@ -321,7 +327,7 @@ export function createPlay(o){
     if(!running()&&!(mis&&mis.wait&&!dlg.open&&stage.map)||dock.armed||dock.busy||!cer.hidden||small()&&!card.hidden){cue.hidden=true;return}
     if(shown&&t-since>40000){did(shown);return}                                                                 // nobody follows: the next step, a little later
     let y=null,name="";for(const[n,f]of mis?mis.steps:STEPS){if(told1().has(n)||shown&&n!==shown)continue;y=f();if(y==="wait")return;if(y===false){told1().add(n);y=null}if(y){name=n;break}}if(!y){if(shown)dock.gone();return}
-    if(shown!==name){if(offer||thinks||!app.querySelector(".g-bub").hidden)return;shown=name;since=t;showing=y.go||"";if(y.tab&&dock.tab!==y.tab)dock.shelf(y.tab);if(lies())app.classList.toggle("opn",!!y.ring&&y.ring.startsWith(".g-card"));const by=mis?QU.giver(mis.x):y.who?D.NAME[y.who]:"Foreman";dock.words(`${F.speaker(mis?QU.NOW(mis.x):y.who||"foreman",y.who?"glad":"calm")}<b>${by}</b><span class="am" data-tip="${name}">${y.text}</span><span class="r">${y.on?`<button type="button" class="g-b" data-do="lv" data-v="tip:on" data-f="tipon">${y.on}</button>`:""}<button type="button" class="g-lnk" data-do="lv" data-v="tip:${y.no?"no":"off"}" data-f="tipoff">${y.no||"No more tips"}</button></span>`,0,()=>{shown="";cue.hidden=true;tipAt=performance.now()+6000});F.speak(app.querySelector(".g-bub .g-fg"),2400);say(`${by}: ${y.text.replace(/<[^>]*>/g,"")}`)}point(y.ring);tipAt=t+300;
+    if(shown!==name){if(offer||thinks||!app.querySelector(".g-bub").hidden)return;shown=name;since=t;showing=y.go||"";if(y.tab&&dock.tab!==y.tab)dock.shelf(y.tab);if(y.ring&&y.ring.startsWith(".g-card"))dock.reveal(y.ring);if(lies())app.classList.toggle("opn",!!y.ring&&y.ring.startsWith(".g-card"));const by=mis?QU.giver(mis.x):y.who?D.NAME[y.who]:"Foreman";dock.words(`${F.speaker(mis?QU.NOW(mis.x):y.who||"foreman",y.who?"glad":"calm")}<b>${by}</b><span class="am" data-tip="${name}">${y.text}</span><span class="r">${y.on?`<button type="button" class="g-b" data-do="lv" data-v="tip:on" data-f="tipon">${y.on}</button>`:""}<button type="button" class="g-lnk" data-do="lv" data-v="tip:${y.no?"no":"off"}" data-f="tipoff">${y.no||"No more tips"}</button></span>`,0,()=>{shown="";cue.hidden=true;tipAt=performance.now()+6000});F.speak(app.querySelector(".g-bub .g-fg"),2400);say(`${by}: ${y.text.replace(/<[^>]*>/g,"")}`)}point(y.ring);tipAt=t+300;
   }
   let showing="",since=0;function point(s){const u=app.querySelector(".g-bub"),q=u.hidden?null:u.getBoundingClientRect(),e=s&&[...app.querySelectorAll(s)].find(x=>{const r=x.getBoundingClientRect(),X=r.left+r.width/2,Y=r.top+r.height/2;return r.width>4&&!(q&&X>q.left&&X<q.right&&Y>q.top&&Y<q.bottom)});cue.hidden=!e;if(!e)return;const r=e.getBoundingClientRect(),b=app.getBoundingClientRect(),c=5;cue.style.cssText=`left:${Math.round(r.left-b.left-c)}px;top:${Math.round(r.top-b.top-c)}px;width:${Math.round(r.width+2*c)}px;height:${Math.round(r.height+2*c)}px;border-radius:16px`}
   const did=n=>{if(mis&&n&&/^m\d$/.test(n)){mis.had.add(n);tipAt=performance.now()+2500;if(shown===n)dock.gone();return}if(!n||gotit(n)||!STEPS.some(x=>x[0]===n))return;const mine=shown===n;had.add(n);keep(TIPS,[...had].join());tipAt=performance.now()+4000;if(mine)dock.gone()};
@@ -346,7 +352,7 @@ export function createPlay(o){
   function repaint(all){picture(true);textAt=0;text();pads();if(all){crews();stones()}}
   // ---------- what the buttons do
   const ACT={
-    brief:()=>win(mis.end?"finish":"brief"),start1:()=>shut1(),shut1:()=>shut1(),free:()=>free(),
+    brief:()=>win(mis.end?"finish":"brief"),paper:()=>win("paper"),back:()=>win("finish"),start1:()=>shut1(),shut1:()=>shut1(),free:()=>free(),
     pause(){if(mis&&mis.end){free();return}if(mis)mis.wait=false;paused=!paused;textAt=0;text();say(paused?"The clock stands still.":"The clock runs.");did("clock")},speed(v){speed=+v;keep(SPEED,v);if(!(mis&&(mis.wait||mis.end)))paused=false;text();say(`${v} times.`);did("clock")},faster(){if(paused){if(mis){ACT.pause();return}paused=false;text();return}ACT.speed({1:2,2:4,4:1}[speed])},
     ages:()=>win("ages"),rank:()=>win("rank"),library(){win("library")},marks(){win("marks");did("marks")},aims(){win("aims");did("aims")},gifts:()=>win("gifts"),ask(w){did("aims");propose(w)},order:()=>accept(),other(){const y=offer;if(y)propose(y.who,[...y.not,y.x.id])},undo:()=>api.undo(),later:()=>dock.gone(),orders:()=>win("orders"),
     why(k){["money","crews","power"].includes(k)?win(k):o.why(k)},
@@ -361,7 +367,7 @@ export function createPlay(o){
     learn(i){if(!L.study(+i))return;text();refill();did("learn");say(`Your scholars learn: ${W.TECHS[TECH[+i][0]]}.`)},
     habit(v){L.habit=+v;text();refill()},
     lab(v=""){if(v)calls.open(v);did("lab");if(rung)hush();textAt=0;o.lab(v)},
-    begin(){begin()},over(){dlg.close();o.finish()},...team.ACT,
+    begin(){begin()},over(){finish()},...team.ACT,
     tip(v){if(v==="off"){tips=false;keep(TIPS,OFF);dock.gone()}else{const x=showing;did(shown);if(x&&v!=="no")api.act(x)}},sound(){if(!sound.on)o.sound()}};
   const api={night:x=>keep(NIGHT,x?1:0),
     act(v){const[n,...x]=v.split(":");if(L||["begin","ages"].includes(n))ACT[n](...x)},
@@ -384,7 +390,7 @@ export function createPlay(o){
     line(p,size){const t=L.S.t;if(p.k==="join"){const n=Math.max(0,L.room());return n?`room for ${n}`:"no room yet"}if(p.k==="n")return B.say(p,-1,size)?W2(p,size):"no room";if(p.k==="link")return`${[...L.P.link].filter(Boolean).length} of ${L.P.link.length}`;
       const n=ALL.filter(a=>L.joined[a]&&L.P[p.k][a]===p.v).length;return n===L.count?"in all towns":n?`in ${n} town${n>1?"s":""}`:"in no town"},
     guests:()=>L.room()>0?ALL.filter(a=>L.canJoin(a)).length:0,
-    tag(p,size){if(p.k!=="n")return"";const t=L.S.t,a=ALL.filter(a=>L.joined[a]).find(a=>E.unitOf(p.v,a,t)>0);if(a===undefined)return"";const c=E.price(p.v,t,B.dose(p.v,size),a);return`<i class="lv-pr${c>L.money?" no":""}">${eur(c)}</i>`},
+    tag(p,size){if(p.k!=="n")return"";const t=L.S.t,a=ALL.filter(a=>L.joined[a]).find(a=>E.unitOf(p.v,a,t)>0);if(a===undefined)return"";const c=L.tag(p.v,B.dose(p.v,size),a);return`<i class="lv-pr${c>L.money?" no":""}">${eur(c)}</i>`},
     terms(p,a){if(p.k==="who")return a>=0?`<span class="lv-tm">There in ${team.when(p.v,a)}</span>`:"";if(p.k==="d")return"";const I=L.crews.filter(c=>c.state==="idle"),c=a>=0&&I.length?I.slice().sort((x,y)=>far(x.at,a)-far(y.at,a))[0]:null;return`<span class="lv-tm">${D.tok("hat")}${L.years(p,a)} year${L.years(p,a)>1?"s":""}${quick(p)}${c?c.at===a?", the crew here is free":`, a crew comes from ${AREA[c.at]}`:I.length?"":", when a crew is free"}</span>`},
     told(p){if(p&&p.k==="who")return`There in ${team.there(p.v)}.`;const x=api.last;if(!x)return"Your towns do so from now on.";const j=x.jobs.every(j=>j.state==="wait")&&x.jobs.find(j=>j.poor&&!j.dear);if(j)return`The crew starts as soon as the treasury holds ${eur(j.cost)}.`;const s=D.state(x,now());return s[0].toUpperCase()+s.slice(1)+"."},
     signs:()=>L?signs():stage.below(null),pads,whole:()=>{if(!card.hidden)see(-1);rise()},get here(){return street.at},rise(p){if(p&&p.k==="who"){street.leave();stage.home()}else if(street.at>=0)rise()},

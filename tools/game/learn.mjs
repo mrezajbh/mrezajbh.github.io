@@ -38,7 +38,7 @@ export async function read(now=new Date()){
 // A game of the first edition is played again too, with the rules of today: its choices count, not what came out of them then.
 // A game by the clock counts like the others. Ten years in which the player gave no order count as played by an agent, for the crews worked by themselves. How many games were played by the clock is written down,
 // and the table for other models has a column for it, because the towns outside the border follow the real Denmark there.
-// The findings are about the plain world. Games in the other nine worlds are counted apart: how many there are, and the coolest end with 13 towns and a full living standard.
+// The findings are about the plain world. Games in the other worlds are counted apart: how many there are, and the coolest end with 13 towns and a full living standard.
 export function study(list){
   const seen=new Set(),games=[],worlds=WORLDS.map(()=>({n:0,deg:null}));let refused=0,doubles=0,empty=0,aided=0;
   for(const{id,v,g}of list){
