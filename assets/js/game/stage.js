@@ -7,7 +7,7 @@ const {A}=E,AREA=G.areas.map(a=>a.name),SHORT=AREA.map(n=>n.replace("Nykøbing F
 export const can3d=()=>{try{const c=document.createElement("canvas"),g=c.getContext("webgl2",{failIfMajorPerformanceCaveat:false});if(!g)return false;g.getExtension("WEBGL_lose_context")?.loseContext();return typeof DecompressionStream!=="undefined"}catch(e){return false}};
 export function createStage(root,o){
   const q=s=>root.querySelector(s),names=q(".g-names"),canvas=q(".g-canvas"),flat=q(".g-flat");
-  let map=null,going=null,now=null,shown=null,sel=-1,free=false,lazy=false,night=!!o.night,pads={l:0,r:0,t:0,b:0},place=null,state=[],yr=-1,cold=false;
+  let map=null,going=null,now=null,shown=null,sel=-1,free=false,lazy=false,night=!!o.night,pads={l:0,r:0,t:0,b:0},place=null,state=[],yr=-1,cold=false,hush=null;
   names.innerHTML=AREA.map((n,i)=>`<button type="button" class="g-nm" data-do="area" data-v="${i}" data-f="t${i}"><b>${esc(SHORT[i])}</b><span class="g-sub"></span></button>`).join("");
   const tag=[...names.children],subs=tag.map(b=>b.querySelector(".g-sub")),order=[...Array(A).keys()].sort((x,y)=>E.PEOPLE[y][19]-E.PEOPLE[x][19]);let wide=null,seen=0,xy=[];
   // ---------- the names follow the map. A name stands above its town, or below it where there is no room above. Where neither fits, only the small signs of the town stay (its builders, what is
@@ -74,6 +74,8 @@ export function createStage(root,o){
       canvas.style.cssText=css;m.size();m.pad(pads,true);m.night(night,true);if(sel>=0)m.select(sel);Object.assign(m.goal,goal);Object.assign(m.cur,cur);m.U.uSel.value=mark;m.step(0);return c;
     },
     zoom:f=>map&&map.zoom(f),free(x){free=x;root.classList.toggle("free",x);map&&map.free(x)},night(x){night=x;map&&map.night(x)},get dark(){return night},
+    // an hour of the control room: {dark: 0 day to 1 night, wind: how fast the rotors turn (1 as always), lit: the light of each town}; nothing: the map as it was
+    hour(x){if(!map)return;if(map.flat){const d=x?x.dark>.5:night;if(d!==hush){hush=d;map.night(d)}if(!x)hush=null;return}map.hour(x);if(!x)map.night(night)},
     swing:s=>map&&!o.calm()&&!lazy&&map.swing(s),
     // the time of the year on the map: 0 to 1 from the first day of spring, below zero a summer that stays, as on a map that stands still; and once through the year in s seconds
     season(x,c){if(o.calm()||lazy)x=-1;if(x===yr&&!!c===cold)return;yr=x;cold=!!c;if(map&&!map.flat)map.season(x,false,cold)},round:(s,c)=>map&&!map.flat&&!o.calm()&&!lazy&&map.round(s,c),stop:x=>map&&map.stop&&map.stop(x),

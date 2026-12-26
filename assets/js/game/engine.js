@@ -298,10 +298,10 @@ export function step(S,P,bad){
       he=(E1*he+O1*so/(1+pl.soec.steam[t]*(1-r)/dv.eboil.eff))/(E1+O1);
     }
     const green=sum(K.wind)+sum(K.sea)+sum(K.sun)+sum(K.turbine),W=sum(K.turbine)*pl.turbine.flh/8760;
-    let ewi=0,ese=0,esu=0;V.fill(W+N1);const dark=bad&&bad.dark,d0=dark?stretch(dark.days*8):0,d1=dark?d0+dark.days*8:0,inD=[0,0,0];
+    const mix=bad&&bad.peek?[]:null;let ewi=0,ese=0,esu=0;V.fill(W+N1);const dark=bad&&bad.dark,d0=dark?stretch(dark.days*8):0,d1=dark?d0+dark.days*8:0,inD=[0,0,0];
     if(green>0)for(const[k,n]of[[K.wind,"wind"],[K.sea,"sea"],[K.sun,"sun"]])for(let e=0;e<2;e++)for(let b=0;b<=t;b++){
       let c=0;for(const a of L){if(g.areas[a].east!==e)continue;const x=runs(k,a,b);if(x)c+=x*(n==="wind"?g.areas[a].wind:n==="sea"?g.areas[a].seaf:1)}
-      if(!c)continue;const f=shape(n,n==="sun"?0:e,n==="sun"?pl.sun.flh[b]:pl[n].flh[b]*wd);let q=0;for(let i=0;i<H;i++){const v=c*f[i];V[i]+=v;q+=v}q*=.003;if(k===K.wind)ewi+=q;else if(k===K.sea)ese+=q;else esu+=q;
+      if(!c)continue;const flh=n==="sun"?pl.sun.flh[b]:pl[n].flh[b]*wd,f=shape(n,n==="sun"?0:e,flh);if(mix)mix.push({n,e,gw:c,flh});let q=0;for(let i=0;i<H;i++){const v=c*f[i];V[i]+=v;q+=v}q*=.003;if(k===K.wind)ewi+=q;else if(k===K.sea)ese+=q;else esu+=q;
       if(dark){let w=0;for(let i=d0;i<d1;i++)w+=c*f[i];inD[k===K.wind?0:k===K.sea?1:2]+=w*.003}
     }
     if(dark){                                  // weeks without much wind and sun: in the coldest stretch both together give only a part of their mean of the year
@@ -336,6 +336,7 @@ export function step(S,P,bad){
       for(let b=0;b<H;b++){lv+=EE[b]*he*.003*k-useC-HH[b]*ph/pl.h2st.eff*.003;if(lv<lo)lo=lv;if(lv>hi)hi=lv}
       cav+=(hi-lo)*1000*g.cavern[t]*.1;
     }
+    if(mix)bad.peek({L,q:{...q},mix,water:W,nuclear:N1,he,X,B:{...B}});       // for the control room (week.js): what this grid has and needs
     list.push({L,B,fu,am});nh3+=am;fuelF+=fu;
     const D=(q.base+q.flat+q.warm)*8.76,made=D-B.u;let f1=0;       // the need after the waste heat has done its part
     for(let i=0;i<L.length;i++){

@@ -3,7 +3,7 @@
 // leaves, sails, water, green roof, timber frame on tint A, field, pipe
 import {DRAWN} from "./old.js";
 export const HEAD=`precision highp float;precision highp int;precision highp sampler2D;precision highp sampler2DShadow;
-uniform float uT,uMix,uPx;uniform vec3 uSun,uSunC,uSkyC,uGndC,uHaze,uEye;uniform vec2 uFog;uniform mat4 uShF,uShN;uniform vec4 uShP;uniform sampler2DShadow uMapF,uMapN;uniform vec4 uCloud[7];uniform vec4 uYa;uniform vec2 uYb;
+uniform float uT,uMix,uPx,uGo;uniform vec3 uSun,uSunC,uSkyC,uGndC,uHaze,uEye;uniform vec2 uFog;uniform mat4 uShF,uShN;uniform vec4 uShP;uniform sampler2DShadow uMapF,uMapN;uniform vec4 uCloud[7];uniform vec4 uYa;uniform vec2 uYb;
 float hash(vec2 p){p=fract(p*vec2(123.34,345.45));p+=dot(p,p+34.345);return fract(p.x*p.y);}
 float hash3(vec3 p){p=fract(p*vec3(.1031,.1030,.0973));p+=dot(p,p.yzx+33.33);return fract((p.x+p.y)*p.z);}
 /* sunlight: a sharp shadow map around the place in view, a wide one for the whole country, and the soft shadows of the clouds */
@@ -69,7 +69,12 @@ void main(){
  vec3 p=position*8.,n=octn(aN);float g=iR.w>0.&&uT>iR.w?1.-smoothstep(0.,.5,uT-iR.w):ease((uT-iR.z)*1.35);
  vG=iR.w<0.&&uT<iR.z?1.:0.;if(vG>.5)g=ease((uT+iR.w+2.)*1.8);      /* planned, not built yet */
 #ifdef ROTOR
- float w=uT*ROTOR+iA.w*40.,c=cos(w),s=sin(w);
+ #ifdef WHEEL
+ float w=uT*ROTOR+iA.w*40.;
+ #else
+ float w=(uT+uGo)*ROTOR+iA.w*40.;          /* uGo: how far the wind of the hour has turned them more or less than usual */
+ #endif
+ float c=cos(w),s=sin(w);
  #ifdef WHEEL
  p=vec3(p.x,p.y*c-p.z*s,p.y*s+p.z*c);n=vec3(n.x,n.y*c-n.z*s,n.y*s+n.z*c);
  #else

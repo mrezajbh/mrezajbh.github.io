@@ -139,6 +139,34 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 - Licence: the series of power and prices contain data used under the "Conditions for use of Danish public-sector data" from the Energi Data Service portal, https://www.energidataservice.dk/Conditions_for_use_of_Danish_public_sector_data-License_for_use_of_data_in_ED.pdf. Of all other sources this repository holds only single values and means over ten years, no data file. The licences of the sources stay in force: data shown through Our World in Data belong to their makers, and the Global Macro Database (https://github.com/KMueller-Lab/Global-Macro-Database) is for research and may not be hosted again.
 - Changes: means over ten years, with straight lines between the years that have data. The series are averaged over three hours and kept in one byte a step, the power divided by its largest value, the prices as a mean of the zones by the capacity of today's cables. The gases before 1990 are brought to the level of the official inventory of 1990.
 
+## Hours of 2025 in the control room of the strategy game
+
+- File: `assets/data/game-hours.json`, read by `assets/js/game/week.js`
+- Shown in: `game.html`
+- Power, wind, sun and use: Energinet, Energi Data Service, datasets "Production and Consumption - Settlement", https://www.energidataservice.dk/tso-electricity/productionconsumptionsettlement, and "Capacity per Municipality". Prices of the neighbours: "Elspot Prices" and "Day-Ahead Prices", https://www.energidataservice.dk/tso-electricity/DayAheadPrices. Forecast of the day before: "Forecast Wind and Solar Power, Hour Resolution", https://www.energidataservice.dk/tso-electricity/Forecasts_Hour
+- Temperature at 2 m: NASA POWER (MERRA-2), https://registry.opendata.aws/nasa-power/
+- Licence of the data of Energinet: "Conditions for use of Danish public-sector data", https://www.energidataservice.dk/Conditions_for_use_of_Danish_public_sector_data-License_for_use_of_data_in_ED.pdf
+- Changes: wind and sun as parts of the capacity of the month, use and need of heat as parts of the mean of the year, prices as a mean of the zones by the capacity of today's cables, temperature as a mean of 13 places by their people. Every series has 256 levels. Hours without a forecast show what really came. The page brings each forecast to the same energy in the year as what really came.
+
+## Climate model of the strategy game
+
+- File: `assets/data/game-climate.json`, read by `assets/js/game/climate.js`
+- Shown in: `game.html`
+- 500 sets of numbers for the climate model FaIR: C. Smith and others, https://doi.org/10.5194/gmd-17-8569-2024, data 1.6.1, https://doi.org/10.5281/zenodo.23208444, CC BY 4.0
+- Seven futures of the emissions: D. P. van Vuuren and others, https://doi.org/10.5194/gmd-19-2627-2026, data, https://doi.org/10.5281/zenodo.20713982, MIT licence
+- Measured warming, CO₂ in the air and effects of the other gases, soot and clouds: P. M. Forster and others, https://doi.org/10.5194/essd-18-3889-2026, data, https://doi.org/10.5281/zenodo.20499280, CC BY 4.0
+- Changes: rounded; the futures are shown as the warming that the model gives for them; what is not a gas of the game is one series a set.
+
+## Sea and storm floods of the strategy game
+
+- Files: `assets/data/game-sea.json`, `assets/js/game/storms.js`, `assets/img/game/world/rise.*`, `assets/img/game/globe.*`
+- Shown in: `game.html`
+- Heights of the land: EU-DEM, as for the map (produced using Copernicus data and information funded by the European Union)
+- Positions of the places: GeoNames, https://www.geonames.org, CC BY 4.0
+- Heights of the water in the storm floods: single measured values, each with its source on the page
+- Globe: Blue Marble Next Generation, NASA Earth Observatory, https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/
+- Changes: for every cell of the map the lowest height of the sea at which water reaches it from the coast, without dikes; land under water counted by area. The clouds of the globe are drawn by a program.
+
 ## Map of the strategy game
 
 - Files: `assets/img/game/map*`, `assets/img/game/home-*`, `assets/js/game/map.js`, `assets/img/og/game.jpg`, `assets/img/xs/page-game.*`, and in `assets/js/game/data.js` the area, the farm land, the forest, the streams and the wind of the 13 areas

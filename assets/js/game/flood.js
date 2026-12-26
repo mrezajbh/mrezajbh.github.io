@@ -135,6 +135,6 @@ export function openFlood(o){
   field1.addEventListener("pointerdown",x=>{const b=x.target.closest(".df-k");if(b&&phase==="run"){x.preventDefault();b.focus({preventScroll:true});send(+b.dataset.i)}});field1.addEventListener("click",x=>{const b=x.target.closest(".df-k");if(b&&phase==="run"&&x.detail===0)send(+b.dataset.i)});
   const key=x=>{if(x.key==="Escape"){x.preventDefault();x.stopPropagation();phase==="run"?ask():back()}else if(phase==="run"&&/^[1-9]$/.test(x.key)&&F.P[x.key-1]){x.preventDefault();x.stopPropagation();send(x.key-1)}};addEventListener("keydown",key,true);
   function back(){if(gone)return;gone=true;grow.disconnect();cancelAnimationFrame(raf);clearTimeout(note);removeEventListener("keydown",key,true);sound.gale&&sound.gale(0);const m=map();if(m)m.rise.to(0,{quick:4}).catch(()=>{});e.remove();over.remove();field1.remove();app.classList.remove("df-run","df");o.back(result)}
-  const grow=new ResizeObserver(()=>{o.pad(free(app,e));still=0});ask();grow.observe(e);o.see(F.P.map(x=>[x.x,x.y]));raf=requestAnimationFrame(loop);
+  const grow=new ResizeObserver(()=>{o.pad(free(app,e));still=0});ask();q("h2").focus({preventScroll:true});grow.observe(e);o.see(F.P.map(x=>[x.x,x.y]));raf=requestAnimationFrame(loop);
   return{el:e,back,begin,get phase(){return phase},get game(){return F},send,finish};
 }

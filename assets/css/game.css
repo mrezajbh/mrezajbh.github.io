@@ -643,3 +643,5 @@ html.gm-play,html.gm-play body{overflow:hidden}
 @media(max-width:759px){.g-go>.g-nq{flex:1 1 100%}}
 @media(min-width:760px) and (min-height:700px){.g-nq{position:absolute;right:0;top:28px;display:block;width:300px;padding:7px 7px 12px;border:0;border-radius:16px;background:#fff;color:#14171c;box-shadow:0 14px 34px rgba(5,16,28,.36);transition:transform .2s}.g-nq img{width:100%;height:auto;aspect-ratio:2/1;border-radius:10px}.g-nq span{display:block;padding:9px 7px 0}.g-nq small{color:#4a5260}.g-nq b{font-size:18px}.g-nq:hover{transform:translateY(-3px)}}
 @media(prefers-reduced-motion:reduce){.g-nq{transition:none}}
+/* the findings of the control room: 52 weeks as columns, and the wind that nobody wanted */
+.gl-fs path.po{--c:var(--g3)}.gl-fs path.ha{--c:var(--s1)}.gl-fs .k{display:block;font-size:13px;line-height:1.5;margin-top:3px}.gl-fs .k i{display:inline-block;width:10px;height:10px;border-radius:3px;margin:0 6px 0 0;background:var(--s1)}.gl-fs .k .po{background:var(--g3)}.gl-fs .k>span{display:inline-block;margin-right:12px}.gl-fs{margin-bottom:18px}.gl-ws tbody tr:nth-child(odd)>*{padding-top:9px}

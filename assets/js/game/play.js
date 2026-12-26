@@ -115,7 +115,7 @@ export function createPlay(o){
     if(running()){L.tick(dt*speed*(dock.busy||dock.armed||!card.hidden?SLOW:1)/SEC,1);if(over)return;team.tick(L.year)}if(mis&&!mis.end){judge();const S=mis.x.steps;if(S?mis.step>=S.length:mis.m.done)ending("won");else if(mis.years>=(S?S[mis.step][0]:mis.x.years)-1e-6)ending(S&&mis.step?"won":"lost")}{const ice=icy(L.S);stage.season((L.y/10+(ice?.84:.09))%1,ice)}team.frame(t);
     if(sync()){textAt=0;mapAt=Math.min(mapAt,t-900)}
     if(!calm()||t-slowAt>900){slowAt=t;crews();stones()}if(t-textAt>240){textAt=t;text()}if(t-mapAt>1200){mapAt=t;picture()}if(tips&&t>tipAt)hint(t);if(t>dueAt&&due>0&&!dlg.open&&!dock.busy&&!dock.armed&&!pressed){dueAt=Infinity;win("gifts")}
-    if(running()&&!dock.busy&&!dock.armed&&!pressed&&dueAt===Infinity)surge();
+    if(running()&&!dock.busy&&!dock.armed&&!pressed&&dueAt===Infinity){surge();lever(t)}
   }
   // ---------- the storm floods of 1872 and 2023 come on their day (flood.js): the clock stands still, and the player can defend the coast. Rules of the game: each place that holds brings a heart;
   // where a dike breaks, everything that is in work in that town waits for half a year. Who lets the storm pass is hit everywhere, as it was in those days
@@ -127,6 +127,17 @@ export function createPlay(o){
       won:r=>r.held?`${D.tok("heart")}<span><b>${r.held} heart${r.held>1?"s":""}</b> from ${r.held>1?"the places":"the place"} that you saved.${waits(hit(r))}</span>`:`<span>The coast is under water.${waits(hit(r))}</span>`,
       back(r){if(gone||over||L!==l)return;const H=hit(r),n=l.halt(H,.5);textAt=0;pads();if(r&&r.held)setTimeout(()=>{if(!gone&&L===l)team.give(a,r.held)},calm()?0:500);
         tell(r?`${D.tok(r.held?"heart":"cloud")}<span><b>${r.held===r.of?"The whole coast held.":`${r.held} of ${r.of} places held.`}</b>${n?` ${n} work${n>1?"s":""} in the flooded towns wait for half a year.`:" The clock runs again."}</span>`:`${D.tok("cloud")}<span><b>The storm has passed.</b> ${n?`${n} work${n>1?"s":""} on the flooded coasts wait for half a year.`:"Your towns begin to clean up."}</span>`,4200,r&&r.stars?"gold":"")}});
+  }
+  // two hard weeks (control.js) for a Denmark that has electrolysers: the clock stands still, and the player can run the country by hand, with the hours of the real year 2025. The first one comes when
+  // a new year has begun, the other eight years later or more. Rule of the game: each star brings two hearts, as thanks for the light
+  const WEEKS={hard:"A hard week is coming, a real one of the year 2025. Power is short here and dear abroad.",wild:"A wild week is coming, a real one of the year 2025. Wind and sun rise and fall all the time."},THANKS=2,CELLS=2;let leverAt=0;
+  const cells=()=>[K.electro,K.soec].reduce((x,k)=>x+ALL.reduce((y,a)=>y+E.standing(L.S,k,a,L.S.t)+Math.max(0,L.P.n[k*A+a])*E.unitOf(k,a,L.S.t),0),0);        // GW that take power
+  function lever(t){
+    if(t-leverAt<600)return;leverAt=t;const Y=now(),f=Y%1,l=L;if(mis||over||Y<2025||f<.1||f>.75||get("game1-storms","1")==="0"||app.classList.contains("insea"))return;
+    const id=!came.hard?"hard":!came.wild&&Y>=came.hard+8&&f>=.27?"wild":"";if(!id||cells()<CELLS)return;came[id]=Y;
+    o.control(id,{own:()=>running()&&!dock.busy&&!dock.armed&&!pressed,pass:"Leave it to the autopilot",home:"Back to your game",ask:`<p class="df-sp cr-sp">${F.face("engineer","talk")}<span>“${WEEKS[id]} Take the lever and keep the light on.”<small>Your engineer</small></span></p>`,
+      won:r=>r.stars?`${D.tok("heart")}<span><b>${r.stars*THANKS} hearts</b> from towns that never sat in the dark.</span>`:"<span>No hearts this time. The autopilot runs the other weeks of the year.</span>",
+      back(r){if(gone||over||L!==l)return;textAt=0;pads();if(r&&r.stars){setTimeout(()=>{if(!gone&&L===l)team.give(11,r.stars*THANKS)},calm()?0:500);tell(`${D.tok("heart")}<span><b>A week well run.</b> ${r.saved>.05?`You saved ${r.saved.toFixed(1)} million € against the autopilot. `:""}The light stayed on.</span>`,4600,"gold")}}}).then(r=>{if(r==="later"&&!gone&&L===l)came[id]=0});
   }
   const ROAD=(a,b)=>{const r=Math.min(L.S.r[a],L.S.r[b]);return r>=2?2:r};
   function crews(){if(!stage.map?.crews)return;const Y=now();stage.map.crews(L.crews.map(c=>({id:c.id,a:c.from,b:c.state==="go"?c.to:c.at,f:c.state==="go"?Math.min(1,(Y-c.t0)/Math.max(1e-6,c.t1-c.t0)):1,state:c.state==="wait"?"idle":c.state,kind:c.state==="go"?ROAD(c.from,c.to):0,site:c.job&&c.job.p.k==="n"?dock.key(c.job.p)+c.job.a+".":""})))}
@@ -400,7 +411,7 @@ export function createPlay(o){
       if(k==="Escape"){if(dock.armed)dock.DO.unarm();else if(!card.hidden&&pick<0)see(-1);else if(street.at>=0)rise();return true}return false;
     },
     stop(){gone=true;stage.season(-1);sound.quiet();room.disconnect();dlg.removeEventListener("close",closed);scene(false);dock.el.removeEventListener("click",flip,true);cancelAnimationFrame(raf);clearTimeout(till);clearTimeout(ceremony.t);if(worker&&worker!=="page")worker.terminate();stage.map?.crews?.(null);street.leave();troupe.hide();clearTimeout(falls);o.dark(lamp);stage.map?.realm?.(null);dock.hide();dock.tab="power";stage.below(null);stage.mark(-1);g.join=g.guest=g.walk=g.calls=null;team.end();all.remove();app.classList.remove("live","lie","opn","pick","paused","mis");app.style.removeProperty("--lw");removeEventListener("pointerup",up);removeEventListener("pointercancel",up);app.removeEventListener("pointerdown",down,true)},
-    open,get L(){return L},get over(){return over},get mission(){return mis?mis.x.id:""},rows,get paused(){return paused},set paused(x){paused=x}};
+    open,paint:()=>repaint(true),get L(){return L},get over(){return over},get mission(){return mis?mis.x.id:""},rows,get paused(){return paused},set paused(x){paused=x}};
   const quick=p=>{const a=ALL.find(a=>L.land[a]&&helps(a,p,KINDS));return a===undefined?"":` ${D.gem(a)}`};
   const W2=(p,size)=>api.amount(p,size);api.amount=(p,size)=>o.amount(p.v,B.dose(p.v,size)).replace(/ of (heat|straw).*/,"");
   const down=()=>{pressed=true},up=()=>{pressed=false};app.addEventListener("pointerdown",down,true);addEventListener("pointerup",up);addEventListener("pointercancel",up);

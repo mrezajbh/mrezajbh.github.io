@@ -34,7 +34,7 @@ const calm=()=>matchMedia("(prefers-reduced-motion:reduce)").matches,dark=()=>ro
 const year=t=>1850+10*t,story=()=>g.mode==="story",say=x=>{q("#g-say").textContent=x},panelEl=q(".g-panel"),box=q(".g-pc"),dlg=q(".g-dlg");
 try{if(localStorage.getItem("game1-view")==="list")g.view="list"}catch(e){}
 const plain=()=>{try{return localStorage.getItem("game1-map")==="still"}catch(e){return false}};
-const stage=createStage(q(".g-stage"),{calm,night:dark(),flat:plain(),onPick:(i,x,y)=>{if(!dock.tap(i,x,y))touch(i)},onHover:(i,x,y)=>dock.hover(i,x,y),onHero:id=>clock&&clock.hero(id),onFolk:x=>clock&&clock.folk(x),onLive:()=>{pads();if(inside)world(0)}});
+const stage=createStage(q(".g-stage"),{calm,night:dark(),flat:plain(),onPick:(i,x,y)=>{if(!dock.tap(i,x,y))touch(i)},onHover:(i,x,y)=>dock.hover(i,x,y),onHero:id=>clock&&clock.hero(id),onFolk:x=>clock&&clock.folk(x),onLive:()=>{if(app.dataset.phase==="sea")return;pads();if(inside)world(0)}});
 let clock=null;                                                    // the game by the clock while it runs (play.js)
 const onMap=()=>g.phase==="plan"&&g.view==="map",dock=createDock({app,stage,small,calm,live:()=>clock&&clock.L?clock:null,say:x=>say(x),change:(f,p,a)=>clock?clock.change(f,p,a):change(f),ready:()=>clock?clock.ready():onMap()&&!busy,placed:p=>clock?clock.placed(p):coach.see(p.k==="crew"?"crew":"change"),onTake:()=>{if(clock)return;if(g.auto){pilot.stop(true);mates.stop();save();panel()}if(small())lift("peek")},onShelf:()=>signs(),onWords:x=>{if(x!==low){low=x;app.classList.toggle("wds",x);if(small())pads(true)}}});
 const note1=document.createElement("button");note1.type="button";note1.className="g-note";note1.dataset.do="sheet";note1.dataset.f="note";note1.hidden=true;app.append(note1);
@@ -115,8 +115,8 @@ function enter(){
   past();stage.free(true);stage.live();
 }
 function leave(){
-  if(!inside)return;if(coast){coast.back();return}if(seas){const x=seas;seas=null;x.back();return}inside=false;halt1();clearTimeout(g.timer);g.watch=0;pilot.stop(true);mates.stop();quiet();if(dlg.open)dlg.close();root.classList.remove("gm-play");app.classList.remove("play");for(const e of others())e.inert=false;delete app.dataset.phase;
-  g.phase="intro";box.innerHTML="";stage.free(false);stage.home();pads();hero();scrollTo(0,0);if(/^#(g=|world-|mission-|lab|earth|flood)/.test(location.hash))history.replaceState(null,"",location.pathname);q(".g-hero .btn")?.focus({preventScroll:true});
+  if(!inside)return;if(coast){coast.back();return}if(room1){room1.back();return}if(seas){const x=seas;seas=null;x.back();return}inside=false;halt1();clearTimeout(g.timer);g.watch=0;pilot.stop(true);mates.stop();quiet();if(dlg.open)dlg.close();root.classList.remove("gm-play");app.classList.remove("play");for(const e of others())e.inert=false;delete app.dataset.phase;
+  g.phase="intro";box.innerHTML="";stage.free(false);stage.home();pads();hero();scrollTo(0,0);if(/^#(g=|world-|mission-|lab|earth|flood|control)/.test(location.hash))history.replaceState(null,"",location.pathname);q(".g-hero .btn")?.focus({preventScroll:true});
 }
 if(history.state&&history.state.gm)history.replaceState(null,"");
 addEventListener("popstate",()=>{if(inside&&!(history.state&&history.state.gm))leave()});
@@ -136,7 +136,7 @@ let kit=null;const halt1=()=>{const c=clock;clock=null;c&&c.stop()};
 const bring=()=>kit=kit||Promise.all([import("./play.js"),new Promise(ok=>{const l=document.createElement("link");l.rel="stylesheet";l.href="assets/css/live.css";l.onload=l.onerror=ok;document.head.append(l)})]).then(x=>x[0]).catch(e=>{kit=null;throw e});
 async function live(x){
   shut();wipe({mode:"live"});g.view="map";g.phase=app.dataset.phase="live";enter();box.innerHTML="";note1.hidden=heads.hidden=doors.hidden=q(".g-out").hidden=true;app.classList.remove("seen");tipOf=-1;dock.hide();mates.stop();waits.length=0;stage.home();const my=++film;let P;try{P=await bring()}catch(e){say("The page did not arrive.");leave();return}if(!inside||my!==film)return;
-  clock=P.createPlay({app,stage,dock,small,calm,dlg,shut,show,dark:x=>{stage.night(x);nightButton()},say:x=>say(x),sound:()=>DO.sound(),lab:v=>lab(v),flood:(id,x)=>flood(id,x),amount,medals,medal:k=>V.won1(k),why:v=>DO.why(v),chart:(k,el)=>k==="power"&&g.power.length&&powerChart(el),finish:()=>{halt1();finish()},saved:()=>!!Store.load(),council:who=>{if(asked!==g.S.t)council([g.opt]);return own(who).then(x=>x.plan)},
+  clock=P.createPlay({app,stage,dock,small,calm,dlg,shut,show,dark:x=>{stage.night(x);nightButton()},say:x=>say(x),sound:()=>DO.sound(),lab:v=>lab(v),flood:(id,x)=>flood(id,x),control:(w,x)=>control(w,x),amount,medals,medal:k=>V.won1(k),why:v=>DO.why(v),chart:(k,el)=>k==="power"&&g.power.length&&powerChart(el),finish:()=>{halt1();finish()},saved:()=>!!Store.load(),council:who=>{if(asked!==g.S.t)council([g.opt]);return own(who).then(x=>x.plan)},
     save:l=>Store.keep(g.S.t<N&&g.turns.length?{g:text(),m:"live",o:"",l}:null)});clock.open(x);
 }
 const wipe=o=>{halt1();clearTimeout(g.timer);quiet();Object.assign(g,{S:E.start(o.world||0),P:null,R:null,last:null,turns:[],said:[],power:[],gas:[],stars:[],facts:[],won:{},fresh:[],was:null,early1:false,race:null,wish:[],at:-1,tab:"homes",watch:0,sent:false,shown:false,script:null,opt:-1,who:"",mine:null,adv:{},auto:"",hand:{},...o});asked=-1;V.rest();M.calmDown();pilot.show()};
@@ -205,7 +205,7 @@ function change(f,kept){g.undo.push([copyP(g.P),g.helped]);if(g.undo.length>60)g
 function pick(i){g.at=i;q(".g-out").hidden=i<0;i<0?stage.home():stage.select(i);if(i>=0&&small()&&sheet==="full")lift("half");draw()}
 let tipOf=-1;
 function touch(i){                                              // a click on the map: plan the town alone, or just say how it lives
-  if(seas||coast)return;
+  if(seas||coast||room1)return;
   if(clock){clock.touch(i);return}
   if(dock.armed){dock.tap(i);return}if(onMap()&&(busy||g.auto))return;
   if(g.phase==="plan"){pick(i<0||i===g.at?-1:i);return}
@@ -277,10 +277,10 @@ async function earth(){
   }catch(e){console.warn(e);earths=null;if(n===bookN)show('<h2 tabindex="-1" data-f="head">The Earth of your Denmark</h2><p>It did not arrive. Please try again.</p>',"how")}clearTimeout(late);
 }
 // the sea on the map (sea.js): all other things of the game are out of sight and its clock stands still, until one goes back. Without a game the map shows the real Denmark of a decade
-let seas=null,coast=null;
+let seas=null,coast=null,room1=null,hours=null;
 const under=t=>{if(!inside){enter();app.dataset.phase="sea";let s=E.start(0);while(s.t<=t)s=E.step(s,L.history(s));stage.show({s,t:s.t-1,R:s.last},0)}app.classList.add("insea")},up=was=>{app.classList.remove("insea");if(!was)leave();else if(clock){clock.whole();pads()}else{pads();stage.home()}};
 async function sea(deg=null,tide=null){
-  if(seas||coast)return;const was=inside,again=dlg.open;shut();let M;try{[M]=await Promise.all([import("./sea.js"),styles("earth")])}catch(e){say("The page did not arrive.");return}if(seas)return;
+  if(seas||coast||room1)return;const was=inside,again=dlg.open;shut();let M;try{[M]=await Promise.all([import("./sea.js"),styles("earth")])}catch(e){say("The page did not arrive.");return}if(seas)return;
   under(L.LASTREAL);const pad=({r,b})=>stage.pad({l:0,r,t:16,b},true);
   seas=M.openSea({app,stage,calm,deg,tide,say,pad,play:(id,own)=>flood(id,{own}),see:l=>l?stage.frame(l):stage.home(),back(){seas=null;up(was);if(again)earth()}});
   const m=await stage.live();if(!seas)return;if(m.flat){seas.back();show('<h2 tabindex="-1" data-f="head">The sea on the map</h2><p>It needs the living map in 3D, which this browser does not show.</p>',"how");return}
@@ -288,9 +288,23 @@ async function sea(deg=null,tide=null){
 }
 // a storm flood of the past comes, and the player defends the coast (flood.js). x: {own: the sea of the player's Earth, ask, home, won: what it brings in the game by the clock, back}
 async function flood(id,x={}){
-  if(coast)return;const was=inside;shut();let M;try{[M]=await Promise.all([import("./flood.js"),styles("earth")])}catch(e){say("The page did not arrive.");return}if(coast||!M.PLAYS[id])return;
+  if(coast||room1)return;const was=inside;shut();let M;try{[M]=await Promise.all([import("./flood.js"),styles("earth")])}catch(e){say("The page did not arrive.");return}if(coast||!M.PLAYS[id])return;
   under(id==="1872"?2:L.LASTREAL);if(seas)seas.hide(true);stage.stop(false);
   coast=M.openFlood({app,stage,id,calm,say,own:x.own||null,sea:x.sea||0,ask:x.ask,won:x.won,home:x.home,pass:x.pass,pad:({r,b})=>stage.pad({l:10,r:r+10,t:Math.min(96,app.clientHeight*.13),b},true),see:l=>stage.frame(l),back(r){coast=null;if(seas)seas.hide(false);else up(was);x.back&&x.back(r)}});await stage.live();
+}
+// the control room (control.js): a hard week of 2025, hour by hour, over the Denmark of the player, the best one that was found, or the real one (lands.js).
+// week: hard or wild. x: {ask, home, pass, won: what it brings in the game by the clock, back, own: only the player's Denmark, and only while this says that nothing else is going on}
+async function control(week="",x={}){
+  if(seas||coast||room1)return;const was=inside;if(!x.own)shut();let M,N,J;
+  try{hours=hours||fetch("assets/data/game-hours.json").then(r=>{if(!r.ok)throw new Error(r.status);return r.json()});[M,N,J]=await Promise.all([import("./control.js"),import("./lands.js"),hours,styles("earth"),styles("control")])}catch(e){hours=null;say("The page did not arrive.");return}if(seas||coast||room1)return;
+  // the player's own Denmark: the plan that is open in the game by the clock, or the last decade of a game
+  const L1=clock&&clock.L,left=!inside&&(Store.load()||Store.mine()[0]),T=L1?"":inside?g.turns.length?text():"":left?left.g:"";let own=null;
+  try{if(L1&&!clock.over)own=L1.S.t>=N.FIRST?N.grid(L1.S,L1.P):null;else if(T&&C.split(T).turns.length>N.FIRST)own=N.played(T)}catch(e){console.warn(e)}if(!N.fit(own))own=null;if(x.own){if(!own)return"no";if(!x.own())return"later"}
+  const Y=t=>`Denmark of the ${year(t)}s`,all=[...(own?[{id:"you",n:inside&&!L1&&g.shown?"This Denmark":"Your Denmark",s:`the ${year(own.t)}s`,make:()=>own}]:[]),...(was&&own?[]:[{id:"best",n:"Best plan found",s:Y(19),make:()=>N.played(N.BEST)},{id:"real",n:"The real one",s:Y(N.TODAY),make:()=>N.real()}])];
+  if(!inside){enter();app.dataset.phase="sea"}app.classList.add("insea");stage.stop(false);
+  room1=M.openControl({app,stage,calm,say,J,lands:all,week,people:t=>E.PEOPLE.map(p=>p[t]),ask:x.ask,won:x.won,home:x.home,pass:x.pass,pad:({r,b})=>{stage.pad({l:6,r:r+6,t:Math.min(70,app.clientHeight*.08),b},true);stage.home()},
+    show(d){if(!(was&&own))stage.show({s:d.S,t:d.t,R:d.S.last},0)},season:h=>{if(!clock)stage.season(((h/24-78)/365+1)%1)},
+    back(r){room1=null;if(!clock)stage.season(-1);if(was&&!own)clock?clock.paint():world(0);up(was);x.back&&x.back(r)}});await stage.live();if(room1){stage.home();room1.again()}
 }
 dlg.addEventListener("close",()=>{bookN++;back="";if(trying){trying.gone();trying=null;q(".g-dc",dlg).innerHTML=""}if(/^#(world-|lab|earth)/.test(location.hash))history.replaceState(null,"",location.pathname)});  // the same link opens the page of the world or the experiment again
 dlg.addEventListener("click",e=>{if(e.target===dlg)dlg.close()});
@@ -304,7 +318,7 @@ const DO={
   // the game by the clock: live = a new game from a decade; lv = everything that its bars and windows do
   live:(v,b)=>live({from:+v||0,world:+(b&&b.dataset.w)||0}),lv:v=>clock&&clock.act(v),
   // the missions: the list of them (quest.js), and one of them by its name
-  earth:()=>earth(),sea:()=>sea(),flood:v=>flood(v),lab:v=>lab(v),missions:()=>room("mis",put=>import("./quest.js").then(m=>put(m.list(clock&&clock.mission)))),mission:v=>live({mission:v}),
+  earth:()=>earth(),sea:()=>sea(),flood:v=>flood(v),control:v=>control(v),lab:v=>lab(v),missions:()=>room("mis",put=>import("./quest.js").then(m=>put(m.list(clock&&clock.mission)))),mission:v=>live({mission:v}),
   resume:()=>{const k=Store.load();k.m==="live"&&k.l?live({save:k}):resume(k.g,false,k)},watch:()=>{shut();watch(null)},film:()=>watch(g.turns.slice(),g.S.world),
   close:()=>{if(history.state&&history.state.gm)history.back();else leave()},shut,
   sound:()=>{sound.set(!sound.on);soundButton();const b=q(".g-snd",dlg);if(b)b.innerHTML=V.loud();say(sound.on?"Sound on.":"Sound off.")},menu:()=>show(V.menu(plain()),"menu"),chest:()=>show(V.chest(),"chest"),how,desk,read:v=>show(V.old(+v),"read"),why:v=>{show(V.why(v),"why");const el=q(".g-chs",dlg);if(g.S.log.length||v==="town")WHY[v](el)},
@@ -354,7 +368,7 @@ app.addEventListener("keydown",e=>{
   if(e.key==="Escape"&&inside&&!dlg.open){if(g.auto)pilot.stop();else if(dock.armed)dock.DO.unarm();else if(g.seen)see("");else if(g.phase==="plan"&&g.at>=0)pick(-1);else if(tipOf>=0)touch(tipOf);return}if(!d||!(t||r))return;e.preventDefault();
   if(t&&t.dataset.do==="shelf"){const l=B.TABKEYS,n=l[(l.indexOf(dock.tab)+d+l.length)%l.length];DO.shelf(n);q(`[data-f="sh${n}"]`)?.focus()}else if(t){const i=V.TABKEYS.indexOf(g.tab),n=V.TABKEYS[(i+d+V.TABKEYS.length)%V.TABKEYS.length];DO.tab(n);q(`[data-f="tab${n}"]`)?.focus()}else{const o=r.parentElement,l=o.children,n=([...l].indexOf(r)+d+l.length)%l.length;if(r.dataset.do==="figure")DO.figure(n);l[n].focus()}
 });
-addEventListener("keydown",e=>{if(clock&&inside&&!seas&&!coast&&e.target===document.body)clock.key(e)});          // after a touch of the map nothing has the focus
+addEventListener("keydown",e=>{if(clock&&inside&&!seas&&!coast&&!room1&&e.target===document.body)clock.key(e)});          // after a touch of the map nothing has the focus
 const soundButton=()=>{const b=q('.g-mapb [data-do="sound"]');if(!b)return;b.hidden=!sound.can;b.innerHTML=ic(sound.on?"loud":"mute",20);b.setAttribute("aria-pressed",sound.on);b.setAttribute("aria-label",b.title=sound.on?"Switch the sound off":"Switch the sound on")};
 const nightButton=()=>{app.classList.toggle("dim",stage.dark);const b=q('.g-mapb [data-do="night"]');b.innerHTML=ic(stage.dark?"sun":"moon",20);b.setAttribute("aria-label",stage.dark?"Show the map by day":"Show the map by night");b.title=b.getAttribute("aria-label")};
 const theme=()=>{if(clock)return;stage.night(dark());nightButton();if(inside)panel()};addEventListener("themechange",theme);matchMedia("(prefers-color-scheme: dark)").addEventListener("change",theme);
@@ -395,5 +409,5 @@ const m=/^#g=([A-Za-z0-9_.~-]+)$/.exec(location.hash);if(m)try{resume(m[1],true)
 const toWorld=()=>{const x=/^#world-([a-z]+)$/.exec(location.hash),w=x?WORLDS.findIndex(y=>y.id===x[1]):-1;if(w>=0&&!inside)DO.world(w)};addEventListener("hashchange",toWorld);toWorld();
 // a link to the laboratory, to one experiment or to the Earth: game.html#lab, game.html#lab-steam, game.html#earth
 // a link to a mission opens it: game.html#mission-rails
-const toLab=()=>{const x=/^#lab(?:-([a-z]+))?$/.exec(location.hash);if(x&&!inside)lab(x[1]||"");else if(location.hash==="#earth"&&!inside)earth();else{const y=/^#flood-(1872|2023)$/.exec(location.hash);if(y&&!inside)flood(y[1])}};addEventListener("hashchange",toLab);toLab();
+const toLab=()=>{const x=/^#lab(?:-([a-z]+))?$/.exec(location.hash);if(x&&!inside)lab(x[1]||"");else if(location.hash==="#earth"&&!inside)earth();else{const y=/^#flood-(1872|2023)$/.exec(location.hash);if(y&&!inside)flood(y[1]);const z=/^#control(?:-(hard|wild))?$/.exec(location.hash);if(z&&!inside)control(z[1])}};addEventListener("hashchange",toLab);toLab();
 const toMission=()=>{const x=/^#mission-([a-z]+)$/.exec(location.hash);if(x&&!inside)import("./missions.js").then(m=>{if(m.BY[x[1]]&&!inside)DO.mission(x[1])}).catch(()=>{})};addEventListener("hashchange",toMission);toMission();
