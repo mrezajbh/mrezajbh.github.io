@@ -148,6 +148,16 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 - Licence of the data of Energinet: "Conditions for use of Danish public-sector data", https://www.energidataservice.dk/Conditions_for_use_of_Danish_public_sector_data-License_for_use_of_data_in_ED.pdf
 - Changes: wind and sun as parts of the capacity of the month, use and need of heat as parts of the mean of the year, prices as a mean of the zones by the capacity of today's cables, temperature as a mean of 13 places by their people. Every series has 256 levels. Hours without a forecast show what really came. The page brings each forecast to the same energy in the year as what really came.
 
+## Numbers in the laboratory of the strategy game
+
+- Files: `assets/js/game/lab/e-farm.js`, `e-torch.js`, `e-sun.js`, `e-pile.js`
+- Shown in: `game.html` (wind farm, plasma torch, solar cell, first reactor)
+- Wind farm: power and thrust of the Vestas V80 and the winds of a year at Horns Rev in twelve sectors, from PyWake 2.6.20 (DTU Wind and Energy Systems, https://pypi.org/project/py-wake/), MIT licence
+- Plasma torch: coefficients for the heat of the gases by B. J. McBride, S. Gordon and M. A. Reno, NASA TM-4513, October 1993, https://ntrs.nasa.gov/citations/19940013151, and four reactions of GRI-Mech 3.0, both as they come with Cantera 3.2.0 (https://pypi.org/project/cantera/), BSD 3-clause licence
+- Solar cell: reference spectrum ASTM G173-03 (global tilt), as it comes with pvlib 0.16.2 (https://pypi.org/project/pvlib/), BSD 3-clause licence
+- Reactor: shares and decay of the late neutrons from the reactor course of TU Dresden, warmth and bubbles from Remley and others, Geneva paper P/1079 (1958); links stand beside the experiment
+- Changes: the spectrum is summed over steps of 10 nm (100 nm in the far infrared), and the reactions are written with their reverse rates from the balance
+
 ## Climate model of the strategy game
 
 - File: `assets/data/game-climate.json`, read by `assets/js/game/climate.js`

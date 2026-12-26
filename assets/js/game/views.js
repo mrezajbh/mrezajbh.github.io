@@ -285,7 +285,7 @@ export const menu=still=>`<h2 tabindex="-1" data-f="head">Menu</h2><div class="g
 ${sound.can?`<button type="button" class="g-b g-snd" data-do="sound" data-f="snd">${loud()}</button>`:""}
 <button type="button" class="g-b" data-do="medals" data-f="medals3">${ic("medal",18)}Your medals: ${owned()} of ${KEYS.length}</button>
 <button type="button" class="g-b" data-do="missions" data-f="mmis">Missions, and five questions of science</button>
-<button type="button" class="g-b" data-do="lab" data-v="" data-f="mlab">The laboratory: six experiments with your own hands</button>
+<button type="button" class="g-b" data-do="lab" data-v="" data-f="mlab">The laboratory: ten experiments with your own hands</button>
 <button type="button" class="g-b" data-do="control" data-v="" data-f="mcon">The control room: run a hard week of Denmark</button>
 <button type="button" class="g-b" data-do="earth" data-f="mear">The Earth of your Denmark, and the sea on the map</button>
 <button type="button" class="g-b" data-do="live" data-v="0">New game in real time from 1850</button>

@@ -1,8 +1,9 @@
 // The texts of the laboratory. Facts have their source in the list below them; each source was opened before it was named here. Everything that is computed comes from physics.js and bench.js.
 import * as P from "./physics.js";
 import {ROUNDS,WEEKBEST,HABER,made} from "./bench.js";
+import {MORE} from "./words2.js";
 const f=(x,n=1)=>x.toFixed(n),pc=(x,n=0)=>(100*x).toFixed(n),sub=(a,b)=>`<i>${a}</i><sub>${b}</sub>`;
-export const WORDS={
+export const WORDS={...MORE,
 wheel:{
   name:"The water wheel",ask:"Catch as much power from the stream as you can.",note:"Write it down",
   law:S=>{const l=S.last||{F:0,u:0,P:0,share:0};return[`<i>P</i> = <i>F</i> · <i>u</i> = ${f(l.F)} N × ${f(l.u,2)} m/s = <b>${f(l.P)} W</b>`,`The stream has <i>ṁ</i> · <i>g</i> · <i>H</i> = ${f(P.WHEEL.m,2)} kg/s × 9.81 m/s² × ${f(P.WHEEL.H,2)} m = ${f(P.wheel(0,1).all)} W. You caught ${pc(l.share)}%.`]},

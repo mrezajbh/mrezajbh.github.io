@@ -21,7 +21,7 @@ export const MATS={
   iron:["#2b2f33",.15,.5,PAINT,1],green:["#1e4a3a",0,.34,PAINT,1],red:["#8e2a1f",0,.36,PAINT,1],blue:["#1f4568",0,.36,PAINT,1],cream:["#e6dcc3",0,.45,PAINT,1],grey:["#7d868c",0,.42,PAINT,1],white:["#eef0ee",0,.38,PAINT,1],black:["#17191b",0,.38,PAINT,1],
   steel:["#c3c8cc",1,.24,TURNED,1],brass:["#d9a94a",1,.26,TURNED,1],copper:["#d5784f",1,.28,TURNED,1],lead:["#8d9499",1,.5,PAINT,1],
   stone:["#a39c90",0,.9,STONE,1],brick:["#9a4a35",0,.88,BRICK,1],cloth:["#e9e0cb",0,.95,CLOTH,1],leather:["#5a3a22",0,.62,CLOTH,2.2],paper:["#f4ead2",0,.9,DIAL,1],felt:["#28513f",0,1,CLOTH,3],
-  glass:["#dff0ee",0,.04,GLASS,1],water:["#6fa6a4",0,.05,WATER,1],steam:["#ffffff",0,1,MIST,1],glow:["#ffb454",0,1,LIGHT,1],glow2:["#ffb454",0,1,LIGHT,2],glow3:["#ffb454",0,1,LIGHT,3],glow4:["#ffb454",0,1,LIGHT,4],glow5:["#ffb454",0,1,LIGHT,5],     // five lamps, each with its own strength (Rig.glow)
+  glass:["#dff0ee",0,.04,GLASS,1],water:["#6fa6a4",0,.05,WATER,1],sea:["#2f6f8c",0,.06,WATER,0],steam:["#ffffff",0,1,MIST,1],glow:["#ffb454",0,1,LIGHT,1],glow2:["#ffb454",0,1,LIGHT,2],glow3:["#ffb454",0,1,LIGHT,3],glow4:["#ffb454",0,1,LIGHT,4],glow5:["#ffb454",0,1,LIGHT,5],     // five lamps, each with its own strength (Rig.glow)
 };
 const NAMES=Object.keys(MATS),MID=Object.fromEntries(NAMES.map((n,i)=>[n,i])),CLEAR=new Set(NAMES.filter(n=>MATS[n][3]>=GLASS&&MATS[n][3]<LIGHT));
 // ---------- parts
@@ -117,7 +117,7 @@ const FG=`${HEAD}
 in vec3 vP,vN,vQ;flat in int vM;in vec3 vK;uniform vec4 A[32];uniform vec4 B[32];uniform vec3 E;uniform float t;uniform vec4 uMist;out vec4 f;${LIB}
 void main(){vec4 a=A[vM],b=B[vM];int kind=int(b.y+.5);vec3 e=normalize(E-vP),n=normalize(vN);if(dot(n,e)<0.)n=-n;
  if(kind==10){float v=max(dot(n,e),0.);float w=.72+.56*texture(uT,vQ.xy*.8+vec2(t*.05,-t*.13)).r;float al=uMist.a*smoothstep(0.,.9,v)*w;f=vec4(film(uMist.rgb*(.78+.4*max(dot(n,W),0.)))*al,al);return;}
- float w=0.;if(kind==9){vec2 u=vec2(vQ.x*1.1-t*vQ.z,vQ.y*2.2);vec2 h=texture(uT,u*.42).rg+texture(uT,u*1.1+.3).gb-1.;n=normalize(n+vec3(h*.42,0.)*(.35+min(1.,abs(vQ.z))*.65));w=smoothstep(.60,.92,texture(uT,vec2(vQ.x*.55-t*vQ.z*.8,vQ.y*1.4)).r+.16*abs(vQ.y-.5)*min(1.,abs(vQ.z)));}
+ float w=0.;if(kind==9){vec2 u=vec2(vQ.x*1.1-t*vQ.z,vQ.y*2.2);vec2 h=texture(uT,u*.42).rg+texture(uT,u*1.1+.3).gb-1.;n=normalize(n+vec3(h*.42,0.)*(.35+min(1.,abs(vQ.z))*.65));w=smoothstep(.60,.92,texture(uT,vec2(vQ.x*.55-t*vQ.z*.8,vQ.y*1.4)).r+.16*abs(vQ.y-.5)*min(1.,abs(vQ.z)));w*=b.z;}
  float nv=max(dot(n,e),0.),F=.03+.97*pow(1.-nv,5.);vec3 l=normalize(SUN+e),R=env(reflect(-e,n),kind==9?.10:.05);float sp=pow(max(dot(n,l),0.),kind==9?260.:700.);
  if(kind==9){float al=mix(.42,.82,F)+.40*w;al=min(al,.94);vec3 c=mix(a.rgb*(amb(n)*1.15+.10),vec3(.80,.85,.86)*(.55+.65*max(dot(n,SUN),0.)),w*.85)+R*F*1.05+vec3(3.,2.8,2.5)*sp;f=vec4(film(c)*al,al);}
  else{float al=clamp(F*.9+.055+.10*pow(1.-nv,2.),0.,1.);vec3 c=R*F+vec3(5.,4.7,4.2)*sp;float q=clamp(max(c.r,max(c.g,c.b)),0.,1.);f=vec4(film(c*1.15+a.rgb*.035),max(al*.8,q*.55));}}`;
@@ -162,6 +162,10 @@ export class Rig{
     return{E,r,u,m:new Float32Array([r[0]*sx,u[0]*sy,-f[0]*A,f[0],r[1]*sx,u[1]*sy,-f[1]*A,f[1],r[2]*sx,u[2]*sy,-f[2]*A,f[2],-dot(r,E)*sx,-dot(u,E)*sy,dot(f,E)*A+B,-dot(f,E)])}}
   // where a point of the bench is on the drawing surface: 0 to 1 from the left and from the top
   spot(p){const m=this.view(this.c.width||1,this.c.height||1).m,q=[0,1,3].map(i=>m[i]*p[0]+m[i+4]*p[1]+m[i+8]*p[2]+m[i+12]);return[q[0]/q[2]*.5+.5,.5-q[1]/q[2]*.5]}
+  // the other way: the point at the height z that lies under a place of the drawing surface
+  pick(u,v,z){const w=this.c.width||1,h=this.c.height||1,c=this.view(w,h),{x=0,y=0,z:z0=.8,half=1.4,d=9}=this.cam||{},f=unit(sub([x,y,z0],c.E)),a=(2*u-1)*half*w/h/d,b=(1-2*v)*half/d,q=[0,1,2].map(i=>f[i]+c.r[i]*a+c.u[i]*b);if(Math.abs(q[2])<1e-6)return null;const s=(z-c.E[2])/q[2];return s>0?[c.E[0]+q[0]*s,c.E[1]+q[1]*s,z]:null}
+  // another colour for a material of this machine
+  dye(n,r,g,b){const i=MID[n]*4;this.A[i]=r;this.A[i+1]=g;this.A[i+2]=b}
   // light from a direction as a picture of depths: m = square around the machine
   lamp(z,y0){const b=this.box,x=unit(cross(y0,z)),y=cross(z,x),c=[b.x,b.y,b.h*.32],r=b.r,D=b.r+b.h;return new Float32Array([x[0]/r,y[0]/r,-z[0]/D,0,x[1]/r,y[1]/r,-z[1]/D,0,x[2]/r,y[2]/r,-z[2]/D,0,-dot(x,c)/r,-dot(y,c)/r,dot(z,c)/D,1])}
   draw(){

@@ -1,6 +1,10 @@
-// The six experiments of the laboratory as rules of play: what can be moved, how the machine answers from moment to moment, what is measured, when a star is won. The equations stand in
+// The ten experiments of the laboratory as rules of play: what can be moved, how the machine answers from moment to moment, what is measured, when a star is won. The equations stand in
 // physics.js, the texts and sources in words.js, the machines that one sees in m-*.js. No page here, so the tests can play every experiment. The aims, the stars and the times are rules of the game.
 import * as P from "./physics.js";
+import {farm} from "./e-farm.js";
+import {torchX as torch} from "./e-torch.js";
+import {sun} from "./e-sun.js";
+import {pile} from "./e-pile.js";
 const PI=Math.PI,clamp=(x,a,b)=>Math.max(a,Math.min(b,x)),toward=(x,y,dt,tau)=>y+(x-y)*Math.exp(-dt/tau),f=(x,n=1)=>x.toFixed(n),pc=x=>Math.round(100*x);
 const best=(S,x)=>{S.top=Math.max(S.top||0,x)};
 // from marks on an axis to points of a curve
@@ -66,7 +70,7 @@ const START=.7,loadAt=(r,t)=>{let x=START;for(const[a,d]of ROUNDS[r].of)x+=d*cla
   },
   go(S,r=S.r){Object.assign(S,{r,t:0,f:50,pm:START,lever:START,log:[],lo:50,hi:50,run:true,dark:false,done:0})},
   live:S=>S.run?S.t/LONG:S.won[S.r],share:S=>S.top,
-  reads:S=>[["Beats a second",f(S.f,2),"Hz",S.run&&(S.f<49||S.f>51)],["Round",String(S.r+1),"of 3"]],ring:"of the round",
+  reads:S=>[["Beats a second",f(S.f,2),"Hz",S.run&&(S.f<49||S.f>51)],["Round",String(S.r+1),"of 3"]],ring:"of the round",busy:"Hold it!",dial:S=>S.run?`${Math.ceil(Math.max(0,LONG-S.t))} s`:S.won[S.r]?"✓":"–",
   hint(S){const r=ROUNDS[S.r];if(S.dark)return"Dark! Below 47.5 beats a second the power stations leave the grid to save themselves. Once more?";if(S.done>0)return S.won[S.r]?S.r<2?"Held! Not one lamp went out. Now with less swing in the machines: watch how fast the needle goes.":"Held, with hardly any swing in the machines! You looked ahead, that is the only way.":`Not dark, but outside the green band${S.lo<49?": below 49 whole districts are switched off to save the rest":""}. Once more?`;
     if(!S.run)return S.r===0?"Hold the needle at fifty. When the city takes more than you make, the big wheel slows down. The flags tell what is coming.":S.r===1?`Round two: the machines could feed the city from their swing for ${r.H} seconds, not for ${ROUNDS[0].H}.`:"Round three: only one and a half seconds of swing. Whoever waits for the needle is too late. Go with the flags!";
     const d=S.f-50;return d<-.45?"Too slow! More steam.":d>.45?"Too fast! Less steam.":Math.abs(d)<.15?"Steady. Keep an eye on the next flag.":"Careful, gently back."},
@@ -106,7 +110,7 @@ export const WEEKBEST=P.weekBest();const SPEED=56/45,cells={
   },
   go(S){Object.assign(S,cells.start(),{n:Math.max(1,S.n),top:S.top,run:true});S.t=0},
   live:S=>S.run?S.t/56:S.top,share:S=>S.top,
-  reads:S=>[["Hydrogen",f((S.kg||0)/1000,1),"tonnes"],["Load of a stack",S.on.length?String(pc(Math.min(1,S.load))):"0","%",S.run&&(S.alarm>0||S.on.length>0&&S.load<.26)]],ring:"of the best possible",
+  reads:S=>[["Hydrogen",f((S.kg||0)/1000,1),"tonnes"],["Load of a stack",S.on.length?String(pc(Math.min(1,S.load))):"0","%",S.run&&(S.alarm>0||S.on.length>0&&S.load<.26)]],ring:"of the best possible",busy:"The week is running",dial:S=>S.run?`day ${Math.min(7,Math.floor(S.t/8)+1)}`:S.top?`${Math.round(100*S.top)}%`:"–",
   hint(S){if(S.done&&!S.run)return S.top>=.97?"Hardly anybody could do better: you saw the wind coming.":S.top>=.93?"Very good! The rest lies in the calm hours: switch off just before they come, and on again early.":"A good week’s work. Look at the calm hours: there the alarm stopped you, or too few stacks were running.";
     if(!S.run)return"The wind of a real week is waiting. Each stack takes a tenth of the full wind, and none may fall below a fifth of its load. The line shows the forecast.";
     if(S.alarm>0)return"Alarm! Below a fifth of the load too much hydrogen gets into the oxygen. All stacks stop and must start cold.";const a=P.windAt(S.t+1.5)*10,n=S.on.length;if(n&&a/n<.24)return"The wind drops! Fewer stacks, quickly.";if(n&&S.load>1.02)return"More wind than your stacks can take. Switch more of them on.";if(!n)return P.windAt(S.t+.6)>.03?"There is wind again. Start some stacks.":"Calm. Nothing to do for a moment.";
@@ -139,5 +143,6 @@ const C0=273.15,haber={
 // kg of ammonia an hour from kmol made for each kmol of feed
 const FEED=P.LOOP.flow/P.molar(P.LOOP.feed);export const made=z=>z*FEED*P.LOOP.mass.nh3;
 
-export const X={wheel,steam,grid,rotor,cells,haber},ORDER=["wheel","steam","rotor","grid","haber","cells"];
+// the four experiments with their own equations (e-*.js) stand between the others in the order of their story
+export const X={wheel,steam,grid,rotor,cells,haber,farm,torch,sun,pile},ORDER=["wheel","steam","rotor","haber","pile","farm","grid","torch","cells","sun"];
 export const starsOf=(id,top)=>X[id].stars.filter(s=>top>=s-1e-9).length;

@@ -1,4 +1,4 @@
-// The laboratory of the game: the equations against printed values and laws of nature, the six experiments played by a program, the texts and their sources, the calls in the game by the clock.
+// The laboratory of the game: the equations against printed values and laws of nature, the first six experiments played by a program, the texts and their sources, the calls in the game by the clock.
 import test from "node:test";
 import assert from "node:assert/strict";
 import {existsSync,readFileSync,statSync} from "node:fs";
