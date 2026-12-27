@@ -381,7 +381,7 @@ export function createPlay(o){
     begin(){begin()},over(){finish()},...team.ACT,
     tip(v){if(v==="off"){tips=false;keep(TIPS,OFF);dock.gone()}else{const x=showing;did(shown);if(x&&v!=="no")api.act(x)}},sound(){if(!sound.on)o.sound()}};
   const api={night:x=>keep(NIGHT,x?1:0),
-    act(v){const[n,...x]=v.split(":");if(L||["begin","ages"].includes(n))ACT[n](...x)},
+    act(v){const[n,...x]=v.split(":");if(over&&n in team.ACT)return;if(L||["begin","ages"].includes(n))ACT[n](...x)},   // after the end the team rests, although a sign may still stand for a moment
     // the laboratory tells what was found there: the library gets ahead, each star of an experiment counts once in a game
     learned(id,n){
       if(!L||over||mis)return 0;calls.open(id);const k=calls.won(id,n);if(k){L.boost(k*SHARE);textAt=0}return k;

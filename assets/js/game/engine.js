@@ -191,6 +191,8 @@ export function step(S,P,bad){
   const s=copy(S),t=s.t,g=G,pl=g.plant,dv=g.dev,y0=YEAR(t),know=knows(s,t,P.pio),ok=L=>L.every(i=>know[i]);
   if(P.pio>=0&&know[P.pio]&&t<TECH[P.pio][2])s.pio[P.pio]=1;
   const R={t,h:s.h,w:s.w,r:s.r,i:s.i,farm:s.f,cost:{},co2:{},area:[],grid:[]},people=PEOPLE.map(p=>p[t]),crew=Float64Array.from({length:A},(_,a)=>CREW[P.crew?P.crew[a]:1]);
+  // Who burns the coal, the oil and the gas? Only counted when somebody asks (bad.use, for the page game-theory.html): note(name) books what was added since the last call. It changes no number.
+  const use=bad&&bad.use,seen=[0,0,0],note=use?name=>{const u=use[name]||(use[name]=[0,0,0]);[coal,oil,gas].forEach((x,i)=>{u[i]+=x-seen[i];seen[i]=x})}:null;
   const part=(j,a)=>P.at&&P.at[j*A+a]<=TICKS?1-P.at[j*A+a]/TICKS:crew[a],FH=a=>part(NK,a),FW=a=>part(NK+1,a),FR1=a=>part(NK+2,a),FI=a=>part(NK+3,a),FF=a=>part(NK+4,a);
   // choices: an unknown one falls back to what the town has
   for(let a=0;a<A;a++){if(ok(HR[P.h[a]]))s.h[a]=P.h[a];if(ok(WR[P.w[a]]))s.w[a]=P.w[a];if(ok(TR[P.r[a]]))s.r[a]=P.r[a];if(P.i[a]>=S.i[a]&&ok(IR[P.i[a]]))s.i[a]=P.i[a];if(ok(FR[P.f[a]]))s.f[a]=P.f[a];s.d[a]=P.d[a]}
@@ -239,7 +241,7 @@ export function step(S,P,bad){
       else if(h===4){warm[a]+=hh/dv.hp.eff[t];dev+=devc("hp",hh*PEAK)}
       else{const n=g.areas[a].city?g.net.city:g.net.area,d=hh/(1-n.loss);dh[a]+=d;ways[a*4+h-5]+=d;net+=hh*n.cap*(10/40)}
     }
-    base[a]+=q.light;
+    base[a]+=q.light;if(note)note("home");
     // work and steam for factories and farms
     const mill=Math.min(MILL*p,C[K.watermill*A+a]*pl.watermill.flh/1000+C[K.windmill*A+a]*pl.windmill.flh/1000*wd),rest=Math.max(0,q.work-mill);q.mill=mill;
     for(const[w,x]of both(S.w[a],s.w[a],FW(a),S.w[a]===0)){if(w===1){const e=rest*x/dv.steam.eff[t];coal+=e;dev+=devc("steam",rest*x/3)}else if(w>=2)base[a]+=rest*x}
@@ -252,6 +254,7 @@ export function step(S,P,bad){
       else if(w===5){wood+=st/dv.solid.eff;dev+=devc("solid",st*WPEAK)}
       else{base[a]+=st/2/dv.eboil.eff+st/2/dv.ihp.eff[t];dev+=devc("eboil",st/2*WPEAK)+devc("ihp",st/2*WPEAK)}
     }
+    if(note)note("work");
     // travel, at the wheel
     for(const[r,x]of trips(S.r[a],s.r[a],FR1(a))){
       const T=q.travel*x,ra=rails(m)*T,ro=T-ra,mix=g.road.people*g.road.petrol+(1-g.road.people)*g.road.lorry,fuel=ro/mix;
@@ -263,6 +266,7 @@ export function step(S,P,bad){
         else{base[a]+=pe*g.road.petrol/g.road.ecar;road+=g.ecar[t]*k;if(r===4)oil+=go;else{base[a]+=go*g.road.lorry/g.road.elorry;road+=g.elor[t]*k}}
       }
     }
+    if(note)note("travel");
   }
   for(let a=0;a<A;a++){base[a]/=1-g.grid.lost;warm[a]/=1-g.grid.lost} // lost in the grid
   // Rule: the plasma plants that split methane run on the biogas of the country and take it before anybody burns it; without enough of it they stand still for a part of the year (fed)
@@ -365,12 +369,14 @@ export function step(S,P,bad){
   if(burnt>left*1.004){most=Math.min(most,woodK*left/burnt);woodK=Math.min(most,Math.max(left/every,slope>1e-12?woodK-(burnt-left)/slope:0)*(turn?.99:1))}
   else{if(woodK>=most||burnt>.985*left||slope<=1e-12)break;woodK=Math.min(most,woodK+(left-burnt)/slope)}
   }
+  if(note)note("power");
   R.wood=woodK;                                 // the share of their power that the wood stations can run with
   // heat that the networks still need from their own boilers
   for(let a=0;a<A;a++)if(dh[a]){
     const x=dhp[a],W=h=>ways[a*4+h-5]*x;let q;
     if(q=W(5)){coal+=q/dv.solid.eff;dev+=devc("solid",q*PEAK)}if(q=W(6)){wood+=q/dv.nstraw.eff;dev+=devc("nstraw",q*PEAK)}if(q=W(7)){gas+=q/dv.ngas.eff;dev+=devc("ngas",q*PEAK)}if(q=W(8))dev+=devc("nhp",q*PEAK);
   }
+  if(note)note("net");
   // cables
   let cable=0;for(let l=0;l<s.link.length;l++)if(s.link[l]){
     const[x,y,km,wet]=g.links[l],size=a=>{let c=0;for(const k of[K.turbine,K.coal,K.oilst,K.gasst,K.woodst,K.wind,K.sea,K.sun,K.h2st,K.nuclear,K.abroad])c+=C[k*A+a];return Math.max(c,1.414*(base[a]+warm[a])/8.76+flat[a])},gw=Math.min(size(x),size(y));
@@ -378,7 +384,7 @@ export function step(S,P,bad){
   }
   // gas: home-made biogas first, then the gas of the straw ovens
   // Methane for the plasma plants is not burnt
-  const burn=gas;gas+=pyroG;const bioUsed=Math.min(bio,gas),charG=Math.min(burn,gas-bioUsed,straw*pl.char.gas);vom+=10*(bio*pl.biogas.vom[t]+straw*pl.char.vom);
+  const burn=gas;gas+=pyroG;if(note)note("plasma");const bioUsed=Math.min(bio,gas),charG=Math.min(burn,gas-bioUsed,straw*pl.char.gas);vom+=10*(bio*pl.biogas.vom[t]+straw*pl.char.vom);
   const gasIn=gas-bioUsed-charG;
   // ships, planes and machines; fertiliser
   let S0=0,N0=0;for(let a=0;a<A;a++){S0+=need1[a].ships;N0+=need1[a].nitro}
@@ -390,7 +396,7 @@ export function step(S,P,bad){
   for(const k of[0,1,2,3]){const v=[cdx,green,air,fos][k],u=Math.min(v,need);need-=u;if(k===0){green+=cdx-u}else if(k===1)green-=u;else if(k===2)air-=u;else fos-=u}
   const stored=know[TI.ccs]&&!g.nostore?fos+Math.min(green,REMOVE*pop)+Math.min(air,REMOVE*pop):0;
   const nA=Math.min(N0,arcN),nT=nh3/5.1667*1000*14/17,nOwn=Math.min(N0,nA+nT),nShip=Math.max(0,nT-(N0-nA))*17/14*5.1667/1000,shipA=Math.min(nShip,SHIPS*S0/(less?less.ships[t]:1)),shipF=Math.min(fu,S0-shipA),roadF=Math.min(fu-shipF,oil),oilS=S0-shipA-shipF;
-  oil+=oilS-roadF;const charO=Math.min(oil,straw*pl.char.oil);oil-=charO;
+  oil+=oilS-roadF;const charO=Math.min(oil,straw*pl.char.oil);oil-=charO;if(note)note("ships");
   // wood and peat
   const home=homeW,D=stove+wood,own=D>0?Math.min(1,home/D):1;let peat=stove*(1-own),wIn=wood*(1-own),covS=1,covW=1;
   if(peat>g.peatmax){covS=own+(1-own)*g.peatmax/peat;peat=g.peatmax}

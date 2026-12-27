@@ -1103,10 +1103,10 @@
   {
    "id": "balance",
    "what": "Power from all sources against its use, hydrogen and surplus",
-   "against": "cables abroad included; the balance must close: 762 decades of 60 random games",
-   "value": 1.6133101323537612e-11,
+   "against": "cables abroad included; the balance must close: 793 decades of 60 random games",
+   "value": 4.459493651341513e-12,
    "limit": 1e-9,
-   "result": "largest error 1.6 · 10^-11 of the need"
+   "result": "largest error 4.5 · 10^-12 of the need"
   },
   {
    "id": "hours",
@@ -1178,6 +1178,77 @@
    "value": 4.263256414560601e-14,
    "limit": 1e-9,
    "result": "283.0 = 241.8 + 41.2 kJ for each mol"
+  }
+ ],
+ "theory": [
+  {
+   "id": "speed",
+   "what": "Speed of electrons in nitrogen, 0.7 to 360 Td",
+   "against": "53 speeds measured by Casey et al. (2019), table I",
+   "href": "https://arxiv.org/pdf/1904.06671",
+   "value": 0.09722029509437413,
+   "limit": 0.1,
+   "result": "mean difference 5.8%, largest 9.7%. The authors say that programs of this kind come out a little above their values."
+  },
+  {
+   "id": "air",
+   "what": "Field at which air makes as many electrons as it catches",
+   "against": "28.7 kV/cm at 1 atm, after Morrow and Lowke in Cai et al. (2018)",
+   "href": "https://par.nsf.gov/servlets/purl/10095068",
+   "value": 0.01213319326500506,
+   "limit": 0.03,
+   "result": "29.0 kV/cm at 20 °C"
+  },
+  {
+   "id": "python",
+   "what": "Energy, speed and splitting of electrons in oxygen, 20 to 300 Td",
+   "against": "a second program of my own, written separately in Python",
+   "value": 0.0019117822686331998,
+   "limit": 0.005,
+   "result": "largest difference 0.19% in 6 fields"
+  },
+  {
+   "id": "dice",
+   "what": "The balance of all electrons in nitrogen, which has two terms",
+   "against": "300 electrons that fly one by one, with dice (Skullerud 1968)",
+   "href": "https://doi.org/10.1088/0022-3727/1/11/423",
+   "value": 0.012811967198457896,
+   "limit": 0.025,
+   "result": "with 30 times as many bounces, where two terms are exact, energy and speed agree within 1.3%, the noise of the dice. In the real gas at 100 Td the energy of the balance is 7% lower: the price of having only two terms."
+  },
+  {
+   "id": "water",
+   "what": "Least work to split a mol of water",
+   "against": "heat of formation and entropy of liquid water in the NIST Chemistry WebBook",
+   "href": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C7732185&Mask=2",
+   "value": 2.1453445242514135e-8,
+   "limit": 0.02,
+   "result": "237.14 kJ"
+  },
+  {
+   "id": "limits",
+   "what": "All machines in all decades",
+   "against": "their limit of nature: none may pass it",
+   "value": 0.95,
+   "limit": 1,
+   "result": "the best comes to 95% of its limit"
+  },
+  {
+   "id": "calm",
+   "what": "States of the game of six in which nobody gains by changing alone",
+   "against": "Milinski et al. (2008): with 90% danger every way that fills the pot exactly and asks nobody for more than €36",
+   "href": "https://doi.org/10.1073/pnas.0709546105",
+   "value": 0,
+   "limit": 0,
+   "result": "all 230,230 ways tried: 3,245 at 90%, 2 at 50%, 1 at 10%, each with the empty pot"
+  },
+  {
+   "id": "tree",
+   "what": "The equations of “Open a number”",
+   "against": "the engine of the game, in 38 decades of the real Denmark and of the best game",
+   "value": 8.043540059764792e-12,
+   "limit": 1e-9,
+   "result": "975 equations, largest difference 8e-12 of the value"
   }
  ]
 }

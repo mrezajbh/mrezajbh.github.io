@@ -16,6 +16,7 @@ import {DH_REV} from "../src/bench/units.js";
 import {TURB, DK1} from "../src/bench/measured.js";
 import {gameChecks} from "./game-checks.mjs";
 import {deskChecks} from "./desk-checks.mjs";
+import {theoryChecks} from "./theory-checks.mjs";
 
 const here = f => fileURLToPath(new URL(f, import.meta.url));
 const json = f => JSON.parse(fs.readFileSync(here(f), "utf8"));
@@ -543,7 +544,7 @@ export function methanolLimitChecks() {
 
 export const allChecks = () => ({"reaction-equilibrium": equilibriumChecks(), "ammonia-plant": plantChecks(), "e-methanol-plant": methanolPlantChecks(), "levelized-cost": costChecks(), "gas-compression": gasChecks(), "methanol-limit": methanolLimitChecks(),
   "wind-solar-fuel": windSolarChecks(), "pem-electrolyzer": electrolyzerChecks(), "pem-fuel-cell": fuelCellChecks(), "microwave-plasma-co2": microwaveChecks(),
-  "gliding-arc-co2": glidingArcChecks(), "dbd-plasma-ammonia": dbdChecks(), "co2-capture-minimum-work": captureChecks(), "game": gameChecks(), "desk": deskChecks()});
+  "gliding-arc-co2": glidingArcChecks(), "dbd-plasma-ammonia": dbdChecks(), "co2-capture-minimum-work": captureChecks(), "game": gameChecks(), "desk": deskChecks(), "theory": theoryChecks()});
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const all = allChecks();

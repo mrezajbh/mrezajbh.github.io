@@ -10,6 +10,9 @@ import {Plot} from "./plot.js";
 import * as P from "./physics.js";
 const KEY="game1-lab",IMG="assets/img/game/lab/",clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
 export{X,ORDER,WORDS};
+// from an experiment to the page of the theory: what is set there, and the words of the link
+const LIMIT="How near real ones come to the limit of nature",DEEP={steam:["machine=steam#nature",LIMIT],rotor:["machine=wind#nature",LIMIT],farm:["machine=wind#nature",LIMIT],sun:["machine=sun#nature",LIMIT],haber:["machine=ammonia#nature",LIMIT],
+  cells:["react=water&t=800#work-or-heat","How much of the energy can be heat"],torch:["react=co2&t=3000#work-or-heat","How much of the energy can be heat"],arc:["react=no&t=3000#work-or-heat","How much of the energy can be heat"],silent:["gas=O2&td=130#electron","Watch single electrons split oxygen"]};
 export const read=()=>{try{const x=JSON.parse(localStorage.getItem(KEY)||"{}");return Object.fromEntries(ORDER.filter(i=>[1,2,3].includes(x[i])).map(i=>[i,x[i]]))}catch(e){return{}}};
 export const tally=()=>Object.values(read()).reduce((a,b)=>a+b,0);
 function keep(id,n){const x=read(),was=x[id]||0;if(n>was){x[id]=n;try{localStorage.setItem(KEY,JSON.stringify(x))}catch(e){}}return was}
@@ -95,7 +98,7 @@ export function begin(w,id,o){
     clearTimeout(auto);over=true;const n=starsOf(id,S.top||0),i=ORDER.indexOf(id),next=ORDER[(i+1)%ORDER.length],tb=TABLE[id]?.(S),b=read()[id]||0;w.classList.add("la-over");
     const far=x.far?x.far(S):S.top?`${Math.round(100*S.top)}% of the best that is possible.`:"",head=n===3?"Three stars!":n?`${PRIZES[n]}. ${far}`:id==="grid"?"The city sat in the dark.":far||"The equations behind it";
     end.innerHTML=`<div class="la-e1">${row(n,"big")}<h3 tabindex="-1">${head}</h3>${n===3&&id!=="grid"?`<p>${x.far?far:`${Math.round(100*S.top)}% of the best that the equations allow.`}</p>`:""}</div>${S.fresh&&o.brings?`<p class="la-br"><i class="lv-t book" aria-hidden="true"></i><span>${o.brings(S.fresh)}</span></p>`:""}
-<div class="la-eq">${T.law(S).map(t=>`<p>${t}</p>`).join("")}</div><figure class="la-g la-g2"><canvas hidden></canvas></figure>${CAP[id]?`<p class="la-cp">${CAP[id]}</p>`:""}<h4>Why it is so</h4><p>${T.why}</p><h4>What really happened</h4><p>${T.real}</p><h4>What is left out here</h4><p>${T.mind}</p>${tb&&tb[1].length?`<details><summary>Your measurements as a table</summary>${cell(...tb)}</details>`:""}<h4>Sources</h4><ul class="la-src">${links(T.src)}</ul>
+<div class="la-eq">${T.law(S).map(t=>`<p>${t}</p>`).join("")}</div><figure class="la-g la-g2"><canvas hidden></canvas></figure>${CAP[id]?`<p class="la-cp">${CAP[id]}</p>`:""}<h4>Why it is so</h4><p>${T.why}</p>${DEEP[id]?`<p><a href="game-theory.html?${DEEP[id][0]}" target="_blank" rel="noopener">${DEEP[id][1]}</a></p>`:""}<h4>What really happened</h4><p>${T.real}</p><h4>What is left out here</h4><p>${T.mind}</p>${tb&&tb[1].length?`<details><summary>Your measurements as a table</summary>${cell(...tb)}</details>`:""}<h4>Sources</h4><ul class="la-src">${links(T.src)}</ul>
 <div class="la-r2"><button type="button" class="la-go" data-do="lab" data-v="${next}">Next: ${WORDS[next].name}</button><button type="button" class="la-b2" data-la="again">${b<3?"Again, for three stars":"Once more"}</button><button type="button" class="la-b2" data-do="shut">${o.back||"Close"}</button></div>`;
     end.hidden=false;end.scrollTop=0;const g=end.querySelector(".la-g2");plot2=new Plot(g,{...x.chart});HIST[id]?.(plot2,S);x.draw(plot2,S,true);if(id==="rotor")paint(g.querySelector("canvas"),plot2,true);chart();end.querySelector("h3").focus({preventScroll:true});words.textContent=hint="";
   }

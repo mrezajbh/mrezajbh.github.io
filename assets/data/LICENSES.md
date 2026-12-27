@@ -168,6 +168,22 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 - Ring of ITER: sizes and values of the design point from the ITER Plant Description Document, chapter 4, https://www.fusion.qst.go.jp/ITER/FDR/PDD/PDD_4_Physics.pdf; the speed of the burning from H.-S. Bosch and G. M. Hale, *Nuclear Fusion* 32 (1992) 611, https://doi.org/10.1088/0029-5515/32/4/I07
 - Changes: the spectrum is summed over steps of 10 nm (100 nm in the far infrared), and the reactions are written with their reverse rates from the balance
 
+## Electrons in nitrogen and oxygen on the page of the theory
+
+- Files: `assets/data/electrons.json`, and the keys `electron` and `measured` of `assets/data/theory.json`
+- Shown in: `game-theory.html#electron`
+- Cross sections: A. V. Phelps, private communication, from the Phelps collection of LXCat, https://www.lxcat.net (http://www.lxcat.net/contributors/#d19), as they come with Cantera 3.2.0 (https://pypi.org/project/cantera/), BSD 3-clause licence. The collection asks to be named wherever its data are used
+- Measured speeds in nitrogen (key `measured`): single values from table I of M. J. E. Casey and others, https://arxiv.org/abs/1904.06671
+- Changes: the cross sections are written as pairs of energy and area for each kind of hit. The key `electron` is the result of an own calculation (Boltzmann equation in two terms)
+
+## Limits of nature and the climate experiment on the page of the theory
+
+- Files: the keys `race` and `six` of `assets/data/theory.json`
+- Shown in: `game-theory.html#nature` and `game-theory.html#dilemma`
+- Limits of the machines: worked out in `assets/js/theory/limits.js` and `gibbs.js` from the numbers of the game; their sources stand on `game-theory.html#sources`
+- Climate experiment: M. Milinski and others, *PNAS* 105 (2008) 2291-2294, https://doi.org/10.1073/pnas.0709546105 (single values of the paper). The key `six` holds games of computer players of this website, not data of the experiment
+- Licence: the results made for this website are free to use with a link to it
+
 ## Climate model of the strategy game
 
 - File: `assets/data/game-climate.json`, read by `assets/js/game/climate.js`

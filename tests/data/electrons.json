@@ -1,0 +1,54 @@
+{
+ "about": "Electrons in pure oxygen at 20 °C, computed with a separate program in Python (two terms, after Hagelaar and Pitchford 2005, grid of 800 cells with squares, cross sections of the Phelps collection as in assets/data/electrons.json).",
+ "columns": [
+  "field, Td",
+  "mean energy, eV",
+  "speed, m/s",
+  "molecules of oxygen split per 100 eV",
+  "electrons made for each one caught"
+ ],
+ "rows": [
+  [
+   20,
+   2.523,
+   52864.0,
+   3.2596,
+   1.081e-07
+  ],
+  [
+   50,
+   3.424,
+   108660.0,
+   8.7035,
+   0.004764
+  ],
+  [
+   100,
+   4.3624,
+   183140.0,
+   10.596,
+   0.3337
+  ],
+  [
+   135,
+   5.0043,
+   224280.0,
+   10.786,
+   1.324
+  ],
+  [
+   200,
+   6.2564,
+   284090.0,
+   10.388,
+   6.277
+  ],
+  [
+   300,
+   8.235,
+   352240.0,
+   9.0894,
+   24.54
+  ]
+ ]
+}
