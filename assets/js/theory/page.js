@@ -14,8 +14,8 @@ const PART={
   async six(b){const{six}=await import("./six.js");six(b,{danger:nr("danger",90)/100,told:r=>keep({danger:r===.9?null:Math.round(100*r)},"dilemma")})},
   async open(b){const{open}=await import("./open.js"),way=(Q.get("way")||"").split(".").filter(Boolean).map(Number);open(b,{own,best:()=>json("game-plasma").then(d=>d.with.g),load:()=>import("./tree.js"),
     from:{who:Q.get("who"),what:Q.get("what"),at:Q.get("decade")?Math.round((nr("decade",2020)-1850)/10):-1,way},told:(w,k,t,i)=>keep({who:w,what:k==="warm"?null:k,decade:1850+10*t,way:i.length?i.join("."):null},"open")})}};
-// A link into the page ends where it leads to, although the parts above it are still growing: its place is held until the reader moves the page.
-let aim=null,rest=0;const hold=()=>{clearTimeout(rest);if(aim)rest=setTimeout(()=>{if(aim)aim.scrollIntoView({behavior:"instant",block:"start"})},160)},take=()=>{aim=document.getElementById(location.hash.slice(1));hold()};
+// A link into the page ends where it leads to, although the parts above it are still growing: its place is held until the reader moves the page, for eight seconds at most.
+let aim=null,till=0,rest=0;const hold=()=>{clearTimeout(rest);if(aim)rest=setTimeout(()=>{if(performance.now()>till)aim=null;if(aim)aim.scrollIntoView({behavior:"instant",block:"start"})},160)},take=()=>{aim=document.getElementById(location.hash.slice(1));till=performance.now()+8000;hold()};
 for(const e of["pointerdown","touchstart","wheel","keydown"])addEventListener(e,()=>{aim=null},{passive:true,capture:true});addEventListener("scroll",hold,{passive:true});addEventListener("hashchange",take);if(location.hash)take();
 const near=new IntersectionObserver(L=>{for(const x of L)if(x.isIntersecting){near.unobserve(x.target);const b=x.target;PART[b.dataset.th](b).then(()=>{b.classList.add("on");hold()}).catch(()=>{const p=$(".tl-wait",b);if(p)p.textContent="This part could not be loaded. Please load the page again."})}},{rootMargin:"700px 0px"});
 for(const b of document.querySelectorAll("[data-th]"))if(PART[b.dataset.th])near.observe(b);

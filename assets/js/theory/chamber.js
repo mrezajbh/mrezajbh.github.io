@@ -1,7 +1,7 @@
 // "One electron in a gas" on the page of the theory: a window of 5 micrometres in which electrons fly, bounce and pass their energy on, with the field in the hand of the reader.
 // Every path and every hit is worked out with electron.js. Rules of the picture: time runs 400 billion times slower, molecules are drawn far too large and only those that are hit, an electron that leaves on one side comes back on the other.
-import {gas,balance,per100,kelvin,field,Swarm,MIX,GAM,TD} from "./electron.js";
-import {$,num,el,svg,store,still,seen} from "./kit.js";
+import {gas,balance,per100,kelvin,field,Swarm,MIX,GAM} from "./electron.js";
+import {$,num,store,still,seen} from "./kit.js";
 
 const HIGH=5e-6,SLOW=4e11,LONG=1.1,FLY=30,MOST=48;
 export const COL=["#8c9aa5","#d28e05","#9b86f2","#16a88c","#e9605c"],NAMES=["Pushes, turns","Swinging","Excited states","Split oxygen","New electrons"],
@@ -100,8 +100,8 @@ export function chamber(box,data,cross,{gas:first="air",at=60,told=()=>{}}={}){
   function lines(){
     const top=td<30?6:td<90?14:24,lo=-6,hi=.5,X=x=>x0+(wide()-x0)*x/top,Y=v=>y0-(y0-y1)*(Math.max(lo,lg(v))-lo)/(hi-lo),r=res;sc={X,Y,top};let d="";
     for(let i=0;i<r.c.length&&r.c[i]<top;i++){const v=r.F[i]*Math.sqrt(r.c[i]);if(v<10**lo){if(d)break;continue}d+=(d?"L":"M")+X(r.c[i]).toFixed(1)+" "+Y(v).toFixed(1)}
-    const s=top>20?4:top>10?2:1;let gr="";for(let v=0;v<=top;v+=s)gr+=`<text x="${X(v)}" y="${y0+17}" text-anchor="middle">${v}</text>`;for(let e=0;e>=lo;e--)gr+=`<path class="th-g" d="M${x0} ${Y(10**e)}H${wide()}"/>`+(e%2?"":`<text x="${x0-6}" y="${Y(10**e)+4}" text-anchor="end">${e===0?"1":e===-2?"1%":e===-4?"0.01%":"10⁻⁶"}</text>`);
-    $("[data-c=many] .th-svg",box).innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Distribution of the energy of the electrons"><g class="th-gr">${gr}${NEED[gk].filter(q=>q[0]<top-.5).map(([u,t])=>{const far=X(u)+6+t.length*6.2>wide();return`<path class="th-ne" d="M${X(u)} ${y1}V${y0}"/><text class="th-nt" x="${X(u)+(far?-4:4)}" y="${y1+11}"${far?' text-anchor="end"':""}>${t}</text>`}).join("")}</g><g class="th-dots"></g><path class="th-ln" d="${d}"/></svg>`}
+    const s=top>20?4:top>10?2:1;let gr="",end=-9;for(let v=0;v<=top;v+=s)gr+=`<text x="${X(v)}" y="${y0+17}" text-anchor="middle">${v}</text>`;for(let e=0;e>=lo;e--)gr+=`<path class="th-g" d="M${x0} ${Y(10**e)}H${wide()}"/>`+(e%2?"":`<text x="${x0-6}" y="${Y(10**e)+4}" text-anchor="end">${e===0?"1":e===-2?"1%":e===-4?"0.01%":"10⁻⁶"}</text>`);
+    $("[data-c=many] .th-svg",box).innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Distribution of the energy of the electrons"><g class="th-gr">${gr}${NEED[gk].filter(q=>q[0]<top-.5).map(([u,t])=>{const w=t.length*6.6,far=X(u)+6+w>wide(),l=far?X(u)-4-w:X(u)+4,low=l<end+6;end=l+w;return`<path class="th-ne" d="M${X(u)} ${y1}V${y0}"/><text class="th-nt" x="${X(u)+(far?-4:4)}" y="${y1+(low?26:11)}"${far?' text-anchor="end"':""}>${t}</text>`}).join("")}</g><g class="th-dots"></g><path class="th-ln" d="${d}"/></svg>`}
   function dots(){const g=$(".th-dots",box);if(!g||!sw.look)return;let o="",at=0,e=0,m=0;const step=sc.top/34;                     // the counted energies, put together in 34 steps
     for(let i=0;i<sw.hist.length;i++){const x=((i+1)/60)**2;m+=sw.hist[i];if(x>=e+step||i===sw.hist.length-1){const a=e,b=x;if(m>3){const v=m/sw.look/(b-a);o+=`<circle cx="${sc.X((a+b)/2).toFixed(1)}" cy="${sc.Y(v).toFixed(1)}" r="3.1"/>`}m=0;e=b;if(e>sc.top)break}}
     g.innerHTML=o;$(".th-key em",box).textContent=`counted with dice, ${sw.look<1e6?num(sw.look/1e3)+" thousand":num(sw.look/1e6,1)+" million"} throws`}
