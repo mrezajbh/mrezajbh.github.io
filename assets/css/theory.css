@@ -108,3 +108,18 @@
 @media(max-width:359px){main .eq math{font-size:15px}}
 @media(max-width:640px){.th-pair .th-seg{max-width:none}}
 @media(max-width:359px){.th-mk span{font-size:11px}}
+
+/* CO₂ transport uses computed swarm outputs, separate from the animated gases. */
+.th-co2-link{display:block;color:#9bd7d4;font:620 14px/1.35 var(--sans);padding:0 14px 10px;text-decoration:underline;text-underline-offset:3px}
+.th-co2-link:focus-visible{outline:2px solid #fff;outline-offset:-4px}
+.th-co2-layout{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px clamp(24px,3.4vw,52px);align-items:start}
+.th-co2-control{padding:10px 0 14px}
+.th-co2-scale{display:flex;justify-content:space-between;padding:0 16px;color:var(--tm);font:500 13px/1.3 var(--sans)}
+.th-co2-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:18px 14px}
+.th-co2-metrics dt{font:500 13px/1.3 var(--sans);color:var(--tm)}
+.th-co2-metrics dd{margin:4px 0 0;color:var(--ti);font:720 clamp(20px,3vw,30px)/1.2 var(--sans);font-variant-numeric:tabular-nums}
+.th-co2-sh ul{grid-template-columns:1fr;gap:8px}.th-co2-sh li b{margin-left:auto}
+.th-co2-note{margin:10px 14px 0;color:var(--tm);font:500 13px/1.45 var(--sans)}
+@media(min-width:901px){.th-win.th-e{grid-template:"t t" auto "co co" auto "v s" auto "v f" auto "v m" auto "v k" 1fr/minmax(0,1.7fr) minmax(330px,1fr)}.th-co2-link{grid-area:co}}
+@media(max-width:900px){.th-co2-layout{grid-template-columns:1fr;gap:22px}.th-co2-metrics{gap:10px}.th-co2-control .th-f em{float:none;display:block}}
+.th-co2-scale{position:relative}.th-co2-scale span:nth-child(2){position:absolute;left:37.5%;transform:translateX(-50%)}.th-co2-sh li:first-child{order:0}

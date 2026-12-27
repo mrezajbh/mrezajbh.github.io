@@ -11,6 +11,7 @@ const PART={
   async race(b){const[{race},d]=await Promise.all([import("./race.js"),json("theory")]);race(b,d,{year:nr("year",2025),machine:Q.get("machine")||"",told:(y,m)=>keep({year:y===2025?null:y,machine:m||null},"nature")})},
   async heat(b){const{work}=await import("./heat.js"),D={water:800,co2:2500,ch4:700,no:2500};work(b,{reaction:Q.get("react")||"water",at:nr("t",0),told:(k,t)=>keep({react:k==="water"?null:k,t:t===D[k]?null:t},"work-or-heat")})},
   async electron(b){const[{chamber},d,x]=await Promise.all([import("./chamber.js"),json("theory"),json("electrons")]);chamber(b,d,x,{gas:Q.get("gas")||"air",at:nr("td",60),told:(g,t)=>keep({gas:g==="air"?null:g,td:Math.round(t)===60?null:+t.toPrecision(3)},"electron")})},
+  async co2(b){const[{co2},d]=await Promise.all([import("./co2.js"),json("co2-transport")]);co2(b,d,{at:nr("co2td",50),told:t=>keep({co2td:t===50?null:t},"co2-electrons")})},
   async six(b){const{six}=await import("./six.js");six(b,{danger:nr("danger",90)/100,told:r=>keep({danger:r===.9?null:Math.round(100*r)},"dilemma")})},
   async open(b){const{open}=await import("./open.js"),way=(Q.get("way")||"").split(".").filter(Boolean).map(Number);open(b,{own,best:()=>json("game-plasma").then(d=>d.with.g),load:()=>import("./tree.js"),
     from:{who:Q.get("who"),what:Q.get("what"),at:Q.get("decade")?Math.round((nr("decade",2020)-1850)/10):-1,way},told:(w,k,t,i)=>keep({who:w,what:k==="warm"?null:k,decade:1850+10*t,way:i.length?i.join("."):null},"open")})}};
