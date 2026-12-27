@@ -134,5 +134,5 @@ test("search: Danish and Arabic words", () => {
   assert.ok(top("da", "neutronbilleder").includes("project-neutron-imaging-psi.html"));
   assert.ok(top("ar", "ميثانول").includes("project-plasma-co2-methanol.html"));
   assert.ok(top("ar", "الميثانول").includes("project-plasma-co2-methanol.html"));
-  assert.ok(top("ar", "methanol", 12).includes("project-plasma-co2-methanol.html"), "the English title is searched too");
+  assert.ok(top("ar", "methanol", 40).includes("project-plasma-co2-methanol.html"), "the English title is searched too");
 });

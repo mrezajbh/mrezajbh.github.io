@@ -129,7 +129,7 @@ export function isolate(s) {
 /* ---------- numbers ---------- */
 /** 1,234.5 becomes 1.234,5 (Danish). Left as they are: DOIs, versions, licences, numbers of sections, file names. */
 export const danish = s => s.replace(/(^|[^\p{L}\d_./:#-]|(?<=\d)-|(?<=[\s(])-)(\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+\.\d+)(?![\d\p{L}_/]|\.\d|,\d)/gu, (m, before, n, at) => {
-  if (/(?:\b(?:BY|BY-NC|BY-SA|Python|[Vv]ersion|[Vv]|Node|Cantera|Blender|CoolProp|Section|[Aa]fsnit|three\.js|Fig\.|figur|GPL-|Apache|MIT|PyPSA|numpy|Julia|RC)[\s\u00a0]?)$/.test(s.slice(0, at + before.length)) || /^10\.\d{4,}$/.test(n) && s[at + m.length] === "/") return m;
+  if (/(?:\b(?:BY|BY-NC|BY-SA|BY-NC-ND|BY-NC-SA|Python|Python 3\.\d+ og|[Rr]ev\.|[Rr]evision|[Vv]ersion|[Vv]|Node|Cantera|Blender|CoolProp|Keras|OPEM|GRI-Mech|HIAD|Aspen Plus|HYSYS|Section|[Aa]fsnit|three\.js|Fig\.|figur|GPL-|Apache|MIT|PyPSA|numpy|Julia|RC)[\s\u00a0]?)$/.test(s.slice(0, at + before.length)) || /^10\.\d{4,}$/.test(n) && s[at + m.length] === "/") return m;
   return before + n.replace(/[.,]/g, c => c === "," ? "." : ",");
 });
 /** The numbers of a text, sorted: a translation must have the same ones. */

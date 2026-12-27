@@ -1,0 +1,1619 @@
+en: Projects <1>1</1>
+da: Projekter <1>1</1>
+ar: المشاريع <1>1</1>
+
+en: A 1 L/min planar gliding arc reactor with an 11.24 mL gas path
+da: En plan reaktor med glidende lysbue til 1 L/min og en gasvej på 11.24 mL
+ar: مفاعل قوس منزلق مستوٍ بتدفق 1 L/min ومسار غاز حجمه 11.24 mL
+
+en: Rev B of my planar gliding arc design keeps conventional diverging electrodes and redesigns the containment, feed, afterglow cooling and field integration. 87 parts.
+da: Rev. B af mit plane design med glidende lysbue beholder de almindelige divergerende elektroder og giver indeslutning, tilførsel, køling af efterglød og feltets integration et nyt design. 87 dele.
+ar: تحتفظ المراجعة B من تصميمي المستوي للقوس المنزلق بالأقطاب المتباعدة التقليدية، وتعيد تصميم الاحتواء والتغذية وتبريد ما بعد التوهج ودمج المجال. 87 قطعة.
+
+en: Low-temperature CO2 splitting in a noncatalytic DBD plasma
+da: Spaltning af CO2 ved lav temperatur i et DBD-plasma uden katalysator
+ar: تفكيك CO2 عند حرارة منخفضة في بلازما DBD بلا محفّز
+
+en: My first-author paper in Energy & Fuels studies how operational parameters affect low-temperature CO2 splitting in a noncatalytic dielectric-barrier discharge plasma, with a new strategy of experimentation.
+da: Min artikel som førsteforfatter i Energy & Fuels undersøger, hvordan driftsparametrene påvirker spaltning af CO2 ved lav temperatur i et plasma fra en dielektrisk barriereudladning uden katalysator, med en ny forsøgsstrategi.
+ar: تدرس ورقتي بصفتي المؤلف الأول في Energy & Fuels كيف تؤثر معاملات التشغيل في تفكيك CO2 عند حرارة منخفضة في بلازما التفريغ بحاجز عازل بلا محفّز، مع استراتيجية جديدة للتجارب.
+
+en: Project · <1>{d1}</1>
+da: Projekt · <1>{d1}</1>
+ar: مشروع · <1>{d1}</1>
+
+en: Neutron imaging of a plasma DBD reactor at the Paul Scherrer Institute
+da: Neutronbilleder af en DBD-plasmareaktor på Paul Scherrer Institut
+ar: التصوير النيوتروني لمفاعل بلازما DBD في معهد باول شيرر
+
+en: As part of my PhD at SDU, I ran neutron-imaging experiments on a plasma dielectric barrier discharge (DBD) reactor at the ICON beamline (Imaging with Cold Neutrons) of the Paul Scherrer Institute.
+da: Som en del af min ph.d. ved SDU udførte jeg forsøg med neutronbilleder af en plasmareaktor med dielektrisk barriereudladning (DBD) ved strålelinjen ICON (Imaging with Cold Neutrons) på Paul Scherrer Institut.
+ar: ضمن الدكتوراه في SDU، أجريت تجارب تصوير نيوتروني على مفاعل بلازما بتفريغ بحاجز عازل (DBD) في خط الأشعة ICON (Imaging with Cold Neutrons) في معهد باول شيرر.
+
+en: Fuel cell stack modelling: a review of stack-level correlations
+da: Modellering af brændselscellestakke: en oversigt over korrelationer på stakniveau
+ar: نمذجة مكدسات خلايا الوقود: مراجعة للارتباطات على مستوى المكدس
+
+en: My SSRN review synthesises recent advances in fuel cell stack modelling, with a focus on correlations and formulations for phenomena that are unique to the stack level.
+da: Min oversigtsartikel på SSRN samler de seneste fremskridt i modellering af brændselscellestakke med fokus på korrelationer og formuleringer for fænomener, der kun findes på stakniveau.
+ar: تجمع مراجعتي على SSRN التطورات الحديثة في نمذجة مكدسات خلايا الوقود، مع التركيز على الارتباطات والصيغ للظواهر التي ينفرد بها مستوى المكدس.
+
+en: Printed gas ports for a tubular DBD reactor
+da: Printede gasporte til en rørformet DBD-reaktor
+ar: منافذ غاز مطبوعة لمفاعل DBD أنبوبي
+
+en: My own prototype design: printed inlet and outlet adapters for a 17 mm quartz tube, with direct-contact rounded internal threads that grip 6.35 mm PFA gas tubing.
+da: Mit eget prototypedesign: printede adaptere til indløb og udløb på et kvartsrør på 17 mm, med afrundede indvendige gevind i direkte kontakt, som griber om PFA-gasslange på 6.35 mm.
+ar: تصميم نموذجي أولي خاص بي: محوّلات مطبوعة للمدخل والمخرج لأنبوب كوارتز قطره 17 mm، بأسنان لولبية داخلية مدوّرة ملامسة مباشرة تمسك أنبوب الغاز PFA بقطر 6.35 mm.
+
+en: Polyurethane foam as a support for metal oxide packing in plasma CO2 decomposition
+da: Polyurethanskum som bærer for metaloxidpakning ved plasmaspaltning af CO2
+ar: رغوة البولي يوريثان دعامةً لحشوة أكاسيد المعادن في تفكيك CO2 بالبلازما
+
+en: Our paper in the Journal of CO2 Utilization tests polyurethane foam as a novel support for metal oxide packing in the non-thermal plasma decomposition of CO2.
+da: Vores artikel i Journal of CO2 Utilization afprøver polyurethanskum som en ny bærer for metaloxidpakning ved spaltning af CO2 i ikke-termisk plasma.
+ar: تختبر ورقتنا في Journal of CO2 Utilization رغوة البولي يوريثان دعامةً جديدة لحشوة أكاسيد المعادن في تفكيك CO2 بالبلازما غير الحرارية.
+
+en: Neural-network surrogates for a PEM electrolyzer
+da: Neurale netværk som surrogatmodeller for en PEM-elektrolysør
+ar: شبكات عصبية بديلة لنموذج محلّل كهربائي PEM
+
+en: My electrolyzermlp repository trains machine-learning models to predict the performance of a PEM electrolyzer from a simulated dataset of 5,000 points generated with Aspen Plus (version 14).
+da: Mit kodelager electrolyzermlp træner maskinlæringsmodeller, der forudsiger en PEM-elektrolysørs ydelse ud fra et simuleret datasæt med 5,000 punkter lavet med Aspen Plus (version 14).
+ar: يدرّب مستودعي electrolyzermlp نماذج تعلّم آلة تتنبأ بأداء محلّل كهربائي PEM انطلاقًا من مجموعة بيانات محاكاة من 5,000 نقطة أُنشئت ببرنامج Aspen Plus (الإصدار 14).
+
+en: Vapour–liquid equilibrium with NRTL, Wilson and UNIFAC: a comparison
+da: Damp-væske-ligevægt med NRTL, Wilson og UNIFAC: en sammenligning
+ar: اتزان البخار والسائل بنماذج NRTL وWilson وUNIFAC: مقارنة
+
+en: My SSRN preprint compares the NRTL, Wilson and UNIFAC models for vapour–liquid equilibrium (VLE).
+da: Mit preprint på SSRN sammenligner modellerne NRTL, Wilson og UNIFAC for damp-væske-ligevægt (VLE).
+ar: تقارن نسختي الأولية على SSRN نماذج NRTL وWilson وUNIFAC لاتزان البخار والسائل (VLE).
+
+en: Inside a reverse-vortex gliding arc plasmatron head
+da: Inde i et plasmatronhoved med glidende lysbue og omvendt hvirvel
+ar: داخل رأس بلازماترون بقوس منزلق ودوّامة عكسية
+
+en: My reconstruction of the single reverse-vortex gliding arc plasmatron head for pure CO2 from the 2017 Antwerp study by Ramakers, Trenchev, Heijkers, Wang and Bogaerts: a closed cathode cup, six tangential jets, a 3 mm electrode gap and a 7.08 mm outlet.
+da: Min rekonstruktion af plasmatronhovedet med én glidende lysbue og omvendt hvirvel til rent CO2 fra studiet i Antwerpen i 2017 af Ramakers, Trenchev, Heijkers, Wang og Bogaerts: en lukket katodekop, seks tangentielle stråler, en elektrodespalte på 3 mm og et udløb på 7.08 mm.
+ar: إعادة بنائي لرأس البلازماترون ذي القوس المنزلق الواحد والدوّامة العكسية لغاز CO2 النقي من دراسة أنتويرب عام 2017 التي أجراها Ramakers وTrenchev وHeijkers وWang وBogaerts: كأس كاثود مغلقة، وست نفثات مماسية، وفجوة أقطاب 3 mm، ومخرج 7.08 mm.
+
+en: Cryogenic biogas upgrading with LNG cold energy and near-zero-emission methanol
+da: Kryogen opgradering af biogas med kuldeenergi fra LNG og methanol med næsten nul udledning
+ar: ترقية الغاز الحيوي بالتبريد العميق مع طاقة البرودة من LNG وميثانول بانبعاثات تقارب الصفر
+
+en: Our paper in Applied Thermal Engineering presents a 4E analysis of a polygeneration system based on cryogenic biogas upgrading (CBU) that uses LNG cold energy and generates methanol with near-zero emission.
+da: Vores artikel i Applied Thermal Engineering giver en 4E-analyse af et polygenereringssystem baseret på kryogen opgradering af biogas (CBU), som bruger kuldeenergi fra LNG og fremstiller methanol med næsten nul udledning.
+ar: تقدّم ورقتنا في Applied Thermal Engineering تحليل 4E لنظام توليد متعدد قائم على ترقية الغاز الحيوي بالتبريد العميق (CBU)، يستخدم طاقة البرودة من LNG وينتج الميثانول بانبعاثات تقارب الصفر.
+
+en: A 1D drift–diffusion model of an argon discharge in MATLAB
+da: En 1D-drift-diffusionsmodel af en argonudladning i MATLAB
+ar: نموذج 1D للانجراف والانتشار لتفريغ في الأرغون ببرنامج MATLAB
+
+en: A standalone MATLAB script for one-dimensional drift–diffusion of electrons and ions in an argon discharge, with ionization and recombination. It predates the Plasma H₂ Parameter Toolkit and sits in the same repository.
+da: Et selvstændigt MATLAB-script til endimensionel drift og diffusion af elektroner og ioner i en argonudladning, med ionisering og rekombination. Det er ældre end Plasma H₂ Parameter Toolkit og ligger i samme kodelager.
+ar: برنامج MATLAB مستقل لانجراف الإلكترونات والأيونات وانتشارها في بُعد واحد في تفريغ في الأرغون، مع التأيّن وإعادة الاتحاد. وهو أقدم من Plasma H₂ Parameter Toolkit وموجود في المستودع نفسه.
+
+en: My SSRN preprint presents a Python consequence model for hydrogen-vessel ruptures: fireball size and duration, thermal-radiation footprint, blast-wave decay and fragment trajectories.
+da: Mit preprint på SSRN giver en konsekvensmodel i Python for brud på brintbeholdere: ildkuglens størrelse og varighed, varmestrålingens udbredelse, trykbølgens aftagen og fragmenternes baner.
+ar: تقدّم نسختي الأولية على SSRN نموذج عواقب بلغة Python لتمزّق أوعية الهيدروجين: حجم كرة النار ومدتها، ونطاق الإشعاع الحراري، واضمحلال موجة الانفجار، ومسارات الشظايا.
+
+en: A 1 L/min planar CO2 reactor: the first layout
+da: En plan CO2-reaktor til 1 L/min: det første layout
+ar: مفاعل CO2 مستوٍ بتدفق 1 L/min: المخطط الأول
+
+en: The first layout of my 1 L/min planar CO2 reactor: a mechanical design study after Ivanov et al. (2023), with a flat-electrode, quartz-sided discharge head inside a glass collection chamber with coolant penetrations and an exhaust port. 111 solids.
+da: Det første layout af min plane CO2-reaktor til 1 L/min: et mekanisk designstudie efter Ivanov m.fl. (2023), med et udladningshoved med flade elektroder og kvartssider inde i et opsamlingskammer af glas med gennemføringer til kølemiddel og en afgangsport. 111 legemer.
+ar: المخطط الأول لمفاعلي المستوي لغاز CO2 بتدفق 1 L/min: دراسة تصميم ميكانيكي وفق Ivanov وآخرين (2023)، برأس تفريغ ذي أقطاب مسطحة وجوانب من الكوارتز داخل حجرة تجميع زجاجية ذات منافذ لسائل التبريد ومنفذ للعادم. 111 مجسمًا.
+
+en: Sorption-enhanced chemical looping for hydrogen from hybrid fossil–bio resources
+da: Sorptionsforstærket chemical looping til brint fra hybride fossile og biologiske råstoffer
+ar: الحلقة الكيميائية المعززة بالامتزاز لإنتاج الهيدروجين من موارد هجينة أحفورية وحيوية
+
+en: Our paper in Chemical Engineering Research and Design develops, simulates and assesses on 4E criteria a next-generation sorption-enhanced chemical looping system for hydrogen production from hybrid fossil–bio resources.
+da: Vores artikel i Chemical Engineering Research and Design udvikler, simulerer og vurderer efter 4E-kriterier et næste generations sorptionsforstærket chemical looping-system til brintproduktion fra hybride fossile og biologiske råstoffer.
+ar: تطوّر ورقتنا في Chemical Engineering Research and Design وتحاكي وتقيّم وفق معايير 4E نظامًا من الجيل التالي للحلقة الكيميائية المعززة بالامتزاز لإنتاج الهيدروجين من موارد هجينة أحفورية وحيوية.
+
+en: Hydrogen and oxygen crossover through a PEM electrolyzer membrane, in Julia
+da: Overgang af brint og ilt gennem membranen i en PEM-elektrolysør, i Julia
+ar: عبور الهيدروجين والأكسجين غشاء محلّل كهربائي PEM، بلغة Julia
+
+en: My Julia model of hydrogen and oxygen crossover and supersaturation in the membrane of a PEM water electrolyzer.
+da: Min Julia-model af overgang og overmætning af brint og ilt i membranen i en PEM-vandelektrolysør.
+ar: نموذجي بلغة Julia لعبور الهيدروجين والأكسجين وفوق التشبع في غشاء محلّل كهربائي PEM للماء.
+
+en: Renewable-powered ammonia in Denmark: sizing for the lowest levelized cost
+da: Ammoniak fra vedvarende energi i Danmark: størrelser til den laveste udjævnede omkostning
+ar: الأمونيا بالطاقة المتجددة في الدنمارك: تحديد الأحجام لأدنى تكلفة مستوية
+
+en: My SSRN preprint of 2025 is a techno-economic analysis of renewable-powered ammonia production in Denmark: wind turbines, PV arrays, electrolyzers, batteries and hydrogen storage, sized for the lowest levelized cost of ammonia (LCOA). In {d1} I corrected its model.
+da: Mit preprint på SSRN fra 2025 er en teknoøkonomisk analyse af ammoniakproduktion med vedvarende energi i Danmark: vindmøller, solcelleanlæg, elektrolysører, batterier og brintlager, dimensioneret til den laveste udjævnede omkostning for ammoniak (LCOA). I {d1} rettede jeg dens model.
+ar: نسختي الأولية على SSRN من عام 2025 تحليل تقني اقتصادي لإنتاج الأمونيا بالطاقة المتجددة في الدنمارك: توربينات رياح، وألواح شمسية، ومحلّلات كهربائية، وبطاريات، وتخزين هيدروجين، بأحجام تعطي أدنى تكلفة مستوية للأمونيا (LCOA). وفي {d1} صحّحت نموذجها.
+
+en: Five gliding arcs in parallel: the MRGAP plasmatron in CAD
+da: Fem glidende lysbuer i parallel: MRGAP-plasmatronen i CAD
+ar: خمسة أقواس منزلقة على التوازي: بلازماترون MRGAP بنموذج CAD
+
+en: My reconstruction of the multi-reactor gliding arc plasmatron (MRGAP) published by O’Modhrain, Trenchev, Gorbanev and Bogaerts (2024), with a proposed housing: five parallel gliding arc nodes, a shared grounded anode plate and a water-cooled post-plasma chamber. 181 named solids.
+da: Min rekonstruktion af plasmatronen med flere reaktorer og glidende lysbue (MRGAP), som O’Modhrain, Trenchev, Gorbanev og Bogaerts udgav i 2024, med et foreslået hus: fem parallelle knudepunkter med glidende lysbue, en fælles jordet anodeplade og et vandkølet kammer efter plasmaet. 181 navngivne legemer.
+ar: إعادة بنائي للبلازماترون متعدد المفاعلات ذي القوس المنزلق (MRGAP) الذي نشره O’Modhrain وTrenchev وGorbanev وBogaerts (2024)، مع هيكل مقترح: خمس عقد متوازية بقوس منزلق، ولوح أنود مشترك مؤرّض، وحجرة ما بعد البلازما مبرّدة بالماء. 181 مجسمًا مسمّى.
+
+en: Hydrogen, power and liquid CO2 from one methane partial oxidation plant
+da: Brint, elektricitet og flydende CO2 fra ét anlæg med partiel oxidation af methan
+ar: هيدروجين وكهرباء وCO2 سائل من محطة واحدة للأكسدة الجزئية للميثان
+
+en: Our paper in the International Journal of Hydrogen Energy gives a thermodynamic and economic assessment of an integrated methane partial oxidation plant with zero direct emission that co-produces hydrogen, power and liquid CO2.
+da: Vores artikel i International Journal of Hydrogen Energy giver en termodynamisk og økonomisk vurdering af et integreret anlæg med partiel oxidation af methan uden direkte udledning, som samproducerer brint, elektricitet og flydende CO2.
+ar: تقدّم ورقتنا في International Journal of Hydrogen Energy تقييمًا ديناميكيًا حراريًا واقتصاديًا لمحطة متكاملة للأكسدة الجزئية للميثان بلا انبعاثات مباشرة، تنتج معًا الهيدروجين والكهرباء وCO2 السائل.
+
+en: An open PEM water electrolyzer model with adaptive mesh refinement
+da: En åben model af PEM-vandelektrolyse med adaptiv netforfining
+ar: نموذج مفتوح لمحلّل كهربائي PEM للماء مع تنعيم تكيّفي للشبكة
+
+en: My Python model of a proton exchange membrane water electrolyzer, after Franz et al. (2023), with adaptive mesh refinement near the catalyst-layer interfaces and a Jacobian-free Newton–Krylov solver.
+da: Min Python-model af vandelektrolyse med protonledende membran, efter Franz m.fl. (2023), med adaptiv netforfining nær grænsefladerne til katalysatorlagene og en Jacobi-fri Newton–Krylov-løser.
+ar: نموذجي بلغة Python لمحلّل كهربائي للماء بغشاء تبادل البروتونات، وفق Franz وآخرين (2023)، مع تنعيم تكيّفي للشبكة قرب السطوح البينية لطبقتي المحفّز وحلّال Newton–Krylov بلا مصفوفة يعقوبية.
+
+en: A least-cost renewable energy system for e-methanol in Denmark
+da: Et vedvarende energisystem til lavest omkostning for e-methanol i Danmark
+ar: نظام طاقة متجددة بأقل تكلفة لإنتاج الميثانول الإلكتروني في الدنمارك
+
+en: My SSRN preprint of 2025 sizes a renewable energy system for e-methanol production in Denmark at the lowest cost. In {d1} I corrected the public model and sized the system again on all 8,760 hours of 2018.
+da: Mit preprint på SSRN fra 2025 dimensionerer et vedvarende energisystem til produktion af e-methanol i Danmark til den laveste omkostning. I {d1} rettede jeg den offentlige model og dimensionerede systemet igen på alle 8,760 timer i 2018.
+ar: تحدّد نسختي الأولية على SSRN من عام 2025 أحجام نظام طاقة متجددة لإنتاج الميثانول الإلكتروني في الدنمارك بأقل تكلفة. وفي {d1} صحّحت النموذج المنشور وحدّدت أحجام النظام من جديد على كل ساعات عام 2018 وعددها 8,760.
+
+en: A 2.45 GHz microwave CO2 plasma torch with an oxygen membrane, rebuilt from the literature
+da: En CO2-plasmabrænder med mikrobølger på 2.45 GHz og en iltmembran, genskabt efter litteraturen
+ar: شعلة بلازما CO2 بالميكروويف بتردد 2.45 GHz مع غشاء أكسجين، أُعيد بناؤها من الأدبيات
+
+en: A parametric CAD rebuild of the MUEGGE/Stuttgart-derived 2.45 GHz torch used in the Max Planck IPP CO2 work: WR340 waveguide chain, 43 mm resonator, reverse-vortex head, Ø5 mm nozzle and a 21-fiber LCCF oxygen-permeation module.
+da: En parametrisk genopbygning i CAD af den brænder på 2.45 GHz efter MUEGGE og Stuttgart, som blev brugt i arbejdet med CO2 på Max Planck IPP: kæde af WR340-bølgeledere, resonator på 43 mm, hoved med omvendt hvirvel, dyse på Ø5 mm og et modul til iltpermeation med 21 LCCF-fibre.
+ar: إعادة بناء بارامترية بنموذج CAD للشعلة بتردد 2.45 GHz المشتقة من تصميم MUEGGE/Stuttgart والمستخدمة في أعمال CO2 في Max Planck IPP: سلسلة أدلة موجية WR340، ومرنان 43 mm، ورأس بدوّامة عكسية، وفوهة Ø5 mm، ووحدة لنفاذ الأكسجين من 21 ليف LCCF.
+
+en: Open the project page
+da: Åbn projektsiden
+ar: افتح صفحة المشروع
+
+en: Illustration<1>: show the whole picture</1>
+da: Illustration<1>: vis hele billedet</1>
+ar: رسم توضيحي<1>: عرض الصورة كاملة</1>
+
+en: It calculates stream enthalpy; physical, chemical and total exergy; equipment and subsystem balances; signed exergy destruction; entropy generation; and selected product performance. Every stream records the source and quality of its exergy split.
+da: Den beregner strømmenes entalpi; fysisk, kemisk og samlet exergi; balancer for udstyr og delsystemer; exergidestruktion med fortegn; entropiproduktion og udvalgte produkters ydelse. Hver strøm får noteret, hvor opdelingen af exergien kommer fra, og hvor god den er.
+ar: تحسب إنثالبي التيارات؛ والإكسيرجي الفيزيائي والكيميائي والكلي؛ وموازين المعدات والأنظمة الفرعية؛ وهدم الإكسيرجي بإشارته؛ وتوليد الإنتروبيا؛ وأداء منتجات مختارة. ويُسجَّل لكل تيار مصدر تقسيم الإكسيرجي وجودته.
+
+en: There are two balance engines: the built-in one, and an imported-state engine that uses ExerPy 0.2.2 and TESPy 0.12.0.post1.
+da: Der er to balancemotorer: den indbyggede og en motor med importerede tilstande, som bruger ExerPy 0.2.2 og TESPy 0.12.0.post1.
+ar: هناك محركان للموازين: المحرك المدمج، ومحرك بحالات مستوردة يستخدم ExerPy 0.2.2 وTESPy 0.12.0.post1.
+
+en: The native reader supports Aspen Plus 41.0 archives (.apwz or .bkp). Recognised equipment includes heaters, two-sided HEATX units, pumps, compressors, valves, mixers, splitters, separators, FLASH2, RADFRAC and selected reactors. Unsupported versions, units or layouts produce an explicit error.
+da: Den indbyggede læser understøtter arkiver fra Aspen Plus 41.0 (.apwz eller .bkp). Genkendt udstyr omfatter varmelegemer, tosidede HEATX-enheder, pumper, kompressorer, ventiler, blandere, splittere, separatorer, FLASH2, RADFRAC og udvalgte reaktorer. Versioner, enheder eller layouts, der ikke understøttes, giver en tydelig fejl.
+ar: يدعم القارئ المدمج أرشيفات Aspen Plus 41.0 (.apwz أو .bkp). وتشمل المعدات التي يتعرّف عليها السخانات، ووحدات HEATX ذات الجانبين، والمضخات، والضواغط، والصمامات، والخلاطات، والمقسّمات، والفواصل، وFLASH2، وRADFRAC، ومفاعلات مختارة. أما الإصدارات أو الوحدات أو المخططات غير المدعومة فتعطي خطأً صريحًا.
+
+en: The included example is an ideal-gas hydrogen heater: its first-law residual is zero within numerical precision, and its signed exergy destruction is about 0.122 kW.
+da: Det medfølgende eksempel er et varmelegeme for brint som ideal gas: residualet af første hovedsætning er nul inden for den numeriske præcision, og exergidestruktionen med fortegn er omkring 0.122 kW.
+ar: المثال المرفق سخان هيدروجين بغاز مثالي: باقي القانون الأول يساوي صفرًا ضمن الدقة العددية، وهدم الإكسيرجي بإشارته نحو 0.122 kW.
+
+en: Illustration, close-up<1>: show the whole picture</1>
+da: Illustration, nærbillede<1>: vis hele billedet</1>
+ar: رسم توضيحي، لقطة قريبة<1>: عرض الصورة كاملة</1>
+
+en: Version 0.5.1, GPL-3.0
+da: Version 0.5.1, GPL-3.0
+ar: الإصدار 0.5.1، GPL-3.0
+
+en: Python 3.10 or later
+da: Python 3.10 eller nyere
+ar: Python 3.10 أو أحدث
+
+en: ExerPy 0.2.2 and TESPy 0.12.0.post1
+da: ExerPy 0.2.2 og TESPy 0.12.0.post1
+ar: ExerPy 0.2.2 وTESPy 0.12.0.post1
+
+en: Example heater: about
+da: Eksemplets varmelegeme: omkring
+ar: سخان المثال: نحو
+
+en: exergy destruction
+da: exergidestruktion
+ar: هدم للإكسيرجي
+
+en: Code: aspen-energy-exergy
+da: Kode: aspen-energy-exergy
+ar: شيفرة: aspen-energy-exergy
+
+en: On this site
+da: På dette websted
+ar: على هذا الموقع
+
+en: Older post
+da: Ældre indlæg
+ar: التدوينة الأقدم
+
+en: Newer post
+da: Nyere indlæg
+ar: التدوينة الأحدث
+
+en: Illustration, close-up: aspen-energy-exergy: energy and exergy balances from saved Aspen Plus results
+da: Illustration, nærbillede: aspen-energy-exergy: energi- og exergibalancer fra gemte Aspen Plus-resultater
+ar: رسم توضيحي، لقطة قريبة: aspen-energy-exergy: موازين الطاقة والإكسيرجي من نتائج Aspen Plus المحفوظة
+
+en: More posts
+da: Flere indlæg
+ar: تدوينات أخرى
+
+en: I did this work during my doctoral position at Koç University in Istanbul, in the ProSafe Doctoral Network for Improved Process Safety, supervised by Prof. Can Erkey and Prof. Erdal Aydin.
+da: Jeg udførte dette arbejde under min ph.d.-ansættelse på Koç University i Istanbul i ph.d.-netværket ProSafe Doctoral Network for Improved Process Safety, med prof. Can Erkey og prof. Erdal Aydin som vejledere.
+ar: أنجزت هذا العمل خلال وظيفة الدكتوراه في جامعة كوتش في إسطنبول، ضمن شبكة الدكتوراه ProSafe Doctoral Network for Improved Process Safety، بإشراف Prof. Can Erkey وProf. Erdal Aydin.
+
+en: The paper is “Modeling and machine learning driven optimization of performance of CeO2–TiC-enhanced Nafion membranes in PEMFC” by M. Jahanbakhsh, E. Aydin, M. Vinothkannan and C. Erkey, International Journal of Hydrogen Energy 238, 154945 (2026).
+da: Artiklen er “Modeling and machine learning driven optimization of performance of CeO2–TiC-enhanced Nafion membranes in PEMFC” af M. Jahanbakhsh, E. Aydin, M. Vinothkannan og C. Erkey, International Journal of Hydrogen Energy 238, 154945 (2026).
+ar: الورقة هي “Modeling and machine learning driven optimization of performance of CeO2–TiC-enhanced Nafion membranes in PEMFC” من تأليف M. Jahanbakhsh وE. Aydin وM. Vinothkannan وC. Erkey، International Journal of Hydrogen Energy 238, 154945 (2026).
+
+en: Best design:
+da: Bedste design:
+ar: أفضل تصميم:
+
+en: wt%
+da: =
+ar: =
+
+en: CeO2–TiC, 90 °C, 100% RH
+da: CeO2–TiC, 90 °C, 100% RH
+ar: CeO2–TiC، 90 °C، 100% RH
+
+en: power density
+da: effekttæthed
+ar: كثافة قدرة
+
+en: <1>mol cm⁻² s⁻¹</1> H2 crossover
+da: <1>mol cm⁻² s⁻¹</1> overgang af H2
+ar: <1>mol cm⁻² s⁻¹</1> عبور H2
+
+en: Jahanbakhsh, Aydin, Vinothkannan and Erkey (2026). International Journal of Hydrogen Energy 238, 154945
+da: Jahanbakhsh, Aydin, Vinothkannan og Erkey (2026). International Journal of Hydrogen Energy 238, 154945
+ar: =
+
+en: Illustration, close-up: Machine-learning optimization of CeO2–TiC-enhanced Nafion membranes for PEM fuel cells
+da: Illustration, nærbillede: Optimering med maskinlæring af CeO2–TiC-forstærkede Nafion-membraner til PEM-brændselsceller
+ar: رسم توضيحي، لقطة قريبة: تحسين أغشية Nafion المعزّزة بـCeO2–TiC لخلايا وقود PEM بتعلّم الآلة
+
+en: Cryogenic biogas upgrading with LNG cold energy and near-zero-emission methanol · Mohammadreza Jahanbakhsh
+da: Kryogen opgradering af biogas med kuldeenergi fra LNG og methanol med næsten nul udledning · Mohammadreza Jahanbakhsh
+ar: ترقية الغاز الحيوي بالتبريد العميق مع طاقة البرودة من LNG وميثانول بانبعاثات تقارب الصفر · Mohammadreza Jahanbakhsh
+
+en: The paper is “4E analysis of a new poly-generation system based on cryogenic biogas upgrading (CBU) with LNG cold energy and near zero emission methanol generation” by M. Piroozmand, M.R. Jahanbakhsh and A. Hafizi, Applied Thermal Engineering 280, 128317 (2025).
+da: Artiklen er “4E analysis of a new poly-generation system based on cryogenic biogas upgrading (CBU) with LNG cold energy and near zero emission methanol generation” af M. Piroozmand, M.R. Jahanbakhsh og A. Hafizi, Applied Thermal Engineering 280, 128317 (2025).
+ar: الورقة هي “4E analysis of a new poly-generation system based on cryogenic biogas upgrading (CBU) with LNG cold energy and near zero emission methanol generation” من تأليف M. Piroozmand وM.R. Jahanbakhsh وA. Hafizi، Applied Thermal Engineering 280, 128317 (2025).
+
+en: CH4 recovery from corn-cob biogas
+da: udvinding af CH4 fra biogas af majskolber
+ar: استخلاص CH4 من الغاز الحيوي لكيزان الذرة
+
+en: thermal efficiency
+da: termisk virkningsgrad
+ar: الكفاءة الحرارية
+
+en: exergy efficiency
+da: exergivirkningsgrad
+ar: كفاءة الإكسيرجي
+
+en: specific emission
+da: specifik udledning
+ar: انبعاث نوعي
+
+en: The math
+da: Regnestykket
+ar: الحساب
+
+en: Worked from the numbers and formulas in the sources of this post.
+da: Regnet ud fra tallene og formlerne i dette indlægs kilder.
+ar: محسوب من الأرقام والصيغ في مصادر هذه التدوينة.
+
+en: Piroozmand, Jahanbakhsh and Hafizi (2025). Applied Thermal Engineering 280, 128317
+da: Piroozmand, Jahanbakhsh og Hafizi (2025). Applied Thermal Engineering 280, 128317
+ar: =
+
+en: All journal articles
+da: Alle tidsskriftsartikler
+ar: كل المقالات العلمية
+
+en: Illustration: Cryogenic biogas upgrading with LNG cold energy and near-zero-emission methanol
+da: Illustration: Kryogen opgradering af biogas med kuldeenergi fra LNG og methanol med næsten nul udledning
+ar: رسم توضيحي: ترقية الغاز الحيوي بالتبريد العميق مع طاقة البرودة من LNG وميثانول بانبعاثات تقارب الصفر
+
+en: Illustration, close-up: Cryogenic biogas upgrading with LNG cold energy and near-zero-emission methanol
+da: Illustration, nærbillede: Kryogen opgradering af biogas med kuldeenergi fra LNG og methanol med næsten nul udledning
+ar: رسم توضيحي، لقطة قريبة: ترقية الغاز الحيوي بالتبريد العميق مع طاقة البرودة من LNG وميثانول بانبعاثات تقارب الصفر
+
+en: Open it in 3D
+da: Åbn i 3D
+ar: افتحه ثلاثي الأبعاد
+
+en: Rendering of my CAD model<1>: show the whole picture</1>
+da: Rendering af min CAD-model<1>: vis hele billedet</1>
+ar: تصيير لنموذج CAD من تصميمي<1>: عرض الصورة كاملة</1>
+
+en: The paper states the key dimensions: 245 × 370 × 2 mm dielectric plates, 182 × 280 × 1 mm internal electrodes, a 5 mm slot between barriers, and 18 electrical cells with 36 gas gaps. With the electrode centred in its slot, each electrode face has a 2 mm gas gap.
+da: Artiklen angiver hovedmålene: dielektriske plader på 245 × 370 × 2 mm, indre elektroder på 182 × 280 × 1 mm, en spalte på 5 mm mellem barriererne og 18 elektriske celler med 36 gasspalter. Med elektroden midt i sin spalte har hver elektrodeflade en gasspalte på 2 mm.
+ar: تذكر الورقة الأبعاد الرئيسية: ألواح عازلة 245 × 370 × 2 mm، وأقطاب داخلية 182 × 280 × 1 mm، وشق 5 mm بين الحواجز، و18 خلية كهربائية فيها 36 فجوة غاز. ومع توسّط القطب في شقّه تكون لكل وجه من وجهيه فجوة غاز 2 mm.
+
+en: Revision 2 stands the module upright: the 245 mm plate dimension is vertical, the 370 mm dimension runs front to back and the 140 mm stack runs across the front. The HV and ground collector buses both sit on the front face.
+da: Revision 2 stiller modulet op: pladens mål på 245 mm er lodret, målet på 370 mm går fra front til bagside, og stakken på 140 mm går på tværs af fronten. Samleskinnerne for HV og jord sidder begge på forsiden.
+ar: تضع المراجعة 2 الوحدة قائمة: بُعد اللوح 245 mm رأسي، والبُعد 370 mm من الأمام إلى الخلف، والمكدس 140 mm على عرض الواجهة. وقضيبا التجميع للجهد العالي (HV) والأرضي كلاهما على الوجه الأمامي.
+
+en: Re-import verification found 175 valid closed solids, no positive-volume component clashes, 36 two-millimetre gas gaps and 36 unobstructed centre flow lines.
+da: Kontrol ved genimport fandt 175 gyldige lukkede legemer, ingen sammenstød mellem dele med positivt volumen, 36 gasspalter på 2 mm og 36 frie midterlinjer for strømningen.
+ar: وجد التحقق بإعادة الاستيراد 175 مجسمًا مغلقًا صالحًا، وبلا تداخلات ذات حجم موجب بين المكوّنات، و36 فجوة غاز بمقدار 2 mm، و36 خط جريان مركزيًا بلا عوائق.
+
+en: Barriers and spacers use the paper’s mica and high-temperature silicone-resin compound; internal electrodes are stainless steel and guides are PTFE, as the source states. Other metal grades, the insulation materials and the 7.5 mm outer ground plates are assumptions.
+da: Barrierer og afstandsstykker er af artiklens masse af glimmer og højtemperatursilikoneharpiks; de indre elektroder er af rustfrit stål og styrene af PTFE, som kilden angiver. Øvrige metalkvaliteter, isoleringsmaterialerne og de ydre jordplader på 7.5 mm er antagelser.
+ar: الحواجز والفواصل من مركّب الميكا وراتنج السيليكون لدرجات الحرارة العالية المذكور في الورقة؛ والأقطاب الداخلية من الفولاذ المقاوم للصدأ والموجّهات من PTFE كما يذكر المصدر. أما درجات المعادن الأخرى ومواد العزل واللوحان الأرضيان الخارجيان بسماكة 7.5 mm فافتراضات.
+
+en: parts
+da: dele
+ar: قطعة
+
+en: cells and 36 gas gaps of 2 mm
+da: celler og 36 gasspalter på 2 mm
+ar: خلية و36 فجوة غاز بمقدار 2 mm
+
+en: nominal active volume
+da: nominelt aktivt volumen
+ar: الحجم الفعّال الاسمي
+
+en: Core
+da: Kerne
+ar: القلب
+
+en: Active volume = 18 cells × 2 gaps × 182 mm × 280 mm × 2 mm = 3,669,120 mm³ = 3.66912 L. The paper reports 3.67 L.
+da: Aktivt volumen = 18 celler × 2 spalter × 182 mm × 280 mm × 2 mm = 3,669,120 mm³ = 3.66912 L. Artiklen angiver 3.67 L.
+ar: الحجم الفعّال = 18 خلية × 2 فجوة × 182 mm × 280 mm × 2 mm = 3,669,120 mm³ = 3.66912 L. وتذكر الورقة 3.67 L.
+
+en: Gas gap = (5 mm slot − 1 mm electrode) / 2 = 2 mm.
+da: Gasspalte = (spalte på 5 mm − elektrode på 1 mm) / 2 = 2 mm.
+ar: فجوة الغاز = (شق 5 mm − قطب 1 mm) / 2 = 2 mm.
+
+en: <1>Status and limits</1>A detailed geometric reconstruction for inspection and further design. It is not a manufacturing drawing and has no high-voltage qualification.
+da: <1>Status og grænser</1>En detaljeret geometrisk rekonstruktion til eftersyn og videre design. Den er ikke en produktionstegning og er ikke godkendt til højspænding.
+ar: <1>الحالة والحدود</1>إعادة بناء هندسية مفصّلة للفحص ولمتابعة التصميم. وهي ليست رسم تصنيع ولم تُؤهَّل للجهد العالي.
+
+en: Francke, Rudolph and Miessner (2003). Design and Operating Characteristics of a Simple and Reliable DBD Reactor for Use with Atmospheric Air. Plasma Chemistry and Plasma Processing 23, 47–57
+da: Francke, Rudolph og Miessner (2003). Design and Operating Characteristics of a Simple and Reliable DBD Reactor for Use with Atmospheric Air. Plasma Chemistry and Plasma Processing 23, 47–57
+ar: =
+
+en: Open the model in 3D
+da: Åbn modellen i 3D
+ar: افتح النموذج ثلاثي الأبعاد
+
+en: CAD model of the 18-cell DBD discharge module, Rev 2
+da: CAD-model af DBD-udladningsmodulet med 18 celler, rev. 2
+ar: نموذج CAD لوحدة التفريغ DBD ذات 18 خلية، المراجعة 2
+
+en: A 1D drift–diffusion model of an argon discharge in MATLAB · Mohammadreza Jahanbakhsh
+da: En 1D-drift-diffusionsmodel af en argonudladning i MATLAB · Mohammadreza Jahanbakhsh
+ar: نموذج 1D للانجراف والانتشار لتفريغ في الأرغون ببرنامج MATLAB · Mohammadreza Jahanbakhsh
+
+en: The script solves the method-of-lines system with WENO5 fluxes using MATLAB’s ode45 solver.
+da: Scriptet løser linjemetodens ligningssystem med WENO5-fluxe med MATLABs løser ode45.
+ar: يحل البرنامج نظام طريقة الخطوط بتدفقات WENO5 باستخدام الحلّال ode45 في MATLAB.
+
+en: Set-up in the script: a 1 cm gap at 760 Torr, 200 grid points, 6 µs of simulated time on a 20 ns output step, an initial plasma density of 10¹¹ cm⁻³ and a secondary-emission coefficient of 0.1. Electron and ion mobilities and diffusion coefficients scale as 1/p.
+da: Opsætningen i scriptet: en spalte på 1 cm ved 760 Torr, 200 netpunkter, 6 µs simuleret tid med et outputtrin på 20 ns, en starttæthed af plasmaet på 10¹¹ cm⁻³ og en sekundær emissionskoefficient på 0.1. Elektronernes og ionernes mobiliteter og diffusionskoefficienter skalerer med 1/p.
+ar: الإعداد في البرنامج: فجوة 1 cm عند 760 Torr، و200 نقطة شبكية، و6 µs من الزمن المحاكى بخطوة إخراج 20 ns، وكثافة بلازما ابتدائية 10¹¹ cm⁻³، ومعامل انبعاث ثانوي 0.1. وتتناسب حركيات الإلكترونات والأيونات ومعاملات انتشارها مع 1/p.
+
+en: The ionization coefficient is α(E) = A · exp(−B / |E/p|) and recombination is β₀ · nₑ · nᵢ. The script marks its A, B and β₀ values as placeholders, to be replaced with argon-specific values.
+da: Ioniseringskoefficienten er α(E) = A · exp(−B / |E/p|), og rekombinationen er β₀ · nₑ · nᵢ. Scriptet markerer sine værdier for A, B og β₀ som pladsholdere, der skal erstattes med værdier for argon.
+ar: معامل التأيّن هو α(E) = A · exp(−B / |E/p|)، وإعادة الاتحاد هي β₀ · nₑ · nᵢ. ويصف البرنامج قيم A وB وβ₀ فيه بأنها مؤقتة، يلزم استبدالها بقيم خاصة بالأرغون.
+
+en: MATLAB, ode45
+da: MATLAB, ode45
+ar: MATLAB، ode45
+
+en: WENO5 fluxes
+da: WENO5-fluxe
+ar: تدفقات WENO5
+
+en: gap, 200 grid points
+da: spalte, 200 netpunkter
+ar: فجوة، 200 نقطة شبكية
+
+en: simulated
+da: simuleret
+ar: زمن محاكى
+
+en: Electron mobility at 760 Torr, from the script: μₑ = 4.5 × 10⁵ / 760 ≈ 592 cm² V⁻¹ s⁻¹.
+da: Elektronernes mobilitet ved 760 Torr, fra scriptet: μₑ = 4.5 × 10⁵ / 760 ≈ 592 cm² V⁻¹ s⁻¹.
+ar: حركية الإلكترونات عند 760 Torr، من البرنامج: μₑ = 4.5 × 10⁵ / 760 ≈ 592 cm² V⁻¹ s⁻¹.
+
+en: Electron diffusion coefficient: Dₑ = 2.9 × 10⁵ / 760 ≈ 382 cm² s⁻¹.
+da: Elektronernes diffusionskoefficient: Dₑ = 2.9 × 10⁵ / 760 ≈ 382 cm² s⁻¹.
+ar: معامل انتشار الإلكترونات: Dₑ = 2.9 × 10⁵ / 760 ≈ 382 cm² s⁻¹.
+
+en: Code: Drift_diffusion_MRJ.m
+da: Kode: Drift_diffusion_MRJ.m
+ar: شيفرة: Drift_diffusion_MRJ.m
+
+en: All code on the publications page
+da: Al kode på siden med publikationer
+ar: كل الشيفرات في صفحة المنشورات
+
+en: Illustration: A 1D drift–diffusion model of an argon discharge in MATLAB
+da: Illustration: En 1D-drift-diffusionsmodel af en argonudladning i MATLAB
+ar: رسم توضيحي: نموذج 1D للانجراف والانتشار لتفريغ في الأرغون ببرنامج MATLAB
+
+en: Illustration, close-up: A 1D drift–diffusion model of an argon discharge in MATLAB
+da: Illustration, nærbillede: En 1D-drift-diffusionsmodel af en argonudladning i MATLAB
+ar: رسم توضيحي، لقطة قريبة: نموذج 1D للانجراف والانتشار لتفريغ في الأرغون ببرنامج MATLAB
+
+en: A least-cost renewable energy system for e-methanol in Denmark · Mohammadreza Jahanbakhsh
+da: Et vedvarende energisystem til lavest omkostning for e-methanol i Danmark · Mohammadreza Jahanbakhsh
+ar: نظام طاقة متجددة بأقل تكلفة لإنتاج الميثانول الإلكتروني في الدنمارك · Mohammadreza Jahanbakhsh
+
+en: Preprint
+da: Preprint
+ar: نسخة أولية
+
+en: The system integrates solar PV, wind, electrolyzers, plasma units, battery storage, and hydrogen and carbon monoxide storage. The objective is the lowest levelized cost of methanol.
+da: Systemet samler solceller, vind, elektrolysører, plasmaenheder, batterilager og lager for brint og kulilte. Målet er den laveste udjævnede omkostning for methanol.
+ar: يجمع النظام بين الألواح الشمسية والرياح والمحلّلات الكهربائية ووحدات البلازما وتخزين البطاريات وتخزين الهيدروجين وأول أكسيد الكربون. والهدف هو أدنى تكلفة مستوية للميثانول.
+
+en: In the first model the representative hours added up to 365 hours a year instead of 8,760. With the right weights, the first size limits no longer cover the energy that the plant needs, so the corrected system is larger.
+da: I den første model blev de repræsentative timer tilsammen til 365 timer om året i stedet for 8,760. Med de rigtige vægte rækker de første størrelsesgrænser ikke længere til den energi, som anlægget skal bruge, så det rettede system er større.
+ar: في النموذج الأول كان مجموع الساعات التمثيلية 365 ساعة في السنة بدلًا من 8,760. ومع الأوزان الصحيحة لا تعود حدود الأحجام الأولى كافية للطاقة التي تحتاجها المحطة، ولذلك فالنظام المصحّح أكبر.
+
+en: The result holds for the weather of 2018 and for the cost assumptions of the first model. It is not an estimate of commercial methanol prices.
+da: Resultatet gælder for vejret i 2018 og for omkostningsantagelserne i den første model. Det er ikke et skøn over kommercielle priser på methanol.
+ar: تصح النتيجة لطقس عام 2018 ولافتراضات التكلفة في النموذج الأول. وهي ليست تقديرًا للأسعار التجارية للميثانول.
+
+en: The corrected system
+da: Det rettede system
+ar: النظام المصحّح
+
+en: t a year
+da: t om året
+ar: t في السنة
+
+en: EUR per tonne
+da: EUR pr. ton
+ar: EUR للطن
+
+en: Jahanbakhsh (2025). Optimal Renewable Energy System for e-Methanol Production: A Case Study for Denmark. SSRN preprint
+da: Jahanbakhsh (2025). Optimal Renewable Energy System for e-Methanol Production: A Case Study for Denmark. Preprint på SSRN
+ar: Jahanbakhsh (2025). Optimal Renewable Energy System for e-Methanol Production: A Case Study for Denmark. نسخة أولية على SSRN
+
+en: Corrected model, notes and results on GitHub ({d1})
+da: Rettet model, noter og resultater på GitHub ({d1})
+ar: النموذج المصحّح والملاحظات والنتائج على GitHub ({d1})
+
+en: The project page with the sizes before and after
+da: Projektsiden med størrelserne før og efter
+ar: صفحة المشروع بالأحجام قبل التصحيح وبعده
+
+en: All preprints on the publications page
+da: Alle preprints på siden med publikationer
+ar: كل النسخ الأولية في صفحة المنشورات
+
+en: Illustration: A least-cost renewable energy system for e-methanol in Denmark
+da: Illustration: Et vedvarende energisystem til lavest omkostning for e-methanol i Danmark
+ar: رسم توضيحي: نظام طاقة متجددة بأقل تكلفة لإنتاج الميثانول الإلكتروني في الدنمارك
+
+en: Illustration, close-up: A least-cost renewable energy system for e-methanol in Denmark
+da: Illustration, nærbillede: Et vedvarende energisystem til lavest omkostning for e-methanol i Danmark
+ar: رسم توضيحي، لقطة قريبة: نظام طاقة متجددة بأقل تكلفة لإنتاج الميثانول الإلكتروني في الدنمارك
+
+en: Fuel cell stack modelling: a review of stack-level correlations · Mohammadreza Jahanbakhsh
+da: Modellering af brændselscellestakke: en oversigt over korrelationer på stakniveau · Mohammadreza Jahanbakhsh
+ar: نمذجة مكدسات خلايا الوقود: مراجعة للارتباطات على مستوى المكدس · Mohammadreza Jahanbakhsh
+
+en: The review names the key challenges: non-uniform reactant distribution, temperature, current density and water content across many cells, shaped by manifold dynamics, thermal crosstalk and system interactions.
+da: Oversigten nævner de vigtigste udfordringer: uens fordeling af reaktanter, temperatur, strømtæthed og vandindhold på tværs af mange celler, formet af strømningen i manifoldene, varmepåvirkning mellem cellerne og samspil i systemet.
+ar: تذكر المراجعة التحديات الرئيسية: التوزيع غير المنتظم للمتفاعلات ودرجة الحرارة وكثافة التيار ومحتوى الماء عبر خلايا كثيرة، وتشكّله ديناميكا المشعّبات والتداخل الحراري بين الخلايا وتفاعلات النظام.
+
+en: It covers electrochemical performance (stack voltage and current-density formulations, reactant distribution), thermal and water management (heat generation and transfer, water transport, phase change, flooding and drying), mass transport and fluid dynamics in manifolds and channels (pressure drop, flow uniformity), coupled multi-physics approaches, and stack-level degradation with predictive lifetime correlations.
+da: Den dækker elektrokemisk ydelse (formuleringer for stakspænding og strømtæthed, fordeling af reaktanter), styring af varme og vand (varmeudvikling og varmeoverførsel, vandtransport, faseskift, oversvømmelse og udtørring), stoftransport og fluiddynamik i manifolder og kanaler (tryktab, ensartet strømning), koblede multifysiske metoder og nedbrydning på stakniveau med korrelationer, der forudsiger levetiden.
+ar: تغطي الأداء الكهروكيميائي (صيغ جهد المكدس وكثافة التيار، وتوزيع المتفاعلات)، وإدارة الحرارة والماء (توليد الحرارة وانتقالها، ونقل الماء، وتغيّر الطور، والغمر والجفاف)، ونقل الكتلة وديناميكا الموائع في المشعّبات والقنوات (هبوط الضغط، وانتظام الجريان)، والطرق المقترنة متعددة الفيزياء، والتدهور على مستوى المكدس مع ارتباطات تتنبأ بالعمر.
+
+en: It also discusses AI and machine learning for performance prediction, fault diagnosis and health monitoring, the role of experimental validation, and the trade-off between computational cost and accuracy.
+da: Den drøfter også AI og maskinlæring til forudsigelse af ydelse, fejldiagnose og tilstandsovervågning, betydningen af eksperimentel validering og afvejningen mellem beregningstid og nøjagtighed.
+ar: وتناقش أيضًا الذكاء الاصطناعي وتعلّم الآلة للتنبؤ بالأداء وتشخيص الأعطال ومراقبة الحالة، ودور التحقق التجريبي، والموازنة بين كلفة الحساب والدقة.
+
+en: Topics covered
+da: Emner
+ar: الموضوعات
+
+en: Electrochemical performance
+da: Elektrokemisk ydelse
+ar: الأداء الكهروكيميائي
+
+en: Thermal and water management
+da: Styring af varme og vand
+ar: إدارة الحرارة والماء
+
+en: Manifold and channel flow
+da: Strømning i manifolder og kanaler
+ar: الجريان في المشعّبات والقنوات
+
+en: Degradation and lifetime
+da: Nedbrydning og levetid
+ar: التدهور والعمر
+
+en: AI and machine learning
+da: AI og maskinlæring
+ar: الذكاء الاصطناعي وتعلّم الآلة
+
+en: Jahanbakhsh (2025). Advances in Fuel Cell Stack Level Correlations and Formulations: A Review of Recent Research. SSRN preprint
+da: Jahanbakhsh (2025). Advances in Fuel Cell Stack Level Correlations and Formulations: A Review of Recent Research. Preprint på SSRN
+ar: Jahanbakhsh (2025). Advances in Fuel Cell Stack Level Correlations and Formulations: A Review of Recent Research. نسخة أولية على SSRN
+
+en: Illustration: Fuel cell stack modelling: a review of stack-level correlations
+da: Illustration: Modellering af brændselscellestakke: en oversigt over korrelationer på stakniveau
+ar: رسم توضيحي: نمذجة مكدسات خلايا الوقود: مراجعة للارتباطات على مستوى المكدس
+
+en: Illustration, close-up: Fuel cell stack modelling: a review of stack-level correlations
+da: Illustration, nærbillede: Modellering af brændselscellestakke: en oversigt over korrelationer på stakniveau
+ar: رسم توضيحي، لقطة قريبة: نمذجة مكدسات خلايا الوقود: مراجعة للارتباطات على مستوى المكدس
+
+en: The paper is “Thermoeconomic evaluation of a geothermal-driven polygeneration system with PEM electrolysis and non-thermal plasma ammonia synthesis” by M. Jahanbakhsh, M. Piroozmand and A. Khosravi, Energy Conversion and Management 356, 121347 (2026).
+da: Artiklen er “Thermoeconomic evaluation of a geothermal-driven polygeneration system with PEM electrolysis and non-thermal plasma ammonia synthesis” af M. Jahanbakhsh, M. Piroozmand og A. Khosravi, Energy Conversion and Management 356, 121347 (2026).
+ar: الورقة هي “Thermoeconomic evaluation of a geothermal-driven polygeneration system with PEM electrolysis and non-thermal plasma ammonia synthesis” من تأليف M. Jahanbakhsh وM. Piroozmand وA. Khosravi، Energy Conversion and Management 356, 121347 (2026).
+
+en: The code, ECM_plama_ammonia, sizes the plant’s equipment from simulation stream results: control valves, vessels, turbines, compressors, pumps, heat exchangers (LMTD with an F-factor correction), the DBD plasma reactor and the PEM electrolyzer. Ideal-gas heat capacities use Shomate coefficients for H2, N2, NH3, H2O and O2.
+da: Koden, ECM_plama_ammonia, dimensionerer anlæggets udstyr ud fra simuleringens strømresultater: reguleringsventiler, beholdere, turbiner, kompressorer, pumper, varmevekslere (LMTD med korrektionsfaktoren F), DBD-plasmareaktoren og PEM-elektrolysøren. Idealgassernes varmekapaciteter bruger Shomate-koefficienter for H2, N2, NH3, H2O og O2.
+ar: تحدّد الشيفرة، ECM_plama_ammonia، أحجام معدات المحطة من نتائج تيارات المحاكاة: صمامات التحكم، والأوعية، والتوربينات، والضواغط، والمضخات، والمبادلات الحرارية (LMTD مع معامل التصحيح F)، ومفاعل بلازما DBD، والمحلّل الكهربائي PEM. وتستخدم السعات الحرارية للغاز المثالي معاملات Shomate للغازات H2 وN2 وNH3 وH2O وO2.
+
+en: electrical efficiency
+da: elektrisk virkningsgrad
+ar: الكفاءة الكهربائية
+
+en: Baseline levelized cost of ammonia about
+da: Udjævnet omkostning for ammoniak i basistilfældet omkring
+ar: التكلفة المستوية للأمونيا في الحالة الأساسية نحو
+
+en: Jahanbakhsh, Piroozmand and Khosravi (2026). Energy Conversion and Management 356, 121347
+da: Jahanbakhsh, Piroozmand og Khosravi (2026). Energy Conversion and Management 356, 121347
+ar: =
+
+en: Illustration, close-up: Geothermal polygeneration with PEM electrolysis and plasma ammonia synthesis
+da: Illustration, nærbillede: Geotermisk polygenerering med PEM-elektrolyse og plasmasyntese af ammoniak
+ar: رسم توضيحي، لقطة قريبة: توليد متعدد بحرارة باطن الأرض مع التحليل الكهربائي PEM وتخليق الأمونيا بالبلازما
+
+en: I developed the model during my doctoral position at Koç University, in the ProSafe Doctoral Network for Improved Process Safety, alongside an AI-based safety model for electrolysis systems.
+da: Jeg udviklede modellen under min ph.d.-ansættelse på Koç University i ph.d.-netværket ProSafe Doctoral Network for Improved Process Safety, ved siden af en AI-baseret sikkerhedsmodel til elektrolyseanlæg.
+ar: طوّرت النموذج خلال وظيفة الدكتوراه في جامعة كوتش، ضمن شبكة الدكتوراه ProSafe Doctoral Network for Improved Process Safety، إلى جانب نموذج سلامة قائم على الذكاء الاصطناعي لأنظمة التحليل الكهربائي.
+
+en: What the model covers
+da: Det dækker modellen
+ar: ما يغطيه النموذج
+
+en: Fireball size and duration
+da: Ildkuglens størrelse og varighed
+ar: حجم كرة النار ومدتها
+
+en: Thermal-radiation footprint
+da: Varmestrålingens udbredelse
+ar: نطاق الإشعاع الحراري
+
+en: Blast-wave decay
+da: Trykbølgens aftagen
+ar: اضمحلال موجة الانفجار
+
+en: Fragment trajectories
+da: Fragmenternes baner
+ar: مسارات الشظايا
+
+en: Jahanbakhsh (2025). Consequence Analysis of a Hydrogen Tank Explosion. SSRN preprint
+da: Jahanbakhsh (2025). Consequence Analysis of a Hydrogen Tank Explosion. Preprint på SSRN
+ar: Jahanbakhsh (2025). Consequence Analysis of a Hydrogen Tank Explosion. نسخة أولية على SSRN
+
+en: Illustration, close-up: Consequence analysis of a hydrogen tank explosion
+da: Illustration, nærbillede: Konsekvensanalyse af en eksplosion i en brinttank
+ar: رسم توضيحي، لقطة قريبة: تحليل عواقب انفجار خزان هيدروجين
+
+en: Low-temperature CO2 splitting in a noncatalytic DBD plasma · Mohammadreza Jahanbakhsh
+da: Spaltning af CO2 ved lav temperatur i et DBD-plasma uden katalysator · Mohammadreza Jahanbakhsh
+ar: تفكيك CO2 عند حرارة منخفضة في بلازما DBD بلا محفّز · Mohammadreza Jahanbakhsh
+
+en: The paper is “Low-Temperature CO2 Splitting in a Noncatalytic Dielectric-Barrier Discharge Plasma: Effect of Operational Parameters with a New Strategy of Experimentation” by M.R. Jahanbakhsh, H. Taghvaei, O. Khalifeh, M. Ghanbari and M.R. Rahimpour, Energy & Fuels 34, 14321–14332 (2020).
+da: Artiklen er “Low-Temperature CO2 Splitting in a Noncatalytic Dielectric-Barrier Discharge Plasma: Effect of Operational Parameters with a New Strategy of Experimentation” af M.R. Jahanbakhsh, H. Taghvaei, O. Khalifeh, M. Ghanbari og M.R. Rahimpour, Energy & Fuels 34, 14321–14332 (2020).
+ar: الورقة هي “Low-Temperature CO2 Splitting in a Noncatalytic Dielectric-Barrier Discharge Plasma: Effect of Operational Parameters with a New Strategy of Experimentation” من تأليف M.R. Jahanbakhsh وH. Taghvaei وO. Khalifeh وM. Ghanbari وM.R. Rahimpour، Energy & Fuels 34, 14321–14332 (2020).
+
+en: At a glance
+da: Kort fortalt
+ar: لمحة سريعة
+
+en: First-author paper
+da: Artikel som førsteforfatter
+ar: ورقة بصفة المؤلف الأول
+
+en: Noncatalytic DBD plasma
+da: DBD-plasma uden katalysator
+ar: بلازما DBD بلا محفّز
+
+en: Jahanbakhsh, Taghvaei, Khalifeh, Ghanbari and Rahimpour (2020). Energy & Fuels 34, 14321–14332
+da: Jahanbakhsh, Taghvaei, Khalifeh, Ghanbari og Rahimpour (2020). Energy & Fuels 34, 14321–14332
+ar: =
+
+en: Illustration: Low-temperature CO2 splitting in a noncatalytic DBD plasma
+da: Illustration: Spaltning af CO2 ved lav temperatur i et DBD-plasma uden katalysator
+ar: رسم توضيحي: تفكيك CO2 عند حرارة منخفضة في بلازما DBD بلا محفّز
+
+en: Illustration, close-up: Low-temperature CO2 splitting in a noncatalytic DBD plasma
+da: Illustration, nærbillede: Spaltning af CO2 ved lav temperatur i et DBD-plasma uden katalysator
+ar: رسم توضيحي، لقطة قريبة: تفكيك CO2 عند حرارة منخفضة في بلازما DBD بلا محفّز
+
+en: Solvents: the open ccs-98 benchmark, a single-source dataset of 98 amine and N-heterocyclic molecules measured as 30 wt% aqueous solutions. Because it is a fixed-condition absorption-capacity dataset, the preprint treats it as a molecular loading model and gives the thermodynamic equations needed to extend it to true vapour–liquid equilibrium solubility.
+da: Opløsningsmidler: den åbne benchmark ccs-98, et datasæt fra én kilde med 98 aminer og N-heterocykliske molekyler målt som vandige opløsninger på 30 wt%. Da det er et datasæt for absorptionskapacitet ved faste betingelser, behandler preprintet det som en model af belægningen pr. molekyle og giver de termodynamiske ligninger, der skal til for at udvide den til egentlig opløselighed ved damp-væske-ligevægt.
+ar: المذيبات: المعيار المفتوح ccs-98، وهو مجموعة بيانات من مصدر واحد لعدد 98 من الأمينات والجزيئات الحلقية النيتروجينية قيست محاليل مائية بتركيز 30 wt%. ولأنها مجموعة بيانات لسعة الامتصاص عند شروط ثابتة، تعاملها النسخة الأولية نموذجَ حمولة جزيئية وتعطي المعادلات الديناميكية الحرارية اللازمة لتوسيعها إلى ذوبانية حقيقية عند اتزان البخار والسائل.
+
+en: Adsorbents: the 2025 amine-impregnated adsorbent dataset, sanitized for unit consistency and evaluated with validation grouped by publication DOI, to test extrapolation to literature sources the model has not seen.
+da: Adsorbenter: datasættet fra 2025 over aminimprægnerede adsorbenter, renset for uens enheder og vurderet med validering grupperet efter publikationens DOI for at afprøve ekstrapolation til litteraturkilder, som modellen ikke har set.
+ar: المازّات: مجموعة بيانات عام 2025 للمازّات المشبعة بالأمينات، بعد تنقيتها لتوحيد الوحدات، وقُيّمت بتحقق مجمّع حسب DOI المنشور لاختبار الاستقراء إلى مصادر أدبيات لم يرها النموذج.
+
+en: Changes from the previous draft include explicit partial-pressure conversion, correction of unit artifacts in nitrogen content and pore volume, removal of target-derived leakage features, and a log-transformed non-negative target.
+da: Ændringerne fra det forrige udkast omfatter tydelig omregning af partialtryk, rettelse af enhedsfejl i kvælstofindhold og porevolumen, fjernelse af variable, der var afledt af målværdien og lækkede den, og en logaritmisk transformeret, ikke-negativ målværdi.
+ar: تشمل التغييرات عن المسودة السابقة تحويلًا صريحًا للضغط الجزئي، وتصحيح أخطاء الوحدات في محتوى النيتروجين وحجم المسام، وإزالة المتغيرات المشتقة من الهدف التي تسرّب قيمته، وهدفًا غير سالب بتحويل لوغاريتمي.
+
+en: The stricter DOI-grouped split gives lower apparent accuracy than random cross-validation, but the preprint states it is more representative for predicting new functionalized amine and material systems from the literature.
+da: Den strengere opdeling grupperet efter DOI giver lavere tilsyneladende nøjagtighed end tilfældig krydsvalidering, men preprintet skriver, at den er mere repræsentativ for forudsigelse af nye funktionaliserede amin- og materialesystemer fra litteraturen.
+ar: يعطي التقسيم الأشد صرامة، المجمّع حسب DOI، دقة ظاهرية أقل من التحقق المتقاطع العشوائي، لكن النسخة الأولية تذكر أنه أكثر تمثيلًا للتنبؤ بأنظمة أمينات ومواد وظيفية جديدة من الأدبيات.
+
+en: ccs-98 benchmark:
+da: Benchmarken ccs-98:
+ar: معيار ccs-98:
+
+en: molecules
+da: molekyler
+ar: جزيئًا
+
+en: XGBoost on ccs-98: RMSE
+da: XGBoost på ccs-98: RMSE
+ar: XGBoost على ccs-98: RMSE
+
+en: <1>mol CO2/mol amine,</1> R² 0.436
+da: <1>mol CO2/mol amin,</1> R² 0.436
+ar: <1>mol CO2/mol أمين،</1> R² 0.436
+
+en: Adsorbents, DOI-grouped holdout: RMSE
+da: Adsorbenter, testdata grupperet efter DOI: RMSE
+ar: المازّات، بيانات اختبار مجمّعة حسب DOI: RMSE
+
+en: Jahanbakhsh (2026). Physics-Informed Machine Learning for CO₂ Loading in Aqueous Amines and Adsorption on Amine-Impregnated Solids. SSRN preprint
+da: Jahanbakhsh (2026). Physics-Informed Machine Learning for CO₂ Loading in Aqueous Amines and Adsorption on Amine-Impregnated Solids. Preprint på SSRN
+ar: Jahanbakhsh (2026). Physics-Informed Machine Learning for CO₂ Loading in Aqueous Amines and Adsorption on Amine-Impregnated Solids. نسخة أولية على SSRN
+
+en: Illustration, close-up: Machine learning for CO2 capture in amine solvents and amine-impregnated solids
+da: Illustration, nærbillede: Maskinlæring til CO2-fangst i aminopløsninger og aminimprægnerede faste stoffer
+ar: رسم توضيحي، لقطة قريبة: تعلّم الآلة لاحتجاز CO2 في المذيبات الأمينية والمواد الصلبة المشبعة بالأمينات
+
+en: Optimization papers often schedule flexible electricity use against a fixed vector of day-ahead prices. The preprint calls that correct for an infinitesimal price taker and questionable for a MWh-scale buyer whose own order can move the auction curve.
+da: Artikler om optimering planlægger ofte fleksibelt elforbrug mod en fast vektor af day-ahead-priser. Preprintet kalder det korrekt for en uendeligt lille pristager og tvivlsomt for en køber i MWh-skala, hvis egen ordre kan flytte auktionskurven.
+ar: كثيرًا ما تجدول أوراق الأمثلة استهلاك الكهرباء المرن وفق متجه ثابت من أسعار اليوم التالي. وتصف النسخة الأولية ذلك بأنه صحيح لمتلقّي سعر متناهي الصغر، ومشكوك فيه لمشترٍ بحجم MWh يمكن لأمر شرائه نفسه أن يحرّك منحنى المزاد.
+
+en: The method rebuilds offered supply and demand step functions for each period from public OMIE/MIBEL aggregate day-ahead curve files, anchors them at the official marginal price, and computes the price needed to absorb an extra inelastic order. It is not a full reimplementation of EUPHEMIA; it is an auditable local perturbation of the published auction book. The pilot covers Spain/MIBEL, 1–{d1}.
+da: Metoden genopbygger trinfunktionerne for udbud og efterspørgsel i hver periode ud fra OMIE/MIBELs offentlige filer med samlede day-ahead-kurver, forankrer dem i den officielle marginalpris og beregner den pris, der skal til for at optage en ekstra uelastisk ordre. Det er ikke en fuld genskabelse af EUPHEMIA; det er en lokal ændring af den offentliggjorte ordrebog, som kan efterprøves. Pilotstudiet dækker Spanien/MIBEL, 1–{d1}.
+ar: تعيد الطريقة بناء دوال الدرجات للعرض والطلب المقدَّمين في كل فترة من ملفات المنحنيات الإجمالية العامة لليوم التالي لدى OMIE/MIBEL، وتثبّتها عند السعر الحدّي الرسمي، وتحسب السعر اللازم لاستيعاب أمر شراء إضافي غير مرن. وهي ليست إعادة تنفيذ كاملة لخوارزمية EUPHEMIA، بل تغيير موضعي قابل للتدقيق في دفتر المزاد المنشور. وتغطي الدراسة التجريبية إسبانيا/MIBEL، 1–{d1}.
+
+en: The conclusion is not that all price-taking papers are wrong: price taking is an empirical approximation, and large-load optimization should report a market-depth condition alongside the objective value.
+da: Konklusionen er ikke, at alle artikler, der tager prisen for given, er forkerte: det er en empirisk tilnærmelse, og optimering af store forbrug bør angive en betingelse for markedsdybden sammen med målfunktionens værdi.
+ar: ليست الخلاصة أن كل الأوراق التي تأخذ السعر كما هو خاطئة: فأخذ السعر تقريب تجريبي، وينبغي لأمثلة الأحمال الكبيرة أن تذكر شرطًا لعمق السوق إلى جانب قيمة دالة الهدف.
+
+en: The code (OMIE price-maker model v3) reproduces the v2 results byte for byte with default arguments and adds bootstrap confidence intervals that resample whole days. On the one-week pilot, the median impact at 1,000 MWh is 3.775 €/MWh with a 95% confidence interval of about 2.81 to 5.16 €/MWh.
+da: Koden (OMIE price-maker model v3) gengiver resultaterne fra v2 byte for byte med standardargumenterne og tilføjer bootstrap-konfidensintervaller, der trækker hele dage igen. I pilotstudiet på én uge er medianen af prisvirkningen ved 1,000 MWh 3.775 €/MWh med et 95% konfidensinterval på omkring 2.81 til 5.16 €/MWh.
+ar: تعيد الشيفرة (OMIE price-maker model v3) إنتاج نتائج v2 بايتًا ببايت بالوسائط الافتراضية، وتضيف مجالات ثقة بطريقة bootstrap تعيد معاينة أيام كاملة. وفي الدراسة التجريبية لأسبوع واحد يبلغ وسيط الأثر عند 1,000 MWh مقدار 3.775 €/MWh مع مجال ثقة 95% من نحو 2.81 إلى 5.16 €/MWh.
+
+en: Median price impact of an extra 1,000 MWh order:
+da: Median af prisvirkningen af en ekstra ordre på 1,000 MWh:
+ar: وسيط أثر أمر شراء إضافي بمقدار 1,000 MWh في السعر:
+
+en: 95th percentile:
+da: 95-percentil:
+ar: المئين 95:
+
+en: Weekly cost understated by
+da: Ugens omkostning undervurderet med
+ar: تكلفة الأسبوع مقدّرة بأقل من الواقع بمقدار
+
+en: (1,000 MWh daily need, 250 MWh per-period cap)
+da: (behov på 1,000 MWh om dagen, loft på 250 MWh pr. periode)
+ar: (حاجة يومية 1,000 MWh، وسقف 250 MWh لكل فترة)
+
+en: Impact-aware schedule:
+da: Plan, der regner med prisvirkningen:
+ar: جدول يراعي الأثر في السعر:
+
+en: lower actual cost in the main model
+da: lavere faktisk omkostning i hovedmodellen
+ar: تكلفة فعلية أقل في النموذج الرئيسي
+
+en: Cheapest-hour ranking reverses on
+da: Rækkefølgen af de billigste timer vender på
+ar: ينعكس ترتيب أرخص الساعات في
+
+en: of days at 1,000 MWh
+da: af dagene ved 1,000 MWh
+ar: من الأيام عند 1,000 MWh
+
+en: +1 €/MWh critical mass reached within the tested order grid in
+da: Kritisk mængde for +1 €/MWh nås inden for de afprøvede ordrestørrelser i
+ar: تُبلَغ الكمية الحرجة لزيادة +1 €/MWh ضمن أحجام الأوامر المختبرة في
+
+en: of hours
+da: af timerne
+ar: من الساعات
+
+en: Jahanbakhsh (2026). When Cheap Electricity Is No Longer Cheap: A Market-depth Test for Price-taking Electricity Optimization. SSRN preprint
+da: Jahanbakhsh (2026). When Cheap Electricity Is No Longer Cheap: A Market-depth Test for Price-taking Electricity Optimization. Preprint på SSRN
+ar: Jahanbakhsh (2026). When Cheap Electricity Is No Longer Cheap: A Market-depth Test for Price-taking Electricity Optimization. نسخة أولية على SSRN
+
+en: Illustration, close-up: When cheap electricity is no longer cheap: a market-depth test
+da: Illustration, nærbillede: Når billig strøm ikke længere er billig: en markedsdybdetest
+ar: رسم توضيحي، لقطة قريبة: حين لا تعود الكهرباء الرخيصة رخيصة: اختبار لعمق السوق
+
+en: Hydrogen, power and liquid CO2 from one methane partial oxidation plant · Mohammadreza Jahanbakhsh
+da: Brint, elektricitet og flydende CO2 fra ét anlæg med partiel oxidation af methan · Mohammadreza Jahanbakhsh
+ar: هيدروجين وكهرباء وCO2 سائل من محطة واحدة للأكسدة الجزئية للميثان · Mohammadreza Jahanbakhsh
+
+en: The paper is “Co-production of hydrogen, power, and liquid carbon dioxide in an integrated methane partial oxidation plant with zero-direct-emission: Thermodynamic and economic assessment” by M. Piroozmand, M. Jahanbakhsh and A. Hafizi, International Journal of Hydrogen Energy 205, 153267 (2026).
+da: Artiklen er “Co-production of hydrogen, power, and liquid carbon dioxide in an integrated methane partial oxidation plant with zero-direct-emission: Thermodynamic and economic assessment” af M. Piroozmand, M. Jahanbakhsh og A. Hafizi, International Journal of Hydrogen Energy 205, 153267 (2026).
+ar: الورقة هي “Co-production of hydrogen, power, and liquid carbon dioxide in an integrated methane partial oxidation plant with zero-direct-emission: Thermodynamic and economic assessment” من تأليف M. Piroozmand وM. Jahanbakhsh وA. Hafizi، International Journal of Hydrogen Energy 205, 153267 (2026).
+
+en: The code, IPOM_IJHE, holds the equipment cost and plant-wide economic analysis.
+da: Koden, IPOM_IJHE, indeholder udstyrets omkostninger og den økonomiske analyse af hele anlægget.
+ar: تضم الشيفرة، IPOM_IJHE، تكاليف المعدات والتحليل الاقتصادي للمحطة كاملة.
+
+en: Fuel input:
+da: Tilført brændsel:
+ar: الوقود الداخل:
+
+en: net power
+da: netto elektrisk effekt
+ar: قدرة كهربائية صافية
+
+en: H2
+da: =
+ar: =
+
+en: liquid CO2
+da: flydende CO2
+ar: CO2 سائل
+
+en: thermal and 64.58% exergy efficiency
+da: termisk virkningsgrad og 64.58% exergivirkningsgrad
+ar: كفاءة حرارية وكفاءة إكسيرجي 64.58%
+
+en: 8.54-year
+da: 8.54 års
+ar: 8.54 سنة
+
+en: payback
+da: tilbagebetalingstid
+ar: فترة الاسترداد
+
+en: 4,851 kg/h ÷ 487.5 kg/h ≈ 9.95 kg of liquid CO2 per kg of hydrogen.
+da: 4,851 kg/h ÷ 487.5 kg/h ≈ 9.95 kg flydende CO2 pr. kg brint.
+ar: 4,851 kg/h ÷ 487.5 kg/h ≈ 9.95 kg من CO2 السائل لكل kg من الهيدروجين.
+
+en: Piroozmand, Jahanbakhsh and Hafizi (2026). International Journal of Hydrogen Energy 205, 153267
+da: Piroozmand, Jahanbakhsh og Hafizi (2026). International Journal of Hydrogen Energy 205, 153267
+ar: =
+
+en: Illustration: Hydrogen, power and liquid CO2 from one methane partial oxidation plant
+da: Illustration: Brint, elektricitet og flydende CO2 fra ét anlæg med partiel oxidation af methan
+ar: رسم توضيحي: هيدروجين وكهرباء وCO2 سائل من محطة واحدة للأكسدة الجزئية للميثان
+
+en: Illustration, close-up: Hydrogen, power and liquid CO2 from one methane partial oxidation plant
+da: Illustration, nærbillede: Brint, elektricitet og flydende CO2 fra ét anlæg med partiel oxidation af methan
+ar: رسم توضيحي، لقطة قريبة: هيدروجين وكهرباء وCO2 سائل من محطة واحدة للأكسدة الجزئية للميثان
+
+en: A 2.45 GHz microwave CO2 plasma torch with an oxygen membrane, rebuilt from the literature · Mohammadreza Jahanbakhsh
+da: En CO2-plasmabrænder med mikrobølger på 2.45 GHz og en iltmembran, genskabt efter litteraturen · Mohammadreza Jahanbakhsh
+ar: شعلة بلازما CO2 بالميكروويف بتردد 2.45 GHz مع غشاء أكسجين، أُعيد بناؤها من الأدبيات · Mohammadreza Jahanbakhsh
+
+en: Process chain: CO2 → mass-flow control → tangential reverse-vortex head → quartz plasma zone → removable Ø5 mm nozzle → hot LCCF membrane module → bulk water cooler → cold sampling tee → filter and flow control → analyzers → back-pressure control → closed process exhaust.
+da: Proceskæde: CO2 → masseflowregulering → tangentielt hoved med omvendt hvirvel → plasmazone i kvarts → udtagelig dyse på Ø5 mm → varmt LCCF-membranmodul → vandkøler → koldt T-stykke til prøvetagning → filter og strømningsregulering → analysatorer → modtryksregulering → lukket procesafgang.
+ar: سلسلة العملية: CO2 ← ضبط التدفق الكتلي ← رأس مماسي بدوّامة عكسية ← منطقة بلازما من الكوارتز ← فوهة Ø5 mm قابلة للإزالة ← وحدة غشاء LCCF ساخنة ← مبرّد مائي ← وصلة أخذ عينات باردة ← مرشّح وضبط تدفق ← محلّلات ← ضبط الضغط الخلفي ← عادم عملية مغلق.
+
+en: Microwave chain: generator → circulator and water load → power coupler → 3-stub tuner → WR340 → cylindrical cavity with adjustable igniter.
+da: Mikrobølgekæde: generator → cirkulator og vandlast → effektkobler → 3-stub-tuner → WR340 → cylindrisk hulrum med justerbar tænder.
+ar: سلسلة الميكروويف: مولّد ← مدوّر وحمل مائي ← قارن قدرة ← موالف 3-stub ← WR340 ← تجويف أسطواني مع مشعل قابل للضبط.
+
+en: Dimensions marked as documented come from the primary sources: a 43 mm cavity with three 5.5 × 43 mm optical slots, an OD 30 / ID 26 mm quartz tube, four vortex jets of Ø4.0–4.3 mm, a Ø5 × 8 mm nozzle, and 21 LCCF fibers (OD 1.20 / ID 0.88 mm, about 210 mm long). The rest are CAD choices that need engineering review.
+da: Mål, der er mærket som dokumenterede, kommer fra de primære kilder: et hulrum på 43 mm med tre optiske slidser på 5.5 × 43 mm, et kvartsrør med OD 30 / ID 26 mm, fire hvirvelstråler på Ø4.0–4.3 mm, en dyse på Ø5 × 8 mm og 21 LCCF-fibre (OD 1.20 / ID 0.88 mm, omkring 210 mm lange). Resten er CAD-valg, som kræver ingeniørmæssig gennemgang.
+ar: الأبعاد الموسومة بأنها موثقة تأتي من المصادر الأولية: تجويف 43 mm بثلاثة شقوق بصرية 5.5 × 43 mm، وأنبوب كوارتز OD 30 / ID 26 mm، وأربع نفثات دوّامة Ø4.0–4.3 mm، وفوهة Ø5 × 8 mm، و21 ليف LCCF (OD 1.20 / ID 0.88 mm، بطول نحو 210 mm). والباقي خيارات CAD تحتاج إلى مراجعة هندسية.
+
+en: Validation: all 57 FreeCAD BREP shapes are valid, and the gas path and the Ar/O2 permeate path are each one connected solid.
+da: Validering: alle 57 BREP-former i FreeCAD er gyldige, og gasvejen og Ar/O2-permeatets vej er hver ét sammenhængende legeme.
+ar: التحقق: كل أشكال BREP في FreeCAD وعددها 57 صالحة، ومسار الغاز ومسار النافذ Ar/O2 كل منهما جسم واحد متصل.
+
+en: WR340 waveguide,
+da: WR340-bølgeleder,
+ar: دليل موجي WR340،
+
+en: named objects
+da: navngivne objekter
+ar: كائنًا مسمّى
+
+en: From the literature
+da: Fra litteraturen
+ar: من الأدبيات
+
+en: The membrane section is oxygen permeation, not adsorption. The 21-fiber module demonstrated in the literature removed only about 4.8% of the available oxygen under its best reported condition, so the model does not present it as a complete O2-removal solution.
+da: Membrandelen er iltpermeation, ikke adsorption. Det modul med 21 fibre, der er vist i litteraturen, fjernede kun omkring 4.8% af den tilgængelige ilt under de bedste rapporterede betingelser, så modellen viser det ikke som en fuldstændig løsning til at fjerne O2.
+ar: قسم الغشاء نفاذٌ للأكسجين وليس امتزازًا. والوحدة ذات 21 ليفًا المعروضة في الأدبيات أزالت نحو 4.8% فقط من الأكسجين المتاح في أفضل شروط مذكورة، ولذلك لا يقدّمها النموذج حلًا كاملًا لإزالة O2.
+
+en: Sources are listed below.
+da: Kilderne står nedenfor.
+ar: المصادر مدرجة أدناه.
+
+en: <1>Status and limits</1>A concept and coordination model, not a fabrication-ready pressure, ventilation or microwave system. The safety enclosure geometry is assumed.
+da: <1>Status og grænser</1>En model til koncept og koordinering, ikke et tryk-, ventilations- eller mikrobølgesystem klar til fremstilling. Sikkerhedskabinettets geometri er antaget.
+ar: <1>الحالة والحدود</1>نموذج للفكرة والتنسيق، وليس نظام ضغط أو تهوية أو ميكروويف جاهزًا للتصنيع. وهندسة حجرة الأمان مفترضة.
+
+en: D’Isa, Carbone, Hecimovic and Fantz (2020). Performance analysis of a 2.45 GHz microwave plasma torch for CO2 decomposition in gas swirl configuration. Plasma Sources Science and Technology 29, 105009
+da: D’Isa, Carbone, Hecimovic og Fantz (2020). Performance analysis of a 2.45 GHz microwave plasma torch for CO2 decomposition in gas swirl configuration. Plasma Sources Science and Technology 29, 105009
+ar: =
+
+en: Hecimovic, D’Isa, Carbone and Fantz (2022). Enhancement of CO2 conversion in microwave plasmas using a nozzle in the effluent. Journal of CO2 Utilization 57, 101870
+da: Hecimovic, D’Isa, Carbone og Fantz (2022). Enhancement of CO2 conversion in microwave plasmas using a nozzle in the effluent. Journal of CO2 Utilization 57, 101870
+ar: =
+
+en: Hecimovic et al. (2023). Fast gas quenching of microwave plasma effluent for enhanced CO2 conversion. Journal of CO2 Utilization 71, 102473
+da: Hecimovic m.fl. (2023). Fast gas quenching of microwave plasma effluent for enhanced CO2 conversion. Journal of CO2 Utilization 71, 102473
+ar: =
+
+en: Antunes et al. (2023). Proof of Concept for O2 Removal with Multiple LCCF Membranes Accommodated in the Effluent of a CO2 Plasma Torch. ACS Sustainable Chemistry & Engineering 11, 15984–15993
+da: Antunes m.fl. (2023). Proof of Concept for O2 Removal with Multiple LCCF Membranes Accommodated in the Effluent of a CO2 Plasma Torch. ACS Sustainable Chemistry & Engineering 11, 15984–15993
+ar: =
+
+en: Kiefer et al. (2024). CO2 dissociation using a lab-scale microwave plasma torch: An experimental study in view of industrial application. Chemical Engineering Journal 481, 148326
+da: Kiefer m.fl. (2024). CO2 dissociation using a lab-scale microwave plasma torch: An experimental study in view of industrial application. Chemical Engineering Journal 481, 148326
+ar: =
+
+en: CAD model of the 2.45 GHz microwave CO2 plasma torch with O2 membrane
+da: CAD-model af CO2-plasmabrænderen med mikrobølger på 2.45 GHz og O2-membran
+ar: نموذج CAD لشعلة بلازما CO2 بالميكروويف بتردد 2.45 GHz مع غشاء O2
+
+en: Rendering of my CAD model: A 2.45 GHz microwave CO2 plasma torch with an oxygen membrane, rebuilt from the literature
+da: Rendering af min CAD-model: En CO2-plasmabrænder med mikrobølger på 2.45 GHz og en iltmembran, genskabt efter litteraturen
+ar: تصيير لنموذج CAD من تصميمي: شعلة بلازما CO2 بالميكروويف بتردد 2.45 GHz مع غشاء أكسجين، أُعيد بناؤها من الأدبيات
+
+en: Five gliding arcs in parallel: the MRGAP plasmatron in CAD · Mohammadreza Jahanbakhsh
+da: Fem glidende lysbuer i parallel: MRGAP-plasmatronen i CAD · Mohammadreza Jahanbakhsh
+ar: خمسة أقواس منزلقة على التوازي: بلازماترون MRGAP بنموذج CAD · Mohammadreza Jahanbakhsh
+
+en: The node dimensions are from the paper: a Ø18 × 19 mm cathode body, a Ø20 × 13 mm anode body with a Ø9 mm axial outlet, 5 mm ceramic separation and a Ø3.2 mm tangential inlet per node. The node centres sit at (0, 0) and (±26, ±26) mm.
+da: Knudepunkternes mål er fra artiklen: en katodedel på Ø18 × 19 mm, en anodedel på Ø20 × 13 mm med et aksialt udløb på Ø9 mm, 5 mm keramisk adskillelse og et tangentielt indløb på Ø3.2 mm for hvert knudepunkt. Knudepunkternes centre ligger i (0, 0) og (±26, ±26) mm.
+ar: أبعاد العقد من الورقة: جسم كاثود Ø18 × 19 mm، وجسم أنود Ø20 × 13 mm بمخرج محوري Ø9 mm، وفصل خزفي 5 mm، ومدخل مماسي Ø3.2 mm لكل عقدة. وتقع مراكز العقد عند (0, 0) و(±26, ±26) mm.
+
+en: Intended gas route: common inlet → pressure chamber → five tangential node inlets → cup circulation → axial node outlets → shared collector → gas outlet. Each cathode has its own pin and insulating feedthrough; the anodes share the grounded plate.
+da: Tiltænkt gasvej: fælles indløb → trykkammer → fem tangentielle indløb til knudepunkterne → cirkulation i koppen → aksiale udløb fra knudepunkterne → fælles samler → gasudløb. Hver katode har sin egen stift og isolerende gennemføring; anoderne deler den jordede plade.
+ar: مسار الغاز المقصود: مدخل مشترك ← حجرة ضغط ← خمسة مداخل مماسية للعقد ← دوران في الكأس ← مخارج محورية للعقد ← مجمّع مشترك ← مخرج الغاز. ولكل كاثود دبوسه ووصلة مروره العازلة، وتتشارك الأنودات اللوح المؤرّض.
+
+en: The STEP reopens as an assembly of valid closed solids, and pairwise solid interference was checked. The housing dimensions are my own choices.
+da: STEP-filen kan åbnes igen som en samling af gyldige lukkede legemer, og overlap mellem legemerne er kontrolleret to og to. Husets mål er mine egne valg.
+ar: يُعاد فتح ملف STEP تجميعةً من مجسمات مغلقة صالحة، وفُحص تداخل المجسمات زوجًا زوجًا. وأبعاد الهيكل من اختياري.
+
+en: nodes
+da: knudepunkter
+ar: عقد
+
+en: named solids
+da: navngivne legemer
+ar: مجسمًا مسمّى
+
+en: 140 ID / 146 OD,
+da: =
+ar: =
+
+en: 215 mm long
+da: 215 mm lang
+ar: بطول 215 mm
+
+en: The source study ran the MRGAP at 30–80 L/min total CO2, with an individual GAD-1000 negative-DC supply of around 1 kW for each node.
+da: Kildens studie kørte MRGAP ved 30–80 L/min CO2 i alt med en særskilt GAD-1000-forsyning med negativ jævnspænding på omkring 1 kW til hvert knudepunkt.
+ar: شغّلت الدراسة المصدر مفاعل MRGAP بتدفق CO2 كلي 30–80 L/min، مع مصدر جهد مستمر سالب GAD-1000 منفصل بقدرة نحو 1 kW لكل عقدة.
+
+en: <1>Status and limits</1>A mechanical design study with published node dimensions and independently selected housing dimensions. Flow distribution and plasma stability are unvalidated, and the design needs engineering review before fabrication.
+da: <1>Status og grænser</1>Et mekanisk designstudie med offentliggjorte mål for knudepunkterne og selvstændigt valgte mål for huset. Strømningsfordeling og plasmaets stabilitet er ikke valideret, og designet kræver ingeniørmæssig gennemgang før fremstilling.
+ar: <1>الحالة والحدود</1>دراسة تصميم ميكانيكي بأبعاد منشورة للعقد وأبعاد للهيكل اختيرت على نحو مستقل. ولم يجرِ التحقق من توزيع الجريان واستقرار البلازما، ويحتاج التصميم إلى مراجعة هندسية قبل التصنيع.
+
+en: O’Modhrain, Trenchev, Gorbanev and Bogaerts (2024). Upscaling Plasma-Based CO2 Conversion: Case Study of a Multi-Reactor Gliding Arc Plasmatron. ACS Engineering Au 4, 333–344
+da: O’Modhrain, Trenchev, Gorbanev og Bogaerts (2024). Upscaling Plasma-Based CO2 Conversion: Case Study of a Multi-Reactor Gliding Arc Plasmatron. ACS Engineering Au 4, 333–344
+ar: =
+
+en: CAD model of the MRGAP five-node gliding arc plasmatron
+da: CAD-model af MRGAP-plasmatronen med glidende lysbue og fem knudepunkter
+ar: نموذج CAD لبلازماترون MRGAP بالقوس المنزلق ذي العقد الخمس
+
+en: Rendering of my CAD model: Five gliding arcs in parallel: the MRGAP plasmatron in CAD
+da: Rendering af min CAD-model: Fem glidende lysbuer i parallel: MRGAP-plasmatronen i CAD
+ar: تصيير لنموذج CAD من تصميمي: خمسة أقواس منزلقة على التوازي: بلازماترون MRGAP بنموذج CAD
+
+en: Neutron imaging of a plasma DBD reactor at the Paul Scherrer Institute · Mohammadreza Jahanbakhsh
+da: Neutronbilleder af en DBD-plasmareaktor på Paul Scherrer Institut · Mohammadreza Jahanbakhsh
+ar: التصوير النيوتروني لمفاعل بلازما DBD في معهد باول شيرر · Mohammadreza Jahanbakhsh
+
+en: At SDU in Sønderborg I operate DBD plasma reactors in the Power-to-X Lab at CIM, SDU Energy Systems. My PhD covers the experimental catalytic synthesis of sustainable fuels and the integration of Power-to-X plants with district heating networks.
+da: På SDU i Sønderborg driver jeg DBD-plasmareaktorer i Power-to-X-laboratoriet på CIM, SDU Energy Systems. Min ph.d. handler om eksperimentel katalytisk syntese af bæredygtige brændstoffer og integration af Power-to-X-anlæg med fjernvarmenet.
+ar: في SDU في سوندربورغ أشغّل مفاعلات بلازما DBD في مختبر Power-to-X في CIM، SDU Energy Systems. ويتناول موضوع الدكتوراه التخليق التحفيزي التجريبي للوقود المستدام ودمج محطات Power-to-X مع شبكات التدفئة المركزية.
+
+en: ICON beamline (Imaging with Cold Neutrons)
+da: Strålelinjen ICON (Imaging with Cold Neutrons)
+ar: خط الأشعة ICON (Imaging with Cold Neutrons)
+
+en: Plasma DBD reactor
+da: DBD-plasmareaktor
+ar: مفاعل بلازما DBD
+
+en: My CV
+da: Mit CV
+ar: سيرتي الذاتية
+
+en: Illustration: Neutron imaging of a plasma DBD reactor at the Paul Scherrer Institute
+da: Illustration: Neutronbilleder af en DBD-plasmareaktor på Paul Scherrer Institut
+ar: رسم توضيحي: التصوير النيوتروني لمفاعل بلازما DBD في معهد باول شيرر
+
+en: Illustration, close-up: Neutron imaging of a plasma DBD reactor at the Paul Scherrer Institute
+da: Illustration, nærbillede: Neutronbilleder af en DBD-plasmareaktor på Paul Scherrer Institut
+ar: رسم توضيحي، لقطة قريبة: التصوير النيوتروني لمفاعل بلازما DBD في معهد باول شيرر
+
+en: Neural-network surrogates for a PEM electrolyzer · Mohammadreza Jahanbakhsh
+da: Neurale netværk som surrogatmodeller for en PEM-elektrolysør · Mohammadreza Jahanbakhsh
+ar: شبكات عصبية بديلة لنموذج محلّل كهربائي PEM · Mohammadreza Jahanbakhsh
+
+en: Each data point is one combination of input parameters and the resulting performance metrics.
+da: Hvert datapunkt er én kombination af inputparametre og de ydelsestal, som den giver.
+ar: كل نقطة بيانات هي توليفة واحدة من معاملات الدخل ومقاييس الأداء الناتجة عنها.
+
+en: The main model is a multilayer perceptron. Randomized search tunes the number of layers, neurons per layer, dropout rate and batch size. The repository also has LSTM notebooks.
+da: Hovedmodellen er en flerlagsperceptron. En tilfældig søgning finder antallet af lag, neuroner pr. lag, dropout-raten og batchstørrelsen. Kodelageret har også notebooks med LSTM.
+ar: النموذج الرئيسي بيرسبترون متعدد الطبقات. ويضبط بحث عشوائي عدد الطبقات والعصبونات في كل طبقة ومعدل الإسقاط العشوائي وحجم الدفعة. وفي المستودع أيضًا دفاتر LSTM.
+
+en: Evaluation uses mean squared error and R² for each output variable, actual-versus-predicted plots and learning curves. The README notes room for improvement, especially for the H2OCIN output.
+da: Vurderingen bruger den gennemsnitlige kvadratfejl og R² for hver outputvariabel, diagrammer med faktiske mod forudsagte værdier og læringskurver. README-filen noterer, at der er plads til forbedring, især for outputtet H2OCIN.
+ar: يستخدم التقييم متوسط مربع الخطأ وR² لكل متغير خرج، ومخططات للقيم الفعلية مقابل المتوقعة، ومنحنيات التعلّم. ويشير ملف README إلى وجود مجال للتحسين، ولا سيما للخرج H2OCIN.
+
+en: simulated data points
+da: simulerede datapunkter
+ar: نقطة بيانات محاكاة
+
+en: Aspen Plus v14 dataset
+da: Datasæt fra Aspen Plus v14
+ar: مجموعة بيانات من Aspen Plus v14
+
+en: MLP and LSTM models
+da: MLP- og LSTM-modeller
+ar: نماذج MLP وLSTM
+
+en: CC0 1.0 licence
+da: Licens CC0 1.0
+ar: رخصة CC0 1.0
+
+en: Code: electrolyzermlp
+da: Kode: electrolyzermlp
+ar: شيفرة: electrolyzermlp
+
+en: Illustration: Neural-network surrogates for a PEM electrolyzer
+da: Illustration: Neurale netværk som surrogatmodeller for en PEM-elektrolysør
+ar: رسم توضيحي: شبكات عصبية بديلة لنموذج محلّل كهربائي PEM
+
+en: Illustration, close-up: Neural-network surrogates for a PEM electrolyzer
+da: Illustration, nærbillede: Neurale netværk som surrogatmodeller for en PEM-elektrolysør
+ar: رسم توضيحي، لقطة قريبة: شبكات عصبية بديلة لنموذج محلّل كهربائي PEM
+
+en: Hydrogen and oxygen crossover through a PEM electrolyzer membrane, in Julia · Mohammadreza Jahanbakhsh
+da: Overgang af brint og ilt gennem membranen i en PEM-elektrolysør, i Julia · Mohammadreza Jahanbakhsh
+ar: عبور الهيدروجين والأكسجين غشاء محلّل كهربائي PEM، بلغة Julia · Mohammadreza Jahanbakhsh
+
+en: It solves transient one-dimensional transport across the membrane on a finite-element line mesh: implicit diffusion with Robin (interfacial mass-transfer) boundary conditions, optional upwind advection for electro-osmotic drag, and an optional volumetric degassing sink wherever the dissolved gas is supersaturated.
+da: Den løser transient endimensionel transport på tværs af membranen på et linjenet af finite elementer: implicit diffusion med Robin-randbetingelser (stofoverførsel i grænsefladen), valgfri upwind-advektion for elektroosmotisk medslæb og et valgfrit volumendræn for afgasning, hvor den opløste gas er overmættet.
+ar: يحل النقل العابر أحادي البعد عبر الغشاء على شبكة خطية من العناصر المحدودة: انتشار ضمني بشروط حدّية من نوع Robin (انتقال الكتلة عند السطح البيني)، وتأفّق اختياري بطريقة upwind للسحب الكهربائي التناضحي، ومصرف حجمي اختياري لنزع الغاز حيث يكون الغاز المذاب فوق التشبع.
+
+en: Transport properties follow an Arrhenius temperature dependence with simple relative-humidity scaling, and permeability is P = D × H.
+da: Transportegenskaberne følger en Arrhenius-afhængighed af temperaturen med en enkel skalering med den relative fugtighed, og permeabiliteten er P = D × H.
+ar: تتبع خواص النقل اعتماد أرهينيوس على درجة الحرارة مع تدريج بسيط بالرطوبة النسبية، والنفاذية هي P = D × H.
+
+en: Outputs: concentration profiles, boundary fluxes, the crossover current density next to a theory line, a mass-balance residual check, and supersaturation profiles relative to each producing side.
+da: Output: koncentrationsprofiler, fluxe ved randen, strømtætheden for gasovergang ved siden af en teorilinje, en kontrol af massebalancens residual og profiler for overmætning i forhold til hver producerende side.
+ar: المخرجات: توزيعات التركيز، والتدفقات عند الحدود، وكثافة تيار العبور إلى جانب خط النظرية، وفحص باقي موازنة الكتلة، وتوزيعات فوق التشبع نسبةً إلى كل جانب منتج.
+
+en: Default case: a 25 µm membrane at 353.15 K and 100% relative humidity, 1 atm hydrogen at the cathode and 1 atm oxygen at the anode, 250 elements, a 0.05 s time step and 30 s of simulated time.
+da: Standardtilfælde: en membran på 25 µm ved 353.15 K og 100% relativ fugtighed, 1 atm brint ved katoden og 1 atm ilt ved anoden, 250 elementer, et tidsskridt på 0.05 s og 30 s simuleret tid.
+ar: الحالة الافتراضية: غشاء 25 µm عند 353.15 K ورطوبة نسبية 100%، وهيدروجين بضغط 1 atm عند الكاثود وأكسجين بضغط 1 atm عند الأنود، و250 عنصرًا، وخطوة زمنية 0.05 s، و30 s من الزمن المحاكى.
+
+en: membrane, 353.15 K
+da: membran, 353.15 K
+ar: غشاء، 353.15 K
+
+en: elements, Δt = 0.05 s, 30 s
+da: elementer, Δt = 0.05 s, 30 s
+ar: عنصرًا، Δt = 0.05 s، 30 s
+
+en: Mass-balance residual check
+da: Kontrol af massebalancens residual
+ar: فحص باقي موازنة الكتلة
+
+en: Crossover current density, as coded: i_cross = 2F·J_H2 + 4F·J_O2, with F = 96,485.3329 C/mol: two electrons per H2 molecule and four per O2 molecule.
+da: Strømtætheden for gasovergang, som i koden: i_cross = 2F·J_H2 + 4F·J_O2, med F = 96,485.3329 C/mol: to elektroner pr. H2-molekyle og fire pr. O2-molekyle.
+ar: كثافة تيار العبور كما في الشيفرة: i_cross = 2F·J_H2 + 4F·J_O2، حيث F = 96,485.3329 C/mol: إلكترونان لكل جزيء H2 وأربعة لكل جزيء O2.
+
+en: Theory line, as coded: J = P · Δp / L for each gas.
+da: Teorilinjen, som i koden: J = P · Δp / L for hver gas.
+ar: خط النظرية كما في الشيفرة: J = P · Δp / L لكل غاز.
+
+en: Illustration: Hydrogen and oxygen crossover through a PEM electrolyzer membrane, in Julia
+da: Illustration: Overgang af brint og ilt gennem membranen i en PEM-elektrolysør, i Julia
+ar: رسم توضيحي: عبور الهيدروجين والأكسجين غشاء محلّل كهربائي PEM، بلغة Julia
+
+en: Illustration, close-up: Hydrogen and oxygen crossover through a PEM electrolyzer membrane, in Julia
+da: Illustration, nærbillede: Overgang af brint og ilt gennem membranen i en PEM-elektrolysør, i Julia
+ar: رسم توضيحي، لقطة قريبة: عبور الهيدروجين والأكسجين غشاء محلّل كهربائي PEM، بلغة Julia
+
+en: An open PEM water electrolyzer model with adaptive mesh refinement · Mohammadreza Jahanbakhsh
+da: En åben model af PEM-vandelektrolyse med adaptiv netforfining · Mohammadreza Jahanbakhsh
+ar: نموذج مفتوح لمحلّل كهربائي PEM للماء مع تنعيم تكيّفي للشبكة · Mohammadreza Jahanbakhsh
+
+en: Physics included: electronic and protonic conduction with Ohm’s law; multi-species diffusion of H2, O2 and H2O; Tafel kinetics for the oxygen and hydrogen evolution reactions; water content in the ionomer with electro-osmotic drag; two-phase flow with a Brooks–Corey model and the Leverett J-function; dynamic operation; and degradation by catalyst dissolution, membrane thinning and crossover increase.
+da: Fysikken i modellen: ledning af elektroner og protoner efter Ohms lov; diffusion af flere stoffer, H2, O2 og H2O; Tafel-kinetik for ilt- og brintudviklingen; vandindhold i ionomeren med elektroosmotisk medslæb; tofasestrømning med en Brooks–Corey-model og Leveretts J-funktion; dynamisk drift; og nedbrydning ved opløsning af katalysator, udtynding af membranen og stigende gasovergang.
+ar: الفيزياء المضمَّنة: توصيل الإلكترونات والبروتونات بقانون أوم؛ وانتشار عدة مواد هي H2 وO2 وH2O؛ وحركية Tafel لتفاعلي انطلاق الأكسجين والهيدروجين؛ ومحتوى الماء في الأيونومر مع السحب الكهربائي التناضحي؛ والجريان ثنائي الطور بنموذج Brooks–Corey ودالة Leverett J؛ والتشغيل الديناميكي؛ والتدهور بذوبان المحفّز وترقّق الغشاء وازدياد العبور.
+
+en: Temperature-dependent water content follows the Springer correlation (Springer, Zawodzinski and Gottesfeld, 1991).
+da: Vandindholdets afhængighed af temperaturen følger Springers korrelation (Springer, Zawodzinski og Gottesfeld, 1991).
+ar: يتبع محتوى الماء المعتمد على درجة الحرارة ارتباط Springer (Springer وZawodzinski وGottesfeld، 1991).
+
+en: Default case: 353 K (80 °C), 1 bar on both sides, a Nafion N117 membrane with 178 µm dry thickness and an equivalent weight of 1,100 g/mol, and catalyst loadings of 1.4 mg/cm² at the anode (IrOx) and 0.8 mg/cm² at the cathode (Pt/C).
+da: Standardtilfælde: 353 K (80 °C), 1 bar på begge sider, en Nafion N117-membran med 178 µm tør tykkelse og en ækvivalentvægt på 1,100 g/mol og katalysatorbelægninger på 1.4 mg/cm² ved anoden (IrOx) og 0.8 mg/cm² ved katoden (Pt/C).
+ar: الحالة الافتراضية: 353 K (80 °C)، و1 bar على الجانبين، وغشاء Nafion N117 بسماكة جافة 178 µm ووزن مكافئ 1,100 g/mol، وحمولة محفّز 1.4 mg/cm² عند الأنود (IrOx) و0.8 mg/cm² عند الكاثود (Pt/C).
+
+en: Python with NumPy, SciPy and Matplotlib
+da: Python med NumPy, SciPy og Matplotlib
+ar: Python مع NumPy وSciPy وMatplotlib
+
+en: Adaptive mesh refinement
+da: Adaptiv netforfining
+ar: تنعيم تكيّفي للشبكة
+
+en: Jacobian-free Newton–Krylov solver
+da: Jacobi-fri Newton–Krylov-løser
+ar: حلّال Newton–Krylov بلا مصفوفة يعقوبية
+
+en: Default:
+da: Standard:
+ar: الافتراضي:
+
+en: °C,
+da: =
+ar: °C،
+
+en: 1 bar, Nafion N117
+da: 1 bar, Nafion N117
+ar: 1 bar، Nafion N117
+
+en: Code: PEM electrolyzer model (pem_electrolyzer_complete.py)
+da: Kode: model af en PEM-elektrolysør (pem_electrolyzer_complete.py)
+ar: شيفرة: نموذج محلّل كهربائي PEM (pem_electrolyzer_complete.py)
+
+en: Franz, Papakonstantinou and Sundmacher (2023). Transient hydrogen crossover in dynamically operated PEM water electrolysis cells: A model-based analysis. Journal of Power Sources 559, 232582
+da: Franz, Papakonstantinou og Sundmacher (2023). Transient hydrogen crossover in dynamically operated PEM water electrolysis cells: A model-based analysis. Journal of Power Sources 559, 232582
+ar: =
+
+en: Springer, Zawodzinski and Gottesfeld (1991). Polymer Electrolyte Fuel Cell Model. Journal of The Electrochemical Society 138, 2334–2342
+da: Springer, Zawodzinski og Gottesfeld (1991). Polymer Electrolyte Fuel Cell Model. Journal of The Electrochemical Society 138, 2334–2342
+ar: =
+
+en: Illustration: An open PEM water electrolyzer model with adaptive mesh refinement
+da: Illustration: En åben model af PEM-vandelektrolyse med adaptiv netforfining
+ar: رسم توضيحي: نموذج مفتوح لمحلّل كهربائي PEM للماء مع تنعيم تكيّفي للشبكة
+
+en: Illustration, close-up: An open PEM water electrolyzer model with adaptive mesh refinement
+da: Illustration, nærbillede: En åben model af PEM-vandelektrolyse med adaptiv netforfining
+ar: رسم توضيحي، لقطة قريبة: نموذج مفتوح لمحلّل كهربائي PEM للماء مع تنعيم تكيّفي للشبكة
+
+en: A 1 L/min planar CO2 reactor: the first layout · Mohammadreza Jahanbakhsh
+da: En plan CO2-reaktor til 1 L/min: det første layout · Mohammadreza Jahanbakhsh
+ar: مفاعل CO2 مستوٍ بتدفق 1 L/min: المخطط الأول · Mohammadreza Jahanbakhsh
+
+en: Two diverging blades, 80 × 35 × 3 mm each, follow the pointed profiles of Fig. 2(a) of the source, with a 3.5 mm minimum gap. The 3 mm gas channel runs between two quartz plates about 2 mm thick and is fed by a 6 × 3 mm rounded opening below the throat.
+da: To divergerende blade på hver 80 × 35 × 3 mm følger de spidse profiler i kildens fig. 2(a) med en mindste spalte på 3.5 mm. Gaskanalen på 3 mm løber mellem to kvartsplader, der er omkring 2 mm tykke, og fødes gennem en afrundet åbning på 6 × 3 mm under halsen.
+ar: تتبع شفرتان متباعدتان، كل منهما 80 × 35 × 3 mm، المقاطع المدببة في الشكل 2(a) من المصدر، بأصغر فجوة 3.5 mm. وتمر قناة الغاز 3 mm بين لوحي كوارتز سماكة كل منهما نحو 2 mm، وتُغذّى من فتحة مدوّرة 6 × 3 mm أسفل العنق.
+
+en: A later revision, Rev B, keeps the 80 mm profile, the 3.5 mm gap and the 3 mm channel, and replaces the large collection chamber with an 11.24 mL process path.
+da: En senere revision, Rev. B, beholder profilen på 80 mm, spalten på 3.5 mm og kanalen på 3 mm og erstatter det store opsamlingskammer med en procesgasvej på 11.24 mL.
+ar: تحتفظ مراجعة لاحقة، هي المراجعة B، بالمقطع 80 mm والفجوة 3.5 mm والقناة 3 mm، وتستبدل بحجرة التجميع الكبيرة مسار عملية حجمه 11.24 mL.
+
+en: solids
+da: legemer
+ar: مجسمًا
+
+en: Blades
+da: Blade
+ar: الشفرات
+
+en: minimum gap, 3 mm channel
+da: mindste spalte, kanal på 3 mm
+ar: أصغر فجوة، قناة 3 mm
+
+en: The source study (Sofia University and University of Antwerp) used a flat-electrode, quartz-sided device with two 50 × 10 × 1.5 mm magnets. The electrode contours and the magnet and window positions in this model are reconstructed from Fig. 2 of that paper.
+da: Kildens studie (Sofia Universitet og Universitetet i Antwerpen) brugte en enhed med flade elektroder og kvartssider og to magneter på 50 × 10 × 1.5 mm. Elektrodernes konturer og placeringen af magneter og vinduer i denne model er rekonstrueret ud fra fig. 2 i den artikel.
+ar: استخدمت الدراسة المصدر (جامعة صوفيا وجامعة أنتويرب) جهازًا بأقطاب مسطحة وجوانب من الكوارتز ومغناطيسين 50 × 10 × 1.5 mm. وحواف الأقطاب ومواضع المغناطيسين والنافذتين في هذا النموذج معاد بناؤها من الشكل 2 في تلك الورقة.
+
+en: Glass chamber gross volume = π/4 × (150 mm)² × 122 mm ≈ 2.16 × 10⁶ mm³ ≈ 2.16 L.
+da: Glaskammerets bruttovolumen = π/4 × (150 mm)² × 122 mm ≈ 2.16 × 10⁶ mm³ ≈ 2.16 L.
+ar: الحجم الإجمالي للحجرة الزجاجية = π/4 × (150 mm)² × 122 mm ≈ 2.16 × 10⁶ mm³ ≈ 2.16 L.
+
+en: <1>Status and limits</1>A mechanical design study. It has not been powered or flow-tested.
+da: <1>Status og grænser</1>Et mekanisk designstudie. Det har ikke været tilsluttet strøm eller afprøvet med strømning.
+ar: <1>الحالة والحدود</1>دراسة تصميم ميكانيكي. لم يُشغَّل بالكهرباء ولم يُختبر بالجريان.
+
+en: Ivanov, Paunska, Lazarova, Bogaerts and Kolev (2023). Gliding arc/glow discharge for CO2 conversion: Comparing the performance of different discharge configurations. Journal of CO2 Utilization 67, 102300
+da: Ivanov, Paunska, Lazarova, Bogaerts og Kolev (2023). Gliding arc/glow discharge for CO2 conversion: Comparing the performance of different discharge configurations. Journal of CO2 Utilization 67, 102300
+ar: =
+
+en: The later Rev B design in 3D
+da: Det senere design Rev. B i 3D
+ar: تصميم المراجعة B اللاحق ثلاثي الأبعاد
+
+en: CAD model of the 1 L/min planar CO2 reactor, first layout
+da: CAD-model af den plane CO2-reaktor til 1 L/min, første layout
+ar: نموذج CAD لمفاعل CO2 المستوي بتدفق 1 L/min، المخطط الأول
+
+en: Rendering of my CAD model: A 1 L/min planar CO2 reactor: the first layout
+da: Rendering af min CAD-model: En plan CO2-reaktor til 1 L/min: det første layout
+ar: تصيير لنموذج CAD من تصميمي: مفاعل CO2 مستوٍ بتدفق 1 L/min: المخطط الأول
+
+en: A 1 L/min planar gliding arc reactor with an 11.24 mL gas path · Mohammadreza Jahanbakhsh
+da: En plan reaktor med glidende lysbue til 1 L/min og en gasvej på 11.24 mL · Mohammadreza Jahanbakhsh
+ar: مفاعل قوس منزلق مستوٍ بتدفق 1 L/min ومسار غاز حجمه 11.24 mL · Mohammadreza Jahanbakhsh
+
+en: The 80 mm electrode profile, the 3.5 mm minimum gap and the 3 mm channel are kept from the first layout, whose profile was reconstructed from Ivanov et al. (2023). The new containment, collector, quench and mounting dimensions are proposed engineering choices.
+da: Elektrodeprofilen på 80 mm, den mindste spalte på 3.5 mm og kanalen på 3 mm er bevaret fra det første layout, hvis profil blev rekonstrueret efter Ivanov m.fl. (2023). De nye mål for indeslutning, samler, bratkøling og ophæng er foreslåede ingeniørvalg.
+ar: مقطع القطب 80 mm وأصغر فجوة 3.5 mm والقناة 3 mm محفوظة من المخطط الأول، الذي أُعيد بناء مقطعه من Ivanov وآخرين (2023). أما أبعاد الاحتواء والمجمّع والتبريد المفاجئ والتثبيت الجديدة فخيارات هندسية مقترحة.
+
+en: Full-width quartz faces and a closed ceramic frame cover the full 80 mm blade height. The downstream route replaces the 150 mm-ID × 122 mm collector of the first layout with an 11.24 mL process path that includes a quench core: three parallel 2 mm bores, 30 mm long, with a separate coolant jacket. A removable magnet carrier sits outside the rear window.
+da: Kvartsflader i fuld bredde og en lukket keramisk ramme dækker bladenes fulde højde på 80 mm. Vejen nedstrøms erstatter samleren på 150 mm ID × 122 mm fra det første layout med en procesgasvej på 11.24 mL, som omfatter en bratkølingskerne: tre parallelle boringer på 2 mm, 30 mm lange, med særskilt kølekappe. En aftagelig magnetholder sidder uden på det bageste vindue.
+ar: تغطي أوجه الكوارتز بكامل العرض وإطار خزفي مغلق كامل ارتفاع الشفرتين 80 mm. ويستبدل المسار اللاحق بالمجمّع 150 mm ID × 122 mm في المخطط الأول مسار عملية حجمه 11.24 mL يضم قلب تبريد مفاجئ: ثلاثة ثقوب متوازية 2 mm بطول 30 mm، بغلاف تبريد منفصل. ويقع حامل مغناطيس قابل للإزالة خارج النافذة الخلفية.
+
+en: Geometric verification: 87 valid closed solids, no positive-volume interference, a successful STEP round-trip, and distinct gas, coolant and exterior domains with all three quench bores connected.
+da: Geometrisk kontrol: 87 gyldige lukkede legemer, intet overlap med positivt volumen, STEP-filen skrevet og læst igen uden fejl, og adskilte områder for gas, kølemiddel og omgivelser med alle tre bratkølingsboringer forbundet.
+ar: التحقق الهندسي: 87 مجسمًا مغلقًا صالحًا، وبلا تداخل ذي حجم موجب، ونجاح تصدير STEP وإعادة قراءته، ونطاقات متمايزة للغاز وسائل التبريد والخارج مع اتصال ثقوب التبريد المفاجئ الثلاثة كلها.
+
+en: total process gas volume
+da: samlet procesgasvolumen
+ar: حجم غاز العملية الكلي
+
+en: Lazarova et al. (2024): magnetic configurations of a gliding discharge gave up to 30% higher energy efficiency and up to 50% higher conversion than the classic configuration; the highest efficiency, 40% at 5% conversion, was reached at channel thicknesses of 2 and 3 mm.
+da: Lazarova m.fl. (2024): magnetiske konfigurationer af en glidende udladning gav op til 30% højere energieffektivitet og op til 50% højere omsætning end den klassiske konfiguration; den højeste effektivitet, 40% ved 5% omsætning, blev nået ved kanaltykkelser på 2 og 3 mm.
+ar: Lazarova وآخرون (2024): أعطت التكوينات المغناطيسية لتفريغ منزلق كفاءة طاقة أعلى بما يصل إلى 30% وتحويلًا أعلى بما يصل إلى 50% من التكوين التقليدي؛ وبلغت أعلى كفاءة، وهي 40% عند تحويل 5%، عند سماكتي القناة 2 و3 mm.
+
+en: Liu et al. (2026): a magnetically decelerated configuration sustains a large arc–flow slip velocity and improves CO2 conversion, while magnetic acceleration minimises the slip velocity and degrades conversion.
+da: Liu m.fl. (2026): en konfiguration med magnetisk opbremsning holder en stor slipshastighed mellem lysbue og strømning og forbedrer omsætningen af CO2, mens magnetisk acceleration gør slipshastigheden mindst og forringer omsætningen.
+ar: Liu وآخرون (2026): يحافظ التكوين المُبطَّأ مغناطيسيًا على سرعة انزلاق كبيرة بين القوس والجريان ويحسّن تحويل CO2، بينما يقلّل التسريع المغناطيسي سرعة الانزلاق إلى أدناها ويُضعف التحويل.
+
+en: Mean cold-gas velocity v = Q / A at Q = 1 L/min = 16,667 mm³/s: feed slot 3 × 3 mm → 1.85 m/s; throat 3.5 × 3 mm → 1.59 m/s; three Ø2 mm quench bores (9.42 mm²) → 1.77 m/s.
+da: Middelhastighed for den kolde gas v = Q / A ved Q = 1 L/min = 16,667 mm³/s: tilgangsspalte 3 × 3 mm → 1.85 m/s; hals 3.5 × 3 mm → 1.59 m/s; tre bratkølingsboringer på Ø2 mm (9.42 mm²) → 1.77 m/s.
+ar: متوسط سرعة الغاز البارد v = Q / A عند Q = 1 L/min = 16,667 mm³/s: شق التغذية 3 × 3 mm ← 1.85 m/s؛ العنق 3.5 × 3 mm ← 1.59 m/s؛ ثلاثة ثقوب تبريد مفاجئ Ø2 mm (9.42 mm²) ← 1.77 m/s.
+
+en: Old collector ≈ 2.16 L, new path 11.24 mL: 2,160 mL ÷ 11.24 mL ≈ 192 times smaller.
+da: Den gamle samler ≈ 2.16 L, den nye vej 11.24 mL: 2,160 mL ÷ 11.24 mL ≈ 192 gange mindre.
+ar: المجمّع القديم ≈ 2.16 L، والمسار الجديد 11.24 mL: 2,160 mL ÷ 11.24 mL ≈ أصغر بمقدار 192 مرة.
+
+en: Specific energy input, from the design notes: SEI = 60 · P / Q (J/L, P in W, Q in L/min). 100 W at 1 L/min gives 6 kJ/L.
+da: Specifik energitilførsel, fra designnoterne: SEI = 60 · P / Q (J/L, P i W, Q i L/min). 100 W ved 1 L/min giver 6 kJ/L.
+ar: الطاقة النوعية المُدخلة، من ملاحظات التصميم: SEI = 60 · P / Q (J/L، وP بوحدة W، وQ بوحدة L/min). تعطي 100 W عند 1 L/min مقدار 6 kJ/L.
+
+en: <1>Status and limits</1>A mechanical research assembly. Conversion and efficiency gains remain unmeasured, and geometry checks alone cannot validate discharge or conversion performance.
+da: <1>Status og grænser</1>En mekanisk forskningssamling. Gevinster i omsætning og effektivitet er endnu ikke målt, og geometriske kontroller alene kan ikke validere udladningen eller omsætningen.
+ar: <1>الحالة والحدود</1>تجميعة ميكانيكية بحثية. لم تُقَس بعدُ مكاسب التحويل والكفاءة، ولا تكفي الفحوص الهندسية وحدها للتحقق من أداء التفريغ أو التحويل.
+
+en: Ivanov et al. (2023). Journal of CO2 Utilization 67, 102300 (electrode profile)
+da: Ivanov m.fl. (2023). Journal of CO2 Utilization 67, 102300 (elektrodeprofil)
+ar: Ivanov et al. (2023). Journal of CO2 Utilization 67, 102300 (مقطع القطب)
+
+en: Lazarova et al. (2024). Gliding Arc/Glow Discharge for CO2 Conversion: The Role of Discharge Configuration and Gas Channel Thickness. Plasma 7, 877–890
+da: Lazarova m.fl. (2024). Gliding Arc/Glow Discharge for CO2 Conversion: The Role of Discharge Configuration and Gas Channel Thickness. Plasma 7, 877–890
+ar: =
+
+en: Vertongen, Tsonev and Bogaerts (2025). Enhancing CO2 conversion with gas quenching in arc plasma. Chemical Engineering Journal 505, 159487
+da: Vertongen, Tsonev og Bogaerts (2025). Enhancing CO2 conversion with gas quenching in arc plasma. Chemical Engineering Journal 505, 159487
+ar: =
+
+en: Liu et al. (2026). Regulating Arc-Flow Dynamics With External Magnetic Field for Efficient CO2 Conversion in a Planar Gliding Arc Reactor. Plasma Processes and Polymers 23, e70203
+da: Liu m.fl. (2026). Regulating Arc-Flow Dynamics With External Magnetic Field for Efficient CO2 Conversion in a Planar Gliding Arc Reactor. Plasma Processes and Polymers 23, e70203
+ar: =
+
+en: The first layout in 3D
+da: Det første layout i 3D
+ar: المخطط الأول ثلاثي الأبعاد
+
+en: CAD model of the 1 L/min planar gliding arc reactor, Rev B
+da: CAD-model af den plane reaktor med glidende lysbue til 1 L/min, Rev. B
+ar: نموذج CAD لمفاعل القوس المنزلق المستوي بتدفق 1 L/min، المراجعة B
+
+en: Rendering of my CAD model: A 1 L/min planar gliding arc reactor with an 11.24 mL gas path
+da: Rendering af min CAD-model: En plan reaktor med glidende lysbue til 1 L/min og en gasvej på 11.24 mL
+ar: تصيير لنموذج CAD من تصميمي: مفاعل قوس منزلق مستوٍ بتدفق 1 L/min ومسار غاز حجمه 11.24 mL
+
+en: The paper is “Plasma-Driven Carbon dioxide-to-Methanol via Non-thermal Plasma Reverse Water Gas Shift Reactor with Heat Recovery: A 4E Assessment of an Integrated Cogeneration System” by M. Jahanbakhsh, M. Piroozmand and A. Khosravi, Energy Conversion and Management 365, 121765 (2026).
+da: Artiklen er “Plasma-Driven Carbon dioxide-to-Methanol via Non-thermal Plasma Reverse Water Gas Shift Reactor with Heat Recovery: A 4E Assessment of an Integrated Cogeneration System” af M. Jahanbakhsh, M. Piroozmand og A. Khosravi, Energy Conversion and Management 365, 121765 (2026).
+ar: الورقة هي “Plasma-Driven Carbon dioxide-to-Methanol via Non-thermal Plasma Reverse Water Gas Shift Reactor with Heat Recovery: A 4E Assessment of an Integrated Cogeneration System” من تأليف M. Jahanbakhsh وM. Piroozmand وA. Khosravi، Energy Conversion and Management 365, 121765 (2026).
+
+en: The code behind the paper is open on GitHub as ECM_methanol.
+da: Koden bag artiklen er åben på GitHub som ECM_methanol.
+ar: الشيفرة وراء الورقة مفتوحة على GitHub باسم ECM_methanol.
+
+en: methanol
+da: methanol
+ar: ميثانول
+
+en: Over
+da: Over
+ar: أكثر من
+
+en: CO2 capture
+da: CO2-fangst
+ar: احتجاز CO2
+
+en: 5.57-year
+da: 5.57 års
+ar: 5.57 سنة
+
+en: 0.27 kg/s × 3,600 s/h = 972 kg of methanol per hour of operation.
+da: 0.27 kg/s × 3,600 s/h = 972 kg methanol pr. driftstime.
+ar: 0.27 kg/s × 3,600 s/h = 972 kg من الميثانول لكل ساعة تشغيل.
+
+en: Jahanbakhsh, Piroozmand and Khosravi (2026). Energy Conversion and Management 365, 121765
+da: Jahanbakhsh, Piroozmand og Khosravi (2026). Energy Conversion and Management 365, 121765
+ar: =
+
+en: Illustration, close-up: Plasma-driven CO2-to-methanol with heat recovery: a 4E assessment
+da: Illustration, nærbillede: Plasmadrevet methanol fra CO2 med varmegenvinding: en 4E-vurdering
+ar: رسم توضيحي، لقطة قريبة: تحويل CO2 إلى ميثانول بالبلازما مع استرجاع الحرارة: تقييم 4E
+
+en: It is built for voltage-scan experiments in DBD, pulsed, RF and microwave reactors, where the question is why one operating point gives the highest hydrogen yield.
+da: Det er bygget til spændingsskanninger i DBD-, pulserede, RF- og mikrobølgereaktorer, hvor spørgsmålet er, hvorfor ét driftspunkt giver det højeste brintudbytte.
+ar: صُمّم لتجارب مسح الجهد في مفاعلات DBD والنبضية وRF والميكروويف، حيث السؤال هو لماذا تعطي نقطة تشغيل واحدة أعلى مردود هيدروجين.
+
+en: For every run it calculates the neutral number density, the electric field and the reduced field E/N, the reduced angular frequency ω/N for AC or pulsed excitation, the mean electron energy, mobility, diffusion and drift velocity. It groups electron energy losses into elastic, rotational, vibrational, electronic-excitation, dissociation, ionization and attachment channels, and compares those channels with the measured H₂ yield.
+da: For hver kørsel beregner det taltætheden af de neutrale partikler, det elektriske felt og det reducerede felt E/N, den reducerede vinkelfrekvens ω/N ved vekselspænding eller pulser, elektronernes middelenergi, mobilitet, diffusion og drifthastighed. Det samler elektronernes energitab i elastiske, rotationelle, vibrationelle, elektronisk eksiterede, dissociations-, ioniserings- og tilknytningskanaler og sammenligner kanalerne med det målte H₂-udbytte.
+ar: يحسب لكل تشغيل الكثافة العددية للجسيمات المتعادلة، والمجال الكهربائي والمجال المختزل E/N، والتردد الزاوي المختزل ω/N للإثارة المتناوبة أو النبضية، ومتوسط طاقة الإلكترونات وحركيتها وانتشارها وسرعة انجرافها. ويجمّع فقد طاقة الإلكترونات في قنوات مرنة ودورانية واهتزازية وإثارة إلكترونية وتفكك وتأيّن والتصاق، ويقارن هذه القنوات بمردود H₂ المقيس.
+
+en: The documentation states its limits. The applied power-supply voltage is not assumed to be the gas voltage: for a DBD, the measured gas-gap voltage should be used, otherwise E/N is an apparent estimate. BOLSIG+ describes spatially homogeneous, swarm-like electron kinetics, so filamentary or strongly nonlocal discharges need sensitivity checks. And a high correlation between H₂ yield and an energy channel does not by itself establish causation.
+da: Dokumentationen angiver dens grænser. Strømforsyningens spænding antages ikke at være spændingen over gassen: for en DBD bør den målte spænding over gasspalten bruges, ellers er E/N kun et tilsyneladende skøn. BOLSIG+ beskriver rumligt homogen, sværmlignende elektronkinetik, så filamentariske eller stærkt ikke-lokale udladninger kræver følsomhedskontroller. Og en høj korrelation mellem H₂-udbytte og en energikanal viser ikke i sig selv årsag.
+ar: تذكر الوثائق حدوده. فلا يُفترض أن جهد مصدر القدرة المطبّق هو جهد الغاز: ففي DBD ينبغي استخدام الجهد المقيس على فجوة الغاز، وإلا كان E/N تقديرًا ظاهريًا. ويصف BOLSIG+ حركية إلكترونات متجانسة مكانيًا شبيهة بالأسراب، ولذلك تحتاج التفريغات الخيطية أو غير المحلية بشدة إلى فحوص حساسية. والارتباط العالي بين مردود H₂ وقناة طاقة لا يثبت بذاته علاقة سببية.
+
+en: A committed reference run of a synthetic demonstration reproduces every CSV byte for byte, and tests run on Python 3.10 and 3.12. LXCat data and the BOLSIG+ executable are not redistributed: users download them from the official sources.
+da: En gemt referencekørsel af en syntetisk demonstration genskaber hver CSV-fil byte for byte, og testene kører på Python 3.10 og 3.12. Data fra LXCat og programmet BOLSIG+ gives ikke videre: brugerne henter dem fra de officielle kilder.
+ar: يعيد تشغيل مرجعي محفوظ لعرض تركيبي إنتاج كل ملف CSV بايتًا ببايت، وتعمل الاختبارات على Python 3.10 و3.12. ولا يعاد توزيع بيانات LXCat ولا برنامج BOLSIG+: ينزّلها المستخدمون من المصادر الرسمية.
+
+en: Python, MIT licence
+da: Python, MIT-licens
+ar: Python، رخصة MIT
+
+en: BOLSIG+ and LXCat cross sections
+da: BOLSIG+ og virkningstværsnit fra LXCat
+ar: BOLSIG+ ومقاطع التصادم من LXCat
+
+en: energy-loss channels
+da: kanaler for energitab
+ar: قنوات لفقد الطاقة
+
+en: Tests on Python 3.10 and 3.12
+da: Tests på Python 3.10 og 3.12
+ar: اختبارات على Python 3.10 و3.12
+
+en: Neutral density, as coded: N = p / (k_B T), with k_B = 1.380649 × 10⁻²³ J/K.
+da: Tæthed af de neutrale partikler, som i koden: N = p / (k_B T), med k_B = 1.380649 × 10⁻²³ J/K.
+ar: كثافة الجسيمات المتعادلة كما في الشيفرة: N = p / (k_B T)، حيث k_B = 1.380649 × 10⁻²³ J/K.
+
+en: Reduced field, as coded: E/N [Td] = (V / d) / N / 10⁻²¹ V m², where V is the gas voltage and d the gap.
+da: Det reducerede felt, som i koden: E/N [Td] = (V / d) / N / 10⁻²¹ V m², hvor V er spændingen over gassen og d spalten.
+ar: المجال المختزل كما في الشيفرة: E/N [Td] = (V / d) / N / 10⁻²¹ V m²، حيث V جهد الغاز وd الفجوة.
+
+en: Hagelaar and Pitchford (2005). Solving the Boltzmann equation to obtain electron transport coefficients and rate coefficients for fluid models. Plasma Sources Science and Technology 14, 722–733 (BOLSIG+)
+da: Hagelaar og Pitchford (2005). Solving the Boltzmann equation to obtain electron transport coefficients and rate coefficients for fluid models. Plasma Sources Science and Technology 14, 722–733 (BOLSIG+)
+ar: =
+
+en: Illustration, close-up: Plasma H₂ Parameter Toolkit: from operating points to electron kinetics
+da: Illustration, nærbillede: Plasma H₂ Parameter Toolkit: fra driftspunkter til elektronkinetik
+ar: رسم توضيحي، لقطة قريبة: Plasma H₂ Parameter Toolkit: من نقاط التشغيل إلى حركية الإلكترونات
+
+en: Polyurethane foam as a support for metal oxide packing in plasma CO2 decomposition · Mohammadreza Jahanbakhsh
+da: Polyurethanskum som bærer for metaloxidpakning ved plasmaspaltning af CO2 · Mohammadreza Jahanbakhsh
+ar: رغوة البولي يوريثان دعامةً لحشوة أكاسيد المعادن في تفكيك CO2 بالبلازما · Mohammadreza Jahanbakhsh
+
+en: The paper is “Polyurethane foam: A novel support for metal oxide packing used in the non-thermal plasma decomposition of CO2” by H. Taghvaei, E. Pirzadeh, M. Jahanbakhsh, O. Khalifeh and M.R. Rahimpour, Journal of CO2 Utilization 44, 101398 (2021).
+da: Artiklen er “Polyurethane foam: A novel support for metal oxide packing used in the non-thermal plasma decomposition of CO2” af H. Taghvaei, E. Pirzadeh, M. Jahanbakhsh, O. Khalifeh og M.R. Rahimpour, Journal of CO2 Utilization 44, 101398 (2021).
+ar: الورقة هي “Polyurethane foam: A novel support for metal oxide packing used in the non-thermal plasma decomposition of CO2” من تأليف H. Taghvaei وE. Pirzadeh وM. Jahanbakhsh وO. Khalifeh وM.R. Rahimpour، Journal of CO2 Utilization 44, 101398 (2021).
+
+en: Up to
+da: Op til
+ar: ما يصل إلى
+
+en: enhancement in conversion and energy efficiency with certain coatings on the foam packing
+da: forbedring af omsætning og energieffektivitet med visse belægninger på skumpakningen
+ar: تحسّن في التحويل وكفاءة الطاقة مع طلاءات معينة على حشوة الرغوة
+
+en: Taghvaei, Pirzadeh, Jahanbakhsh, Khalifeh and Rahimpour (2021). Journal of CO2 Utilization 44, 101398
+da: Taghvaei, Pirzadeh, Jahanbakhsh, Khalifeh og Rahimpour (2021). Journal of CO2 Utilization 44, 101398
+ar: =
+
+en: Illustration: Polyurethane foam as a support for metal oxide packing in plasma CO2 decomposition
+da: Illustration: Polyurethanskum som bærer for metaloxidpakning ved plasmaspaltning af CO2
+ar: رسم توضيحي: رغوة البولي يوريثان دعامةً لحشوة أكاسيد المعادن في تفكيك CO2 بالبلازما
+
+en: Illustration, close-up: Polyurethane foam as a support for metal oxide packing in plasma CO2 decomposition
+da: Illustration, nærbillede: Polyurethanskum som bærer for metaloxidpakning ved plasmaspaltning af CO2
+ar: رسم توضيحي، لقطة قريبة: رغوة البولي يوريثان دعامةً لحشوة أكاسيد المعادن في تفكيك CO2 بالبلازما
+
+en: Renewable-powered ammonia in Denmark: sizing for the lowest levelized cost · Mohammadreza Jahanbakhsh
+da: Ammoniak fra vedvarende energi i Danmark: størrelser til den laveste udjævnede omkostning · Mohammadreza Jahanbakhsh
+ar: الأمونيا بالطاقة المتجددة في الدنمارك: تحديد الأحجام لأدنى تكلفة مستوية · Mohammadreza Jahanbakhsh
+
+en: The first model sized the plant for 97,500 t of ammonia a year and divided its cost by 502,500 t, and its battery and hydrogen tank carried nothing from one hour to the next. The corrected model has one yearly amount and storage that works through all hours of 2018.
+da: Den første model dimensionerede anlægget til 97,500 t ammoniak om året og delte dets omkostning med 502,500 t, og dets batteri og brinttank tog intet med fra den ene time til den næste. Den rettede model har én årlig mængde og et lager, der arbejder gennem alle timer i 2018.
+ar: حدّد النموذج الأول أحجام المحطة لإنتاج 97,500 t من الأمونيا في السنة وقسم تكلفتها على 502,500 t، ولم تنقل بطاريته ولا خزان الهيدروجين فيه شيئًا من ساعة إلى الساعة التالية. أما النموذج المصحّح ففيه كمية سنوية واحدة وتخزين يعمل عبر كل ساعات عام 2018.
+
+en: The corrected cost is 792 USD per tonne. It holds for the weather of 2018 and for the cost assumptions of the first model. Most of these are lower than published ones: with published data for 2030, mostly from the Danish Energy Agency, the same model gives 1,134 EUR per tonne, and 1,396 EUR with a higher published electrolyzer cost.
+da: Den rettede omkostning er 792 USD pr. ton. Den gælder for vejret i 2018 og for omkostningsantagelserne i den første model. De fleste af dem er lavere end de offentliggjorte: med offentliggjorte data for 2030, mest fra Energistyrelsen, giver den samme model 1,134 EUR pr. ton, og 1,396 EUR med en højere offentliggjort omkostning for elektrolysøren.
+ar: التكلفة المصحّحة 792 USD للطن. وهي تصح لطقس عام 2018 ولافتراضات التكلفة في النموذج الأول. ومعظم هذه الافتراضات أقل من القيم المنشورة: فببيانات منشورة لعام 2030، معظمها من وكالة الطاقة الدنماركية، يعطي النموذج نفسه 1,134 EUR للطن، و1,396 EUR مع تكلفة منشورة أعلى للمحلّل الكهربائي.
+
+en: LCOA
+da: =
+ar: =
+
+en: USD per tonne
+da: USD pr. ton
+ar: USD للطن
+
+en: tonnes
+da: ton
+ar: طن
+
+en: Jahanbakhsh (2025). Techno-Economic Analysis of Renewable Energy-Powered Ammonia Production. SSRN preprint
+da: Jahanbakhsh (2025). Techno-Economic Analysis of Renewable Energy-Powered Ammonia Production. Preprint på SSRN
+ar: Jahanbakhsh (2025). Techno-Economic Analysis of Renewable Energy-Powered Ammonia Production. نسخة أولية على SSRN
+
+en: Corrected model with results on GitHub ({d1})
+da: Rettet model med resultater på GitHub ({d1})
+ar: النموذج المصحّح مع النتائج على GitHub ({d1})
+
+en: Campion et al. (2023). Techno-economic assessment of green ammonia production with different wind and solar potentials. Renewable and Sustainable Energy Reviews 173, 113057
+da: Campion m.fl. (2023). Techno-economic assessment of green ammonia production with different wind and solar potentials. Renewable and Sustainable Energy Reviews 173, 113057
+ar: =
+
+en: Illustration: Renewable-powered ammonia in Denmark: sizing for the lowest levelized cost
+da: Illustration: Ammoniak fra vedvarende energi i Danmark: størrelser til den laveste udjævnede omkostning
+ar: رسم توضيحي: الأمونيا بالطاقة المتجددة في الدنمارك: تحديد الأحجام لأدنى تكلفة مستوية
+
+en: Illustration, close-up: Renewable-powered ammonia in Denmark: sizing for the lowest levelized cost
+da: Illustration, nærbillede: Ammoniak fra vedvarende energi i Danmark: størrelser til den laveste udjævnede omkostning
+ar: رسم توضيحي، لقطة قريبة: الأمونيا بالطاقة المتجددة في الدنمارك: تحديد الأحجام لأدنى تكلفة مستوية
+
+en: Inside a reverse-vortex gliding arc plasmatron head · Mohammadreza Jahanbakhsh
+da: Inde i et plasmatronhoved med glidende lysbue og omvendt hvirvel · Mohammadreza Jahanbakhsh
+ar: داخل رأس بلازماترون بقوس منزلق ودوّامة عكسية · Mohammadreza Jahanbakhsh
+
+en: The model has four parts: cathode cup, swirl insert, outlet anode and feed collar. The design page has a jet-velocity calculator for other flows.
+da: Modellen har fire dele: katodekop, hvirvelindsats, udløbsanode og tilgangskrave. Designsiden har en beregner af strålernes hastighed ved andre strømninger.
+ar: للنموذج أربع قطع: كأس الكاثود، وحشوة الدوّامة، وأنود المخرج، وطوق التغذية. وفي صفحة التصميم حاسبة لسرعة النفثات عند تدفقات أخرى.
+
+en: Ø17.50 × 20.30 <1>mm</1>
+da: =
+ar: =
+
+en: Ø7.08 × 16.30 <1>mm</1>
+da: =
+ar: =
+
+en: 6 × Ø1.60 <1>mm</1>
+da: =
+ar: =
+
+en: tangential jets
+da: tangentielle stråler
+ar: نفثات مماسية
+
+en: electrode gap
+da: elektrodespalte
+ar: فجوة الأقطاب
+
+en: The source study used 10–22 Ln/min and reports 8.6% single-pass conversion at 30% plasma-energy efficiency with the 7.08 mm outlet, under one condition.
+da: Kildens studie brugte 10–22 Ln/min og angiver 8.6% omsætning pr. passage ved 30% energieffektivitet for plasmaet med udløbet på 7.08 mm, under én betingelse.
+ar: استخدمت الدراسة المصدر 10–22 Ln/min، وتذكر تحويلًا 8.6% في الممر الواحد عند كفاءة طاقة بلازما 30% مع المخرج 7.08 mm، تحت شرط واحد.
+
+en: Total jet area = 6 × π × (0.8 mm)² ≈ 12.06 mm².
+da: Strålernes samlede areal = 6 × π × (0.8 mm)² ≈ 12.06 mm².
+ar: المساحة الكلية للنفثات = 6 × π × (0.8 mm)² ≈ 12.06 mm².
+
+en: Mean cold-gas jet velocity v = Q / A: at 10 L/min (166,667 mm³/s), v ≈ 166,667 / 12.06 ≈ 13.8 m/s. At a fixed gas state, 1 L/min gives one tenth of that.
+da: Middelhastighed for strålerne af kold gas v = Q / A: ved 10 L/min (166,667 mm³/s) er v ≈ 166,667 / 12.06 ≈ 13.8 m/s. Ved samme gastilstand giver 1 L/min en tiendedel af det.
+ar: متوسط سرعة نفثات الغاز البارد v = Q / A: عند 10 L/min (166,667 mm³/s) تكون v ≈ 166,667 / 12.06 ≈ 13.8 m/s. وعند حالة غاز ثابتة يعطي 1 L/min عُشر ذلك.
+
+en: <1>Status and limits</1>The active dimensions come from a specific experimental series. Outside diameters, holder details and service interfaces need drawings for manufacture; ignition, vortex formation, pressure drop, seal temperature and conversion still need tests.
+da: <1>Status og grænser</1>De aktive mål kommer fra én bestemt forsøgsserie. Ydre diametre, holderens detaljer og tilslutninger kræver tegninger til fremstilling; tænding, hvirveldannelse, tryktab, pakningernes temperatur og omsætning kræver stadig forsøg.
+ar: <1>الحالة والحدود</1>تأتي الأبعاد الفعّالة من سلسلة تجريبية محددة. وتحتاج الأقطار الخارجية وتفاصيل الحامل ووصلات الخدمة إلى رسوم للتصنيع؛ ولا يزال الإشعال وتكوّن الدوّامة وهبوط الضغط ودرجة حرارة موانع التسرّب والتحويل بحاجة إلى اختبارات.
+
+en: Ramakers, Trenchev, Heijkers, Wang and Bogaerts (2017). Gliding Arc Plasmatron: Providing an Alternative Method for Carbon Dioxide Conversion. ChemSusChem 10, 2642–2652
+da: Ramakers, Trenchev, Heijkers, Wang og Bogaerts (2017). Gliding Arc Plasmatron: Providing an Alternative Method for Carbon Dioxide Conversion. ChemSusChem 10, 2642–2652
+ar: =
+
+en: CAD model of the reverse-vortex gliding arc head
+da: CAD-model af hovedet med glidende lysbue og omvendt hvirvel
+ar: نموذج CAD لرأس القوس المنزلق ذي الدوّامة العكسية
+
+en: Rendering of my CAD model: Inside a reverse-vortex gliding arc plasmatron head
+da: Rendering af min CAD-model: Inde i et plasmatronhoved med glidende lysbue og omvendt hvirvel
+ar: تصيير لنموذج CAD من تصميمي: داخل رأس بلازماترون بقوس منزلق ودوّامة عكسية
+
+en: Sorption-enhanced chemical looping for hydrogen from hybrid fossil–bio resources · Mohammadreza Jahanbakhsh
+da: Sorptionsforstærket chemical looping til brint fra hybride fossile og biologiske råstoffer · Mohammadreza Jahanbakhsh
+ar: الحلقة الكيميائية المعززة بالامتزاز لإنتاج الهيدروجين من موارد هجينة أحفورية وحيوية · Mohammadreza Jahanbakhsh
+
+en: The paper is “Development, simulation, and 4E assessment of a next-generation sorption-enhanced chemical looping system for hydrogen production from hybrid fossil–bio resources” by M. Piroozmand, M.R. Jahanbakhsh and A. Hafizi, Chemical Engineering Research and Design 225, 303–320 (2026).
+da: Artiklen er “Development, simulation, and 4E assessment of a next-generation sorption-enhanced chemical looping system for hydrogen production from hybrid fossil–bio resources” af M. Piroozmand, M.R. Jahanbakhsh og A. Hafizi, Chemical Engineering Research and Design 225, 303–320 (2026).
+ar: الورقة هي “Development, simulation, and 4E assessment of a next-generation sorption-enhanced chemical looping system for hydrogen production from hybrid fossil–bio resources” من تأليف M. Piroozmand وM.R. Jahanbakhsh وA. Hafizi، Chemical Engineering Research and Design 225, 303–320 (2026).
+
+en: 4.5-year
+da: 4.5 års
+ar: 4.5 سنة
+
+en: NPV
+da: NPV
+ar: صافي القيمة الحالية
+
+en: M$
+da: =
+ar: =
+
+en: Piroozmand, Jahanbakhsh and Hafizi (2026). Chemical Engineering Research and Design 225, 303–320
+da: Piroozmand, Jahanbakhsh og Hafizi (2026). Chemical Engineering Research and Design 225, 303–320
+ar: =
+
+en: Illustration: Sorption-enhanced chemical looping for hydrogen from hybrid fossil–bio resources
+da: Illustration: Sorptionsforstærket chemical looping til brint fra hybride fossile og biologiske råstoffer
+ar: رسم توضيحي: الحلقة الكيميائية المعززة بالامتزاز لإنتاج الهيدروجين من موارد هجينة أحفورية وحيوية
+
+en: Illustration, close-up: Sorption-enhanced chemical looping for hydrogen from hybrid fossil–bio resources
+da: Illustration, nærbillede: Sorptionsforstærket chemical looping til brint fra hybride fossile og biologiske råstoffer
+ar: رسم توضيحي، لقطة قريبة: الحلقة الكيميائية المعززة بالامتزاز لإنتاج الهيدروجين من موارد هجينة أحفورية وحيوية
+
+en: Feed enters the bottom nozzle and rises through the 68 mm-ID quartz microwave/plasma tube. At the sealed internal cap it turns 180° and flows down through the catalyst cartridge. Beneath the lower retainer it turns outward and rises through the outer process annulus, where a separate coolant jacket removes heat before the product leaves through the top nozzle.
+da: Føden går ind gennem den nederste studs og stiger op gennem mikrobølge- og plasmarøret af kvarts med en indvendig diameter på 68 mm. Ved det tætnede indre dæksel vender den 180° og strømmer ned gennem katalysatorpatronen. Under den nederste holdeplade vender den udad og stiger op gennem den ydre procesringspalte, hvor en særskilt kølekappe fjerner varme, før produktet forlader reaktoren gennem den øverste studs.
+ar: تدخل التغذية من الفوهة السفلية وتصعد عبر أنبوب الميكروويف/البلازما من الكوارتز بقطر داخلي 68 mm. وعند الغطاء الداخلي المحكم تنعطف 180° وتجري نزولًا عبر خرطوشة المحفّز. وتحت لوح التثبيت السفلي تنعطف إلى الخارج وتصعد عبر حلقة العملية الخارجية، حيث يزيل غلاف تبريد منفصل الحرارة قبل أن يغادر الناتج من الفوهة العلوية.
+
+en: The model has 42 named products in an AP242 STEP, including a WR-340 waveguide interface, an alumina microwave window, a sapphire OES viewport and three closed-end axial thermowells.
+da: Modellen har 42 navngivne produkter i en AP242 STEP-fil, blandt andet en tilslutning til WR-340-bølgeleder, et mikrobølgevindue af aluminiumoxid, et OES-kigvindue af safir og tre lukkede aksiale termolommer.
+ar: يضم النموذج 42 منتجًا مسمّى في ملف STEP من نوع AP242، منها وصلة دليل موجي WR-340، ونافذة ميكروويف من الألومينا، ومنفذ رؤية من الياقوت لقياس OES، وثلاثة جيوب حرارية محورية مغلقة الطرف.
+
+en: OD 180 / ID 168 <1>mm,</1>
+da: =
+ar: =
+
+en: 420 mm high
+da: 420 mm høj
+ar: بارتفاع 420 mm
+
+en: OD 76 / ID 68 <1>mm</1>
+da: =
+ar: =
+
+en: thick, 196 mm high
+da: tyk, 196 mm høj
+ar: سماكة، بارتفاع 196 mm
+
+en: Envelope
+da: Ydermål
+ar: الأبعاد الخارجية
+
+en: Catalyst void volume = ε × gross volume = 0.42 × 1.459 L = 0.613 L.
+da: Katalysatorens hulrumsvolumen = ε × bruttovolumen = 0.42 × 1.459 L = 0.613 L.
+ar: حجم فراغ المحفّز = ε × الحجم الإجمالي = 0.42 × 1.459 L = 0.613 L.
+
+en: At equal volumetric flow, velocity scales with 1 / area: the 314 mm² bottom inlet runs 3,632 / 314 ≈ 11.6 times faster than the 3,632 mm² hot core.
+da: Ved samme volumenstrøm skalerer hastigheden med 1 / areal: det nederste indløb på 314 mm² løber 3,632 / 314 ≈ 11.6 gange hurtigere end den varme kerne på 3,632 mm².
+ar: عند تساوي التدفق الحجمي تتناسب السرعة مع 1 / المساحة: فالمدخل السفلي 314 mm² أسرع بمقدار 3,632 / 314 ≈ 11.6 مرة من القلب الساخن 3,632 mm².
+
+en: <1>Status and limits</1>A detailed concept model, not a fabrication-ready pressure vessel. The stream check confirms a connected three-pass route and nominal flow areas; it does not calculate pressure drop, temperature, residence time, reaction, electromagnetic field or coolant duty.
+da: <1>Status og grænser</1>En detaljeret konceptmodel, ikke en trykbeholder klar til fremstilling. Kontrollen af strømningsvejen bekræfter en sammenhængende vej med tre passager og nominelle strømningsarealer; den beregner ikke tryktab, temperatur, opholdstid, reaktion, elektromagnetisk felt eller køleeffekt.
+ar: <1>الحالة والحدود</1>نموذج مفصّل للفكرة، وليس وعاء ضغط جاهزًا للتصنيع. يؤكد فحص التيار مسارًا متصلًا بثلاثة ممرات ومساحات جريان اسمية؛ ولا يحسب هبوط الضغط ولا درجة الحرارة ولا زمن المكوث ولا التفاعل ولا المجال الكهرومغناطيسي ولا حمل التبريد.
+
+en: Design files and flow-stream check (own concept design)
+da: Designfiler og kontrol af strømningsvejen (eget konceptdesign)
+ar: ملفات التصميم وفحص مسار التيار (تصميم مفهومي خاص)
+
+en: CAD model of the three-pass microwave catalytic reactor, rev 2.0
+da: CAD-model af den katalytiske mikrobølgereaktor med tre passager, rev. 2.0
+ar: نموذج CAD لمفاعل الميكروويف التحفيزي بثلاثة ممرات، المراجعة 2.0
+
+en: Printed gas ports for a tubular DBD reactor · Mohammadreza Jahanbakhsh
+da: Printede gasporte til en rørformet DBD-reaktor · Mohammadreza Jahanbakhsh
+ar: منافذ غاز مطبوعة لمفاعل DBD أنبوبي · Mohammadreza Jahanbakhsh
+
+en: Each body is printed as one solid and the gas tube inserts directly into the port, with no separate printed cap or fitting. The rounded helix is a new direct-contact prototype, not the earlier 1/8-27 NPT fitting thread.
+da: Hver del printes som ét legeme, og gasslangen sættes direkte i porten uden særskilt printet hætte eller fitting. Den afrundede skrue er en ny prototype med direkte kontakt, ikke det tidligere 1/8-27 NPT-gevind.
+ar: تُطبع كل قطعة كجسم واحد ويدخل أنبوب الغاز مباشرة في المنفذ، بلا غطاء أو وصلة مطبوعة منفصلة. واللولب المدوّر نموذج أولي جديد بتلامس مباشر، وليس سن الوصلة السابق 1/8-27 NPT.
+
+en: The thread is a custom rounded right-hand helix with a 1.50 mm pitch and a 0.25 mm crest radius. Its nominal radial interference against the 6.35 mm tube is 0.075 mm, and the socket insertion depth is 25 mm.
+da: Gevindet er en særlig afrundet højreskrue med en stigning på 1.50 mm og en topradius på 0.25 mm. Dets nominelle radiale overlap mod slangen på 6.35 mm er 0.075 mm, og indstiksdybden i muffen er 25 mm.
+ar: السن لولب مدوّر خاص يميني الاتجاه بخطوة 1.50 mm ونصف قطر قمة 0.25 mm. وتداخله القطري الاسمي مع الأنبوب 6.35 mm هو 0.075 mm، وعمق الإدخال في المقبس 25 mm.
+
+en: The design page also shows the earlier port and body iterations from the same design folder.
+da: Designsiden viser også de tidligere versioner af port og hus fra den samme designmappe.
+ar: تعرض صفحة التصميم أيضًا النسخ السابقة للمنفذ والجسم من مجلد التصميم نفسه.
+
+en: 17 OD / 13.5 ID
+da: =
+ar: =
+
+en: Thread pitch
+da: Gevindets stigning
+ar: خطوة السن
+
+en: radial interference
+da: radialt overlap
+ar: تداخل قطري
+
+en: design versions
+da: designversioner
+ar: نسخ تصميم
+
+en: Tube inner diameter = OD − 2 × wall = 6.35 − 2 × 1.1938 = 3.9624 mm (Swagelok PFA-T4-047-100).
+da: Slangens indvendige diameter = OD − 2 × væg = 6.35 − 2 × 1.1938 = 3.9624 mm (Swagelok PFA-T4-047-100).
+ar: القطر الداخلي للأنبوب = OD − 2 × الجدار = 6.35 − 2 × 1.1938 = 3.9624 mm (Swagelok PFA-T4-047-100).
+
+en: <1>Status and limits</1>Experimental printed fittings. Insertion torque, tube damage, pull-out resistance, leakage, creep and printing tolerances are untested, and no pressure, temperature, service-life or sealing rating is assigned. The animations on the design page illustrate the intended concept, not a recorded experiment or a verified hydrogen yield.
+da: <1>Status og grænser</1>Eksperimentelle printede fittings. Tilspændingsmoment, skade på slangen, udtræksmodstand, lækage, krybning og printtolerancer er ikke afprøvet, og der er ikke angivet nogen grænse for tryk, temperatur, levetid eller tæthed. Animationerne på designsiden viser den tiltænkte idé, ikke et optaget forsøg eller et bekræftet brintudbytte.
+ar: <1>الحالة والحدود</1>وصلات مطبوعة تجريبية. لم يُختبر عزم الإدخال ولا تضرر الأنبوب ولا مقاومة السحب ولا التسرّب ولا الزحف ولا تفاوتات الطباعة، ولم يُحدد أي تصنيف للضغط أو درجة الحرارة أو عمر الخدمة أو الإحكام. وتوضح الرسوم المتحركة في صفحة التصميم الفكرة المقصودة، لا تجربة مسجلة ولا مردود هيدروجين مؤكدًا.
+
+en: Design files (own prototype design)
+da: Designfiler (eget prototypedesign)
+ar: ملفات التصميم (تصميم نموذجي أولي خاص)
+
+en: CAD model of the tubular DBD reactor with slim threaded gas ports
+da: CAD-model af den rørformede DBD-reaktor med slanke gasporte med gevind
+ar: نموذج CAD لمفاعل DBD الأنبوبي بمنافذ غاز رفيعة ذات سن لولبي
+
+en: Rendering of my CAD model: Printed gas ports for a tubular DBD reactor
+da: Rendering af min CAD-model: Printede gasporte til en rørformet DBD-reaktor
+ar: تصيير لنموذج CAD من تصميمي: منافذ غاز مطبوعة لمفاعل DBD أنبوبي
+
+en: Vapour–liquid equilibrium with NRTL, Wilson and UNIFAC: a comparison · Mohammadreza Jahanbakhsh
+da: Damp-væske-ligevægt med NRTL, Wilson og UNIFAC: en sammenligning · Mohammadreza Jahanbakhsh
+ar: اتزان البخار والسائل بنماذج NRTL وWilson وUNIFAC: مقارنة · Mohammadreza Jahanbakhsh
+
+en: Model parameters are fitted with differential evolution, and the resulting P–x–y and x–y diagrams align with the experimental data.
+da: Modellernes parametre tilpasses med differentiel evolution, og de P–x–y- og x–y-diagrammer, som det giver, stemmer med forsøgsdataene.
+ar: تُواءم معاملات النماذج بالتطور التفاضلي، وتتوافق مخططات P–x–y وx–y الناتجة مع البيانات التجريبية.
+
+en: What the preprint covers
+da: Det dækker preprintet
+ar: ما تغطيه النسخة الأولية
+
+en: NRTL, Wilson and UNIFAC
+da: NRTL, Wilson og UNIFAC
+ar: NRTL وWilson وUNIFAC
+
+en: Differential-evolution parameter fitting
+da: Parametertilpasning med differentiel evolution
+ar: مواءمة المعاملات بالتطور التفاضلي
+
+en: P–x–y and x–y diagrams against experimental data
+da: P–x–y- og x–y-diagrammer mod forsøgsdata
+ar: مخططات P–x–y وx–y مقابل البيانات التجريبية
+
+en: Jahanbakhsh (2025). Vapor-Liquid Equilibrium Modeling: A Comparative Study Using NRTL, Wilson, and UNIFAC Models. SSRN preprint
+da: Jahanbakhsh (2025). Vapor-Liquid Equilibrium Modeling: A Comparative Study Using NRTL, Wilson, and UNIFAC Models. Preprint på SSRN
+ar: Jahanbakhsh (2025). Vapor-Liquid Equilibrium Modeling: A Comparative Study Using NRTL, Wilson, and UNIFAC Models. نسخة أولية على SSRN
+
+en: Illustration: Vapour–liquid equilibrium with NRTL, Wilson and UNIFAC: a comparison
+da: Illustration: Damp-væske-ligevægt med NRTL, Wilson og UNIFAC: en sammenligning
+ar: رسم توضيحي: اتزان البخار والسائل بنماذج NRTL وWilson وUNIFAC: مقارنة
+
+en: Illustration, close-up: Vapour–liquid equilibrium with NRTL, Wilson and UNIFAC: a comparison
+da: Illustration, nærbillede: Damp-væske-ligevægt med NRTL, Wilson og UNIFAC: en sammenligning
+ar: رسم توضيحي، لقطة قريبة: اتزان البخار والسائل بنماذج NRTL وWilson وUNIFAC: مقارنة
+
+en: © 2026 Mohammadreza Jahanbakhsh. The CAD models are converted from the original STEP assemblies; every other rendered picture is an illustration. Rendered with Blender, live 3D with three.js.
+da: © 2026 Mohammadreza Jahanbakhsh. CAD-modellerne er konverteret fra de originale STEP-samlinger; alle andre renderede billeder er illustrationer. Renderet med Blender, live 3D med three.js.
+ar: © 2026 Mohammadreza Jahanbakhsh. نماذج CAD محوّلة من تجميعات STEP الأصلية؛ وكل صورة أخرى مُصيَّرة هي رسم توضيحي. التصيير ببرنامج Blender، والعرض الثلاثي الأبعاد الحي بمكتبة three.js.

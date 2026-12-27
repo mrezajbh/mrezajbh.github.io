@@ -1,4 +1,4 @@
 {
- "da": ["index.html", "about.html", "research.html", "projects.html", "project-*.html", "publications.html", "contact.html", "cv.html", "designs.html", "design-*.html"],
- "ar": ["index.html", "about.html", "research.html", "projects.html", "project-*.html", "publications.html", "contact.html", "cv.html", "designs.html", "design-*.html"]
+ "da": ["index.html", "about.html", "research.html", "projects.html", "project-*.html", "publications.html", "contact.html", "cv.html", "designs.html", "design-*.html", "posts.html", "post-*.html"],
+ "ar": ["index.html", "about.html", "research.html", "projects.html", "project-*.html", "publications.html", "contact.html", "cv.html", "designs.html", "design-*.html", "posts.html", "post-*.html"]
 }

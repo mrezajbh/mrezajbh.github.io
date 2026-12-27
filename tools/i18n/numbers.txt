@@ -1,3 +1,4 @@
 # English texts whose translation has other numbers for a reason: a number is a word in one language and a figure in another.
 Air capture at 5% second-law efficiency (House et al. 2011)
 The version selector shows the earlier port and body iterations from the same design folder. The inserted tube-port layout names an NS19/26 300 mm straight tube with GL14 head and tail; its caps, compression packs and inserted 6.35 mm tubes are reference parts.
+Re-import verification found 175 valid closed solids, no positive-volume component clashes, 36 two-millimetre gas gaps and 36 unobstructed centre flow lines.

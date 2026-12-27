@@ -20,7 +20,7 @@ const brief=n=>n.length<40?n:n.split(",")[0];                               // a
 const topicName=t=>e(t[1]);
 
 // charts of the page and the topics they belong to
-const CHARTS={"x-plasma":["نتائج منشورة لبلازما CO₂","كفاءة الطاقة مقابل التحويل",["plasma-co2","dbd","microwave","gliding-arc","plasma-catalysis","dry-reforming"]],"x-methanol":["نتائج منشورة لمحفّزات الميثانول","المردود مقابل درجة الحرارة، مع الحد عند الاتزان",["methanol"]],"x-year":["سنة من طاقة الرياح والشمس","كل ساعة من عام 2025 في غرب الدنمارك، مقابل استهلاك الكهرباء",["wind-solar","power-to-x"]]};
+const CHARTS={"x-plasma":["نتائج منشورة لبلازما CO₂","كفاءة الطاقة مقابل التحويل",["plasma-co2","dbd","microwave","gliding-arc","plasma-catalysis","dry-reforming"]],"x-methanol":["نتائج منشورة لمحفّزات الميثانول","المردود مقابل درجة الحرارة، مع الحد عند الاتزان",["ميثانول"]],"x-year":["سنة من طاقة الرياح والشمس","كل ساعة من عام 2025 في غرب الدنمارك، مقابل استهلاك الكهرباء",["wind-solar","power-to-x"]]};
 const chartsOf=T=>Object.entries(CHARTS).filter(([,c])=>T.some(t=>c[2].includes(t[0])));
 /* ---------- project page: key papers and datasets on the topics of the project ---------- */
 export function projectBlock(el,id){

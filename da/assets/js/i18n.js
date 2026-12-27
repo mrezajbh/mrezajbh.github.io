@@ -2,7 +2,7 @@
 // The scripts in this folder are made from those in /assets/js by a program; only the words and the numbers differ.
 // 1,234 and 1.234 mean different things in the two languages. A number of this kind carries an invisible mark once it is
 // written in Danish, so that it is never turned twice; $Z takes the marks away where the text goes into the page.
-const MARK="\u2060",WORDS=/(?:BY|BY-NC|BY-SA|Python|[Vv]ersion|[Vv]|Node|Cantera|Blender|CoolProp|Keras|HYSYS|[Aa]fsnit|Fig\.|figur|GPL-|Apache|MIT|PyPSA|numpy|Julia|RC)[\s\u00a0]?$/;
+const MARK="\u2060",WORDS=/\b(?:BY|BY-NC|BY-SA|BY-NC-ND|BY-NC-SA|Python|Python 3\.\d+ og|[Rr]ev\.|[Rr]evision|[Vv]ersion|[Vv]|Node|Cantera|Blender|CoolProp|Keras|OPEM|GRI-Mech|HIAD|Aspen Plus|HYSYS|Section|[Aa]fsnit|three\.js|Fig\.|figur|GPL-|Apache|MIT|PyPSA|numpy|Julia|RC)[\s\u00a0]?$/;
 const turn=s=>s.replace(/\d[\d.,\u2060]*/g,(m,at)=>{const end=/[.,]*$/.exec(m)[0],n=m.slice(0,m.length-end.length),a=s[at-1]||" ",z=s[at+n.length]||" ";
  if(!/^(?:\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+\.\d+)$/.test(n)||/[a-zæøåα-ω_./#:]/i.test(a)||a==="-"&&/[a-zæøåα-ω]/i.test(s[at-2]||" ")||/[a-zæøå_/]/i.test(z)||WORDS.test(s.slice(0,at)))return m;
  const d=n.replace(/[.,]/g,c=>c===","?".":",");return d.replace(/^(\d{1,3}[.,])(\d{3})$/,"$1"+MARK+"$2")+end});

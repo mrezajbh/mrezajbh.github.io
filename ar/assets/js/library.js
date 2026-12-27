@@ -338,7 +338,7 @@ export const TOPICS=[
 ["microchannel","الغاز والسائل في القنوات الدقيقة","co2",[51,113,80],[],["microchannel-co2-mea-two-phase"]],
 ["co2-electrolysis","التحليل الكهربائي لـ CO₂ وغاز الاصطناع","co2",[198,173,71,213],[],["syngas-carbon-capture-electrolysis"]],
 ["packed-beds","الطبقات المحشوة","proc",[5,30,99],[],["packed-bed-comsol-co2"]],
-["methanol","الميثانول من CO₂ والهيدروجين","energy",[38,141,133,146,91,53,10,239],["themecat","suvarna","dea"],["e-methanol-denmark-optimization","plasma-co2-methanol","syngas-carbon-capture-electrolysis","cryogenic-biogas-upgrading-lng-methanol"]],
+["ميثانول","الميثانول من CO₂ والهيدروجين","energy",[38,141,133,146,91,53,10,239],["themecat","suvarna","dea"],["e-methanol-denmark-optimization","plasma-co2-methanol","syngas-carbon-capture-electrolysis","cryogenic-biogas-upgrading-lng-methanol"]],
 ["green-ammonia","الأمونيا الخضراء","energy",[205,200,216],["dea"],["renewable-ammonia-denmark-tea"]],
 ["power-to-x","Power-to-X وأسواق الكهرباء","energy",[185,94,176],["energidata","langenmayr","bornholm","opsd","iea-h2"],["market-depth-electricity"]],
 ["wind-solar","بيانات الرياح والشمس","energy",[218,132,77,240],["energidata","era5","pvgis","gwa","turbines","langenmayr"],["e-methanol-denmark-optimization","renewable-ammonia-denmark-tea"]],

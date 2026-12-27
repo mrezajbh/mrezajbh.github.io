@@ -205,7 +205,7 @@ export const DESIGNS = [
 },
 {
   id: "three-pass-mw", nick: "Mikrobølgereaktor med tre passager", family: "mw", year: "2026",
-  title: "Katalytisk mikrobølgereaktor med tre passager, rev. 2,0",
+  title: "Katalytisk mikrobølgereaktor med tre passager, rev. 2.0",
   kind: "Eget konceptdesign",
   short: "Slynget gasvej: op gennem et kvartsrør med mikrobølgeplasma, ned gennem et tætnet ringformet katalysatorleje og op gennem en ydre ringspalte, der køles af en kappe. 42 navngivne produkter i en AP242 STEP.",
   model: { glb: "../assets/models/three-pass-mw.glb", lift: ["^(18|21|32|34)_", "^31_"], cut: "z",

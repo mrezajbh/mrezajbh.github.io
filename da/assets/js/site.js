@@ -59,7 +59,7 @@ let io;
 document.documentElement.classList.remove("no-js");
 
 /* ---------- header and footer ---------- */
-const NAV=[["index.html","Forside","home"],["research.html","Forskning","research"],["projects.html","Projekter","projects"],["../tools.html","Værktøjer","tools"],["../game.html","Spil","game"],["publications.html","Publikationer","publications"],["../literature.html","Litteratur","literature"],["designs.html","CAD-lab","designs"],["../posts.html","Indlæg","posts"],["about.html","Om mig","about"],["contact.html","Kontakt","contact"],["cv.html","CV","cv"]];
+const NAV=[["index.html","Forside","home"],["research.html","Forskning","research"],["projects.html","Projekter","projects"],["../tools.html","Værktøjer","tools"],["../game.html","Spil","game"],["publications.html","Publikationer","publications"],["../literature.html","Litteratur","literature"],["designs.html","CAD-lab","designs"],["posts.html","Indlæg","posts"],["about.html","Om mig","about"],["contact.html","Kontakt","contact"],["cv.html","CV","cv"]];
 const cur=page==="project"?"projects":page==="design"?"designs":page==="post"?"posts":page==="tool"?"tools":page;
 const hdr=$("#hdr"),root=document.documentElement;
 /* languages: the English page is the original, da/ and ar/ hold its Danish and Arabic versions. A page names its versions in its head
@@ -457,7 +457,7 @@ const R={
   // the first post of the list is shown large, whatever the filter
   const lead=c=>{cards.forEach(x=>x.classList.toggle("lead",x===c));if(c)c.querySelectorAll(".pic [sizes]").forEach(x=>x.sizes="(max-width:860px) 92vw, (max-width:1380px) 53vw, 716px")};
   const show=t=>{cards.forEach(c=>c.hidden=!(t==="all"||c.dataset.type===t));lead(cards.find(c=>!c.hidden));bar.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.t===t));reveal()};
-  bar.addEventListener("click",ev=>{const b=ev.target.closest("button");if(b){regroup(cards,()=>show(b.dataset.t));history.replaceState(null,"",b.dataset.t==="all"?"../posts.html":`../posts.html?type=${b.dataset.t}`)}});
+  bar.addEventListener("click",ev=>{const b=ev.target.closest("button");if(b){regroup(cards,()=>show(b.dataset.t));history.replaceState(null,"",b.dataset.t==="all"?"posts.html":"posts.html?type="+b.dataset.t)}});
   const q=new URLSearchParams(location.search).get("type");if(ts.includes(q))show(q);
  },
  literature(){import("./literature.js").then(m=>m.mountPage())},

@@ -715,7 +715,7 @@ da: Beregner den fysiske, kemiske og samlede exergi for hver strøm
 ar: تحسب الإكسيرجي الفيزيائية والكيميائية والكلية لكل تيار
 
 en: Reports energy balances, exergy destruction and entropy generation for equipment, subsystems and the whole plant
-da: Giver energibalancer, exergitab og entropiproduktion for udstyr, delsystemer og hele anlægget
+da: Giver energibalancer, exergidestruktion og entropiproduktion for udstyr, delsystemer og hele anlægget
 ar: تعطي موازين الطاقة وهدم الإكسيرجي وتوليد الإنتروبيا للمعدات والأنظمة الفرعية والمحطة كاملة
 
 en: Records the source and quality of the exergy split of each stream, so that splits from Aspen data can be told from splits that rely on estimates
