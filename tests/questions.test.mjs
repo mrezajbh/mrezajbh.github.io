@@ -43,7 +43,7 @@ const HANDS = {
 };
 
 test("five questions, each with everything that the page shows of it", () => {
-  assert.deepEqual(X.map(x => x.id), Object.keys(HANDS)); assert.deepEqual(X.map(x => x.world), [WID.learn, WID.limit, WID.enough, WID.amoc, 0]); assert.equal(Object.keys(Q.BY).length, Q.MISSIONS.length + X.length);
+  assert.deepEqual(X.map(x => x.id), Object.keys(HANDS)); assert.deepEqual(X.map(x => x.world), [WID.learn, WID.limit, WID.enough, WID.amoc, 0]); assert.equal(Object.keys(Q.BY).length, Q.MISSIONS.length + Q.PLASMAS.length + X.length);
   for (const x of X) {
     if (x.steps) assert.ok(x.steps.every(([y, p], i) => y <= x.years && (i === 0 || y > x.steps[i - 1][0] && p < x.steps[i - 1][1])), x.id); else assert.ok(x.y[0] < x.y[1] && x.y[1] < x.years && [...x.y, x.years].every(Number.isInteger), `${x.id}: years of the stars`);
     assert.ok(Q.ends(x) <= 2050, x.id); for (const k of ["t", "aim", "s", "says", "glad"]) assert.ok(x[k] && !/[<>&]|undefined|\s\s/.test(x[k]), `${x.id}.${k}`);

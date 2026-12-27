@@ -9,6 +9,7 @@ import {figures,sizeOf,walkers,placeOf,anybody,HANDS} from "./folk.js";
 import {createCrowd,createHero,STAND,WALK,WORK,CHEER,DIG,WAVE,RIDE,CYCLE} from "./crowd.js";
 import {vehicles,lanesOf,fleetOf,drive} from "./drive.js";
 import {docks,shipOf,dockers} from "./port.js";
+import {flames} from "./plasma.js";
 import {things,STATUE} from "./things.js";
 import {seasonOf,SUMMER} from "./season.js";
 import {createRealm,createRoutes,RW,RH} from "./realm.js";
@@ -40,7 +41,7 @@ const SWELL=[[0,0,.95],[0,0,.95],[0,0,.95],[0,0,.95],[-1,0,.95],[2,2,.95],[-1,1.
 const CC=[[-150,150,9],[-95,-150,8],[60,150,8],[175,40,9],[70,-20,6.5],[-10,-155,8],[-170,20,8]];                    // the clouds: place and size
 
 export async function createWorld(canvas,o={}){
-  const small=!!o.small,[{H,A},mask,base,sea]=await Promise.all([readMap(),picture("mask"),picture("base"),picture("sea")]);{const I=A["m.I"],t=H.models.townhall.i[0]+54;I.fill(I[t],t,t+12);const k=kit(H,A);figures(k);things(k);vehicles(k);docks(k);k.done()}      // (four triangles of the town hall stood out of its roof: they are left out)
+  const small=!!o.small,[{H,A},mask,base,sea]=await Promise.all([readMap(),picture("mask"),picture("base"),picture("sea")]);{const I=A["m.I"],t=H.models.townhall.i[0]+54;I.fill(I[t],t,t+12);const k=kit(H,A);figures(k);things(k);vehicles(k);docks(k);flames(k);k.done()}      // (four triangles of the town hall stood out of its roof: they are left out)
   const R=new WebGLRenderer({canvas,antialias:true,alpha:false,powerPreference:"high-performance",stencil:false});R.outputColorSpace=LinearSRGBColorSpace;R.autoClear=true;R.setClearColor(0x9fc4d6,1);R.info.autoReset=true;R.sortObjects=true;
   const gl=R.getContext(),map={...H.map,hub:{}};for(const k in H.models)if(H.models[k].hub)map.hub[k]=H.models[k].hub;map.ccs=[[-118,96],[-150,30],[-96,150]];
   const lamp0=new Float32Array(13),lampK=new Float32Array(13).fill(1),lampG=new Float32Array(13).fill(1);          // the light of each town, and the part of it that burns in this hour
@@ -89,7 +90,7 @@ export async function createWorld(canvas,o={}){
     const at=(k,a,c,norm)=>{const b=new InstancedBufferAttribute(a,c,norm);b.setUsage(DynamicDrawUsage);g.setAttribute(k,b);return b},l={n,cap,g,P:at("iP",new Float32Array(cap*4),4),R:at("iR",new Float32Array(cap*4),4),A:at("iA",new Uint8Array(cap*4),4,true),B:at("iB",new Uint8Array(cap*4),4,true),c:0};
     const[m,d]=n==="cloud"?[mat(S.MODELV,S.CLOUDF,pm),null]:matOf(n,dyn);l.m=mesh(g,m,n==="cloud"?9:0);if(d&&!FL.has(n)&&!dyn)l.d=mesh(g,d,0,Mesh,cast);g.instanceCount=0;return lists[n]=l;
   }
-  const BIG=new Set(["mill","sails","watermill","wheel","hydro","power1","coal","oilst","gasst","woodst","h2st","tower","towersea","blades","tower0","vanes","solar","battery","electro","efuel","ammonia","capture","dac","biogas","platform","sailship","steamship","motorship","cargo","greenship","ferry","fishing","tree1","tree2","pine","farm","nuclear","abroad","solheat","geo","soec","char"]);
+  const BIG=new Set(["mill","sails","watermill","wheel","hydro","power1","coal","oilst","gasst","woodst","h2st","tower","towersea","blades","tower0","vanes","solar","battery","electro","efuel","ammonia","capture","dac","biogas","platform","sailship","steamship","motorship","cargo","greenship","ferry","fishing","tree1","tree2","pine","farm","nuclear","abroad","solheat","geo","soec","char","arc","pyro","split"]);
   const push=(l,x,y,z,s,a,t0,t1,CA,CB,t,seed)=>{if(BIG.has(l.n))t+=32;const i=l.c++;l.P.array.set([x,y,z,s],i*4);l.R.array.set([Math.cos(a),Math.sin(a),t0,t1],i*4);l.A.array.set([CA[0]*255,CA[1]*255,CA[2]*255,seed*255],i*4);l.B.array.set([CB[0]*255,CB[1]*255,CB[2]*255,t],i*4)};
   const SHARED=["position","aN","aC","aK","aS","aU"],drop=l=>{scene.remove(l.m);l.d&&cast.remove(l.d);l.g.setIndex(null);for(const k of SHARED)l.g.deleteAttribute(k);l.g.dispose()};      // the points of the models are shared: only the list itself goes
   const flush=l=>{l.g.instanceCount=l.c;for(const k of["P","R","A","B"])l[k].needsUpdate=true;l.m.visible=l.c>0;if(l.d)l.d.visible=l.c>0};
@@ -142,7 +143,7 @@ export async function createWorld(canvas,o={}){
   // ---------- the state: what stands, what comes, what goes
   const items=new Map(),plotI=new Map();let dying=[],src=[],glows=[],view=null,moving=[];
   // plan: what the state before did not have stands as a light copy until a state without plan is set. more: a second look whose plants stand as light copies beside those of v (the game by the clock). pace: for each area the part of the time after which its new things stand
-  let fixed=new Set();const PLANT=/^(coal|gasst|woodst|oilst|electro|efuel|battery|ammonia|h2st|capture|dac|nuclear|abroad|solheat|geo|soec|char|wet|net|mills?|wmw?|hy|bio|pv|w[tb]|o[tb]|wo|ccs)(\d+)/;
+  let fixed=new Set();const PLANT=/^(coal|gasst|woodst|oilst|electro|efuel|battery|ammonia|h2st|capture|dac|nuclear|abroad|solheat|geo|soec|char|arc|pyro|split|wet|net|mills?|wmw?|hy|bio|pv|w[tb]|o[tb]|wo|ccs)(\d+)/;
   function set(v,sec=0,plan=false,more=null){
     const now=U.uT.value,c=compose(map,v,small),seen=new Set(),life=k=>{if(!sec)return-9;const r=rand(k.length*31+k.charCodeAt(k.length-1)*7+k.charCodeAt(1)*13+k.charCodeAt(k.length>>1)*17,5),m=v.pace&&PLANT.exec(k);return now+.1+(m&&m[1]!=="ccs"?v.pace[+m[2]]*(.15+.85*r):r)*sec};
     for(const x of c.out){seen.add(x.key);const y=items.get(x.key);if(y&&y.m===x.m&&Math.hypot(y.x-x.x,y.y-x.y)<.02){y.s=x.s;y.a=x.a;y.A=x.A;y.B=x.B;if(!plan&&y.t1<0){y.t0=life(x.key);if(!sec)y.t1=0}continue}

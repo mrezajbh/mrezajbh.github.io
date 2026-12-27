@@ -14,14 +14,14 @@ export const many=(v,a,x)=>{const q=v.areas[a].k[x];return Array.isArray(q)?x===
 /* s = state after (or before) a decade, t = decade that is shown, R = result of that decade (can be missing), more(kind, area) = at least so many models, when something of that kind stands there */
 export function look(s,t,R,more){
   const T=Math.max(0,Math.min(E.N-1,t)),know=R?R.known:E.knows(s,T),areas=[],people=E.PEOPLE.map(p=>p[T]),grid={};
-  const S=R&&R.fuel?.efuel>0||R&&R.fuel?.ammonia>0?Math.min(1,(R.fuel.efuel+R.fuel.ammonia*5.1667)/Math.max(1e-6,R.area.reduce((c,a)=>c+a.need.ships,0))):0;
+  const S=R&&R.fuel?.ships>0?Math.min(1,R.fuel.ships/Math.max(1e-6,R.area.reduce((c,a)=>c+a.need.ships,0))):0;
   if(R)for(const g of R.grid)for(const a of g.L)grid[a]=g;
   for(let a=0;a<A;a++){
     const age=ageOf(s,a),h=s.h[a],w=s.w[a],r=s.r[a],k={},st=x=>E.standing(s,K[x],a,T),g=grid[a],life=s.clock[a],least=(x,c,max)=>more&&st(x)>1e-9?Math.min(max,Math.max(c,more(K[x],a))):c;
     const plant=(x,one,max)=>{const c=st(x);if(c<=1e-9)return;const cnt=least(x,Math.min(max,Math.ceil(c/one-1e-9)),max),each=c/cnt/one;k[x]=[cnt,.72+.38*Math.sqrt(Math.min(1,each)),0]};
     plant("coal",.9,2);plant("gasst",.7,2);plant("oilst",.7,2);plant("woodst",.6,2);if(k.coal)k.coal[2]=T<8;if(k.oilst&&T<8)k.oilst[2]=1;
     plant("electro",.6,2);plant("efuel",.4,2);plant("ammonia",.4,1);plant("battery",.5,2);plant("h2st",.6,1);plant("capture",300,1);plant("dac",300,1);
-    plant("nuclear",1.2,2);plant("abroad",2,1);plant("solheat",.12,2);plant("geo",.12,1);plant("soec",.5,2);plant("char",.15,2);
+    plant("nuclear",1.2,2);plant("abroad",2,1);plant("solheat",.12,2);plant("geo",.12,1);plant("soec",.5,2);plant("char",.15,2);plant("arc",.1,2);plant("pyro",.15,2);plant("split",.5,2);
     for(const[x,m]of[["windmill",7],["watermill",3],["turbine",1],["biogas",5],["sun",16],["forest",14],["wet",5]])k[x]=least(x,n(st(x),UNIT[x],m),m);if(k.turbine&&k.watermill>2)k.watermill=2;
     // turbines: those of before the 1980s are small ones with shutters, later ones grow with their decade
     const W=[],o=(K.wind*A+a)*E.N,all=least("wind",n(st("wind"),UNIT.wind,30),30);if(all){let c=st("wind"),j=0;for(let b=T;b>=0&&j<all;b--){const x=E.lives(s,K.wind,a,b,T);if(x<=0)continue;const m=Math.max(1,Math.round(all*x/c));for(let q=0;q<m&&j<all;q++,j++)W.push(b<13?-1:.52+.11*Math.min(4,b-13))}W.reverse();k.wind=W}

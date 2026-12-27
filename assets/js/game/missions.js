@@ -17,7 +17,7 @@ const fine=(L,a)=>{const r=year(L).area[a];return!!L.joined[a]&&!(r.asked>r.from
 export function net(L){const link=L.stand().link,p=ALL.slice(),top=a=>p[a]===a?a:p[a]=top(p[a]),c=new Array(A).fill(0);G.links.forEach((l,i)=>{if(link[i])p[top(l[0])]=top(l[1])});for(const a of ALL)c[top(a)]++;return Math.max(...c)}
 const cover=L=>{let need=0,miss=0;for(const x of year(L).grid){need+=x.need;miss+=x.miss}return need>0?100*(1-miss/need):0};
 const BARE={h:new Set([0,4,6,8]),w:new Set([0,5,6])},bare=(L,a)=>{const s=L.stand();return BARE.h.has(s.h[a])&&BARE.w.has(s.w[a])};       // no coal, oil or gas for homes and work
-const wind=L=>{const R=year(L);return share(R.power.wind+R.power.sea,R.el)},made=L=>{const R=year(L);return share(R.fuel.efuel+R.fuel.ammonia*5.1667,R.area.reduce((c,a)=>c+a.need.ships,0))};
+const wind=L=>{const R=year(L);return share(R.power.wind+R.power.sea,R.el)},made=L=>{const R=year(L);return share(R.fuel.ships,R.area.reduce((c,a)=>c+a.need.ships,0))};
 // id; m: the real event (moments.js) or e: one of its own; n: a second one [decade, number] (news.js); from: the decade in which it begins, years: how long it lasts, y: the years for three stars and
 // for two; home: the town where it begins, few: only that town and its two neighbours belong to the network at first, more: crews that are lent; who: the one who asks (a mayor or an adviser);
 // t: title; aim: what is to be done, s: the same in a few words; now: what is measured; goal: what it takes, u: its unit, less: the number must go down; also: a second thing that is needed too
@@ -65,10 +65,10 @@ export const MISSIONS=[
    says:"It is the law now: 70% less by 2030. That is ten years, and I am old enough to know how short ten years are. The council lends you five crews. Where do we begin?",
    glad:"Seventy percent! I would not have bet a pine cone on it. Now I can go into the forest without a bad conscience.",
    help:[["Power first: with clean power electric cars and heat pumps are clean, too. Begin with wind turbines at sea.","power","k8"],["Now the farms. Fewer animals help at once.","land","f1"],["Then the cars. Dropped on the whole country, they change in all towns.","travel","r4"],["And heat pumps in the homes. The sign that rises from a town shows how much each thing helps.","homes","h4"]]},
-  {id:"kasso",m:"kasso",from:17,years:12,y:[8,10],home:7,who:"mayor",t:"Fuel for the ships",aim:"Half of the fuel for ships, planes and machines is made with wind and sun",s:"Fuel from wind and sun",now:made,goal:50,u:"% of the fuel",hard:true,shelf:"ptx",
-   says:"In Kassø, not far from here, they want to make fuel out of water, power and CO₂. My harbour is full of ships that wait for it. Can we make half of what our ships and planes need?",
+  {id:"kasso",m:"kasso",from:17,years:12,y:[8,10],home:7,who:"mayor",t:"Fuel for the ships",aim:"An eighth of the fuel for ships, planes and machines is made with wind and sun",s:"Fuel from wind and sun",now:made,goal:12.5,u:"% of the fuel",hard:true,shelf:"ptx",
+   says:"In Kassø, not far from here, they want to make fuel out of water, power and CO₂. My harbour is full of ships that wait for it. How much of what our ships and planes need can we make in ten years?",
    glad:"The first captain has filled his tank, and he says that it does not even smell. Come to the quay, we celebrate!",
-   help:[["It takes three things at the same time. The first is power: wind turbines at sea.","power","k8"],["The second: electrolysers. They split water and make hydrogen.","ptx","k12"],["The third: plants that turn hydrogen into fuel, such as ammonia or e-fuel.","ptx","k14"]]},
+   help:[["It takes three things at the same time. The first is power: wind turbines at sea.","power","k8"],["The second: electrolysers. They split water and make hydrogen.","ptx","k12"],["The third: plants that turn hydrogen into fuel. Ammonia for ships needs no CO₂, but every plant is small: build ten of them.","ptx","k14"]]},
   {id:"tenth",m:"zero",from:17,years:25,y:[18,21],home:11,more:7,who:"engineer",t:"Nine tenths less",aim:"90% less greenhouse gas than in the 1990s",s:"Greenhouse gas in a year",now:L=>year(L).co2.net,goal:()=>limit(17,real)/3,u:"Mt",less:true,hard:true,shelf:"power",
    says:"Everybody knows how to begin. But nine tenths less, with the farms, the ships and the old soils? I have twenty crews for you and twenty-five years. I believe that it can be done.",
    glad:"Do you hear it? Hardly a motor, hardly a chimney, only the wind and the people. What is left we will find as well.",
@@ -113,8 +113,28 @@ export const QUESTIONS=[
    says:"It is easy to write a law. This one has three dates. The first is ten years away, and after it there are five years for each. I give you all the crews of the country. Do not come late!",
    glad:"Three dates, three times in time. I will hang the law on the wall, beside your picture.",some:"The first step was in time, that is more than many believed. But the law does not wait, and the next date has passed. Shall we begin again?",
    help:[["Take large pieces for the whole country: the button for the size stands at the left. Begin with wood and straw for the factories and heat pumps for the homes.","work","w5"],["Then the power for all of it: wind turbines at sea, many of them.","power","k8"],["Electric lorries need the library. So do the capture of CO₂ and biochar.","library","ccs"],["Wet the peat soils again, and ask the farms for fewer animals.","land","k25"],["What is left at the end the air has to give back: CO₂ from the air.","ptx","k16","dac"]]}];
-export const BY=Object.fromEntries([...MISSIONS.map((x,i)=>[x.id,Object.assign(x,{i})]),...QUESTIONS.map((x,i)=>[x.id,Object.assign(x,{i})])]);
-export const event=x=>x.e||BYID[x.m];
+// ---------- three missions with plasma, one for each gas: air, methane, CO₂. pic: a picture of its own, where that of the event shows no plasma; why: what the mission shows, with its sources (tests/plasma.test.mjs works these sentences out again)
+const co=L=>year(L).plasma;
+export const PLASMAS=[
+  {id:"lightning",m:"salpeter",pic:"lightning",from:6,years:12,y:[8,10],home:8,more:3,who:"mayor",t:"Lightning for the fields",aim:"2,000 tonnes of nitrogen a year out of the air, and power for everybody",s:"Nitrogen from the air",now:L=>1000*co(L).n,goal:2000,u:"t",also:{now:cover,goal:99.5,u:"% of the power"},bell:"light",shelf:"plasma",
+   says:"At our fair we saw it with our own eyes: fertiliser, made in Norway out of nothing but air, water and lightning. They have waterfalls for it. What do we have? I lend you three crews.",
+   glad:"White salt out of the blue sky! And the lamps of the town did not even flicker. The farmers did not believe me until I showed them the sacks.",
+   help:[["First the lightning: an arc furnace here in Odense and one in Copenhagen. Each of them takes 10 megawatts, day and night.","plasma","k26"],["That is more power than all of Denmark makes today. So join the towns with cables, then every power station can help.","power","link"],["And build new ones. Coal power stations run day and night, too: put them on the whole country, twice.","power","k3"]],
+   why:["Two furnaces need more power than all of this Denmark makes in 1910. Each kilogram of nitrogen takes about 61 kWh, and the best arc of today still takes 36. That is why the arc lost against ammonia.",[["Rouwenhorst and others 2021","https://doi.org/10.1039/d0ee03763j"],["Tsonev and others 2023","https://doi.org/10.1021/acssuschemeng.2c06357"]]]},
+  {id:"soot",e:{id:"soot",y:2020,a:2,t:"Methane plasma in Nebraska",x:"The plant Olive Creek is built to make 14,000 tonnes of solid carbon a year out of methane, with hydrogen beside it. A first plant of this kind stood in Karbomont in Canada from 1999 on.",s:[["Monolith, slides for the US agency ARPA-E, 2021","https://arpa-e.energy.gov/sites/default/files/2021-01/08%20OK%20-Monolith_ARPAE_MethanePyrolysis2021_v3.pdf"]]},
+   from:17,years:12,y:[8,10],home:2,who:"mayor",t:"Carbon for your hand",aim:"Solid carbon worth 1 million tonnes of CO₂ a year, and fuel for ships from the hydrogen",s:"Solid carbon, as CO₂",now:L=>co(L).solid,goal:1,u:"Mt",also:{now:made,goal:5,u:"% of the fuel"},shelf:"plasma",
+   says:"Our cows make gas, and we burn it. In a plasma the gas falls apart: hydrogen for the ships, and black carbon that you can hold in your hand. What I hold in my hand cannot warm the Earth.",
+   glad:"Feel how heavy this sack is! Nothing of it will ever go up a chimney. And the captain asks when he can have more of the other half.",
+   help:[["The library has to learn first how plasma splits methane.","library","pyro"],["Meanwhile biogas plants, in the seven towns with the most cows and fields.","land","k10"],["They know it! Now methane plasma beside the biogas.","plasma","k27","pyro"],["And three plants for e-fuel. They join the hydrogen with the CO₂ that the biogas brings along.","ptx","k13"]],
+   why:["Hydrogen from methane plasma takes less than half of the power that an electrolyser needs in the 2020s, and the carbon stays solid. But as long as Denmark still burns bought gas, the same biogas saves as much CO₂ in a boiler. The plasma pays when power is clean and nobody burns gas any more.",[["US National Energy Technology Laboratory, October 2026","https://netl.doe.gov/projects/files/H2ProductionviaPlasmaPyrolysisofNaturalGas_102326.pdf"],["Diab and others 2022","https://doi.org/10.1016/j.ijhydene.2022.05.299"]]]},
+  {id:"ghent",e:{id:"ghent",y:2024,a:7,t:"In Ghent, CO₂ becomes CO",x:"On 1 July 2024 a pipe is connected at the steelworks of Ghent in Belgium: CO₂ that was caught from its gases goes into a plasma and becomes CO. It is the first test of this technology in industry.",s:[["Mitsubishi Heavy Industries, July 2024","https://www.mhi.com/news/240708.html"]]},
+   from:18,years:13,y:[9,11],home:7,who:"engineer",t:"CO₂, once more",aim:"5 TWh of fuel a year from CO that plasma makes",s:"Fuel from CO",now:L=>co(L).coFuel,goal:5,u:"TWh",hard:true,shelf:"plasma",
+   says:"In a plasma CO₂ falls apart into CO and oxygen. And with CO a fuel plant needs a third less hydrogen. I want to see it here at the fjord: wind in, smoke in, fuel out. It is a long chain, and every link counts.",
+   glad:"The captain asked what the fuel was before. Smoke, I said, and wind. He looked at me for a long time, and then he filled his tank.",
+   help:[["Power first: wind turbines at sea, on five coasts.","power","k8"],["Then the smoke: plants at the chimneys that catch CO₂.","ptx","k15"],["The library has to learn how plasma splits CO₂.","library","split"],["They know it! Now plasma that splits CO₂, in six towns.","plasma","k28","split"],["And the end of the chain: electrolysers for the hydrogen, and plants for e-fuel.","ptx","k13"]],
+   why:["It works, but it is not the cheapest way. In the 2030s a third of the power ends in the CO. The plasma would need no more power than an electrolyser if it were three quarters. In the 1980s up to 90% were reported, but nobody could repeat that.",[["Detz and van der Zwaan 2022","https://doi.org/10.1016/j.jechem.2022.04.014"],["Shen and others 2026","https://arxiv.org/abs/2608.13214"]]]}];
+export const BY=Object.fromEntries([...PLASMAS.map((x,i)=>[x.id,Object.assign(x,{i})]),...MISSIONS.map((x,i)=>[x.id,Object.assign(x,{i})]),...QUESTIONS.map((x,i)=>[x.id,Object.assign(x,{i})])]);
+export const event=x=>x.e||BYID[x.m],pic=x=>x.pic||event(x).id;
 // the greenhouse gases of the real Denmark are worked out once (the page has them already: state.js)
 export const path=x=>{real=x};
 // k: how many steps are done already, in a mission with steps
@@ -123,10 +143,11 @@ export const goal=(x,k=0)=>typeof x.goal==="function"?x.goal(k):x.goal,towns=x=>
 export function measure(x,L,was=null,k=0){
   const need=goal(x,k),have=x.now(L),w=was?was.have:x.less?have:0,part=x.less?(w-have)/Math.max(1e-9,w-need):x.u.startsWith("%")?(have-w)/Math.max(1e-9,need-w):have/need,ok=x.less?have<=need+1e-9:have>=need-1e-9,clip=v=>Math.max(0,Math.min(1,v));
   if(!x.also)return{f:ok?1:Math.min(.99,clip(x.f?x.f(L):part)),done:ok,have,need};
-  const have2=x.also.now(L),ok2=have2>=x.also.goal-1e-9;return{f:ok&&ok2?1:Math.min(.99,x.f?clip(x.f(L)):(clip(part)+clip(have2/x.also.goal))/2),done:ok&&ok2,have,need,and:have2};
+  const have2=x.also.now(L),ok2=have2>=x.also.goal-1e-9,w2=was?was.and:have2,part2=x.also.u.startsWith("%")?(have2-w2)/Math.max(1e-9,x.also.goal-w2):have2/x.also.goal;   // a part of 100% counts from where it stood at the beginning
+  return{f:ok&&ok2?1:Math.min(.99,x.f?clip(x.f(L)):(clip(part)+clip(part2))/2),done:ok&&ok2,have,need,and:have2};
 }
 // stars for the years that it took, and the year in which the next one is lost
 export const stars=(x,years,k=0)=>x.steps?k:years<=x.y[0]+1e-6?3:years<=x.y[1]+1e-6?2:years<=x.years+1e-6?1:0;
 export const until=(x,years,k=0)=>x.steps?start(x)+x.steps[Math.min(k,x.steps.length-1)][0]:start(x)+[x.years,x.years,x.y[1],x.y[0]][stars(x,years)];
 // what the player is called by the stars of all missions
-export const RANKS=[[0,"Apprentice"],[3,"Mill hand"],[9,"Engine driver"],[17,"Master builder"],[27,"Chief engineer"],[39,"Captain of the wind"],[51,"Keeper of the climate"]],rank=n=>RANKS.filter(r=>n>=r[0]).at(-1)[1];
+export const RANKS=[[0,"Apprentice"],[3,"Mill hand"],[9,"Engine driver"],[17,"Master builder"],[27,"Chief engineer"],[41,"Captain of the wind"],[60,"Keeper of the climate"]],rank=n=>RANKS.filter(r=>n>=r[0]).at(-1)[1];

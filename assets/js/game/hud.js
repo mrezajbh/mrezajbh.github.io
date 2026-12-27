@@ -76,8 +76,8 @@ export function town(a,L,x){                                            // x: {l
 <div class="lv-set">${set}</div><h3 id="lv-gr">Pace of growth</h3><div class="lv-gr" role="radiogroup" aria-labelledby="lv-gr">${[["Wait",0],["10 years",1],["20 years",2],["Catch up",3]].map(([n,v])=>`<button type="button" role="radio" aria-checked="${P.d[a]===v}" tabindex="${P.d[a]===v?0:-1}" data-do="lv" data-v="pace:${a}:${v}" data-f="lvpace${v}">${n}</button>`).join("")}</div>${plants?`<h3>Plants</h3><ul class="lv-pl">${plants}</ul>`:""}${L.land[a]?`<h3>Treasure</h3>${ground(a,L)}`:""}</div>`;
 }
 const HELP={heat:"h",boil:"w",work:"w",travel:"r"};
-// ---------- the library: four lines
-export const LINES=[["Power","bolt",["power","wind","cable","nuclear","hvdc","sea","sun","battery","h2st"]],["Homes and work","home",["steam","coal","net","oil","hp","ins1","gas","ins2","solheat","geo","ework","ins3"]],["Travel","travel",["rail","etrain","cars","ecar","elorry"]],["Land and molecules","ptx",["electro","ammonia","biogas","acid","wet","ccs","efuel","dac","soec","feed","char"]]];
+// ---------- the library: five lines
+export const LINES=[["Power","bolt",["power","wind","cable","nuclear","hvdc","sea","sun","battery","h2st"]],["Homes and work","home",["steam","coal","net","oil","hp","ins1","gas","ins2","solheat","geo","ework","ins3"]],["Travel","travel",["rail","etrain","cars","ecar","elorry"]],["Land and molecules","ptx",["electro","ammonia","biogas","acid","wet","ccs","efuel","dac","soec","feed","char"]],["Plasma","plasma",["arc","pyro","split"]]];
 const span=y=>y<1?"less than a year":many(Math.ceil(y),"year");
 export function library(L){
   const t=L.S.t,know=L.now.last.known,lib=L.library,can=new Set(L.choices()),n=L.count,note=i=>{if(i===lib.i)return`${span(lib.left)} left`;if(i===lib.hold)return`learnt, from ${year(t+1)} on`;if(i===lib.pio)return"learnt";if(know[i])return"known";if(can.has(i))return TECH[i][1]>t?`can be used from ${year(TECH[i][1])}`:`everybody has it in ${year(TECH[i][2])}`;return TECH[i][1]>t?`from ${year(TECH[i][1])}`:"later"};

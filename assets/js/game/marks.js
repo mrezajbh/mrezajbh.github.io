@@ -19,7 +19,7 @@ export const MARKS=[
   ["cars","r4","Quiet roads","All cars of all 13 towns are electric.",x=>all(x,a=>x.r[a]>=4)],
   ["forest","k18","A new forest","New forest on a twentieth of Denmark.",x=>x.forest>=FOREST],
   ["coal","h0","Coal stays in the ground","Ten years without coal, after 1900.",x=>x.R&&x.R.t>=5&&many(x,()=>true)===A&&x.R.fuel.coal<.05],
-  ["fuel","k13","Green ships","E-fuel and ammonia carry a quarter of the ships, planes and machines.",x=>x.R&&(x.R.fuel.efuel+x.R.fuel.ammonia*5.1667)>=.25*x.R.area.reduce((c,a)=>c+a.need.ships,0)&&x.R.fuel.efuel+x.R.fuel.ammonia>0],
+  ["fuel","k13","Green ships","E-fuel and ammonia carry a quarter of the ships, planes and machines.",x=>x.R&&x.R.fuel.ships>=.25*x.R.area.reduce((c,a)=>c+a.need.ships,0)&&x.R.fuel.ships>0],
   ["store","k15","Back into the ground","A million tonnes of CO₂ a year stored.",x=>x.R&&-x.R.co2.stored>=1],
   ["zero","k25","Nothing left over","No more goes out than forests, soils and stores take in.",x=>x.R&&x.R.co2.net<=1e-9]];
 export const KEYS=MARKS.map(x=>x[0]);
@@ -29,7 +29,7 @@ export function facts(S,joined,more=null,R=null){
   return{joined:[...joined],h:more?more.h:S.h,r:more?more.r:S.r,i:more?more.i:S.i,link:more?more.link:S.link,sea:sum(K.sea),forest:sum(K.forest),R};
 }
 // how far a landmark is: [what there is, what it takes, the unit: towns, cables, % or a unit of the numbers]
-const n=(x,f)=>[many(x,f),A,"towns"],SHIPS=x=>x.R?(x.R.fuel.efuel+x.R.fuel.ammonia*5.1667)/Math.max(1e-9,x.R.area.reduce((c,a)=>c+a.need.ships,0)):0;
+const n=(x,f)=>[many(x,f),A,"towns"],SHIPS=x=>x.R?x.R.fuel.ships/Math.max(1e-9,x.R.area.reduce((c,a)=>c+a.need.ships,0)):0;
 export const PART={rail:x=>[many(x,a=>x.r[a]>=1),9,"towns"],one:x=>n(x,()=>true),light:x=>n(x,a=>x.R&&x.R.area[a].need.light>1e-9&&x.R.area[a].cover.light>.995),grid:x=>[x.link.filter(Boolean).length,x.link.length,"cables"],warm:x=>[many(x,a=>x.h[a]>=4),10,"towns"],walls:x=>n(x,a=>x.i[a]>=2),
   sea:x=>[x.sea,0,"GW"],half:x=>[x.R&&x.R.el>0?100*(x.R.power.wind+x.R.power.sea)/x.R.el:0,50,"%"],cars:x=>n(x,a=>x.r[a]>=4),forest:x=>[x.forest,FOREST,"km²"],coal:x=>[x.R?x.R.fuel.coal:0,0,"TWh of coal a year"],fuel:x=>[100*SHIPS(x),25,"%"],store:x=>[x.R?Math.max(0,-x.R.co2.stored):0,1,"Mt a year"],zero:x=>[x.R?x.R.co2.net:0,0,"Mt a year left"]};
 export const reached=(x,have={})=>MARKS.filter(m=>have[m[0]]===undefined&&m[4](x)).map(m=>m[0]);

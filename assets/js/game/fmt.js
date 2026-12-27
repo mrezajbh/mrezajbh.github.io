@@ -8,5 +8,5 @@ export const pow=g=>g>=.9995?sig(g,g>=10?3:2)+" GW":g>=.0009995?sig(g*1e3,2)+" M
 export const mt=x=>Math.abs(x)<.0005?"0":sig(x,Math.abs(x)>=10?3:2),pct=(x,d=0)=>(100*x).toFixed(d).replace("-","−")+"%";
 export const plus=(x,f)=>(x>0?"+":"")+f(x),dec=t=>`${1850+10*t} to ${1859+10*t}`,sum=v=>v.reduce((a,b)=>a+b,0);
 const STRAW=14.5/3.6;                                        // MWh in a tonne of straw at 15% water
-export const amount=(k,v)=>{const n=E.KINDS[k];return n==="forest"||n==="wet"?sig(v,2)+" km²":n==="capture"||n==="dac"?sig(v*8.76e-3,2)+" Mt a year":n==="char"?sig(v*G.plant.char.flh/1000/STRAW,2)+" Mt of straw a year":n==="solheat"||n==="geo"?pow(v)+" of heat":pow(v)};
+export const amount=(k,v)=>{const n=E.KINDS[k];return n==="forest"||n==="wet"?sig(v,2)+" km²":n==="capture"||n==="dac"?sig(v*8.76e-3,2)+" Mt a year":n==="char"?sig(v*G.plant.char.flh/1000/STRAW,2)+" Mt of straw a year":n==="solheat"||n==="geo"?pow(v)+" of heat":n==="pyro"?pow(v)+" of methane":pow(v)};
 export const nice=x=>{const e=Math.pow(10,Math.floor(Math.log10(x))),m=x/e;return(m>=5?5:m>=2?2:1)*e};

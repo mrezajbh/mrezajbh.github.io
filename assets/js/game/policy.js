@@ -80,6 +80,7 @@ export function weights(s,P,k){
   const n=KINDS[k],p=people(s.t);
   if(n==="wind")return G.areas.map(a=>a.km2*a.wind**2);
   if(n==="sea"||n==="biogas"||n==="forest"||n==="turbine"||n==="watermill"||n==="char"||n==="wet")return POT.map(x=>x[n]);
+  if(n==="pyro")return POT.map(x=>x.biogas);                               // where the gas is
   if(n==="abroad"){const know=E.knows(s,s.t,P.pio);return POT.map((x,a)=>E.NEEDOF(k,a).every(i=>know[i])?x.abroad:0)}
   if(n==="sun")return G.areas.map(a=>a.km2);
   if(n==="windmill")return G.areas.map(a=>a.farm);

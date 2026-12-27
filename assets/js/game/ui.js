@@ -214,7 +214,7 @@ function touch(i){                                              // a click on th
 function tip(){const e=q(".g-tip"),on=tipOf>=0&&inside&&g.phase!=="plan";e.hidden=!on;if(on)e.innerHTML=V.tip(tipOf,other()?.S)}
 // ---------- charts, and what a number means
 const T20=Array.from({length:N},(_,t)=>year(t)),fig=(el,cap)=>{const f=document.createElement("figure");f.className="g-ch";f.innerHTML=`<figcaption>${cap}</figcaption>`;el.append(f);return f};
-const GAS=[["Farms","p0",x=>x.farms],["Soils and old forests","p1",x=>x.land],["Natural gas","p4",x=>x.gas],["Coal and peat","p5",x=>x.coal+x.peat],["Cement, waste, and what comes from abroad","p3",x=>x.cement+x.waste+x.abroad+x.fertiliser],["Oil","p6",x=>x.oil],["Taken up by forests and soils, or stored","pn",x=>x.forest+x.char+x.wet+x.stored]];
+const GAS=[["Farms","p0",x=>x.farms],["Soils and old forests","p1",x=>x.land],["Natural gas","p4",x=>x.gas],["Coal and peat","p5",x=>x.coal+x.peat],["Cement, waste, and what comes from abroad","p3",x=>x.cement+x.waste+x.abroad+x.fertiliser],["Oil","p6",x=>x.oil],["Taken up by forests and soils, or stored","pn",x=>x.forest+x.char+x.wet+x.stored+(x.carbon||0)]];
 const co2Chart=el=>stack(fig(el,"Greenhouse gases, million tonnes a year counted as CO₂"),{x:T20,names:GAS,rows:g.gas.map(x=>GAS.map(n=>n[2](x))),real:T20.map((_,t)=>REAL(t)),unit:"Mt a year",f:mt,label:"Stacked bars of the greenhouse gases of each decade by source, and a line at the sum with the real choices of Denmark. The table below holds the values.",none:"No decade played yet."});
 const powerChart=el=>{const S=[["Wood and straw","p0",p=>p.wood],["Wind","p1",p=>p.wind+p.sea],["Nuclear","p7",p=>p.nuclear],["Sun","p2",p=>p.sun],["Streams, hydrogen, and from abroad","p3",p=>p.water+p.h2+p.imp],["Oil","p6",p=>p.oil],["Coal","p5",p=>p.coal],["Gas","p4",p=>p.gas]];stack(fig(el,"Power by source, TWh a year"),{x:T20,names:S,rows:g.power.map(p=>S.map(x=>x[2](p))),unit:"TWh",f:x=>sig(x,2)})};
 const WHY={
@@ -379,11 +379,11 @@ const moving=()=>!calm()&&!plain()&&!navigator.connection?.saveData;if(moving())
 
 // the figures one can be, on the first page and in the menu
 const yous=()=>{for(const e of Q(".g-yous")){const f=focused(e);e.innerHTML=V.figures();refocus(e,f)}};
-// the question of science on the first page: the first one that has no star yet, then the first one that has less than three
+// a mission with plasma or a question of science on the first page: the first one that has no star yet, then the first one that has less than three
 function teaser(){
   const e=q(".g-nq");if(!e)return;let S={};try{S=JSON.parse(localStorage.getItem("game1-missions")||"{}")||{}}catch(x){}
-  const L=JSON.parse(e.dataset.q),i=Math.max(0,[1,3].map(n=>L.findIndex(([id])=>!(S[id]>=n))).find(n=>n>=0)??0),[id,name]=L[i];
-  if(id!==e.dataset.v){const p=`assets/img/game/moments/q-${id}-s`;e.dataset.v=id;e.querySelector("source").srcset=p+".avif";e.querySelector("img").src=p+".webp";e.querySelector("b").textContent=name;e.querySelector("small").textContent=`Question of science, ${i+1} of ${L.length}`}
+  const L=JSON.parse(e.dataset.q),i=Math.max(0,[1,3].map(n=>L.findIndex(([id])=>!(S[id]>=n))).find(n=>n>=0)??0),[id,name,pic,kind]=L[i];
+  if(id!==e.dataset.v){const p=`assets/img/game/moments/${pic}-s`;e.dataset.v=id;e.querySelector("source").srcset=p+".avif";e.querySelector("img").src=p+".webp";e.querySelector("b").textContent=name;e.querySelector("small").textContent=kind}
 }
 // ---------- before the game: the buttons know a game that was left, and on large screens the best game of the computer players passes over the map
 function hero(){
@@ -404,7 +404,8 @@ let away=false;new IntersectionObserver(e=>{away=!e[0].isIntersecting;if(!inside
 
 // ---------- start
 nightButton();soundButton();lift("half",true);pads();hero();app.classList.add("ready");
-const m=/^#g=([A-Za-z0-9_.~-]+)$/.exec(location.hash);if(m)try{resume(m[1],true)}catch(e){console.warn(e);leave()}
+// a link that carries a game opens it and shows its end: game.html#g=…
+const toGame=()=>{const m=/^#g=([A-Za-z0-9_.~-]+)$/.exec(location.hash);if(m&&!inside)try{resume(m[1],true)}catch(e){console.warn(e);leave()}};addEventListener("hashchange",toGame);toGame();
 // a link to a world opens its page: game.html#world-alone
 const toWorld=()=>{const x=/^#world-([a-z]+)$/.exec(location.hash),w=x?WORLDS.findIndex(y=>y.id===x[1]):-1;if(w>=0&&!inside)DO.world(w)};addEventListener("hashchange",toWorld);toWorld();
 // a link to the laboratory, to one experiment or to the Earth: game.html#lab, game.html#lab-steam, game.html#earth

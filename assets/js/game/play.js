@@ -131,7 +131,7 @@ export function createPlay(o){
   // two hard weeks (control.js) for a Denmark that has electrolysers: the clock stands still, and the player can run the country by hand, with the hours of the real year 2025. The first one comes when
   // a new year has begun, the other eight years later or more. Rule of the game: each star brings two hearts, as thanks for the light
   const WEEKS={hard:"A hard week is coming, a real one of the year 2025. Power is short here and dear abroad.",wild:"A wild week is coming, a real one of the year 2025. Wind and sun rise and fall all the time."},THANKS=2,CELLS=2;let leverAt=0;
-  const cells=()=>[K.electro,K.soec].reduce((x,k)=>x+ALL.reduce((y,a)=>y+E.standing(L.S,k,a,L.S.t)+Math.max(0,L.P.n[k*A+a])*E.unitOf(k,a,L.S.t),0),0);        // GW that take power
+  const cells=()=>[K.electro,K.soec,K.split].reduce((x,k)=>x+ALL.reduce((y,a)=>y+E.standing(L.S,k,a,L.S.t)+Math.max(0,L.P.n[k*A+a])*E.unitOf(k,a,L.S.t),0),0);        // GW that take power
   function lever(t){
     if(t-leverAt<600)return;leverAt=t;const Y=now(),f=Y%1,l=L;if(mis||over||Y<2025||f<.1||f>.75||get("game1-storms","1")==="0"||app.classList.contains("insea"))return;
     const id=!came.hard?"hard":!came.wild&&Y>=came.hard+8&&f>=.27?"wild":"";if(!id||cells()<CELLS)return;came[id]=Y;

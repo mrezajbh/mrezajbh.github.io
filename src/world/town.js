@@ -1,6 +1,7 @@
 // What stands where on the living map: turns the state of the game into a list of things (model, place, size, direction, colours).
 // The plans of the towns come with the packed map (layout of the game, not the real streets). The same state always gives the same picture.
 import {harbour} from "./port.js";
+import {burners} from "./plasma.js";
 const rnd=n=>{let x=Math.imul(n^n>>>15,2246822519);x=Math.imul(x^x>>>13,3266489917);return((x^x>>>16)>>>0)/4294967296};
 export const rand=(s,k)=>rnd(Math.imul(s+1,73856093)^Math.imul(k+7,19349663));
 const hex=h=>[parseInt(h.slice(1,3),16)/255,parseInt(h.slice(3,5),16)/255,parseInt(h.slice(5,7),16)/255];
@@ -71,11 +72,12 @@ export function compose(map,view,small){
     // plants
     const at=(L,j)=>{const p=L[j];return p&&[p[0]/100,p[1]/100,(p[2]??0)/100,(p[3]??0)/1000]};
     const one=(kind,m,L,j,sc,burn=0,dark=0)=>{const p=at(L,j);if(!p)return;put(`${kind}${i}.${j}`,m,p[0],p[1],p[2],sc,p[3],WALL[1][3],WHITE,i,rand(S0,j));if(burn>0)smoke.push({i,m,x:p[0],y:p[1],z:p[2],a:p[3],s:sc,p:burn,d:dark});return p};
-    const K=v.k,sl=tw.s;
-    for(const[kind,j0]of[["coal",0],["gasst",1],["woodst",2],["oilst",3]]){const q=K[kind];if(!q)continue;const[cnt,sc,old]=q;for(let j=0;j<cnt;j++)one(kind,old?"power1":kind,sl.S,j0+4*j,old?sc*1.05:sc,(v.burn[kind]||0)*SMOKY[kind],{coal:.62,oilst:.55,gasst:.08,woodst:.18}[kind])}
+    const K=v.k,sl=tw.s,used=new Set();
+    for(const[kind,j0]of[["coal",0],["gasst",1],["woodst",2],["oilst",3]]){const q=K[kind];if(!q)continue;const[cnt,sc,old]=q;for(let j=0;j<cnt;j++)used.add(j0+4*j)&&one(kind,old?"power1":kind,sl.S,j0+4*j,old?sc*1.05:sc,(v.burn[kind]||0)*SMOKY[kind],{coal:.62,oilst:.55,gasst:.08,woodst:.18}[kind])}
     for(const[kind,j0,st]of[["electro",0,7],["efuel",1,7],["battery",2,7],["ammonia",3,0],["h2st",4,0],["capture",5,0],["dac",6,0]]){const q=K[kind];if(!q)continue;for(let j=0;j<Math.min(q[0],st?2:1);j++)one(kind,kind,sl.X,j0+j*st,q[1])}
     // the plants of the second rules have places of their own
     for(const[kind,L]of[["nuclear",sl.N],["abroad",sl.C],["solheat",sl.T],["geo",sl.G],["soec",sl.Y],["char",sl.K]]){const q=K[kind];if(!q||!L)continue;for(let j=0;j<Math.min(q[0],L.length);j++)one(kind,kind,L,j,q[1])}
+    burners(K,sl.S,used,i,one,glow);
     for(let j=0;j<(K.wet||0);j++)one("wet","wet",sl.L,j,1);
     if(v.net)one("net",v.net==="hp"?"heatpumps":v.net==="wood"?"woodst":v.net==="gas"?"gasst":"power1",sl.X,sl.X.length-1,v.net==="hp"?1:.62,v.net==="hp"?0:.35,v.net==="coal"?.6:.15);
     for(let j=0;j<(K.windmill||0);j++){const p=one("mill","mill",sl.M,j,1);if(p)put(`mills${i}.${j}`,"sails",p[0]+Math.sin(p[3])*.36,p[1]-Math.cos(p[3])*.36,p[2]+1.62,1,p[3],WHITE,WHITE,i,rand(S0,j+5))}

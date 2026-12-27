@@ -9,7 +9,7 @@ import {esc} from "./fmt.js";
 import {pic,short} from "./dock.js";
 import {g,N,K,KINDS,TECH,TI,REQ} from "./state.js";
 const year=t=>1850+10*t;
-export const LANES=[["Fuels and steam","work",["steam","coal","oil","gas"]],["Power","power",["power","wind","cable","nuclear","hvdc","sun","sea","battery"]],["Homes","homes",["net","hp","ins1","ins2","geo","solheat","ins3"]],["Travel and work","travel",["rail","etrain","cars","ecar","ework","elorry"]],["Land","land",["biogas","acid","wet","feed","char"]],["Power-to-X","ptx",["electro","ammonia","ccs","h2st","efuel","dac","soec"]]];
+export const LANES=[["Fuels and steam","work",["steam","coal","oil","gas"]],["Power","power",["power","wind","cable","nuclear","hvdc","sun","sea","battery"]],["Homes","homes",["net","hp","ins1","ins2","geo","solheat","ins3"]],["Travel and work","travel",["rail","etrain","cars","ecar","ework","elorry"]],["Land","land",["biogas","acid","wet","feed","char"]],["Power-to-X","ptx",["electro","ammonia","ccs","h2st","efuel","dac","soec"]],["Plasma","plasma",["arc","pyro","split"]]];
 const ALLP=[...KINDS.map((_,k)=>"k"+k),...["h","w","r","i","f"].flatMap(k=>REQ[k].map((_,v)=>k+v))].map(B.parse),FAR=[...E.PNEED[K.abroad],TI.hvdc];
 // the pieces that a technology opens, those that need the least first
 export const opens=i=>i===TI.hvdc?[ALLP[K.abroad]]:ALLP.filter(p=>B.wants(p).includes(i)).sort((x,y)=>B.wants(x).length-B.wants(y).length);

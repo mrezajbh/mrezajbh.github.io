@@ -1,4 +1,4 @@
-// Tests of the missions (missions.js): a program plays all twelve, only with the pieces of the build bar and only as the hints of the characters say. Run with: npm test
+// Tests of the missions (missions.js): a program plays the twelve and the three with plasma, only with the pieces of the build bar and only as the hints of the characters say. Run with: npm test
 import test from "node:test";
 import assert from "node:assert/strict";
 import {existsSync, readFileSync} from "node:fs";
@@ -10,7 +10,7 @@ import {createLive} from "../assets/js/game/live.js";
 import {start} from "../assets/js/game/begin.js";
 import {g, past, era, ALL, KINDS} from "../assets/js/game/state.js";
 import {NEWS} from "../assets/js/game/news.js";
-const {TI, TECH} = E, M = Q.MISSIONS, here = p => new URL("../" + p, import.meta.url), many = (n, f) => Array.from({length: n}, (_, i) => f(i));
+const {TI, TECH} = E, M = [...Q.PLASMAS, ...Q.MISSIONS], here = p => new URL("../" + p, import.meta.url), many = (n, f) => Array.from({length: n}, (_, i) => f(i));
 past(); Q.path(g.path);
 
 // the hands of a player: a piece is dropped on a town (a) or on all of them (-1) when there is a place for it, and each drop is done once
@@ -30,6 +30,9 @@ function play(id, hands, {late = 0} = {}) {
 }
 const guests = p => { for (const a of ALL) if (p.L.canJoin(a) && p.L.room() > 0) p.drop("join", a); };
 const HANDS = {
+  lightning(p) { p.drop("k26", 8); p.drop("k26", 11); p.drop("link"); p.drop("k3", -1, 2); },
+  soot(p) { p.learn("pyro"); for (const a of [2, 1, 3, 0, 4, 5, 6]) p.drop("k10", a); if (p.know("pyro")) for (const a of [2, 1, 3, 0, 4, 5, 6]) p.drop("k27", a); for (const a of [2, 5, 0]) p.drop("k13", a); },
+  ghent(p) { for (const a of [5, 1, 0, 3, 4]) p.drop("k8", a); p.drop("k15"); p.learn("split"); if (p.know("split")) for (const a of [7, 5, 11, 4, 8, 6]) p.drop("k28", a); for (const a of [7, 5, 11, 4, 8]) p.drop("k13", a); for (const a of [7, 5, 11]) p.drop("k12", a); },
   mills(p) { guests(p); for (const a of ALL) if (p.L.joined[a]) p.drop("k1", a); },
   rails(p) { guests(p); if (p.know("rail") && p.L.count === 5) p.drop("r1"); },
   heath(p) { for (const a of [2, 1, 3, 4, 0, 6]) p.drop("k18", a); },
@@ -40,14 +43,14 @@ const HANDS = {
   vindeby(p) { p.learn("sea"); if (p.know("sea")) for (const a of [5, 1, 0, 3, 4]) p.drop("k8", a); },
   half(p) { for (const a of [5, 1, 2, 0, 6, 7]) p.drop("k7", a); for (const a of [5, 1, 3]) p.drop("k8", a); },
   law(p) { for (const q of ["k8", "f1", "r4", "h4", "w5", "k25"]) p.drop(q); },
-  kasso(p) { for (const a of [5, 1, 0, 3, 4]) p.drop("k8", a); for (const a of [7, 5, 11, 4, 8, 6, 0, 10]) p.drop("k12", a); for (const a of [7, 5, 11, 4, 8]) p.drop("k14", a); },
+  kasso(p) { for (const a of [5, 1, 0, 3, 4]) p.drop("k8", a); for (const a of [7, 5, 11, 4, 8, 6, 0, 10]) p.drop("k12", a); for (const a of [7, 5, 11, 4, 8, 6, 0, 10, 3, 1]) p.drop("k14", a); },
   tenth(p) { p.learn("ccs"); ["k15", "k25", "w5", "f4", "r5", "k15", "h4", "k8", "k25", "k24", "k24", "k8"].forEach((q, i) => p.drop(q, -1, 1, q + "!" + i)); }
 };
 
-test("twelve missions, each with everything that the page shows of it", () => {
-  assert.equal(M.length, 12); assert.equal(new Set(M.map(x => x.id)).size, 12); assert.equal(new Set(M.map(x => x.t)).size, 12); assert.deepEqual(Object.keys(HANDS), M.map(x => x.id));
+test("twelve missions and three with plasma, each with everything that the page shows of it", () => {
+  assert.equal(Q.MISSIONS.length, 12); assert.equal(Q.PLASMAS.length, 3); assert.equal(new Set(M.map(x => x.id)).size, 15); assert.equal(new Set(M.map(x => x.t)).size, 15); assert.deepEqual(Object.keys(HANDS), M.map(x => x.id));
   M.forEach((x, i) => {
-    assert.ok(i === 0 || x.from >= M[i - 1].from, `${x.id}: the missions stand in the order of their years`);
+    assert.ok(x.i === 0 || x.from >= M[i - 1].from, `${x.id}: the missions stand in the order of their years`);
     assert.ok(x.y[0] < x.y[1] && x.y[1] < x.years && [...x.y, x.years].every(Number.isInteger), `${x.id}: years of the stars`); assert.ok(Q.ends(x) <= 2050, x.id);
     for (const k of ["t", "aim", "s", "says", "glad"]) assert.ok(x[k] && !/[<>&]|undefined|\s\s/.test(x[k]), `${x.id}.${k}`);
     assert.ok(x.s.length <= 27, `${x.id}: the short name fits into the strip of a phone`); assert.ok(["mayor", "engineer", "treasurer", "forester"].includes(x.who), x.id); assert.ok(QU.giver(x).length > 5);
@@ -103,7 +106,7 @@ test("stars go with the years, and a year that is named as the last one is still
 });
 
 test("a title for the stars: it only rises, and the last one takes them all", () => {
-  assert.equal(Q.RANKS[0][0], 0); assert.equal(Q.RANKS.at(-1)[0], 3 * (M.length + Q.QUESTIONS.length)); assert.ok(Q.RANKS.every((r, i) => i === 0 || r[0] > Q.RANKS[i - 1][0])); assert.equal(Q.rank(0), Q.RANKS[0][1]); assert.equal(Q.rank(51), Q.RANKS.at(-1)[1]); assert.equal(Q.rank(50), Q.RANKS.at(-2)[1]);
+  assert.equal(Q.RANKS[0][0], 0); assert.equal(Q.RANKS.at(-1)[0], 3 * (M.length + Q.QUESTIONS.length)); assert.ok(Q.RANKS.every((r, i) => i === 0 || r[0] > Q.RANKS[i - 1][0])); assert.equal(Q.rank(0), Q.RANKS[0][1]); assert.equal(Q.rank(60), Q.RANKS.at(-1)[1]); assert.equal(Q.rank(59), Q.RANKS.at(-2)[1]);
 });
 
 test("the aims on the greenhouse gases come from the Climate Act and from the real Denmark of the 1990s", () => {

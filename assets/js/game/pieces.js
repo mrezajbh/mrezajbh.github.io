@@ -12,12 +12,12 @@ import * as W from "./names.js";
 import {sig,pct,amount,nice,sum} from "./fmt.js";
 import {g,A,NK,K,ALL,AREA,KINDS,TECH,TI,REQ,may} from "./state.js";
 const {POT,CREW}=E,year=t=>1850+10*t,plant=n=>({id:"k"+K[n],k:"n",v:K[n],n}),way=(k,v)=>({id:k+v,k,v});
-export const TABS=[["homes","Homes"],["work","Work"],["travel","Travel"],["land","Land"],["power","Power"],["ptx","Power-to-X"],["research","Research"],["people","People"]],TABKEYS=TABS.map(x=>x[0]);
+export const TABS=[["homes","Homes"],["work","Work"],["travel","Travel"],["land","Land"],["power","Power"],["ptx","Power-to-X"],["plasma","Plasma"],["research","Research"],["people","People"]],TABKEYS=TABS.map(x=>x[0]);
 // the shelves in the game by the clock: the library has its own window there, and crews find their way by themselves
-const LIVE=[["people","Towns"],...TABS.slice(0,6)];export const tabs=()=>g.join?LIVE:TABS;
+const LIVE=[["people","Towns"],...TABS.slice(0,7)];export const tabs=()=>g.join?LIVE:TABS;
 const ours=a=>!g.join||!!g.join[a],LANDS=()=>g.join?ALL.filter(ours):ALL;
 const SETS={homes:["h","i"],work:["w"],travel:["r"],land:["f"]};
-const SHELF={homes:["solheat","geo"],land:["biogas","forest","wet","char"],ptx:["electro","soec","efuel","ammonia","h2st","capture","dac"]};
+const SHELF={homes:["solheat","geo"],land:["biogas","forest","wet","char"],ptx:["electro","soec","efuel","ammonia","h2st","capture","dac"],plasma:["split","pyro","arc"]};
 const POWER=[["windmill","watermill","coal","turbine","oilst","wind","gasst","woodst","abroad","sea","sun","nuclear","battery"],["coal","oilst","wind","gasst","woodst","turbine","abroad","nuclear","windmill","watermill","sea","sun","battery"],["wind","sea","sun","battery","abroad","nuclear","gasst","woodst","coal","oilst","turbine","windmill","watermill"]];
 export const LINK={id:"link",k:"link",v:0},CREWS={id:"crew",k:"crew",v:0},JOIN={id:"join",k:"join",v:0},WHO=v=>({id:"t"+v,k:"who",v});
 const NAMES={h:W.HEAT,w:W.WORK,r:W.TRAVEL,i:W.INSUL.map((x,i)=>i?"Insulation, "+x.toLowerCase():"As built"),f:W.FARM,d:W.GROW};
@@ -29,7 +29,7 @@ export const known=p=>wants(p).every(i=>g.last.known[i])||p.k==="n"&&ALL.some(a=
 export const lifted=(id,home,shut=false)=>({...parse(id),home,shut});
 export const parse=id=>id==="link"?LINK:id==="crew"?CREWS:id==="join"?JOIN:/^t[a-z]/.test(id)?WHO(id.slice(1)):/^k\d/.test(id)?plant(KINDS[+id.slice(1)]):/^p\d/.test(id)?{id,k:"pio",v:+id.slice(1)}:way(id[0],+id.slice(1));
 // the picture of a technology is that of a piece which it opens
-const SIGN={steam:"w1",coal:"h1",oil:"h2",gas:"h3",power:"w2",wind:"k7",cable:"k20",nuclear:"k19",hvdc:"k20",sun:"k9",sea:"k8",battery:"k11",net:"h5",hp:"h4",ins1:"i1",ins2:"i2",geo:"k22",solheat:"k21",ins3:"i3",rail:"r1",etrain:"r3",cars:"r2",ecar:"r4",ework:"w6",elorry:"r5",biogas:"k10",acid:"f2",wet:"k25",feed:"f3",char:"k24",electro:"k12",ammonia:"k14",ccs:"k15",h2st:"k17",efuel:"k13",dac:"k16",soec:"k23"};
+const SIGN={steam:"w1",coal:"h1",oil:"h2",gas:"h3",power:"w2",wind:"k7",cable:"k20",nuclear:"k19",hvdc:"k20",sun:"k9",sea:"k8",battery:"k11",net:"h5",hp:"h4",ins1:"i1",ins2:"i2",geo:"k22",solheat:"k21",ins3:"i3",rail:"r1",etrain:"r3",cars:"r2",ecar:"r4",ework:"w6",elorry:"r5",biogas:"k10",acid:"f2",wet:"k25",feed:"f3",char:"k24",electro:"k12",ammonia:"k14",ccs:"k15",h2st:"k17",efuel:"k13",dac:"k16",soec:"k23",arc:"k26",pyro:"k27",split:"k28"};
 export const sign=i=>parse(SIGN[TECH[i][0]]);
 // The cards of a tab: what can be used now, the newest first, and after it what comes later {…piece, from: the year in which everybody has it}
 export function cards(tab){
@@ -45,7 +45,7 @@ export function cards(tab){
 
 // ---------- how much one piece is
 // About a tenth of what the country uses of that kind, in round numbers. A help of the page, no rule: the amount can be changed with "Size" and afterwards.
-const PART={sea:2,wind:.5,sun:.5,forest:.5,abroad:.5,solheat:.5,electro:.5,soec:.5,wet:2};
+const PART={sea:2,wind:.5,sun:.5,forest:.5,abroad:.5,solheat:.5,electro:.5,soec:.5,wet:2,split:.5};
 const step=k=>{const t=g.S.t,U=(k===K.abroad?ALL.filter(a=>may(k,a)):ALL).map(a=>E.unitOf(k,a,t)).filter(x=>x>0);return U.length?k===K.nuclear?Math.max(Math.min(...U),.2):Math.max(Math.min(...U),nice(sum(U))*(PART[KINDS[k]]||1)):0};
 export const dose=(k,size=1)=>step(k)*size;
 const planned=(k,a)=>Math.max(0,g.P.n[k*A+a])*E.unitOf(k,a,g.S.t),stock=p=>Math.abs(g.P.n[p.v*A+p.home])*E.unitOf(p.v,p.home,g.S.t);
@@ -79,8 +79,8 @@ const grid=a=>g.last.grid.find(x=>x.L.includes(a)),dark=x=>x&&x.miss>x.need*5e-4
 function worth(k,a){
   const n=KINDS[k],x=grid(a);if(MAKES.has(k)&&g.last.grid.some(dark))return dark(x)?2:n==="wind"?G.areas[a].wind/2:.5;
   if(n==="wind")return G.areas[a].wind;if(n==="sea")return G.areas[a].seaf;if(STATION.has(k))return heated(a)?1:.4;
-  if(n==="electro")return(heated(a)?.5:.2)+(x&&x.cur>x.need*1e-3?.4:0);if(n==="soec"||n==="battery")return x&&x.cur>x.need*1e-3?1:.6;
-  if(n==="efuel"||n==="ammonia")return x&&x.h2>0?1:.6;if(n==="capture")return g.last.area[a].stack;if(n==="windmill")return lack(a)>1e-9?1:.4;if(n==="dac")return 1;
+  if(n==="electro")return(heated(a)?.5:.2)+(x&&x.cur>x.need*1e-3?.4:0);if(n==="soec"||n==="battery"||n==="split")return x&&x.cur>x.need*1e-3?1:.6;
+  if(n==="efuel"||n==="ammonia")return x&&x.h2>0?1:.6;if(n==="capture")return g.last.area[a].stack;if(n==="windmill")return lack(a)>1e-9?1:.4;if(n==="dac")return 1;if(n==="pyro")return .05+E.standing(g.S,K.biogas,a,g.S.t)+planned(K.biogas,a);
   if(n==="solheat"||n==="geo")return g.last.area[a].need.useful||1;return Math.min(room(k,a),1e6);
 }
 // for each area 0.25 (it can stand there) to 1 (best place), below zero: not possible
@@ -90,6 +90,7 @@ function spots(p,size){
   const v=ALL.map(a=>ok[a]?worth(p.v,a):0),l=v.filter((x,a)=>ok[a]),lo=Math.min(...l),hi=Math.max(...l);return v.map((x,a)=>ok[a]?hi-lo>1e-9*hi?.25+.75*(x-lo)/(hi-lo):.7:-1);
 }
 // ---------- one line that says why this place is good or bad for it
+const x0=a=>{const x=grid(a);return!!x&&x.cur>x.need*1e-3};                       // power is left over in the grid of this town
 const count1=x=>(+(x*1e6).toPrecision(2)).toLocaleString("en-US"),more=x=>{const p=Math.round(100*(x-1));return p>0?`${p}% more power here than the mean of Denmark`:p<0?`${-p}% less power here than the mean of Denmark`:"as much power here as the mean of Denmark"};
 export function why(p,a){
   if(p.k==="who")return g.walk(p.v,a);if(p.k==="join")return g.guest(a)||`${count1(E.PEOPLE[a][g.S.t])} people live here.`;if(!ours(a))return"This town has not joined yet.";
@@ -104,6 +105,9 @@ export function why(p,a){
   if(MAKES.has(k)&&dark(grid(a)))return"Power is missing here.";
   if(n==="wind"||n==="sea")return`They give ${more(n==="wind"?x.wind:x.seaf)}.`;if(STATION.has(k)||n==="electro")return heated(a)?"The waste heat warms homes here.":"No heat network here: the waste heat is lost.";
   if(k===K.capture)return`The chimneys here give off ${sig(R.stack,2)} Mt of CO₂ a year.`;if(n==="windmill")return lack(a)>1e-9?"The town has more work than its mills can do.":"Mills work only for their own town.";
+  if(n==="arc"){const q=sum(g.last.area.map(r=>r.need.nitro));return q<.05?"The fields need no bought nitrogen yet.":`The fields of Denmark take ${sig(q,2)} thousand tonnes of nitrogen a year. 100 MW make ${sig(.1*G.plant.arc.flh/G.plant.arc.kwh[g.S.t],2)}.`}
+  if(n==="pyro"){const q=sum(ALL.map(b=>E.standing(g.S,K.biogas,b,g.S.t)+planned(K.biogas,b)))*8760/G.plant.pyro.flh;return q<1e-9?"It lives on biogas, and there is no biogas plant yet.":`The biogas of Denmark is enough for ${amount(k,q)}.`}
+  if(n==="split")return sum(ALL.map(b=>E.standing(g.S,K.efuel,b,g.S.t)+planned(K.efuel,b)))<1e-9?"Nobody takes its CO yet. It needs an e-fuel plant.":x0(a)?"There is power here that nobody else needs.":"It waits for hours with too much wind and sun.";
   return POT[a][n]!==undefined?`There is room for ${amount(k,r)}.`:"";
 }
 // ---------- the drop: changes the plan P. a = area, -1 = all of Denmark
@@ -131,7 +135,7 @@ export function busy(P=g.P){const S=g.S,o=[];for(const a of ALL){let c=["h","w",
 // where a crew for town a comes from when nobody says it: from a town where the builders have nothing new to make, the nearest first
 export function source(a){const l=[...new Set(idle())].filter(x=>x!==a);if(!l.length)return-1;const d=b=>G.links.some(x=>x.includes(a)&&x.includes(b))?0:1;return l.sort((x,y)=>d(x)-d(y))[0]}
 export const idle=(P=g.P)=>{const b=new Set(busy(P)),o=[];for(const a of ALL)if(!b.has(a))for(let i=0;i<(P.crew?P.crew[a]:1);i++)o.push(a);return o};
-const ICON={h:"homes",w:"work",r:"travel",i:"walls",f:"land",d:"grow"},GROUP=n=>["forest","wet","char","biogas"].includes(n)?"land":["solheat","geo"].includes(n)?"homes":["electro","soec","efuel","ammonia","h2st","capture","dac"].includes(n)?"ptx":"power";
+const ICON={h:"homes",w:"work",r:"travel",i:"walls",f:"land",d:"grow"},GROUP=n=>["forest","wet","char","biogas"].includes(n)?"land":["solheat","geo"].includes(n)?"homes":["electro","soec","efuel","ammonia","h2st","capture","dac"].includes(n)?"ptx":["arc","pyro","split"].includes(n)?"plasma":"power";
 export const iconOf=p=>p.k==="n"?GROUP(KINDS[p.v]):p.k==="link"?"power":p.k==="pio"?"research":p.k==="crew"?"crew":ICON[p.k];
 // the list of a plan: [{piece, areas, gw (below zero: closes)}], for one town or for all
 export function list(at=-1,P=g.P,Q=quiet()){

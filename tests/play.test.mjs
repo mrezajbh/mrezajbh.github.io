@@ -94,7 +94,7 @@ test("well-sent builders make even the best games of the computer players a litt
 test("the page holds the pictures and the words of how to play", () => {
   const html = fs.readFileSync(new URL("../game.html", import.meta.url), "utf8"); assert.ok(html.includes('id="how-to-play"'));
   for (const n of ["drag", "crew", "layers", "agent", "auto", "tree", "race", "visit"]) for (const t of ["", "-n"]) for (const e of ["avif", "webp"]) { const f = `assets/img/game/play/${n}${t}.${e}`; assert.ok(html.includes(f), f); assert.ok(fs.existsSync(new URL("../" + f, import.meta.url)), f); }
-  assert.equal(NK, 26);
+  assert.equal(NK, 29);
 });
 
 test("a planned piece can be carried from town to town, and off the plan again", () => {

@@ -3,8 +3,8 @@ import {G} from "./data.js";
 import * as E from "./engine.js";
 import {MAP} from "./map.js";
 import {ageOf} from "./look.js";
-const {A,KINDS,NK}=E,SLOT={coal:0,woodst:1,gasst:2,oilst:3,electro:4,battery:5,h2st:6,efuel:7,ammonia:8,capture:9,dac:10,turbine:11,watermill:12,windmill:13,biogas:14,sun:15,wind:16,forest:18,nuclear:1,abroad:5,solheat:8,geo:9,soec:4,char:14,wet:18};
-const BIG={coal:.05,oilst:.05,gasst:.05,woodst:.05,electro:.05,battery:.05,h2st:.05,efuel:.02,ammonia:.02,capture:5,dac:5,turbine:.001,watermill:.0003,windmill:.001,biogas:.02,sun:.1,wind:.1,sea:.2,forest:60,nuclear:.05,abroad:.2,solheat:.02,geo:.02,soec:.05,char:.02,wet:15};
+const {A,KINDS,NK}=E,SLOT={coal:0,woodst:1,gasst:2,oilst:3,electro:4,battery:5,h2st:6,efuel:7,ammonia:8,capture:9,dac:10,turbine:11,watermill:12,windmill:13,biogas:14,sun:15,wind:16,forest:18,nuclear:1,abroad:5,solheat:8,geo:9,soec:4,char:14,wet:18,arc:3,pyro:7,split:10};
+const BIG={coal:.05,oilst:.05,gasst:.05,woodst:.05,electro:.05,battery:.05,h2st:.05,efuel:.02,ammonia:.02,capture:5,dac:5,turbine:.001,watermill:.0003,windmill:.001,biogas:.02,sun:.1,wind:.1,sea:.2,forest:60,nuclear:.05,abroad:.2,solheat:.02,geo:.02,soec:.05,char:.02,wet:15,arc:.002,pyro:.02,split:.05};
 function cable([x,y,u,v],i){
   const far=G.links[i].indexOf(A-1);if(far===0||far===1){if(!far)[x,y,u,v]=[u,v,x,y];u=MAP.inset[0]+MAP.inset[2]*(x>u-80?.42:.2);v=MAP.inset[1]+MAP.inset[3]+2}
   return`<path data-l="${i}"${far>=0&&far<2?' class="sea"':""} d="M${x},${y-8} Q${(x+u)/2},${(y+v)/2-8-Math.hypot(x-u,y-v)*.09} ${u},${v-(far>=0&&far<2?0:8)}"/>`;

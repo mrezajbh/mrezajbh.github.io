@@ -13,7 +13,7 @@ const {A} = E, near = (a, b, e = 1e-9) => Math.abs(a - b) <= e * Math.max(1, Mat
 const real = t => { let s = E.start(); while (s.t < t) s = E.step(s, H.history(s)); return s; }, how = (a, b) => walk(V.far(a, b), 1);
 
 test("every moment is a real event with a year, a town, a source and a picture", () => {
-  assert.equal(MOMENTS.length, 42); assert.equal(new Set(MOMENTS.map(m => m.id)).size, 42);
+  assert.equal(MOMENTS.length, 47); assert.equal(new Set(MOMENTS.map(m => m.id)).size, 47);
   MOMENTS.forEach((m, i) => {
     assert.equal(BYID[m.id], m); assert.equal(m.i, i); assert.ok(m.y >= 1850 && m.y < 2049, `${m.id}: ${m.y}`); assert.ok(!i || m.y >= MOMENTS[i - 1].y, `${m.id} stands in the wrong place`); assert.ok(AREA[m.a], m.id);
     assert.ok(m.t.length > 5 && m.t.length < 42, m.t); assert.ok(m.x.length > 20 && m.x.length < 230, `${m.id}: ${m.x.length} characters`); assert.match(m.x, /[.]$/);

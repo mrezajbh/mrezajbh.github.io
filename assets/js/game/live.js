@@ -24,7 +24,7 @@ import {encodeTurn,HANDS} from "./code.js";
 import {LAND,helps,HARBOUR,SOUND} from "./land.js";
 const {A,NK,N,KINDS,TECH,TI,SETS,TICKS,LATER}=E,K=H.K,ALL=[...Array(A).keys()];
 export const TOWNS=[5,9,13,13,13,13,13],START=3;                             // how many towns the network can have in each age; with how many it begins
-const LONG={coal:3,oilst:3,gasst:3,woodst:3,h2st:3,sea:3,abroad:3,electro:3,soec:3,efuel:3,ammonia:3,capture:3,dac:3,char:3,nuclear:5};
+const LONG={coal:3,oilst:3,gasst:3,woodst:3,h2st:3,sea:3,abroad:3,electro:3,soec:3,efuel:3,ammonia:3,capture:3,dac:3,char:3,arc:3,pyro:3,split:3,nuclear:5};
 export const years=p=>p.k==="n"?LONG[KINDS[p.v]]||2:2;                         // how long a crew needs, before a treasure of the land helps
 export const learn=n=>8-5*(n-1)/(A-1);                                       // years for one technology with n towns
 const KM=[250,500,800];export const far=(a,b)=>Math.hypot((G.areas[a].lon-G.areas[b].lon)*62.2,(G.areas[a].lat-G.areas[b].lat)*111.2);   // kilometres a year on the road: by cart, by train, by lorry; a degree at 56 degrees north

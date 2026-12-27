@@ -6,11 +6,14 @@ import * as E from "./engine.js";
 import * as L from "./policy.js";
 import {GUIDE} from "./guide.js";
 import {split,decodeTurn} from "./code.js";
+import {PLASMA} from "./plasma.js";
 const {A,N,KINDS,TI,TECH,POT,PEOPLE,REQ}=E,{K,ALL}=L;
 export const CITY=G.areas.map((a,i)=>a.city?i:-1).filter(i=>i>=0);
 const FIRE=["woodst","gasst","oilst","coal"],BURN=new Set([...FIRE,"h2st"].map(k=>K[k]));
 const W={wind:G.areas.map(a=>a.km2*a.wind**2),sun:G.areas.map(a=>a.km2),windmill:G.areas.map(a=>a.farm)};for(const k of["sea","biogas","forest","turbine","char","wet"])W[k]=POT.map(x=>x[k]);
 const ALLPOT=k=>POT.reduce((c,x)=>c+x[k],0),NET=new Set(["electro","capture","nuclear","solheat","geo"]),abroad=know=>POT.map((x,a)=>E.NEEDOF(K.abroad,a).every(i=>know[i])?x.abroad:0);
+// Rule: the advisers do not know the plasma plants. Their plans, and all that was computed with them, stay what they were before these plants came into the game.
+const UNKNOWN=new Set(PLASMA.map(k=>TI[k])),learnt=(s,t)=>E.pioneers(s,t).filter(i=>!UNKNOWN.has(i));
 // A strategy for one decade: a choice for every area, what should stand in the country at its end (GW, km2 for forest), and the fuel that fills gaps
 const twin=q=>({...q,h:q.h.slice(),w:q.w.slice(),r:q.r.slice(),i:q.i.slice(),d:q.d.slice(),f:q.f.slice(),gw:{...q.gw}});
 const STOVES=12;             // from the 1970s on the council proposes no stoves for homes any more
@@ -62,7 +65,7 @@ export function rates(s,P){
 // ---------- one thing at a time: each move changes a strategy, or answers false when it has nothing to change
 const setAll=(k,v,pio,L1=ALL)=>n=>{let c=0;for(const a of L1)if(n[k][a]!==v){n[k][a]=v;c=1}if(!c)return false;n.pio=pio(n)};
 function* moves(s,best,fix){
-  const t=s.t,lock=(fix&&fix.lock||"").split(" "),free=k=>!lock.includes(k),given=fix&&fix.pio!==undefined?fix.pio:-1,pio=given>=0?[]:E.pioneers(s,t),know=E.knows(s,t,given),pl=G.plant;
+  const t=s.t,lock=(fix&&fix.lock||"").split(" "),free=k=>!lock.includes(k),given=fix&&fix.pio!==undefined?fix.pio:-1,pio=given>=0?[]:learnt(s,t),know=E.knows(s,t,given),pl=G.plant;
   // an option can be used when everything it needs is known, or all but one thing that a pioneer can open now
   const way=L1=>{const m=L1.filter(i=>!know[i]);return!m.length?n=>n.pio:m.length===1&&pio.includes(m[0])?()=>m[0]:null};
   const R0=()=>best().R,stand=k=>L.total(s,K[k]),level=(n,k)=>Math.max(n.gw[k]||0,stand(k));
@@ -112,7 +115,7 @@ function* moves(s,best,fix){
 // ---------- the guide: the best game of the computer players, read into the present state
 const SAFE={h:{8:[6,7,5,4],7:[6,5,8,3],6:[5,7,8],5:[6,7],4:[3,2],3:[2],2:[3,1],1:[]},w:{6:[5,4,3,2],5:[4,2,3],4:[5,3,2],3:[2,4],2:[1],1:[]},r:{5:[4,3,2,1],4:[3,2,1],3:[2,1],2:[1,3],1:[]}};
 export function guided(s,g){
-  const t=s.t,e=g[t],q=keep(s);let pio=e.pio;const can=E.pioneers(s,t);
+  const t=s.t,e=g[t],q=keep(s);let pio=e.pio;const can=learnt(s,t);
   if(pio<0||!can.includes(pio)){pio=-1;for(let u=0;u<N&&pio<0;u++)if(can.includes(g[u].pio))pio=g[u].pio}
   if(pio<0&&can.length)pio=can.sort((x,y)=>TECH[y][2]-TECH[x][2])[0];
   q.pio=pio;const know=E.knows(s,t,pio),ok=(k,v)=>REQ[k][v].every(i=>know[i]);
