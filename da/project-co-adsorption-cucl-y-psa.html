@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="da" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f3f4f6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1114" media="(prefers-color-scheme: dark)">
+<script>(function(d){d.classList.replace("no-js","js");try{var t=localStorage.getItem("theme");if(t==="dark"||t==="light")d.dataset.theme=t}catch(e){}})(document.documentElement)</script>
+<title>CO-adsorption på CuCl/Y: isotermer, termodynamik og PSA · Mohammadreza Jahanbakhsh</title>
+<meta name="description" content="Python-model af selektiv CO-adsorption på CuCl/Y-adsorbenter efter Gao m.fl. (2016), med Langmuir- og Sips-isotermer, termodynamiske egenskaber, den isosteriske adsorptionsvarme og en cyklus for tryksvingsadsorption (PSA). Nøgletal: Isotermer tilpasset ved 303–333 K og 0–500 kPa.">
+<link rel="canonical" href="https://mrezajbh.dk/da/project-co-adsorption-cucl-y-psa.html">
+<meta property="og:url" content="https://mrezajbh.dk/da/project-co-adsorption-cucl-y-psa.html">
+<link rel="alternate" hreflang="en" href="https://mrezajbh.dk/project-co-adsorption-cucl-y-psa.html">
+<link rel="alternate" hreflang="da" href="https://mrezajbh.dk/da/project-co-adsorption-cucl-y-psa.html">
+<link rel="alternate" hreflang="ar" href="https://mrezajbh.dk/ar/project-co-adsorption-cucl-y-psa.html">
+<link rel="alternate" hreflang="x-default" href="https://mrezajbh.dk/project-co-adsorption-cucl-y-psa.html">
+<meta property="og:site_name" content="Mohammadreza Jahanbakhsh">
+<meta property="og:title" content="CO-adsorption på CuCl/Y: isotermer, termodynamik og PSA · Mohammadreza Jahanbakhsh">
+<meta property="og:description" content="Python-model af selektiv CO-adsorption på CuCl/Y-adsorbenter efter Gao m.fl. (2016), med Langmuir- og Sips-isotermer, termodynamiske egenskaber, den isosteriske adsorptionsvarme og en cyklus for tryksvingsadsorption (PSA). Nøgletal: Isotermer tilpasset ved 303–333 K og 0–500 kPa.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="da_DK">
+<meta property="og:image" content="https://mrezajbh.dk/assets/img/pj/og/co-adsorption-cucl-y-psa.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Illustration: CO-adsorption på CuCl/Y: isotermer, termodynamik og PSA">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.ico" sizes="16x16 32x32 48x48 64x64 128x128 256x256">
+<link rel="icon" href="../assets/img/favicon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+<link rel="alternate" type="application/atom+xml" hreflang="en" title="Posts by Mohammadreza Jahanbakhsh" href="../feed.xml">
+<link rel="preload" href="../assets/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/site.css">
+<script type="application/ld+json">[
+ {
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "@id": "https://mrezajbh.dk/da/project-co-adsorption-cucl-y-psa.html",
+  "url": "https://mrezajbh.dk/da/project-co-adsorption-cucl-y-psa.html",
+  "name": "CO-adsorption på CuCl/Y: isotermer, termodynamik og PSA",
+  "description": "Python-model af selektiv CO-adsorption på CuCl/Y-adsorbenter efter Gao m.fl. (2016), med Langmuir- og Sips-isotermer, termodynamiske egenskaber, den isosteriske adsorptionsvarme og en cyklus for tryksvingsadsorption (PSA).",
+  "isPartOf": {
+   "@type": "WebSite",
+   "@id": "https://mrezajbh.dk/#website",
+   "name": "Mohammadreza Jahanbakhsh",
+   "url": "https://mrezajbh.dk/"
+  },
+  "author": {
+   "@type": "Person",
+   "@id": "https://mrezajbh.dk/#person",
+   "name": "Mohammadreza Jahanbakhsh",
+   "url": "https://mrezajbh.dk/"
+  },
+  "mainEntity": {
+   "@type": "CreativeWork",
+   "@id": "https://mrezajbh.dk/da/project-co-adsorption-cucl-y-psa.html#project",
+   "name": "CO-adsorption på CuCl/Y: isotermer, termodynamik og PSA",
+   "description": "Python-model af selektiv CO-adsorption på CuCl/Y-adsorbenter efter Gao m.fl. (2016), med Langmuir- og Sips-isotermer, termodynamiske egenskaber, den isosteriske adsorptionsvarme og en cyklus for tryksvingsadsorption (PSA).",
+   "creator": {
+    "@type": "Person",
+    "@id": "https://mrezajbh.dk/#person",
+    "name": "Mohammadreza Jahanbakhsh",
+    "url": "https://mrezajbh.dk/"
+   },
+   "about": "Fangst og anvendelse af CO2",
+   "hasPart": [
+    {
+     "@type": "SoftwareSourceCode",
+     "@id": "https://mrezajbh.dk/da/project-co-adsorption-cucl-y-psa.html#isotherms",
+     "name": "Carbon monoxide on CuCl/Y",
+     "description": "En adsorbents optag af kulilte mod tryk og temperatur, med konstanterne fra Gao m.fl. (2016).",
+     "programmingLanguage": "Python",
+     "url": "https://mrezajbh.dk/da/project-co-adsorption-cucl-y-psa.html#isotherms",
+     "author": {
+      "@type": "Person",
+      "@id": "https://mrezajbh.dk/#person",
+      "name": "Mohammadreza Jahanbakhsh",
+      "url": "https://mrezajbh.dk/"
+     },
+     "citation": [
+      "https://doi.org/10.1016/j.cej.2016.01.054",
+      "https://doi.org/10.1039/C6RA03116A"
+     ]
+    }
+   ],
+   "subjectOf": [
+    {
+     "@type": "SocialMediaPosting",
+     "headline": "CO Adsorption Modeling: Optimizing CO2 Electrolysis and Industrial Processes",
+     "url": "https://www.linkedin.com/posts/mohammadreza-jahanbakhsh-9972001a7_chemicalengineering-adsorption-co2electrolysis-activity-7248323502456393728-9QGo",
+     "author": {
+      "@type": "Person",
+      "@id": "https://mrezajbh.dk/#person",
+      "name": "Mohammadreza Jahanbakhsh",
+      "url": "https://mrezajbh.dk/"
+     }
+    },
+    {
+     "@type": "SocialMediaPosting",
+     "headline": "Modeling CO Adsorption: From Research to Code",
+     "url": "https://www.linkedin.com/posts/mohammadreza-jahanbakhsh-9972001a7_coadsorption-gasseparation-python-activity-7244769256062545921-wPfV",
+     "author": {
+      "@type": "Person",
+      "@id": "https://mrezajbh.dk/#person",
+      "name": "Mohammadreza Jahanbakhsh",
+      "url": "https://mrezajbh.dk/"
+     }
+    }
+   ],
+   "image": "https://mrezajbh.dk/assets/img/pj/og/co-adsorption-cucl-y-psa.jpg"
+  }
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Projekter",
+    "item": "https://mrezajbh.dk/da/projects.html"
+   },
+   {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "CO-adsorption på CuCl/Y: isotermer, termodynamik og PSA"
+   }
+  ]
+ }
+]</script>
+</head>
+<body data-page="project" data-id="co-adsorption-cucl-y-psa">
+<a class="skip" href="#main">Gå til indholdet</a>
+<header class="hdr over" id="hdr"><!--pre--><div class="in">
+ <a class="logo" href="index.html" aria-label="Mohammadreza Jahanbakhsh, forside"><img src="../assets/img/favicon.svg" alt="" width="36" height="36"><span class="fn">Mohammadreza Jahanbakhsh</span><span class="sn">M. Jahanbakhsh</span></a>
+ <nav class="nav" id="nav" aria-label="Hovedmenu"><a href="index.html" class="home">Forside</a><a href="research.html">Forskning</a><a href="projects.html" aria-current="page">Projekter</a><a href="../tools.html">Værktøjer</a><a href="../game.html">Spil</a><a href="publications.html">Publikationer</a><a href="../literature.html">Litteratur</a><a href="designs.html">CAD-lab</a><a href="../posts.html">Indlæg</a><a href="about.html">Om mig</a><a href="contact.html">Kontakt</a><a href="cv.html">CV</a><span class="nav-l"><a href="../project-co-adsorption-cucl-y-psa.html" hreflang="en" lang="en">English</a><a href="../da/project-co-adsorption-cucl-y-psa.html" hreflang="da" lang="da" aria-current="true">Dansk</a><a href="../ar/project-co-adsorption-cucl-y-psa.html" hreflang="ar" lang="ar">العربية</a></span></nav>
+ <button class="srch" type="button" data-search="" aria-haspopup="dialog" aria-keyshortcuts="/ Control+K" aria-label="Søg på dette websted" title="Søg (tryk på /)"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.7" cy="8.7" r="5.5"></circle><path d="m12.8 12.8 4.6 4.6"></path></svg></button>
+ <details class="lng"><summary aria-label="Sprog" title="Sprog"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.6"></circle><path d="M2.6 10h14.8M10 2.4c4.6 4.6 4.6 10.6 0 15.2M10 2.4c-4.6 4.6-4.6 10.6 0 15.2"></path></svg><span>DA</span></summary><div class="lng-m"><a href="../project-co-adsorption-cucl-y-psa.html" hreflang="en" lang="en">English</a><a href="../da/project-co-adsorption-cucl-y-psa.html" hreflang="da" lang="da" aria-current="true">Dansk</a><a href="../ar/project-co-adsorption-cucl-y-psa.html" hreflang="ar" lang="ar">العربية</a></div></details>
+ <button class="mode" type="button" aria-label="Skift mellem lys og mørk"><svg class="moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.6 12.2A7 7 0 0 1 7.8 3.4a7 7 0 1 0 8.8 8.8Z"></path></svg><svg class="sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.6"></circle><path d="M10 1.8v2M10 16.2v2M1.8 10h2M16.2 10h2M4.2 4.2l1.4 1.4M14.4 14.4l1.4 1.4M4.2 15.8l1.4-1.4M14.4 5.6l1.4-1.4"></path></svg></button>
+ <button class="menu" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menu"><span></span><span></span><span></span></button>
+</div><!--/pre--></header>
+<main id="main">
+<div id="pd"><!--pre--><header class="band" style="--k0:#285c53;--k1:#155f55;--k2:#086b60">
+   <div class="shot"><picture><source type="image/avif" srcset="../assets/img/pj/a/co-adsorption-cucl-y-psa-600.avif 600w, ../assets/img/pj/a/co-adsorption-cucl-y-psa-900.avif 900w, ../assets/img/pj/a/co-adsorption-cucl-y-psa-1200.avif 1200w, ../assets/img/pj/a/co-adsorption-cucl-y-psa-2000.avif 2000w" sizes="(max-width:860px) 100vw, (max-width:1185px) 86vw, (max-width:1535px) 1014px, (max-width:1788px) 66vw, 1180px"><img src="../assets/img/pj/co-adsorption-cucl-y-psa.webp" srcset="../assets/img/pj/s/co-adsorption-cucl-y-psa.webp 600w, ../assets/img/pj/co-adsorption-cucl-y-psa.webp 1200w" sizes="(max-width:860px) 100vw, (max-width:1185px) 86vw, (max-width:1535px) 1014px, (max-width:1788px) 66vw, 1180px" alt="Illustration: CO-adsorption på CuCl/Y: isotermer, termodynamik og PSA" width="1200" height="900" fetchpriority="high" decoding="async"></picture></div>
+   <div class="wrap in"><div class="txt">
+    <p class="trail"><a href="projects.html">Projekter</a><span aria-hidden="true">/</span><a href="research.html#co2">CO<sub>2</sub></a></p>
+    <h1><span class="nb">CO-adsorption</span> på CuCl/Y: isotermer, termodynamik og PSA</h1><p class="lede">Python-model af selektiv CO-adsorption på CuCl/Y-adsorbenter efter Gao m.fl. (2016), med Langmuir- og Sips-isotermer, termodynamiske egenskaber, den isosteriske adsorptionsvarme og en cyklus for tryksvingsadsorption (PSA).</p>
+    <p class="tag"><i></i><span>Fangst og anvendelse af CO<sub>2</sub> · 2024</span></p>
+    <div class="btns"><a class="btn pri" href="#mdl">Prøv modellen</a></div>
+   </div><a class="what" href="../assets/img/pj/co-adsorption-cucl-y-psa.webp" data-full="../assets/img/pj/a/co-adsorption-cucl-y-psa-2000.avif" data-cap="Illustration: CO-adsorption på CuCl/Y: isotermer, termodynamik og PSA">Illustration<span class="vh">: vis hele billedet</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M9.6 2.5h3.9v3.9M13.5 2.5 9.4 6.6M6.4 13.5H2.5V9.6M2.5 13.5l4.1-4.1"></path></svg></a></div></header>
+  <div class="wrap sec pd-body"><h2 class="vh">Hovedtal</h2><ul class="figs"><li class="rv"><span>Isotermer tilpasset ved </span><strong>303–333 <small>K</small></strong><span> og 0–500 kPa</span></li></ul></div><!--/pre--></div>
+<div class="wrap mdls" id="mdl" data-go="Prøv modellen">
+<section class="mdl" id="isotherms">
+ <div class="lt-hd"><h2>Kulilte på CuCl/Y</h2><p>Hvor meget kulilte adsorbenten optager, efter to ligninger med konstanterne fra Gao m.fl. (2016). Højere tryk giver mere optag, højere temperatur mindre. Indstil begge.</p></div>
+ <div class="lc mc" id="mcuy" data-model="cuy" data-live></div>
+ <div class="mdl-eq"><div class="eq"><math displaystyle="true"><mi>q</mi><mo>=</mo><mfrac><mrow><msub><mrow><mi>q</mi></mrow><mrow><mi mathvariant="normal">m</mi></mrow></msub><mi>b</mi><mi>p</mi></mrow><mrow><mn>1</mn><mo>+</mo><mi>b</mi><mi>p</mi></mrow></mfrac></math></div><div class="eq"><math displaystyle="true"><mi>q</mi><mo>=</mo><mfrac><mrow><msub><mrow><mi>q</mi></mrow><mrow><mi mathvariant="normal">m</mi></mrow></msub><mi>b</mi><msup><mrow><mi>p</mi></mrow><mrow><mn>1</mn><mo lspace="0" rspace="0">/</mo><mi>n</mi></mrow></msup></mrow><mrow><mn>1</mn><mo>+</mo><mi>b</mi><msup><mrow><mi>p</mi></mrow><mrow><mn>1</mn><mo lspace="0" rspace="0">/</mo><mi>n</mi></mrow></msup></mrow></mfrac></math></div><p>Første linje: Langmuir. Anden linje: Sips. q: optaget mængde. <span><math><msub><mrow><mi>q</mi></mrow><mrow><mi mathvariant="normal">m</mi></mrow></msub></math>:</span> mængde ved fuld belægning. p: tryk. b, n: konstanter, ét sæt for hver af de fire temperaturer.</p></div>
+ <div class="lc-n n4"><div><h3>Kilder</h3><p>Konstanterne: F. Gao, Y. Wang og S. Wang, <a href="https://doi.org/10.1016/j.cej.2016.01.054">Chemical Engineering Journal 290, 418–427 (2016)</a>. Formen med 1/n: F. Gao m.fl., <a href="https://doi.org/10.1039/C6RA03116A">RSC Advances 6, 34439–34446 (2016)</a>, ligning 3.</p></div><div><h3>Hvad der blev rettet</h3><p>I min notebook fra september 2024 havde trykket i Sips-ligningen eksponenten n. Konstanterne kræver 1/n: de to ligninger lå op til 0,69 mmol/g fra hinanden og ligger nu inden for 0,12. Udeladt er entalpien, som sammenlignede belægninger ved ét tryk, og tryksvingscyklussen, hvis hastighedskonstant ikke har nogen kilde. Min notebook på GitHub er også rettet. Dér følger Gibbs-energien, entalpien og entropien A. L. Myers, <a href="https://doi.org/10.1002/aic.690480115">AIChE Journal 48, 145–160 (2002)</a>, og de gemte målepunkter er udeladt, fordi de ligger op til 0,21 mmol/g over Langmuir-kurverne med disse konstanter.</p></div><div><h3>Hvad der blev kontrolleret</h3><p>De to sæt konstanter stemmer overens med hinanden: begge når halv belægning ved det samme tryk, inden for 2%, ved alle fire temperaturer. Ved 303 K og 500 kPa giver begge 2,93 mmol/g; artiklen nævner en kapacitet på 3,03 mmol/g ved 303 K. De enkelte konstanter blev ikke sammenlignet med artiklens tabeller, som ikke er frit tilgængelige.</p></div><div><h3>Hvor det gælder</h3><p>303 til 333 K og op til 500 kPa, målingernes område. Ligningerne regner kun med kulilte, ikke med andre gasser, der optager plads på adsorbenten.</p></div></div>
+ <p class="btns mdl-dl"><a class="btn" href="../assets/code/co-on-cucl-y-isotherms.py" download="co-on-cucl-y-isotherms.py">Kode (Python)</a></p>
+</section>
+</div>
+<div id="pd2"><!--pre--><div class="wrap pd-body">
+   <section class="sect"><h2>Fra artikel til kode</h2><div><div class="prose"><p>Klassen COAdsorptionModel gemmer de eksperimentelle isotermdata og artiklens Langmuir- og Sips-parametre, beregner den adsorberede mængde mod trykket med begge modeller og plotter isotermerne mod forsøgsdata. Ud fra Langmuir-modellen beregner den ændringerne i Gibbs' fri energi, entalpi og entropi (ΔG, ΔH, ΔS). Andre plot viser, hvordan modelparametrene varierer, og sammenhængen mellem overfladepotentiale, tryk og temperatur. Koden kan også bruges til kurvetilpasning af isotermer.</p></div></div></section><section class="sect"><h2>Termodynamik og PSA</h2><div><div class="prose"><p>Det senere opslag beskriver tilpasninger af forsøgsdata til Langmuir- og Sips-modellerne ved 303–333 K og 0–500 kPa. Modellen giver ændringerne i Gibbs' fri energi, entalpi og entropi mod temperatur og tryk og den isosteriske adsorptionsvarme mod CO-belægningen. En cyklus for tryksvingsadsorption simuleres, og dens driftsbetingelser optimeres til CO-fangst. Koden bruger NumPy og SciPy.</p></div></div></section><section class="sect"><h2>Formål</h2><div><div class="prose"><p>At adskille CO fra CO₂ i processer med CO₂-elektrolyse.</p></div></div></section><section class="sect"><h2>Artiklen bag koden</h2><div><div class="prose"><p>F. Gao, Y. Wang and S. Wang, “Selective adsorption of CO on CuCl/Y adsorbent prepared using CuCl<sub>2</sub> as precursor: Equilibrium and thermodynamics”, Chemical Engineering Journal 290, 418–427 (2016), doi:10.1016/j.cej.2016.01.054.</p></div></div></section>
+   <section class="sect"><h2>Arbejder</h2><div><ul class="outs refs"><li><a href="https://www.linkedin.com/posts/mohammadreza-jahanbakhsh-9972001a7_chemicalengineering-adsorption-co2electrolysis-activity-7248323502456393728-9QGo"><span><b>CO Adsorption Modeling: Optimizing CO<sub>2</sub> Electrolysis and Industrial Processes</b><small>LinkedIn-opslag · October 2024</small></span><span>linkedin.com</span></a></li><li><a href="https://www.linkedin.com/posts/mohammadreza-jahanbakhsh-9972001a7_coadsorption-gasseparation-python-activity-7244769256062545921-wPfV"><span><b>Modeling CO Adsorption: From Research to Code</b><small>LinkedIn-opslag · September 2024</small></span><span>linkedin.com</span></a></li><li><a href="https://github.com/mrezajbh/mrezajbh/blob/main/Untitled4.ipynb"><span><b>Kode til det første opslag: COAdsorptionModel, isotermer og termodynamik (Jupyter notebook)</b></span><span>github.com</span></a></li></ul></div></section>
+   </div><div class="wrap"><figure class="near rv" style="--k:#316d62"><a href="../assets/img/pj/n/co-adsorption-cucl-y-psa.webp" data-full="../assets/img/pj/n/co-adsorption-cucl-y-psa-2560.avif" data-cap="Illustration, nærbillede: CO-adsorption på CuCl/Y: isotermer, termodynamik og PSA"><picture><source type="image/avif" srcset="../assets/img/pj/n/co-adsorption-cucl-y-psa-700.avif 700w, ../assets/img/pj/n/co-adsorption-cucl-y-psa-1200.avif 1200w, ../assets/img/pj/n/co-adsorption-cucl-y-psa-1800.avif 1800w, ../assets/img/pj/n/co-adsorption-cucl-y-psa-2560.avif 2560w" sizes="(max-width:700px) 150vw, (max-width:1380px) 94vw, 1290px"><img src="../assets/img/pj/n/co-adsorption-cucl-y-psa.webp" alt="Illustration, nærbillede: CO-adsorption på CuCl/Y: isotermer, termodynamik og PSA" width="1200" height="600" loading="lazy" decoding="async"></picture><span class="what">Illustration, nærbillede<span class="vh">: vis hele billedet</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M9.6 2.5h3.9v3.9M13.5 2.5 9.4 6.6M6.4 13.5H2.5V9.6M2.5 13.5l4.1-4.1"></path></svg></span></a></figure></div><!--/pre--></div>
+<div class="wrap lib" id="lib"><!--pre--><section class="sect"><h2>Nøgleartikler</h2><div><h3 class="tpk"><a href="../literature.html#co-adsorption">Kulilte på kobber(I)-adsorbenter</a><small>3 artikler</small></h3>
+  <ul class="outs refs"><li><a href="https://doi.org/10.1007/s10450-014-9608-x"><span><b>Adsorption isotherms of CO<sub>2</sub>, CO, N<sub>2</sub>, CH<sub>4</sub>, Ar and H<sub>2</sub> on activated carbon and zeolite LiX up to 1,0 MPa</b><small>Park m.fl. · <i>Adsorption</i> 20, 631–647 (2014)</small></span><span class="ct">178 citationer</span></a></li><li><a href="https://doi.org/10.1016/j.cej.2016.01.054"><span><b>Selective adsorption of CO on CuCl/Y adsorbent prepared using CuCl<sub>2</sub> as precursor: Equilibrium and thermodynamics</b><small>Gao, Wang and Wang · <i>Chemical Engineering Journal</i> 290, 418–427 (2016)</small></span><span class="ct">108 citationer</span></a></li><li><a href="https://doi.org/10.1016/j.cej.2019.122049"><span><b>Effects of pore size distribution of activated carbon (AC) on CuCl dispersion and CO adsorption for CuCl/AC adsorbent</b><small>Xue m.fl. · <i>Chemical Engineering Journal</i> 375, 122049 (2019)</small></span><span class="ct">69 citationer</span></a></li></ul><h3 class="tpk"><a href="../literature.html#psa">Adsorptionskolonner og tryksving</a><small>3 af 4 artikler</small></h3>
+  <ul class="outs refs"><li><a href="https://doi.org/10.1007/s13201-019-0927-7"><span><b>Fixed-bed column adsorption study: a comprehensive review</b><small>Patel · <i>Applied Water Science</i> 9, 45 (2019) <b class="oa">Åben adgang, CC BY</b></small></span><span class="ct">798 citationer</span></a></li><li><a href="https://doi.org/10.1007/s10450-008-9128-7"><span><b>Capture of CO<sub>2</sub> from flue gas streams with zeolite 13X by vacuum-pressure swing adsorption</b><small>Xiao m.fl. · <i>Adsorption</i> 14, 575–582 (2008)</small></span><span class="ct">231 citationer</span></a></li><li><a href="https://doi.org/10.1007/s10450-020-00269-6"><span><b>Dynamic column breakthrough experiments for measurement of adsorption equilibrium and kinetics</b><small>Wilkins, Rajendran and Farooq · <i>Adsorption</i> 27, 397–422 (2021)</small></span><span class="ct">156 citationer</span></a></li></ul>
+  <p class="note">Baggrundslæsning om projektets emneområde, mest citerede først. Det er ikke arbejdets referenceliste. Poster og citationstal: Crossref, 22. december 2026.</p></div></section>
+ <section class="sect"><h2>Data</h2><div><ul class="outs refs"><li><a href="https://doi.org/10.18434/T43882"><span><b>NIST/ARPA-E Database of Novel and Emerging Adsorbent Materials</b><small>Offentliggjorte adsorptionsisotermer for gasser på porøse materialer. National Institute of Standards and Technology, NIST's åbne licens</small></span><span>doi.org</span></a></li></ul></div></section><!--/pre--></div>
+<div class="wrap rel-posts" id="relposts"><!--posts:rel--><!--/posts:rel--></div>
+<div class="wrap pg-end" id="pg"><!--pre--><nav class="pager" aria-label="Flere projekter"><a href="project-pem-electrolyzer-ohmic-overpotential.html"><span class="pic" style="--k:#024688"><picture><source type="image/avif" srcset="../assets/img/pj/a/pem-electrolyzer-ohmic-overpotential-600.avif"><img src="../assets/img/pj/s/pem-electrolyzer-ohmic-overpotential.webp" alt="" width="600" height="450" loading="lazy" decoding="async"></picture></span><span><small>Forrige projekt</small><b>Model af det ohmske overpotentiale i <span class="nb">PEM-elektrolys</span>ører</b></span></a><a href="project-adsorption-column-dehydration.html"><span class="pic" style="--k:#873522"><picture><source type="image/avif" srcset="../assets/img/pj/a/adsorption-column-dehydration-600.avif"><img src="../assets/img/pj/s/adsorption-column-dehydration.webp" alt="" width="600" height="450" loading="lazy" decoding="async"></picture></span><span><small>Næste projekt</small><b>Dynamik i en adsorptionskolonne til tørring og rensning</b></span></a></nav><!--/pre--></div>
+</main>
+<footer class="ftr" id="ftr"><!--pre--><div class="wrap in">
+ <div><b>Mohammadreza Jahanbakhsh</b><br>Ph.d.-stipendiat, Syddansk Universitet (SDU)<br>Sønderborg, Danmark</div>
+ <nav aria-label="Sidefod"><a href="index.html">Forside</a><a href="research.html">Forskning</a><a href="projects.html">Projekter</a><a href="../tools.html">Værktøjer</a><a href="../game.html">Spil</a><a href="publications.html">Publikationer</a><a href="../literature.html">Litteratur</a><a href="designs.html">CAD-lab</a><a href="../posts.html">Indlæg</a><a href="about.html">Om mig</a><a href="contact.html">Kontakt</a><a href="cv.html">CV</a></nav>
+ <nav aria-label="Profiler"><a href="https://www.linkedin.com/in/mohammadreza-jahanbakhsh-9972001a7" rel="me noopener">LinkedIn</a><a href="https://scholar.google.com/citations?user=gFLbyOYAAAAJ&amp;hl=en" rel="me noopener">Google Scholar</a><a href="https://orcid.org/0000-0001-5876-6189" rel="me noopener">ORCID</a><a href="https://www.researchgate.net/profile/Mohammad-Jahanbakhsh-2" rel="me noopener">ResearchGate</a><a href="https://github.com/mrezajbh" rel="me noopener">GitHub</a></nav>
+ <div class="fine">© 2026 Mohammadreza Jahanbakhsh. CAD-modellerne er konverteret fra de originale STEP-samlinger; alle andre renderede billeder er illustrationer. Renderet med Blender, levende 3D med three.js. <span class="tr-n">Oversat fra engelsk med AI. <a href="../project-co-adsorption-cucl-y-psa.html" hreflang="en">Den engelske side</a> er originalen.</span></div>
+</div><!--/pre--></footer>
+<script type="module" src="assets/js/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,2070 @@
+en: Liso, Savoia, Araya, Cinti and Kær, Modelling and experimental analysis of a polymer electrolyte membrane water electrolysis cell at different operating temperatures, Energies 11 (2018) 3273
+da: =
+ar: =
+
+en: Beigzadeh Arough, Moranda, Niyati and Paladino, Parametric sensitivity of a PEM electrolyzer mathematical model: experimental validation on a single-cell test bench, Energies 18 (2025) 2217
+da: =
+ar: =
+
+en: Amphlett, Baumert, Mann, Peppley, Roberge and Harris, Performance modeling of the Ballard Mark IV solid polymer electrolyte fuel cell: II. Empirical model development, J. Electrochem. Soc. 142 (1995) 9–15
+da: =
+ar: =
+
+en: Haghighi, Askari, Hamidi and Rahimi, OPEM: open source PEM cell simulation tool, J. Open Source Softw. 3 (2018) 676
+da: =
+ar: =
+
+en: Snoeckx and Bogaerts, Plasma technology: a novel solution for CO₂ conversion?, Chem. Soc. Rev. 46 (2017) 5805–5863
+da: =
+ar: =
+
+en: Mercer, Van Alphen, van Deursen, Righart, Bongers, Snyders, Bogaerts, van de Sanden and Peeters, Post-plasma quenching to improve conversion and energy efficiency in a CO₂ microwave plasma, Fuel 334 (2023) 126734
+da: =
+ar: =
+
+en: House, Baclig, Ranjan, van Nierop, Wilcox and Herzog, Economic and energetic analysis of capturing CO₂ from ambient air, Proc. Natl. Acad. Sci. 108 (2011) 20428–20433
+da: =
+ar: =
+
+en: Versteeg and van Swaaij, On the kinetics between CO₂ and alkanolamines both in aqueous and non-aqueous solutions, I. Primary and secondary amines, Chem. Eng. Sci. 43 (1988) 573–585
+da: =
+ar: =
+
+en: Betz, The maximum of the theoretically possible exploitation of wind by means of a wind motor (1920), English translation in Wind Engineering 37 (2013) 441–446
+da: =
+ar: =
+
+en: Jahanbakhsh, Piroozmand and Khosravi, Thermoeconomic evaluation of a geothermal-driven polygeneration system with PEM electrolysis and non-thermal plasma ammonia synthesis, Energy Convers. Manag. 356 (2026) 121347
+da: =
+ar: =
+
+en: Gaertner et al., IEA Wind TCP Task 37: Definition of the IEA 15-megawatt offshore reference wind turbine, NREL/TP-5000-75698 (2020)
+da: =
+ar: =
+
+en: Bortolotti et al., IEA Wind TCP Task 37: Systems engineering in wind energy, WP2.1 Reference wind turbines, NREL/TP-5000-73492 (2019)
+da: =
+ar: =
+
+en: Bak et al., The DTU 10-MW reference wind turbine, DTU Wind Energy (2013)
+da: =
+ar: =
+
+en: Bender et al., Initial approaches in benchmarking and round robin testing for proton exchange membrane water electrolyzers, Int. J. Hydrogen Energy 44 (2019) 9174–9187
+da: =
+ar: =
+
+en: Hamidi, Haghighi and Askari, Dataset of standard tests of Nafion 112 membrane and membrane electrode assembly (MEA) activation tests of proton exchange membrane (PEM) fuel cell (2020), data on GitHub (CC BY 4.0)
+da: =
+ar: =
+
+en: Salden et al., Meta-analysis of CO₂ conversion, energy efficiency, and other performance data of plasma-catalysis reactors with the open access PIONEER database, J. Energy Chem. 86 (2023) 318–342 (CC BY 4.0)
+da: =
+ar: =
+
+en: Rochelle, Amine scrubbing for CO₂ capture, Science 325 (2009) 1652–1654
+da: =
+ar: =
+
+en: Wolf, Peeters, Groen, Bongers and van de Sanden, CO₂ conversion in nonuniform discharges: disentangling dissociation and recombination mechanisms, J. Phys. Chem. C 124 (2020) 16806–16819
+da: =
+ar: =
+
+en: Brundiers et al., Time-resolved performance and stability of different gas recombination catalysts in PEM water electrolysis, EES Catal. 4 (2026) 1190–1209
+da: =
+ar: =
+
+en: Sun, Wang, Lu and Tu, Elevated pressure effects on plasma-driven ammonia synthesis: insights from experiments and kinetic modeling, ACS Sustainable Chem. Eng. 13 (2025) 15576–15587
+da: =
+ar: =
+
+en: Feng et al., Enhanced ammonia synthesis using surface microdischarge with metal-loaded nickel foam electrodes, Chem. Eng. J. 510 (2025) 161553
+da: =
+ar: =
+
+en: Vodlan et al., A supportive support: the important role of porous supports in plasma-catalytic ammonia synthesis, ACS Catal. 16 (2026) 9887–9901
+da: =
+ar: =
+
+en: Hosseini, Dielectric barrier discharge plasma catalysis as an alternative approach for the synthesis of ammonia: a review, RSC Adv. 13 (2023) 28211–28223 (CC BY 3.0)
+da: =
+ar: =
+
+en: 26.59 kWh/kg per volt
+da: 26.59 kWh/kg pr. volt
+ar: 26.59 kWh/kg لكل فولت
+
+en: Uoc = E + (RT/2F) · ln[(p(H₂)/p(cat)) · √(p(O₂)/p(an))]
+da: =
+ar: =
+
+en: η = (RT/αF) · asinh(i / 2i₀),  α = 1.2
+da: =
+ar: =
+
+en: η = (RT/αF) · asinh(i / 2i₀),  α = 0.5
+da: =
+ar: =
+
+en: i₀ = γ · 5 × 10⁻¹² · exp[−(76 kJ/mol / R)(1/T − 1/298)]
+da: =
+ar: =
+
+en: i₀ = γ · 1 × 10⁻³ · exp[−(4.3 kJ/mol / R)(1/T − 1/298)]
+da: =
+ar: =
+
+en: c(O₂) = p(O₂) / [5.08 × 10⁶ exp(−498/T)]
+da: =
+ar: =
+
+en: c(H₂) = p(H₂) / [1.09 × 10⁶ exp(77/T)]
+da: =
+ar: =
+
+en: ρ = 181.6 [1 + 0.03 J + 0.062 (T/303)² J²·⁵] / [(λ − 0.634 − 3J) exp(4.18 (T − 303)/T)]
+da: =
+ar: =
+
+en: η = −(RT/2F) · ln(1 − J/Jmax),  Jmax = 1.5 A/cm²
+da: =
+ar: =
+
+en: CO₂ → CO + ½ O₂,  ΔH°(298 K) = +283 kJ/mol = 2.93 eV per molecule
+da: CO₂ → CO + ½ O₂,  ΔH°(298 K) = +283 kJ/mol = 2.93 eV pr. molekyle
+ar: CO₂ → CO + ½ O₂,  ΔH°(298 K) = +283 kJ/mol = 2.93 eV لكل جزيء
+
+en: O + CO (+M) ⇌ CO₂ (+M):  k∞ = 1.8 × 10¹⁰ exp(−2385/RT)
+da: =
+ar: =
+
+en: O₂ + CO ⇌ O + CO₂:  k = 2.5 × 10¹² exp(−47800/RT)
+da: =
+ar: =
+
+en: CO₂ (+M) ⇌ CO + O (+M)
+da: =
+ar: =
+
+en: CO₂ + O ⇌ CO + O₂
+da: =
+ar: =
+
+en: CO₂ → CO + ½ O₂
+da: =
+ar: =
+
+en: NIST Chemistry WebBook: standard enthalpy of formation of liquid water, −285.83 kJ/mol
+da: NIST Chemistry WebBook: standarddannelsesenthalpi for flydende vand, −285.83 kJ/mol
+ar: NIST Chemistry WebBook: إنثالبية التكوين القياسية للماء السائل، −285.83 kJ/mol
+
+en: WebElements (University of Sheffield): density of iridium dioxide, 11.7 g/cm³
+da: WebElements (University of Sheffield): massefylde af iridiumdioxid, 11.7 g/cm³
+ar: WebElements (University of Sheffield): كثافة ثنائي أكسيد الإيريديوم، 11.7 g/cm³
+
+en: GRI-Mech 3.0 (Smith et al.), rate parameters as distributed with Cantera, gri30.yaml
+da: GRI-Mech 3.0 (Smith m.fl.), hastighedsparametre som udgivet med Cantera, gri30.yaml
+ar: GRI-Mech 3.0 (Smith وآخرون)، معاملات السرعة كما تُوزَّع مع Cantera، gri30.yaml
+
+en: McBride, Gordon and Reno, NASA TM-4513 (1993): thermodynamic polynomials, as distributed with Cantera, nasa_gas.yaml
+da: McBride, Gordon og Reno, NASA TM-4513 (1993): termodynamiske polynomier, som udgivet med Cantera, nasa_gas.yaml
+ar: McBride وGordon وReno، NASA TM-4513 (1993): كثيرات حدود ثرموديناميكية كما تُوزَّع مع Cantera، nasa_gas.yaml
+
+en: ISO 2533:1975, Standard Atmosphere: air density 1.225 kg/m³ at mean sea level (288.15 K, 101.325 kPa)
+da: ISO 2533:1975, Standard Atmosphere: luftens massefylde 1.225 kg/m³ ved middelvandstand (288.15 K, 101.325 kPa)
+ar: ISO 2533:1975, Standard Atmosphere: كثافة الهواء 1.225 kg/m³ عند متوسط مستوى سطح البحر (288.15 K, 101.325 kPa)
+
+en: My code for the polygeneration and plasma ammonia study, ECM_plama_ammonia (GitHub)
+da: Min kode til studiet af polygenerering og ammoniak med plasma, ECM_plama_ammonia (GitHub)
+ar: شيفرتي لدراسة التوليد المتعدد والأمونيا بالبلازما، ECM_plama_ammonia (GitHub)
+
+en: My Plasma H₂ Parameter Toolkit (GitHub): number density, field and reduced field
+da: Mit Plasma H₂ Parameter Toolkit (GitHub): taltæthed, felt og reduceret felt
+ar: أداتي Plasma H₂ Parameter Toolkit (GitHub): الكثافة العددية والمجال والمجال المختزل
+
+en: Wind turbine power curve archive, turbine-models 0.2.2 (BSD-3-Clause)
+da: Arkiv over effektkurver for vindmøller, turbine-models 0.2.2 (BSD-3-Clause)
+ar: أرشيف منحنيات القدرة لتوربينات الرياح، turbine-models 0.2.2 (BSD-3-Clause)
+
+en: Energinet, Production and Consumption, Settlement: hourly values for Western Denmark (price area DK1), read on {d1}
+da: Energinet, Production and Consumption, Settlement: timeværdier for Vestdanmark (prisområde DK1), læst den {d1}
+ar: Energinet, Production and Consumption, Settlement: قيم ساعية لغرب الدنمارك (منطقة السعر DK1)، قُرئت في {d1}
+
+en: Published, plasma only
+da: Offentliggjort, kun plasma
+ar: منشورة، بلازما فقط
+
+en: Published, with a catalyst
+da: Offentliggjort, med katalysator
+ar: منشورة، مع محفّز
+
+en: Published results of the PIONEER database (Salden et al. 2023)
+da: Offentliggjorte resultater fra PIONEER-databasen (Salden m.fl. 2023)
+ar: نتائج منشورة من قاعدة بيانات PIONEER (Salden وآخرون 2023)
+
+en: {0}% converted, {1}% efficient
+da: {0}% omsat, {1}% effektivitet
+ar: تحويل {0}%، كفاءة {1}%
+
+en: The published results are the points of figure 7b in Salden et al. 2023, for every reaction with CO₂ (splitting, methane reforming and others). The database computes each efficiency in one way, with the enthalpy of CO₂ splitting and 300 K, so a value can differ from the one printed in its paper; the authors call the plot more referential than exact.
+da: De offentliggjorte resultater er punkterne i figur 7b hos Salden m.fl. 2023 for alle reaktioner med CO₂ (spaltning, reformering af methan og andre). Databasen beregner hver effektivitet på én måde, med enthalpien for spaltning af CO₂ og 300 K, så en værdi kan afvige fra den, der er trykt i artiklen; forfatterne kalder diagrammet mere vejledende end nøjagtigt.
+ar: النتائج المنشورة هي نقاط الشكل 7b في Salden وآخرين 2023، لكل تفاعل مع CO₂ (التفكيك وإعادة تشكيل الميثان وغيرهما). تحسب قاعدة البيانات كل كفاءة بطريقة واحدة، بإنثالبية تفكيك CO₂ وعند 300 K، لذلك قد تختلف قيمة ما عن المطبوعة في ورقتها؛ ويصف المؤلفون الرسم بأنه مرجعي أكثر منه دقيقًا.
+
+en: IEA 3.4 MW onshore reference turbine
+da: IEA 3.4 MW referencevindmølle på land
+ar: توربين IEA المرجعي البري 3.4 MW
+
+en: DTU 10 MW reference turbine
+da: DTU 10 MW referencevindmølle
+ar: توربين DTU المرجعي 10 MW
+
+en: IEA 15 MW offshore reference turbine
+da: IEA 15 MW referencevindmølle til havs
+ar: توربين IEA المرجعي البحري 15 MW
+
+en: Mass and energy balance
+da: Masse- og energibalance
+ar: موازنة الكتلة والطاقة
+
+en: Turbine
+da: Vindmølle
+ar: التوربين
+
+en: Own
+da: Egne værdier
+ar: قيم خاصة
+
+en: Wind speed at hub height
+da: Vindhastighed i navhøjde
+ar: سرعة الرياح عند ارتفاع المحور
+
+en: Turbines
+da: Vindmøller
+ar: التوربينات
+
+en: Rotor diameter
+da: Rotordiameter
+ar: قطر الدوّار
+
+en: Power coefficient Cp
+da: Effektkoefficient Cp
+ar: معامل القدرة Cp
+
+en: Irradiance on the modules
+da: Indstråling på modulerne
+ar: شدة الإشعاع على الألواح
+
+en: Module area
+da: Modulareal
+ar: مساحة الألواح
+
+en: Module efficiency
+da: Modulernes virkningsgrad
+ar: كفاءة الألواح
+
+en: Electrolysis and synthesis
+da: Elektrolyse og syntese
+ar: التحليل الكهربائي والتخليق
+
+en: Electrolyzer energy use
+da: Elektrolysørens energiforbrug
+ar: استهلاك المحلّل الكهربائي للطاقة
+
+en: Product
+da: Produkt
+ar: المنتج
+
+en: Nitrogen
+da: Kvælstof
+ar: النيتروجين
+
+en: Power
+da: Effekt
+ar: القدرة
+
+en: wind {0} MW, solar {1} MW
+da: vind {0} MW, sol {1} MW
+ar: الرياح {0} MW، الشمس {1} MW
+
+en: {0}% of the electricity, on the higher heating value
+da: {0}% af elektriciteten, efter øvre brændværdi
+ar: {0}% من الكهرباء، على أساس القيمة الحرارية العليا
+
+en: if all hydrogen is bound
+da: hvis al brinten bindes
+ar: إذا ارتبط كل الهيدروجين
+
+en: 1.37 kg per kg methanol
+da: 1.37 kg pr. kg methanol
+ar: 1.37 kg لكل kg من الميثانول
+
+en: 0.82 kg per kg ammonia
+da: 0.82 kg pr. kg ammoniak
+ar: 0.82 kg لكل kg من الأمونيا
+
+en: Water for electrolysis
+da: Vand til elektrolyse
+ar: ماء التحليل الكهربائي
+
+en: 8.94 kg per kg hydrogen
+da: 8.94 kg pr. kg brint
+ar: 8.94 kg لكل kg من الهيدروجين
+
+en: Oxygen released
+da: Frigivet ilt
+ar: الأكسجين المنطلق
+
+en: 7.94 kg per kg hydrogen
+da: 7.94 kg pr. kg brint
+ar: 7.94 kg لكل kg من الهيدروجين
+
+en: Oxygen
+da: Ilt
+ar: الأكسجين
+
+en: Water from synthesis
+da: Vand fra syntesen
+ar: ماء من التخليق
+
+en: Electricity not stored in hydrogen
+da: Elektricitet, der ikke lagres i brinten
+ar: كهرباء لم تُخزَّن في الهيدروجين
+
+en: Wind farm power against wind speed
+da: Vindmølleparkens effekt mod vindhastigheden
+ar: قدرة مزرعة الرياح مقابل سرعة الرياح
+
+en: {0} × {1}, rotor diameter {2} m: the published power curve
+da: {0} × {1}, rotordiameter {2} m: den offentliggjorte effektkurve
+ar: {0} × {1}، قطر الدوّار {2} m: منحنى القدرة المنشور
+
+en: {0} turbines, rotor diameter {1} m
+da: {0} vindmøller, rotordiameter {1} m
+ar: {0} من التوربينات، قطر الدوّار {1} m
+
+en: Wind speed (m/s)
+da: Vindhastighed (m/s)
+ar: سرعة الرياح (m/s)
+
+en: Power (MW)
+da: Effekt (MW)
+ar: القدرة (MW)
+
+en: Published power curve
+da: Offentliggjort effektkurve
+ar: منحنى القدرة المنشور
+
+en: Cp = {0}
+da: =
+ar: =
+
+en: Betz limit, Cp = 16/27
+da: Betz' grænse, Cp = 16/27
+ar: حد Betz، Cp = 16/27
+
+en: Every hour of 2025, sorted by wind and solar power minus consumption. In {0} hours they made more than the region used, {1} TWh in all. At your energy use that surplus is {2} thousand tonnes of hydrogen, or {3} thousand tonnes of {4}
+da: Alle timer i 2025, sorteret efter vind- og solkraft minus forbrug. I {0} timer lavede de mere, end regionen brugte, i alt {1} TWh. Ved dit energiforbrug er det overskud {2} tusind ton brint eller {3} tusind ton {4}
+ar: كل ساعات عام 2025 مرتبة حسب طاقة الرياح والشمس ناقص الاستهلاك. في {0} ساعة أنتجتا أكثر مما استهلكته المنطقة، بمجموع {1} TWh. وعند استهلاكك للطاقة يعادل هذا الفائض {2} ألف طن من الهيدروجين، أو {3} ألف طن من {4}
+
+en: Hours of the year, sorted
+da: Årets timer, sorteret
+ar: ساعات السنة مرتبة
+
+en: Wind and solar minus consumption (GW)
+da: Vind og sol minus forbrug (GW)
+ar: الرياح والشمس ناقص الاستهلاك (GW)
+
+en: Wind and solar minus consumption
+da: Vind og sol minus forbrug
+ar: الرياح والشمس ناقص الاستهلاك
+
+en: Wind and solar equal consumption
+da: Vind og sol er lig med forbruget
+ar: الرياح والشمس تساويان الاستهلاك
+
+en: P = turbines × published power at this wind speed
+da: P = vindmøller × offentliggjort effekt ved denne vindhastighed
+ar: P = عدد التوربينات × القدرة المنشورة عند سرعة الرياح هذه
+
+en: Power in the wind
+da: Effekt i vinden
+ar: القدرة في الرياح
+
+en: Share of the power in the wind
+da: Andel af vindens effekt
+ar: الحصة من قدرة الرياح
+
+en: published power / power in the wind
+da: offentliggjort effekt / vindens effekt
+ar: القدرة المنشورة / القدرة في الرياح
+
+en: Betz limit
+da: Betz' grænse
+ar: حد Betz
+
+en: Cp ≤ 16/27
+da: =
+ar: =
+
+en: Electrolyzer efficiency
+da: Elektrolysørens virkningsgrad
+ar: كفاءة المحلّل الكهربائي
+
+en: η = 39.4 kWh/kg / e  (higher heating value)
+da: η = 39.4 kWh/kg / e  (øvre brændværdi)
+ar: η = 39.4 kWh/kg / e  (القيمة الحرارية العليا)
+
+en: 0.189 kg H₂ and 1.373 kg CO₂ per kg
+da: 0.189 kg H₂ og 1.373 kg CO₂ pr. kg
+ar: 0.189 kg H₂ و1.373 kg CO₂ لكل kg
+
+en: 0.178 kg H₂ and 0.822 kg N₂ per kg
+da: 0.178 kg H₂ og 0.822 kg N₂ pr. kg
+ar: 0.178 kg H₂ و0.822 kg N₂ لكل kg
+
+en: Electrolysis
+da: Elektrolyse
+ar: التحليل الكهربائي
+
+en: CO₂ + 3 H₂ → CH₃OH + H₂O
+da: =
+ar: =
+
+en: the 15 MW turbine
+da: vindmøllen på 15 MW
+ar: التوربين بقدرة 15 MW
+
+en: the 10 MW turbine
+da: vindmøllen på 10 MW
+ar: التوربين بقدرة 10 MW
+
+en: the 3.4 MW turbine
+da: vindmøllen på 3.4 MW
+ar: التوربين بقدرة 3.4 MW
+
+en: tables of the three power curves
+da: tabeller over de tre effektkurver
+ar: جداول منحنيات القدرة الثلاثة
+
+en: upper limit of the power coefficient, 16/27
+da: øvre grænse for effektkoefficienten, 16/27
+ar: الحد الأعلى لمعامل القدرة، 16/27
+
+en: air density
+da: luftens massefylde
+ar: كثافة الهواء
+
+en: default electrolyzer energy use, 52 kWh/kg H₂ at system level
+da: elektrolysørens energiforbrug som standardværdi, 52 kWh/kg H₂ på systemniveau
+ar: القيمة الافتراضية لاستهلاك المحلّل الكهربائي للطاقة، 52 kWh/kg H₂ على مستوى النظام
+
+en: higher heating value of hydrogen, 39.4 kWh/kg
+da: brints øvre brændværdi, 39.4 kWh/kg
+ar: القيمة الحرارية العليا للهيدروجين، 39.4 kWh/kg
+
+en: wind, solar and gross consumption of every hour of 2025: {0} TWh of wind power, {1} TWh of solar power and {2} TWh of consumption, grid losses included
+da: vind, sol og bruttoforbrug for hver time i 2025: {0} TWh vindkraft, {1} TWh solkraft og {2} TWh forbrug, inklusive nettab
+ar: الرياح والشمس والاستهلاك الإجمالي لكل ساعة من 2025: {0} TWh من طاقة الرياح، و{1} TWh من الطاقة الشمسية، و{2} TWh من الاستهلاك، شاملًا فواقد الشبكة
+
+en: The inputs are yours to set; the defaults are round example values, not data from a plant. The year in Western Denmark is a balance, not idle power: in every hour with a surplus the region was a net exporter to its neighbours. The reference turbines are published designs with computed power curves, not measured machines; wake losses between turbines are not counted. With “Own” values the wind formula has no generator rating and no cut-in or cut-out speed, so it keeps rising with wind speed. Synthesis is the stoichiometric limit. Energy for compression, CO₂ capture and nitrogen separation is not counted.
+da: Du bestemmer selv værdierne; standardværdierne er runde eksempler, ikke data fra et anlæg. Året i Vestdanmark er en balance, ikke ubrugt strøm: i hver time med overskud var regionen nettoeksportør til sine naboer. Referencevindmøllerne er offentliggjorte design med beregnede effektkurver, ikke målte maskiner; skyggetab mellem møllerne er ikke regnet med. Med “Egne værdier” har vindformlen ingen generatorgrænse og hverken start- eller stopvindhastighed, så effekten bliver ved med at stige med vindhastigheden. Syntesen er den støkiometriske grænse. Energi til kompression, CO₂-fangst og udskillelse af kvælstof er ikke regnet med.
+ar: المدخلات لك لتضبطها؛ والقيم الافتراضية أمثلة مقرّبة، لا بيانات من محطة. السنة في غرب الدنمارك موازنة لا طاقة معطّلة: ففي كل ساعة فيها فائض كانت المنطقة مصدّرًا صافيًا إلى جيرانها. التوربينات المرجعية تصاميم منشورة بمنحنيات قدرة محسوبة، لا آلات مقيسة؛ ولا تُحسب فواقد الأعقاب بين التوربينات. ومع “قيم خاصة” لا تحتوي صيغة الرياح على قدرة اسمية للمولّد ولا على سرعة بدء أو سرعة إيقاف، لذلك تستمر في الارتفاع مع سرعة الرياح. والتخليق هو الحد المتكافئ كيميائيًا. ولا تُحسب طاقة الضغط واحتجاز CO₂ وفصل النيتروجين.
+
+en: The 8,760 hours of 2025 as a map
+da: De 8,760 timer i 2025 som et kort
+ar: ساعات عام 2025 وعددها 8,760 على شكل خريطة
+
+en: Key papers on wind and solar data
+da: Nøgleartikler om vind- og soldata
+ar: أوراق أساسية عن بيانات الرياح والشمس
+
+en: Methanol cogeneration paper
+da: Artikel om methanol og kraftvarme
+ar: ورقة التوليد المشترك للميثانول
+
+en: Polygeneration and ammonia paper
+da: Artikel om polygenerering og ammoniak
+ar: ورقة التوليد المتعدد والأمونيا
+
+en: Cell model, scaled to a stack
+da: Cellemodel, skaleret til en stak
+ar: نموذج خلية، مكبَّر إلى مكدس
+
+en: Cell
+da: Celle
+ar: الخلية
+
+en: Cell temperature
+da: Celletemperatur
+ar: درجة حرارة الخلية
+
+en: Stack
+da: Stak
+ar: المكدس
+
+en: Active area per cell
+da: Aktivt areal pr. celle
+ar: المساحة الفعّالة لكل خلية
+
+en: Cells
+da: Celler
+ar: الخلايا
+
+en: Energy use
+da: Energiforbrug
+ar: استهلاك الطاقة
+
+en: 1.481 V / cell voltage (higher heating value)
+da: 1.481 V / cellespænding (øvre brændværdi)
+ar: 1.481 V / جهد الخلية (القيمة الحرارية العليا)
+
+en: {0} cells at {1} A
+da: {0} celler ved {1} A
+ar: {0} من الخلايا عند {1} A
+
+en: Water consumed
+da: Forbrugt vand
+ar: الماء المستهلَك
+
+en: Heat to remove
+da: Varme, der skal fjernes
+ar: الحرارة المطلوب إزالتها
+
+en: current × (cell voltage − 1.481 V)
+da: strøm × (cellespænding − 1.481 V)
+ar: التيار × (جهد الخلية − 1.481 V)
+
+en: Heat
+da: Varme
+ar: الحرارة
+
+en: Polarization curve
+da: Polarisationskurve
+ar: منحنى الاستقطاب
+
+en: Model at both temperatures of the source. Thin lines: one cell at 80 °C with the cathode at 30 bar, after 78 and after 1,514 hours (Brundiers et al. 2026). Diamonds: mean and standard deviation of five laboratories, 25 cm² cells at 1 A/cm² (Bender et al. 2019)
+da: Modellen ved begge temperaturer i kilden. Tynde linjer: én celle ved 80 °C med katoden ved 30 bar, efter 78 og efter 1,514 timer (Brundiers m.fl. 2026). Romber: middelværdi og standardafvigelse for fem laboratorier, celler på 25 cm² ved 1 A/cm² (Bender m.fl. 2019)
+ar: النموذج عند درجتي الحرارة في المصدر. الخطوط الرفيعة: خلية واحدة عند 80 °C والكاثود عند 30 bar، بعد 78 ساعة وبعد 1,514 ساعة (Brundiers وآخرون 2026). المعيّنات: المتوسط والانحراف المعياري لخمسة مختبرات، خلايا 25 cm² عند 1 A/cm² (Bender وآخرون 2019)
+
+en: Cell voltage (V)
+da: Cellespænding (V)
+ar: جهد الخلية (V)
+
+en: Model, 60 °C
+da: Model, 60 °C
+ar: النموذج، 60 °C
+
+en: Model, 80 °C
+da: Model, 80 °C
+ar: النموذج، 80 °C
+
+en: Measured at 30 bar and 80 °C
+da: Målt ved 30 bar og 80 °C
+ar: مقيس عند 30 bar و80 °C
+
+en: Five laboratories, 60 °C
+da: Fem laboratorier, 60 °C
+ar: خمسة مختبرات، 60 °C
+
+en: Five laboratories, 80 °C
+da: Fem laboratorier, 80 °C
+ar: خمسة مختبرات، 80 °C
+
+en: Hydrogen that crosses into the oxygen
+da: Brint, der trænger over i ilten
+ar: الهيدروجين الذي يعبر إلى الأكسجين
+
+en: Measured in four cells with a 30 bar cathode at 80 °C, membrane Nafion N115: without and with a thin layer that recombines hydrogen and oxygen, 50 µg of platinum per cm² (Brundiers et al. 2026). The vertical scale is logarithmic
+da: Målt i fire celler med en katode ved 30 bar og 80 °C, membran Nafion N115: uden og med et tyndt lag, der rekombinerer brint og ilt, 50 µg platin pr. cm² (Brundiers m.fl. 2026). Den lodrette skala er logaritmisk
+ar: مقيس في أربع خلايا بكاثود عند 30 bar ودرجة حرارة 80 °C، والغشاء Nafion N115: بلا طبقة رقيقة تعيد اتحاد الهيدروجين والأكسجين ومعها، 50 µg من البلاتين لكل cm² (Brundiers وآخرون 2026). المقياس الرأسي لوغاريتمي
+
+en: Hydrogen in the oxygen (vol.%)
+da: Brint i ilten (vol.%)
+ar: الهيدروجين في الأكسجين (vol.%)
+
+en: Lower explosion limit, 4%
+da: Nedre eksplosionsgrænse, 4%
+ar: الحد الأدنى للانفجار، 4%
+
+en: Anode
+da: Anode
+ar: الأنود
+
+en: Membrane
+da: Membran
+ar: الغشاء
+
+en: Cathode
+da: Katode
+ar: الكاثود
+
+en: Where the cell voltage comes from
+da: Hvor cellespændingen kommer fra
+ar: مصدر جهد الخلية
+
+en: At {0} A/cm² and {1} °C
+da: Ved {0} A/cm² og {1} °C
+ar: عند {0} A/cm² و{1} °C
+
+en: Open-circuit voltage
+da: Tomgangsspænding
+ar: جهد الدارة المفتوحة
+
+en: Anode activation
+da: Aktivering af anoden
+ar: تنشيط الأنود
+
+en: Cathode activation
+da: Aktivering af katoden
+ar: تنشيط الكاثود
+
+en: Membrane, ohmic
+da: Membran, ohmsk
+ar: الغشاء، أومي
+
+en: U = Uoc + η(anode) + η(cathode) + η(ohmic)
+da: U = Uoc + η(anode) + η(katode) + η(ohmsk)
+ar: U = Uoc + η(الأنود) + η(الكاثود) + η(أومي)
+
+en: Open circuit
+da: Tomgang
+ar: الدارة المفتوحة
+
+en: Reversible voltage
+da: Reversibel spænding
+ar: الجهد العكوس
+
+en: Activation, anode
+da: Aktivering, anode
+ar: التنشيط، الأنود
+
+en: Activation, cathode
+da: Aktivering, katode
+ar: التنشيط، الكاثود
+
+en: Exchange current, anode
+da: Udvekslingsstrøm, anode
+ar: تيار التبادل، الأنود
+
+en: Exchange current, cathode
+da: Udvekslingsstrøm, katode
+ar: تيار التبادل، الكاثود
+
+en: Roughness factor
+da: Ruhedsfaktor
+ar: معامل الخشونة
+
+en: {0} anode, {1} cathode
+da: {0} anode, {1} katode
+ar: {0} للأنود، {1} للكاثود
+
+en: Membrane conductivity
+da: Membranens ledningsevne
+ar: موصلية الغشاء
+
+en: Vapour pressure
+da: Damptryk
+ar: ضغط البخار
+
+en: log₁₀ p = 8.07131 − 1730.63 / (233.426 + T),  mm Hg, °C
+da: =
+ar: =
+
+en: Catalyst loading
+da: Katalysatorbelægning
+ar: حمولة المحفّز
+
+en: 1.0 mg/cm² anode, 0.3 mg/cm² cathode
+da: 1.0 mg/cm² anode, 0.3 mg/cm² katode
+ar: 1.0 mg/cm² للأنود، 0.3 mg/cm² للكاثود
+
+en: Crystallite diameter
+da: Krystallitdiameter
+ar: قطر البلورات
+
+en: 2.9 nm anode, 2.7 nm cathode
+da: 2.9 nm anode, 2.7 nm katode
+ar: 2.9 nm للأنود، 2.7 nm للكاثود
+
+en: Density
+da: Massefylde
+ar: الكثافة
+
+en: Pt 21.45 g/cm³; IrO₂ 11.7 g/cm³ (not in the paper's table)
+da: Pt 21.45 g/cm³; IrO₂ 11.7 g/cm³ (står ikke i artiklens tabel)
+ar: Pt 21.45 g/cm³؛ IrO₂ 11.7 g/cm³ (ليست في جدول الورقة)
+
+en: Proton concentration
+da: Protonkoncentration
+ar: تركيز البروتونات
+
+en: Proton diffusivity
+da: Protondiffusivitet
+ar: انتشارية البروتونات
+
+en: 1 atm on both sides
+da: 1 atm på begge sider
+ar: 1 atm على الجانبين
+
+en: At 1 A/cm² and {0} °C the model gives {1} V; the five laboratories measured {2} V (Bender et al. 2019), and a single 5 cm² cell gave {3} V (Beigzadeh Arough et al. 2025).
+da: Ved 1 A/cm² og {0} °C giver modellen {1} V; de fem laboratorier målte {2} V (Bender m.fl. 2019), og en enkelt celle på 5 cm² gav {3} V (Beigzadeh Arough m.fl. 2025).
+ar: عند 1 A/cm² و{0} °C يعطي النموذج {1} V؛ وقاست المختبرات الخمسة {2} V (Bender وآخرون 2019)، وأعطت خلية واحدة مساحتها 5 cm² مقدار {3} V (Beigzadeh Arough وآخرون 2025).
+
+en: H₂O(l) → H₂ + ½ O₂,  ΔH° = +285.83 kJ/mol
+da: =
+ar: =
+
+en: cell model and its parameters, validated by the authors at 60 and 80 °C
+da: cellemodellen og dens parametre, valideret af forfatterne ved 60 og 80 °C
+ar: نموذج الخلية ومعاملاته، وقد تحقق منه المؤلفون عند 60 و80 °C
+
+en: temperature term of the reversible voltage, the same one I use in my own PEM model code
+da: temperaturleddet i den reversible spænding, det samme som jeg bruger i min egen PEM-modelkode
+ar: حد درجة الحرارة في الجهد العكوس، وهو نفسه الذي أستخدمه في شيفرة نموذج PEM الخاصة بي
+
+en: cell voltages measured at 1 A/cm² by five laboratories on Nafion N117, shown as markers
+da: cellespændinger målt ved 1 A/cm² af fem laboratorier på Nafion N117, vist som mærker
+ar: جهود خلايا قاستها خمسة مختبرات عند 1 A/cm² على Nafion N117، مبيَّنة كعلامات
+
+en: enthalpy of water splitting, 1.481 V thermoneutral voltage
+da: enthalpien for spaltning af vand, termoneutral spænding 1.481 V
+ar: إنثالبية تفكيك الماء، والجهد المتعادل حراريًا 1.481 V
+
+en: density of iridium oxide in the roughness factor
+da: massefylden af iridiumoxid i ruhedsfaktoren
+ar: كثافة أكسيد الإيريديوم في معامل الخشونة
+
+en: Left out of the model: the concentration (mass transport) term of the source, gas crossover and the balance of plant. The model has 1 atm on both sides; the measured cell of 2026 ran with 30 bar on the hydrogen side. Stack figures multiply one cell by the area and the cell count. The measured markers are from other cells with the same type of membrane and are shown for comparison, not as a validation of this stack.
+da: Udeladt af modellen: kildens led for koncentration (stoftransport), gasovergang og anlæggets hjælpeudstyr. Modellen har 1 atm på begge sider; den målte celle fra 2026 kørte med 30 bar på brintsiden. Tallene for stakken er én celle ganget med areal og antal celler. De målte mærker er fra andre celler med samme type membran og er vist til sammenligning, ikke som en validering af denne stak.
+ar: ما تُرك خارج النموذج: حد التركيز (انتقال الكتلة) في المصدر، وعبور الغاز، والمعدات المساندة للمحطة. في النموذج 1 atm على الجانبين؛ أما الخلية المقيسة عام 2026 فعملت عند 30 bar في جانب الهيدروجين. وأرقام المكدس هي خلية واحدة مضروبة في المساحة وعدد الخلايا. والعلامات المقيسة من خلايا أخرى بالنوع نفسه من الأغشية، وهي للمقارنة لا للتحقق من هذا المكدس.
+
+en: Key papers on PEM electrolysis
+da: Nøgleartikler om PEM-elektrolyse
+ar: أوراق أساسية عن التحليل الكهربائي PEM
+
+en: Key papers on gas crossover
+da: Nøgleartikler om gasovergang
+ar: أوراق أساسية عن عبور الغاز
+
+en: My neural network of a PEM stack
+da: Mit neurale netværk af en PEM-stak
+ar: شبكتي العصبية لمكدس PEM
+
+en: Polygeneration with PEM electrolysis
+da: Polygenerering med PEM-elektrolyse
+ar: التوليد المتعدد مع التحليل الكهربائي PEM
+
+en: Semi-empirical cell model
+da: Halvempirisk cellemodel
+ar: نموذج خلية شبه تجريبي
+
+en: Oxygen partial pressure
+da: Iltens partialtryk
+ar: الضغط الجزئي للأكسجين
+
+en: Membrane parameter λ
+da: Membranparameter λ
+ar: معامل الغشاء λ
+
+en: At this point the losses exceed the Nernst voltage, so the cell delivers no power. Lower the current density.
+da: I dette punkt er tabene større end Nernst-spændingen, så cellen leverer ingen effekt. Sænk strømtætheden.
+ar: عند هذه النقطة تتجاوز الفواقد جهد نرنست، فلا تعطي الخلية قدرة. اخفض كثافة التيار.
+
+en: Power density
+da: Effekttæthed
+ar: كثافة القدرة
+
+en: 0.95 × cell voltage / 1.482 V
+da: 0.95 × cellespænding / 1.482 V
+ar: 0.95 × جهد الخلية / 1.482 V
+
+en: Hydrogen fed
+da: Tilført brint
+ar: الهيدروجين المُغذّى
+
+en: 95% of it reacts
+da: 95% af den reagerer
+ar: يتفاعل منه 95%
+
+en: Water produced
+da: Dannet vand
+ar: الماء الناتج
+
+en: Heat released
+da: Afgivet varme
+ar: الحرارة المنطلقة
+
+en: current × (1.482 V − cell voltage)
+da: strøm × (1.482 V − cellespænding)
+ar: التيار × (1.482 V − جهد الخلية)
+
+en: Unreacted hydrogen
+da: Uomsat brint
+ar: هيدروجين غير متفاعل
+
+en: The model with your inputs, and curves measured on other cells: Nafion 112 at 75 °C, 5 to 25 psig and 30 to 100% humidity
+da: Modellen med dine værdier og kurver målt på andre celler: Nafion 112 ved 75 °C, 5 til 25 psig og 30 til 100% fugtighed
+ar: النموذج بمدخلاتك، ومنحنيات مقيسة على خلايا أخرى: Nafion 112 عند 75 °C، ومن 5 إلى 25 psig، ورطوبة من 30 إلى 100%
+
+en: {0} measured curves
+da: {0} målte kurver
+ar: {0} من المنحنيات المقيسة
+
+en: Cell voltage times current density, for the model and the same measured curves
+da: Cellespænding gange strømtæthed, for modellen og de samme målte kurver
+ar: جهد الخلية مضروبًا في كثافة التيار، للنموذج وللمنحنيات المقيسة نفسها
+
+en: Power density (W/cm²)
+da: Effekttæthed (W/cm²)
+ar: كثافة القدرة (W/cm²)
+
+en: H₂ unreacted
+da: H₂ uomsat
+ar: H₂ غير متفاعل
+
+en: Where the Nernst voltage goes
+da: Hvor Nernst-spændingen bliver af
+ar: أين يذهب جهد نرنست
+
+en: Concentration loss
+da: Koncentrationstab
+ar: فقد التركيز
+
+en: Nernst voltage
+da: Nernst-spænding
+ar: جهد نرنست
+
+en: Coefficients
+da: Koefficienter
+ar: المعاملات
+
+en: Dissolved oxygen
+da: Opløst ilt
+ar: الأكسجين المذاب
+
+en: Dissolved hydrogen
+da: Opløst brint
+ar: الهيدروجين المذاب
+
+en: Membrane resistivity
+da: Membranens resistivitet
+ar: مقاومية الغشاء
+
+en: H₂ + ½ O₂ → H₂O(l),  ΔH° = −285.83 kJ/mol
+da: =
+ar: =
+
+en: the empirical cell model
+da: den empiriske cellemodel
+ar: نموذج الخلية التجريبي
+
+en: enthalpy of water formation
+da: enthalpien for dannelse af vand
+ar: إنثالبية تكوّن الماء
+
+en: the measured curves: 77 conditions of cells with Nafion 112, hydrogen and oxygen, 75 °C and 0.39 mg Pt/cm²
+da: de målte kurver: 77 driftsbetingelser for celler med Nafion 112, brint og ilt, 75 °C og 0.39 mg Pt/cm²
+ar: المنحنيات المقيسة: 77 حالة تشغيل لخلايا بغشاء Nafion 112، هيدروجين وأكسجين، 75 °C و0.39 mg Pt/cm²
+
+en: The coefficients were fitted to one cell, the Ballard Mark IV. The measured curves come from cells with a thinner membrane and other operating conditions, so they show the spread of real cells and do not validate the model. The calculator keeps the active area (50.6 cm²), membrane thickness (178 µm) and limiting current density (1.5 A/cm²) of OPEM's test set and its range for λ, 14 to 23. Other operating points are the model's extrapolation.
+da: Koefficienterne blev tilpasset én celle, Ballard Mark IV. De målte kurver kommer fra celler med en tyndere membran og andre driftsbetingelser, så de viser spredningen for virkelige celler og validerer ikke modellen. Beregneren beholder det aktive areal (50.6 cm²), membrantykkelsen (178 µm) og den begrænsende strømtæthed (1.5 A/cm²) fra OPEM's testsæt og dets interval for λ, 14 til 23. Andre driftspunkter er modellens ekstrapolation.
+ar: لوئمت المعاملات مع خلية واحدة هي Ballard Mark IV. وتأتي المنحنيات المقيسة من خلايا بغشاء أرق وظروف تشغيل أخرى، فهي تُظهر تشتت الخلايا الحقيقية ولا تتحقق من النموذج. تُبقي الحاسبة على المساحة الفعّالة (50.6 cm²) وسمك الغشاء (178 µm) وكثافة التيار الحدية (1.5 A/cm²) من مجموعة اختبار OPEM ومداها لـ λ من 14 إلى 23. ونقاط التشغيل الأخرى استقراء من النموذج.
+
+en: Key papers on fuel cell models
+da: Nøgleartikler om modeller af brændselsceller
+ar: أوراق أساسية عن نماذج خلايا الوقود
+
+en: My PEM fuel cell membrane paper
+da: Min artikel om membraner til PEM-brændselsceller
+ar: ورقتي عن أغشية خلايا الوقود PEM
+
+en: Hydrogen research
+da: Forskning i brint
+ar: أبحاث الهيدروجين
+
+en: Thermal CO₂ splitting with quench
+da: Termisk spaltning af CO₂ med bratkøling
+ar: التفكيك الحراري لـ CO₂ مع التبريد المفاجئ
+
+en: Hot zone
+da: Varm zone
+ar: المنطقة الساخنة
+
+en: Gas temperature
+da: Gastemperatur
+ar: درجة حرارة الغاز
+
+en: Residence time
+da: Opholdstid
+ar: زمن المكوث
+
+en: Cooling
+da: Køling
+ar: التبريد
+
+en: Cooling rate
+da: Kølehastighed
+ar: معدل التبريد
+
+en: CO₂ flow at 25 °C, 1 atm
+da: CO₂-strøm ved 25 °C, 1 atm
+ar: تدفق CO₂ عند 25 °C، 1 atm
+
+en: Conversion after cooling
+da: Omsætning efter køling
+ar: التحويل بعد التبريد
+
+en: {0}% in the hot zone
+da: {0}% i den varme zone
+ar: {0}% في المنطقة الساخنة
+
+en: Energy efficiency
+da: Energieffektivitet
+ar: كفاءة الطاقة
+
+en: {0}% if no CO were lost on cooling
+da: {0}%, hvis der ikke gik CO tabt under kølingen
+ar: {0}% لو لم يُفقد CO عند التبريد
+
+en: Energy per CO molecule
+da: Energi pr. CO-molekyle
+ar: الطاقة لكل جزيء CO
+
+en: Power into the gas
+da: Effekt ind i gassen
+ar: القدرة الداخلة إلى الغاز
+
+en: {0} kJ/L, {1} eV per molecule
+da: {0} kJ/L, {1} eV pr. molekyle
+ar: {0} kJ/L، {1} eV لكل جزيء
+
+en: CO kept through cooling
+da: CO, der bevares gennem kølingen
+ar: CO المحفوظ خلال التبريد
+
+en: of the CO leaving the hot zone
+da: af den CO, der forlader den varme zone
+ar: من CO الخارج من المنطقة الساخنة
+
+en: Equilibrium conversion
+da: Omsætning ved ligevægt
+ar: التحويل عند الاتزان
+
+en: at {0} K and {1} bar
+da: ved {0} K og {1} bar
+ar: عند {0} K و{1} bar
+
+en: Cooling time
+da: Køletid
+ar: زمن التبريد
+
+en: down to 300 K
+da: ned til 300 K
+ar: نزولًا إلى 300 K
+
+en: CO produced
+da: Dannet CO
+ar: CO الناتج
+
+en: Heat into the gas
+da: Varme ind i gassen
+ar: الحرارة الداخلة إلى الغاز
+
+en: CO₂ not converted
+da: Uomsat CO₂
+ar: CO₂ غير المحوَّل
+
+en: Heat given off on cooling
+da: Varme afgivet under kølingen
+ar: الحرارة المنطلقة عند التبريد
+
+en: Conversion against temperature
+da: Omsætning mod temperatur
+ar: التحويل مقابل درجة الحرارة
+
+en: Equilibrium, and the path of this gas as it cools
+da: Ligevægt og denne gas' vej, mens den køles
+ar: الاتزان، ومسار هذا الغاز أثناء تبريده
+
+en: Gas temperature (K)
+da: Gastemperatur (K)
+ar: درجة حرارة الغاز (K)
+
+en: Equilibrium
+da: Ligevægt
+ar: الاتزان
+
+en: This gas while cooling
+da: Denne gas under kølingen
+ar: هذا الغاز أثناء التبريد
+
+en: hot zone {0}%
+da: varm zone {0}%
+ar: المنطقة الساخنة {0}%
+
+en: after cooling {0}%
+da: efter køling {0}%
+ar: بعد التبريد {0}%
+
+en: Energy efficiency against temperature
+da: Energieffektivitet mod temperatur
+ar: كفاءة الطاقة مقابل درجة الحرارة
+
+en: Share of the heat put into the gas that ends up stored in CO, for your residence time and cooling rate
+da: Andel af den varme, der tilføres gassen, som ender lagret i CO, ved din opholdstid og kølehastighed
+ar: حصة الحرارة المُدخلة إلى الغاز التي تنتهي مخزَّنة في CO، عند زمن المكوث ومعدل التبريد لديك
+
+en: No CO lost on cooling
+da: Ingen CO tabt under kølingen
+ar: بلا فقد لـ CO عند التبريد
+
+en: With your cooling
+da: Med din køling
+ar: مع تبريدك
+
+en: Your point among published results
+da: Dit punkt blandt offentliggjorte resultater
+ar: نقطتك بين النتائج المنشورة
+
+en: Energy efficiency against conversion: {0} results of microwave plasmas from the PIONEER database, and thermal splitting at {1} bar without loss on cooling. Both scales are logarithmic
+da: Energieffektivitet mod omsætning: {0} resultater af mikrobølgeplasmaer fra PIONEER-databasen og termisk spaltning ved {1} bar uden tab under køling. Begge skalaer er logaritmiske
+ar: كفاءة الطاقة مقابل التحويل: {0} من نتائج بلازما الميكروويف من قاعدة بيانات PIONEER، والتفكيك الحراري عند {1} bar بلا فقد عند التبريد. كلا المقياسين لوغاريتمي
+
+en: Thermal splitting, no CO lost
+da: Termisk spaltning, ingen CO tabt
+ar: التفكيك الحراري، بلا فقد لـ CO
+
+en: Measured efficiency against pressure
+da: Målt effektivitet mod tryk
+ar: الكفاءة المقيسة مقابل الضغط
+
+en: Measured at {0} L/min
+da: Målt ved {0} L/min
+ar: مقيس عند {0} L/min
+
+en: Measured at the other flows
+da: Målt ved de andre gasstrømme
+ar: مقيس عند التدفقات الأخرى
+
+en: Net reaction
+da: Nettoreaktion
+ar: التفاعل الصافي
+
+en: Recombination
+da: Rekombination
+ar: إعادة الاتحاد
+
+en: Exchange
+da: Udveksling
+ar: التبادل
+
+en: Oxygen atoms
+da: Iltatomer
+ar: ذرات الأكسجين
+
+en: Equilibrium constant
+da: Ligevægtskonstant
+ar: ثابت الاتزان
+
+en: Kp of CO₂ ⇌ CO + ½ O₂ from the NASA polynomials
+da: Kp for CO₂ ⇌ CO + ½ O₂ fra NASA-polynomierne
+ar: Kp للتفاعل CO₂ ⇌ CO + ½ O₂ من كثيرات حدود NASA
+
+en: η = χ · ΔH° / (heat put into the gas per mol CO₂)
+da: η = χ · ΔH° / (varme tilført gassen pr. mol CO₂)
+ar: η = χ · ΔH° / (الحرارة المُدخلة إلى الغاز لكل mol CO₂)
+
+en: Specific energy input
+da: Specifik energitilførsel
+ar: الطاقة النوعية المُدخلة
+
+en: 1 kJ/L = 0.254 eV per molecule (24.5 L/mol)
+da: 1 kJ/L = 0.254 eV pr. molekyle (24.5 L/mol)
+ar: 1 kJ/L = 0.254 eV لكل جزيء (24.5 L/mol)
+
+en: Rate constants use cm³, mol, s and cal, with R = 1.9872 cal/(mol·K). Reverse rates follow from the equilibrium constants.
+da: Hastighedskonstanterne bruger cm³, mol, s og cal, med R = 1.9872 cal/(mol·K). De modsatte hastigheder følger af ligevægtskonstanterne.
+ar: تستخدم ثوابت السرعة cm³ وmol وs وcal، مع R = 1.9872 cal/(mol·K). وتنتج السرعات العكسية من ثوابت الاتزان.
+
+en: Check against the thermal benchmark of the review: at 2000 K the model gives 1.5% conversion and 4.5% efficiency (review: 1.5% and 4.4%); at 3500 K it gives 80% and 47% (review: 80% and 47%).
+da: Kontrol mod oversigtsartiklens termiske sammenligning: ved 2000 K giver modellen 1.5% omsætning og 4.5% effektivitet (oversigtsartiklen: 1.5% og 4.4%); ved 3500 K giver den 80% og 47% (oversigtsartiklen: 80% og 47%).
+ar: تحقق مقابل المرجع الحراري في المراجعة: عند 2000 K يعطي النموذج تحويلًا 1.5% وكفاءة 4.5% (المراجعة: 1.5% و4.4%)؛ وعند 3500 K يعطي 80% و47% (المراجعة: 80% و47%).
+
+en: Measured series: conversion from mass spectrometry of the effluent, efficiency as the authors give it. Highest values: 43.6% conversion at 2.8 L/min and 0.12 bar, 40.3% efficiency at 14 L/min and 0.39 bar. Their flows count at 0 °C: 1 L/min there is 1.09 L/min at 25 °C.
+da: Målte serier: omsætning fra massespektrometri af udløbsgassen, effektivitet som forfatterne angiver den. Højeste værdier: 43.6% omsætning ved 2.8 L/min og 0.12 bar, 40.3% effektivitet ved 14 L/min og 0.39 bar. Deres gasstrømme gælder ved 0 °C: 1 L/min dér er 1.09 L/min ved 25 °C.
+ar: سلاسل مقيسة: التحويل من مطياف كتلة الغاز الخارج، والكفاءة كما يعطيها المؤلفون. أعلى القيم: تحويل 43.6% عند 2.8 L/min و0.12 bar، وكفاءة 40.3% عند 14 L/min و0.39 bar. تُحسب تدفقاتهم عند 0 °C: كل 1 L/min هناك يساوي 1.09 L/min عند 25 °C.
+
+en: Dissociation
+da: Dissociation
+ar: التفكك
+
+en: Net
+da: Netto
+ar: الصافي
+
+en: the thermal CO₂ reaction set (supporting information, table S.T1) and the idea of quenching after the plasma
+da: det termiske reaktionssæt for CO₂ (supplerende materiale, tabel S.T1) og ideen om bratkøling efter plasmaet
+ar: مجموعة التفاعلات الحرارية لـ CO₂ (المعلومات الداعمة، الجدول S.T1) وفكرة التبريد المفاجئ بعد البلازما
+
+en: rate parameters of the three reactions
+da: hastighedsparametre for de tre reaktioner
+ar: معاملات السرعة للتفاعلات الثلاثة
+
+en: enthalpy, entropy and equilibrium constants of CO₂, CO, O and O₂
+da: enthalpi, entropi og ligevægtskonstanter for CO₂, CO, O og O₂
+ar: الإنثالبية والإنتروبيا وثوابت الاتزان لـ CO₂ وCO وO وO₂
+
+en: definitions of specific energy input and energy efficiency, the thermal benchmark and the 60% target
+da: definitioner af specifik energitilførsel og energieffektivitet, den termiske sammenligning og målet på 60%
+ar: تعريفا الطاقة النوعية المُدخلة وكفاءة الطاقة، والمرجع الحراري، وهدف 60%
+
+en: the published results of microwave plasmas
+da: de offentliggjorte resultater af mikrobølgeplasmaer
+ar: النتائج المنشورة لبلازما الميكروويف
+
+en: measured efficiency and conversion against pressure, seven flows at 950 W
+da: målt effektivitet og omsætning mod tryk, syv gasstrømme ved 950 W
+ar: الكفاءة والتحويل المقيسان مقابل الضغط، سبعة تدفقات عند 950 W
+
+en: Thermal chemistry only, in plug flow: a uniform hot zone, then a linear cooling ramp to 300 K. Not in the model: electron-impact and vibrational kinetics, temperature profiles across the tube, mixing with cold gas, heat recovery and the efficiency of the microwave source. The fourth reaction of the source table, with atomic carbon, is left out.
+da: Kun termisk kemi, i stempelstrømning: en ensartet varm zone og derefter en lineær køling til 300 K. Ikke med i modellen: elektronstød og vibrationskinetik, temperaturprofiler på tværs af røret, opblanding med kold gas, varmegenvinding og mikrobølgekildens virkningsgrad. Den fjerde reaktion i kildens tabel, med atomart kulstof, er udeladt.
+ar: كيمياء حرارية فقط، في جريان كتلي: منطقة ساخنة منتظمة، ثم تبريد خطي إلى 300 K. ليس في النموذج: حركية صدم الإلكترونات والاهتزاز، وتوزيع درجة الحرارة عبر الأنبوب، والاختلاط بغاز بارد، واسترجاع الحرارة، وكفاءة مصدر الميكروويف. والتفاعل الرابع في جدول المصدر، وفيه كربون ذري، متروك.
+
+en: Chart of published CO₂ plasma results
+da: Diagram over offentliggjorte resultater af CO₂-plasma
+ar: مخطط النتائج المنشورة لبلازما CO₂
+
+en: Key papers on microwave plasma
+da: Nøgleartikler om mikrobølgeplasma
+ar: أوراق أساسية عن بلازما الميكروويف
+
+en: Three-pass microwave reactor CAD
+da: CAD: mikrobølgereaktor med tre passager
+ar: CAD: مفاعل ميكروويف بثلاثة ممرات
+
+en: 2.45 GHz torch CAD
+da: CAD: 2.45 GHz-fakkel
+ar: CAD: مشعل 2.45 GHz
+
+en: Process metrics
+da: Nøgletal for processen
+ar: مقاييس العملية
+
+en: Operation
+da: Drift
+ar: التشغيل
+
+en: Plasma power
+da: Plasmaeffekt
+ar: قدرة البلازما
+
+en: Reactor
+da: Reaktor
+ar: المفاعل
+
+en: Geometry
+da: Geometri
+ar: الشكل الهندسي
+
+en: Planar blades
+da: Plane blade
+ar: شفرات مستوية
+
+en: Vortex plasmatron
+da: Vortex-plasmatron
+ar: بلازماترون دوّامي
+
+en: Conversion of the gas in the arc
+da: Omsætning af gassen i lysbuen
+ar: تحويل الغاز في القوس
+
+en: This point would store more energy in CO than the plasma supplies. Lower the conversion or raise the power.
+da: Dette punkt ville lagre mere energi i CO, end plasmaet leverer. Sænk omsætningen, eller hæv effekten.
+ar: ستخزّن هذه النقطة في CO طاقة أكثر مما تعطيه البلازما. اخفض التحويل أو ارفع القدرة.
+
+en: Overall CO₂ conversion
+da: Samlet omsætning af CO₂
+ar: التحويل الكلي لـ CO₂
+
+en: {0}% of the gas passes the arc
+da: {0}% af gassen passerer lysbuen
+ar: يمر {0}% من الغاز عبر القوس
+
+en: {0} eV per molecule
+da: {0} eV pr. molekyle
+ar: {0} eV لكل جزيء
+
+en: Conversion ceiling
+da: Loft for omsætningen
+ar: سقف التحويل
+
+en: if all gas in the arc converts
+da: hvis al gas i lysbuen omsættes
+ar: إذا تحوّل كل الغاز في القوس
+
+en: Gas through the arc
+da: Gas gennem lysbuen
+ar: الغاز المار عبر القوس
+
+en: Energy efficiency against conversion
+da: Energieffektivitet mod omsætning
+ar: كفاءة الطاقة مقابل التحويل
+
+en: At {0} kJ/L, the efficiency rises in a straight line with conversion
+da: Ved {0} kJ/L stiger effektiviteten i en ret linje med omsætningen
+ar: عند {0} kJ/L ترتفع الكفاءة في خط مستقيم مع التحويل
+
+en: Overall CO₂ conversion (%)
+da: Samlet omsætning af CO₂ (%)
+ar: التحويل الكلي لـ CO₂ (%)
+
+en: This power and flow
+da: Denne effekt og gasstrøm
+ar: هذه القدرة وهذا التدفق
+
+en: Gas through the arc, {0}%
+da: Gas gennem lysbuen, {0}%
+ar: الغاز المار عبر القوس، {0}%
+
+en: Most results, review of 2017
+da: De fleste resultater, oversigtsartikel fra 2017
+ar: معظم النتائج، مراجعة عام 2017
+
+en: Overall conversion
+da: Samlet omsætning
+ar: التحويل الكلي
+
+en: χ = (share of gas in the arc) × (conversion in the arc)
+da: χ = (andel af gas i lysbuen) × (omsætning i lysbuen)
+ar: χ = (حصة الغاز في القوس) × (التحويل في القوس)
+
+en: SEI (kJ/L) = power (kW) / flow (L/min) × 60
+da: SEI (kJ/L) = effekt (kW) / gasstrøm (L/min) × 60
+ar: SEI (kJ/L) = القدرة (kW) / التدفق (L/min) × 60
+
+en: SEI (eV per molecule) = SEI (kJ/L) × 0.254
+da: SEI (eV pr. molekyle) = SEI (kJ/L) × 0.254
+ar: SEI (eV لكل جزيء) = SEI (kJ/L) × 0.254
+
+en: η = χ · ΔH°(298 K) / SEI,  ΔH° = 283 kJ/mol
+da: =
+ar: =
+
+en: Energy cost
+da: Energiomkostning
+ar: تكلفة الطاقة
+
+en: EC = SEI / χ
+da: =
+ar: =
+
+en: CO₂ → CO + ½ O₂,  ΔH°(298 K) = +283 kJ/mol
+da: =
+ar: =
+
+en: the published results of gliding arcs
+da: de offentliggjorte resultater af glidende lysbuer
+ar: النتائج المنشورة للقوس المنزلق
+
+en: The calculator does not predict the conversion inside the arc; you set it. The review reports that electron-impact dissociation of vibrationally excited CO₂ dominates there and that recombination of CO with O limits the conversion, which takes a plasma-kinetics model.
+da: Beregneren forudsiger ikke omsætningen inde i lysbuen; den vælger du. Oversigtsartiklen angiver, at elektronstød på vibrationelt exciteret CO₂ dominerer dér, og at rekombination af CO med O begrænser omsætningen, hvilket kræver en plasmakinetisk model.
+ar: لا تتنبأ الحاسبة بالتحويل داخل القوس؛ أنت من يضبطه. وتذكر المراجعة أن التفكك بصدم الإلكترونات لجزيئات CO₂ المثارة اهتزازيًا هو السائد هناك، وأن إعادة اتحاد CO مع O تحدّ من التحويل، وهذا يحتاج إلى نموذج لحركية البلازما.
+
+en: Key papers on gliding arcs
+da: Nøgleartikler om glidende lysbuer
+ar: أوراق أساسية عن القوس المنزلق
+
+en: Reverse-vortex gliding arc head CAD
+da: CAD: hoved til glidende lysbue med omvendt hvirvel
+ar: CAD: رأس قوس منزلق بدوّامة عكسية
+
+en: Five-node plasmatron CAD
+da: CAD: plasmatron med fem knudepunkter
+ar: CAD: بلازماترون بخمس عقد
+
+en: Planar gliding arc reactor CAD
+da: CAD: plan reaktor med glidende lysbue
+ar: CAD: مفاعل قوس منزلق مستوٍ
+
+en: Rapid cooling and heat recovery project
+da: Projekt om hurtig køling og varmegenvinding
+ar: مشروع التبريد السريع واسترجاع الحرارة
+
+en: Reduced field and ammonia loop
+da: Reduceret felt og ammoniakkredsløb
+ar: المجال المختزل وحلقة الأمونيا
+
+en: Discharge gap
+da: Udladningsspalte
+ar: فجوة التفريغ
+
+en: Voltage across the gas gap
+da: Spænding over gasspalten
+ar: الجهد عبر فجوة الغاز
+
+en: Gap width
+da: Spaltens bredde
+ar: عرض الفجوة
+
+en: Plasma ammonia loop
+da: Ammoniakkredsløb med plasma
+ar: حلقة الأمونيا بالبلازما
+
+en: Feed, H₂ : N₂ = 3 : 1
+da: Tilførsel, H₂ : N₂ = 3 : 1
+ar: التغذية، H₂ : N₂ = 3 : 1
+
+en: Single-pass conversion
+da: Omsætning pr. passage
+ar: التحويل في المرور الواحد
+
+en: Reduced field E/N
+da: Reduceret felt E/N
+ar: المجال المختزل E/N
+
+en: Energy per kg ammonia
+da: Energi pr. kg ammoniak
+ar: الطاقة لكل kg من الأمونيا
+
+en: {0} times its heating value
+da: {0} gange dets brændværdi
+ar: {0} ضعف قيمتها الحرارية
+
+en: Electric field
+da: Elektrisk felt
+ar: المجال الكهربائي
+
+en: Gas number density
+da: Gassens taltæthed
+ar: الكثافة العددية للغاز
+
+en: Recycle ratio
+da: Recirkulationsforhold
+ar: نسبة إعادة التدوير
+
+en: unconverted gas per converted gas
+da: uomsat gas pr. omsat gas
+ar: الغاز غير المحوَّل لكل غاز محوَّل
+
+en: Hydrogen bound
+da: Bundet brint
+ar: الهيدروجين المرتبط
+
+en: 0.178 kg per kg ammonia
+da: 0.178 kg pr. kg ammoniak
+ar: 0.178 kg لكل kg من الأمونيا
+
+en: Hydrogen in the feed
+da: Brint i tilførslen
+ar: الهيدروجين في التغذية
+
+en: Nitrogen in the feed
+da: Kvælstof i tilførslen
+ar: النيتروجين في التغذية
+
+en: Unconverted gas to recycle
+da: Uomsat gas til recirkulation
+ar: غاز غير محوَّل إلى إعادة التدوير
+
+en: Reduced field in the gap
+da: Reduceret felt i spalten
+ar: المجال المختزل في الفجوة
+
+en: To recycle
+da: Til recirkulation
+ar: إلى إعادة التدوير
+
+en: Plasma energy per kg of ammonia
+da: Plasmaenergi pr. kg ammoniak
+ar: طاقة البلازما لكل kg من الأمونيا
+
+en: The line: your {0} kJ/L at any conversion. Marks: {1} published results from a review of 2023. Both scales are logarithmic
+da: Linjen: dine {0} kJ/L ved enhver omsætning. Mærker: {1} offentliggjorte resultater fra en oversigtsartikel fra 2023. Begge skalaer er logaritmiske
+ar: الخط: قيمتك {0} kJ/L عند أي تحويل. العلامات: {1} من النتائج المنشورة من مراجعة عام 2023. كلا المقياسين لوغاريتمي
+
+en: Conversion, or ammonia yield (%)
+da: Omsætning eller ammoniakudbytte (%)
+ar: التحويل، أو مردود الأمونيا (%)
+
+en: Energy (kWh/kg NH₃)
+da: Energi (kWh/kg NH₃)
+ar: الطاقة (kWh/kg NH₃)
+
+en: At your energy input
+da: Ved din energitilførsel
+ar: عند طاقتك المُدخلة
+
+en: Published, with a catalyst or packing
+da: Offentliggjort, med katalysator eller pakning
+ar: منشورة، مع محفّز أو حشوة
+
+en: Published results (Hosseini 2023, table 1)
+da: Offentliggjorte resultater (Hosseini 2023, tabel 1)
+ar: نتائج منشورة (Hosseini 2023، الجدول 1)
+
+en: {0}% yield, {1} kWh/kg
+da: {0}% udbytte, {1} kWh/kg
+ar: مردود {0}%، {1} kWh/kg
+
+en: Heating value of ammonia, 5.17 kWh/kg
+da: Ammoniaks brændværdi, 5.17 kWh/kg
+ar: القيمة الحرارية للأمونيا، 5.17 kWh/kg
+
+en: Measured energy against energy input
+da: Målt energi mod energitilførsel
+ar: الطاقة المقيسة مقابل الطاقة المُدخلة
+
+en: {0} measurements from three open datasets, all at 40 mL/min with one part nitrogen to three parts hydrogen. The line: your {1}% conversion. The vertical scale is logarithmic
+da: {0} målinger fra tre åbne datasæt, alle ved 40 mL/min med én del kvælstof til tre dele brint. Linjen: din omsætning på {1}%. Den lodrette skala er logaritmisk
+ar: {0} من القياسات من ثلاث مجموعات بيانات مفتوحة، كلها عند 40 mL/min بجزء نيتروجين واحد إلى ثلاثة أجزاء هيدروجين. الخط: تحويلك {1}%. المقياس الرأسي لوغاريتمي
+
+en: Specific energy input (kJ/L)
+da: Specifik energitilførsel (kJ/L)
+ar: الطاقة النوعية المُدخلة (kJ/L)
+
+en: At your conversion
+da: Ved din omsætning
+ar: عند تحويلك
+
+en: Measured, plasma only
+da: Målt, kun plasma
+ar: مقيس، بلازما فقط
+
+en: Measured, with a catalyst
+da: Målt, med katalysator
+ar: مقيس، مع محفّز
+
+en: Measured results of three open datasets
+da: Målte resultater fra tre åbne datasæt
+ar: نتائج مقيسة من ثلاث مجموعات بيانات مفتوحة
+
+en: Number density
+da: Taltæthed
+ar: الكثافة العددية
+
+en: Reduced field
+da: Reduceret felt
+ar: المجال المختزل
+
+en: E/N in townsend,  1 Td = 10⁻²¹ V·m²
+da: E/N i townsend,  1 Td = 10⁻²¹ V·m²
+ar: E/N بوحدة townsend،  1 Td = 10⁻²¹ V·m²
+
+en: P (kW) = SEI (kJ/L) × feed (L/min) / 60
+da: P (kW) = SEI (kJ/L) × tilførsel (L/min) / 60
+ar: P (kW) = SEI (kJ/L) × التغذية (L/min) / 60
+
+en: My toolkit asks for the voltage across the gas gap, not the supply voltage: the dielectric barriers take part of it.
+da: Mit værktøj beder om spændingen over gasspalten, ikke forsyningsspændingen: de dielektriske barrierer tager en del af den.
+ar: تطلب أداتي الجهد عبر فجوة الغاز، لا جهد المصدر: فالحواجز العازلة تأخذ جزءًا منه.
+
+en: Design basis in my code: 24,904 NL/min feed, 10% single-pass conversion and 15 kJ/L, which gives 56.8 kg/h of ammonia at 109.7 kWh/kg. These are the inputs of the study, not measured values.
+da: Designgrundlag i min kode: 24,904 NL/min tilførsel, 10% omsætning pr. passage og 15 kJ/L, hvilket giver 56.8 kg/h ammoniak ved 109.7 kWh/kg. Det er studiets forudsætninger, ikke målte værdier.
+ar: أساس التصميم في شيفرتي: تغذية 24,904 NL/min، وتحويل 10% في المرور الواحد، و15 kJ/L، ما يعطي 56.8 kg/h من الأمونيا عند 109.7 kWh/kg. هذه مدخلات الدراسة، لا قيم مقيسة.
+
+en: Published results: from table 1 of the review, the rows that name a yield and whose energy yield and energy cost agree. The best of them, 35.7 g/kWh, is 28 kWh per kg. Measured results: energy from the ammonia concentration, the flow and the plasma power, with 24.5 L/mol, the formula of the papers.
+da: Offentliggjorte resultater: fra tabel 1 i oversigtsartiklen, de rækker, der angiver et udbytte, og hvor energiudbytte og energiomkostning stemmer overens. Det bedste af dem, 35.7 g/kWh, er 28 kWh pr. kg. Målte resultater: energien fra ammoniakkoncentrationen, gasstrømmen og plasmaeffekten, med 24.5 L/mol, artiklernes formel.
+ar: النتائج المنشورة: من الجدول 1 في المراجعة، الصفوف التي تذكر مردودًا ويتفق فيها مردود الطاقة مع تكلفتها. وأفضلها، 35.7 g/kWh، يساوي 28 kWh لكل kg. النتائج المقيسة: الطاقة من تركيز الأمونيا والتدفق وقدرة البلازما، مع 24.5 L/mol، وهي صيغة الأوراق.
+
+en: equations of the discharge gap
+da: ligninger for udladningsspalten
+ar: معادلات فجوة التفريغ
+
+en: design basis and balance of the ammonia loop, and the heating value of ammonia used in it
+da: designgrundlag og balance for ammoniakkredsløbet og den brændværdi for ammoniak, der bruges i det
+ar: أساس التصميم وموازنة حلقة الأمونيا، والقيمة الحرارية للأمونيا المستخدمة فيها
+
+en: the published study this loop belongs to
+da: det offentliggjorte studie, som kredsløbet hører til
+ar: الدراسة المنشورة التي تنتمي إليها هذه الحلقة
+
+en: twelve published results with catalysts or packings
+da: tolv offentliggjorte resultater med katalysatorer eller pakninger
+ar: اثنتا عشرة نتيجة منشورة مع محفّزات أو حشوات
+
+en: twelve measurements with plasma only at 1, 2 and 3 bar
+da: tolv målinger med plasma alene ved 1, 2 og 3 bar
+ar: اثنا عشر قياسًا بالبلازما وحدها عند 1 و2 و3 bar
+
+en: twenty measurements with nickel foam electrodes
+da: tyve målinger med elektroder af nikkelskum
+ar: عشرون قياسًا بأقطاب من رغوة النيكل
+
+en: 24 measurements, with porous supports, with nickel oxide on them and with plasma only
+da: 24 målinger, med porøse bærere, med nikkeloxid på dem og med plasma alene
+ar: 24 قياسًا، مع دعامات مسامية، ومع أكسيد النيكل عليها، وبالبلازما وحدها
+
+en: Conversion and specific energy input are inputs, not predictions. The loop is a mass and energy balance; the plasma chemistry itself is not modelled here.
+da: Omsætning og specifik energitilførsel er værdier, du vælger, ikke forudsigelser. Kredsløbet er en masse- og energibalance; selve plasmakemien er ikke modelleret her.
+ar: التحويل والطاقة النوعية المُدخلة مدخلات، لا تنبؤات. الحلقة موازنة كتلة وطاقة؛ أما كيمياء البلازما نفسها فليست منمذجة هنا.
+
+en: Key papers on ammonia with plasma
+da: Nøgleartikler om ammoniak med plasma
+ar: أوراق أساسية عن الأمونيا بالبلازما
+
+en: Key papers on barrier discharges
+da: Nøgleartikler om barriereudladninger
+ar: أوراق أساسية عن التفريغ بحاجز
+
+en: Tubular DBD reactor CAD
+da: CAD: rørformet DBD-reaktor
+ar: CAD: مفاعل DBD أنبوبي
+
+en: 18-cell DBD module CAD
+da: CAD: DBD-modul med 18 celler
+ar: CAD: وحدة DBD من 18 خلية
+
+en: From a voltage knob to real experimental factors
+da: Fra en spændingsknap til virkelige forsøgsfaktorer
+ar: من مقبض الجهد إلى عوامل تجريبية حقيقية
+
+en: Design of 2001, 20% MEA (Rochelle 2009)
+da: Design fra 2001, 20% MEA (Rochelle 2009)
+ar: تصميم 2001، 20% MEA (Rochelle 2009)
+
+en: Design of 2006, 30% MEA (Rochelle 2009)
+da: Design fra 2006, 30% MEA (Rochelle 2009)
+ar: تصميم 2006، 30% MEA (Rochelle 2009)
+
+en: Concentrated piperazine, stripper at 150 °C (Rochelle 2009)
+da: Koncentreret piperazin, stripper ved 150 °C (Rochelle 2009)
+ar: بيبرازين مركّز، برج النزع عند 150 °C (Rochelle 2009)
+
+en: Theoretical minimum with compression to 150 bar (Rochelle 2009)
+da: Teoretisk minimum med kompression til 150 bar (Rochelle 2009)
+ar: الحد الأدنى النظري مع الضغط إلى 150 bar (Rochelle 2009)
+
+en: Thermodynamic minimum
+da: Termodynamisk minimum
+ar: الحد الأدنى الثرموديناميكي
+
+en: Gas
+da: Gas
+ar: الغاز
+
+en: CO₂ in the feed gas
+da: CO₂ i fødegassen
+ar: CO₂ في غاز التغذية
+
+en: Feed gas flow
+da: Strøm af fødegas
+ar: تدفق غاز التغذية
+
+en: Separation
+da: Udskillelse
+ar: الفصل
+
+en: Share of the CO₂ captured
+da: Andel af CO₂, der fanges
+ar: حصة CO₂ المحتجَزة
+
+en: Purity of the CO₂ product
+da: Renhed af CO₂-produktet
+ar: نقاوة منتج CO₂
+
+en: Minimum work
+da: Mindste arbejde
+ar: الشغل الأدنى
+
+en: Per tonne of CO₂
+da: Pr. ton CO₂
+ar: لكل طن من CO₂
+
+en: CO₂ captured
+da: Fanget CO₂
+ar: CO₂ المحتجَز
+
+en: Minimum power
+da: Mindste effekt
+ar: القدرة الدنيا
+
+en: CO₂ in the treated gas
+da: CO₂ i den rensede gas
+ar: CO₂ في الغاز المعالَج
+
+en: CO₂ product stream
+da: CO₂-produktstrøm
+ar: تيار منتج CO₂
+
+en: Feed gas
+da: Fødegas
+ar: غاز التغذية
+
+en: CO₂ in the feed
+da: CO₂ i tilførslen
+ar: CO₂ في التغذية
+
+en: Work, at least
+da: Arbejde, mindst
+ar: الشغل، على الأقل
+
+en: The rest of the feed gas is drawn as nitrogen. The numbers of molecules follow the molar flows; sizes and speeds are not to scale.
+da: Resten af fødegassen er tegnet som kvælstof. Antallet af molekyler følger de molære strømme; størrelser og hastigheder er ikke i skala.
+ar: رُسم باقي غاز التغذية كنيتروجين. أعداد الجزيئات تتبع التدفقات المولية؛ والأحجام والسرعات غير مرسومة بمقياس.
+
+en: Treated gas
+da: Renset gas
+ar: الغاز المعالَج
+
+en: Minimum work and published designs
+da: Mindste arbejde og offentliggjorte design
+ar: الشغل الأدنى والتصاميم المنشورة
+
+en: Line: the minimum at {0}% capture, {1}% purity and {2} °C. Both scales are logarithmic
+da: Linje: minimum ved {0}% fangst, {1}% renhed og {2} °C. Begge skalaer er logaritmiske
+ar: الخط: الحد الأدنى عند احتجاز {0}% ونقاوة {1}% و{2} °C. كلا المقياسين لوغاريتمي
+
+en: Work (kJ/mol CO₂)
+da: Arbejde (kJ/mol CO₂)
+ar: الشغل (kJ/mol CO₂)
+
+en: Amine scrubbing of coal flue gas, with compression
+da: Aminvask af røggas fra kul, med kompression
+ar: غسل غاز مداخن الفحم بالأمينات، مع الضغط
+
+en: Estimate for capture from air
+da: Skøn for fangst fra luft
+ar: تقدير الاحتجاز من الهواء
+
+en: Air capture at 5% second-law efficiency (House et al. 2011)
+da: Fangst fra luft ved 5% virkningsgrad efter 2. hovedsætning (House m.fl. 2011)
+ar: الاحتجاز من الهواء بكفاءة 5% وفق القانون الثاني (House وآخرون 2011)
+
+en: Streams
+da: Strømme
+ar: التيارات
+
+en: y(B) = y (1 − capture) / n(B)
+da: y(B) = y (1 − fangst) / n(B)
+ar: y(B) = y (1 − الاحتجاز) / n(B)
+
+en: Check against the paper: from 400 ppm down to 200 ppm at 99% purity the formula gives 20.0 kJ/mol; the paper reports about 20 kJ/mol.
+da: Kontrol mod artiklen: fra 400 ppm ned til 200 ppm ved 99% renhed giver formlen 20.0 kJ/mol; artiklen angiver cirka 20 kJ/mol.
+ar: تحقق مقابل الورقة: من 400 ppm نزولًا إلى 200 ppm عند نقاوة 99% تعطي الصيغة 20.0 kJ/mol؛ وتذكر الورقة نحو 20 kJ/mol.
+
+en: The published designs are given in MWh per tonne of CO₂ and include compression to 150 bar: 0.51 (2001, 20% MEA), 0.37 (2006, 30% MEA) and 0.24 (concentrated piperazine), against a theoretical minimum of 0.11. 1 MWh/t is 158 kJ/mol. They stand at 12% CO₂, the paper's value for coal flue gas.
+da: De offentliggjorte design er angivet i MWh pr. ton CO₂ og omfatter kompression til 150 bar: 0.51 (2001, 20% MEA), 0.37 (2006, 30% MEA) og 0.24 (koncentreret piperazin) mod et teoretisk minimum på 0.11. 1 MWh/t er 158 kJ/mol. De står ved 12% CO₂, artiklens værdi for røggas fra kul.
+ar: أُعطيت التصاميم المنشورة بوحدة MWh لكل طن من CO₂ وتشمل الضغط إلى 150 bar: 0.51 (2001، 20% MEA)، و0.37 (2006، 30% MEA)، و0.24 (بيبرازين مركّز)، مقابل حد أدنى نظري 0.11. و1 MWh/t يساوي 158 kJ/mol. وُضعت عند 12% CO₂، وهي قيمة الورقة لغاز مداخن الفحم.
+
+en: Amine, step 1
+da: Amin, trin 1
+ar: الأمين، الخطوة 1
+
+en: CO₂ + R₂NH ⇌ R₂NH⁺COO⁻  (zwitterion)
+da: =
+ar: =
+
+en: Amine, step 2
+da: Amin, trin 2
+ar: الأمين، الخطوة 2
+
+en: R₂NH⁺COO⁻ + B ⇌ R₂NCOO⁻ + BH⁺  (a base B takes the proton)
+da: R₂NH⁺COO⁻ + B ⇌ R₂NCOO⁻ + BH⁺  (en base B optager protonen)
+ar: R₂NH⁺COO⁻ + B ⇌ R₂NCOO⁻ + BH⁺  (تأخذ قاعدة B البروتون)
+
+en: the minimum-work equation for one feed split into two ideal product streams, the check value, and the estimate of 400 kJ/mol for capture from air
+da: ligningen for det mindste arbejde, når én tilførsel deles i to ideelle produktstrømme, kontrolværdien og skønnet på 400 kJ/mol for fangst fra luft
+ar: معادلة الشغل الأدنى لتغذية واحدة تُفصل إلى تيارَي منتج مثاليين، وقيمة التحقق، وتقدير 400 kJ/mol للاحتجاز من الهواء
+
+en: energy use of amine scrubbing designs
+da: energiforbruget i design til aminvask
+ar: استهلاك الطاقة في تصاميم الغسل بالأمينات
+
+en: the zwitterion mechanism for CO₂ with primary and secondary amines
+da: zwitterion-mekanismen for CO₂ med primære og sekundære aminer
+ar: آلية zwitterion لـ CO₂ مع الأمينات الأولية والثانوية
+
+en: The line is a lower bound, not the energy use of a real process, and it does not include compression. Absorber kinetics are not modelled: the reactions are shown for the mechanism only, and no rate constant is used.
+da: Linjen er en nedre grænse, ikke energiforbruget i en virkelig proces, og den omfatter ikke kompression. Absorberens kinetik er ikke modelleret: reaktionerne er kun vist for mekanismens skyld, og der bruges ingen hastighedskonstant.
+ar: الخط حد أدنى، لا استهلاك الطاقة في عملية حقيقية، ولا يشمل الضغط. ولا تُنمذج حركية برج الامتصاص: فالتفاعلات معروضة لبيان الآلية فقط، ولا يُستخدم أي ثابت سرعة.
+
+en: Key papers on CO₂ capture with amines
+da: Nøgleartikler om CO₂-fangst med aminer
+ar: أوراق أساسية عن احتجاز CO₂ بالأمينات
+
+en: CO₂ research
+da: Forskning i CO₂
+ar: أبحاث CO₂
+
+en: Data table
+da: Datatabel
+ar: جدول البيانات
+
+en: Your operating point
+da: Dit driftspunkt
+ar: نقطة تشغيلك
+
+en: measured, {0} curve{1}
+da: målt, {0## kurve|# kurver}
+ar: مقيس، {0#منحنى واحد|منحنيان|# منحنيات|# منحنى}
+
+en: published result{0}
+da: offentliggjort resultat{0}
+ar: نتيجة منشورة{0}
+
+en: No line at this value
+da: Ingen linje ved denne værdi
+ar: لا يوجد خط عند هذه القيمة
+
+en: Measured, lowest
+da: Målt, laveste
+ar: المقيس، الأدنى
+
+en: Measured, highest
+da: Målt, højeste
+ar: المقيس، الأعلى
+
+en: Measured curves
+da: Målte kurver
+ar: المنحنيات المقيسة
+
+en: After cooling
+da: Efter køling
+ar: بعد التبريد
+
+en: Points and reference values
+da: Punkter og referenceværdier
+ar: النقاط والقيم المرجعية
+
+en: Item
+da: Post
+ar: البند
+
+en: Published results
+da: Offentliggjorte resultater
+ar: النتائج المنشورة
+
+en: Published result
+da: Offentliggjort resultat
+ar: نتيجة منشورة
+
+en: {0}: {1} {2}, {3}% of the total
+da: {0}: {1} {2}, {3}% af det samlede
+ar: {0}: {1} {2}، {3}% من المجموع
+
+en: {0}% of the total
+da: {0}% af det samlede
+ar: {0}% من المجموع
+
+en: Share
+da: Andel
+ar: الحصة
+
+en: Choose a unit
+da: Vælg en enhed
+ar: اختر وحدة
+
+en: Show in the 3D scene ↑
+da: Vis i 3D-scenen ↑
+ar: اعرض في المشهد 3D ↑
+
+en: Own page with checks →
+da: Egen side med kontroller →
+ar: صفحة خاصة مع التحققات ←
+
+en: Copy link
+da: Kopiér link
+ar: نسخ الرابط
+
+en: Link copied
+da: Link kopieret
+ar: نُسخ الرابط
+
+en: Copy the address of this page
+da: Kopiér adressen på denne side
+ar: انسخ عنوان هذه الصفحة
+
+en: Inputs for {0}
+da: Værdier for {0}
+ar: مدخلات {0}
+
+en: Reset inputs
+da: Nulstil værdierne
+ar: إعادة ضبط المدخلات
+
+en: The equations of this calculator, each with its value at your inputs.
+da: Beregnerens ligninger, hver med sin værdi ved dine tal.
+ar: معادلات هذه الحاسبة، كل منها بقيمتها عند مدخلاتك.
+
+en: Balance
+da: Balance
+ar: الموازنة
+
+en: Equations and kinetics, with the values now
+da: Ligninger og kinetik med værdierne lige nu
+ar: المعادلات والحركية، بالقيم الحالية
+
+en: Sources and limits
+da: Kilder og begrænsninger
+ar: المصادر والحدود
+
+en: Used for: {0}
+da: Brugt til: {0}
+ar: تُستخدم لـ: {0}
+
+en: Open data
+da: Åbne data
+ar: بيانات مفتوحة
+
+en: Limits.
+da: Begrænsninger.
+ar: الحدود.
+
+en: My LinkedIn posts on this
+da: Mine LinkedIn-opslag om dette
+ar: منشوراتي على LinkedIn حول هذا
+
+en: LinkedIn ↗
+da: =
+ar: =
+
+en: Illustration: {0}, cut open, with its streams
+da: Illustration: {0}, skåret op, med dens strømme
+ar: رسم توضيحي: {0}، مفتوح بالقطع، مع تياراته
+
+en: ⚠ Check the inputs. {0}
+da: ⚠ Kontrollér værdierne. {0}
+ar: ⚠ تحقق من المدخلات. {0}
+
+en: In
+da: Ind
+ar: الداخل
+
+en: Out
+da: Ud
+ar: الخارج
+
+en: Other parameters of the model
+da: Modellens øvrige parametre
+ar: معاملات النموذج الأخرى
+
+en: No recombination catalyst
+da: Ingen rekombinationskatalysator
+ar: بلا محفّز إعادة اتحاد
+
+en: Platinum nanoparticles
+da: Platinnanopartikler
+ar: جسيمات بلاتين نانوية
+
+en: Platinum black
+da: Platinsort
+ar: أسود البلاتين
+
+en: Platinum on carbon
+da: Platin på kulstof
+ar: بلاتين على كربون
+
+en: Plasma only, 1 bar (Sun et al. 2025)
+da: Kun plasma, 1 bar (Sun m.fl. 2025)
+ar: بلازما فقط، 1 bar (Sun وآخرون 2025)
+
+en: Plasma only, 2 bar (Sun et al. 2025)
+da: Kun plasma, 2 bar (Sun m.fl. 2025)
+ar: بلازما فقط، 2 bar (Sun وآخرون 2025)
+
+en: Plasma only, 3 bar (Sun et al. 2025)
+da: Kun plasma, 3 bar (Sun m.fl. 2025)
+ar: بلازما فقط، 3 bar (Sun وآخرون 2025)
+
+en: Plasma only (Vodlan et al. 2026)
+da: Kun plasma (Vodlan m.fl. 2026)
+ar: بلازما فقط (Vodlan وآخرون 2026)
+
+en: Nickel and cobalt on nickel foam (Feng et al. 2025)
+da: Nikkel og kobolt på nikkelskum (Feng m.fl. 2025)
+ar: نيكل وكوبالت على رغوة نيكل (Feng وآخرون 2025)
+
+en: Cobalt on nickel foam (Feng et al. 2025)
+da: Kobolt på nikkelskum (Feng m.fl. 2025)
+ar: كوبالت على رغوة نيكل (Feng وآخرون 2025)
+
+en: Nickel on nickel foam (Feng et al. 2025)
+da: Nikkel på nikkelskum (Feng m.fl. 2025)
+ar: نيكل على رغوة نيكل (Feng وآخرون 2025)
+
+en: Nickel foam (Feng et al. 2025)
+da: Nikkelskum (Feng m.fl. 2025)
+ar: رغوة نيكل (Feng وآخرون 2025)
+
+en: NiO on MCM-48 (Vodlan et al. 2026)
+da: NiO på MCM-48 (Vodlan m.fl. 2026)
+ar: NiO على MCM-48 (Vodlan وآخرون 2026)
+
+en: NiO on MCM-22 (Vodlan et al. 2026)
+da: NiO på MCM-22 (Vodlan m.fl. 2026)
+ar: NiO على MCM-22 (Vodlan وآخرون 2026)
+
+en: NiO on MCM-41 (Vodlan et al. 2026)
+da: NiO på MCM-41 (Vodlan m.fl. 2026)
+ar: NiO على MCM-41 (Vodlan وآخرون 2026)
+
+en: NiO on MCM-36 (Vodlan et al. 2026)
+da: NiO på MCM-36 (Vodlan m.fl. 2026)
+ar: NiO على MCM-36 (Vodlan وآخرون 2026)
+
+en: MCM-41 (Vodlan et al. 2026)
+da: MCM-41 (Vodlan m.fl. 2026)
+ar: MCM-41 (Vodlan وآخرون 2026)
+
+en: NiO on MCM-56 (Vodlan et al. 2026)
+da: NiO på MCM-56 (Vodlan m.fl. 2026)
+ar: NiO على MCM-56 (Vodlan وآخرون 2026)
+
+en: MCM-48 (Vodlan et al. 2026)
+da: MCM-48 (Vodlan m.fl. 2026)
+ar: MCM-48 (Vodlan وآخرون 2026)
+
+en: NiO on pillared MCM-22 (Vodlan et al. 2026)
+da: NiO på MCM-22 med søjler (Vodlan m.fl. 2026)
+ar: NiO على MCM-22 المدعّم بأعمدة (Vodlan وآخرون 2026)
+
+en: MCM-36 (Vodlan et al. 2026)
+da: MCM-36 (Vodlan m.fl. 2026)
+ar: MCM-36 (Vodlan وآخرون 2026)
+
+en: MCM-22 (Vodlan et al. 2026)
+da: MCM-22 (Vodlan m.fl. 2026)
+ar: MCM-22 (Vodlan وآخرون 2026)
+
+en: MCM-56 (Vodlan et al. 2026)
+da: MCM-56 (Vodlan m.fl. 2026)
+ar: MCM-56 (Vodlan وآخرون 2026)
+
+en: Ruthenium on alumina, 2017
+da: Ruthenium på aluminiumoxid, 2017
+ar: روثينيوم على ألومينا، 2017
+
+en: Lead zirconate titanate, 2017
+da: Blyzirkonattitanat, 2017
+ar: زركونات تيتانات الرصاص، 2017
+
+en: Alumina, plain and carbon-coated, 2016
+da: Aluminiumoxid, rent og kulstofbelagt, 2016
+ar: ألومينا، عادية ومطلية بالكربون، 2016
+
+en: Rhodium on gamma alumina, 2021
+da: Rhodium på gamma-aluminiumoxid, 2021
+ar: روديوم على غاما ألومينا، 2021
+
+en: Ruthenium on alpha alumina, 2019
+da: Ruthenium på alfa-aluminiumoxid, 2019
+ar: روثينيوم على ألفا ألومينا، 2019
+
+en: Nickel nanoparticles on alumina, 2018
+da: Nikkelnanopartikler på aluminiumoxid, 2018
+ar: جسيمات نيكل نانوية على ألومينا، 2018
+
+en: Cs and Ru on MgO, 2016
+da: Cs og Ru på MgO, 2016
+ar: Cs وRu على MgO، 2016
+
+en: Ru and Mg on alumina, 2017
+da: Ru og Mg på aluminiumoxid, 2017
+ar: Ru وMg على ألومينا، 2017
+
+en: Copper wool, 2016
+da: Kobberuld, 2016
+ar: صوف نحاسي، 2016
+
+en: Ruthenium on alumina membrane, 2004
+da: Ruthenium på membran af aluminiumoxid, 2004
+ar: روثينيوم على غشاء ألومينا، 2004
+
+en: Ruthenium on alumina membrane, 2007
+da: Ruthenium på membran af aluminiumoxid, 2007
+ar: روثينيوم على غشاء ألومينا، 2007
+
+en: Nickel on silica with barium titanate, 2017
+da: Nikkel på silica med bariumtitanat, 2017
+ar: نيكل على سيليكا مع تيتانات الباريوم، 2017
+
+en: One molecule drawn stands for {0}.
+da: Ét tegnet molekyle står for {0}.
+ar: كل جزيء مرسوم يمثّل {0}.
+
+en: The numbers of molecules follow the molar flows; sizes and speeds are not to scale.
+da: Antallet af molekyler følger de molære strømme; størrelser og hastigheder er ikke i skala.
+ar: أعداد الجزيئات تتبع التدفقات المولية؛ والأحجام والسرعات غير مرسومة بمقياس.
+
+en: {0}. Total {1} {2}
+da: {0}. I alt {1} {2}
+ar: {0}. المجموع {1} {2}
+
+en: {0}. {1} Use the left and right arrow keys to read values, or open the data table below.
+da: {0}. {1} Brug venstre og højre piletast til at aflæse værdier, eller åbn datatabellen nedenfor.
+ar: {0}. {1} استخدم مفتاحي السهمين الأيمن والأيسر لقراءة القيم، أو افتح جدول البيانات أدناه.
+
+en: {0} kWh/kg at {1} kJ/L
+da: {0} kWh/kg ved {1} kJ/L
+ar: {0} kWh/kg عند {1} kJ/L
+
+en: {0} bound
+da: {0} bundet
+ar: {0} المرتبط
+
+en: {0} →
+da: =
+ar: {0} ←
+
+en: 1 in {0} is CO₂
+da: 1 ud af {0} er CO₂
+ar: 1 من كل {0} هو CO₂
+
+en: {0} m²/s at {1} °C
+da: {0} m²/s ved {1} °C
+ar: {0} m²/s عند {1} °C
+
+en: {0} to {1}
+da: {0} til {1}
+ar: {0} إلى {1}
+
+en: polarization curves and hydrogen in the oxygen, measured over 1,500 hours; the 4% limit is the one the authors use
+da: polarisationskurver og brint i ilten, målt over 1,500 timer; grænsen på 4% er den, forfatterne bruger
+ar: منحنيات استقطاب والهيدروجين في الأكسجين، مقيسة على مدى 1,500 ساعة؛ وحد 4% هو الذي يستخدمه المؤلفون
+
+en: a further measured cell, see the note
+da: endnu en målt celle, se noten
+ar: خلية مقيسة أخرى، انظر الملاحظة
+
+en: the implementation I ported; the checks on the page of this calculator compare my port with OPEM 1.4, and the cell voltages agree within 1 µV
+da: implementeringen, jeg har overført; kontrollerne på beregnerens side sammenligner min version med OPEM 1.4, og cellespændingerne stemmer overens inden for 1 µV
+ar: التنفيذ الذي نقلته؛ تقارن التحققات في صفحة هذه الحاسبة نسختي مع OPEM 1.4، وتتطابق جهود الخلية ضمن 1 µV
+
+en: {0} measurements in CO₂ at 950 W (Wolf et al. 2020). In colour: the series at {1} L/min, the flow closest to yours; thin lines: the other {2} flows, {3} to {4} L/min
+da: {0} målinger i CO₂ ved 950 W (Wolf m.fl. 2020). I farve: serien ved {1} L/min, strømmen tættest på din; tynde linjer: de andre {2} strømme, {3} til {4} L/min
+ar: {0} من القياسات في CO₂ عند 950 W (Wolf وآخرون 2020). بالألوان: السلسلة عند {1} L/min، وهو أقرب تدفق إلى تدفقك؛ الخطوط الرفيعة: التدفقات الأخرى وعددها {2}، من {3} إلى {4} L/min
+
+en: definitions of SEI, efficiency and energy cost; about 20% of the gas processed by planar blades and about 40% in the plasmatron; most results at 40 to 50% efficiency with less than 15% conversion; the 60% target
+da: definitioner af SEI, effektivitet og energiomkostning; cirka 20% af gassen behandles af plane blade og cirka 40% i plasmatronen; de fleste resultater ved 40 til 50% effektivitet med under 15% omsætning; målet på 60%
+ar: تعريفات SEI والكفاءة وتكلفة الطاقة؛ نحو 20% من الغاز يُعالَج بالشفرات المستوية ونحو 40% في البلازماترون؛ معظم النتائج عند كفاءة 40 إلى 50% مع تحويل أقل من 15%؛ وهدف 60%
+
+en: A feed gas, B treated gas, C CO₂ product; ideal mixtures at one temperature and pressure
+da: A fødegas, B behandlet gas, C CO₂-produkt; ideelle blandinger ved én temperatur og ét tryk
+ar: A غاز التغذية، B الغاز المعالَج، C منتج CO₂؛ مخاليط مثالية عند درجة حرارة واحدة وضغط واحد
+
+en: low-pressure limit  k₀ = 6.02 × 10¹⁴ exp(−3000/RT);  M: CO₂ 3.5, CO 1.5, O₂ 6
+da: grænsen ved lavt tryk  k₀ = 6.02 × 10¹⁴ exp(−3000/RT);  M: CO₂ 3.5, CO 1.5, O₂ 6
+ar: حد الضغط المنخفض  k₀ = 6.02 × 10¹⁴ exp(−3000/RT)؛  M: CO₂ 3.5، CO 1.5، O₂ 6
+
+in: bench.js
+en: →
+da: =
+ar: ←
+
+in: plant.js
+en: →
+da: =
+ar: ←
+
+in: plant.js
+en: ←
+da: =
+ar: →
+
+en: A year of wind and solar power in Western Denmark
+da: Et år med vind- og solkraft i Vestdanmark
+ar: سنة من طاقة الرياح والشمس في غرب الدنمارك
+
+en: A course on plasma gas conversion for CCU by Annemie Bogaerts
+da: Et kursus om plasmaomdannelse af gas til CCU af Annemie Bogaerts
+ar: دورة عن تحويل الغاز بالبلازما من أجل CCU لـ Annemie Bogaerts

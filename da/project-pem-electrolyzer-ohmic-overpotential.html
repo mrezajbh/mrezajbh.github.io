@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="da" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f3f4f6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1114" media="(prefers-color-scheme: dark)">
+<script>(function(d){d.classList.replace("no-js","js");try{var t=localStorage.getItem("theme");if(t==="dark"||t==="light")d.dataset.theme=t}catch(e){}})(document.documentElement)</script>
+<title>Model af det ohmske overpotentiale i PEM-elektrolysører · Mohammadreza Jahanbakhsh</title>
+<meta name="description" content="Python-model af de ohmske tab i PEM-elektrolysører: membranens ledningsevne, elektrodernes modstand og de bipolære pladers modstand, med en analyse af parametrenes samspil.">
+<link rel="canonical" href="https://mrezajbh.dk/da/project-pem-electrolyzer-ohmic-overpotential.html">
+<meta property="og:url" content="https://mrezajbh.dk/da/project-pem-electrolyzer-ohmic-overpotential.html">
+<link rel="alternate" hreflang="en" href="https://mrezajbh.dk/project-pem-electrolyzer-ohmic-overpotential.html">
+<link rel="alternate" hreflang="da" href="https://mrezajbh.dk/da/project-pem-electrolyzer-ohmic-overpotential.html">
+<link rel="alternate" hreflang="ar" href="https://mrezajbh.dk/ar/project-pem-electrolyzer-ohmic-overpotential.html">
+<link rel="alternate" hreflang="x-default" href="https://mrezajbh.dk/project-pem-electrolyzer-ohmic-overpotential.html">
+<meta property="og:site_name" content="Mohammadreza Jahanbakhsh">
+<meta property="og:title" content="Model af det ohmske overpotentiale i PEM-elektrolysører · Mohammadreza Jahanbakhsh">
+<meta property="og:description" content="Python-model af de ohmske tab i PEM-elektrolysører: membranens ledningsevne, elektrodernes modstand og de bipolære pladers modstand, med en analyse af parametrenes samspil.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="da_DK">
+<meta property="og:image" content="https://mrezajbh.dk/assets/img/pj/og/pem-electrolyzer-ohmic-overpotential.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Illustration: Model af det ohmske overpotentiale i PEM-elektrolysører">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.ico" sizes="16x16 32x32 48x48 64x64 128x128 256x256">
+<link rel="icon" href="../assets/img/favicon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+<link rel="alternate" type="application/atom+xml" hreflang="en" title="Posts by Mohammadreza Jahanbakhsh" href="../feed.xml">
+<link rel="preload" href="../assets/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/site.css">
+<script type="application/ld+json">[
+ {
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "@id": "https://mrezajbh.dk/da/project-pem-electrolyzer-ohmic-overpotential.html",
+  "url": "https://mrezajbh.dk/da/project-pem-electrolyzer-ohmic-overpotential.html",
+  "name": "Model af det ohmske overpotentiale i PEM-elektrolysører",
+  "description": "Python-model af de ohmske tab i PEM-elektrolysører: membranens ledningsevne, elektrodernes modstand og de bipolære pladers modstand, med en analyse af parametrenes samspil.",
+  "isPartOf": {
+   "@type": "WebSite",
+   "@id": "https://mrezajbh.dk/#website",
+   "name": "Mohammadreza Jahanbakhsh",
+   "url": "https://mrezajbh.dk/"
+  },
+  "author": {
+   "@type": "Person",
+   "@id": "https://mrezajbh.dk/#person",
+   "name": "Mohammadreza Jahanbakhsh",
+   "url": "https://mrezajbh.dk/"
+  },
+  "mainEntity": {
+   "@type": "CreativeWork",
+   "@id": "https://mrezajbh.dk/da/project-pem-electrolyzer-ohmic-overpotential.html#project",
+   "name": "Model af det ohmske overpotentiale i PEM-elektrolysører",
+   "description": "Python-model af de ohmske tab i PEM-elektrolysører: membranens ledningsevne, elektrodernes modstand og de bipolære pladers modstand, med en analyse af parametrenes samspil.",
+   "creator": {
+    "@type": "Person",
+    "@id": "https://mrezajbh.dk/#person",
+    "name": "Mohammadreza Jahanbakhsh",
+    "url": "https://mrezajbh.dk/"
+   },
+   "about": "Brint og elektrokemi",
+   "hasPart": [
+    {
+     "@type": "SoftwareSourceCode",
+     "@id": "https://mrezajbh.dk/da/project-pem-electrolyzer-ohmic-overpotential.html#membrane",
+     "name": "Voltage lost in a Nafion membrane",
+     "description": "Vandindhold, ledningsevne og spændingstab for en membran, med ligningerne fra Springer m.fl. (1991).",
+     "programmingLanguage": "Python",
+     "url": "https://mrezajbh.dk/da/project-pem-electrolyzer-ohmic-overpotential.html#membrane",
+     "author": {
+      "@type": "Person",
+      "@id": "https://mrezajbh.dk/#person",
+      "name": "Mohammadreza Jahanbakhsh",
+      "url": "https://mrezajbh.dk/"
+     },
+     "citation": [
+      "https://doi.org/10.1149/1.2085971",
+      "https://doi.org/10.1016/j.jpowsour.2019.227018",
+      "https://doi.org/10.3390/membranes10110310"
+     ]
+    }
+   ],
+   "subjectOf": [
+    {
+     "@type": "SocialMediaPosting",
+     "headline": "Avanceret modellering af det ohmske overpotentiale i PEM-elektrolysører",
+     "url": "https://www.linkedin.com/posts/mohammadreza-jahanbakhsh-9972001a7_hydrogentechnology-renewableenergy-electrochemicalengineering-activity-7256584716668035072-n-fc",
+     "author": {
+      "@type": "Person",
+      "@id": "https://mrezajbh.dk/#person",
+      "name": "Mohammadreza Jahanbakhsh",
+      "url": "https://mrezajbh.dk/"
+     }
+    }
+   ],
+   "image": "https://mrezajbh.dk/assets/img/pj/og/pem-electrolyzer-ohmic-overpotential.jpg"
+  }
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Projekter",
+    "item": "https://mrezajbh.dk/da/projects.html"
+   },
+   {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Model af det ohmske overpotentiale i PEM-elektrolysører"
+   }
+  ]
+ }
+]</script>
+</head>
+<body data-page="project" data-id="pem-electrolyzer-ohmic-overpotential">
+<a class="skip" href="#main">Gå til indholdet</a>
+<header class="hdr over" id="hdr"><!--pre--><div class="in">
+ <a class="logo" href="index.html" aria-label="Mohammadreza Jahanbakhsh, forside"><img src="../assets/img/favicon.svg" alt="" width="36" height="36"><span class="fn">Mohammadreza Jahanbakhsh</span><span class="sn">M. Jahanbakhsh</span></a>
+ <nav class="nav" id="nav" aria-label="Hovedmenu"><a href="index.html" class="home">Forside</a><a href="research.html">Forskning</a><a href="projects.html" aria-current="page">Projekter</a><a href="../tools.html">Værktøjer</a><a href="../game.html">Spil</a><a href="publications.html">Publikationer</a><a href="../literature.html">Litteratur</a><a href="designs.html">CAD-lab</a><a href="../posts.html">Indlæg</a><a href="about.html">Om mig</a><a href="contact.html">Kontakt</a><a href="cv.html">CV</a><span class="nav-l"><a href="../project-pem-electrolyzer-ohmic-overpotential.html" hreflang="en" lang="en">English</a><a href="../da/project-pem-electrolyzer-ohmic-overpotential.html" hreflang="da" lang="da" aria-current="true">Dansk</a><a href="../ar/project-pem-electrolyzer-ohmic-overpotential.html" hreflang="ar" lang="ar">العربية</a></span></nav>
+ <button class="srch" type="button" data-search="" aria-haspopup="dialog" aria-keyshortcuts="/ Control+K" aria-label="Søg på dette websted" title="Søg (tryk på /)"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.7" cy="8.7" r="5.5"></circle><path d="m12.8 12.8 4.6 4.6"></path></svg></button>
+ <details class="lng"><summary aria-label="Sprog" title="Sprog"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.6"></circle><path d="M2.6 10h14.8M10 2.4c4.6 4.6 4.6 10.6 0 15.2M10 2.4c-4.6 4.6-4.6 10.6 0 15.2"></path></svg><span>DA</span></summary><div class="lng-m"><a href="../project-pem-electrolyzer-ohmic-overpotential.html" hreflang="en" lang="en">English</a><a href="../da/project-pem-electrolyzer-ohmic-overpotential.html" hreflang="da" lang="da" aria-current="true">Dansk</a><a href="../ar/project-pem-electrolyzer-ohmic-overpotential.html" hreflang="ar" lang="ar">العربية</a></div></details>
+ <button class="mode" type="button" aria-label="Skift mellem lys og mørk"><svg class="moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.6 12.2A7 7 0 0 1 7.8 3.4a7 7 0 1 0 8.8 8.8Z"></path></svg><svg class="sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.6"></circle><path d="M10 1.8v2M10 16.2v2M1.8 10h2M16.2 10h2M4.2 4.2l1.4 1.4M14.4 14.4l1.4 1.4M4.2 15.8l1.4-1.4M14.4 5.6l1.4-1.4"></path></svg></button>
+ <button class="menu" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menu"><span></span><span></span><span></span></button>
+</div><!--/pre--></header>
+<main id="main">
+<div id="pd"><!--pre--><header class="band" style="--k0:#0f4583;--k1:#024688;--k2:#0b5ca5">
+   <div class="shot"><picture><source type="image/avif" srcset="../assets/img/pj/a/pem-electrolyzer-ohmic-overpotential-600.avif 600w, ../assets/img/pj/a/pem-electrolyzer-ohmic-overpotential-900.avif 900w, ../assets/img/pj/a/pem-electrolyzer-ohmic-overpotential-1200.avif 1200w, ../assets/img/pj/a/pem-electrolyzer-ohmic-overpotential-2000.avif 2000w" sizes="(max-width:860px) 100vw, (max-width:1185px) 86vw, (max-width:1535px) 1014px, (max-width:1788px) 66vw, 1180px"><img src="../assets/img/pj/pem-electrolyzer-ohmic-overpotential.webp" srcset="../assets/img/pj/s/pem-electrolyzer-ohmic-overpotential.webp 600w, ../assets/img/pj/pem-electrolyzer-ohmic-overpotential.webp 1200w" sizes="(max-width:860px) 100vw, (max-width:1185px) 86vw, (max-width:1535px) 1014px, (max-width:1788px) 66vw, 1180px" alt="Illustration: Model af det ohmske overpotentiale i PEM-elektrolysører" width="1200" height="900" fetchpriority="high" decoding="async"></picture></div>
+   <div class="wrap in"><div class="txt">
+    <p class="trail"><a href="projects.html">Projekter</a><span aria-hidden="true">/</span><a href="research.html#h2">Brint</a></p>
+    <h1>Model af det ohmske overpotentiale i <span class="nb">PEM-elektrolys</span>ører</h1><p class="lede">Python-model af de ohmske tab i PEM-elektrolysører: membranens ledningsevne, elektrodernes modstand og de bipolære pladers modstand, med en analyse af parametrenes samspil.</p>
+    <p class="tag"><i></i>Brint og elektrokemi · 2024</p>
+    <div class="btns"><a class="btn pri" href="#mdl">Prøv modellen</a></div>
+   </div><a class="what" href="../assets/img/pj/pem-electrolyzer-ohmic-overpotential.webp" data-full="../assets/img/pj/a/pem-electrolyzer-ohmic-overpotential-2000.avif" data-cap="Illustration: Model af det ohmske overpotentiale i PEM-elektrolysører">Illustration<span class="vh">: vis hele billedet</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M9.6 2.5h3.9v3.9M13.5 2.5 9.4 6.6M6.4 13.5H2.5V9.6M2.5 13.5l4.1-4.1"></path></svg></a></div></header>
+  <!--/pre--></div>
+<div class="wrap mdls" id="mdl" data-go="Prøv modellen">
+<section class="mdl" id="membrane">
+ <div class="lt-hd"><h2>Spændingstab i en Nafion-membran</h2><p>Membrandelen af min ohmske model med ligningerne fra Springer m.fl. (1991). En varm og våd membran leder bedre, så mindre spænding går tabt. Indstil temperaturen, gassens fugtighed, tykkelsen og strømmen.</p></div>
+ <div class="lc mc" id="mmem" data-model="membrane" data-live></div>
+ <div class="mdl-eq"><div class="eq"><math displaystyle="true"><mi>λ</mi><mo>=</mo><mn>0.043</mn><mo>+</mo><mn>17.81</mn><mi>a</mi><mo>−</mo><mn>39.85</mn><msup><mrow><mi>a</mi></mrow><mrow><mn>2</mn></mrow></msup><mo>+</mo><mn>36</mn><msup><mrow><mi>a</mi></mrow><mrow><mn>3</mn></mrow></msup></math></div><div class="eq"><math displaystyle="true"><mi>σ</mi><mo>=</mo><mrow><mo>(</mo><mn>0.5139</mn><mi>λ</mi><mo>−</mo><mn>0.326</mn><mo>)</mo></mrow><mspace width=".17em"/><mi>exp</mi><mrow><mo>[</mo><mn>1268</mn><mrow><mo>(</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>303</mn></mrow></mfrac><mo>−</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>T</mi></mrow></mfrac><mo>)</mo></mrow><mo>]</mo></mrow></math></div><div class="eq"><math displaystyle="true"><mi>U</mi><mo>=</mo><mfrac><mrow><mi>i</mi><mi>d</mi></mrow><mrow><mi>σ</mi></mrow></mfrac></math></div><div class="eq"><math displaystyle="true"><msub><mrow><mi mathvariant="normal">log</mi></mrow><mrow><mn>10</mn></mrow></msub><mi>p</mi><mo>=</mo><mo>−</mo><mn>2.1794</mn><mo>+</mo><mn>0.02953</mn><mi>t</mi></math><math displaystyle="true"><mo form="infix">−</mo><mn>9.1837</mn><mo>·</mo><msup><mrow><mn>10</mn></mrow><mrow><mo>−</mo><mn>5</mn></mrow></msup><msup><mrow><mi>t</mi></mrow><mrow><mn>2</mn></mrow></msup><mo>+</mo><mn>1.4454</mn><mo>·</mo><msup><mrow><mn>10</mn></mrow><mrow><mo>−</mo><mn>7</mn></mrow></msup><msup><mrow><mi>t</mi></mrow><mrow><mn>3</mn></mrow></msup></math></div><p>λ: vandmolekyler pr. sulfonsyregruppe i membranen. a: relativ fugtighed fra 0 til 1. σ: ledningsevne i S/m. T: temperatur i K. U: spændingstab. i: strømtæthed. d: tykkelse. p: vands damptryk i atm ved t i °C.</p></div>
+ <div class="lc-n n4"><div><h3>Kilde</h3><p>T. E. Springer, T. A. Zawodzinski og S. Gottesfeld, <a href="https://doi.org/10.1149/1.2085971">Journal of The Electrochemical Society 138, 2334–2342 (1991)</a>. Ligningerne som angivet af R. Vetter og J. O. Schumacher, <a href="https://doi.org/10.1016/j.jpowsour.2019.227018">Journal of Power Sources 438, 227018 (2019)</a>, tabel 2, og af E. J. F. Dickinson og G. Smith, <a href="https://doi.org/10.3390/membranes10110310">Membranes 10, 310 (2020)</a>, ligning 18 og 21, åben adgang.</p></div><div><h3>Hvad der blev rettet</h3><p>Min notebook fra oktober 2024 brugte en aktiveringsenergi på 15 kJ/mol; artiklen har 10,5. Den øgede også vandindholdet med temperaturen med en faktor uden kilde. Ved 80 °C og fuld fugtighed var ledningsevnen 46% for høj. Damptrykket læses nu i atm, ikke i bar. Min notebook på GitHub er også rettet.</p></div><div><h3>Hvad der blev kontrolleret</h3><p>Ledningsevnen stemmer med tabellen hos Vetter og Schumacher inden for 0,3%. Damptrykket ligger inden for 0,4% af referenceligningen IAPWS-IF97 mellem 40 og 100 °C.</p></div><div><h3>Hvor det gælder</h3><p>For en membran i fugtig gas. Vandindholdet blev målt ved 30 °C og bruges almindeligvis også op til 90 °C. Modstandene i elektroder og plader er udeladt, fordi deres faktorer ikke har nogen kilde.</p></div></div>
+ <p class="btns mdl-dl"><a class="btn" href="../assets/code/nafion-conductivity.py" download="nafion-conductivity.py">Kode, ledningsevne</a><a class="btn" href="../assets/code/water-vapour-pressure.py" download="water-vapour-pressure.py">Kode, damptryk</a></p>
+</section>
+</div>
+<div id="pd2"><!--pre--><div class="wrap pd-body">
+   <section class="sect"><h2>Modellens dele</h2><div><div class="prose"><ul><li>Membranens ledningsevne med virkningen af temperatur og fugtighed</li><li>Elektrodernes modstand med virkningen af mikrostrukturen</li><li>De bipolære pladers modstand med kontaktmodstand</li><li>Analyse af parametrenes samspil</li></ul></div></div></section><section class="sect"><h2>Ligninger i opslaget</h2><div><div class="prose"><ul><li>Membranens ledningsevne: σ = σ₀ exp[(Eₐ/R)(1/T₀ − 1/T)], med basisledningsevnen σ₀, aktiveringsenergien Eₐ og gaskonstanten R</li><li>Vandoptag: λ = (0,043 + 17,81 RH − 39,85 RH² + 36,0 RH³)(1 + 0,0026 (T − T₀))</li><li>Samlet ohmsk overpotentiale: η_ohmic = i × (R_membrane + R_electrode + R_bipolar)</li></ul></div></div></section><section class="sect"><h2>Resultater nævnt i opslaget</h2><div><div class="prose"><ul><li>Temperaturen har en eksponentiel virkning på membranens ledningsevne</li><li>Fugtigheden er afgørende for membranens hydrering (λ = 14–22)</li><li>Overpotentialet er lineært i strømtætheden, med samspil med de andre parametre</li></ul></div></div></section><section class="sect"><h2>Muligheder</h2><div><div class="prose"><p>Udforskning af parameterrummet, følsomhedsanalyse og 2D- og 3D-plot af parametrenes samspil.</p></div></div></section>
+   <section class="sect"><h2>Arbejder</h2><div><ul class="outs refs"><li><a href="https://www.linkedin.com/posts/mohammadreza-jahanbakhsh-9972001a7_hydrogentechnology-renewableenergy-electrochemicalengineering-activity-7256584716668035072-n-fc"><span><b>Avanceret modellering af det ohmske overpotentiale i PEM-elektrolysører</b><small>LinkedIn-opslag · October 2024</small></span><span>linkedin.com</span></a></li><li><a href="https://github.com/mrezajbh/electrolyzermlp/blob/main/Untitled4.ipynb"><span><b>Kode: elektrolysørens ohmske overpotentiale (Jupyter notebook i electrolyzermlp)</b></span><span>github.com</span></a></li></ul></div></section>
+   </div><div class="wrap"><figure class="near rv" style="--k:#044c91"><a href="../assets/img/pj/n/pem-electrolyzer-ohmic-overpotential.webp" data-full="../assets/img/pj/n/pem-electrolyzer-ohmic-overpotential-2560.avif" data-cap="Illustration, nærbillede: Model af det ohmske overpotentiale i PEM-elektrolysører"><picture><source type="image/avif" srcset="../assets/img/pj/n/pem-electrolyzer-ohmic-overpotential-700.avif 700w, ../assets/img/pj/n/pem-electrolyzer-ohmic-overpotential-1200.avif 1200w, ../assets/img/pj/n/pem-electrolyzer-ohmic-overpotential-1800.avif 1800w, ../assets/img/pj/n/pem-electrolyzer-ohmic-overpotential-2560.avif 2560w" sizes="(max-width:700px) 150vw, (max-width:1380px) 94vw, 1290px"><img src="../assets/img/pj/n/pem-electrolyzer-ohmic-overpotential.webp" alt="Illustration, nærbillede: Model af det ohmske overpotentiale i PEM-elektrolysører" width="1200" height="600" loading="lazy" decoding="async"></picture><span class="what">Illustration, nærbillede<span class="vh">: vis hele billedet</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M9.6 2.5h3.9v3.9M13.5 2.5 9.4 6.6M6.4 13.5H2.5V9.6M2.5 13.5l4.1-4.1"></path></svg></span></a></figure></div><!--/pre--></div>
+<div class="wrap lib" id="lib"><!--pre--><section class="sect"><h2>Nøgleartikler</h2><div><h3 class="tpk"><a href="../literature.html#pem-electrolysis">PEM-vandelektrolyse</a><small>3 af 4 artikler</small></h3>
+  <ul class="outs refs"><li><a href="https://doi.org/10.1016/j.ijhydene.2013.01.151"><span><b>A comprehensive review on PEM water electrolysis</b><small>Carmo m.fl. · <i>International Journal of Hydrogen Energy</i> 38, 4901–4934 (2013)</small></span><span class="ct">5.577 citationer</span></a></li><li><a href="https://doi.org/10.1016/j.rser.2017.09.003"><span><b>Current status of water electrolysis for energy storage, grid balancing and sector coupling via power-to-gas and power-to-liquids: A review</b><small>Buttler and Spliethoff · <i>Renewable and Sustainable Energy Reviews</i> 82, 2440–2454 (2018)</small></span><span class="ct">2.538 citationer</span></a></li><li><a href="https://doi.org/10.1016/j.ijhydene.2022.08.306"><span><b>Projecting the future cost of PEM and alkaline water electrolysers; a CAPEX model including electrolyser plant size and technology development</b><small>Reksten m.fl. · <i>International Journal of Hydrogen Energy</i> 47, 38106–38113 (2022) <b class="oa">Åben adgang, CC BY 4.0</b></small></span><span class="ct">271 citationer</span></a></li></ul><h3 class="tpk"><a href="../literature.html#pem-models">Modeller af PEM-elektrolysører</a><small>3 af 6 artikler</small></h3>
+  <ul class="outs refs"><li><a href="https://doi.org/10.1016/j.jclepro.2020.121184"><span><b>A review on PEM electrolyzer modelling: Guidelines for beginners</b><small>Falcão and Pinto · <i>Journal of Cleaner Production</i> 261, 121184 (2020)</small></span><span class="ct">638 citationer</span></a></li><li><a href="https://doi.org/10.1016/j.ijhydene.2008.11.083"><span><b>Theoretical model and experimental analysis of a high pressure PEM water electrolyser for hydrogen production</b><small>Marangio, Santarelli and Calì · <i>International Journal of Hydrogen Energy</i> 34, 1143–1158 (2009)</small></span><span class="ct">536 citationer</span></a></li><li><a href="https://doi.org/10.1016/j.ijhydene.2015.07.129"><span><b>Modelling and simulation of a proton exchange membrane (PEM) electrolyser cell</b><small>Abdin, Webb and Gray · <i>International Journal of Hydrogen Energy</i> 40, 13243–13257 (2015)</small></span><span class="ct">423 citationer</span></a></li></ul>
+  <p class="note">Baggrundslæsning om projektets emneområde, mest citerede først. Det er ikke arbejdets referenceliste. Poster og citationstal: Crossref, 22. december 2026.</p></div></section>
+ <section class="sect"><h2>Data</h2><div><ul class="outs refs"><li><a href="https://doi.org/10.5281/zenodo.19361280"><span><b>Gas recombination catalysts in PEM water electrolysis</b><small>Fire celler over cirka 1.500 timer ved 30 bar: spænding, impedans og brint i ilten. Steffen Brundiers, CC BY 4.0</small></span><span>zenodo.org</span></a></li><li><a href="https://doi.org/10.5281/zenodo.10114152"><span><b>Long-term performance of PEM water electrolysis cells with 3D printed electrodes</b><small>Originale data for celler med lav katalysatorbelægning. Sánchez Batalla m.fl., CC BY 4.0</small></span><span>zenodo.org</span></a></li><li><a href="https://www.iea.org/data-and-statistics/data-product/hydrogen-production-and-infrastructure-projects-database"><span><b>Hydrogen Production and Infrastructure Projects Database</b><small>Brintprojekter i hele verden siden 2000, med rørledninger, lagre og terminaler; juni 2026. Det Internationale Energiagentur (IEA), CC BY 4.0, gratis konto</small></span><span>iea.org</span></a></li></ul></div></section><!--/pre--></div>
+<div class="wrap rel-posts" id="relposts"><!--posts:rel--><!--/posts:rel--></div>
+<div class="wrap pg-end" id="pg"><!--pre--><section class="bn"><a href="../tool-pem-electrolyzer.html"><picture><source media="(max-width:720px)" type="image/avif" srcset="../assets/img/bench/run/pem-m.avif"><source media="(max-width:720px)" srcset="../assets/img/bench/run/pem-m.webp"><source type="image/avif" srcset="../assets/img/bench/run/pem-s.avif 1280w, ../assets/img/bench/run/pem.avif 2560w" sizes="(max-width:1360px) 102vw, 1400px"><img src="../assets/img/bench/run/pem-s.webp" alt="" width="1280" height="500" loading="lazy" decoding="async"></picture><div class="t"><p>Beregner</p><h2>Regn på det: PEM-elektrolysør</h2><span class="btn">Åbn beregneren <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"></path></svg></span></div><span class="what">Illustration</span></a></section><nav class="pager" aria-label="Flere projekter"><a href="project-microgrid-milp-fuel-cells.html"><span class="pic" style="--k:#ba7901"><picture><source type="image/avif" srcset="../assets/img/pj/a/microgrid-milp-fuel-cells-600.avif"><img src="../assets/img/pj/s/microgrid-milp-fuel-cells.webp" alt="" width="600" height="450" loading="lazy" decoding="async"></picture></span><span><small>Forrige projekt</small><b><span class="nb">MILP-planl</span>ægning af et selvstændigt mikronet med brændselsceller</b></span></a><a href="project-co-adsorption-cucl-y-psa.html"><span class="pic" style="--k:#155f55"><picture><source type="image/avif" srcset="../assets/img/pj/a/co-adsorption-cucl-y-psa-600.avif"><img src="../assets/img/pj/s/co-adsorption-cucl-y-psa.webp" alt="" width="600" height="450" loading="lazy" decoding="async"></picture></span><span><small>Næste projekt</small><b><span class="nb">CO-adsorption</span> på CuCl/Y: isotermer, termodynamik og PSA</b></span></a></nav><!--/pre--></div>
+</main>
+<footer class="ftr" id="ftr"><!--pre--><div class="wrap in">
+ <div><b>Mohammadreza Jahanbakhsh</b><br>Ph.d.-stipendiat, Syddansk Universitet (SDU)<br>Sønderborg, Danmark</div>
+ <nav aria-label="Sidefod"><a href="index.html">Forside</a><a href="research.html">Forskning</a><a href="projects.html">Projekter</a><a href="../tools.html">Værktøjer</a><a href="../game.html">Spil</a><a href="publications.html">Publikationer</a><a href="../literature.html">Litteratur</a><a href="designs.html">CAD-lab</a><a href="../posts.html">Indlæg</a><a href="about.html">Om mig</a><a href="contact.html">Kontakt</a><a href="cv.html">CV</a></nav>
+ <nav aria-label="Profiler"><a href="https://www.linkedin.com/in/mohammadreza-jahanbakhsh-9972001a7" rel="me noopener">LinkedIn</a><a href="https://scholar.google.com/citations?user=gFLbyOYAAAAJ&amp;hl=en" rel="me noopener">Google Scholar</a><a href="https://orcid.org/0000-0001-5876-6189" rel="me noopener">ORCID</a><a href="https://www.researchgate.net/profile/Mohammad-Jahanbakhsh-2" rel="me noopener">ResearchGate</a><a href="https://github.com/mrezajbh" rel="me noopener">GitHub</a></nav>
+ <div class="fine">© 2026 Mohammadreza Jahanbakhsh. CAD-modellerne er konverteret fra de originale STEP-samlinger; alle andre renderede billeder er illustrationer. Renderet med Blender, levende 3D med three.js. <span class="tr-n">Oversat fra engelsk med AI. <a href="../project-pem-electrolyzer-ohmic-overpotential.html" hreflang="en">Den engelske side</a> er originalen.</span></div>
+</div><!--/pre--></footer>
+<script type="module" src="assets/js/site.js"></script>
+</body>
+</html>

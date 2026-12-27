@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f3f4f6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1114" media="(prefers-color-scheme: dark)">
+<script>(function(d){d.classList.replace("no-js","js");try{var t=localStorage.getItem("theme");if(t==="dark"||t==="light")d.dataset.theme=t}catch(e){}})(document.documentElement)</script>
+<title>مجموعة بيانات لمحلّل كهربائي PEM من 5,000 نقطة مع نماذج MLP وLSTM ومتعددة المهام · Mohammadreza Jahanbakhsh</title>
+<meta name="description" content="مجموعة بيانات مفتوحة من 5,000 نقطة بيانات محاكاة عن تأثير التيار وتدفق الكتلة ومواصفات المكدس في أداء محلّل كهربائي PEM، مع بيرسبترون متعدد الطبقات لعدد 15 من متغيرات الخرج ومقارنة بين LSTM وشبكة أمامية متعددة المهام. أرقام رئيسية: 5,000 نقطة بيانات محاكاة؛ 3 مدخلات: التيار وتدفق الكتلة الكلي ومواصفات المكدس؛ 15 متغير خرج متنبأ به.">
+<link rel="canonical" href="https://mrezajbh.dk/ar/project-pem-electrolyzer-dataset-neural-networks.html">
+<meta property="og:url" content="https://mrezajbh.dk/ar/project-pem-electrolyzer-dataset-neural-networks.html">
+<link rel="alternate" hreflang="en" href="https://mrezajbh.dk/project-pem-electrolyzer-dataset-neural-networks.html">
+<link rel="alternate" hreflang="da" href="https://mrezajbh.dk/da/project-pem-electrolyzer-dataset-neural-networks.html">
+<link rel="alternate" hreflang="ar" href="https://mrezajbh.dk/ar/project-pem-electrolyzer-dataset-neural-networks.html">
+<link rel="alternate" hreflang="x-default" href="https://mrezajbh.dk/project-pem-electrolyzer-dataset-neural-networks.html">
+<meta property="og:site_name" content="Mohammadreza Jahanbakhsh">
+<meta property="og:title" content="مجموعة بيانات لمحلّل كهربائي PEM من 5,000 نقطة مع نماذج MLP وLSTM ومتعددة المهام · Mohammadreza Jahanbakhsh">
+<meta property="og:description" content="مجموعة بيانات مفتوحة من 5,000 نقطة بيانات محاكاة عن تأثير التيار وتدفق الكتلة ومواصفات المكدس في أداء محلّل كهربائي PEM، مع بيرسبترون متعدد الطبقات لعدد 15 من متغيرات الخرج ومقارنة بين LSTM وشبكة أمامية متعددة المهام. أرقام رئيسية: 5,000 نقطة بيانات محاكاة؛ 3 مدخلات: التيار وتدفق الكتلة الكلي ومواصفات المكدس؛ 15 متغير خرج متنبأ به.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar">
+<meta property="og:image" content="https://mrezajbh.dk/assets/img/pj/og/pem-electrolyzer-dataset-neural-networks.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="رسم توضيحي: مجموعة بيانات لمحلّل كهربائي PEM من 5,000 نقطة مع نماذج MLP وLSTM ومتعددة المهام">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.ico" sizes="16x16 32x32 48x48 64x64 128x128 256x256">
+<link rel="icon" href="../assets/img/favicon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+<link rel="alternate" type="application/atom+xml" hreflang="en" title="Posts by Mohammadreza Jahanbakhsh" href="../feed.xml">
+<link rel="preload" href="assets/fonts/arabic-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="assets/css/ar.css">
+<script src="assets/js/rtl.js"></script>
+<script type="application/ld+json">[
+ {
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "@id": "https://mrezajbh.dk/ar/project-pem-electrolyzer-dataset-neural-networks.html",
+  "url": "https://mrezajbh.dk/ar/project-pem-electrolyzer-dataset-neural-networks.html",
+  "name": "مجموعة بيانات لمحلّل كهربائي PEM من 5,000 نقطة مع نماذج MLP وLSTM ومتعددة المهام",
+  "description": "مجموعة بيانات مفتوحة من 5,000 نقطة بيانات محاكاة عن تأثير التيار وتدفق الكتلة ومواصفات المكدس في أداء محلّل كهربائي PEM، مع بيرسبترون متعدد الطبقات لعدد 15 من متغيرات الخرج ومقارنة بين LSTM وشبكة أمامية متعددة المهام.",
+  "isPartOf": {
+   "@type": "WebSite",
+   "@id": "https://mrezajbh.dk/#website",
+   "name": "Mohammadreza Jahanbakhsh",
+   "url": "https://mrezajbh.dk/"
+  },
+  "author": {
+   "@type": "Person",
+   "@id": "https://mrezajbh.dk/#person",
+   "name": "Mohammadreza Jahanbakhsh",
+   "url": "https://mrezajbh.dk/"
+  },
+  "mainEntity": {
+   "@type": "CreativeWork",
+   "@id": "https://mrezajbh.dk/ar/project-pem-electrolyzer-dataset-neural-networks.html#project",
+   "name": "مجموعة بيانات لمحلّل كهربائي PEM من 5,000 نقطة مع نماذج MLP وLSTM ومتعددة المهام",
+   "description": "مجموعة بيانات مفتوحة من 5,000 نقطة بيانات محاكاة عن تأثير التيار وتدفق الكتلة ومواصفات المكدس في أداء محلّل كهربائي PEM، مع بيرسبترون متعدد الطبقات لعدد 15 من متغيرات الخرج ومقارنة بين LSTM وشبكة أمامية متعددة المهام.",
+   "creator": {
+    "@type": "Person",
+    "@id": "https://mrezajbh.dk/#person",
+    "name": "Mohammadreza Jahanbakhsh",
+    "url": "https://mrezajbh.dk/"
+   },
+   "about": "الهيدروجين والكيمياء الكهربائية",
+   "hasPart": [
+    {
+     "@type": "SoftwareSourceCode",
+     "name": "electrolyzermlp",
+     "description": "نماذج MLP وLSTM مدرَّبة على مجموعة بيانات محاكاة من 5,000 نقطة لمحلّل كهربائي PEM.",
+     "programmingLanguage": "Jupyter",
+     "codeRepository": "https://github.com/mrezajbh/electrolyzermlp",
+     "author": {
+      "@type": "Person",
+      "@id": "https://mrezajbh.dk/#person",
+      "name": "Mohammadreza Jahanbakhsh",
+      "url": "https://mrezajbh.dk/"
+     }
+    },
+    {
+     "@type": "SoftwareSourceCode",
+     "@id": "https://mrezajbh.dk/ar/project-pem-electrolyzer-dataset-neural-networks.html#network",
+     "name": "Electrolyzer stack network",
+     "description": "شبكة عصبية من 64-64 عصبونًا لـ 16 ناتجًا لمكدس محلّل كهربائي PEM: R² من 0.9995 إلى 1.0000 على 1,000 نقطة لم ترها.",
+     "programmingLanguage": "Python",
+     "url": "https://mrezajbh.dk/ar/project-pem-electrolyzer-dataset-neural-networks.html#network",
+     "author": {
+      "@type": "Person",
+      "@id": "https://mrezajbh.dk/#person",
+      "name": "Mohammadreza Jahanbakhsh",
+      "url": "https://mrezajbh.dk/"
+     }
+    },
+    {
+     "@type": "Dataset",
+     "@id": "https://mrezajbh.dk/ar/project-pem-electrolyzer-dataset-neural-networks.html#dataset",
+     "name": "مكدس محلّل كهربائي PEM: 5,000 نقطة محاكاة ببرنامج Aspen Plus V14",
+     "description": "أداء محاكى لمكدس محلّل كهربائي PEM من 230 خلية عند 50 تيارًا كهربائيًا و20 تدفقًا كتليًا و5 مواصفات للمكدس: 16 ناتجًا لكل نقطة، منها جهد المكدس وقدرته والهيدروجين المنتَج والكفاءة والطاقة لكل kg من الهيدروجين ودرجة حرارة المكدس وفقد التنشيط والفقد الأومي.",
+     "creator": {
+      "@type": "Person",
+      "@id": "https://mrezajbh.dk/#person",
+      "name": "Mohammadreza Jahanbakhsh",
+      "url": "https://mrezajbh.dk/"
+     },
+     "url": "https://mrezajbh.dk/ar/project-pem-electrolyzer-dataset-neural-networks.html#network",
+     "sameAs": "https://github.com/mrezajbh/electrolyzermlp",
+     "isAccessibleForFree": true,
+     "distribution": [
+      {
+       "@type": "DataDownload",
+       "encodingFormat": "text/csv",
+       "contentUrl": "https://mrezajbh.dk/assets/data/pem-stack.csv"
+      }
+     ]
+    }
+   ],
+   "subjectOf": [
+    {
+     "@type": "SocialMediaPosting",
+     "headline": "مجموعة بيانات من 5,000 نقطة محاكاة لمحلّل كهربائي PEM",
+     "url": "https://www.linkedin.com/posts/mohammadreza-jahanbakhsh-9972001a7_electrolyzer-hydrogen-energy-activity-7197269638143971328-sNse",
+     "author": {
+      "@type": "Person",
+      "@id": "https://mrezajbh.dk/#person",
+      "name": "Mohammadreza Jahanbakhsh",
+      "url": "https://mrezajbh.dk/"
+     }
+    }
+   ],
+   "image": "https://mrezajbh.dk/assets/img/pj/og/pem-electrolyzer-dataset-neural-networks.jpg"
+  }
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "المشاريع",
+    "item": "https://mrezajbh.dk/ar/projects.html"
+   },
+   {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "مجموعة بيانات لمحلّل كهربائي PEM من 5,000 نقطة مع نماذج MLP وLSTM ومتعددة المهام"
+   }
+  ]
+ }
+]</script>
+</head>
+<body data-page="project" data-id="pem-electrolyzer-dataset-neural-networks">
+<a class="skip" href="#main">انتقل إلى المحتوى</a>
+<header class="hdr over" id="hdr"><!--pre--><div class="in">
+ <a class="logo" href="index.html" aria-label="Mohammadreza Jahanbakhsh، الصفحة الرئيسية"><img src="../assets/img/favicon.svg" alt="" width="36" height="36"><span class="fn">Mohammadreza Jahanbakhsh</span><span class="sn">⁦M. Jahanbakhsh⁩</span></a>
+ <nav class="nav" id="nav" aria-label="القائمة الرئيسية"><a href="index.html" class="home">الرئيسية</a><a href="research.html">الأبحاث</a><a href="projects.html" aria-current="page">المشاريع</a><a href="../tools.html">الأدوات</a><a href="../game.html">اللعبة</a><a href="publications.html">المنشورات</a><a href="../literature.html">الأدبيات</a><a href="designs.html">مختبر CAD</a><a href="../posts.html">التدوينات</a><a href="about.html">نبذة عني</a><a href="contact.html">تواصل</a><a href="cv.html">السيرة الذاتية</a><span class="nav-l"><a href="../project-pem-electrolyzer-dataset-neural-networks.html" hreflang="en" lang="en">English</a><a href="../da/project-pem-electrolyzer-dataset-neural-networks.html" hreflang="da" lang="da">Dansk</a><a href="../ar/project-pem-electrolyzer-dataset-neural-networks.html" hreflang="ar" lang="ar" aria-current="true">العربية</a></span></nav>
+ <button class="srch" type="button" data-search="" aria-haspopup="dialog" aria-keyshortcuts="/ Control+K" aria-label="ابحث في هذا الموقع" title="بحث (اضغط /)"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.7" cy="8.7" r="5.5"></circle><path d="m12.8 12.8 4.6 4.6"></path></svg></button>
+ <details class="lng"><summary aria-label="اللغة" title="اللغة"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.6"></circle><path d="M2.6 10h14.8M10 2.4c4.6 4.6 4.6 10.6 0 15.2M10 2.4c-4.6 4.6-4.6 10.6 0 15.2"></path></svg><span>AR</span></summary><div class="lng-m"><a href="../project-pem-electrolyzer-dataset-neural-networks.html" hreflang="en" lang="en">English</a><a href="../da/project-pem-electrolyzer-dataset-neural-networks.html" hreflang="da" lang="da">Dansk</a><a href="../ar/project-pem-electrolyzer-dataset-neural-networks.html" hreflang="ar" lang="ar" aria-current="true">العربية</a></div></details>
+ <button class="mode" type="button" aria-label="التبديل بين الفاتح والداكن"><svg class="moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.6 12.2A7 7 0 0 1 7.8 3.4a7 7 0 1 0 8.8 8.8Z"></path></svg><svg class="sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.6"></circle><path d="M10 1.8v2M10 16.2v2M1.8 10h2M16.2 10h2M4.2 4.2l1.4 1.4M14.4 14.4l1.4 1.4M4.2 15.8l1.4-1.4M14.4 5.6l1.4-1.4"></path></svg></button>
+ <button class="menu" type="button" aria-expanded="false" aria-controls="nav" aria-label="القائمة"><span></span><span></span><span></span></button>
+</div><!--/pre--></header>
+<main id="main">
+<div id="pd"><!--pre--><header class="band" style="--k0:#275693;--k1:#21599d;--k2:#0e5da5">
+   <div class="shot"><picture><source type="image/avif" srcset="../assets/img/pj/a/pem-electrolyzer-dataset-neural-networks-600.avif 600w, ../assets/img/pj/a/pem-electrolyzer-dataset-neural-networks-900.avif 900w, ../assets/img/pj/a/pem-electrolyzer-dataset-neural-networks-1200.avif 1200w, ../assets/img/pj/a/pem-electrolyzer-dataset-neural-networks-2000.avif 2000w" sizes="(max-width:860px) 100vw, (max-width:1185px) 86vw, (max-width:1535px) 1014px, (max-width:1788px) 66vw, 1180px"><img src="../assets/img/pj/pem-electrolyzer-dataset-neural-networks.webp" srcset="../assets/img/pj/s/pem-electrolyzer-dataset-neural-networks.webp 600w, ../assets/img/pj/pem-electrolyzer-dataset-neural-networks.webp 1200w" sizes="(max-width:860px) 100vw, (max-width:1185px) 86vw, (max-width:1535px) 1014px, (max-width:1788px) 66vw, 1180px" alt="رسم توضيحي: مجموعة بيانات لمحلّل كهربائي PEM من 5,000 نقطة مع نماذج MLP وLSTM ومتعددة المهام" width="1200" height="900" fetchpriority="high" decoding="async"></picture></div>
+   <div class="wrap in"><div class="txt">
+    <p class="trail"><a href="projects.html">المشاريع</a><span aria-hidden="true">/</span><a href="research.html#h2">الهيدروجين</a></p>
+    <h1>مجموعة بيانات لمحلّل كهربائي PEM من 5,000 نقطة مع نماذج MLP وLSTM ومتعددة المهام</h1><p class="lede">مجموعة بيانات مفتوحة من 5,000 نقطة بيانات محاكاة عن تأثير التيار وتدفق الكتلة ومواصفات المكدس في أداء محلّل كهربائي PEM، مع بيرسبترون متعدد الطبقات لعدد 15 من متغيرات الخرج ومقارنة بين LSTM وشبكة أمامية متعددة المهام.</p>
+    <p class="tag"><i></i>الهيدروجين والكيمياء الكهربائية · 2024</p>
+    <div class="btns"><a class="btn pri" href="#mdl">شغّل الشبكة</a></div>
+   </div><a class="what" href="../assets/img/pj/pem-electrolyzer-dataset-neural-networks.webp" data-full="../assets/img/pj/a/pem-electrolyzer-dataset-neural-networks-2000.avif" data-cap="رسم توضيحي: مجموعة بيانات لمحلّل كهربائي PEM من 5,000 نقطة مع نماذج MLP وLSTM ومتعددة المهام">رسم توضيحي<span class="vh">: عرض الصورة كاملة</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M9.6 2.5h3.9v3.9M13.5 2.5 9.4 6.6M6.4 13.5H2.5V9.6M2.5 13.5l4.1-4.1"></path></svg></a></div></header>
+  <div class="wrap sec pd-body"><h2 class="vh">أرقام رئيسية</h2><ul class="figs"><li class="rv"><strong>5,000</strong><span> نقطة بيانات محاكاة</span></li><li class="rv"><strong>3</strong><span> مدخلات: التيار وتدفق الكتلة الكلي ومواصفات المكدس</span></li><li class="rv"><strong>15</strong><span> متغير خرج متنبأ به</span></li></ul></div><!--/pre--></div>
+<div class="wrap mdls" id="mdl" data-go="شغّل الشبكة">
+<section class="mdl" id="network">
+ <div class="lt-hd"><h2>شغّل شبكتي</h2><p>هذه شبكتي بطبقتين من 64 عصبونًا، تُحسب في متصفحك. اختر إحدى نقاط مجموعة البيانات وعددها 5,000: تسري الإشارات عبر العصبونات، ويقف كل ناتج بجانب قيمة Aspen Plus.</p></div>
+ <div class="nn" id="mnet" data-model="net" data-live></div>
+ <div class="lt-hd mdl-2"><h3>اختُبرت على 1,000 نقطة محجوبة عن التدريب</h3><p>متوسط الخطأ لشبكاتي الثلاث في النواتج الستة عشر كلها (16). أصغرها، ذات ⁨64-64⁩ عصبونًا، هي الأدق في 15 منها.</p></div>
+ <div class="lc-tw"><table class="lc-t acc"><caption class="vh">متوسط خطأ الشبكات الثلاث على 1,000 نقطة محجوبة للاختبار</caption><thead><tr><th scope="col">الناتج</th><th scope="col" class="dt"><span class="vh">متوسط الخطأ على مقياس لوغاريتمي</span><span class="tk" aria-hidden="true"><span style="--x:9.1%">0.1%</span><span style="--x:50.4%">1%</span><span style="--x:91.6%">10%</span></span></th><th scope="col"><i class="n1"></i>⁨64-64⁩<span> عصبونات</span></th><th scope="col"><i class="n2"></i>LSTM<span>،‏ 50 وحدة</span></th><th scope="col"><i class="n3"></i>⁨128-256-128⁩<span> عصبونات</span></th></tr></thead><tbody><tr><th scope="row">جهد الخلية</th><td class="dt" aria-hidden="true"><i class="n3" style="--x:43.5%"></i><i class="n2" style="--x:15.0%"></i><i class="n1" style="--x:4.2%"></i></td><td><b>0.08%</b></td><td>0.14%</td><td>0.68%</td></tr><tr><th scope="row">قدرة المكدس</th><td class="dt" aria-hidden="true"><i class="n3" style="--x:85.6%"></i><i class="n2" style="--x:59.9%"></i><i class="n1" style="--x:49.2%"></i></td><td><b>0.94%</b></td><td>1.71%</td><td>7.16%</td></tr><tr><th scope="row">الهيدروجين المنتَج بوحدة kg/h</th><td class="dt" aria-hidden="true"><i class="n3" style="--x:83.4%"></i><i class="n2" style="--x:43.4%"></i><i class="n1" style="--x:42.5%"></i></td><td><b>0.65%</b></td><td>0.68%</td><td>6.33%</td></tr><tr><th scope="row">الطاقة لكل kg من H<sub>2</sub></th><td class="dt" aria-hidden="true"><i class="n3" style="--x:41.1%"></i><i class="n2" style="--x:15.4%"></i><i class="n1" style="--x:5.1%"></i></td><td><b>0.08%</b></td><td>0.14%</td><td>0.60%</td></tr><tr><th scope="row">الكفاءة (LHV)</th><td class="dt" aria-hidden="true"><i class="n3" style="--x:31.0%"></i><i class="n2" style="--x:16.5%"></i><i class="n1" style="--x:9.0%"></i></td><td><b>0.10%</b></td><td>0.15%</td><td>0.34%</td></tr><tr><th scope="row">درجة حرارة المكدس</th><td class="dt" aria-hidden="true"><i class="n3" style="--x:39.0%"></i><i class="n2" style="--x:29.8%"></i><i class="n1" style="--x:13.1%"></i></td><td><b>0.12%</b></td><td>0.32%</td><td>0.53%</td></tr><tr><th scope="row">فقد التنشيط</th><td class="dt" aria-hidden="true"><i class="n3" style="--x:56.4%"></i><i class="n2" style="--x:32.4%"></i><i class="n1" style="--x:26.1%"></i></td><td><b>0.26%</b></td><td>0.37%</td><td>1.40%</td></tr><tr><th scope="row">الفقد الأومي</th><td class="dt" aria-hidden="true"><i class="n3" style="--x:92.5%"></i><i class="n2" style="--x:89.7%"></i><i class="n1" style="--x:75.0%"></i></td><td><b>3.97%</b></td><td>9.02%</td><td>10.52%</td></tr><tr><th scope="row">الهيدروجين المنتَج بوحدة kmol/h</th><td class="dt" aria-hidden="true"><i class="n3" style="--x:78.5%"></i><i class="n2" style="--x:39.2%"></i><i class="n1" style="--x:42.4%"></i></td><td>0.64%</td><td><b>0.54%</b></td><td>4.82%</td></tr><tr><th scope="row">الكفاءة (HHV)</th><td class="dt" aria-hidden="true"><i class="n3" style="--x:30.5%"></i><i class="n2" style="--x:16.9%"></i><i class="n1" style="--x:12.5%"></i></td><td><b>0.12%</b></td><td>0.15%</td><td>0.33%</td></tr><tr><th scope="row">العمود H2OAINE2<span class="vh"> في مجموعة البيانات</span></th><td class="dt" aria-hidden="true"><i class="n3" style="--x:72.3%"></i><i class="n2" style="--x:47.6%"></i><i class="n1" style="--x:42.6%"></i></td><td><b>0.65%</b></td><td>0.85%</td><td>3.40%</td></tr><tr><th scope="row">العمود H2OCINE2<span class="vh"> في مجموعة البيانات</span></th><td class="dt" aria-hidden="true"><i class="n3" style="--x:77.9%"></i><i class="n2" style="--x:46.5%"></i><i class="n1" style="--x:34.7%"></i></td><td><b>0.42%</b></td><td>0.80%</td><td>4.64%</td></tr><tr><th scope="row">العمود H2OAOUTE2<span class="vh"> في مجموعة البيانات</span></th><td class="dt" aria-hidden="true"><i class="n3" style="--x:72.6%"></i><i class="n2" style="--x:47.4%"></i><i class="n1" style="--x:40.9%"></i></td><td><b>0.59%</b></td><td>0.85%</td><td>3.46%</td></tr><tr><th scope="row">العمود H2OCOUT<span class="vh"> في مجموعة البيانات</span></th><td class="dt" aria-hidden="true"><i class="n3" style="--x:81.4%"></i><i class="n2" style="--x:40.5%"></i><i class="n1" style="--x:35.2%"></i></td><td><b>0.43%</b></td><td>0.58%</td><td>5.68%</td></tr><tr><th scope="row">العمود VH2<span class="vh"> في مجموعة البيانات</span></th><td class="dt" aria-hidden="true"><i class="n3" style="--x:84.4%"></i><i class="n2" style="--x:49.6%"></i><i class="n1" style="--x:45.3%"></i></td><td><b>0.75%</b></td><td>0.96%</td><td>6.68%</td></tr><tr><th scope="row">العمود PURITYE2<span class="vh"> في مجموعة البيانات</span></th><td class="dt" aria-hidden="true"><i class="n3" style="--x:41.2%"></i><i class="n2" style="--x:29.7%"></i><i class="n1" style="--x:10.1%"></i></td><td><b>0.11%</b></td><td>0.31%</td><td>0.60%</td></tr></tbody></table></div>
+ <div class="lc-n"><div><h3>البيانات</h3><p>5,000 نقطة لمكدس محلّل كهربائي PEM، محاكاة ببرنامج Aspen Plus V14: 50 تيارًا كهربائيًا و20 تدفقًا كتليًا و5 مواصفات للمكدس. في المكدس 230 خلية؛ ويُستنتج العدد من جهده ومن طاقته لكل kg من الهيدروجين. لا تذكر مجموعة البيانات وحدة للعمودين V2 وV3E4. وهي <a href="https://github.com/mrezajbh/electrolyzermlp">مجانية على GitHub</a>.</p></div><div><h3>الشبكات</h3><p>كُتبت بلغة Python مع Keras في مايو 2024. تعطي 16 ناتجًا؛ أما شبكة MLP الموصوفة أدناه فتعطي 15. لهذه الصفحة شُغّلت الشيفرة من جديد دون تغيير، مع Keras 3.3.3 وبذرة عشوائية ثابتة: 4,000 نقطة للتدريب والتحقق، و1,000 للاختبار. يستخدم المتصفح أوزان ذلك التشغيل وعددها 5,456. أعطى تشغيل مع Keras 3.16 أرقامًا مختلفة قليلًا؛ وكانت أصغر شبكة فيه هي الأفضل في 13 من 16.</p></div><div><h3>ما جرى التحقق منه</h3><p>في كل نقطة تساوي القدرة الجهد مضروبًا في التيار، ويبقى الهيدروجين المنتَج بين 94.7 و99.95% من حد فاراداي. الشبكة أضعف عند أدنى تيار: عند ⁨1.2 kA⁩ قد تعطي ⁨14.1 kg/h⁩ من الهيدروجين حيث يعطي Aspen Plus 9.8.</p></div></div>
+ <details class="b-tv lc-d"><summary>R² للشبكات الثلاث</summary><div class="lc-tw"><table class="lc-t"><caption class="vh">R² للشبكات الثلاث على 1,000 نقطة محجوبة للاختبار</caption><thead><tr><th scope="col">الناتج</th><th scope="col">⁨64-64⁩<span> عصبونات</span></th><th scope="col">LSTM<span>،‏ 50 وحدة</span></th><th scope="col">⁨128-256-128⁩<span> عصبونات</span></th></tr></thead><tbody><tr><th scope="row">جهد الخلية</th><td>0.9999</td><td>0.9994</td><td>0.9896</td></tr><tr><th scope="row">قدرة المكدس</th><td>0.9999</td><td>0.9999</td><td>0.9897</td></tr><tr><th scope="row">الهيدروجين المنتَج بوحدة kg/h</th><td>1.0000</td><td>1.0000</td><td>0.9915</td></tr><tr><th scope="row">الطاقة لكل kg من H<sub>2</sub></th><td>0.9999</td><td>0.9994</td><td>0.9916</td></tr><tr><th scope="row">الكفاءة (LHV)</th><td>0.9998</td><td>0.9994</td><td>0.9968</td></tr><tr><th scope="row">درجة حرارة المكدس</th><td>0.9995</td><td>0.9962</td><td>0.9888</td></tr><tr><th scope="row">فقد التنشيط</th><td>0.9997</td><td>0.9994</td><td>0.9925</td></tr><tr><th scope="row">الفقد الأومي</th><td>0.9996</td><td>0.9976</td><td>0.9856</td></tr><tr><th scope="row">الهيدروجين المنتَج بوحدة kmol/h</th><td>1.0000</td><td>1.0000</td><td>0.9917</td></tr><tr><th scope="row">الكفاءة (HHV)</th><td>0.9997</td><td>0.9994</td><td>0.9968</td></tr><tr><th scope="row">العمود H2OAINE2<span class="vh"> في مجموعة البيانات</span></th><td>0.9997</td><td>0.9993</td><td>0.9896</td></tr><tr><th scope="row">العمود H2OCINE2<span class="vh"> في مجموعة البيانات</span></th><td>0.9999</td><td>0.9997</td><td>0.9901</td></tr><tr><th scope="row">العمود H2OAOUTE2<span class="vh"> في مجموعة البيانات</span></th><td>0.9997</td><td>0.9993</td><td>0.9894</td></tr><tr><th scope="row">العمود H2OCOUT<span class="vh"> في مجموعة البيانات</span></th><td>1.0000</td><td>1.0000</td><td>0.9911</td></tr><tr><th scope="row">العمود VH2<span class="vh"> في مجموعة البيانات</span></th><td>0.9999</td><td>0.9999</td><td>0.9912</td></tr><tr><th scope="row">العمود PURITYE2<span class="vh"> في مجموعة البيانات</span></th><td>0.9996</td><td>0.9953</td><td>0.9853</td></tr></tbody></table></div></details>
+ <p class="btns mdl-dl"><a class="btn" href="../assets/data/pem-stack.csv" download="full result clean.csv">مجموعة البيانات (CSV،‏ ⁨1 MB⁩)</a><a class="btn" href="../assets/code/pem-stack-network-64-64.py" download="pem-stack-network-64-64.py">الشيفرة،‏ ⁨64-64⁩ عصبونًا</a><a class="btn" href="../assets/code/pem-stack-lstm-50.py" download="pem-stack-lstm-50.py">الشيفرة،‏ LSTM</a><a class="btn" href="../assets/code/pem-stack-network-128-256-128.py" download="pem-stack-network-128-256-128.py">الشيفرة،‏ ⁨128-256-128⁩ عصبونًا</a></p>
+</section>
+</div>
+<div id="pd2"><!--pre--><div class="wrap pd-body">
+   <section class="sect"><h2>مجموعة البيانات</h2><div><div class="prose"><p>مجموعة البيانات متاحة مجانًا على GitHub. مدخلاتها هي التيار (V1) وتدفق الكتلة الكلي (V2) ومواصفات المكدس (V3E4). ويذكر المستودع أن البيانات وُلّدت ببرنامج Aspen Plus (الإصدار 14).</p></div></div></section><section class="sect"><h2>نموذج MLP</h2><div><div class="prose"><p>يأخذ البيرسبترون متعدد الطبقات المدخلات الثلاثة، وله عدد متغير من الطبقات المخفية بتنشيط ReLU وتطبيع دفعي بعد كل طبقة مخفية وإسقاط عشوائي، وينتهي بطبقة خرج خطية من 15 عصبونًا، واحد لكل متغير خرج، منها معدل إنتاج الهيدروجين وكفاءة الطاقة. ويذكر المنشور أداءً مقبولًا لمعظم المعاملات ومجالًا للتحسين في بعض المخرجات، مثل H₂O الداخل عند الكاثود.</p></div></div></section><section class="sect"><h2>LSTM مقابل التعلّم متعدد المهام</h2><div><div class="prose"><p>قورنت شبكة ذاكرة طويلة قصيرة المدى (LSTM) وشبكة عصبية أمامية بتعلّم متعدد المهام (MTL FNN) على مجموعة البيانات نفسها، بمتوسط الخطأ المطلق (MAE) ومتوسط مربع الخطأ (MSE) وR² كمقاييس.</p></div></div></section>
+   <section class="sect"><h2>الأعمال المنشورة</h2><div><ul class="outs refs"><li><a href="https://www.linkedin.com/posts/mohammadreza-jahanbakhsh-9972001a7_electrolyzer-hydrogen-energy-activity-7197269638143971328-sNse"><span><b>مجموعة بيانات من 5,000 نقطة محاكاة لمحلّل كهربائي PEM</b><small>منشور LinkedIn · مايو 2024</small></span><span>⁦linkedin.com⁩</span></a></li><li><a href="https://github.com/mrezajbh/electrolyzermlp"><span><b>electrolyzermlp</b><small>شيفرة · ‏Jupyter · ‏نماذج MLP وLSTM مدرَّبة على مجموعة بيانات محاكاة من 5,000 نقطة لمحلّل كهربائي PEM.</small></span><span>⁦github.com⁩</span></a></li></ul></div></section>
+   </div><div class="wrap"><figure class="near rv" style="--k:#1e5597"><a href="../assets/img/pj/n/pem-electrolyzer-dataset-neural-networks.webp" data-full="../assets/img/pj/n/pem-electrolyzer-dataset-neural-networks-2560.avif" data-cap="رسم توضيحي، لقطة قريبة: مجموعة بيانات لمحلّل كهربائي PEM من 5,000 نقطة مع نماذج MLP وLSTM ومتعددة المهام"><picture><source type="image/avif" srcset="../assets/img/pj/n/pem-electrolyzer-dataset-neural-networks-700.avif 700w, ../assets/img/pj/n/pem-electrolyzer-dataset-neural-networks-1200.avif 1200w, ../assets/img/pj/n/pem-electrolyzer-dataset-neural-networks-1800.avif 1800w, ../assets/img/pj/n/pem-electrolyzer-dataset-neural-networks-2560.avif 2560w" sizes="(max-width:700px) 150vw, (max-width:1380px) 94vw, 1290px"><img src="../assets/img/pj/n/pem-electrolyzer-dataset-neural-networks.webp" alt="رسم توضيحي، لقطة قريبة: مجموعة بيانات لمحلّل كهربائي PEM من 5,000 نقطة مع نماذج MLP وLSTM ومتعددة المهام" width="1200" height="600" loading="lazy" decoding="async"></picture><span class="what">رسم توضيحي، لقطة قريبة<span class="vh">: عرض الصورة كاملة</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M9.6 2.5h3.9v3.9M13.5 2.5 9.4 6.6M6.4 13.5H2.5V9.6M2.5 13.5l4.1-4.1"></path></svg></span></a></figure></div><!--/pre--></div>
+<div class="wrap lib" id="lib"><!--pre--><section class="sect"><h2>أوراق أساسية</h2><div><h3 class="tpk"><a href="../literature.html#pem-models">نماذج المحلّلات الكهربائية PEM</a><small>3 من 6 أوراق</small></h3>
+  <ul class="outs refs"><li><a href="https://doi.org/10.1016/j.jclepro.2020.121184"><span><b>⁦A review on PEM electrolyzer modelling: Guidelines for beginners⁩</b><small>Falcão and Pinto · <i>Journal of Cleaner Production</i> 261, 121184 (2020)</small></span><span class="ct">638 اقتباسًا</span></a></li><li><a href="https://doi.org/10.1016/j.ijhydene.2008.11.083"><span><b>Theoretical model and experimental analysis of a high pressure PEM water electrolyser for hydrogen production</b><small>⁦Marangio, Santarelli and Calì⁩ · <i>International Journal of Hydrogen Energy</i> 34, ⁨1143–1158⁩ (2009)</small></span><span class="ct">536 اقتباسًا</span></a></li><li><a href="https://doi.org/10.1016/j.ijhydene.2015.07.129"><span><b>⁦Modelling and simulation of a proton exchange membrane (PEM) electrolyser cell⁩</b><small>⁦Abdin, Webb and Gray⁩ · <i>International Journal of Hydrogen Energy</i> 40, ⁨13243–13257⁩ (2015)</small></span><span class="ct">423 اقتباسًا</span></a></li></ul><h3 class="tpk"><a href="../literature.html#h2-ml">تعلّم الآلة لخلايا الوقود والمحلّلات الكهربائية</a><small>3 أوراق</small></h3>
+  <ul class="outs refs"><li><a href="https://doi.org/10.1016/j.egyai.2022.100183"><span><b>Machine learning modeling for proton exchange membrane fuel cell performance</b><small>⁦Legala, Zhao and Li⁩ · <i>Energy and AI</i> 10, 100183 (2022) <b class="oa">وصول مفتوح،‏ ⁦CC BY-NC-ND 4.0⁩</b></small></span><span class="ct">181 اقتباسًا</span></a></li><li><a href="https://doi.org/10.1016/j.ijhydene.2016.04.247"><span><b>⁦Performance prediction and analysis of a PEM fuel cell operating on pure oxygen using data-driven models: A comparison of artificial neural network and support vector machine⁩</b><small>Han and Chung · <i>International Journal of Hydrogen Energy</i> 41, ⁨10202–10211⁩ (2016)</small></span><span class="ct">135 اقتباسًا</span></a></li><li><a href="https://doi.org/10.1016/j.fuel.2024.132853"><span><b>Performance prediction of experimental PEM electrolyzer using machine learning algorithms</b><small>Ozdemir and Pektezel · <i>Fuel</i> 378, 132853 (2024)</small></span><span class="ct">84 اقتباسًا</span></a></li></ul>
+  <p class="note">قراءة تمهيدية في موضوع هذا المشروع، الأكثر اقتباسًا أولًا. وهي ليست قائمة مراجع العمل. السجلات وأعداد الاقتباسات: Crossref،‏ 22 ديسمبر 2026.</p></div></section>
+ <section class="sect"><h2>بيانات</h2><div><ul class="outs refs"><li><a href="https://github.com/ECSIM/pem-dataset1"><span><b>⁦PEM fuel cell dataset 1⁩</b><small>منحنيات الاستقطاب والممانعة لخلايا بغشاء Nafion 112 عند عدة ضغوط ورطوبات. ECSIM (Hamidi وHaghighi وAskari), ⁦CC BY 4.0⁩</small></span><span>⁦github.com⁩</span></a></li></ul></div></section><!--/pre--></div>
+<div class="wrap rel-posts" id="relposts"><!--posts:rel--><!--/posts:rel--></div>
+<div class="wrap pg-end" id="pg"><!--pre--><section class="bn"><a href="../tool-pem-electrolyzer.html"><picture><source media="(max-width:720px)" type="image/avif" srcset="../assets/img/bench/run/pem-m.avif"><source media="(max-width:720px)" srcset="../assets/img/bench/run/pem-m.webp"><source type="image/avif" srcset="../assets/img/bench/run/pem-s.avif 1280w, ../assets/img/bench/run/pem.avif 2560w" sizes="(max-width:1360px) 102vw, 1400px"><img src="../assets/img/bench/run/pem-s.webp" alt="" width="1280" height="500" loading="lazy" decoding="async"></picture><div class="t"><p>حاسبة</p><h2>احسب الأرقام: محلّل كهربائي PEM</h2><span class="btn">افتح الحاسبة <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"></path></svg></span></div><span class="what">رسم توضيحي</span></a></section><nav class="pager" aria-label="مشاريع أخرى"><a href="project-reactor-simulator-fuel-oxidation.html"><span class="pic" style="--k:#8a3624"><picture><source type="image/avif" srcset="../assets/img/pj/a/reactor-simulator-fuel-oxidation-600.avif"><img src="../assets/img/pj/s/reactor-simulator-fuel-oxidation.webp" alt="" width="600" height="450" loading="lazy" decoding="async"></picture></span><span><small>المشروع السابق</small><b>محاكي مفاعل بلغة Python لأكسدة الوقود متعدد المكوّنات</b></span></a><a href="project-aspen-electrolysis-ammonia-fuel-cell.html"><span class="pic" style="--k:#024a8f"><picture><source type="image/avif" srcset="../assets/img/pj/a/aspen-electrolysis-ammonia-fuel-cell-600.avif"><img src="../assets/img/pj/s/aspen-electrolysis-ammonia-fuel-cell.webp" alt="" width="600" height="450" loading="lazy" decoding="async"></picture></span><span><small>المشروع التالي</small><b>نموذج Aspen Plus للتحليل الكهربائي وتفكيك الأمونيا وخلية وقود</b></span></a></nav><!--/pre--></div>
+</main>
+<footer class="ftr" id="ftr"><!--pre--><div class="wrap in">
+ <div><b>Mohammadreza Jahanbakhsh</b><br>زمالة دكتوراه، جامعة جنوب الدنمارك (SDU)<br>سوندربورغ، الدنمارك</div>
+ <nav aria-label="تذييل الصفحة"><a href="index.html">الرئيسية</a><a href="research.html">الأبحاث</a><a href="projects.html">المشاريع</a><a href="../tools.html">الأدوات</a><a href="../game.html">اللعبة</a><a href="publications.html">المنشورات</a><a href="../literature.html">الأدبيات</a><a href="designs.html">مختبر CAD</a><a href="../posts.html">التدوينات</a><a href="about.html">نبذة عني</a><a href="contact.html">تواصل</a><a href="cv.html">السيرة الذاتية</a></nav>
+ <nav aria-label="الملفات الشخصية"><a href="https://www.linkedin.com/in/mohammadreza-jahanbakhsh-9972001a7" rel="me noopener">LinkedIn</a><a href="https://scholar.google.com/citations?user=gFLbyOYAAAAJ&amp;hl=en" rel="me noopener">Google Scholar</a><a href="https://orcid.org/0000-0001-5876-6189" rel="me noopener">ORCID</a><a href="https://www.researchgate.net/profile/Mohammad-Jahanbakhsh-2" rel="me noopener">ResearchGate</a><a href="https://github.com/mrezajbh" rel="me noopener">GitHub</a></nav>
+ <div class="fine">© 2026 Mohammadreza Jahanbakhsh. حُوّلت نماذج CAD من تجميعات STEP الأصلية؛ وكل صورة أخرى هي رسم توضيحي. التصيير ببرنامج Blender، والعرض ثلاثي الأبعاد الحي بمكتبة three.js. <span class="tr-n">تُرجمت هذه الصفحة من الإنجليزية بالذكاء الاصطناعي. <a href="../project-pem-electrolyzer-dataset-neural-networks.html" hreflang="en">الصفحة الإنجليزية</a> هي الأصل.</span></div>
+</div><!--/pre--></footer>
+<script type="module" src="assets/js/site.js"></script>
+</body>
+</html>

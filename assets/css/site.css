@@ -69,6 +69,8 @@ sub{font-size:inherit;line-height:inherit;vertical-align:baseline;font-feature-s
 .nav a:hover::after,.nav a[aria-current=page]::after{transform:none}
 .nav a[aria-current=page]{opacity:1}
 .nav .home{display:none}
+@media(min-width:1284px){:root:lang(da) .nav a{padding:0 8px}:root:lang(da) .nav a::after{left:8px;right:8px}}   /* longer words */
+@media(max-width:480px){:root:lang(da) :is(h1,h2,h3){-webkit-hyphens:auto;hyphens:auto;hyphenate-limit-chars:12 5 4;overflow-wrap:break-word}}   /* Danish joins its words */
 .mode,.menu,.srch{flex:none;width:44px;height:44px;padding:0;border:0;border-radius:var(--rs);background:none;color:inherit;cursor:pointer;display:grid;place-items:center}
 .mode:hover,.menu:hover,.srch:hover{background:color-mix(in srgb,currentColor 9%,transparent)}
 .mode svg,.srch svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
@@ -77,10 +79,27 @@ sub{font-size:inherit;line-height:inherit;vertical-align:baseline;font-feature-s
 :root[data-theme=dark] .mode .moon{display:none}:root[data-theme=dark] .mode .sun{display:block}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .mode .moon{display:none}:root:not([data-theme=light]) .mode .sun{display:block}}
 .menu{display:none;margin-left:-6px}
+/* languages: a button with the names of the languages below it; on narrow screens they also stand at the end of the menu */
+.lng{position:relative;flex:none;margin-left:-14px}
+.lng summary{display:flex;align-items:center;gap:5px;height:44px;padding:0 9px;border-radius:var(--rs);cursor:pointer;list-style:none;font-weight:620;font-size:13.5px;letter-spacing:.02em}
+.lng summary::-webkit-details-marker{display:none}
+.lng summary:hover{background:color-mix(in srgb,currentColor 9%,transparent)}
+.lng svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round}
+.lng-m{position:absolute;top:calc(100% + 6px);right:0;min-width:172px;padding:6px;display:grid;border:1px solid var(--line);border-radius:calc(var(--rs) + 4px);background:var(--panel);color:var(--ink);box-shadow:0 14px 40px rgba(0,0,0,.18)}
+.lng-m a{display:flex;align-items:center;justify-content:space-between;gap:18px;min-height:44px;padding:0 12px;border-radius:var(--rs);text-decoration:none;font-weight:540;font-size:15.5px}
+.lng-m a:hover{background:color-mix(in srgb,var(--ink) 7%,transparent)}
+.lng-m a[aria-current]::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--acc)}
+.nav-l{display:none}
+.lng-h{position:fixed;z-index:49;top:calc(var(--hdr) + 10px);right:var(--gut);display:flex;align-items:center;gap:14px;max-width:calc(100vw - 2*var(--gut));padding:10px 8px 10px 18px;border:1px solid var(--line);border-radius:calc(var(--rs) + 4px);background:var(--panel);color:var(--ink);box-shadow:0 14px 40px rgba(0,0,0,.18)}
+.lng-h p{margin:0;font-weight:520;font-size:15px;line-height:1.35}
+.lng-h .btn{min-height:40px;padding:0 14px;font-size:14.5px;white-space:nowrap}
+.lng-h button{flex:none;width:40px;height:40px;padding:0;border:0;border-radius:var(--rs);background:none;color:inherit;cursor:pointer;display:grid;place-items:center}
+.lng-h button svg{width:16px;height:16px;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+.lng-h[dir=rtl]{padding:10px 18px 10px 8px}
 .menu span{display:block;width:20px;height:2px;border-radius:1px;background:currentColor;margin:3px auto;transition:transform .2s,opacity .2s}
 /* over a coloured picture band the header is clear and white until the page is scrolled */
 .hdr.over:not(.scrolled){background:none;backdrop-filter:none;-webkit-backdrop-filter:none;color:#fff}
-@media(max-width:1223px){
+@media(max-width:1283px){
  .menu{display:block}.srch{margin-left:auto}
  .nav{position:fixed;inset:var(--hdr) 0 auto 0;height:calc(100dvh - var(--hdr));margin:0;flex-direction:column;align-items:stretch;gap:0;padding:14px var(--gut) 40px;overflow:auto;background:var(--bg);color:var(--ink);visibility:hidden;opacity:0;transition:opacity .2s,visibility .2s}
  .nav.open{visibility:visible;opacity:1}
@@ -88,6 +107,9 @@ sub{font-size:inherit;line-height:inherit;vertical-align:baseline;font-feature-s
  .nav a::after{display:none}
  .nav a[aria-current=page]{color:var(--acc-t)}
  .nav .home{display:flex}
+ .nav .nav-l{display:flex;gap:10px;flex:none;margin-top:22px}
+ .nav .nav-l a{flex:1;justify-content:center;min-height:50px;border:1.5px solid var(--line2);border-radius:var(--rs);font-size:17px;font-weight:600;font-stretch:100%;letter-spacing:0}
+ .nav .nav-l a[aria-current]{border-color:var(--ink);background:var(--ink);color:var(--bg)}
  .hdr.menu-open{background:var(--bg)!important;color:var(--ink)!important;backdrop-filter:none;-webkit-backdrop-filter:none}   /* a blurred parent would hold the fixed sheet inside the bar */
  .menu[aria-expanded=true] span:nth-child(1){transform:translateY(5px) rotate(45deg)}
  .menu[aria-expanded=true] span:nth-child(2){opacity:0}
@@ -643,7 +665,7 @@ body:has(.plant:not(.sel)) .hdr:not(.scrolled):not(.menu-open){background:none;b
 .v-hint{font-size:14px;color:var(--dim);margin:12px 2px 0}.v-hint+.v-hint{margin-top:3px}
 .v-wrap:fullscreen{height:100vh;border-radius:0}
 .v-wrap.noscene .v-load{display:none}
-.v-wrap.noscene .v-stage::after{content:"The 3D view needs WebGL. The renders further down show this design.";position:absolute;inset:0;display:grid;place-items:center;padding:24px;text-align:center;color:#454d58;font-size:15px}
+.v-wrap.noscene .v-stage::after{content:var(--w-webgl,"The 3D view needs WebGL. The renders further down show this design.");position:absolute;inset:0;display:grid;place-items:center;padding:24px;text-align:center;color:#454d58;font-size:15px}
 @media(max-width:900px){
  .v-wrap{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto 62vh auto;grid-template-areas:"ver" "tools" "stage" "side";height:auto;min-height:0}
  .v-side{border-left:0;border-top:1px solid var(--line);max-height:48vh}
@@ -1202,7 +1224,7 @@ ol.b-src{margin:0;padding-left:20px;font-size:15px;color:var(--mute);max-width:1
 @media(max-width:1000px){.lc-o summary,.lc-of input,.lc-ox{min-height:44px}}
 /* on paper the fields show only with a result in them (the page opens every folded part before it is printed); the figure may then stand on the page before. .scr: a sentence for the screen only */
 @media print{.scr,.lc-o:not([data-has]),.lc-ox,.lc-o summary::after{display:none}.lc-o{break-inside:avoid}.lc-p:has(.lc-o[data-has]){break-inside:auto}}
-.lc.none{display:block;min-height:0;padding:22px}.lc.none::before{content:"The chart could not load. The table below holds the numbers."}
+.lc.none{display:block;min-height:0;padding:22px}.lc.none::before{content:var(--w-chart,"The chart could not load. The table below holds the numbers.")}
 .lc-n{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px clamp(24px,3vw,48px);margin:clamp(22px,2.6vw,34px) 0 0}
 .lc-n h3{font-size:16.5px}
 .lc-n p{margin:6px 0 0;font-size:15px;line-height:1.52;color:var(--mute)}
@@ -1397,8 +1419,10 @@ ol.b-src{margin:0;padding-left:20px;font-size:15px;color:var(--mute);max-width:1
 @media(min-width:480px){.nb{white-space:nowrap}}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .logo .sn{display:none}
-@media(max-width:500px),(min-width:1224px) and (max-width:1335px){.logo .fn{display:none}.logo .sn{display:inline}}   /* also where eleven links and the search stand beside the name */
+@media(max-width:500px),(min-width:1284px) and (max-width:1395px){.logo .fn{display:none}.logo .sn{display:inline}}   /* also where eleven links and the search stand beside the name */
 /* narrow phones: the three buttons stand closer; below 360 px the mark alone stands for the name */
+@media(max-width:430px){.lng summary{width:44px;padding:0;justify-content:center}.lng summary span{display:none}.hdr .in{gap:12px}}   /* the sign alone; the name of the language is in the list */
+@media(max-width:389px){.lng{display:none}}   /* too narrow for four buttons beside the name: the languages stand in the menu */
 @media(max-width:379px){.hdr .in{gap:10px}.logo{gap:8px;font-size:15.5px}.mode{margin-left:-8px}}
 @media(max-width:359px){.logo .sn{display:none}}
 .hdr.over.ink:not(.scrolled){color:#14171c}
@@ -1521,7 +1545,7 @@ ol.b-src{margin:0;padding-left:20px;font-size:15px;color:var(--mute);max-width:1
 .mc .lc-r dl{margin:0}
 .mc .lc-r dl>div:last-child:nth-child(odd),.mc .lc-r dl>div:nth-child(2):last-child,.mc .lc-r dl>div:first-child:nth-last-child(2){grid-column:1/-1}
 .mc .lc-r dd small{font-size:13.5px;font-weight:450;font-stretch:100%;letter-spacing:0;color:var(--mute);white-space:nowrap}
-.nn.none,.mc.none{padding:22px}.nn.none::before,.mc.none::before{content:"The model could not load. The code below computes the same values."}
+.nn.none,.mc.none{padding:22px}.nn.none::before,.mc.none::before{content:var(--w-model,"The model could not load. The code below computes the same values.")}
 .acc .dt{position:relative;width:30%;min-width:180px;padding:0}
 .acc td.dt{background:linear-gradient(90deg,var(--line) 1px,transparent 0) 0/100% 100%}
 .acc i{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--s1)}
@@ -1663,7 +1687,7 @@ ol.b-src{margin:0;padding-left:20px;font-size:15px;color:var(--mute);max-width:1
 .tcard h3 a:focus-visible{outline:none}.tcard h3 a:focus-visible::after{outline:2.5px solid var(--acc-t);outline-offset:2px}
 .tcard p{margin:0;font-size:15px;line-height:1.48;color:var(--mute);text-wrap:pretty}
 .tcard .k{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:640;letter-spacing:.06em;text-transform:uppercase;color:var(--dim)}
-.tcard.new .k::after{content:"New";padding:2px 7px;border-radius:5px;background:var(--acc);color:var(--on-acc);letter-spacing:.04em}
+.tcard.new .k::after{content:var(--w-new,"New");padding:2px 7px;border-radius:5px;background:var(--acc);color:var(--on-acc);letter-spacing:.04em}
 .tcard .ck{font-size:13.5px;color:var(--ink2)}
 /* the groups of the Tools page: no card stands alone in a row. The first one takes the room that is left over; a wide card has its picture beside the text */
 .tsec{container:tsec/inline-size}
@@ -1743,8 +1767,8 @@ ol.b-src{margin:0;padding-left:20px;font-size:15px;color:var(--mute);max-width:1
  .lc-data tbody tr{display:grid;grid-template-columns:auto auto minmax(0,1fr);gap:3px 18px;padding:11px 0;border-bottom:1px solid var(--line)}
  .lc-data tbody th,.lc-data tbody td{border:0;padding:0;text-align:left;white-space:normal}
  .lc-data tbody th,.lc-data td:last-child{grid-column:1/-1;min-width:0;max-width:none}
- .lc-data td:nth-child(2)::before{content:"Cost data ";font-size:13px;color:var(--dim)}
- .lc-data td:nth-child(3)::before{content:"Used here ";font-size:13px;color:var(--dim)}
+ .lc-data td:nth-child(2)::before{content:var(--w-cost,"Cost data ");font-size:13px;color:var(--dim)}
+ .lc-data td:nth-child(3)::before{content:var(--w-used,"Used here ");font-size:13px;color:var(--dim)}
 }
 .tl-k dd.n.w{color:var(--ink2);border-left:2px solid var(--acc);padding-left:8px;margin-top:6px}
 
@@ -1804,7 +1828,7 @@ ol.b-src{margin:0;padding-left:20px;font-size:15px;color:var(--mute);max-width:1
 }}
 /* the mark of the menu (site.js adds it and moves it; the class m-on on the root says that motion is on) */
 .nav-i{display:none}
-@media(min-width:1224px){
+@media(min-width:1284px){
  .m-on .nav{position:relative}
  .m-on .nav a::after{display:none}
  .m-on .nav-i{display:block;position:absolute;left:0;bottom:7px;height:2px;border-radius:1px;background:var(--acc);opacity:0;pointer-events:none;transition:translate .4s var(--e-out),width .4s var(--e-out),opacity .2s}
@@ -1868,3 +1892,7 @@ ol.b-src{margin:0;padding-left:20px;font-size:15px;color:var(--mute);max-width:1
  .dw>svg,.dw .b-svg{-webkit-mask:linear-gradient(90deg,#000 calc(100% - 48px),transparent) 0 0/0 100% no-repeat;mask:linear-gradient(90deg,#000 calc(100% - 48px),transparent) 0 0/0 100% no-repeat}
  .dw.on>svg,.dw.on .b-svg{-webkit-mask-size:calc(100% + 48px) 100%;mask-size:calc(100% + 48px) 100%;transition:-webkit-mask-size 1.15s var(--e-soft),mask-size 1.15s var(--e-soft)}
 }
+
+/* ---- the words in this sheet, on the translated pages ---- */
+:root:lang(da){--w-cost:"Omkostningsdata ";--w-new:"Nyt";--w-webgl:"3D-visningen kræver WebGL. Renderingerne længere nede viser dette design.";--w-chart:"Diagrammet kunne ikke indlæses. Tabellen nedenfor har tallene.";--w-model:"Modellen kunne ikke indlæses. Koden nedenfor beregner de samme værdier.";--w-used:"Bruges her "}
+:root:lang(ar){--w-cost:"بيانات التكلفة ";--w-new:"جديد";--w-webgl:"يحتاج العرض ثلاثي الأبعاد إلى WebGL. تعرض الصور أدناه هذا التصميم.";--w-chart:"تعذّر تحميل المخطط. الجدول أدناه يحوي الأرقام.";--w-model:"تعذّر تحميل النموذج. الشيفرة أدناه تحسب القيم نفسها.";--w-used:"تُستخدم هنا "}

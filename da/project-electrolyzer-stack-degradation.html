@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="da" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f3f4f6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1114" media="(prefers-color-scheme: dark)">
+<script>(function(d){d.classList.replace("no-js","js");try{var t=localStorage.getItem("theme");if(t==="dark"||t==="light")d.dataset.theme=t}catch(e){}})(document.documentElement)</script>
+<title>Model af en elektrolysestak med nedbrydning af membranen · Mohammadreza Jahanbakhsh</title>
+<meta name="description" content="Python-kode, der simulerer en elektrolysestak: Nernst-ligningen for grundspændingen, aktiverings-, ohmske og koncentrationsoverpotentialer og membranens nedbrydning over tid gennem frigivelse af fluorid.">
+<link rel="canonical" href="https://mrezajbh.dk/da/project-electrolyzer-stack-degradation.html">
+<meta property="og:url" content="https://mrezajbh.dk/da/project-electrolyzer-stack-degradation.html">
+<link rel="alternate" hreflang="en" href="https://mrezajbh.dk/project-electrolyzer-stack-degradation.html">
+<link rel="alternate" hreflang="da" href="https://mrezajbh.dk/da/project-electrolyzer-stack-degradation.html">
+<link rel="alternate" hreflang="ar" href="https://mrezajbh.dk/ar/project-electrolyzer-stack-degradation.html">
+<link rel="alternate" hreflang="x-default" href="https://mrezajbh.dk/project-electrolyzer-stack-degradation.html">
+<meta property="og:site_name" content="Mohammadreza Jahanbakhsh">
+<meta property="og:title" content="Model af en elektrolysestak med nedbrydning af membranen · Mohammadreza Jahanbakhsh">
+<meta property="og:description" content="Python-kode, der simulerer en elektrolysestak: Nernst-ligningen for grundspændingen, aktiverings-, ohmske og koncentrationsoverpotentialer og membranens nedbrydning over tid gennem frigivelse af fluorid.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="da_DK">
+<meta property="og:image" content="https://mrezajbh.dk/assets/img/pj/og/electrolyzer-stack-degradation.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Illustration: Model af en elektrolysestak med nedbrydning af membranen">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.ico" sizes="16x16 32x32 48x48 64x64 128x128 256x256">
+<link rel="icon" href="../assets/img/favicon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+<link rel="alternate" type="application/atom+xml" hreflang="en" title="Posts by Mohammadreza Jahanbakhsh" href="../feed.xml">
+<link rel="preload" href="../assets/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/site.css">
+<script type="application/ld+json">[
+ {
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "@id": "https://mrezajbh.dk/da/project-electrolyzer-stack-degradation.html",
+  "url": "https://mrezajbh.dk/da/project-electrolyzer-stack-degradation.html",
+  "name": "Model af en elektrolysestak med nedbrydning af membranen",
+  "description": "Python-kode, der simulerer en elektrolysestak: Nernst-ligningen for grundspændingen, aktiverings-, ohmske og koncentrationsoverpotentialer og membranens nedbrydning over tid gennem frigivelse af fluorid.",
+  "isPartOf": {
+   "@type": "WebSite",
+   "@id": "https://mrezajbh.dk/#website",
+   "name": "Mohammadreza Jahanbakhsh",
+   "url": "https://mrezajbh.dk/"
+  },
+  "author": {
+   "@type": "Person",
+   "@id": "https://mrezajbh.dk/#person",
+   "name": "Mohammadreza Jahanbakhsh",
+   "url": "https://mrezajbh.dk/"
+  },
+  "mainEntity": {
+   "@type": "CreativeWork",
+   "@id": "https://mrezajbh.dk/da/project-electrolyzer-stack-degradation.html#project",
+   "name": "Model af en elektrolysestak med nedbrydning af membranen",
+   "description": "Python-kode, der simulerer en elektrolysestak: Nernst-ligningen for grundspændingen, aktiverings-, ohmske og koncentrationsoverpotentialer og membranens nedbrydning over tid gennem frigivelse af fluorid.",
+   "creator": {
+    "@type": "Person",
+    "@id": "https://mrezajbh.dk/#person",
+    "name": "Mohammadreza Jahanbakhsh",
+    "url": "https://mrezajbh.dk/"
+   },
+   "about": "Brint og elektrokemi",
+   "subjectOf": [
+    {
+     "@type": "SocialMediaPosting",
+     "headline": "Python-kode, der simulerer en elektrolysestak",
+     "url": "https://www.linkedin.com/posts/mohammadreza-jahanbakhsh-9972001a7_electrolyzer-pem-modeling-activity-7244991635250368512-35W5",
+     "author": {
+      "@type": "Person",
+      "@id": "https://mrezajbh.dk/#person",
+      "name": "Mohammadreza Jahanbakhsh",
+      "url": "https://mrezajbh.dk/"
+     }
+    }
+   ],
+   "image": "https://mrezajbh.dk/assets/img/pj/og/electrolyzer-stack-degradation.jpg"
+  }
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Projekter",
+    "item": "https://mrezajbh.dk/da/projects.html"
+   },
+   {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Model af en elektrolysestak med nedbrydning af membranen"
+   }
+  ]
+ }
+]</script>
+</head>
+<body data-page="project" data-id="electrolyzer-stack-degradation">
+<a class="skip" href="#main">Gå til indholdet</a>
+<header class="hdr over" id="hdr"><!--pre--><div class="in">
+ <a class="logo" href="index.html" aria-label="Mohammadreza Jahanbakhsh, forside"><img src="../assets/img/favicon.svg" alt="" width="36" height="36"><span class="fn">Mohammadreza Jahanbakhsh</span><span class="sn">M. Jahanbakhsh</span></a>
+ <nav class="nav" id="nav" aria-label="Hovedmenu"><a href="index.html" class="home">Forside</a><a href="research.html">Forskning</a><a href="projects.html" aria-current="page">Projekter</a><a href="../tools.html">Værktøjer</a><a href="../game.html">Spil</a><a href="publications.html">Publikationer</a><a href="../literature.html">Litteratur</a><a href="designs.html">CAD-lab</a><a href="../posts.html">Indlæg</a><a href="about.html">Om mig</a><a href="contact.html">Kontakt</a><a href="cv.html">CV</a><span class="nav-l"><a href="../project-electrolyzer-stack-degradation.html" hreflang="en" lang="en">English</a><a href="../da/project-electrolyzer-stack-degradation.html" hreflang="da" lang="da" aria-current="true">Dansk</a><a href="../ar/project-electrolyzer-stack-degradation.html" hreflang="ar" lang="ar">العربية</a></span></nav>
+ <button class="srch" type="button" data-search="" aria-haspopup="dialog" aria-keyshortcuts="/ Control+K" aria-label="Søg på dette websted" title="Søg (tryk på /)"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.7" cy="8.7" r="5.5"></circle><path d="m12.8 12.8 4.6 4.6"></path></svg></button>
+ <details class="lng"><summary aria-label="Sprog" title="Sprog"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.6"></circle><path d="M2.6 10h14.8M10 2.4c4.6 4.6 4.6 10.6 0 15.2M10 2.4c-4.6 4.6-4.6 10.6 0 15.2"></path></svg><span>DA</span></summary><div class="lng-m"><a href="../project-electrolyzer-stack-degradation.html" hreflang="en" lang="en">English</a><a href="../da/project-electrolyzer-stack-degradation.html" hreflang="da" lang="da" aria-current="true">Dansk</a><a href="../ar/project-electrolyzer-stack-degradation.html" hreflang="ar" lang="ar">العربية</a></div></details>
+ <button class="mode" type="button" aria-label="Skift mellem lys og mørk"><svg class="moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.6 12.2A7 7 0 0 1 7.8 3.4a7 7 0 1 0 8.8 8.8Z"></path></svg><svg class="sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.6"></circle><path d="M10 1.8v2M10 16.2v2M1.8 10h2M16.2 10h2M4.2 4.2l1.4 1.4M14.4 14.4l1.4 1.4M4.2 15.8l1.4-1.4M14.4 5.6l1.4-1.4"></path></svg></button>
+ <button class="menu" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menu"><span></span><span></span><span></span></button>
+</div><!--/pre--></header>
+<main id="main">
+<div id="pd"><!--pre--><header class="band" style="--k0:#144b8b;--k1:#024a8f;--k2:#0f5ea6">
+   <div class="shot"><picture><source type="image/avif" srcset="../assets/img/pj/a/electrolyzer-stack-degradation-600.avif 600w, ../assets/img/pj/a/electrolyzer-stack-degradation-900.avif 900w, ../assets/img/pj/a/electrolyzer-stack-degradation-1200.avif 1200w, ../assets/img/pj/a/electrolyzer-stack-degradation-2000.avif 2000w" sizes="(max-width:860px) 100vw, (max-width:1185px) 86vw, (max-width:1535px) 1014px, (max-width:1788px) 66vw, 1180px"><img src="../assets/img/pj/electrolyzer-stack-degradation.webp" srcset="../assets/img/pj/s/electrolyzer-stack-degradation.webp 600w, ../assets/img/pj/electrolyzer-stack-degradation.webp 1200w" sizes="(max-width:860px) 100vw, (max-width:1185px) 86vw, (max-width:1535px) 1014px, (max-width:1788px) 66vw, 1180px" alt="Illustration: Model af en elektrolysestak med nedbrydning af membranen" width="1200" height="900" fetchpriority="high" decoding="async"></picture></div>
+   <div class="wrap in"><div class="txt">
+    <p class="trail"><a href="projects.html">Projekter</a><span aria-hidden="true">/</span><a href="research.html#h2">Brint</a></p>
+    <h1>Model af en elektrolysestak med nedbrydning af membranen</h1><p class="lede">Python-kode, der simulerer en elektrolysestak: Nernst-ligningen for grundspændingen, aktiverings-, ohmske og koncentrationsoverpotentialer og membranens nedbrydning over tid gennem frigivelse af fluorid.</p>
+    <p class="tag"><i></i>Brint og elektrokemi · 2024</p>
+    
+   </div><a class="what" href="../assets/img/pj/electrolyzer-stack-degradation.webp" data-full="../assets/img/pj/a/electrolyzer-stack-degradation-2000.avif" data-cap="Illustration: Model af en elektrolysestak med nedbrydning af membranen">Illustration<span class="vh">: vis hele billedet</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M9.6 2.5h3.9v3.9M13.5 2.5 9.4 6.6M6.4 13.5H2.5V9.6M2.5 13.5l4.1-4.1"></path></svg></a></div></header>
+  <div class="wrap sec pd-body">
+   <section class="sect"><h2>Brug</h2><div><div class="prose"><p>Koden forudsiger cellespænding og virkningsgrad under forskellige betingelser og følger, hvordan membranen nedbrydes over tid.</p></div></div></section>
+   <section class="sect"><h2>Arbejder</h2><div><ul class="outs refs"><li><a href="https://www.linkedin.com/posts/mohammadreza-jahanbakhsh-9972001a7_electrolyzer-pem-modeling-activity-7244991635250368512-35W5"><span><b>Python-kode, der simulerer en elektrolysestak</b><small>LinkedIn-opslag · September 2024</small></span><span>linkedin.com</span></a></li><li><a href="https://github.com/mrezajbh/electrolyzermlp/blob/main/electrolyzer%20simple.ipynb"><span><b>Kode: elektrolysørens ydelse (Jupyter notebook i electrolyzermlp)</b></span><span>github.com</span></a></li></ul></div></section>
+   </div><div class="wrap"><figure class="near rv" style="--k:#024383"><a href="../assets/img/pj/n/electrolyzer-stack-degradation.webp" data-full="../assets/img/pj/n/electrolyzer-stack-degradation-2560.avif" data-cap="Illustration, nærbillede: Model af en elektrolysestak med nedbrydning af membranen"><picture><source type="image/avif" srcset="../assets/img/pj/n/electrolyzer-stack-degradation-700.avif 700w, ../assets/img/pj/n/electrolyzer-stack-degradation-1200.avif 1200w, ../assets/img/pj/n/electrolyzer-stack-degradation-1800.avif 1800w, ../assets/img/pj/n/electrolyzer-stack-degradation-2560.avif 2560w" sizes="(max-width:700px) 150vw, (max-width:1380px) 94vw, 1290px"><img src="../assets/img/pj/n/electrolyzer-stack-degradation.webp" alt="Illustration, nærbillede: Model af en elektrolysestak med nedbrydning af membranen" width="1200" height="600" loading="lazy" decoding="async"></picture><span class="what">Illustration, nærbillede<span class="vh">: vis hele billedet</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M9.6 2.5h3.9v3.9M13.5 2.5 9.4 6.6M6.4 13.5H2.5V9.6M2.5 13.5l4.1-4.1"></path></svg></span></a></figure></div><!--/pre--></div>
+<div class="wrap lib" id="lib"><!--pre--><section class="sect"><h2>Nøgleartikler</h2><div><h3 class="tpk"><a href="../literature.html#electrolyzer-degradation">Nedbrydning af elektrolysører</a><small>2 artikler</small></h3>
+  <ul class="outs refs"><li><a href="https://doi.org/10.1016/j.ijhydene.2019.09.169"><span><b>Influence of the operation mode on PEM water electrolysis degradation</b><small>Frensch m.fl. · <i>International Journal of Hydrogen Energy</i> 44, 29889–29898 (2019)</small></span><span class="ct">239 citationer</span></a></li><li><a href="https://doi.org/10.1016/j.ijhydene.2024.04.017"><span><b>A review on understanding and identifying degradation mechanisms in PEM water electrolysis cells: Insights for stack application, development, and research</b><small>Wallnöfer-Ogris m.fl. · <i>International Journal of Hydrogen Energy</i> 65, 381–397 (2024) <b class="oa">Åben adgang, CC BY 4.0</b></small></span><span class="ct">221 citationer</span></a></li></ul>
+  <p class="note">Baggrundslæsning om projektets emneområde, mest citerede først. Det er ikke arbejdets referenceliste. Poster og citationstal: Crossref, 22. december 2026.</p></div></section>
+ <section class="sect"><h2>Data</h2><div><ul class="outs refs"><li><a href="https://doi.org/10.5281/zenodo.10114152"><span><b>Long-term performance of PEM water electrolysis cells with 3D printed electrodes</b><small>Originale data for celler med lav katalysatorbelægning. Sánchez Batalla m.fl., CC BY 4.0</small></span><span>zenodo.org</span></a></li><li><a href="https://doi.org/10.5281/zenodo.19361280"><span><b>Gas recombination catalysts in PEM water electrolysis</b><small>Fire celler over cirka 1.500 timer ved 30 bar: spænding, impedans og brint i ilten. Steffen Brundiers, CC BY 4.0</small></span><span>zenodo.org</span></a></li></ul></div></section><!--/pre--></div>
+<div class="wrap rel-posts" id="relposts"><!--posts:rel--><!--/posts:rel--></div>
+<div class="wrap pg-end" id="pg"><!--pre--><nav class="pager" aria-label="Flere projekter"><a href="project-asm1-wastewater-treatment.html"><span class="pic" style="--k:#3d546d"><picture><source type="image/avif" srcset="../assets/img/pj/a/asm1-wastewater-treatment-600.avif"><img src="../assets/img/pj/s/asm1-wastewater-treatment.webp" alt="" width="600" height="450" loading="lazy" decoding="async"></picture></span><span><small>Forrige projekt</small><b>Activated Sludge Model No. 1 (ASM1) til spildevandsrensning</b></span></a><a href="project-pem-fuel-cell-temperature-simulator.html"><span class="pic" style="--k:#03529c"><picture><source type="image/avif" srcset="../assets/img/pj/a/pem-fuel-cell-temperature-simulator-600.avif"><img src="../assets/img/pj/s/pem-fuel-cell-temperature-simulator.webp" alt="" width="600" height="450" loading="lazy" decoding="async"></picture></span><span><small>Næste projekt</small><b>Temperatursimulator for <span class="nb">PEM-br</span>ændselsceller</b></span></a></nav><!--/pre--></div>
+</main>
+<footer class="ftr" id="ftr"><!--pre--><div class="wrap in">
+ <div><b>Mohammadreza Jahanbakhsh</b><br>Ph.d.-stipendiat, Syddansk Universitet (SDU)<br>Sønderborg, Danmark</div>
+ <nav aria-label="Sidefod"><a href="index.html">Forside</a><a href="research.html">Forskning</a><a href="projects.html">Projekter</a><a href="../tools.html">Værktøjer</a><a href="../game.html">Spil</a><a href="publications.html">Publikationer</a><a href="../literature.html">Litteratur</a><a href="designs.html">CAD-lab</a><a href="../posts.html">Indlæg</a><a href="about.html">Om mig</a><a href="contact.html">Kontakt</a><a href="cv.html">CV</a></nav>
+ <nav aria-label="Profiler"><a href="https://www.linkedin.com/in/mohammadreza-jahanbakhsh-9972001a7" rel="me noopener">LinkedIn</a><a href="https://scholar.google.com/citations?user=gFLbyOYAAAAJ&amp;hl=en" rel="me noopener">Google Scholar</a><a href="https://orcid.org/0000-0001-5876-6189" rel="me noopener">ORCID</a><a href="https://www.researchgate.net/profile/Mohammad-Jahanbakhsh-2" rel="me noopener">ResearchGate</a><a href="https://github.com/mrezajbh" rel="me noopener">GitHub</a></nav>
+ <div class="fine">© 2026 Mohammadreza Jahanbakhsh. CAD-modellerne er konverteret fra de originale STEP-samlinger; alle andre renderede billeder er illustrationer. Renderet med Blender, levende 3D med three.js. <span class="tr-n">Oversat fra engelsk med AI. <a href="../project-electrolyzer-stack-degradation.html" hreflang="en">Den engelske side</a> er originalen.</span></div>
+</div><!--/pre--></footer>
+<script type="module" src="assets/js/site.js"></script>
+</body>
+</html>

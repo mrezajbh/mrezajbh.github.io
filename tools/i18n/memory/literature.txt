@@ -1,0 +1,969 @@
+en: CO₂ conversion by plasma
+da: Omdannelse af CO₂ med plasma
+ar: تحويل CO₂ بالبلازما
+
+en: Dielectric barrier discharges
+da: Dielektriske barriereudladninger
+ar: التفريغ بحاجز عازل
+
+en: Gliding arc plasma
+da: Plasma i glidende lysbue
+ar: بلازما القوس المنزلق
+
+en: Plasma catalysis
+da: Plasmakatalyse
+ar: التحفيز بالبلازما
+
+en: Fast cooling after the plasma
+da: Hurtig køling efter plasmaet
+ar: التبريد السريع بعد البلازما
+
+en: Removing oxygen from the plasma gas
+da: Fjernelse af ilt fra plasmagassen
+ar: إزالة الأكسجين من غاز البلازما
+
+en: Dry reforming of methane
+da: Tør reformering af methan
+ar: إعادة التشكيل الجاف للميثان
+
+en: Ammonia synthesis with plasma
+da: Syntese af ammoniak med plasma
+ar: تخليق الأمونيا بالبلازما
+
+en: Hydrogen from ammonia
+da: Brint fra ammoniak
+ar: الهيدروجين من الأمونيا
+
+en: Plasma with water
+da: Plasma og vand
+ar: البلازما مع الماء
+
+en: Modelling low-temperature plasma
+da: Modeller af lavtemperaturplasma
+ar: نمذجة البلازما منخفضة الحرارة
+
+en: Numerical schemes for drift and diffusion
+da: Numeriske metoder til drift og diffusion
+ar: مخططات عددية للانجراف والانتشار
+
+en: Iron ore reduction with hydrogen plasma
+da: Reduktion af jernmalm med brintplasma
+ar: اختزال خام الحديد ببلازما الهيدروجين
+
+en: Geothermal heat for hydrogen and power
+da: Geotermisk varme til brint og elektricitet
+ar: حرارة الأرض للهيدروجين والكهرباء
+
+en: PEM water electrolysis
+da: PEM-vandelektrolyse
+ar: التحليل الكهربائي للماء PEM
+
+en: Models of PEM electrolyzers
+da: Modeller af PEM-elektrolysører
+ar: نماذج المحلّلات الكهربائية PEM
+
+en: Gas crossover in electrolyzers
+da: Gasovergang i elektrolysører
+ar: عبور الغاز في المحلّلات الكهربائية
+
+en: Electrolyzer degradation
+da: Nedbrydning af elektrolysører
+ar: تدهور المحلّلات الكهربائية
+
+en: Fuel cell models
+da: Modeller af brændselsceller
+ar: نماذج خلايا الوقود
+
+en: Ceria in fuel cell membranes
+da: Ceriumoxid i membraner til brændselsceller
+ar: أكسيد السيريوم في أغشية خلايا الوقود
+
+en: Machine learning for fuel cells and electrolyzers
+da: Maskinlæring til brændselsceller og elektrolysører
+ar: تعلّم الآلة لخلايا الوقود والمحلّلات الكهربائية
+
+en: CO₂ capture with amines
+da: CO₂-fangst med aminer
+ar: احتجاز CO₂ بالأمينات
+
+en: CO₂ solubility in amine solutions
+da: Opløselighed af CO₂ i aminopløsninger
+ar: ذوبانية CO₂ في محاليل الأمينات
+
+en: Direct air capture
+da: Direkte fangst fra luften
+ar: الاحتجاز المباشر من الهواء
+
+en: Carbon monoxide on copper(I) adsorbents
+da: Kulilte på kobber(I)-adsorbenter
+ar: أول أكسيد الكربون على موادّ مازّة من النحاس(I)
+
+en: Adsorption columns and pressure swing
+da: Adsorptionskolonner og tryksving
+ar: أعمدة الامتزاز وتأرجح الضغط
+
+en: CO₂ in ionic liquids
+da: CO₂ i ioniske væsker
+ar: CO₂ في السوائل الأيونية
+
+en: Cost of CO₂ capture
+da: Omkostninger ved CO₂-fangst
+ar: تكلفة احتجاز CO₂
+
+en: Splitting CO₂ with concentrated sunlight
+da: Spaltning af CO₂ med koncentreret sollys
+ar: تفكيك CO₂ بضوء الشمس المركّز
+
+en: Gas and liquid in microchannels
+da: Gas og væske i mikrokanaler
+ar: الغاز والسائل في القنوات الدقيقة
+
+en: CO₂ electrolysis and syngas
+da: CO₂-elektrolyse og syntesegas
+ar: التحليل الكهربائي لـ CO₂ وغاز الاصطناع
+
+en: Packed beds
+da: Pakkede lejer
+ar: الطبقات المحشوة
+
+en: Methanol from CO₂ and hydrogen
+da: Methanol af CO₂ og brint
+ar: الميثانول من CO₂ والهيدروجين
+
+en: Green ammonia
+da: Grøn ammoniak
+ar: الأمونيا الخضراء
+
+en: Power-to-X and electricity markets
+da: Power-to-X og elmarkeder
+ar: Power-to-X وأسواق الكهرباء
+
+en: Wind and solar data
+da: Data om vind og sol
+ar: بيانات الرياح والشمس
+
+en: Microgrids and energy system models
+da: Mikronet og modeller af energisystemer
+ar: الشبكات الصغرى ونماذج أنظمة الطاقة
+
+en: MXene electrodes
+da: MXene-elektroder
+ar: أقطاب MXene
+
+en: Gasification of biomass and plastics
+da: Forgasning af biomasse og plast
+ar: تغويز الكتلة الحيوية والبلاستيك
+
+en: Biomass combustion and ash
+da: Forbrænding af biomasse og aske
+ar: احتراق الكتلة الحيوية والرماد
+
+en: Pyrolysis of plastics
+da: Pyrolyse af plast
+ar: التحلل الحراري للبلاستيك
+
+en: Chemical looping and sorption-enhanced hydrogen
+da: Brint fra chemical looping og sorptionsforstærkede processer
+ar: الهيدروجين بالحلقات الكيميائية والعمليات المعزَّزة بالامتزاز
+
+en: Biogas upgrading
+da: Opgradering af biogas
+ar: ترقية الغاز الحيوي
+
+en: Vapor–liquid equilibrium
+da: Damp-væske-ligevægt
+ar: اتزان البخار والسائل
+
+en: Steel with hydrogen
+da: Stål med brint
+ar: الفولاذ بالهيدروجين
+
+en: Exergy and thermoeconomics
+da: Exergi og termoøkonomi
+ar: الإكسيرجي والاقتصاد الحراري
+
+en: Hydrogen and syngas from methane
+da: Brint og syntesegas af methan
+ar: الهيدروجين وغاز الاصطناع من الميثان
+
+en: Life cycle assessment of CO₂ use
+da: Livscyklusvurdering af anvendelse af CO₂
+ar: تقييم دورة حياة استخدام CO₂
+
+en: Lignocellulose pretreatment and hydrolysis
+da: Forbehandling og hydrolyse af lignocellulose
+ar: المعالجة المسبقة لليغنوسليلوز وتحلّله المائي
+
+en: Lactic acid recovery
+da: Udvinding af mælkesyre
+ar: استخلاص حمض اللاكتيك
+
+en: Reaction and distillation in one column
+da: Reaktion og destillation i én kolonne
+ar: التفاعل والتقطير في عمود واحد
+
+en: Aniline from phenol
+da: Anilin af phenol
+ar: الأنيلين من الفينول
+
+en: Fuel oxidation kinetics
+da: Kinetik for oxidation af brændstoffer
+ar: حركية أكسدة الوقود
+
+en: Sizing and cost of equipment
+da: Dimensionering og pris på udstyr
+ar: تحديد حجم المعدات وتكلفتها
+
+en: Ethylene production
+da: Fremstilling af ethylen
+ar: إنتاج الإيثيلين
+
+en: Activated sludge models
+da: Modeller af aktivslam
+ar: نماذج الحمأة المنشطة
+
+en: Lid-driven cavity
+da: Lågdrevet kavitet
+ar: التجويف المُساق بالغطاء
+
+en: Phase change materials
+da: Faseskiftende materialer
+ar: المواد متغيرة الطور
+
+en: Heat pipes
+da: Varmerør
+ar: الأنابيب الحرارية
+
+en: Cooling of chips
+da: Køling af chips
+ar: تبريد الرقائق الإلكترونية
+
+en: Heat exchangers
+da: Varmevekslere
+ar: المبادلات الحرارية
+
+en: PIONEER CO2 plasma database
+da: PIONEER-databasen om CO2-plasma
+ar: قاعدة بيانات PIONEER لبلازما CO2
+
+en: PIONEER network
+da: PIONEER-netværket
+ar: شبكة PIONEER
+
+en: Conversion, energy efficiency and operating conditions of published CO2 plasma experiments, with and without catalysts
+da: Omsætning, energieffektivitet og driftsbetingelser for offentliggjorte forsøg med CO2-plasma, med og uden katalysatorer
+ar: التحويل وكفاءة الطاقة وظروف التشغيل لتجارب منشورة ببلازما CO2، بمحفّزات ومن دونها
+
+en: CO2 conversion in nonuniform discharges
+da: =
+ar: =
+
+en: Wolf et al.
+da: Wolf m.fl.
+ar: Wolf وآخرون
+
+en: Conversion and energy efficiency of a CO2 microwave plasma at several flows and pressures, with the data of the figures
+da: Omsætning og energieffektivitet for et CO2-mikrobølgeplasma ved flere gasstrømme og tryk, med figurernes data
+ar: التحويل وكفاءة الطاقة لبلازما ميكروويف في CO2 عند عدة تدفقات وضغوط، مع بيانات الأشكال
+
+en: Plasma activation of N2, CH4 and CO2
+da: =
+ar: =
+
+en: A. W. van de Steeg
+da: =
+ar: =
+
+en: Replication package with the data behind the figures and the raw camera files
+da: Replikationspakke med dataene bag figurerne og de rå kamerafiler
+ar: حزمة إعادة الإنتاج مع البيانات وراء الأشكال وملفات الكاميرا الخام
+
+en: Plasma activation of CO2 in a dielectric barrier discharge
+da: =
+ar: =
+
+en: Alliati, Mei and Tu
+da: Alliati, Mei og Tu
+ar: Alliati وMei وTu
+
+en: Data of a chemical kinetic model from the microdischarge to the reactor
+da: Data fra en kemisk kinetisk model, fra mikroudladningen til reaktoren
+ar: بيانات نموذج حركي كيميائي من التفريغ الدقيق إلى المفاعل
+
+en: CO2 reforming with methane in a dielectric barrier discharge plasma
+da: =
+ar: =
+
+en: Mei, Liu and Tu
+da: Mei, Liu og Tu
+ar: Mei وLiu وTu
+
+en: Experimental data with Ni/γ-Al₂O₃ catalysts, X-ray diffraction and thermogravimetry
+da: Forsøgsdata med Ni/γ-Al₂O₃-katalysatorer, røntgendiffraktion og termogravimetri
+ar: بيانات تجريبية مع محفّزات Ni/γ-Al₂O₃ وحيود الأشعة السينية والتحليل الوزني الحراري
+
+en: Catalyst-free single-step plasma reforming of CH4 and CO2 to higher value oxygenates
+da: =
+ar: =
+
+en: Wang et al.
+da: Wang m.fl.
+ar: Wang وآخرون
+
+en: Experimental data at ambient conditions
+da: Forsøgsdata ved omgivelsernes betingelser
+ar: بيانات تجريبية عند ظروف المحيط
+
+en: Plasma assisted CO2 methanation
+da: =
+ar: =
+
+en: Data of a Ni-Ce catalyst reduced with heat and in plasma, and of CO2 methanation in both reactors
+da: Data om en Ni-Ce-katalysator, reduceret med varme og i plasma, og om CO2-methanisering i begge reaktorer
+ar: بيانات محفّز Ni-Ce اختُزل بالحرارة وفي البلازما، ومَيثنة CO2 في كلا المفاعلين
+
+en: Steam reforming of toluene in a gliding arc discharge reactor
+da: =
+ar: =
+
+en: Liu et al.
+da: Liu m.fl.
+ar: Liu وآخرون
+
+en: Results with toluene as a model of biomass tar, and optical emission spectra
+da: Resultater med toluen som model for tjære fra biomasse og optiske emissionsspektre
+ar: نتائج مع التولوين كنموذج لقطران الكتلة الحيوية، وأطياف انبعاث ضوئي
+
+en: LXCat
+da: =
+ar: =
+
+en: Plasma Data Exchange Project
+da: =
+ar: =
+
+en: Electron and ion scattering cross sections and swarm data for low-temperature plasma
+da: Virkningstværsnit for spredning af elektroner og ioner og sværmdata for lavtemperaturplasma
+ar: مقاطع تصادم الإلكترونات والأيونات وبيانات الأسراب للبلازما منخفضة الحرارة
+
+en: Free, with proper referencing
+da: Gratis, med korrekt kildeangivelse
+ar: مجاني، مع الإشارة الصحيحة إلى المصدر
+
+en: Plasma ammonia synthesis data
+da: Data om ammoniaksyntese med plasma
+ar: بيانات تخليق الأمونيا بالبلازما
+
+en: Xin Tu
+da: =
+ar: =
+
+en: Reactor parameters, reaction set, measured performance and model results at elevated pressure, with spectra and electrical signals
+da: Reaktorparametre, reaktionssæt, målt ydelse og modelresultater ved forhøjet tryk, med spektre og elektriske signaler
+ar: معاملات المفاعل ومجموعة التفاعلات والأداء المقيس ونتائج النموذج عند ضغط مرتفع، مع الأطياف والإشارات الكهربائية
+
+en: Plasma catalytic ammonia synthesis data
+da: Data om plasmakatalytisk ammoniaksyntese
+ar: بيانات التخليق التحفيزي للأمونيا بالبلازما
+
+en: Measured performance with metal-loaded nickel foam electrodes, spectra and electrical signals
+da: Målt ydelse med metalbelagte elektroder af nikkelskum, spektre og elektriske signaler
+ar: الأداء المقيس بأقطاب من رغوة النيكل محمّلة بالمعادن، مع الأطياف والإشارات الكهربائية
+
+en: A Supportive Support
+da: =
+ar: =
+
+en: Vodlan et al.
+da: Vodlan m.fl.
+ar: Vodlan وآخرون
+
+en: Plasma-catalytic ammonia synthesis with porous supports in a dielectric barrier discharge
+da: Plasmakatalytisk ammoniaksyntese med porøse bærere i en dielektrisk barriereudladning
+ar: تخليق تحفيزي للأمونيا بالبلازما مع دعامات مسامية في تفريغ بحاجز عازل
+
+en: NOx generation by transient spark discharge
+da: =
+ar: =
+
+en: Janda et al.
+da: Janda m.fl.
+ar: Janda وآخرون
+
+en: NO and NO₂ made from air by a self-pulsing discharge with different electric circuits
+da: NO og NO₂ lavet af luft med en selvpulserende udladning med forskellige elektriske kredsløb
+ar: NO وNO₂ من الهواء بتفريغ ذاتي النبض مع دارات كهربائية مختلفة
+
+en: Dielectric barrier discharge plasma for the degradation of erythromycin
+da: =
+ar: =
+
+en: Liu and Wang
+da: Liu og Wang
+ar: Liu وWang
+
+en: Removal of an antibiotic from water, and the characteristics of the discharge
+da: Fjernelse af et antibiotikum fra vand og udladningens egenskaber
+ar: إزالة مضاد حيوي من الماء، وخصائص التفريغ
+
+en: Microwave plasma for the degradation of five organic micropollutants
+da: =
+ar: =
+
+en: Verdieu et al.
+da: Verdieu m.fl.
+ar: Verdieu وآخرون
+
+en: Degradation in water with an argon plasma of 100 to 250 W, for several gas flows and volumes
+da: Nedbrydning i vand med et argonplasma på 100 til 250 W, for flere gasstrømme og volumener
+ar: التحلل في الماء ببلازما أرغون من 100 إلى 250 W، لعدة تدفقات وحجوم
+
+en: Plasma-activated water, plant hormones and signaling molecules
+da: =
+ar: =
+
+en: Čechová et al.
+da: Čechová m.fl.
+ar: Čechová وآخرون
+
+en: Raw data on seed germination and seedling development
+da: Rådata om frøs spiring og kimplanters udvikling
+ar: بيانات خام عن إنبات البذور ونمو البادرات
+
+en: In-flight iron ore reduction in a hydrogen microwave plasma
+da: =
+ar: =
+
+en: Xiong et al.
+da: Xiong m.fl.
+ar: Xiong وآخرون
+
+en: Experiments at atmospheric pressure, with the formation of nanoparticles
+da: Forsøg ved atmosfæretryk, med dannelse af nanopartikler
+ar: تجارب عند الضغط الجوي، مع تكوّن جسيمات نانوية
+
+en: Atmospheric non-thermal plasma reduction of natively oxidized iron surfaces
+da: =
+ar: =
+
+en: Udachin et al.
+da: Udachin m.fl.
+ar: Udachin وآخرون
+
+en: Raw and analysed data
+da: Rådata og analyserede data
+ar: بيانات خام ومحلَّلة
+
+en: TheMeCat
+da: =
+ar: =
+
+en: Toldy et al.
+da: Toldy m.fl.
+ar: Toldy وآخرون
+
+en: Published tests of catalysts that make methanol from CO2: conditions, conversion, selectivity and yield
+da: Offentliggjorte test af katalysatorer, der danner methanol af CO2: betingelser, omsætning, selektivitet og udbytte
+ar: اختبارات منشورة لمحفّزات تصنع الميثانول من CO2: الظروف والتحويل والانتقائية والمردود
+
+en: Space-time yield of methanol from CO2 hydrogenation
+da: =
+ar: =
+
+en: Suvarna, Araújo and Pérez-Ramírez
+da: Suvarna, Araújo og Pérez-Ramírez
+ar: Suvarna وAraújo وPérez-Ramírez
+
+en: 1,234 curated data points of Cu, Pd, In₂O₃ and ZnO-ZrO₂ catalysts from the literature
+da: 1,234 kuraterede datapunkter for Cu-, Pd-, In₂O₃- og ZnO-ZrO₂-katalysatorer fra litteraturen
+ar: 1,234 نقطة بيانات منقّحة لمحفّزات Cu وPd وIn₂O₃ وZnO-ZrO₂ من الأدبيات
+
+en: GRI-Mech 3.0
+da: =
+ar: =
+
+en: Smith et al., as distributed with Cantera
+da: Smith m.fl., som udgivet med Cantera
+ar: Smith وآخرون، كما تُوزَّع مع Cantera
+
+en: Reactions, rate constants and thermodynamic data for natural gas combustion
+da: Reaktioner, hastighedskonstanter og termodynamiske data for forbrænding af naturgas
+ar: تفاعلات وثوابت سرعة وبيانات ثرموديناميكية لاحتراق الغاز الطبيعي
+
+en: PEM fuel cell dataset 1
+da: =
+ar: =
+
+en: ECSIM (Hamidi, Haghighi and Askari)
+da: ECSIM (Hamidi, Haghighi og Askari)
+ar: ECSIM (Hamidi وHaghighi وAskari)
+
+en: Polarization and impedance curves of cells with Nafion 112 at several pressures and humidities
+da: Polarisations- og impedanskurver for celler med Nafion 112 ved flere tryk og fugtigheder
+ar: منحنيات الاستقطاب والممانعة لخلايا بغشاء Nafion 112 عند عدة ضغوط ورطوبات
+
+en: Local ageing effects of fuel cell membrane electrode assemblies
+da: =
+ar: =
+
+en: Koprek et al.
+da: Koprek m.fl.
+ar: Koprek وآخرون
+
+en: Polarization curves and maps of the current density during accelerated durability tests
+da: Polarisationskurver og kort over strømtætheden under accelererede holdbarhedstest
+ar: منحنيات استقطاب وخرائط لكثافة التيار أثناء اختبارات متانة مسرَّعة
+
+en: Gas recombination catalysts in PEM water electrolysis
+da: =
+ar: =
+
+en: Steffen Brundiers
+da: =
+ar: =
+
+en: Four cells over about 1,500 hours at 30 bar: voltage, impedance and hydrogen in the oxygen
+da: Fire celler over cirka 1,500 timer ved 30 bar: spænding, impedans og brint i ilten
+ar: أربع خلايا على مدى نحو 1,500 ساعة عند 30 bar: الجهد والممانعة والهيدروجين في الأكسجين
+
+en: Long-term performance of PEM water electrolysis cells with 3D printed electrodes
+da: =
+ar: =
+
+en: Sánchez Batalla et al.
+da: Sánchez Batalla m.fl.
+ar: Sánchez Batalla وآخرون
+
+en: Original data of cells with low catalyst loading
+da: Originale data for celler med lav katalysatorbelægning
+ar: بيانات أصلية لخلايا ذات حمولة محفّز منخفضة
+
+en: Hydrogen Production and Infrastructure Projects Database
+da: =
+ar: =
+
+en: International Energy Agency
+da: Det Internationale Energiagentur (IEA)
+ar: وكالة الطاقة الدولية (IEA)
+
+en: Hydrogen projects worldwide since 2000, with pipelines, storage and terminals; June 2026
+da: Brintprojekter i hele verden siden 2000, med rørledninger, lagre og terminaler; juni 2026
+ar: مشاريع الهيدروجين حول العالم منذ عام 2000، مع خطوط الأنابيب والتخزين والمحطات؛ يونيو 2026
+
+en: CC BY 4.0, free account
+da: CC BY 4.0, gratis konto
+ar: CC BY 4.0، حساب مجاني
+
+en: HIAD 2.5, Hydrogen Incidents and Accidents Database
+da: =
+ar: =
+
+en: Clean Hydrogen Partnership and Joint Research Centre
+da: Clean Hydrogen Partnership og Joint Research Centre
+ar: Clean Hydrogen Partnership وJoint Research Centre
+
+en: Hydrogen incidents and accidents, to search or to download
+da: Hændelser og ulykker med brint, til søgning eller download
+ar: حوادث الهيدروجين، للبحث أو التنزيل
+
+en: Free, with acknowledgement
+da: Gratis, med kildeangivelse
+ar: مجاني، مع الإشارة إلى المصدر
+
+en: NIST Chemistry WebBook, SRD 69
+da: =
+ar: =
+
+en: National Institute of Standards and Technology
+da: =
+ar: =
+
+en: Thermochemical and thermophysical data and spectra of over 40,000 compounds
+da: Termokemiske og termofysiske data og spektre for over 40,000 stoffer
+ar: بيانات كيميائية حرارية وفيزيائية حرارية وأطياف لأكثر من 40,000 مركّب
+
+en: Free to search, © U.S. Secretary of Commerce
+da: Gratis at søge i, © U.S. Secretary of Commerce
+ar: البحث مجاني، © U.S. Secretary of Commerce
+
+en: ThermoML Archive
+da: =
+ar: =
+
+en: Thermophysical and thermochemical property data from journal articles, in one format
+da: Termofysiske og termokemiske stofdata fra tidsskriftsartikler i ét format
+ar: بيانات خواص فيزيائية حرارية وكيميائية حرارية من مقالات علمية، بصيغة واحدة
+
+en: NIST open licence
+da: NIST's åbne licens
+ar: رخصة NIST المفتوحة
+
+en: NIST/ARPA-E Database of Novel and Emerging Adsorbent Materials
+da: =
+ar: =
+
+en: Published adsorption isotherms of gases on porous materials
+da: Offentliggjorte adsorptionsisotermer for gasser på porøse materialer
+ar: متساويات حرارة منشورة لامتزاز الغازات على مواد مسامية
+
+en: Inverse design of metal-organic frameworks for direct air capture of CO2
+da: =
+ar: =
+
+en: Park et al.
+da: Park m.fl.
+ar: Park وآخرون
+
+en: Structures proposed by deep reinforcement learning, with their files
+da: Strukturer foreslået af dyb forstærkningslæring, med deres filer
+ar: بنى اقترحها التعلّم المعزَّز العميق، مع ملفاتها
+
+en: ILThermo, SRD 147
+da: =
+ar: =
+
+en: Measured properties of ionic liquids and their mixtures
+da: Målte egenskaber for ioniske væsker og deres blandinger
+ar: خواص مقيسة للسوائل الأيونية ومخاليطها
+
+en: C2DB, Computational 2D Materials Database
+da: =
+ar: =
+
+en: CAMD, Technical University of Denmark
+da: CAMD, Danmarks Tekniske Universitet (DTU)
+ar: CAMD، الجامعة التقنية في الدنمارك (DTU)
+
+en: Calculated properties of about 4,000 two-dimensional materials
+da: Beregnede egenskaber for cirka 4,000 todimensionale materialer
+ar: خواص محسوبة لنحو 4,000 مادة ثنائية الأبعاد
+
+en: Phyllis2
+da: =
+ar: =
+
+en: ECN.TNO
+da: =
+ar: =
+
+en: Composition of biomass, algae, biogas feedstock and biochar in about 3,000 records
+da: Sammensætning af biomasse, alger, råvarer til biogas og biokul i cirka 3,000 poster
+ar: تركيب الكتلة الحيوية والطحالب ومواد الغاز الحيوي الخام والفحم الحيوي في نحو 3,000 سجل
+
+en: ERA5 hourly data on single levels
+da: =
+ar: =
+
+en: Copernicus Climate Change Service, ECMWF
+da: =
+ar: =
+
+en: Hourly weather worldwide from 1940 to today on a grid of 0.25°
+da: Vejret time for time i hele verden fra 1940 til i dag på et net på 0.25°
+ar: الطقس ساعة بساعة حول العالم من عام 1940 حتى اليوم على شبكة 0.25°
+
+en: Global Wind Atlas 4, generalized wind climates
+da: =
+ar: =
+
+en: Technical University of Denmark
+da: Danmarks Tekniske Universitet (DTU)
+ar: الجامعة التقنية في الدنمارك (DTU)
+
+en: Wind direction and speed distributions worldwide, from a model with a 3 km grid
+da: Fordelinger af vindretning og vindhastighed i hele verden, fra en model med et net på 3 km
+ar: توزيعات اتجاه الرياح وسرعتها حول العالم، من نموذج بشبكة 3 km
+
+en: PVGIS
+da: =
+ar: =
+
+en: Joint Research Centre, European Commission
+da: Joint Research Centre, Europa-Kommissionen
+ar: Joint Research Centre، المفوضية الأوروبية
+
+en: Solar radiation and photovoltaic yield for a chosen place, by the hour
+da: Solindstråling og solcelleudbytte for et valgt sted, time for time
+ar: الإشعاع الشمسي وإنتاج الألواح الشمسية لمكان تختاره، ساعة بساعة
+
+en: Free
+da: Gratis
+ar: مجاني
+
+en: Wind turbine power curve archive
+da: Arkiv over effektkurver for vindmøller
+ar: أرشيف منحنيات القدرة لتوربينات الرياح
+
+en: National Laboratory of the Rockies, formerly NREL
+da: National Laboratory of the Rockies, tidligere NREL
+ar: National Laboratory of the Rockies، سابقًا NREL
+
+en: Power curves of reference and commercial wind turbines, among them the IEA 15 MW turbine
+da: Effektkurver for reference- og kommercielle vindmøller, blandt dem IEA's referencemølle på 15 MW
+ar: منحنيات قدرة لتوربينات رياح مرجعية وتجارية، منها توربين IEA بقدرة 15 MW
+
+en: BSD-3-Clause
+da: =
+ar: =
+
+en: Energi Data Service
+da: =
+ar: =
+
+en: Energinet
+da: =
+ar: =
+
+en: Danish electricity market, production, consumption, environment and gas data
+da: Data om det danske elmarked, produktion, forbrug, miljø og gas
+ar: بيانات سوق الكهرباء الدنماركية والإنتاج والاستهلاك والبيئة والغاز
+
+en: Conditions for use of Danish public-sector data
+da: Vilkår for brug af danske offentlige data
+ar: شروط استخدام بيانات القطاع العام الدنماركي
+
+en: Open Power System Data, time series
+da: =
+ar: =
+
+en: Open Power System Data
+da: =
+ar: =
+
+en: Hourly load, wind, solar and day-ahead prices of 32 European countries, 2015 to mid-2020
+da: Forbrug, vind, sol og day-ahead-priser time for time i 32 europæiske lande, 2015 til midten af 2020
+ar: الحمل والرياح والشمس وأسعار اليوم التالي ساعة بساعة في 32 بلدًا أوروبيًا، من عام 2015 إلى منتصف 2020
+
+en: Free, with attribution
+da: Gratis, med kreditering
+ar: مجاني، مع نسب المصدر
+
+en: PyPSA-Eur
+da: =
+ar: =
+
+en: PyPSA developers
+da: PyPSA-udviklerne
+ar: مطوّرو PyPSA
+
+en: Open optimisation model and dataset of the European electricity system
+da: Åben optimeringsmodel af det europæiske elsystem med datasæt
+ar: نموذج أمثلة مفتوح ومجموعة بيانات لنظام الكهرباء الأوروبي
+
+en: Location-specific renewable profiles and Power-to-X parameters
+da: =
+ar: =
+
+en: Uwe Langenmayr
+da: =
+ar: =
+
+en: Solar and wind profiles by location, and techno-economic parameters of hydrogen, methanol and Fischer-Tropsch plants
+da: Sol- og vindprofiler for steder og teknoøkonomiske parametre for anlæg til brint, methanol og Fischer-Tropsch
+ar: أنماط الشمس والرياح حسب الموقع، ومعاملات تقنية اقتصادية لمحطات الهيدروجين والميثانول وFischer-Tropsch
+
+en: Power-to-X for green fuels, Bornholm Energy Island
+da: =
+ar: =
+
+en: Giehl et al.
+da: Giehl m.fl.
+ar: Giehl وآخرون
+
+en: Input and output files of a techno-economic optimisation under several power supply scenarios
+da: Ind- og uddatafiler fra en teknoøkonomisk optimering under flere scenarier for strømforsyningen
+ar: ملفات مدخلات ومخرجات لأمثلة تقنية اقتصادية في عدة سيناريوهات لإمداد الكهرباء
+
+en: Technology Data for Renewable Fuels
+da: =
+ar: =
+
+en: Danish Energy Agency
+da: Energistyrelsen
+ar: وكالة الطاقة الدنماركية
+
+en: Data sheets of electrolysis, pyrolysis, methane and liquid fuel plants
+da: Datablade for anlæg til elektrolyse, pyrolyse, methan og flydende brændstoffer
+ar: صحائف بيانات لمحطات التحليل الكهربائي والتحلل الحراري والميثان والوقود السائل
+
+en: Free to download
+da: Gratis at hente
+ar: التنزيل مجاني
+
+en: Benchmark Simulation Models BSM1 and BSM2
+da: =
+ar: =
+
+en: IWA task group on benchmarking
+da: IWA-arbejdsgruppen om benchmarking
+ar: فريق عمل IWA للمقارنة المرجعية
+
+en: Wastewater treatment plant models with influent files, to compare control strategies
+da: Modeller af renseanlæg med filer for tilløbet, til sammenligning af styringsstrategier
+ar: نماذج محطات معالجة مياه الصرف مع ملفات الماء الداخل، لمقارنة استراتيجيات التحكم
+
+en: PDEBench
+da: =
+ar: =
+
+en: Takamoto et al.
+da: Takamoto m.fl.
+ar: Takamoto وآخرون
+
+en: Simulated solutions of partial differential equations, to compare neural networks with solvers
+da: Simulerede løsninger af partielle differentialligninger, til sammenligning af neurale netværk med løsere
+ar: حلول محاكاة لمعادلات تفاضلية جزئية، لمقارنة الشبكات العصبية بالحلّالات
+
+en: CFDBench
+da: =
+ar: =
+
+en: Luo, Chen and Zhang
+da: Luo, Chen og Zhang
+ar: Luo وChen وZhang
+
+en: 739 simulated flows, among them the lid-driven cavity
+da: 739 simulerede strømninger, blandt dem den lågdrevne kavitet
+ar: 739 جريانًا محاكى، منها التجويف المُساق بالغطاء
+
+en: Apache 2.0
+da: =
+ar: =
+
+en: Free copy, {0}
+da: Gratis kopi, {0}
+ar: نسخة مجانية، {0}
+
+en: Open access, {0}
+da: Åben adgang, {0}
+ar: وصول مفتوح، {0}
+
+en: Free at the publisher
+da: Gratis hos forlaget
+ar: مجاني لدى الناشر
+
+en: Published CO₂ plasma results
+da: Offentliggjorte resultater af CO₂-plasma
+ar: نتائج منشورة لبلازما CO₂
+
+en: Published methanol catalyst results
+da: Offentliggjorte resultater af methanolkatalysatorer
+ar: نتائج منشورة لمحفّزات الميثانول
+
+en: Yield against temperature, with the limit at equilibrium
+da: Udbytte mod temperatur med grænsen ved ligevægt
+ar: المردود مقابل درجة الحرارة، مع الحد عند الاتزان
+
+en: A year of wind and solar power
+da: Et år med vind- og solkraft
+ar: سنة من طاقة الرياح والشمس
+
+en: Every hour of 2025 in western Denmark, against the electricity consumption
+da: Hver time i 2025 i Vestdanmark, mod elforbruget
+ar: كل ساعة من عام 2025 في غرب الدنمارك، مقابل استهلاك الكهرباء
+
+en: {0} of {1} papers
+da: {0} af {1} artikler
+ar: {0} من {1#ورقة واحدة|ورقتين|# أوراق|# ورقة}
+
+en: Background reading on the {0} of this project, most cited first. It is not the reference list of the work. Records and citation counts: Crossref, {1}.
+da: Baggrundslæsning om projektets emneområde, mest citerede først. Det er ikke arbejdets referenceliste. Poster og citationstal: Crossref, {1}.
+ar: قراءة تمهيدية في موضوع هذا المشروع، الأكثر اقتباسًا أولًا. وهي ليست قائمة مراجع العمل. السجلات وأعداد الاقتباسات: Crossref، {1}.
+
+en: Data
+da: Data
+ar: بيانات
+
+en: Open the chart
+da: Åbn diagrammet
+ar: فتح المخطط
+
+en: {0}. Interactive chart on this website
+da: {0}. Interaktivt diagram på dette websted
+ar: {0}. مخطط تفاعلي على هذا الموقع
+
+en: {0} on these topics
+da: {0} om disse emner
+ar: {0} حول هذه المواضيع
+
+en: more dataset
+da: datasæt mere|flere datasæt
+ar: مجموعة بيانات أخرى|مجموعتا بيانات أخريان|# مجموعات بيانات أخرى|# مجموعة بيانات أخرى
+
+en: Chart
+da: Diagram
+ar: مخطط
+
+en: Article: <1>{0}</1>
+da: Artikel: <1>{0}</1>
+ar: المقالة: <1>{0}</1>
+
+en: Used on this website: {0}
+da: Bruges på dette websted: {0}
+ar: تُستخدم على هذا الموقع: {0}
+
+en: <1>chart of CO₂ plasma results</1>, calculators for {0} and {1}
+da: <1>diagram over resultater af CO₂-plasma</1>, beregnere for {0} og {1}
+ar: <1>مخطط نتائج بلازما CO₂</1>، وحاسبتا {0} و{1}
+
+en: gliding arcs
+da: glidende lysbuer
+ar: القوس المنزلق
+
+en: microwave plasma calculator
+da: beregner for mikrobølgeplasma
+ar: حاسبة بلازما الميكروويف
+
+en: ammonia calculator
+da: beregner for ammoniak
+ar: حاسبة الأمونيا
+
+en: chart of methanol catalysts
+da: diagram over methanolkatalysatorer
+ar: مخطط محفّزات الميثانول
+
+en: fuel cell calculator
+da: beregner for brændselsceller
+ar: حاسبة خلية الوقود
+
+en: electrolyzer calculator
+da: beregner for elektrolysører
+ar: حاسبة المحلّل الكهربائي
+
+en: wind calculator
+da: vindberegner
+ar: حاسبة الرياح
+
+en: map of the year 2025
+da: kort over året 2025
+ar: خريطة عام 2025
+
+in: literature.js
+en: {0} {1}{2}
+da: {0} {0#{1}}
+ar: {0#{1}}
+
+in: literature.js
+en: {0} {1} {2}
+da: {0}. {1} {2}
+ar: =
+
+in: literature.js
+en: topic
+da: emne|emner
+ar: موضوع واحد|موضوعان|# مواضيع|# موضوعًا
+
+in: literature.js
+en: paper
+da: artikel|artikler
+ar: ورقة واحدة|ورقتان|# أوراق|# ورقة
+
+in: literature.js
+en: citation
+da: citation|citationer
+ar: اقتباس واحد|اقتباسان|# اقتباسات|# اقتباسًا
+
+in: literature.js
+en: {0} in {1}
+da: {0} i {1}
+ar: {0} في {1}

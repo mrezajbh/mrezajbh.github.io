@@ -1,0 +1,145 @@
+in: site.js
+en: English
+da: =
+ar: =
+
+in: site.js
+en: Dansk
+da: =
+ar: =
+
+in: site.js
+en: العربية
+da: =
+ar: =
+
+en: Language
+da: Sprog
+ar: اللغة
+
+in: site.js
+en: This page is also in English.
+da: =
+ar: =
+
+in: site.js
+en: Switch to English
+da: =
+ar: =
+
+in: site.js
+en: Close this note
+da: =
+ar: =
+
+in: site.js
+en: Denne side findes også på dansk.
+da: =
+ar: =
+
+in: site.js
+en: Skift til dansk
+da: =
+ar: =
+
+in: site.js
+en: Luk
+da: =
+ar: =
+
+in: site.js
+en: هذه الصفحة متوفرة بالعربية أيضًا.
+da: =
+ar: =
+
+in: site.js
+en: التبديل إلى العربية
+da: =
+ar: =
+
+in: site.js
+en: إغلاق
+da: =
+ar: =
+
+en: Translated from English with AI. The <1>English page</1> is the original.
+da: Oversat fra engelsk med AI. <1>Den engelske side</1> er originalen.
+ar: تُرجمت هذه الصفحة من الإنجليزية بالذكاء الاصطناعي. <1>الصفحة الإنجليزية</1> هي الأصل.
+
+en: Jan
+da: jan.
+ar: يناير
+
+en: Feb
+da: feb.
+ar: فبراير
+
+en: Mar
+da: marts
+ar: مارس
+
+en: Apr
+da: april
+ar: أبريل
+
+en: May
+da: maj
+ar: مايو
+
+en: Jun
+da: juni
+ar: يونيو
+
+en: Jul
+da: juli
+ar: يوليو
+
+en: Aug
+da: aug.
+ar: أغسطس
+
+en: Sep
+da: sept.
+ar: سبتمبر
+
+en: Oct
+da: okt.
+ar: أكتوبر
+
+en: Nov
+da: nov.
+ar: نوفمبر
+
+en: Dec
+da: dec.
+ar: ديسمبر
+
+in: search.js
+en: {0}{1} results
+da: {0}{1} resultater
+ar: {0#نتيجة واحدة|نتيجتان|# نتائج|# نتيجة}
+
+in: search.js
+en: best
+da: bedste
+ar: أفضل
+
+in: search.js
+en: methanol
+da: =
+ar: الميثانول
+
+in: search.js
+en: ammonia
+da: ammoniak
+ar: الأمونيا
+
+in: search.js
+en: gliding arc
+da: glidende lysbue
+ar: القوس المنزلق
+
+in: search.js
+en: levelized cost
+da: udjævnet omkostning
+ar: التكلفة المستوية

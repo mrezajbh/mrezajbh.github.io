@@ -24,7 +24,7 @@ aside a{border-bottom:1px solid var(--rule)}aside a:hover,aside a:focus-visible{
 .code .lg{border-radius:7px}
 .pubs .vn i{color:var(--ink);font-weight:600}
 .sitebar{position:sticky;top:0;z-index:5;background:light-dark(rgba(255,255,255,.88),rgba(15,17,20,.86));backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--rule)}
-.sitebar .in{max-width:1280px;margin:0 auto;height:68px;padding:0 clamp(16px,2vw,26px);display:flex;align-items:center;gap:18px}
+.sitebar .in{max-width:1400px;margin:0 auto;height:68px;padding:0 clamp(16px,2vw,26px);display:flex;align-items:center;gap:18px}
 .sitebar a{text-decoration:none}
 .sitebar .me{display:flex;align-items:center;gap:11px;font-weight:640;font-size:17px;margin-right:auto;white-space:nowrap}
 .sitebar .me img{display:block;border-radius:8px}
@@ -36,7 +36,22 @@ aside a{border-bottom:1px solid var(--rule)}aside a:hover,aside a:focus-visible{
 .sitebar .srch{width:44px;min-height:44px;padding:0;margin-right:-8px;background:none;color:inherit;display:grid;place-items:center}
 .sitebar .srch:hover{background:light-dark(rgba(20,23,28,.08),rgba(238,240,243,.1))}
 .sitebar .srch svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
-@media(max-width:1271px){.sitebar nav{display:none}}
+/* the language switch, as on the other pages (site.css) */
+.sitebar .lng{position:relative;flex:none;margin:0 -8px}
+.sitebar .lng summary{display:flex;align-items:center;gap:5px;height:44px;padding:0 9px;border-radius:9px;cursor:pointer;list-style:none;font-weight:620;font-size:13.5px;letter-spacing:.02em}
+.sitebar .lng summary::-webkit-details-marker{display:none}
+.sitebar .lng summary:hover{background:light-dark(rgba(20,23,28,.08),rgba(238,240,243,.1))}
+.sitebar .lng svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round}
+.sitebar .lng-m{position:absolute;top:calc(100% + 6px);right:0;min-width:172px;padding:6px;display:grid;border:1px solid var(--rule);border-radius:13px;background:var(--bg);color:var(--ink);box-shadow:0 14px 40px rgba(0,0,0,.18)}
+.sitebar .lng-m a{display:flex;align-items:center;justify-content:space-between;gap:18px;min-height:44px;padding:0 12px;border-radius:9px;font-weight:540;font-size:15.5px}
+.sitebar .lng-m a:hover{background:light-dark(rgba(20,23,28,.06),rgba(238,240,243,.08))}
+.sitebar .lng-m a[aria-current]::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--acc)}
+.sitebar nav a{white-space:nowrap}
+.stats span{display:block;line-height:1.4;margin-top:3px}
+@media(min-width:1360px) and (max-width:1449px){:root:lang(da) .sitebar nav{display:none}}   /* longer words */
+@media(max-width:1359px){.sitebar nav{display:none}}
+:root:lang(da){--w-high:"Vigtigst: "}
+:root:lang(ar){--w-high:"أبرز ما فيها: "}
 @media(max-width:600px){h1{font-size:27px;font-stretch:100%}}
 @media(max-width:579px){.sitebar .me span i{display:none}}   /* the first name alone, and on a phone the mark alone: the search stands beside it */
 @media(max-width:460px){.sitebar .in{height:60px}}

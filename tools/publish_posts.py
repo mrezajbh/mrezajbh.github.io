@@ -21,7 +21,7 @@ the project or design it is about (posts/pictures.json).
 
 Usage: python3 tools/publish_posts.py [--today YYYY-MM-DD] [--new-urls FILE]
 """
-import argparse, datetime as dt, html, json, os, re, sys
+import argparse, datetime as dt, fnmatch, html, json, os, re, sys
 from zoneinfo import ZoneInfo
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -123,7 +123,7 @@ def head(title, desc, canon, extra="", og_type="website", img=None, alt=None):
 <meta name="description" content="{esc(desc)}">
 <link rel="canonical" href="{canon}">
 <meta property="og:url" content="{canon}">
-<meta property="og:site_name" content="{NAME}">
+{versions(canon[len(SITE):] or "index.html")}<meta property="og:site_name" content="{NAME}">
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(desc)}">
 <meta property="og:type" content="{og_type}">
@@ -136,6 +136,26 @@ def head(title, desc, canon, extra="", og_type="website", img=None, alt=None):
 <link rel="stylesheet" href="assets/css/site.css">
 {extra}</head>
 '''
+
+
+LANGS = ("da", "ar")                                         # the folders with the Danish and the Arabic pages (tools/i18n)
+READY = None
+
+
+def versions(name):
+    """The links in the head of a page to its versions in other languages. tools/i18n/languages.json says which pages exist in which language."""
+    global READY
+    if READY is None:
+        READY = json.loads(read("tools/i18n/languages.json")) if os.path.exists(os.path.join(ROOT, "tools", "i18n", "languages.json")) else {}
+    have = [x for x in LANGS if any(fnmatch.fnmatchcase(name, p) for p in READY.get(x, []))]
+    end = "" if name == "index.html" else name
+    rows = [("en", SITE + end)] + [(x, f"{SITE}{x}/{end}") for x in have] + [("x-default", SITE + end)]
+    return "".join(f'<link rel="alternate" hreflang="{x}" href="{u}">\n' for x, u in rows) if have else ""
+
+
+def switch_to(markup, name):
+    """A header taken from another page: its links to other languages lead to the versions of this page."""
+    return re.sub(r'(<a href="(?:\.\./)?(?:(?:da|ar)/)?)[\w-]+\.html(" hreflang=")', lambda m: m[1] + name + m[2], markup)
 
 
 def ld(obj):
@@ -329,7 +349,7 @@ def post_page(p, older, newer, hdr, ftr):
             f' <h1>{whole(p["title"])}</h1>\n <p class="lede">{esc(p["lead"])}</p>\n'
             f' <p class="pmeta"><time datetime="{d}">{fmt(p["_date"])}</time><span class="tag"><i></i><span>{esc(t)}</span></span></p>\n')
     out.append(f'<body data-page="post" data-id="{p["slug"]}">\n<a class="skip" href="#main">Skip to content</a>\n'
-               f'<header class="hdr{" over" if pic else ""}{"" if dark else " ink"}" id="hdr">{hdr}</header>\n<main id="main">\n<article class="post" style="--c:{c}">\n')
+               f'<header class="hdr{" over" if pic else ""}{"" if dark else " ink"}" id="hdr">{switch_to(hdr, f"post-{p['slug']}.html")}</header>\n<main id="main">\n<article class="post" style="--c:{c}">\n')
     if pic:                                                   # the picture fills the header, its backdrop runs on behind the title
         more = (f' <div class="btns"><a class="btn{" pri" if cad else ""}" href="{href(pic[3])}">'
                 f'{"Open it in 3D" if pic[3].startswith("design-") else "Open the project page"}</a></div>\n') if pic[3] else ""

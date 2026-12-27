@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f3f4f6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1114" media="(prefers-color-scheme: dark)">
+<script>(function(d){d.classList.replace("no-js","js");try{var t=localStorage.getItem("theme");if(t==="dark"||t==="light")d.dataset.theme=t}catch(e){}})(document.documentElement)</script>
+<title>نموذج الانجراف والانتشار للبلازما بطريقة WENO5 في MATLAB · Mohammadreza Jahanbakhsh</title>
+<meta name="description" content="دالة MATLAB باسم Drift_diffusion_MRJ تحاكي ديناميكية تراكيز الإلكترونات والأيونات في بلازما بنموذج الانجراف والانتشار، بمخطط Weighted Essentially Non-Oscillatory من الرتبة الخامسة (WENO5) لإعادة بناء التدفق.">
+<link rel="canonical" href="https://mrezajbh.dk/ar/project-drift-diffusion-plasma-weno5-matlab.html">
+<meta property="og:url" content="https://mrezajbh.dk/ar/project-drift-diffusion-plasma-weno5-matlab.html">
+<link rel="alternate" hreflang="en" href="https://mrezajbh.dk/project-drift-diffusion-plasma-weno5-matlab.html">
+<link rel="alternate" hreflang="da" href="https://mrezajbh.dk/da/project-drift-diffusion-plasma-weno5-matlab.html">
+<link rel="alternate" hreflang="ar" href="https://mrezajbh.dk/ar/project-drift-diffusion-plasma-weno5-matlab.html">
+<link rel="alternate" hreflang="x-default" href="https://mrezajbh.dk/project-drift-diffusion-plasma-weno5-matlab.html">
+<meta property="og:site_name" content="Mohammadreza Jahanbakhsh">
+<meta property="og:title" content="نموذج الانجراف والانتشار للبلازما بطريقة WENO5 في MATLAB · Mohammadreza Jahanbakhsh">
+<meta property="og:description" content="دالة MATLAB باسم Drift_diffusion_MRJ تحاكي ديناميكية تراكيز الإلكترونات والأيونات في بلازما بنموذج الانجراف والانتشار، بمخطط Weighted Essentially Non-Oscillatory من الرتبة الخامسة (WENO5) لإعادة بناء التدفق.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar">
+<meta property="og:image" content="https://mrezajbh.dk/assets/img/pj/og/drift-diffusion-plasma-weno5-matlab.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="رسم توضيحي: نموذج الانجراف والانتشار للبلازما بطريقة WENO5 في MATLAB">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.ico" sizes="16x16 32x32 48x48 64x64 128x128 256x256">
+<link rel="icon" href="../assets/img/favicon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+<link rel="alternate" type="application/atom+xml" hreflang="en" title="Posts by Mohammadreza Jahanbakhsh" href="../feed.xml">
+<link rel="preload" href="assets/fonts/arabic-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="assets/css/ar.css">
+<script src="assets/js/rtl.js"></script>
+<script type="application/ld+json">[
+ {
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "@id": "https://mrezajbh.dk/ar/project-drift-diffusion-plasma-weno5-matlab.html",
+  "url": "https://mrezajbh.dk/ar/project-drift-diffusion-plasma-weno5-matlab.html",
+  "name": "نموذج الانجراف والانتشار للبلازما بطريقة WENO5 في MATLAB",
+  "description": "دالة MATLAB باسم Drift_diffusion_MRJ تحاكي ديناميكية تراكيز الإلكترونات والأيونات في بلازما بنموذج الانجراف والانتشار، بمخطط Weighted Essentially Non-Oscillatory من الرتبة الخامسة (WENO5) لإعادة بناء التدفق.",
+  "isPartOf": {
+   "@type": "WebSite",
+   "@id": "https://mrezajbh.dk/#website",
+   "name": "Mohammadreza Jahanbakhsh",
+   "url": "https://mrezajbh.dk/"
+  },
+  "author": {
+   "@type": "Person",
+   "@id": "https://mrezajbh.dk/#person",
+   "name": "Mohammadreza Jahanbakhsh",
+   "url": "https://mrezajbh.dk/"
+  },
+  "mainEntity": {
+   "@type": "CreativeWork",
+   "@id": "https://mrezajbh.dk/ar/project-drift-diffusion-plasma-weno5-matlab.html#project",
+   "name": "نموذج الانجراف والانتشار للبلازما بطريقة WENO5 في MATLAB",
+   "description": "دالة MATLAB باسم Drift_diffusion_MRJ تحاكي ديناميكية تراكيز الإلكترونات والأيونات في بلازما بنموذج الانجراف والانتشار، بمخطط Weighted Essentially Non-Oscillatory من الرتبة الخامسة (WENO5) لإعادة بناء التدفق.",
+   "creator": {
+    "@type": "Person",
+    "@id": "https://mrezajbh.dk/#person",
+    "name": "Mohammadreza Jahanbakhsh",
+    "url": "https://mrezajbh.dk/"
+   },
+   "about": "البلازما",
+   "hasPart": [
+    {
+     "@type": "SoftwareSourceCode",
+     "name": "Drift–diffusion plasma model",
+     "description": "انجراف وانتشار أحادي البعد للإلكترونات والأيونات في تفريغ أرغون مع التأيّن وإعادة الاتحاد.",
+     "programmingLanguage": "MATLAB",
+     "codeRepository": "https://github.com/mrezajbh/Plasma/blob/main/Drift_diffusion_MRJ.m",
+     "author": {
+      "@type": "Person",
+      "@id": "https://mrezajbh.dk/#person",
+      "name": "Mohammadreza Jahanbakhsh",
+      "url": "https://mrezajbh.dk/"
+     }
+    }
+   ],
+   "subjectOf": [
+    {
+     "@type": "SocialMediaPosting",
+     "headline": "دالة MATLAB باسم Drift_diffusion_MRJ: تراكيز الإلكترونات والأيونات في بلازما بنموذج الانجراف والانتشار",
+     "url": "https://www.linkedin.com/posts/mohammadreza-jahanbakhsh-9972001a7_this-matlab-function-driftdiffusionmrj-activity-7175890408139333633-VWIY",
+     "author": {
+      "@type": "Person",
+      "@id": "https://mrezajbh.dk/#person",
+      "name": "Mohammadreza Jahanbakhsh",
+      "url": "https://mrezajbh.dk/"
+     }
+    }
+   ],
+   "image": "https://mrezajbh.dk/assets/img/pj/og/drift-diffusion-plasma-weno5-matlab.jpg"
+  }
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "المشاريع",
+    "item": "https://mrezajbh.dk/ar/projects.html"
+   },
+   {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "نموذج الانجراف والانتشار للبلازما بطريقة WENO5 في MATLAB"
+   }
+  ]
+ }
+]</script>
+</head>
+<body data-page="project" data-id="drift-diffusion-plasma-weno5-matlab">
+<a class="skip" href="#main">انتقل إلى المحتوى</a>
+<header class="hdr over" id="hdr"><!--pre--><div class="in">
+ <a class="logo" href="index.html" aria-label="Mohammadreza Jahanbakhsh، الصفحة الرئيسية"><img src="../assets/img/favicon.svg" alt="" width="36" height="36"><span class="fn">Mohammadreza Jahanbakhsh</span><span class="sn">⁦M. Jahanbakhsh⁩</span></a>
+ <nav class="nav" id="nav" aria-label="القائمة الرئيسية"><a href="index.html" class="home">الرئيسية</a><a href="research.html">الأبحاث</a><a href="projects.html" aria-current="page">المشاريع</a><a href="../tools.html">الأدوات</a><a href="../game.html">اللعبة</a><a href="publications.html">المنشورات</a><a href="../literature.html">الأدبيات</a><a href="designs.html">مختبر CAD</a><a href="../posts.html">التدوينات</a><a href="about.html">نبذة عني</a><a href="contact.html">تواصل</a><a href="cv.html">السيرة الذاتية</a><span class="nav-l"><a href="../project-drift-diffusion-plasma-weno5-matlab.html" hreflang="en" lang="en">English</a><a href="../da/project-drift-diffusion-plasma-weno5-matlab.html" hreflang="da" lang="da">Dansk</a><a href="../ar/project-drift-diffusion-plasma-weno5-matlab.html" hreflang="ar" lang="ar" aria-current="true">العربية</a></span></nav>
+ <button class="srch" type="button" data-search="" aria-haspopup="dialog" aria-keyshortcuts="/ Control+K" aria-label="ابحث في هذا الموقع" title="بحث (اضغط /)"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.7" cy="8.7" r="5.5"></circle><path d="m12.8 12.8 4.6 4.6"></path></svg></button>
+ <details class="lng"><summary aria-label="اللغة" title="اللغة"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.6"></circle><path d="M2.6 10h14.8M10 2.4c4.6 4.6 4.6 10.6 0 15.2M10 2.4c-4.6 4.6-4.6 10.6 0 15.2"></path></svg><span>AR</span></summary><div class="lng-m"><a href="../project-drift-diffusion-plasma-weno5-matlab.html" hreflang="en" lang="en">English</a><a href="../da/project-drift-diffusion-plasma-weno5-matlab.html" hreflang="da" lang="da">Dansk</a><a href="../ar/project-drift-diffusion-plasma-weno5-matlab.html" hreflang="ar" lang="ar" aria-current="true">العربية</a></div></details>
+ <button class="mode" type="button" aria-label="التبديل بين الفاتح والداكن"><svg class="moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.6 12.2A7 7 0 0 1 7.8 3.4a7 7 0 1 0 8.8 8.8Z"></path></svg><svg class="sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.6"></circle><path d="M10 1.8v2M10 16.2v2M1.8 10h2M16.2 10h2M4.2 4.2l1.4 1.4M14.4 14.4l1.4 1.4M4.2 15.8l1.4-1.4M14.4 5.6l1.4-1.4"></path></svg></button>
+ <button class="menu" type="button" aria-expanded="false" aria-controls="nav" aria-label="القائمة"><span></span><span></span><span></span></button>
+</div><!--/pre--></header>
+<main id="main">
+<div id="pd"><!--pre--><header class="band" style="--k0:#542c62;--k1:#542165;--k2:#652a75">
+   <div class="shot"><picture><source type="image/avif" srcset="../assets/img/pj/a/drift-diffusion-plasma-weno5-matlab-600.avif 600w, ../assets/img/pj/a/drift-diffusion-plasma-weno5-matlab-900.avif 900w, ../assets/img/pj/a/drift-diffusion-plasma-weno5-matlab-1200.avif 1200w, ../assets/img/pj/a/drift-diffusion-plasma-weno5-matlab-2000.avif 2000w" sizes="(max-width:860px) 100vw, (max-width:1185px) 86vw, (max-width:1535px) 1014px, (max-width:1788px) 66vw, 1180px"><img src="../assets/img/pj/drift-diffusion-plasma-weno5-matlab.webp" srcset="../assets/img/pj/s/drift-diffusion-plasma-weno5-matlab.webp 600w, ../assets/img/pj/drift-diffusion-plasma-weno5-matlab.webp 1200w" sizes="(max-width:860px) 100vw, (max-width:1185px) 86vw, (max-width:1535px) 1014px, (max-width:1788px) 66vw, 1180px" alt="رسم توضيحي: نموذج الانجراف والانتشار للبلازما بطريقة WENO5 في MATLAB" width="1200" height="900" fetchpriority="high" decoding="async"></picture></div>
+   <div class="wrap in"><div class="txt">
+    <p class="trail"><a href="projects.html">المشاريع</a><span aria-hidden="true">/</span><a href="research.html#plasma">البلازما</a></p>
+    <h1>نموذج الانجراف والانتشار للبلازما بطريقة WENO5 في MATLAB</h1><p class="lede">دالة MATLAB باسم Drift_diffusion_MRJ تحاكي ديناميكية تراكيز الإلكترونات والأيونات في بلازما بنموذج الانجراف والانتشار، بمخطط Weighted Essentially Non-Oscillatory من الرتبة الخامسة (WENO5) لإعادة بناء التدفق.</p>
+    <p class="tag"><i></i>البلازما · 2024</p>
+    
+   </div><a class="what" href="../assets/img/pj/drift-diffusion-plasma-weno5-matlab.webp" data-full="../assets/img/pj/a/drift-diffusion-plasma-weno5-matlab-2000.avif" data-cap="رسم توضيحي: نموذج الانجراف والانتشار للبلازما بطريقة WENO5 في MATLAB">رسم توضيحي<span class="vh">: عرض الصورة كاملة</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M9.6 2.5h3.9v3.9M13.5 2.5 9.4 6.6M6.4 13.5H2.5V9.6M2.5 13.5l4.1-4.1"></path></svg></a></div></header>
+  <div class="wrap sec pd-body">
+   <section class="sect"><h2>بنية الشيفرة</h2><div><div class="prose"><ul><li>معاملات غاز الأرغون: معاملات التأيّن وإعادة الاتحاد، والضغط الجوي، ومعاملات الانجراف والانتشار</li><li>⁦Initial conditions and grid: plasma concentration, secondary emission constant, gap length, end time, time step and number of grid points, on a uniform grid⁩</li><li>دالتا ألفا وبيتا: معامل التأيّن ومعامل إعادة الاتحاد كدالتين في المجال الكهربائي وتراكيز البلازما</li><li>طريقة الخطوط (MOL): معادلات الاستمرارية للإلكترونات والأيونات كمعادلات تفاضلية عادية، تُحل بواسطة ode45، مع WENO5 للتدفقات الحملية ومع حدود الانتشار</li><li>Electric_field: الحل الدقيق لمعادلة بواسون أحادية البعد بكثافة الشحنة الفراغية</li><li>Voltage: مصدر جهد متغير مع الزمن</li></ul></div></div></section><section class="sect"><h2>المخرجات</h2><div><div class="prose"><p>رسوم لتراكيز الإلكترونات والأيونات مع الزمن ولشدة المجال الكهربائي، بتدرج لوني لتطور الزمن.</p></div></div></section><section class="sect"><h2>نقاط رئيسية مذكورة في المنشور</h2><div><div class="prose"><ul><li>يحل WENO5 التدرجات الحادة دون تذبذبات زائفة</li><li>يمكن تغيير معاملات مثل الضغط ومعاملي التأيّن وإعادة الاتحاد لغازات وظروف أخرى</li></ul></div></div></section>
+   <section class="sect"><h2>الأعمال المنشورة</h2><div><ul class="outs refs"><li><a href="https://www.linkedin.com/posts/mohammadreza-jahanbakhsh-9972001a7_this-matlab-function-driftdiffusionmrj-activity-7175890408139333633-VWIY"><span><b>دالة MATLAB باسم Drift_diffusion_MRJ: تراكيز الإلكترونات والأيونات في بلازما بنموذج الانجراف والانتشار</b><small>منشور LinkedIn · ⁦March 2024⁩</small></span><span>⁦linkedin.com⁩</span></a></li><li><a href="https://github.com/mrezajbh/Plasma/blob/main/Drift_diffusion_MRJ.m"><span><b>نموذج الانجراف والانتشار للبلازما</b><small>شيفرة · ‏MATLAB · ‏انجراف وانتشار أحادي البعد للإلكترونات والأيونات في تفريغ أرغون مع التأيّن وإعادة الاتحاد.</small></span><span>⁦github.com⁩</span></a></li></ul></div></section>
+   </div><div class="wrap"><figure class="near rv" style="--k:#96639b"><a href="../assets/img/pj/n/drift-diffusion-plasma-weno5-matlab.webp" data-full="../assets/img/pj/n/drift-diffusion-plasma-weno5-matlab-2560.avif" data-cap="رسم توضيحي، لقطة قريبة: نموذج الانجراف والانتشار للبلازما بطريقة WENO5 في MATLAB"><picture><source type="image/avif" srcset="../assets/img/pj/n/drift-diffusion-plasma-weno5-matlab-700.avif 700w, ../assets/img/pj/n/drift-diffusion-plasma-weno5-matlab-1200.avif 1200w, ../assets/img/pj/n/drift-diffusion-plasma-weno5-matlab-1800.avif 1800w, ../assets/img/pj/n/drift-diffusion-plasma-weno5-matlab-2560.avif 2560w" sizes="(max-width:700px) 150vw, (max-width:1380px) 94vw, 1290px"><img src="../assets/img/pj/n/drift-diffusion-plasma-weno5-matlab.webp" alt="رسم توضيحي، لقطة قريبة: نموذج الانجراف والانتشار للبلازما بطريقة WENO5 في MATLAB" width="1200" height="600" loading="lazy" decoding="async"></picture><span class="what">رسم توضيحي، لقطة قريبة<span class="vh">: عرض الصورة كاملة</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M9.6 2.5h3.9v3.9M13.5 2.5 9.4 6.6M6.4 13.5H2.5V9.6M2.5 13.5l4.1-4.1"></path></svg></span></a></figure></div><!--/pre--></div>
+<div class="wrap lib" id="lib"><!--pre--><section class="sect"><h2>أوراق أساسية</h2><div><h3 class="tpk"><a href="../literature.html#plasma-modelling">نمذجة البلازما منخفضة الحرارة</a><small>3 من 5 أوراق</small></h3>
+  <ul class="outs refs"><li><a href="https://doi.org/10.1088/0963-0252/14/4/011"><span><b>Solving the Boltzmann equation to obtain electron transport coefficients and rate coefficients for fluid models</b><small>Hagelaar and Pitchford · <i>Plasma Sources Science and Technology</i> 14, ⁨722–733⁩ (2005)</small></span><span class="ct">3,360 اقتباسًا</span></a></li><li><a href="https://doi.org/10.1088/0963-0252/23/4/045004"><span><b>⁦Splitting of CO<sub>2</sub> by vibrational excitation in non-equilibrium plasmas: a reaction kinetics model⁩</b><small>Kozák and Bogaerts · <i>Plasma Sources Science and Technology</i> 23, 045004 (2014)</small></span><span class="ct">422 اقتباسًا</span></a></li><li><a href="https://doi.org/10.1002/ppap.201600098"><span><b>⁦LXCat: an Open-Access, Web-Based Platform for Data Needed for Modeling Low Temperature Plasmas⁩</b><small>Pitchford وآخرون · <i>Plasma Processes and Polymers</i> 14, 1600098 (2017) <b class="oa">وصول مفتوح،‏ ⁦CC BY 4.0⁩</b></small></span><span class="ct">349 اقتباسًا</span></a></li></ul><h3 class="tpk"><a href="../literature.html#drift-diffusion">مخططات عددية للانجراف والانتشار</a><small>3 من 4 أوراق</small></h3>
+  <ul class="outs refs"><li class="fc"><a href="https://doi.org/10.1006/jcph.1996.0130"><span><b>Efficient Implementation of Weighted ENO Schemes</b><small>Jiang and Shu · <i>Journal of Computational Physics</i> 126, ⁨202–228⁩ (1996)</small></span><span class="ct">6,070 اقتباسًا</span></a><a class="fr" href="https://ntrs.nasa.gov/citations/19960007052">نسخة مجانية،‏ NASA</a></li><li><a href="https://doi.org/10.1006/jcph.1994.1187"><span><b>Weighted Essentially Non-oscillatory Schemes</b><small>⁦Liu, Osher and Chan⁩ · <i>Journal of Computational Physics</i> 115, ⁨200–212⁩ (1994)</small></span><span class="ct">3,163 اقتباسًا</span></a></li><li><a href="https://doi.org/10.1109/t-ed.1969.16566"><span><b>Large-signal analysis of a silicon Read diode oscillator</b><small>Scharfetter and Gummel · <i>IEEE Transactions on Electron Devices</i> 16, ⁨64–77⁩ (1969)</small></span><span class="ct">1,799 اقتباسًا</span></a></li></ul>
+  <p class="note">قراءة تمهيدية في موضوع هذا المشروع، الأكثر اقتباسًا أولًا. وهي ليست قائمة مراجع العمل. السجلات وأعداد الاقتباسات: Crossref،‏ 22 ديسمبر 2026.</p></div></section>
+ <section class="sect"><h2>بيانات</h2><div><ul class="outs refs"><li><a href="https://www.lxcat.net"><span><b>LXCat</b><small>مقاطع تصادم الإلكترونات والأيونات وبيانات الأسراب للبلازما منخفضة الحرارة. Plasma Data Exchange Project, مجاني، مع الإشارة الصحيحة إلى المصدر</small></span><span>⁦lxcat.net⁩</span></a></li><li><a href="https://zenodo.org/records/1450558"><span><b>⁦Plasma activation of CO<sub>2</sub> in a dielectric barrier discharge⁩</b><small>بيانات نموذج حركي كيميائي من التفريغ الدقيق إلى المفاعل. Alliati وMei وTu, ⁦CC BY 4.0⁩</small></span><span>⁦zenodo.org⁩</span></a></li><li><a href="https://doi.org/10.5281/zenodo.17787190"><span><b>بيانات تخليق الأمونيا بالبلازما</b><small>معاملات المفاعل ومجموعة التفاعلات والأداء المقيس ونتائج النموذج عند ضغط مرتفع، مع الأطياف والإشارات الكهربائية. Xin Tu, ⁦CC BY 4.0⁩</small></span><span>⁦zenodo.org⁩</span></a></li></ul></div></section><!--/pre--></div>
+<div class="wrap rel-posts" id="relposts"><!--posts:rel--><!--/posts:rel--></div>
+<div class="wrap pg-end" id="pg"><!--pre--><nav class="pager" aria-label="مشاريع أخرى"><a href="project-compressor-power-capex-python.html"><span class="pic" style="--k:#833220"><picture><source type="image/avif" srcset="../assets/img/pj/a/compressor-power-capex-python-600.avif"><img src="../assets/img/pj/s/compressor-power-capex-python.webp" alt="" width="600" height="450" loading="lazy" decoding="async"></picture></span><span><small>المشروع السابق</small><b>تقدير قدرة الضاغط وتكلفته الرأسمالية (CAPEX) بلغة Python</b></span></a><a href="project-lid-driven-cavity-flow-matlab.html"><span class="pic" style="--k:#3e5268"><picture><source type="image/avif" srcset="../assets/img/pj/a/lid-driven-cavity-flow-matlab-600.avif"><img src="../assets/img/pj/s/lid-driven-cavity-flow-matlab.webp" alt="" width="600" height="450" loading="lazy" decoding="async"></picture></span><span><small>المشروع التالي</small><b>الجريان في تجويف ذي غطاء متحرك في MATLAB</b></span></a></nav><!--/pre--></div>
+</main>
+<footer class="ftr" id="ftr"><!--pre--><div class="wrap in">
+ <div><b>Mohammadreza Jahanbakhsh</b><br>زمالة دكتوراه، جامعة جنوب الدنمارك (SDU)<br>سوندربورغ، الدنمارك</div>
+ <nav aria-label="تذييل الصفحة"><a href="index.html">الرئيسية</a><a href="research.html">الأبحاث</a><a href="projects.html">المشاريع</a><a href="../tools.html">الأدوات</a><a href="../game.html">اللعبة</a><a href="publications.html">المنشورات</a><a href="../literature.html">الأدبيات</a><a href="designs.html">مختبر CAD</a><a href="../posts.html">التدوينات</a><a href="about.html">نبذة عني</a><a href="contact.html">تواصل</a><a href="cv.html">السيرة الذاتية</a></nav>
+ <nav aria-label="الملفات الشخصية"><a href="https://www.linkedin.com/in/mohammadreza-jahanbakhsh-9972001a7" rel="me noopener">LinkedIn</a><a href="https://scholar.google.com/citations?user=gFLbyOYAAAAJ&amp;hl=en" rel="me noopener">Google Scholar</a><a href="https://orcid.org/0000-0001-5876-6189" rel="me noopener">ORCID</a><a href="https://www.researchgate.net/profile/Mohammad-Jahanbakhsh-2" rel="me noopener">ResearchGate</a><a href="https://github.com/mrezajbh" rel="me noopener">GitHub</a></nav>
+ <div class="fine">© 2026 Mohammadreza Jahanbakhsh. حُوّلت نماذج CAD من تجميعات STEP الأصلية؛ وكل صورة أخرى هي رسم توضيحي. التصيير ببرنامج Blender، والعرض ثلاثي الأبعاد الحي بمكتبة three.js. <span class="tr-n">تُرجمت هذه الصفحة من الإنجليزية بالذكاء الاصطناعي. <a href="../project-drift-diffusion-plasma-weno5-matlab.html" hreflang="en">الصفحة الإنجليزية</a> هي الأصل.</span></div>
+</div><!--/pre--></footer>
+<script type="module" src="assets/js/site.js"></script>
+</body>
+</html>

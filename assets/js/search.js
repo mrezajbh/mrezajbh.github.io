@@ -6,10 +6,12 @@
 /* ---------- matching: plain functions, also run by the tests without a browser ---------- */
 
 const PLAIN = {"ø": "o", "æ": "a", "œ": "o", "ß": "s", "đ": "d", "ł": "l", "ı": "i", "þ": "t"};   // letters that do not come apart into a letter and a mark
+const ARABIC = {"ى": "ي", "ة": "ه", "ک": "ك", "ی": "ي"};   // written either way, or with a Persian keyboard
+const THE = /(^| )([وفبك]?ال|لل)(?=[\u0621-\u064a]{2})/g;   // "the" is joined to an Arabic word, also with "and", "in" or "as" before it
 
 /** The text as it is compared: lower case, letters without their marks, the low 2 of CO₂ as 2, every other sign a
     blank. A point or comma between two digits stays, so 2.45 and 1,134 are one word each. A z counts as an s, so
-    "electrolyser" finds "electrolyzer" and "optimisation" finds "optimization".
+    "electrolyser" finds "electrolyzer" and "optimisation" finds "optimization". Arabic without "the" before a word.
     The result has the length of the text, so a place found in it is the same place in the text. */
 export function plain(text) {
   const out = new Array(text.length);
@@ -17,17 +19,18 @@ export function plain(text) {
     const n = text.charCodeAt(i);
     let c;
     if (n < 128) c = (n > 47 && n < 58) || (n > 96 && n < 123) ? text[i] : n > 64 && n < 91 ? String.fromCharCode(n + 32) : " ";
-    else { c = text[i].normalize("NFKD")[0].toLowerCase()[0]; c = PLAIN[c] || c; if (!((c >= "a" && c <= "z") || (c >= "0" && c <= "9"))) c = " "; }
+    else { c = text[i].normalize("NFKD")[0].toLowerCase()[0]; c = PLAIN[c] || ARABIC[c] || c; if (!((c >= "a" && c <= "z") || (c >= "0" && c <= "9") || (c >= "ء" && c <= "ي"))) c = n >= 0x660 && n <= 0x669 ? String(n - 0x660) : n >= 0x6f0 && n <= 0x6f9 ? String(n - 0x6f0) : " "; }
     out[i] = c === "z" ? "s" : c;
   }
   const digit = c => c >= "0" && c <= "9";
   for (let i = 1; i < text.length - 1; i++) if ((text[i] === "." || text[i] === ",") && digit(out[i - 1]) && digit(out[i + 1])) out[i] = text[i];
-  return out.join("");
+  const p = out.join("");
+  return /[ء-ي]/.test(p) ? p.replace(THE, (m, a, b, at) => text[at + a.length + b.length - 2] === "أ" ? m : a + " ".repeat(b.length)) : p;
 }
 
 /** The words of a query, each once: at most eight, and without single letters where longer words stand beside them. */
 export function words(query) {
-  const all = [...new Set(plain(String(query)).split(" ").filter(Boolean))], long = all.filter(w => w.length > 1);
+  const all = [...new Set(plain(String(query).replace(/[\u0640\u064b-\u0652\u0670]/g, "")).split(" ").filter(Boolean))], long = all.filter(w => w.length > 1);
   return (long.length ? long : all).slice(0, 8);
 }
 

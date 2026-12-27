@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="da" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f3f4f6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1114" media="(prefers-color-scheme: dark)">
+<script>(function(d){d.classList.replace("no-js","js");try{var t=localStorage.getItem("theme");if(t==="dark"||t==="light")d.dataset.theme=t}catch(e){}})(document.documentElement)</script>
+<title>Datasæt for PEM-elektrolysører med 5.000 punkter og MLP-, LSTM- og multitask-modeller · Mohammadreza Jahanbakhsh</title>
+<meta name="description" content="Åbent datasæt med 5.000 simulerede datapunkter om, hvordan strøm, massestrøm og stakkens specifikationer påvirker en PEM-elektrolysørs ydelse, med en multilayer perceptron for 15 outputvariable og en sammenligning af en LSTM med et multitask feedforward-netværk. Nøgletal: 5.000 simulerede datapunkter; 3 input: strøm, samlet massestrøm og stakkens specifikationer; 15 forudsagte outputvariable.">
+<link rel="canonical" href="https://mrezajbh.dk/da/project-pem-electrolyzer-dataset-neural-networks.html">
+<meta property="og:url" content="https://mrezajbh.dk/da/project-pem-electrolyzer-dataset-neural-networks.html">
+<link rel="alternate" hreflang="en" href="https://mrezajbh.dk/project-pem-electrolyzer-dataset-neural-networks.html">
+<link rel="alternate" hreflang="da" href="https://mrezajbh.dk/da/project-pem-electrolyzer-dataset-neural-networks.html">
+<link rel="alternate" hreflang="ar" href="https://mrezajbh.dk/ar/project-pem-electrolyzer-dataset-neural-networks.html">
+<link rel="alternate" hreflang="x-default" href="https://mrezajbh.dk/project-pem-electrolyzer-dataset-neural-networks.html">
+<meta property="og:site_name" content="Mohammadreza Jahanbakhsh">
+<meta property="og:title" content="Datasæt for PEM-elektrolysører med 5.000 punkter og MLP-, LSTM- og multitask-modeller · Mohammadreza Jahanbakhsh">
+<meta property="og:description" content="Åbent datasæt med 5.000 simulerede datapunkter om, hvordan strøm, massestrøm og stakkens specifikationer påvirker en PEM-elektrolysørs ydelse, med en multilayer perceptron for 15 outputvariable og en sammenligning af en LSTM med et multitask feedforward-netværk. Nøgletal: 5.000 simulerede datapunkter; 3 input: strøm, samlet massestrøm og stakkens specifikationer; 15 forudsagte outputvariable.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="da_DK">
+<meta property="og:image" content="https://mrezajbh.dk/assets/img/pj/og/pem-electrolyzer-dataset-neural-networks.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Illustration: Datasæt for PEM-elektrolysører med 5.000 punkter og MLP-, LSTM- og multitask-modeller">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.ico" sizes="16x16 32x32 48x48 64x64 128x128 256x256">
+<link rel="icon" href="../assets/img/favicon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+<link rel="alternate" type="application/atom+xml" hreflang="en" title="Posts by Mohammadreza Jahanbakhsh" href="../feed.xml">
+<link rel="preload" href="../assets/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/site.css">
+<script type="application/ld+json">[
+ {
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "@id": "https://mrezajbh.dk/da/project-pem-electrolyzer-dataset-neural-networks.html",
+  "url": "https://mrezajbh.dk/da/project-pem-electrolyzer-dataset-neural-networks.html",
+  "name": "Datasæt for PEM-elektrolysører med 5.000 punkter og MLP-, LSTM- og multitask-modeller",
+  "description": "Åbent datasæt med 5.000 simulerede datapunkter om, hvordan strøm, massestrøm og stakkens specifikationer påvirker en PEM-elektrolysørs ydelse, med en multilayer perceptron for 15 outputvariable og en sammenligning af en LSTM med et multitask feedforward-netværk.",
+  "isPartOf": {
+   "@type": "WebSite",
+   "@id": "https://mrezajbh.dk/#website",
+   "name": "Mohammadreza Jahanbakhsh",
+   "url": "https://mrezajbh.dk/"
+  },
+  "author": {
+   "@type": "Person",
+   "@id": "https://mrezajbh.dk/#person",
+   "name": "Mohammadreza Jahanbakhsh",
+   "url": "https://mrezajbh.dk/"
+  },
+  "mainEntity": {
+   "@type": "CreativeWork",
+   "@id": "https://mrezajbh.dk/da/project-pem-electrolyzer-dataset-neural-networks.html#project",
+   "name": "Datasæt for PEM-elektrolysører med 5.000 punkter og MLP-, LSTM- og multitask-modeller",
+   "description": "Åbent datasæt med 5.000 simulerede datapunkter om, hvordan strøm, massestrøm og stakkens specifikationer påvirker en PEM-elektrolysørs ydelse, med en multilayer perceptron for 15 outputvariable og en sammenligning af en LSTM med et multitask feedforward-netværk.",
+   "creator": {
+    "@type": "Person",
+    "@id": "https://mrezajbh.dk/#person",
+    "name": "Mohammadreza Jahanbakhsh",
+    "url": "https://mrezajbh.dk/"
+   },
+   "about": "Brint og elektrokemi",
+   "hasPart": [
+    {
+     "@type": "SoftwareSourceCode",
+     "name": "electrolyzermlp",
+     "description": "MLP- og LSTM-modeller trænet på et simuleret datasæt med 5.000 punkter for en PEM-elektrolysør.",
+     "programmingLanguage": "Jupyter",
+     "codeRepository": "https://github.com/mrezajbh/electrolyzermlp",
+     "author": {
+      "@type": "Person",
+      "@id": "https://mrezajbh.dk/#person",
+      "name": "Mohammadreza Jahanbakhsh",
+      "url": "https://mrezajbh.dk/"
+     }
+    },
+    {
+     "@type": "SoftwareSourceCode",
+     "@id": "https://mrezajbh.dk/da/project-pem-electrolyzer-dataset-neural-networks.html#network",
+     "name": "Electrolyzer stack network",
+     "description": "Neuralt netværk med 64-64 neuroner til 16 resultater for en PEM-elektrolysestak: R² 0,9995 til 1,0000 på 1.000 punkter, det ikke havde set.",
+     "programmingLanguage": "Python",
+     "url": "https://mrezajbh.dk/da/project-pem-electrolyzer-dataset-neural-networks.html#network",
+     "author": {
+      "@type": "Person",
+      "@id": "https://mrezajbh.dk/#person",
+      "name": "Mohammadreza Jahanbakhsh",
+      "url": "https://mrezajbh.dk/"
+     }
+    },
+    {
+     "@type": "Dataset",
+     "@id": "https://mrezajbh.dk/da/project-pem-electrolyzer-dataset-neural-networks.html#dataset",
+     "name": "PEM-elektrolysestak: 5.000 punkter simuleret med Aspen Plus V14",
+     "description": "Simuleret ydelse for en PEM-elektrolysestak med 230 celler ved 50 strømme, 20 massestrømme og 5 stakspecifikationer: 16 resultater pr. punkt, blandt andet stakkens spænding og effekt, fremstillet brint, virkningsgrad, energi pr. kg brint, stakkens temperatur, aktiveringstab og ohmsk tab.",
+     "creator": {
+      "@type": "Person",
+      "@id": "https://mrezajbh.dk/#person",
+      "name": "Mohammadreza Jahanbakhsh",
+      "url": "https://mrezajbh.dk/"
+     },
+     "url": "https://mrezajbh.dk/da/project-pem-electrolyzer-dataset-neural-networks.html#network",
+     "sameAs": "https://github.com/mrezajbh/electrolyzermlp",
+     "isAccessibleForFree": true,
+     "distribution": [
+      {
+       "@type": "DataDownload",
+       "encodingFormat": "text/csv",
+       "contentUrl": "https://mrezajbh.dk/assets/data/pem-stack.csv"
+      }
+     ]
+    }
+   ],
+   "subjectOf": [
+    {
+     "@type": "SocialMediaPosting",
+     "headline": "Et datasæt med 5.000 simulerede datapunkter for en PEM-elektrolysør",
+     "url": "https://www.linkedin.com/posts/mohammadreza-jahanbakhsh-9972001a7_electrolyzer-hydrogen-energy-activity-7197269638143971328-sNse",
+     "author": {
+      "@type": "Person",
+      "@id": "https://mrezajbh.dk/#person",
+      "name": "Mohammadreza Jahanbakhsh",
+      "url": "https://mrezajbh.dk/"
+     }
+    }
+   ],
+   "image": "https://mrezajbh.dk/assets/img/pj/og/pem-electrolyzer-dataset-neural-networks.jpg"
+  }
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Projekter",
+    "item": "https://mrezajbh.dk/da/projects.html"
+   },
+   {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Datasæt for PEM-elektrolysører med 5.000 punkter og MLP-, LSTM- og multitask-modeller"
+   }
+  ]
+ }
+]</script>
+</head>
+<body data-page="project" data-id="pem-electrolyzer-dataset-neural-networks">
+<a class="skip" href="#main">Gå til indholdet</a>
+<header class="hdr over" id="hdr"><!--pre--><div class="in">
+ <a class="logo" href="index.html" aria-label="Mohammadreza Jahanbakhsh, forside"><img src="../assets/img/favicon.svg" alt="" width="36" height="36"><span class="fn">Mohammadreza Jahanbakhsh</span><span class="sn">M. Jahanbakhsh</span></a>
+ <nav class="nav" id="nav" aria-label="Hovedmenu"><a href="index.html" class="home">Forside</a><a href="research.html">Forskning</a><a href="projects.html" aria-current="page">Projekter</a><a href="../tools.html">Værktøjer</a><a href="../game.html">Spil</a><a href="publications.html">Publikationer</a><a href="../literature.html">Litteratur</a><a href="designs.html">CAD-lab</a><a href="../posts.html">Indlæg</a><a href="about.html">Om mig</a><a href="contact.html">Kontakt</a><a href="cv.html">CV</a><span class="nav-l"><a href="../project-pem-electrolyzer-dataset-neural-networks.html" hreflang="en" lang="en">English</a><a href="../da/project-pem-electrolyzer-dataset-neural-networks.html" hreflang="da" lang="da" aria-current="true">Dansk</a><a href="../ar/project-pem-electrolyzer-dataset-neural-networks.html" hreflang="ar" lang="ar">العربية</a></span></nav>
+ <button class="srch" type="button" data-search="" aria-haspopup="dialog" aria-keyshortcuts="/ Control+K" aria-label="Søg på dette websted" title="Søg (tryk på /)"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.7" cy="8.7" r="5.5"></circle><path d="m12.8 12.8 4.6 4.6"></path></svg></button>
+ <details class="lng"><summary aria-label="Sprog" title="Sprog"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.6"></circle><path d="M2.6 10h14.8M10 2.4c4.6 4.6 4.6 10.6 0 15.2M10 2.4c-4.6 4.6-4.6 10.6 0 15.2"></path></svg><span>DA</span></summary><div class="lng-m"><a href="../project-pem-electrolyzer-dataset-neural-networks.html" hreflang="en" lang="en">English</a><a href="../da/project-pem-electrolyzer-dataset-neural-networks.html" hreflang="da" lang="da" aria-current="true">Dansk</a><a href="../ar/project-pem-electrolyzer-dataset-neural-networks.html" hreflang="ar" lang="ar">العربية</a></div></details>
+ <button class="mode" type="button" aria-label="Skift mellem lys og mørk"><svg class="moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.6 12.2A7 7 0 0 1 7.8 3.4a7 7 0 1 0 8.8 8.8Z"></path></svg><svg class="sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.6"></circle><path d="M10 1.8v2M10 16.2v2M1.8 10h2M16.2 10h2M4.2 4.2l1.4 1.4M14.4 14.4l1.4 1.4M4.2 15.8l1.4-1.4M14.4 5.6l1.4-1.4"></path></svg></button>
+ <button class="menu" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menu"><span></span><span></span><span></span></button>
+</div><!--/pre--></header>
+<main id="main">
+<div id="pd"><!--pre--><header class="band" style="--k0:#275693;--k1:#21599d;--k2:#0e5da5">
+   <div class="shot"><picture><source type="image/avif" srcset="../assets/img/pj/a/pem-electrolyzer-dataset-neural-networks-600.avif 600w, ../assets/img/pj/a/pem-electrolyzer-dataset-neural-networks-900.avif 900w, ../assets/img/pj/a/pem-electrolyzer-dataset-neural-networks-1200.avif 1200w, ../assets/img/pj/a/pem-electrolyzer-dataset-neural-networks-2000.avif 2000w" sizes="(max-width:860px) 100vw, (max-width:1185px) 86vw, (max-width:1535px) 1014px, (max-width:1788px) 66vw, 1180px"><img src="../assets/img/pj/pem-electrolyzer-dataset-neural-networks.webp" srcset="../assets/img/pj/s/pem-electrolyzer-dataset-neural-networks.webp 600w, ../assets/img/pj/pem-electrolyzer-dataset-neural-networks.webp 1200w" sizes="(max-width:860px) 100vw, (max-width:1185px) 86vw, (max-width:1535px) 1014px, (max-width:1788px) 66vw, 1180px" alt="Illustration: Datasæt for PEM-elektrolysører med 5.000 punkter og MLP-, LSTM- og multitask-modeller" width="1200" height="900" fetchpriority="high" decoding="async"></picture></div>
+   <div class="wrap in"><div class="txt">
+    <p class="trail"><a href="projects.html">Projekter</a><span aria-hidden="true">/</span><a href="research.html#h2">Brint</a></p>
+    <h1>Datasæt for <span class="nb">PEM-elektrolys</span>ører med 5.000 punkter og MLP-, LSTM- og <span class="nb">multitask-modeller</span></h1><p class="lede">Åbent datasæt med 5.000 simulerede datapunkter om, hvordan strøm, massestrøm og stakkens specifikationer påvirker en PEM-elektrolysørs ydelse, med en multilayer perceptron for 15 outputvariable og en sammenligning af en LSTM med et multitask feedforward-netværk.</p>
+    <p class="tag"><i></i>Brint og elektrokemi · 2024</p>
+    <div class="btns"><a class="btn pri" href="#mdl">Kør netværket</a></div>
+   </div><a class="what" href="../assets/img/pj/pem-electrolyzer-dataset-neural-networks.webp" data-full="../assets/img/pj/a/pem-electrolyzer-dataset-neural-networks-2000.avif" data-cap="Illustration: Datasæt for PEM-elektrolysører med 5.000 punkter og MLP-, LSTM- og multitask-modeller">Illustration<span class="vh">: vis hele billedet</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M9.6 2.5h3.9v3.9M13.5 2.5 9.4 6.6M6.4 13.5H2.5V9.6M2.5 13.5l4.1-4.1"></path></svg></a></div></header>
+  <div class="wrap sec pd-body"><h2 class="vh">Hovedtal</h2><ul class="figs"><li class="rv"><strong>5.</strong><span> 000 simulerede datapunkter</span></li><li class="rv"><strong>3</strong><span> input: strøm, samlet massestrøm og stakkens specifikationer</span></li><li class="rv"><strong>15</strong><span> forudsagte outputvariable</span></li></ul></div><!--/pre--></div>
+<div class="wrap mdls" id="mdl" data-go="Kør netværket">
+<section class="mdl" id="network">
+ <div class="lt-hd"><h2>Kør mit netværk</h2><p>Dette er mit netværk med to lag på 64 neuroner, beregnet i din browser. Vælg et af datasættets 5.000 punkter: signalerne løber gennem neuronerne, og hvert resultat står ved siden af værdien fra Aspen Plus.</p></div>
+ <div class="nn" id="mnet" data-model="net" data-live></div>
+ <div class="lt-hd mdl-2"><h3>Testet på 1.000 punkter, der var holdt ude</h3><p>Middelfejlen for mine tre netværk for alle 16 resultater. Det mindste, med 64-64 neuroner, er det mest nøjagtige for 15 af dem.</p></div>
+ <div class="lc-tw"><table class="lc-t acc"><caption class="vh">De tre netværks middelfejl på de 1.000 punkter, der var holdt ude til testen</caption><thead><tr><th scope="col">Resultat</th><th scope="col" class="dt"><span class="vh">Middelfejl på en logaritmisk skala</span><span class="tk" aria-hidden="true"><span style="--x:9.1%">0,1%</span><span style="--x:50.4%">1%</span><span style="--x:91.6%">10%</span></span></th><th scope="col"><i class="n1"></i>64-64<span> neuroner</span></th><th scope="col"><i class="n2"></i>LSTM<span>, 50 enheder</span></th><th scope="col"><i class="n3"></i>128-256-128<span> neuroner</span></th></tr></thead><tbody><tr><th scope="row">Cellespænding</th><td class="dt" aria-hidden="true"><i class="n3" style="--x:43.5%"></i><i class="n2" style="--x:15.0%"></i><i class="n1" style="--x:4.2%"></i></td><td><b>0,08%</b></td><td>0,14%</td><td>0,68%</td></tr><tr><th scope="row">Stakkens effekt</th><td class="dt" aria-hidden="true"><i class="n3" style="--x:85.6%"></i><i class="n2" style="--x:59.9%"></i><i class="n1" style="--x:49.2%"></i></td><td><b>0,94%</b></td><td>1,71%</td><td>7,16%</td></tr><tr><th scope="row">Fremstillet brint i kg/h</th><td class="dt" aria-hidden="true"><i class="n3" style="--x:83.4%"></i><i class="n2" style="--x:43.4%"></i><i class="n1" style="--x:42.5%"></i></td><td><b>0,65%</b></td><td>0,68%</td><td>6,33%</td></tr><tr><th scope="row">Energi pr. kg H<sub>2</sub></th><td class="dt" aria-hidden="true"><i class="n3" style="--x:41.1%"></i><i class="n2" style="--x:15.4%"></i><i class="n1" style="--x:5.1%"></i></td><td><b>0,08%</b></td><td>0,14%</td><td>0,60%</td></tr><tr><th scope="row">Virkningsgrad (LHV)</th><td class="dt" aria-hidden="true"><i class="n3" style="--x:31.0%"></i><i class="n2" style="--x:16.5%"></i><i class="n1" style="--x:9.0%"></i></td><td><b>0,10%</b></td><td>0,15%</td><td>0,34%</td></tr><tr><th scope="row">Stakkens temperatur</th><td class="dt" aria-hidden="true"><i class="n3" style="--x:39.0%"></i><i class="n2" style="--x:29.8%"></i><i class="n1" style="--x:13.1%"></i></td><td><b>0,12%</b></td><td>0,32%</td><td>0,53%</td></tr><tr><th scope="row">Aktiveringstab</th><td class="dt" aria-hidden="true"><i class="n3" style="--x:56.4%"></i><i class="n2" style="--x:32.4%"></i><i class="n1" style="--x:26.1%"></i></td><td><b>0,26%</b></td><td>0,37%</td><td>1,40%</td></tr><tr><th scope="row">Ohmsk tab</th><td class="dt" aria-hidden="true"><i class="n3" style="--x:92.5%"></i><i class="n2" style="--x:89.7%"></i><i class="n1" style="--x:75.0%"></i></td><td><b>3,97%</b></td><td>9,02%</td><td>10,52%</td></tr><tr><th scope="row">Fremstillet brint i kmol/h</th><td class="dt" aria-hidden="true"><i class="n3" style="--x:78.5%"></i><i class="n2" style="--x:39.2%"></i><i class="n1" style="--x:42.4%"></i></td><td>0,64%</td><td><b>0,54%</b></td><td>4,82%</td></tr><tr><th scope="row">Virkningsgrad (HHV)</th><td class="dt" aria-hidden="true"><i class="n3" style="--x:30.5%"></i><i class="n2" style="--x:16.9%"></i><i class="n1" style="--x:12.5%"></i></td><td><b>0,12%</b></td><td>0,15%</td><td>0,33%</td></tr><tr><th scope="row">Kolonnen H2OAINE2<span class="vh"> i datasættet</span></th><td class="dt" aria-hidden="true"><i class="n3" style="--x:72.3%"></i><i class="n2" style="--x:47.6%"></i><i class="n1" style="--x:42.6%"></i></td><td><b>0,65%</b></td><td>0,85%</td><td>3,40%</td></tr><tr><th scope="row">Kolonnen H2OCINE2<span class="vh"> i datasættet</span></th><td class="dt" aria-hidden="true"><i class="n3" style="--x:77.9%"></i><i class="n2" style="--x:46.5%"></i><i class="n1" style="--x:34.7%"></i></td><td><b>0,42%</b></td><td>0,80%</td><td>4,64%</td></tr><tr><th scope="row">Kolonnen H2OAOUTE2<span class="vh"> i datasættet</span></th><td class="dt" aria-hidden="true"><i class="n3" style="--x:72.6%"></i><i class="n2" style="--x:47.4%"></i><i class="n1" style="--x:40.9%"></i></td><td><b>0,59%</b></td><td>0,85%</td><td>3,46%</td></tr><tr><th scope="row">Kolonnen H2OCOUT<span class="vh"> i datasættet</span></th><td class="dt" aria-hidden="true"><i class="n3" style="--x:81.4%"></i><i class="n2" style="--x:40.5%"></i><i class="n1" style="--x:35.2%"></i></td><td><b>0,43%</b></td><td>0,58%</td><td>5,68%</td></tr><tr><th scope="row">Kolonnen VH2<span class="vh"> i datasættet</span></th><td class="dt" aria-hidden="true"><i class="n3" style="--x:84.4%"></i><i class="n2" style="--x:49.6%"></i><i class="n1" style="--x:45.3%"></i></td><td><b>0,75%</b></td><td>0,96%</td><td>6,68%</td></tr><tr><th scope="row">Kolonnen PURITYE2<span class="vh"> i datasættet</span></th><td class="dt" aria-hidden="true"><i class="n3" style="--x:41.2%"></i><i class="n2" style="--x:29.7%"></i><i class="n1" style="--x:10.1%"></i></td><td><b>0,11%</b></td><td>0,31%</td><td>0,60%</td></tr></tbody></table></div>
+ <div class="lc-n"><div><h3>Dataene</h3><p>5.000 punkter for en PEM-elektrolysestak, simuleret med Aspen Plus V14: 50 strømme, 20 massestrømme og 5 stakspecifikationer. Stakken har 230 celler; antallet følger af dens spænding og dens energi pr. kg brint. Datasættet angiver ingen enhed for V2 og V3E4. Det er <a href="https://github.com/mrezajbh/electrolyzermlp">gratis på GitHub</a>.</p></div><div><h3>Netværkene</h3><p>Skrevet i Python med Keras i maj 2024. De giver 16 resultater; det MLP, der beskrives længere nede, giver 15. Til denne side blev koden kørt igen, uændret, med Keras 3.3.3 og et fast tilfældigt startpunkt: 4.000 punkter til træning og validering, 1.000 til testen. Browseren bruger de 5.456 vægte fra den kørsel. En kørsel med Keras 3,16 gav lidt andre tal; dér var det mindste netværk det bedste for 13 af de 16.</p></div><div><h3>Hvad der blev kontrolleret</h3><p>I hvert punkt er effekten lig med spænding gange strøm, og den fremstillede brint ligger mellem 94,7 og 99,95% af Faradays grænse. Netværket er svagest ved den laveste strøm: ved 1,2 kA kan det give 14,1 kg/h brint, hvor Aspen Plus giver 9,8.</p></div></div>
+ <details class="b-tv lc-d"><summary>R² for de tre netværk</summary><div class="lc-tw"><table class="lc-t"><caption class="vh">R² for de tre netværk på de 1.000 punkter, der var holdt ude til testen</caption><thead><tr><th scope="col">Resultat</th><th scope="col">64-64<span> neuroner</span></th><th scope="col">LSTM<span>, 50 enheder</span></th><th scope="col">128-256-128<span> neuroner</span></th></tr></thead><tbody><tr><th scope="row">Cellespænding</th><td>0,9999</td><td>0,9994</td><td>0,9896</td></tr><tr><th scope="row">Stakkens effekt</th><td>0,9999</td><td>0,9999</td><td>0,9897</td></tr><tr><th scope="row">Fremstillet brint i kg/h</th><td>1,0000</td><td>1,0000</td><td>0,9915</td></tr><tr><th scope="row">Energi pr. kg H<sub>2</sub></th><td>0,9999</td><td>0,9994</td><td>0,9916</td></tr><tr><th scope="row">Virkningsgrad (LHV)</th><td>0,9998</td><td>0,9994</td><td>0,9968</td></tr><tr><th scope="row">Stakkens temperatur</th><td>0,9995</td><td>0,9962</td><td>0,9888</td></tr><tr><th scope="row">Aktiveringstab</th><td>0,9997</td><td>0,9994</td><td>0,9925</td></tr><tr><th scope="row">Ohmsk tab</th><td>0,9996</td><td>0,9976</td><td>0,9856</td></tr><tr><th scope="row">Fremstillet brint i kmol/h</th><td>1,0000</td><td>1,0000</td><td>0,9917</td></tr><tr><th scope="row">Virkningsgrad (HHV)</th><td>0,9997</td><td>0,9994</td><td>0,9968</td></tr><tr><th scope="row">Kolonnen H2OAINE2<span class="vh"> i datasættet</span></th><td>0,9997</td><td>0,9993</td><td>0,9896</td></tr><tr><th scope="row">Kolonnen H2OCINE2<span class="vh"> i datasættet</span></th><td>0,9999</td><td>0,9997</td><td>0,9901</td></tr><tr><th scope="row">Kolonnen H2OAOUTE2<span class="vh"> i datasættet</span></th><td>0,9997</td><td>0,9993</td><td>0,9894</td></tr><tr><th scope="row">Kolonnen H2OCOUT<span class="vh"> i datasættet</span></th><td>1,0000</td><td>1,0000</td><td>0,9911</td></tr><tr><th scope="row">Kolonnen VH2<span class="vh"> i datasættet</span></th><td>0,9999</td><td>0,9999</td><td>0,9912</td></tr><tr><th scope="row">Kolonnen PURITYE2<span class="vh"> i datasættet</span></th><td>0,9996</td><td>0,9953</td><td>0,9853</td></tr></tbody></table></div></details>
+ <p class="btns mdl-dl"><a class="btn" href="../assets/data/pem-stack.csv" download="full result clean.csv">Datasæt (CSV, 1 MB)</a><a class="btn" href="../assets/code/pem-stack-network-64-64.py" download="pem-stack-network-64-64.py">Kode, 64-64 neuroner</a><a class="btn" href="../assets/code/pem-stack-lstm-50.py" download="pem-stack-lstm-50.py">Kode, LSTM</a><a class="btn" href="../assets/code/pem-stack-network-128-256-128.py" download="pem-stack-network-128-256-128.py">Kode, 128-256-128 neuroner</a></p>
+</section>
+</div>
+<div id="pd2"><!--pre--><div class="wrap pd-body">
+   <section class="sect"><h2>Datasæt</h2><div><div class="prose"><p>Datasættet er frit tilgængeligt på GitHub. Dets input er strømmen (V1), den samlede massestrøm (V2) og stakkens specifikationer (V3E4). Kodelageret angiver, at data er dannet med Aspen Plus (version 14).</p></div></div></section><section class="sect"><h2>MLP-model</h2><div><div class="prose"><p>Multilayer perceptronen tager de tre input, har et variabelt antal skjulte lag med ReLU-aktivering, batchnormalisering efter hvert skjult lag og dropout og slutter i et lineært outputlag med 15 neuroner, ét pr. outputvariabel, blandt andet brintproduktionen og energieffektiviteten. Opslaget beskriver acceptabel ydelse for de fleste parametre og plads til forbedring for nogle output, som H₂O ind ved katoden.</p></div></div></section><section class="sect"><h2>LSTM mod multitask-læring</h2><div><div class="prose"><p>Et long short-term memory-netværk (LSTM) og et feedforward-netværk med multitask-læring (MTL FNN) blev sammenlignet på det samme datasæt med den gennemsnitlige absolutte fejl (MAE), den gennemsnitlige kvadrerede fejl (MSE) og R² som mål.</p></div></div></section>
+   <section class="sect"><h2>Arbejder</h2><div><ul class="outs refs"><li><a href="https://www.linkedin.com/posts/mohammadreza-jahanbakhsh-9972001a7_electrolyzer-hydrogen-energy-activity-7197269638143971328-sNse"><span><b>Et datasæt med 5.000 simulerede datapunkter for en PEM-elektrolysør</b><small>LinkedIn-opslag · maj 2024</small></span><span>linkedin.com</span></a></li><li><a href="https://github.com/mrezajbh/electrolyzermlp"><span><b>electrolyzermlp</b><small>Kode · Jupyter · MLP- og LSTM-modeller trænet på et simuleret datasæt med 5.000 punkter for en PEM-elektrolysør.</small></span><span>github.com</span></a></li></ul></div></section>
+   </div><div class="wrap"><figure class="near rv" style="--k:#1e5597"><a href="../assets/img/pj/n/pem-electrolyzer-dataset-neural-networks.webp" data-full="../assets/img/pj/n/pem-electrolyzer-dataset-neural-networks-2560.avif" data-cap="Illustration, nærbillede: Datasæt for PEM-elektrolysører med 5.000 punkter og MLP-, LSTM- og multitask-modeller"><picture><source type="image/avif" srcset="../assets/img/pj/n/pem-electrolyzer-dataset-neural-networks-700.avif 700w, ../assets/img/pj/n/pem-electrolyzer-dataset-neural-networks-1200.avif 1200w, ../assets/img/pj/n/pem-electrolyzer-dataset-neural-networks-1800.avif 1800w, ../assets/img/pj/n/pem-electrolyzer-dataset-neural-networks-2560.avif 2560w" sizes="(max-width:700px) 150vw, (max-width:1380px) 94vw, 1290px"><img src="../assets/img/pj/n/pem-electrolyzer-dataset-neural-networks.webp" alt="Illustration, nærbillede: Datasæt for PEM-elektrolysører med 5.000 punkter og MLP-, LSTM- og multitask-modeller" width="1200" height="600" loading="lazy" decoding="async"></picture><span class="what">Illustration, nærbillede<span class="vh">: vis hele billedet</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M9.6 2.5h3.9v3.9M13.5 2.5 9.4 6.6M6.4 13.5H2.5V9.6M2.5 13.5l4.1-4.1"></path></svg></span></a></figure></div><!--/pre--></div>
+<div class="wrap lib" id="lib"><!--pre--><section class="sect"><h2>Nøgleartikler</h2><div><h3 class="tpk"><a href="../literature.html#pem-models">Modeller af PEM-elektrolysører</a><small>3 af 6 artikler</small></h3>
+  <ul class="outs refs"><li><a href="https://doi.org/10.1016/j.jclepro.2020.121184"><span><b>A review on PEM electrolyzer modelling: Guidelines for beginners</b><small>Falcão and Pinto · <i>Journal of Cleaner Production</i> 261, 121184 (2020)</small></span><span class="ct">638 citationer</span></a></li><li><a href="https://doi.org/10.1016/j.ijhydene.2008.11.083"><span><b>Theoretical model and experimental analysis of a high pressure PEM water electrolyser for hydrogen production</b><small>Marangio, Santarelli and Calì · <i>International Journal of Hydrogen Energy</i> 34, 1143–1158 (2009)</small></span><span class="ct">536 citationer</span></a></li><li><a href="https://doi.org/10.1016/j.ijhydene.2015.07.129"><span><b>Modelling and simulation of a proton exchange membrane (PEM) electrolyser cell</b><small>Abdin, Webb and Gray · <i>International Journal of Hydrogen Energy</i> 40, 13243–13257 (2015)</small></span><span class="ct">423 citationer</span></a></li></ul><h3 class="tpk"><a href="../literature.html#h2-ml">Maskinlæring til brændselsceller og elektrolysører</a><small>3 artikler</small></h3>
+  <ul class="outs refs"><li><a href="https://doi.org/10.1016/j.egyai.2022.100183"><span><b>Machine learning modeling for proton exchange membrane fuel cell performance</b><small>Legala, Zhao and Li · <i>Energy and AI</i> 10, 100183 (2022) <b class="oa">Åben adgang, CC BY-NC-ND 4,0</b></small></span><span class="ct">181 citationer</span></a></li><li><a href="https://doi.org/10.1016/j.ijhydene.2016.04.247"><span><b>Performance prediction and analysis of a PEM fuel cell operating on pure oxygen using data-driven models: A comparison of artificial neural network and support vector machine</b><small>Han and Chung · <i>International Journal of Hydrogen Energy</i> 41, 10202–10211 (2016)</small></span><span class="ct">135 citationer</span></a></li><li><a href="https://doi.org/10.1016/j.fuel.2024.132853"><span><b>Performance prediction of experimental PEM electrolyzer using machine learning algorithms</b><small>Ozdemir and Pektezel · <i>Fuel</i> 378, 132853 (2024)</small></span><span class="ct">84 citationer</span></a></li></ul>
+  <p class="note">Baggrundslæsning om projektets emneområde, mest citerede først. Det er ikke arbejdets referenceliste. Poster og citationstal: Crossref, 22. december 2026.</p></div></section>
+ <section class="sect"><h2>Data</h2><div><ul class="outs refs"><li><a href="https://github.com/ECSIM/pem-dataset1"><span><b>PEM fuel cell dataset 1</b><small>Polarisations- og impedanskurver for celler med Nafion 112 ved flere tryk og fugtigheder. ECSIM (Hamidi, Haghighi og Askari), CC BY 4.0</small></span><span>github.com</span></a></li></ul></div></section><!--/pre--></div>
+<div class="wrap rel-posts" id="relposts"><!--posts:rel--><!--/posts:rel--></div>
+<div class="wrap pg-end" id="pg"><!--pre--><section class="bn"><a href="../tool-pem-electrolyzer.html"><picture><source media="(max-width:720px)" type="image/avif" srcset="../assets/img/bench/run/pem-m.avif"><source media="(max-width:720px)" srcset="../assets/img/bench/run/pem-m.webp"><source type="image/avif" srcset="../assets/img/bench/run/pem-s.avif 1280w, ../assets/img/bench/run/pem.avif 2560w" sizes="(max-width:1360px) 102vw, 1400px"><img src="../assets/img/bench/run/pem-s.webp" alt="" width="1280" height="500" loading="lazy" decoding="async"></picture><div class="t"><p>Beregner</p><h2>Regn på det: PEM-elektrolysør</h2><span class="btn">Åbn beregneren <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"></path></svg></span></div><span class="what">Illustration</span></a></section><nav class="pager" aria-label="Flere projekter"><a href="project-reactor-simulator-fuel-oxidation.html"><span class="pic" style="--k:#8a3624"><picture><source type="image/avif" srcset="../assets/img/pj/a/reactor-simulator-fuel-oxidation-600.avif"><img src="../assets/img/pj/s/reactor-simulator-fuel-oxidation.webp" alt="" width="600" height="450" loading="lazy" decoding="async"></picture></span><span><small>Forrige projekt</small><b>Reaktorsimulator i Python til oxidation af brændsler med flere komponenter</b></span></a><a href="project-aspen-electrolysis-ammonia-fuel-cell.html"><span class="pic" style="--k:#024a8f"><picture><source type="image/avif" srcset="../assets/img/pj/a/aspen-electrolysis-ammonia-fuel-cell-600.avif"><img src="../assets/img/pj/s/aspen-electrolysis-ammonia-fuel-cell.webp" alt="" width="600" height="450" loading="lazy" decoding="async"></picture></span><span><small>Næste projekt</small><b>Aspen <span class="nb">Plus-model</span> af elektrolyse, ammoniakspaltning og en brændselscelle</b></span></a></nav><!--/pre--></div>
+</main>
+<footer class="ftr" id="ftr"><!--pre--><div class="wrap in">
+ <div><b>Mohammadreza Jahanbakhsh</b><br>Ph.d.-stipendiat, Syddansk Universitet (SDU)<br>Sønderborg, Danmark</div>
+ <nav aria-label="Sidefod"><a href="index.html">Forside</a><a href="research.html">Forskning</a><a href="projects.html">Projekter</a><a href="../tools.html">Værktøjer</a><a href="../game.html">Spil</a><a href="publications.html">Publikationer</a><a href="../literature.html">Litteratur</a><a href="designs.html">CAD-lab</a><a href="../posts.html">Indlæg</a><a href="about.html">Om mig</a><a href="contact.html">Kontakt</a><a href="cv.html">CV</a></nav>
+ <nav aria-label="Profiler"><a href="https://www.linkedin.com/in/mohammadreza-jahanbakhsh-9972001a7" rel="me noopener">LinkedIn</a><a href="https://scholar.google.com/citations?user=gFLbyOYAAAAJ&amp;hl=en" rel="me noopener">Google Scholar</a><a href="https://orcid.org/0000-0001-5876-6189" rel="me noopener">ORCID</a><a href="https://www.researchgate.net/profile/Mohammad-Jahanbakhsh-2" rel="me noopener">ResearchGate</a><a href="https://github.com/mrezajbh" rel="me noopener">GitHub</a></nav>
+ <div class="fine">© 2026 Mohammadreza Jahanbakhsh. CAD-modellerne er konverteret fra de originale STEP-samlinger; alle andre renderede billeder er illustrationer. Renderet med Blender, levende 3D med three.js. <span class="tr-n">Oversat fra engelsk med AI. <a href="../project-pem-electrolyzer-dataset-neural-networks.html" hreflang="en">Den engelske side</a> er originalen.</span></div>
+</div><!--/pre--></footer>
+<script type="module" src="assets/js/site.js"></script>
+</body>
+</html>

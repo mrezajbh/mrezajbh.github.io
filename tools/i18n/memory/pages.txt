@@ -1,0 +1,1079 @@
+en: Mohammadreza Jahanbakhsh resume
+da: CV for Mohammadreza Jahanbakhsh
+ar: السيرة الذاتية لـ Mohammadreza Jahanbakhsh
+
+en: Mohammadreza <1>Jahanbakhsh</1>
+da: =
+ar: =
+
+en: Print or save as PDF
+da: Udskriv eller gem som PDF
+ar: طباعة أو حفظ بصيغة PDF
+
+en: <1>Location</1>Sønderborg, Denmark
+da: <1>Sted</1>Sønderborg, Danmark
+ar: <1>المكان</1>سوندربورغ، الدنمارك
+
+en: mohammadreza-jahanbakhsh
+da: =
+ar: =
+
+en: gFLbyOYAAAAJ
+da: =
+ar: =
+
+en: ORCID
+da: =
+ar: =
+
+en: mrezajbh
+da: =
+ar: =
+
+en: <1>PhD</1>, Faculty of Engineering, University of Southern Denmark<2>{d1} – present</2>
+da: <1>Ph.d.</1>, Det Tekniske Fakultet, Syddansk Universitet<2>{d1} – nu</2>
+ar: <1>دكتوراه</1>، كلية الهندسة، جامعة جنوب الدنمارك<2>{d1} – حتى الآن</2>
+
+en: <1>MEng, Chemical Engineering</1>, Shiraz University<2>{d1} – {d2}</2>
+da: <1>MEng, kemiteknik</1>, Shiraz University<2>{d1} – {d2}</2>
+ar: <1>ماجستير هندسة (MEng)، الهندسة الكيميائية</1>، جامعة شيراز<2>{d1} – {d2}</2>
+
+en: <1>BE, Chemical Engineering</1>, Sirjan University of Technology, grade A<2>{d1} – {d2}</2>
+da: <1>BE, kemiteknik</1>, Sirjan University of Technology, karakter A<2>{d1} – {d2}</2>
+ar: <1>بكالوريوس هندسة (BE)، الهندسة الكيميائية</1>، جامعة سيرجان للتكنولوجيا، بتقدير A<2>{d1} – {d2}</2>
+
+en: COMFAR
+da: =
+ar: =
+
+en: scikit-learn
+da: =
+ar: =
+
+en: LSTM
+da: =
+ar: =
+
+en: CRNN
+da: =
+ar: =
+
+en: PINN
+da: =
+ar: =
+
+en: Plasma gas conversion for CCU, Prof. Annemie Bogaerts<1>CAPTURE Academy</1>
+da: Plasma gas conversion for CCU, prof. Annemie Bogaerts<1>CAPTURE Academy</1>
+ar: Plasma gas conversion for CCU، أ.د. Annemie Bogaerts<1>CAPTURE Academy</1>
+
+en: Building and Deploying Deep Learning Applications with TensorFlow<1>LinkedIn Learning</1>
+da: =
+ar: =
+
+en: Advanced Grammar<1>LinkedIn Learning</1>
+da: =
+ar: =
+
+en: EDAX
+da: =
+ar: =
+
+en: Languages
+da: Sprog
+ar: اللغات
+
+en: Persian<1>Native or bilingual</1>
+da: Persisk<1>Modersmål eller tosproget</1>
+ar: الفارسية<1>اللغة الأم أو ثنائية اللغة</1>
+
+en: English<1>Professional working proficiency</1>
+da: Engelsk<1>Professionelt arbejdsniveau</1>
+ar: الإنجليزية<1>إجادة على مستوى العمل المهني</1>
+
+en: from 4 grants
+da: fra 4 bevillinger
+ar: من 4 منح
+
+en: Grants
+da: Bevillinger
+ar: المنح
+
+en: Research output
+da: Forskningsresultater
+ar: الأعمال البحثية
+
+en: Code
+da: Kode
+ar: الشيفرة
+
+en: Skills
+da: Kompetencer
+ar: المهارات
+
+en: Profile
+da: Profil
+ar: نبذة
+
+en: I am a chemical engineer and PhD fellow at the University of Southern Denmark (SDU) in Sønderborg. My PhD work is the catalytic synthesis of sustainable fuels in the lab and the integration of Power-to-X plants with district heating networks. I work with three kinds of plasma reactor (dielectric barrier discharge, microwave and gliding arc) that split CO2 and turn methane and CO2 into syngas. Alongside the experiments I model electrolyzers, fuel cells and whole plants with process simulation, techno-economic assessment and machine learning, and I publish the code. Before SDU I worked on hydrogen safety and PEM fuel cells at Koç University in Istanbul. I first worked with plasma at Shiraz University, in my master's research on CO2 decomposition.
+da: Jeg er kemiingeniør og ph.d.-stipendiat ved Syddansk Universitet (SDU) i Sønderborg. Mit ph.d.-arbejde er katalytisk syntese af bæredygtige brændstoffer i laboratoriet og integration af Power-to-X-anlæg med fjernvarmenet. Jeg arbejder med tre slags plasmareaktorer (dielektrisk barriereudladning, mikrobølger og glidende lysbue), som spalter CO2 og omdanner methan og CO2 til syntesegas. Ved siden af forsøgene modellerer jeg elektrolysører, brændselsceller og hele anlæg med processimulering, teknoøkonomisk vurdering og maskinlæring, og jeg offentliggør koden. Før SDU arbejdede jeg med brintsikkerhed og PEM-brændselsceller på Koç University i Istanbul. Jeg arbejdede første gang med plasma på Shiraz University, i min specialeforskning om spaltning af CO2.
+ar: أعمل في الهندسة الكيميائية ضمن زمالة دكتوراه في جامعة جنوب الدنمارك (SDU) في سوندربورغ. موضوع الدكتوراه هو التخليق التحفيزي للوقود المستدام في المختبر ودمج محطات Power-to-X مع شبكات التدفئة المركزية. أعمل على ثلاثة أنواع من مفاعلات البلازما (التفريغ بحاجز عازل، والميكروويف، والقوس المنزلق) تفكّك CO2 وتحوّل الميثان وCO2 إلى غاز الاصطناع. وإلى جانب التجارب أبني نماذج للمحلّلات الكهربائية وخلايا الوقود ومحطات كاملة بمحاكاة العمليات والتقييم التقني الاقتصادي وتعلّم الآلة، وأنشر الشيفرة البرمجية. قبل SDU عملت على سلامة الهيدروجين وخلايا الوقود PEM في جامعة كوتش (Koç University) في إسطنبول. وكان أول عمل لي مع البلازما في جامعة شيراز، في بحث الماجستير عن تفكيك CO2.
+
+en: Grants: DKK 400,000 in total
+da: Bevillinger: 400,000 DKK i alt
+ar: المنح: 400,000 DKK إجمالًا
+
+en: Research campaign
+da: Forskningsophold
+ar: حملة بحثية
+
+en: Neutron imaging beamtime, Paul Scherrer Institute
+da: Stråletid til neutronbilleder, Paul Scherrer Institut
+ar: وقت حزمة للتصوير النيوتروني، معهد باول شيرر
+
+en: Plasma DBD reactor experiments at the ICON (Imaging with Cold Neutrons) beamline.
+da: Forsøg med en DBD-plasmareaktor ved strålelinjen ICON (Imaging with Cold Neutrons).
+ar: تجارب على مفاعل بلازما DBD في خط الأشعة ICON (Imaging with Cold Neutrons).
+
+en: Every article, preprint, code release and grant, placed by date and grouped by research theme.
+da: Hver artikel, hvert preprint, hver kode og hver bevilling, placeret efter dato og grupperet efter forskningstema.
+ar: كل مقالة ونسخة أولية وشيفرة ومنحة، مرتبة حسب التاريخ ومجمّعة حسب محور البحث.
+
+en: Grant
+da: Bevilling
+ar: منحة
+
+en: Dates: DOI registration in Crossref for papers, first Git commit for code, grant date for grants.
+da: Datoer: registrering af DOI hos Crossref for artikler, første Git-commit for kode og bevillingsdato for bevillinger.
+ar: التواريخ: تسجيل DOI لدى Crossref للأوراق، وأول إيداع Git للشيفرة، وتاريخ المنح للمنح.
+
+en: Open-source code, 2023 to 2026
+da: Kode med åben kildekode, 2023 til 2026
+ar: شيفرات مفتوحة المصدر، من 2023 إلى 2026
+
+en: From single-file calculators in 2023–2024 to tested, versioned Python packages in 2026. All on <1>github.com/mrezajbh</1>.
+da: Fra beregnere i en enkelt fil i 2023–2024 til testede Python-pakker med versioner i 2026. Alt på <1>github.com/mrezajbh</1>.
+ar: من حاسبات في ملف واحد في 2023–2024 إلى حزم Python مختبَرة وذات إصدارات في 2026. كلها على <1>github.com/mrezajbh</1>.
+
+en: Other open work
+da: Andet åbent arbejde
+ar: أعمال مفتوحة أخرى
+
+en: FreeCAD design with 175 parts, 36 discharge gaps and about 3.67 L active volume; STEP file released openly.
+da: FreeCAD-design med 175 dele, 36 udladningsspalter og omkring 3.67 L aktivt volumen; STEP-filen er offentligt tilgængelig.
+ar: تصميم FreeCAD من 175 قطعة و36 فجوة تفريغ ونحو 3.67 L من الحجم الفعّال؛ ملف STEP متاح للجميع.
+
+en: MILP planning of stand-alone microgrids
+da: MILP-planlægning af selvstændige mikronet
+ar: تخطيط شبكات صغرى مستقلة بطريقة MILP
+
+en: Extension of Wu et al. (IEEE Trans. Smart Grid, 2021) with weather scenarios and fuel-cell units, solved in Gurobi.
+da: Udvidelse af Wu et al. (IEEE Trans. Smart Grid, 2021) med vejrscenarier og brændselscelleenheder, løst i Gurobi.
+ar: توسعة لعمل Wu وآخرين (IEEE Trans. Smart Grid, 2021) بسيناريوهات طقس ووحدات خلايا وقود، محلولة في Gurobi.
+
+en: Author lists and DOIs from Crossref; highlights from each paper's abstract or the author's summary. Full profile on <1>Google Scholar</1> and <2>ORCID</2>.
+da: Forfatterlister og DOI'er fra Crossref; hovedpunkter fra hver artikels resumé eller forfatterens sammenfatning. Den fulde profil findes på <1>Google Scholar</1> og <2>ORCID</2>.
+ar: قوائم المؤلفين ومعرّفات DOI من Crossref؛ والنقاط البارزة من ملخص كل ورقة أو من موجز المؤلف. الملف الكامل على <1>Google Scholar</1> و<2>ORCID</2>.
+
+en: Mohammadreza Jahanbakhsh, home page
+da: Mohammadreza Jahanbakhsh, forside
+ar: Mohammadreza Jahanbakhsh، الصفحة الرئيسية
+
+en: Website
+da: Websted
+ar: الموقع الإلكتروني
+
+en: Sections
+da: Afsnit
+ar: الأقسام
+
+en: Timeline of research output by theme from 2020 to 2026
+da: Tidslinje over forskningsresultater efter tema fra 2020 til 2026
+ar: خط زمني للأعمال البحثية حسب المحور من 2020 إلى 2026
+
+en: Mohammadreza Jahanbakhsh, PhD Fellow at the University of Southern Denmark. Non-thermal plasma (DBD, microwave), CO2 capture and utilization, PEM electrolysis, Power-to-X, process simulation (Aspen Plus, HYSYS, COMSOL, ANSYS FLUENT) and machine learning (DNN, PINN, XGBoost). 8 journal articles, 8 SSRN preprints, 4 grants totalling DKK 400,000, 12 public GitHub repositories.
+da: Mohammadreza Jahanbakhsh, ph.d.-stipendiat ved Syddansk Universitet. Ikke-termisk plasma (DBD, mikrobølger), fangst og anvendelse af CO2, PEM-elektrolyse, Power-to-X, processimulering (Aspen Plus, HYSYS, COMSOL, ANSYS FLUENT) og maskinlæring (DNN, PINN, XGBoost). 8 tidsskriftsartikler, 8 preprints på SSRN, 4 bevillinger på i alt 400,000 DKK, 12 offentlige kodelagre på GitHub.
+ar: Mohammadreza Jahanbakhsh، زمالة دكتوراه في جامعة جنوب الدنمارك. البلازما غير الحرارية (DBD، ميكروويف)، واحتجاز CO2 واستخدامه، والتحليل الكهربائي PEM، وPower-to-X، ومحاكاة العمليات (Aspen Plus وHYSYS وCOMSOL وANSYS FLUENT)، وتعلّم الآلة (DNN وPINN وXGBoost). 8 مقالات علمية، و8 نسخ أولية على SSRN، و4 منح بمجموع 400,000 DKK، و12 مستودع شيفرة عامًا على GitHub.
+
+en: Posts about this design
+da: Indlæg om dette design
+ar: تدوينات عن هذا التصميم
+
+en: Read the post
+da: Læs indlægget
+ar: قراءة التدوينة
+
+en: Storing hydrogen in ammonia is only half of the energy balance; releasing it again is the other half. A figure from a Green Chemistry review by Zeng et al. (2026) on liquid hydrogen, liquid ammonia and methanol is extended with a fourth sector for plasma-assisted ammonia cracking, from the best reported lab-scale data. Key figures: NH₃ conversions of &gt;99% and 99.5% for a microwave plasma torch and a nanosecond-pulsed DBD reactor; H₂ release energy of about 0.9–1.1 × 10⁵ kJ/kg H₂ (25–31 kWh/kg H₂); about 50–60 times the storage energy of liquid ammonia (1.8 × 10³ kJ/kg H₂).
+da: Lagring af brint i ammoniak er kun den halve energibalance; at frigive den igen er den anden halvdel. En figur fra en oversigtsartikel i Green Chemistry af Zeng m.fl. (2026) om flydende brint, flydende ammoniak og methanol er udvidet med en fjerde sektor for plasmaassisteret spaltning af ammoniak, ud fra de bedste rapporterede data i laboratorieskala. Nøgletal: NH₃-omsætninger på &gt;99% og 99.5% for en mikrobølgeplasmabrænder og en nanosekundpulset DBD-reaktor; H₂-frigivelsesenergi på omkring 0.9–1.1 × 10⁵ kJ/kg H₂ (25–31 kWh/kg H₂); omkring 50–60 gange lagringsenergien for flydende ammoniak (1.8 × 10³ kJ/kg H₂).
+ar: تخزين الهيدروجين في الأمونيا نصف ميزان الطاقة فقط؛ وإطلاقه من جديد هو النصف الآخر. وُسّع شكل من مراجعة في Green Chemistry بقلم Zeng وآخرين (2026) عن الهيدروجين السائل والأمونيا السائلة والميثانول بقطاع رابع لتفكيك الأمونيا بمساعدة البلازما، من أفضل البيانات المنشورة على مستوى المختبر. أرقام رئيسية: تحويل NH₃ بنسبة &gt;99% و99.5% لشعلة بلازما ميكروويف ولمفاعل DBD بنبضات نانوثانية؛ طاقة إطلاق H₂ نحو 0.9–1.1 × 10⁵ kJ/kg H₂ (25–31 kWh/kg H₂)؛ نحو 50–60 مرة طاقة تخزين الأمونيا السائلة (1.8 × 10³ kJ/kg H₂).
+
+en: One aerated tank
+da: Én beluftet tank
+ar: حوض واحد مهوّى
+
+en: Waste water runs through one aerated tank. One group of bacteria takes up the organic matter, a second one turns ammonium into nitrate. Set the aeration, the age of the sludge and the temperature.
+da: Spildevand løber gennem én beluftet tank. En gruppe bakterier optager det organiske stof, og en anden omdanner ammonium til nitrat. Indstil beluftningen, slammets alder og temperaturen.
+ar: تجري مياه الصرف عبر حوض واحد مهوّى. تمتص مجموعة من البكتيريا المادة العضوية، وتحوّل مجموعة ثانية الأمونيوم إلى نترات. اضبط التهوية وعمر الحمأة ودرجة الحرارة.
+
+en: Two of the eight processes: growth of the bacteria that take up organic matter (ρ₁) and of those that make nitrate (ρ₃), both with oxygen. <1><2/>:</1> dissolved organic matter. <3><4/>:</3> oxygen. <5><6/>:</5> ammonium. <7/> and <8><9/>:</8> the two groups of bacteria. <10/> and <11><12/>:</11> their highest growth rates, 6 and 0.8 per day at 20 °C.
+da: To af de otte processer: væksten af de bakterier, der optager organisk stof (ρ₁), og af dem, der danner nitrat (ρ₃), begge med ilt. <1><2/>:</1> opløst organisk stof. <3><4/>:</3> ilt. <5><6/>:</5> ammonium. <7/> og <8><9/>:</8> de to grupper af bakterier. <10/> og <11><12/>:</11> deres højeste væksthastigheder, 6 og 0.8 pr. døgn ved 20 °C.
+ar: عمليتان من العمليات الثماني: نمو البكتيريا التي تمتص المادة العضوية (ρ₁) والبكتيريا التي تنتج النترات (ρ₃)، وكلتاهما بالأكسجين. <1><2/>:</1> المادة العضوية الذائبة. <3><4/>:</3> الأكسجين. <5><6/>:</5> الأمونيوم. <7/> و<8><9/>:</8> مجموعتا البكتيريا. <10/> و<11><12/>:</11> أعلى معدلي نمو لهما، 6 و0.8 في اليوم عند 20 °C.
+
+en: Matrix, inflow, volume, flow and aeration: J. Alex and others, <1>Benchmark Simulation Model no. 1 (BSM1)</1>, Lund University (2008). Parameters at 20 °C: H. Hauduc and others, <2>Water Science and Technology 63, 2164–2182 (2011)</2>, Table 1. Parameters at 10 °C: B. Petersen and others, <3>Journal of Hydroinformatics 4, 15–38 (2002)</3>, Table 5.
+da: Matrix, tilstrømning, volumen, strøm og beluftning: J. Alex m.fl., <1>Benchmark Simulation Model no. 1 (BSM1)</1>, Lund University (2008). Parametre ved 20 °C: H. Hauduc m.fl., <2>Water Science and Technology 63, 2164–2182 (2011)</2>, tabel 1. Parametre ved 10 °C: B. Petersen m.fl., <3>Journal of Hydroinformatics 4, 15–38 (2002)</3>, tabel 5.
+ar: المصفوفة والتدفق الداخل والحجم والتدفق والتهوية: J. Alex وآخرون، <1>Benchmark Simulation Model no. 1 (BSM1)</1>، جامعة لوند (2008). المعاملات عند 20 °C: H. Hauduc وآخرون، <2>Water Science and Technology 63, 2164–2182 (2011)</2>، الجدول 1. المعاملات عند 10 °C: B. Petersen وآخرون، <3>Journal of Hydroinformatics 4, 15–38 (2002)</3>، الجدول 5.
+
+en: In my notebook of {d1} four rows of the matrix (oxygen, ammonium, particulate nitrogen and alkalinity) differed from the published model, the aeration was missing, and more water left the tank than came in. The notebook on GitHub is corrected too.
+da: I min notebook fra {d1} afveg fire rækker i matricen (ilt, ammonium, partikulært kvælstof og alkalinitet) fra den offentliggjorte model, beluftningen manglede, og der løb mere vand ud af tanken, end der kom ind. Min notebook på GitHub er også rettet.
+ar: في دفتري بتاريخ {d1} اختلفت أربعة صفوف من المصفوفة (الأكسجين والأمونيوم والنيتروجين الجسيمي والقلوية) عن النموذج المنشور، وكانت التهوية ناقصة، وكان الماء الخارج من الحوض أكثر من الداخل. وصُحّح الدفتر على GitHub أيضًا.
+
+en: What was checked
+da: Hvad der blev kontrolleret
+ar: ما جرى التحقق منه
+
+en: Organic matter, nitrogen and charge are conserved in all eight processes. In the published steady state of the benchmark, the corrected matrix closes the balances of all five tanks within 0.014%.
+da: Organisk stof, kvælstof og ladning er bevaret i alle otte processer. I benchmarkens offentliggjorte stationære tilstand lukker den rettede matrix balancerne for alle fem tanke inden for 0.014%.
+ar: المادة العضوية والنيتروجين والشحنة محفوظة في العمليات الثماني كلها. وفي الحالة المستقرة المنشورة للنموذج المرجعي تغلق المصفوفة المصحّحة موازين الأحواض الخمسة كلها ضمن 0.014%.
+
+en: Where it holds
+da: Hvor det gælder
+ar: أين يصح ذلك
+
+en: One fully mixed tank of 5,999 m³ for 18,446 m³ of waste water per day. All solids stay in it and leave only with the waste sludge. The benchmark itself has five tanks and a settler, so its effluent differs.
+da: Én fuldt omrørt tank på 5,999 m³ til 18,446 m³ spildevand i døgnet. Alt fast stof bliver i den og forlader den kun med overskudsslammet. Selve benchmarken har fem tanke og en bundfældningstank, så dens udløb er et andet.
+ar: حوض واحد تام الخلط حجمه 5,999 m³ لـ 18,446 m³ من مياه الصرف في اليوم. تبقى كل المواد الصلبة فيه ولا تخرج إلا مع الحمأة الزائدة. أما النموذج المرجعي نفسه ففيه خمسة أحواض ومرسّب، لذا يختلف الماء الخارج منه.
+
+en: Code (Python)
+da: Kode (Python)
+ar: الشيفرة (Python)
+
+en: Ammonium and nitrate in the effluent after the activated sludge model no. 1, with the inflow of the benchmark BSM1.
+da: Ammonium og nitrat i udløbet efter aktivslammodel nr. 1, med tilstrømningen fra benchmarken BSM1.
+ar: الأمونيوم والنترات في الماء الخارج وفق نموذج الحمأة المنشطة رقم 1، بالتدفق الداخل للنموذج المرجعي BSM1.
+
+en: Posts about this project
+da: Indlæg om dette projekt
+ar: تدوينات عن هذا المشروع
+
+en: Carbon monoxide on CuCl/Y
+da: Kulilte på CuCl/Y
+ar: أول أكسيد الكربون على CuCl/Y
+
+en: How much carbon monoxide the adsorbent takes up, by two equations with the constants of Gao et al. (2016). More pressure loads more of it, a higher temperature less. Set both.
+da: Hvor meget kulilte adsorbenten optager, efter to ligninger med konstanterne fra Gao m.fl. (2016). Højere tryk giver mere optag, højere temperatur mindre. Indstil begge.
+ar: كم يأخذ المازّ من أول أكسيد الكربون، بمعادلتين بثوابت Gao وآخرين (2016). الضغط الأعلى يزيد الكمية ودرجة الحرارة الأعلى تقللها. اضبط الاثنين.
+
+en: First line: Langmuir. Second line: Sips. q: amount taken up. <1><2/>:</1> amount at full load. p: pressure. b, n: constants, one set for each of the four temperatures.
+da: Første linje: Langmuir. Anden linje: Sips. q: optaget mængde. <1><2/>:</1> mængde ved fuld belægning. p: tryk. b, n: konstanter, ét sæt for hver af de fire temperaturer.
+ar: السطر الأول: Langmuir. السطر الثاني: Sips. q: الكمية المأخوذة. <1><2/>:</1> الكمية عند الامتلاء التام. p: الضغط. b, n: ثوابت، مجموعة لكل درجة من درجات الحرارة الأربع.
+
+en: The constants: F. Gao, Y. Wang and S. Wang, <1>Chemical Engineering Journal 290, 418–427 (2016)</1>. The form with 1/n: F. Gao and others, <2>RSC Advances 6, 34439–34446 (2016)</2>, equation 3.
+da: Konstanterne: F. Gao, Y. Wang og S. Wang, <1>Chemical Engineering Journal 290, 418–427 (2016)</1>. Formen med 1/n: F. Gao m.fl., <2>RSC Advances 6, 34439–34446 (2016)</2>, ligning 3.
+ar: الثوابت: F. Gao, Y. Wang and S. Wang، <1>Chemical Engineering Journal 290, 418–427 (2016)</1>. الصيغة مع 1/n: F. Gao وآخرون، <2>RSC Advances 6, 34439–34446 (2016)</2>، المعادلة 3.
+
+en: In my notebook of {d1} the pressure in the Sips equation had the exponent n. The constants need 1/n: the two equations were up to 0.69 mmol/g apart and are now within 0.12. Left out are the enthalpy, which compared loadings at one pressure, and the pressure swing cycle, whose rate constant has no source. The notebook on GitHub is corrected too. There the Gibbs energy, the enthalpy and the entropy follow A. L. Myers, <1>AIChE Journal 48, 145–160 (2002)</1>, and the stored measurement points are left out, because they lie up to 0.21 mmol/g above the Langmuir curves of these constants.
+da: I min notebook fra {d1} havde trykket i Sips-ligningen eksponenten n. Konstanterne kræver 1/n: de to ligninger lå op til 0.69 mmol/g fra hinanden og ligger nu inden for 0.12. Udeladt er entalpien, som sammenlignede belægninger ved ét tryk, og tryksvingscyklussen, hvis hastighedskonstant ikke har nogen kilde. Min notebook på GitHub er også rettet. Dér følger Gibbs-energien, entalpien og entropien A. L. Myers, <1>AIChE Journal 48, 145–160 (2002)</1>, og de gemte målepunkter er udeladt, fordi de ligger op til 0.21 mmol/g over Langmuir-kurverne med disse konstanter.
+ar: في دفتري بتاريخ {d1} كان للضغط في معادلة Sips الأس n. تتطلب الثوابت 1/n: كانت المعادلتان متباعدتين حتى 0.69 mmol/g وصارتا الآن ضمن 0.12. تُركت الإنثالبي لأنها قارنت حمولات عند ضغط واحد، ودورة تأرجح الضغط لأن ثابت سرعتها بلا مصدر. وصُحّح الدفتر على GitHub أيضًا. وفيه تتبع طاقة غيبس والإنثالبي والإنتروبي A. L. Myers، <1>AIChE Journal 48, 145–160 (2002)</1>، وتُركت نقاط القياس المخزّنة لأنها تقع حتى 0.21 mmol/g فوق منحنيات Langmuir لهذه الثوابت.
+
+en: The two sets of constants agree with each other: both reach half load at the same pressure, within 2%, at all four temperatures. At 303 K and 500 kPa both give 2.93 mmol/g; the paper names a capacity of 3.03 mmol/g at 303 K. The single constants were not compared with its tables, which are not free to read.
+da: De to sæt konstanter stemmer overens med hinanden: begge når halv belægning ved det samme tryk, inden for 2%, ved alle fire temperaturer. Ved 303 K og 500 kPa giver begge 2.93 mmol/g; artiklen nævner en kapacitet på 3.03 mmol/g ved 303 K. De enkelte konstanter blev ikke sammenlignet med artiklens tabeller, som ikke er frit tilgængelige.
+ar: تتفق مجموعتا الثوابت: تصل كلتاهما إلى نصف الحمولة عند الضغط نفسه، ضمن 2%، في درجات الحرارة الأربع كلها. عند 303 K و500 kPa تعطي كلتاهما 2.93 mmol/g؛ وتذكر الورقة سعة 3.03 mmol/g عند 303 K. لم تُقارن الثوابت المفردة بجداولها لأنها ليست متاحة مجانًا.
+
+en: 303 to 333 K and up to 500 kPa, the range of the measurements. The equations count carbon monoxide alone, not other gases that take up places on the adsorbent.
+da: 303 til 333 K og op til 500 kPa, målingernes område. Ligningerne regner kun med kulilte, ikke med andre gasser, der optager plads på adsorbenten.
+ar: من 303 إلى 333 K وحتى 500 kPa، وهو مجال القياسات. تحسب المعادلتان أول أكسيد الكربون وحده، لا الغازات الأخرى التي تشغل أماكن على المازّ.
+
+en: Uptake of carbon monoxide by an adsorbent against pressure and temperature, with the constants of Gao et al. (2016).
+da: En adsorbents optag af kulilte mod tryk og temperatur, med konstanterne fra Gao m.fl. (2016).
+ar: أخذ المازّ لأول أكسيد الكربون مقابل الضغط ودرجة الحرارة، بثوابت Gao وآخرين (2016).
+
+en: CO2 capture cost calculator with sensitivity analysis; techno-economic notebook added {d1}.
+da: Beregner til omkostninger ved CO2-fangst med følsomhedsanalyse; teknoøkonomisk notebook tilføjet {d1}.
+ar: حاسبة لتكلفة احتجاز CO2 مع تحليل الحساسية؛ أُضيف دفتر تقني اقتصادي في {d1}.
+
+en: A Deeper Look into CO2 Capture Costs: Modeling & Sensitivity Analysis
+da: =
+ar: =
+
+en: A comprehensive electrolyzer simulation in Python
+da: En omfattende simulering af en elektrolysør i Python
+ar: محاكاة شاملة لمحلّل كهربائي بلغة Python
+
+en: A three-dimensional reconstruction of a multi-layer DBD reactor module for plasma water splitting
+da: En tredimensional rekonstruktion af et flerlags DBD-reaktormodul til spaltning af vand med plasma
+ar: إعادة بناء ثلاثية الأبعاد لوحدة مفاعل DBD متعددة الطبقات لتفكيك الماء بالبلازما
+
+en: Run my network
+da: Kør mit netværk
+ar: شغّل شبكتي
+
+en: This is my network with two layers of 64 neurons, computed in your browser. Choose one of the 5,000 points of the dataset: the signals run through the neurons, and each result stands beside the value of Aspen Plus.
+da: Dette er mit netværk med to lag på 64 neuroner, beregnet i din browser. Vælg et af datasættets 5,000 punkter: signalerne løber gennem neuronerne, og hvert resultat står ved siden af værdien fra Aspen Plus.
+ar: هذه شبكتي بطبقتين من 64 عصبونًا، تُحسب في متصفحك. اختر إحدى نقاط مجموعة البيانات وعددها 5,000: تسري الإشارات عبر العصبونات، ويقف كل ناتج بجانب قيمة Aspen Plus.
+
+en: Tested on 1,000 points that were held back
+da: Testet på 1,000 punkter, der var holdt ude
+ar: اختُبرت على 1,000 نقطة محجوبة عن التدريب
+
+en: Mean error of my three networks for all 16 results. The smallest one, with 64-64 neurons, is the most accurate for 15 of them.
+da: Middelfejlen for mine tre netværk for alle 16 resultater. Det mindste, med 64-64 neuroner, er det mest nøjagtige for 15 af dem.
+ar: متوسط الخطأ لشبكاتي الثلاث في النواتج الستة عشر كلها (16). أصغرها، ذات 64-64 عصبونًا، هي الأدق في 15 منها.
+
+en: Mean error of the three networks on the 1,000 points held back for the test
+da: De tre netværks middelfejl på de 1,000 punkter, der var holdt ude til testen
+ar: متوسط خطأ الشبكات الثلاث على 1,000 نقطة محجوبة للاختبار
+
+en: Result
+da: Resultat
+ar: الناتج
+
+en: Mean error on a logarithmic scale
+da: Middelfejl på en logaritmisk skala
+ar: متوسط الخطأ على مقياس لوغاريتمي
+
+en: neurons
+da: neuroner
+ar: عصبونات
+
+en: LSTM<1>, 50 units</1>
+da: LSTM<1>, 50 enheder</1>
+ar: LSTM<1>، 50 وحدة</1>
+
+en: Cell voltage
+da: Cellespænding
+ar: جهد الخلية
+
+en: Stack power
+da: Stakkens effekt
+ar: قدرة المكدس
+
+en: Hydrogen made, in kg/h
+da: Fremstillet brint i kg/h
+ar: الهيدروجين المنتَج بوحدة kg/h
+
+en: Energy per kg of H2
+da: Energi pr. kg H2
+ar: الطاقة لكل kg من H2
+
+en: Efficiency (LHV)
+da: Virkningsgrad (LHV)
+ar: الكفاءة (LHV)
+
+en: Stack temperature
+da: Stakkens temperatur
+ar: درجة حرارة المكدس
+
+en: Activation loss
+da: Aktiveringstab
+ar: فقد التنشيط
+
+en: Ohmic loss
+da: Ohmsk tab
+ar: الفقد الأومي
+
+en: Hydrogen made, in kmol/h
+da: Fremstillet brint i kmol/h
+ar: الهيدروجين المنتَج بوحدة kmol/h
+
+en: Efficiency (HHV)
+da: Virkningsgrad (HHV)
+ar: الكفاءة (HHV)
+
+en: Column H2OAINE2<1> of the dataset</1>
+da: Kolonnen H2OAINE2<1> i datasættet</1>
+ar: العمود H2OAINE2<1> في مجموعة البيانات</1>
+
+en: Column H2OCINE2<1> of the dataset</1>
+da: Kolonnen H2OCINE2<1> i datasættet</1>
+ar: العمود H2OCINE2<1> في مجموعة البيانات</1>
+
+en: Column H2OAOUTE2<1> of the dataset</1>
+da: Kolonnen H2OAOUTE2<1> i datasættet</1>
+ar: العمود H2OAOUTE2<1> في مجموعة البيانات</1>
+
+en: Column H2OCOUT<1> of the dataset</1>
+da: Kolonnen H2OCOUT<1> i datasættet</1>
+ar: العمود H2OCOUT<1> في مجموعة البيانات</1>
+
+en: Column VH2<1> of the dataset</1>
+da: Kolonnen VH2<1> i datasættet</1>
+ar: العمود VH2<1> في مجموعة البيانات</1>
+
+en: Column PURITYE2<1> of the dataset</1>
+da: Kolonnen PURITYE2<1> i datasættet</1>
+ar: العمود PURITYE2<1> في مجموعة البيانات</1>
+
+en: The data
+da: Dataene
+ar: البيانات
+
+en: 5,000 points of a PEM electrolyzer stack, simulated with Aspen Plus V14: 50 currents, 20 mass flows and 5 stack specifications. The stack has 230 cells; the number follows from its voltage and its energy per kg of hydrogen. The dataset gives no unit for V2 and V3E4. It is <1>free on GitHub</1>.
+da: 5,000 punkter for en PEM-elektrolysestak, simuleret med Aspen Plus V14: 50 strømme, 20 massestrømme og 5 stakspecifikationer. Stakken har 230 celler; antallet følger af dens spænding og dens energi pr. kg brint. Datasættet angiver ingen enhed for V2 og V3E4. Det er <1>gratis på GitHub</1>.
+ar: 5,000 نقطة لمكدس محلّل كهربائي PEM، محاكاة ببرنامج Aspen Plus V14: 50 تيارًا كهربائيًا و20 تدفقًا كتليًا و5 مواصفات للمكدس. في المكدس 230 خلية؛ ويُستنتج العدد من جهده ومن طاقته لكل kg من الهيدروجين. لا تذكر مجموعة البيانات وحدة للعمودين V2 وV3E4. وهي <1>مجانية على GitHub</1>.
+
+en: The networks
+da: Netværkene
+ar: الشبكات
+
+en: Written in Python with Keras in {d1}. They give 16 results; the MLP described further down gives 15. For this page the code ran again, unchanged, with Keras 3.3.3 and a fixed random seed: 4,000 points for training and validation, 1,000 for the test. The browser uses the 5,456 weights of that run. A run with Keras 3.16 gave slightly other numbers; there the smallest network was the best for 13 of the 16.
+da: Skrevet i Python med Keras i {d1}. De giver 16 resultater; det MLP, der beskrives længere nede, giver 15. Til denne side blev koden kørt igen, uændret, med Keras 3.3.3 og et fast tilfældigt startpunkt: 4,000 punkter til træning og validering, 1,000 til testen. Browseren bruger de 5,456 vægte fra den kørsel. En kørsel med Keras 3.16 gav lidt andre tal; dér var det mindste netværk det bedste for 13 af de 16.
+ar: كُتبت بلغة Python مع Keras في {d1}. تعطي 16 ناتجًا؛ أما شبكة MLP الموصوفة أدناه فتعطي 15. لهذه الصفحة شُغّلت الشيفرة من جديد دون تغيير، مع Keras 3.3.3 وبذرة عشوائية ثابتة: 4,000 نقطة للتدريب والتحقق، و1,000 للاختبار. يستخدم المتصفح أوزان ذلك التشغيل وعددها 5,456. أعطى تشغيل مع Keras 3.16 أرقامًا مختلفة قليلًا؛ وكانت أصغر شبكة فيه هي الأفضل في 13 من 16.
+
+en: In every point the power equals voltage times current, and the hydrogen made stays between 94.7 and 99.95% of Faraday’s limit. The network is weakest at the lowest current: at 1.2 kA it can give 14.1 kg/h of hydrogen where Aspen Plus gives 9.8.
+da: I hvert punkt er effekten lig med spænding gange strøm, og den fremstillede brint ligger mellem 94.7 og 99.95% af Faradays grænse. Netværket er svagest ved den laveste strøm: ved 1.2 kA kan det give 14.1 kg/h brint, hvor Aspen Plus giver 9.8.
+ar: في كل نقطة تساوي القدرة الجهد مضروبًا في التيار، ويبقى الهيدروجين المنتَج بين 94.7 و99.95% من حد فاراداي. الشبكة أضعف عند أدنى تيار: عند 1.2 kA قد تعطي 14.1 kg/h من الهيدروجين حيث يعطي Aspen Plus 9.8.
+
+en: R² of the three networks
+da: R² for de tre netværk
+ar: R² للشبكات الثلاث
+
+en: R² of the three networks on the 1,000 points held back for the test
+da: R² for de tre netværk på de 1,000 punkter, der var holdt ude til testen
+ar: R² للشبكات الثلاث على 1,000 نقطة محجوبة للاختبار
+
+en: Dataset (CSV, 1 MB)
+da: Datasæt (CSV, 1 MB)
+ar: مجموعة البيانات (CSV، 1 MB)
+
+en: Code, 64-64 neurons
+da: Kode, 64-64 neuroner
+ar: الشيفرة، 64-64 عصبونًا
+
+en: Code, LSTM
+da: Kode, LSTM
+ar: الشيفرة، LSTM
+
+en: Code, 128-256-128 neurons
+da: Kode, 128-256-128 neuroner
+ar: الشيفرة، 128-256-128 عصبونًا
+
+en: Neural network with 64-64 neurons for 16 results of a PEM electrolyzer stack: R² 0.9995 to 1.0000 on 1,000 points it had not seen.
+da: Neuralt netværk med 64-64 neuroner til 16 resultater for en PEM-elektrolysestak: R² 0.9995 til 1.0000 på 1,000 punkter, det ikke havde set.
+ar: شبكة عصبية من 64-64 عصبونًا لـ 16 ناتجًا لمكدس محلّل كهربائي PEM: R² من 0.9995 إلى 1.0000 على 1,000 نقطة لم ترها.
+
+en: PEM electrolyzer stack: 5,000 points simulated with Aspen Plus V14
+da: PEM-elektrolysestak: 5,000 punkter simuleret med Aspen Plus V14
+ar: مكدس محلّل كهربائي PEM: 5,000 نقطة محاكاة ببرنامج Aspen Plus V14
+
+en: Simulated performance of a PEM electrolyzer stack with 230 cells at 50 currents, 20 mass flows and 5 stack specifications: 16 results per point, among them stack voltage and power, hydrogen made, efficiency, energy per kg of hydrogen, stack temperature, activation loss and ohmic loss.
+da: Simuleret ydelse for en PEM-elektrolysestak med 230 celler ved 50 strømme, 20 massestrømme og 5 stakspecifikationer: 16 resultater pr. punkt, blandt andet stakkens spænding og effekt, fremstillet brint, virkningsgrad, energi pr. kg brint, stakkens temperatur, aktiveringstab og ohmsk tab.
+ar: أداء محاكى لمكدس محلّل كهربائي PEM من 230 خلية عند 50 تيارًا كهربائيًا و20 تدفقًا كتليًا و5 مواصفات للمكدس: 16 ناتجًا لكل نقطة، منها جهد المكدس وقدرته والهيدروجين المنتَج والكفاءة والطاقة لكل kg من الهيدروجين ودرجة حرارة المكدس وفقد التنشيط والفقد الأومي.
+
+en: A dataset of 5,000 simulated data points for a PEM electrolyzer
+da: Et datasæt med 5,000 simulerede datapunkter for en PEM-elektrolysør
+ar: مجموعة بيانات من 5,000 نقطة محاكاة لمحلّل كهربائي PEM
+
+en: Voltage lost in a Nafion membrane
+da: Spændingstab i en Nafion-membran
+ar: الجهد المفقود في غشاء Nafion
+
+en: The membrane part of my ohmic model, with the equations of Springer et al. (1991). A warm and wet membrane conducts better, so less voltage is lost. Set the temperature, the humidity of the gas, the thickness and the current.
+da: Membrandelen af min ohmske model med ligningerne fra Springer m.fl. (1991). En varm og våd membran leder bedre, så mindre spænding går tabt. Indstil temperaturen, gassens fugtighed, tykkelsen og strømmen.
+ar: جزء الغشاء من نموذجي الأومي، بمعادلات Springer وآخرين (1991). الغشاء الدافئ الرطب أفضل توصيلًا، فيُفقد جهد أقل. اضبط درجة الحرارة ورطوبة الغاز والسماكة والتيار.
+
+en: λ: water molecules per sulfonic acid group of the membrane. a: relative humidity from 0 to 1. σ: conductivity in S/m. T: temperature in K. U: voltage lost. i: current density. d: thickness. p: vapour pressure of water in atm at t in °C.
+da: λ: vandmolekyler pr. sulfonsyregruppe i membranen. a: relativ fugtighed fra 0 til 1. σ: ledningsevne i S/m. T: temperatur i K. U: spændingstab. i: strømtæthed. d: tykkelse. p: vands damptryk i atm ved t i °C.
+ar: λ: جزيئات الماء لكل مجموعة حمض سلفونيك في الغشاء. a: الرطوبة النسبية من 0 إلى 1. σ: الموصلية بوحدة S/m. T: درجة الحرارة بوحدة K. U: الجهد المفقود. i: كثافة التيار. d: السماكة. p: ضغط بخار الماء بوحدة atm عند t بوحدة °C.
+
+en: Source
+da: Kilde
+ar: المصدر
+
+en: T. E. Springer, T. A. Zawodzinski and S. Gottesfeld, <1>Journal of The Electrochemical Society 138, 2334–2342 (1991)</1>. The equations as listed by R. Vetter and J. O. Schumacher, <2>Journal of Power Sources 438, 227018 (2019)</2>, Table 2, and by E. J. F. Dickinson and G. Smith, <3>Membranes 10, 310 (2020)</3>, equations 18 and 21, open access.
+da: T. E. Springer, T. A. Zawodzinski og S. Gottesfeld, <1>Journal of The Electrochemical Society 138, 2334–2342 (1991)</1>. Ligningerne som angivet af R. Vetter og J. O. Schumacher, <2>Journal of Power Sources 438, 227018 (2019)</2>, tabel 2, og af E. J. F. Dickinson og G. Smith, <3>Membranes 10, 310 (2020)</3>, ligning 18 og 21, åben adgang.
+ar: T. E. Springer, T. A. Zawodzinski and S. Gottesfeld، <1>Journal of The Electrochemical Society 138, 2334–2342 (1991)</1>. المعادلات كما أوردها R. Vetter and J. O. Schumacher، <2>Journal of Power Sources 438, 227018 (2019)</2>، الجدول 2، وE. J. F. Dickinson and G. Smith، <3>Membranes 10, 310 (2020)</3>، المعادلتان 18 و21، وصول حر.
+
+en: My notebook of {d1} used an activation energy of 15 kJ/mol; the paper has 10.5. It also raised the water content with the temperature by a factor without a source. At 80 °C and full humidity its conductivity was 46% too high. The vapour pressure is now read in atm, not in bar. The notebook on GitHub is corrected too.
+da: Min notebook fra {d1} brugte en aktiveringsenergi på 15 kJ/mol; artiklen har 10.5. Den øgede også vandindholdet med temperaturen med en faktor uden kilde. Ved 80 °C og fuld fugtighed var ledningsevnen 46% for høj. Damptrykket læses nu i atm, ikke i bar. Min notebook på GitHub er også rettet.
+ar: استخدم دفتري بتاريخ {d1} طاقة تنشيط 15 kJ/mol؛ وفي الورقة 10.5. كما رفع محتوى الماء مع درجة الحرارة بمعامل بلا مصدر. وعند 80 °C ورطوبة كاملة كانت الموصلية أعلى من الصحيح بنسبة 46%. يُقرأ ضغط البخار الآن بوحدة atm لا بوحدة bar. وصُحّح الدفتر على GitHub أيضًا.
+
+en: The conductivity equals the table of Vetter and Schumacher within 0.3%. The vapour pressure stays within 0.4% of the reference equation IAPWS-IF97 between 40 and 100 °C.
+da: Ledningsevnen stemmer med tabellen hos Vetter og Schumacher inden for 0.3%. Damptrykket ligger inden for 0.4% af referenceligningen IAPWS-IF97 mellem 40 og 100 °C.
+ar: تطابق الموصلية جدول Vetter وSchumacher ضمن 0.3%. ويبقى ضغط البخار ضمن 0.4% من المعادلة المرجعية IAPWS-IF97 بين 40 و100 °C.
+
+en: For a membrane in humid gas. The water content was measured at 30 °C and is commonly used up to 90 °C too. The resistances of the electrodes and plates are left out, because their factors have no source.
+da: For en membran i fugtig gas. Vandindholdet blev målt ved 30 °C og bruges almindeligvis også op til 90 °C. Modstandene i elektroder og plader er udeladt, fordi deres faktorer ikke har nogen kilde.
+ar: لغشاء في غاز رطب. قيس محتوى الماء عند 30 °C ويُستخدم عادة حتى 90 °C أيضًا. تُركت مقاومات الأقطاب والألواح لأن معاملاتها بلا مصدر.
+
+en: Code, conductivity
+da: Kode, ledningsevne
+ar: الشيفرة، الموصلية
+
+en: Code, vapour pressure
+da: Kode, damptryk
+ar: الشيفرة، ضغط البخار
+
+en: Water content, conductivity and voltage loss of a membrane, with the equations of Springer et al. (1991).
+da: Vandindhold, ledningsevne og spændingstab for en membran, med ligningerne fra Springer m.fl. (1991).
+ar: محتوى الماء والموصلية والجهد المفقود لغشاء، بمعادلات Springer وآخرين (1991).
+
+en: Hydrogen oxidation on platinum
+da: Oxidation af brint på platin
+ar: أكسدة الهيدروجين على البلاتين
+
+en: The reaction at the anode of a fuel cell, after the Heyrovsky–Volmer mechanism. My code uses the rate constants that Zalitis et al. (2015) fitted to their measurements. Set the temperature, the hydrogen pressure and the overpotential.
+da: Reaktionen ved anoden i en brændselscelle efter Heyrovsky–Volmer-mekanismen. Min kode bruger de hastighedskonstanter, som Zalitis m.fl. (2015) tilpassede til deres målinger. Indstil temperaturen, brinttrykket og overpotentialet.
+ar: التفاعل عند أنود خلية وقود، وفق آلية Heyrovsky–Volmer. تستخدم شيفرتي ثوابت السرعة التي لاءمها Zalitis وآخرون (2015) مع قياساتهم. اضبط درجة الحرارة وضغط الهيدروجين وفرط الجهد.
+
+en: θ: share of the platinum covered with hydrogen. a: hydrogen pressure divided by 101 kPa. f = F/(RT), k₁ = 1.79 · 10⁻⁶ and k₂ = 1.19 · 10⁻⁶ mol/(cm² s), K = 2.6, α = 0.5, Eₐ = 15.5 kJ/mol.
+da: θ: andelen af platinet, der er dækket af brint. a: brinttrykket divideret med 101 kPa. f = F/(RT), k₁ = 1.79 · 10⁻⁶ og k₂ = 1.19 · 10⁻⁶ mol/(cm² s), K = 2.6, α = 0.5, Eₐ = 15.5 kJ/mol.
+ar: θ: حصة البلاتين المغطاة بالهيدروجين. a: ضغط الهيدروجين مقسومًا على 101 kPa. f = F/(RT)، k₁ = 1.79 · 10⁻⁶ وk₂ = 1.19 · 10⁻⁶ mol/(cm² s)، K = 2.6، α = 0.5، Eₐ = 15.5 kJ/mol.
+
+en: C. M. Zalitis, J. Sharman, E. Wright and A. R. Kucernak, <1>Electrochimica Acta 176, 763–776 (2015)</1>, open access. Equations 16 and 17, and Table 3, Global Fit 2.
+da: C. M. Zalitis, J. Sharman, E. Wright og A. R. Kucernak, <1>Electrochimica Acta 176, 763–776 (2015)</1>, åben adgang. Ligning 16 og 17 og tabel 3, Global Fit 2.
+ar: C. M. Zalitis, J. Sharman, E. Wright and A. R. Kucernak، <1>Electrochimica Acta 176, 763–776 (2015)</1>، وصول حر. المعادلتان 16 و17، والجدول 3، Global Fit 2.
+
+en: The electrode of the paper holds 0.84 µg of platinum per cm², with a surface of 89 m² per gram. That is 0.75 cm² of platinum on each cm² of electrode. My notebook of {d1} had both numbers in a wrong unit, and its current per cm² of electrode was 100 times too high.
+da: Artiklens elektrode har 0.84 µg platin pr. cm² med en overflade på 89 m² pr. gram. Det er 0.75 cm² platin på hver cm² elektrode. Min notebook fra {d1} havde begge tal i en forkert enhed, og dens strøm pr. cm² elektrode var 100 gange for høj.
+ar: يحمل قطب الورقة 0.84 µg من البلاتين لكل cm²، بسطح 89 m² لكل غرام. أي 0.75 cm² من البلاتين على كل cm² من القطب. في دفتري بتاريخ {d1} كان الرقمان بوحدة خاطئة، وكان تياره لكل cm² من القطب أعلى من الصحيح 100 مرة.
+
+en: At 25 °C and 101 kPa the slope of the curve gives an exchange current density of 101.6 mA per cm² of platinum; the paper gives 101. Without overpotential the current is zero and the coverage is 1/(1 + K) = 28%.
+da: Ved 25 °C og 101 kPa giver kurvens hældning en udvekslingsstrømtæthed på 101.6 mA pr. cm² platin; artiklen angiver 101. Uden overpotentiale er strømmen nul og dækningen 1/(1 + K) = 28%.
+ar: عند 25 °C و101 kPa يعطي ميل المنحنى كثافة تيار تبادل 101.6 mA لكل cm² من البلاتين؛ وتعطي الورقة 101. وبلا فرط جهد يكون التيار صفرًا والتغطية 1/(1 + K) = 28%.
+
+en: The paper fitted overpotentials of up to 10 mV between 5 and 60 °C in perchloric acid, and finds the model reasonable up to about 50 mV.
+da: Artiklen tilpassede overpotentialer på op til 10 mV mellem 5 og 60 °C i perchlorsyre og finder modellen rimelig op til omkring 50 mV.
+ar: لاءمت الورقة قيم فرط جهد حتى 10 mV بين 5 و60 °C في حمض البيركلوريك، وترى النموذج معقولًا حتى نحو 50 mV.
+
+en: Code, per cm² of platinum
+da: Kode, pr. cm² platin
+ar: الشيفرة، لكل cm² من البلاتين
+
+en: Code, per cm² of electrode
+da: Kode, pr. cm² elektrode
+ar: الشيفرة، لكل cm² من القطب
+
+en: Water diffusion in Nafion
+da: Diffusion af vand i Nafion
+ar: انتشار الماء في Nafion
+
+en: How fast water moves through the membrane of a fuel cell, by two published equations. Both rise with the temperature, but they do not agree: at 60 °C and a water content of 8 the first gives about twice the value of the second.
+da: Hvor hurtigt vand bevæger sig gennem membranen i en brændselscelle, efter to offentliggjorte ligninger. Begge stiger med temperaturen, men de er ikke enige: ved 60 °C og et vandindhold på 8 giver den første omkring dobbelt så meget som den anden.
+ar: سرعة انتقال الماء عبر غشاء خلية وقود، بمعادلتين منشورتين. ترتفع كلتاهما مع درجة الحرارة، لكنهما لا تتفقان: عند 60 °C ومحتوى ماء 8 تعطي الأولى نحو ضعف قيمة الثانية.
+
+en: First line: Goshtasbi et al. Second line: Springer et al. D: diffusivity in m²/s. λ: water molecules per sulfonic acid group of the membrane. T: temperature in K.
+da: Første linje: Goshtasbi m.fl. Anden linje: Springer m.fl. D: diffusivitet i m²/s. λ: vandmolekyler pr. sulfonsyregruppe i membranen. T: temperatur i K.
+ar: السطر الأول: Goshtasbi وآخرون. السطر الثاني: Springer وآخرون. D: الانتشارية بوحدة m²/s. λ: جزيئات الماء لكل مجموعة حمض سلفونيك في الغشاء. T: درجة الحرارة بوحدة K.
+
+en: A. Goshtasbi, B. L. Pence and T. Ersal, <1>Journal of The Electrochemical Society 163, F1412–F1432 (2016)</1>, equation 20. They take the fit from V. Liso and others, <2>International Journal of Hydrogen Energy 41, 3079–3092 (2016)</2>. The second equation: T. E. Springer, T. A. Zawodzinski and S. Gottesfeld, <3>Journal of The Electrochemical Society 138, 2334–2342 (1991)</3>, as listed by R. Vetter and J. O. Schumacher, <4>Journal of Power Sources 438, 227018 (2019)</4>, Table 3.
+da: A. Goshtasbi, B. L. Pence og T. Ersal, <1>Journal of The Electrochemical Society 163, F1412–F1432 (2016)</1>, ligning 20. De tager tilpasningen fra V. Liso m.fl., <2>International Journal of Hydrogen Energy 41, 3079–3092 (2016)</2>. Den anden ligning: T. E. Springer, T. A. Zawodzinski og S. Gottesfeld, <3>Journal of The Electrochemical Society 138, 2334–2342 (1991)</3>, som angivet af R. Vetter og J. O. Schumacher, <4>Journal of Power Sources 438, 227018 (2019)</4>, tabel 3.
+ar: A. Goshtasbi, B. L. Pence and T. Ersal، <1>Journal of The Electrochemical Society 163, F1412–F1432 (2016)</1>، المعادلة 20. أخذوا الملاءمة من V. Liso وآخرين، <2>International Journal of Hydrogen Energy 41, 3079–3092 (2016)</2>. المعادلة الثانية: T. E. Springer, T. A. Zawodzinski and S. Gottesfeld، <3>Journal of The Electrochemical Society 138, 2334–2342 (1991)</3>، كما أوردها R. Vetter and J. O. Schumacher، <4>Journal of Power Sources 438, 227018 (2019)</4>، الجدول 3.
+
+en: In the second equation my notebook of {d1} had 298.15 K where the paper has 303 K. Its values were 13.9% too high.
+da: I den anden ligning havde min notebook fra {d1} 298.15 K, hvor artiklen har 303 K. Dens værdier var 13.9% for høje.
+ar: في المعادلة الثانية كان في دفتري بتاريخ {d1} القيمة 298.15 K حيث تضع الورقة 303 K. وكانت قيمه أعلى من الصحيح بنسبة 13.9%.
+
+en: All five constants of the first equation equal equation 20 of the paper. The second one equals the table of Vetter and Schumacher within 0.4%.
+da: Alle fem konstanter i den første ligning stemmer med artiklens ligning 20. Den anden stemmer med tabellen hos Vetter og Schumacher inden for 0.4%.
+ar: ثوابت المعادلة الأولى الخمسة كلها تساوي المعادلة 20 في الورقة. وتطابق الثانية جدول Vetter وSchumacher ضمن 0.4%.
+
+en: My code covers water contents of 4 to 12 and temperatures of 30 to 90 °C. The equation of Springer holds for water contents above 4.
+da: Min kode dækker vandindhold på 4 til 12 og temperaturer på 30 til 90 °C. Springers ligning gælder for vandindhold over 4.
+ar: تغطي شيفرتي محتوى ماء من 4 إلى 12 ودرجات حرارة من 30 إلى 90 °C. وتصح معادلة Springer لمحتوى ماء فوق 4.
+
+en: Code, Goshtasbi
+da: Kode, Goshtasbi
+ar: الشيفرة، Goshtasbi
+
+en: Code, Springer
+da: Kode, Springer
+ar: الشيفرة، Springer
+
+en: Current and hydrogen coverage after the Heyrovsky–Volmer mechanism, with the constants of Zalitis et al. (2015).
+da: Strøm og brintdækning efter Heyrovsky–Volmer-mekanismen, med konstanterne fra Zalitis m.fl. (2015).
+ar: التيار والتغطية بالهيدروجين وفق آلية Heyrovsky–Volmer، بثوابت Zalitis وآخرين (2015).
+
+en: Diffusivity against the water content and the temperature, after Goshtasbi et al. (2016) and Springer et al. (1991).
+da: Diffusivitet mod vandindholdet og temperaturen, efter Goshtasbi m.fl. (2016) og Springer m.fl. (1991).
+ar: الانتشارية مقابل محتوى الماء ودرجة الحرارة، وفق Goshtasbi وآخرين (2016) وSpringer وآخرين (1991).
+
+en: A Python-based reactor simulator for multi-component fuel oxidation
+da: En Python-baseret reaktorsimulator til oxidation af brændstoffer med flere komponenter
+ar: محاكي مفاعل بلغة Python لأكسدة الوقود متعدد المكوّنات
+
+en: Hydrogen made
+da: Fremstillet brint
+ar: الهيدروجين المنتَج
+
+en: Table of this chart
+da: Tabel over dette diagram
+ar: جدول هذا المخطط
+
+en: Aspen Plus, held back for the test
+da: Aspen Plus, holdt ude til testen
+ar: Aspen Plus، محجوبة للاختبار
+
+en: Network
+da: Netværk
+ar: الشبكة
+
+en: Takes away from it
+da: Trækker fra det
+ar: تُنقص منه
+
+en: Adds to the chosen result
+da: Lægger til det valgte resultat
+ar: تضيف إلى الناتج المختار
+
+en: Neuron, filled by the strength of its signal
+da: Neuron, fyldt efter signalets styrke
+ar: عصبون، مملوء بقدر شدة إشارته
+
+en: Results. The chosen one is drawn below against the current
+da: Resultater. Det valgte er tegnet nedenfor mod strømmen
+ar: النواتج. الناتج المختار مرسوم أدناه مقابل التيار
+
+en: The network: 3 inputs at the top, two layers of 64 neurons, 16 results at the bottom. A neuron is filled by the strength of its signal, a line shows what a signal adds to the chosen result or takes away from it.
+da: Netværket: 3 input foroven, to lag på 64 neuroner, 16 resultater forneden. En neuron er fyldt efter signalets styrke, og en linje viser, hvad et signal lægger til det valgte resultat eller trækker fra det.
+ar: الشبكة: 3 مدخلات في الأعلى، وطبقتان من 64 عصبونًا، و16 ناتجًا في الأسفل. يمتلئ العصبون بقدر شدة إشارته، ويبيّن الخط ما تضيفه الإشارة إلى الناتج المختار أو تُنقصه منه.
+
+en: Current (V1)
+da: Strøm (V1)
+ar: التيار (V1)
+
+en: Total mass flow (V2)
+da: Samlet massestrøm (V2)
+ar: التدفق الكتلي الكلي (V2)
+
+en: Stack specification (V3E4)
+da: Stakspecifikation (V3E4)
+ar: مواصفة المكدس (V3E4)
+
+en: 64 neurons
+da: 64 neuroner
+ar: 64 عصبونًا
+
+en: Current (kA)
+da: Strøm (kA)
+ar: التيار (kA)
+
+en: , held back for the test
+da: , holdt ude til testen
+ar: ، محجوبة للاختبار
+
+en: Used for
+da: Bruges til
+ar: استُخدمت في
+
+en: Current
+da: Strøm
+ar: التيار
+
+en: {0} ({1}) at V2 = {2} and V3E4 = {3}
+da: {0} ({1}) ved V2 = {2} og V3E4 = {3}
+ar: {0} ({1}) عند V2 = {2} وV3E4 = {3}
+
+en: Aspen Plus {0}
+da: =
+ar: =
+
+en: {0} against the current
+da: {0} mod strømmen
+ar: {0} مقابل التيار
+
+en: Line chart: {0} of the network against the current, with the 50 points of Aspen Plus at the same mass flow and stack specification. Use the arrow keys to go through the points and Enter to choose one.
+da: Linjediagram: {0} fra netværket mod strømmen, med de 50 punkter fra Aspen Plus ved samme massestrøm og stakspecifikation. Brug piletasterne til at gå gennem punkterne og Enter til at vælge et.
+ar: مخطط خطي: {0} من الشبكة مقابل التيار، مع نقاط Aspen Plus وعددها 50 عند التدفق الكتلي ومواصفة المكدس نفسيهما. استخدم مفاتيح الأسهم للتنقل بين النقاط ومفتاح Enter لاختيار نقطة.
+
+en: {0}: network {1} {2}, Aspen Plus {3} {4}.
+da: {0}: netværk {1} {2}, Aspen Plus {3} {4}.
+ar: {0}: الشبكة {1} {2}، وAspen Plus {3} {4}.
+
+en: Your setting
+da: Din indstilling
+ar: إعدادك
+
+en: 25 °C and 101 kPa
+da: 25 °C og 101 kPa
+ar: 25 °C و101 kPa
+
+en: Range of the fit in the paper
+da: Tilpasningens område i artiklen
+ar: مجال الملاءمة في الورقة
+
+en: Temperature
+da: Temperatur
+ar: درجة الحرارة
+
+en: °C
+da: =
+ar: =
+
+en: Hydrogen pressure
+da: Brinttryk
+ar: ضغط الهيدروجين
+
+en: Overpotential
+da: Overpotentiale
+ar: فرط الجهد
+
+en: mV
+da: =
+ar: =
+
+en: Current per cm² of platinum
+da: Strøm pr. cm² platin
+ar: التيار لكل cm² من البلاتين
+
+en: Line chart: current density against the overpotential from -50 to 50 mV, at the chosen temperature and hydrogen pressure and at 25 °C and 101 kPa
+da: Linjediagram: strømtæthed mod overpotentialet fra -50 til 50 mV, ved den valgte temperatur og det valgte brinttryk og ved 25 °C og 101 kPa
+ar: مخطط خطي: كثافة التيار مقابل فرط الجهد من -50 إلى 50 mV، عند درجة الحرارة وضغط الهيدروجين المختارين وعند 25 °C و101 kPa
+
+en: Overpotential (mV)
+da: Overpotentiale (mV)
+ar: فرط الجهد (mV)
+
+en: Current density (mA/cm²)
+da: Strømtæthed (mA/cm²)
+ar: كثافة التيار (mA/cm²)
+
+en: {0} mV
+da: =
+ar: =
+
+en: Platinum covered with hydrogen
+da: Platin dækket af brint
+ar: البلاتين المغطى بالهيدروجين
+
+en: Line chart: share of the platinum that is covered with hydrogen against the overpotential from -50 to 50 mV, at the chosen temperature and hydrogen pressure and at 25 °C and 101 kPa
+da: Linjediagram: andelen af platinet, der er dækket af brint, mod overpotentialet fra -50 til 50 mV, ved den valgte temperatur og det valgte brinttryk og ved 25 °C og 101 kPa
+ar: مخطط خطي: حصة البلاتين المغطاة بالهيدروجين مقابل فرط الجهد من -50 إلى 50 mV، عند درجة الحرارة وضغط الهيدروجين المختارين وعند 25 °C و101 kPa
+
+en: Hydrogen coverage (%)
+da: Brintdækning (%)
+ar: التغطية بالهيدروجين (%)
+
+en: of platinum
+da: platin
+ar: من البلاتين
+
+en: Current per cm²
+da: Strøm pr. cm²
+ar: التيار لكل cm²
+
+en: with hydrogen
+da: af brint
+ar: بالهيدروجين
+
+en: Platinum covered
+da: Platin dækket
+ar: البلاتين المغطى
+
+en: of electrode
+da: elektrode
+ar: من القطب
+
+en: per cm²
+da: pr. cm²
+ar: لكل cm²
+
+en: 0.84 µg of platinum
+da: 0.84 µg platin
+ar: 0.84 µg من البلاتين
+
+en: Exchange current density
+da: Udvekslingsstrømtæthed
+ar: كثافة تيار التبادل
+
+en: at 0 mV
+da: ved 0 mV
+ar: عند 0 mV
+
+en: from the slope
+da: fra hældningen
+ar: من الميل
+
+en: Diffusivity (10⁻¹⁰ m²/s)
+da: Diffusivitet (10⁻¹⁰ m²/s)
+ar: الانتشارية (10⁻¹⁰ m²/s)
+
+en: Goshtasbi et al. 2016
+da: Goshtasbi m.fl. 2016
+ar: Goshtasbi وآخرون 2016
+
+en: Springer et al. 1991
+da: Springer m.fl. 1991
+ar: Springer وآخرون 1991
+
+en: Water content λ
+da: Vandindhold λ
+ar: محتوى الماء λ
+
+en: Against the water content
+da: Mod vandindholdet
+ar: مقابل محتوى الماء
+
+en: Line chart: diffusivity of water in Nafion against the water content from 4 to 12, at the chosen temperature and at 30, 50, 70 and 90 °C
+da: Linjediagram: vands diffusivitet i Nafion mod vandindholdet fra 4 til 12, ved den valgte temperatur og ved 30, 50, 70 og 90 °C
+ar: مخطط خطي: انتشارية الماء في Nafion مقابل محتوى الماء من 4 إلى 12، عند درجة الحرارة المختارة وعند 30 و50 و70 و90 °C
+
+en: λ = {0}, {1} °C
+da: λ = {0}, {1} °C
+ar: λ = {0}، {1} °C
+
+en: Goshtasbi
+da: =
+ar: =
+
+en: Springer
+da: =
+ar: =
+
+en: Against the temperature
+da: Mod temperaturen
+ar: مقابل درجة الحرارة
+
+en: Line chart: diffusivity of water in Nafion against the temperature from 30 to 90 °C, at the chosen water content and at water contents of 4 and 12
+da: Linjediagram: vands diffusivitet i Nafion mod temperaturen fra 30 til 90 °C, ved det valgte vandindhold og ved vandindhold på 4 og 12
+ar: مخطط خطي: انتشارية الماء في Nafion مقابل درجة الحرارة من 30 إلى 90 °C، عند محتوى الماء المختار وعند محتوى ماء 4 و12
+
+en: Temperature (°C)
+da: Temperatur (°C)
+ar: درجة الحرارة (°C)
+
+en: {0} °C, λ = {1}
+da: {0} °C, λ = {1}
+ar: {0} °C، λ = {1}
+
+en: Goshtasbi et al.
+da: Goshtasbi m.fl.
+ar: Goshtasbi وآخرون
+
+en: Springer et al.
+da: Springer m.fl.
+ar: Springer وآخرون
+
+en: Other temperatures, or 100% humidity
+da: Andre temperaturer eller 100% fugtighed
+ar: درجات حرارة أخرى، أو رطوبة 100%
+
+en: Relative humidity of the gas
+da: Gassens relative fugtighed
+ar: الرطوبة النسبية للغاز
+
+en: Thickness of the membrane
+da: Membranens tykkelse
+ar: سماكة الغشاء
+
+en: Current density
+da: Strømtæthed
+ar: كثافة التيار
+
+en: Conductivity of the membrane
+da: Membranens ledningsevne
+ar: موصلية الغشاء
+
+en: Line chart: conductivity of Nafion against the relative humidity from 20 to 100%, at the chosen temperature and at 30, 60 and 90 °C
+da: Linjediagram: Nafions ledningsevne mod den relative fugtighed fra 20 til 100%, ved den valgte temperatur og ved 30, 60 og 90 °C
+ar: مخطط خطي: موصلية Nafion مقابل الرطوبة النسبية من 20 إلى 100%، عند درجة الحرارة المختارة وعند 30 و60 و90 °C
+
+en: Relative humidity (%)
+da: Relativ fugtighed (%)
+ar: الرطوبة النسبية (%)
+
+en: Conductivity (S/m)
+da: Ledningsevne (S/m)
+ar: الموصلية (S/m)
+
+en: {0}% humidity, {1} °C
+da: {0}% fugtighed, {1} °C
+ar: رطوبة {0}%، {1} °C
+
+en: Voltage lost in it
+da: Spændingstab i den
+ar: الجهد المفقود فيه
+
+en: Line chart: voltage lost in the membrane against the current density from 0 to 2 A/cm², at the chosen setting and at 100% humidity
+da: Linjediagram: spændingstab i membranen mod strømtætheden fra 0 til 2 A/cm², ved den valgte indstilling og ved 100% fugtighed
+ar: مخطط خطي: الجهد المفقود في الغشاء مقابل كثافة التيار من 0 إلى 2 A/cm²، عند الإعداد المختار وعند رطوبة 100%
+
+en: Current density (A/cm²)
+da: Strømtæthed (A/cm²)
+ar: كثافة التيار (A/cm²)
+
+en: Voltage lost (mV)
+da: Spændingstab (mV)
+ar: الجهد المفقود (mV)
+
+en: Voltage lost in the membrane
+da: Spændingstab i membranen
+ar: الجهد المفقود في الغشاء
+
+en: Conductivity
+da: Ledningsevne
+ar: الموصلية
+
+en: Water molecules per acid group, λ
+da: Vandmolekyler pr. syregruppe, λ
+ar: جزيئات الماء لكل مجموعة حمضية، λ
+
+en: Water vapour in the gas
+da: Vanddamp i gassen
+ar: بخار الماء في الغاز
+
+en: Nitrogen in the effluent (g/m³)
+da: Kvælstof i udløbet (g/m³)
+ar: النيتروجين في الماء الخارج (g/m³)
+
+en: Ammonium
+da: Ammonium
+ar: الأمونيوم
+
+en: Nitrate
+da: Nitrat
+ar: النترات
+
+en: Aeration (oxygen transfer coefficient)
+da: Beluftning (iltoverførselskoefficient)
+ar: التهوية (معامل انتقال الأكسجين)
+
+en: per day
+da: pr. døgn
+ar: في اليوم
+
+en: Age of the sludge
+da: Slammets alder
+ar: عمر الحمأة
+
+en: days
+da: døgn
+ar: يوم
+
+en: Against the age of the sludge
+da: Mod slammets alder
+ar: مقابل عمر الحمأة
+
+en: Line chart: ammonium and nitrate in the effluent against the age of the sludge from 2 to 30 days, at the chosen aeration and temperature
+da: Linjediagram: ammonium og nitrat i udløbet mod slammets alder fra 2 til 30 døgn, ved den valgte beluftning og temperatur
+ar: مخطط خطي: الأمونيوم والنترات في الماء الخارج مقابل عمر الحمأة من 2 إلى 30 يومًا، عند التهوية ودرجة الحرارة المختارتين
+
+en: Age of the sludge (days)
+da: Slammets alder (døgn)
+ar: عمر الحمأة (يوم)
+
+en: Against the aeration
+da: Mod beluftningen
+ar: مقابل التهوية
+
+en: Line chart: ammonium and nitrate in the effluent against the oxygen transfer coefficient from 100 to 360 per day, at the chosen age of the sludge and temperature
+da: Linjediagram: ammonium og nitrat i udløbet mod iltoverførselskoefficienten fra 100 til 360 pr. døgn, ved den valgte slamalder og temperatur
+ar: مخطط خطي: الأمونيوم والنترات في الماء الخارج مقابل معامل انتقال الأكسجين من 100 إلى 360 في اليوم، عند عمر الحمأة ودرجة الحرارة المختارين
+
+en: Oxygen transfer coefficient (1/day)
+da: Iltoverførselskoefficient (1/døgn)
+ar: معامل انتقال الأكسجين (1/يوم)
+
+en: {0} per day
+da: {0} pr. døgn
+ar: {0} في اليوم
+
+en: Ammonium in the effluent
+da: Ammonium i udløbet
+ar: الأمونيوم في الماء الخارج
+
+en: Nitrate in the effluent
+da: Nitrat i udløbet
+ar: النترات في الماء الخارج
+
+en: Oxygen in the tank
+da: Ilt i tanken
+ar: الأكسجين في الحوض
+
+en: Solids in the tank
+da: Tørstof i tanken
+ar: المواد الصلبة في الحوض
+
+en: Dissolved organic matter in the effluent
+da: Opløst organisk stof i udløbet
+ar: المادة العضوية الذائبة في الماء الخارج
+
+en: CO taken up (mmol/g)
+da: Optaget CO (mmol/g)
+ar: CO المأخوذ (mmol/g)
+
+en: Langmuir
+da: =
+ar: =
+
+en: Sips
+da: =
+ar: =
+
+en: Other temperatures (Langmuir)
+da: Andre temperaturer (Langmuir)
+ar: درجات حرارة أخرى (Langmuir)
+
+en: Pressure of CO
+da: Trykket af CO
+ar: ضغط CO
+
+en: Against the pressure
+da: Mod trykket
+ar: مقابل الضغط
+
+en: Line chart: carbon monoxide taken up by CuCl/Y against the pressure from 0 to 500 kPa, by the Langmuir and the Sips equation at the chosen temperature, and by the Langmuir equation at the three others
+da: Linjediagram: kulilte optaget af CuCl/Y mod trykket fra 0 til 500 kPa, efter Langmuir- og Sips-ligningen ved den valgte temperatur og efter Langmuir-ligningen ved de tre andre
+ar: مخطط خطي: أول أكسيد الكربون الذي يأخذه CuCl/Y مقابل الضغط من 0 إلى 500 kPa، بمعادلتي Langmuir وSips عند درجة الحرارة المختارة، وبمعادلة Langmuir عند الدرجات الثلاث الأخرى
+
+en: Pressure of CO (kPa)
+da: Trykket af CO (kPa)
+ar: ضغط CO (kPa)
+
+en: Line chart: carbon monoxide taken up by CuCl/Y at the chosen pressure at 303, 313, 323 and 333 K, by the Langmuir and the Sips equation
+da: Linjediagram: kulilte optaget af CuCl/Y ved det valgte tryk ved 303, 313, 323 og 333 K, efter Langmuir- og Sips-ligningen
+ar: مخطط خطي: أول أكسيد الكربون الذي يأخذه CuCl/Y عند الضغط المختار وعند 303 و313 و323 و333 K، بمعادلتي Langmuir وSips
+
+en: Temperature (K)
+da: Temperatur (K)
+ar: درجة الحرارة (K)
+
+en: Langmuir equation
+da: Langmuir-ligning
+ar: معادلة Langmuir
+
+en: Sips equation
+da: Sips-ligning
+ar: معادلة Sips
+
+en: Pressure at half load (Langmuir)
+da: Tryk ved halv belægning (Langmuir)
+ar: الضغط عند نصف الحمولة (Langmuir)
+
+en: CO in 1 kg of adsorbent (Langmuir)
+da: CO i 1 kg adsorbent (Langmuir)
+ar: CO في 1 kg من المازّ (Langmuir)
+
+en: Code:
+da: Kode:
+ar: الشيفرة:
+
+en: Grant:
+da: Bevilling:
+ar: منحة:
+
+en: SSRN:
+da: =
+ar: =
+
+en: Compressor sizing and capital-cost estimate across gas properties.
+da: Dimensionering af kompressorer og skøn over anlægsomkostninger på tværs af gasegenskaber.
+ar: تحديد حجم الضواغط وتقدير تكلفتها الرأسمالية عبر خصائص غازات مختلفة.
+
+en: Items per year
+da: Antal pr. år
+ar: العدد في السنة
+
+en: Every article, preprint, code release and grant, placed by date and grouped by research theme: {0} items in 2020, {1} in 2024, {2} in 2025 and {3} in 2026.
+da: Hver artikel, hvert preprint, hver kodeudgivelse og hver bevilling, placeret efter dato og grupperet efter forskningstema: {0} i 2020, {1} i 2024, {2} i 2025 og {3} i 2026.
+ar: كل مقالة ونسخة أولية وإصدار شيفرة ومنحة، مرتبة حسب التاريخ ومجمّعة حسب محور البحث: {0} في 2020، و{1} في 2024، و{2} في 2025، و{3} في 2026.
+
+en: {0} days
+da: {0} dage
+ar: {0#يوم واحد|يومان|# أيام|# يومًا}
+
+en: 40.60% thermal, 16.61% electrical and 42.63% exergy efficiency; baseline levelized cost of ammonia about 7.6 $/kg.
+da: 40.60% termisk, 16.61% elektrisk og 42.63% exergetisk virkningsgrad; udjævnet omkostning for ammoniak i basistilfældet omkring 7.6 $/kg.
+ar: كفاءة حرارية 40.60% وكهربائية 16.61% وإكسيرجي 42.63%؛ والتكلفة المستوية للأمونيا في الحالة الأساسية نحو 7.6 $/kg.
+
+en: A 1,000 MWh order moved the clearing price by a median 3.775 €/MWh (95th percentile 17.524); ignoring it understated weekly cost by 8.44%, and the cheapest hour reversed on 42.9% of days.
+da: En ordre på 1,000 MWh flyttede clearingprisen med 3.775 €/MWh i medianen (95-percentil 17.524); når det blev udeladt, blev den ugentlige omkostning sat 8.44% for lavt, og den billigste time vendte på 42.9% af dagene.
+ar: حرّك طلب بحجم 1,000 MWh سعر المقاصة بوسيط قدره 3.775 €/MWh (المئين 95 هو 17.524)؛ وتجاهله أنقص التكلفة الأسبوعية المقدّرة بنسبة 8.44%، وانقلبت أرخص ساعة في 42.9% من الأيام.

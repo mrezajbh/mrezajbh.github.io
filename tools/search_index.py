@@ -13,6 +13,9 @@ Run it after the pages are written (tools/publish_posts.py, and the snapshot of 
     python3 tools/search_index.py            writes the index, prints what it holds
     python3 tools/search_index.py --check    writes nothing; fails when the index on disk is out of date
 
+The translated pages (tools/i18n: the folders da/ and ar/) have an index of their own, <language>/assets/data/search.json.
+A page that has no translation stands in it with its English text; the English title of a translated page is searched too.
+
 Only the standard library is used. The output does not depend on the day or the machine: the same pages give the
 same file, byte for byte.
 """
@@ -25,6 +28,7 @@ from html.parser import HTMLParser
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = "assets/data/search.json"
+LANGS = [d for d in ("da", "ar") if os.path.exists(os.path.join(ROOT, "tools/i18n/languages.json")) and os.path.exists(os.path.join(ROOT, d, "index.html"))]
 SITE = "https://mrezajbh.dk/"
 NAME = "Mohammadreza Jahanbakhsh"
 
@@ -64,8 +68,9 @@ def read(name):
 
 
 def clean(s):
-    """One line of text: character references resolved, every run of white space one blank."""
-    return re.sub(r"\s+", " ", html.unescape(s).replace("\u00a0", " ")).strip()
+    """One line of text: character references resolved, every run of white space one blank. Arabic without the marks for
+    short and doubled vowels and letters, which readers seldom type."""
+    return re.sub(r"[\u0640\u064b-\u0652\u0670]", "", re.sub(r"\s+", " ", html.unescape(s).replace("\u00a0", " "))).strip()
 
 
 class Page(HTMLParser):
@@ -225,9 +230,7 @@ def meta(src):
     t = re.search(r"<title>(.*?)</title>", src, re.S)
     d = re.search(r'<meta name="description" content="(.*?)"', src, re.S)
     title = clean(t.group(1)) if t else ""
-    for tail in (" · " + NAME, " · CAD lab"):
-        if title.endswith(tail):
-            title = title[: -len(tail)]
+    title = re.sub(r"(?: ·[\u200f ]+(?:" + NAME + r"|CAD[ -]lab|\u0645\u062e\u062a\u0628\u0631 CAD))+$", "", title)
     return title, clean(d.group(1)) if d else ""
 
 
@@ -280,7 +283,7 @@ def small(kind_, name):
 
 def theme_picture(src, anchor):
     """The key of the picture of the theme that a topic of the literature page stands under."""
-    m = re.findall(r'<img [^>]*src="assets/img/pj/([a-z0-9-]+)\.webp"', src[:src.index(f' id="{anchor}"')])
+    m = re.findall(r'<img [^>]*src="(?:\.\./)?assets/img/pj/([a-z0-9-]+)\.webp"', src[:src.index(f' id="{anchor}"')])
     return small("pj", m[-1]) if m else ""
 
 
@@ -290,40 +293,49 @@ def picture_of(name, src, tools):
         return tools[name]
     if kind(name) in ("Page", "Game"):
         return small("page", PAGE_PICTURES.get(name, name[:-5]))
-    m = re.search(r'<img [^>]*src="assets/img/(pj|cad/shot)/([a-z0-9-]+)\.webp"', src[src.find("<main"):])
+    m = re.search(r'<img [^>]*src="(?:\.\./)?assets/img/(pj|cad/shot)/([a-z0-9-]+)\.webp"', src[src.find("<main"):])
     return small(m.group(1)[:3].rstrip("/"), m.group(2)) if m else ""
 
 
-def build():
-    names = [u or "index.html" for u in re.findall(r"<loc>" + re.escape(SITE) + r"([^<]*)</loc>", read("sitemap.xml"))]
+def build(lang=""):
+    listed = [u for u in re.findall(r"<loc>" + re.escape(SITE) + r"([^<]*)</loc>", read("sitemap.xml"))]
+    here = {l: [u[len(l) + 1:] or "index.html" for u in listed if u.startswith(l + "/")] for l in LANGS}
+    names = [u or "index.html" for u in listed if not any(u.startswith(l + "/") for l in LANGS)]
     if not names:
         sys.exit("search_index: sitemap.xml lists no pages")
-    pages = set(names)
+    pages, own = set(names), set(here.get(lang, names))
     entries, extra = [], []
     tools = {html.unescape(u): small("tl", i) for i, u in re.findall(r'<li class="tcard.*?src="assets/img/tl/([a-z0-9-]+)\.webp".*?<h3><a href="([^"]+)"', read("tools.html"), re.S)}
     for name in names:
-        src = read(name)
+        up = "" if name in own else "../"                          # a page without a translation is the English one
+        src = read((lang + "/" if lang and name in own else "") + name)
         title, desc = meta(src)
         if not title:
             sys.exit(f"search_index: {name} has no title")
+        english = {"x": meta(read(name))[0]} if lang and name in own else {}
         secs = []
         for anchor, heading, text, cls in [] if name in TITLE_ONLY else sections_of(name, src):
             if name == "literature.html" and "tp" in cls and anchor:   # every topic with its papers is an entry of its own
-                extra.append({"u": name + "#" + anchor, "k": "Papers", "t": heading, "d": "", "p": theme_picture(src, anchor), "s": [["", "", text]]})
+                extra.append({"u": up + name + "#" + anchor, "k": "Papers", "t": heading, "d": "", "p": theme_picture(src, anchor), "s": [["", "", text]]})
             else:
                 secs.append([anchor, "" if not secs and heading == title else heading, text])
-        entries.append({"u": "./" if name == "index.html" else name, "k": kind(name), "t": title,
-                        "d": "" if name in TITLE_ONLY else desc, "p": picture_of(name, src, tools), "s": secs})
+        entries.append({"u": up + ("./" if name == "index.html" else name), "k": kind(name), "t": title,
+                        "d": "" if name in TITLE_ONLY else desc, **english, "p": picture_of(name, src, tools), "s": secs})
         if name == "tools.html":
-            extra += [{**e, "p": tools.get(e["u"], "")} for e in tools_of(strip(src), pages)]
+            extra += [{**e, "u": ("" if (re.split(r"[?#]", e["u"])[0].replace("./", "") or "index.html") in own else "../") + e["u"], "p": tools.get(e["u"], "")} for e in tools_of(strip(src), pages)]
     return {"about": "Index of the search box of mrezajbh.dk, written by tools/search_index.py from the pages in sitemap.xml.",
             "entries": entries + extra}
 
 
 def main():
-    data = build()
+    for lang in ["", *LANGS]:
+        one(lang)
+
+
+def one(lang):
+    data, out = build(lang), (lang + "/" if lang else "") + OUT
     text = json.dumps(data, ensure_ascii=False, separators=(",", ":")) + "\n"
-    path = os.path.join(ROOT, OUT)
+    path = os.path.join(ROOT, out)
     old = None
     if os.path.exists(path):
         with open(path, encoding="utf-8") as f:
@@ -334,14 +346,14 @@ def main():
     what = ", ".join(f"{v} {k}" for k, v in sorted(n.items()))
     if "--check" in sys.argv[1:]:
         if old != text:
-            sys.exit("search_index: assets/data/search.json is out of date; run python3 tools/search_index.py")
-        print(f"search index is up to date ({what})")
+            sys.exit(f"search_index: {out} is out of date; run python3 tools/search_index.py")
+        print(f"{out} is up to date ({what})")
         return
     if old != text:
         os.makedirs(os.path.dirname(path), exist_ok=True)
         with open(path, "w", encoding="utf-8", newline="\n") as f:
             f.write(text)
-    print(f"search index: {len(data['entries'])} entries ({what}), {len(text.encode('utf-8'))} bytes" + ("" if old != text else ", unchanged"))
+    print(f"{out}: {len(data['entries'])} entries ({what}), {len(text.encode('utf-8'))} bytes" + ("" if old != text else ", unchanged"))
 
 
 if __name__ == "__main__":

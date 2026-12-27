@@ -1,0 +1,34 @@
+/* Arabic: its letters, their spacing and the order of words. The other sheets in this folder are mirrored copies of those in
+   /assets/css; this one is loaded last. Font: Vazirmatn (SIL Open Font License 1.1), for the Arabic letters only. */
+@font-face{font-family:"Vazirmatn";src:url(../fonts/arabic-var.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+200C-200D,U+FB50-FDFF,U+FE70-FEFC}
+:root{
+ --sans:"Archivo","Vazirmatn",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+ --serif:"STIX Two Text","Vazirmatn",Georgia,"Times New Roman",serif;
+ font-synthesis-style:none;   /* Arabic has no slanted letters */
+}
+*,::before,::after{letter-spacing:0!important}   /* joined letters */
+body{line-height:1.75;font-family:var(--sans)}
+.sitebar button{font-family:var(--sans)}
+h1{line-height:1.28!important}
+h2{line-height:1.3!important}
+.plant h1{line-height:1.02!important;letter-spacing:-.034em!important}   /* the name, in Latin letters */
+h3{line-height:1.42}
+.lede{line-height:1.72}
+/* figures, maps, models and equations keep their order from left to right; the words in them are still read from the right */
+svg,canvas,math,pre,code,kbd,samp,input[type=range]{direction:ltr}
+svg text{unicode-bidi:plaintext}
+pre,code,kbd,samp,math{unicode-bidi:isolate}
+input[type=number]{direction:ltr;text-align:right}
+/* an arrow that leads on points to the left */
+path[d^="M3 8h10M9 4l4 4"]{transform:scaleX(-1);transform-origin:50% 50%}
+/* the picture of the process bench is not mirrored: its text stands on the left of it, as in the picture */
+.b-stage{direction:ltr}
+.b-stage .b-txt{direction:rtl;text-align:right}
+.b-tag *{unicode-bidi:plaintext}
+/* a value and its unit: read from the left, unless the unit is an Arabic word */
+.b-tile .v,.b-val,.b-bal li b,.b-tt b,.b-tt .r,.lc-r dd,.c-out b{unicode-bidi:plaintext;text-align:right}
+.nn-t b{unicode-bidi:plaintext}
+.b-tile .v small{margin:0}
+.b-tile .v small::before{content:"\a0"}
+/* the two maps keep west on the left: the words of the contact map stand over the North Sea, as in English */
+@media(min-width:861px){.mb .wrap{padding-right:calc(100% - var(--gut) - min(440px,34vw))}}

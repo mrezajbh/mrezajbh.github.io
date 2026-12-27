@@ -62,6 +62,12 @@ document.documentElement.classList.remove("no-js");
 const NAV=[["index.html","Home","home"],["research.html","Research","research"],["projects.html","Projects","projects"],["tools.html","Tools","tools"],["game.html","Game","game"],["publications.html","Publications","publications"],["literature.html","Literature","literature"],["designs.html","CAD lab","designs"],["posts.html","Posts","posts"],["about.html","About","about"],["contact.html","Contact","contact"],["cv.html","CV","cv"]];
 const cur=page==="project"?"projects":page==="design"?"designs":page==="post"?"posts":page==="tool"?"tools":page;
 const hdr=$("#hdr"),root=document.documentElement;
+/* languages: the English page is the original, da/ and ar/ hold its Danish and Arabic versions. A page names its versions in its head
+   (link rel="alternate" hreflang), and the switch in the header offers them, each under its own name for itself */
+const LANGS=[["en","English"],["da","Dansk"],["ar","العربية"]],lang=root.lang||"en",up=lang==="en"?"":"../";
+const file=(document.querySelector('link[rel="canonical"]')?.getAttribute("href")||"").split("/").pop()||"index.html";
+const vers=LANGS.filter(([l])=>document.querySelector(`link[rel="alternate"][hreflang="${l}"]:not([type])`));
+const langLinks=vers.length<2?"":vers.map(([l,n])=>`<a href="${up}${l==="en"?"":l+"/"}${file}" hreflang="${l}" lang="${l}"${l===lang?' aria-current="true"':""}>${n}</a>`).join("");
 /* motion: MO is true unless the visitor asks for reduced motion (then nothing below moves and no extra element is made).
    m-live tells the style sheet that this script runs, so parts that wait for it need not be shown without it. After six seconds
    the style sheet has shown them on its own: a script that starts later (m-late) leaves them shown and moves nothing either */
@@ -73,8 +79,9 @@ if(MO&&"IntersectionObserver" in window){const known=new WeakSet;
   new IntersectionObserver((es,o)=>{if(!es.some(x=>x.isIntersecting))return;o.disconnect();box.classList.add("on");setTimeout(()=>box.classList.remove("dw","on"),1600)},{rootMargin:"0px 0px -12% 0px"}).observe(box)})}
 hdr.innerHTML=`<div class="in">
  <a class="logo" href="index.html" aria-label="${e(profile.name)}, home page"><img src="assets/img/favicon.svg" alt="" width="36" height="36"><span class="fn">${e(profile.name)}</span><span class="sn">M. Jahanbakhsh</span></a>
- <nav class="nav" id="nav" aria-label="Main">${NAV.map(([h,l,k])=>`<a href="${h}"${k==="home"?' class="home"':""}${k===cur?' aria-current="page"':""}>${l}</a>`).join("")}</nav>
+ <nav class="nav" id="nav" aria-label="Main">${NAV.map(([h,l,k])=>`<a href="${h}"${k==="home"?' class="home"':""}${k===cur?' aria-current="page"':""}>${l}</a>`).join("")}${langLinks?`<span class="nav-l">${langLinks}</span>`:""}</nav>
  <button class="srch" type="button" data-search aria-haspopup="dialog" aria-keyshortcuts="/ Control+K" aria-label="Search this website" title="Search (press /)"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.7" cy="8.7" r="5.5"/><path d="m12.8 12.8 4.6 4.6"/></svg></button>
+ ${langLinks?`<details class="lng"><summary aria-label="Language" title="Language"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.6"/><path d="M2.6 10h14.8M10 2.4c4.6 4.6 4.6 10.6 0 15.2M10 2.4c-4.6 4.6-4.6 10.6 0 15.2"/></svg><span>${lang.toUpperCase()}</span></summary><div class="lng-m">${langLinks}</div></details>`:""}
  <button class="mode" type="button" aria-label="Switch between light and dark"><svg class="moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.6 12.2A7 7 0 0 1 7.8 3.4a7 7 0 1 0 8.8 8.8Z"/></svg><svg class="sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.6"/><path d="M10 1.8v2M10 16.2v2M1.8 10h2M16.2 10h2M4.2 4.2l1.4 1.4M14.4 14.4l1.4 1.4M4.2 15.8l1.4-1.4M14.4 5.6l1.4-1.4"/></svg></button>
  <button class="menu" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menu"><span></span><span></span><span></span></button>
 </div>`;
@@ -90,12 +97,24 @@ if(MO){const ind=document.createElement("i");ind.className="nav-i";ind.setAttrib
  const put=(a,jump)=>{if(a===at&&!jump)return;at=a;
   if(!a||!a.offsetParent||getComputedStyle(nv).position==="fixed"){ind.classList.remove("on");return}
   if(jump||!ind.classList.contains("on")){ind.style.transition="none";requestAnimationFrame(()=>requestAnimationFrame(()=>ind.style.transition=""))}   // no travel from nowhere
-  ind.style.width=a.offsetWidth-22+"px";ind.style.translate=a.offsetLeft+11+"px 0";ind.classList.add("on")};
+  const gap=parseFloat(getComputedStyle(a).paddingLeft);ind.style.width=a.offsetWidth-2*gap+"px";ind.style.translate=a.offsetLeft+gap+"px 0";ind.classList.add("on")};
  nv.addEventListener("pointerover",ev=>{const a=ev.target.closest("a");if(a&&ev.pointerType==="mouse")put(a)});
  nv.addEventListener("pointerleave",()=>put(here));
  nv.addEventListener("focusin",ev=>{const a=ev.target.closest("a");if(a&&a.matches(":focus-visible"))put(a)});
  nv.addEventListener("focusout",()=>put(here));
  put(here,true);new ResizeObserver(()=>put(at,true)).observe(nv);document.fonts?.ready.then(()=>put(at,true))}
+/* a change of language keeps the place and the inputs of the page (they stand in its address) and is remembered in this browser. A visitor
+   who asked for another language, here or in the settings of the browser, is offered it once; no page changes by itself */
+{const box=$(".lng"),choose=l=>{try{localStorage.setItem("lang",l)}catch{}},links=a=>a.addEventListener("click",()=>{a.search=location.search;a.hash=location.hash;choose(a.hreflang)});
+ document.querySelectorAll(".lng-m a,.nav-l a").forEach(links);
+ if(box){document.addEventListener("click",ev=>{if(box.open&&!box.contains(ev.target))box.open=false});
+  box.addEventListener("keydown",ev=>{if(ev.key==="Escape"&&box.open){box.open=false;box.querySelector("summary").focus()}})}
+ let want;try{want=localStorage.getItem("lang")}catch{}
+ want=want||(navigator.languages||[navigator.language||""]).map(x=>x.slice(0,2).toLowerCase()).find(x=>LANGS.some(([l])=>l===x));
+ const v=vers.find(([l])=>l===want),HINT={en:["This page is also in English.","Switch to English","Close this note"],da:["Denne side findes også på dansk.","Skift til dansk","Luk"],ar:["هذه الصفحة متوفرة بالعربية أيضًا.","التبديل إلى العربية","إغلاق"]};
+ if(v&&want!==lang&&page!=="game"&&!navigator.webdriver)addEventListener("load",()=>setTimeout(()=>{const d=document.createElement("div"),[t,go,x]=HINT[want];d.className="lng-h";d.lang=want;d.dir=want==="ar"?"rtl":"ltr";
+  d.innerHTML=`<p>${t}</p><a class="btn pri" href="${up}${want==="en"?"":want+"/"}${file}" hreflang="${want}">${go}</a><button type="button" aria-label="${x}"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 4 8 8M12 4l-8 8"/></svg></button>`;
+  links(d.querySelector("a"));d.querySelector("button").addEventListener("click",()=>{choose(lang);d.remove()});document.body.append(d)},1200))}
 // light or dark: the visitor's system decides until the switch is used; the choice stays in this browser only
 const darkNow=()=>root.dataset.theme?root.dataset.theme==="dark":matchMedia("(prefers-color-scheme: dark)").matches;
 $(".mode").addEventListener("click",ev=>{const t=darkNow()?"light":"dark",set=()=>{root.dataset.theme=t;try{localStorage.setItem("theme",t)}catch{}
@@ -116,7 +135,7 @@ $("#ftr").innerHTML=`<div class="wrap in">
  <div><b>${e(profile.name)}</b><br>${e(profile.role)}<br>${e(profile.location)}</div>
  <nav aria-label="Footer">${NAV.map(([h,l])=>`<a href="${h}">${l}</a>`).join("")}</nav>
  <nav aria-label="Profiles">${profile.links.map(([k,,u])=>`<a href="${e(u)}" rel="me noopener">${e(k)}</a>`).join("")}</nav>
- <div class="fine">© ${new Date().getFullYear()} ${e(profile.name)}. The CAD models are converted from the original STEP assemblies; every other rendered picture is an illustration. Rendered with Blender, live 3D with three.js.</div>
+ <div class="fine">© ${new Date().getFullYear()} ${e(profile.name)}. The CAD models are converted from the original STEP assemblies; every other rendered picture is an illustration. Rendered with Blender, live 3D with three.js.${lang==="en"?"":` <span class="tr-n">Translated from English with AI. The <a href="${up}${file}" hreflang="en">English page</a> is the original.</span>`}</div>
 </div>`;
 
 /* ---------- shared pieces ---------- */
@@ -274,7 +293,7 @@ const CALC={
   out:v=>[["Mean jet velocity",(v.q/(0.06*6*Math.PI*0.64)).toFixed(1),"m/s"],["Outlet bore Ø7.08 mm",(v.q/(0.06*Math.PI*3.54*3.54)).toFixed(2),"m/s"],["Ratio to 10 L/min",(v.q/10).toFixed(2),"×"]]}
 };
 function calcBlock(k){const c=CALC[k];
- return `<h2 class="h-s">${e(c.title)}</h2><div class="calc" data-k="${k}"><div class="c-in">${c.inputs.map(([id,l,u,mi,ma,st,v])=>`<label><span>${e(l)} <b data-o="${id}">${v}</b> ${e(u)}</span><input type="range" data-i="${id}" min="${mi}" max="${ma}" step="${st}" value="${v}"></label>`).join("")}</div><div class="c-out" aria-live="polite"></div><p class="c-note">${e(c.note)}</p></div>`}
+ return `<h2 class="h-s">${e(c.title)}</h2><div class="calc" data-k="${k}"><div class="c-in">${c.inputs.map(([id,l,u,mi,ma,st,v])=>`<label><span>${e(l)} <bdi dir="ltr"><b data-o="${id}">${v}</b> ${e(u)}</bdi></span><input type="range" data-i="${id}" min="${mi}" max="${ma}" step="${st}" value="${v}"></label>`).join("")}</div><div class="c-out" aria-live="polite"></div><p class="c-note">${e(c.note)}</p></div>`}
 function wireCalc(k){const c=CALC[k],el=document.querySelector(".calc");
  const run=()=>{const v={};el.querySelectorAll("input").forEach(x=>{v[x.dataset.i]=+x.value;el.querySelector(`[data-o=${x.dataset.i}]`).textContent=x.value});
   el.querySelector(".c-out").innerHTML=c.out(v).map(([l,n,u])=>`<div><span>${e(l)}</span><b>${e(n)}<small> ${e(u)}</small></b></div>`).join("")};

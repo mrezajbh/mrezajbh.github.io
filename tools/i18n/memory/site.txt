@@ -1,0 +1,2227 @@
+en: Home
+da: Forside
+ar: الرئيسية
+
+en: Mohammadreza Jahanbakhsh · Plasma, hydrogen and CO2 research
+da: Mohammadreza Jahanbakhsh · Forskning i plasma, brint og CO2
+ar: Mohammadreza Jahanbakhsh · أبحاث البلازما والهيدروجين وCO2
+
+en: Skip to content
+da: Gå til indholdet
+ar: انتقل إلى المحتوى
+
+en: PhD Fellow, University of Southern Denmark
+da: Ph.d.-stipendiat, Syddansk Universitet
+ar: زمالة دكتوراه، جامعة جنوب الدنمارك
+
+en: Mohammadreza
+da: =
+ar: =
+
+en: Jahanbakhsh
+da: =
+ar: =
+
+en: Chemical engineer working on Power-to-X systems: non-thermal plasma, CO2 capture and utilization, and electrolysis systems for green hydrogen.
+da: Kemiingeniør med Power-to-X som arbejdsfelt: ikke-termisk plasma, fangst og anvendelse af CO2 og elektrolyseanlæg til grøn brint.
+ar: هندسة كيميائية لأنظمة Power-to-X: البلازما غير الحرارية، واحتجاز CO2 واستخدامه، وأنظمة التحليل الكهربائي لإنتاج الهيدروجين الأخضر.
+
+en: Research
+da: Forskning
+ar: الأبحاث
+
+en: Publications
+da: Publikationer
+ar: المنشورات
+
+en: CV
+da: CV
+ar: السيرة الذاتية
+
+en: <1>01</1>DBD reactor
+da: <1>01</1>DBD-reaktor
+ar: <1>01</1>مفاعل DBD
+
+en: <1>02</1>Microwave plasma
+da: <1>02</1>Mikrobølgeplasma
+ar: <1>02</1>بلازما الميكروويف
+
+en: <1>03</1>PEM stack
+da: <1>03</1>PEM-stak
+ar: <1>03</1>مكدس PEM
+
+en: <1>04</1>H₂ tank
+da: <1>04</1>H₂-tank
+ar: <1>04</1>خزان H₂
+
+en: <1>05</1>CO₂ column
+da: <1>05</1>CO₂-kolonne
+ar: <1>05</1>عمود CO₂
+
+en: <1>06</1>Heat recovery
+da: <1>06</1>Varmegenvinding
+ar: <1>06</1>استرجاع الحرارة
+
+en: <1>07</1>Farm
+da: <1>07</1>Landbrug
+ar: <1>07</1>المزرعة
+
+en: <1>08</1>Water plant
+da: <1>08</1>Vandanlæg
+ar: <1>08</1>محطة المياه
+
+en: <1>09</1>Catalyst bed
+da: <1>09</1>Katalysatorleje
+ar: <1>09</1>طبقة المحفّز
+
+en: <1>10</1>Green power
+da: <1>10</1>Grøn strøm
+ar: <1>10</1>كهرباء خضراء
+
+en: <1>11</1>Fuel terminal
+da: <1>11</1>Brændstofterminal
+ar: <1>11</1>محطة الوقود
+
+en: <1>12</1>Whole site
+da: <1>12</1>Hele anlægget
+ar: <1>12</1>الموقع كاملًا
+
+en: Sønderborg, Denmark
+da: Sønderborg, Danmark
+ar: سوندربورغ، الدنمارك
+
+en: About me
+da: Om mig
+ar: نبذة عني
+
+en: I am a chemical engineer and PhD fellow at the University of Southern Denmark (SDU) in Sønderborg. My PhD work is the catalytic synthesis of sustainable fuels in the lab and the integration of Power-to-X plants with district heating networks. I work with three kinds of plasma reactor (dielectric barrier discharge, microwave and gliding arc) that split CO2 and turn methane and CO2 into syngas. Alongside the experiments I model electrolyzers, fuel cells and whole plants with process simulation, techno-economic assessment and machine learning, and I publish the code.
+da: Jeg er kemiingeniør og ph.d.-stipendiat ved Syddansk Universitet (SDU) i Sønderborg. Mit ph.d.-arbejde er katalytisk syntese af bæredygtige brændstoffer i laboratoriet og integration af Power-to-X-anlæg med fjernvarmenet. Jeg arbejder med tre slags plasmareaktorer (dielektrisk barriereudladning, mikrobølger og glidende lysbue), som spalter CO2 og omdanner methan og CO2 til syntesegas. Ved siden af forsøgene modellerer jeg elektrolysører, brændselsceller og hele anlæg med processimulering, teknoøkonomisk vurdering og maskinlæring, og jeg offentliggør koden.
+ar: أعمل في الهندسة الكيميائية ضمن زمالة دكتوراه في جامعة جنوب الدنمارك (SDU) في سوندربورغ. موضوع الدكتوراه هو التخليق التحفيزي للوقود المستدام في المختبر ودمج محطات Power-to-X مع شبكات التدفئة المركزية. أعمل على ثلاثة أنواع من مفاعلات البلازما (التفريغ بحاجز عازل، والميكروويف، والقوس المنزلق) تفكّك CO2 وتحوّل الميثان وCO2 إلى غاز الاصطناع. وإلى جانب التجارب أبني نماذج للمحلّلات الكهربائية وخلايا الوقود ومحطات كاملة بمحاكاة العمليات والتقييم التقني الاقتصادي وتعلّم الآلة، وأنشر الشيفرة البرمجية.
+
+en: Before SDU I worked on hydrogen safety and PEM fuel cells at Koç University in Istanbul. I first worked with plasma at Shiraz University, in my master's research on CO2 decomposition.
+da: Før SDU arbejdede jeg med brintsikkerhed og PEM-brændselsceller på Koç University i Istanbul. Jeg arbejdede første gang med plasma på Shiraz University, i min specialeforskning om spaltning af CO2.
+ar: قبل SDU عملت على سلامة الهيدروجين وخلايا الوقود PEM في جامعة كوتش (Koç University) في إسطنبول. وكان أول عمل لي مع البلازما في جامعة شيراز، في بحث الماجستير عن تفكيك CO2.
+
+en: Experience and education
+da: Erfaring og uddannelse
+ar: الخبرة والتعليم
+
+en: Full CV
+da: Hele CV'et
+ar: السيرة الذاتية كاملة
+
+en: Research themes
+da: Forskningstemaer
+ar: محاور البحث
+
+en: All research
+da: Al forskning
+ar: كل الأبحاث
+
+en: Run the numbers on each unit
+da: Beregn hver enhed
+ar: احسب أرقام كل وحدة
+
+en: Choose a unit, move the inputs and read the reactions, the kinetics and the consumption, next to measured values from the literature. Every equation and parameter comes from a paper, a reference data set or my own published code, listed under each result.
+da: Vælg en enhed, flyt på værdierne, og aflæs reaktionerne, kinetikken og forbruget ved siden af målte værdier fra litteraturen. Hver ligning og hver parameter kommer fra en artikel, et referencedatasæt eller min egen offentliggjorte kode, som står under hvert resultat.
+ar: اختر وحدة وحرّك المدخلات واقرأ التفاعلات والحركية والاستهلاك إلى جانب قيم مقيسة من الأدبيات العلمية. كل معادلة وكل معامل مأخوذ من ورقة بحثية أو مجموعة بيانات مرجعية أو من شيفرتي المنشورة، وهي مذكورة تحت كل نتيجة.
+
+en: Wind and solar to fuel
+da: Vind og sol til brændstof
+ar: من الرياح والشمس إلى الوقود
+
+en: Wind and solar power feed an electrolyzer, and the hydrogen is bound to CO₂ or to nitrogen. Wind power follows the published power curve of a reference turbine, solar power the module area; hydrogen follows the energy use you set, and the product follows stoichiometry.
+da: Vind- og solkraft forsyner en elektrolysør, og brinten bindes til CO₂ eller til kvælstof. Vindkraften følger den offentliggjorte effektkurve for en referencemølle, solkraften følger modulernes areal; brinten følger det energiforbrug, du vælger, og produktet følger støkiometrien.
+ar: تغذّي طاقة الرياح والشمس محلّلًا كهربائيًا، ثم يرتبط الهيدروجين بثاني أكسيد الكربون CO₂ أو بالنيتروجين. تتبع طاقة الرياح منحنى القدرة المنشور لتوربين مرجعي، وتتبع الطاقة الشمسية مساحة الألواح؛ ويتبع الهيدروجين استهلاك الطاقة الذي تحدده، ويتبع المنتج القياس الكيميائي (الستوكيومترية).
+
+en: PEM electrolyzer
+da: PEM-elektrolysør
+ar: محلّل كهربائي PEM
+
+en: A proton exchange membrane cell splits water into hydrogen and oxygen. The cell voltage is the open-circuit voltage plus the activation losses at both electrodes and the ohmic loss in the membrane; hydrogen, water and oxygen follow Faraday's law.
+da: En celle med protonledende membran spalter vand til brint og ilt. Cellespændingen er tomgangsspændingen plus aktiveringstabene ved begge elektroder og det ohmske tab i membranen; brint, vand og ilt følger Faradays lov.
+ar: خلية ذات غشاء لتبادل البروتونات تفكّك الماء إلى هيدروجين وأكسجين. جهد الخلية هو جهد الدارة المفتوحة مضافًا إليه مفاقيد التنشيط عند القطبين والفقد الأومي في الغشاء؛ ويتبع الهيدروجين والماء والأكسجين قانون فاراداي.
+
+en: PEM fuel cell
+da: PEM-brændselscelle
+ar: خلية وقود PEM
+
+en: A proton exchange membrane fuel cell turns hydrogen and oxygen into electricity, water and heat. The cell voltage is the Nernst voltage minus the activation, ohmic and concentration losses of the Amphlett model.
+da: En brændselscelle med protonledende membran omdanner brint og ilt til elektricitet, vand og varme. Cellespændingen er Nernst-spændingen minus aktiverings-, ohmske og koncentrationstab i Amphletts model.
+ar: خلية وقود ذات غشاء لتبادل البروتونات تحوّل الهيدروجين والأكسجين إلى كهرباء وماء وحرارة. جهد الخلية هو جهد نرنست مطروحًا منه مفاقيد التنشيط والمفاقيد الأومية ومفاقيد التركيز في نموذج Amphlett.
+
+en: Microwave plasma
+da: Mikrobølgeplasma
+ar: بلازما الميكروويف
+
+en: CO₂ passes a hot zone at the gas temperature you set and is then cooled. The model follows CO₂, CO, O and O₂ with three reactions of GRI-Mech 3.0, so it shows how much of the CO survives the cooling. It is thermal chemistry only.
+da: CO₂ passerer en varm zone ved den gastemperatur, du vælger, og bliver derefter kølet ned. Modellen følger CO₂, CO, O og O₂ med tre reaktioner fra GRI-Mech 3.0 og viser derfor, hvor meget af CO der overlever nedkølingen. Det er kun termisk kemi.
+ar: يمر CO₂ عبر منطقة ساخنة عند درجة حرارة الغاز التي تحددها ثم يُبرَّد. يتتبع النموذج CO₂ وCO وO وO₂ بثلاثة تفاعلات من GRI-Mech 3.0، فيبيّن كم من CO ينجو من التبريد. وهو كيمياء حرارية فقط.
+
+en: Gliding arc
+da: Glidende lysbue
+ar: القوس المنزلق
+
+en: In a gliding arc only part of the gas passes through the arc. Set the power, the flow and the conversion of the gas that does pass; the calculator gives the overall conversion, the specific energy input and the energy efficiency with the definitions of the plasma literature.
+da: I en glidende lysbue går kun en del af gassen gennem lysbuen. Vælg effekten, gasstrømmen og omsætningen af den gas, der går igennem; beregneren giver den samlede omsætning, det specifikke energiinput og energieffektiviteten efter plasmalitteraturens definitioner.
+ar: في القوس المنزلق يمر جزء من الغاز فقط عبر القوس. حدّد القدرة والتدفق وتحويل الغاز الذي يمر؛ وتعطي الحاسبة التحويل الكلي ومدخول الطاقة النوعي وكفاءة الطاقة وفق تعريفات أدبيات البلازما.
+
+en: DBD plasma
+da: DBD-plasma
+ar: بلازما DBD
+
+en: Two calculations from my own codes. The first gives the reduced electric field in a discharge gap, the quantity that sets the electron kinetics. The second is the mass and energy balance of a plasma ammonia loop on the design basis of my polygeneration study.
+da: To beregninger fra mine egne koder. Den første giver det reducerede elektriske felt i et udladningsgab, den størrelse, der styrer elektronkinetikken. Den anden er masse- og energibalancen for et kredsløb med plasma-ammoniak på designgrundlaget fra mit studie af polygenerering.
+ar: حسابان من شيفراتي. يعطي الأول المجال الكهربائي المختزل في فجوة التفريغ، وهو الكمية التي تحدد حركية الإلكترونات. والثاني هو ميزان الكتلة والطاقة لحلقة إنتاج الأمونيا بالبلازما على أساس التصميم في دراستي عن التوليد المتعدد.
+
+en: CO₂ capture
+da: CO₂-fangst
+ar: احتجاز CO₂
+
+en: The least work any process needs to take CO₂ out of a gas, from the Gibbs energy of mixing of ideal gases. It shows why capture from air costs more work per molecule than capture from flue gas, and it sets the floor under every capture process.
+da: Det mindste arbejde, en proces skal bruge for at tage CO₂ ud af en gas, beregnet af Gibbs-energien ved blanding af ideale gasser. Det viser, hvorfor fangst fra luften kræver mere arbejde pr. molekyle end fangst fra røggas, og det sætter bunden under enhver fangstproces.
+ar: أقل شغل تحتاجه أي عملية لاستخلاص CO₂ من غاز، محسوبًا من طاقة غيبس لخلط الغازات المثالية. وهو يبيّن لماذا يكلّف الاحتجاز من الهواء شغلًا أكبر لكل جزيء من الاحتجاز من غاز المداخن، ويضع الحد الأدنى لكل عملية احتجاز.
+
+en: Tools with their checks
+da: Værktøjer med deres kontrol
+ar: أدوات مع التحقق منها
+
+en: Each tool names its sources and shows in numbers how it was checked. The pictures are illustrations.
+da: Hvert værktøj nævner sine kilder og viser i tal, hvordan det er kontrolleret. Billederne er illustrationer.
+ar: تذكر كل أداة مصادرها وتبيّن بالأرقام كيف جرى التحقق منها. الصور رسوم توضيحية.
+
+en: All 21 tools
+da: Alle 21 værktøjer
+ar: كل الأدوات وعددها 21
+
+en: Calculator
+da: Beregner
+ar: حاسبة
+
+en: Reaction equilibrium
+da: Reaktionsligevægt
+ar: اتزان التفاعلات
+
+en: Equilibrium mixture of 12 reaction systems, from CO2 hydrogenation to ammonia, by Gibbs energy minimisation.
+da: Ligevægtsblandingen for 12 reaktionssystemer, fra hydrogenering af CO2 til ammoniak, ved minimering af Gibbs-energien.
+ar: خليط الاتزان لعدد 12 من أنظمة التفاعل، من هدرجة CO2 إلى الأمونيا، بتصغير طاقة غيبس.
+
+en: Checked against Cantera in 1,100 states and against the NIST-JANAF tables
+da: Kontrolleret mod Cantera i 1,100 tilstande og mod NIST-JANAF-tabellerne
+ar: جرى التحقق منها مقابل Cantera في 1,100 حالة ومقابل جداول NIST-JANAF
+
+en: Open
+da: Åbn
+ar: افتح
+
+en: Results of my model
+da: Resultater af min model
+ar: نتائج نموذجي
+
+en: Ammonia plant explorer
+da: Udforsk ammoniakanlægget
+ar: مستكشف محطة الأمونيا
+
+en: Cost per tonne, sizes and the year of a wind and solar ammonia plant in Denmark, from 24 runs of my corrected model.
+da: Pris pr. ton, størrelser og året for et ammoniakanlæg med vind og sol i Danmark, fra 24 kørsler af min rettede model.
+ar: التكلفة لكل طن والأحجام ومجرى السنة لمحطة أمونيا تعمل بالرياح والشمس في الدنمارك، من 24 تشغيلًا لنموذجي المصحّح.
+
+en: The cases of the notebook give its numbers; balances and rules checked in all 24 runs
+da: Notebookens tilfælde giver dens tal; balancer og regler er kontrolleret i alle 24 kørsler
+ar: حالات دفتر الحساب تعطي أرقامه نفسها؛ وجرى التحقق من الموازين والقواعد في كل التشغيلات وعددها 24
+
+en: E-methanol plant explorer
+da: Udforsk e-methanolanlægget
+ar: مستكشف محطة الميثانول الإلكتروني
+
+en: Cost per tonne, sizes and the year of a wind and solar e-methanol plant in Denmark with electrolyzers and plasma units, from 56 runs of my corrected program, with a what-if on the plasma units.
+da: Pris pr. ton, størrelser og året for et e-methanolanlæg med vind og sol i Danmark med elektrolysører og plasmaenheder, fra 56 kørsler af mit rettede program, med et hvad nu hvis om plasmaenhederne.
+ar: التكلفة لكل طن والأحجام ومجرى السنة لمحطة ميثانول إلكتروني تعمل بالرياح والشمس في الدنمارك مع محلّلات كهربائية ووحدات بلازما، من 56 تشغيلًا لبرنامجي المصحّح، مع سيناريو افتراضي لوحدات البلازما.
+
+en: The run on GitHub gives its numbers; balances and rules checked in all 56 runs
+da: Kørslen på GitHub giver sine tal; balancer og regler er kontrolleret i alle 56 kørsler
+ar: التشغيل المنشور على GitHub يعطي أرقامه نفسها؛ وجرى التحقق من الموازين والقواعد في كل التشغيلات وعددها 56
+
+en: Levelized cost of electricity, hydrogen, ammonia and methanol
+da: Udjævnet omkostning (levelized cost) for el, brint, ammoniak og methanol
+ar: التكلفة المستوية للكهرباء والهيدروجين والأمونيا والميثانول
+
+en: What a MWh of electricity from wind or sun, a kg of hydrogen and a tonne of ammonia or methanol cost, with published costs for 2020 to 2050 that you can change.
+da: Hvad en MWh el fra vind eller sol, et kg brint og et ton ammoniak eller methanol koster, med offentliggjorte omkostninger for 2020 til 2050, som du kan ændre.
+ar: كم تكلّف كل MWh من كهرباء الرياح أو الشمس، وكل kg من الهيدروجين، وكل طن من الأمونيا أو الميثانول، بتكاليف منشورة للأعوام من 2020 إلى 2050 يمكنك تغييرها.
+
+en: Checked against the examples of PyPSA, my ammonia model and the data sheets and catalogue of the Danish Energy Agency
+da: Kontrolleret mod eksemplerne i PyPSA, min ammoniakmodel og datablade og teknologikatalog fra Energistyrelsen
+ar: جرى التحقق منها مقابل أمثلة PyPSA ونموذجي للأمونيا وصحائف البيانات والكتالوج لدى وكالة الطاقة الدنماركية
+
+en: Gas compression
+da: Gaskompression
+ar: ضغط الغازات
+
+en: Electricity, power and outlet temperatures of a compressor of several stages, for hydrogen, CO2 and four more gases with their real-gas equations of state.
+da: Elforbrug, effekt og udløbstemperaturer for en kompressor med flere trin, til brint, CO2 og fire andre gasser med deres tilstandsligninger for reelle gasser.
+ar: الكهرباء والقدرة ودرجات حرارة المخرج لضاغط متعدد المراحل، للهيدروجين وCO2 وأربعة غازات أخرى بمعادلات الحالة للغاز الحقيقي.
+
+en: Checked against CoolProp in 728 states and 679 whole compressors, and against a record of the US Department of Energy
+da: Kontrolleret mod CoolProp i 728 tilstande og 679 hele kompressorer og mod en opgørelse fra det amerikanske energiministerium
+ar: جرى التحقق منها مقابل CoolProp في 728 حالة و679 ضاغطًا كاملًا، ومقابل سجل لوزارة الطاقة الأمريكية
+
+en: Lead Denmark from the water mill to 2050
+da: Led Danmark fra vandmøllen til 2050
+ar: قُد الدنمارك من طاحونة الماء إلى عام 2050
+
+en: Mill to Molecule is a strategy game in real time on the map of Denmark. Choose a first town, widen your border, send your crews of builders, and be faster than three AI advisers on the way to a green 2050. Computer players have played it more than six million times: see which strategies end rich and green.
+da: Mill to Molecule er et strategispil i realtid på Danmarkskortet. Vælg den første by, udvid din grænse, send dine hold af bygfolk af sted, og vær hurtigere end tre AI-rådgivere på vej mod et grønt 2050. Computerspillere har spillet det mere end seks millioner gange: se, hvilke strategier der ender rige og grønne.
+ar: لعبة Mill to Molecule لعبة استراتيجية في الزمن الحقيقي على خريطة الدنمارك. اختر أول بلدة، ووسّع حدودك، وأرسل فرق البنّائين، وكن أسرع من ثلاثة مستشارين من الذكاء الاصطناعي على الطريق إلى عام 2050 أخضر. لعبها لاعبون حاسوبيون أكثر من ستة ملايين مرة: انظر أي الاستراتيجيات تنتهي غنية وخضراء.
+
+en: Play the game
+da: Spil spillet
+ar: العب اللعبة
+
+en: What the games teach
+da: Hvad spillene lærer os
+ar: ماذا تعلّمنا الألعاب
+
+en: Illustrations from the game: one of the 13 towns in 1850, and in 2050 at the end of one of the best games of the computer players. All figures are invented. <1>Sources of the map</1>
+da: Illustrationer fra spillet: en af de 13 byer i 1850 og i 2050 ved slutningen af et af computerspillernes bedste spil. Alle figurer er opdigtede. <1>Kilder til kortet</1>
+ar: رسوم توضيحية من اللعبة: إحدى البلدات وعددها 13 في عام 1850، ثم في عام 2050 عند نهاية إحدى أفضل ألعاب اللاعبين الحاسوبيين. كل الشخصيات خيالية. <1>مصادر الخريطة</1>
+
+en: Key papers and data on my subjects
+da: Nøgleartikler og data om mine emner
+ar: أوراق وبيانات أساسية في مواضيعي
+
+en: 250 papers in 65 topics, 47 datasets anyone can open, and 2,100 published results of CO2 plasmas and methanol catalysts to explore.
+da: 250 artikler i 65 emner, 47 datasæt, som alle kan åbne, og 2,100 offentliggjorte resultater om CO2-plasmaer og methanolkatalysatorer til at udforske.
+ar: 250 ورقة بحثية في 65 موضوعًا، و47 مجموعة بيانات متاحة للجميع، و2,100 نتيجة منشورة عن بلازما CO2 ومحفّزات الميثانول للاستكشاف.
+
+en: Literature and data
+da: Litteratur og data
+ar: الأدبيات والبيانات
+
+en: One square per paper
+da: Én firkant pr. artikel
+ar: مربع واحد لكل ورقة
+
+en: Selected projects
+da: Udvalgte projekter
+ar: مشاريع مختارة
+
+en: All projects
+da: Alle projekter
+ar: كل المشاريع
+
+en: Latest journal articles
+da: Seneste tidsskriftsartikler
+ar: أحدث المقالات العلمية
+
+en: All publications
+da: Alle publikationer
+ar: كل المنشورات
+
+en: Latest posts
+da: Seneste indlæg
+ar: أحدث التدوينات
+
+en: All posts
+da: Alle indlæg
+ar: كل التدوينات
+
+en: Journal article · <1>{d1}</1>
+da: Tidsskriftsartikel · <1>{d1}</1>
+ar: مقالة علمية · <1>{d1}</1>
+
+en: Geothermal polygeneration with PEM electrolysis and plasma ammonia synthesis
+da: Geotermisk polygenerering med PEM-elektrolyse og ammoniaksyntese i plasma
+ar: توليد متعدد بالطاقة الحرارية الأرضية مع التحليل الكهربائي PEM وتخليق الأمونيا بالبلازما
+
+en: Our paper in Energy Conversion and Management is a thermoeconomic evaluation of a geothermal-driven polygeneration system that combines PEM electrolysis with non-thermal plasma ammonia synthesis.
+da: Vores artikel i Energy Conversion and Management er en termoøkonomisk vurdering af et geotermisk drevet polygenereringssystem, som kombinerer PEM-elektrolyse med syntese af ammoniak i ikke-termisk plasma.
+ar: ورقتنا في Energy Conversion and Management تقييم حراري اقتصادي لنظام توليد متعدد يعمل بالطاقة الحرارية الأرضية ويجمع بين التحليل الكهربائي PEM وتخليق الأمونيا بالبلازما غير الحرارية.
+
+en: Code · <1>{d1}</1>
+da: Kode · <1>{d1}</1>
+ar: شيفرة · <1>{d1}</1>
+
+en: aspen-energy-exergy: energy and exergy balances from saved Aspen Plus results
+da: aspen-energy-exergy: energi- og exergibalancer fra gemte resultater i Aspen Plus
+ar: مكتبة aspen-energy-exergy: موازين الطاقة والإكسيرجي من نتائج Aspen Plus المحفوظة
+
+en: My Python library for steady-state energy and exergy analysis of saved Aspen Plus results. Version 0.5.1, GPL-3.0.
+da: Mit Python-bibliotek til stationær energi- og exergianalyse af gemte resultater fra Aspen Plus. Version 0.5.1, GPL-3.0.
+ar: مكتبتي بلغة Python لتحليل الطاقة والإكسيرجي في الحالة المستقرة لنتائج Aspen Plus المحفوظة. الإصدار 0.5.1، رخصة GPL-3.0.
+
+en: Preprint · <1>{d1}</1>
+da: Preprint · <1>{d1}</1>
+ar: نسخة أولية · <1>{d1}</1>
+
+en: Machine learning for CO2 capture in amine solvents and amine-impregnated solids
+da: Maskinlæring til CO2-fangst i aminopløsninger og aminimprægnerede faste stoffer
+ar: تعلّم الآلة لاحتجاز CO2 في المذيبات الأمينية والمواد الصلبة المشبعة بالأمينات
+
+en: My SSRN preprint reports a leakage-controlled machine-learning workflow for two carbon-capture screening tasks: the CO2 loading of aqueous amine solvents, and the CO2 uptake of amine-impregnated solid adsorbents.
+da: Mit preprint på SSRN beskriver et arbejdsforløb med maskinlæring, der er sikret mod datalækage, til to screeningsopgaver i CO2-fangst: CO2-loading i vandige aminopløsninger og CO2-optag i aminimprægnerede faste adsorbenter.
+ar: نسختي الأولية على SSRN تعرض سير عمل لتعلّم الآلة مضبوطًا ضد تسرّب البيانات لمهمتي فرز في احتجاز الكربون: تحميل CO2 في المذيبات الأمينية المائية، وامتصاص CO2 في المواد المازّة الصلبة المشبعة بالأمينات.
+
+en: Reactor designs in 3D
+da: Reaktordesign i 3D
+ar: تصاميم مفاعلات ثلاثية الأبعاد
+
+en: Interactive CAD of my reactor designs, including reconstructions of published reactors. Rotate, cut and explode them in the browser.
+da: Interaktiv CAD af mine reaktordesign, også rekonstruktioner af offentliggjorte reaktorer. Drej dem, skær i dem, og skil dem ad i browseren.
+ar: نماذج CAD تفاعلية لتصاميم مفاعلاتي، ومنها إعادة بناء لمفاعلات منشورة. أدِرها واقطعها وفكّك قطعها في المتصفح.
+
+en: Open the CAD lab
+da: Åbn CAD-lab
+ar: افتح مختبر CAD
+
+en: Find me on LinkedIn, Google Scholar, ORCID and GitHub.
+da: Find mig på LinkedIn, Google Scholar, ORCID og GitHub.
+ar: تجدني على LinkedIn وGoogle Scholar وORCID وGitHub.
+
+en: Contact and profiles
+da: Kontakt og profiler
+ar: التواصل والملفات الشخصية
+
+en: View CV
+da: Se CV
+ar: عرض السيرة الذاتية
+
+en: Posts by Mohammadreza Jahanbakhsh
+da: Indlæg af Mohammadreza Jahanbakhsh
+ar: تدوينات Mohammadreza Jahanbakhsh
+
+en: Interactive model of a Power-to-X plant with my research
+da: Interaktiv model af et Power-to-X-anlæg med min forskning
+ar: نموذج تفاعلي لمحطة Power-to-X مع أبحاثي
+
+en: Profiles
+da: Profiler
+ar: الملفات الشخصية
+
+en: Model of a Power-to-X plant: wind turbines, solar tables and wave energy converters around plasma reactors, an electrolyzer, a CO2 column, a farm, a water plant and a fuel terminal
+da: Model af et Power-to-X-anlæg: vindmøller, solpaneler og bølgekraftanlæg omkring plasmareaktorer, en elektrolysør, en CO2-kolonne, et landbrug, et vandanlæg og en brændstofterminal
+ar: نموذج لمحطة Power-to-X: توربينات رياح وألواح شمسية ومحوّلات لطاقة الأمواج حول مفاعلات بلازما ومحلّل كهربائي وعمود CO2 ومزرعة ومحطة مياه ومحطة وقود
+
+en: Stops in the model
+da: Stop i modellen
+ar: محطات التوقف في النموذج
+
+en: Mohammadreza Jahanbakhsh in a hard hat and safety vest at a process plant
+da: Mohammadreza Jahanbakhsh med hjelm og sikkerhedsvest på et procesanlæg
+ar: صورة Mohammadreza Jahanbakhsh بخوذة وسترة سلامة في منشأة صناعية
+
+en: Persons of the game: the treasurer, the engineer and the forester, the player, builders, people of the mill, and a white swan
+da: Personer i spillet: kassereren, ingeniøren og skovfogeden, spilleren, bygfolk, folk fra møllen og en hvid svane
+ar: شخصيات اللعبة: أمينة الخزانة والمهندس والحراجي واللاعب وبنّاؤون وأهل الطاحونة وبجعة بيضاء
+
+en: Move the line between the town of 1850 and the town of 2050
+da: Flyt linjen mellem byen i 1850 og byen i 2050
+ar: حرّك الخط بين البلدة في عام 1850 والبلدة في عام 2050
+
+en: Rendering of my eight reactor CAD designs, side by side at the same scale
+da: Rendering af mine otte CAD-design af reaktorer, side om side i samme skala
+ar: تصيير لتصاميم CAD الثمانية لمفاعلاتي جنبًا إلى جنب بالمقياس نفسه
+
+en: Profiles and contact
+da: Profiler og kontakt
+ar: الملفات الشخصية والتواصل
+
+en: Mohammadreza Jahanbakhsh, PhD Fellow at the University of Southern Denmark. Non-thermal plasma (DBD, microwave), CO2 capture and utilization, PEM electrolysis, Power-to-X, process simulation and machine learning.
+da: Mohammadreza Jahanbakhsh, ph.d.-stipendiat ved Syddansk Universitet. Ikke-termisk plasma (DBD, mikrobølger), fangst og anvendelse af CO2, PEM-elektrolyse, Power-to-X, processimulering og maskinlæring.
+ar: Mohammadreza Jahanbakhsh، زمالة دكتوراه في جامعة جنوب الدنمارك. البلازما غير الحرارية (DBD والميكروويف)، واحتجاز CO2 واستخدامه، والتحليل الكهربائي PEM، وPower-to-X، ومحاكاة العمليات، وتعلّم الآلة.
+
+en: Model of a Power-to-X plant with wind, solar and wave power, plasma reactors, an electrolyzer, a farm and a fuel terminal
+da: Model af et Power-to-X-anlæg med vind-, sol- og bølgekraft, plasmareaktorer, en elektrolysør, et landbrug og en brændstofterminal
+ar: نموذج لمحطة Power-to-X مع طاقة الرياح والشمس والأمواج ومفاعلات بلازما ومحلّل كهربائي ومزرعة ومحطة وقود
+
+en: Mohammadreza Jahanbakhsh
+da: =
+ar: =
+
+en: PhD Fellow
+da: Ph.d.-stipendiat
+ar: زمالة دكتوراه
+
+en: Non-thermal plasma
+da: Ikke-termisk plasma
+ar: البلازما غير الحرارية
+
+en: Dielectric barrier discharge (DBD)
+da: Dielektrisk barriereudladning (DBD)
+ar: التفريغ بحاجز عازل (DBD)
+
+en: CO2 capture and utilization
+da: Fangst og anvendelse af CO2
+ar: احتجاز CO2 واستخدامه
+
+en: PEM electrolysis
+da: PEM-elektrolyse
+ar: التحليل الكهربائي PEM
+
+en: PEM fuel cells
+da: PEM-brændselsceller
+ar: خلايا الوقود PEM
+
+en: Power-to-X
+da: =
+ar: =
+
+en: Methanol synthesis
+da: Methanolsyntese
+ar: تخليق الميثانول
+
+en: Ammonia synthesis
+da: Ammoniaksyntese
+ar: تخليق الأمونيا
+
+en: Energy and exergy analysis
+da: Energi- og exergianalyse
+ar: تحليل الطاقة والإكسيرجي
+
+en: Techno-economic analysis
+da: Teknoøkonomisk analyse
+ar: التحليل التقني الاقتصادي
+
+en: Process safety
+da: Processikkerhed
+ar: سلامة العمليات
+
+en: Hydrogen safety
+da: Brintsikkerhed
+ar: سلامة الهيدروجين
+
+en: Aspen Plus
+da: =
+ar: =
+
+en: Aspen HYSYS
+da: =
+ar: =
+
+en: COMSOL
+da: =
+ar: =
+
+en: ANSYS FLUENT
+da: =
+ar: =
+
+en: Python
+da: =
+ar: =
+
+en: Julia
+da: =
+ar: =
+
+en: MATLAB
+da: =
+ar: =
+
+en: Gurobi
+da: =
+ar: =
+
+en: TensorFlow
+da: =
+ar: =
+
+en: Deep neural networks
+da: Dybe neurale netværk
+ar: الشبكات العصبية العميقة
+
+en: Physics-informed neural networks
+da: Fysikinformerede neurale netværk
+ar: الشبكات العصبية المستنيرة بالفيزياء
+
+en: XGBoost
+da: =
+ar: =
+
+en: MILP optimization
+da: MILP-optimering
+ar: أمثلة MILP
+
+en: About · Mohammadreza Jahanbakhsh
+da: Om · Mohammadreza Jahanbakhsh
+ar: نبذة · Mohammadreza Jahanbakhsh
+
+en: Chemical engineer, PhD fellow at SDU
+da: Kemiingeniør, ph.d.-stipendiat på SDU
+ar: هندسة كيميائية، زمالة دكتوراه في SDU
+
+en: Experience, education, skills and languages.
+da: Erfaring, uddannelse, kompetencer og sprog.
+ar: الخبرة والتعليم والمهارات واللغات.
+
+en: From Sirjan to Sønderborg
+da: Fra Sirjan til Sønderborg
+ar: من سيرجان إلى سوندربورغ
+
+en: The places of my studies and my work, in order. Choose a place to read more.
+da: Stederne for mine studier og mit arbejde, i rækkefølge. Vælg et sted for at læse mere.
+ar: أماكن دراستي وعملي بالترتيب. اختر مكانًا لقراءة المزيد.
+
+en: Relief: GMTED2010 and SRTM (U.S. Geological Survey) and ETOPO1 (NOAA), heights exaggerated 15 times. Coastlines: Natural Earth.
+da: Relief: GMTED2010 og SRTM (U.S. Geological Survey) og ETOPO1 (NOAA), højder overdrevet 15 gange. Kystlinjer: Natural Earth.
+ar: التضاريس: GMTED2010 وSRTM (U.S. Geological Survey) وETOPO1 (NOAA)، والارتفاعات مبالغ فيها 15 مرة. خطوط الساحل: Natural Earth.
+
+en: At a process plant
+da: På et procesanlæg
+ar: في منشأة صناعية
+
+en: View full CV
+da: Se hele CV'et
+ar: عرض السيرة الذاتية كاملة
+
+en: Experience
+da: Erfaring
+ar: الخبرة
+
+en: Education
+da: Uddannelse
+ar: التعليم
+
+en: Skills and tools
+da: Kompetencer og værktøjer
+ar: المهارات والأدوات
+
+en: Courses and certificates
+da: Kurser og certifikater
+ar: الدورات والشهادات
+
+en: Relief map from Iran to Denmark
+da: Reliefkort fra Iran til Danmark
+ar: خريطة تضاريس من إيران إلى الدنمارك
+
+en: About Mohammadreza Jahanbakhsh, chemical engineer and PhD fellow at the University of Southern Denmark (SDU) working on Power-to-X systems: experience, education, skills and languages.
+da: Om Mohammadreza Jahanbakhsh, kemiingeniør og ph.d.-stipendiat ved Syddansk Universitet (SDU), der arbejder med Power-to-X-systemer: erfaring, uddannelse, kompetencer og sprog.
+ar: نبذة عن Mohammadreza Jahanbakhsh، هندسة كيميائية وزمالة دكتوراه في جامعة جنوب الدنمارك (SDU) لأنظمة Power-to-X: الخبرة والتعليم والمهارات واللغات.
+
+en: Portrait of Mohammadreza Jahanbakhsh, PhD Fellow, University of Southern Denmark (SDU)
+da: Portræt af Mohammadreza Jahanbakhsh, ph.d.-stipendiat, Syddansk Universitet (SDU)
+ar: صورة شخصية: Mohammadreza Jahanbakhsh، زمالة دكتوراه، جامعة جنوب الدنمارك (SDU)
+
+en: About Mohammadreza Jahanbakhsh
+da: Om Mohammadreza Jahanbakhsh
+ar: نبذة عن Mohammadreza Jahanbakhsh
+
+en: Research themes and output · Mohammadreza Jahanbakhsh
+da: Forskningstemaer og resultater · Mohammadreza Jahanbakhsh
+ar: محاور البحث والأعمال · Mohammadreza Jahanbakhsh
+
+en: Research themes and output
+da: Forskningens temaer og resultater
+ar: محاور البحث والأعمال
+
+en: Every article, preprint and code release, from 2020 to today.
+da: Hver artikel, hvert preprint og hver kode, fra 2020 til i dag.
+ar: كل مقالة ونسخة أولية وشيفرة منشورة، من عام 2020 حتى اليوم.
+
+en: Research output, 2020 to 2026
+da: Forskningsresultater, 2020 til 2026
+ar: الأعمال البحثية، من 2020 إلى 2026
+
+en: By year
+da: Efter år
+ar: حسب السنة
+
+en: By theme
+da: Efter tema
+ar: حسب المحور
+
+en: By kind
+da: Efter type
+ar: حسب النوع
+
+en: Journal article
+da: Tidsskriftsartikel
+ar: مقالة علمية
+
+en: SSRN preprint
+da: SSRN-preprint
+ar: نسخة أولية على SSRN
+
+en: Code release
+da: Udgivet kode
+ar: شيفرة منشورة
+
+en: Papers stand in the year they are cited with, code in the year of its first Git commit.
+da: Artikler står i det år, de citeres med, kode i året for dens første Git-commit.
+ar: توضع الأوراق في السنة التي يُستشهد بها، والشيفرة في سنة أول إيداع لها في Git.
+
+en: Arrange the pictures by
+da: Ordn billederne efter
+ar: رتّب الصور حسب
+
+en: Research themes of Mohammadreza Jahanbakhsh: Plasma, Hydrogen and electrochemistry, CO2 capture and utilization, Process design and techno-economics, Energy systems and markets. Every article, preprint and code release from 2020 to today.
+da: Forskningstemaer for Mohammadreza Jahanbakhsh: Plasma, Brint og elektrokemi, Fangst og anvendelse af CO2, Procesdesign og teknoøkonomi, Energisystemer og markeder. Hver artikel, hvert preprint og hver kode fra 2020 til i dag.
+ar: محاور بحث Mohammadreza Jahanbakhsh: البلازما، والهيدروجين والكيمياء الكهربائية، واحتجاز CO2 واستخدامه، وتصميم العمليات والاقتصاد التقني، وأنظمة الطاقة وأسواقها. كل مقالة ونسخة أولية وشيفرة منشورة من عام 2020 حتى اليوم.
+
+en: Research themes and output: one illustration for each of the five themes
+da: Forskningstemaer og resultater: en illustration for hvert af de fem temaer
+ar: محاور البحث والأعمال: رسم توضيحي لكل محور من المحاور الخمسة
+
+en: Plasma
+da: Plasma
+ar: البلازما
+
+en: Hydrogen and electrochemistry
+da: Brint og elektrokemi
+ar: الهيدروجين والكيمياء الكهربائية
+
+en: Process design and techno-economics
+da: Procesdesign og teknoøkonomi
+ar: تصميم العمليات والاقتصاد التقني
+
+en: Energy systems and markets
+da: Energisystemer og markeder
+ar: أنظمة الطاقة وأسواقها
+
+en: Projects in plasma, hydrogen and CO2 research · Mohammadreza Jahanbakhsh
+da: Projekter i plasma, brint og CO2 · Mohammadreza Jahanbakhsh
+ar: مشاريع في أبحاث البلازما والهيدروجين وCO2 · Mohammadreza Jahanbakhsh
+
+en: Projects
+da: Projekter
+ar: المشاريع
+
+en: Reactors, process models and machine-learning tools. Filter by theme, open a project for details.
+da: Reaktorer, procesmodeller og værktøjer med maskinlæring. Filtrer efter tema, og åbn et projekt for detaljer.
+ar: مفاعلات ونماذج عمليات وأدوات لتعلّم الآلة. رشّح حسب المحور وافتح مشروعًا لقراءة التفاصيل.
+
+en: Filter by theme
+da: Filtrer efter tema
+ar: الترشيح حسب المحور
+
+en: Projects by Mohammadreza Jahanbakhsh: reactors, process models and machine-learning tools.
+da: Projekter af Mohammadreza Jahanbakhsh: reaktorer, procesmodeller og værktøjer med maskinlæring.
+ar: مشاريع Mohammadreza Jahanbakhsh: مفاعلات ونماذج عمليات وأدوات لتعلّم الآلة.
+
+en: Projects: illustrations of six projects
+da: Projekter: illustrationer af seks projekter
+ar: المشاريع: رسوم توضيحية لستة مشاريع
+
+en: Plasma-driven CO2-to-methanol cogeneration
+da: Plasmadrevet kraftvarme med methanol fra CO2
+ar: توليد مشترك مع تحويل CO2 إلى ميثانول بالبلازما
+
+en: Geothermal polygeneration with PEM electrolysis and plasma ammonia
+da: Geotermisk polygenerering med PEM-elektrolyse og plasma-ammoniak
+ar: توليد متعدد بالطاقة الحرارية الأرضية مع التحليل الكهربائي PEM والأمونيا بالبلازما
+
+en: Dual-injection microwave plasma reactor
+da: Mikrobølgeplasmareaktor med dobbelt indsprøjtning
+ar: مفاعل بلازما ميكروويف بحقن مزدوج
+
+en: Multi-layer DBD module for plasma water splitting
+da: DBD-modul i flere lag til vandspaltning i plasma
+ar: وحدة DBD متعددة الطبقات لتفكيك الماء بالبلازما
+
+en: Neutron imaging of a plasma DBD reactor
+da: Neutronbilleder af en DBD-plasmareaktor
+ar: التصوير النيوتروني لمفاعل بلازما DBD
+
+en: Machine-learning optimization of CeO2–TiC/Nafion PEMFC membranes
+da: Optimering af CeO2–TiC/Nafion-membraner til PEM-brændselsceller med maskinlæring
+ar: أمثلة أغشية CeO2–TiC/Nafion لخلايا الوقود PEM بتعلّم الآلة
+
+en: Consequence analysis of a hydrogen tank explosion
+da: Konsekvensanalyse af en eksplosion i en brinttank
+ar: تحليل عواقب انفجار خزان هيدروجين
+
+en: Rapid cooling and heat recovery for electrified CO₂-to-CO
+da: Hurtig køling og varmegenvinding ved elektrificeret CO₂ til CO
+ar: التبريد السريع واسترجاع الحرارة لتحويل CO₂ إلى CO بالكهرباء
+
+en: Physics-informed ML for CO₂ capture in amines
+da: Fysikinformeret maskinlæring til CO₂-fangst i aminer
+ar: تعلّم آلة مستنير بالفيزياء لاحتجاز CO₂ في الأمينات
+
+en: Market-depth test for price-taking electricity optimization
+da: Markedsdybdetest for eloptimering, der tager prisen for given
+ar: اختبار عمق السوق لأمثلة الكهرباء التي تأخذ السعر كما هو
+
+en: aspen-energy-exergy Python package
+da: Python-pakken aspen-energy-exergy
+ar: حزمة aspen-energy-exergy بلغة Python
+
+en: Energy balance of hydrogen release from ammonia by plasma cracking
+da: Energibalance for frigivelse af brint fra ammoniak ved plasmakrakning
+ar: ميزان الطاقة لإطلاق الهيدروجين من الأمونيا بالتكسير البلازمي
+
+en: Plasma H₂ Parameter Toolkit: from a voltage knob to real experimental factors
+da: Plasma H₂ Parameter Toolkit: fra en spændingsknap til rigtige forsøgsfaktorer
+ar: أداة Plasma H₂ Parameter Toolkit: من مقبض الجهد إلى عوامل تجريبية حقيقية
+
+en: Methane partial oxidation plant for hydrogen, power and liquid CO₂
+da: Anlæg med partiel oxidation af methan til brint, elektricitet og flydende CO₂
+ar: محطة أكسدة جزئية للميثان لإنتاج الهيدروجين والكهرباء وCO₂ السائل
+
+en: Sorption-enhanced chemical looping for hydrogen from fossil and bio resources
+da: Sorptionsforstærket chemical looping til brint fra fossile og biologiske råstoffer
+ar: الحلقة الكيميائية المعززة بالامتزاز لإنتاج الهيدروجين من موارد أحفورية وحيوية
+
+en: Polygeneration with cryogenic biogas upgrading, LNG cold energy and methanol
+da: Polygenerering med kryogen opgradering af biogas, kulde fra LNG og methanol
+ar: توليد متعدد مع تنقية الغاز الحيوي بالتبريد العميق وطاقة برودة LNG والميثانول
+
+en: Gas crossover in a PEM electrolyzer membrane, simulated in Julia
+da: Gasovergang gennem en PEM-elektrolysemembran, simuleret i Julia
+ar: عبور الغاز في غشاء محلّل كهربائي PEM، محاكاة بلغة Julia
+
+en: Co-gasification of biomass and plastics in a bubbling fluidized bed
+da: Samforgasning af biomasse og plast i et boblende fluidiseret leje
+ar: التغويز المشترك للكتلة الحيوية والبلاستيك في طبقة مميّعة فقاعية
+
+en: Review of fuel cell stack level correlations and formulations
+da: Gennemgang af korrelationer og formuleringer på stakniveau for brændselsceller
+ar: مراجعة لعلاقات وصيغ خلايا الوقود على مستوى المكدس
+
+en: Vapor–liquid equilibrium modeling with NRTL, Wilson and UNIFAC
+da: Modellering af damp-væske-ligevægt med NRTL, Wilson og UNIFAC
+ar: نمذجة اتزان البخار والسائل بنماذج NRTL وWilson وUNIFAC
+
+en: Optimal renewable energy system for e-methanol production in Denmark
+da: Optimalt vedvarende energisystem til e-methanol i Danmark
+ar: النظام الأمثل للطاقة المتجددة لإنتاج الميثانول الإلكتروني في الدنمارك
+
+en: Techno-economic analysis of renewable ammonia production in Denmark
+da: Teknoøkonomisk analyse af vedvarende ammoniakproduktion i Danmark
+ar: التحليل التقني الاقتصادي لإنتاج الأمونيا المتجددة في الدنمارك
+
+en: MILP planning of a stand-alone microgrid with fuel cells
+da: MILP-planlægning af et selvstændigt mikronet med brændselsceller
+ar: تخطيط MILP لشبكة صغيرة مستقلة مع خلايا وقود
+
+en: Ohmic overpotential model for PEM electrolyzers
+da: Model af det ohmske overpotentiale i PEM-elektrolysører
+ar: نموذج فرط الجهد الأومي للمحلّلات الكهربائية PEM
+
+en: CO adsorption on CuCl/Y: isotherms, thermodynamics and PSA
+da: CO-adsorption på CuCl/Y: isotermer, termodynamik og PSA
+ar: امتزاز CO على CuCl/Y: متساويات الحرارة والديناميكا الحرارية وPSA
+
+en: Adsorption column dynamics for dehydration and purification
+da: Dynamik i en adsorptionskolonne til tørring og rensning
+ar: ديناميكية عمود امتزاز للتجفيف والتنقية
+
+en: Activated Sludge Model No. 1 (ASM1) for wastewater treatment
+da: Activated Sludge Model No. 1 (ASM1) til spildevandsrensning
+ar: نموذج الحمأة المنشطة رقم 1 (ASM1) لمعالجة مياه الصرف
+
+en: Electrolyzer cell stack model with membrane degradation
+da: Model af en elektrolysestak med nedbrydning af membranen
+ar: نموذج مكدس محلّل كهربائي مع تدهور الغشاء
+
+en: PEM fuel cell temperature simulator
+da: Temperatursimulator for PEM-brændselsceller
+ar: محاكي درجة حرارة خلية الوقود PEM
+
+en: PEM fuel cell model with real-gas Nernst voltage and water management
+da: Model af en PEM-brændselscelle med Nernst-spænding for reelle gasser og vandstyring
+ar: نموذج خلية وقود PEM بجهد نرنست للغاز الحقيقي وإدارة الماء
+
+en: CO/CO₂ separation with a CuCl₂-modified adsorbent in Aspen Adsorption
+da: Adskillelse af CO/CO₂ med en CuCl₂-modificeret adsorbent i Aspen Adsorption
+ar: فصل CO/CO₂ بمادة مازّة معدّلة بـ CuCl₂ في Aspen Adsorption
+
+en: Electrolyzer simulation in Python with degradation and two-phase flow
+da: Simulering af en elektrolysør i Python med nedbrydning og tofasestrømning
+ar: محاكاة محلّل كهربائي بلغة Python مع التدهور والجريان ثنائي الطور
+
+en: Hydrogen leakage simulation with Monte Carlo risk assessment
+da: Simulering af brintlækage med risikovurdering ved Monte Carlo
+ar: محاكاة تسرّب الهيدروجين مع تقييم المخاطر بطريقة مونت كارلو
+
+en: Levelized cost of CO₂ capture: model and sensitivity analysis
+da: Udjævnet omkostning ved CO₂-fangst: model og følsomhedsanalyse
+ar: التكلفة المستوية لاحتجاز CO₂: نموذج وتحليل الحساسية
+
+en: Two-phase flow of CO₂ and MEA in a microchannel
+da: Tofasestrømning af CO₂ og MEA i en mikrokanal
+ar: جريان ثنائي الطور لـ CO₂ وMEA في قناة دقيقة
+
+en: Carbon capture and electrolysis for sustainable syngas and methanol
+da: CO₂-fangst og elektrolyse til bæredygtig syntesegas og methanol
+ar: احتجاز الكربون والتحليل الكهربائي لغاز اصطناع وميثانول مستدامين
+
+en: Plastic gasification reactor in COMSOL Multiphysics
+da: Reaktor til forgasning af plast i COMSOL Multiphysics
+ar: مفاعل تغويز البلاستيك في COMSOL Multiphysics
+
+en: Waste plastic gasification coupled with MIDREX ironmaking
+da: Forgasning af plastaffald koblet med jernfremstilling efter MIDREX
+ar: تغويز نفايات البلاستيك مقترنًا بصناعة الحديد بطريقة MIDREX
+
+en: 2D mass transfer of CO₂ into a supported ionic liquid, as data for deep learning
+da: 2D-stofoverførsel af CO₂ til en ionisk væske på bærer, som data til dyb læring
+ar: انتقال الكتلة ثنائي الأبعاد لـ CO₂ إلى سائل أيوني مدعّم، كبيانات للتعلّم العميق
+
+en: 2D heat transfer simulation of an A100 GPU microchip
+da: 2D-simulering af varmeoverførsel i en A100-GPU-mikrochip
+ar: محاكاة انتقال الحرارة ثنائية الأبعاد لشريحة المعالج الرسومي A100
+
+en: Python reactor simulator for multi-component fuel oxidation
+da: Reaktorsimulator i Python til oxidation af brændsler med flere komponenter
+ar: محاكي مفاعل بلغة Python لأكسدة الوقود متعدد المكوّنات
+
+en: PEM electrolyzer dataset of 5,000 points with MLP, LSTM and multi-task models
+da: Datasæt for PEM-elektrolysører med 5,000 punkter og MLP-, LSTM- og multitask-modeller
+ar: مجموعة بيانات لمحلّل كهربائي PEM من 5,000 نقطة مع نماذج MLP وLSTM ومتعددة المهام
+
+en: Aspen Plus model of electrolysis, ammonia decomposition and a fuel cell
+da: Aspen Plus-model af elektrolyse, ammoniakspaltning og en brændselscelle
+ar: نموذج Aspen Plus للتحليل الكهربائي وتفكيك الأمونيا وخلية وقود
+
+en: Steel production with green hydrogen and biomass
+da: Stålproduktion med grøn brint og biomasse
+ar: إنتاج الفولاذ بالهيدروجين الأخضر والكتلة الحيوية
+
+en: 3D water electrolyzer in COMSOL with a surrogate model and a deep neural network
+da: 3D-model af en vandelektrolysør i COMSOL med en surrogatmodel og et dybt neuralt netværk
+ar: محلّل كهربائي للماء ثلاثي الأبعاد في COMSOL مع نموذج بديل وشبكة عصبية عميقة
+
+en: Plastic pyrolysis reactor in COMSOL with a deep neural network
+da: Reaktor til pyrolyse af plast i COMSOL med et dybt neuralt netværk
+ar: مفاعل الانحلال الحراري للبلاستيك في COMSOL مع شبكة عصبية عميقة
+
+en: MXene and polyaniline supercapacitor model in COMSOL
+da: Model af en superkondensator med MXene og polyanilin i COMSOL
+ar: نموذج مكثّف فائق من MXene والبولي أنيلين في COMSOL
+
+en: Ethylbenzene production with a heat-integrated column and side reactors
+da: Produktion af ethylbenzen med en varmeintegreret kolonne og sidereaktorer
+ar: إنتاج إيثيل البنزين بعمود متكامل حراريًا ومفاعلات جانبية
+
+en: Python code for separation vessel design
+da: Python-kode til dimensionering af separationsbeholdere
+ar: شيفرة Python لتصميم أوعية الفصل
+
+en: Lignocellulose hydrolysis in Aspen HYSYS
+da: Hydrolyse af lignocellulose i Aspen HYSYS
+ar: التحلل المائي للسليلوز الخشبي (اللجنوسليلوز) في Aspen HYSYS
+
+en: Packed bed tower with CO₂ flow in COMSOL Multiphysics
+da: Pakket kolonne med CO₂-strømning i COMSOL Multiphysics
+ar: برج محشو مع جريان CO₂ في COMSOL Multiphysics
+
+en: CO₂ equilibrium in an amine capture system, in Python
+da: CO₂-ligevægt i et aminbaseret fangstsystem, i Python
+ar: اتزان CO₂ في نظام احتجاز بالأمينات، بلغة Python
+
+en: CFD of a 3D heat exchanger in ANSYS Fluent
+da: CFD af en 3D-varmeveksler i ANSYS Fluent
+ar: ديناميكا الموائع الحسابية لمبادل حراري ثلاثي الأبعاد في ANSYS Fluent
+
+en: Solar concentration reactor for CO₂ decomposition in ANSYS Fluent
+da: Solkoncentrerende reaktor til spaltning af CO₂ i ANSYS Fluent
+ar: مفاعل بتركيز الشمس لتفكيك CO₂ في ANSYS Fluent
+
+en: Feasibility study of an ethylene plant with COMFAR
+da: Forundersøgelse af et ethylenanlæg med COMFAR
+ar: دراسة جدوى لمصنع إيثيلين ببرنامج COMFAR
+
+en: Graphite box for a solar reactor, designed in SolidWorks
+da: Grafitboks til en solreaktor, designet i SolidWorks
+ar: صندوق غرافيت لمفاعل شمسي، مصمم في SolidWorks
+
+en: Heat pipe analysis in ANSYS Fluent: a two-case study
+da: Analyse af et varmerør i ANSYS Fluent: to tilfælde
+ar: تحليل أنبوب حراري في ANSYS Fluent: دراسة حالتين
+
+en: CO₂ capture with ionic liquid-boosted MEA: Aspen Plus simulation and deep learning
+da: CO₂-fangst med MEA forstærket med ionisk væske: Aspen Plus-simulering og dyb læring
+ar: احتجاز CO₂ بمحلول MEA معزز بسائل أيوني: محاكاة Aspen Plus وتعلّم عميق
+
+en: Vacuum distillation of lactic and pyruvic acids in Aspen Plus
+da: Vakuumdestillation af mælkesyre og pyrodruesyre i Aspen Plus
+ar: التقطير الفراغي لحمضي اللاكتيك والبيروفيك في Aspen Plus
+
+en: CO₂ absorption by amines (MEA, MDEA, PZ) in Aspen HYSYS
+da: Absorption af CO₂ i aminer (MEA, MDEA, PZ) i Aspen HYSYS
+ar: امتصاص CO₂ بالأمينات (MEA وMDEA وPZ) في Aspen HYSYS
+
+en: Aniline from phenol and ammonia in Aspen Plus
+da: Anilin fra phenol og ammoniak i Aspen Plus
+ar: الأنيلين من الفينول والأمونيا في Aspen Plus
+
+en: Biomass combustion with gasification of the remnant ash
+da: Forbrænding af biomasse med forgasning af restasken
+ar: احتراق الكتلة الحيوية مع تغويز الرماد المتبقي
+
+en: Phase change materials at a reactor outlet, modelled in COMSOL
+da: Faseskiftende materialer ved en reaktors udløb, modelleret i COMSOL
+ar: مواد متغيرة الطور عند مخرج مفاعل، نمذجة في COMSOL
+
+en: Grey water treatment analysis with the ASM1 model in MATLAB
+da: Analyse af gråvandsrensning med ASM1-modellen i MATLAB
+ar: تحليل معالجة المياه الرمادية بنموذج ASM1 في MATLAB
+
+en: Autothermal reforming with carbon capture in Aspen HYSYS
+da: Autoterm reformering med CO₂-fangst i Aspen HYSYS
+ar: إعادة التشكيل الذاتي الحرارة مع احتجاز الكربون في Aspen HYSYS
+
+en: Compressor power and CAPEX estimate in Python
+da: Estimat af kompressoreffekt og CAPEX i Python
+ar: تقدير قدرة الضاغط وتكلفته الرأسمالية (CAPEX) بلغة Python
+
+en: Drift–diffusion plasma model with WENO5 in MATLAB
+da: Drift-diffusionsmodel af plasma med WENO5 i MATLAB
+ar: نموذج الانجراف والانتشار للبلازما بطريقة WENO5 في MATLAB
+
+en: Lid-driven cavity flow in MATLAB
+da: Strømning i et hulrum med bevægeligt låg i MATLAB
+ar: الجريان في تجويف ذي غطاء متحرك في MATLAB
+
+en: CO₂ decomposition in dielectric barrier discharge plasma reactors
+da: Spaltning af CO₂ i plasmareaktorer med dielektrisk barriereudladning
+ar: تفكيك CO₂ في مفاعلات بلازما التفريغ بحاجز عازل
+
+en: Solving a mass transfer equation with a physics-informed neural network (PINN)
+da: Løsning af en stofoverførselsligning med et fysikinformeret neuralt netværk (PINN)
+ar: حل معادلة انتقال الكتلة بشبكة عصبية مستنيرة بالفيزياء (PINN)
+
+en: Publications and code · Mohammadreza Jahanbakhsh
+da: Publikationer og kode · Mohammadreza Jahanbakhsh
+ar: المنشورات والشيفرات · Mohammadreza Jahanbakhsh
+
+en: Publications and code
+da: Publikationer og kode
+ar: المنشورات والشيفرات
+
+en: Journal articles, SSRN preprints and open-source code. Author lists and DOIs from Crossref.
+da: Tidsskriftsartikler, preprints på SSRN og kode med åben kildekode. Forfatterlister og DOI'er fra Crossref.
+ar: مقالات علمية ونسخ أولية على SSRN وشيفرات مفتوحة المصدر. قوائم المؤلفين ومعرّفات DOI من Crossref.
+
+en: Journal articles
+da: Tidsskriftsartikler
+ar: المقالات العلمية
+
+en: Preprints and reviews (SSRN)
+da: Preprints og oversigtsartikler (SSRN)
+ar: نسخ أولية ومراجعات (SSRN)
+
+en: Models and calculators you can run here
+da: Modeller og beregnere, du kan køre her
+ar: نماذج وحاسبات يمكنك تشغيلها هنا
+
+en: 21 calculators, models and charts run in your browser, from my codes and from published models and data. Each names its sources, and 12 show in numbers how they were checked.
+da: 21 beregnere, modeller og diagrammer, som kører i din browser, fra mine koder og fra offentliggjorte modeller og data. Hver nævner sine kilder, og 12 viser i tal, hvordan de er kontrolleret.
+ar: 21 من الحاسبات والنماذج والرسوم البيانية تعمل في متصفحك، من شيفراتي ومن نماذج وبيانات منشورة. تذكر كل منها مصادرها، ومنها 12 تبيّن بالأرقام كيف جرى التحقق منها.
+
+en: To run on your own computer: <1>Best operating point of an alkylation unit</1> (Python, {d1}, corrected {d2}). It solves test problem 114 of <2>Hock and Schittkowski (1981)</2> and finds the published optimum, 1,768.81 dollars per day. My first version left out the equation for the acid strength.
+da: Til at køre på din egen computer: <1>Bedste driftspunkt for et alkyleringsanlæg</1> (Python, {d1}, rettet {d2}). Den løser testproblem 114 af <2>Hock og Schittkowski (1981)</2> og finder det offentliggjorte optimum, 1,768.81 dollar pr. dag. Min første version udelod ligningen for syrens styrke.
+ar: للتشغيل على حاسوبك: <1>أفضل نقطة تشغيل لوحدة ألكلة</1> (Python، {d1}، صُحّحت {d2}). تحل مسألة الاختبار 114 من <2>Hock and Schittkowski (1981)</2> وتجد الحل الأمثل المنشور، 1,768.81 دولارًا في اليوم. وكانت نسختي الأولى قد أغفلت معادلة قوة الحمض.
+
+en: Open-source code
+da: Kode med åben kildekode
+ar: شيفرات مفتوحة المصدر
+
+en: Journal articles, SSRN preprints and open-source code by Mohammadreza Jahanbakhsh. Author lists and DOIs from Crossref.
+da: Tidsskriftsartikler, preprints på SSRN og kode med åben kildekode af Mohammadreza Jahanbakhsh. Forfatterlister og DOI'er fra Crossref.
+ar: مقالات علمية ونسخ أولية على SSRN وشيفرات مفتوحة المصدر من Mohammadreza Jahanbakhsh. قوائم المؤلفين ومعرّفات DOI من Crossref.
+
+en: Publications and code: illustrations of four journal articles and one preprint
+da: Publikationer og kode: illustrationer af fire tidsskriftsartikler og et preprint
+ar: المنشورات والشيفرات: رسوم توضيحية لأربع مقالات علمية ونسخة أولية واحدة
+
+en: Publications by Mohammadreza Jahanbakhsh
+da: Publikationer af Mohammadreza Jahanbakhsh
+ar: منشورات Mohammadreza Jahanbakhsh
+
+en: Plasma-Driven Carbon dioxide-to-Methanol via Non-thermal Plasma Reverse Water Gas Shift Reactor with Heat Recovery: A 4E Assessment of an Integrated Cogeneration System
+da: =
+ar: =
+
+en: Modeling and machine learning driven optimization of performance of CeO2–TiC-enhanced Nafion membranes in PEMFC
+da: =
+ar: =
+
+en: Thermoeconomic evaluation of a geothermal-driven polygeneration system with PEM electrolysis and non-thermal plasma ammonia synthesis
+da: =
+ar: =
+
+en: Co-production of hydrogen, power, and liquid carbon dioxide in an integrated methane partial oxidation plant with zero-direct-emission: Thermodynamic and economic assessment
+da: =
+ar: =
+
+en: Development, simulation, and 4E assessment of a next-generation sorption-enhanced chemical looping system for hydrogen production from hybrid fossil–bio resources
+da: =
+ar: =
+
+en: 4E analysis of a new poly-generation system based on cryogenic biogas upgrading (CBU) with LNG cold energy and near zero emission methanol generation
+da: =
+ar: =
+
+en: Polyurethane foam: A novel support for metal oxide packing used in the non-thermal plasma decomposition of CO2
+da: =
+ar: =
+
+en: Low-Temperature CO2 Splitting in a Noncatalytic Dielectric-Barrier Discharge Plasma: Effect of Operational Parameters with a New Strategy of Experimentation
+da: =
+ar: =
+
+en: When Cheap Electricity Is No Longer Cheap: A Market-depth Test for Price-taking Electricity Optimization
+da: =
+ar: =
+
+en: Physics-Informed Machine Learning for CO₂ Loading in Aqueous Amines and Adsorption on Amine-Impregnated Solids
+da: =
+ar: =
+
+en: Advances in Fuel Cell Stack Level Correlations and Formulations: A Review of Recent Research
+da: =
+ar: =
+
+en: Consequence Analysis of a Hydrogen Tank Explosion
+da: =
+ar: =
+
+en: Vapor-Liquid Equilibrium Modeling: A Comparative Study Using NRTL, Wilson, and UNIFAC Models
+da: =
+ar: =
+
+en: Optimal Renewable Energy System for e-Methanol Production: A Case Study for Denmark
+da: =
+ar: =
+
+en: Techno-Economic Analysis of Renewable Energy-Powered Ammonia Production
+da: =
+ar: =
+
+en: A Cutting-Edge Approach: Leveraging Deep Learning Sequence Model for Simultaneous CO2 In-Situ Utilization in a Highly Efficient Hydrogen Generation Novel Process
+da: =
+ar: =
+
+en: Contact · Mohammadreza Jahanbakhsh
+da: Kontakt · Mohammadreza Jahanbakhsh
+ar: تواصل · Mohammadreza Jahanbakhsh
+
+en: Sønderborg
+da: Sønderborg
+ar: سوندربورغ
+
+en: Let’s connect
+da: Kontakt mig
+ar: لنتواصل
+
+en: Based in Sønderborg, Denmark. Reach me through any of these profiles or on WhatsApp.
+da: Jeg holder til i Sønderborg i Danmark. Skriv til mig gennem en af profilerne eller på WhatsApp.
+ar: أقيم في سوندربورغ في الدنمارك. تواصل معي عبر أي من هذه الملفات الشخصية أو عبر WhatsApp.
+
+en: Relief: SRTM and GMTED2010 (U.S. Geological Survey), EU-DEM layers (produced using Copernicus data and information funded by the European Union) and ETOPO1 (NOAA), heights exaggerated 45 times. Coastlines: Natural Earth.
+da: Relief: SRTM og GMTED2010 (U.S. Geological Survey), EU-DEM-lag (fremstillet med data og oplysninger fra Copernicus, finansieret af Den Europæiske Union) og ETOPO1 (NOAA), højder overdrevet 45 gange. Kystlinjer: Natural Earth.
+ar: التضاريس: SRTM وGMTED2010 (U.S. Geological Survey)، وطبقات EU-DEM (أُنتجت باستخدام بيانات ومعلومات Copernicus الممولة من الاتحاد الأوروبي)، وETOPO1 (NOAA)، والارتفاعات مبالغ فيها 45 مرة. خطوط الساحل: Natural Earth.
+
+en: Relief map of Denmark with a pin at Sønderborg
+da: Reliefkort over Danmark med en nål ved Sønderborg
+ar: خريطة تضاريس للدنمارك مع دبوس عند سوندربورغ
+
+en: Contact Mohammadreza Jahanbakhsh through LinkedIn, Google Scholar, ORCID, ResearchGate, GitHub or WhatsApp. Based in Sønderborg, Denmark.
+da: Kontakt Mohammadreza Jahanbakhsh gennem LinkedIn, Google Scholar, ORCID, ResearchGate, GitHub eller WhatsApp. Sted: Sønderborg, Danmark.
+ar: تواصل مع Mohammadreza Jahanbakhsh عبر LinkedIn أو Google Scholar أو ORCID أو ResearchGate أو GitHub أو WhatsApp. المقر: سوندربورغ، الدنمارك.
+
+en: Contact Mohammadreza Jahanbakhsh
+da: Kontakt Mohammadreza Jahanbakhsh
+ar: تواصل مع Mohammadreza Jahanbakhsh
+
+en: Page not found · Mohammadreza Jahanbakhsh
+da: Siden blev ikke fundet · Mohammadreza Jahanbakhsh
+ar: الصفحة غير موجودة · Mohammadreza Jahanbakhsh
+
+en: Page not found
+da: Siden blev ikke fundet
+ar: الصفحة غير موجودة
+
+en: This page does not exist. <1>Go to the home page</1>.
+da: Denne side findes ikke. <1>Gå til forsiden</1>.
+ar: هذه الصفحة غير موجودة. <1>انتقل إلى الصفحة الرئيسية</1>.
+
+en: Illustration: a pipe run with its middle piece missing
+da: Illustration: et rørstykke, hvor midterstykket mangler
+ar: رسم توضيحي: خط أنابيب ينقصه الجزء الأوسط
+
+en: Posts on plasma, hydrogen and CO2 research · Mohammadreza Jahanbakhsh
+da: Indlæg om plasma, brint og CO2 · Mohammadreza Jahanbakhsh
+ar: تدوينات عن أبحاث البلازما والهيدروجين وCO2 · Mohammadreza Jahanbakhsh
+
+en: Posts
+da: Indlæg
+ar: التدوينات
+
+en: Short posts on my papers, preprints, code and reactor designs. Every number comes from the paper, code or design file listed under Sources.
+da: Korte indlæg om mine artikler, preprints, koder og reaktordesign. Hvert tal kommer fra den artikel, kode eller designfil, der står under Kilder.
+ar: تدوينات قصيرة عن أوراقي ونسخي الأولية وشيفراتي وتصاميم مفاعلاتي. كل رقم مأخوذ من الورقة أو الشيفرة أو ملف التصميم المذكور تحت المصادر.
+
+en: All <1>9</1>
+da: Alle <1>9</1>
+ar: الكل <1>9</1>
+
+en: Journal articles <1>3</1>
+da: Tidsskriftsartikler <1>3</1>
+ar: المقالات العلمية <1>3</1>
+
+en: Preprints <1>2</1>
+da: Preprints <1>2</1>
+ar: النسخ الأولية <1>2</1>
+
+en: Code <1>2</1>
+da: Kode <1>2</1>
+ar: الشيفرات <1>2</1>
+
+en: CAD designs <1>2</1>
+da: CAD-design <1>2</1>
+ar: تصاميم CAD <1>2</1>
+
+en: CAD design · <1>{d1}</1>
+da: CAD-design · <1>{d1}</1>
+ar: تصميم CAD · <1>{d1}</1>
+
+en: Three passes in one vessel: a microwave catalytic reactor concept
+da: Tre passager i én beholder: et koncept for en katalytisk mikrobølgereaktor
+ar: ثلاثة ممرات في وعاء واحد: مفهوم مفاعل ميكروويف تحفيزي
+
+en: My own concept design, rev 2.0: the gas rises through a quartz microwave plasma tube, turns down through a sealed annular catalyst bed, then rises through an outer annulus cooled by a jacket.
+da: Mit eget konceptdesign, rev. 2.0: gassen stiger op gennem et kvartsrør med mikrobølgeplasma, vender ned gennem et tætnet ringformet katalysatorleje og stiger så op gennem en ydre ringspalte, der køles af en kappe.
+ar: تصميم مفهومي خاص بي، المراجعة 2.0: يصعد الغاز عبر أنبوب كوارتز فيه بلازما ميكروويف، ثم ينعطف نزولًا عبر طبقة محفّز حلقية محكمة، ثم يصعد عبر حلقة خارجية يبرّدها غلاف تبريد.
+
+en: Machine-learning optimization of CeO2–TiC-enhanced Nafion membranes for PEM fuel cells
+da: Optimering af CeO2–TiC-forstærkede Nafion-membraner til PEM-brændselsceller med maskinlæring
+ar: أمثلة أغشية Nafion المعززة بـ CeO2–TiC لخلايا الوقود PEM بتعلّم الآلة
+
+en: Our paper in the International Journal of Hydrogen Energy combines a semi-empirical model with a DNN-embedded MILP optimization framework for CeO2–TiC/Nafion membranes in PEM fuel cells.
+da: Vores artikel i International Journal of Hydrogen Energy kombinerer en semiempirisk model med en DNN-indlejret MILP-optimering af CeO2–TiC/Nafion-membraner i PEM-brændselsceller.
+ar: ورقتنا في International Journal of Hydrogen Energy تجمع بين نموذج شبه تجريبي وإطار أمثلة MILP مدمج بشبكة DNN لأغشية CeO2–TiC/Nafion في خلايا الوقود PEM.
+
+en: Plasma H₂ Parameter Toolkit: from operating points to electron kinetics
+da: Plasma H₂ Parameter Toolkit: fra driftspunkter til elektronkinetik
+ar: أداة Plasma H₂ Parameter Toolkit: من نقاط التشغيل إلى حركية الإلكترونات
+
+en: My open-source Python workflow (MIT licence) connects measured plasma operating conditions to electron-kinetic quantities calculated with BOLSIG+ and LXCat cross sections.
+da: Mit Python-arbejdsforløb med åben kildekode (MIT-licens) forbinder målte driftsbetingelser for plasma med elektronkinetiske størrelser beregnet med BOLSIG+ og tværsnit fra LXCat.
+ar: سير عمل مفتوح المصدر بلغة Python (رخصة MIT) يربط ظروف تشغيل البلازما المقيسة بكميات حركية الإلكترونات المحسوبة ببرنامج BOLSIG+ ومقاطع LXCat العرضية.
+
+en: When cheap electricity is no longer cheap: a market-depth test
+da: Når billig strøm ikke længere er billig: en test af markedets dybde
+ar: حين لا تعود الكهرباء الرخيصة رخيصة: اختبار لعمق السوق
+
+en: My SSRN preprint tests the price-taker assumption behind many electricity-scheduling optimizations: what happens when a MWh-scale buyer’s own order moves the day-ahead auction price?
+da: Mit preprint på SSRN afprøver antagelsen om at være pristager, som ligger bag mange optimeringer af elforbrug: hvad sker der, når en køber i MWh-skala med sin egen ordre flytter prisen på day-ahead-auktionen?
+ar: تختبر نسختي الأولية على SSRN افتراض متلقّي السعر الذي تقوم عليه كثير من أمثلات جدولة الكهرباء: ماذا يحدث حين يحرّك أمر الشراء نفسه لمشترٍ بحجم MWh سعر مزاد اليوم التالي؟
+
+en: 18 cells, 36 gas gaps: a 2003 DBD reactor rebuilt in CAD
+da: 18 celler, 36 gasspalter: en DBD-reaktor fra 2003 genopbygget i CAD
+ar: 18 خلية و36 فجوة غاز: إعادة بناء مفاعل DBD من عام 2003 في CAD
+
+en: Revision 2 of my CAD reconstruction of the DBD reactor described by Francke, Rudolph and Miessner (2003): 175 parts, 18 dielectric barriers, 17 internal electrodes and 36 gas gaps of 2 mm.
+da: Revision 2 af min CAD-rekonstruktion af den DBD-reaktor, som Francke, Rudolph og Miessner (2003) beskrev: 175 dele, 18 dielektriske barrierer, 17 indre elektroder og 36 gasspalter på 2 mm.
+ar: المراجعة 2 من إعادة بنائي بنظام CAD لمفاعل DBD الذي وصفه Francke وRudolph وMiessner (2003): 175 قطعة، و18 حاجزًا عازلًا، و17 قطبًا داخليًا، و36 فجوة غاز بعرض 2 mm.
+
+en: Plasma-driven CO2-to-methanol with heat recovery: a 4E assessment
+da: Plasmadrevet CO2 til methanol med varmegenvinding: en 4E-vurdering
+ar: تحويل CO2 إلى ميثانول بالبلازما مع استرجاع الحرارة: تقييم 4E
+
+en: Our paper in Energy Conversion and Management assesses a cogeneration system built around a non-thermal plasma reverse water gas shift reactor with heat recovery, on energy, exergy, economic and environmental (4E) criteria.
+da: Vores artikel i Energy Conversion and Management vurderer et kraftvarmesystem bygget op om en reaktor til omvendt vandgas-skift i ikke-termisk plasma med varmegenvinding, efter energi, exergi, økonomi og miljø (4E).
+ar: ورقتنا في Energy Conversion and Management تقيّم نظام توليد مشترك مبنيًا حول مفاعل بلازما غير حرارية لتفاعل انزياح ماء-غاز العكسي مع استرجاع الحرارة، وفق معايير الطاقة والإكسيرجي والاقتصاد والبيئة (4E).
+
+en: Lines under “The math” are arithmetic on the numbers and formulas in the sources. Follow new posts with the <1>Atom feed</1>.
+da: Linjerne under “Regnestykket” er udregninger på tallene og formlerne i kilderne. Følg nye indlæg med <1>Atom-feedet</1>.
+ar: الأسطر تحت “الحساب” عمليات حسابية على الأرقام والصيغ الواردة في المصادر. تابع التدوينات الجديدة عبر <1>خلاصة Atom</1>.
+
+en: Filter by type
+da: Filtrer efter type
+ar: الترشيح حسب النوع
+
+en: Posts by Mohammadreza Jahanbakhsh on papers, preprints, open-source code and reactor designs in plasma, hydrogen and CO2 research. Every number comes from the sources listed in the post.
+da: Indlæg af Mohammadreza Jahanbakhsh om artikler, preprints, kode med åben kildekode og reaktordesign inden for plasma, brint og CO2. Hvert tal kommer fra kilderne i indlægget.
+ar: تدوينات Mohammadreza Jahanbakhsh عن الأوراق والنسخ الأولية والشيفرات المفتوحة وتصاميم المفاعلات في أبحاث البلازما والهيدروجين وCO2. كل رقم مأخوذ من المصادر المذكورة في التدوينة.
+
+en: Posts: the pictures of four posts
+da: Indlæg: billederne fra fire indlæg
+ar: التدوينات: صور أربع تدوينات
+
+en: CAD lab · Reactor designs in 3D · Mohammadreza Jahanbakhsh
+da: CAD-lab · Reaktordesign i 3D · Mohammadreza Jahanbakhsh
+ar: مختبر CAD · تصاميم مفاعلات 3D · Mohammadreza Jahanbakhsh
+
+en: Interactive CAD of plasma and microwave reactor designs, converted from the original STEP assemblies with their part names and colours. Reconstructions of published reactors are credited to their source papers.
+da: Interaktiv CAD af design til plasma- og mikrobølgereaktorer, konverteret fra de originale STEP-samlinger med deres delnavne og farver. Rekonstruktioner af offentliggjorte reaktorer krediteres deres kildeartikler.
+ar: نماذج CAD تفاعلية لتصاميم مفاعلات البلازما والميكروويف، محوّلة من تجميعات STEP الأصلية بأسماء قطعها وألوانها. تُنسب إعادات بناء المفاعلات المنشورة إلى أوراقها الأصلية.
+
+en: 2.45 GHz microwave CO2 plasma torch with O2 membrane<1>1120 × 610 × 715 mm</1>
+da: Mikrobølgeplasmabrænder på 2.45 GHz til CO2 med O2-membran<1>1120 × 610 × 715 mm</1>
+ar: شعلة بلازما CO2 بالميكروويف 2.45 GHz مع غشاء O2<1>1120 × 610 × 715 mm</1>
+
+en: Three-pass microwave catalytic reactor, rev 2.0<1>418 × 253 × 590 mm</1>
+da: Katalytisk mikrobølgereaktor med tre passager, rev. 2.0<1>418 × 253 × 590 mm</1>
+ar: مفاعل ميكروويف تحفيزي بثلاثة ممرات، المراجعة 2.0<1>418 × 253 × 590 mm</1>
+
+en: 18-cell DBD discharge module, Rev 2<1>160 × 381.25 × 245 mm</1>
+da: DBD-udladningsmodul med 18 celler, rev. 2<1>160 × 381.25 × 245 mm</1>
+ar: وحدة تفريغ DBD من 18 خلية، المراجعة 2<1>160 × 381.25 × 245 mm</1>
+
+en: MRGAP five-node gliding arc plasmatron<1>490.8 × 190 × 208 mm</1>
+da: MRGAP-plasmatron med fem knudepunkter og glidende lysbue<1>490.8 × 190 × 208 mm</1>
+ar: بلازماترون القوس المنزلق MRGAP بخمس عقد<1>490.8 × 190 × 208 mm</1>
+
+en: 1 L/min planar CO2 reactor, first layout<1>198 × 198 × 286 mm</1>
+da: Plan CO2-reaktor til 1 L/min, første layout<1>198 × 198 × 286 mm</1>
+ar: مفاعل CO2 مستوٍ بتدفق 1 L/min، المخطط الأول<1>198 × 198 × 286 mm</1>
+
+en: 1 L/min planar gliding arc reactor, Rev B<1>170 × 100 × 283 mm</1>
+da: Plan reaktor med glidende lysbue til 1 L/min, rev. B<1>170 × 100 × 283 mm</1>
+ar: مفاعل قوس منزلق مستوٍ بتدفق 1 L/min، المراجعة B<1>170 × 100 × 283 mm</1>
+
+en: Tubular DBD reactor with slim threaded gas ports
+da: Rørformet DBD-reaktor med slanke gasstudse med gevind
+ar: مفاعل DBD أنبوبي بمنافذ غاز ملولبة رفيعة
+
+en: Reverse-vortex gliding arc head<1>55 × 48 × 43.1 mm</1>
+da: Hoved til glidende lysbue med omvendt hvirvel<1>55 × 48 × 43.1 mm</1>
+ar: رأس قوس منزلق بدوّامة عكسية<1>55 × 48 × 43.1 mm</1>
+
+en: Models are converted from STEP with Open CASCADE and compressed for the web. Part names and colours come from the CAD; parts without a colour in the STEP get a neutral display colour. The pictures are renderings of these models: the cut faces are orange, materials are chosen for display.
+da: Modellerne er konverteret fra STEP med Open CASCADE og komprimeret til nettet. Delnavne og farver kommer fra CAD-filerne; dele uden farve i STEP får en neutral visningsfarve. Billederne er renderinger af disse modeller: snitfladerne er orange, materialerne er valgt til visningen.
+ar: النماذج محوّلة من STEP ببرنامج Open CASCADE ومضغوطة للويب. أسماء القطع وألوانها من ملفات CAD؛ والقطع التي لا لون لها في STEP تأخذ لون عرض محايدًا. الصور تصيير لهذه النماذج: أسطح القطع برتقالية، والمواد مختارة للعرض.
+
+en: The eight designs at the same scale
+da: De otte design i samme skala
+ar: التصاميم الثمانية بالمقياس نفسه
+
+en: Rendering of the eight reactor CAD designs, side by side at the same scale
+da: Rendering af de otte CAD-design af reaktorer, side om side i samme skala
+ar: تصيير لتصاميم CAD الثمانية للمفاعلات جنبًا إلى جنب بالمقياس نفسه
+
+en: The designs in the picture, from left to right
+da: Designene på billedet, fra venstre mod højre
+ar: التصاميم في الصورة، من اليسار إلى اليمين
+
+en: Filter by reactor type
+da: Filtrer efter reaktortype
+ar: الترشيح حسب نوع المفاعل
+
+en: Interactive CAD of plasma and microwave reactor designs by Mohammadreza Jahanbakhsh: DBD, gliding arc and microwave reactors, converted from the original STEP assemblies.
+da: Interaktiv CAD af design til plasma- og mikrobølgereaktorer af Mohammadreza Jahanbakhsh: reaktorer med DBD, glidende lysbue og mikrobølger, konverteret fra de originale STEP-samlinger.
+ar: نماذج CAD تفاعلية لتصاميم مفاعلات البلازما والميكروويف من Mohammadreza Jahanbakhsh: مفاعلات DBD والقوس المنزلق والميكروويف، محوّلة من تجميعات STEP الأصلية.
+
+en: CAD lab: rendering of the eight reactor CAD designs, side by side at the same scale
+da: CAD-lab: rendering af de otte CAD-design af reaktorer, side om side i samme skala
+ar: مختبر CAD: تصيير لتصاميم CAD الثمانية للمفاعلات جنبًا إلى جنب بالمقياس نفسه
+
+en: CAD lab: reactor designs in 3D
+da: CAD-lab: reaktordesign i 3D
+ar: مختبر CAD: تصاميم مفاعلات 3D
+
+en: 18-cell DBD discharge module, Rev 2
+da: DBD-udladningsmodul med 18 celler, rev. 2
+ar: وحدة تفريغ DBD من 18 خلية، المراجعة 2
+
+en: MRGAP five-node gliding arc plasmatron
+da: MRGAP-plasmatron med fem knudepunkter og glidende lysbue
+ar: بلازماترون القوس المنزلق MRGAP بخمس عقد
+
+en: 1 L/min planar gliding arc reactor, Rev B
+da: Plan reaktor med glidende lysbue til 1 L/min, rev. B
+ar: مفاعل قوس منزلق مستوٍ بتدفق 1 L/min، المراجعة B
+
+en: 1 L/min planar CO2 reactor, first layout
+da: Plan CO2-reaktor til 1 L/min, første layout
+ar: مفاعل CO2 مستوٍ بتدفق 1 L/min، المخطط الأول
+
+en: Reverse-vortex gliding arc head
+da: Hoved til glidende lysbue med omvendt hvirvel
+ar: رأس قوس منزلق بدوّامة عكسية
+
+en: Three-pass microwave catalytic reactor, rev 2.0
+da: Katalytisk mikrobølgereaktor med tre passager, rev. 2.0
+ar: مفاعل ميكروويف تحفيزي بثلاثة ممرات، المراجعة 2.0
+
+en: 2.45 GHz microwave CO2 plasma torch with O2 membrane
+da: Mikrobølgeplasmabrænder på 2.45 GHz til CO2 med O2-membran
+ar: شعلة بلازما CO2 بالميكروويف 2.45 GHz مع غشاء O2
+
+en: Jan
+da: jan.
+ar: يناير
+
+en: Feb
+da: feb.
+ar: فبراير
+
+en: Mar
+da: marts
+ar: مارس
+
+en: Apr
+da: april
+ar: أبريل
+
+en: May
+da: maj
+ar: مايو
+
+en: Jun
+da: juni
+ar: يونيو
+
+en: Jul
+da: juli
+ar: يوليو
+
+en: Aug
+da: aug.
+ar: أغسطس
+
+en: Sep
+da: sept.
+ar: سبتمبر
+
+en: Oct
+da: okt.
+ar: أكتوبر
+
+en: Nov
+da: nov.
+ar: نوفمبر
+
+en: Dec
+da: dec.
+ar: ديسمبر
+
+en: Explore this plant: cost, sizes and the year
+da: Udforsk anlægget: pris, størrelser og året
+ar: استكشف هذه المحطة: التكلفة والأحجام ومجرى السنة
+
+en: Levelized cost of methanol from hydrogen and CO2, with published costs
+da: Udjævnet omkostning for methanol af brint og CO2, med offentliggjorte omkostninger
+ar: التكلفة المستوية للميثانول من الهيدروجين وCO2، بتكاليف منشورة
+
+en: Gas compression with real-gas equations of state
+da: Gaskompression med tilstandsligninger for reelle gasser
+ar: ضغط الغازات بمعادلات الحالة للغاز الحقيقي
+
+en: Equilibrium of the ammonia synthesis
+da: Ligevægten i ammoniaksyntesen
+ar: اتزان تخليق الأمونيا
+
+en: Levelized cost of ammonia with published costs, step by step
+da: Udjævnet omkostning for ammoniak med offentliggjorte omkostninger, trin for trin
+ar: التكلفة المستوية للأمونيا بتكاليف منشورة، خطوة بخطوة
+
+en: Equilibrium of ammonia cracking
+da: Ligevægten i ammoniakspaltning
+ar: اتزان تكسير الأمونيا
+
+en: Equilibrium of methanol from CO2
+da: Ligevægten for methanol af CO2
+ar: اتزان الميثانول من CO2
+
+en: Equilibrium of CO2 splitting
+da: Ligevægten i spaltning af CO2
+ar: اتزان تفكيك CO2
+
+en: Equilibrium of methane and CO2 reforming
+da: Ligevægten i reformering af methan og CO2
+ar: اتزان إعادة تشكيل الميثان مع CO2
+
+en: Equilibrium of the partial oxidation of methane
+da: Ligevægten i partiel oxidation af methan
+ar: اتزان الأكسدة الجزئية للميثان
+
+en: Equilibrium of steam reforming
+da: Ligevægten i dampreformering
+ar: اتزان إعادة التشكيل بالبخار
+
+en: Tools for this project
+da: Værktøjer til dette projekt
+ar: أدوات لهذا المشروع
+
+en: Illustration
+da: Illustration
+ar: رسم توضيحي
+
+en: Open the calculator {0}
+da: Åbn beregneren {0}
+ar: افتح الحاسبة {0}
+
+en: Run the numbers: {0}
+da: Regn på det: {0}
+ar: احسب الأرقام: {0}
+
+en: Tools
+da: Værktøjer
+ar: الأدوات
+
+en: Game
+da: Spil
+ar: اللعبة
+
+en: Literature
+da: Litteratur
+ar: الأدبيات
+
+en: CAD lab
+da: CAD-lab
+ar: مختبر CAD
+
+en: About
+da: Om mig
+ar: نبذة عني
+
+en: Contact
+da: Kontakt
+ar: تواصل
+
+en: Menu
+da: Menu
+ar: القائمة
+
+en: Switch between light and dark
+da: Skift mellem lys og mørk
+ar: التبديل بين الفاتح والداكن
+
+en: Search (press /)
+da: Søg (tryk på /)
+ar: بحث (اضغط /)
+
+en: Search this website
+da: Søg på dette websted
+ar: ابحث في هذا الموقع
+
+en: Main
+da: Hovedmenu
+ar: القائمة الرئيسية
+
+en: M. Jahanbakhsh
+da: =
+ar: =
+
+en: {0}, home page
+da: {0}, forside
+ar: {0}، الصفحة الرئيسية
+
+en: © {0} {1}. The CAD models are converted from the original STEP assemblies; every other rendered picture is an illustration. Rendered with Blender, live 3D with three.js.
+da: © {0} {1}. CAD-modellerne er konverteret fra de originale STEP-samlinger; alle andre renderede billeder er illustrationer. Renderet med Blender, live 3D med three.js.
+ar: © {0} {1}. نماذج CAD محوّلة من تجميعات STEP الأصلية؛ وكل صورة أخرى مُصيَّرة هي رسم توضيحي. التصيير ببرنامج Blender، والعرض الثلاثي الأبعاد الحي بمكتبة three.js.
+
+en: Footer
+da: Sidefod
+ar: تذييل الصفحة
+
+en: : show the whole picture
+da: : vis hele billedet
+ar: : عرض الصورة كاملة
+
+en: Illustration: {0}
+da: Illustration: {0}
+ar: رسم توضيحي: {0}
+
+en: Rendering of my CAD model, close-up
+da: Rendering af min CAD-model, nærbillede
+ar: تصيير لنموذج CAD من تصميمي، لقطة قريبة
+
+en: Illustration, close-up
+da: Illustration, nærbillede
+ar: رسم توضيحي، لقطة قريبة
+
+en: Rendering of the {0} CAD model
+da: Rendering af CAD-modellen {0}
+ar: تصيير لنموذج CAD: {0}
+
+en: Electrolyzer stack network
+da: Netværk til elektrolysestak
+ar: شبكة مكدس المحلّل الكهربائي
+
+en: Tool: {0}
+da: Værktøj: {0}
+ar: أداة: {0}
+
+en: Calculator: {0}
+da: Beregner: {0}
+ar: حاسبة: {0}
+
+en: Project: {0}
+da: Projekt: {0}
+ar: مشروع: {0}
+
+en: SSRN
+da: =
+ar: =
+
+en: Project page
+da: Projektside
+ar: صفحة المشروع
+
+en: {0} · SSRN preprint ({1})
+da: {0} · SSRN-preprint ({1})
+ar: {0} · نسخة أولية على SSRN ({1})
+
+en: Code · {0} · {1}
+da: Kode · {0} · {1}
+ar: شيفرة · {0} · {1}
+
+en: LinkedIn post{0}
+da: LinkedIn-opslag{0}
+ar: منشور LinkedIn{0}
+
+en: SSRN preprints
+da: Preprints på SSRN
+ar: نسخ أولية على SSRN
+
+en: Code releases
+da: Udgivne koder
+ar: شيفرات منشورة
+
+en: %|×|-year|(?: (?:wt%|°C|times|kg/s|kg/kWh|kg/h|kg|€/MWh|\$/kg|USD/ton|M\$|kJ/kg H₂|kJ/kg|kWh/kg H₂|kWh|kW|MWh|MW|W cm⁻²|mol cm⁻² s⁻¹|L|K|kPa)(?![\w/]))
+da: %|×|-årig|(?: (?:wt%|°C|gange|års|kg/s|kg/kWh|kg/h|kg|€/MWh|\$/kg|USD/ton|M\$|kJ/kg H₂|kJ/kg|kWh/kg H₂|kWh|kW|MWh|MW|W cm⁻²|mol cm⁻² s⁻¹|L|K|kPa)(?![\w/]))
+ar: %|×|(?: (?:wt%|°C|مرات|مرة|سنة|kg/s|kg/kWh|kg/h|kg|€/MWh|\$/kg|USD/ton|M\$|kJ/kg H₂|kJ/kg|kWh/kg H₂|kWh|kW|MWh|MW|W cm⁻²|mol cm⁻² s⁻¹|L|K|kPa)(?![\w/]))
+
+en: Eight stages
+da: Otte trin
+ar: ثماني مراحل
+
+en: Sirjan
+da: Sirjan
+ar: سيرجان
+
+en: Shiraz
+da: Shiraz
+ar: شيراز
+
+en: Isfahan
+da: Isfahan
+ar: أصفهان
+
+en: Istanbul
+da: Istanbul
+ar: إسطنبول
+
+en: Paul Scherrer Institute
+da: Paul Scherrer Institut
+ar: معهد باول شيرر
+
+en: Neutron imaging
+da: Neutronbilleder
+ar: التصوير النيوتروني
+
+en: Exploded view of the {0} CAD model, with its parts named
+da: CAD-modellen {0} skilt ad, med delenes navne
+ar: منظر مفكّك لنموذج CAD: {0}، مع أسماء قطعه
+
+en: {0}<1>Scroll to separate the parts. </1>Names and sizes come from the CAD files and the key dimensions below.
+da: {0}<1>Rul for at skille delene ad. </1>Navne og størrelser kommer fra CAD-filerne og hovedmålene nedenfor.
+ar: {0}<1>مرّر لتفكيك القطع. </1>الأسماء والمقاسات من ملفات CAD ومن الأبعاد الرئيسية أدناه.
+
+en: Taken apart
+da: Skilt ad
+ar: مفكّكًا
+
+en: Velocity / core
+da: Hastighed / kerne
+ar: السرعة / القلب
+
+en: Flow area (mm²)
+da: Strømningsareal (mm²)
+ar: مساحة الجريان (mm²)
+
+en: Section
+da: Snit
+ar: المقطع
+
+en: Show as table
+da: Vis som tabel
+ar: عرض كجدول
+
+en: Velocity / core velocity
+da: Hastighed / kernehastighed
+ar: السرعة / سرعة القلب
+
+en: core = 1.00
+da: kerne = 1.00
+ar: القلب = 1.00
+
+en: Velocity relative to the 68 mm-ID core at equal volumetric flow, from the design’s flow-stream check, in route order. Geometric screening values: real velocities change with temperature, pressure, composition and reaction.
+da: Hastighed i forhold til kernen på 68 mm indvendig diameter ved samme volumenstrøm, fra designets strømningskontrol, i rutens rækkefølge. Geometriske screeningsværdier: de virkelige hastigheder ændrer sig med temperatur, tryk, sammensætning og reaktion.
+ar: السرعة بالنسبة إلى القلب ذي القطر الداخلي 68 mm عند التدفق الحجمي نفسه، من فحص مسار الجريان في التصميم، بترتيب المسار. قيم فرز هندسية: تتغير السرعات الحقيقية مع درجة الحرارة والضغط والتركيب والتفاعل.
+
+en: Nominal flow areas along the gas route
+da: Nominelle strømningsarealer langs gassens vej
+ar: مساحات الجريان الاسمية على طول مسار الغاز
+
+en: {0}: {1} times core velocity, flow area {2} square millimetres
+da: {0}: {1} gange kernehastigheden, strømningsareal {2} kvadratmillimeter
+ar: {0}: {1} مرة سرعة القلب، مساحة الجريان {2} مليمتر مربع
+
+en: {0}× core velocity
+da: {0}× kernehastighed
+ar: {0}× سرعة القلب
+
+en: {0} · flow area {1} mm²
+da: {0} · strømningsareal {1} mm²
+ar: {0} · مساحة الجريان {1} mm²
+
+en: Flow and energy calculator
+da: Beregner for strømning og energi
+ar: حاسبة الجريان والطاقة
+
+en: Uses the relations in the Rev B design notes: mean cold-gas velocity v = Q / A (continuity) and specific energy input SEI = 60 · P / Q (J/L, P in W, Q in L/min). At 1 L/min, 100 W gives 6 kJ/L. These are accounting examples, not suggested operating settings.
+da: Bruger sammenhængene i designnoterne til rev. B: middelhastigheden for kold gas v = Q / A (kontinuitet) og det specifikke energiinput SEI = 60 · P / Q (J/L, P i W, Q i L/min). Ved 1 L/min giver 100 W 6 kJ/L. Det er regneeksempler, ikke foreslåede driftsindstillinger.
+ar: تستخدم العلاقات الواردة في ملاحظات تصميم المراجعة B: متوسط سرعة الغاز البارد v = Q / A (الاستمرارية) ومدخول الطاقة النوعي SEI = 60 · P / Q (بوحدة J/L، وP بوحدة W، وQ بوحدة L/min). عند 1 L/min تعطي 100 W قيمة 6 kJ/L. هذه أمثلة حسابية وليست إعدادات تشغيل مقترحة.
+
+en: Gas flow Q
+da: Gasstrøm Q
+ar: تدفق الغاز Q
+
+en: Discharge power P
+da: Udladningseffekt P
+ar: قدرة التفريغ P
+
+en: Feed slot 3 × 3 mm
+da: Tilgangsspalte 3 × 3 mm
+ar: شق التغذية 3 × 3 mm
+
+en: Throat 3.5 × 3 mm
+da: Hals 3.5 × 3 mm
+ar: العنق 3.5 × 3 mm
+
+en: Quench bores 3 × Ø2 mm
+da: Bratkølingsboringer 3 × Ø2 mm
+ar: ثقوب التبريد المفاجئ 3 × Ø2 mm
+
+en: Cold hold-up in the bores (0.283 mL)
+da: Koldt ophold i boringerne (0.283 mL)
+ar: زمن بقاء الغاز البارد في الثقوب (0.283 mL)
+
+en: Jet velocity calculator
+da: Beregner for strålehastighed
+ar: حاسبة سرعة النفث
+
+en: Mean inlet velocity of the six Ø1.60 mm tangential jets, v = Q / (6 · π · 0.8² mm²), for cold gas at the stated flow. The source study used 10–22 Ln/min; at 1 L/min the jets reach about one tenth of the 10 L/min velocity.
+da: Middelhastigheden i indløbet for de seks tangentielle stråler på Ø1.60 mm, v = Q / (6 · π · 0.8² mm²), for kold gas ved den angivne strøm. Kildestudiet brugte 10–22 Ln/min; ved 1 L/min når strålerne omkring en tiendedel af hastigheden ved 10 L/min.
+ar: متوسط سرعة الدخول للنفثات المماسية الست بقطر Ø1.60 mm، حيث v = Q / (6 · π · 0.8² mm²)، للغاز البارد عند التدفق المذكور. استخدمت الدراسة الأصلية 10–22 Ln/min؛ وعند 1 L/min تبلغ النفثات نحو عُشر سرعة 10 L/min.
+
+en: Mean jet velocity
+da: Strålernes middelhastighed
+ar: متوسط سرعة النفث
+
+en: Outlet bore Ø7.08 mm
+da: Udløbsboring Ø7.08 mm
+ar: ثقب المخرج Ø7.08 mm
+
+en: Ratio to 10 L/min
+da: Forhold til 10 L/min
+ar: النسبة إلى 10 L/min
+
+en: {0} outputs: articles, preprints and code
+da: {0} arbejder: artikler, preprints og kode
+ar: {0} من الأعمال: مقالات ونسخ أولية وشيفرات
+
+en: Role
+da: Stilling
+ar: الوظيفة
+
+en: PhD Fellow, SDU
+da: Ph.d.-stipendiat, SDU
+ar: زمالة دكتوراه، SDU
+
+en: Location
+da: Sted
+ar: المكان
+
+en: Passed the LinkedIn Skill Assessment in Machine Learning.
+da: Bestod LinkedIns kompetencetest i Machine Learning.
+ar: اجتياز اختبار المهارات في Machine Learning على LinkedIn.
+
+en: Each picture is one article, preprint or code release, {0} in all. The pictures are illustrations.
+da: Hvert billede er én artikel, ét preprint eller én kode, {0} i alt. Billederne er illustrationer.
+ar: كل صورة هي مقالة واحدة أو نسخة أولية أو شيفرة منشورة، وعددها {0} في المجموع. الصور رسوم توضيحية.
+
+en: code release
+da: udgivet kode
+ar: شيفرة منشورة
+
+en: Key papers in this theme
+da: Nøgleartikler i dette tema
+ar: أوراق أساسية في هذا المحور
+
+en: All {0} projects in this theme
+da: Alle {0} projekter i dette tema
+ar: كل مشاريع هذا المحور وعددها {0}
+
+en: Tools in this theme
+da: Værktøjer i dette tema
+ar: أدوات في هذا المحور
+
+en: All
+da: Alle
+ar: الكل
+
+en: See all projects
+da: Se alle projekter
+ar: عرض كل المشاريع
+
+en: Project not found
+da: Projektet blev ikke fundet
+ar: المشروع غير موجود
+
+en: {0} · Mohammadreza Jahanbakhsh
+da: =
+ar: =
+
+en: Key figures
+da: Hovedtal
+ar: أرقام رئيسية
+
+en: Outputs
+da: Arbejder
+ar: الأعمال المنشورة
+
+en: Posted by {0} in {1}.
+da: Lagt op af {0} i {1}.
+ar: نشره {0} في {1}.
+
+en: Rendering of my CAD model:
+da: Rendering af min CAD-model:
+ar: تصيير لنموذج CAD من تصميمي:
+
+en: Illustration:
+da: Illustration:
+ar: رسم توضيحي:
+
+en: Open the model in 3D {0}
+da: Åbn modellen i 3D {0}
+ar: افتح النموذج ثلاثي الأبعاد {0}
+
+en: Rendering of my CAD model
+da: Rendering af min CAD-model
+ar: تصيير لنموذج CAD من تصميمي
+
+en: More projects
+da: Flere projekter
+ar: مشاريع أخرى
+
+en: Previous project
+da: Forrige projekt
+ar: المشروع السابق
+
+en: Next project
+da: Næste projekt
+ar: المشروع التالي
+
+en: All designs
+da: Alle design
+ar: كل التصاميم
+
+en: See all designs
+da: Se alle design
+ar: عرض كل التصاميم
+
+en: Design not found
+da: Designet blev ikke fundet
+ar: التصميم غير موجود
+
+en: {0} · CAD lab · Mohammadreza Jahanbakhsh
+da: {0} · CAD-lab · Mohammadreza Jahanbakhsh
+ar: {0} · مختبر CAD · Mohammadreza Jahanbakhsh
+
+en: dielectric barrier discharges
+da: dielektriske barriereudladninger
+ar: التفريغ بحاجز عازل
+
+en: gliding arc plasma
+da: plasma i glidende lysbue
+ar: بلازما القوس المنزلق
+
+en: microwave plasma
+da: mikrobølgeplasma
+ar: بلازما الميكروويف
+
+en: Status
+da: Status
+ar: الحالة
+
+en: Design notes
+da: Designnoter
+ar: ملاحظات التصميم
+
+en: Key dimensions
+da: Hovedmål
+ar: الأبعاد الرئيسية
+
+en: The surfaces tell the parts apart. Where the design fixes a material, the design notes name it.
+da: Overfladerne skiller delene fra hinanden. Hvor designet fastlægger et materiale, nævner designnoterne det.
+ar: تميّز الأسطح القطع بعضها عن بعض. وحيث يحدد التصميم مادة، تذكرها ملاحظات التصميم.
+
+en: Drag to orbit · right-drag or two fingers to pan · scroll to zoom · click a part to select it · double-click to focus
+da: Træk for at dreje · højretræk eller to fingre for at flytte · rul for at zoome · klik på en del for at vælge den · dobbeltklik for at fokusere
+ar: اسحب للتدوير · اسحب بالزر الأيمن أو بإصبعين للتحريك · مرّر للتكبير · انقر على قطعة لاختيارها · انقر مرتين للتركيز
+
+en: Find a part
+da: Find en del
+ar: ابحث عن قطعة
+
+en: Parts
+da: Dele
+ar: القطع
+
+en: Layers
+da: Lag
+ar: الطبقات
+
+en: show or hide
+da: vis eller skjul
+ar: إظهار أو إخفاء
+
+en: Parts and layers
+da: Dele og lag
+ar: القطع والطبقات
+
+en: Full screen
+da: Fuld skærm
+ar: ملء الشاشة
+
+en: Show the viewer in full screen
+da: Vis modellen i fuld skærm
+ar: عرض النموذج بملء الشاشة
+
+en: Save PNG
+da: Gem PNG
+ar: حفظ PNG
+
+en: Save the current view as a PNG image
+da: Gem den viste vinkel som PNG-billede
+ar: حفظ المنظر الحالي كصورة PNG
+
+en: Reset
+da: Nulstil
+ar: إعادة ضبط
+
+en: Reset the model and the view
+da: Nulstil model og vinkel
+ar: إعادة ضبط النموذج والمنظر
+
+en: View actions
+da: Handlinger for visningen
+ar: إجراءات العرض
+
+en: Loading CAD
+da: Henter CAD
+ar: جارٍ تحميل CAD
+
+en: Spin
+da: Drej
+ar: دوران
+
+en: Dimensions
+da: Mål
+ar: الأبعاد
+
+en: Notes
+da: Noter
+ar: ملاحظات
+
+en: Edges
+da: Kanter
+ar: الحواف
+
+en: X-ray
+da: Røntgen
+ar: شفاف
+
+en: Section position
+da: Snittets placering
+ar: موضع المقطع
+
+en: Z
+da: =
+ar: =
+
+en: Y
+da: =
+ar: =
+
+en: X
+da: =
+ar: =
+
+en: Section axis
+da: Snittets akse
+ar: محور المقطع
+
+en: Explode
+da: Skil ad
+ar: تفكيك
+
+en: Top
+da: Top
+ar: أعلى
+
+en: Side
+da: Side
+ar: جانب
+
+en: Front
+da: Front
+ar: أمام
+
+en: Iso
+da: Iso
+ar: متساوي القياس
+
+en: Views
+da: Vinkler
+ar: مناظر
+
+en: CAD tools
+da: CAD-værktøjer
+ar: أدوات CAD
+
+en: Design versions
+da: Designets versioner
+ar: إصدارات التصميم
+
+en: Interactive CAD model
+da: Interaktiv CAD-model
+ar: نموذج CAD تفاعلي
+
+en: Open in 3D {0}
+da: Åbn i 3D {0}
+ar: افتح ثلاثي الأبعاد {0}
+
+en: {0} versions
+da: {0} versioner
+ar: {0} إصدارات
+
+en: {0} parts
+da: {0} dele
+ar: {0} قطعة
+
+en: Rendering of my CAD model: {0}
+da: Rendering af min CAD-model: {0}
+ar: تصيير لنموذج CAD من تصميمي: {0}
+
+en: Renderings of my CAD model. {0}Parts in front are hidden where a picture shows the inside.
+da: Renderinger af min CAD-model. {0}Dele foran er skjult, hvor et billede viser det indre.
+ar: تصيير لنموذج CAD من تصميمي. {0}أُخفيت القطع الأمامية حيث تُظهر الصورة الداخل.
+
+en: Close-ups
+da: Nærbilleder
+ar: لقطات قريبة
+
+en: Cut faces are orange.
+da: Snitfladerne er orange.
+ar: أسطح القطع برتقالية.
+
+en: Source of the reconstruction
+da: Kilde til rekonstruktionen
+ar: مصدر إعادة البناء
+
+en: Sources
+da: Kilder
+ar: المصادر
+
+en: Sheets from the design package
+da: Ark fra designpakken
+ar: أوراق من حزمة التصميم
+
+en: Presentation clips
+da: Klip til præsentation
+ar: مقاطع عرض
+
+en: Files
+da: Filer
+ar: الملفات
+
+en: Download .glb
+da: Hent .glb
+ar: تنزيل .glb
+
+en: Web 3D model of this design (glTF binary, opens in any glTF viewer)
+da: 3D-webmodel af dette design (glTF binær, åbnes i alle glTF-fremvisere)
+ar: نموذج ويب ثلاثي الأبعاد لهذا التصميم (glTF ثنائي، يُفتح في أي عارض glTF)
+
+en: Open the project
+da: Åbn projektet
+ar: افتح المشروع
+
+en: Related project: {0}
+da: Relateret projekt: {0}
+ar: مشروع ذو صلة: {0}
+
+en: Open the list
+da: Åbn listen
+ar: افتح القائمة
+
+en: Key papers on {0}
+da: Nøgleartikler om {0}
+ar: أوراق أساسية عن {0}
+
+en: More designs
+da: Flere design
+ar: تصاميم أخرى
+
+en: Previous design
+da: Forrige design
+ar: التصميم السابق
+
+en: Next design
+da: Næste design
+ar: التصميم التالي
+
+en: Open profile
+da: Åbn profil
+ar: افتح الملف الشخصي
+
+en: Picture, full screen
+da: Billede i fuld skærm
+ar: صورة بملء الشاشة
+
+en: Close
+da: Luk
+ar: إغلاق
+
+en: Next picture
+da: Næste billede
+ar: الصورة التالية
+
+en: Previous picture
+da: Forrige billede
+ar: الصورة السابقة
+
+en: {0} of {1}
+da: {0} af {1}
+ar: {0} من {1}
+
+en: Page
+da: Side
+ar: صفحة
+
+en: Project
+da: Projekt
+ar: مشروع
+
+en: CAD design
+da: CAD-design
+ar: تصميم CAD
+
+en: Post
+da: Indlæg
+ar: تدوينة
+
+en: Tool
+da: Værktøj
+ar: أداة
+
+en: Key papers
+da: Nøgleartikler
+ar: أوراق أساسية
+
+en: gliding arc
+da: glidende lysbue
+ar: القوس المنزلق
+
+en: levelized cost
+da: udjævnet omkostning
+ar: التكلفة المستوية
+
+en: The search index could not be loaded. Check the connection and type again.
+da: Søgeindekset kunne ikke hentes. Kontrollér forbindelsen, og skriv igen.
+ar: تعذّر تحميل فهرس البحث. تحقق من الاتصال واكتب مرة أخرى.
+
+en: Loading the index …
+da: Henter indekset …
+ar: جارٍ تحميل الفهرس …
+
+en: {0} pages, {1} topics with their key papers and {2} tools.
+da: {0} sider, {1} emner med deres nøgleartikler og {2} værktøjer.
+ar: {0} صفحة، و{1} موضوعًا مع أوراقه الأساسية، و{2} أداة.
+
+en: Papers
+da: Artikler
+ar: الأوراق
+
+en: Nothing found. Try another word, or fewer words.
+da: Intet fundet. Prøv et andet ord eller færre ord.
+ar: لم يُعثر على شيء. جرّب كلمة أخرى أو كلمات أقل.
+
+en: 1 result
+da: 1 resultat
+ar: نتيجة 1
+
+en: No page holds all of these words. {0} some of them:
+da: Ingen side rummer alle ordene. {0} nogle af dem:
+ar: لا توجد صفحة تضم كل هذه الكلمات. {0} بعضها:
+
+en: One holds
+da: Én rummer
+ar: صفحة واحدة تضم
+
+en: These hold
+da: Disse rummer
+ar: هذه الصفحات تضم
+
+en: Pictures: illustrations and renderings of my CAD models
+da: Billeder: illustrationer og renderinger af mine CAD-modeller
+ar: الصور: رسوم توضيحية وتصيير لنماذج CAD من تصميمي
+
+en: close
+da: luk
+ar: إغلاق
+
+en: open
+da: åbn
+ar: فتح
+
+en: move
+da: flyt
+ar: تنقّل
+
+en: For example
+da: For eksempel
+ar: على سبيل المثال
+
+en: Results
+da: Resultater
+ar: النتائج
+
+en: Close the search
+da: Luk søgningen
+ar: إغلاق البحث
+
+en: Search projects, tools, papers and posts
+da: Søg i projekter, værktøjer, artikler og indlæg
+ar: ابحث في المشاريع والأدوات والأوراق والتدوينات
+
+en: CAD model of
+da: CAD-model af
+ar: نموذج CAD:
+
+en: Key figures:
+da: Nøgletal:
+ar: أرقام رئيسية:
+
+en: © {0} {1}. The CAD models are converted from the original STEP assemblies; every other rendered picture is an illustration. Rendered with Blender, live 3D with three.js.{2}
+da: © {0} {1}. CAD-modellerne er konverteret fra de originale STEP-samlinger; alle andre renderede billeder er illustrationer. Renderet med Blender, levende 3D med three.js.{2}
+ar: © {0} {1}. حُوّلت نماذج CAD من تجميعات STEP الأصلية؛ وكل صورة أخرى هي رسم توضيحي. التصيير ببرنامج Blender، والعرض ثلاثي الأبعاد الحي بمكتبة three.js.{2}
+
+in: site.js
+en: {0} {1}{2}
+da: {0} {0#{1}}
+ar: {0#{1}}
+
+in: site.js
+en: article
+da: artikel|artikler
+ar: مقالة علمية واحدة|مقالتان علميتان|# مقالات علمية|# مقالة علمية
+
+in: site.js
+en: preprint
+da: preprint|preprints
+ar: نسخة أولية واحدة|نسختان أوليتان|# نسخ أولية|# نسخة أولية
+
+in: site.js
+en: code release
+da: udgivet kode|udgivne koder
+ar: شيفرة منشورة واحدة|شيفرتان منشورتان|# شيفرات منشورة|# شيفرة منشورة

@@ -1,0 +1,931 @@
+en: Part
+da: Del
+ar: قطعة
+
+en: {0} · part {1}
+da: {0} · del {1}
+ar: {0} · القطعة {1}
+
+en: Part {0}
+da: Del {0}
+ar: القطعة {0}
+
+en: Show all
+da: Vis alle
+ar: إظهار الكل
+
+en: Hide
+da: Skjul
+ar: إخفاء
+
+en: Isolate
+da: Isolér
+ar: عزل
+
+en: Focus
+da: Zoom ind
+ar: تقريب
+
+en: Bounding box {0} × {1} × {2} mm
+da: Ydre mål {0} × {1} × {2} mm
+ar: الأبعاد الخارجية {0} × {1} × {2} mm
+
+en: Clear selection
+da: Ryd valget
+ar: إلغاء التحديد
+
+en: Show or hide {0}
+da: Vis eller skjul {0}
+ar: إظهار أو إخفاء {0}
+
+en: Assembly
+da: Samling
+ar: التجميعة
+
+en: Show or hide group
+da: Vis eller skjul gruppen
+ar: إظهار المجموعة أو إخفاؤها
+
+en: Loading parts…
+da: Indlæser dele…
+ar: جارٍ تحميل القطع…
+
+en: DBD plasma reactor
+da: DBD-plasmareaktor
+ar: مفاعل بلازما DBD
+
+en: Plasma · SDU and PSI
+da: Plasma · SDU og PSI
+ar: البلازما · SDU وPSI
+
+en: Operates dielectric barrier discharge (DBD) plasma reactors in the Power-to-X Lab at CIM, SDU Energy Systems, and ran neutron-imaging experiments on a plasma DBD reactor at the ICON beamline, Paul Scherrer Institute. At Shiraz University: non-thermal plasma (DBD) CO2 splitting experiments.
+da: Driver plasmareaktorer med dielektrisk barriereudladning (DBD) i Power-to-X-laboratoriet på CIM, SDU Energy Systems, og har udført neutronbilledforsøg på en DBD-plasmareaktor ved ICON-strålelinjen, Paul Scherrer Institut. På Shiraz University: forsøg med spaltning af CO2 i ikke-termisk plasma (DBD).
+ar: تشغيل مفاعلات بلازما التفريغ بحاجز عازل (DBD) في مختبر Power-to-X في CIM، SDU Energy Systems، وإجراء تجارب تصوير نيوتروني على مفاعل بلازما DBD في خط الأشعة ICON في معهد باول شيرر. وفي جامعة شيراز: تجارب تفكيك CO2 بالبلازما غير الحرارية (DBD).
+
+en: CAD: quartz tube and GL14 ports from my tubular DBD design. Electrodes and discharge are illustrative.
+da: CAD: kvartsrør og GL14-studse fra min rørformede DBD-reaktor. Elektroder og udladning er illustrative.
+ar: CAD: أنبوب الكوارتز ومنافذ GL14 من تصميمي لمفاعل DBD الأنبوبي. الأقطاب والتفريغ مرسومان للتوضيح.
+
+en: Open the CAD
+da: Åbn CAD-modellen
+ar: فتح نموذج CAD
+
+en: Microwave plasma reactor
+da: Mikrobølgeplasmareaktor
+ar: مفاعل بلازما الميكروويف
+
+en: Plasma · reactor design
+da: Plasma · reaktordesign
+ar: البلازما · تصميم المفاعلات
+
+en: Project: dual-injection microwave plasma reactor for CO₂-to-syngas and green methanol precursors. The CAD shows my three-pass microwave catalytic reactor concept: up through a quartz microwave plasma tube, down through a sealed annular catalyst bed, then up an outer annulus cooled by a jacket.
+da: Projekt: mikrobølgeplasmareaktor med dobbelt indsprøjtning til CO₂ til syntesegas og forstadier til grøn methanol. CAD-modellen viser mit koncept for en katalytisk mikrobølgereaktor med tre passager: op gennem et kvartsrør med mikrobølgeplasma, ned gennem et tætnet ringformet katalysatorleje og op gennem en ydre ringspalte, der køles af en kappe.
+ar: المشروع: مفاعل بلازما ميكروويف بحقن مزدوج لتحويل CO₂ إلى غاز الاصطناع وسلائف الميثانول الأخضر. يُظهر نموذج CAD مفهومي لمفاعل ميكروويف تحفيزي بثلاثة ممرات: صعودًا عبر أنبوب كوارتز فيه بلازما ميكروويف، ونزولًا عبر طبقة محفّز حلقية محكمة، ثم صعودًا في حلقة خارجية يبرّدها غلاف تبريد.
+
+en: CAD: three-pass microwave reactor, rev 2.0, cut open; only some of the catalyst pellets are drawn. Waveguide run, generator and plasma glow are illustrative.
+da: CAD: mikrobølgereaktor med tre passager, rev. 2.0, skåret op; kun nogle af katalysatorpillerne er tegnet. Bølgeleder, generator og plasmaets skær er illustrative.
+ar: CAD: مفاعل ميكروويف بثلاثة ممرات، المراجعة 2.0، مفتوح بالقطع؛ رُسم بعض حبيبات المحفّز فقط. مسار الدليل الموجي والمولّد وتوهّج البلازما مرسومة للتوضيح.
+
+en: PEM electrolyzer stack
+da: PEM-elektrolysestak
+ar: مكدس تحليل كهربائي PEM
+
+en: Hydrogen · models
+da: Brint · modeller
+ar: الهيدروجين · نماذج
+
+en: PEM water electrolysis: an electrolyzer model with adaptive mesh refinement and a Jacobian-free Newton–Krylov solver (Python), a hydrogen and oxygen crossover and supersaturation model for the membrane (Julia), and MLP and LSTM models trained on a 5,000-point simulated electrolyzer dataset. At Koç University: an AI-based safety model for electrolysis systems.
+da: PEM-vandelektrolyse: en model af en elektrolysør med adaptiv netforfining og en Jacobi-fri Newton–Krylov-løser (Python), en model af overgang og overmætning af brint og ilt i membranen (Julia) samt MLP- og LSTM-modeller trænet på et datasæt med 5,000 simulerede driftspunkter for en elektrolysør. På Koç University: en AI-baseret sikkerhedsmodel til elektrolyseanlæg.
+ar: تحليل الماء كهربائيًا بأغشية PEM: نموذج محلّل كهربائي مع تنعيم تكيّفي للشبكة وحلّال Newton–Krylov بلا مصفوفة يعقوبية (Python)، ونموذج لعبور الهيدروجين والأكسجين وفوق التشبع في الغشاء (Julia)، ونماذج MLP وLSTM مدرَّبة على مجموعة بيانات محاكاة لمحلّل كهربائي من 5,000 نقطة. وفي جامعة كوتش: نموذج سلامة قائم على الذكاء الاصطناعي لأنظمة التحليل الكهربائي.
+
+en: Illustrative model, not to scale.
+da: Illustrativ model, ikke i skala.
+ar: نموذج توضيحي، غير مرسوم بمقياس.
+
+en: Hydrogen work
+da: Arbejde med brint
+ar: أعمال الهيدروجين
+
+en: Hydrogen storage tank
+da: Lagertank til brint
+ar: خزان تخزين الهيدروجين
+
+en: Hydrogen safety · Koç University
+da: Brintsikkerhed · Koç University
+ar: سلامة الهيدروجين · جامعة كوتش
+
+en: Python consequence model for hydrogen-vessel ruptures: fireball size and duration, thermal-radiation footprint, blast-wave decay and fragment trajectories. Developed in a doctoral position at Koç University, in the ProSafe Doctoral Network for Improved Process Safety.
+da: Konsekvensmodel i Python for brud på brintbeholdere: ildkuglens størrelse og varighed, varmestrålingens udbredelse, trykbølgens aftagen og fragmenternes baner. Udviklet i en ph.d.-stilling på Koç University, i ProSafe Doctoral Network for Improved Process Safety.
+ar: نموذج عواقب بلغة Python لتمزّق أوعية الهيدروجين: حجم كرة النار ومدتها، ونطاق الإشعاع الحراري، واضمحلال موجة الانفجار، ومسارات الشظايا. طُوّر ضمن وظيفة دكتوراه في جامعة كوتش، في ProSafe Doctoral Network for Improved Process Safety.
+
+en: CO₂ capture column
+da: Kolonne til CO₂-fangst
+ar: عمود احتجاز CO₂
+
+en: CO₂ capture · models
+da: CO₂-fangst · modeller
+ar: احتجاز CO₂ · نماذج
+
+en: Physics-informed machine learning for CO₂ capture in amines, validated leave-one-DOI-out on the ccs-98 amine benchmark (98 molecules); an equilibrium model of CO₂ solubility in MDEA/PZ blends; and a CO₂ capture cost calculator with sensitivity analysis.
+da: Fysikinformeret maskinlæring til CO₂-fangst i aminer, valideret på aminbenchmarken ccs-98 (98 molekyler), hvor én DOI ad gangen udelades; en ligevægtsmodel for CO₂'s opløselighed i MDEA/PZ-blandinger; og en beregner til omkostninger ved CO₂-fangst med følsomhedsanalyse.
+ar: تعلّم آلة مستنير بالفيزياء لاحتجاز CO₂ في الأمينات، مع تحقق باستبعاد DOI واحد في كل مرة على معيار الأمينات ccs-98 (98 جزيئًا)؛ ونموذج اتزان لذوبانية CO₂ في مخاليط MDEA/PZ؛ وحاسبة لتكلفة احتجاز CO₂ مع تحليل الحساسية.
+
+en: Illustrative model, not to scale, cut open to show the packed beds.
+da: Illustrativ model, ikke i skala, skåret op, så de pakkede lejer ses.
+ar: نموذج توضيحي، غير مرسوم بمقياس، مفتوح بالقطع لإظهار الطبقات المحشوة.
+
+en: CO₂ work
+da: Arbejde med CO₂
+ar: أعمال CO₂
+
+en: Heat-recovery exchanger
+da: Varmeveksler til varmegenvinding
+ar: مبادل استرجاع الحرارة
+
+en: Process and techno-economics
+da: Processer og teknoøkonomi
+ar: العمليات والتحليل التقني الاقتصادي
+
+en: Rapid cooling and heat recovery for electrified CO₂-to-CO conversion at SDU-CIM, and energy, exergy, economic and environmental (4E) assessments, including a plasma CO₂-to-methanol cogeneration system with heat recovery. Code: the aspen-energy-exergy Python package for Aspen Plus results.
+da: Hurtig køling og varmegenvinding ved elektrificeret omdannelse af CO₂ til CO på SDU-CIM og vurderinger af energi, exergi, økonomi og miljø (4E), blandt andet af et kraftvarmesystem, der omdanner CO₂ til methanol med plasma og genvinder varmen. Kode: Python-pakken aspen-energy-exergy til resultater fra Aspen Plus.
+ar: التبريد السريع واسترجاع الحرارة لتحويل CO₂ إلى CO بالكهرباء في SDU-CIM، وتقييمات للطاقة والإكسيرجي والاقتصاد والبيئة (4E)، منها نظام توليد مشترك يحوّل CO₂ إلى ميثانول بالبلازما مع استرجاع الحرارة. الشيفرة: حزمة Python المسماة aspen-energy-exergy لنتائج Aspen Plus.
+
+en: Illustrative shell-and-tube model, cut open to show the tube bundle.
+da: Illustrativ rørvarmeveksler, skåret op, så rørbundtet ses.
+ar: نموذج توضيحي لمبادل ذي غلاف وأنابيب، مفتوح بالقطع لإظهار حزمة الأنابيب.
+
+en: Electrified farm
+da: Elektrificeret landbrug
+ar: مزرعة تعمل بالكهرباء
+
+en: Concept · agriculture
+da: Koncept · landbrug
+ar: مفهوم · الزراعة
+
+en: My paper on a geothermal-driven polygeneration system combines PEM electrolysis with non-thermal plasma ammonia synthesis (baseline levelized cost of ammonia about 7.6 $/kg). Plasma nitrogen fixation is reviewed by Patil et al. (2015), and plasma-activated water for food and agriculture by Thirumdas et al. (2018). A hydrogen fuel cell (H₂ + ½O₂ → H₂O) has water as its only product: 18.015 / 2.016 = 8.94 kg of water per kg of H₂.
+da: Min artikel om et geotermisk drevet polygenereringssystem kombinerer PEM-elektrolyse med syntese af ammoniak i ikke-termisk plasma (udjævnet omkostning for ammoniak i basistilfældet cirka 7.6 $/kg). Binding af kvælstof med plasma er gennemgået af Patil m.fl. (2015) og plasmaaktiveret vand til fødevarer og landbrug af Thirumdas m.fl. (2018). En brændselscelle med brint (H₂ + ½O₂ → H₂O) har vand som eneste produkt: 18.015 / 2.016 = 8.94 kg vand pr. kg H₂.
+ar: تجمع ورقتي عن نظام توليد متعدد يعمل بالطاقة الحرارية الأرضية بين التحليل الكهربائي PEM وتخليق الأمونيا بالبلازما غير الحرارية (التكلفة المستوية للأمونيا في الحالة الأساسية نحو 7.6 $/kg). يراجع Patil وآخرون (2015) تثبيت النيتروجين بالبلازما، ويراجع Thirumdas وآخرون (2018) الماء المنشَّط بالبلازما للغذاء والزراعة. وخلية وقود الهيدروجين (H₂ + ½O₂ → H₂O) ناتجها الوحيد هو الماء: 18.015 / 2.016 = 8.94 kg من الماء لكل kg من H₂.
+
+en: Concept scene, illustrative and not to scale: greenhouses with grow lights, a plasma unit, an ammonia tank and a fuel-cell tractor.
+da: Konceptscene, illustrativ og ikke i skala: drivhuse med vækstlys, en plasmaenhed, en ammoniaktank og en traktor med brændselscelle.
+ar: مشهد تصوري توضيحي وغير مرسوم بمقياس: بيوت زجاجية بمصابيح نمو، ووحدة بلازما، وخزان أمونيا، وجرّار بخلية وقود.
+
+en: Ammonia paper
+da: Artikel om ammoniak
+ar: ورقة الأمونيا
+
+en: Patil 2015
+da: =
+ar: =
+
+en: Thirumdas 2018
+da: =
+ar: =
+
+en: PEM fuel cell paper
+da: Artikel om PEM-brændselsceller
+ar: ورقة خلية الوقود PEM
+
+en: Plasma water treatment
+da: Vandrensning med plasma
+ar: معالجة المياه بالبلازما
+
+en: Concept · water
+da: Koncept · vand
+ar: مفهوم · الماء
+
+en: Plasma in contact with water makes reactive species that attack contaminants and can mineralize them. Foster (2017) sees a role for plasma in removing micropollutants from drinking water and from wastewater meant for reuse; reviews by Locke et al. (2006) and Jiang et al. (2014). Water electrolysis consumes water: by stoichiometry (H₂O → H₂ + ½O₂), at least 18.015 / 2.016 = 8.94 kg per kg of H₂.
+da: Plasma i kontakt med vand danner reaktive stoffer, som angriber forureninger og kan mineralisere dem. Foster (2017) ser en rolle for plasma i at fjerne mikroforureninger fra drikkevand og fra spildevand, der skal genbruges; oversigtsartikler af Locke m.fl. (2006) og Jiang m.fl. (2014). Vandelektrolyse forbruger vand: efter støkiometrien (H₂O → H₂ + ½O₂) mindst 18.015 / 2.016 = 8.94 kg pr. kg H₂.
+ar: تُنتج البلازما الملامسة للماء أصنافًا نشطة تهاجم الملوّثات ويمكنها أن تُمعدنها. ويرى Foster (2017) دورًا للبلازما في إزالة الملوّثات الدقيقة من مياه الشرب ومن مياه الصرف المعدّة لإعادة الاستخدام؛ وتوجد مراجعات لـ Locke وآخرين (2006) وJiang وآخرين (2014). ويستهلك التحليل الكهربائي الماء: وفق قياس العناصر المتفاعلة (H₂O → H₂ + ½O₂) ما لا يقل عن 18.015 / 2.016 = 8.94 kg لكل kg من H₂.
+
+en: Concept scene, illustrative and not to scale: clarifier, plasma treatment tower and clean-water tank.
+da: Konceptscene, illustrativ og ikke i skala: klaringstank, tårn til plasmabehandling og tank med rent vand.
+ar: مشهد تصوري توضيحي وغير مرسوم بمقياس: حوض ترسيب، وبرج معالجة بالبلازما، وخزان ماء نظيف.
+
+en: Foster 2017
+da: =
+ar: =
+
+en: Locke 2006
+da: =
+ar: =
+
+en: Jiang 2014
+da: =
+ar: =
+
+en: Catalyst bed design
+da: Design af katalysatorlejer
+ar: تصميم طبقة المحفّز
+
+en: Catalysis · electrified reactor
+da: Katalyse · elektrificeret reaktor
+ar: التحفيز · مفاعل يعمل بالكهرباء
+
+en: From my three-pass microwave reactor CAD: a sealed annular catalyst bed (effective radii 40–63 mm, 23 mm radial thickness, 196 mm high) filled with ring pellets (as drawn: 7.2 mm outer diameter, about 2.9 mm bore, 8.0 mm long), held by retainers with 72 × Ø7.5 mm holes; design void fraction 0.42. The 2020 plasma catalysis roadmap (Bogaerts et al.) names the key challenge: cost-effective, highly active and stable catalysts made for the plasma environment. An electrical heating scheme for a metal tube reactor makes heating and catalyst use more uniform (Wismann et al. 2019).
+da: Fra CAD-modellen af min mikrobølgereaktor med tre passager: et tætnet ringformet katalysatorleje (effektive radier 40–63 mm, 23 mm radial tykkelse, 196 mm højt) fyldt med ringpiller (som tegnet: 7.2 mm ydre diameter, cirka 2.9 mm hul, 8.0 mm lange), holdt af holdeplader med 72 × Ø7.5 mm huller; hulrumsandel i designet 0.42. Køreplanen for plasmakatalyse fra 2020 (Bogaerts m.fl.) nævner den vigtigste udfordring: omkostningseffektive, meget aktive og stabile katalysatorer lavet til plasmamiljøet. En elektrisk opvarmning af en reaktor af metalrør gør opvarmningen og udnyttelsen af katalysatoren mere ensartet (Wismann m.fl. 2019).
+ar: من نموذج CAD لمفاعلي الميكروويف بثلاثة ممرات: طبقة محفّز حلقية محكمة (نصفا القطر الفعّالان 40–63 mm، والسمك القطري 23 mm، والارتفاع 196 mm) مملوءة بحبيبات حلقية (كما رُسمت: قطر خارجي 7.2 mm، وثقب نحو 2.9 mm، وطول 8.0 mm)، تثبّتها ألواح فيها 72 × Ø7.5 mm من الثقوب؛ وكسر الفراغ في التصميم 0.42. وتسمّي خارطة طريق التحفيز بالبلازما لعام 2020 (Bogaerts وآخرون) التحدي الرئيسي: محفّزات مجدية التكلفة وعالية النشاط ومستقرة مصنوعة لبيئة البلازما. ويجعل التسخين الكهربائي لمفاعل أنبوبي معدني التسخين واستغلال المحفّز أكثر انتظامًا (Wismann وآخرون 2019).
+
+en: Bed and pellet shapes from my CAD, enlarged and cut open. Fewer pellets are drawn than the bed holds.
+da: Lejets og pillernes form fra min CAD-model, forstørret og skåret op. Der er tegnet færre piller, end lejet rummer.
+ar: شكل الطبقة والحبيبات من نموذج CAD من تصميمي، مكبَّر ومفتوح بالقطع. عدد الحبيبات المرسومة أقل مما تتسع له الطبقة.
+
+en: Roadmap 2020
+da: Køreplan 2020
+ar: خارطة الطريق 2020
+
+en: Wismann 2019
+da: =
+ar: =
+
+en: Wind, solar and wave power
+da: Vind-, sol- og bølgekraft
+ar: طاقة الرياح والشمس والأمواج
+
+en: Concept · renewable power
+da: Koncept · vedvarende energi
+ar: مفهوم · الطاقة المتجددة
+
+en: Electricity from onshore and offshore wind, solar fields and wave energy converters runs along the teal lines to the site substation, and from there in the floor trench to the electrolyzer and the plasma reactors. By the standard enthalpy of formation of liquid water, −285.83 kJ/mol (CODATA value in the NIST Chemistry WebBook), splitting water into hydrogen and oxygen takes up 285.83 / 2.016 = 141.8 MJ, or 39.4 kWh, per kg of H₂. Making chemicals with electricity is discussed by Van Geem, Galvita and Marin (2019).
+da: Elektricitet fra vindmøller på land og til havs, solcellemarker og bølgekraftanlæg løber langs de blågrønne linjer til anlæggets transformerstation og derfra i gulvrenden til elektrolysøren og plasmareaktorerne. Efter standarddannelsesenthalpien for flydende vand, −285.83 kJ/mol (CODATA-værdi i NIST Chemistry WebBook), optager spaltningen af vand til brint og ilt 285.83 / 2.016 = 141.8 MJ, eller 39.4 kWh, pr. kg H₂. Fremstilling af kemikalier med elektricitet drøftes af Van Geem, Galvita og Marin (2019).
+ar: تسري الكهرباء من توربينات الرياح البرية والبحرية وحقول الألواح الشمسية ومحوّلات طاقة الأمواج على طول الخطوط الفيروزية إلى محطة المحوّلات في الموقع، ومنها في خندق الأرضية إلى المحلّل الكهربائي ومفاعلات البلازما. ووفق إنثالبية التكوين القياسية للماء السائل، −285.83 kJ/mol (قيمة CODATA في NIST Chemistry WebBook)، يمتص تفكيك الماء إلى هيدروجين وأكسجين 285.83 / 2.016 = 141.8 MJ، أي 39.4 kWh، لكل kg من H₂. ويناقش Van Geem وGalvita وMarin (2019) صنع المواد الكيميائية بالكهرباء.
+
+en: Illustrative, not to scale: turbines, offshore substation, solar tables, buoys and attenuators are simplified.
+da: Illustrativt, ikke i skala: vindmøller, transformerstation på havet, solpaneler, bøjer og attenuatorer er forenklede.
+ar: رسم توضيحي غير مرسوم بمقياس: التوربينات ومحطة المحوّلات البحرية والألواح الشمسية والعوّامات ومحوّلات الأمواج الطولية مبسّطة.
+
+en: Van Geem 2019
+da: =
+ar: =
+
+en: NIST WebBook: water
+da: NIST WebBook: vand
+ar: NIST WebBook: الماء
+
+en: Fuels and chemicals
+da: Brændstoffer og kemikalier
+ar: الوقود والمواد الكيميائية
+
+en: Concept · Power-to-X products
+da: Koncept · Power-to-X-produkter
+ar: مفهوم · منتجات Power-to-X
+
+en: Where the products leave the site: storage tanks and a loading bay. My 4E paper assesses a non-thermal plasma reverse water gas shift reactor with heat recovery, integrated in a cogeneration system that makes 0.27 kg/s of methanol, and my microwave reactor project targets CO₂-to-syngas and green methanol precursors. By stoichiometry (CO₂ + 3H₂ → CH₃OH + H₂O), one kg of methanol takes at least 44.009 / 32.042 = 1.37 kg of CO₂ and 6.048 / 32.042 = 0.19 kg of H₂. Ammonia (N₂ + 3H₂ → 2NH₃) takes 6.048 / 34.062 = 0.18 kg of H₂ per kg.
+da: Her forlader produkterne anlægget: lagertanke og en læsseplads. Min 4E-artikel vurderer en reaktor til omvendt vandgas-skift i ikke-termisk plasma med varmegenvinding, integreret i et kraftvarmesystem, der fremstiller 0.27 kg/s methanol, og mit projekt om en mikrobølgereaktor sigter mod CO₂ til syntesegas og forstadier til grøn methanol. Efter støkiometrien (CO₂ + 3H₂ → CH₃OH + H₂O) kræver ét kg methanol mindst 44.009 / 32.042 = 1.37 kg CO₂ og 6.048 / 32.042 = 0.19 kg H₂. Ammoniak (N₂ + 3H₂ → 2NH₃) kræver 6.048 / 34.062 = 0.18 kg H₂ pr. kg.
+ar: من هنا تغادر المنتجات الموقع: خزانات تخزين ورصيف تحميل. تقيّم ورقتي 4E مفاعل بلازما غير حرارية لتفاعل انزياح ماء-غاز العكسي مع استرجاع الحرارة، مدمجًا في نظام توليد مشترك ينتج 0.27 kg/s من الميثانول، ويستهدف مشروعي لمفاعل الميكروويف تحويل CO₂ إلى غاز الاصطناع وسلائف الميثانول الأخضر. ووفق قياس العناصر المتفاعلة (CO₂ + 3H₂ → CH₃OH + H₂O) يحتاج كيلوغرام واحد من الميثانول إلى ما لا يقل عن 44.009 / 32.042 = 1.37 kg من CO₂ و6.048 / 32.042 = 0.19 kg من H₂. وتحتاج الأمونيا (N₂ + 3H₂ → 2NH₃) إلى 6.048 / 34.062 = 0.18 kg من H₂ لكل kg.
+
+en: Concept scene, illustrative and not to scale: three storage tanks in a bund, a loading bay and a tanker truck.
+da: Konceptscene, illustrativ og ikke i skala: tre lagertanke i en tankgård, en læsseplads og en tankbil.
+ar: مشهد تصوري توضيحي وغير مرسوم بمقياس: ثلاثة خزانات داخل حوض احتواء، ورصيف تحميل، وشاحنة صهريج.
+
+en: Methanol paper
+da: Artikel om methanol
+ar: ورقة الميثانول
+
+en: Microwave reactor
+da: Mikrobølgereaktor
+ar: مفاعل الميكروويف
+
+en: Integrated plant site
+da: Det samlede anlæg
+ar: الموقع المتكامل
+
+en: Concept · integration
+da: Koncept · integration
+ar: مفهوم · التكامل
+
+en: How the scene ties the technology to its resources and uses: each line colour is one flow. Power-to-X demonstration projects in Europe are reviewed by Wulf, Zapp and Schreiber (2020).
+da: Sådan binder scenen teknologien sammen med dens ressourcer og anvendelser: hver linjefarve er én strøm. Power-to-X-demonstrationsprojekter i Europa er gennemgået af Wulf, Zapp og Schreiber (2020).
+ar: كيف يربط المشهد التقنية بمواردها واستخداماتها: كل لون خط هو تدفق واحد. ويراجع Wulf وZapp وSchreiber (2020) مشاريع Power-to-X التجريبية في أوروبا.
+
+en: Electricity
+da: Elektricitet
+ar: الكهرباء
+
+en: from wind, solar and wave power to the substation, then to the electrolyzer and the plasma reactors
+da: fra vind-, sol- og bølgekraft til transformerstationen, derefter til elektrolysøren og plasmareaktorerne
+ar: من طاقة الرياح والشمس والأمواج إلى محطة المحوّلات، ثم إلى المحلّل الكهربائي ومفاعلات البلازما
+
+en: Water
+da: Vand
+ar: الماء
+
+en: from the treatment plant to the electrolyzer and the heat exchanger, and to the farm
+da: fra renseanlægget til elektrolysøren og varmeveksleren og til landbruget
+ar: من محطة المعالجة إلى المحلّل الكهربائي والمبادل الحراري، وإلى المزرعة
+
+en: from the electrolyzer to the storage tank
+da: fra elektrolysøren til lagertanken
+ar: من المحلّل الكهربائي إلى خزان التخزين
+
+en: from the capture column to the plasma reactors
+da: fra fangstkolonnen til plasmareaktorerne
+ar: من عمود الاحتجاز إلى مفاعلات البلازما
+
+en: Products
+da: Produkter
+ar: المنتجات
+
+en: from the plasma reactors to the fuel terminal
+da: fra plasmareaktorerne til brændstofterminalen
+ar: من مفاعلات البلازما إلى محطة الوقود
+
+en: Ammonia
+da: Ammoniak
+ar: الأمونيا
+
+en: from storage to the farm
+da: fra lageret til landbruget
+ar: من التخزين إلى المزرعة
+
+en: Concept scene, illustrative and not to scale. Not a real plant layout.
+da: Konceptscene, illustrativ og ikke i skala. Ikke tegning af et virkeligt anlæg.
+ar: مشهد تصوري توضيحي وغير مرسوم بمقياس. ليس مخططًا لمحطة حقيقية.
+
+en: Wulf 2020
+da: =
+ar: =
+
+en: Stop {0} of {1}
+da: Stop {0} af {1}
+ar: المحطة {0} من {1}
+
+en: Run the numbers ↓
+da: Regn på tallene ↓
+ar: احسب الأرقام ↓
+
+en: Previous stop
+da: Forrige stop
+ar: المحطة السابقة
+
+en: Next stop
+da: Næste stop
+ar: المحطة التالية
+
+en: Interactive 3D model of a Power-to-X plant. Drag to turn it.
+da: Interaktiv 3D-model af et Power-to-X-anlæg. Træk for at dreje den.
+ar: نموذج 3D تفاعلي لمحطة Power-to-X. اسحب لتدويره.
+
+en: Concept model, not to scale
+da: Konceptmodel, ikke i skala
+ar: نموذج تصوري، غير مرسوم بمقياس
+
+en: Drag to turn
+da: Træk for at dreje
+ar: اسحب للتدوير
+
+en: Play the animation
+da: Afspil animationen
+ar: تشغيل الحركة
+
+en: Pause the animation
+da: Sæt animationen på pause
+ar: إيقاف الحركة مؤقتًا
+
+en: Play
+da: Afspil
+ar: تشغيل
+
+en: Pause
+da: Pause
+ar: إيقاف مؤقت
+
+en: Stop the tour
+da: Stop rundturen
+ar: إيقاف الجولة
+
+en: Play a tour of the twelve stops
+da: Start en rundtur til de tolv stop
+ar: بدء جولة في المحطات الاثنتي عشرة
+
+en: Tour of the twelve stops
+da: Rundtur til de tolv stop
+ar: جولة في المحطات الاثنتي عشرة
+
+en: Stop
+da: Stop
+ar: إيقاف
+
+en: Tour
+da: Rundtur
+ar: جولة
+
+en: Remove my result
+da: Fjern mit resultat
+ar: إزالة نتيجتي
+
+en: No result of this kind in the figure.
+da: Ingen resultater af denne slags i figuren.
+ar: لا توجد في الشكل نتائج من هذا النوع.
+
+en: Microwave
+da: Mikrobølger
+ar: الميكروويف
+
+en: Nanosecond pulsed
+da: Nanosekundpulser
+ar: نبضات النانوثانية
+
+en: Radio frequency
+da: Radiofrekvens
+ar: التردد الراديوي
+
+en: Corona
+da: Korona
+ar: الكورونا
+
+en: Spark
+da: Gnist
+ar: الشرارة
+
+en: Plasma type
+da: Plasmatype
+ar: نوع البلازما
+
+en: All plasma types
+da: Alle plasmatyper
+ar: كل أنواع البلازما
+
+en: Scatter chart of {0} published results of CO₂ plasmas: energy efficiency against conversion, both on logarithmic scales. Use the arrow keys to go through the results; the table below sums them up.
+da: Punktdiagram over {0} offentliggjorte resultater af CO₂-plasmaer: energieffektivitet mod omsætning, begge på logaritmiske skalaer. Brug piletasterne til at gå gennem resultaterne; tabellen nedenfor sammenfatter dem.
+ar: مخطط نقطي يضم {0} من النتائج المنشورة لبلازما CO₂: كفاءة الطاقة مقابل التحويل، وكلاهما على مقياس لوغاريتمي. استخدم مفاتيح الأسهم للتنقل بين النتائج؛ ويلخّصها الجدول أدناه.
+
+en: Catalyst
+da: Katalysator
+ar: المحفّز
+
+en: Plasma only
+da: Kun plasma
+ar: بلازما فقط
+
+en: With a catalyst
+da: Med katalysator
+ar: مع محفّز
+
+en: CO₂ conversion (%)
+da: Omsætning af CO₂ (%)
+ar: تحويل CO₂ (%)
+
+en: Energy efficiency (%)
+da: Energieffektivitet (%)
+ar: كفاءة الطاقة (%)
+
+en: Input per CO₂ molecule
+da: Energi pr. CO₂-molekyle
+ar: الطاقة لكل جزيء CO₂
+
+en: Energy input per CO₂ molecule (sloped lines)
+da: Tilført energi pr. CO₂-molekyle (skrå linjer)
+ar: الطاقة المُدخلة لكل جزيء CO₂ (الخطوط المائلة)
+
+en: Efficiency target, 60%
+da: Mål for effektiviteten, 60%
+ar: هدف الكفاءة، 60%
+
+en: Thermal splitting
+da: Termisk spaltning
+ar: التفكيك الحراري
+
+en: Thermal splitting at 1 bar, no CO lost on cooling
+da: Termisk spaltning ved 1 bar uden tab af CO under afkøling
+ar: التفكيك الحراري عند 1 bar، بلا فقد لـ CO عند التبريد
+
+en: Add your own result
+da: Tilføj dit eget resultat
+ar: أضف نتيجتك
+
+en: Your result
+da: Dit resultat
+ar: نتيجتك
+
+en: It lies outside the axes of the figure.
+da: Det ligger uden for figurens akser.
+ar: تقع خارج محاور الشكل.
+
+en: Type the conversion and either the energy efficiency or the energy input. Your result is drawn as a diamond among the published ones.
+da: Indtast omsætningen og enten energieffektiviteten eller den tilførte energi. Dit resultat tegnes som en rombe blandt de offentliggjorte.
+ar: اكتب التحويل ثم إما كفاءة الطاقة أو الطاقة المُدخلة. تُرسم نتيجتك كمعيّن بين النتائج المنشورة.
+
+en: or energy input (eV per CO₂ molecule)
+da: eller tilført energi (eV pr. CO₂-molekyle)
+ar: أو الطاقة المُدخلة (eV لكل جزيء CO₂)
+
+en: The values cannot be negative.
+da: Værdierna kan ikke være negative.
+ar: لا يمكن أن تكون القيم سالبة.
+
+en: <1>{0}% converted at an efficiency of {1}%</1> That is {2} eV per CO₂ molecule. {3}
+da: <1>{0}% omsat med en effektivitet på {1}%</1> Det er {2} eV pr. CO₂-molekyle. {3}
+ar: <1>تحويل {0}% بكفاءة {1}%</1> أي {2} eV لكل جزيء CO₂. {3}
+
+en: Of the {0} in view, {1} {2} more, {3} {4} more efficient and {5} {6} both.
+da: Af de {0} i visningen omsætter {1} mere, {3} er mere effektive, og {5} gør begge dele.
+ar: من {0} في العرض: {1} بتحويل أعلى، و{3} بكفاءة أعلى، و{5} بالاثنين معًا.
+
+en: published result
+da: offentliggjort resultat|offentliggjorte resultater
+ar: نتيجة منشورة واحدة|نتيجتين منشورتين|# نتائج منشورة|# نتيجة منشورة
+
+en: No published result of this kind is in view.
+da: Der er ingen offentliggjorte resultater af denne slags i visningen.
+ar: لا توجد في العرض نتائج منشورة من هذا النوع.
+
+en: with a catalyst
+da: med katalysator
+ar: مع محفّز
+
+en: CO₂ converted
+da: CO₂ omsat
+ar: CO₂ محوَّل
+
+en: energy efficiency
+da: energieffektivitet
+ar: كفاءة الطاقة
+
+en: energy input per CO₂ molecule
+da: tilført energi pr. CO₂-molekyle
+ar: الطاقة المُدخلة لكل جزيء CO₂
+
+en: , plasma only
+da: , kun plasma
+ar: ، بلازما فقط
+
+en: , with a catalyst
+da: , med katalysator
+ar: ، مع محفّز
+
+en: , {0} with a catalyst
+da: , {0} med katalysator
+ar: ، منها {0} مع محفّز
+
+en: conversion
+da: omsætning
+ar: التحويل
+
+en: Median
+da: Median for
+ar: وسيط
+
+en: efficiency
+da: effektivitet
+ar: الكفاءة
+
+en: Up to 20 bar
+da: Op til 20 bar
+ar: حتى 20 bar
+
+en: 36 to 45 bar
+da: 36 til 45 bar
+ar: 36 إلى 45 bar
+
+en: 50 bar and more
+da: 50 bar og mere
+ar: 50 bar وأكثر
+
+en: {0} °C, {1} bar, {2} H₂ per CO₂
+da: {0} °C, {1} bar, {2} H₂ pr. CO₂
+ar: {0} °C، {1} bar، {2} H₂ لكل CO₂
+
+en: Other catalysts
+da: Andre katalysatorer
+ar: محفّزات أخرى
+
+en: Active component of the catalyst
+da: Katalysatorens aktive bestanddel
+ar: المكوّن النشط في المحفّز
+
+en: All catalysts
+da: Alle katalysatorer
+ar: كل المحفّزات
+
+en: Scatter chart of {0} published results of catalysts that make methanol from CO₂: methanol yield against temperature, with the highest yield at equilibrium for several pressures. Use the arrow keys to go through the results and Enter to keep one; the table below sums them up.
+da: Punktdiagram over {0} offentliggjorte resultater af katalysatorer, der danner methanol af CO₂: methanoludbytte mod temperatur med det højeste udbytte ved ligevægt for flere tryk. Brug piletasterne til at gå gennem resultaterne og Enter til at fastholde et; tabellen nedenfor sammenfatter dem.
+ar: مخطط نقطي يضم {0} من النتائج المنشورة لمحفّزات تصنع الميثانول من CO₂: مردود الميثانول مقابل درجة الحرارة، مع أعلى مردود عند الاتزان لعدة ضغوط. استخدم مفاتيح الأسهم للتنقل بين النتائج ومفتاح Enter لتثبيت إحداها؛ ويلخّصها الجدول أدناه.
+
+en: Pressure
+da: Tryk
+ar: الضغط
+
+en: All pressures
+da: Alle tryk
+ar: كل الضغوط
+
+en: Methanol yield (% of the CO₂ fed)
+da: Methanoludbytte (% af den tilførte CO₂)
+ar: مردود الميثانول (% من CO₂ المُغذّى)
+
+en: Lines: limit at equilibrium
+da: Linjer: grænsen ved ligevægt
+ar: الخطوط: الحد عند الاتزان
+
+en: Lines: highest yield at equilibrium, by pressure
+da: Linjer: højeste udbytte ved ligevægt, efter tryk
+ar: الخطوط: أعلى مردود عند الاتزان، حسب الضغط
+
+en: Type the temperature and the methanol yield of your test, and the pressure for the limit at equilibrium. Your result is drawn as a diamond among the published ones.
+da: Indtast temperaturen og methanoludbyttet fra dit forsøg samt trykket for at få grænsen ved ligevægt. Dit resultat tegnes som en rombe blandt de offentliggjorte.
+ar: اكتب درجة الحرارة ومردود الميثانول في اختبارك، والضغط لحساب الحد عند الاتزان. تُرسم نتيجتك كمعيّن بين النتائج المنشورة.
+
+en: Pressure (bar)
+da: Tryk (bar)
+ar: الضغط (bar)
+
+en: H₂ per CO₂ in the feed
+da: H₂ pr. CO₂ i fødningen
+ar: H₂ لكل CO₂ في التغذية
+
+en: Yield, pressure and gas mixture cannot be negative.
+da: Udbytte, tryk og gasblanding kan ikke være negative.
+ar: لا يمكن أن يكون المردود أو الضغط أو خليط الغاز سالبًا.
+
+en: Its limit
+da: Grænsen for det
+ar: حدّها
+
+en: {0}% of the CO₂ became methanol at {1} °C{2}
+da: {0}% af CO₂ blev til methanol ved {1} °C{2}
+ar: تحوّل {0}% من CO₂ إلى ميثانول عند {1} °C{2}
+
+en: and {0} bar
+da: og {0} bar
+ar: و{0} bar
+
+en: The limit at equilibrium for these conditions and {0} H₂ per CO₂ is {1}%{2}.
+da: Grænsen ved ligevægt for disse betingelser og {0} H₂ pr. CO₂ er {1}%{2}.
+ar: الحد عند الاتزان لهذه الظروف ولنسبة {0} H₂ لكل CO₂ هو {1}%{2}.
+
+en: , and this yield lies above it
+da: , og dette udbytte ligger over den
+ar: ، وهذا المردود يقع فوقه
+
+en: The polynomials of the limit hold from {0} to {1} °C, so no limit is given here.
+da: Polynomierne for grænsen gælder fra {0} til {1} °C, så her angives ingen grænse.
+ar: تصلح كثيرات الحدود الخاصة بالحد من {0} إلى {1} °C، لذلك لا يُعطى حد هنا.
+
+en: Type the pressure to get the limit at equilibrium.
+da: Indtast trykket for at få grænsen ved ligevægt.
+ar: اكتب الضغط للحصول على الحد عند الاتزان.
+
+en: Of the {0} in view, {1} {2} a higher yield. {3}
+da: Af de {0} i visningen har {1} et højere udbytte. {3}
+ar: من {0} في العرض، {1} بمردود أعلى. {3}
+
+en: Within 10 °C of this temperature there {0} {1}, {2} of them with a higher yield.
+da: Inden for 10 °C af denne temperatur ligger {1}, og {2} af dem har et højere udbytte.
+ar: ضمن 10 °C من درجة الحرارة هذه توجد {1}، منها {2} بمردود أعلى.
+
+en: None of them lies within 10 °C of this temperature.
+da: Ingen af dem ligger inden for 10 °C af denne temperatur.
+ar: لا تقع أي منها ضمن 10 °C من درجة الحرارة هذه.
+
+en: methanol yield
+da: methanoludbytte
+ar: مردود الميثانول
+
+en: converted, {0}% of it to methanol
+da: omsat, heraf {0}% til methanol
+ar: محوَّل، منه {0}% إلى ميثانول
+
+en: Highest at {0} ({1})
+da: Højest ved {0} ({1})
+ar: الأعلى عند {0} ({1})
+
+en: <1>{0}</1>{1} from {2}
+da: <1>{0}</1>{1} fra {2}
+ar: <1>{0}</1>{1} من {2}
+
+en: yield
+da: udbytte
+ar: المردود
+
+en: Highest
+da: Højeste
+ar: أعلى
+
+en: Methanol
+da: Methanol
+ar: الميثانول
+
+en: same conditions
+da: samme betingelser
+ar: الظروف نفسها
+
+en: Equilibrium,
+da: Ligevægt,
+ar: الاتزان،
+
+en: January
+da: januar
+ar: يناير
+
+en: February
+da: februar
+ar: فبراير
+
+en: March
+da: marts
+ar: مارس
+
+en: April
+da: april
+ar: أبريل
+
+en: June
+da: juni
+ar: يونيو
+
+en: July
+da: juli
+ar: يوليو
+
+en: August
+da: august
+ar: أغسطس
+
+en: September
+da: september
+ar: سبتمبر
+
+en: October
+da: oktober
+ar: أكتوبر
+
+en: November
+da: november
+ar: نوفمبر
+
+en: December
+da: december
+ar: ديسمبر
+
+en: Share of the consumption
+da: Andel af forbruget
+ar: الحصة من الاستهلاك
+
+en: Highest share: {0}%, {1}, {2}
+da: Højeste andel: {0}%, {1}, {2}
+ar: أعلى حصة: {0}%، {1}، {2}
+
+en: <1>More than the region used</1>Hours in blue: wind and solar power exceeded the whole consumption
+da: <1>Mere end regionen brugte</1>Blå timer: vind- og solkraft oversteg hele forbruget
+ar: <1>أكثر مما استهلكته المنطقة</1>الساعات الزرقاء: تجاوزت طاقة الرياح والشمس الاستهلاك كله
+
+en: of the year
+da: af året
+ar: من السنة
+
+en: Hours
+da: Timer
+ar: ساعات
+
+en: consumption
+da: forbruget
+ar: الاستهلاك
+
+en: Energy above the
+da: Energi over
+ar: الطاقة فوق
+
+en: Wind power
+da: Vindkraft
+ar: طاقة الرياح
+
+en: Highest on {0}, {1}
+da: Højest den {0}, {1}
+ar: الأعلى في {0}، {1}
+
+en: <1>Wind power</1>Average {0} GW over the year
+da: <1>Vindkraft</1>Gennemsnit {0} GW over året
+ar: <1>طاقة الرياح</1>المتوسط {0} GW على مدار السنة
+
+en: hour
+da: time
+ar: ساعة
+
+en: Share of the
+da: Andel af
+ar: الحصة من
+
+en: Solar power
+da: Solkraft
+ar: الطاقة الشمسية
+
+en: <1>Solar power</1>Average {0} GW over the year
+da: <1>Solkraft</1>Gennemsnit {0} GW over året
+ar: <1>الطاقة الشمسية</1>المتوسط {0} GW على مدار السنة
+
+en: What the map shows
+da: Hvad kortet viser
+ar: ما تُظهره الخريطة
+
+en: Map of the {0} hours of {1} in western Denmark: wind and solar power as a share of the electricity consumption, with the energy of every month below. Use the arrow keys to go through the hours; the table below gives the months.
+da: Kort over de {0} timer i {1} i Vestdanmark: vind- og solkraft som andel af elforbruget, med energien for hver måned nedenunder. Brug piletasterne til at gå gennem timerne; tabellen nedenfor viser månederne.
+ar: خريطة لساعات عام {1} وعددها {0} في غرب الدنمارك: طاقة الرياح والشمس كحصة من استهلاك الكهرباء، وتحتها طاقة كل شهر. استخدم مفاتيح الأسهم للتنقل بين الساعات؛ ويعطي الجدول أدناه الأشهر.
+
+en: Hour of the day (UTC+1)
+da: Time på døgnet (UTC+1)
+ar: ساعة اليوم (UTC+1)
+
+en: Energy per month (TWh)
+da: Energi pr. måned (TWh)
+ar: الطاقة في الشهر (TWh)
+
+en: Consumption
+da: Forbrug
+ar: الاستهلاك
+
+en: Solar
+da: Sol
+ar: الشمس
+
+en: Colour scale from {0} to {1}
+da: Farveskala fra {0} til {1}
+ar: مقياس الألوان من {0} إلى {1}
+
+en: of the consumption
+da: af forbruget
+ar: من الاستهلاك
+
+in: charts.js
+en: {0} {1}{2}
+da: {0} {0#{1}}
+ar: {0#{1}}
+
+en: Median<br>conversion
+da: Median for<br>omsætning
+ar: وسيط<br>التحويل
+
+en: Median<br>efficiency
+da: Median for<br>effektivitet
+ar: وسيط<br>الكفاءة
+
+en: Median<br>yield
+da: Median for<br>udbytte
+ar: وسيط<br>المردود
+
+en: Highest<br>yield
+da: Højeste<br>udbytte
+ar: أعلى<br>مردود
+
+en: Highest<br>hour
+da: Højeste<br>time
+ar: أعلى<br>ساعة
+
+en: Methanol<br>yield
+da: Methanol-<br>udbytte
+ar: مردود<br>الميثانول
+
+en: Equilibrium,<br>same conditions
+da: Ligevægt,<br>samme betingelser
+ar: الاتزان،<br>الظروف نفسها
+
+en: Hours<br>of the year
+da: Timer<br>i året
+ar: ساعات<br>من السنة
+
+en: Energy above the<br>consumption
+da: Energi over<br>forbruget
+ar: الطاقة فوق<br>الاستهلاك
+
+en: Share of the<br>consumption
+da: Andel af<br>forbruget
+ar: الحصة من<br>الاستهلاك
+
+in: charts.js
+en: {0} {1}
+da: {0}. {1}
+ar: =
+
+in: charts.js
+en: ; this yield is {0}% of it
+da: ; dette udbytte er {0}% af den
+ar: ؛ وهذا المردود {0}% منه
+
+in: charts.js
+en: {0}:00 to {1}:00
+da: kl. {0}:00 til {1}:00
+ar: من {0}:00 إلى {1}:00
+
+en: A conversion cannot be above 100%.
+da: En omsætning kan ikke være over 100%.
+ar: لا يمكن أن يزيد التحويل على 100%.
+
+en: A yield cannot be above 100%.
+da: Et udbytte kan ikke være over 100%.
+ar: لا يمكن أن يزيد المردود على 100%.
+
+en: A temperature cannot be below −273.15 °C.
+da: En temperatur kan ikke være under −273.15 °C.
+ar: لا يمكن أن تقل درجة الحرارة عن −273.15 °C.
+
+en: C01, inlet guide and outlet neck
+da: C01, indløbsstyr og udløbshals
+ar: C01، دليل المدخل وعنق المخرج
+
+en: Q02, two 6 OD ports
+da: Q02, to porte på 6 OD
+ar: Q02، منفذان 6 OD
+
+en: groundable
+da: kan jordes
+ar: قابل للتأريض

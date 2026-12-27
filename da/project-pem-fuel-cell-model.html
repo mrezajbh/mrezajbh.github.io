@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="da" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f3f4f6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1114" media="(prefers-color-scheme: dark)">
+<script>(function(d){d.classList.replace("no-js","js");try{var t=localStorage.getItem("theme");if(t==="dark"||t==="light")d.dataset.theme=t}catch(e){}})(document.documentElement)</script>
+<title>Model af en PEM-brændselscelle med Nernst-spænding for reelle gasser og vandstyring · Mohammadreza Jahanbakhsh</title>
+<meta name="description" content="Model af de elektrokemiske processer i en PEM-brændselscelle: en Nernst-ligning med reelle gasser efter Peng–Robinsons tilstandsligning, tre overpotentialer og en model for vandtransport.">
+<link rel="canonical" href="https://mrezajbh.dk/da/project-pem-fuel-cell-model.html">
+<meta property="og:url" content="https://mrezajbh.dk/da/project-pem-fuel-cell-model.html">
+<link rel="alternate" hreflang="en" href="https://mrezajbh.dk/project-pem-fuel-cell-model.html">
+<link rel="alternate" hreflang="da" href="https://mrezajbh.dk/da/project-pem-fuel-cell-model.html">
+<link rel="alternate" hreflang="ar" href="https://mrezajbh.dk/ar/project-pem-fuel-cell-model.html">
+<link rel="alternate" hreflang="x-default" href="https://mrezajbh.dk/project-pem-fuel-cell-model.html">
+<meta property="og:site_name" content="Mohammadreza Jahanbakhsh">
+<meta property="og:title" content="Model af en PEM-brændselscelle med Nernst-spænding for reelle gasser og vandstyring · Mohammadreza Jahanbakhsh">
+<meta property="og:description" content="Model af de elektrokemiske processer i en PEM-brændselscelle: en Nernst-ligning med reelle gasser efter Peng–Robinsons tilstandsligning, tre overpotentialer og en model for vandtransport.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="da_DK">
+<meta property="og:image" content="https://mrezajbh.dk/assets/img/pj/og/pem-fuel-cell-model.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Illustration: Model af en PEM-brændselscelle med Nernst-spænding for reelle gasser og vandstyring">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.ico" sizes="16x16 32x32 48x48 64x64 128x128 256x256">
+<link rel="icon" href="../assets/img/favicon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+<link rel="alternate" type="application/atom+xml" hreflang="en" title="Posts by Mohammadreza Jahanbakhsh" href="../feed.xml">
+<link rel="preload" href="../assets/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/site.css">
+<script type="application/ld+json">[
+ {
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "@id": "https://mrezajbh.dk/da/project-pem-fuel-cell-model.html",
+  "url": "https://mrezajbh.dk/da/project-pem-fuel-cell-model.html",
+  "name": "Model af en PEM-brændselscelle med Nernst-spænding for reelle gasser og vandstyring",
+  "description": "Model af de elektrokemiske processer i en PEM-brændselscelle: en Nernst-ligning med reelle gasser efter Peng–Robinsons tilstandsligning, tre overpotentialer og en model for vandtransport.",
+  "isPartOf": {
+   "@type": "WebSite",
+   "@id": "https://mrezajbh.dk/#website",
+   "name": "Mohammadreza Jahanbakhsh",
+   "url": "https://mrezajbh.dk/"
+  },
+  "author": {
+   "@type": "Person",
+   "@id": "https://mrezajbh.dk/#person",
+   "name": "Mohammadreza Jahanbakhsh",
+   "url": "https://mrezajbh.dk/"
+  },
+  "mainEntity": {
+   "@type": "CreativeWork",
+   "@id": "https://mrezajbh.dk/da/project-pem-fuel-cell-model.html#project",
+   "name": "Model af en PEM-brændselscelle med Nernst-spænding for reelle gasser og vandstyring",
+   "description": "Model af de elektrokemiske processer i en PEM-brændselscelle: en Nernst-ligning med reelle gasser efter Peng–Robinsons tilstandsligning, tre overpotentialer og en model for vandtransport.",
+   "creator": {
+    "@type": "Person",
+    "@id": "https://mrezajbh.dk/#person",
+    "name": "Mohammadreza Jahanbakhsh",
+    "url": "https://mrezajbh.dk/"
+   },
+   "about": "Brint og elektrokemi",
+   "hasPart": [
+    {
+     "@type": "SoftwareSourceCode",
+     "@id": "https://mrezajbh.dk/da/project-pem-fuel-cell-model.html#hydrogen-oxidation",
+     "name": "Hydrogen oxidation on platinum",
+     "description": "Strøm og brintdækning efter Heyrovsky–Volmer-mekanismen, med konstanterne fra Zalitis m.fl. (2015).",
+     "programmingLanguage": "Python",
+     "url": "https://mrezajbh.dk/da/project-pem-fuel-cell-model.html#hydrogen-oxidation",
+     "author": {
+      "@type": "Person",
+      "@id": "https://mrezajbh.dk/#person",
+      "name": "Mohammadreza Jahanbakhsh",
+      "url": "https://mrezajbh.dk/"
+     },
+     "citation": "https://doi.org/10.1016/j.electacta.2015.06.146"
+    },
+    {
+     "@type": "SoftwareSourceCode",
+     "@id": "https://mrezajbh.dk/da/project-pem-fuel-cell-model.html#water-diffusion",
+     "name": "Water diffusion in Nafion",
+     "description": "Diffusivitet mod vandindholdet og temperaturen, efter Goshtasbi m.fl. (2016) og Springer m.fl. (1991).",
+     "programmingLanguage": "Python",
+     "url": "https://mrezajbh.dk/da/project-pem-fuel-cell-model.html#water-diffusion",
+     "author": {
+      "@type": "Person",
+      "@id": "https://mrezajbh.dk/#person",
+      "name": "Mohammadreza Jahanbakhsh",
+      "url": "https://mrezajbh.dk/"
+     },
+     "citation": [
+      "https://doi.org/10.1149/2.0871613jes",
+      "https://doi.org/10.1149/1.2085971"
+     ]
+    }
+   ],
+   "subjectOf": [
+    {
+     "@type": "SocialMediaPosting",
+     "headline": "Modellering af brændselsceller med protonledende membran (PEM)",
+     "url": "https://www.linkedin.com/posts/mohammadreza-jahanbakhsh-9972001a7_fuelcells-electrochemistry-cleanenergy-activity-7239976136770768898-9oCv",
+     "author": {
+      "@type": "Person",
+      "@id": "https://mrezajbh.dk/#person",
+      "name": "Mohammadreza Jahanbakhsh",
+      "url": "https://mrezajbh.dk/"
+     }
+    }
+   ],
+   "image": "https://mrezajbh.dk/assets/img/pj/og/pem-fuel-cell-model.jpg"
+  }
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Projekter",
+    "item": "https://mrezajbh.dk/da/projects.html"
+   },
+   {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Model af en PEM-brændselscelle med Nernst-spænding for reelle gasser og vandstyring"
+   }
+  ]
+ }
+]</script>
+</head>
+<body data-page="project" data-id="pem-fuel-cell-model">
+<a class="skip" href="#main">Gå til indholdet</a>
+<header class="hdr over" id="hdr"><!--pre--><div class="in">
+ <a class="logo" href="index.html" aria-label="Mohammadreza Jahanbakhsh, forside"><img src="../assets/img/favicon.svg" alt="" width="36" height="36"><span class="fn">Mohammadreza Jahanbakhsh</span><span class="sn">M. Jahanbakhsh</span></a>
+ <nav class="nav" id="nav" aria-label="Hovedmenu"><a href="index.html" class="home">Forside</a><a href="research.html">Forskning</a><a href="projects.html" aria-current="page">Projekter</a><a href="../tools.html">Værktøjer</a><a href="../game.html">Spil</a><a href="publications.html">Publikationer</a><a href="../literature.html">Litteratur</a><a href="designs.html">CAD-lab</a><a href="../posts.html">Indlæg</a><a href="about.html">Om mig</a><a href="contact.html">Kontakt</a><a href="cv.html">CV</a><span class="nav-l"><a href="../project-pem-fuel-cell-model.html" hreflang="en" lang="en">English</a><a href="../da/project-pem-fuel-cell-model.html" hreflang="da" lang="da" aria-current="true">Dansk</a><a href="../ar/project-pem-fuel-cell-model.html" hreflang="ar" lang="ar">العربية</a></span></nav>
+ <button class="srch" type="button" data-search="" aria-haspopup="dialog" aria-keyshortcuts="/ Control+K" aria-label="Søg på dette websted" title="Søg (tryk på /)"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.7" cy="8.7" r="5.5"></circle><path d="m12.8 12.8 4.6 4.6"></path></svg></button>
+ <details class="lng"><summary aria-label="Sprog" title="Sprog"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.6"></circle><path d="M2.6 10h14.8M10 2.4c4.6 4.6 4.6 10.6 0 15.2M10 2.4c-4.6 4.6-4.6 10.6 0 15.2"></path></svg><span>DA</span></summary><div class="lng-m"><a href="../project-pem-fuel-cell-model.html" hreflang="en" lang="en">English</a><a href="../da/project-pem-fuel-cell-model.html" hreflang="da" lang="da" aria-current="true">Dansk</a><a href="../ar/project-pem-fuel-cell-model.html" hreflang="ar" lang="ar">العربية</a></div></details>
+ <button class="mode" type="button" aria-label="Skift mellem lys og mørk"><svg class="moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.6 12.2A7 7 0 0 1 7.8 3.4a7 7 0 1 0 8.8 8.8Z"></path></svg><svg class="sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.6"></circle><path d="M10 1.8v2M10 16.2v2M1.8 10h2M16.2 10h2M4.2 4.2l1.4 1.4M14.4 14.4l1.4 1.4M4.2 15.8l1.4-1.4M14.4 5.6l1.4-1.4"></path></svg></button>
+ <button class="menu" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menu"><span></span><span></span><span></span></button>
+</div><!--/pre--></header>
+<main id="main">
+<div id="pd"><!--pre--><header class="band" style="--k0:#164e8f;--k1:#034d93;--k2:#0c5ba2">
+   <div class="shot"><picture><source type="image/avif" srcset="../assets/img/pj/a/pem-fuel-cell-model-600.avif 600w, ../assets/img/pj/a/pem-fuel-cell-model-900.avif 900w, ../assets/img/pj/a/pem-fuel-cell-model-1200.avif 1200w, ../assets/img/pj/a/pem-fuel-cell-model-2000.avif 2000w" sizes="(max-width:860px) 100vw, (max-width:1185px) 86vw, (max-width:1535px) 1014px, (max-width:1788px) 66vw, 1180px"><img src="../assets/img/pj/pem-fuel-cell-model.webp" srcset="../assets/img/pj/s/pem-fuel-cell-model.webp 600w, ../assets/img/pj/pem-fuel-cell-model.webp 1200w" sizes="(max-width:860px) 100vw, (max-width:1185px) 86vw, (max-width:1535px) 1014px, (max-width:1788px) 66vw, 1180px" alt="Illustration: Model af en PEM-brændselscelle med Nernst-spænding for reelle gasser og vandstyring" width="1200" height="900" fetchpriority="high" decoding="async"></picture></div>
+   <div class="wrap in"><div class="txt">
+    <p class="trail"><a href="projects.html">Projekter</a><span aria-hidden="true">/</span><a href="research.html#h2">Brint</a></p>
+    <h1>Model af en <span class="nb">PEM-br</span>ændselscelle med <span class="nb">Nernst-sp</span>ænding for reelle gasser og vandstyring</h1><p class="lede">Model af de elektrokemiske processer i en PEM-brændselscelle: en Nernst-ligning med reelle gasser efter Peng–Robinsons tilstandsligning, tre overpotentialer og en model for vandtransport.</p>
+    <p class="tag"><i></i>Brint og elektrokemi · 2024</p>
+    <div class="btns"><a class="btn pri" href="#mdl">Prøv modellerne</a></div>
+   </div><a class="what" href="../assets/img/pj/pem-fuel-cell-model.webp" data-full="../assets/img/pj/a/pem-fuel-cell-model-2000.avif" data-cap="Illustration: Model af en PEM-brændselscelle med Nernst-spænding for reelle gasser og vandstyring">Illustration<span class="vh">: vis hele billedet</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M9.6 2.5h3.9v3.9M13.5 2.5 9.4 6.6M6.4 13.5H2.5V9.6M2.5 13.5l4.1-4.1"></path></svg></a></div></header>
+  <!--/pre--></div>
+<div class="wrap mdls" id="mdl" data-go="Prøv modellerne">
+<section class="mdl" id="hydrogen-oxidation">
+ <div class="lt-hd"><h2>Oxidation af brint på platin</h2><p>Reaktionen ved anoden i en brændselscelle efter Heyrovsky–Volmer-mekanismen. Min kode bruger de hastighedskonstanter, som Zalitis m.fl. (2015) tilpassede til deres målinger. Indstil temperaturen, brinttrykket og overpotentialet.</p></div>
+ <div class="lc mc" id="mhor" data-model="hor" data-live></div>
+ <div class="mdl-eq"><div class="eq"><math displaystyle="true"><mi>θ</mi><mo>=</mo><mfrac><mrow><msub><mrow><mi>k</mi></mrow><mrow><mn>1</mn></mrow></msub><mi>a</mi><msup><mrow><mi>e</mi></mrow><mrow><mi>α</mi><mi>f</mi><mi>η</mi></mrow></msup><mo>+</mo><mfrac><mrow><msub><mrow><mi>k</mi></mrow><mrow><mn>2</mn></mrow></msub></mrow><mrow><mi>K</mi></mrow></mfrac><msup><mrow><mi>e</mi></mrow><mrow><mo>−</mo><mrow><mo>(</mo><mn>1</mn><mo>−</mo><mi>α</mi><mo>)</mo></mrow><mi>f</mi><mi>η</mi></mrow></msup></mrow><mrow><mrow><mo>(</mo><msub><mrow><mi>k</mi></mrow><mrow><mn>1</mn></mrow></msub><mi>a</mi><mo>+</mo><msub><mrow><mi>k</mi></mrow><mrow><mn>2</mn></mrow></msub><mo>)</mo></mrow><msup><mrow><mi>e</mi></mrow><mrow><mi>α</mi><mi>f</mi><mi>η</mi></mrow></msup><mo>+</mo><mrow><mo>(</mo><mi>K</mi><msub><mrow><mi>k</mi></mrow><mrow><mn>1</mn></mrow></msub><mi>a</mi><mo>+</mo><mfrac><mrow><msub><mrow><mi>k</mi></mrow><mrow><mn>2</mn></mrow></msub></mrow><mrow><mi>K</mi></mrow></mfrac><mo>)</mo></mrow><msup><mrow><mi>e</mi></mrow><mrow><mo>−</mo><mrow><mo>(</mo><mn>1</mn><mo>−</mo><mi>α</mi><mo>)</mo></mrow><mi>f</mi><mi>η</mi></mrow></msup></mrow></mfrac></math></div><div class="eq"><math displaystyle="true"><mi>j</mi><mo>=</mo><mi>F</mi><mspace width=".17em"/><mi>exp</mi><mrow><mo>[</mo><mo>−</mo><mfrac><mrow><msub><mrow><mi>E</mi></mrow><mrow><mi mathvariant="normal">a</mi></mrow></msub></mrow><mrow><mi>R</mi></mrow></mfrac><mrow><mo>(</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>T</mi></mrow></mfrac><mo>−</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>298 K</mn></mrow></mfrac><mo>)</mo></mrow><mo>]</mo></mrow></math><math displaystyle="true"><mo stretchy="false">{</mo><mrow><mo>[</mo><msub><mrow><mi>k</mi></mrow><mrow><mn>1</mn></mrow></msub><mi>a</mi><mrow><mo>(</mo><mn>1</mn><mo>−</mo><mi>θ</mi><mo>)</mo></mrow><mo>+</mo><msub><mrow><mi>k</mi></mrow><mrow><mn>2</mn></mrow></msub><mi>θ</mi><mo>]</mo></mrow><msup><mrow><mi>e</mi></mrow><mrow><mi>α</mi><mi>f</mi><mi>η</mi></mrow></msup></math><math displaystyle="true"><mo form="infix">−</mo><mrow><mo>[</mo><mi>K</mi><msub><mrow><mi>k</mi></mrow><mrow><mn>1</mn></mrow></msub><mi>a</mi><mi>θ</mi><mo>+</mo><mfrac><mrow><msub><mrow><mi>k</mi></mrow><mrow><mn>2</mn></mrow></msub></mrow><mrow><mi>K</mi></mrow></mfrac><mrow><mo>(</mo><mn>1</mn><mo>−</mo><mi>θ</mi><mo>)</mo></mrow><mo>]</mo></mrow><msup><mrow><mi>e</mi></mrow><mrow><mo>−</mo><mrow><mo>(</mo><mn>1</mn><mo>−</mo><mi>α</mi><mo>)</mo></mrow><mi>f</mi><mi>η</mi></mrow></msup><mo stretchy="false">}</mo></math></div><p>θ: andelen af platinet, der er dækket af brint. a: brinttrykket divideret med 101 kPa. f = F/(RT), k₁ = 1,79 · 10⁻⁶ og k₂ = 1,19 · 10⁻⁶ mol/(cm² s), K = 2,6, α = 0,5, Eₐ = 15,5 kJ/mol.</p></div>
+ <div class="lc-n n4"><div><h3>Kilde</h3><p>C. M. Zalitis, J. Sharman, E. Wright og A. R. Kucernak, <a href="https://doi.org/10.1016/j.electacta.2015.06.146">Electrochimica Acta 176, 763–776 (2015)</a>, åben adgang. Ligning 16 og 17 og tabel 3, Global Fit 2.</p></div><div><h3>Hvad der blev rettet</h3><p>Artiklens elektrode har 0,84 µg platin pr. cm² med en overflade på 89 m² pr. gram. Det er 0,75 cm² platin på hver cm² elektrode. Min notebook fra december 2024 havde begge tal i en forkert enhed, og dens strøm pr. cm² elektrode var 100 gange for høj.</p></div><div><h3>Hvad der blev kontrolleret</h3><p>Ved 25 °C og 101 kPa giver kurvens hældning en udvekslingsstrømtæthed på 101,6 mA pr. cm² platin; artiklen angiver 101. Uden overpotentiale er strømmen nul og dækningen 1/(1 + K) = 28%.</p></div><div><h3>Hvor det gælder</h3><p>Artiklen tilpassede overpotentialer på op til 10 mV mellem 5 og 60 °C i perchlorsyre og finder modellen rimelig op til omkring 50 mV.</p></div></div>
+ <p class="btns mdl-dl"><a class="btn" href="../assets/code/hydrogen-oxidation-platinum.py" download="hydrogen-oxidation-platinum.py">Kode, pr. cm² platin</a><a class="btn" href="../assets/code/hydrogen-oxidation-cell-area.py" download="hydrogen-oxidation-cell-area.py">Kode, pr. cm² elektrode</a></p>
+</section>
+<section class="mdl" id="water-diffusion">
+ <div class="lt-hd"><h2>Diffusion af vand i Nafion</h2><p>Hvor hurtigt vand bevæger sig gennem membranen i en brændselscelle, efter to offentliggjorte ligninger. Begge stiger med temperaturen, men de er ikke enige: ved 60 °C og et vandindhold på 8 giver den første omkring dobbelt så meget som den anden.</p></div>
+ <div class="lc mc" id="mnaf" data-model="nafion" data-live></div>
+ <div class="mdl-eq"><div class="eq"><math displaystyle="true"><mi>D</mi><mo>=</mo><mn>5.39</mn><mo>·</mo><msup><mrow><mn>10</mn></mrow><mrow><mo>−</mo><mn>6</mn></mrow></msup><mrow><mo>(</mo><mn>1</mn><mo>+</mo><mn>2.7</mn><mo>·</mo><msup><mrow><mn>10</mn></mrow><mrow><mo>−</mo><mn>3</mn></mrow></msup><msup><mrow><mi>λ</mi></mrow><mrow><mn>2</mn></mrow></msup><mo>)</mo></mrow></math><math displaystyle="true"><mrow><mo>[</mo><mn>1</mn><mo>+</mo><mi>tanh</mi><mrow><mo>(</mo><mfrac><mrow><mi>λ</mi><mo>−</mo><mn>2.6225</mn></mrow><mrow><mn>0.8728</mn></mrow></mfrac><mo>)</mo></mrow><mo>]</mo></mrow><mspace width=".17em"/><mi>exp</mi><mrow><mo>(</mo><mo>−</mo><mfrac><mrow><mn>3343</mn></mrow><mrow><mi>T</mi></mrow></mfrac><mo>)</mo></mrow></math></div><div class="eq"><math displaystyle="true"><mi>D</mi><mo>=</mo><msup><mrow><mn>10</mn></mrow><mrow><mo>−</mo><mn>10</mn></mrow></msup><mrow><mo>(</mo><mn>2.563</mn><mo>−</mo><mn>0.33</mn><mi>λ</mi><mo>+</mo><mn>0.0264</mn><msup><mrow><mi>λ</mi></mrow><mrow><mn>2</mn></mrow></msup><mo>−</mo><mn>0.000671</mn><msup><mrow><mi>λ</mi></mrow><mrow><mn>3</mn></mrow></msup><mo>)</mo></mrow></math><math displaystyle="true"><mspace width=".17em"/><mi>exp</mi><mrow><mo>[</mo><mn>2416</mn><mrow><mo>(</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>303</mn></mrow></mfrac><mo>−</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>T</mi></mrow></mfrac><mo>)</mo></mrow><mo>]</mo></mrow></math></div><p>Første linje: Goshtasbi m.fl. Anden linje: Springer m.fl. D: diffusivitet i m²/s. λ: vandmolekyler pr. sulfonsyregruppe i membranen. T: temperatur i K.</p></div>
+ <div class="lc-n n4"><div><h3>Kilder</h3><p>A. Goshtasbi, B. L. Pence og T. Ersal, <a href="https://doi.org/10.1149/2.0871613jes">Journal of The Electrochemical Society 163, F1412–F1432 (2016)</a>, ligning 20. De tager tilpasningen fra V. Liso m.fl., <a href="https://doi.org/10.1016/j.ijhydene.2015.10.095">International Journal of Hydrogen Energy 41, 3079–3092 (2016)</a>. Den anden ligning: T. E. Springer, T. A. Zawodzinski og S. Gottesfeld, <a href="https://doi.org/10.1149/1.2085971">Journal of The Electrochemical Society 138, 2334–2342 (1991)</a>, som angivet af R. Vetter og J. O. Schumacher, <a href="https://doi.org/10.1016/j.jpowsour.2019.227018">Journal of Power Sources 438, 227018 (2019)</a>, tabel 3.</p></div><div><h3>Hvad der blev rettet</h3><p>I den anden ligning havde min notebook fra december 2024 298,15 K, hvor artiklen har 303 K. Dens værdier var 13,9% for høje.</p></div><div><h3>Hvad der blev kontrolleret</h3><p>Alle fem konstanter i den første ligning stemmer med artiklens ligning 20. Den anden stemmer med tabellen hos Vetter og Schumacher inden for 0,4%.</p></div><div><h3>Hvor det gælder</h3><p>Min kode dækker vandindhold på 4 til 12 og temperaturer på 30 til 90 °C. Springers ligning gælder for vandindhold over 4.</p></div></div>
+ <p class="btns mdl-dl"><a class="btn" href="../assets/code/nafion-water-diffusion.py" download="nafion-water-diffusion.py">Kode, Goshtasbi</a><a class="btn" href="../assets/code/nafion-water-diffusion-springer.py" download="nafion-water-diffusion-springer.py">Kode, Springer</a></p>
+</section>
+</div>
+<div id="pd2"><!--pre--><div class="wrap pd-body">
+   <section class="sect"><h2>Model</h2><div><div class="prose"><ul><li>Nernst-ligning med reelle gasser efter Peng–Robinsons tilstandsligning</li><li>Aktiveringsoverpotentiale med dobbeltlagets kapacitans</li><li>Ohmsk overpotentiale med virkningen af temperatur og membranens hydrering</li><li>Koncentrationsoverpotentiale med grænser for stoftransport i membranen og gasdiffusionslagene, med en model for den effektive diffusionskoefficient</li><li>Vandtransport ved diffusion, elektroosmotisk medslæb og hydraulisk permeation</li><li>Virkningen af temperatur og tryk, fra reaktionskinetikken til gassens diffusionshastighed</li></ul></div></div></section><section class="sect"><h2>Iagttagelser i opslaget</h2><div><div class="prose"><ul><li>For lidt vand sænker protonledningsevnen, mens for meget kan oversvømme gassens diffusionsveje</li><li>Små ændringer i parametre som udvekslingsstrømtætheden eller membranens tykkelse kan ændre ydelsen betydeligt</li></ul></div></div></section>
+   <section class="sect"><h2>Arbejder</h2><div><ul class="outs refs"><li><a href="https://www.linkedin.com/posts/mohammadreza-jahanbakhsh-9972001a7_fuelcells-electrochemistry-cleanenergy-activity-7239976136770768898-9oCv"><span><b>Modellering af brændselsceller med protonledende membran (PEM)</b><small>LinkedIn-opslag · September 2024</small></span><span>linkedin.com</span></a></li></ul></div></section>
+   </div><div class="wrap"><figure class="near rv" style="--k:#054e93"><a href="../assets/img/pj/n/pem-fuel-cell-model.webp" data-full="../assets/img/pj/n/pem-fuel-cell-model-2560.avif" data-cap="Illustration, nærbillede: Model af en PEM-brændselscelle med Nernst-spænding for reelle gasser og vandstyring"><picture><source type="image/avif" srcset="../assets/img/pj/n/pem-fuel-cell-model-700.avif 700w, ../assets/img/pj/n/pem-fuel-cell-model-1200.avif 1200w, ../assets/img/pj/n/pem-fuel-cell-model-1800.avif 1800w, ../assets/img/pj/n/pem-fuel-cell-model-2560.avif 2560w" sizes="(max-width:700px) 150vw, (max-width:1380px) 94vw, 1290px"><img src="../assets/img/pj/n/pem-fuel-cell-model.webp" alt="Illustration, nærbillede: Model af en PEM-brændselscelle med Nernst-spænding for reelle gasser og vandstyring" width="1200" height="600" loading="lazy" decoding="async"></picture><span class="what">Illustration, nærbillede<span class="vh">: vis hele billedet</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M9.6 2.5h3.9v3.9M13.5 2.5 9.4 6.6M6.4 13.5H2.5V9.6M2.5 13.5l4.1-4.1"></path></svg></span></a></figure></div><!--/pre--></div>
+<div class="wrap lib" id="lib"><!--pre--><section class="sect"><h2>Nøgleartikler</h2><div><h3 class="tpk"><a href="../literature.html#fuel-cell-models">Modeller af brændselsceller</a><small>3 artikler</small></h3>
+  <ul class="outs refs"><li><a href="https://doi.org/10.1149/1.2085971"><span><b>Polymer Electrolyte Fuel Cell Model</b><small>Springer, Zawodzinski and Gottesfeld · <i>Journal of The Electrochemical Society</i> 138, 2334–2342 (1991) <b class="oa">Gratis hos forlaget</b></small></span><span class="ct">3.172 citationer</span></a></li><li><a href="https://doi.org/10.1149/1.2221251"><span><b>A Mathematical Model of the Solid-Polymer-Electrolyte Fuel Cell</b><small>Bernardi and Verbrugge · <i>Journal of The Electrochemical Society</i> 139, 2477–2491 (1992)</small></span><span class="ct">1.168 citationer</span></a></li><li><a href="https://doi.org/10.1149/1.2043959"><span><b>Performance Modeling of the Ballard Mark IV Solid Polymer Electrolyte Fuel Cell: II. Empirical Model Development</b><small>Amphlett m.fl. · <i>Journal of The Electrochemical Society</i> 142, 9–15 (1995)</small></span><span class="ct">506 citationer</span></a></li></ul>
+  <p class="note">Baggrundslæsning om projektets emneområde, mest citerede først. Det er ikke arbejdets referenceliste. Poster og citationstal: Crossref, 22. december 2026.</p></div></section>
+ <section class="sect"><h2>Data</h2><div><ul class="outs refs"><li><a href="https://github.com/ECSIM/pem-dataset1"><span><b>PEM fuel cell dataset 1</b><small>Polarisations- og impedanskurver for celler med Nafion 112 ved flere tryk og fugtigheder. ECSIM (Hamidi, Haghighi og Askari), CC BY 4.0</small></span><span>github.com</span></a></li><li><a href="https://doi.org/10.5281/zenodo.16420237"><span><b>Local ageing effects of fuel cell membrane electrode assemblies</b><small>Polarisationskurver og kort over strømtætheden under accelererede holdbarhedstest. Koprek m.fl., CC BY 4.0</small></span><span>zenodo.org</span></a></li></ul></div></section><!--/pre--></div>
+<div class="wrap rel-posts" id="relposts"><!--posts:rel--><!--/posts:rel--></div>
+<div class="wrap pg-end" id="pg"><!--pre--><section class="bn"><a href="../tool-pem-fuel-cell.html"><picture><source media="(max-width:720px)" type="image/avif" srcset="../assets/img/bench/run/fc-m.avif"><source media="(max-width:720px)" srcset="../assets/img/bench/run/fc-m.webp"><source type="image/avif" srcset="../assets/img/bench/run/fc-s.avif 1280w, ../assets/img/bench/run/fc.avif 2560w" sizes="(max-width:1360px) 102vw, 1400px"><img src="../assets/img/bench/run/fc-s.webp" alt="" width="1280" height="500" loading="lazy" decoding="async"></picture><div class="t"><p>Beregner</p><h2>Regn på det: PEM-brændselscelle</h2><span class="btn">Åbn beregneren <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"></path></svg></span></div><span class="what">Illustration</span></a></section><nav class="pager" aria-label="Flere projekter"><a href="project-pem-fuel-cell-temperature-simulator.html"><span class="pic" style="--k:#03529c"><picture><source type="image/avif" srcset="../assets/img/pj/a/pem-fuel-cell-temperature-simulator-600.avif"><img src="../assets/img/pj/s/pem-fuel-cell-temperature-simulator.webp" alt="" width="600" height="450" loading="lazy" decoding="async"></picture></span><span><small>Forrige projekt</small><b>Temperatursimulator for <span class="nb">PEM-br</span>ændselsceller</b></span></a><a href="project-co-co2-separation-aspen-adsorption.html"><span class="pic" style="--k:#236359"><picture><source type="image/avif" srcset="../assets/img/pj/a/co-co2-separation-aspen-adsorption-600.avif"><img src="../assets/img/pj/s/co-co2-separation-aspen-adsorption.webp" alt="" width="600" height="450" loading="lazy" decoding="async"></picture></span><span><small>Næste projekt</small><b>Adskillelse af CO/CO₂ med en <span class="nb">CuCl₂-modificeret</span> adsorbent i Aspen Adsorption</b></span></a></nav><!--/pre--></div>
+</main>
+<footer class="ftr" id="ftr"><!--pre--><div class="wrap in">
+ <div><b>Mohammadreza Jahanbakhsh</b><br>Ph.d.-stipendiat, Syddansk Universitet (SDU)<br>Sønderborg, Danmark</div>
+ <nav aria-label="Sidefod"><a href="index.html">Forside</a><a href="research.html">Forskning</a><a href="projects.html">Projekter</a><a href="../tools.html">Værktøjer</a><a href="../game.html">Spil</a><a href="publications.html">Publikationer</a><a href="../literature.html">Litteratur</a><a href="designs.html">CAD-lab</a><a href="../posts.html">Indlæg</a><a href="about.html">Om mig</a><a href="contact.html">Kontakt</a><a href="cv.html">CV</a></nav>
+ <nav aria-label="Profiler"><a href="https://www.linkedin.com/in/mohammadreza-jahanbakhsh-9972001a7" rel="me noopener">LinkedIn</a><a href="https://scholar.google.com/citations?user=gFLbyOYAAAAJ&amp;hl=en" rel="me noopener">Google Scholar</a><a href="https://orcid.org/0000-0001-5876-6189" rel="me noopener">ORCID</a><a href="https://www.researchgate.net/profile/Mohammad-Jahanbakhsh-2" rel="me noopener">ResearchGate</a><a href="https://github.com/mrezajbh" rel="me noopener">GitHub</a></nav>
+ <div class="fine">© 2026 Mohammadreza Jahanbakhsh. CAD-modellerne er konverteret fra de originale STEP-samlinger; alle andre renderede billeder er illustrationer. Renderet med Blender, levende 3D med three.js. <span class="tr-n">Oversat fra engelsk med AI. <a href="../project-pem-fuel-cell-model.html" hreflang="en">Den engelske side</a> er originalen.</span></div>
+</div><!--/pre--></footer>
+<script type="module" src="assets/js/site.js"></script>
+</body>
+</html>

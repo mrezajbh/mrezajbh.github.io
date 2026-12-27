@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f3f4f6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1114" media="(prefers-color-scheme: dark)">
+<script>(function(d){d.classList.replace("no-js","js");try{var t=localStorage.getItem("theme");if(t==="dark"||t==="light")d.dataset.theme=t}catch(e){}})(document.documentElement)</script>
+<title>نموذج خلية وقود PEM بجهد نرنست للغاز الحقيقي وإدارة الماء · Mohammadreza Jahanbakhsh</title>
+<meta name="description" content="نموذج للعمليات الكهروكيميائية في خلية وقود PEM: معادلة نرنست مع لامثالية الغاز من معادلة الحالة Peng–Robinson، وثلاثة فروط جهد، ونموذج لنقل الماء.">
+<link rel="canonical" href="https://mrezajbh.dk/ar/project-pem-fuel-cell-model.html">
+<meta property="og:url" content="https://mrezajbh.dk/ar/project-pem-fuel-cell-model.html">
+<link rel="alternate" hreflang="en" href="https://mrezajbh.dk/project-pem-fuel-cell-model.html">
+<link rel="alternate" hreflang="da" href="https://mrezajbh.dk/da/project-pem-fuel-cell-model.html">
+<link rel="alternate" hreflang="ar" href="https://mrezajbh.dk/ar/project-pem-fuel-cell-model.html">
+<link rel="alternate" hreflang="x-default" href="https://mrezajbh.dk/project-pem-fuel-cell-model.html">
+<meta property="og:site_name" content="Mohammadreza Jahanbakhsh">
+<meta property="og:title" content="نموذج خلية وقود PEM بجهد نرنست للغاز الحقيقي وإدارة الماء · Mohammadreza Jahanbakhsh">
+<meta property="og:description" content="نموذج للعمليات الكهروكيميائية في خلية وقود PEM: معادلة نرنست مع لامثالية الغاز من معادلة الحالة Peng–Robinson، وثلاثة فروط جهد، ونموذج لنقل الماء.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar">
+<meta property="og:image" content="https://mrezajbh.dk/assets/img/pj/og/pem-fuel-cell-model.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="رسم توضيحي: نموذج خلية وقود PEM بجهد نرنست للغاز الحقيقي وإدارة الماء">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.ico" sizes="16x16 32x32 48x48 64x64 128x128 256x256">
+<link rel="icon" href="../assets/img/favicon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+<link rel="alternate" type="application/atom+xml" hreflang="en" title="Posts by Mohammadreza Jahanbakhsh" href="../feed.xml">
+<link rel="preload" href="assets/fonts/arabic-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="assets/css/ar.css">
+<script src="assets/js/rtl.js"></script>
+<script type="application/ld+json">[
+ {
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "@id": "https://mrezajbh.dk/ar/project-pem-fuel-cell-model.html",
+  "url": "https://mrezajbh.dk/ar/project-pem-fuel-cell-model.html",
+  "name": "نموذج خلية وقود PEM بجهد نرنست للغاز الحقيقي وإدارة الماء",
+  "description": "نموذج للعمليات الكهروكيميائية في خلية وقود PEM: معادلة نرنست مع لامثالية الغاز من معادلة الحالة Peng–Robinson، وثلاثة فروط جهد، ونموذج لنقل الماء.",
+  "isPartOf": {
+   "@type": "WebSite",
+   "@id": "https://mrezajbh.dk/#website",
+   "name": "Mohammadreza Jahanbakhsh",
+   "url": "https://mrezajbh.dk/"
+  },
+  "author": {
+   "@type": "Person",
+   "@id": "https://mrezajbh.dk/#person",
+   "name": "Mohammadreza Jahanbakhsh",
+   "url": "https://mrezajbh.dk/"
+  },
+  "mainEntity": {
+   "@type": "CreativeWork",
+   "@id": "https://mrezajbh.dk/ar/project-pem-fuel-cell-model.html#project",
+   "name": "نموذج خلية وقود PEM بجهد نرنست للغاز الحقيقي وإدارة الماء",
+   "description": "نموذج للعمليات الكهروكيميائية في خلية وقود PEM: معادلة نرنست مع لامثالية الغاز من معادلة الحالة Peng–Robinson، وثلاثة فروط جهد، ونموذج لنقل الماء.",
+   "creator": {
+    "@type": "Person",
+    "@id": "https://mrezajbh.dk/#person",
+    "name": "Mohammadreza Jahanbakhsh",
+    "url": "https://mrezajbh.dk/"
+   },
+   "about": "الهيدروجين والكيمياء الكهربائية",
+   "hasPart": [
+    {
+     "@type": "SoftwareSourceCode",
+     "@id": "https://mrezajbh.dk/ar/project-pem-fuel-cell-model.html#hydrogen-oxidation",
+     "name": "Hydrogen oxidation on platinum",
+     "description": "التيار والتغطية بالهيدروجين وفق آلية Heyrovsky–Volmer، بثوابت Zalitis وآخرين (2015).",
+     "programmingLanguage": "Python",
+     "url": "https://mrezajbh.dk/ar/project-pem-fuel-cell-model.html#hydrogen-oxidation",
+     "author": {
+      "@type": "Person",
+      "@id": "https://mrezajbh.dk/#person",
+      "name": "Mohammadreza Jahanbakhsh",
+      "url": "https://mrezajbh.dk/"
+     },
+     "citation": "https://doi.org/10.1016/j.electacta.2015.06.146"
+    },
+    {
+     "@type": "SoftwareSourceCode",
+     "@id": "https://mrezajbh.dk/ar/project-pem-fuel-cell-model.html#water-diffusion",
+     "name": "Water diffusion in Nafion",
+     "description": "الانتشارية مقابل محتوى الماء ودرجة الحرارة، وفق Goshtasbi وآخرين (2016) وSpringer وآخرين (1991).",
+     "programmingLanguage": "Python",
+     "url": "https://mrezajbh.dk/ar/project-pem-fuel-cell-model.html#water-diffusion",
+     "author": {
+      "@type": "Person",
+      "@id": "https://mrezajbh.dk/#person",
+      "name": "Mohammadreza Jahanbakhsh",
+      "url": "https://mrezajbh.dk/"
+     },
+     "citation": [
+      "https://doi.org/10.1149/2.0871613jes",
+      "https://doi.org/10.1149/1.2085971"
+     ]
+    }
+   ],
+   "subjectOf": [
+    {
+     "@type": "SocialMediaPosting",
+     "headline": "نمذجة خلايا الوقود ذات غشاء تبادل البروتونات (PEM)",
+     "url": "https://www.linkedin.com/posts/mohammadreza-jahanbakhsh-9972001a7_fuelcells-electrochemistry-cleanenergy-activity-7239976136770768898-9oCv",
+     "author": {
+      "@type": "Person",
+      "@id": "https://mrezajbh.dk/#person",
+      "name": "Mohammadreza Jahanbakhsh",
+      "url": "https://mrezajbh.dk/"
+     }
+    }
+   ],
+   "image": "https://mrezajbh.dk/assets/img/pj/og/pem-fuel-cell-model.jpg"
+  }
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "المشاريع",
+    "item": "https://mrezajbh.dk/ar/projects.html"
+   },
+   {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "نموذج خلية وقود PEM بجهد نرنست للغاز الحقيقي وإدارة الماء"
+   }
+  ]
+ }
+]</script>
+</head>
+<body data-page="project" data-id="pem-fuel-cell-model">
+<a class="skip" href="#main">انتقل إلى المحتوى</a>
+<header class="hdr over" id="hdr"><!--pre--><div class="in">
+ <a class="logo" href="index.html" aria-label="Mohammadreza Jahanbakhsh، الصفحة الرئيسية"><img src="../assets/img/favicon.svg" alt="" width="36" height="36"><span class="fn">Mohammadreza Jahanbakhsh</span><span class="sn">⁦M. Jahanbakhsh⁩</span></a>
+ <nav class="nav" id="nav" aria-label="القائمة الرئيسية"><a href="index.html" class="home">الرئيسية</a><a href="research.html">الأبحاث</a><a href="projects.html" aria-current="page">المشاريع</a><a href="../tools.html">الأدوات</a><a href="../game.html">اللعبة</a><a href="publications.html">المنشورات</a><a href="../literature.html">الأدبيات</a><a href="designs.html">مختبر CAD</a><a href="../posts.html">التدوينات</a><a href="about.html">نبذة عني</a><a href="contact.html">تواصل</a><a href="cv.html">السيرة الذاتية</a><span class="nav-l"><a href="../project-pem-fuel-cell-model.html" hreflang="en" lang="en">English</a><a href="../da/project-pem-fuel-cell-model.html" hreflang="da" lang="da">Dansk</a><a href="../ar/project-pem-fuel-cell-model.html" hreflang="ar" lang="ar" aria-current="true">العربية</a></span></nav>
+ <button class="srch" type="button" data-search="" aria-haspopup="dialog" aria-keyshortcuts="/ Control+K" aria-label="ابحث في هذا الموقع" title="بحث (اضغط /)"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.7" cy="8.7" r="5.5"></circle><path d="m12.8 12.8 4.6 4.6"></path></svg></button>
+ <details class="lng"><summary aria-label="اللغة" title="اللغة"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.6"></circle><path d="M2.6 10h14.8M10 2.4c4.6 4.6 4.6 10.6 0 15.2M10 2.4c-4.6 4.6-4.6 10.6 0 15.2"></path></svg><span>AR</span></summary><div class="lng-m"><a href="../project-pem-fuel-cell-model.html" hreflang="en" lang="en">English</a><a href="../da/project-pem-fuel-cell-model.html" hreflang="da" lang="da">Dansk</a><a href="../ar/project-pem-fuel-cell-model.html" hreflang="ar" lang="ar" aria-current="true">العربية</a></div></details>
+ <button class="mode" type="button" aria-label="التبديل بين الفاتح والداكن"><svg class="moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.6 12.2A7 7 0 0 1 7.8 3.4a7 7 0 1 0 8.8 8.8Z"></path></svg><svg class="sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.6"></circle><path d="M10 1.8v2M10 16.2v2M1.8 10h2M16.2 10h2M4.2 4.2l1.4 1.4M14.4 14.4l1.4 1.4M4.2 15.8l1.4-1.4M14.4 5.6l1.4-1.4"></path></svg></button>
+ <button class="menu" type="button" aria-expanded="false" aria-controls="nav" aria-label="القائمة"><span></span><span></span><span></span></button>
+</div><!--/pre--></header>
+<main id="main">
+<div id="pd"><!--pre--><header class="band" style="--k0:#164e8f;--k1:#034d93;--k2:#0c5ba2">
+   <div class="shot"><picture><source type="image/avif" srcset="../assets/img/pj/a/pem-fuel-cell-model-600.avif 600w, ../assets/img/pj/a/pem-fuel-cell-model-900.avif 900w, ../assets/img/pj/a/pem-fuel-cell-model-1200.avif 1200w, ../assets/img/pj/a/pem-fuel-cell-model-2000.avif 2000w" sizes="(max-width:860px) 100vw, (max-width:1185px) 86vw, (max-width:1535px) 1014px, (max-width:1788px) 66vw, 1180px"><img src="../assets/img/pj/pem-fuel-cell-model.webp" srcset="../assets/img/pj/s/pem-fuel-cell-model.webp 600w, ../assets/img/pj/pem-fuel-cell-model.webp 1200w" sizes="(max-width:860px) 100vw, (max-width:1185px) 86vw, (max-width:1535px) 1014px, (max-width:1788px) 66vw, 1180px" alt="رسم توضيحي: نموذج خلية وقود PEM بجهد نرنست للغاز الحقيقي وإدارة الماء" width="1200" height="900" fetchpriority="high" decoding="async"></picture></div>
+   <div class="wrap in"><div class="txt">
+    <p class="trail"><a href="projects.html">المشاريع</a><span aria-hidden="true">/</span><a href="research.html#h2">الهيدروجين</a></p>
+    <h1>نموذج خلية وقود PEM بجهد نرنست للغاز الحقيقي وإدارة الماء</h1><p class="lede">نموذج للعمليات الكهروكيميائية في خلية وقود PEM: معادلة نرنست مع لامثالية الغاز من معادلة الحالة Peng–Robinson، وثلاثة فروط جهد، ونموذج لنقل الماء.</p>
+    <p class="tag"><i></i>الهيدروجين والكيمياء الكهربائية · 2024</p>
+    <div class="btns"><a class="btn pri" href="#mdl">جرّب النماذج</a></div>
+   </div><a class="what" href="../assets/img/pj/pem-fuel-cell-model.webp" data-full="../assets/img/pj/a/pem-fuel-cell-model-2000.avif" data-cap="رسم توضيحي: نموذج خلية وقود PEM بجهد نرنست للغاز الحقيقي وإدارة الماء">رسم توضيحي<span class="vh">: عرض الصورة كاملة</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M9.6 2.5h3.9v3.9M13.5 2.5 9.4 6.6M6.4 13.5H2.5V9.6M2.5 13.5l4.1-4.1"></path></svg></a></div></header>
+  <!--/pre--></div>
+<div class="wrap mdls" id="mdl" data-go="جرّب النماذج">
+<section class="mdl" id="hydrogen-oxidation">
+ <div class="lt-hd"><h2>أكسدة الهيدروجين على البلاتين</h2><p>التفاعل عند أنود خلية وقود، وفق آلية Heyrovsky–Volmer. تستخدم شيفرتي ثوابت السرعة التي لاءمها Zalitis وآخرون (2015) مع قياساتهم. اضبط درجة الحرارة وضغط الهيدروجين وفرط الجهد.</p></div>
+ <div class="lc mc" id="mhor" data-model="hor" data-live></div>
+ <div class="mdl-eq"><div class="eq"><math displaystyle="true"><mi>θ</mi><mo>=</mo><mfrac><mrow><msub><mrow><mi>k</mi></mrow><mrow><mn>1</mn></mrow></msub><mi>a</mi><msup><mrow><mi>e</mi></mrow><mrow><mi>α</mi><mi>f</mi><mi>η</mi></mrow></msup><mo>+</mo><mfrac><mrow><msub><mrow><mi>k</mi></mrow><mrow><mn>2</mn></mrow></msub></mrow><mrow><mi>K</mi></mrow></mfrac><msup><mrow><mi>e</mi></mrow><mrow><mo>−</mo><mrow><mo>(</mo><mn>1</mn><mo>−</mo><mi>α</mi><mo>)</mo></mrow><mi>f</mi><mi>η</mi></mrow></msup></mrow><mrow><mrow><mo>(</mo><msub><mrow><mi>k</mi></mrow><mrow><mn>1</mn></mrow></msub><mi>a</mi><mo>+</mo><msub><mrow><mi>k</mi></mrow><mrow><mn>2</mn></mrow></msub><mo>)</mo></mrow><msup><mrow><mi>e</mi></mrow><mrow><mi>α</mi><mi>f</mi><mi>η</mi></mrow></msup><mo>+</mo><mrow><mo>(</mo><mi>K</mi><msub><mrow><mi>k</mi></mrow><mrow><mn>1</mn></mrow></msub><mi>a</mi><mo>+</mo><mfrac><mrow><msub><mrow><mi>k</mi></mrow><mrow><mn>2</mn></mrow></msub></mrow><mrow><mi>K</mi></mrow></mfrac><mo>)</mo></mrow><msup><mrow><mi>e</mi></mrow><mrow><mo>−</mo><mrow><mo>(</mo><mn>1</mn><mo>−</mo><mi>α</mi><mo>)</mo></mrow><mi>f</mi><mi>η</mi></mrow></msup></mrow></mfrac></math></div><div class="eq"><math displaystyle="true"><mi>j</mi><mo>=</mo><mi>F</mi><mspace width=".17em"/><mi>exp</mi><mrow><mo>[</mo><mo>−</mo><mfrac><mrow><msub><mrow><mi>E</mi></mrow><mrow><mi mathvariant="normal">a</mi></mrow></msub></mrow><mrow><mi>R</mi></mrow></mfrac><mrow><mo>(</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>T</mi></mrow></mfrac><mo>−</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>298 K</mn></mrow></mfrac><mo>)</mo></mrow><mo>]</mo></mrow></math><math displaystyle="true"><mo stretchy="false">{</mo><mrow><mo>[</mo><msub><mrow><mi>k</mi></mrow><mrow><mn>1</mn></mrow></msub><mi>a</mi><mrow><mo>(</mo><mn>1</mn><mo>−</mo><mi>θ</mi><mo>)</mo></mrow><mo>+</mo><msub><mrow><mi>k</mi></mrow><mrow><mn>2</mn></mrow></msub><mi>θ</mi><mo>]</mo></mrow><msup><mrow><mi>e</mi></mrow><mrow><mi>α</mi><mi>f</mi><mi>η</mi></mrow></msup></math><math displaystyle="true"><mo form="infix">−</mo><mrow><mo>[</mo><mi>K</mi><msub><mrow><mi>k</mi></mrow><mrow><mn>1</mn></mrow></msub><mi>a</mi><mi>θ</mi><mo>+</mo><mfrac><mrow><msub><mrow><mi>k</mi></mrow><mrow><mn>2</mn></mrow></msub></mrow><mrow><mi>K</mi></mrow></mfrac><mrow><mo>(</mo><mn>1</mn><mo>−</mo><mi>θ</mi><mo>)</mo></mrow><mo>]</mo></mrow><msup><mrow><mi>e</mi></mrow><mrow><mo>−</mo><mrow><mo>(</mo><mn>1</mn><mo>−</mo><mi>α</mi><mo>)</mo></mrow><mi>f</mi><mi>η</mi></mrow></msup><mo stretchy="false">}</mo></math></div><p>θ: حصة البلاتين المغطاة بالهيدروجين. a: ضغط الهيدروجين مقسومًا على ⁨101 kPa⁩. f = F/(RT)،‏ k₁ = 1.79 · 10⁻⁶ وk₂ = 1.19 · 10⁻⁶ mol/(cm² s)،‏ K = 2.6،‏ α = 0.5،‏ Eₐ = 15.5 kJ/mol.</p></div>
+ <div class="lc-n n4"><div><h3>المصدر</h3><p>C. M. Zalitis, J. Sharman, E. Wright and A. R. Kucernak،‏ ⁨<a href="https://doi.org/10.1016/j.electacta.2015.06.146">Electrochimica Acta 176, 763–776 (2015)</a>⁩، وصول حر. المعادلتان 16 و17، والجدول 3،‏ Global Fit 2.</p></div><div><h3>ما الذي صُحّح</h3><p>يحمل قطب الورقة ⁨0.84 µg⁩ من البلاتين لكل cm²، بسطح ⁨89 m²⁩ لكل غرام. أي ⁨0.75 cm²⁩ من البلاتين على كل cm² من القطب. في دفتري بتاريخ ديسمبر 2024 كان الرقمان بوحدة خاطئة، وكان تياره لكل cm² من القطب أعلى من الصحيح 100 مرة.</p></div><div><h3>ما جرى التحقق منه</h3><p>عند ⁨25 °C⁩ و⁨101 kPa⁩ يعطي ميل المنحنى كثافة تيار تبادل ⁨101.6 mA⁩ لكل cm² من البلاتين؛ وتعطي الورقة 101. وبلا فرط جهد يكون التيار صفرًا والتغطية ⁨1/(1 + K) = 28%⁩.</p></div><div><h3>أين يصح ذلك</h3><p>لاءمت الورقة قيم فرط جهد حتى ⁨10 mV⁩ بين 5 و⁨60 °C⁩ في حمض البيركلوريك، وترى النموذج معقولًا حتى نحو ⁨50 mV⁩.</p></div></div>
+ <p class="btns mdl-dl"><a class="btn" href="../assets/code/hydrogen-oxidation-platinum.py" download="hydrogen-oxidation-platinum.py">الشيفرة، لكل cm² من البلاتين</a><a class="btn" href="../assets/code/hydrogen-oxidation-cell-area.py" download="hydrogen-oxidation-cell-area.py">الشيفرة، لكل cm² من القطب</a></p>
+</section>
+<section class="mdl" id="water-diffusion">
+ <div class="lt-hd"><h2>انتشار الماء في Nafion</h2><p>سرعة انتقال الماء عبر غشاء خلية وقود، بمعادلتين منشورتين. ترتفع كلتاهما مع درجة الحرارة، لكنهما لا تتفقان: عند ⁨60 °C⁩ ومحتوى ماء 8 تعطي الأولى نحو ضعف قيمة الثانية.</p></div>
+ <div class="lc mc" id="mnaf" data-model="nafion" data-live></div>
+ <div class="mdl-eq"><div class="eq"><math displaystyle="true"><mi>D</mi><mo>=</mo><mn>5.39</mn><mo>·</mo><msup><mrow><mn>10</mn></mrow><mrow><mo>−</mo><mn>6</mn></mrow></msup><mrow><mo>(</mo><mn>1</mn><mo>+</mo><mn>2.7</mn><mo>·</mo><msup><mrow><mn>10</mn></mrow><mrow><mo>−</mo><mn>3</mn></mrow></msup><msup><mrow><mi>λ</mi></mrow><mrow><mn>2</mn></mrow></msup><mo>)</mo></mrow></math><math displaystyle="true"><mrow><mo>[</mo><mn>1</mn><mo>+</mo><mi>tanh</mi><mrow><mo>(</mo><mfrac><mrow><mi>λ</mi><mo>−</mo><mn>2.6225</mn></mrow><mrow><mn>0.8728</mn></mrow></mfrac><mo>)</mo></mrow><mo>]</mo></mrow><mspace width=".17em"/><mi>exp</mi><mrow><mo>(</mo><mo>−</mo><mfrac><mrow><mn>3343</mn></mrow><mrow><mi>T</mi></mrow></mfrac><mo>)</mo></mrow></math></div><div class="eq"><math displaystyle="true"><mi>D</mi><mo>=</mo><msup><mrow><mn>10</mn></mrow><mrow><mo>−</mo><mn>10</mn></mrow></msup><mrow><mo>(</mo><mn>2.563</mn><mo>−</mo><mn>0.33</mn><mi>λ</mi><mo>+</mo><mn>0.0264</mn><msup><mrow><mi>λ</mi></mrow><mrow><mn>2</mn></mrow></msup><mo>−</mo><mn>0.000671</mn><msup><mrow><mi>λ</mi></mrow><mrow><mn>3</mn></mrow></msup><mo>)</mo></mrow></math><math displaystyle="true"><mspace width=".17em"/><mi>exp</mi><mrow><mo>[</mo><mn>2416</mn><mrow><mo>(</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>303</mn></mrow></mfrac><mo>−</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>T</mi></mrow></mfrac><mo>)</mo></mrow><mo>]</mo></mrow></math></div><p>السطر الأول: Goshtasbi وآخرون. السطر الثاني: Springer وآخرون. D: الانتشارية بوحدة m²/s. λ: جزيئات الماء لكل مجموعة حمض سلفونيك في الغشاء. T: درجة الحرارة بوحدة K.</p></div>
+ <div class="lc-n n4"><div><h3>المصادر</h3><p>A. Goshtasbi, B. L. Pence and T. Ersal،‏ <a href="https://doi.org/10.1149/2.0871613jes">Journal of The Electrochemical Society 163, F1412–F1432 (2016)</a>، المعادلة 20. أخذوا الملاءمة من V. Liso وآخرين،‏ ⁨<a href="https://doi.org/10.1016/j.ijhydene.2015.10.095">International Journal of Hydrogen Energy 41, 3079–3092 (2016)</a>⁩. المعادلة الثانية: T. E. Springer, T. A. Zawodzinski and S. Gottesfeld،‏ ⁨<a href="https://doi.org/10.1149/1.2085971">Journal of The Electrochemical Society 138, 2334–2342 (1991)</a>⁩، كما أوردها R. Vetter and J. O. Schumacher،‏ ⁨<a href="https://doi.org/10.1016/j.jpowsour.2019.227018">Journal of Power Sources 438, 227018 (2019)</a>⁩، الجدول 3.</p></div><div><h3>ما الذي صُحّح</h3><p>في المعادلة الثانية كان في دفتري بتاريخ ديسمبر 2024 القيمة ⁨298.15 K⁩ حيث تضع الورقة ⁨303 K⁩. وكانت قيمه أعلى من الصحيح بنسبة 13.9%.</p></div><div><h3>ما جرى التحقق منه</h3><p>ثوابت المعادلة الأولى الخمسة كلها تساوي المعادلة 20 في الورقة. وتطابق الثانية جدول Vetter وSchumacher ضمن 0.4%.</p></div><div><h3>أين يصح ذلك</h3><p>تغطي شيفرتي محتوى ماء من 4 إلى 12 ودرجات حرارة من 30 إلى ⁨90 °C⁩. وتصح معادلة Springer لمحتوى ماء فوق 4.</p></div></div>
+ <p class="btns mdl-dl"><a class="btn" href="../assets/code/nafion-water-diffusion.py" download="nafion-water-diffusion.py">الشيفرة،‏ Goshtasbi</a><a class="btn" href="../assets/code/nafion-water-diffusion-springer.py" download="nafion-water-diffusion-springer.py">الشيفرة،‏ Springer</a></p>
+</section>
+</div>
+<div id="pd2"><!--pre--><div class="wrap pd-body">
+   <section class="sect"><h2>النموذج</h2><div><div class="prose"><ul><li>معادلة نرنست مع لامثالية الغاز من معادلة الحالة Peng–Robinson</li><li>فرط جهد التنشيط مع تأثير سعة الطبقة المزدوجة</li><li>فرط الجهد الأومي مع تأثير درجة الحرارة وإماهة الغشاء</li><li>فرط جهد التركيز مع حدود نقل الكتلة في الغشاء وطبقات انتشار الغاز، بنموذج لمعامل الانتشار الفعّال</li><li>نقل الماء بالانتشار والسحب الكهربائي التناضحي والنفاذ الهيدروليكي</li><li>تأثيرات درجة الحرارة والضغط، من حركية التفاعل إلى معدلات انتشار الغاز</li></ul></div></div></section><section class="sect"><h2>ملاحظات واردة في المنشور</h2><div><div class="prose"><ul><li>قلة الماء تخفض موصلية البروتونات، وكثرته قد تغمر مسارات انتشار الغاز</li><li>تغيرات صغيرة في معاملات مثل كثافة تيار التبادل أو سماكة الغشاء قد تغيّر الأداء تغييرًا كبيرًا</li></ul></div></div></section>
+   <section class="sect"><h2>الأعمال المنشورة</h2><div><ul class="outs refs"><li><a href="https://www.linkedin.com/posts/mohammadreza-jahanbakhsh-9972001a7_fuelcells-electrochemistry-cleanenergy-activity-7239976136770768898-9oCv"><span><b>نمذجة خلايا الوقود ذات غشاء تبادل البروتونات (PEM)</b><small>منشور LinkedIn · ⁦September 2024⁩</small></span><span>⁦linkedin.com⁩</span></a></li></ul></div></section>
+   </div><div class="wrap"><figure class="near rv" style="--k:#054e93"><a href="../assets/img/pj/n/pem-fuel-cell-model.webp" data-full="../assets/img/pj/n/pem-fuel-cell-model-2560.avif" data-cap="رسم توضيحي، لقطة قريبة: نموذج خلية وقود PEM بجهد نرنست للغاز الحقيقي وإدارة الماء"><picture><source type="image/avif" srcset="../assets/img/pj/n/pem-fuel-cell-model-700.avif 700w, ../assets/img/pj/n/pem-fuel-cell-model-1200.avif 1200w, ../assets/img/pj/n/pem-fuel-cell-model-1800.avif 1800w, ../assets/img/pj/n/pem-fuel-cell-model-2560.avif 2560w" sizes="(max-width:700px) 150vw, (max-width:1380px) 94vw, 1290px"><img src="../assets/img/pj/n/pem-fuel-cell-model.webp" alt="رسم توضيحي، لقطة قريبة: نموذج خلية وقود PEM بجهد نرنست للغاز الحقيقي وإدارة الماء" width="1200" height="600" loading="lazy" decoding="async"></picture><span class="what">رسم توضيحي، لقطة قريبة<span class="vh">: عرض الصورة كاملة</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M9.6 2.5h3.9v3.9M13.5 2.5 9.4 6.6M6.4 13.5H2.5V9.6M2.5 13.5l4.1-4.1"></path></svg></span></a></figure></div><!--/pre--></div>
+<div class="wrap lib" id="lib"><!--pre--><section class="sect"><h2>أوراق أساسية</h2><div><h3 class="tpk"><a href="../literature.html#fuel-cell-models">نماذج خلايا الوقود</a><small>3 أوراق</small></h3>
+  <ul class="outs refs"><li><a href="https://doi.org/10.1149/1.2085971"><span><b>Polymer Electrolyte Fuel Cell Model</b><small>⁦Springer, Zawodzinski and Gottesfeld⁩ · <i>Journal of The Electrochemical Society</i> 138, ⁨2334–2342⁩ (1991) <b class="oa">مجاني لدى الناشر</b></small></span><span class="ct">3,172 اقتباسًا</span></a></li><li><a href="https://doi.org/10.1149/1.2221251"><span><b>A Mathematical Model of the Solid-Polymer-Electrolyte Fuel Cell</b><small>Bernardi and Verbrugge · <i>Journal of The Electrochemical Society</i> 139, ⁨2477–2491⁩ (1992)</small></span><span class="ct">1,168 اقتباسًا</span></a></li><li><a href="https://doi.org/10.1149/1.2043959"><span><b>⁦Performance Modeling of the Ballard Mark IV Solid Polymer Electrolyte Fuel Cell: II. Empirical Model Development⁩</b><small>Amphlett وآخرون · <i>Journal of The Electrochemical Society</i> 142, ⁨9–15⁩ (1995)</small></span><span class="ct">506 اقتباسات</span></a></li></ul>
+  <p class="note">قراءة تمهيدية في موضوع هذا المشروع، الأكثر اقتباسًا أولًا. وهي ليست قائمة مراجع العمل. السجلات وأعداد الاقتباسات: Crossref،‏ 22 ديسمبر 2026.</p></div></section>
+ <section class="sect"><h2>بيانات</h2><div><ul class="outs refs"><li><a href="https://github.com/ECSIM/pem-dataset1"><span><b>⁦PEM fuel cell dataset 1⁩</b><small>منحنيات الاستقطاب والممانعة لخلايا بغشاء Nafion 112 عند عدة ضغوط ورطوبات. ECSIM (Hamidi وHaghighi وAskari), ⁦CC BY 4.0⁩</small></span><span>⁦github.com⁩</span></a></li><li><a href="https://doi.org/10.5281/zenodo.16420237"><span><b>Local ageing effects of fuel cell membrane electrode assemblies</b><small>منحنيات استقطاب وخرائط لكثافة التيار أثناء اختبارات متانة مسرَّعة. Koprek وآخرون, ⁦CC BY 4.0⁩</small></span><span>⁦zenodo.org⁩</span></a></li></ul></div></section><!--/pre--></div>
+<div class="wrap rel-posts" id="relposts"><!--posts:rel--><!--/posts:rel--></div>
+<div class="wrap pg-end" id="pg"><!--pre--><section class="bn"><a href="../tool-pem-fuel-cell.html"><picture><source media="(max-width:720px)" type="image/avif" srcset="../assets/img/bench/run/fc-m.avif"><source media="(max-width:720px)" srcset="../assets/img/bench/run/fc-m.webp"><source type="image/avif" srcset="../assets/img/bench/run/fc-s.avif 1280w, ../assets/img/bench/run/fc.avif 2560w" sizes="(max-width:1360px) 102vw, 1400px"><img src="../assets/img/bench/run/fc-s.webp" alt="" width="1280" height="500" loading="lazy" decoding="async"></picture><div class="t"><p>حاسبة</p><h2>احسب الأرقام: خلية وقود PEM</h2><span class="btn">افتح الحاسبة <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"></path></svg></span></div><span class="what">رسم توضيحي</span></a></section><nav class="pager" aria-label="مشاريع أخرى"><a href="project-pem-fuel-cell-temperature-simulator.html"><span class="pic" style="--k:#03529c"><picture><source type="image/avif" srcset="../assets/img/pj/a/pem-fuel-cell-temperature-simulator-600.avif"><img src="../assets/img/pj/s/pem-fuel-cell-temperature-simulator.webp" alt="" width="600" height="450" loading="lazy" decoding="async"></picture></span><span><small>المشروع السابق</small><b>محاكي درجة حرارة خلية الوقود PEM</b></span></a><a href="project-co-co2-separation-aspen-adsorption.html"><span class="pic" style="--k:#236359"><picture><source type="image/avif" srcset="../assets/img/pj/a/co-co2-separation-aspen-adsorption-600.avif"><img src="../assets/img/pj/s/co-co2-separation-aspen-adsorption.webp" alt="" width="600" height="450" loading="lazy" decoding="async"></picture></span><span><small>المشروع التالي</small><b>فصل CO/CO₂ بمادة مازّة معدّلة بـ CuCl₂ في Aspen Adsorption</b></span></a></nav><!--/pre--></div>
+</main>
+<footer class="ftr" id="ftr"><!--pre--><div class="wrap in">
+ <div><b>Mohammadreza Jahanbakhsh</b><br>زمالة دكتوراه، جامعة جنوب الدنمارك (SDU)<br>سوندربورغ، الدنمارك</div>
+ <nav aria-label="تذييل الصفحة"><a href="index.html">الرئيسية</a><a href="research.html">الأبحاث</a><a href="projects.html">المشاريع</a><a href="../tools.html">الأدوات</a><a href="../game.html">اللعبة</a><a href="publications.html">المنشورات</a><a href="../literature.html">الأدبيات</a><a href="designs.html">مختبر CAD</a><a href="../posts.html">التدوينات</a><a href="about.html">نبذة عني</a><a href="contact.html">تواصل</a><a href="cv.html">السيرة الذاتية</a></nav>
+ <nav aria-label="الملفات الشخصية"><a href="https://www.linkedin.com/in/mohammadreza-jahanbakhsh-9972001a7" rel="me noopener">LinkedIn</a><a href="https://scholar.google.com/citations?user=gFLbyOYAAAAJ&amp;hl=en" rel="me noopener">Google Scholar</a><a href="https://orcid.org/0000-0001-5876-6189" rel="me noopener">ORCID</a><a href="https://www.researchgate.net/profile/Mohammad-Jahanbakhsh-2" rel="me noopener">ResearchGate</a><a href="https://github.com/mrezajbh" rel="me noopener">GitHub</a></nav>
+ <div class="fine">© 2026 Mohammadreza Jahanbakhsh. حُوّلت نماذج CAD من تجميعات STEP الأصلية؛ وكل صورة أخرى هي رسم توضيحي. التصيير ببرنامج Blender، والعرض ثلاثي الأبعاد الحي بمكتبة three.js. <span class="tr-n">تُرجمت هذه الصفحة من الإنجليزية بالذكاء الاصطناعي. <a href="../project-pem-fuel-cell-model.html" hreflang="en">الصفحة الإنجليزية</a> هي الأصل.</span></div>
+</div><!--/pre--></footer>
+<script type="module" src="assets/js/site.js"></script>
+</body>
+</html>

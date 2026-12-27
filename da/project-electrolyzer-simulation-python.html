@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="da" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f3f4f6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1114" media="(prefers-color-scheme: dark)">
+<script>(function(d){d.classList.replace("no-js","js");try{var t=localStorage.getItem("theme");if(t==="dark"||t==="light")d.dataset.theme=t}catch(e){}})(document.documentElement)</script>
+<title>Simulering af en elektrolysør i Python med nedbrydning og tofasestrømning · Mohammadreza Jahanbakhsh</title>
+<meta name="description" content="Python-simulering af en elektrolysør, som kombinerer elektrokemi, stoftransport, varmestyring, nedbrydning, trykstyring og tofasestrømning, med en multilayer perceptron (MLP), der trænes på simuleringens data.">
+<link rel="canonical" href="https://mrezajbh.dk/da/project-electrolyzer-simulation-python.html">
+<meta property="og:url" content="https://mrezajbh.dk/da/project-electrolyzer-simulation-python.html">
+<link rel="alternate" hreflang="en" href="https://mrezajbh.dk/project-electrolyzer-simulation-python.html">
+<link rel="alternate" hreflang="da" href="https://mrezajbh.dk/da/project-electrolyzer-simulation-python.html">
+<link rel="alternate" hreflang="ar" href="https://mrezajbh.dk/ar/project-electrolyzer-simulation-python.html">
+<link rel="alternate" hreflang="x-default" href="https://mrezajbh.dk/project-electrolyzer-simulation-python.html">
+<meta property="og:site_name" content="Mohammadreza Jahanbakhsh">
+<meta property="og:title" content="Simulering af en elektrolysør i Python med nedbrydning og tofasestrømning · Mohammadreza Jahanbakhsh">
+<meta property="og:description" content="Python-simulering af en elektrolysør, som kombinerer elektrokemi, stoftransport, varmestyring, nedbrydning, trykstyring og tofasestrømning, med en multilayer perceptron (MLP), der trænes på simuleringens data.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="da_DK">
+<meta property="og:image" content="https://mrezajbh.dk/assets/img/pj/og/electrolyzer-simulation-python.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Illustration: Simulering af en elektrolysør i Python med nedbrydning og tofasestrømning">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.ico" sizes="16x16 32x32 48x48 64x64 128x128 256x256">
+<link rel="icon" href="../assets/img/favicon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+<link rel="alternate" type="application/atom+xml" hreflang="en" title="Posts by Mohammadreza Jahanbakhsh" href="../feed.xml">
+<link rel="preload" href="../assets/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/site.css">
+<script type="application/ld+json">[
+ {
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "@id": "https://mrezajbh.dk/da/project-electrolyzer-simulation-python.html",
+  "url": "https://mrezajbh.dk/da/project-electrolyzer-simulation-python.html",
+  "name": "Simulering af en elektrolysør i Python med nedbrydning og tofasestrømning",
+  "description": "Python-simulering af en elektrolysør, som kombinerer elektrokemi, stoftransport, varmestyring, nedbrydning, trykstyring og tofasestrømning, med en multilayer perceptron (MLP), der trænes på simuleringens data.",
+  "isPartOf": {
+   "@type": "WebSite",
+   "@id": "https://mrezajbh.dk/#website",
+   "name": "Mohammadreza Jahanbakhsh",
+   "url": "https://mrezajbh.dk/"
+  },
+  "author": {
+   "@type": "Person",
+   "@id": "https://mrezajbh.dk/#person",
+   "name": "Mohammadreza Jahanbakhsh",
+   "url": "https://mrezajbh.dk/"
+  },
+  "mainEntity": {
+   "@type": "CreativeWork",
+   "@id": "https://mrezajbh.dk/da/project-electrolyzer-simulation-python.html#project",
+   "name": "Simulering af en elektrolysør i Python med nedbrydning og tofasestrømning",
+   "description": "Python-simulering af en elektrolysør, som kombinerer elektrokemi, stoftransport, varmestyring, nedbrydning, trykstyring og tofasestrømning, med en multilayer perceptron (MLP), der trænes på simuleringens data.",
+   "creator": {
+    "@type": "Person",
+    "@id": "https://mrezajbh.dk/#person",
+    "name": "Mohammadreza Jahanbakhsh",
+    "url": "https://mrezajbh.dk/"
+   },
+   "about": "Brint og elektrokemi",
+   "subjectOf": [
+    {
+     "@type": "SocialMediaPosting",
+     "headline": "En omfattende simulering af en elektrolysør i Python",
+     "url": "https://www.linkedin.com/posts/mohammadreza-jahanbakhsh-9972001a7_hydrogen-cleanenergy-electrochemistry-activity-7224015591982944258-owyc",
+     "author": {
+      "@type": "Person",
+      "@id": "https://mrezajbh.dk/#person",
+      "name": "Mohammadreza Jahanbakhsh",
+      "url": "https://mrezajbh.dk/"
+     }
+    }
+   ],
+   "image": "https://mrezajbh.dk/assets/img/pj/og/electrolyzer-simulation-python.jpg"
+  }
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Projekter",
+    "item": "https://mrezajbh.dk/da/projects.html"
+   },
+   {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Simulering af en elektrolysør i Python med nedbrydning og tofasestrømning"
+   }
+  ]
+ }
+]</script>
+</head>
+<body data-page="project" data-id="electrolyzer-simulation-python">
+<a class="skip" href="#main">Gå til indholdet</a>
+<header class="hdr over" id="hdr"><!--pre--><div class="in">
+ <a class="logo" href="index.html" aria-label="Mohammadreza Jahanbakhsh, forside"><img src="../assets/img/favicon.svg" alt="" width="36" height="36"><span class="fn">Mohammadreza Jahanbakhsh</span><span class="sn">M. Jahanbakhsh</span></a>
+ <nav class="nav" id="nav" aria-label="Hovedmenu"><a href="index.html" class="home">Forside</a><a href="research.html">Forskning</a><a href="projects.html" aria-current="page">Projekter</a><a href="../tools.html">Værktøjer</a><a href="../game.html">Spil</a><a href="publications.html">Publikationer</a><a href="../literature.html">Litteratur</a><a href="designs.html">CAD-lab</a><a href="../posts.html">Indlæg</a><a href="about.html">Om mig</a><a href="contact.html">Kontakt</a><a href="cv.html">CV</a><span class="nav-l"><a href="../project-electrolyzer-simulation-python.html" hreflang="en" lang="en">English</a><a href="../da/project-electrolyzer-simulation-python.html" hreflang="da" lang="da" aria-current="true">Dansk</a><a href="../ar/project-electrolyzer-simulation-python.html" hreflang="ar" lang="ar">العربية</a></span></nav>
+ <button class="srch" type="button" data-search="" aria-haspopup="dialog" aria-keyshortcuts="/ Control+K" aria-label="Søg på dette websted" title="Søg (tryk på /)"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.7" cy="8.7" r="5.5"></circle><path d="m12.8 12.8 4.6 4.6"></path></svg></button>
+ <details class="lng"><summary aria-label="Sprog" title="Sprog"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.6"></circle><path d="M2.6 10h14.8M10 2.4c4.6 4.6 4.6 10.6 0 15.2M10 2.4c-4.6 4.6-4.6 10.6 0 15.2"></path></svg><span>DA</span></summary><div class="lng-m"><a href="../project-electrolyzer-simulation-python.html" hreflang="en" lang="en">English</a><a href="../da/project-electrolyzer-simulation-python.html" hreflang="da" lang="da" aria-current="true">Dansk</a><a href="../ar/project-electrolyzer-simulation-python.html" hreflang="ar" lang="ar">العربية</a></div></details>
+ <button class="mode" type="button" aria-label="Skift mellem lys og mørk"><svg class="moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.6 12.2A7 7 0 0 1 7.8 3.4a7 7 0 1 0 8.8 8.8Z"></path></svg><svg class="sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.6"></circle><path d="M10 1.8v2M10 16.2v2M1.8 10h2M16.2 10h2M4.2 4.2l1.4 1.4M14.4 14.4l1.4 1.4M4.2 15.8l1.4-1.4M14.4 5.6l1.4-1.4"></path></svg></button>
+ <button class="menu" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menu"><span></span><span></span><span></span></button>
+</div><!--/pre--></header>
+<main id="main">
+<div id="pd"><!--pre--><header class="band" style="--k0:#185193;--k1:#0c539a;--k2:#0d5da5">
+   <div class="shot"><picture><source type="image/avif" srcset="../assets/img/pj/a/electrolyzer-simulation-python-600.avif 600w, ../assets/img/pj/a/electrolyzer-simulation-python-900.avif 900w, ../assets/img/pj/a/electrolyzer-simulation-python-1200.avif 1200w, ../assets/img/pj/a/electrolyzer-simulation-python-2000.avif 2000w" sizes="(max-width:860px) 100vw, (max-width:1185px) 86vw, (max-width:1535px) 1014px, (max-width:1788px) 66vw, 1180px"><img src="../assets/img/pj/electrolyzer-simulation-python.webp" srcset="../assets/img/pj/s/electrolyzer-simulation-python.webp 600w, ../assets/img/pj/electrolyzer-simulation-python.webp 1200w" sizes="(max-width:860px) 100vw, (max-width:1185px) 86vw, (max-width:1535px) 1014px, (max-width:1788px) 66vw, 1180px" alt="Illustration: Simulering af en elektrolysør i Python med nedbrydning og tofasestrømning" width="1200" height="900" fetchpriority="high" decoding="async"></picture></div>
+   <div class="wrap in"><div class="txt">
+    <p class="trail"><a href="projects.html">Projekter</a><span aria-hidden="true">/</span><a href="research.html#h2">Brint</a></p>
+    <h1>Simulering af en elektrolysør i Python med nedbrydning og tofasestrømning</h1><p class="lede">Python-simulering af en elektrolysør, som kombinerer elektrokemi, stoftransport, varmestyring, nedbrydning, trykstyring og tofasestrømning, med en multilayer perceptron (MLP), der trænes på simuleringens data.</p>
+    <p class="tag"><i></i>Brint og elektrokemi · 2024</p>
+    
+   </div><a class="what" href="../assets/img/pj/electrolyzer-simulation-python.webp" data-full="../assets/img/pj/a/electrolyzer-simulation-python-2000.avif" data-cap="Illustration: Simulering af en elektrolysør i Python med nedbrydning og tofasestrømning">Illustration<span class="vh">: vis hele billedet</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M9.6 2.5h3.9v3.9M13.5 2.5 9.4 6.6M6.4 13.5H2.5V9.6M2.5 13.5l4.1-4.1"></path></svg></a></div></header>
+  <div class="wrap sec pd-body">
+   <section class="sect"><h2>Model</h2><div><div class="prose"><ul><li>Elektrokemi: Butler–Volmer-ligningen for reaktionshastighederne, Nernst-ligningen for de reversible potentialer og aktiverings-, ohmske og koncentrationsoverpotentialer</li><li>Stoftransport: diffusion, permeation og elektroosmotisk medslæb af brint, ilt og vand</li><li>Varmestyring: konvektion, varmeledning og stråling</li><li>Nedbrydning: modeller for membranen, katalysatoren og gasdiffusionslaget (GDL), med temperatur, strømtæthed og driftstid</li><li>Trykstyring: regulering af anode- og katodetrykket, med gasovergangen modelleret eksplicit</li><li>Tofasestrømning af gas- og væskefasen</li></ul></div></div></section><section class="sect"><h2>Maskinlæring</h2><div><div class="prose"><p>En flerlagsperceptron (MLP) bliver trænet til at estimere parametre som udvekslingsstrømtætheden og membranens ledningsevne ud fra simuleringsdataene.</p></div></div></section>
+   <section class="sect"><h2>Arbejder</h2><div><ul class="outs refs"><li><a href="https://www.linkedin.com/posts/mohammadreza-jahanbakhsh-9972001a7_hydrogen-cleanenergy-electrochemistry-activity-7224015591982944258-owyc"><span><b>En omfattende simulering af en elektrolysør i Python</b><small>LinkedIn-opslag · July 2024</small></span><span>linkedin.com</span></a></li></ul></div></section>
+   </div><div class="wrap"><figure class="near rv" style="--k:#245ca1"><a href="../assets/img/pj/n/electrolyzer-simulation-python.webp" data-full="../assets/img/pj/n/electrolyzer-simulation-python-2560.avif" data-cap="Illustration, nærbillede: Simulering af en elektrolysør i Python med nedbrydning og tofasestrømning"><picture><source type="image/avif" srcset="../assets/img/pj/n/electrolyzer-simulation-python-700.avif 700w, ../assets/img/pj/n/electrolyzer-simulation-python-1200.avif 1200w, ../assets/img/pj/n/electrolyzer-simulation-python-1800.avif 1800w, ../assets/img/pj/n/electrolyzer-simulation-python-2560.avif 2560w" sizes="(max-width:700px) 150vw, (max-width:1380px) 94vw, 1290px"><img src="../assets/img/pj/n/electrolyzer-simulation-python.webp" alt="Illustration, nærbillede: Simulering af en elektrolysør i Python med nedbrydning og tofasestrømning" width="1200" height="600" loading="lazy" decoding="async"></picture><span class="what">Illustration, nærbillede<span class="vh">: vis hele billedet</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M9.6 2.5h3.9v3.9M13.5 2.5 9.4 6.6M6.4 13.5H2.5V9.6M2.5 13.5l4.1-4.1"></path></svg></span></a></figure></div><!--/pre--></div>
+<div class="wrap lib" id="lib"><!--pre--><section class="sect"><h2>Nøgleartikler</h2><div><h3 class="tpk"><a href="../literature.html#pem-electrolysis">PEM-vandelektrolyse</a><small>2 af 4 artikler</small></h3>
+  <ul class="outs refs"><li><a href="https://doi.org/10.1016/j.ijhydene.2013.01.151"><span><b>A comprehensive review on PEM water electrolysis</b><small>Carmo m.fl. · <i>International Journal of Hydrogen Energy</i> 38, 4901–4934 (2013)</small></span><span class="ct">5.577 citationer</span></a></li><li><a href="https://doi.org/10.1016/j.rser.2017.09.003"><span><b>Current status of water electrolysis for energy storage, grid balancing and sector coupling via power-to-gas and power-to-liquids: A review</b><small>Buttler and Spliethoff · <i>Renewable and Sustainable Energy Reviews</i> 82, 2440–2454 (2018)</small></span><span class="ct">2.538 citationer</span></a></li></ul><h3 class="tpk"><a href="../literature.html#pem-models">Modeller af PEM-elektrolysører</a><small>2 af 6 artikler</small></h3>
+  <ul class="outs refs"><li><a href="https://doi.org/10.1016/j.jclepro.2020.121184"><span><b>A review on PEM electrolyzer modelling: Guidelines for beginners</b><small>Falcão and Pinto · <i>Journal of Cleaner Production</i> 261, 121184 (2020)</small></span><span class="ct">638 citationer</span></a></li><li><a href="https://doi.org/10.1016/j.ijhydene.2008.11.083"><span><b>Theoretical model and experimental analysis of a high pressure PEM water electrolyser for hydrogen production</b><small>Marangio, Santarelli and Calì · <i>International Journal of Hydrogen Energy</i> 34, 1143–1158 (2009)</small></span><span class="ct">536 citationer</span></a></li></ul><h3 class="tpk"><a href="../literature.html#electrolyzer-degradation">Nedbrydning af elektrolysører</a><small>2 artikler</small></h3>
+  <ul class="outs refs"><li><a href="https://doi.org/10.1016/j.ijhydene.2019.09.169"><span><b>Influence of the operation mode on PEM water electrolysis degradation</b><small>Frensch m.fl. · <i>International Journal of Hydrogen Energy</i> 44, 29889–29898 (2019)</small></span><span class="ct">239 citationer</span></a></li><li><a href="https://doi.org/10.1016/j.ijhydene.2024.04.017"><span><b>A review on understanding and identifying degradation mechanisms in PEM water electrolysis cells: Insights for stack application, development, and research</b><small>Wallnöfer-Ogris m.fl. · <i>International Journal of Hydrogen Energy</i> 65, 381–397 (2024) <b class="oa">Åben adgang, CC BY 4.0</b></small></span><span class="ct">221 citationer</span></a></li></ul>
+  <p class="note">Baggrundslæsning om projektets emneområde, mest citerede først. Det er ikke arbejdets referenceliste. Poster og citationstal: Crossref, 22. december 2026.</p></div></section>
+ <section class="sect"><h2>Data</h2><div><ul class="outs refs"><li><a href="https://doi.org/10.5281/zenodo.19361280"><span><b>Gas recombination catalysts in PEM water electrolysis</b><small>Fire celler over cirka 1.500 timer ved 30 bar: spænding, impedans og brint i ilten. Steffen Brundiers, CC BY 4.0</small></span><span>zenodo.org</span></a></li><li><a href="https://doi.org/10.5281/zenodo.10114152"><span><b>Long-term performance of PEM water electrolysis cells with 3D printed electrodes</b><small>Originale data for celler med lav katalysatorbelægning. Sánchez Batalla m.fl., CC BY 4.0</small></span><span>zenodo.org</span></a></li><li><a href="https://www.iea.org/data-and-statistics/data-product/hydrogen-production-and-infrastructure-projects-database"><span><b>Hydrogen Production and Infrastructure Projects Database</b><small>Brintprojekter i hele verden siden 2000, med rørledninger, lagre og terminaler; juni 2026. Det Internationale Energiagentur (IEA), CC BY 4.0, gratis konto</small></span><span>iea.org</span></a></li></ul></div></section><!--/pre--></div>
+<div class="wrap rel-posts" id="relposts"><!--posts:rel--><!--/posts:rel--></div>
+<div class="wrap pg-end" id="pg"><!--pre--><section class="bn"><a href="../tool-pem-electrolyzer.html"><picture><source media="(max-width:720px)" type="image/avif" srcset="../assets/img/bench/run/pem-m.avif"><source media="(max-width:720px)" srcset="../assets/img/bench/run/pem-m.webp"><source type="image/avif" srcset="../assets/img/bench/run/pem-s.avif 1280w, ../assets/img/bench/run/pem.avif 2560w" sizes="(max-width:1360px) 102vw, 1400px"><img src="../assets/img/bench/run/pem-s.webp" alt="" width="1280" height="500" loading="lazy" decoding="async"></picture><div class="t"><p>Beregner</p><h2>Regn på det: PEM-elektrolysør</h2><span class="btn">Åbn beregneren <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"></path></svg></span></div><span class="what">Illustration</span></a></section><nav class="pager" aria-label="Flere projekter"><a href="project-co-co2-separation-aspen-adsorption.html"><span class="pic" style="--k:#236359"><picture><source type="image/avif" srcset="../assets/img/pj/a/co-co2-separation-aspen-adsorption-600.avif"><img src="../assets/img/pj/s/co-co2-separation-aspen-adsorption.webp" alt="" width="600" height="450" loading="lazy" decoding="async"></picture></span><span><small>Forrige projekt</small><b>Adskillelse af CO/CO₂ med en <span class="nb">CuCl₂-modificeret</span> adsorbent i Aspen Adsorption</b></span></a><a href="project-hydrogen-leakage-monte-carlo.html"><span class="pic" style="--k:#074e92"><picture><source type="image/avif" srcset="../assets/img/pj/a/hydrogen-leakage-monte-carlo-600.avif"><img src="../assets/img/pj/s/hydrogen-leakage-monte-carlo.webp" alt="" width="600" height="450" loading="lazy" decoding="async"></picture></span><span><small>Næste projekt</small><b>Simulering af brintlækage med risikovurdering ved Monte Carlo</b></span></a></nav><!--/pre--></div>
+</main>
+<footer class="ftr" id="ftr"><!--pre--><div class="wrap in">
+ <div><b>Mohammadreza Jahanbakhsh</b><br>Ph.d.-stipendiat, Syddansk Universitet (SDU)<br>Sønderborg, Danmark</div>
+ <nav aria-label="Sidefod"><a href="index.html">Forside</a><a href="research.html">Forskning</a><a href="projects.html">Projekter</a><a href="../tools.html">Værktøjer</a><a href="../game.html">Spil</a><a href="publications.html">Publikationer</a><a href="../literature.html">Litteratur</a><a href="designs.html">CAD-lab</a><a href="../posts.html">Indlæg</a><a href="about.html">Om mig</a><a href="contact.html">Kontakt</a><a href="cv.html">CV</a></nav>
+ <nav aria-label="Profiler"><a href="https://www.linkedin.com/in/mohammadreza-jahanbakhsh-9972001a7" rel="me noopener">LinkedIn</a><a href="https://scholar.google.com/citations?user=gFLbyOYAAAAJ&amp;hl=en" rel="me noopener">Google Scholar</a><a href="https://orcid.org/0000-0001-5876-6189" rel="me noopener">ORCID</a><a href="https://www.researchgate.net/profile/Mohammad-Jahanbakhsh-2" rel="me noopener">ResearchGate</a><a href="https://github.com/mrezajbh" rel="me noopener">GitHub</a></nav>
+ <div class="fine">© 2026 Mohammadreza Jahanbakhsh. CAD-modellerne er konverteret fra de originale STEP-samlinger; alle andre renderede billeder er illustrationer. Renderet med Blender, levende 3D med three.js. <span class="tr-n">Oversat fra engelsk med AI. <a href="../project-electrolyzer-simulation-python.html" hreflang="en">Den engelske side</a> er originalen.</span></div>
+</div><!--/pre--></footer>
+<script type="module" src="assets/js/site.js"></script>
+</body>
+</html>

@@ -15,7 +15,7 @@ import {plain, words, stem, prepare, find, marks, piece, quote} from "../assets/
 const root = new URL("../", import.meta.url), read = name => fs.readFileSync(new URL(name, root), "utf8");
 const data = JSON.parse(read("assets/data/search.json")), index = prepare(data);
 const first = (query, n = 1) => find(index, query).results.slice(0, n).map(r => r.url);
-const pagesOf = () => [...read("sitemap.xml").matchAll(/<loc>https:\/\/mrezajbh\.dk\/([^<]*)<\/loc>/g)].map(m => m[1] || "./");
+const pagesOf = () => [...read("sitemap.xml").matchAll(/<loc>https:\/\/mrezajbh\.dk\/([^<]*)<\/loc>/g)].map(m => m[1] || "./").filter(p => !/^(?:da|ar)\//.test(p));
 
 test("search index: it is the index that the pages give today", () => {
   let out;
@@ -106,4 +106,33 @@ test("search: every word must be found; where no page holds all, those that hold
   assert.deepEqual(find(index, "   ").results, []);
   const urls = find(index, "plasma").results.map(r => r.url);
   assert.equal(new Set(urls).size, urls.length, "an address stands twice in the results");
+});
+
+test("search index: the translated pages have indexes of their own, whole like the English one", () => {
+  for (const lang of ["da", "ar"]) {
+    const d = JSON.parse(read(`${lang}/assets/data/search.json`));
+    assert.deepEqual(d.entries.map(e => e.u.replace(/^\.\.\//, "") + " " + e.k), data.entries.map(e => e.u + " " + e.k), lang);
+    let own = 0;
+    for (const e of d.entries) {
+      const name = e.u.split(/[?#]/)[0].replace(/\.\/$/, "index.html"), up = name.startsWith("../");
+      assert.ok(fs.existsSync(new URL(`${lang}/${name}`, root)), `${lang}: no file for ${e.u}`);
+      assert.equal(fs.existsSync(new URL(`${lang}/${name.replace("../", "")}`, root)), !up, `${lang}: ${e.u} has a translation, and the index does not lead to it`);
+      if (!up) own++;
+    }
+    assert.ok(own > 80, `${lang}: only ${own} translated entries`);
+  }
+});
+
+test("search: Danish and Arabic words", () => {
+  assert.equal(plain("Brændselscelle på SDU"), "brandselscelle pa sdu");
+  for (const t of ["الميثانول والهيدروجين", "محلّل كهربائي", "سنة ٢٠٢٦"]) assert.equal(plain(t).length, t.length);
+  assert.deepEqual(words("الميثانول والهيدروجين"), ["ميثانول", "هيدروجين"]);                    // without "the" and "and the"
+  assert.deepEqual(words("محلّل"), ["محلل"]);                                                    // without the mark of a doubled letter
+  assert.deepEqual(words("٢٠٢٦"), ["2026"]);
+  const top = (lang, q, n = 3) => find(prepare(JSON.parse(read(`${lang}/assets/data/search.json`))), q).results.slice(0, n).map(r => r.url.split("#")[0]);
+  assert.ok(top("da", "brændselscelle", 6).includes("project-pem-fuel-cell-model.html"));
+  assert.ok(top("da", "neutronbilleder").includes("project-neutron-imaging-psi.html"));
+  assert.ok(top("ar", "ميثانول").includes("project-plasma-co2-methanol.html"));
+  assert.ok(top("ar", "الميثانول").includes("project-plasma-co2-methanol.html"));
+  assert.ok(top("ar", "methanol", 12).includes("project-plasma-co2-methanol.html"), "the English title is searched too");
 });
