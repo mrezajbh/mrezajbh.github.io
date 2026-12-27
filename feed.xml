@@ -5,8 +5,18 @@
  <link rel="self" type="application/atom+xml" href="https://mrezajbh.dk/feed.xml"/>
  <link rel="alternate" type="text/html" href="https://mrezajbh.dk/posts.html"/>
  <id>https://mrezajbh.dk/posts.html</id>
- <updated>2026-12-26T00:00:00Z</updated>
+ <updated>2026-12-27T00:00:00Z</updated>
  <author><name>Mohammadreza Jahanbakhsh</name><uri>https://mrezajbh.dk/</uri></author>
+ <entry>
+  <title>Geothermal polygeneration with PEM electrolysis and plasma ammonia synthesis</title>
+  <link rel="alternate" type="text/html" href="https://mrezajbh.dk/post-geothermal-polygeneration-plasma-ammonia.html"/>
+  <id>https://mrezajbh.dk/post-geothermal-polygeneration-plasma-ammonia.html</id>
+  <published>2026-12-27T00:00:00Z</published>
+  <updated>2026-12-27T00:00:00Z</updated>
+  <category term="Journal article"/>
+  <summary>Our paper in Energy Conversion and Management is a thermoeconomic evaluation of a geothermal-driven polygeneration system that combines PEM electrolysis with non-thermal plasma ammonia synthesis.</summary>
+  <content type="html">&lt;p&gt;The paper is “Thermoeconomic evaluation of a geothermal-driven polygeneration system with PEM electrolysis and non-thermal plasma ammonia synthesis” by M. Jahanbakhsh, M. Piroozmand and A. Khosravi, Energy Conversion and Management 356, 121347 (2026).&lt;/p&gt;&lt;p&gt;The code, ECM_plama_ammonia, sizes the plant’s equipment from simulation stream results: control valves, vessels, turbines, compressors, pumps, heat exchangers (LMTD with an F-factor correction), the DBD plasma reactor and the PEM electrolyzer. Ideal-gas heat capacities use Shomate coefficients for H2, N2, NH3, H2O and O2.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;40.60% thermal efficiency&lt;/li&gt;&lt;li&gt;16.61% electrical efficiency&lt;/li&gt;&lt;li&gt;42.63% exergy efficiency&lt;/li&gt;&lt;li&gt;Baseline levelized cost of ammonia about 7.6 $/kg&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;Sources: &lt;a href=&quot;https://doi.org/10.1016/j.enconman.2026.121347&quot;&gt;Jahanbakhsh, Piroozmand and Khosravi (2026). Energy Conversion and Management 356, 121347&lt;/a&gt;; &lt;a href=&quot;https://github.com/mrezajbh/ECM_plama_ammonia&quot;&gt;Code: ECM_plama_ammonia&lt;/a&gt;&lt;/p&gt;</content>
+ </entry>
  <entry>
   <title>aspen-energy-exergy: energy and exergy balances from saved Aspen Plus results</title>
   <link rel="alternate" type="text/html" href="https://mrezajbh.dk/post-aspen-energy-exergy-python-library.html"/>
