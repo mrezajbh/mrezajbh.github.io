@@ -3,7 +3,7 @@
 const clamp=(x,a,b)=>Math.max(a,Math.min(b,x)),toward=(x,y,dt,tau)=>y+(x-y)*Math.exp(-dt/tau),f=(x,n=1)=>x.toFixed(n);
 const RG=8.314462618,EV=96485.332,P0=1e5;                                                   // J/mol/K; joules in a mole of electronvolts; one bar
 // ---------- heat and disorder of each gas: seven coefficients below 1,000 K, seven above it, up to 6,000 K (McBride, Gordon, Reno 1993, NASA TM-4513)
-const N7={
+export const N7={
   CO2:[[2.35677352,8.98459677e-3,-7.12356269e-6,2.45919022e-9,-1.43699548e-13,-48371.9697,9.90105222],[4.63659493,2.74131991e-3,-9.95828531e-7,1.60373011e-10,-9.16103468e-15,-49024.9341,-1.93534855]],
   CO:[[3.57953347,-6.1035368e-4,1.01681433e-6,9.07005884e-10,-9.04424499e-13,-14344.086,3.50840928],[3.04848583,1.35172818e-3,-4.85794075e-7,7.88536486e-11,-4.69807489e-15,-14266.1171,6.0170979]],
   O:[[3.1682671,-3.27931884e-3,6.64306396e-6,-6.12806624e-9,2.11265971e-12,29122.2592,2.05193346],[2.54363697,-2.73162486e-5,-4.1902952e-9,4.95481845e-12,-4.79553694e-16,29226.012,4.92229457]],
@@ -29,7 +29,7 @@ function rates(n,q,w){
   const r1=q.a*(M+.75*x+2.6*y)*(o*o-z*q.ar),r2=q.b*pr/(1+pr)*(o*x-y*q.br),r3=q.c*z*x-q.cr*o*y,r4=q.d*e*z-q.dr*o*x;
   w[0]=(r2+r3)*k;w[1]=(-r2-r3+r4)*k;w[2]=(-2*r1-r2+r3+r4)*k;w[3]=(r1-r3-r4)*k;w[4]=-r4*k;return w}
 // solves the small system m x = b (5 by 5)
-function solve(m,b){const n=5;for(let c=0;c<n;c++){let p=c;for(let r=c+1;r<n;r++)if(Math.abs(m[r][c])>Math.abs(m[p][c]))p=r;[m[c],m[p]]=[m[p],m[c]];[b[c],b[p]]=[b[p],b[c]];for(let r=c+1;r<n;r++){const k=m[r][c]/m[c][c];if(!k)continue;for(let j=c;j<n;j++)m[r][j]-=k*m[c][j];b[r]-=k*b[c]}}for(let c=n-1;c>=0;c--){let s=b[c];for(let j=c+1;j<n;j++)s-=m[c][j]*b[j];b[c]=s/m[c][c]}return b}
+export function solve(m,b){const n=5;for(let c=0;c<n;c++){let p=c;for(let r=c+1;r<n;r++)if(Math.abs(m[r][c])>Math.abs(m[p][c]))p=r;[m[c],m[p]]=[m[p],m[c]];[b[c],b[p]]=[b[p],b[c]];for(let r=c+1;r<n;r++){const k=m[r][c]/m[c][c];if(!k)continue;for(let j=c;j<n;j++)m[r][j]-=k*m[c][j];b[r]-=k*b[c]}}for(let c=n-1;c>=0;c--){let s=b[c];for(let j=c+1;j<n;j++)s-=m[c][j]*b[j];b[c]=s/m[c][c]}return b}
 // one step backwards in time from n to the temperature T2 (implicit Euler with Newton)
 function euler(n,T2,h,p){const Q=speed(T2,p),y=n.slice(),w=new Array(5),v=new Array(5);for(let r=0;r<4;r++){rates(y,Q,w);const J=[0,1,2,3,4].map(()=>new Array(5));for(let j=0;j<5;j++){const d=1e-7+1e-5*Math.abs(y[j]),z=y[j];y[j]=z+d;rates(y,Q,v);y[j]=z;for(let i=0;i<5;i++)J[i][j]=(i===j?1:0)-h*(v[i]-w[i])/d}const b=y.map((q,i)=>n[i]+h*w[i]-q),s=solve(J,b);let m=0;for(let i=0;i<5;i++){y[i]+=s[i];m=Math.max(m,Math.abs(s[i]))}if(m<1e-9)break}return y}
 // cools the amounts n from T to `end` by `rate` kelvin a second; the steps follow their own error. Returns the way: [temperature, share of the carbon that is CO]

@@ -130,6 +130,8 @@ in vec2 u;in vec4 w;out vec4 f;void main(){float d=length(u);if(d>1.)discard;int
  else if(k==1){float s=smoothstep(1.,.65,d),h=smoothstep(.45,0.,length(u-vec2(-.32,.36)));float al=s*w.r;f=vec4((vec3(.58,.72,.74)*.62+h*.9+.25*smoothstep(.6,1.,d))*al,al);}
  else if(k==2){float s=smoothstep(1.,.86,d),r=smoothstep(.55,.95,d),h=smoothstep(.34,.04,length(u-vec2(-.36,.42)));float al=s*(.16+.62*r+.8*h)*w.r;f=vec4(vec3(.86,.96,.98)*al,al);}
  else if(k==4){float s=pow(1.-d,2.2)*w.r;f=vec4((vec3(.16,1.,.42)+.7*smoothstep(.45,0.,d))*s,0.);}
+ else if(k==5){float s=pow(1.-d,2.2)*w.r;f=vec4(vec3(.42+.58*w.g,.26+.5*w.b,1.)*s,0.);}
+ else if(k==6){float s=pow(1.-d,1.4)*w.r;f=vec4(vec3(.52,.19,.045)*s*w.g,s);}
  else{float s=pow(1.-d,2.2)*w.r;f=vec4(vec3(1.,.42+.4*w.g,.12+.6*w.b)*s,0.);}}`;
 // ---------- the drawing surface
 function program(gl,v,f){const p=gl.createProgram();for(const[t,s]of[[gl.VERTEX_SHADER,v],[gl.FRAGMENT_SHADER,f]]){const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);gl.attachShader(p,o)}gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw new Error([...gl.getAttachedShaders(p)].map(o=>gl.getShaderInfoLog(o)).join(" ")||gl.getProgramInfoLog(p)||"shader");const u={};for(let i=0,n=gl.getProgramParameter(p,gl.ACTIVE_UNIFORMS);i<n;i++){const k=gl.getActiveUniform(p,i).name.replace("[0]","");u[k]=gl.getUniformLocation(p,k)}return{p,u}}

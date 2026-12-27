@@ -157,12 +157,15 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 ## Numbers in the laboratory of the strategy game
 
-- Files: `assets/js/game/lab/e-farm.js`, `e-torch.js`, `e-sun.js`, `e-pile.js`
-- Shown in: `game.html` (wind farm, plasma torch, solar cell, first reactor)
+- Files: `assets/js/game/lab/e-farm.js`, `e-torch.js`, `e-sun.js`, `e-pile.js`, `e-arc.js`, `e-silent.js`, `e-star.js`
+- Shown in: `game.html` (wind farm, plasma torch, solar cell, first reactor, electric arc, silent discharge, ring of ITER)
 - Wind farm: power and thrust of the Vestas V80 and the winds of a year at Horns Rev in twelve sectors, from PyWake 2.6.20 (DTU Wind and Energy Systems, https://pypi.org/project/py-wake/), MIT licence
-- Plasma torch: coefficients for the heat of the gases by B. J. McBride, S. Gordon and M. A. Reno, NASA TM-4513, October 1993, https://ntrs.nasa.gov/citations/19940013151, and four reactions of GRI-Mech 3.0, both as they come with Cantera 3.2.0 (https://pypi.org/project/cantera/), BSD 3-clause licence
+- Plasma torch and electric arc: coefficients for the heat of the gases by B. J. McBride, S. Gordon and M. A. Reno, NASA TM-4513, October 1993, https://ntrs.nasa.gov/citations/19940013151, and reactions of GRI-Mech 3.0 (four for carbon dioxide, three for air), both as they come with Cantera 3.2.0 (https://pypi.org/project/cantera/), BSD 3-clause licence
 - Solar cell: reference spectrum ASTM G173-03 (global tilt), as it comes with pvlib 0.16.2 (https://pypi.org/project/pvlib/), BSD 3-clause licence
 - Reactor: shares and decay of the late neutrons from the reactor course of TU Dresden, warmth and bubbles from Remley and others, Geneva paper P/1079 (1958); links stand beside the experiment
+- Electric arc: power, air, temperatures and yields as K. Birkeland printed them, *Transactions of the Faraday Society* 2 (1906) 98, https://doi.org/10.1039/tf9060200098
+- Silent discharge: fields and yields of ozone from Y. Zhou and others, *IEEE Transactions on Plasma Science* 44 (2016) 2129, https://doi.org/10.1109/tps.2016.2579167, and G. Huang and others, *IEEE Transactions on Plasma Science* 44 (2016) 2111, https://doi.org/10.1109/tps.2016.2570758. The table of the electrons is the result of an own calculation (Boltzmann equation in two terms) with the cross sections for oxygen of A. V. Phelps, private communication, from the Phelps collection of LXCat (http://www.lxcat.net/contributors/#d19), as they come with Cantera 3.2.0; the cross sections themselves are not in the file
+- Ring of ITER: sizes and values of the design point from the ITER Plant Description Document, chapter 4, https://www.fusion.qst.go.jp/ITER/FDR/PDD/PDD_4_Physics.pdf; the speed of the burning from H.-S. Bosch and G. M. Hale, *Nuclear Fusion* 32 (1992) 611, https://doi.org/10.1088/0029-5515/32/4/I07
 - Changes: the spectrum is summed over steps of 10 nm (100 nm in the far infrared), and the reactions are written with their reverse rates from the balance
 
 ## Climate model of the strategy game

@@ -1,10 +1,13 @@
-// The ten experiments of the laboratory as rules of play: what can be moved, how the machine answers from moment to moment, what is measured, when a star is won. The equations stand in
+// The experiments of the laboratory as rules of play: what can be moved, how the machine answers from moment to moment, what is measured, when a star is won. The equations stand in
 // physics.js, the texts and sources in words.js, the machines that one sees in m-*.js. No page here, so the tests can play every experiment. The aims, the stars and the times are rules of the game.
 import * as P from "./physics.js";
 import {farm} from "./e-farm.js";
 import {torchX as torch} from "./e-torch.js";
 import {sun} from "./e-sun.js";
 import {pile} from "./e-pile.js";
+import {arcX as arc} from "./e-arc.js";
+import {silentX as silent} from "./e-silent.js";
+import {starX as star} from "./e-star.js";
 const PI=Math.PI,clamp=(x,a,b)=>Math.max(a,Math.min(b,x)),toward=(x,y,dt,tau)=>y+(x-y)*Math.exp(-dt/tau),f=(x,n=1)=>x.toFixed(n),pc=x=>Math.round(100*x);
 const best=(S,x)=>{S.top=Math.max(S.top||0,x)};
 // from marks on an axis to points of a curve
@@ -144,5 +147,5 @@ const C0=273.15,haber={
 const FEED=P.LOOP.flow/P.molar(P.LOOP.feed);export const made=z=>z*FEED*P.LOOP.mass.nh3;
 
 // the four experiments with their own equations (e-*.js) stand between the others in the order of their story
-export const X={wheel,steam,grid,rotor,cells,haber,farm,torch,sun,pile},ORDER=["wheel","steam","rotor","haber","pile","farm","grid","torch","cells","sun"];
+export const X={wheel,steam,grid,rotor,cells,haber,farm,torch,sun,pile,arc,silent,star},ORDER=["wheel","steam","silent","rotor","arc","haber","pile","farm","grid","star","torch","cells","sun"];
 export const starsOf=(id,top)=>X[id].stars.filter(s=>top>=s-1e-9).length;

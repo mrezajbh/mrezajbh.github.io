@@ -74,7 +74,7 @@ test("the texts: every experiment has its sources with links, nothing is missing
 
 test("the engineer calls when the machine arrives, once in a game and for ten years, and each star counts once",()=>{
   const TI={steam:0,power:3,wind:4,ammonia:8,electro:5},known=[];const L=(year,k=[])=>({year,S:{t:Math.floor((year-1850)/10)},y:(year-1850)%10,now:{last:{known:k.reduce((a,n)=>(a[TI[n]]=1,a),[])}}}),c=createCalls(TI);
-  assert.equal(c.now(L(1850.5)),null);assert.equal(c.now(L(1851.5))[0],"wheel");assert.equal(c.now(L(1858,["steam"]))[0],"steam","the newest comes first");c.open("steam");assert.equal(c.now(L(1859,["steam"]))[0],"wheel");assert.equal(c.now(L(1851.6+YEARS)),null,"after ten years it no longer calls");
+  assert.equal(c.now(L(1850.5)),null);assert.equal(c.now(L(1851.5))[0],"wheel");assert.equal(c.now(L(1858,["steam"]))[0],"steam","the newest comes first");c.open("steam");assert.equal(c.now(L(1859,["steam"]))[0],"wheel");assert.equal(c.now(L(1860.5))[0],"silent","the glass tube of Siemens comes in the 1860s");c.open("silent");assert.equal(c.now(L(1851.6+YEARS)),null,"after ten years it no longer calls");
   assert.equal(c.now(L(1895,["steam","power","electro"]))[0],"grid");assert.equal(c.now(L(1985,["electro"]))?.[0]==="cells",false);const d=createCalls(TI,JSON.parse(JSON.stringify(c.save())));d.open("grid");assert.equal(d.now(L(1896,["steam","power"])),null,"what was open stays so in a saved game");
   assert.equal(c.won("wheel",1),1);assert.equal(c.won("wheel",3),2);assert.equal(c.won("wheel",2),0);assert.equal(createCalls(TI,c.save()).won("wheel",3),0);near(3*SHARE,1,1e-9,"three stars are one technology");assert.deepEqual(CALLS.map(x=>x[0]).sort(),ORDER.slice().sort());
 });
