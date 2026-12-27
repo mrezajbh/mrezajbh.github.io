@@ -2,6 +2,7 @@
 // The plans of the towns come with the packed map (layout of the game, not the real streets). The same state always gives the same picture.
 import {harbour} from "./port.js";
 import {burners} from "./plasma.js";
+import {districtLots,district} from "./districts.js";
 const rnd=n=>{let x=Math.imul(n^n>>>15,2246822519);x=Math.imul(x^x>>>13,3266489917);return((x^x>>>16)>>>0)/4294967296};
 export const rand=(s,k)=>rnd(Math.imul(s+1,73856093)^Math.imul(k+7,19349663));
 const hex=h=>[parseInt(h.slice(1,3),16)/255,parseInt(h.slice(3,5),16)/255,parseInt(h.slice(5,7),16)/255];
@@ -17,21 +18,34 @@ const Z={1:["cottage1 cottage2 cottage1 smithy","row2 house2 row2 house1","+bloc
 4:["smithy cottage1 . .","+factory workshop workshop house1","+factory +factory workshop gasholder","+factory silo +hall workshop","+hall silo +hall +factory","+hall +hallpv +hall silo","+hallpv +hallpv heatpumps +hallpv"]};
 const RENEW=[0,.8,.62,.28,.36,.26,.5],SHARE=[.28,.42,.56,.70,.86,.95,1],BIG2=new Set(["slab"]);
 const C4=[[-.625,-.625],[.625,-.625],[.625,.625],[-.625,.625]];
-export const blocksOf=(tw,v)=>Math.max(2,Math.min(tw.b.length,Math.round(tw.b.length*(.62*SHARE[v.age]+.38*Math.min(1,Math.sqrt(v.grown))))));
+export function blocksOf(tw,v){
+  const core=tw.core||tw.b.length;
+  const base=Math.max(2,Math.min(core,Math.round(core*(.62*SHARE[v.age]+.38*Math.min(1,Math.sqrt(v.grown))))));
+  if(!v.districts?.length)return base;
+  const last=Math.max(0,...(tw.addresses||[]).slice(0,v.districts.length));
+  return Math.min(tw.b.length,Math.max(base+2*v.districts.length,last+1));
+}
 // the way a plant is drawn: [places, first place, step, models by era]
 const SMOKY={coal:1,power1:1,oilst:.75,gasst:.32,woodst:.42,factory:1,workshop:.8};
 export function compose(map,view,small){
   const out=[],plots=[],smoke=[],glow=[],T=map.towns;
   const put=(key,m,x,y,z,s=1,a=0,A=WHITE,B=WHITE,t=13,seed=0)=>out.push({key,m,x,y,z,s,a,A,B,t,seed});
   T.forEach((tw,i)=>{
-    const v=view.areas[i],c=Math.cos(tw.a/1000),s=Math.sin(tw.a/1000),n=blocksOf(tw,v),N=tw.b.length,age=v.age,S0=i*997;
+    const v=view.areas[i],c=Math.cos(tw.a/1000),s=Math.sin(tw.a/1000),n=blocksOf(tw,v),N=tw.core||tw.b.length,age=v.age,S0=i*997;
+    const lots=districtLots(tw,v);
     const loc=(b,u,w)=>[b[0]/100+u*c-w*s,b[1]/100+u*s+w*c,b[2]/100];
     for(let k=0;k<n;k++){
       const b=tw.b[k],zone=b[3],sd=b[5]+S0,full=b[4]===15;let born=0;while(born<age&&k>=SHARE[born]*N)born++;let ag=Math.min(born,age);
       for(let a=ag+1;a<=age;a++)if(rand(sd,a)<RENEW[a]*(zone===1&&a<6&&a>3?.45:1)||(zone===4&&a>ag))ag=a;
       const kp=`p${i}.${k}`;                                                 // street and yard of the block, by quarters
+      if(k>=N)put(kp+"foundation","retainingwall",...loc(b,0,0),1,tw.a/1000,WHITE,WHITE,i);
       for(let e=0;e<4;e++)if(b[4]>>e&1){const[x,y,z]=loc(b,0,0);plots.push({key:kp+e,x,y,z,s:1.525,a:tw.a/1000+[0,1,2,3][e]*Math.PI/2,age,zone:zone===5&&!v.rail?2:zone,seed:rand(sd,40),t:i})}
       if((k&1)===0||N<8)glow.push([b[0]/100,b[1]/100,b[2]/100+.8,i]);
+      if(lots.has(k)){
+        district(tw,b,lots.get(k),i,v,put,rand,small);
+        if((k&1)&&N>=8)glow.push([b[0]/100,b[1]/100,b[2]/100+.8,i]);
+        continue;
+      }
       const wall=j=>WALL[ag][Math.floor(rand(sd,60+j)*WALL[ag].length)],roof=j=>ROOF[ag][Math.floor(rand(sd,80+j)*ROOF[ag].length)];
       if(zone===0){                                                          // the market place with the church
         const[x,y,z]=loc(b,.05,.72);put(kp+"c",age>1&&N>14?"church2":"church",x,y,z,.92,tw.a/1000,WHITE,WHITE,i);

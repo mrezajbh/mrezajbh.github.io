@@ -1,0 +1,39 @@
+/* Live municipal controls. Use the same materials, portraits and icon sheets as the town card. */
+@media(min-width:1000px){.g-app.live:not(.pick):not(.lie) .g-cap{right:286px}}
+.g-way.ct-model{background:url(../img/game/districts.webp) calc(var(--v)*50%) center/300% 100% no-repeat}
+.ct-local{margin:0 0 12px;border-bottom:1px solid var(--lv-line);padding:0 0 11px}
+.ct-h,.ct-jobbar,.ct-built,.ct-city,.ct-guide>div{display:flex;align-items:center;gap:8px}
+.ct-h{justify-content:space-between;font-size:13px;line-height:1.28}
+.ct-h .lv-t{--t:21px}
+.ct-h .g-lnk,.ct-jobbar .g-lnk{font-size:13px;color:var(--brass)}
+.ct-bars{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:9px 0 12px}
+.ct-bars span,.ct-city small,.ct-jobs small,.ct-summary{font-size:12px;line-height:1.28;color:var(--mute)}
+.ct-bars span b{display:block;color:var(--ink);font-size:15px}
+.ct-local .lv-p,.ct-city .lv-p{display:block;height:4px;margin:4px 0 0;background:#ffffff25;border-radius:4px;overflow:hidden}
+.ct-local .lv-p i,.ct-city .lv-p i{display:block;height:100%;background:var(--brass);transition:width .24s linear}
+.ct-jobs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin-top:5px}
+.ct-job,.ct-jobbar,.ct-city,.ct-built button{border:1px solid var(--lv-line);border-radius:11px;background:var(--panel);color:var(--ink);font:inherit;cursor:pointer}
+.ct-job{padding:5px 1px 6px;display:grid;justify-items:center;align-content:center;line-height:1.2}
+.ct-job b{font-size:12px;margin:4px 0 2px}
+.ct-job small{font-size:11px}
+.ct-job:disabled{opacity:.52;cursor:default}
+.ct-job:not(:disabled):hover,.ct-city:hover,.ct-built button:hover{border-color:var(--brass);background:#dea83824}
+.ct-jobbar{padding:7px;cursor:default;margin-top:6px;font-size:13px}
+.ct-jobbar span,.ct-city span{flex:1}
+.ct-local :is(.g-way,.g-tok),.ct-guide :is(.g-way,.g-tok){position:static;inset:auto;margin:0;transform:none;width:44px;height:40px;flex:none}
+.ct-built{margin-top:7px;gap:4px}
+.ct-built button{padding:3px 4px;display:grid;place-items:center}
+.ct-built :is(.g-way,.g-tok){width:30px;height:28px}
+.ct-list,.ct-guide{display:grid;gap:6px}
+.ct-city{padding:9px 13px;width:100%;text-align:left;gap:14px}
+.ct-city .g-face{--d:44px;flex:none}
+.ct-city small{display:block}
+.ct-city strong{color:var(--brass)}
+.ct-guide>div{align-items:flex-start;gap:14px;margin:5px 0}
+.ct-open{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:5px 8px;width:100%;box-sizing:border-box;font:650 14px/1.2 var(--sans);background:#edb9541e;color:var(--brass);cursor:pointer;border:none;border-radius:10px}
+.ct-open .lv-t{--t:26px}
+.ct-open small{font-weight:550;font-size:12px}
+.ct-open:hover{background:#edb9543b}
+@media(max-width:1099px),(max-height:680px){.ct-open{display:none}}
+@media(max-width:520px){.ct-city{gap:7px;padding:7px;font-size:14px}.ct-city .g-face{--d:34px}.ct-summary{display:none}.ct-job b{font-size:11.5px}}
+@media(max-height:500px){.ct-job :is(.g-way,.g-tok){width:32px;height:30px}.ct-bars{margin:4px 0}.ct-local{padding-bottom:5px}}

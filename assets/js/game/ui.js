@@ -133,11 +133,11 @@ function medals(){
 }
 // the game by the clock comes with its own modules and style sheet, only when somebody plays it
 let kit=null;const halt1=()=>{const c=clock;clock=null;c&&c.stop()};
-const bring=()=>kit=kit||Promise.all([import("./play.js"),new Promise(ok=>{const l=document.createElement("link");l.rel="stylesheet";l.href="assets/css/live.css";l.onload=l.onerror=ok;document.head.append(l)})]).then(x=>x[0]).catch(e=>{kit=null;throw e});
+const bring=()=>kit=kit||Promise.all([import("./play.js"),...["live","cities","impact"].map(name=>new Promise(ok=>{const l=document.createElement("link");l.rel="stylesheet";l.href="assets/css/"+name+".css";l.onload=l.onerror=ok;document.head.append(l)}))]).then(x=>x[0]).catch(e=>{kit=null;throw e});
 async function live(x){
   shut();wipe({mode:"live"});g.view="map";g.phase=app.dataset.phase="live";enter();box.innerHTML="";note1.hidden=heads.hidden=doors.hidden=q(".g-out").hidden=true;app.classList.remove("seen");tipOf=-1;dock.hide();mates.stop();waits.length=0;stage.home();const my=++film;let P;try{P=await bring()}catch(e){say("The page did not arrive.");leave();return}if(!inside||my!==film)return;
   clock=P.createPlay({app,stage,dock,small,calm,dlg,shut,show,dark:x=>{stage.night(x);nightButton()},say:x=>say(x),sound:()=>DO.sound(),lab:v=>lab(v),flood:(id,x)=>flood(id,x),control:(w,x)=>control(w,x),amount,medals,medal:k=>V.won1(k),why:v=>DO.why(v),chart:(k,el)=>k==="power"&&g.power.length&&powerChart(el),finish:()=>{halt1();finish()},saved:()=>!!Store.load(),council:who=>{if(asked!==g.S.t)council([g.opt]);return own(who).then(x=>x.plan)},
-    save:l=>Store.keep(g.S.t<N&&g.turns.length?{g:text(),m:"live",o:"",l}:null)});clock.open(x);
+    save:l=>Store.keep(g.S.t<N&&(g.turns.length||l.save.checkpoint)?{g:text(),m:"live",o:"",l}:null)});clock.open(x);
 }
 const wipe=o=>{halt1();clearTimeout(g.timer);quiet();Object.assign(g,{S:E.start(o.world||0),P:null,R:null,last:null,turns:[],said:[],power:[],gas:[],stars:[],facts:[],won:{},fresh:[],was:null,early1:false,race:null,wish:[],at:-1,tab:"homes",watch:0,sent:false,shown:false,script:null,opt:-1,who:"",mine:null,adv:{},auto:"",hand:{},...o});asked=-1;V.rest();M.calmDown();pilot.show()};
 g.read=(s,x)=>C.decodeTurn(s,x);
@@ -321,7 +321,8 @@ const DO={
   earth:()=>earth(),sea:()=>sea(),flood:v=>flood(v),control:v=>control(v),lab:v=>lab(v),missions:()=>room("mis",put=>import("./quest.js").then(m=>put(m.list(clock&&clock.mission)))),mission:v=>live({mission:v}),
   resume:()=>{const k=Store.load();k.m==="live"&&k.l?live({save:k}):resume(k.g,false,k)},watch:()=>{shut();watch(null)},film:()=>watch(g.turns.slice(),g.S.world),
   close:()=>{if(history.state&&history.state.gm)history.back();else leave()},shut,
-  sound:()=>{sound.set(!sound.on);soundButton();const b=q(".g-snd",dlg);if(b)b.innerHTML=V.loud();say(sound.on?"Sound on.":"Sound off.")},menu:()=>show(V.menu(plain()),"menu"),chest:()=>show(V.chest(),"chest"),how,desk,read:v=>show(V.old(+v),"read"),why:v=>{show(V.why(v),"why");const el=q(".g-chs",dlg);if(g.S.log.length||v==="town")WHY[v](el)},
+  sound:()=>{sound.set(!sound.on);soundButton();const b=q(".g-snd",dlg);if(b)b.innerHTML=V.loud();say(sound.on?"Sound on.":"Sound off.")},graphics(){const high=!stage.map.high;stage.map.quality(high);try{localStorage.setItem("game1-detail",high?"high":"low")}catch{}const el=q('[data-do="graphics"]',dlg);el.textContent="3D graphics · "+(high?"High detail":"Performance");el.setAttribute("aria-pressed",high);say(el.textContent)},
+  menu:()=>show(V.menu(plain(),stage.map?.high,clock&&!clock.mission&&!clock.over&&clock.L),"menu"),chest:()=>show(V.chest(),"chest"),how,desk,read:v=>show(V.old(+v),"read"),why:v=>{show(V.why(v),"why");const el=q(".g-chs",dlg);if(g.S.log.length||v==="town")WHY[v](el)},
   mode:v=>{shut();g.mode=v;g.said.length=g.turns.length;save();next()},still:()=>{try{plain()?localStorage.removeItem("game1-map"):localStorage.setItem("game1-map","still")}catch(e){}location.reload()},
   night:()=>{stage.night(!stage.dark);nightButton();if(clock)clock.night(stage.dark)},near:()=>stage.zoom(.72),far:()=>stage.zoom(1.38),whole:()=>{if(clock){clock.whole();return}tipOf=-1;if(g.phase==="plan"&&g.at>=0)pick(-1);else{stage.home();tip()}},
   pick:v=>{g.opt=+v;g.who="";g.mine=null;hurry(+v);if(small())lift("full");stage.home();toCouncil();say(`You chose: ${options(g.S)[g.opt].n}.`)},
@@ -387,7 +388,7 @@ function teaser(){
 }
 // ---------- before the game: the buttons know a game that was left, and on large screens the best game of the computer players passes over the map
 function hero(){
-  q(".g-eng").open=false;  const k=Store.load(),n=k&&k.g?C.split(k.g).turns.length:0,b=q('.g-hero [data-do="resume"]');b.hidden=!n;if(n)b.textContent=`Go on in the ${year(n)}s${C.split(k.g).world?`: ${WORLDS[C.split(k.g).world].name}`:""}`;q('.g-hero [data-do="live"]').classList.toggle("pri",!n);yous();for(const[k,d,name]of[["game1-missions","missions","Missions"],["game1-lab","lab","Laboratory"]]){let n=0;try{for(const x of Object.values(JSON.parse(localStorage.getItem(k)||"{}")))n+=+x||0}catch(e){}const b=q(`.g-hero [data-do="${d}"]`);if(b)b.innerHTML=n?`${name} <em>${n} ★<span class="vh">${n===1?"star":"stars"}</span></em>`:name}const m=V.owned(),e=q(".g-hero .g-myl");if(e){e.hidden=!m;e.textContent=`Your medals: ${m} of ${Medal.KEYS.length}`}teaser();showBest();
+  q(".g-eng").open=false;  const k=Store.load(),n=k&&k.g?C.split(k.g).turns.length:0,b=q('.g-hero [data-do="resume"]');const liveYear=k?.m==="live"&&k.l?.year;b.hidden=!(liveYear||n);if(liveYear||n)b.textContent=`Go on in ${liveYear||("the "+year(n)+"s")}${C.split(k.g).world?`: ${WORLDS[C.split(k.g).world].name}`:""}`;q('.g-hero [data-do="live"]').classList.toggle("pri",!n);yous();for(const[k,d,name]of[["game1-missions","missions","Missions"],["game1-lab","lab","Laboratory"]]){let n=0;try{for(const x of Object.values(JSON.parse(localStorage.getItem(k)||"{}")))n+=+x||0}catch(e){}const b=q(`.g-hero [data-do="${d}"]`);if(b)b.innerHTML=n?`${name} <em>${n} ★<span class="vh">${n===1?"star":"stars"}</span></em>`:name}const m=V.owned(),e=q(".g-hero .g-myl");if(e){e.hidden=!m;e.textContent=`Your medals: ${m} of ${Medal.KEYS.length}`}teaser();showBest();
 }
 const rest=ms=>new Promise(r=>setTimeout(r,ms)),idle=()=>new Promise(r=>"requestIdleCallback"in window?requestIdleCallback(r,{timeout:4000}):setTimeout(r,1500));
 async function showBest(){

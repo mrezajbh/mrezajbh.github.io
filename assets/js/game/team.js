@@ -15,6 +15,14 @@ export function createTeam({home,from=1850,how=()=>.5,save=null}){
   function join(id,a=home){if(list.some(x=>x.id===id))return null;const x={id,a,b:undefined,f:1,k:list.length,t0:0,t1:0,next:-1};list.push(x);return x}
   for(const[id,a]of save?.team||[["you",home]])join(id,a);
   const of=id=>list.find(x=>x.id===id),here=a=>list.filter(x=>x.a===a&&x.b===undefined);
+  // The compact save places everyone at the end of their route. Local checkpoints also carry each journey in progress.
+  const town=a=>Number.isInteger(a)&&a>=0&&a<13;
+  if(Array.isArray(save?.routes))for(const r of save.routes){
+    const x=of(r?.id);if(!x)continue;
+    const {a,b,next,t0,t1,f}=r;
+    if(!town(a)||!town(b)||!(next===-1||town(next))||![t0,t1,f].every(Number.isFinite)||t1<=t0||f<0||f>1)continue;
+    Object.assign(x,{a,b,next,t0,t1,f});
+  }
   function start(x,b,Y){x.b=b;x.f=0;x.t0=Y;x.t1=Y+how(x.a,b);x.next=-1}
   // sends a person to town b. Who is on the way goes on to the next town first
   function go(id,b,Y){const x=of(id);if(!x)return false;if(x.b===undefined){if(x.a===b)return false;start(x,b,Y);return true}if(x.b===b){x.next=-1;return false}x.next=b;return true}
@@ -29,5 +37,10 @@ export function createTeam({home,from=1850,how=()=>.5,save=null}){
   function take(m,way,Y){if(!open(Y).includes(m)||!here(m.a).length||!WAYS.includes(way))return null;const w=best(m,way).id,n=twice(m,way);seen[m.id]={y:Math.floor(Y),w,c:way};if(way==="hearts")hearts+=GAIN.hearts*n;return{way,n,who:w,gain:GAIN[way]*n}}
   return{list,seen,join,of,here,go,end,when,tick,open,twice,take,get hearts(){return hearts},thank(n=1){hearts+=n},spend(n){if(hearts<n)return false;hearts-=n;return true},
     // the next moment that is still to come
-    next:Y=>MOMENTS.find(m=>m.y>Y&&!seen[m.id]),save:()=>({team:list.map(x=>[x.id,x.b===undefined?x.a:x.next>=0?x.next:x.b]),seen:{...seen},hearts})};
+    next:Y=>MOMENTS.find(m=>m.y>Y&&!seen[m.id]),
+    save(live=false){
+      const state={team:list.map(x=>[x.id,x.b===undefined?x.a:x.next>=0?x.next:x.b]),seen:{...seen},hearts};
+      if(live)state.routes=list.filter(x=>x.b!==undefined).map(({id,a,b,next,t0,t1,f})=>({id,a,b,next,t0,t1,f}));
+      return state;
+    }};
 }

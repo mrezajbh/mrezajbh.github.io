@@ -29,7 +29,20 @@ export function createParty(o){
   el.className="lv-hs";el.setAttribute("role","group");el.setAttribute("aria-label","Your team");sp.className="lv-sp";sp.setAttribute("aria-hidden","true");sp.hidden=true;
   let T=null,book=read(),heard=new Set,later=new Set,which="",page="",follow="",soon=0,rest=0,quiet=0,talk=null,said=0,met=new Set,line={};const wait=new Uint8Array(13);
   // ---------- the team
-  function begin(home,from,save){T=createTeam({home,from,how:(a,b)=>walk(far(a,b),o.road(a,b)),save});heard=new Set;later=new Set;met=new Set;line={};wait.fill(0);which=page=follow="";soon=quiet=0;hush();return T}
+  function begin(home,from,save){
+    T=createTeam({home,from,how:(a,b)=>walk(far(a,b),o.road(a,b)),save});
+    const v=save?.party||{},set=x=>new Set(Array.isArray(x)?x:[]);
+    heard=set(v.heard);later=set(v.later);met=set(v.met);line={...v.line};
+    wait.fill(0);if(Array.isArray(v.wait)&&v.wait.length===wait.length)wait.set(v.wait);
+    follow=T.of(v.follow)?.b!==undefined?v.follow:"";quiet=Number.isInteger(v.quiet)?v.quiet:0;
+    which=page="";soon=0;hush();return T;
+  }
+  // Keep hearts waiting in other towns, first conversations and already announced moments through a reload.
+  function save(live=false){
+    const state=T.save(live);
+    if(live)state.party={wait:[...wait],quiet,follow,heard:[...heard],later:[...later],met:[...met],line:{...line}};
+    return state;
+  }
   const here=a=>!!T&&T.here(a).length>0,year=y=>Math.floor(y+1e-6),on=()=>o.still()||!L()?[]:T.open(L().year);     // in a mission no town calls
   function tick(Y){for(const x of T.tick(Y))arrive(x)}
   function arrive(x){
@@ -158,5 +171,5 @@ export function createParty(o){
     closed(){if(!which)return;which="";clearTimeout(rest);rest=setTimeout(()=>stage.map?.feast?.(-1),calm()?0:7000)},
     // a picture that was won in another way: the end of a mission
     found(id){if(!BYID[id])return;book.add(id);try{localStorage.setItem(ALBUM,[...book].join())}catch(e){}},
-    save:()=>T.save(),end(){stage.map?.feast?.(-1);clearTimeout(rest);clearTimeout(soon);soon=0;hush();T=null},left};
+    save,end(){stage.map?.feast?.(-1);clearTimeout(rest);clearTimeout(soon);soon=0;hush();T=null},left};
 }

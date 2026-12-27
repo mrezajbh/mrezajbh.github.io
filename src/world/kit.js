@@ -10,6 +10,13 @@ export function kit(H,A){
   // a band of faces between two closed rows of n points each; neighbours share their points. at(i, row) = [place, normal, shade]
   const band=(n,at,c,k)=>{const b=v0+P.length/3;for(let r=0;r<2;r++)for(let i=0;i<n;i++){const[p,e,s]=at(i,r);P.push(q(p[0]),q(p[1]),q(p[2]));N.push(e[0]*127,e[1]*127);C.push(c);K.push(k);S.push(s);U.push(0,0)}for(let i=0;i<n;i++){const j=(i+1)%n;I.push(b+i,b+j,b+n+j,b+i,b+n+j,b+n+i)}};
   let model=0;const make=(n,f)=>{const a=model=i0+I.length;f();H.models[n]={i:[a,i0+I.length-a],f:[40,20]}};
+  // Extend a packed mesh without duplicating its vertices or adding a draw call.
+  const decorate=(n,details)=>{
+    const m=H.models[n],[start,count]=m.i,offset=i0+I.length;
+    for(let i=start;i<start+count;i++)I.push(A["m.I"][i]);
+    details();
+    m.i=[offset,i0+I.length-offset];
+  };
   const hue=h=>{const i=H.pal.indexOf(h);return i<0?H.pal.push(h)-1:i};
   // four corners in any place, seen from the side from which they run against the clock
   const face=(p,c,k=0,s=235)=>{const a=p[0],b=p[1],d=p[3],u=[b[0]-a[0],b[1]-a[1],b[2]-a[2]],v=[d[0]-a[0],d[1]-a[1],d[2]-a[2]];quad(p,oct([u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]]),c,k,[s,s,s,s])};
@@ -35,5 +42,5 @@ export function kit(H,A){
     const join=(n,T,x)=>{const o=new T(A[n].length+x.length);o.set(A[n]);o.set(x,A[n].length);A[n]=o};
     join("m.P",Int16Array,P);join("m.N",Int8Array,N);join("m.C",Uint8Array,C);join("m.K",Uint8Array,K);join("m.S",Uint8Array,S);join("m.U",Int8Array,U);join("m.I",Uint16Array,I);
   }
-  return{P,N,C,K,S,U,I,v0,q,oct,quad,box,face,round,tube,rod,make,lean,hue,done};
+  return{P,N,C,K,S,U,I,v0,q,oct,quad,box,face,round,tube,rod,make,decorate,lean,hue,done};
 }

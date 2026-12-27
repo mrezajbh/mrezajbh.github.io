@@ -4,6 +4,7 @@
 import {WebGLRenderer,Scene,PerspectiveCamera,Matrix4,Vector2,Vector3,Vector4,BufferGeometry,InstancedBufferGeometry,BufferAttribute,InstancedBufferAttribute,DynamicDrawUsage,RawShaderMaterial,GLSL3,Mesh,LineSegments,Texture,DataTexture,WebGLRenderTarget,DepthTexture,RedFormat,RGFormat,RGBAFormat,FloatType,UnsignedByteType,UnsignedShortType,NearestFilter,LinearFilter,LinearMipmapLinearFilter,RepeatWrapping,LessEqualCompare,LinearSRGBColorSpace,NoColorSpace,CustomBlending,OneFactor,OneMinusSrcAlphaFactor,DoubleSide,FrontSide,Sphere} from "three";
 import * as S from "./shaders.js";
 import {compose,rand,blocksOf,CARS,WHITE} from "./town.js";
+import {prepareTown,districtModels} from "./districts.js";
 import {kit} from "./kit.js";
 import {figures,sizeOf,walkers,placeOf,anybody,HANDS} from "./folk.js";
 import {createCrowd,createHero,STAND,WALK,WORK,CHEER,DIG,WAVE,RIDE,CYCLE} from "./crowd.js";
@@ -14,6 +15,8 @@ import {things,STATUE} from "./things.js";
 import {seasonOf,SUMMER} from "./season.js";
 import {createRealm,createRoutes,RW,RH} from "./realm.js";
 import {createRise} from "./rise.js";
+import {createOcclusion} from "./occlusion.js";
+import {createReflections} from "./reflections.js";
 const asset=p=>new URL("../../"+p,import.meta.url).href;
 const lerp=(a,b,t)=>a+(b-a)*t,clamp=(x,a,b)=>x<a?a:x>b?b:x,sm=(a,b,x)=>{const t=clamp((x-a)/(b-a),0,1);return t*t*(3-2*t)};
 
@@ -41,11 +44,11 @@ const SWELL=[[0,0,.95],[0,0,.95],[0,0,.95],[0,0,.95],[-1,0,.95],[2,2,.95],[-1,1.
 const CC=[[-150,150,9],[-95,-150,8],[60,150,8],[175,40,9],[70,-20,6.5],[-10,-155,8],[-170,20,8]];                    // the clouds: place and size
 
 export async function createWorld(canvas,o={}){
-  const small=!!o.small,[{H,A},mask,base,sea]=await Promise.all([readMap(),picture("mask"),picture("base"),picture("sea")]);{const I=A["m.I"],t=H.models.townhall.i[0]+54;I.fill(I[t],t,t+12);const k=kit(H,A);figures(k);things(k);vehicles(k);docks(k);flames(k);k.done()}      // (four triangles of the town hall stood out of its roof: they are left out)
+  const small=!!o.small,[{H,A},mask,base,sea]=await Promise.all([readMap(),picture("mask"),picture("base"),picture("sea")]);{const I=A["m.I"],t=H.models.townhall.i[0]+54;I.fill(I[t],t,t+12);const k=kit(H,A);figures(k);things(k);vehicles(k);docks(k);flames(k);districtModels(k);k.done()}      // (four triangles of the town hall stood out of its roof: they are left out)
   const R=new WebGLRenderer({canvas,antialias:true,alpha:false,powerPreference:"high-performance",stencil:false});R.outputColorSpace=LinearSRGBColorSpace;R.autoClear=true;R.setClearColor(0x9fc4d6,1);R.info.autoReset=true;R.sortObjects=true;
   const gl=R.getContext(),map={...H.map,hub:{}};for(const k in H.models)if(H.models[k].hub)map.hub[k]=H.models[k].hub;map.ccs=[[-118,96],[-150,30],[-96,150]];
   const lamp0=new Float32Array(13),lampK=new Float32Array(13).fill(1),lampG=new Float32Array(13).fill(1);          // the light of each town, and the part of it that burns in this hour
-  const v3=a=>new Vector3(...a),U={uT:{value:0},uGo:{value:0},uMix:{value:o.night?1:0},uPx:{value:1},uSun:{value:v3(DAY.sun).normalize()},uSunC:{value:v3(DAY.sunC)},uSkyC:{value:v3(DAY.sky)},uGndC:{value:v3(DAY.gnd)},uHaze:{value:v3(DAY.haze)},uEye:{value:new Vector3()},uFog:{value:new Vector2(300,900)},uShF:{value:new Matrix4()},uShN:{value:new Matrix4()},uShP:{value:new Vector4(1/2048,0,.0009,.12)},uMapF:{value:null},uMapN:{value:null},uCloud:{value:CC.map(()=>new Vector4())},uVP:{value:new Matrix4()},uLight:{value:new Float32Array(14)},uRight:{value:new Vector3()},uUp:{value:new Vector3()},uWind:{value:new Vector2(.94,-.34)},
+  const v3=a=>new Vector3(...a),U={uQuality:{value:o.high===false?0:1},uT:{value:0},uGo:{value:0},uMix:{value:o.night?1:0},uPx:{value:1},uSun:{value:v3(DAY.sun).normalize()},uSunC:{value:v3(DAY.sunC)},uSkyC:{value:v3(DAY.sky)},uGndC:{value:v3(DAY.gnd)},uHaze:{value:v3(DAY.haze)},uEye:{value:new Vector3()},uFog:{value:new Vector2(300,900)},uShF:{value:new Matrix4()},uShN:{value:new Matrix4()},uShP:{value:new Vector4(1/2048,0,.0009,.12)},uMapF:{value:null},uMapN:{value:null},uCloud:{value:CC.map(()=>new Vector4())},uVP:{value:new Matrix4()},uLight:{value:new Float32Array(14)},uRight:{value:new Vector3()},uUp:{value:new Vector3()},uWind:{value:new Vector2(.94,-.34)},
     uScale:{value:new Vector3(450,450,8)},uBox:{value:new Vector4(-190,-172,200,205)},uBoxS:{value:new Vector4(-430,-330,440,232)},uSel:{value:0},uFar:{value:0},uRs:{value:new Vector4()},uTown:{value:map.towns.map(t=>new Vector4(t.c[0]/100,t.c[1]/100,4,0))},uSwell:{value:SWELL.map(v3)},uNear:{value:1},uFrame:{value:new Vector4(...map.frame.map(x=>x/100))},uWay:{value:Array.from({length:15},()=>new Vector4())},uLink:{value:new Float32Array(32)},uFlow:{value:new Float32Array(32)},uCl:{value:1},uLev:{value:new Float32Array(13).fill(-1)},uPaint:{value:0},uHov:{value:-1},uReal:{value:0},uOld:{value:0},uRealK:{value:1},uYa:{value:new Vector4()},uYb:{value:new Vector2()},uFl:{value:new Vector4(0,0,0,100)},uFk:{value:new Vector2()}};
   const tex=(im,f,mip,gen)=>{const t=new Texture(im);t.format=f;t.flipY=false;t.colorSpace=NoColorSpace;t.minFilter=mip?LinearMipmapLinearFilter:LinearFilter;t.magFilter=LinearFilter;t.generateMipmaps=!!mip;t.anisotropy=small?1:2;t.needsUpdate=true;return t};
   U.uMask={value:tex(mask,RedFormat,true)};U.uBase={value:tex(base,RGBAFormat,true)};U.uSea={value:tex(sea,RedFormat,false)};
@@ -56,6 +59,7 @@ export async function createWorld(canvas,o={}){
   const bake=(f,n)=>{const t=new WebGLRenderTarget(n,n,{format:RGBAFormat,type:UnsignedByteType,minFilter:LinearMipmapLinearFilter,magFilter:LinearFilter,wrapS:RepeatWrapping,wrapT:RepeatWrapping,generateMipmaps:true,depthBuffer:false});t.texture.anisotropy=small?1:2;t.texture.colorSpace=NoColorSpace;const g=new BufferGeometry();g.setAttribute("position",new BufferAttribute(new Float32Array([-1,-1,0,3,-1,0,-1,3,0]),3));const s=new Scene();mesh(g,mat(S.FULLV,f,{depthTest:false,depthWrite:false,uniforms:{}}),0,Mesh,s);R.setRenderTarget(t);R.render(s,cam);R.setRenderTarget(null);return t.texture};
   const own=(v,f,u)=>mat(v,f,{side:DoubleSide,uniforms:{...U,...u}});
   const cam=new PerspectiveCamera(27,1,1,4000);cam.up.set(0,0,1);
+  U.uSurface={value:bake(S.DETAILF,512)};
   U.uTile={value:bake(S.TILEF,1024)};U.uWave={value:bake(S.WAVEF,512)};U.uCrown={value:bake(S.CROWNF,512)};U.uCoast={value:null};U.uHigh={value:null};
   const SW=512,SH=Math.round(512*377/390),selD=new Uint8Array(SW*SH),selT=new DataTexture(selD,SW,SH,RedFormat,UnsignedByteType);selT.minFilter=selT.magFilter=LinearFilter;selT.unpackAlignment=1;selT.needsUpdate=true;U.uSelT={value:selT};
   const AW=1024,AH=990,areaD=new Uint8Array(AW*AH),areaT=new DataTexture(areaD,AW,AH,RedFormat,UnsignedByteType);areaT.minFilter=areaT.magFilter=NearestFilter;areaT.unpackAlignment=1;U.uAreaT={value:areaT};let areaOn=false;
@@ -79,7 +83,8 @@ export async function createWorld(canvas,o={}){
   let landT=null,landD=null;const dry=(x,y)=>{const w=1024,h=990,B=U.uBox.value;if(!landD){landD=new Uint8Array(w*h*4);R.setRenderTarget(landT);gl.readPixels(0,0,w,h,gl.RGBA,gl.UNSIGNED_BYTE,landD);R.setRenderTarget(null)}const c=Math.floor((x-B.x)/(B.z-B.x)*w),r=Math.floor((B.w-y)/(B.w-B.y)*h);return c>=0&&r>=0&&c<w&&r<h&&landD[4*(r*w+c)]>127},dryWay=(a,b)=>{const n=Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])/.3);for(let i=0;i<=n;i++)if(!dry(a[0]+(b[0]-a[0])*i/n,a[1]+(b[1]-a[1])*i/n))return false;return true};
   {const to=f=>{const t=new WebGLRenderTarget(1024,990,{format:f,type:UnsignedByteType,minFilter:LinearFilter,magFilter:LinearFilter,depthBuffer:false});t.texture.colorSpace=NoColorSpace;return t},c=to(RGFormat),a=to(RedFormat),b=to(RedFormat),g=new BufferGeometry();g.setAttribute("position",new BufferAttribute(new Float32Array([-1,-1,0,3,-1,0,-1,3,0]),3));
     const u={uIn:{value:null},uStep:{value:new Vector2()}},s=new Scene();mesh(g,mat(S.FULLV,S.SOFTF,{depthTest:false,depthWrite:false,uniforms:u}),0,Mesh,s);R.setClearColor(0,1);R.setRenderTarget(c);R.clear();R.render(above,cam);for(const[i,t,x,y]of[[c,b,1/1024,0],[b,a,0,1/990]]){u.uIn.value=i.texture;u.uStep.value.set(x,y);R.setRenderTarget(t);R.render(s,cam)}R.setRenderTarget(null);R.setClearColor(0x9fc4d6,1);U.uCoast.value=a.texture;U.uHigh.value=c.texture;landT=c;b.dispose()}
-  {const g=new BufferGeometry(),r=2600;g.setAttribute("position",new BufferAttribute(new Float32Array([-r,-r,0,r,-r,0,r,r,0,-r,r,0]),3));g.setIndex([0,1,2,0,2,3]);shore.push(mesh(g,mat(S.SEAV,S.SEAF),2))}
+  const mirror=createReflections(R,U,small),composite=createOcclusion(R,small);let water;
+  {const g=new BufferGeometry(),r=2600;g.setAttribute("position",new BufferAttribute(new Float32Array([-r,-r,0,r,-r,0,r,r,0,-r,r,0]),3));g.setIndex([0,1,2,0,2,3]);water=mesh(g,mat(S.SEAV,S.SEAF,{uniforms:{...U,...mirror.uniforms}}),2);shore.push(water)}
   // ---------- models that stand on the map many times: one list for each kind
   const MP=n16(A["m.P"],3),MN=i8(A["m.N"],2),MC=new BufferAttribute(A["m.C"],1),MK=new BufferAttribute(A["m.K"],1),MS=n16(A["m.S"],1),MU=new BufferAttribute(A["m.U"],2),MI=A["m.I"];
   const SPIN={sails:"0.75",blades:"1.15",vanes:"1.7",wheel:"0.9"},FL=new Set(["sailship","steamship","motorship","cargo","greenship","ferry","fishing"]),COLD=new Set(["snowman","fir"]),mats={};          // what is there only while snow lies
@@ -98,7 +103,7 @@ export async function createWorld(canvas,o={}){
   const inst=(g,k,cap,c,norm)=>{const b=new InstancedBufferAttribute(norm?new Uint8Array(cap*c):new Float32Array(cap*c),c,!!norm);b.setUsage(DynamicDrawUsage);g.setAttribute(k,b);return b};
   // streets and yards: a quarter of a block each; the inner corner of the quarter lies in the middle of the block
   const plotG=new InstancedBufferGeometry();plotG.setAttribute("position",new BufferAttribute(new Float32Array([-1.02,-1.02,0,0,-1.02,0,0,0,0,-1.02,0,0]),3));plotG.setIndex([0,1,2,0,2,3]);
-  const PC=1400,pP=inst(plotG,"iP",PC,4),pR=inst(plotG,"iR",PC,4),pA=inst(plotG,"iA",PC,4,true);shore.push(mesh(plotG,mat(S.PLOTV,S.PLOTF,{...pm}),3));
+  const PC=1800,pP=inst(plotG,"iP",PC,4),pR=inst(plotG,"iR",PC,4),pA=inst(plotG,"iA",PC,4,true);shore.push(mesh(plotG,mat(S.PLOTV,S.PLOTF,{...pm}),3));
   // ---------- railways, roads, wires
   // a road goes on to the middle of the town; what lies inside the town is left out, so that it reaches the last houses of a small village, too
   {const V=[],W=[],I=[];map.ways.forEach((w,i)=>{const into=(p,t)=>{const c=map.towns[t].c,n=Math.ceil(Math.hypot(c[0]-p[0],c[1]-p[1])/60);return Array.from({length:n},(_,j)=>[lerp(p[0],c[0],(j+1)/n),lerp(p[1],c[1],(j+1)/n),p[2],0])},N0=w.p.length,A0=into(w.p[0],w.a).reverse(),long=[...A0,...w.p,...into(w.p[N0-1],w.b)];for(const[off,hw,kind]of[[0,.30,0],[.78,.27,1]]){const Q=kind?long:w.p,tag=k=>!kind?0:k<=A0.length?16*(w.a+1):k>=A0.length+N0-1?16*(w.b+1):0;let o0=-1,u=0;for(let k=0;k<Q.length;k++){const a=Q[Math.max(0,k-1)],b=Q[Math.min(Q.length-1,k+1)],p=Q[k];let dx=b[0]-a[0],dy=b[1]-a[1];const l=Math.hypot(dx,dy)||1;dx/=l;dy/=l;if(k)u+=Math.hypot(p[0]-Q[k-1][0],p[1]-Q[k-1][1])/100;const x=p[0]/100-dy*off,y=p[1]/100+dx*off,z=p[2]/100+(p[3]?.10:.045),n=V.length/3,wt=p[3]?3:0;V.push(x+dy*hw,y-dx*hw,z,x-dy*hw,y+dx*hw,z);W.push(u,-1,i+tag(k),kind,u,1,i+tag(k),kind);if(o0>=0&&!(p[3]&&Q[k-1][3]&&false))I.push(o0,n,n+1,o0,n+1,o0+1);o0=n}}});
@@ -115,7 +120,7 @@ export async function createWorld(canvas,o={}){
     const f=new BufferGeometry();f.setAttribute("position",new BufferAttribute(new Float32Array(F),3));f.setAttribute("aF",new BufferAttribute(new Float32Array(FA),4));f.setIndex(FI);mesh(f,mat(S.FLOWV,S.FLOWF,{...pm,side:DoubleSide}),6)}
   const smG=quad(),SC=small?1300:3600,smS=inst(smG,"iS",SC,4),smQ=inst(smG,"iQ",SC,4);mesh(smG,mat(S.SMOKEV,S.SMOKEF,pm),8);smG.instanceCount=0;
   const blG=quad(),BC=320,blS=inst(blG,"iS",BC,4);mesh(blG,mat(S.BLOBV,S.BLOBF,pm),4.5);blG.instanceCount=0;let blobs=0;const blob=(x,y,z,r)=>{if(blobs<BC)blS.array.set([x,y,z,r],4*blobs++)};
-  const glG=quad(),GC=260,glS=inst(glG,"iS",GC,4);mesh(glG,mat(S.GLOWV,S.GLOWF,{...pm,depthTest:false}),7);glG.instanceCount=0;
+  const glG=quad(),GC=420,glS=inst(glG,"iS",GC,4);mesh(glG,mat(S.GLOWV,S.GLOWF,{...pm,depthTest:false}),7);glG.instanceCount=0;
   // what falls from the sky
   const FC=small?300:520,flG=quad(),flS=inst(flG,"iS",FC,4);for(let i=0;i<FC;i++)flS.array.set([rand(i,61),rand(i,62),rand(i,63),rand(i,64)],i*4);flS.needsUpdate=true;flG.instanceCount=FC;const flM=mesh(flG,mat(S.FALLV,S.FALLF,{...pm,depthTest:false}),10);flM.visible=false;
   // trees of the woods: they stand there from the beginning
@@ -145,6 +150,14 @@ export async function createWorld(canvas,o={}){
   // plan: what the state before did not have stands as a light copy until a state without plan is set. more: a second look whose plants stand as light copies beside those of v (the game by the clock). pace: for each area the part of the time after which its new things stand
   let fixed=new Set();const PLANT=/^(coal|gasst|woodst|oilst|electro|efuel|battery|ammonia|h2st|capture|dac|nuclear|abroad|solheat|geo|soec|char|arc|pyro|split|wet|net|mills?|wmw?|hy|bio|pv|w[tb]|o[tb]|wo|ccs)(\d+)/;
   function set(v,sec=0,plan=false,more=null){
+    v.areas.forEach((a,i)=>{
+      if(!a.districts?.length||map.towns[i].core)return;
+      prepareTown(map,map.towns[i],(x,y)=>{
+        if(!dry(x,y))return 0;
+        const B=U.uBox.value,col=Math.floor((x-B.x)/(B.z-B.x)*1024),row=Math.floor((B.w-y)/(B.w-B.y)*990);
+        return landD[4*(row*1024+col)+1]*8/255;
+      });
+    });
     const now=U.uT.value,c=compose(map,v,small),seen=new Set(),life=k=>{if(!sec)return-9;const r=rand(k.length*31+k.charCodeAt(k.length-1)*7+k.charCodeAt(1)*13+k.charCodeAt(k.length>>1)*17,5),m=v.pace&&PLANT.exec(k);return now+.1+(m&&m[1]!=="ccs"?v.pace[+m[2]]*(.15+.85*r):r)*sec};
     for(const x of c.out){seen.add(x.key);const y=items.get(x.key);if(y&&y.m===x.m&&Math.hypot(y.x-x.x,y.y-x.y)<.02){y.s=x.s;y.a=x.a;y.A=x.A;y.B=x.B;if(!plan&&y.t1<0){y.t0=life(x.key);if(!sec)y.t1=0}continue}
       if(plan&&PLANT.test(x.key)&&!fixed.has(x.key)){if(y){y.t1=.001;dying.push(y)}items.set(x.key,{...x,t0:1e9,t1:-(sec?now+2:2)});continue}
@@ -156,7 +169,7 @@ export async function createWorld(canvas,o={}){
     dying=sec?dying.filter(y=>y.t1>now-1):[];
     const ps=new Set();for(const p of c.plots){ps.add(p.key);const y=plotI.get(p.key);if(y)Object.assign(y,p);else plotI.set(p.key,{...p,t0:sec?life(p.key)*1-.1:-9})}for(const k of plotI.keys())if(!ps.has(k))plotI.delete(k);
     view=v;src=c.smoke;glows=c.glow;
-    v.areas.forEach((a,i)=>{lamp0[i]=a.light;U.uLight.value[i]=a.light*lampK[i];const t=map.towns[i],n=Math.max(2,Math.round(t.b.length*[.28,.42,.56,.70,.86,.95,1][a.age]));let r=0;for(let k=0;k<Math.min(n,t.b.length);k++)r=Math.max(r,Math.hypot(t.b[k][0]-t.c[0],t.b[k][1]-t.c[1])/100);U.uTown.value[i].z=r+1.5;U.uTown.value[i].w=clamp((a.age-1)/3,0,.8)});U.uLight.value[13]=.7;
+    v.areas.forEach((a,i)=>{lamp0[i]=a.light;U.uLight.value[i]=a.light*lampK[i];const t=map.towns[i],n=a.districts?.length?blocksOf(t,a):Math.max(2,Math.round((t.core||t.b.length)*[.28,.42,.56,.70,.86,.95,1][a.age]));let r=0;for(let k=0;k<Math.min(n,t.b.length);k++)r=Math.max(r,Math.hypot(t.b[k][0]-t.c[0],t.b[k][1]-t.c[1])/100);U.uTown.value[i].z=r+1.5;U.uTown.value[i].w=clamp((a.age-1)/3,0,.8)});U.uLight.value[13]=.7;
     map.ways.forEach((w,i)=>{const a=v.areas[w.a],b=v.areas[w.b];U.uWay.value[i].set(a.rail&&b.rail?1:0,a.cars&&b.cars?2:1,0,1)});
     for(let i=0;i<32;i++){U.uLink.value[i]=v.links[i]?1:0;U.uFlow.value[i]=v.flows[i]||0}
     rebuild();traffic();dirty=2;ask();
@@ -253,14 +266,14 @@ export async function createWorld(canvas,o={}){
   }
   function people(dt){
     near3.length=0;town3=-1;if(cur.d>150)return;fetchCrowd();if(!crowd)return;const T=U.uT.value;let b=-1,bd=1e9;map.towns.forEach((t,i)=>{const d=Math.hypot(cur.x-t.c[0]/100,cur.y-t.c[1]/100)/(t.R/100);if(d<bd){bd=d;b=i}});
-    const v=view.areas[b],key=bd<2.2?[b,v.age,view.t,blocksOf(map.towns[b],v),v.k.coal?1:0].join():"";if(key!==folkKey){folkKey=key;folk=key?[...walkers(map.towns[b],v,b,small,view.t,dry,dryWay),...dockers(map.towns[b],v,b,view.t,rand,small)]:[]}
+    const v=view.areas[b],key=bd<2.2?[b,v.age,view.t,blocksOf(map.towns[b],v),v.k.coal?1:0,v.districts].join():"";if(key!==folkKey){folkKey=key;folk=key?[...walkers(map.towns[b],v,b,small,view.t,dry,dryWay),...dockers(map.towns[b],v,b,view.t,rand,small)]:[]}
     {const n=key?blocksOf(map.towns[b],v):0,k=key?[b,n,view.t,v.ride||0].join():"";if(k!==fleetKey){fleetKey=k;fleet=k?fleetOf(lanesOf(map.towns[b],n,dry),b,view.t,v.ride||0,small):[]}}
     const h=manHigh();if(folk.length){const glad=T<joy[b];town3=b;for(const w of folk){const q=heeds(w,T,placeOf(w,T));if(!q)continue;const H=h*w.k*clamp(q[4],.2,1);near3.push([w,q[0],q[1],q[2],H,q[6]]);crowd.add(w.m,q[0],q[1],q[2],H,q[3],glad?CHEER:q[6],glad?T*7+w.phase:q[6]===WALK?q[5]*9.6/h:T*(q[6]===WAVE?5:4)+w.phase,w.c,b);blob(q[0],q[1],q[2],.24*H)}}town3=b;wheels(dt,T,h,b);feastNow(T,h,b);
     const busy=team&&team.filter(c=>c.site&&c.state==="work");let n=0;for(const s of works){if(n>8)break;const x=items.get(s.k);if(!x||x.t0<T||busy&&!busy.some(c=>s.k.startsWith(c.site)))continue;if(Math.hypot(s.x-cur.x,s.y-cur.y)>cur.d*.5)continue;n++;const g=rand(s.n,3)*6.28;if(!s.tree)push(dyn("crane",24),s.x+1.25*Math.cos(g),s.y+1.25*Math.sin(g),s.z,1.15,T*.22+g,-9,0,WHITE,WHITE,13,.5);
       const K=HANDS(view.t);for(let j=0;j<5;j++){const a=g+.9+j*1.13+.10*Math.sin(T*.3+j*2.1),r=1.05+.28*rand(s.n*7+j,4),X=s.x+r*Math.cos(a),Y=s.y+r*Math.sin(a);crowd.add(K[(s.n+j)%3],X,Y,s.z+.02,h*1.05,a+Math.PI+.25*(rand(j,s.n)-.5),s.tree||j%3===2?DIG:WORK,T*(4.6+rand(j,5))+j*2.2);blob(X,Y,s.z+.02,.25*h)}}
   }
   // ---------- what a hand carries over the map: a model as large as a game piece, and a ring on the ground below it
-  const PIECE={flag:[["dannebrog"]],windmill:[["mill"],["sails",0,-.36,1.62]],watermill:[["watermill"],["wheel",-.6,0,.2]],turbine:[["hydro"]],sea:[["towersea"],["blades",0,-.21,3.45]],sun:[["solar"]],forest:[["tree1",0,0,0,2],["pine",.34,.1,0,1.9],["tree2",-.32,.17,0,1.8],["tree1",.1,-.33,0,1.7],["pine",-.22,-.28,0,1.6]]};
+  const PIECE={u0:[["court"]],u1:[["infirmary"]],u2:[["garden"],["tree1",-.82,.88,.06,1.32],["tree1",.82,.88,.06,1.32],["tree2",.82,-.88,.06,.8],["tree2",-.82,-.88,.06,.8]],flag:[["dannebrog"]],windmill:[["mill"],["sails",0,-.36,1.62]],watermill:[["watermill"],["wheel",-.6,0,.2]],turbine:[["hydro"]],sea:[["towersea"],["blades",0,-.21,3.45]],sun:[["solar"]],forest:[["tree1",0,0,0,2],["pine",.34,.1,0,1.9],["tree2",-.32,.17,0,1.8],["tree1",.1,-.33,0,1.7],["pine",-.22,-.28,0,1.6]]};
   let held=null;
   function hold(kind,t){
     if(kind==="crew"){fetchCrowd();held={P:[],crew:true,big:1.18,w:1,x:cur.x,y:cur.y,gx:0,gy:0,k:0,on:false,new:true,to:null,yaw:-1.32};ask();return true}
@@ -423,7 +436,7 @@ export async function createWorld(canvas,o={}){
     CC.forEach((c,i)=>{const x=((c[0]+T*.42*(1+.2*i%3)+230)%470)-230;cl.P.array[i*4]=x;U.uCloud.value[i].set(x,c[1],c[2]*1.05,U.uCl.value*(1-U.uMix.value*.6))});cl.P.needsUpdate=true;U.uFar.value=.95*sm(150,460,cur.d);U.uCl.value=sm(170,420,cur.d)*(view&&view.clouds===0?0:.93);cl.m.visible=U.uCl.value>.01;
     if(view)run(still?0:dt);place();
     if(T<until&&!still){if(!dirty&&((T*30|0)%4===0))dirty=1;if(T-farT>.35)dirty=2}else if(until&&T>=until){until=0;dirty=2;const b=dying.length;dying=[];if(b)rebuild()}
-    shadows();R.render(scene,cam);o.onFrame&&o.onFrame(api);
+    shadows();mirror.render(scene,cam,water,cur.d,still||!dt);composite(scene,cam,cur.d,U.uQuality.value);o.onFrame&&o.onFrame(api);
   }
   function frame(t){
     raf=0;if(stopped||!alive)return;const dt=last?Math.min(.05,(t-last)/1000):.016;
@@ -437,7 +450,7 @@ export async function createWorld(canvas,o={}){
   canvas.addEventListener("webglcontextlost",e=>{e.preventDefault();stopped=true;o.onLost&&o.onLost()});
   const v=new Vector3(),tide=createRise({R,U,cam,picture,texture:im=>tex(im,RedFormat,true),meshes:shore,ask});
   const STEEP=()=>view?view.t>9?8:view.t>4?5:0:0;                    // over higher houses the camera looks down more steeply, into the streets
-  const api={map,set,home,visit,zoom,cur,goal,info:()=>R.info.render,get strayed(){return strayed},get ratio(){return ratio},
+  const api={map,get high(){return !!U.uQuality.value},quality(high){U.uQuality.value=high?1:0;dirty=2;ask()},set,home,visit,zoom,cur,goal,info:()=>R.info.render,get strayed(){return strayed},get ratio(){return ratio},
     size,pad(p,now){pad={...pad,...p};if(now)off=[(pad.r-pad.l)/2,(pad.b-pad.t)/2];ask()},free(x){free=x;canvas.style.touchAction=x?"none":""},still(x){still=x;last=0;ask()},stop(x){stopped=x;last=0;if(!x)ask()},
     // the time of the year, 0 to 1 from the first day of spring; below zero: summer (season.js)
     // round(d): from summer once through the year in d seconds. c: the long winter with ice on the sea

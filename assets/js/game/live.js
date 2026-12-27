@@ -35,10 +35,16 @@ export const copyP=P=>({...P,h:P.h.slice(),w:P.w.slice(),r:P.r.slice(),i:P.i.sli
 export const REST=.4,REACH=.3;                                               // years after which an idle crew looks for work; the most that the towns behind their time get of the income
 const HELP={heat:"h",boil:"w",work:"w",travel:"r"},POWERS=["coal","oilst","gasst","woodst","turbine","wind","sea"].map(n=>K[n]);
 
-export function createLive({S,home=8,towns=null,marks=0,library=null,ahead=0,waiting=[],land=[],gifts=null,habit=1,age=()=>0,help=()=>false,on=()=>{}}){
+export function createLive({S,home=8,towns=null,marks=0,library=null,ahead=0,waiting=[],land=[],gifts=null,habit=1,age=()=>0,help=()=>false,productivity=()=>1,checkpoint=null,on=()=>{}}){
   let mine=false,s=S,y=0,base,P,Pn,nowS=null,allS=null,sigma=0,own=0,inv0=0,invOf="",baseN=0,pio=-1,hold=-1,n=0,stale=true,seek=null,rev=0,quiet=0;const tried=new Map;
   const has=new Uint8Array(A),given={money:0,school:0,...gifts};for(const a of land)has[a]=1;      // has: the treasures that are open; given: the gifts of the council
-  let later=ahead,used=0;const took=(p,a=-1)=>Math.max(1,years(p)-(ALL.some(b=>has[b]&&helps(b,p,KINDS))?1:0)-(a>=0&&help(a)?1:0)),study1=n=>Math.max(2,learn(n)-given.school),early=()=>Math.min(.9,.1*given.money+(has[SOUND]?.2:0));
+  // Local productivity applies when work begins. Keep the one-year minimum of the replay rules (code.js, WORKS).
+  const took=(p,a=-1)=>{
+    const time=Math.max(1,years(p)-(ALL.some(b=>has[b]&&helps(b,p,KINDS))?1:0)-(a>=0&&help(a)?1:0));
+    const rate=a>=0&&p.k!=="join"?productivity(a,p):1;
+    return Number.isFinite(rate)&&rate>0?Math.max(1,time/rate):time;
+  };
+  let later=ahead,used=0;const study1=n=>Math.max(2,learn(n)-given.school),early=()=>Math.min(.9,.1*given.money+(has[SOUND]?.2:0));
   const joined=new Uint8Array(A),crews=[],orders=[];let run=[];             // run: what stands or is being built in these ten years [{job, tick}]
   for(const a of towns||(s.t>0&&!towns?ALL:joinedAt(home)))joined[a]=1;
   const count=()=>joined.reduce((c,x)=>c+x,0),start=()=>1850+10*s.t,Y=()=>start()+y,hire=a=>crews.push({id:crews.length,at:a,job:null,from:a,to:a,t0:0,t1:0,state:"idle"});
@@ -183,10 +189,16 @@ export function createLive({S,home=8,towns=null,marks=0,library=null,ahead=0,wai
   // the country of a mission: as it stands today, or with everything that is ordered
   const view=ahead=>{look();const J=joined.slice();if(ahead)for(const o of orders)if(o.p.k==="join")for(const j of o.jobs)J[j.a]=1;return{S:s,joined:J,stand:()=>stand(ahead),rate:()=>rate(ahead)}};
   // looks at one way after another, one with each call, so that no picture of the page waits for it
-  function*find(){
-    for(const x of lacks()){
-      const key=x.a+x.kind,m=tried.get(key)||0;if(m>2)continue;tried.set(key,m+1);const my=rev,R0=all().last,O=[];
-      for(const f of ways(x.a,x.kind)){const Q=f();if(Q){const R=E.step(s,Q).last,r=R.area[x.a],won=x.lag-(r.asked-r.to);if(won>.4)O.push({Q,won,ask:R.ask,co2:R.co2.net,build:cost(R)-cost(R0)})}yield;if(my!==rev)return}
+  // A checkpoint can fall between two candidates. Only replay this town's earlier calculations, without ordering anything twice.
+  let cursor=null;
+  function*find(resume=null){
+    if(resume&&resume.rev!==rev)return;
+    const gaps=lacks();
+    for(let i=resume?.i||0;i<gaps.length;i++){
+      const x=gaps[i],key=x.a+x.kind,m=tried.get(key)||0;
+      if(!resume){if(m>2)continue;tried.set(key,m+1)}
+      const skip=resume?.checked||0,my=rev,R0=all().last,O=[];resume=null;cursor={rev,i,checked:0};
+      for(const f of ways(x.a,x.kind)){const Q=f();if(Q){const R=E.step(s,Q).last,r=R.area[x.a],won=x.lag-(r.asked-r.to);if(won>.4)O.push({Q,won,ask:R.ask,co2:R.co2.net,build:cost(R)-cost(R0)})}if(++cursor.checked>=skip)yield;if(my!==rev)return}
       const best=Math.max(0,...O.map(o=>o.won)),have=money(),L=O.filter(o=>o.build<=have+1e-9&&o.won>=best*(habit===1?.8:.5)).sort((p,q)=>habit===1?p.ask-q.ask:p.co2-q.co2);
       if(L.length){const o=change(P=>{const Q=L[0].Q;for(const k of["h","w","r","i","f"])P[k].set(Q[k]);P.n.set(Q.n)},null,true);if(o){o.auto=true;return}}
     }
@@ -213,7 +225,7 @@ export function createLive({S,home=8,towns=null,marks=0,library=null,ahead=0,wai
   }
   // ---------- the clock: d years go by
   function tick(d,looks=1){
-    if(habit&&y<8.5&&!seek&&Y()>=quiet&&y>=REST&&(crews.some(c=>c.state==="idle"&&Y()-c.t1>=REST)||lacks().length))seek=find();for(let i=0;seek&&i<looks;i++)if(seek.next().done)seek=null;
+    if(habit&&y<8.5&&!seek&&Y()>=quiet&&y>=REST&&(crews.some(c=>c.state==="idle"&&Y()-c.t1>=REST)||lacks().length)){cursor=null;seek=find()}for(let i=0;seek&&i<looks;i++)if(seek.next().done)seek=null;
     while(d>1e-9&&s.t<N){
       const e=Math.min(d,.05,10-y);d-=e;y+=e;sigma=Math.min(Math.max(sigma,own),sigma+own*e/10);
       if(lib.i>=0){lib.p+=e/study1(count());if(lib.p>=1)learnt()}const T=Y();let more=false;
@@ -222,11 +234,63 @@ export function createLive({S,home=8,towns=null,marks=0,library=null,ahead=0,wai
       if(y>=10-1e-9){turn();if(s.t>=N)return}
     }
   }
-  open();if(library&&library.pio>=0)pio=library.pio;if(towns&&s.t)chase();reckon();own0();for(const w of waiting){const o=w.k==="land"?dig(w.a):change(Q=>{if(w.k==="n")Q.n[w.v*A+w.a]=Math.max(0,Q.n[w.v*A+w.a])+Math.max(1,Math.round(w.gw/E.unitOf(w.v,w.a,s.t)));else if(w.k==="link")Q.link[w.i]=1;else Q[w.k][w.a]=w.v});if(o&&w.auto)o.auto=true}
+  // Local save only. The shareable game text still carries just the completed turns. S comes from replaying those turns.
+  // A finished job leaves the queue but remains in run for the engine. Store each order once and rejoin the references by job id.
+  const fields=["h","w","r","i","d","f","link","n"];
+  function snapshot(){
+    const allOrders=new Set([...orders,...run.map(x=>x.job.o)]);
+    return{v:1,t:s.t,world:s.world,y,mine,sigma,own,n,baseN,rev,stale,pio,hold,later,used,habit,quiet,
+      joined:[...joined],land:[...has],gifts:{...given},library:{...lib},tried:[...tried],search:seek?cursor?{...cursor}:{pending:true}:null,
+      base:Object.fromEntries(fields.map(k=>[k,[...base[k]]])),
+      active:orders.length,orders:[...allOrders].map(({p,jobs,...o})=>({...o,p:{...p},jobs:jobs.map(({o,p,...j})=>({...j,p:{...p}}))})),
+      crews:crews.map(({job,...c})=>({...c,job:job?job.id:null})),run:run.map(({job,tick})=>[job.id,tick])};
+  }
+  function restore(x){
+    if(!x||x.v!==1||x.t!==s.t||x.world!==s.world||s.t>=N)return false;
+    const vector=(v,n)=>Array.isArray(v)&&v.length===n&&v.every(Number.isInteger),town=a=>Number.isInteger(a)&&a>=0&&a<A;
+    if(![x.y,x.sigma,x.own,x.later,x.used,x.quiet,x.library?.p,x.library?.more,x.gifts?.money,x.gifts?.school].every(Number.isFinite)||
+      x.y<0||x.y>=10||![x.n,x.rev,x.baseN,x.active,x.library.i,x.pio,x.hold,x.habit].every(Number.isInteger)||
+      !vector(x.joined,A)||!vector(x.land,A)||!x.joined.includes(1)||!Array.isArray(x.tried)||!x.tried.every(v=>Array.isArray(v)&&v.length===2)||
+      !Array.isArray(x.orders)||x.active<0||x.active>x.orders.length||!Array.isArray(x.crews)||!x.crews.length||!Array.isArray(x.run))return false;
+    const plan=E.plan(s),jobs=new Map,queue=[],workers=[],works=[];
+    for(const k of fields){if(!vector(x.base?.[k],plan[k].length))return false;plan[k].set(x.base[k])}
+    plan.at=E.times();
+    for(const r of x.orders){
+      if(!r?.p||!Array.isArray(r.jobs)||!r.jobs.length)return false;
+      const o={...r,p:{...r.p},jobs:[]};queue.push(o);
+      for(const j of r.jobs){
+        if(!town(j?.a)||!j.p||!["n","link","land","join",...SETS].includes(j.p.k)||!Number.isInteger(j.id)||jobs.has(j.id))return false;
+        const job={...j,p:{...j.p},o};jobs.set(j.id,job);o.jobs.push(job);
+      }
+    }
+    for(const c of x.crews){
+      if(!town(c?.at)||!town(c.from)||!town(c.to)||c.id!==workers.length||!Number.isFinite(c.t1)||
+        (c.state==="idle"?c.job!==null:!jobs.has(c.job)))return false;
+      workers.push({...c,job:jobs.get(c.job)||null});
+    }
+    for(const r of x.run){
+      if(!vector(r,2)||!jobs.has(r[0]))return false;
+      works.push({job:jobs.get(r[0]),tick:r[1]});
+    }
+    // Nothing above changes the game. A truncated or incompatible checkpoint can still use the ordinary save.
+    base=plan;joined.set(x.joined);has.set(x.land);Object.assign(given,x.gifts);Object.assign(lib,x.library);
+    orders.push(...queue.slice(0,x.active));crews.splice(0,crews.length,...workers);run=works;
+    ({y,mine,sigma,own,n,baseN,pio,hold,later,used,habit,quiet}=x);for(const [k,v] of x.tried)tried.set(k,v);
+    reckon();rev=x.rev;
+    // Prime the iterator now, before a new order or gift can affect the search that was in progress.
+    if(x.search?.pending)seek=find();
+    else if(x.search){cursor={...x.search};seek=find(cursor);if(cursor.rev===rev)seek.next()}
+    stale=x.stale;
+    return true;
+  }
+  if(!restore(checkpoint)){
+    open();if(library&&library.pio>=0)pio=library.pio;if(towns&&s.t)chase();reckon();own0();for(const w of waiting){const o=w.k==="land"?dig(w.a):change(Q=>{if(w.k==="n")Q.n[w.v*A+w.a]=Math.max(0,Q.n[w.v*A+w.a])+Math.max(1,Math.round(w.gw/E.unitOf(w.v,w.a,s.t)));else if(w.k==="link")Q.link[w.i]=1;else Q[w.k][w.a]=w.v});if(o&&w.auto)o.auto=true}
+  }
   const his=f=>(...x)=>{const r=f(...x);if(r)mine=true;return r};             // what the player does
   return{tick,change(...x){look();const v=rev,o=change(...x);if(o||rev!==v)mine=true;return o},lacks,stand,get habit(){return habit},set habit(x){habit=x;quiet=0;seek=null},join:his(join),canJoin,room,cancel,raise,study:his(study),choices,canDig,dig:his(dig),gift,boost,advance,rush,halt,lacking,years:took,learn:study1,hire(){if(crews.length<HANDS)hire(seat());send()},mends,mend:his(mend),today,rate,view,
     get S(){return s},get y(){return y},get year(){return Y()},get P(){look();return P},get now(){return now()},get all(){return all()},get rev(){look();return rev},get joined(){return joined},get count(){return count()},get crews(){return crews},get orders(){return orders},
     pace,tag:(k,gw,a)=>{look();return E.price(k,s.t,gw,a,s,P.n)},get money(){return money()},get land(){return has},get gifts(){return given},get flow(){return sigma>=own?0:own*free()/10},get own(){return own},get library(){return{i:lib.i,p:lib.p,auto:!!lib.auto,left:lib.i<0?0:(1-lib.p)*study1(count()),pio,hold}},get works(){return run},
+    checkpoint:snapshot,
     // what a game that was left needs to go on from the beginning of its decade
     save:()=>({towns:ALL.filter(a=>joined[a]),marks:crews.length-count(),land:ALL.filter(a=>has[a]),gifts:{...given},library:lib.i<0&&pio<0&&!lib.more?null:{i:lib.i,p:+lib.p.toFixed(2),pio,...(lib.more?{more:+lib.more.toFixed(2)}:{})},...(used+later?{ahead:+Math.min(.5,used+later).toFixed(3)}:{}),waiting:orders.flatMap(o=>o.jobs.filter(j=>j.state==="wait"&&j.p.k!=="join").map(j=>({k:j.p.k,v:j.p.v,a:j.a,...(j.gw?{gw:+j.gw.toPrecision(5)}:{}),...(j.i!==undefined?{i:j.i}:{}),...(o.auto?{auto:1}:{})})))})};
 }

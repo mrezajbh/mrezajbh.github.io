@@ -11,13 +11,14 @@ import {LAND as GEMS} from "./land.js";
 import {face} from "./cast.js";
 import {sound} from "./sound.js";
 const SHEET={h:0,w:9,r:16,i:22,f:27},CREW={crew:0,man:1,link:2,d:3};          // where the pictures of a kind begin in the sheets ways and crews
-export const pic=(p,cls="")=>p.k==="who"?`<i class="lv-wf ${cls}">${face(p.v==="you"?"":p.v)}</i>`:p.k==="land"?`<i class="lv-gm ${cls}" style="--i:${p.v}" aria-hidden="true"></i>`:p.k==="join"?`<i class="lv-t flag ${cls}" aria-hidden="true"></i>`:p.k==="pio"?`<i class="g-pi ${cls}" aria-hidden="true">${pic(B.sign(p.v))}<i>${ic("research",14)}</i></i>`:p.k==="n"?`<i class="g-tok k-${KINDS[p.v]} ${cls}" style="--i:${p.v}" aria-hidden="true"></i>`:SHEET[p.k]!==undefined?`<i class="g-way ${cls}" style="--x:${(SHEET[p.k]+p.v)%8};--y:${SHEET[p.k]+p.v>>3}" aria-hidden="true"></i>`:`<i class="g-way crw ${cls}" style="--x:${CREW[p.k]+p.v}" aria-hidden="true"></i>`;
-const SHORT={h:["Wood stoves","Coal stoves","Oil burners","Gas boilers","Heat pumps","District heating, coal","District heating, wood","District heating, gas","District heating, pumps"],w:["Mills and wood","Steam engines","Motors, coal steam","Motors, oil steam","Motors, gas steam","Motors, wood steam","All electric"],r:["Horses","Steam trains","Petrol cars","Petrol cars, electric trains","Electric cars","Electric cars and lorries"],i:["As built","Insulation, step 1","Insulation, step 2","Insulation, step 3","Insulation, step 4"],f:["Farms as in their time","Half the animals","Clean slurry","Clean slurry, feed, fields","Clean, half the animals"],d:["Wait","Grow one step","Grow two steps","Catch up"]};
-export const short=p=>p.k==="who"?B.nameOf(p):p.k==="n"?W.PLANT[KINDS[p.v]][1]:p.k==="link"?"Cables":p.k==="crew"?"Builders":p.k==="join"?"Invite a town":p.k==="land"?GEMS[p.v].name:p.k==="pio"?B.nameOf(p).slice(9):SHORT[p.k][p.v];
+export const pic=(p,cls="")=>p.k==="u"?`<i class="g-way ct-model ${cls}" style="--v:${p.v}" aria-hidden="true"></i>`:p.k==="who"?`<i class="lv-wf ${cls}">${face(p.v==="you"?"":p.v)}</i>`:p.k==="land"?`<i class="lv-gm ${cls}" style="--i:${p.v}" aria-hidden="true"></i>`:p.k==="join"?`<i class="lv-t flag ${cls}" aria-hidden="true"></i>`:p.k==="pio"?`<i class="g-pi ${cls}" aria-hidden="true">${pic(B.sign(p.v))}<i>${ic("research",14)}</i></i>`:p.k==="n"?`<i class="g-tok k-${KINDS[p.v]} ${cls}" style="--i:${p.v}" aria-hidden="true"></i>`:SHEET[p.k]!==undefined?`<i class="g-way ${cls}" style="--x:${(SHEET[p.k]+p.v)%8};--y:${SHEET[p.k]+p.v>>3}" aria-hidden="true"></i>`:`<i class="g-way crw ${cls}" style="--x:${CREW[p.k]+p.v}" aria-hidden="true"></i>`;
+const SHORT={h:["Wood stoves","Coal stoves","Oil burners","Gas boilers","Heat pumps","District heating, coal","District heating, wood","District heating, gas","District heating, pumps"],w:["Mills and wood","Steam engines","Motors, coal steam","Motors, oil steam","Motors, gas steam","Motors, wood steam","All electric"],r:["Horses","Steam trains","Petrol cars","Petrol cars, electric trains","Electric cars","Electric cars and lorries"],i:["As built","Insulation, step 1","Insulation, step 2","Insulation, step 3","Insulation, step 4"],f:["Farms as in their time","Half the animals","Clean slurry","Clean slurry, feed, fields","Clean, half the animals"],d:["Hold","Steady growth","Fast growth","Catch up"]};
+export const short=p=>p.k==="u"?B.nameOf(p):p.k==="who"?B.nameOf(p):p.k==="n"?W.PLANT[KINDS[p.v]][1]:p.k==="link"?"Cables":p.k==="crew"?"Builders":p.k==="join"?"Invite a town":p.k==="land"?GEMS[p.v].name:p.k==="pio"?B.nameOf(p).slice(9):SHORT[p.k][p.v];
 const LAND=/^(forest|wet)$/;
-const lone=p=>p.k==="join"||p.k==="who",going=(p,a)=>`${p.v==="you"?"You go":`The ${p.v} goes`} to ${AREA[a]}`;               // pieces that go to one town and change no number at once
+const modelOf=p=>p.k==="u"?p.id:p.k==="n"?KINDS[p.v]:p.k;
+const lone=p=>p.k==="join"||p.k==="who"||p.k==="u",going=(p,a)=>`${p.v==="you"?"You go":`The ${p.v} goes`} to ${AREA[a]}`;               // pieces that go to one town and change no number at once
 // a piece in a sentence: "1 GW of wind turbines at sea"
-export const phrase=(p,a,size)=>{const n=B.nameOf(p),low=n.replace(/^(?!Power-|CO)./,c=>c.toLowerCase());if(p.k==="n"){const s=B.say(p,a,size);return LAND.test(KINDS[p.v])?`${s} of ${low}`:/ of /.test(s)?`${low}, ${s}`:`${s} of ${low}`}return p.k==="d"||lone(p)?short(p):p.k==="crew"?p.src===undefined?"A crew of builders":"The builders of "+AREA[p.src]:n};
+export const phrase=(p,a,size)=>{const n=p.k==="d"&&g.city?short(p):B.nameOf(p),low=n.replace(/^(?!Power-|CO)./,c=>c.toLowerCase());if(p.k==="n"){const s=B.say(p,a,size);return LAND.test(KINDS[p.v])?`${s} of ${low}`:/ of /.test(s)?`${low}, ${s}`:`${s} of ${low}`}return p.k==="d"||lone(p)?short(p):p.k==="crew"?p.src===undefined?"A crew of builders":"The builders of "+AREA[p.src]:n};
 const moved=p=>p.home!==undefined,OFF=p=>p.shut?"Keep it open":"Take it off",cap=x=>x.replace(/^./,c=>c.toUpperCase());                       // a piece that is planned already is taken from its town
 // the key of the first thing that a kind puts on the 3D map (town.js)
 const KEY={wind:"wt",sea:"ot",sun:"pv",forest:"wo",windmill:"mill",watermill:"wm",turbine:"hy",biogas:"bio"};
@@ -54,7 +55,7 @@ export function createDock(o){                                          // o.liv
     bub.className="g-bub"+(hand?" hand":"");bub.hidden=false;o.onWords&&o.onWords(true);const k=known.get(key);if(k||!ok||lone(p)){put(k);return}put();
     think=setTimeout(()=>{const x=weigh(p,a);known.set(key,x);put(x)},16);
   }
-  const what=p=>p.k==="who"?live().skill(p.v):p.k==="n"?W.PLANT[KINDS[p.v]][2]:p.k==="link"?"Joined towns share their power. Put it on a town: cables run to all its neighbours.":p.k==="join"?"A town beside yours joins when a crew has worked there for two years. It brings its taxes and a crew of its own.":p.k==="d"?"A step takes a town ten years ahead in life. It then needs more energy.":p.k==="crew"?"Every town has one crew. A second crew has the new things of a town ready in half the time. Take an idle crew there.":p.k==="pio"?"Pioneers pay the price of the first plants, and the technology comes earlier.":"";
+  const what=p=>p.k==="u"?g.city.types[p.v].does:p.k==="who"?live().skill(p.v):p.k==="n"?W.PLANT[KINDS[p.v]][2]:p.k==="link"?"Joined towns share their power. Put it on a town: cables run to all its neighbours.":p.k==="join"?"A town beside yours joins when a crew has worked there for two years. It brings its taxes and a crew of its own.":p.k==="d"&&live()?"Set how fast the town grows. Faster growth needs more energy.":p.k==="d"?"A step takes a town ten years ahead in life. It then needs more energy.":p.k==="crew"?"Every town has one crew. A second crew has the new things of a town ready in half the time. Take an idle crew there.":p.k==="pio"?"Pioneers pay the price of the first plants, and the technology comes earlier.":"";
   function card(){                                                       // a piece was chosen with a tap or a key: now it needs a town
     const p=armed;clear();clearTimeout(think);clearTimeout(soft);bub.className=`g-bub arm${close()&&!moved(armed)?" lv-near":""}`;bub.hidden=false;o.onWords&&o.onWords(true);const a=moved(p)?-1:at0(),can=(p.k==="crew"||lone(p))&&a<0?false:a<0?B.canAll(p,size):B.can(p,a,size),key=[p.id,p.src,p.home,p.shut,a,size].join(),k=known.get(key),book=p.k==="n"?H.PLANT[KINDS[p.v]]:"";
     const put=x=>{const f=bub.contains(document.activeElement)?document.activeElement.dataset.f:null,near=bub.classList.contains("lv-near"),
@@ -66,7 +67,7 @@ export function createDock(o){                                          // o.liv
   }
   function toast(p,a,text,was){                                      // what the last drop did, with a way back
     clear();clearTimeout(think);bub.className="g-bub done";bub.hidden=false;o.onWords&&o.onWords(true);const more=p.k==="n"&&!moved(p)&&(a<0?B.canAll(p,size):B.can(p,a,size));
-    bub.innerHTML=`<b>${esc(text)}</b><span class="fx">${live()?live().told(p,was):change(was)}</span><span class="r">${more?'<button type="button" class="g-b" data-do="redo" data-f="redo">Once more</button>':""}${p.k==="who"?"":`<button type="button" class="g-b" data-do="undo" data-f="tundo">${ic("undo",17)}Undo</button>`}</span>`;soft=setTimeout(()=>{if(bub.matches(":hover,:focus-within"))return soft=setTimeout(gone,2500);gone()},small()?4200:6000);
+    bub.innerHTML=`<b>${esc(text)}</b><span class="fx">${live()?live().told(p,was):change(was)}</span><span class="r">${more?'<button type="button" class="g-b" data-do="redo" data-f="redo">Once more</button>':""}${p.k==="who"||p.k==="u"?"":`<button type="button" class="g-b" data-do="undo" data-f="tundo">${ic("undo",17)}Undo</button>`}</span>`;soft=setTimeout(()=>{if(bub.matches(":hover,:focus-within"))return soft=setTimeout(gone,2500);gone()},small()?4200:6000);
   }
   const change=was=>{const R=g.last,dm=R.ask-was.ask,dc=R.co2.net-was.co2.net,o=[];if(Math.abs(dm)>=.05)o.push(plus(dm,eur));if(Math.abs(dc)>=.0005)o.push(`${plus(dc,mt)} Mt CO₂e a year`);return o.join(" · ")||"no change yet"};
   // words of the game or of an agent in the same place; ms = how long they stay (0: until something else happens); end: called when they go
@@ -78,7 +79,7 @@ export function createDock(o){                                          // o.liv
     if(moved(p)&&armed)disarm();const text=moved(p)?a<0?`${p.shut?"Stays open":"Off the plan"} in ${AREA[p.home]}: ${phrase(p,a,size)}`:`${cap(phrase(p,a,size))}: from ${AREA[p.home]} to ${AREA[a]}`:p.k==="crew"?`Builders go from ${AREA[p.src]} to ${AREA[a]}`:p.k==="pio"?B.nameOf(p):p.k==="who"?going(p,a):p.k==="join"?`${AREA[a]} is invited`:`${phrase(p,a,size)} ${a<0?live()?"for all my towns":"for all of Denmark":"in "+AREA[a]}`,was=g.last;last=moved(p)?null:{p,a};
     if(o.change(P=>B.put(P,p,a,size),p,a)===false){draw();return refuse("There is nothing to do here.")}known.clear();sound.play(p.k==="who"?"go":"put");const dc=g.last.co2.net-was.co2.net;
     if(a>=0&&p.k!=="pio"){stage.letGo(a,p.k==="n"?(KEY[KINDS[p.v]]||KINDS[p.v])+a+".":"");stage.pop(a,Math.abs(dc)>=.0005&&!live()?`${plus(dc,mt)} Mt`:p.k==="crew"?"+1 crew":ic("check",15),dc>.0005?"dn":"")}else stage.letGo(-1);held=false;
-    o.say(`${text}. ${change(was).replace(/ · /g,", ")}`);if(armed&&(close()||p.k==="who"||live()?.first))disarm();if(armed){repaint();card()}else toast(p,a,text,was);draw();o.placed&&o.placed(p);
+    o.say(`${text}. ${change(was).replace(/ · /g,", ")}`);if(armed&&(close()||p.k==="who"||p.k==="u"||live()?.first))disarm();if(armed){repaint();card()}else toast(p,a,text,was);draw();o.placed&&o.placed(p);
   }
   const refuse=t=>{sound.play("no");clear();bub.className="g-bub done";bub.hidden=false;o.onWords&&o.onWords(true);bub.innerHTML=`<span class="wy no">${t}</span>`;clearTimeout(soft);soft=setTimeout(()=>armed?card():gone(),2600);o.say(t)};
   const repaint=()=>stage.paint(armed&&!close()?B.levels(armed,size):null);
@@ -93,13 +94,13 @@ export function createDock(o){                                          // o.liv
   // ---------- chosen by a tap or a key
   function arm(p){sound.play("pick");
     learnt();clear();    if(p.from){gone();const pio=B.cards("research").length;refuse(`${short(p)}: everybody has it from ${p.from}.${pio?live()?" The library may have it earlier.":" A pioneer may have it earlier (Research).":""}`);return}
-    if(armed&&armed.id===p.id&&armed.src===p.src&&armed.home===p.home){disarm();return}if(close()&&live().soon(p)){place(p,at0());return}if(held){stage.letGo(-1);held=false}armed=p;app.classList.add("arm");if(lone(p))live()?.rise(p);repaint();card();draw();o.say(moved(p)?`${phrase(p,-1,size)} in ${AREA[p.home]}. Choose another town, or take it off.`:`${phrase(p,at0(),size)}. Choose a town.`);
+    if(armed&&armed.id===p.id&&armed.src===p.src&&armed.home===p.home){disarm();return}if(close()&&live().soon(p)){place(p,at0());return}if(held){stage.letGo(-1);held=false}armed=p;app.classList.add("arm");if(lone(p)&&p.k!=="u")live()?.rise(p);repaint();card();draw();o.say(moved(p)?`${phrase(p,-1,size)} in ${AREA[p.home]}. Choose another town, or take it off.`:`${phrase(p,at0(),size)}. Choose a town.`);
   }
   function disarm(){if(!armed)return;armed=null;app.classList.remove("arm");if(held){stage.letGo(-1);held=false}stage.paint(null);stage.hover(-1);gone();draw()}
   // the map below the mouse while a piece is chosen
   function hover(i,x,y){
     if(!armed||d&&d.on)return;if(x===undefined){if(held){stage.letGo(-1);held=false}if(over!==-2){over=-2;stage.hover(-1);card()}return}
-    const r=app.getBoundingClientRect(),X=x+r.left,Y=y+r.top;if(!held)held=stage.hold(armed.k==="n"?KINDS[armed.v]:armed.k,g.S.t);if(held)stage.holdAt(X,Y);
+    const r=app.getBoundingClientRect(),X=x+r.left,Y=y+r.top;if(!held)held=stage.hold(modelOf(armed),g.S.t);if(held)stage.holdAt(X,Y);
     const L=ALL.map(a=>B.can(armed,a,size)),a=stage.at(X,Y,L,reach(armed)).a;if(a!==over){over=a;stage.hover(a);a>=0?tell(armed,a,false):card()}
   }
   const reach=p=>p.k==="n"&&(p.v===K.sea||p.v===K.abroad)?30:10;
@@ -117,7 +118,7 @@ export function createDock(o){                                          // o.liv
   }
   function take(){
     const p=d.p;clear();if(armed){armed=null;app.classList.remove("arm");draw()}d.on=true;if(held)stage.letGo(-1);held=false;app.classList.add("hand");if(d.from)d.from.classList.add("lift");getSelection()?.removeAllRanges();known.clear();
-    const L=B.levels(p,size);d.ok=L.map(x=>x>=0);d.all=B.canAll(p,size);if(lone(p))live()?.rise(p);stage.paint(close()?null:L);d.model=stage.hold(p.k==="n"?KINDS[p.v]:p.k,g.S.t);
+    const L=B.levels(p,size);d.ok=L.map(x=>x>=0);d.all=B.canAll(p,size);if(lone(p))live()?.rise(p);stage.paint(close()?null:L);d.model=stage.hold(modelOf(p),g.S.t);
     ghost.innerHTML=pic(p);ghost.classList.add("on");all.hidden=!d.all;all.innerHTML=moved(p)?ic("undo",18)+OFF(p):`${ic("whole",18)}${EVERYWHERE()}`;d.dock=el.getBoundingClientRect();d.pill=d.all?all.getBoundingClientRect():null;tell(p,-2,true);o.onTake&&o.onTake(p);
   }
   const carry=frame(()=>{
@@ -152,6 +153,6 @@ export function createDock(o){                                          // o.liv
     fetch(id){const t=B.TABKEYS.find(t=>B.cards(t).some(p=>p.id===id&&!p.from));if(!t)return;disarm();tab=t;shown="";draw();o.onShelf&&o.onShelf(t);arm(B.cards(t).find(p=>p.id===id));strip.querySelector(`[data-v="${id}"]`)?.scrollIntoView({inline:"center",block:"nearest"})},
     shelf(v){tab=v;shown="";draw()},
     // a piece that an agent carries: from a point of the window to a town
-    async fly(p,a,x0,y0,ms=430){if(calm()||stage.flat)return;const m=stage.hold(p.k==="n"?KINDS[p.v]:p.k,g.S.t),to=()=>a>=0?stage.town(a):[innerWidth*.4,innerHeight*.4];if(!m){ghost.innerHTML=pic(p);ghost.classList.add("on")}const t0=performance.now();for(;;){const f=Math.min(1,(performance.now()-t0)/ms),e=f*f*(3-2*f),[x1,y1]=to(),x=x0+(x1-x0)*e,y=y0+(y1-y0)*e-Math.sin(Math.PI*e)*40;m?stage.holdAt(x,y):ghost.style.transform=`translate(${x}px,${y}px)`;if(f>=1)break;await new Promise(r=>requestAnimationFrame(r))}ghost.classList.remove("on")},
+    async fly(p,a,x0,y0,ms=430){if(calm()||stage.flat)return;const m=stage.hold(modelOf(p),g.S.t),to=()=>a>=0?stage.town(a):[innerWidth*.4,innerHeight*.4];if(!m){ghost.innerHTML=pic(p);ghost.classList.add("on")}const t0=performance.now();for(;;){const f=Math.min(1,(performance.now()-t0)/ms),e=f*f*(3-2*f),[x1,y1]=to(),x=x0+(x1-x0)*e,y=y0+(y1-y0)*e-Math.sin(Math.PI*e)*40;m?stage.holdAt(x,y):ghost.style.transform=`translate(${x}px,${y}px)`;if(f>=1)break;await new Promise(r=>requestAnimationFrame(r))}ghost.classList.remove("on")},
     key:p=>p.k==="n"?KEY[KINDS[p.v]]||KINDS[p.v]:""};
 }

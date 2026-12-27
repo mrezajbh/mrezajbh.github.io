@@ -38,14 +38,15 @@ export function createStage(root,o){
   function draw(x,sec){
     now=x;if(!map)return;if(map.flat){map.show(x);return}
     if(x.before){if(shown!==x.before){const b=x.before;map.set(look(b,Math.max(0,b.t-1),b.last),0);shown=b}map.set(look({...x.s,clock:x.before.clock},x.t,x.R),sec,true)}
-    else{const v=look(x.s,x.t,x.R);if(x.crews)v.pace=Array.from(x.crews,c=>c?1/c:1);map.set(v,sec);shown=x.s}
+    else{const v=look(x.s,x.t,x.R,undefined,x.town);if(x.crews)v.pace=Array.from(x.crews,c=>c?1/c:1);map.set(v,sec);shown=x.s}
   }
   async function live(){                                            // starts the 3D map once; a browser that cannot draw it gets the still map
     if(map)return map;if(going)return going;
     return going=(async()=>{
       if(!o.flat&&can3d())try{
         const{createWorld}=await import("./world.js");canvas.hidden=false;
-        map=await createWorld(canvas,{small:innerWidth<760,night,still:o.calm(),onSlow:()=>{lazy=true},onPick:(i,x,y)=>free&&o.onPick(i,x,y),onHover:(i,x,y)=>{tag.forEach((b,a)=>b.classList.toggle("hov",a===i));canvas.style.cursor=i>=0&&free?"pointer":"";free&&o.onHover&&o.onHover(i,x,y)},onFrame:follow,onLost:()=>{map=null;going=null;shown=null;canvas.hidden=true;root.classList.remove("live");o.flat=true;live()},
+        let high=true;try{high=localStorage.getItem("game1-detail")!=="low"}catch{}
+        map=await createWorld(canvas,{high,small:innerWidth<760,night,still:o.calm(),onSlow:()=>{lazy=true},onPick:(i,x,y)=>free&&o.onPick(i,x,y),onHover:(i,x,y)=>{tag.forEach((b,a)=>b.classList.toggle("hov",a===i));canvas.style.cursor=i>=0&&free?"pointer":"";free&&o.onHover&&o.onHover(i,x,y)},onFrame:follow,onLost:()=>{map=null;going=null;shown=null;canvas.hidden=true;root.classList.remove("live");o.flat=true;live()},
           figure:n=>import("./actor.js").then(F=>F.figure(n)),onHero:id=>{free&&o.onHero&&o.onHero(id)},onFolk:o.onFolk&&(x=>{free&&o.onFolk(x)})});
         apply(true);root.classList.add("live");o.onLive&&o.onLive(true);return map;
       }catch(e){console.warn(e);canvas.hidden=true;map=null}
@@ -56,7 +57,7 @@ export function createStage(root,o){
     show:(x,sec=.9)=>draw(x,o.calm()||lazy?0:sec),
     // the game by the clock: what stands today (b), and beside it as light copies what is ordered (x)
     // (more: how many models of a kind stand in a town at least, now and with what is ordered)
-    today(b,x,t,sec=.9,more=[]){now={s:b,t,R:b.last};shown=null;if(!map)return;if(map.flat)map.show(now);else map.set(look(b,t,b.last,more[0]),o.calm()||lazy?0:sec,false,x&&look({...x,clock:b.clock},t,x.last,more[1]))},
+    today(b,x,t,sec=.9,more=[],town){now={s:b,t,R:b.last,town};shown=null;if(!map)return;if(map.flat)map.show(now);else map.set(look(b,t,b.last,more[0],town),o.calm()||lazy?0:sec,false,x&&look({...x,clock:b.clock},t,x.last,more[1],town))},
     select(i){sel=i;if(map)map.select(i);tag.forEach((b,a)=>b.classList.toggle("on",a===i));if(i>=0){place=[i,1];map&&map.visit(i,1)}},
     // the towns of a list fill the free part of the map; mark: a town is chosen, and the map stays where it is; near: a town from nearby, which stays the chosen one
     frame(l,now=false){place=[null,l];if(map){stay(now)}},mark(i){sel=i;if(map)point(i);tag.forEach((b,a)=>b.classList.toggle("on",a===i))},near(i,k){place=[i,k];if(map)map.visit(i,k)},

@@ -1,6 +1,7 @@
 // People of the living map: they walk from home to work and back along the streets of the town in view, and some stand and talk. The figures themselves are in crowd.js; here are also a crane for the building
 // sites, a ring and a flag. They are drawings of the game. How many people walk follows the size of the town; no figure stands for a counted number of people.
 import {rand,blocksOf} from "./town.js";
+import {districtLots,frontage} from "./districts.js";
 import {STAND,WALK,WAVE} from "./crowd.js";
 const clamp=(x,a,b)=>x<a?a:x>b?b:x;
 
@@ -45,8 +46,42 @@ export function walkers(tw,v,i,small,t=0,dry=()=>true,dryWay=()=>true){
   }
   // some stand on the pavement near a corner and talk
   const ca=Math.cos(tw.a/1000),sa=Math.sin(tw.a/1000);
+  // Friends at the fountain and people arriving for appointments. They use
+  // the same rig, seasonal poses and era-specific clothing as other walkers.
+  for(const [k,{type}] of districtLots(tw,v)){
+    const b=tw.b[k], u=type==="parks"?.05:type==="services"?-.39:.82;
+    const y=type==="parks"?-.87:type==="services"?-1.10:-1.19;
+    const angle=frontage(tw),cs=Math.cos(angle),sn=Math.sin(angle);
+    for(const side of [-1,1]){
+      const x=u+side*.185,dir=angle+(side>0?Math.PI:0);
+      const who=anybody(t,i*97+k*2+side,v.age);
+      out.push({...who,at:[b[0]/100+x*cs-y*sn,b[1]/100+x*sn+y*cs,b[2]/100+.07,dir]});
+    }
+  }
   if(T.all.length)for(let j=0;j<(small?7:12);j++){const q=T.all[Math.floor(rand(i*53+j,31)*T.all.length)],e=rand(i*53+j,32)<.5?-1:1,f=rand(i*53+j,38)<.5?-1:1,turned=rand(i*53+j,39)<.5,at=l=>{const u=turned?f*l:e*.345,v=turned?e*.345:f*l;return[q.x+u*ca-v*sa,q.y+u*sa+v*ca]},A=at(.62),B=at(1.10);if(!dry(...A)||!dry(...B))continue;
     const a=Math.atan2(B[1]-A[1],B[0]-A[0]);for(const s of[1,-1]){const p=s>0?A:B;out.push({m:WHO[time(t)][Math.floor(rand(j*2+(s>0?1:0),33)*5)],at:[p[0],p[1],q.z+.05,a+(s>0?0:Math.PI)],phase:9*rand(j*2+(s>0?1:0),34),c:C[Math.floor(rand(j*2+(s>0?1:0),35)*C.length)],k:.95+.12*rand(j,36)})}}
+  // Two blocks sharing a street corner need not have the same elevation.
+  // Keep the feet on the actual pavement and ease onto raised foundation
+  // edges before the crossing, particularly on the hills of Bornholm.
+  if(n>tw.core){
+    const lots=tw.b.slice(tw.core,n);
+    const pavement=(x,y,z)=>{
+      let level=-Infinity;
+      for(const b of lots){
+        const dx=x-b[0]/100,dy=y-b[1]/100;
+        const edge=Math.max(Math.abs(dx*ca+dy*sa),Math.abs(dy*ca-dx*sa))-PITCH*.5;
+        if(edge>=.30)continue;
+        const top=b[2]/100+.05;
+        if(edge<=0)level=Math.max(level,top);
+        else if(top>z)level=Math.max(level,z+(top-z)*(1-edge/.30));
+      }
+      return level===-Infinity?z:level;
+    };
+    for(const w of out){
+      if(w.at)w.at[2]=pavement(w.at[0],w.at[1],w.at[2]);
+      else w.pavement=pavement;
+    }
+  }
   return out;
 }
 // somebody of the time t: the figure, the colour of the clothes and the height
@@ -56,5 +91,6 @@ export function placeOf(w,T){
   if(w.at)return[...w.at,1,0,Math.sin(T*.37+w.phase*3)>.72?WAVE:STAND];
   const walk=w.len/w.v,cycle=2*walk+2*w.rest;let t=(T+w.phase)%cycle,d,back=false;if(t<w.rest)return null;t-=w.rest;if(t<walk)d=t*w.v;else{t-=walk;if(t<w.rest)return null;t-=w.rest;d=w.len-t*w.v;back=true}
   const L=w.L;let a=0;while(a<L.length-2&&L[a+1]<d)a++;const p=w.p[a],q=w.p[a+1],l=L[a+1]-L[a]||1,f=clamp((d-L[a])/l,0,1);
-  return[p[0]+(q[0]-p[0])*f,p[1]+(q[1]-p[1])*f,p[2]+(q[2]-p[2])*f+.05,Math.atan2(q[1]-p[1],q[0]-p[0])+(back?Math.PI:0),Math.min(1,d*3,(w.len-d)*3),back?w.len-d:d,WALK];
+  const x=p[0]+(q[0]-p[0])*f,y=p[1]+(q[1]-p[1])*f,z=p[2]+(q[2]-p[2])*f+.05;
+  return[x,y,w.pavement?w.pavement(x,y,z):z,Math.atan2(q[1]-p[1],q[0]-p[0])+(back?Math.PI:0),Math.min(1,d*3,(w.len-d)*3),back?w.len-d:d,WALK];
 }

@@ -12,7 +12,7 @@ const n=(c,u,m)=>c>1e-9?Math.max(1,Math.min(m,Math.round(c/u))):0;
 // how many models of a kind stand in an area of such a picture
 export const many=(v,a,x)=>{const q=v.areas[a].k[x];return Array.isArray(q)?x==="wind"||x==="sea"?q.length:q[0]:q||0};
 /* s = state after (or before) a decade, t = decade that is shown, R = result of that decade (can be missing), more(kind, area) = at least so many models, when something of that kind stands there */
-export function look(s,t,R,more){
+export function look(s,t,R,more,town){
   const T=Math.max(0,Math.min(E.N-1,t)),know=R?R.known:E.knows(s,T),areas=[],people=E.PEOPLE.map(p=>p[T]),grid={};
   const S=R&&R.fuel?.ships>0?Math.min(1,R.fuel.ships/Math.max(1e-6,R.area.reduce((c,a)=>c+a.need.ships,0))):0;
   if(R)for(const g of R.grid)for(const a of g.L)grid[a]=g;
@@ -33,6 +33,7 @@ export function look(s,t,R,more){
       rail:r===0?0:r===1||(r===2&&T<11)?1:2,cars:r>=2?1:0,ride:r,
       hearth:h===0?.34:h===1?.72:h===2?.30:0,hearthd:h===0?.10:h===1?.66:.32,stack:w===0?(age>0?.4:0):w<=2?1:w===3?.75:w===4?.28:w===5?.4:0,stackd:w<=2&&w>0?.72:w===3?.55:.12,
       net:h>=5?["coal","wood","gas","hp"][h-5]:""});
+    const lots=town?.(a)?.order;if(lots?.length)areas[a].districts=lots.slice(0,6);
   }
   const flows=G.links.map((l,i)=>{if(!s.link[i]||!R)return 0;const g=grid[l[0]];return g&&g.need>0?Math.min(1,.45+.55*Math.min(1,g.need/20)):0}),out=ABROAD.map(a=>E.standing(s,K.abroad,a,T)>1e-9),trade=R&&R.power?Math.min(1,.4+.6*Math.min(1,((R.power.imp||0)+(R.power.exp||0))/15)):0,stored=R&&R.co2.stored<-.05?Math.min(3,Math.ceil(-R.co2.stored/4)):0;
   return{t:T,areas,links:[...s.link,...out],flows:[...flows,...out.map(x=>x?trade:0)],green:S,yaw:.42,store:stored?[1,2,3].map(j=>j<=stored):null};

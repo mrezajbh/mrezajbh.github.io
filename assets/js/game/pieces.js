@@ -21,8 +21,8 @@ const SHELF={homes:["solheat","geo"],land:["biogas","forest","wet","char"],ptx:[
 const POWER=[["windmill","watermill","coal","turbine","oilst","wind","gasst","woodst","abroad","sea","sun","nuclear","battery"],["coal","oilst","wind","gasst","woodst","turbine","abroad","nuclear","windmill","watermill","sea","sun","battery"],["wind","sea","sun","battery","abroad","nuclear","gasst","woodst","coal","oilst","turbine","windmill","watermill"]];
 export const LINK={id:"link",k:"link",v:0},CREWS={id:"crew",k:"crew",v:0},JOIN={id:"join",k:"join",v:0},WHO=v=>({id:"t"+v,k:"who",v});
 const NAMES={h:W.HEAT,w:W.WORK,r:W.TRAVEL,i:W.INSUL.map((x,i)=>i?"Insulation, "+x.toLowerCase():"As built"),f:W.FARM,d:W.GROW};
-export const nameOf=p=>p.k==="n"?W.PLANT[KINDS[p.v]][0]:p.k==="link"?"Cables between towns":p.k==="crew"?"Builders":p.k==="join"?"Invite a town":p.k==="who"?p.v==="you"?"You":p.v.replace(/^./,c=>c.toUpperCase()):p.k==="pio"?"Pioneer: "+W.TECHS[TECH[p.v][0]]:NAMES[p.k][p.v];
-export const wants=p=>p.k==="n"?E.PNEED[p.v]:p.k==="link"?[TI.power]:["pio","crew","d","join","who"].includes(p.k)?[]:REQ[p.k][p.v];
+export const nameOf=p=>p.k==="u"?g.city.types[p.v].name:p.k==="n"?W.PLANT[KINDS[p.v]][0]:p.k==="link"?"Cables between towns":p.k==="crew"?"Builders":p.k==="join"?"Invite a town":p.k==="who"?p.v==="you"?"You":p.v.replace(/^./,c=>c.toUpperCase()):p.k==="pio"?"Pioneer: "+W.TECHS[TECH[p.v][0]]:NAMES[p.k][p.v];
+export const wants=p=>p.k==="n"?E.PNEED[p.v]:p.k==="link"?[TI.power]:["pio","crew","d","join","who","u"].includes(p.k)?[]:REQ[p.k][p.v];
 // the first decade in which everybody knows what a piece needs
 const common=p=>{const l=wants(p);return l.length?Math.max(...l.map(i=>TECH[i][2])):0};
 export const known=p=>wants(p).every(i=>g.last.known[i])||p.k==="n"&&ALL.some(a=>E.standing(g.S,p.v,a,g.S.t)>1e-9);
@@ -35,7 +35,7 @@ export const sign=i=>parse(SIGN[TECH[i][0]]);
 export function cards(tab){
   const t=g.S.t,all=[];
   if(tab==="research")return E.pioneers(g.S,t).map(v=>({id:"p"+v,k:"pio",v}));
-  if(tab==="people")return[...(g.join?[...g.join].every(Boolean)?[]:[JOIN]:[CREWS]),...[1,2,3,0].filter(v=>v!==3||LANDS().some(a=>g.S.clock[a]<=year(t)-.1)).map(v=>way("d",v))];
+  if(tab==="people")return[...(g.join?[...g.join].every(Boolean)?[]:[JOIN]:[CREWS]),...(g.city?g.city.types.map((_,i)=>way("u",i)):[]),...[1,2,3,0].filter(v=>v!==3||LANDS().some(a=>g.S.clock[a]<=year(t)-.1)).map(v=>way("d",v))];
   for(const k of SETS[tab]||[])for(const v of k==="h"?[4,8,6,7,5,3,2,1,0]:REQ[k].map((_,v)=>v))if(k!=="i"||v>Math.min(...g.S.i))all.push(way(k,v));
   for(const n of tab==="power"?POWER[t<5?0:t<12?1:2]:SHELF[tab]||[])if(ALL.some(a=>E.unitOf(K[n],a,t)>0&&(POT[a][n]===undefined||POT[a][n]>0)))all.push(plant(n));
   if(tab==="power")all.splice(5,0,LINK);
@@ -65,7 +65,7 @@ const wide=(k,size)=>{let c=0;for(const a of ALL)c+=drop(k,a,1e6)>0?room(k,a):0;
 // ---------- where it can stand
 const crews=a=>g.P.crew?g.P.crew[a]:1,ties=a=>G.links.map((l,i)=>[l,i]).filter(([l])=>l[0]===a||l[1]===a);
 export function can(p,a,size=1){
-  if(p.k==="join")return!!g.guest&&!g.guest(a);if(p.k==="who")return!!g.walk&&!g.walk(p.v,a);if(!ours(a))return false;
+  if(p.k==="u")return !!g.city&&!g.city.reason(a,p.v);if(p.k==="join")return!!g.guest&&!g.guest(a);if(p.k==="who")return!!g.walk&&!g.walk(p.v,a);if(!ours(a))return false;
   if(p.home!==undefined&&(a===p.home||p.shut||p.k==="link"))return false;if(p.home!==undefined&&p.k==="n")return drop(p.v,a,1,stock(p))>0;
   if(p.k==="n")return drop(p.v,a,size)>0;
   if(p.k==="link")return g.last.known[TI.power]&&ties(a).some(([l,i])=>!g.P.link[i]&&ours(l[0])&&ours(l[1]));
@@ -73,7 +73,7 @@ export function can(p,a,size=1){
   if(p.k==="pio")return g.P.pio!==p.v;
   return known(p)&&g.P[p.k][a]!==p.v&&!(p.k==="i"&&p.v<=g.S.i[a]);
 }
-export const canAll=(p,size=1)=>p.home!==undefined?true:p.k==="crew"||p.k==="join"||p.k==="who"?false:p.k==="pio"?g.P.pio!==p.v:p.k==="n"?wide(p.v,size)>1e-9:ALL.some(a=>can(p,a,size));
+export const canAll=(p,size=1)=>p.home!==undefined?true:p.k==="crew"||p.k==="join"||p.k==="who"||p.k==="u"?false:p.k==="pio"?g.P.pio!==p.v:p.k==="n"?wide(p.v,size)>1e-9:ALL.some(a=>can(p,a,size));
 const grid=a=>g.last.grid.find(x=>x.L.includes(a)),dark=x=>x&&x.miss>x.need*5e-4,STATION=new Set(["coal","oilst","gasst","woodst","h2st","nuclear"].map(n=>K[n])),MAKES=new Set([...STATION,...["wind","sea","sun","turbine","abroad"].map(n=>K[n])]),heated=a=>g.P.h[a]>=5;
 // how well a plant stands in an area, larger is better
 function worth(k,a){
@@ -93,7 +93,7 @@ function spots(p,size){
 const x0=a=>{const x=grid(a);return!!x&&x.cur>x.need*1e-3};                       // power is left over in the grid of this town
 const count1=x=>(+(x*1e6).toPrecision(2)).toLocaleString("en-US"),more=x=>{const p=Math.round(100*(x-1));return p>0?`${p}% more power here than the mean of Denmark`:p<0?`${-p}% less power here than the mean of Denmark`:"as much power here as the mean of Denmark"};
 export function why(p,a){
-  if(p.k==="who")return g.walk(p.v,a);if(p.k==="join")return g.guest(a)||`${count1(E.PEOPLE[a][g.S.t])} people live here.`;if(!ours(a))return"This town has not joined yet.";
+  if(p.k==="u")return g.city.reason(a,p.v)||g.city.types[p.v].does;if(p.k==="who")return g.walk(p.v,a);if(p.k==="join")return g.guest(a)||`${count1(E.PEOPLE[a][g.S.t])} people live here.`;if(!ours(a))return"This town has not joined yet.";
   if(p.home!==undefined){if(a===p.home)return p.shut?"It closes here.":"It stands here.";if(p.shut)return"It can only stay open where it stands.";if(p.k==="link")return"Cables join two towns. They can be taken off the plan."}
   if(p.k==="crew"){const n=crews(a);return n>=CREW.length-1?"Three crews are the most a town can use.":!busy().includes(a)?"Nothing new is planned here.":`${n+1} crew${n?"s":""} finish${n?"":"es"} the new things here in ${n>1?"a third of the":n?"half of the":"the"} ten years.`}
   if(p.k==="link"){const t=ties(a).filter(([l,i])=>!g.P.link[i]&&ours(l[0])&&ours(l[1]));return t.length?`To ${t.map(([l])=>AREA[l[0]===a?l[1]:l[0]]).join(", ")}: ${sum(t.map(([l])=>l[2]))} km.`:"All its cables are there."}
