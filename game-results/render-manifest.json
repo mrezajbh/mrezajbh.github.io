@@ -1,0 +1,506 @@
+[
+  {
+    "file": "renders/alone-early-day.webp",
+    "source_sha256": "43d1a5f0b22406637d692dc66628773ae5f31936196b11d18cbb71d8f4137723",
+    "sha256": "4a8f4ccf94c1d71770da64efdf584541704d2c12e897ab00555e7e6e0e7044ce",
+    "width": 1400,
+    "height": 1050
+  },
+  {
+    "file": "renders/alone-late-day.webp",
+    "source_sha256": "da34cc4909c0e36d934aae55d503349b97973edd67c4432ec3b1f7c12bec0b06",
+    "sha256": "caaad9109569ad49955871742ef9813b17d31465f340f1f53d6f3aa604972753",
+    "width": 1400,
+    "height": 1050
+  },
+  {
+    "file": "renders/amoc-early-day.webp",
+    "source_sha256": "34ce873708c7b525ac79e4fad0ecf48b7598a978648140ef5f875b1b3abe0af5",
+    "sha256": "9ea8d9f13dce71f9edda395882f12a8962cc45b9395f0f4b0e45b34220a27ad4",
+    "width": 1400,
+    "height": 1050
+  },
+  {
+    "file": "renders/amoc-late-day.webp",
+    "source_sha256": "b25a6027e1e780bca50cca48089238f43258acb660789a21af60f69aef428534",
+    "sha256": "efc9f908939f0c37a6ee382d438db2086a70093dc8bb736272bb8eecf702fbd8",
+    "width": 1400,
+    "height": 1050
+  },
+  {
+    "file": "renders/calm-early-day.webp",
+    "source_sha256": "03861bf91d12f5a78423ffdc30768028fe49f901940cccc86ca8cd6241123b76",
+    "sha256": "537ca1d82aea0f028c26ab7ecb3b94010c8d2e8073caf071d642723958c2fb8a",
+    "width": 1400,
+    "height": 1050
+  },
+  {
+    "file": "renders/calm-late-day.webp",
+    "source_sha256": "3990d33f44d4251dff68d01910697144aae8ee1de999453fa40e84b1324abeb9",
+    "sha256": "9f4150daf3bffc7fa9081380ad437ae79e53b378d9305f82456d47b8190d81ba",
+    "width": 1400,
+    "height": 1050
+  },
+  {
+    "file": "renders/cheap-early-day.webp",
+    "source_sha256": "436eee7cd08c8c95fe3abd263ed4b01bbc838f5b003a7cca4f2424d249179826",
+    "sha256": "6c9a78577459b26dbb1837f90f58e60512b4f906cbb1c66c7cf5203fc979e6c9",
+    "width": 1400,
+    "height": 1050
+  },
+  {
+    "file": "renders/cheap-late-day.webp",
+    "source_sha256": "0a058dfdce30adab0655be8f1e083f706df3c6492287e595c206db8d15fe3983",
+    "sha256": "b2db8ff74853dcbf599ba9cafd297521369fde8c2d8d9a51e51ef7cff82fb2df",
+    "width": 1400,
+    "height": 1050
+  },
+  {
+    "file": "renders/dear-early-day.webp",
+    "source_sha256": "8161b678e4000f72765751ac37b005c132ce67b261b8e0f6f7e67584965749f0",
+    "sha256": "40722d88ff6a9f749696db638059dfb4e268afdc37d64ec1f66999bd14407010",
+    "width": 1400,
+    "height": 1050
+  },
+  {
+    "file": "renders/dear-late-day.webp",
+    "source_sha256": "f023360b8a7319de7f6f40c5f733fda0af54b3a7287774d70e29cf430546a74e",
+    "sha256": "0213fc05d6b15f475498dba7e2b1b885367870f4430311e1762f71d0dde36bfe",
+    "width": 1400,
+    "height": 1050
+  },
+  {
+    "file": "renders/enough-early-day.webp",
+    "source_sha256": "783bf1d4085f9e9fd74f51e73a5ace3fdd74545520d1a059289a35bd006427da",
+    "sha256": "241213ff4685a8473cdc35cc24cb4e235faca0f6e11ca6798ebd8635d23a9a03",
+    "width": 1400,
+    "height": 1050
+  },
+  {
+    "file": "renders/enough-late-day.webp",
+    "source_sha256": "49e5dd566be154081664e9434b67ac60da8a48d7ac9c6ca95b228caae6f5d4ce",
+    "sha256": "c1eb8a46f360529cac15ed72c9ebbc01db0ed18f31bc3381f60ca8ab6ee14bba",
+    "width": 1400,
+    "height": 1050
+  },
+  {
+    "file": "renders/fast-early-day.webp",
+    "source_sha256": "05c90e636a1f98f6f80ac6d34795f715a8001abe08c6ed201fe90b02cce7b0f0",
+    "sha256": "7b37cc9ffa33abcd2b95122c017edab6a6fd48ad8e8b0691daeadd4135d6ad08",
+    "width": 1400,
+    "height": 1050
+  },
+  {
+    "file": "renders/fast-late-day.webp",
+    "source_sha256": "16fcb63e1432d20c2290be21641d5fc712717c0a923252433e316acbf08989eb",
+    "sha256": "d784c43d635f444d66d3d3114a300d69315acc525e3153c4c2a2543b4198c4f1",
+    "width": 1400,
+    "height": 1050
+  },
+  {
+    "file": "renders/full-early-day.webp",
+    "source_sha256": "a4e6a15a297da69eb86b3734aab73fc774813f218c4eda732036e6fb5498dcc7",
+    "sha256": "55b581e7b3374ed559d7cac325fe023127afec76681ac2cf53c0b595932a2a64",
+    "width": 1400,
+    "height": 1050
+  },
+  {
+    "file": "renders/full-late-day.webp",
+    "source_sha256": "732e60f946c9c78b7f71a5a77b5528b64e73cfc6bf349ec59dcc830acc848d9f",
+    "sha256": "6deaf6ff9807dbfa5fc41cfefe3f6918fe81aa89b22218698ba946803b072efd",
+    "width": 1400,
+    "height": 1050
+  },
+  {
+    "file": "renders/learn-early-day.webp",
+    "source_sha256": "1329476ad2d8b024e6fbbffe674657c2d5888ee642a0009ce5744f5d7f8f2358",
+    "sha256": "7808d191da3fc4e9c63a74faff7fdf7850c0405ea1c48b90f16ec0005c3755a8",
+    "width": 1400,
+    "height": 1050
+  },
+  {
+    "file": "renders/learn-late-day.webp",
+    "source_sha256": "a304de54f05dc3e0112c10e5f9230f6e99e65f696c30054ec9058a651eaa3c0d",
+    "sha256": "40dfc7775c05abe52eda6af8ef3076598bd360db09b14e44d34dda8a3de513a9",
+    "width": 1400,
+    "height": 1050
+  },
+  {
+    "file": "renders/limit-early-day.webp",
+    "source_sha256": "32880b45799ca162c2d624b6c2feca53aaef926beb11cd0c49e5e33c7c5d5e3c",
+    "sha256": "dcd9f1fc603ce89678bbbb3f13968302e94e5e23b4e9602eaebda94b65df2d84",
+    "width": 1400,
+    "height": 1050
+  },
+  {
+    "file": "renders/limit-late-day.webp",
+    "source_sha256": "5902024d404929c39f4bb0e8715576227b1f0e5711e07d49b4066093fa80c0fb",
+    "sha256": "4fd342747160d7d1b7a78b26f7beb05325ae17fd84a42ef4c5139809d3532acd",
+    "width": 1400,
+    "height": 1050
+  },
+  {
+    "file": "renders/noatom-early-day.webp",
+    "source_sha256": "061f134a1db8d597b26bc87e8cbe98ee9fef3aab540edf50e023f23bdf46eb36",
+    "sha256": "3b0c9e82b80be9d3bf18a3ed098751328bb2dcc237d1ad7d96d6a77ac1556d40",
+    "width": 1400,
+    "height": 1050
+  },
+  {
+    "file": "renders/noatom-late-day.webp",
+    "source_sha256": "82c89318b3e0d262cad2e237247c392309b91b38c63fb7fe165538449536dadf",
+    "sha256": "aec770a69db78cd8a969a45338d9ac0b17edbed10aa5a87315c012cdd1e23b20",
+    "width": 1400,
+    "height": 1050
+  },
+  {
+    "file": "renders/nostore-early-day.webp",
+    "source_sha256": "5aa4ee6ac3064d149f31d50bacf4cec9424f455608c7c0c0f310a19de6ed596e",
+    "sha256": "c0a93d690fc2c237c200337ad34301da01d7994ec288a3037727051da95210df",
+    "width": 1400,
+    "height": 1050
+  },
+  {
+    "file": "renders/nostore-late-day.webp",
+    "source_sha256": "0f6b3515c92f997a9de49c84bca8fd6d4ad7a7b9a00cf98006ee37aed611ae3b",
+    "sha256": "6e35d3e1fcdfeb010fa0299e4771fb283863d061fbe73197c922d02e5555556a",
+    "width": 1400,
+    "height": 1050
+  },
+  {
+    "file": "renders/nostore-late-night.webp",
+    "source_sha256": "9f243920aae98fe471cd46ae401ca1a59c5ec49268bc2d2696621d61c76c4d2f",
+    "sha256": "68559c7df7386aea92e2d4c091daac88bdc550fb898f0b8b5e48297e15758a45",
+    "width": 1400,
+    "height": 1050
+  },
+  {
+    "file": "renders/real-early-day.webp",
+    "source_sha256": "8d215d9fe366c9bf796ecb13bbd581c45c3050f1a8a9b5de3a0d3f785a0f8ff2",
+    "sha256": "7babe260cc3adb9ad2abf88bb84b52da9c2e1ebd7ae720858cad6e125df853b6",
+    "width": 1400,
+    "height": 1050
+  },
+  {
+    "file": "renders/real-late-day.webp",
+    "source_sha256": "e7f56a272e5682d63b4ffdb25061ac0a5ba348bcd8ce5799527016f48c8b111f",
+    "sha256": "5ceded6c75b3fc4a012c5eb65cd5910052e48d9377184936a773d0d793be3561",
+    "width": 1400,
+    "height": 1050
+  },
+  {
+    "file": "renders/real-late-night.webp",
+    "source_sha256": "d867d13f539cfd8d0c8f483c3b9d7dae1f4faf956c0df8bd94853b0a8dc18594",
+    "sha256": "708e62b4efc0f681147ee739540cbc61dceaf4fc7b44ed388d07ddd7b28efa18",
+    "width": 1400,
+    "height": 1050
+  },
+  {
+    "file": "renders/slow-early-day.webp",
+    "source_sha256": "817db4eb8edb5ae823c1952b38b0d40c56a21cdd9985cb97109bcfba546bbc66",
+    "sha256": "f57d83039b046b3e77a7e1a42e99931f90bc40f99a9856a9916219974df7efbf",
+    "width": 1400,
+    "height": 1050
+  },
+  {
+    "file": "renders/slow-late-day.webp",
+    "source_sha256": "7ba8089200f4edd8a9a1ddf9e5a0028b01b7c9b04b9ce80986800ae2dced54d8",
+    "sha256": "715a961e6077767e2dc80226ff8f6f6ad7b3fefc7ed937713d4cf9528fc986d3",
+    "width": 1400,
+    "height": 1050
+  },
+  {
+    "file": "renders/alone-fixed-day.webp",
+    "source_sha256": "1fc3b7a81df7a371bf9e19ce336c3d65cbbc5612f53b95656b2eca712c110347",
+    "sha256": "1c67de1dc483f9aa802c44e27d4f5f57fe590dc56e09a48e279cd16ed9db9420",
+    "width": 1400,
+    "height": 1050
+  },
+  {
+    "file": "renders/alone-history-day.webp",
+    "source_sha256": "9019cdc48ca012c3fbc823a7e5c256c09b05b29b321eb93b49a1b4a8fd145188",
+    "sha256": "220617b83a744f558553799b5d930aae2d9c5eed0f6fe90707db55e049de5264",
+    "width": 1400,
+    "height": 1050
+  },
+  {
+    "file": "renders/alone-robust-day.webp",
+    "source_sha256": "bdc5ea12eef0785ebb6d79c2e19769cad67ed5ab74a6827441de323a6be1a262",
+    "sha256": "2738a5ba2d24f5caa14075eadf6f30e1d539114feabc78ad05bdb84a4654e05e",
+    "width": 1400,
+    "height": 1050
+  },
+  {
+    "file": "renders/amoc-fixed-day.webp",
+    "source_sha256": "b7f21c47f8c43723e63a8c05f8b8d2587ddeb748f04520acd0a6ae40bf3f59a1",
+    "sha256": "4c65279360f4928406e096ce99a2071901ce2ff057d233047949cfd52146f9ff",
+    "width": 1400,
+    "height": 1050
+  },
+  {
+    "file": "renders/amoc-history-day.webp",
+    "source_sha256": "69a68afe50f64fc51ef832d88d3a40d3055497742c859788d3e7548bd3b9d189",
+    "sha256": "19fc77e3731301edd005d06cb9134d9d13d904de6ae01a6f90409da3e7fcdeea",
+    "width": 1400,
+    "height": 1050
+  },
+  {
+    "file": "renders/amoc-robust-day.webp",
+    "source_sha256": "0522536271ced01b0808f6f783c18fb150bf707ab3d76a9ae2d3d76a1c3e9dba",
+    "sha256": "7ac0bc524d00500c6e1a325bda0b935b86a901a2f91683ec885391a0dd0da62d",
+    "width": 1400,
+    "height": 1050
+  },
+  {
+    "file": "renders/calm-fixed-day.webp",
+    "source_sha256": "563feebd35d6b0a33fa9d1c191e9ff71d13e67d1eb9d4e6688d68ad77859c4d4",
+    "sha256": "df0f9e7e8aee7e51adf724e1d5c629c1aba60bc1c834b96f818e7ea814933465",
+    "width": 1400,
+    "height": 1050
+  },
+  {
+    "file": "renders/calm-history-day.webp",
+    "source_sha256": "f82c7c4020e66236623cd5c3d4a5bc9a721b0cc54c84cc72b5feefbfe08ec052",
+    "sha256": "72a22185b865436d7392ed57b9f0248b8bca56be021f4b33f35ce261de27aa10",
+    "width": 1400,
+    "height": 1050
+  },
+  {
+    "file": "renders/calm-robust-day.webp",
+    "source_sha256": "dcbc6304e57b068bf382659c072d54b6e9b71c2a0c32fbeae17ddc82bc1b946b",
+    "sha256": "f076eb9626108bd31896f99da96e9abc4d22a9c6f8bc86c834d876a4940d7481",
+    "width": 1400,
+    "height": 1050
+  },
+  {
+    "file": "renders/cheap-fixed-day.webp",
+    "source_sha256": "7cbe03a43d0c8ffdcfd559a3788052947aaf102245f95728d14cd10142c75514",
+    "sha256": "4a5c3b3d39ec037d004fd32d8e084a9531173418c192081a85eff8abcf88ad14",
+    "width": 1400,
+    "height": 1050
+  },
+  {
+    "file": "renders/cheap-history-day.webp",
+    "source_sha256": "c2b3b59fb546a4d0734c47b65031101a0607bd808ea75a08befe30ed5af47800",
+    "sha256": "05b6228034d64e1cfbee2e77191eecc4896ce42a034438cc71725cabfcc514c0",
+    "width": 1400,
+    "height": 1050
+  },
+  {
+    "file": "renders/cheap-robust-day.webp",
+    "source_sha256": "7cbe03a43d0c8ffdcfd559a3788052947aaf102245f95728d14cd10142c75514",
+    "sha256": "4a5c3b3d39ec037d004fd32d8e084a9531173418c192081a85eff8abcf88ad14",
+    "width": 1400,
+    "height": 1050
+  },
+  {
+    "file": "renders/dear-fixed-day.webp",
+    "source_sha256": "7cbe03a43d0c8ffdcfd559a3788052947aaf102245f95728d14cd10142c75514",
+    "sha256": "4a5c3b3d39ec037d004fd32d8e084a9531173418c192081a85eff8abcf88ad14",
+    "width": 1400,
+    "height": 1050
+  },
+  {
+    "file": "renders/dear-history-day.webp",
+    "source_sha256": "c2b3b59fb546a4d0734c47b65031101a0607bd808ea75a08befe30ed5af47800",
+    "sha256": "05b6228034d64e1cfbee2e77191eecc4896ce42a034438cc71725cabfcc514c0",
+    "width": 1400,
+    "height": 1050
+  },
+  {
+    "file": "renders/dear-robust-day.webp",
+    "source_sha256": "7cbe03a43d0c8ffdcfd559a3788052947aaf102245f95728d14cd10142c75514",
+    "sha256": "4a5c3b3d39ec037d004fd32d8e084a9531173418c192081a85eff8abcf88ad14",
+    "width": 1400,
+    "height": 1050
+  },
+  {
+    "file": "renders/enough-fixed-day.webp",
+    "source_sha256": "3ac8b07f1a5cfce21755496f06b9973d61e9112d24588954149875e602505040",
+    "sha256": "a7ec2bf0ddf1f70bcd847f71993e8169b76c2d5bf2d1c8e03255fc20004bcfb5",
+    "width": 1400,
+    "height": 1050
+  },
+  {
+    "file": "renders/enough-history-day.webp",
+    "source_sha256": "76eb3ca31b7739ab0e53f006cdb57b97281d77591ceb5aaac3c7d9ffa4f8e7bf",
+    "sha256": "1149f90c96e5d8ef19aeb2ec0f1452030bc6a720270c873239f88bbcbce2a479",
+    "width": 1400,
+    "height": 1050
+  },
+  {
+    "file": "renders/enough-robust-day.webp",
+    "source_sha256": "59735368db23440e2d36388eb9a3b0c212cbdc939adf3c373c0ac1f14af73842",
+    "sha256": "aeea807134a014c45909e99404958c9478f462b5354f16db93850fdf5c40bb88",
+    "width": 1400,
+    "height": 1050
+  },
+  {
+    "file": "renders/fast-fixed-day.webp",
+    "source_sha256": "3f54f3cc49fd5c42d709ed84dbacfa216474b0edf09540214baa6297bf3945fc",
+    "sha256": "417234aa4b393f984495715c30eee96f1f7537dda6762845c4c2676454c1693c",
+    "width": 1400,
+    "height": 1050
+  },
+  {
+    "file": "renders/fast-history-day.webp",
+    "source_sha256": "dd857e695f95189e3f7ae2c2522a46ade6fd00c0212e34e0f95b323f42a07a11",
+    "sha256": "ff540b4d64423d74c9566975d865f77e73f3d2dcfe4964c1b6aed59f45dd9c16",
+    "width": 1400,
+    "height": 1050
+  },
+  {
+    "file": "renders/fast-robust-day.webp",
+    "source_sha256": "eefdb0f71a4a28348a78f8c5cb636e4c61fa062524f5a2399c60687f53c2e2f4",
+    "sha256": "aee94aab85d753eea348d982e7d78679c622faeed4a681cc481d3c45664d31c4",
+    "width": 1400,
+    "height": 1050
+  },
+  {
+    "file": "renders/full-fixed-day.webp",
+    "source_sha256": "933464ac27a6b3b21e47b4a724cef1ee1ffc24bced555b8d963c833879588d42",
+    "sha256": "04c85bff253a3bb4a11e828f59a6afd23c60c46fbe43ce15ea38a47921cf4cf3",
+    "width": 1400,
+    "height": 1050
+  },
+  {
+    "file": "renders/full-history-day.webp",
+    "source_sha256": "187f669824554dbd5d86cb516742801e720e70cf466d18f8567cde49412bf358",
+    "sha256": "9ae9ecc5dd1cfb2edeea831c90f41396fafc14b79c50d27517b8c7ba092186e9",
+    "width": 1400,
+    "height": 1050
+  },
+  {
+    "file": "renders/full-robust-day.webp",
+    "source_sha256": "dd24eba4bd11950947fe045e78ec20d02a3a9993d6f16a0b281ec0aacc1f371e",
+    "sha256": "feb18021102c8e21bda9d01a6ddc16815b32113b36e6c9c7463f5ec1ee7bc744",
+    "width": 1400,
+    "height": 1050
+  },
+  {
+    "file": "renders/learn-fixed-day.webp",
+    "source_sha256": "7cbe03a43d0c8ffdcfd559a3788052947aaf102245f95728d14cd10142c75514",
+    "sha256": "4a5c3b3d39ec037d004fd32d8e084a9531173418c192081a85eff8abcf88ad14",
+    "width": 1400,
+    "height": 1050
+  },
+  {
+    "file": "renders/learn-history-day.webp",
+    "source_sha256": "c2b3b59fb546a4d0734c47b65031101a0607bd808ea75a08befe30ed5af47800",
+    "sha256": "05b6228034d64e1cfbee2e77191eecc4896ce42a034438cc71725cabfcc514c0",
+    "width": 1400,
+    "height": 1050
+  },
+  {
+    "file": "renders/learn-robust-day.webp",
+    "source_sha256": "7cbe03a43d0c8ffdcfd559a3788052947aaf102245f95728d14cd10142c75514",
+    "sha256": "4a5c3b3d39ec037d004fd32d8e084a9531173418c192081a85eff8abcf88ad14",
+    "width": 1400,
+    "height": 1050
+  },
+  {
+    "file": "renders/limit-fixed-day.webp",
+    "source_sha256": "2dcbf50f2bf2ba2f2c4a631bfa1840a977ee98115459bb7d5c1464faf3899c96",
+    "sha256": "59663e6aaa66214193baea76732ffac728f4dfee4e538b0a2107c7734ea8277a",
+    "width": 1400,
+    "height": 1050
+  },
+  {
+    "file": "renders/limit-history-day.webp",
+    "source_sha256": "c2b3b59fb546a4d0734c47b65031101a0607bd808ea75a08befe30ed5af47800",
+    "sha256": "05b6228034d64e1cfbee2e77191eecc4896ce42a034438cc71725cabfcc514c0",
+    "width": 1400,
+    "height": 1050
+  },
+  {
+    "file": "renders/limit-robust-day.webp",
+    "source_sha256": "58d56bdc13e3b3d601313769bb5e1ca7f9ac32e06b0e7d9a07f64667cfec4183",
+    "sha256": "35bc0a69ae4ce4f0318531b28299650afd6b80f2a19a5e35c9da3ee8671fb1f3",
+    "width": 1400,
+    "height": 1050
+  },
+  {
+    "file": "renders/noatom-fixed-day.webp",
+    "source_sha256": "7cbe03a43d0c8ffdcfd559a3788052947aaf102245f95728d14cd10142c75514",
+    "sha256": "4a5c3b3d39ec037d004fd32d8e084a9531173418c192081a85eff8abcf88ad14",
+    "width": 1400,
+    "height": 1050
+  },
+  {
+    "file": "renders/noatom-history-day.webp",
+    "source_sha256": "c2b3b59fb546a4d0734c47b65031101a0607bd808ea75a08befe30ed5af47800",
+    "sha256": "05b6228034d64e1cfbee2e77191eecc4896ce42a034438cc71725cabfcc514c0",
+    "width": 1400,
+    "height": 1050
+  },
+  {
+    "file": "renders/noatom-robust-day.webp",
+    "source_sha256": "7cbe03a43d0c8ffdcfd559a3788052947aaf102245f95728d14cd10142c75514",
+    "sha256": "4a5c3b3d39ec037d004fd32d8e084a9531173418c192081a85eff8abcf88ad14",
+    "width": 1400,
+    "height": 1050
+  },
+  {
+    "file": "renders/nostore-fixed-day.webp",
+    "source_sha256": "6e5cbce11946ed138186fb10334d74ef3109a3aff7beb33a3e9874b8a1d61503",
+    "sha256": "423ec769e9e96aaa83fd0bdcfeb4a224377b4f080967d5123e7ae6f242f8219d",
+    "width": 1400,
+    "height": 1050
+  },
+  {
+    "file": "renders/nostore-history-day.webp",
+    "source_sha256": "87a98afb227099490888850d5be45db0cee33f0b13a5e21adfb06ad920aa9659",
+    "sha256": "16efe7aef3d510ecffd7ae49baaefca579c600c5fec49e773841701488d49440",
+    "width": 1400,
+    "height": 1050
+  },
+  {
+    "file": "renders/nostore-robust-day.webp",
+    "source_sha256": "6e5cbce11946ed138186fb10334d74ef3109a3aff7beb33a3e9874b8a1d61503",
+    "sha256": "423ec769e9e96aaa83fd0bdcfeb4a224377b4f080967d5123e7ae6f242f8219d",
+    "width": 1400,
+    "height": 1050
+  },
+  {
+    "file": "renders/real-fixed-day.webp",
+    "source_sha256": "7cbe03a43d0c8ffdcfd559a3788052947aaf102245f95728d14cd10142c75514",
+    "sha256": "4a5c3b3d39ec037d004fd32d8e084a9531173418c192081a85eff8abcf88ad14",
+    "width": 1400,
+    "height": 1050
+  },
+  {
+    "file": "renders/real-history-day.webp",
+    "source_sha256": "c2b3b59fb546a4d0734c47b65031101a0607bd808ea75a08befe30ed5af47800",
+    "sha256": "05b6228034d64e1cfbee2e77191eecc4896ce42a034438cc71725cabfcc514c0",
+    "width": 1400,
+    "height": 1050
+  },
+  {
+    "file": "renders/real-robust-day.webp",
+    "source_sha256": "7cbe03a43d0c8ffdcfd559a3788052947aaf102245f95728d14cd10142c75514",
+    "sha256": "4a5c3b3d39ec037d004fd32d8e084a9531173418c192081a85eff8abcf88ad14",
+    "width": 1400,
+    "height": 1050
+  },
+  {
+    "file": "renders/slow-fixed-day.webp",
+    "source_sha256": "07ab51332de97378a677c998a3522df2a581c49fab39220942fe9898408dfc51",
+    "sha256": "8150ab7c11641f7c9fe81c04b2d0d1baa39a5f3a7d4497a0335188170b8ebee8",
+    "width": 1400,
+    "height": 1050
+  },
+  {
+    "file": "renders/slow-history-day.webp",
+    "source_sha256": "359c4587771d30cbf9f7be3e95ebb7f5091be0bd3dd7fe8749a8f300e4934598",
+    "sha256": "07d4c3fa3ae89f9b16651cc035f8d95bdf20fb4f06c3292b8b122da83a44a66a",
+    "width": 1400,
+    "height": 1050
+  },
+  {
+    "file": "renders/slow-robust-day.webp",
+    "source_sha256": "cad8fe30c285fcbd86b546a2719c30b6f345e6a941e16ee68484b3d1b37148dd",
+    "sha256": "699ba1b2b1d9c60e6e9206e8ad6cff74700ba60b25fae4c7e9ff436042077c9b",
+    "width": 1400,
+    "height": 1050
+  }
+]

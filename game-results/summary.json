@@ -1,0 +1,707 @@
+{
+  "version": 2,
+  "events": [
+    {
+      "id": "calm",
+      "name": "A calm year",
+      "bit": 1
+    },
+    {
+      "id": "dark",
+      "name": "Dark weeks without wind",
+      "bit": 2
+    },
+    {
+      "id": "cold",
+      "name": "A hard winter",
+      "bit": 4
+    },
+    {
+      "id": "dry",
+      "name": "A dry summer",
+      "bit": 8
+    },
+    {
+      "id": "react",
+      "name": "Reactors stand still",
+      "bit": 16
+    },
+    {
+      "id": "cut",
+      "name": "The cables abroad are cut",
+      "bit": 32
+    },
+    {
+      "id": "fuel",
+      "name": "Dear fuel",
+      "bit": 64
+    },
+    {
+      "id": "over",
+      "name": "Building costs run over",
+      "bit": 128
+    }
+  ],
+  "plans": [
+    {
+      "world": "real",
+      "plan": "early",
+      "masks": 256,
+      "hold": 256,
+      "towns": 256,
+      "living": 8,
+      "net": 224,
+      "warming": 256,
+      "all_four": 8,
+      "hold_and_all_four": 8,
+      "hold_and_net": 224,
+      "baseline_hold": 1,
+      "baseline_goals": 4,
+      "minimum_coverage": 0.999999866429183,
+      "single_failures": []
+    },
+    {
+      "world": "cheap",
+      "plan": "early",
+      "masks": 256,
+      "hold": 176,
+      "towns": 256,
+      "living": 116,
+      "net": 224,
+      "warming": 256,
+      "all_four": 104,
+      "hold_and_all_four": 80,
+      "hold_and_net": 160,
+      "baseline_hold": 1,
+      "baseline_goals": 4,
+      "minimum_coverage": 0.8897324122197702,
+      "single_failures": [
+        "cold"
+      ]
+    },
+    {
+      "world": "dear",
+      "plan": "early",
+      "masks": 256,
+      "hold": 256,
+      "towns": 256,
+      "living": 8,
+      "net": 200,
+      "warming": 256,
+      "all_four": 8,
+      "hold_and_all_four": 8,
+      "hold_and_net": 200,
+      "baseline_hold": 1,
+      "baseline_goals": 4,
+      "minimum_coverage": 0.9962097434939362,
+      "single_failures": []
+    },
+    {
+      "world": "fast",
+      "plan": "early",
+      "masks": 256,
+      "hold": 256,
+      "towns": 256,
+      "living": 132,
+      "net": 256,
+      "warming": 256,
+      "all_four": 132,
+      "hold_and_all_four": 132,
+      "hold_and_net": 256,
+      "baseline_hold": 1,
+      "baseline_goals": 4,
+      "minimum_coverage": 1,
+      "single_failures": []
+    },
+    {
+      "world": "slow",
+      "plan": "early",
+      "masks": 256,
+      "hold": 144,
+      "towns": 256,
+      "living": 56,
+      "net": 96,
+      "warming": 256,
+      "all_four": 38,
+      "hold_and_all_four": 38,
+      "hold_and_net": 96,
+      "baseline_hold": 1,
+      "baseline_goals": 4,
+      "minimum_coverage": 0.9713794037842804,
+      "single_failures": []
+    },
+    {
+      "world": "alone",
+      "plan": "early",
+      "masks": 256,
+      "hold": 128,
+      "towns": 256,
+      "living": 6,
+      "net": 256,
+      "warming": 256,
+      "all_four": 6,
+      "hold_and_all_four": 6,
+      "hold_and_net": 128,
+      "baseline_hold": 1,
+      "baseline_goals": 4,
+      "minimum_coverage": 0.9862386087435093,
+      "single_failures": [
+        "react"
+      ]
+    },
+    {
+      "world": "noatom",
+      "plan": "early",
+      "masks": 256,
+      "hold": 256,
+      "towns": 256,
+      "living": 32,
+      "net": 256,
+      "warming": 256,
+      "all_four": 32,
+      "hold_and_all_four": 32,
+      "hold_and_net": 256,
+      "baseline_hold": 1,
+      "baseline_goals": 4,
+      "minimum_coverage": 1,
+      "single_failures": []
+    },
+    {
+      "world": "nostore",
+      "plan": "early",
+      "masks": 256,
+      "hold": 184,
+      "towns": 256,
+      "living": 58,
+      "net": 0,
+      "warming": 256,
+      "all_four": 0,
+      "hold_and_all_four": 0,
+      "hold_and_net": 0,
+      "baseline_hold": 1,
+      "baseline_goals": 3,
+      "minimum_coverage": 0.9638852180160165,
+      "single_failures": []
+    },
+    {
+      "world": "calm",
+      "plan": "early",
+      "masks": 256,
+      "hold": 256,
+      "towns": 256,
+      "living": 8,
+      "net": 240,
+      "warming": 256,
+      "all_four": 8,
+      "hold_and_all_four": 8,
+      "hold_and_net": 240,
+      "baseline_hold": 1,
+      "baseline_goals": 4,
+      "minimum_coverage": 1,
+      "single_failures": []
+    },
+    {
+      "world": "full",
+      "plan": "early",
+      "masks": 256,
+      "hold": 208,
+      "towns": 256,
+      "living": 8,
+      "net": 152,
+      "warming": 256,
+      "all_four": 8,
+      "hold_and_all_four": 8,
+      "hold_and_net": 152,
+      "baseline_hold": 1,
+      "baseline_goals": 4,
+      "minimum_coverage": 0.9894898070904351,
+      "single_failures": []
+    },
+    {
+      "world": "learn",
+      "plan": "early",
+      "masks": 256,
+      "hold": 256,
+      "towns": 256,
+      "living": 8,
+      "net": 224,
+      "warming": 256,
+      "all_four": 8,
+      "hold_and_all_four": 8,
+      "hold_and_net": 224,
+      "baseline_hold": 1,
+      "baseline_goals": 4,
+      "minimum_coverage": 0.9999883526018182,
+      "single_failures": []
+    },
+    {
+      "world": "limit",
+      "plan": "early",
+      "masks": 256,
+      "hold": 128,
+      "towns": 256,
+      "living": 58,
+      "net": 256,
+      "warming": 256,
+      "all_four": 58,
+      "hold_and_all_four": 58,
+      "hold_and_net": 128,
+      "baseline_hold": 1,
+      "baseline_goals": 4,
+      "minimum_coverage": 0.9881655422621032,
+      "single_failures": [
+        "react"
+      ]
+    },
+    {
+      "world": "enough",
+      "plan": "early",
+      "masks": 256,
+      "hold": 256,
+      "towns": 256,
+      "living": 8,
+      "net": 240,
+      "warming": 256,
+      "all_four": 8,
+      "hold_and_all_four": 8,
+      "hold_and_net": 240,
+      "baseline_hold": 1,
+      "baseline_goals": 4,
+      "minimum_coverage": 0.9997433113291796,
+      "single_failures": []
+    },
+    {
+      "world": "amoc",
+      "plan": "early",
+      "masks": 256,
+      "hold": 256,
+      "towns": 256,
+      "living": 8,
+      "net": 240,
+      "warming": 256,
+      "all_four": 8,
+      "hold_and_all_four": 8,
+      "hold_and_net": 240,
+      "baseline_hold": 1,
+      "baseline_goals": 4,
+      "minimum_coverage": 1,
+      "single_failures": []
+    },
+    {
+      "world": "real",
+      "plan": "late",
+      "masks": 256,
+      "hold": 112,
+      "towns": 256,
+      "living": 222,
+      "net": 256,
+      "warming": 0,
+      "all_four": 0,
+      "hold_and_all_four": 0,
+      "hold_and_net": 112,
+      "baseline_hold": 1,
+      "baseline_goals": 3,
+      "minimum_coverage": 0.9343661846429326,
+      "single_failures": [
+        "cut"
+      ]
+    },
+    {
+      "world": "cheap",
+      "plan": "late",
+      "masks": 256,
+      "hold": 136,
+      "towns": 256,
+      "living": 240,
+      "net": 256,
+      "warming": 0,
+      "all_four": 0,
+      "hold_and_all_four": 0,
+      "hold_and_net": 136,
+      "baseline_hold": 1,
+      "baseline_goals": 3,
+      "minimum_coverage": 0.975637509920008,
+      "single_failures": []
+    },
+    {
+      "world": "dear",
+      "plan": "late",
+      "masks": 256,
+      "hold": 128,
+      "towns": 256,
+      "living": 48,
+      "net": 256,
+      "warming": 0,
+      "all_four": 0,
+      "hold_and_all_four": 0,
+      "hold_and_net": 128,
+      "baseline_hold": 1,
+      "baseline_goals": 3,
+      "minimum_coverage": 0.9300637723686555,
+      "single_failures": [
+        "cut"
+      ]
+    },
+    {
+      "world": "fast",
+      "plan": "late",
+      "masks": 256,
+      "hold": 128,
+      "towns": 256,
+      "living": 256,
+      "net": 240,
+      "warming": 0,
+      "all_four": 0,
+      "hold_and_all_four": 0,
+      "hold_and_net": 112,
+      "baseline_hold": 1,
+      "baseline_goals": 3,
+      "minimum_coverage": 0.9549439850097895,
+      "single_failures": [
+        "cut"
+      ]
+    },
+    {
+      "world": "slow",
+      "plan": "late",
+      "masks": 256,
+      "hold": 128,
+      "towns": 256,
+      "living": 58,
+      "net": 252,
+      "warming": 0,
+      "all_four": 0,
+      "hold_and_all_four": 0,
+      "hold_and_net": 124,
+      "baseline_hold": 1,
+      "baseline_goals": 3,
+      "minimum_coverage": 0.9019589402375009,
+      "single_failures": [
+        "cut"
+      ]
+    },
+    {
+      "world": "alone",
+      "plan": "late",
+      "masks": 256,
+      "hold": 256,
+      "towns": 256,
+      "living": 32,
+      "net": 256,
+      "warming": 0,
+      "all_four": 0,
+      "hold_and_all_four": 0,
+      "hold_and_net": 256,
+      "baseline_hold": 1,
+      "baseline_goals": 3,
+      "minimum_coverage": 0.9981548265881907,
+      "single_failures": []
+    },
+    {
+      "world": "noatom",
+      "plan": "late",
+      "masks": 256,
+      "hold": 112,
+      "towns": 256,
+      "living": 222,
+      "net": 256,
+      "warming": 0,
+      "all_four": 0,
+      "hold_and_all_four": 0,
+      "hold_and_net": 112,
+      "baseline_hold": 1,
+      "baseline_goals": 3,
+      "minimum_coverage": 0.9343661846429326,
+      "single_failures": [
+        "cut"
+      ]
+    },
+    {
+      "world": "nostore",
+      "plan": "late",
+      "masks": 256,
+      "hold": 128,
+      "towns": 256,
+      "living": 64,
+      "net": 0,
+      "warming": 0,
+      "all_four": 0,
+      "hold_and_all_four": 0,
+      "hold_and_net": 0,
+      "baseline_hold": 1,
+      "baseline_goals": 2,
+      "minimum_coverage": 0.9340544730456709,
+      "single_failures": [
+        "cut"
+      ]
+    },
+    {
+      "world": "calm",
+      "plan": "late",
+      "masks": 256,
+      "hold": 128,
+      "towns": 256,
+      "living": 22,
+      "net": 256,
+      "warming": 0,
+      "all_four": 0,
+      "hold_and_all_four": 0,
+      "hold_and_net": 128,
+      "baseline_hold": 1,
+      "baseline_goals": 3,
+      "minimum_coverage": 0.9475355995960788,
+      "single_failures": [
+        "cut"
+      ]
+    },
+    {
+      "world": "full",
+      "plan": "late",
+      "masks": 256,
+      "hold": 128,
+      "towns": 256,
+      "living": 248,
+      "net": 224,
+      "warming": 0,
+      "all_four": 0,
+      "hold_and_all_four": 0,
+      "hold_and_net": 96,
+      "baseline_hold": 1,
+      "baseline_goals": 3,
+      "minimum_coverage": 0.9480728952202111,
+      "single_failures": [
+        "cut"
+      ]
+    },
+    {
+      "world": "learn",
+      "plan": "late",
+      "masks": 256,
+      "hold": 128,
+      "towns": 256,
+      "living": 8,
+      "net": 256,
+      "warming": 0,
+      "all_four": 0,
+      "hold_and_all_four": 0,
+      "hold_and_net": 128,
+      "baseline_hold": 1,
+      "baseline_goals": 3,
+      "minimum_coverage": 0.9704509708533181,
+      "single_failures": [
+        "cut"
+      ]
+    },
+    {
+      "world": "limit",
+      "plan": "late",
+      "masks": 256,
+      "hold": 200,
+      "towns": 256,
+      "living": 169,
+      "net": 160,
+      "warming": 0,
+      "all_four": 0,
+      "hold_and_all_four": 0,
+      "hold_and_net": 156,
+      "baseline_hold": 1,
+      "baseline_goals": 3,
+      "minimum_coverage": 0.9890112750198192,
+      "single_failures": []
+    },
+    {
+      "world": "enough",
+      "plan": "late",
+      "masks": 256,
+      "hold": 128,
+      "towns": 256,
+      "living": 256,
+      "net": 256,
+      "warming": 0,
+      "all_four": 0,
+      "hold_and_all_four": 0,
+      "hold_and_net": 128,
+      "baseline_hold": 1,
+      "baseline_goals": 3,
+      "minimum_coverage": 0.9332236081305404,
+      "single_failures": [
+        "cut"
+      ]
+    },
+    {
+      "world": "amoc",
+      "plan": "late",
+      "masks": 256,
+      "hold": 112,
+      "towns": 256,
+      "living": 52,
+      "net": 256,
+      "warming": 0,
+      "all_four": 0,
+      "hold_and_all_four": 0,
+      "hold_and_net": 112,
+      "baseline_hold": 1,
+      "baseline_goals": 3,
+      "minimum_coverage": 0.9421722128484715,
+      "single_failures": [
+        "cut"
+      ]
+    }
+  ],
+  "groups": {
+    "early": {
+      "masks": 3584,
+      "hold": 3016,
+      "towns": 3584,
+      "living": 514,
+      "net": 2864,
+      "warming": 3584,
+      "all_four": 426,
+      "hold_and_all_four": 402,
+      "hold_and_net": 2544,
+      "toggles": [
+        {
+          "id": "calm",
+          "pairs": 1792,
+          "pass_off": 1544,
+          "pass_on": 1472,
+          "pass_to_fail": 88,
+          "fail_to_pass": 16
+        },
+        {
+          "id": "dark",
+          "pairs": 1792,
+          "pass_off": 1544,
+          "pass_on": 1472,
+          "pass_to_fail": 88,
+          "fail_to_pass": 16
+        },
+        {
+          "id": "cold",
+          "pairs": 1792,
+          "pass_off": 1560,
+          "pass_on": 1456,
+          "pass_to_fail": 104,
+          "fail_to_pass": 0
+        },
+        {
+          "id": "dry",
+          "pairs": 1792,
+          "pass_off": 1524,
+          "pass_on": 1492,
+          "pass_to_fail": 32,
+          "fail_to_pass": 0
+        },
+        {
+          "id": "react",
+          "pairs": 1792,
+          "pass_off": 1760,
+          "pass_on": 1256,
+          "pass_to_fail": 504,
+          "fail_to_pass": 0
+        },
+        {
+          "id": "cut",
+          "pairs": 1792,
+          "pass_off": 1536,
+          "pass_on": 1480,
+          "pass_to_fail": 56,
+          "fail_to_pass": 0
+        },
+        {
+          "id": "fuel",
+          "pairs": 1792,
+          "pass_off": 1508,
+          "pass_on": 1508,
+          "pass_to_fail": 0,
+          "fail_to_pass": 0
+        },
+        {
+          "id": "over",
+          "pairs": 1792,
+          "pass_off": 1508,
+          "pass_on": 1508,
+          "pass_to_fail": 0,
+          "fail_to_pass": 0
+        }
+      ]
+    },
+    "late": {
+      "masks": 3584,
+      "hold": 1952,
+      "towns": 3584,
+      "living": 1897,
+      "net": 3180,
+      "warming": 0,
+      "all_four": 0,
+      "hold_and_all_four": 0,
+      "hold_and_net": 1728,
+      "toggles": [
+        {
+          "id": "calm",
+          "pairs": 1792,
+          "pass_off": 1008,
+          "pass_on": 944,
+          "pass_to_fail": 64,
+          "fail_to_pass": 0
+        },
+        {
+          "id": "dark",
+          "pairs": 1792,
+          "pass_off": 1008,
+          "pass_on": 944,
+          "pass_to_fail": 64,
+          "fail_to_pass": 0
+        },
+        {
+          "id": "cold",
+          "pairs": 1792,
+          "pass_off": 1008,
+          "pass_on": 944,
+          "pass_to_fail": 64,
+          "fail_to_pass": 0
+        },
+        {
+          "id": "dry",
+          "pairs": 1792,
+          "pass_off": 980,
+          "pass_on": 972,
+          "pass_to_fail": 8,
+          "fail_to_pass": 0
+        },
+        {
+          "id": "react",
+          "pairs": 1792,
+          "pass_off": 1004,
+          "pass_on": 948,
+          "pass_to_fail": 56,
+          "fail_to_pass": 0
+        },
+        {
+          "id": "cut",
+          "pairs": 1792,
+          "pass_off": 1744,
+          "pass_on": 208,
+          "pass_to_fail": 1536,
+          "fail_to_pass": 0
+        },
+        {
+          "id": "fuel",
+          "pairs": 1792,
+          "pass_off": 976,
+          "pass_on": 976,
+          "pass_to_fail": 0,
+          "fail_to_pass": 0
+        },
+        {
+          "id": "over",
+          "pairs": 1792,
+          "pass_off": 976,
+          "pass_on": 976,
+          "pass_to_fail": 0,
+          "fail_to_pass": 0
+        }
+      ]
+    }
+  }
+}
