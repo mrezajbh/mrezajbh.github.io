@@ -2932,3 +2932,11 @@ ar: من الجانب العلوي؛ {0}% منها كحرارة انصهار. و
 en: pcm-solar-melting-{0}-{1}-s.csv
 da: =
 ar: =
+
+en: Play the range
+da: Afspil området
+ar: تشغيل المدى
+
+en: Stop here
+da: Stop her
+ar: إيقاف هنا

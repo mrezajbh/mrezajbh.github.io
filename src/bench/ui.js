@@ -3,6 +3,7 @@
 import {UNITS,defaults} from "./units.js";
 import {fx,sg} from "./fmt.js";
 import {makeStage} from "./stage.js";
+import {playable} from "../sweep.js";
 
 const NS="http://www.w3.org/2000/svg";
 const set=(e,a)=>{for(const k in a){const v=a[k];if(v==null||v===false)continue;
@@ -223,7 +224,8 @@ export function mountBench(root){
     const sync=()=>{const x=+inp.value,[a,b]=i.fmt?i.fmt(x):[fx(x,i.d||0),i.u||""];out.textContent=a;if(b)out.append(h("small",{text:" "+b}));
       inp.setAttribute("aria-valuetext",b?`${a} ${b}`:a);inp.style.setProperty("--p",((x-i.min)/(i.max-i.min)*100).toFixed(2)+"%")};
     inp.addEventListener("input",()=>{v[i.id]=+inp.value;sync();queue()});sync();
-    return h("div",{class:"b-f"},h("label",{for:id,text:i.l}),out,inp)}
+    const f=h("div",{class:"b-f"},h("label",{for:id,text:i.l}),out,inp);if(i.play){const b=playable(inp);if(b)f.append(b)}   // play: this slider can be played through its range
+    return f}
   function choice(u,i,v){const name=`b-${u.id}-${i.id}`,row=h("div",{class:"b-seg",role:"radiogroup","aria-label":i.l});
     for(const [val,lab] of i.opts){const id=`${name}-${val}`,r=h("input",{type:"radio",name,id,value:val});r.checked=String(v[i.id])===String(val);
       r.addEventListener("change",()=>{v[i.id]=typeof i.def==="number"?+val:val;queue()});row.append(r,h("label",{for:id,text:lab}))}

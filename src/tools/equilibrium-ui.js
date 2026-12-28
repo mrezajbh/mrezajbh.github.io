@@ -2,6 +2,7 @@
 import {SPECIES} from "./thermo.js";
 import {equilibrium, reaction, T_MIN, T_MAX} from "./equilibrium.js";
 import {chart, ticks, slider, setSlider, select, choice, tiles, table, download, copyLink, readState, writeState, sig, fix, chem, chemH, esc} from "./ui.js";
+import {addPlay} from "../sweep.js";
 
 // feed: [species, moles at the start, lowest, highest]; the first species is the basis, 1 mol. T: lowest, highest, start (K). p: start (bar).
 // rx: the reaction that the key figures name, as stoichiometric numbers.
@@ -141,6 +142,7 @@ export function mount(el) {
   sel.addEventListener("change", () => { choose(sel.value); refs = null; update(); });
   el.querySelector("form").addEventListener("submit", ev => ev.preventDefault());
   el.querySelector("form").addEventListener("input", ev => { const t = ev.target; if (t === sel) return; if (t.type === "checkbox") limit(); if (t !== iT && t !== ip && t.name !== "eq-y") refs = null; update(t === iT || t.name === "eq-y" ? "T" : t === ip ? "p" : undefined); });
+  addPlay(iT);   // the temperature can be played
   copyLink($("link"));
   download($("csv"), () => `equilibrium-${sys.id}-${bar(p).replace(/[^\d.]/g, "")}bar.csv`, () => ({head: ["T (K)", "p (bar)", ...species.map(k => `${k} (${`mol per mol of ${sys.feed[0][0]} fed`})`), ...species.filter(k => !SPECIES[k].solid).map(k => `x ${k}`)],
     rows: grid.map((t, i) => [t, p, ...species.map(k => (main[i] ? main[i].n[k] : "")), ...species.filter(k => !SPECIES[k].solid).map(k => (main[i] ? main[i].x[k] : ""))])}));

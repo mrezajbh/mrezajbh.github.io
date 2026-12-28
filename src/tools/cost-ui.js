@@ -4,6 +4,7 @@
 // 0.16.0 and the data sheets of the Danish Energy Agency in it). The visitor can change every one of them.
 import {levelized, synthesis, ammoniaNeeds, methanolNeeds, boilerHeat, capture, chain, methanolChain, fromTable, hoursAxis, SPAN, LHV_H2} from "./cost.js";
 import {chart, ticks, slider, setSlider, select, choice, tiles, table, download, copyLink, readState, writeState, fix, esc} from "./ui.js";
+import {addPlay} from "../sweep.js";
 
 const FIELD = {
   investment: {label: "Investment", unit: "EUR per kW", min: 100, max: 4000, step: 1, d: 0, key: "i"},
@@ -282,6 +283,7 @@ export async function mount(el) {
   for (const r of el.querySelectorAll("[name=lc-a]")) r.addEventListener("change", ev => { asu = ev.target.value === "1"; update(); });
   for (const k of Object.keys(FIELD)) field(k).addEventListener("input", ev => { val[k] = +ev.target.value; if (k !== "rate") own.add(k); update(); });
   $("reset").addEventListener("click", () => { own.clear(); val.rate = RATE; update(); });
+  addPlay(field("rate"));   // the discount rate can be played: it is the one slider that does not turn a value of the cost data into an input of the reader
   copyLink($("link"));
   download($("csv"), () => `levelized-cost-${id}-${years[yi]}.csv`, () => { const G = curve(); return {head: ["full-load hours", ...THREE.map(y => `cost data of ${y} (${unit()})`), `your inputs (${unit()})`], rows: G.xs.map((x, i) => [x, ...G.lines.map(l => +scale(l[i]).toFixed(4)), +scale(G.mine[i]).toFixed(4)])}; });
 }

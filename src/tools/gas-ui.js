@@ -6,6 +6,7 @@
 import {gas, compressor} from "./gas.js";
 import {LHV_H2} from "./cost.js";
 import {chart, ticks, slider, setSlider, select, tiles, table, download, copyLink, readState, writeState, fix, sig, esc, chem} from "./ui.js";
+import {addPlay} from "../sweep.js";
 
 const BAR = 1e5, ZERO = 273.15, KWH = 3.6e6, TOP = 1000;                 // Pa in a bar, K at 0 °C, J in a kWh, highest pressure of the page in bar
 const START = {g: "hydrogen", p1: 20, p2: 350, t1: 27, tc: 27, n: 3, e: 56, m: 92, f: 42};
@@ -139,6 +140,7 @@ export async function mount(el) {
   for (const k of Object.keys(LOG)) $(k).addEventListener("input", ev => { v[k] = Math.max(LOG[k][0], Math.min(LOG[k][1], round2(+ev.target.value))); update(); });
   for (const k of Object.keys(LIN)) $(k).addEventListener("input", ev => { v[k] = +ev.target.value; update(); });
   $("reset").addEventListener("click", () => { Object.assign(v, START); $("g").value = v.g; update(); });
+  addPlay($("p2"), {from: () => Math.log10(v.p1) + 0.03});   // the outlet pressure can be played, from just above the inlet pressure (the sliders of the pressures hold the logarithm)
   copyLink($("link"));
   download($("csv"), () => `gas-compression-${v.g}-${v.p1}-to-${v.p2}-bar.csv`, () => ({
     head: ["stage", "inlet pressure (bar)", "inlet temperature (°C)", "compressibility factor at the inlet", "density at the inlet (kg/m3)", "outlet pressure (bar)", "outlet temperature without losses (°C)", "outlet temperature (°C)", "work (kJ/kg)", "heat taken away after the stage (kJ/kg)"],

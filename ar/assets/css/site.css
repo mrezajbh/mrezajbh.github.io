@@ -1926,4 +1926,9 @@ ol.b-src{margin:0;padding-right:20px;font-size:15px;color:var(--mute);max-width:
 .b-lg i.hm-o{width:10px;height:10px;border-radius:50%;background:none;border:1.75px solid var(--ink)}
 .hm-t td b{font-weight:680}
 @media(max-width:1180px){.hm-two{grid-template-columns:1fr}}
-/* made by a program from /assets/css/site.css, sha256 1fb84a00a3fcb5ef */
+/* a slider that can be played (src/sweep.js): the button under it */
+.sl-play{all:unset;box-sizing:border-box;position:relative;grid-column:1/-1;justify-self:start;display:inline-flex;align-items:center;gap:7px;height:32px;margin:2px 0 8px;padding:0 11px 0 13px;border:1.5px solid var(--line2);border-radius:16px;color:var(--mute);font-size:14px;font-weight:620;white-space:nowrap;cursor:pointer}
+.sl-play::after{content:"";position:absolute;inset:-6px -2px}
+.sl-play:hover,.sl-play[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.sl-play:focus-visible{outline:2.5px solid var(--acc-t);outline-offset:2px}
+/* made by a program from /assets/css/site.css, sha256 f2638cd1aa15ad50 */

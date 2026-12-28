@@ -71,7 +71,7 @@ const plant={id:"plant",n:"Wind and solar to fuel",page:"tool-wind-solar-fuel.ht
  groups:[
   {h:"Wind",inputs:[
    {id:"tb",l:"Turbine",opts:[["iea34","3.4 MW"],["dtu10","10 MW"],["iea15","15 MW"],["own","Own"]],def:"iea15"},
-   {id:"v",l:"Wind speed at hub height",u:"m/s",min:0,max:27,step:0.5,def:9,d:1},
+   {id:"v",l:"Wind speed at hub height",u:"m/s",min:0,max:27,step:0.5,def:9,d:1,play:1},
    {id:"n",l:"Turbines",u:"",min:0,max:60,step:1,def:4,d:0},
    {id:"D",l:"Rotor diameter",u:"m",min:50,max:250,step:5,def:150,d:0,when:v=>v.tb==="own"},
    {id:"cp",l:"Power coefficient Cp",u:"",min:0.2,max:0.59,step:0.01,def:0.45,d:2,when:v=>v.tb==="own"}]},
@@ -141,7 +141,7 @@ const pem={id:"pem",n:"PEM electrolyzer",page:"tool-pem-electrolyzer.html",c:"va
  lede:"A proton exchange membrane cell splits water into hydrogen and oxygen. The cell voltage is the open-circuit voltage plus the activation losses at both electrodes and the ohmic loss in the membrane; hydrogen, water and oxygen follow Faraday's law.",
  groups:[
   {h:"Cell",inputs:[
-   {id:"j",l:"Current density",u:"A/cm²",min:0.05,max:2,step:0.05,def:1.5,d:2},
+   {id:"j",l:"Current density",u:"A/cm²",min:0.05,max:2,step:0.05,def:1.5,d:2,play:1},
    {id:"T",l:"Cell temperature",opts:[[60,"60 °C"],[80,"80 °C"]],def:80}]},
   {h:"Stack",inputs:[
    {id:"A",l:"Active area per cell",u:"cm²",min:25,max:2000,step:25,def:1000,d:0},
@@ -209,7 +209,7 @@ const fc={id:"fc",n:"PEM fuel cell",page:"tool-pem-fuel-cell.html",c:"var(--t-h2
  lede:"A proton exchange membrane fuel cell turns hydrogen and oxygen into electricity, water and heat. The cell voltage is the Nernst voltage minus the activation, ohmic and concentration losses of the Amphlett model.",
  groups:[
   {h:"Cell",inputs:[
-   {id:"j",l:"Current density",u:"A/cm²",min:0.02,max:1.4,step:0.02,def:0.6,d:2},
+   {id:"j",l:"Current density",u:"A/cm²",min:0.02,max:1.4,step:0.02,def:0.6,d:2,play:1},
    {id:"T",l:"Cell temperature",u:"°C",min:50,max:90,step:1,def:70,d:0},
    {id:"pH2",l:"Hydrogen pressure",u:"atm",min:1,max:3,step:0.1,def:1,d:1},
    {id:"pO2",l:"Oxygen partial pressure",u:"atm",min:0.2,max:3,step:0.1,def:1,d:1},
@@ -277,7 +277,7 @@ const mw={id:"mw",n:"Microwave plasma",page:"tool-microwave-plasma-co2.html",c:"
  lede:"CO₂ passes a hot zone at the gas temperature you set and is then cooled. The model follows CO₂, CO, O and O₂ with three reactions of GRI-Mech 3.0, so it shows how much of the CO survives the cooling. It is thermal chemistry only.",
  groups:[
   {h:"Hot zone",inputs:[
-   {id:"T",l:"Gas temperature",u:"K",min:2000,max:5000,step:50,def:3500,d:0},
+   {id:"T",l:"Gas temperature",u:"K",min:2000,max:5000,step:50,def:3500,d:0,play:1},
    {id:"p",l:"Pressure",u:"bar",min:0.1,max:1,step:0.05,def:1,d:2},
    {id:"lt",l:"Residence time",min:-5,max:-1,step:0.05,def:-3,fmt:x=>tauTxt(10**x)}]},
   {h:"Cooling",inputs:[
@@ -348,7 +348,7 @@ const ga={id:"ga",n:"Gliding arc",page:"tool-gliding-arc-co2.html",c:"var(--t-pl
  lede:"In a gliding arc only part of the gas passes through the arc. Set the power, the flow and the conversion of the gas that does pass; the calculator gives the overall conversion, the specific energy input and the energy efficiency with the definitions of the plasma literature.",
  groups:[
   {h:"Operation",inputs:[
-   {id:"P",l:"Plasma power",u:"W",min:100,max:2000,step:25,def:500,d:0},
+   {id:"P",l:"Plasma power",u:"W",min:100,max:2000,step:25,def:500,d:0,play:1},
    {id:"Q",l:"CO₂ flow at 25 °C, 1 atm",u:"L/min",min:1,max:40,step:0.5,def:10,d:1}]},
   {h:"Reactor",inputs:[
    {id:"geo",l:"Geometry",opts:[["flat","Planar blades"],["gap","Vortex plasmatron"]],def:"gap"},
@@ -404,7 +404,7 @@ const dbd={id:"dbd",n:"DBD plasma",page:"tool-dbd-plasma-ammonia.html",c:"var(--
    {id:"T",l:"Gas temperature",u:"K",min:300,max:1000,step:10,def:300,d:0}]},
   {h:"Plasma ammonia loop",inputs:[
    {id:"feed",l:"Feed, H₂ : N₂ = 3 : 1",u:"NL/min",min:1000,max:50000,step:100,def:24900,d:0},
-   {id:"sei",l:"Specific energy input",u:"kJ/L",min:1,max:50,step:0.5,def:15,d:1},
+   {id:"sei",l:"Specific energy input",u:"kJ/L",min:1,max:50,step:0.5,def:15,d:1,play:1},
    {id:"X",l:"Single-pass conversion",u:"%",min:1,max:30,step:0.5,def:10,d:1}]}],
  run(v){
   const rf=M.reducedField({V_kV:v.V,gap_mm:v.d,p_kPa:v.p,T:v.T}),a=M.dbdAmmonia({feed_NLmin:v.feed,sei_kJL:v.sei,X:v.X/100});
@@ -461,7 +461,7 @@ const cc={id:"cc",n:"CO₂ capture",page:"tool-co2-capture-minimum-work.html",c:
  lede:"The least work any process needs to take CO₂ out of a gas, from the Gibbs energy of mixing of ideal gases. It shows why capture from air costs more work per molecule than capture from flue gas, and it sets the floor under every capture process.",
  groups:[
   {h:"Gas",inputs:[
-   {id:"ly",l:"CO₂ in the feed gas",min:-3.398,max:-0.522,step:0.004,def:-0.922,fmt:x=>yTxt(10**x)},
+   {id:"ly",l:"CO₂ in the feed gas",min:-3.398,max:-0.522,step:0.004,def:-0.922,fmt:x=>yTxt(10**x),play:1},
    {id:"T",l:"Temperature",u:"°C",min:0,max:60,step:1,def:25,d:0},
    {id:"lF",l:"Feed gas flow",min:2,max:5,step:0.05,def:4,fmt:x=>[sg(10**x,2),"kmol/h"]}]},
   {h:"Separation",inputs:[
