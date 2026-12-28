@@ -71,23 +71,48 @@ export function matchingPapers(papers,{q='',type='',topic=''},plain){
 }
 export const citation=p=>p.authors+' ('+p.year+'). '+p.title+'. '+(p.type==='Article'?p.journal+' '+p.volume:'SSRN preprint')+'. '+p.url;
 export {csv, save, copy} from './file-utils.js';
+// Reader-facing summaries of the two project READMEs. The links always
+// point back to the public source. No remote request includes the question.
+const readmes={
+  Plasma:'The Python toolkit uses voltage scans, BOLSIG+ and LXCat cross sections to compare electron energy deposition with measured hydrogen yield. It reports E/N and the reduced angular frequency for AC or pulsed excitation. The MATLAB drift-diffusion script is separate.',
+  electrolyzermlp:'The PEM electrolyzer neural network uses 5,000 simulated data points. A randomized search tunes the MLP layers, neurons, dropout and batch size. Mean squared error and R² measure performance. The input file is full result clean.csv.'
+};
 export function researchIndex(site,papers,{prepare}){
   const entries=[
     ...site.projects.map(p=>({u:'project-'+p.id+'.html',k:'Project',t:p.title,d:p.summary,
       s:[['','Key findings',p.results.join(' · ')],...p.sections.map(s=>['',s.h,[...(s.p||[]),...(s.l||[])].join(' ')])]})),
     ...papers.map(p=>({u:p.url,k:p.type,t:p.title,d:p.authors+' '+p.journal+' '+p.year,
       s:[['',p.correction?'Revised model · December 2026':'',p.result||p.project?.summary||p.title]]})),
-    ...site.code.map(([name,when,lang,desc,,url])=>({u:url,k:'Code',t:name,d:lang+' '+when,s:[['','',desc]]}))
+    ...site.code.map(([name,when,lang,desc,,url])=>({u:url,k:'Code',t:name,d:lang+' '+when,s:[['','',desc],...(readmes[url.split('/').at(-1)]?[['readme','README',readmes[url.split('/').at(-1)]]]:[])]}))
   ];
   return prepare({entries});
 }
 const ignore=new Set('a an the where what which who was were of in is how much did do does for on find are can tell me about your you his from has it that with this at to and by my why there what s show give any paper papers study studies research his models model'.split(' '));
+function termsFor(query,plain){
+  return plain(query).replace(/carbon dioxide/g,'co2').replace(/nh3/g,'ammonia').replace(/hydrogen production/g,'hydrogen').replace(/\bh2\b/g,'hydrogen').replace(/\bpsi\b/g,'scherrer').replace(/changed|corrected|corrections?/g,'correct').split(' ').filter(w=>w.length>1&&!ignore.has(w));
+}
 export function answer(index,query,{find,plain}){
-  const terms=plain(query).replace(/carbon dioxide/g,'co2').replace(/nh3/g,'ammonia').replace(/hydrogen production/g,'hydrogen').replace(/\bh2\b/g,'hydrogen').replace(/\bpsi\b/g,'scherrer').replace(/changed|corrected|corrections?/g,'correct').split(' ').filter(w=>w.length>1&&!ignore.has(w));
+  const terms=termsFor(query,plain);
   const r=find(index,terms.join(' '),12);
   return r.results.filter(x=>x.found>=Math.max(1,Math.ceil(r.words.length*.6))).slice(0,3).map(({entry:e,sec,url})=>{
     const best = terms.includes('correct') ? e.secs.find(s=>s.heading==='What was corrected') : sec;
-    const excerpt=best?.text||e.secs.find(s=>s.text)?.text||e.desc;
+    const excerpt=quoteBest(best?.text||e.secs.find(s=>s.text)?.text||e.desc,terms,plain);
     return {title:e.title,kind:e.kind,url,excerpt,partial:!r.all};
   });
+}
+
+function quoteBest(text,terms,plain){
+  if(text.length<340)return text;
+  const lines=text.split(/(?<=[.!?؟])\s+| · /u);
+  const score=s=>terms.reduce((n,w)=>n+Number(plain(s).includes(w)),0);
+  const best=lines.reduce((a,b)=>score(b)>score(a)?b:a);
+  return best.length>500?best.slice(0,497)+'…':best;
+}
+export function passages(index,query,{plain,find}){
+  const terms=termsFor(query,plain),r=find(index,terms.join(' '),12);
+  return r.results.filter(x=>x.found>=Math.max(1,Math.ceil(r.words.length*.75))&&/^(tool-|design-|post-|project-)/.test(x.entry.url))
+    .map(({entry:e,sec,url})=>{
+      const text=sec?.text||e.desc;
+      return {url,title:e.title,excerpt:quoteBest(text,terms,plain),partial:!r.all};
+    }).filter(h=>h.excerpt.length>20);
 }

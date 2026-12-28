@@ -138,7 +138,9 @@ export function connect(root,units){
       }
       return values;
     };
-    const get=()=>capture(u,read(),location.href);
+    let updateBudget;
+    const rawRun=()=>capture(u,read(),location.href);
+    const get=()=>updateBudget?updateBudget.attach(rawRun()):rawRun();
     const panel=el('div','mj-panel'),actions=el('div','mj-actions'),info=el('div','mj-compare'),more=el('div','mj-links');
     const compare=button(t[0],ev=>copy(comparisonLink(get(),runs.get(u.id)),ev.currentTarget,lang));
     const changes=el('label','mj-only'),only=el('input'),message=el('p','mj-note'),out=el('div');
@@ -160,7 +162,20 @@ export function connect(root,units){
     if(u.id==='dbd')more.append(link(l[12],'project-neutron-imaging-psi.html'),link(l[10],up+'tool-reaction-equilibrium.html?s=cracking'));
     if(u.id==='plant')more.append(link(l[11],up+'tool-levelized-cost.html'));
     panel.append(actions,more,info);key.append(panel);
-    refresh=()=>{
+    if(u.id==='plant'){
+      const box=el('section','b-sec mj-budget');
+      root.querySelector('.b-out').prepend(box);
+      import('./plant-budget.js').then(m=>box.isConnected&&m.connectBudget(box,u,read,rawRun,params,lang,()=>refresh()))
+        .then(fn=>{
+          if(!fn||!box.isConnected)return;
+          updateBudget=fn;
+          const base=runs.get(u.id);
+          if(base&&!base.rows.some(r=>r[0]==='Plant input'))runs.set(u.id,fn.attach(base,true));
+          refresh(false);
+        }).catch(()=>box.remove());
+    }
+    refresh=(sync=true)=>{
+      updateBudget?.(sync);
       const prev=runs.get(u.id);
       jump.hidden=clear.hidden=compare.hidden=changes.hidden=!prev;
       saveBase.textContent=prev?l[1]:l[0];
@@ -175,7 +190,7 @@ export function connect(root,units){
       }
       out.replaceChildren(changedOnly&&!table.querySelector('.mj-changed')?el('p','mj-note',t[2]):table);
     };
-    refresh();
+    refresh(false);
   }
   // The host recreates the input panel on reset and when the active tab changes.
   const observer=new MutationObserver(mount);
@@ -183,7 +198,7 @@ export function connect(root,units){
   if(!panel)return;
   observer.observe(panel,{childList:true});
   root.addEventListener('input',event=>{
-    if(!active||event.target.closest('.mj-panel'))return;
+    if(!active||event.target.closest('.mj-panel,.mj-budget'))return;
     clearTimeout(timer);
     timer=setTimeout(()=>refresh(),120);
   });
