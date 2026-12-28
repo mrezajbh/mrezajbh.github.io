@@ -84,6 +84,7 @@ test("languages: numbers are written as the readers write them", () => {
   assert.equal(danish("J. Shen m.fl., arXiv 2608.13214 (2026): 0.5 °C"), "J. Shen m.fl., arXiv 2608.13214 (2026): 0,5 °C");   // the number of a preprint is a name
   assert.equal(danish("ligning 4.50 og 4.51 i kilde 1 (afsnit 4.3.6, ligning 4.49 til 4.52), tabel 6.1: 0.5 mm og 0.2 mm"), "ligning 4.50 og 4.51 i kilde 1 (afsnit 4.3.6, ligning 4.49 til 4.52), tabel 6.1: 0,5 mm og 0,2 mm");   // so is the number of an equation or a table
   assert.equal(danish("der bruger OPEM 96,484.6 C/mol, OPEM 1.4"), "der bruger OPEM 96.484,6 C/mol, OPEM 1.4");   // a value after the name of a program is still a value
+  assert.equal(danish("Ø17.50 × 20.30 mm, 6 × Ø1.60 mm, 4 × Ø4.0–4.3 mm ID"), "Ø17,50 × 20,30 mm, 6 × Ø1,60 mm, 4 × Ø4,0–4,3 mm ID");   // so is a size after the sign of the diameter
   assert.equal(isolate("عند −5 °C و30 bar"), "عند \u2068−5 °C\u2069 و\u206830 bar\u2069");
   assert.equal(isolate("ضغط 3 مراحل"), "ضغط 3 مراحل");
   // after Arabic words a browser turns "(°C)" into "(C°)" and "[EpIm]Br" into "Br[EpIm]": such a piece is kept together, from left to right
@@ -130,4 +131,15 @@ test("languages: a chart that is read aloud decade by decade is translated part 
   assert.equal(look(M, "ar", "The real Denmark: 1850s 0%, 1960s 100%"), "الدنمارك الحقيقية: عقد 1850: 0%، عقد 1960: 100%");
   assert.equal(look(M, "da", "The real Denmark: 1990s 0.0 t, 2040s 0.1 t"), "Det virkelige Danmark: 1990'erne 0.0 t, 2040'erne 0.1 t");   // the numbers get their Danish form when the page is written
   assert.equal(look(M, "da", "The real Denmark: 1850s of a text that has no entry, 1860s 2%"), null);
+});
+
+test("languages: a formula or a reaction that a page sets as code reads as the calculator writes it", () => {
+  // the lists "How it is calculated" and "Reactions" of a calculator stand in the page itself: a line with words is translated, and every number has the form of the language
+  const M = memory(), CODE = /<code\b[^>]*>([^<]+)<\/code>/g, plain = s => s.replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&").trim(); let n = 0, words = 0;
+  for (const lang of langs) for (const p of of(lang)) {
+    const en = [...read(p).matchAll(CODE)].map(m => plain(m[1])), to = [...read(lang + "/" + p).matchAll(CODE)].map(m => plain(m[1]));
+    assert.equal(to.length, en.length, lang + "/" + p);
+    en.forEach((k, i) => { const t = M.get(p + "|" + k)?.[lang] ?? M.get(k)?.[lang]; if (t == null) return; n++; if (t !== k) words++; assert.equal(to[i], lang === "da" ? danish(t) : isolate(t), `${lang}/${p}: ${k}`); });
+  }
+  assert.ok(n > 60 && words > 30, "the pages of the calculators hold such lines");
 });

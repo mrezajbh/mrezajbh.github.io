@@ -1068,11 +1068,11 @@ ar: ثابت الاتزان
 
 en: Kp of CO₂ ⇌ CO + ½ O₂ from the NASA polynomials
 da: Kp for CO₂ ⇌ CO + ½ O₂ fra NASA-polynomierne
-ar: Kp للتفاعل CO₂ ⇌ CO + ½ O₂ من كثيرات حدود NASA
+ar: ‏Kp للتفاعل ⁦CO₂ ⇌ CO + ½ O₂⁩ من كثيرات حدود NASA
 
 en: η = χ · ΔH° / (heat put into the gas per mol CO₂)
 da: η = χ · ΔH° / (varme tilført gassen pr. mol CO₂)
-ar: η = χ · ΔH° / (الحرارة المُدخلة إلى الغاز لكل mol CO₂)
+ar: η = χ · ΔH° / ⁧(الحرارة المُدخلة إلى الغاز لكل mol CO₂)⁩
 
 en: Specific energy input
 da: Specifik energitilførsel
@@ -1448,7 +1448,7 @@ ar: المجال المختزل
 
 en: E/N in townsend,  1 Td = 10⁻²¹ V·m²
 da: E/N i townsend,  1 Td = 10⁻²¹ V·m²
-ar: E/N بوحدة townsend،  1 Td = 10⁻²¹ V·m²
+ar: ‏E/N بوحدة townsend،  ⁦1 Td = 10⁻²¹ V·m²⁩
 
 en: P (kW) = SEI (kJ/L) × feed (L/min) / 60
 da: P (kW) = SEI (kJ/L) × tilførsel (L/min) / 60
@@ -1660,7 +1660,7 @@ ar: الأمين، الخطوة 2
 
 en: R₂NH⁺COO⁻ + B ⇌ R₂NCOO⁻ + BH⁺  (a base B takes the proton)
 da: R₂NH⁺COO⁻ + B ⇌ R₂NCOO⁻ + BH⁺  (en base B optager protonen)
-ar: R₂NH⁺COO⁻ + B ⇌ R₂NCOO⁻ + BH⁺  (تأخذ قاعدة B البروتون)
+ar: R₂NH⁺COO⁻ + B ⇌ R₂NCOO⁻ + BH⁺  ⁧(تأخذ قاعدة B البروتون)⁩
 
 en: the minimum-work equation for one feed split into two ideal product streams, the check value, and the estimate of 400 kJ/mol for capture from air
 da: ligningen for det mindste arbejde, når én tilførsel deles i to ideelle produktstrømme, kontrolværdien og skønnet på 400 kJ/mol for fangst fra luft
@@ -2040,11 +2040,11 @@ ar: تعريفات SEI والكفاءة وتكلفة الطاقة؛ نحو 20% �
 
 en: A feed gas, B treated gas, C CO₂ product; ideal mixtures at one temperature and pressure
 da: A fødegas, B behandlet gas, C CO₂-produkt; ideelle blandinger ved én temperatur og ét tryk
-ar: A غاز التغذية، B الغاز المعالَج، C منتج CO₂؛ مخاليط مثالية عند درجة حرارة واحدة وضغط واحد
+ar: ‏A غاز التغذية، B الغاز المعالَج، C منتج CO₂؛ مخاليط مثالية عند درجة حرارة واحدة وضغط واحد
 
 en: low-pressure limit  k₀ = 6.02 × 10¹⁴ exp(−3000/RT);  M: CO₂ 3.5, CO 1.5, O₂ 6
 da: grænsen ved lavt tryk  k₀ = 6.02 × 10¹⁴ exp(−3000/RT);  M: CO₂ 3.5, CO 1.5, O₂ 6
-ar: حد الضغط المنخفض  k₀ = 6.02 × 10¹⁴ exp(−3000/RT)؛  M: CO₂ 3.5، CO 1.5، O₂ 6
+ar: حد الضغط المنخفض  ⁦k₀ = 6.02 × 10¹⁴ exp(−3000/RT)⁩؛  ⁦M: CO₂ 3.5, CO 1.5, O₂ 6⁩
 
 in: bench.js
 en: →
@@ -2068,3 +2068,39 @@ ar: سنة من طاقة الرياح والشمس في غرب الدنمارك
 en: A course on plasma gas conversion for CCU by Annemie Bogaerts
 da: Et kursus om plasmaomdannelse af gas til CCU af Annemie Bogaerts
 ar: دورة عن تحويل الغاز بالبلازما من أجل CCU لـ Annemie Bogaerts
+
+en: P = ½ · ρ · (π D² / 4) · v³,  ρ = 1.225 kg/m³
+da: =
+ar: =
+
+en: P = ½ · ρ · (π D² / 4) · v³ · Cp,  ρ = 1.225 kg/m³
+da: =
+ar: =
+
+en: γ = φ · m · 6 / (ρ · d),  φ = 0.75
+da: =
+ar: =
+
+en: E = 1.229 − 8.5 × 10⁻⁴ (T − 298.15) + 4.308 × 10⁻⁵ T [ln p(H₂) + ½ ln p(O₂)]
+da: =
+ar: =
+
+en: ξ₁ = −0.948,  ξ₃ = 7.6 × 10⁻⁵,  ξ₄ = −1.93 × 10⁻⁴
+da: =
+ar: =
+
+en: ξ₂ = 0.00286 + 0.0002 ln A + 4.3 × 10⁻⁵ ln c(H₂)
+da: =
+ar: =
+
+en: η = i · ρ · l / A,  l = 178 µm,  A = 50.6 cm²
+da: =
+ar: =
+
+en: 2 O + M ⇌ O₂ + M:  k = 1.2 × 10¹⁷ T⁻¹;  M: CO₂ 3.6, CO 1.75
+da: =
+ar: =
+
+en: V = E − η(act) − η(ohm) − η(conc)
+da: =
+ar: =

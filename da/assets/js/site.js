@@ -281,9 +281,9 @@ const CALC={
   inputs:[["q","Gasstrøm Q","L/min",0.2,5,0.1,1],["p","Udladningseffekt P","W",10,500,10,100]],
   out:v=>[["Tilgangsspalte 3 × 3 mm",(v.q/(0.06*9)).toFixed(2),"m/s"],["Hals 3,5 × 3 mm",(v.q/(0.06*10.5)).toFixed(2),"m/s"],["Bratkølingsboringer 3 × Ø2 mm",(v.q/(0.06*3*Math.PI)).toFixed(2),"m/s"],["Koldt ophold i boringerne (0,⁠283 mL)",(0.283*60/v.q).toFixed(1),"ms"],["SEI",(60*v.p/v.q/1000).toFixed(2),"kJ/L"]]},
  vortex:{title:"Beregner for strålehastighed",
-  note:"Middelhastigheden i indløbet for de seks tangentielle stråler på Ø1.60 mm, v = Q / (6 · π · 0,8² mm²), for kold gas ved den angivne strøm. Kildestudiet brugte 10–22 Ln/min; ved 1 L/min når strålerne omkring en tiendedel af hastigheden ved 10 L/min.",
+  note:"Middelhastigheden i indløbet for de seks tangentielle stråler på Ø1,60 mm, v = Q / (6 · π · 0,8² mm²), for kold gas ved den angivne strøm. Kildestudiet brugte 10–22 Ln/min; ved 1 L/min når strålerne omkring en tiendedel af hastigheden ved 10 L/min.",
   inputs:[["q","Gasstrøm Q","L/min",0.5,25,0.5,10]],
-  out:v=>[["Strålernes middelhastighed",(v.q/(0.06*6*Math.PI*0.64)).toFixed(1),"m/s"],["Udløbsboring Ø7.08 mm",(v.q/(0.06*Math.PI*3.54*3.54)).toFixed(2),"m/s"],["Forhold til 10 L/min",(v.q/10).toFixed(2),"×"]]}
+  out:v=>[["Strålernes middelhastighed",(v.q/(0.06*6*Math.PI*0.64)).toFixed(1),"m/s"],["Udløbsboring Ø7,08 mm",(v.q/(0.06*Math.PI*3.54*3.54)).toFixed(2),"m/s"],["Forhold til 10 L/min",(v.q/10).toFixed(2),"×"]]}
 };
 function calcBlock(k){const c=CALC[k];
  return `<h2 class="h-s">${$D(e(c.title))}</h2><div class="calc" data-k="${k}"><div class="c-in">${c.inputs.map(([id,l,u,mi,ma,st,v])=>`<label><span>${$D(e(l))} <bdi dir="ltr"><b data-o="${id}">${$D(v)}</b> ${$D(e(u))}</bdi></span><input type="range" data-i="${id}" min="${mi}" max="${ma}" step="${st}" value="${v}"></label>`).join("")}</div><div class="c-out" aria-live="polite"></div><p class="c-note">${$D(e(c.note))}</p></div>`}

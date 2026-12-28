@@ -934,3 +934,11 @@ in: apart-data.js
 en: groundable
 da: kan jordes
 ar: قابل للتأريض
+
+en: 160 OD × 8.5 mm
+da: =
+ar: =
+
+en: M01, 50 × 10 × 1.5 mm
+da: =
+ar: =

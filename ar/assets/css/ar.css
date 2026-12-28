@@ -33,6 +33,9 @@ path[d^="M3 8h10M9 4l4 4"]{transform:scaleX(-1);transform-origin:50% 50%}
 /* a value and its unit: read from the left, unless the unit is an Arabic word */
 .b-tile .v,.b-val,.b-bal li b,.b-tt b,.b-tt .r,.lc-r dd,.c-out b,.tl-k dd:not(.n){unicode-bidi:plaintext;text-align:right}
 .nn-t b{unicode-bidi:plaintext}
+/* a line of an equation or a reaction: a formula runs from the left, also with Arabic words as its terms; a line that is a sentence (it begins with an
+   Arabic word, or with the mark U+200F) runs from the right and stands at the right */
+.b-eq .e,.b-rx code{unicode-bidi:plaintext;text-align:start}
 /* the tiles of the plant explorers lay value and unit out as two boxes, which the order of the letters cannot move: one line of text here */
 .tl-k.tl-u dd:not(.n){display:block}
 .b-tile .v small{margin:0}

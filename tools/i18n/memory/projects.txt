@@ -4401,3 +4401,19 @@ ar: M. Ramdin وآخرون، “Electroreduction of CO2/CO to C2 Products: Proce
 en: A 2D simulation of the charge distribution and the capacitance behaviour over time, with a time-dependent analysis over 100 seconds. The post describes its results as preliminary.
 da: En 2D-simulering af ladningsfordelingen og kapacitansens opførsel over tid, med en tidsafhængig analyse over 100 sekunder. Opslaget beskriver sine resultater som foreløbige.
 ar: محاكاة ثنائية الأبعاد لتوزيع الشحنة وسلوك السعة مع مرور الزمن، مع تحليل متغير مع الزمن على مدى 100 ثانية. يصف المنشور نتائجه بأنها أولية.
+
+en: Ø17.50 × 20.30 mm
+da: =
+ar: =
+
+en: Ø7.08 × 16.30 mm
+da: =
+ar: =
+
+en: 6 × Ø1.60 mm
+da: =
+ar: =
+
+en: WR-340 · 86.36 × 43.18 mm
+da: =
+ar: =
