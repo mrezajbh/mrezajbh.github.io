@@ -1113,6 +1113,44 @@
    "image": "assets/img/cad/thumbs/planar-rev-b.webp",
    "image_alt": "CAD model of the 1 L/min planar gliding arc reactor, Rev B",
    "image_link": "design-planar-rev-b.html"
+  },
+  {
+   "day": 31,
+   "date": "2026-12-28",
+   "slug": "mill-to-molecule-results",
+   "type": "project",
+   "theme": "energy",
+   "title": "Mill to Molecule across 14 worlds",
+   "lead": "When does an early start pay off? In 70 game runs, plans tailored from 1850 met all four goals in 13 of the 14 worlds.",
+   "body": [
+    "For plans starting in 2020, tailoring the orders to each world reduced national net emissions over 2020–49 in every world compared with fixed orders. The median increase in the annual energy bill was €247.80 per person.",
+    "The working paper includes every run, the maps and the code to replay the scenarios. These are game outcomes, not forecasts for Denmark. The paper has not been peer reviewed."
+   ],
+   "points": [
+    "70 labelled runs",
+    "14 game worlds",
+    "72 map views"
+   ],
+   "sources": [
+    [
+     "Read the working paper",
+     "https://mrezajbh.dk/game-results/"
+    ],
+    [
+     "Download the PDF",
+     "https://mrezajbh.dk/game-results/paper.pdf"
+    ],
+    [
+     "Explore the data and code",
+     "https://mrezajbh.dk/game-results/#data"
+    ]
+   ],
+   "related": [
+    [
+     "Play Mill to Molecule",
+     "game.html"
+    ]
+   ]
   }
  ]
 }

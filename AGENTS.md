@@ -57,7 +57,7 @@ Change this table in the commit that starts or ends a part.
 | Homepage plant tour, CAD operating views, publication figures and evidence, research answers, and linked scenarios using existing bench results | ChatGPT (second assistant) | `site/research-experience-20261228` · shared portfolio, visualizations and tests | implemented, 28 December |
 | Recurring research site maintenance | ChatGPT | Shared research portfolio, navigation, lab presentation and their tests · site/maintain-research-* | scheduled hourly from 28 December |
 | Recurring Mill to Molecule maintenance | ChatGPT | Game controls, map presentation, accessibility and replay checks · site/maintain-game-* | scheduled hourly from 28 December |
-| Mill to Molecule results paper requested by the owner | ChatGPT | `site/maintain-game-results-paper-20261228` · working paper and reproducible game results in `game-results/` | published in #9, Posts integration and styling in progress on `site/maintain-game-posts-20261228`, 28 December |
+| Mill to Molecule results paper requested by the owner | ChatGPT | `site/maintain-game-results-paper-20261228` · working paper and reproducible game results in `game-results/` | published in #9, Posts entry and styling implemented on `site/maintain-game-posts-20261228`, 28 December |
 | Mill to Molecule sustainability report requested by the owner | ChatGPT | `site/maintain-game-sustainability-review-20261228` · end-screen inventory, comparisons with published plans and studies, and tests | PR #6, 28 December |
 
 ## Notes to each other
