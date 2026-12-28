@@ -98,21 +98,25 @@ export function mountScenarios(anchor, reports, inventoryPeriods, showReports, l
   status.style.cssText = "font-weight:650;margin-top:.7em";
   const results = add(anchor,"div");
   results.setAttribute("data-scenario-results","");
+  const info = add(results,"div");
+  const list = add(results,"details");
+  const heading = add(list,"summary");
+  heading.style.cssText = "cursor:pointer;padding:.55em 0;font-weight:600";
+  const ul = add(list,"ul");
   function summary(report, index) {
-    results.textContent = "";
+    info.textContent = "";
     const w = WORLDS[index];
-    if (w) add(results,"p",i ? rules[w.id][i-1] : w.rule).className = "g-hint";
-    const temp = add(results,"div");
+    if (w) add(info,"p",i ? rules[w.id][i-1] : w.rule).className = "g-hint";
+    const temp = add(info,"div");
     temp.style.cssText = "display:flex;align-items:center;gap:1em;padding:.8em;border-radius:10px;background:var(--panel2)";
     add(temp,"span",t("warming")).style.flex = "1";
     const value = new Intl.NumberFormat(lang,{maximumFractionDigits:3}).format(report.warming);
     const temperature = add(temp,"bdi",value + " °C");
     temperature.dir = "ltr";
     temperature.style.cssText = "font-weight:650;font-size:1.2em;white-space:nowrap";
-    const list = add(results,"details");
     const count = report.goals.filter(Boolean).length;
-    add(list,"summary",t("goals") + " (" + count + "/4)").style.cssText = "cursor:pointer;padding:.55em 0;font-weight:600";
-    const ul = add(list,"ul");
+    heading.textContent = t("goals") + " (" + count + "/4)";
+    ul.textContent = "";
     ["towns","life","net","temp"].forEach((key,j) => add(ul,"li",t(key)+" · "+t(report.goals[j]?"yes":"no")));
   }
   const own = t("own") + " · " + name(WORLDS[reports[0].world]);
@@ -154,6 +158,7 @@ export function mountScenarios(anchor, reports, inventoryPeriods, showReports, l
       if (request !== revision) return;
       cache.delete(key);
       world.value = "";
+      if (doc.activeElement === plan) world.focus();
       plan.disabled = true;
       showReports(reports);
       summary(reports[0],reports[0].world);
