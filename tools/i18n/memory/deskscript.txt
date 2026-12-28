@@ -1,0 +1,585 @@
+en: Catch the wind
+da: Fang vinden
+ar: التقط الرياح
+
+en: Wind, sun and fuel
+da: Vind, sol og brændstof
+ar: الرياح والشمس والوقود
+
+en: Get 3 MW from a wind of 8 m/s with a rotor no wider than 145 m.
+da: Få 3 MW ud af en vind på 8 m/s med en rotor, der ikke er bredere end 145 m.
+ar: احصل على 3 MW من رياح سرعتها 8 m/s بدوّار لا يزيد عرضه على 145 m.
+
+en: Speed of the wind
+da: Vindens hastighed
+ar: سرعة الرياح
+
+en: Width of the rotor
+da: Rotorens bredde
+ar: عرض الدوّار
+
+en: Speed that the air has lost at the rotor
+da: Hastighed, som luften har mistet ved rotoren
+ar: السرعة التي فقدها الهواء عند الدوّار
+
+en: The most comes out when the air has lost a third of its speed: {0} of its energy, the limit of Betz. Real rotors stay below it.
+da: Der kommer mest ud, når luften har mistet en tredjedel af sin hastighed: {0} af dens energi, Betz' grænse. Virkelige rotorer bliver under den.
+ar: يخرج الأكثر حين يكون الهواء قد فقد ثلث سرعته: {0} من طاقته، حدّ Betz. والدوّارات الحقيقية تبقى دونه.
+
+en: Power of the rotor
+da: Rotorens effekt
+ar: قدرة الدوّار
+
+en: Share of the wind
+da: Andel af vinden
+ar: الحصة من الرياح
+
+en: at most {0}
+da: højst {0}
+ar: على الأكثر {0}
+
+en: Energy of the wind that passes
+da: Energi i den vind, der passerer
+ar: طاقة الرياح التي تمرّ
+
+en: Wind behind the rotor
+da: Vind bag rotoren
+ar: الرياح خلف الدوّار
+
+en: Power against the speed of the wind
+da: Effekt mod vindens hastighed
+ar: القدرة مقابل سرعة الرياح
+
+en: Speed of the wind (m/s)
+da: Vindens hastighed (m/s)
+ar: سرعة الرياح (m/s)
+
+en: Megawatts
+da: Megawatt
+ar: ميغاواط
+
+en: Limit of Betz
+da: Betz' grænse
+ar: حدّ Betz
+
+en: Your rotor
+da: Din rotor
+ar: دوّارك
+
+en: Heat into power
+da: Varme til strøm
+ar: الحرارة إلى كهرباء
+
+en: The town needs the waste heat at 90 °C. Find the steam with which an engine at full power still turns 35% of the heat into power.
+da: Byen har brug for overskudsvarmen ved 90 °C. Find den damp, hvormed en maskine ved fuld effekt stadig gør 35% af varmen til strøm.
+ar: البلدة تحتاج إلى الحرارة المهدورة عند 90 °C. جِد البخار الذي ما زال محرك بكامل قدرته يحوّل به 35% من الحرارة إلى كهرباء.
+
+en: Temperature of the steam
+da: Dampens temperatur
+ar: درجة حرارة البخار
+
+en: Temperature of the cold end
+da: Den kolde endes temperatur
+ar: درجة حرارة النهاية الباردة
+
+en: West Thurrock, coal
+da: West Thurrock, kul
+ar: West Thurrock، فحم
+
+en: CANDU, nuclear
+da: CANDU, kernekraft
+ar: CANDU، نووية
+
+en: Larderello, earth heat
+da: Larderello, jordvarme
+ar: Larderello، حرارة الأرض
+
+en: With sea water of 25 °C the same steam would give {0}. The town costs {1} points of power and gets the other {2} as heat.
+da: Med havvand på 25 °C ville den samme damp give {0}. Byen koster {1} point strøm og får de øvrige {2} som varme.
+ar: بماء بحر عند 25 °C كان البخار نفسه سيعطي {0}. والبلدة تكلّف {1} نقاط من الكهرباء وتحصل على الـ{2} الأخرى كحرارة.
+
+en: Limit of Carnot
+da: Carnots grænse
+ar: حدّ Carnot
+
+en: Ideal engine at full power
+da: Ideel maskine ved fuld effekt
+ar: محرك مثالي بكامل قدرته
+
+en: Heat left for each kWh of power
+da: Varme tilovers for hver kWh strøm
+ar: الحرارة المتبقية لكل kWh من الكهرباء
+
+en: Share of the heat that becomes power
+da: Andel af varmen, der bliver til strøm
+ar: حصة الحرارة التي تصير كهرباء
+
+en: Temperature of the steam (°C)
+da: Dampens temperatur (°C)
+ar: درجة حرارة البخار (°C)
+
+en: Share of the heat (%)
+da: Andel af varmen (%)
+ar: حصة الحرارة (%)
+
+en: Measured stations with this cold end
+da: Målte værker med denne kolde ende
+ar: محطات مقيسة بهذه النهاية الباردة
+
+en: Three stations beside the two formulas
+da: Tre værker ved siden af de to formler
+ar: ثلاث محطات بجانب الصيغتين
+
+en: Station, steam and cold end
+da: Værk, damp og kold ende
+ar: المحطة والبخار والنهاية الباردة
+
+en: Carnot
+da: =
+ar: =
+
+en: Full power
+da: Fuld effekt
+ar: القدرة الكاملة
+
+en: Measured
+da: Målt
+ar: مقيس
+
+en: {0} and {1} °C
+da: {0} og {1} °C
+ar: {0} و{1} °C
+
+en: Keep the heat inside
+da: Hold varmen inde
+ar: أبقِ الحرارة في الداخل
+
+en: Let less than 10 kWh a year through each square metre, with a layer of at most 15 cm.
+da: Lad mindre end 10 kWh om året slippe gennem hver kvadratmeter, med et lag på højst 15 cm.
+ar: دَع أقل من 10 kWh في السنة تمرّ عبر كل متر مربع، بطبقة لا تزيد على 15 cm.
+
+en: Thickness of the insulation
+da: Isoleringens tykkelse
+ar: سماكة العزل
+
+en: Heat conductivity
+da: Varmeledningsevne
+ar: الموصلية الحرارية
+
+en: Mineral wool 0.030 to 0.040, paper flakes 0.040 to 0.050, polyurethane 0.020 to 0.030, aerogel 0.012 to 0.014 W/(m K).
+da: Mineraluld 0.030 til 0.040, papirflager 0.040 til 0.050, polyurethan 0.020 til 0.030, aerogel 0.012 til 0.014 W/(m K).
+ar: الصوف المعدني 0.030 إلى 0.040، ورقائق الورق 0.040 إلى 0.050، والبولي يوريثان 0.020 إلى 0.030، والهلام الهوائي 0.012 إلى 0.014 W/(m K).
+
+en: The next centimetre would save only {0} kWh a year. The first ones saved far more: that is why the last steps of insulation cost so much for each kilowatt-hour.
+da: Den næste centimeter ville kun spare {0} kWh om året. De første sparede langt mere: derfor koster de sidste trin af isolering så meget for hver kilowatt-time.
+ar: السنتيمتر التالي لن يوفّر إلا {0} kWh في السنة. والأولى وفّرت أكثر بكثير: ولهذا تكلّف آخر خطوات العزل هذا القدر لكل كيلوواط-ساعة.
+
+en: Loss in a Danish year
+da: Tab i et dansk år
+ar: الفقد في سنة دنماركية
+
+en: Loss at 20 degrees of difference
+da: Tab ved 20 graders forskel
+ar: الفقد عند فرق 20 درجة
+
+en: Resistance
+da: Modstand
+ar: المقاومة
+
+en: The next centimetre saves
+da: Den næste centimeter sparer
+ar: السنتيمتر التالي يوفّر
+
+en: kWh/m² a year
+da: kWh/m² om året
+ar: kWh/m² في السنة
+
+en: Heat lost in a year against the thickness
+da: Varme tabt på et år mod tykkelsen
+ar: الحرارة المفقودة في سنة مقابل السماكة
+
+en: Thickness (cm)
+da: Tykkelse (cm)
+ar: السماكة (cm)
+
+en: kWh for each square metre and year
+da: kWh for hver kvadratmeter og år
+ar: ‏kWh لكل متر مربع وسنة
+
+en: Your material
+da: Dit materiale
+ar: مادّتك
+
+en: Pump heat uphill
+da: Pump varme op ad bakke
+ar: ضُخّ الحرارة صعودًا
+
+en: It is −5 °C outside. With a heat pump that reaches 45% of the ideal, find the warmest water for which one unit of power still gives 3.5 units of heat.
+da: Det er −5 °C udenfor. Find med en varmepumpe, der når 45% af det ideelle, det varmeste vand, hvor én enhed strøm stadig giver 3.5 enheder varme.
+ar: في الخارج −5 °C. بمضخة حرارية تبلغ 45% من المثالي، جِد أدفأ ماء ما زالت وحدة كهرباء واحدة تعطي عنده 3.5 وحدة حرارة.
+
+en: Air outside
+da: Luft udenfor
+ar: الهواء في الخارج
+
+en: Water for the radiators
+da: Vand til radiatorerne
+ar: الماء للمشعّات
+
+en: Share of the ideal
+da: Andel af det ideelle
+ar: الحصة من المثالي
+
+en: With water of 60 °C the same machine would give only {0} units of heat. The lift decides: a house that stays warm with cooler water needs less power.
+da: Med vand på 60 °C ville den samme maskine kun give {0} enheder varme. Løftet afgør det: et hus, der holder sig varmt med køligere vand, bruger mindre strøm.
+ar: بماء عند 60 °C كانت الآلة نفسها ستعطي {0} وحدة حرارة فقط. والرفع هو الحاسم: منزل يبقى دافئًا بماء أبرد يحتاج إلى كهرباء أقل.
+
+en: Heat for each unit of power
+da: Varme for hver enhed strøm
+ar: الحرارة لكل وحدة كهرباء
+
+en: Lift
+da: Løft
+ar: الرفع
+
+en: Power for one kWh of heat
+da: Strøm til én kWh varme
+ar: الكهرباء لـ kWh واحد من الحرارة
+
+en: Water for the radiators (°C)
+da: Vand til radiatorerne (°C)
+ar: الماء للمشعّات (°C)
+
+en: Units of heat
+da: Enheder varme
+ar: وحدات حرارة
+
+en: Your heat pump
+da: Din varmepumpe
+ar: مضختك الحرارية
+
+en: Split water with less power
+da: Spalt vand med mindre strøm
+ar: فكّك الماء بكهرباء أقل
+
+en: PEM electrolyser
+da: PEM-elektrolysør
+ar: محلّل PEM الكهربائي
+
+en: Make hydrogen with less than 36 kWh of power for each kilogram, in a cell that needs no heat from outside.
+da: Lav brint med mindre end 36 kWh strøm for hvert kilogram, i en celle, der ikke har brug for varme udefra.
+ar: اصنع الهيدروجين بأقل من 36 kWh من الكهرباء لكل كيلوغرام، في خلية لا تحتاج إلى حرارة من الخارج.
+
+en: Temperature of the cell
+da: Cellens temperatur
+ar: درجة حرارة الخلية
+
+en: °C, water
+da: °C, vand
+ar: ‎°C، ماء
+
+en: °C, steam
+da: °C, damp
+ar: ‎°C، بخار
+
+en: Voltage of the cell
+da: Cellens spænding
+ar: جهد الخلية
+
+en: Only steam allows this. Its heat of evaporation, {0} kWh for each kilogram of hydrogen, comes from outside the cell: from a plant that makes ammonia or methanol, for example.
+da: Kun damp tillader dette. Dens fordampningsvarme, {0} kWh for hvert kilogram brint, kommer fra uden for cellen: for eksempel fra et anlæg, der laver ammoniak eller methanol.
+ar: البخار وحده يسمح بهذا. وحرارة تبخره، {0} kWh لكل كيلوغرام من الهيدروجين، تأتي من خارج الخلية: من محطة تصنع الأمونيا أو الميثانول، مثلًا.
+
+en: Power for a kilogram of hydrogen
+da: Strøm til et kilogram brint
+ar: الكهرباء لكيلوغرام من الهيدروجين
+
+en: no hydrogen: the voltage is too low
+da: ingen brint: spændingen er for lav
+ar: لا هيدروجين: الجهد أدنى من اللازم
+
+en: Share of the power in the hydrogen
+da: Andel af strømmen i brinten
+ar: حصة الكهرباء في الهيدروجين
+
+en: Heat given off
+da: Afgivet varme
+ar: الحرارة المنطلقة
+
+en: Heat needed from outside
+da: Varme, der kræves udefra
+ar: الحرارة اللازمة من الخارج
+
+en: Least and neutral voltage
+da: Mindste og neutral spænding
+ar: أقل جهد والجهد المحايد
+
+en: Voltage against the temperature
+da: Spænding mod temperaturen
+ar: الجهد مقابل درجة الحرارة
+
+en: Volts
+da: Volt
+ar: فولت
+
+en: {0} °C, water
+da: {0} °C, vand
+ar: {0} °C، ماء
+
+en: {0} °C, steam
+da: {0} °C, damp
+ar: {0} °C، بخار
+
+en: Neutral: no heat in or out
+da: Neutral: ingen varme ind eller ud
+ar: المحايد: لا حرارة داخلة ولا خارجة
+
+en: Least voltage
+da: Mindste spænding
+ar: أقل جهد
+
+en: Your cell
+da: Din celle
+ar: خليتك
+
+en: Press the balance
+da: Pres ligevægten
+ar: اضغط الاتزان
+
+en: Reach 30% ammonia in the gas at 400 °C or more, where the iron catalyst works.
+da: Nå 30% ammoniak i gassen ved 400 °C eller mere, hvor jernkatalysatoren virker.
+ar: ابلغ 30% أمونيا في الغاز عند 400 °C أو أكثر، حيث يعمل المحفّز الحديدي.
+
+en: Methanol from CO<1>2</1>
+da: Methanol fra CO<1>2</1>
+ar: الميثانول من CO<1>2</1>
+
+en: Share of ammonia in the gas
+da: Andel af ammoniak i gassen
+ar: حصة الأمونيا في الغاز
+
+en: Share of ammonia when all has come to rest
+da: Andel af ammoniak, når alt er faldet til ro
+ar: حصة الأمونيا حين يستقرّ كل شيء
+
+en: Share of ammonia in the gas (%)
+da: Andel af ammoniak i gassen (%)
+ar: حصة الأمونيا في الغاز (%)
+
+en: Share of methanol in the gas
+da: Andel af methanol i gassen
+ar: حصة الميثانول في الغاز
+
+en: Share of methanol when all has come to rest
+da: Andel af methanol, når alt er faldet til ro
+ar: حصة الميثانول حين يستقرّ كل شيء
+
+en: Share of methanol in the gas (%)
+da: Andel af methanol i gassen (%)
+ar: حصة الميثانول في الغاز (%)
+
+en: In a real plant only about 15% react in one pass, at 150 to 250 bar. The ammonia is cooled out and the rest goes round again.
+da: I et virkeligt anlæg reagerer kun omkring 15% i ét gennemløb, ved 150 til 250 bar. Ammoniakken køles ud, og resten går rundt igen.
+ar: في محطة حقيقية لا يتفاعل إلا نحو 15% في مرور واحد، عند 150 إلى 250 bar. وتُبرَّد الأمونيا فتخرج، والباقي يدور من جديد.
+
+en: Nitrogen that has reacted
+da: Kvælstof, der har reageret
+ar: النيتروجين الذي تفاعل
+
+en: CO<1>2</1> that became methanol
+da: CO<1>2</1>, der blev til methanol
+ar: CO<1>2</1> الذي صار ميثانولًا
+
+en: Your pressure
+da: Dit tryk
+ar: ضغطك
+
+en: CO2 out of thin air
+da: CO2 ud af den tynde luft
+ar: CO2 من الهواء الرقيق
+
+en: Least work of CO2 capture
+da: Mindste arbejde for CO2-fangst
+ar: أقل شغل لالتقاط CO2
+
+en: Take CO2 from the air, 0.04%, with less than 1,000 kWh for each tonne. How good must the machine be?
+da: Tag CO2 fra luften, 0.04%, med mindre end 1,000 kWh for hvert ton. Hvor god skal maskinen være?
+ar: خُذ CO2 من الهواء، 0.04%، بأقل من 1,000 kWh لكل طن. كم يجب أن تكون الآلة جيدة؟
+
+en: CO<1>2</1> in the gas
+da: CO<1>2</1> i gassen
+ar: CO<1>2</1> في الغاز
+
+en: Part of it that is taken out
+da: Den del af den, der tages ud
+ar: الجزء المأخوذ منه
+
+en: For so thin a gas House and others expect less than 5% of the ideal. Then it would be more than {0} kWh.
+da: For så tynd en gas forventer House m.fl. mindre end 5% af det ideelle. Så ville det være mere end {0} kWh.
+ar: لغاز بهذه الرقّة يتوقع House وآخرون أقل من 5% من المثالي. وعندئذ يكون أكثر من {0} kWh.
+
+en: Work of your machine
+da: Din maskines arbejde
+ar: شغل آلتك
+
+en: Least work
+da: Mindste arbejde
+ar: أقل شغل
+
+en: Gas to be moved
+da: Gas, der skal flyttes
+ar: الغاز الواجب تحريكه
+
+en: m³ for each tonne
+da: m³ for hvert ton
+ar: m³ لكل طن
+
+en: Work for each tonne of CO2 against its share in the gas
+da: Arbejde for hvert ton CO2 mod dens andel i gassen
+ar: الشغل لكل طن من CO2 مقابل حصته في الغاز
+
+en: Share of CO2 in the gas, logarithmic
+da: Andel af CO2 i gassen, logaritmisk
+ar: حصة CO2 في الغاز، لوغاريتمي
+
+en: Share of CO2 in the gas
+da: Andel af CO2 i gassen
+ar: حصة CO2 في الغاز
+
+en: kWh for each tonne, logarithmic
+da: kWh for hvert ton, logaritmisk
+ar: ‏kWh لكل طن، لوغاريتمي
+
+en: Your machine
+da: Din maskine
+ar: آلتك
+
+en: Beat the electrolyser with plasma
+da: Slå elektrolysøren med plasma
+ar: تغلّب على المحلّل الكهربائي بالبلازما
+
+en: Gliding arc in CO2
+da: Glidende lysbue i CO2
+ar: القوس المنزلق في CO2
+
+en: Make carbon monoxide with less power than an electrolyser of 70% needs together with the reverse shift reaction.
+da: Lav kulilte med mindre strøm, end en elektrolysør på 70% bruger sammen med den omvendte skiftreaktion.
+ar: اصنع أول أكسيد الكربون بكهرباء أقل مما يحتاجه محلّل كهربائي بكفاءة 70% مع تفاعل الانزياح العكسي.
+
+en: Kind of plasma, for the published results
+da: Type plasma, for de offentliggjorte resultater
+ar: نوع البلازما، للنتائج المنشورة
+
+en: CO<1>2</1> that is split in the plasma
+da: CO<1>2</1>, der spaltes i plasmaet
+ar: CO<1>2</1> الذي يُشطر في البلازما
+
+en: Energy that the gas takes up
+da: Energi, som gassen optager
+ar: الطاقة التي يأخذها الغاز
+
+en: eV for each molecule
+da: eV for hvert molekyle
+ar: eV لكل جزيء
+
+en: Efficiency of the electrolyser
+da: Elektrolysørens effektivitet
+ar: كفاءة المحلّل الكهربائي
+
+en: a gliding arc
+da: en glidende lysbue
+ar: قوس منزلق
+
+en: a dielectric barrier discharge
+da: en dielektrisk barriereudladning
+ar: تفريغ حاجز عازل
+
+en: In the chart none of the {0} published results with {1} lie above the line. They were measured at different pressures and flows.
+da: I diagrammet ligger ingen af de {0} offentliggjorte resultater med {1} over linjen. De blev målt ved forskellige tryk og gennemstrømninger.
+ar: في المخطط لا تقع أيٌّ من النتائج المنشورة الـ{0} باستخدام {1} فوق الخط. وقد قيست عند ضغوط وتدفقات مختلفة.
+
+en: In the chart 1 of the {0} published results with {1} lies above the line. They were measured at different pressures and flows.
+da: I diagrammet ligger 1 af de {0} offentliggjorte resultater med {1} over linjen. De blev målt ved forskellige tryk og gennemstrømninger.
+ar: في المخطط تقع 1 من النتائج المنشورة الـ{0} باستخدام {1} فوق الخط. وقد قيست عند ضغوط وتدفقات مختلفة.
+
+en: In the chart {0} of the {1} published results with {2} lie above the line. They were measured at different pressures and flows.
+da: I diagrammet ligger {0} af de {1} offentliggjorte resultater med {2} over linjen. De blev målt ved forskellige tryk og gennemstrømninger.
+ar: في المخطط تقع {0} من النتائج المنشورة الـ{1} باستخدام {2} فوق الخط. وقد قيست عند ضغوط وتدفقات مختلفة.
+
+en: Efficiency of the plasma
+da: Plasmaets effektivitet
+ar: كفاءة البلازما
+
+en: more than the energy that goes in: not possible
+da: mere end den energi, der går ind: ikke muligt
+ar: أكثر من الطاقة الداخلة: غير ممكن
+
+en: Power for a kilogram of CO
+da: Strøm til et kilogram CO
+ar: الكهرباء لكيلوغرام من CO
+
+en: Electrolyser and reverse shift
+da: Elektrolysør og omvendt skift
+ar: المحلّل الكهربائي والانزياح العكسي
+
+en: The plasma wins from
+da: Plasmaet vinder fra
+ar: البلازما تفوز ابتداءً من
+
+en: Published results and your plasma
+da: Offentliggjorte resultater og dit plasma
+ar: النتائج المنشورة والبلازما لديك
+
+en: CO2 that is split (%)
+da: CO2, der spaltes (%)
+ar: ‏CO2 الذي يُشطر (%)
+
+en: {0}% split
+da: {0}% spaltet
+ar: {0}% مشطور
+
+en: Your energy input
+da: Din energitilførsel
+ar: الطاقة التي تُدخلها
+
+en: The plasma wins above
+da: Plasmaet vinder herover
+ar: البلازما تفوز فوقه
+
+en: Published results with {0}, pure CO2
+da: Offentliggjorte resultater med {0}, ren CO2
+ar: نتائج منشورة باستخدام {0}، CO2 نقي
+
+en: Inputs of the experiment {0}
+da: Input til eksperimentet {0}
+ar: مدخلات التجربة {0}
+
+en: Task
+da: Opgave
+ar: المهمة
+
+en: {0}, the full calculator
+da: {0}, den fulde beregner
+ar: {0}، الحاسبة الكاملة
+
+en: Chart: {0}
+da: Diagram: {0}
+ar: مخطط: {0}
+
+en: All eight solved
+da: Alle otte løst
+ar: حُلّت الثماني كلها
+
+en: {0} of {1} solved
+da: {0} af {1} løst
+ar: حُلّ {0} من {1}
+
+in: desk.js
+en: microwaves
+da: mikrobølger
+ar: الميكروويف
+
+in: desk.js
+en: degrees
+da: grader
+ar: درجة

@@ -3886,6 +3886,10 @@ en: 7.5 mm, assumed
 da: 7.5 mm, antaget
 ar: 7.5 mm، مفترض
 
+en: M6, assumed
+da: M6, antaget
+ar: M6، مفترض
+
 en: Dielectric barrier
 da: Dielektrisk barriere
 ar: حاجز عازل
@@ -4389,3 +4393,11 @@ ar: شغّل النموذج المصحّح: دخول CO₂ إلى سائل أي�
 en: CO₂ into an ionic liquid
 da: CO₂ ind i en ionisk væske
 ar: دخول CO₂ إلى سائل أيوني
+
+en: M. Ramdin et al., “Electroreduction of CO2/CO to C2 Products: Process Modeling, Downstream Separation, System Integration, and Economic Analysis”, Industrial & Engineering Chemistry Research 60, 17862–17880 (2021), doi:10.1021/acs.iecr.1c03592
+da: M. Ramdin m.fl., “Electroreduction of CO2/CO to C2 Products: Process Modeling, Downstream Separation, System Integration, and Economic Analysis”, Industrial & Engineering Chemistry Research 60, 17862–17880 (2021), doi:10.1021/acs.iecr.1c03592
+ar: M. Ramdin وآخرون، “Electroreduction of CO2/CO to C2 Products: Process Modeling, Downstream Separation, System Integration, and Economic Analysis”، Industrial & Engineering Chemistry Research 60, 17862–17880 (2021)، doi:10.1021/acs.iecr.1c03592
+
+en: A 2D simulation of the charge distribution and the capacitance behaviour over time, with a time-dependent analysis over 100 seconds. The post describes its results as preliminary.
+da: En 2D-simulering af ladningsfordelingen og kapacitansens opførsel over tid, med en tidsafhængig analyse over 100 sekunder. Opslaget beskriver sine resultater som foreløbige.
+ar: محاكاة ثنائية الأبعاد لتوزيع الشحنة وسلوك السعة مع مرور الزمن، مع تحليل متغير مع الزمن على مدى 100 ثانية. يصف المنشور نتائجه بأنها أولية.

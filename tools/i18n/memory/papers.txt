@@ -88,7 +88,7 @@ ar: كيف يُحسب الحد
 
 en: The lines hold for CO2 + 3 H2 ⇌ CH₃OH + H2O alone, for ideal gases, 3 H2 per CO2 and the NASA polynomials of <1>McBride, Gordon and Reno (NASA TM-4513, 1993)</1>, as distributed with <2>Cantera</2>; carbon monoxide as a further product is not included. At 250 °C and 70 bar this gives 26.6%. <3>Cui and Kær (2019)</3> found 26% with a real-gas equation. A result that you add gets the limit for its own temperature, pressure and gas mixture from the same polynomials. A <4>public test</4> compares this limit with the equilibrium solver of Cantera 3.2.0 in 756 states: largest difference 2.4 · 10<5>−14</5> mol of methanol per mol of CO2 fed.
 da: Linjerne gælder for CO2 + 3 H2 ⇌ CH₃OH + H2O alene, for ideelle gasser, 3 H2 pr. CO2 og NASA-polynomierne fra <1>McBride, Gordon og Reno (NASA TM-4513, 1993)</1>, som de distribueres med <2>Cantera</2>; kulilte som yderligere produkt er ikke medregnet. Ved 250 °C og 70 bar giver det 26.6%. <3>Cui og Kær (2019)</3> fandt 26% med en ligning for virkelige gasser. Et resultat, som du tilføjer, får grænsen for sin egen temperatur, sit eget tryk og sin egen gasblanding fra de samme polynomier. En <4>offentlig test</4> sammenligner denne grænse med ligevægtsløseren i Cantera 3.2.0 i 756 tilstande: største forskel 2.4 · 10<5>−14</5> mol methanol pr. mol tilført CO2.
-ar: تصحّ الخطوط للتفاعل CO2 + 3 H2 ⇌ CH₃OH + H2O وحده، لغازات مثالية و3 H2 لكل CO2 وكثيرات حدود NASA من <1>McBride وGordon وReno (NASA TM-4513, 1993)</1>، كما تُوزَّع مع <2>Cantera</2>؛ ولا يدخل أول أكسيد الكربون بوصفه ناتجًا آخر. وعند 250 °C و70 bar يعطي ذلك 26.6%. ووجد <3>Cui وKær (2019)</3> 26% بمعادلة غاز حقيقي. والنتيجة التي تضيفها تُعطى الحدّ الخاص بدرجة حرارتها وضغطها وخليط غازها من كثيرات الحدود نفسها. ويقارن <4>اختبار عام</4> هذا الحد بحلّال الاتزان في Cantera 3.2.0 في 756 حالة: أكبر فرق 2.4 · 10<5>−14</5> mol من الميثانول لكل mol من CO2 المغذّى.
+ar: تصحّ الخطوط للتفاعل CO2 + 3 H2 ⇌ CH₃OH + H2O وحده، لغازات مثالية و3 H2 لكل CO2 وكثيرات حدود NASA من <1>McBride وGordon وReno (NASA TM-4513, 1993)</1>، كما تُوزَّع مع <2>Cantera</2>؛ ولا يدخل أول أكسيد الكربون بوصفه ناتجًا آخر. وعند 250 °C و70 bar يعطي ذلك 26.6%. ووجد <3>Cui وKær (2019)</3> ‏26% بمعادلة غاز حقيقي. والنتيجة التي تضيفها تُعطى الحدّ الخاص بدرجة حرارتها وضغطها وخليط غازها من كثيرات الحدود نفسها. ويقارن <4>اختبار عام</4> هذا الحد بحلّال الاتزان في Cantera 3.2.0 في 756 حالة: أكبر فرق 2.4 · 10<5>−14</5> mol من الميثانول لكل mol من CO2 المغذّى.
 
 en: What was left out
 da: Hvad der er udeladt
@@ -515,20 +515,20 @@ da: Databaser, data bag offentliggjorte figurer, vejr- og eldata og sammenlignin
 ar: قواعد بيانات، وبيانات وراء أشكال منشورة، وبيانات طقس وكهرباء، ومسائل معيارية. ويسمّي كل مدخل المالك والورقة التي تصف البيانات، وشروط الاستخدام حيث تذكرها صفحته.
 
 en: Published data as charts
-da: [@] Offentliggjorte data som diagrammer
-ar: [@] البيانات المنشورة في مخططات
+da: Offentliggjorte data som diagrammer
+ar: البيانات المنشورة في مخططات
 
 en: Title, author, journal or topic
-da: [@] Titel, forfatter, tidsskrift eller emne
-ar: [@] العنوان أو المؤلف أو المجلة أو الموضوع
+da: Titel, forfatter, tidsskrift eller emne
+ar: العنوان أو المؤلف أو المجلة أو الموضوع
 
 en: 250 key papers in 65 topics and 47 open datasets on plasma, hydrogen, CO2 capture and use, process design and energy, with charts of 2,100 published CO2 plasma and methanol catalyst results.
-da: [@] 250 nøgleartikler i 65 emner og 47 åbne datasæt om plasma, brint, fangst og brug af CO2, procesdesign og energi, med diagrammer over 2,100 offentliggjorte resultater for CO2-plasma og methanolkatalysatorer.
-ar: [@] 250 ورقة أساسية في 65 موضوعًا و47 مجموعة بيانات مفتوحة عن البلازما والهيدروجين واحتجاز CO2 واستخدامه وتصميم العمليات والطاقة، مع مخططات لعدد 2,100 نتيجة منشورة لبلازما CO2 ومحفّزات الميثانول.
+da: 250 nøgleartikler i 65 emner og 47 åbne datasæt om plasma, brint, fangst og brug af CO2, procesdesign og energi, med diagrammer over 2,100 offentliggjorte resultater for CO2-plasma og methanolkatalysatorer.
+ar: 250 ورقة أساسية في 65 موضوعًا و47 مجموعة بيانات مفتوحة عن البلازما والهيدروجين واحتجاز CO2 واستخدامه وتصميم العمليات والطاقة، مع مخططات لعدد 2,100 نتيجة منشورة لبلازما CO2 ومحفّزات الميثانول.
 
 en: Chart of published CO2 plasma results: energy efficiency against conversion
-da: [@] Diagram over offentliggjorte CO2-plasmaresultater: energieffektivitet mod omsætning
-ar: [@] مخطط لنتائج منشورة لبلازما CO2: كفاءة الطاقة مقابل التحويل
+da: Diagram over offentliggjorte CO2-plasmaresultater: energieffektivitet mod omsætning
+ar: مخطط لنتائج منشورة لبلازما CO2: كفاءة الطاقة مقابل التحويل
 
 in: charts.js
 en: result

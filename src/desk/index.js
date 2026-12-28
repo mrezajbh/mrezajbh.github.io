@@ -53,7 +53,7 @@ export const EXP = {
       const r = M.cell(v), xs = [...range(25, 95, 14), ...range(100, 850, 75)], runs = v.U > r.least;
       return {ok: runs && r.power < 36 && r.heat >= 0, won: `Only steam allows this. Its heat of evaporation, ${fix(M.EVAPORATION, 1)} kWh for each kilogram of hydrogen, comes from outside the cell: from a plant that makes ammonia or methanol, for example.`,
         tiles: [["Power for a kilogram of hydrogen", runs ? fix(r.power, 1) : "–", "kWh", runs ? "" : "no hydrogen: the voltage is too low"], ["Share of the power in the hydrogen", runs ? pc(r.share) : "–"], [r.heat >= 0 ? "Heat given off" : "Heat needed from outside", runs ? fix(Math.abs(r.heat), 1) : "–", "kWh/kg"], ["Least and neutral voltage", `${fix(r.least, 2)} / ${fix(r.neutral, 2)}`, "V"]],
-        chart: {name: "Voltage against the temperature", X: axis(0, 900, "Temperature (°C)", fix, 6), Y: axis(0.8, 2.2, "Volts", x => fix(x, 1), 7), xs, now: v.T, head: x => `${fix(x)} °C, ${x < 100 ? "water" : "steam"}`, dots: [[v.T, v.U, C]], gap: 100,
+        chart: {name: "Voltage against the temperature", X: axis(0, 900, "Temperature (°C)", fix, 6), Y: axis(0.8, 2.2, "Volts", x => fix(x, 1), 7), xs, now: v.T, head: x => (x < 100 ? `${fix(x)} °C, water` : `${fix(x)} °C, steam`), dots: [[v.T, v.U, C]], gap: 100,
           series: [["Neutral: no heat in or out", A, x => M.cell({T: x, U: 1}).neutral], ["Least voltage", B, x => M.cell({T: x, U: 1}).least]], extra: ["Your cell", C], show: y => fix(y, 2) + " V"}};
     }},
   balance: {title: "Press the balance", book: "ammonia", tool: ["tool-reaction-equilibrium.html", "Reaction equilibrium"],
@@ -61,10 +61,10 @@ export const EXP = {
     kinds: ["kind", "Reaction", [["nh3", "Ammonia"], ["meoh", "<span>Methanol from CO<sub>2</sub></span>"]], "nh3"],
     inputs: [{k: "T", l: "Temperature", min: 200, max: 600, step: 5, at: 500, f: x => [fix(x), "°C"]}, {k: "p", l: "Pressure", min: 1, max: 300, step: 1, at: 50, f: x => [fix(x), "bar"]}],
     run(v) {
-      const n = v.kind === "nh3", name = n ? "ammonia" : "methanol", xs = range(200, 600, 40), r = M.balance(v), bars = [50, 100, 200], q = ["var(--q1)", "var(--q2)", "var(--q3)"];
+      const n = v.kind === "nh3", T = n ? ["Share of ammonia in the gas", "Share of ammonia when all has come to rest", "Share of ammonia in the gas (%)"] : ["Share of methanol in the gas", "Share of methanol when all has come to rest", "Share of methanol in the gas (%)"], xs = range(200, 600, 40), r = M.balance(v), bars = [50, 100, 200], q = ["var(--q1)", "var(--q2)", "var(--q3)"];
       return {ok: n && v.T >= 400 && r.share >= 0.3, won: "In a real plant only about 15% react in one pass, at 150 to 250 bar. The ammonia is cooled out and the rest goes round again.",
-        tiles: [[`Share of ${name} in the gas`, pc(r.share, 1)], [n ? "Nitrogen that has reacted" : "CO<sub>2</sub> that became methanol", pc(r.used, 1)]],
-        chart: {name: `Share of ${name} when all has come to rest`, X: axis(200, 600, "Temperature (°C)", fix, 4), Y: axis(0, n ? 100 : 40, `Share of ${name} in the gas (%)`, fix, 4), xs, now: v.T, head: x => `${fix(x)} °C`, dots: [[v.T, 100 * r.share, C]],
+        tiles: [[T[0], pc(r.share, 1)], [n ? "Nitrogen that has reacted" : "CO<sub>2</sub> that became methanol", pc(r.used, 1)]],
+        chart: {name: T[1], X: axis(200, 600, "Temperature (°C)", fix, 4), Y: axis(0, n ? 100 : 40, T[2], fix, 4), xs, now: v.T, head: x => `${fix(x)} °C`, dots: [[v.T, 100 * r.share, C]],
           series: [...bars.map((p, i) => [`${p} bar`, q[i], x => 100 * M.balance({...v, T: x, p}).share]), ["Your pressure", C, x => 100 * M.balance({...v, T: x}).share, "6 4"]], show: y => fix(y, 1) + "%"}};
     }},
   air: {title: "CO2 out of thin air", book: "dac", tool: ["tool-co2-capture-minimum-work.html", "Least work of CO2 capture"],
@@ -74,7 +74,7 @@ export const EXP = {
       const o = {take: v.take / 100, good: v.good / 100}, r = M.air({...o, x: 10 ** v.x}), xs = range(-3.4, -0.4, 60).map(e => 10 ** e);
       return {ok: v.x <= -3.36 && r.real < 1000, won: `For so thin a gas House and others expect less than 5% of the ideal. Then it would be more than ${fix(r.least / 0.05)} kWh.`,
         tiles: [["Work of your machine", sig(r.real), "kWh/t"], ["Least work", sig(r.least), "kWh/t", `${sig(r.mol)} kJ/mol`], ["Gas to be moved", sig(r.gas, 2), "m³ for each tonne"]],
-        chart: {name: "Work for each tonne of CO2 against its share in the gas", X: {log: true, min: 10 ** -3.4, max: 10 ** -0.4, ticks: [0.001, 0.01, 0.1], name: "Share of CO2 in the gas, logarithmic", show: x => sig(100 * x, 1) + "%"}, Y: {log: true, min: 10, max: 10000, ticks: [10, 100, 1000, 10000], name: "kWh for each tonne, logarithmic", show: x => fix(x)}, xs, now: 10 ** v.x, head: x => `${sig(100 * x, 2)}% CO<sub>2</sub>`, dots: [[10 ** v.x, r.real, C]],
+        chart: {name: "Work for each tonne of CO2 against its share in the gas", X: {log: true, min: 10 ** -3.4, max: 10 ** -0.4, ticks: [0.001, 0.01, 0.1], name: "Share of CO2 in the gas, logarithmic", plain: "Share of CO2 in the gas", show: x => sig(100 * x, 1) + "%"}, Y: {log: true, min: 10, max: 10000, ticks: [10, 100, 1000, 10000], name: "kWh for each tonne, logarithmic", show: x => fix(x)}, left: 50, xs, now: 10 ** v.x, head: x => `${sig(100 * x, 2)}% CO<sub>2</sub>`, dots: [[10 ** v.x, r.real, C]],
           series: [["Least work", A, x => M.air({...o, x}).least], ["Your machine", C, x => M.air({...o, x}).real]], show: y => sig(y) + " kWh"}};
     }},
   plasma: {title: "Beat the electrolyser with plasma", book: "plasma", tool: ["tool-gliding-arc-co2.html", "Gliding arc in CO2"],
@@ -83,7 +83,7 @@ export const EXP = {
     inputs: [{k: "X", l: "CO<sub>2</sub> that is split in the plasma", min: 1, max: 90, step: 1, at: 10, f: x => [fix(x), "%"]}, {k: "sei", l: "Energy that the gas takes up", min: 0.1, max: 6, step: 0.05, at: 1, f: x => [fix(x, 2), "eV for each molecule"]}, {k: "el", l: "Efficiency of the electrolyser", min: 50, max: 90, step: 1, at: 65, f: x => [fix(x), "%"]}],
     run(v) {
       const r = M.plasma({X: v.X / 100, sei: v.sei, el: v.el / 100}), xs = range(0, 100, 50), real = r.eta <= 1, line = x => 100 * M.plasma({X: Math.max(1e-9, x / 100), sei: v.sei, el: v.el / 100}).eta, points = PUBLISHED[v.kind], name = {gda: "a gliding arc", mw: "microwaves", dbd: "a dielectric barrier discharge"}[v.kind], over = points.filter(q => q[1] > 100 * r.even).length;
-      return {ok: real && v.el >= 70 && r.own < r.other, won: `In the chart ${over ? `${over} of the ${points.length}` : `none of the ${points.length}`} published results with ${name} ${over === 1 ? "lies" : "lie"} above the line. They were measured at different pressures and flows.`,
+      return {ok: real && v.el >= 70 && r.own < r.other, won: over === 0 ? `In the chart none of the ${points.length} published results with ${name} lie above the line. They were measured at different pressures and flows.` : over === 1 ? `In the chart 1 of the ${points.length} published results with ${name} lies above the line. They were measured at different pressures and flows.` : `In the chart ${over} of the ${points.length} published results with ${name} lie above the line. They were measured at different pressures and flows.`,
         tiles: [["Efficiency of the plasma", real ? pc(r.eta, 1) : "–", "", real ? "" : "more than the energy that goes in: not possible"], ["Power for a kilogram of CO", real ? fix(r.own, 1) : "–", "kWh"], ["Electrolyser and reverse shift", fix(r.other, 1), "kWh/kg"], ["The plasma wins from", pc(r.even, 1)]],
         chart: {name: "Published results and your plasma", X: axis(0, 100, "CO2 that is split (%)", fix, 5), Y: axis(0, 100, "Energy efficiency (%)", fix, 5), xs, now: v.X, head: x => `${fix(x)}% split`, dots: [...points.map(q => [q[0], q[1], A, true]), ...(real ? [[v.X, 100 * r.eta, C]] : [])],
           series: [["Your energy input", C, x => (line(x) <= 100 ? line(x) : NaN)], ["The plasma wins above", INK, () => 100 * r.even, "6 4"]], marks: [[`Published results with ${name}, pure CO2`, A]], show: y => fix(y, 1) + "%"}};
@@ -112,7 +112,7 @@ ${links ? `<p class="dk-l"><a href="game-book.html#${E.book}"${t}>How it works</
     $(".tl-k").innerHTML = tiles(r.tiles); $("figcaption b").innerHTML = chemH(c.name);
     $(".b-lg").innerHTML = [...L.map(l => [l.name, l.c, l.dash]), ...(c.extra ? [[...c.extra, "o"]] : []), ...(c.marks || []).map(m => [...m, "h"])].map(([name, col, kind]) => `<li><i style="--c:${col}"${kind === "o" ? ' class="dk-o"' : kind === "h" ? ' class="dk-o h"' : kind ? ' class="dk-d"' : ""}></i><span>${chemH(name)}</span></li>`).join("");
     const step = Math.max(1, Math.round(c.xs.length / 14)), rows = c.xs.map((x, i) => [x, i]).filter(([, i]) => i % step === 0 || i === c.xs.length - 1);
-    $(".tw").innerHTML = table(chemH(c.name), [chemH(c.X.name.replace(", logarithmic", "")), ...L.map(l => chemH(l.name))], rows.map(([x, i]) => [c.head(x), ...L.map(l => (Number.isFinite(l.y[i]) ? c.show(l.y[i]) : "–"))]), "", true);
+    $(".tw").innerHTML = table(chemH(c.name), [chemH(c.X.plain || c.X.name), ...L.map(l => chemH(l.name))], rows.map(([x, i]) => [c.head(x), ...L.map(l => (Number.isFinite(l.y[i]) ? c.show(l.y[i]) : "–"))]), "", true);
     $(".dk-more").innerHTML = r.more || "";
     const won = $(".dk-win");
     if (r.ok) { if (!ever) { ever = true; try { localStorage.setItem(KEY, JSON.stringify({...solved(), [id]: 1})); } catch {} el.dispatchEvent(new CustomEvent("desk:solved", {bubbles: true, detail: id})); } won.innerHTML = `<p>${sign}<span><b>Solved.</b> ${chemH(nb(r.won))}</span></p>`; } else if (won.innerHTML) won.innerHTML = "";
@@ -121,7 +121,8 @@ ${links ? `<p class="dk-l"><a href="game-book.html#${E.book}"${t}>How it works</
   }
   function make({small}) {
     const c = r.chart, L = r.lines;
-    return {H: small ? 280 : 310, X: {...c.X, name: chem(c.X.name)}, Y: {...c.Y, name: chem(c.Y.name)}, now: c.now, xs: c.xs, head: i => c.head(c.xs[i]), dots: c.dots,
+    // left: room for a long number at the scale on a phone ("10,000")
+    return {H: small ? 280 : 310, ...(small && c.left ? {left: c.left} : {}), X: {...c.X, name: chem(c.X.name)}, Y: {...c.Y, name: chem(c.Y.name)}, now: c.now, xs: c.xs, head: i => c.head(c.xs[i]), dots: c.dots,
       series: L.flatMap(l => { const d = c.xs.map((x, i) => [x, l.y[i]]); return c.gap ? [d.filter(p => p[0] < c.gap), d.filter(p => p[0] >= c.gap)].map(p => ({name: l.name, c: l.c, dash: l.dash, d: p})) : [{name: l.name, c: l.c, dash: l.dash, d}]; }),
       at: i => L.map(l => [chemH(l.name), Number.isFinite(l.y[i]) ? c.show(l.y[i]) : null, l.c, l.y[i]])};
   }

@@ -72,7 +72,8 @@ test("languages: a translation keeps the numbers and the tags of its text", () =
   let n = 0; for (const f of fs.readdirSync(at("tools/i18n/memory"))) for (const block of read("tools/i18n/memory/" + f).split(/\n\s*\n/)) {
     const row = l => new RegExp(`^${l}: (.*)$`, "m").exec(block)?.[1], en = row("en"); if (en == null) continue; n++;
     for (const lang of langs) { const t = row(lang); assert.ok(t, `${f}: no ${lang} for ${en.slice(0, 90)}`); if (t === "=" || free.has(en)) continue;
-      if (numbers(forms(t)) !== numbers(forms(en))) bad.push(`${lang} numbers: ${en.slice(0, 90)}`); if (tags(t) !== tags(en)) bad.push(`${lang} tags: ${en.slice(0, 90)}`); }
+      if (numbers(forms(t)) !== numbers(forms(en))) bad.push(`${lang} numbers: ${en.slice(0, 90)}`); if (tags(t) !== tags(en)) bad.push(`${lang} tags: ${en.slice(0, 90)}`);
+      if (t.includes("[@]") && !en.includes("[@]")) bad.push(`${lang} holds the mark of a helper program: ${en.slice(0, 90)}`); }   // the list of texts marks those of attributes with [@]; the mark once went into eight translations
   }
   assert.ok(n > 2500, `only ${n} texts`);
   assert.deepEqual(bad, []);
@@ -95,6 +96,22 @@ test("languages: numbers are written as the readers write them", () => {
   assert.equal(isolate("على الأكثر €40 مضروبًا في الخطر"), "على الأكثر \u2068€40\u2069 مضروبًا في الخطر");
   assert.equal(isolate("أعطِ €{0}"), "أعطِ \u2068€{0}\u2069");
   assert.equal(isolate("{0} مليار €"), "{0} مليار €");
+  // a point between two values is a product: the sum by hand stays one piece from left to right. A point between two entries keeps its mark
+  assert.equal(isolate("يحمل 1,000 · 9.81 · 1 · 3 = 29.4 kW."), "يحمل \u20681,000 · 9.81 · 1 · 3 = 29.4 kW\u2069.");
+  assert.equal(isolate("في 20 سنة: 1.13 · (0.25 · 0.8 − 3.75 · 0.2) = −0.62. وهذا"), "في 20 سنة: \u20681.13 · (0.25 · 0.8 − 3.75 · 0.2) = −0.62\u2069. وهذا");
+  assert.equal(isolate("يحمل ½ · 1.225 · 7,854 · 8³ = 2.46 MW."), "يحمل \u2068½ · 1.225 · 7,854 · 8³ = 2.46 MW\u2069.");
+  assert.equal(isolate("حيث v = Q / (6 · π · 0.8² mm²)، للغاز"), "حيث v = Q / (6 · π · 0.8² mm²)، للغاز");
+  assert.equal(isolate("المصدر 2023 · Applied Energy"), "المصدر 2023 · \u200fApplied Energy");
+  // a value after a piece that was kept together is kept together too: "25 °C: 1.23 V" must not read "V 1.23"
+  assert.equal(isolate("ماء عند 25 °C: 1.23 V و1.48 V."), "ماء عند \u206825 °C\u2069: \u20681.23 V\u2069 و\u20681.48 V\u2069.");
+  // a remark in brackets after a value stays outside the piece, also when a comma stands in it
+  assert.equal(isolate("هورنس ريف، 160 MW (<1>Wind Energy, The Facts</1>)."), "هورنس ريف،\u200f \u2068160 MW\u2069 (<1>Wind Energy, The Facts</1>).");
+  // a number that opens an Arabic phrase after a Latin name and a colon would be drawn as the end of the Latin words: a mark sets it free. The pages of a citation stay with it
+  assert.equal(isolate("وصفه Francke وRudolph وMiessner (2003): 18 حاجزًا"), "وصفه Francke وRudolph وMiessner (2003): \u200f18 حاجزًا");
+  assert.equal(isolate("C. Smith and L. Torrente-Murciano, <1>Energy & Environmental Science 13</1> (2020) 331–344: 15% أمونيا"), "C. Smith and L. Torrente-Murciano, <1>Energy & Environmental Science 13</1> (2020) 331–344: \u200f15% أمونيا");
+  assert.equal(isolate("J. Electrochem. Soc. 142 (1995) 9–15. استُخدمت في: حد"), "J. Electrochem. Soc. 142 (1995) 9–15. استُخدمت في: حد");
+  assert.equal(isolate("معيار ccs-98: "), "معيار ccs-98:\u200f ");
+  assert.equal(isolate("المصدر: "), "المصدر: ");
   // after Arabic words a browser shows "(826 mm²)" as "(mm² 826)": the value inside is kept together and the bracket stays outside
   assert.equal(isolate("حجم الرقاقة (826 mm²)، والمعالجات"), "حجم الرقاقة (\u2068826 mm²\u2069)، والمعالجات");
   assert.equal(isolate("المجال لكل جزيء (1 Td = 10<5>−21</5> V m²)"), "المجال لكل جزيء (\u20681 Td = 10<5>−21</5> V m²\u2069)");

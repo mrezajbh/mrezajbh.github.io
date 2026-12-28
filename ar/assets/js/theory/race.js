@@ -24,7 +24,7 @@ const SUM={
   efuel:m=>`من CO<sub>2</sub> والماء: ⁨706.4 kJ/mol ÷ 32.04 g/mol = ${$D(num(m.limit,1))} kWh/kg⁩. وشغل التقاط CO<sub>2</sub> غير محسوب فيه.`,
   dac:m=>`أقل شغل للفرز: R T ln(1/x) مع x = ${$D(num(100*AIR,2))}% من CO<sub>2</sub> يعطي ⁨19.4 kJ/mol⁩، أي ⁨${$D(num(m.limit))} kWh⁩ للطن.`,
   pyro:m=>`طاقة Gibbs للميثان: ⁨50.5 kJ⁩ لكل ⁨2 mol⁩ من الهيدروجين، أي ⁨${$D(num(m.limit,1))} kWh/kg⁩. البلازما تسخّن الغاز كله، وتلك الحرارة لا تُستعمل ثانية.`,
-  split:m=>`طاقة Gibbs لـ CO<sub>2</sub>: 257.2 kJ/mol ÷ 28.01 g/mol = ${$D(num(m.limit,2))} kWh/kg من CO. والباقي يسخّن الغاز، أو يحترق CO عائدًا إلى CO<sub>2</sub>.`,
+  split:m=>`طاقة Gibbs لـ CO<sub>2</sub>: ‏⁨257.2 kJ/mol ÷ 28.01 g/mol = ${$D(num(m.limit,2))} kWh/kg⁩ من CO. والباقي يسخّن الغاز، أو يحترق CO عائدًا إلى CO<sub>2</sub>.`,
   arc:m=>`طاقة Gibbs لأكسيد النيتريك: ⁨87.6 kJ/mol ÷ 14.007 g/mol = ${$D(num(m.limit,1))} kWh⁩ لكل kg من النيتروجين. القوس يسخّن الهواء كله، ولا يحترق منه إلا نسبة مئوية قليلة.`};
 
 // told(year, open machine): the page writes both into its address

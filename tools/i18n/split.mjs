@@ -110,10 +110,12 @@ export function isolate(s) {
     const t = s.replace(/<\/?\d+\/?>/g, "").trim(); if (/\p{L}/u.test(t.replace(/\{\d+\}/g, ""))) return /^[\p{L}\d]+(?:[ -][\p{L}]+)*$/u.test(t) && !/^\d/.test(t) ? s : s.replace(/^(\s*)([\s\S]*?)(\s*)$/, "$1\u2066$2\u2069$3");
     if (!/[\d}]/.test(s)) return s;
   }
-  let out = "", at = 0, last = "";                                 // last: the last letter before, Arabic (r) or another one (l)
+  let out = "", at = 0, last = "", next = false;                                 // last: the last letter before, Arabic (r) or another one (l)
   const RUN = /(?:<\/?\d+\/?>|[^\u0600-\u06ff\u2068\u2069\n])+/g, letters = t => { for (const c of t.replace(/<\/?\d+\/?>|\{\d+\}/g, "")) if (/\p{L}/u.test(c)) last = /[\u0600-\u06ff]/.test(c) ? "r" : "l"; };
-  for (const m of s.matchAll(RUN)) { letters(s.slice(at, m.index)); if (/[،؛؟]/.test(s[m.index - 1] || "")) last = "r"; out += s.slice(at, m.index) + lead(m[0]); at = m.index + m[0].length; }
-  return (out + s.slice(at)).replace(/([،؛])(?= ?(?:<\d+>)*[\dA-Za-zΑ-ω{\u2068])/g, "$1" + RLM);
+  for (const m of s.matchAll(RUN)) { letters(s.slice(at, m.index)); if (/[،؛؟]/.test(s[m.index - 1] || "")) last = "r"; next = /[\u0600-\u06ff]/.test(s[m.index + m[0].length] || ""); out += s.slice(at, m.index) + lead(m[0]); at = m.index + m[0].length; }
+  letters(s.slice(at));
+  // a label that ends with a Latin name and a colon ("معيار ccs-98: "): what follows it in the page would be drawn as the end of the Latin words. A mark after the colon sets it free
+  return (out + s.slice(at)).replace(/([،؛])(?= ?(?:<\d+>)*[\dA-Za-zΑ-ω{\u2068])/g, "$1" + RLM).replace(/:((?:<\/\d+>)*\s*)$/, (m, e) => last === "l" ? ":" + RLM + e : m);
   function lead(run) {                                           // after Arabic words, a unit or a name that begins with a bracket or a sign is turned round by the browser: "(°C)" reads "(C°)", "[EpIm]Br" reads "Br[EpIm]". It becomes one piece from left to right
     const g = last !== "l" && /^((?:[\s.,:;!?]|<\d+>)*)(?:([(\[])([^()\[\]<>]*)([)\]])([\p{L}\d]*)|(°[CFK])(?![\p{L}\d]))/u.exec(run); if (!g) return parts(run);
     const piece = g[6] || ((g[2] === "(") === (g[4] === ")") && (g[5] || /^[^\p{L}\d\s]/u.test(g[3])) && /[A-Za-zΑ-ω]/.test(g[3] + g[5]) ? g[2] + g[3] + g[4] + g[5] : "");
@@ -121,7 +123,9 @@ export function isolate(s) {
     const rest = run.slice(g[0].length); return g[1] + LRI + piece + PDI + (rest ? parts(rest) : "");
   }
   function parts(run) {                                          // a run without Arabic letters: cut at the marks between sentences and entries
-    return run.split(/((?:\. |, (?!\d|[±−+]\d)| \((?=[^)]*$)|: | – | ← | · (?!10(?:[⁻⁺⁰-⁹]|<\d+>[−+-]?\d)))+)/).map((x, i) => { if (i % 2) return x.replace(" · ", " · " + RLM); const r = one(x); letters(x); return r; }).join("");
+    // a number that opens an Arabic phrase after a name and a colon ("Miessner (2003): 18 حاجزًا") would be drawn as the end of the Latin words, away from its phrase: a mark sets it free
+    // a point between two values is a product ("24 · 2,906 / 1,000 = 69.7"), not a mark between entries: the sum stays one piece
+    return run.split(/((?:\. |, (?!\d|[±−+]\d)| \((?=[^)]*$)|: | – | ← | · (?!10(?:[⁻⁺⁰-⁹]|<\d+>[−+-]?\d))(?!(?<=(?:[\d)½²³]|[(\/=·−+>] ?[A-Za-zΑ-ω])(?:<\/\d+>)* · )(?:<\d+>)*(?:\d|[(√]|ln\b|[A-Za-zΑ-ω](?=<\/\d+>|\s*[\/=·)]))))+)/).map((x, i, all) => { if (i % 2) { if (next && i === all.length - 2 && last === "l" && /: $/.test(x) && /^(?:<\d+>)*\d/.test(all[i + 1])) { last = "r"; return x + RLM; } return x.replace(" · ", " · " + RLM); } const r = one(x); letters(r === x ? x : r.slice(r.lastIndexOf(PDI) + 1)); return r; }).join("");   // letters inside a piece of its own do not carry their direction on
   }
   function one(x) {
     const br = last !== "l" && new RegExp(`^((?:\\s|<\\d+>(?=\\s))*)\\((?=(?:<\\d+>)*(?:${SIGN} ?)?[€$£]?\\d)`).exec(x);   // a bracket that opens with a number, after Arabic words: the browser would show "(826 mm²)" as "(mm² 826)"
@@ -133,10 +137,12 @@ export function isolate(s) {
     }
     let head = new RegExp(`^(?:\\s|\\((?=[^)]*$)|<\\d+>(?=\\s))*`).exec(x)[0], t = x.slice(head.length), rest = "";
     const op = last && /^[−+–—×=\/-] /.exec(t); if (op) { head += op[0]; t = t.slice(2); }                       // a sign between two values, not the sign of a number
-    if (!new RegExp(`^(?:<\\d+>)*(?:${SIGN} ?)?[€$£]?(?:\\d|\\{\\d+\\})`).test(t) || TAG.test(t) && /^(?:<\d+>)*$/.test(t)) return x;   // "€40" is one piece too: after Arabic words the browser would put the sign behind the number
+    if (!new RegExp(`^(?:<\\d+>)*(?:${SIGN} ?)?[€$£]?(?:[\\d½¼¾]|\\{\\d+\\})`).test(t) || TAG.test(t) && /^(?:<\d+>)*$/.test(t)) return x;   // "€40" is one piece too: after Arabic words the browser would put the sign behind the number
     const open = () => (t.match(/<\d+>/g) || []).length - (t.match(/<\/\d+>/g) || []).length, more = c => (t.match(/\(/g) || []).length < (t.match(/\)/g) || []).length;
     for (let q; (q = /[\s.,:·…]$|\s[−+–—×=\/→←↑↓-]$/.exec(t)) || open() < 0 && (q = /<\/\d+>$/.exec(t)) || open() > 0 && (q = /<\d+>$/.exec(t)) || more() && (q = /\)$/.exec(t));) { rest = q[0] + rest; t = t.slice(0, -q[0].length); }
-    if (last === "l" || !t || open() || /^(?:\d[\d.,]*|\{\d+\})[%٪]?$/.test(t.replace(/<\/?\d+\/?>/g, ""))) return x;
+    // a bracket that opens here and closes in a later part ("160 MW (Wind Energy, The Facts)"): the value before it is the piece, the remark stays outside
+    if (last !== "l" && (open() > 0 || (t.match(/\(/g) || []).length > (t.match(/\)/g) || []).length)) { const i = t.lastIndexOf(" ("); if (i > 0) { rest = t.slice(i) + rest; t = t.slice(0, i); } }
+    if (last === "l" || !t || open() || /^(?:\d[\d.,]*|[½¼¾]|\{\d+\})[%٪]?$/.test(t.replace(/<\/?\d+\/?>/g, ""))) return x;
     return head + FSI + t + PDI + rest;
   }
 }

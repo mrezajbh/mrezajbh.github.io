@@ -114,7 +114,7 @@ export function chamber(box,data,cross,{gas:first="air",at=60,told=()=>{}}={}){
   for(const b of box.querySelectorAll(".th-task button"))b.onclick=()=>{const t=TASKS.find(t=>t.id===b.parentNode.dataset.t);set(t.gas,td,true);$(".th-win",box).scrollIntoView({block:"center",behavior:still()?"auto":"smooth"})};
   rg.oninput=()=>set(gk,toTd(+rg.value));rg.onchange=()=>set(gk,toTd(+rg.value),true);
   $("[data-c=share]",box).addEventListener("click",e=>{const s=$("[data-c=share] svg",box);if(!s||!s.contains(e.target))return;const r=s.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*W;if(x<x0-4||x>wide()+4)return;set(gk,Math.min(TOP,Math.max(LOW,+(T0*10**((x-x0)/(wide()-x0)*lg(T1/T0))).toPrecision(3))),true)});
-  const stop=$(".th-stop",box);stop.onclick=()=>{run=!run;stop.setAttribute("aria-pressed",!run);stop.setAttribute("aria-label",run?"Stop billedet":"Lad billedet køre");go()};
+  const stop=$(".th-stop",box);stop.onclick=()=>{run=!run;stop.setAttribute("aria-pressed",!run);stop.setAttribute("aria-label",$Z(run?"Stop billedet":"Lad billedet køre"));go()};
 
   // ---------- the clock: only while the window is in view
   const calm=()=>{if(!view)return;view.E=[];view.hits=[];view.now=0;for(let i=0;i<FLY;i++)view.E.push(view.fresh(Math.random()*view.w,Math.random()*HIGH,res.mean));for(let i=0;i<60;i++)view.move(.012);view.draw()};   // with less motion: the paths of a moment, standing still

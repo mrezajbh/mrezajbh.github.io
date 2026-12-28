@@ -209,8 +209,8 @@ function output(el,by){
  const sets={year:years.map(y=>[y,items.filter(i=>i.y===y)]),
   theme:order.filter(t=>items.some(i=>i.t===t)).map(t=>[SHORT[t],items.filter(i=>i.t===t),t]),
   kind:Object.keys(KIND).map(k=>[KIND[k][1],items.filter(i=>i.k===k).sort((a,b)=>order.indexOf(a.t)-order.indexOf(b.t)||(a.d<b.d?-1:1))])};
- items.forEach((i,n)=>{const j=listedIn(i.u),K=PICS[FACE[i.t]]||[],a=document.createElement("a");i.id=picOf(i.u);i.el=a;a.className="wt"+(i.id?"":" tx");a.dataset.i=n;a.tabIndex=-1;a.setAttribute("aria-label",`${KIND[i.k][0]}, ${i.y}: ${i.n}`);a.href=j?`project-${j.id}.html`:i.u;
-  a.innerHTML=`${i.id?pjT(i.id,{soon:true}):`<span>${$D(e(i.s))}</span>`}<i class="m ${i.k}"></i>`;if(!i.id)a.style.cssText=`--k0:${K[0]};--k1:${K[1]};--k2:${K[2]}`});
+ items.forEach((i,n)=>{const j=listedIn(i.u),K=PICS[FACE[i.t]]||[],a=document.createElement("a");i.id=picOf(i.u);i.el=a;a.className="wt"+(i.id?"":" tx");a.dataset.i=n;a.tabIndex=-1;a.setAttribute("aria-label",`${$D(KIND[i.k][0])}, ${$D(i.y)}: ${$D(i.n)}`);a.href=j?`project-${j.id}.html`:i.u;
+  a.innerHTML=`${i.id?$D(pjT(i.id,{soon:true})):`<span>${$D(e(i.s))}</span>`}<i class="m ${i.k}"></i>`;if(!i.id)a.style.cssText=`--k0:${K[0]};--k1:${K[1]};--k2:${K[2]}`});
  const top=Math.max(...sets.year.map(g=>g[1].length)),wall=document.createElement("div");wall.className="wall";
  const put=k=>{wall.style.cssText=`--n:${sets[k].length};--r1:${top};--r2:${Math.ceil(top/2)}`;
   wall.replaceChildren(...[...sets[k].map(([l,list,t])=>{const g=document.createElement("div");g.className="g"+(list.length?"":" nil");g.innerHTML=`<b>${$D(list.length)}</b><div class="st"></div><span class="wl">${t?`<i style="background:${col(t)}"></i>`:""}${$D(e(l))}</span>`;g.children[1].append(...[...list.map(i=>i.el)].map(v=>$D(v)));return g})].map(v=>$D(v)));formulas(wall)};
@@ -221,7 +221,7 @@ function output(el,by){
   regroup(items.map(i=>i.el),()=>put(b.dataset.by),{time:680,lag:7})});
  // the item under the pointer
  el.addEventListener("pointerover",ev=>{const a=ev.target.closest(".wt");if(!a||ev.pointerType!=="mouse"){card.hidden=true;return}const i=items[a.dataset.i];
-  card.innerHTML=`${i.id?pjT(i.id,{soon:true}):""}<p>${$D(e(KIND[i.k][0]))} · ‏${$D(e(i.k==="cd"?fmt(i.d):i.y))}</p><h3>${$D(whole(e(i.n)))}</h3>${i.k==="art"?`<p><i>${$D(e(i.s))}</i></p>`:(i.k==="cd"?`<p>${$D(e(i.s))}</p>`:"")}`;formulas(card);card.hidden=false;
+  card.innerHTML=`${i.id?$D(pjT(i.id,{soon:true})):""}<p>${$D(e(KIND[i.k][0]))} · ‏${$D(e(i.k==="cd"?fmt(i.d):i.y))}</p><h3>${$D(whole(e(i.n)))}</h3>${i.k==="art"?`<p><i>${$D(e(i.s))}</i></p>`:(i.k==="cd"?`<p>${$D(e(i.s))}</p>`:"")}`;formulas(card);card.hidden=false;
   const r=a.getBoundingClientRect(),b=el.getBoundingClientRect(),w=card.offsetWidth,h=card.offsetHeight,x=r.right-b.left+12;card.style.left=(x+w<=b.width?x:r.left-b.left-w-12)+"px";card.style.top=Math.max(0,Math.min(b.height-h,r.top-b.top+r.height/2-h/2))+"px"});
  el.addEventListener("pointerleave",()=>{card.hidden=true});
  return items.length;
@@ -277,11 +277,11 @@ function wireFlow(){
 }
 const CALC={
  planar:{title:"حاسبة الجريان والطاقة",
-  note:"تستخدم العلاقات الواردة في ملاحظات تصميم المراجعة B: متوسط سرعة الغاز البارد v = Q / A (الاستمرارية) ومدخول الطاقة النوعي SEI = 60 · ‏P / Q (بوحدة J/L، وP بوحدة W، وQ بوحدة L/min). عند ⁨1 L/min⁩ تعطي ⁨100 W⁩ قيمة ⁨6 kJ/L⁩. هذه أمثلة حسابية وليست إعدادات تشغيل مقترحة.",
+  note:"تستخدم العلاقات الواردة في ملاحظات تصميم المراجعة B: متوسط سرعة الغاز البارد v = Q / A (الاستمرارية) ومدخول الطاقة النوعي SEI = 60 · P / Q (بوحدة J/L، وP بوحدة W، وQ بوحدة L/min). عند ⁨1 L/min⁩ تعطي ⁨100 W⁩ قيمة ⁨6 kJ/L⁩. هذه أمثلة حسابية وليست إعدادات تشغيل مقترحة.",
   inputs:[["q","تدفق الغاز Q","L/min",0.2,5,0.1,1],["p","قدرة التفريغ P","W",10,500,10,100]],
   out:v=>[["شق التغذية ⁨3 × 3 mm⁩",(v.q/(0.06*9)).toFixed(2),"m/s"],["العنق ⁨3.5 × 3 mm⁩",(v.q/(0.06*10.5)).toFixed(2),"m/s"],["ثقوب التبريد المفاجئ ⁨3 × Ø2 mm⁩",(v.q/(0.06*3*Math.PI)).toFixed(2),"m/s"],["زمن بقاء الغاز البارد في الثقوب (⁨0.283 mL⁩)",(0.283*60/v.q).toFixed(1),"ms"],["SEI",(60*v.p/v.q/1000).toFixed(2),"kJ/L"]]},
  vortex:{title:"حاسبة سرعة النفث",
-  note:"متوسط سرعة الدخول للنفثات المماسية الست بقطر Ø1.60 mm، حيث v = Q / (6 · ‏π · ‏0.8² mm²)، للغاز البارد عند التدفق المذكور. استخدمت الدراسة الأصلية ⁨10–22 Ln/min⁩؛ وعند ⁨1 L/min⁩ تبلغ النفثات نحو عُشر سرعة ⁨10 L/min⁩.",
+  note:"متوسط سرعة الدخول للنفثات المماسية الست بقطر Ø1.60 mm، حيث v = Q / (6 · π · 0.8² mm²)، للغاز البارد عند التدفق المذكور. استخدمت الدراسة الأصلية ⁨10–22 Ln/min⁩؛ وعند ⁨1 L/min⁩ تبلغ النفثات نحو عُشر سرعة ⁨10 L/min⁩.",
   inputs:[["q","تدفق الغاز Q","L/min",0.5,25,0.5,10]],
   out:v=>[["متوسط سرعة النفث",(v.q/(0.06*6*Math.PI*0.64)).toFixed(1),"m/s"],["ثقب المخرج Ø7.08 mm",(v.q/(0.06*Math.PI*3.54*3.54)).toFixed(2),"m/s"],["النسبة إلى ⁨10 L/min⁩",(v.q/10).toFixed(2),"×"]]}
 };
@@ -348,7 +348,7 @@ const R={
   if(p&&!sid){location.replace(`project-${encodeURIComponent(p.id)}.html`);return}
   if(!p){$("#pd").innerHTML=`<div class="page-hd"><div class="wrap"><h1>المشروع غير موجود</h1><p class="lede"><a href="projects.html">عرض كل المشاريع</a></p></div></div>`;return}
   document.title=`⁦${$D(p.title)} · Mohammadreza Jahanbakhsh⁩`;
-  document.querySelector('meta[name=description]')?.setAttribute("content",p.summary);
+  document.querySelector('meta[name=description]')?.setAttribute("content",$D(p.summary));
   const prev=projects[(i-1+projects.length)%projects.length],next=projects[(i+1)%projects.length];
   const dz=DESIGNS.find(x=>x.project===p.id);
   const K=PICS[p.id]||[],own=dz||p.id==="multilayer-dbd-module";
@@ -371,7 +371,7 @@ const R={
   const pg=$("#pg"),pgA=(x,l)=>`<a href="project-${e(x.id)}.html"><span class="pic" style="${kOf(x.id)}">${$D(pjT(x.id))}</span><span><small>${$D(l)}</small><b>${$D(whole(x.title))}</b></span></a>`;
   mdl?.querySelectorAll("[data-model]").forEach(x=>soon(x,()=>import("./models.js").then(m=>m.load(x))));
   const lb=$("#lib");if(lb&&!lb.firstElementChild)import("./literature.js").then(m=>m.projectBlock(lb,p.id));   // key papers and datasets: stored in the page, written here only where they are missing
-  if(pg)pg.innerHTML=`${toolLinks(p.id)}${benchCard(p.id)}<nav class="pager" aria-label="مشاريع أخرى">${$D(pgA(prev,"المشروع السابق"))}${$D(pgA(next,"المشروع التالي"))}</nav>`;
+  if(pg)pg.innerHTML=`${$D(toolLinks(p.id))}${$D(benchCard(p.id))}<nav class="pager" aria-label="مشاريع أخرى">${$D(pgA(prev,"المشروع السابق"))}${$D(pgA(next,"المشروع التالي"))}</nav>`;
  },
  designs(){
   const bar=$("#dfilter"),grid=$("#dgrid");
@@ -386,7 +386,7 @@ const R={
   if(d&&!sid){location.replace(`design-${encodeURIComponent(d.id)}.html`);return}
   if(!d){$("#dd").innerHTML=`<div class="page-hd"><div class="wrap"><h1>التصميم غير موجود</h1><p class="lede"><a href="designs.html">عرض كل التصاميم</a></p></div></div>`;return}
   document.title=`${$D(d.title)} · ‏مختبر CAD · ‏Mohammadreza Jahanbakhsh`;
-  document.querySelector('meta[name=description]')?.setAttribute("content",d.short);
+  document.querySelector('meta[name=description]')?.setAttribute("content",$D(d.short));
   const prev=DESIGNS[(i-1+DESIGNS.length)%DESIGNS.length],next=DESIGNS[(i+1)%DESIGNS.length];
   const proj=d.project&&projects.find(p=>p.id===d.project);
   const lit={dbd:["dbd","التفريغ بحاجز عازل"],gad:["gliding-arc","بلازما القوس المنزلق"],mw:["microwave","بلازما الميكروويف"]}[d.family];
@@ -435,7 +435,7 @@ const R={
   </div>`;
   hdr.classList.add("over");if(!dk)hdr.classList.add("ink");
   const pg=$("#pg"),pgA=(x,l)=>`<a href="design-${e(x.id)}.html"><span class="pic">${$D(pic("cad",x.id,{thumb:true}))}</span><span><small>${$D(l)}</small><b>${$D(whole(x.title))}</b></span></a>`;
-  if(pg)pg.innerHTML=`${benchCard(d.id)}<nav class="pager" aria-label="تصاميم أخرى">${$D(pgA(prev,"التصميم السابق"))}${$D(pgA(next,"التصميم التالي"))}</nav>`;
+  if(pg)pg.innerHTML=`${$D(benchCard(d.id))}<nav class="pager" aria-label="تصاميم أخرى">${$D(pgA(prev,"التصميم السابق"))}${$D(pgA(next,"التصميم التالي"))}</nav>`;
   if(APART[d.id])import("./apart.js").then(m=>m.mountApart($("#apart"),d.id,APART[d.id])).catch(err=>console.warn(err));
   import("./cad.js").then(m=>m.mountCadPage($("#vwrap"),d)).catch(err=>{console.warn(err);$("#vwrap").classList.add("noscene")});
   if(d.flow){document.body._flow=d.flow;wireFlow()}

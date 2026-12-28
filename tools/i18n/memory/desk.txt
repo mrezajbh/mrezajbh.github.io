@@ -1,0 +1,265 @@
+en: The engineer’s desk: eight experiments · Mohammadreza Jahanbakhsh
+da: Ingeniørens bord: otte eksperimenter · Mohammadreza Jahanbakhsh
+ar: مكتب المهندس: ثماني تجارب · Mohammadreza Jahanbakhsh
+
+en: The engineer’s desk
+da: Ingeniørens bord
+ar: مكتب المهندس
+
+en: Eight small experiments with the physics behind the game. Each one has a task. Solve it and you get a seal, kept on this device only.
+da: Otte små eksperimenter med fysikken bag spillet. Hvert af dem har en opgave. Løs den, og du får et segl, som kun gemmes på denne enhed.
+ar: ثماني تجارب صغيرة مع الفيزياء التي وراء اللعبة. لكل واحدة منها مهمة. حُلَّها فتحصل على ختم، يُحفظ على هذا الجهاز فقط.
+
+en: 0 of 8 solved
+da: 0 af 8 løst
+ar: حُلّ 0 من 8
+
+en: Catch the wind
+da: Fang vinden
+ar: التقط الرياح
+
+en: Heat into power
+da: Varme til strøm
+ar: الحرارة إلى كهرباء
+
+en: Keep the heat inside
+da: Hold varmen inde
+ar: أبقِ الحرارة في الداخل
+
+en: Pump heat uphill
+da: Pump varme op ad bakke
+ar: ضُخّ الحرارة صعودًا
+
+en: Split water with less power
+da: Spalt vand med mindre strøm
+ar: فكّك الماء بكهرباء أقل
+
+en: Press the balance
+da: Pres ligevægten
+ar: اضغط الاتزان
+
+en: CO2 out of thin air
+da: CO2 ud af den tynde luft
+ar: CO2 من الهواء الرقيق
+
+en: Beat the electrolyser with plasma
+da: Slå elektrolysøren med plasma
+ar: تغلّب على المحلّل الكهربائي بالبلازما
+
+en: <1>Task</1> Get 3 MW from a wind of 8 m/s with a rotor no wider than 145 m.
+da: <1>Opgave</1> Få 3 MW ud af en vind på 8 m/s med en rotor, der ikke er bredere end 145 m.
+ar: <1>المهمة</1> احصل على 3 MW من رياح سرعتها 8 m/s بدوّار لا يزيد عرضه على 145 m.
+
+en: The experiment loads here. It needs JavaScript.
+da: Eksperimentet indlæses her. Det kræver JavaScript.
+ar: تُحمَّل التجربة هنا. وهي تحتاج إلى JavaScript.
+
+en: <1>Task</1> The town needs the waste heat at 90 °C. Find the steam with which an engine at full power still turns 35% of the heat into power.
+da: <1>Opgave</1> Byen har brug for overskudsvarmen ved 90 °C. Find den damp, hvormed en maskine ved fuld effekt stadig gør 35% af varmen til strøm.
+ar: <1>المهمة</1> البلدة تحتاج إلى الحرارة المهدورة عند 90 °C. جِد البخار الذي ما زال محرك بكامل قدرته يحوّل به 35% من الحرارة إلى كهرباء.
+
+en: <1>Task</1> Let less than 10 kWh a year through each square metre, with a layer of at most 15 cm.
+da: <1>Opgave</1> Lad mindre end 10 kWh om året slippe gennem hver kvadratmeter, med et lag på højst 15 cm.
+ar: <1>المهمة</1> دَع أقل من 10 kWh في السنة تمرّ عبر كل متر مربع، بطبقة لا تزيد على 15 cm.
+
+en: <1>Task</1> It is −5 °C outside. With a heat pump that reaches 45% of the ideal, find the warmest water for which one unit of power still gives 3.5 units of heat.
+da: <1>Opgave</1> Det er −5 °C udenfor. Find med en varmepumpe, der når 45% af det ideelle, det varmeste vand, hvor én enhed strøm stadig giver 3.5 enheder varme.
+ar: <1>المهمة</1> في الخارج −5 °C. بمضخة حرارية تبلغ 45% من المثالي، جِد أدفأ ماء ما زالت وحدة كهرباء واحدة تعطي عنده 3.5 وحدة حرارة.
+
+en: <1>Task</1> Make hydrogen with less than 36 kWh of power for each kilogram, in a cell that needs no heat from outside.
+da: <1>Opgave</1> Lav brint med mindre end 36 kWh strøm for hvert kilogram, i en celle, der ikke har brug for varme udefra.
+ar: <1>المهمة</1> اصنع الهيدروجين بأقل من 36 kWh من الكهرباء لكل كيلوغرام، في خلية لا تحتاج إلى حرارة من الخارج.
+
+en: <1>Task</1> Reach 30% ammonia in the gas at 400 °C or more, where the iron catalyst works.
+da: <1>Opgave</1> Nå 30% ammoniak i gassen ved 400 °C eller mere, hvor jernkatalysatoren virker.
+ar: <1>المهمة</1> ابلغ 30% أمونيا في الغاز عند 400 °C أو أكثر، حيث يعمل المحفّز الحديدي.
+
+en: <1>Task</1> Take CO2 from the air, 0.04%, with less than 1,000 kWh for each tonne. How good must the machine be?
+da: <1>Opgave</1> Tag CO2 fra luften, 0.04%, med mindre end 1,000 kWh for hvert ton. Hvor god skal maskinen være?
+ar: <1>المهمة</1> خُذ CO2 من الهواء، 0.04%، بأقل من 1,000 kWh لكل طن. كم يجب أن تكون الآلة جيدة؟
+
+en: <1>Task</1> Make carbon monoxide with less power than an electrolyser of 70% needs together with the reverse shift reaction.
+da: <1>Opgave</1> Lav kulilte med mindre strøm, end en elektrolysør på 70% bruger sammen med den omvendte skiftreaktion.
+ar: <1>المهمة</1> اصنع أول أكسيد الكربون بكهرباء أقل مما يحتاجه محلّل كهربائي بكفاءة 70% مع تفاعل الانزياح العكسي.
+
+en: <1>ρ</1> density of the air, <2>A</2> area of the rotor, <3>v</3> speed of the wind, <4>a</4> share of the speed that the air has lost when it reaches the rotor. The limit stands at <5>a</5> = 1/3. The air weighs 1.225 kg for each cubic metre, as at 15 °C at sea level. More in the <6>technology book</6>.
+da: <1>ρ</1> luftens densitet, <2>A</2> rotorens areal, <3>v</3> vindens hastighed, <4>a</4> den andel af hastigheden, som luften har mistet, når den når rotoren. Grænsen ligger ved <5>a</5> = 1/3. Luften vejer 1.225 kg for hver kubikmeter, som ved 15 °C ved havets overflade. Mere i <6>teknologibogen</6>.
+ar: <1>ρ</1> كثافة الهواء، <2>A</2> مساحة الدوّار، <3>v</3> سرعة الرياح، <4>a</4> حصة السرعة التي فقدها الهواء حين يبلغ الدوّار. والحدّ يقع عند <5>a</5> = 1/3. والهواء يزن 1.225 kg لكل متر مكعب، كما عند 15 °C عند مستوى سطح البحر. المزيد في <6>كتاب التقنيات</6>.
+
+en: <1>T</1> in kelvin. The second formula, of Curzon and Ahlborn, holds for an ideal engine that gives as much power as it can. The three measured stations stand in the table below the chart, and as dots where their cold end is chosen. More in the <2>technology book</2>.
+da: <1>T</1> i kelvin. Den anden formel, af Curzon og Ahlborn, gælder for en ideel maskine, der giver så meget effekt, som den kan. De tre målte værker står i tabellen under diagrammet og som punkter, hvor deres kolde ende er valgt. Mere i <2>teknologibogen</2>.
+ar: <1>T</1> بالكلفن. والصيغة الثانية، لـ Curzon وAhlborn، تصحّ لمحرك مثالي يعطي أكبر قدرة يستطيعها. والمحطات الثلاث المقيسة تقف في الجدول تحت المخطط، وكنقاط حيث تُختار نهايتها الباردة. المزيد في <2>كتاب التقنيات</2>.
+
+en: <1>q</1> heat through each square metre, <2>d</2> thickness and <3>λ</3> heat conductivity of each layer (Fourier’s law). A Danish normal year has 2,906 degree days, so a square metre lets through 24 · 2,906 / 1,000 / <4>R</4> = 69.7 / <5>R</5> kWh in a year. The wall behind the insulation is not counted. More in the <6>technology book</6>.
+da: <1>q</1> varme gennem hver kvadratmeter, <2>d</2> tykkelse og <3>λ</3> varmeledningsevne for hvert lag (Fouriers lov). Et dansk normalår har 2,906 graddage, så en kvadratmeter slipper 24 · 2,906 / 1,000 / <4>R</4> = 69.7 / <5>R</5> kWh igennem på et år. Væggen bag isoleringen er ikke regnet med. Mere i <6>teknologibogen</6>.
+ar: <1>q</1> الحرارة عبر كل متر مربع، <2>d</2> السماكة و<3>λ</3> الموصلية الحرارية لكل طبقة (قانون Fourier). وللسنة العادية الدنماركية 2,906 من درجات الأيام، فيمرّر المتر المربع 24 · 2,906 / 1,000 / <4>R</4> = 69.7 / <5>R</5> kWh في السنة. والجدار خلف العزل غير محسوب. المزيد في <6>كتاب التقنيات</6>.
+
+en: COP heat <1>Q</1> for each unit of work <2>W</2>, <3>T</3> in kelvin (Carnot). The heat for each unit of power is the limit of Carnot times the share of the ideal that you set. More in the <4>technology book</4>.
+da: COP varme <1>Q</1> for hver enhed arbejde <2>W</2>, <3>T</3> i kelvin (Carnot). Varmen for hver enhed strøm er Carnots grænse gange den andel af det ideelle, som du indstiller. Mere i <4>teknologibogen</4>.
+ar: COP الحرارة <1>Q</1> لكل وحدة شغل <2>W</2>، <3>T</3> بالكلفن (Carnot). والحرارة لكل وحدة كهرباء هي حدّ Carnot مضروبًا في الحصة من المثالي التي تضبطها. المزيد في <4>كتاب التقنيات</4>.
+
+en: <1>e</1> energy for each kg of hydrogen, <2>F</2> = 96,485 C/mol, <3>U</3> voltage of the cell, <4>M</4> = 2.016 g/mol. Below 100 °C the cell holds water: least voltage 1.229 V − 0.00085 V for each degree above 25 °C, neutral voltage from the 285.83 kJ that form a mol of liquid water. Above 100 °C it holds steam, and both voltages follow from the thermodynamic data. More in the <5>technology book</5>.
+da: <1>e</1> energi for hvert kg brint, <2>F</2> = 96,485 C/mol, <3>U</3> cellens spænding, <4>M</4> = 2.016 g/mol. Under 100 °C rummer cellen vand: mindste spænding 1.229 V − 0.00085 V for hver grad over 25 °C, neutral spænding ud fra de 285.83 kJ, der danner et mol flydende vand. Over 100 °C rummer den damp, og begge spændinger følger af de termodynamiske data. Mere i <5>teknologibogen</5>.
+ar: <1>e</1> الطاقة لكل kg من الهيدروجين، <2>F</2> = 96,485 C/mol، <3>U</3> جهد الخلية، <4>M</4> = 2.016 g/mol. تحت 100 °C تحوي الخلية ماءً: أقل جهد 1.229 V − 0.00085 V لكل درجة فوق 25 °C، والجهد المحايد من 285.83 kJ التي تكوّن مولًا من الماء السائل. وفوق 100 °C تحوي بخارًا، والجهدان كلاهما ينتجان من البيانات الثرموديناميكية. المزيد في <5>كتاب التقنيات</5>.
+
+en: Heat drives the balance to the left, pressure to the right. The mixture is the one with the lowest Gibbs energy, for ideal gases. The feed is one part of N2 and three of H2, or one part of CO2 and three of H2. More in the <1>technology book</1>.
+da: Varme driver ligevægten til venstre, tryk til højre. Blandingen er den med den laveste Gibbs-energi, for ideale gasser. Føden er én del N2 og tre dele H2, eller én del CO2 og tre dele H2. Mere i <1>teknologibogen</1>.
+ar: الحرارة تدفع الاتزان إلى اليسار، والضغط إلى اليمين. والخليط هو صاحب أدنى طاقة غيبس، للغازات المثالية. والتغذية جزء واحد من N2 وثلاثة من H2، أو جزء واحد من CO2 وثلاثة من H2. المزيد في <1>كتاب التقنيات</1>.
+
+en: <1>w</1> work for each mol of CO2 when little of it is taken, <2>x</2> share of CO2 in the air. The least work follows from the Gibbs energy of mixing, for 99% pure CO2 at 25 °C and without compression. Your machine needs this work divided by its share of the ideal. More in the <3>technology book</3>.
+da: <1>w</1> arbejde for hvert mol CO2, når kun lidt af den tages, <2>x</2> andel af CO2 i luften. Det mindste arbejde følger af Gibbs-energien ved blanding, for 99% ren CO2 ved 25 °C og uden kompression. Din maskine har brug for dette arbejde divideret med dens andel af det ideelle. Mere i <3>teknologibogen</3>.
+ar: <1>w</1> الشغل لكل مول من CO2 حين يؤخذ القليل منه، <2>x</2> حصة CO2 في الهواء. وأقل شغل ينتج من طاقة غيبس للخلط، لـ CO2 بنقاء 99% عند 25 °C ومن دون ضغطه. وآلتك تحتاج إلى هذا الشغل مقسومًا على حصتها من المثالي. المزيد في <3>كتاب التقنيات</3>.
+
+en: <1>X</1> share of the CO2 that is split, SEI energy that the gas has taken up for each mol. The other way needs 241.8 kJ for each mol of hydrogen, divided by the efficiency of the electrolyser, and 41.2 kJ of heat for the reverse shift reaction, here from power. More in the <2>technology book</2>.
+da: <1>X</1> andel af CO2'en, der spaltes, SEI energi, som gassen har optaget for hvert mol. Den anden vej kræver 241.8 kJ for hvert mol brint, divideret med elektrolysørens effektivitet, og 41.2 kJ varme til den omvendte skiftreaktion, her fra strøm. Mere i <2>teknologibogen</2>.
+ar: <1>X</1> حصة CO2 التي تُشطر، SEI الطاقة التي أخذها الغاز لكل مول. والطريق الآخر يحتاج إلى 241.8 kJ لكل مول من الهيدروجين، مقسومة على كفاءة المحلّل الكهربائي، و41.2 kJ من الحرارة لتفاعل الانزياح العكسي، وهي هنا من الكهرباء. المزيد في <2>كتاب التقنيات</2>.
+
+en: The most that a rotor can take from the wind
+da: Det meste, en rotor kan tage fra vinden
+ar: أقصى ما يستطيع دوّار أن يأخذه من الرياح
+
+en: the limit of Betz, 16/27, where the air leaves with a third of its speed
+da: Betz' grænse, 16/27, hvor luften går videre med en tredjedel af sin hastighed
+ar: حدّ Betz، 16/27، حيث يغادر الهواء بثلث سرعته
+
+en: 59.26% at 0.333, searched in 5,001 steps
+da: 59.26% ved 0.333, søgt i 5,001 trin
+ar: 59.26% عند 0.333، بُحث عنها في 5,001 خطوة
+
+en: Limit of Carnot and engine at full power for three stations
+da: Carnots grænse og maskine ved fuld effekt for tre værker
+ar: حدّ Carnot ومحرك بكامل قدرته لثلاث محطات
+
+en: the values printed for West Thurrock, CANDU and Larderello after Curzon and Ahlborn
+da: de værdier, der er trykt for West Thurrock, CANDU og Larderello efter Curzon og Ahlborn
+ar: القيم المطبوعة لـ West Thurrock وCANDU وLarderello عن Curzon وAhlborn
+
+en: largest difference 0.5 points; the values are printed with two digits
+da: største forskel 0.5 point; værdierne er trykt med to cifre
+ar: أكبر فرق 0.5 نقطة؛ والقيم مطبوعة برقمين
+
+en: Neutral voltage of steam electrolysis at 800 °C
+da: Neutral spænding for dampelektrolyse ved 800 °C
+ar: الجهد المحايد للتحليل الكهربائي للبخار عند 800 °C
+
+en: 1.29 V in Hauch et al. (2020)
+da: 1.29 V hos Hauch m.fl. (2020)
+ar: 1.29 V في Hauch وآخرين (2020)
+
+en: Fall of the least voltage from water at 25 °C to steam at 800 °C
+da: Fald i den mindste spænding fra vand ved 25 °C til damp ved 800 °C
+ar: انخفاض أقل جهد من الماء عند 25 °C إلى البخار عند 800 °C
+
+en: 20 to 30% in Hauch et al. (2020)
+da: 20 til 30% hos Hauch m.fl. (2020)
+ar: 20 إلى 30% في Hauch وآخرين (2020)
+
+en: Least work to take half of the CO2 out of air with 400 ppm
+da: Mindste arbejde for at tage halvdelen af CO2'en ud af luft med 400 ppm
+ar: أقل شغل لأخذ نصف CO2 من هواء فيه 400 ppm
+
+en: about 20 kJ for each mol in House et al. (2011)
+da: omkring 20 kJ for hvert mol hos House m.fl. (2011)
+ar: نحو 20 kJ لكل مول في House وآخرين (2011)
+
+en: 20.0 kJ for each mol
+da: 20.0 kJ for hvert mol
+ar: 20.0 kJ لكل مول
+
+en: Two ways from CO2 to CO
+da: To veje fra CO2 til CO
+ar: طريقان من CO2 إلى CO
+
+en: the law of Hess: splitting CO2 takes the same heat as splitting steam and the reverse shift reaction together
+da: Hess' lov: spaltning af CO2 kræver den samme varme som spaltning af damp og den omvendte skiftreaktion tilsammen
+ar: قانون Hess: شطر CO2 يأخذ الحرارة نفسها التي يأخذها تفكيك البخار وتفاعل الانزياح العكسي معًا
+
+en: 283.0 = 241.8 + 41.2 kJ for each mol
+da: 283.0 = 241.8 + 41.2 kJ for hvert mol
+ar: 283.0 = 241.8 + 41.2 kJ لكل مول
+
+en: Every experiment is one equation or two. Losses in gears, pumps, pipes and wires are left out, and so is the time that a reaction needs.
+da: Hvert eksperiment er én ligning eller to. Tab i gear, pumper, rør og ledninger er udeladt, og det er også den tid, som en reaktion behøver.
+ar: كل تجربة هي معادلة واحدة أو اثنتان. والفقد في المسننات والمضخات والأنابيب والأسلاك متروك، وكذلك الزمن الذي يحتاجه التفاعل.
+
+en: The neutral voltage of liquid water is the one at 25 °C.
+da: Den neutrale spænding for flydende vand er den ved 25 °C.
+ar: الجهد المحايد للماء السائل هو الذي عند 25 °C.
+
+en: All gases are ideal.
+da: Alle gasser er ideale.
+ar: كل الغازات مثالية.
+
+en: The published results of plasmas were measured at different pressures, flows and sizes.
+da: De offentliggjorte resultater for plasmaer blev målt ved forskellige tryk, gennemstrømninger og størrelser.
+ar: النتائج المنشورة للبلازما قيست عند ضغوط وتدفقات وأحجام مختلفة.
+
+en: The tasks are rules of the game. The seals change nothing in it.
+da: Opgaverne er regler i spillet. Seglene ændrer intet i det.
+ar: المهام قواعد في اللعبة. والأختام لا تغيّر فيها شيئًا.
+
+en: <1>Degree days, fact sheet of the Danish Technological Institute</1>: the normal year
+da: <1>Graddage, faktaark fra Teknologisk Institut</1>: normalåret
+ar: <1>درجات الأيام، صحيفة وقائع من Danish Technological Institute</1>: السنة العادية
+
+en: J. C. Amphlett et al., Performance modeling of the Ballard Mark IV solid polymer electrolyte fuel cell: II. Empirical model development, <1>Journal of The Electrochemical Society 142</1> (1995) 9–15: the least voltage of water
+da: J. C. Amphlett m.fl., Performance modeling of the Ballard Mark IV solid polymer electrolyte fuel cell: II. Empirical model development, <1>Journal of The Electrochemical Society 142</1> (1995) 9–15: vands mindste spænding
+ar: J. C. Amphlett et al., Performance modeling of the Ballard Mark IV solid polymer electrolyte fuel cell: II. Empirical model development, <1>Journal of The Electrochemical Society 142</1> (1995) 9–15: أقل جهد للماء
+
+en: <1>NIST Chemistry WebBook</1>: heat of formation of liquid water
+da: <1>NIST Chemistry WebBook</1>: dannelsesvarme for flydende vand
+ar: <1>NIST Chemistry WebBook</1>: حرارة تكوين الماء السائل
+
+en: <1>Thermodynamic data of my equilibrium tool</1>: all gases
+da: <1>Termodynamiske data i mit ligevægtsværktøj</1>: alle gasser
+ar: <1>البيانات الثرموديناميكية في أداتي للاتزان</1>: كل الغازات
+
+en: A. Salden et al., Meta-analysis of CO2 conversion, energy efficiency, and other performance data of plasma-catalysis reactors with the open access PIONEER database, <1>Journal of Energy Chemistry 86</1> (2023) 318–342: the published results of plasmas, CC BY 4.0
+da: A. Salden m.fl., Meta-analysis of CO2 conversion, energy efficiency, and other performance data of plasma-catalysis reactors with the open access PIONEER database, <1>Journal of Energy Chemistry 86</1> (2023) 318–342: de offentliggjorte resultater for plasmaer, CC BY 4.0
+ar: A. Salden et al., Meta-analysis of CO2 conversion, energy efficiency, and other performance data of plasma-catalysis reactors with the open access PIONEER database, <1>Journal of Energy Chemistry 86</1> (2023) 318–342: النتائج المنشورة للبلازما، CC BY 4.0
+
+en: A. Bogaerts and G. Centi, Plasma technology for CO2 conversion, <1>Frontiers in Energy Research 8</1> (2020) 111: why a plasma has to compete with electrolysers of 65 to 75%
+da: A. Bogaerts og G. Centi, Plasma technology for CO2 conversion, <1>Frontiers in Energy Research 8</1> (2020) 111: hvorfor et plasma skal konkurrere med elektrolysører på 65 til 75%
+ar: A. Bogaerts and G. Centi, Plasma technology for CO2 conversion, <1>Frontiers in Energy Research 8</1> (2020) 111: لماذا على البلازما أن تنافس محلّلات كهربائية بكفاءة 65 إلى 75%
+
+en: C. Smith, A. K. Hill and L. Torrente-Murciano, <1>Energy & Environmental Science 13</1> (2020) 331–344: 15% ammonia in one pass
+da: C. Smith, A. K. Hill og L. Torrente-Murciano, <1>Energy & Environmental Science 13</1> (2020) 331–344: 15% ammoniak i ét gennemløb
+ar: C. Smith, A. K. Hill and L. Torrente-Murciano, <1>Energy & Environmental Science 13</1> (2020) 331–344: 15% أمونيا في مرور واحد
+
+en: Eight small experiments with the physics of the energy change: wind, steam, insulation, heat pump, electrolyser, ammonia, CO2 from air and plasma. Each one has a task.
+da: Otte små eksperimenter med energiomstillingens fysik: vind, damp, isolering, varmepumpe, elektrolysør, ammoniak, CO2 fra luft og plasma. Hvert af dem har en opgave.
+ar: ثماني تجارب صغيرة مع فيزياء تحوّل الطاقة: الرياح والبخار والعزل والمضخة الحرارية والمحلّل الكهربائي والأمونيا وCO2 من الهواء والبلازما. لكل واحدة منها مهمة.
+
+en: A chart of the engineer’s desk: the power of a rotor against the speed of the wind, below the limit of Betz
+da: Et diagram fra ingeniørens bord: en rotors effekt mod vindens hastighed, under Betz' grænse
+ar: مخطط من مكتب المهندس: قدرة دوّار مقابل سرعة الرياح، تحت حدّ Betz
+
+in: game-desk.html
+en: cold
+da: kold
+ar: بارد
+
+in: game-desk.html
+en: hot
+da: varm
+ar: ساخن
+
+in: game-desk.html
+en: warm
+da: varm
+ar: دافئ
+
+in: game-desk.html
+en: in
+da: inde
+ar: الداخل
+
+in: game-desk.html
+en: out
+da: ude
+ar: الخارج
+
+in: game-desk.html
+en: full power
+da: fuld effekt
+ar: قدرة كاملة

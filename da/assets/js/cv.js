@@ -100,7 +100,7 @@ const lanes=order.filter(t=>items.some(i=>i.t===t)).map(t=>{
  return `<div class="lane"><div class="nm"><i style="background:${TOP[t][1]}"></i>${$D(e(SHORT[t]))}</div><div class="trk">${yrs.map(y=>`<span class="yl" style="left:${pos(y+"-01-01")}%"></span>`).join("")}${$D(marks)}</div><div class="n">${$D(its.length)}</div></div>`;
 }).join("");
 const per={};items.forEach(i=>{const y=i.d.slice(0,4);per[y]=(per[y]||0)+1});
-$("tl").innerHTML=$Z(`${lanes}<div class="axis"><div></div><div class="ticks">${yrs.slice(0,-1).map(y=>`<span style="left:${(pos(y+"-07-01")).toFixed(2)}%">${$D(y)}</span>`).join("")}</div><div></div></div><div class="axis tot"><div class="nm">Antal pr. år</div><div class="ticks">${yrs.slice(0,-1).map(y=>`<span style="left:${(pos(y+"-07-01")).toFixed(2)}%"><b>${$D(per[y])||0}</b></span>`).join("")}</div><div class="n">${$D(items.length)}</div></div>`);
+$("tl").innerHTML=$Z(`${$D(lanes)}<div class="axis"><div></div><div class="ticks">${yrs.slice(0,-1).map(y=>`<span style="left:${(pos(y+"-07-01")).toFixed(2)}%">${$D(y)}</span>`).join("")}</div><div></div></div><div class="axis tot"><div class="nm">Antal pr. år</div><div class="ticks">${yrs.slice(0,-1).map(y=>`<span style="left:${(pos(y+"-07-01")).toFixed(2)}%"><b>${$D(per[y])||0}</b></span>`).join("")}</div><div class="n">${$D(items.length)}</div></div>`);
 $("tllead").textContent=$Z(`Hver artikel, hvert preprint, hver kodeudgivelse og hver bevilling, placeret efter dato og grupperet efter forskningstema: ${$D(per["2020"])||0} i 2020, ${$D(per["2024"])||0} i 2024, ${$D(per["2025"])||0} i 2025 og ${$D(per["2026"])||0} i 2026.`);
 
 }

@@ -1544,7 +1544,7 @@ ar: الغاز
 
 en: CO₂ in the feed gas
 da: CO₂ i fødegassen
-ar: CO₂ في غاز التغذية
+ar: ‏CO₂ في غاز التغذية
 
 en: Feed gas flow
 da: Strøm af fødegas

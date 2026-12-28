@@ -209,8 +209,8 @@ function output(el,by){
  const sets={year:years.map(y=>[y,items.filter(i=>i.y===y)]),
   theme:order.filter(t=>items.some(i=>i.t===t)).map(t=>[SHORT[t],items.filter(i=>i.t===t),t]),
   kind:Object.keys(KIND).map(k=>[KIND[k][1],items.filter(i=>i.k===k).sort((a,b)=>order.indexOf(a.t)-order.indexOf(b.t)||(a.d<b.d?-1:1))])};
- items.forEach((i,n)=>{const j=listedIn(i.u),K=PICS[FACE[i.t]]||[],a=document.createElement("a");i.id=picOf(i.u);i.el=a;a.className="wt"+(i.id?"":" tx");a.dataset.i=n;a.tabIndex=-1;a.setAttribute("aria-label",`${KIND[i.k][0]}, ${i.y}: ${i.n}`);a.href=j?`project-${j.id}.html`:i.u;
-  a.innerHTML=$Z(`${i.id?pjT(i.id,{soon:true}):`<span>${$D(e(i.s))}</span>`}<i class="m ${i.k}"></i>`);if(!i.id)a.style.cssText=`--k0:${K[0]};--k1:${K[1]};--k2:${K[2]}`});
+ items.forEach((i,n)=>{const j=listedIn(i.u),K=PICS[FACE[i.t]]||[],a=document.createElement("a");i.id=picOf(i.u);i.el=a;a.className="wt"+(i.id?"":" tx");a.dataset.i=n;a.tabIndex=-1;a.setAttribute("aria-label",$Z(`${$D(KIND[i.k][0])}, ${$D(i.y)}: ${$D(i.n)}`));a.href=j?`project-${j.id}.html`:i.u;
+  a.innerHTML=$Z(`${i.id?$D(pjT(i.id,{soon:true})):`<span>${$D(e(i.s))}</span>`}<i class="m ${i.k}"></i>`);if(!i.id)a.style.cssText=`--k0:${K[0]};--k1:${K[1]};--k2:${K[2]}`});
  const top=Math.max(...sets.year.map(g=>g[1].length)),wall=document.createElement("div");wall.className="wall";
  const put=k=>{wall.style.cssText=`--n:${sets[k].length};--r1:${top};--r2:${Math.ceil(top/2)}`;
   wall.replaceChildren(...[...sets[k].map(([l,list,t])=>{const g=document.createElement("div");g.className="g"+(list.length?"":" nil");g.innerHTML=$Z(`<b>${$D(list.length)}</b><div class="st"></div><span class="wl">${t?`<i style="background:${col(t)}"></i>`:""}${$D(e(l))}</span>`);g.children[1].append(...[...list.map(i=>i.el)].map(v=>$Z($D(v))));return g})].map(v=>$Z($D(v))));formulas(wall)};
@@ -221,7 +221,7 @@ function output(el,by){
   regroup(items.map(i=>i.el),()=>put(b.dataset.by),{time:680,lag:7})});
  // the item under the pointer
  el.addEventListener("pointerover",ev=>{const a=ev.target.closest(".wt");if(!a||ev.pointerType!=="mouse"){card.hidden=true;return}const i=items[a.dataset.i];
-  card.innerHTML=$Z(`${i.id?pjT(i.id,{soon:true}):""}<p>${$D(e(KIND[i.k][0]))} · ${$D(e(i.k==="cd"?fmt(i.d):i.y))}</p><h3>${$D(whole(e(i.n)))}</h3>${i.k==="art"?`<p><i>${$D(e(i.s))}</i></p>`:(i.k==="cd"?`<p>${$D(e(i.s))}</p>`:"")}`);formulas(card);card.hidden=false;
+  card.innerHTML=$Z(`${i.id?$D(pjT(i.id,{soon:true})):""}<p>${$D(e(KIND[i.k][0]))} · ${$D(e(i.k==="cd"?fmt(i.d):i.y))}</p><h3>${$D(whole(e(i.n)))}</h3>${i.k==="art"?`<p><i>${$D(e(i.s))}</i></p>`:(i.k==="cd"?`<p>${$D(e(i.s))}</p>`:"")}`);formulas(card);card.hidden=false;
   const r=a.getBoundingClientRect(),b=el.getBoundingClientRect(),w=card.offsetWidth,h=card.offsetHeight,x=r.right-b.left+12;card.style.left=(x+w<=b.width?x:r.left-b.left-w-12)+"px";card.style.top=Math.max(0,Math.min(b.height-h,r.top-b.top+r.height/2-h/2))+"px"});
  el.addEventListener("pointerleave",()=>{card.hidden=true});
  return items.length;
@@ -348,7 +348,7 @@ const R={
   if(p&&!sid){location.replace(`project-${encodeURIComponent(p.id)}.html`);return}
   if(!p){$("#pd").innerHTML=`<div class="page-hd"><div class="wrap"><h1>Projektet blev ikke fundet</h1><p class="lede"><a href="projects.html">Se alle projekter</a></p></div></div>`;return}
   document.title=$Z(`${$D(p.title)} · Mohammadreza Jahanbakhsh`);
-  document.querySelector('meta[name=description]')?.setAttribute("content",p.summary);
+  document.querySelector('meta[name=description]')?.setAttribute("content",$Z($D(p.summary)));
   const prev=projects[(i-1+projects.length)%projects.length],next=projects[(i+1)%projects.length];
   const dz=DESIGNS.find(x=>x.project===p.id);
   const K=PICS[p.id]||[],own=dz||p.id==="multilayer-dbd-module";
@@ -371,7 +371,7 @@ const R={
   const pg=$("#pg"),pgA=(x,l)=>`<a href="project-${e(x.id)}.html"><span class="pic" style="${kOf(x.id)}">${$D(pjT(x.id))}</span><span><small>${$D(l)}</small><b>${$D(whole(x.title))}</b></span></a>`;
   mdl?.querySelectorAll("[data-model]").forEach(x=>soon(x,()=>import("./models.js").then(m=>m.load(x))));
   const lb=$("#lib");if(lb&&!lb.firstElementChild)import("./literature.js").then(m=>m.projectBlock(lb,p.id));   // key papers and datasets: stored in the page, written here only where they are missing
-  if(pg)pg.innerHTML=$Z(`${toolLinks(p.id)}${benchCard(p.id)}<nav class="pager" aria-label="Flere projekter">${$D(pgA(prev,"Forrige projekt"))}${$D(pgA(next,"Næste projekt"))}</nav>`);
+  if(pg)pg.innerHTML=$Z(`${$D(toolLinks(p.id))}${$D(benchCard(p.id))}<nav class="pager" aria-label="Flere projekter">${$D(pgA(prev,"Forrige projekt"))}${$D(pgA(next,"Næste projekt"))}</nav>`);
  },
  designs(){
   const bar=$("#dfilter"),grid=$("#dgrid");
@@ -386,7 +386,7 @@ const R={
   if(d&&!sid){location.replace(`design-${encodeURIComponent(d.id)}.html`);return}
   if(!d){$("#dd").innerHTML=`<div class="page-hd"><div class="wrap"><h1>Designet blev ikke fundet</h1><p class="lede"><a href="designs.html">Se alle design</a></p></div></div>`;return}
   document.title=$Z(`${$D(d.title)} · CAD-lab · Mohammadreza Jahanbakhsh`);
-  document.querySelector('meta[name=description]')?.setAttribute("content",d.short);
+  document.querySelector('meta[name=description]')?.setAttribute("content",$Z($D(d.short)));
   const prev=DESIGNS[(i-1+DESIGNS.length)%DESIGNS.length],next=DESIGNS[(i+1)%DESIGNS.length];
   const proj=d.project&&projects.find(p=>p.id===d.project);
   const lit={dbd:["dbd","dielektriske barriereudladninger"],gad:["gliding-arc","plasma i glidende lysbue"],mw:["microwave","mikrobølgeplasma"]}[d.family];
@@ -435,7 +435,7 @@ const R={
   </div>`);
   hdr.classList.add("over");if(!dk)hdr.classList.add("ink");
   const pg=$("#pg"),pgA=(x,l)=>`<a href="design-${e(x.id)}.html"><span class="pic">${$D(pic("cad",x.id,{thumb:true}))}</span><span><small>${$D(l)}</small><b>${$D(whole(x.title))}</b></span></a>`;
-  if(pg)pg.innerHTML=$Z(`${benchCard(d.id)}<nav class="pager" aria-label="Flere design">${$D(pgA(prev,"Forrige design"))}${$D(pgA(next,"Næste design"))}</nav>`);
+  if(pg)pg.innerHTML=$Z(`${$D(benchCard(d.id))}<nav class="pager" aria-label="Flere design">${$D(pgA(prev,"Forrige design"))}${$D(pgA(next,"Næste design"))}</nav>`);
   if(APART[d.id])import("./apart.js").then(m=>m.mountApart($("#apart"),d.id,APART[d.id])).catch(err=>console.warn(err));
   import("./cad.js").then(m=>m.mountCadPage($("#vwrap"),d)).catch(err=>{console.warn(err);$("#vwrap").classList.add("noscene")});
   if(d.flow){document.body._flow=d.flow;wireFlow()}

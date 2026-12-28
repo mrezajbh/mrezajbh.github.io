@@ -36,7 +36,7 @@ export function co2(box,data,{at=50,told=()=>{}}={}){
   </div>`);
   const input=get("[data-co2-input]"), bars=[...box.querySelectorAll(".th-bar i")], labels=[...box.querySelectorAll(".th-sh li b")];
   function update(td,notify){
-    const r=co2Row(data,td); input.value=r.td; input.setAttribute("aria-valuetext",`${$D(r.td)} townsend`);
+    const r=co2Row(data,td); input.value=r.td; input.setAttribute("aria-valuetext",$Z(`${$D(r.td)} townsend`));
     get("[data-co2-field]").textContent=$Z(`${$D(r.td)} Td`);
     get("[data-co2-mean]").textContent=$Z(`${$D(fmt(r.mean_eV,2))} eV`);
     get("[data-co2-drift]").textContent=$Z(`${$D(fmt(r.drift_km_s,1))} km/s`);

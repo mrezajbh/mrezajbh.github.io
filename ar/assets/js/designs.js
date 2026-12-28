@@ -26,7 +26,7 @@ export const DESIGNS = [
   id: "dbd-module-rev2", nick: "وحدة DBD من 18 خلية", family: "dbd", year: "2026",
   title: "وحدة تفريغ DBD من 18 خلية، المراجعة 2",
   kind: "إعادة بناء لمفاعل منشور",
-  short: "إعادة بناء قائمة من 175 قطعة لمفاعل DBD من Francke وRudolph وMiessner (2003): 18 حاجزًا عازلًا و17 قطبًا داخليًا و36 فجوة غاز بعرض ⁨2 mm⁩.",
+  short: "إعادة بناء قائمة من 175 قطعة لمفاعل DBD من Francke وRudolph وMiessner (2003): ‏18 حاجزًا عازلًا و17 قطبًا داخليًا و36 فجوة غاز بعرض ⁨2 mm⁩.",
   model: { glb: "../assets/models/dbd-module-rev2.glb", lift: ["spacer"], cut: "y",
     notes: [["^Dielectric barrier 10$", "حاجز عازل · ‏⁨245 × 370 × 2 mm⁩"], ["^Electrode 09 HV$", "قطب داخلي · ‏⁨182 × 280 × 1 mm⁩"], ["^Ground endplate 02$", "لوح أرضي خارجي · ‏⁨7.5 mm⁩ (مفترض)"]] },
   parts: 175, envelope: [160, 381.25, 245],

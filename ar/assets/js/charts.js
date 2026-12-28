@@ -194,7 +194,7 @@ function year(el,D){
  function legend(){const v=VIEW[view],R=RAMP[dark()?"dark":"light"],n=48,st=Array.from({length:n+1},(_,i)=>{const t=i/n*v.max;return `rgb(${tint(R,t).join()}) ${(i/n*100).toFixed(1)}%`});
   const cut=100/v.max,css=view==="share"?`linear-gradient(90deg,rgb(${mix(R.low,0).join()}) 0,rgb(${mix(R.low,1).join()}) ${cut}%,rgb(${mix(R.share,0).join()}) ${cut}%,${R.share.slice(1).map((c,i)=>`${c} ${cut+(100-cut)*(i+1)/(R.share.length-1)}%`).join()})`:`linear-gradient(90deg,${st.join()})`;
   key.innerHTML=`<i style="background:${css}"></i>${v.ticks.map(([t,s],i)=>`<span style="left:${100*t/v.max}%"${i?i===v.ticks.length-1&&t===v.max?' class="z"':"":' class="a"'}>${$D(s)}</span>`).join("")}`;key.setAttribute("role","img");key.setAttribute("aria-label",`مقياس الألوان من ${$D(v.ticks[0][1])} إلى ${$D(v.ticks.at(-1)[1])}`)}
- const say=()=>{read.innerHTML=`${VIEW[view].r}<p class="lk"><a href="#wind-solar">أوراق أساسية</a><a href="\${UNIT_PAGE.plant}">حاسبة</a></p>`};
+ const say=()=>{read.innerHTML=`${$D(VIEW[view].r)}<p class="lk"><a href="#wind-solar">أوراق أساسية</a><a href="\${UNIT_PAGE.plant}">حاسبة</a></p>`};
  const off=()=>{hot=null;tt.hidden=true;for(const x of [q.box,q.col])x?.setAttribute("visibility","hidden")};
  const set=(r,x,y,w,h)=>{for(const [k,v] of Object.entries({x,y,width:w,height:h}))r.setAttribute(k,v);r.setAttribute("visibility","visible")};
  const rows=(w,s,u,f)=>`${row(f(w),"wind",'<i class="sq w"></i>')}${row(f(s),"solar",'<i class="sq s"></i>')}${row(f(u),"الاستهلاك",'<i class="u"></i>')}${row(Math.round(100*(w+s)/u)+"%","من الاستهلاك")}`;

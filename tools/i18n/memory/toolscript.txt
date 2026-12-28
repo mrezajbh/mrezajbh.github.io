@@ -1599,8 +1599,8 @@ da: <1>Hvad nu hvis.</1> Plasmaenhederne bruger {0} MWh strøm til et ton CO i s
 ar: <1>ماذا لو.</1> تأخذ وحدات البلازما {0} MWh من الكهرباء لكل طن من CO بدلًا من {1} MWh في نموذجي. وإذا كان CO مصنوعًا من CO2، فتلك كفاءة طاقة قدرها {2} بدلًا من {3}. وكل ما عدا ذلك هو البرنامج كما هو، وتكلف وحدات البلازما المبلغ نفسه لكل MW.
 
 en: million EUR
-da: mio. EUR
-ar: مليون EUR
+da: mio. EUR
+ar: مليون EUR
 
 en: Cost of a year
 da: Et års omkostning
@@ -1740,7 +1740,7 @@ ar: الميثانول في اليوم (t)
 
 en: CO in the tank (t)
 da: CO i tanken (t)
-ar: CO في الخزان (t)
+ar: ‏CO في الخزان (t)
 
 en: used by the plant
 da: brugt af anlægget
@@ -2940,3 +2940,12 @@ ar: تشغيل المدى
 en: Stop here
 da: Stop her
 ar: إيقاف هنا
+
+in: tools.js
+en: years
+da: år
+ar: سنة
+
+en: t/day
+da: t/døgn
+ar: t/يوم

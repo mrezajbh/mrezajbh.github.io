@@ -31,8 +31,10 @@ path[d^="M3 8h10M9 4l4 4"]{transform:scaleX(-1);transform-origin:50% 50%}
 .b-stage .b-txt{direction:rtl;text-align:right}
 .b-tag *{unicode-bidi:plaintext}
 /* a value and its unit: read from the left, unless the unit is an Arabic word */
-.b-tile .v,.b-val,.b-bal li b,.b-tt b,.b-tt .r,.lc-r dd,.c-out b{unicode-bidi:plaintext;text-align:right}
+.b-tile .v,.b-val,.b-bal li b,.b-tt b,.b-tt .r,.lc-r dd,.c-out b,.tl-k dd:not(.n){unicode-bidi:plaintext;text-align:right}
 .nn-t b{unicode-bidi:plaintext}
+/* the tiles of the plant explorers lay value and unit out as two boxes, which the order of the letters cannot move: one line of text here */
+.tl-k.tl-u dd:not(.n){display:block}
 .b-tile .v small{margin:0}
 .b-tile .v small::before{content:"\a0"}
 /* the two maps keep west on the left: the words of the contact map stand over the North Sea, as in English */
