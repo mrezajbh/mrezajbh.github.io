@@ -109,6 +109,21 @@ export function inventoryMarkup(report, lang, own = report) {
     '<p class="g-hint">' + label("note") + '</p><p class="g-hint">' + label("missing") + '</p>';
 }
 
+// A plan can finish loading while the reader is exploring an impact table.
+// Keep the exact occurrence of repeated citation links, even inside nested folds.
+export function renderInventory(box, html, period) {
+  const active = box.ownerDocument.activeElement, controls = "summary, a[href]";
+  const index = box.contains(active) ? Array.from(box.querySelectorAll(controls)).indexOf(active) : -1;
+  const expanded = Array.from(box.querySelectorAll("details"), d => d.open);
+  box.innerHTML = html;
+  box.querySelectorAll("details").forEach((d, j) => { if (expanded[j]) d.open = true; });
+  if (index < 0) return;
+  const next = box.querySelectorAll(controls)[index];
+  if (next && next.tagName === active.tagName && next.href === active.href &&
+      next.textContent === active.textContent) next.focus();
+  else period.focus();
+}
+
 export function mountInventory(anchor, text, final) {
   const doc = anchor.ownerDocument, lang = doc.documentElement.lang || "en";
   const label = k => words[k][language(lang)];
@@ -135,9 +150,7 @@ export function mountInventory(anchor, text, final) {
     const own = reports;
     const show = () => {
       const box = details.querySelector(".g-inventory"), index = select.selectedIndex;
-      const expanded = Array.from(box.querySelectorAll("details"), d => d.open);
-      box.innerHTML = inventoryMarkup(reports[index], lang, own[index]);
-      box.querySelectorAll("details").forEach((d, j) => { if (expanded[j]) d.open = true; });
+      renderInventory(box, inventoryMarkup(reports[index], lang, own[index]), select);
     };
     select.addEventListener("change", show);
     show();

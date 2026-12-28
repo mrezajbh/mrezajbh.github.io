@@ -146,7 +146,7 @@ export function mountScenarios(anchor, reports, inventoryPeriods, showReports, l
     status.textContent = t("loading");
     try {
       const row = published(await load(key),key,index);
-      if (request !== revision) return;
+      if (request !== revision || !anchor.isConnected) return;
       if (typeof row?.g !== "string" || !row.g) throw Error();
       const periods = inventoryPeriods(row.g,null,index);
       if (periods.length !== reports.length || !Number.isFinite(periods[0].warming) ||
@@ -155,7 +155,7 @@ export function mountScenarios(anchor, reports, inventoryPeriods, showReports, l
       summary(periods[0],index);
       status.textContent = name(WORLDS[index]) + " · " + t(key);
     } catch {
-      if (request !== revision) return;
+      if (request !== revision || !anchor.isConnected) return;
       cache.delete(key);
       world.value = "";
       if (doc.activeElement === plan) world.focus();

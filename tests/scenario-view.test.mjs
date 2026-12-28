@@ -5,7 +5,7 @@ import { readFileSync } from "node:fs";
 import { WORLDS } from "../assets/js/game/worlds.js";
 import * as E from "../assets/js/game/engine.js";
 import { replay, split } from "../assets/js/game/code.js";
-import { inventoryPeriods } from "../assets/js/game/lifecycle-view.js";
+import { inventoryPeriods, renderInventory } from "../assets/js/game/lifecycle-view.js";
 import { mountScenarios } from "../assets/js/game/scenario-view.js";
 
 const source = name => new URL("../assets/data/game-" + name + ".json",import.meta.url);
@@ -29,6 +29,7 @@ function setup(periods = inventoryPeriods, lang = "en") {
     addEventListener(key,fn) {this[key] = fn;}
   })};
   const anchor = doc.createElement("div");
+  anchor.isConnected = true;
   mountScenarios(anchor, own, periods, r => history.push(r), lang);
   const world = fields["data-scenario-world"], plan = fields["data-scenario-plan"];
   return {anchor, world, plan, history, status:fields.status, results:fields["data-scenario-results"],
@@ -98,6 +99,56 @@ test("switching plans or going back to your game supersedes a pending download",
   assert.deepEqual(view.history,[latest,own]);
   assert.equal(view.world.value,"");
   assert.ok(view.plan.disabled);
+});
+
+test("closing the game while a plan loads prevents detached replays and updates", async t => {
+  const replies = [response({v:2,worlds:early}), {ok:false}];
+  t.mock.method(globalThis,"fetch",async () => replies.shift());
+  let replays = 0;
+  for (let i=0; i<2; i++) {
+    const view = setup((...args) => { replays++; return inventoryPeriods(...args); });
+    const pending = view.select(0);
+    const loading = view.status.textContent;
+    view.anchor.isConnected = false;
+    await pending;
+    assert.equal(replays,0);
+    assert.deepEqual(view.history,[]);
+    assert.equal(view.status.textContent,loading);
+  }
+});
+
+test("refreshing impacts keeps the focused summary or citation, without taking focus from outside", () => {
+  const doc = {};
+  const control = (tagName, textContent, href) => ({
+    tagName, textContent, href, focus() {doc.activeElement = this;}
+  });
+  const period = control("SELECT","Period"), other = control("BUTTON","Close");
+  let nodes = [], folds = [];
+  const box = {
+    ownerDocument:doc,
+    contains(node) {return nodes.includes(node);},
+    querySelectorAll(selector) {return selector === "details" ? folds : nodes;},
+    set innerHTML(html) {
+      if (this.contains(doc.activeElement)) doc.activeElement = null;
+      folds = [{open:false},{open:false}];
+      // The same study is cited in both the inner and outer disclosures.
+      nodes = [control("SUMMARY","Power"),control("SUMMARY","Stages"),
+        control("A","Study",html),control("A","Study",html)];
+    }
+  };
+  box.innerHTML = "#source";
+  folds[0].open = folds[1].open = true;
+  for (const index of [1,2,3]) {
+    nodes[index].focus();
+    renderInventory(box,"#source",period);
+    assert.equal(doc.activeElement,nodes[index]);
+    assert.ok(folds.every(d => d.open));
+  }
+  renderInventory(box,"#different-source",period);
+  assert.equal(doc.activeElement,period);
+  other.focus();
+  renderInventory(box,"#source",period);
+  assert.equal(doc.activeElement,other);
 });
 
 test("a plan arriving while goals are open updates the same focused disclosure", async t => {
