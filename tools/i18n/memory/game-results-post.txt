@@ -1,0 +1,48 @@
+en: Mill to Molecule across 14 worlds
+da: Mill to Molecule i 14 verdener
+ar: لعبة Mill to Molecule في 14 عالمًا
+
+en: When does an early start pay off? In 70 game runs, plans tailored from 1850 met all four goals in 13 of the 14 worlds.
+da: Hvornår betaler det sig at begynde tidligt? I 70 spil opfyldte planer tilpasset fra 1850 alle fire mål i 13 af de 14 verdener.
+ar: متى يجدي البدء مبكرًا؟ في 70 جولة من اللعبة، حققت الخطط المصمّمة لكل عالم منذ عام 1850 الأهداف الأربعة في 13 عالمًا من أصل 14.
+
+en: For plans starting in 2020, tailoring the orders to each world reduced national net emissions over 2020–49 in every world compared with fixed orders. The median increase in the annual energy bill was €247.80 per person.
+da: For planer med start i 2020 gav ordrer tilpasset den enkelte verden lavere nationale nettoudledninger i 2020–49 end faste ordrer i alle verdener. Medianen af stigningen i den årlige energiregning var 247.80 € pr. person.
+ar: بالنسبة إلى الخطط التي بدأت عام 2020، أدّى تكييف الأوامر مع كل عالم إلى خفض صافي الانبعاثات الوطنية خلال الفترة 2020–49 في جميع العوالم مقارنةً بالأوامر الثابتة. وبلغ وسيط الزيادة في فاتورة الطاقة السنوية 247.80 يورو للفرد.
+
+en: The working paper includes every run, the maps and the code to replay the scenarios. These are game outcomes, not forecasts for Denmark. The paper has not been peer reviewed.
+da: Arbejdspapiret indeholder alle spil, kortene og koden til at gentage scenarierne. Resultaterne gælder spillet og er ikke prognoser for Danmark. Arbejdspapiret er ikke fagfællebedømt.
+ar: تضمّ ورقة العمل كل الجولات والخرائط والشيفرة اللازمة لإعادة تشغيل السيناريوهات. هذه نتائج اللعبة وليست تنبؤات بشأن الدنمارك. ولم تخضع الورقة لمراجعة الأقران.
+
+en: labelled runs
+da: navngivne spil
+ar: جولة مسمّاة
+
+en: game worlds
+da: spilverdener
+ar: عالمًا في اللعبة
+
+en: map views
+da: kortvisninger
+ar: مشهدًا للخريطة
+
+en: Read the working paper
+da: Læs arbejdspapiret
+ar: اقرأ ورقة العمل
+
+en: Download the PDF
+da: Hent PDF-filen
+ar: نزّل ملف PDF
+
+en: Explore the data and code
+da: Se data og kode
+ar: استكشف البيانات والشيفرة
+
+en: Play Mill to Molecule
+da: Spil Mill to Molecule
+ar: العب Mill to Molecule
+
+in: post-mill-to-molecule-results.html
+en: Energy systems
+da: Energisystemer
+ar: أنظمة الطاقة
