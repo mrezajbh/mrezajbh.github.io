@@ -21,6 +21,7 @@ function setup(periods = inventoryPeriods, lang = "en") {
     tag,ownerDocument:doc,style:{},children:[],
     set textContent(text) {this.text = text; this.children = [];},
     get textContent() {return (this.text || "") + this.children.map(node => node.textContent).join(" ");},
+    focus() {doc.activeElement = this;},
     append(node) {this.children.push(node);},
     get value() {return this.selected ?? this.children[0]?.value;},
     set value(v) {this.selected = v;},
@@ -97,6 +98,41 @@ test("switching plans or going back to your game supersedes a pending download",
   assert.deepEqual(view.history,[latest,own]);
   assert.equal(view.world.value,"");
   assert.ok(view.plan.disabled);
+});
+
+test("a plan arriving while goals are open updates the same focused disclosure", async t => {
+  t.mock.method(globalThis,"fetch",async () => response({v:2,worlds:early}));
+  const view = setup(() => [{...own[0],warming:early[0].deg,goals:[true,true,true,true]},...own.slice(1)]);
+  const pending = view.select(0);
+  const goals = () => view.results.children.find(node => node.tag === "details");
+  const list = goals(), heading = list.children[0];
+  assert.match(heading.textContent,/2\/4/);
+  list.open = true;
+  heading.focus();
+  await pending;
+  assert.equal(goals(),list);
+  assert.equal(list.open,true);
+  assert.equal(list.children[0],heading);
+  assert.equal(heading.ownerDocument.activeElement,heading);
+  assert.match(heading.textContent,/4\/4/);
+  assert.equal(list.children[1].children.length,4);
+  assert.doesNotMatch(list.textContent,/Missed/);
+});
+
+test("a failed request returns focus to world only if the plan still has focus", async t => {
+  t.mock.method(globalThis,"fetch",async () => ({ok:false}));
+  const view = setup(), doc = view.anchor.ownerDocument;
+  const other = doc.createElement("button");
+  view.anchor.append(other);
+  for (const target of [view.plan,other]) {
+    const pending = view.select(0);
+    assert.equal(view.plan.disabled,false);
+    view.plan.focus();
+    if (target === other) other.focus();
+    await pending;
+    assert.ok(view.plan.disabled);
+    assert.equal(doc.activeElement,target === view.plan ? view.world : other);
+  }
 });
 
 test("unavailable, stale and wrong-world plans fail closed, then a retry works", async t => {
