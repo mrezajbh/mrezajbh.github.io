@@ -1,12 +1,18 @@
-// Bibliographic and retrieval helpers run entirely in the browser, using the published data.
-
+// Bibliographic metadata is the same in all three languages. Suppress only the
+// layout markers the translated pages add to keep Latin text in reading order.
+const clean=s=>String(s).replace(/[\u2060\u2066-\u2069]/g,'');
+const correctionHeadings=new Set([
+  'Sizes before and after the correction',
+  'Størrelser før og efter rettelsen',
+  'الأحجام قبل التصحيح وبعده'
+]);
 export function records(site) {
   function record(type,title,authors,journal,volume,year,doi,date,theme,result) {
     const url='https://doi.org/'+doi;
     const project=site.projects.find(p=>p.outputs.some(([,href])=>href===url));
-    const correction=project?.sections.find(s=>s.h==='Sizes before and after the correction')?.t;
+    const correction=project?.sections.find(s=>correctionHeadings.has(s.h))?.t;
     const slug='paper-'+doi.split('/')[1].replace(/[^a-z0-9]/gi,'-');
-    return {type,title,authors,journal,volume,year,doi,date,theme,result,url,project,correction,slug};
+    return {type,title:clean(title),authors:clean(authors),journal:clean(journal),volume:clean(volume),year,doi,date,theme,result,url,project,correction,slug};
   }
   return [...site.pubs.map(p=>record('Article',...p)),...site.pre.map(([t,a,y,d,when,theme,r])=>record('Preprint',t,a,'SSRN','',y,d,when,theme,r))];
 }
@@ -19,6 +25,49 @@ export function bib(p) {
     doi:p.doi,url:p.url};
   const key=p.authors.split(',')[0].split(' ').at(-1)+p.year+p.slug.split('-').at(-1);
   return '@'+(article?'article':'misc')+'{'+key+',\n'+Object.entries(fields).filter(([,v])=>v).map(([k,v])=>'  '+k+' = {'+v+'}').join(',\n')+'\n}\n';
+}
+// One record per publication and one AU field per author. Export the original
+// preprint, never the updated model as if it were the published article.
+export function ris(p){
+  const article=p.type==='Article';
+  const lines=[['TY',article?'JOUR':'UNPB'],['TI',p.title]];
+  for(const name of p.authors.split(', ')){
+    const parts=name.match(/^((?:\p{L}\.\s*)+)\s+(.+)$/u);
+    lines.push(['AU',parts?parts[2]+', '+parts[1].trim():name]);
+  }
+  lines.push(['PY',p.year]);
+  if(article){
+    const [volume,pages]=p.volume.split(', '),[first,last]=(pages||'').split(/[–-]/);
+    lines.push(['JO',p.journal],['VL',volume],['SP',first],['EP',last]);
+  }else lines.push(['PB','SSRN'],['M3','Preprint']);
+  lines.push(['DO',p.doi],['UR',p.url]);
+  return lines.filter(([,v])=>v).map(([k,v])=>k+'  - '+clean(v).replace(/[\r\n]+/g,' ')).join('\r\n')+'\r\nER  -\r\n\r\n';
+}
+
+// Use fragments so search text stays in the browser. Types and topics are
+// language-independent codes, including when a visitor switches language.
+export function listHash({q='',type='',topic=''}){
+  const params=new URLSearchParams();
+  if(q.trim())params.set('q',q.trim().slice(0,180));
+  if(type)params.set('type',type);
+  if(topic)params.set('topic',topic);
+  return params.size?'#papers?'+params:'';
+}
+export function readList(hash,papers){
+  const params=new URLSearchParams(hash.startsWith('#papers?')?hash.slice(8):'');
+  const q=(params.get('q')||'').slice(0,180),type=params.get('type'),topic=params.get('topic');
+  return {q,type:['Article','Preprint','corrected'].includes(type)?type:'',
+    topic:papers.some(p=>p.theme===topic)?topic:''};
+}
+export function matchingPapers(papers,{q='',type='',topic=''},plain){
+  const query=q.trim().replace(/^(?:https?:\/\/(?:dx\.)?doi\.org\/|doi\s*:\s*)/i,'');
+  const terms=plain(query).split(' ').filter(Boolean);
+  return papers.filter(p=>{
+    if(type==='corrected'?!p.correction:type&&type!==p.type)return false;
+    if(topic&&topic!==p.theme)return false;
+    const corpus=plain([p.title,p.doi,p.authors,p.journal,p.year,p.project?.title,p.result].join(' '));
+    return terms.every(t=>corpus.includes(t));
+  });
 }
 export const citation=p=>p.authors+' ('+p.year+'). '+p.title+'. '+(p.type==='Article'?p.journal+' '+p.volume:'SSRN preprint')+'. '+p.url;
 export {csv, save, copy} from './file-utils.js';

@@ -3,8 +3,8 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {SITE} from '../assets/js/data.js';
 import * as matcher from '../assets/js/search.js';
-import {records, citation, bib, researchIndex, answer} from '../assets/js/research-records.js';
-import {capture, csvRuns} from '../assets/js/lab-view.js';
+import {records, citation, bib, ris, listHash, readList, matchingPapers, researchIndex, answer} from '../assets/js/research-records.js';
+import {capture, csvRuns, comparisonLink, readBaseline, displayValue} from '../assets/js/lab-view.js';
 import {csv} from '../assets/js/file-utils.js';
 import {groupNavigation} from '../assets/js/navigation.js';
 import {enhance} from '../assets/js/portfolio.js';
@@ -98,4 +98,104 @@ test('all homepages include the navigation, lab and research entry points',()=>{
     assert.ok(page.includes('portfolio.css')&&page.includes('lab-view.js'));
     assert.match(js,/groupNavigation\(nv,NAV,cur,lang,menu\)/);
   }
+});
+
+test('both runs survive a shared link, including conditional parameters and numeric radio values',async()=>{
+  for(const lang of ['','da/','ar/']){
+    const {UNITS}=await import('../'+lang+'assets/js/bench.js');
+    for(const u of UNITS){
+      const fields=u.groups.flatMap(g=>g.inputs);
+      const defaults=Object.fromEntries(fields.map(f=>[f.id,f.def]));
+      const home='https://mrezajbh.dk/'+lang;
+      const initial=capture(u,defaults,home);
+      assert.equal(readBaseline(u,initial.href),null);
+      for(const field of fields){
+        const alternatives=field.opts?field.opts.map(([value])=>value):[field.min,field.max];
+        for(const value of alternatives){
+          const changed=capture(u,{...defaults,[field.id]:value},home);
+          const href=comparisonLink(initial,changed);
+          const restored=readBaseline(u,href);
+          assert.deepEqual(restored,changed,u.id+' / '+field.id);
+          const url=new URL(href);
+          for(const key of [...url.searchParams.keys()])if(key.startsWith('base.'))url.searchParams.delete(key);
+          assert.equal(url.href,initial.href);
+          assert.ok(csvRuns(initial,changed).includes(href));
+        }
+      }
+    }
+  }
+});
+
+test('reject incomplete, duplicate, off-step or out-of-range baseline inputs',async()=>{
+  const {UNITS}=await import('../assets/js/bench.js');
+  const run=u=>capture(u,Object.fromEntries(u.groups.flatMap(g=>g.inputs).map(f=>[f.id,f.def])),'https://mrezajbh.dk/');
+  const dbd=UNITS.find(u=>u.id==='dbd'),ga=UNITS.find(u=>u.id==='ga');
+  const a=run(dbd),b=run(ga),href=comparisonLink(a,a);
+  assert.throws(()=>comparisonLink(a,b));
+  assert.equal(readBaseline(ga,href),null);
+  for(const value of ['','NaN','Infinity','-1','1.05','99',null]){
+    const link=new URL(href);
+    if(value===null)link.searchParams.delete('base.d');
+    else link.searchParams.set('base.d',value);
+    assert.equal(readBaseline(dbd,link.href),null);
+  }
+  const link=new URL(href);
+  link.searchParams.append('base.d','2');
+  assert.equal(readBaseline(dbd,link.href),null);
+  const choice=new URL(comparisonLink(b,b));
+  choice.searchParams.set('base.geo','unknown');
+  assert.equal(readBaseline(ga,choice.href),null);
+});
+
+test('reference exports keep every author, source and DOI consistent across translations',async()=>{
+  const all=papers.map(ris).join('');
+  assert.equal((all.match(/^TY  - /gm)||[]).length,papers.length);
+  assert.equal((all.match(/^ER  -/gm)||[]).length,papers.length);
+  for(const p of papers){
+    const item=ris(p);
+    assert.ok(item.includes('DO  - '+p.doi+'\r\n'));
+    assert.equal((item.match(/^AU  - /gm)||[]).length,p.authors.split(', ').length);
+    assert.match(item,p.type==='Article'?/^TY  - JOUR/:/^TY  - UNPB/);
+    if(p.volume.includes('–'))assert.match(item,/\r\nEP  - \d+/);
+    if(p.correction)assert.ok(item.includes('M3  - Preprint'));
+  }
+  assert.match(all,/AU  - Jahanbakhsh, M.R.\r\n/);
+  for(const lang of ['da','ar']){
+    const local=records((await import('../'+lang+'/assets/js/data.js')).SITE);
+    for(const p of local){
+      const original=papers.find(r=>r.doi===p.doi);
+      assert.equal(ris(p),ris(original));
+      assert.equal(bib(p),bib(original));
+      assert.equal(citation(p),citation(original));
+      assert.equal(p.correction?.rows.length,original.correction?.rows.length);
+    }
+  }
+});
+
+test('filters round trip as fragments and accept DOI links, translated text and combined selections',async()=>{
+  for(const lang of ['','da/','ar/']){
+    const site=(await import('../'+lang+'assets/js/data.js')).SITE,local=records(site);
+    const select=state=>matchingPapers(local,readList(listHash(state),local),matcher.plain);
+    const chosen=select({type:'corrected'});
+    assert.deepEqual(chosen.map(p=>p.doi),papers.filter(p=>p.correction).map(p=>p.doi));
+    for(const p of chosen){
+      assert.deepEqual(select({q:p.url,topic:p.theme,type:'corrected'}),[p]);
+      assert.deepEqual(select({q:'doi: '+p.doi}),[p]);
+      assert.deepEqual(select({q:p.url,type:'Article'}),[]);
+      assert.ok(select({q:p.project.title}).includes(p));
+    }
+  }
+  const params={q:'CO₂ + H₂ & ميثانول',type:'Article',topic:'plasma'};
+  assert.deepEqual(readList(listHash(params),papers),params);
+  assert.deepEqual(readList('#papers?type=bad&topic=bad',papers),{q:'',type:'',topic:''});
+  assert.equal(listHash({q:' '}),'');
+});
+
+test('Danish comparison cells keep significant zeros while links and exports use decimal points',()=>{
+  const row=['Result','Elektrisk felt','50.0','kV/cm'];
+  assert.equal(displayValue(row,'da'),'50,0 kV/cm');
+  assert.equal(displayValue(row,'en'),'50.0 kV/cm');
+  assert.equal(displayValue(row,'ar'),'50.0 kV/cm');
+  assert.equal(displayValue(undefined,'da'),'—');
+  assert.equal(row[2],'50.0');
 });
