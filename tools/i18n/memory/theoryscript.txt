@@ -1,0 +1,1469 @@
+en: This part could not be loaded. Please load the page again.
+da: Denne del kunne ikke indlæses. Indlæs siden igen.
+ar: تعذّر تحميل هذا الجزء. يُرجى تحميل الصفحة من جديد.
+
+en: Pushes, turns
+da: Skub, drejninger
+ar: دفعات، دورانات
+
+en: Split oxygen
+da: Spaltning af ilt
+ar: تفكيك الأكسجين
+
+en: Make nitrogen swing
+da: Få kvælstof til at svinge
+ar: اجعل النيتروجين يهتز
+
+en: Give at least 98% of the energy to the swinging of nitrogen.
+da: Giv mindst 98% af energien til kvælstoffets svingning.
+ar: أعطِ 98% على الأقل من الطاقة لاهتزاز النيتروجين.
+
+en: {0}% goes into swinging
+da: {0}% går til svingning
+ar: {0}% يذهب إلى الاهتزاز
+
+en: Split as many molecules of oxygen as you can with the same energy.
+da: Spalt så mange iltmolekyler, som du kan, med den samme energi.
+ar: فكّك أكبر عدد تستطيعه من جزيئات الأكسجين بالطاقة نفسها.
+
+en: {0} molecules split for 100 electronvolts
+da: {0} molekyler spaltet for 100 elektronvolt
+ar: {0} جزيء مفكَّك لكل 100 إلكترون فولت
+
+en: Break through air
+da: Slå igennem luft
+ar: اخترق الهواء
+
+en: Find the field at which as many electrons are made as are caught.
+da: Find det felt, hvor der dannes lige så mange elektroner, som der indfanges.
+ar: جِد المجال الذي يُصنع عنده من الإلكترونات بقدر ما يُلتقط.
+
+en: nearly no new electrons
+da: næsten ingen nye elektroner
+ar: تكاد لا توجد إلكترونات جديدة
+
+en: far more new electrons than caught ones
+da: langt flere nye elektroner end indfangede
+ar: إلكترونات جديدة أكثر بكثير من الملتقطة
+
+en: {0} new electrons for each one that is caught
+da: {0} nye elektroner for hver, der indfanges
+ar: {0} إلكترون جديد لكل إلكترون يُلتقط
+
+en: counted with dice
+da: talt med terninger
+ar: معدود بالنرد
+
+en: the balance of all electrons
+da: balancen for alle elektroner
+ar: توازن كل الإلكترونات
+
+en: Energy, electronvolts
+da: Energi, elektronvolt
+ar: الطاقة، إلكترون فولت
+
+en: part of the electrons for each electronvolt
+da: andel af elektronerne for hver elektronvolt
+ar: حصة الإلكترونات لكل إلكترون فولت
+
+en: How many electrons have how much energy
+da: Hvor mange elektroner har hvor meget energi
+ar: كم إلكترونًا يملك كم من الطاقة
+
+en: Electric field, townsend. Tap the chart to set it.
+da: Elektrisk felt, townsend. Tryk på diagrammet for at indstille det.
+ar: المجال الكهربائي، townsend. انقر على الرسم لضبطه.
+
+en: % of the energy
+da: % af energien
+ar: % من الطاقة
+
+en: Where the energy goes, for every field
+da: Hvor energien går hen, for hvert felt
+ar: أين تذهب الطاقة، لكل مجال
+
+en: silent discharge
+da: stille udladning
+ar: التفريغ الصامت
+
+en: microwave, gliding arc
+da: mikrobølge, glidende lysbue
+ar: الميكروويف، القوس المنزلق
+
+en: Electric field in townsend
+da: Elektrisk felt i townsend
+ar: المجال الكهربائي بوحدة townsend
+
+en: Electrons fly through a gas between two plates, hit molecules and pass their energy on
+da: Elektroner flyver gennem en gas mellem to plader, rammer molekyler og giver deres energi videre
+ar: إلكترونات تطير عبر غاز بين لوحين، وتضرب الجزيئات وتنقل إليها طاقتها
+
+en: Explore CO₂ transport ↓
+da: Udforsk CO₂-transport ↓
+ar: استكشف انتقال CO₂ ↓
+
+en: Stop the picture
+da: Stop billedet
+ar: أوقف الصورة
+
+en: {0} kV/cm at 1 atm
+da: {0} kV/cm ved 1 atm
+ar: {0} kV/cm عند 1 atm
+
+en: like {0} °C
+da: som {0} °C
+ar: مثل {0} °C
+
+en: towards the plus
+da: mod plus
+ar: نحو الموجب
+
+en: No new electrons
+da: Ingen nye elektroner
+ar: لا إلكترونات جديدة
+
+en: Sooner or later every electron is caught
+da: Før eller siden bliver hver elektron indfanget
+ar: عاجلًا أو آجلًا يُلتقط كل إلكترون
+
+en: {0} new electrons for each one caught
+da: {0} nye elektroner for hver indfanget
+ar: {0} إلكترون جديد لكل إلكترون مُلتقَط
+
+en: As many new electrons as caught ones
+da: Lige så mange nye elektroner som indfangede
+ar: إلكترونات جديدة بقدر الملتقطة
+
+en: Shares of the energy of electrons in {0} from 1 to 1,000 townsend. The table below has the numbers.
+da: Andele af elektronernes energi i {0} fra 1 til 1,000 townsend. Tabellen nedenfor har tallene.
+ar: حصص طاقة الإلكترونات في {0} من 1 إلى 1,000 townsend. والجدول أدناه فيه الأرقام.
+
+en: new electron
+da: ny elektron
+ar: إلكترون جديد
+
+en: N₂ swings
+da: N₂ svinger
+ar: N₂ يهتز
+
+en: O₂ splits
+da: O₂ spaltes
+ar: O₂ يتفكك
+
+en: Distribution of the energy of the electrons
+da: Fordeling af elektronernes energi
+ar: توزيع طاقة الإلكترونات
+
+en: counted with dice, {0} throws
+da: talt med terninger, {0} kast
+ar: معدود بالنرد، {0} رمية
+
+en: Let the picture run
+da: Lad billedet køre
+ar: شغّل الصورة
+
+en: Solved.
+da: Løst.
+ar: حُلّت.
+
+en: CO2 transport results unavailable
+da: Resultater for CO2-transport er ikke tilgængelige
+ar: نتائج انتقال CO2 غير متاحة
+
+en: Vibration
+da: Vibration
+ar: الاهتزاز
+
+en: Electronic excitation
+da: Elektronisk excitation
+ar: الإثارة الإلكترونية
+
+en: Modeled dissociative excitation
+da: Modelleret dissociativ excitation
+ar: الإثارة التفككية المنمذجة
+
+en: Other energy
+da: Anden energi
+ar: طاقة أخرى
+
+en: Modeled CO₂ electron energy distribution F at {0} townsend, logarithmic vertical scale
+da: Modelleret energifordeling F for elektroner i CO₂ ved {0} townsend, logaritmisk lodret skala
+ar: توزيع طاقة الإلكترونات F المنمذج في CO₂ عند {0} townsend، بمقياس رأسي لوغاريتمي
+
+en: F is normalized so the integral of √ε F(ε) dε is one. The curve is calculated, not measured.
+da: F er normeret, så integralet af √ε F(ε) dε er én. Kurven er beregnet, ikke målt.
+ar: F مُطبَّع بحيث يكون تكامل √ε F(ε) dε واحدًا. والمنحنى محسوب، لا مقيس.
+
+en: Electron energy, eV
+da: Elektronenergi, eV
+ar: طاقة الإلكترون، eV
+
+en: eV<1>−3/2</1>, logarithmic scale
+da: eV<1>−3/2</1>, logaritmisk skala
+ar: eV<1>−3/2</1>، مقياس لوغاريتمي
+
+en: Electron energy distribution F
+da: Elektronernes energifordeling F
+ar: توزيع طاقة الإلكترونات F
+
+en: Energy shares are electron-energy losses, not a conversion or product yield.
+da: Energiandelene er tab af elektronenergi, ikke en omsætning eller et produktudbytte.
+ar: حصص الطاقة هي فواقد من طاقة الإلكترونات، وليست تحويلًا ولا مردود ناتج.
+
+en: Drift velocity
+da: Drifthastighed
+ar: سرعة الانجراف
+
+en: Mean electron energy
+da: Elektronernes middelenergi
+ar: متوسط طاقة الإلكترونات
+
+en: CO₂ reduced electric field, townsend
+da: Reduceret elektrisk felt i CO₂, townsend
+ar: المجال الكهربائي المختزل في CO₂، townsend
+
+en: Reduced electric field <1></1><2>300 K · pure CO₂</2>
+da: Reduceret elektrisk felt <1></1><2>300 K · ren CO₂</2>
+ar: المجال الكهربائي المختزل <1></1><2>⁨300 K⁩ · CO₂ نقي</2>
+
+en: one mol of hydrogen
+da: ét mol brint
+ar: مول واحد من الهيدروجين
+
+en: one mol of CO
+da: ét mol CO
+ar: مول واحد من CO
+
+en: two mol of hydrogen
+da: to mol brint
+ar: مولان من الهيدروجين
+
+en: one mol of nitric oxide
+da: ét mol kvælstofmonoxid
+ar: مول واحد من أكسيد النيتريك
+
+en: Temperature in degrees Celsius
+da: Temperatur i grader celsius
+ar: درجة الحرارة بالدرجات المئوية
+
+en: Work, by power
+da: Arbejde, fra strøm
+ar: شغل، بالكهرباء
+
+en: Reaction
+da: Reaktion
+ar: التفاعل
+
+en: Temperature, °C. Energy in kJ for {0}.
+da: Temperatur, °C. Energi i kJ for {0}.
+ar: درجة الحرارة، °C. الطاقة بوحدة kJ لـ {0}.
+
+en: Work and heat of {0} at every temperature
+da: Arbejde og varme for {0} ved hver temperatur
+ar: الشغل والحرارة لـ {0} عند كل درجة حرارة
+
+en: heat alone from {0} °C
+da: varme alene fra {0} °C
+ar: الحرارة وحدها ابتداءً من {0} °C
+
+en: at least {0}% work
+da: mindst {0}% arbejde
+ar: {0}% شغل على الأقل
+
+en: no work needed
+da: intet arbejde nødvendigt
+ar: لا حاجة إلى شغل
+
+en: The warmer the steam, the more of the energy can be heat.
+da: Jo varmere dampen er, desto mere af energien kan være varme.
+ar: كلما كان البخار أسخن، أمكن أن يكون جزء أكبر من الطاقة حرارة.
+
+en: Here solid oxide cells work. A part of the power is replaced by heat, for example from an ammonia reactor.
+da: Her arbejder fastoxidceller. En del af strømmen erstattes af varme, for eksempel fra en ammoniakreaktor.
+ar: هنا تعمل خلايا الأكسيد الصلب. جزء من الكهرباء تحل محله الحرارة، مثلًا من مفاعل أمونيا.
+
+en: Heat alone does nearly nothing. A plasma or a cell must bring the work.
+da: Varme alene gør næsten ingenting. Et plasma eller en celle må levere arbejdet.
+ar: الحرارة وحدها لا تكاد تفعل شيئًا. يجب أن تأتي بلازما أو خلية بالشغل.
+
+en: In a hot plasma, heat does a large part. The gas must then be cooled fast, or CO burns back.
+da: I et varmt plasma klarer varmen en stor del. Gassen skal så køles hurtigt, ellers brænder CO tilbage.
+ar: في بلازما ساخنة تؤدي الحرارة جزءًا كبيرًا. وعندئذ يجب تبريد الغاز بسرعة، وإلا احترق CO عائدًا.
+
+en: From here on CO₂ falls apart by heat alone.
+da: Herfra falder CO₂ fra hinanden ved varme alene.
+ar: من هنا فصاعدًا يتفكك CO₂ بالحرارة وحدها.
+
+en: Methane needs little work: for each mol of hydrogen about a tenth of what water needs.
+da: Methan kræver lidt arbejde: for hvert mol brint omkring en tiendedel af det, vand kræver.
+ar: الميثان يحتاج إلى شغل قليل: لكل مول من الهيدروجين نحو عُشر ما يحتاج إليه الماء.
+
+en: Hot enough: methane splits by heat alone. Power is needed only to keep the gas hot.
+da: Varmt nok: methan spaltes ved varme alene. Strøm er kun nødvendig for at holde gassen varm.
+ar: ساخن بما يكفي: الميثان يتفكك بالحرارة وحدها. والكهرباء لازمة فقط لإبقاء الغاز ساخنًا.
+
+en: Heat helps little here. Nitrogen and oxygen do not burn by themselves.
+da: Varme hjælper kun lidt her. Kvælstof og ilt brænder ikke af sig selv.
+ar: الحرارة لا تساعد هنا إلا قليلًا. النيتروجين والأكسجين لا يحترقان من تلقاء نفسيهما.
+
+en: Even at the heat of an arc work is still needed, so only a small part of the air turns into nitric oxide.
+da: Selv ved en lysbues varme er der stadig brug for arbejde, så kun en lille del af luften bliver til kvælstofmonoxid.
+ar: حتى عند حرارة قوس كهربائي يبقى الشغل لازمًا، ولذلك لا يتحول إلا جزء صغير من الهواء إلى أكسيد النيتريك.
+
+en: Fire into work
+da: Ild til arbejde
+ar: النار إلى شغل
+
+en: Heat for homes
+da: Varme til boliger
+ar: حرارة للمنازل
+
+en: Wind and light
+da: Vind og lys
+ar: الرياح والضوء
+
+en: Power into motion
+da: Strøm til bevægelse
+ar: الكهرباء إلى حركة
+
+en: Power into substances
+da: Strøm til stoffer
+ar: الكهرباء إلى مواد
+
+en: CO₂ from the air
+da: CO₂ fra luften
+ar: CO₂ من الهواء
+
+en: CO₂ plasma
+da: CO₂-plasma
+ar: بلازما CO₂
+
+en: CH₄ → C + 2 H₂
+da: =
+ar: =
+
+en: Your game
+da: Dit spil
+ar: لعبتك
+
+en: Best game
+da: Bedste spil
+ar: أفضل لعبة
+
+en: Real Denmark
+da: Det virkelige Danmark
+ar: الدنمارك الحقيقية
+
+en: Decades. Choose one.
+da: Årtier. Vælg et.
+ar: العقود. اختر واحدًا.
+
+en: Which result
+da: Hvilket resultat
+ar: أي نتيجة
+
+en: Which Denmark
+da: Hvilket Danmark
+ar: أي دنمارك
+
+en: Warming
+da: Opvarmning
+ar: الاحترار
+
+en: Money
+da: Penge
+ar: المال
+
+en: Living standard
+da: Levestandard
+ar: مستوى المعيشة
+
+en: You have no game in this browser yet. Play some decades, then open your own numbers here.
+da: Du har endnu intet spil i denne browser. Spil nogle årtier, og åbn så dine egne tal her.
+ar: ليس لديك لعبة في هذا المتصفح بعد. العب بضعة عقود، ثم افتح أرقامك أنت هنا.
+
+en: The engine plays the decades again …
+da: Motoren spiller årtierne igen …
+ar: المحرك يلعب العقود من جديد …
+
+en: This game could not be read.
+da: Dette spil kunne ikke læses.
+ar: تعذّرت قراءة هذه اللعبة.
+
+en: billion €
+da: mia. €
+ar: مليار €
+
+en: From 1850 to the {0}s together <1>{1}</1>, if the whole world had lived like this Denmark. Tap a decade.
+da: Fra 1850 til {0}'erne tilsammen <1>{1}</1>, hvis hele verden havde levet som dette Danmark. Tryk på et årti.
+ar: من 1850 إلى عقد {0} مجتمعةً <1>{1}</1>، لو عاش العالم كله مثل هذه الدنمارك. انقر على عقد.
+
+en: The energy bill of each decade. Tap one.
+da: Energiregningen for hvert årti. Tryk på et.
+ar: فاتورة الطاقة لكل عقد. انقر على واحد.
+
+en: What is left after the energy bill, against the real Danes (the line at 100%). Tap a decade.
+da: Hvad der er tilbage efter energiregningen, sammenlignet med de virkelige danskere (linjen ved 100%). Tryk på et årti.
+ar: ما يبقى بعد فاتورة الطاقة، مقارنةً بالدنماركيين الحقيقيين (الخط عند 100%). انقر على عقد.
+
+en: Coal could give {0}% of its heat as work: that is its Gibbs energy. An engine first makes a flame and then steam, and loses most of it on the way.
+da: Kul kunne give {0}% af sin varme som arbejde: det er dets Gibbs-energi. En maskine laver først en flamme og så damp og mister det meste undervejs.
+ar: الفحم يستطيع أن يعطي {0}% من حرارته شغلًا: تلك هي طاقة Gibbs له. المحرك يصنع أولًا لهبًا ثم بخارًا، ويفقد معظمها في الطريق.
+
+en: Coal could give {0}% of its heat as work: that is its Gibbs energy. A flame in cold air already wastes 28% of it, before the first steam is made.
+da: Kul kunne give {0}% af sin varme som arbejde: det er dets Gibbs-energi. En flamme i kold luft spilder allerede 28% af det, før den første damp er lavet.
+ar: الفحم يستطيع أن يعطي {0}% من حرارته شغلًا: تلك هي طاقة Gibbs له. ولهب في هواء بارد يضيّع 28% منها قبل أن يُصنع أول بخار.
+
+en: Methane could give {0}% of its heat as work: that is its Gibbs energy. A flame in cold air wastes 29% of it.
+da: Methan kunne give {0}% af sin varme som arbejde: det er dets Gibbs-energi. En flamme i kold luft spilder 29% af det.
+ar: الميثان يستطيع أن يعطي {0}% من حرارته شغلًا: تلك هي طاقة Gibbs له. ولهب في هواء بارد يضيّع 29% منها.
+
+en: No law forbids that all of the fuel moves the train. For oil the limit is set equal to its heat, as it nearly is for coal and gas.
+da: Ingen lov forbyder, at alt brændstoffet flytter toget. For olie er grænsen sat lig med dens varme, som den næsten er det for kul og gas.
+ar: لا قانون يمنع أن يحرّك الوقود كله القطار. وللنفط وُضع الحد مساويًا لحرارته، كما هو تقريبًا للفحم والغاز.
+
+en: No law forbids that all of the fuel moves the car. This is the car of today; the game counts with it all the time.
+da: Ingen lov forbyder, at alt brændstoffet flytter bilen. Dette er nutidens bil; spillet regner med den hele tiden.
+ar: لا قانون يمنع أن يحرّك الوقود كله السيارة. هذه سيارة اليوم؛ واللعبة تحسب بها طوال الوقت.
+
+en: Heat of {0} °C is worth little work. A perfect heat pump that takes the work out of the coal would bring {1} times the heat of the coal.
+da: Varme på {0} °C er lidt arbejde værd. En perfekt varmepumpe, der tager arbejdet ud af kullet, ville give {1} gange kullets varme.
+ar: حرارة عند {0} °C لا تساوي إلا شغلًا قليلًا. ومضخة حرارية مثالية تأخذ الشغل من الفحم كانت ستعطي {1} مرة من حرارة الفحم.
+
+en: Nearly all of the heat reaches the water, and still most of its worth is lost: a perfect heat pump would bring {0} times as much.
+da: Næsten al varmen når vandet, og alligevel går det meste af dens værdi tabt: en perfekt varmepumpe ville give {0} gange så meget.
+ar: تكاد الحرارة كلها تصل إلى الماء، ومع ذلك يضيع معظم قيمتها: مضخة حرارية مثالية كانت ستعطي {0} مرة قدر ذلك.
+
+en: Carnot: warm side divided by the step, {0} K ÷ {1} K = {2}. Colder water in the radiators makes the step smaller.
+da: Carnot: den varme side divideret med trinnet, {0} K divideret med {1} K = {2}. Koldere vand i radiatorerne gør trinnet mindre.
+ar: Carnot: الجانب الدافئ مقسومًا على الخطوة، {0} K ÷ {1} K = {2}. وماء أبرد في المشعّات يجعل الخطوة أصغر.
+
+en: Betz: a rotor that took all of the wind would stop it, and no more wind could come. The best is 16/27, or 59.3%.
+da: Betz: en rotor, der tog al vinden, ville standse den, og der kunne ikke komme mere vind. Det bedste er 16/27, eller 59.3%.
+ar: Betz: دوّار يأخذ الرياح كلها كان سيوقفها، فلا تأتي رياح بعدها. والأفضل 16/27، أي 59.3%.
+
+en: Shockley and Queisser: red light passes through, and blue light brings more energy than the layer can use. One layer ends at 33.7%.
+da: Shockley og Queisser: rødt lys går igennem, og blåt lys bringer mere energi, end laget kan bruge. Ét lag ender ved 33.7%.
+ar: Shockley وQueisser: الضوء الأحمر يمرّ، والضوء الأزرق يحمل طاقة أكثر مما تستطيع الطبقة استعماله. وطبقة واحدة تنتهي عند 33.7%.
+
+en: No law forbids that all of the power moves the car. It has no flame, so it loses only in the battery, the wires and the motor.
+da: Ingen lov forbyder, at al strømmen flytter bilen. Den har ingen flamme, så den taber kun i batteriet, ledningerne og motoren.
+ar: لا قانون يمنع أن تحرّك الكهرباء كلها السيارة. ليس فيها لهب، فهي لا تفقد إلا في البطارية والأسلاك والمحرك.
+
+en: No law forbids that all of the power comes back.
+da: Ingen lov forbyder, at al strømmen kommer tilbage.
+ar: لا قانون يمنع أن تعود الكهرباء كلها.
+
+en: Gibbs energy of water: 237.1 kJ/mol ÷ 2.016 g/mol = {0} kWh/kg. Cells need more voltage, to make the reaction fast.
+da: Vands Gibbs-energi: 237.1 kJ/mol divideret med 2.016 g/mol = {0} kWh/kg. Celler kræver mere spænding for at gøre reaktionen hurtig.
+ar: طاقة Gibbs للماء: 237.1 kJ/mol ÷ 2.016 g/mol = {0} kWh/kg. والخلايا تحتاج إلى جهد أعلى لتجعل التفاعل سريعًا.
+
+en: From air and water: 339.3 kJ/mol ÷ 17.03 g/mol = {0} kWh/kg. Most of the loss lies in the electrolyser.
+da: Fra luft og vand: 339.3 kJ/mol divideret med 17.03 g/mol = {0} kWh/kg. Det meste af tabet ligger i elektrolysøren.
+ar: من الهواء والماء: 339.3 kJ/mol ÷ 17.03 g/mol = {0} kWh/kg. ومعظم الفقد في المحلّل الكهربائي.
+
+en: From CO<1>2</1> and water: 706.4 kJ/mol ÷ 32.04 g/mol = {0} kWh/kg. The work to catch the CO<2>2</2> is not in it.
+da: Fra CO<1>2</1> og vand: 706.4 kJ/mol divideret med 32.04 g/mol = {0} kWh/kg. Arbejdet med at fange CO<2>2</2> er ikke med.
+ar: من CO<1>2</1> والماء: 706.4 kJ/mol ÷ 32.04 g/mol = {0} kWh/kg. وشغل التقاط CO<2>2</2> غير محسوب فيه.
+
+en: Least work of sorting: R T ln(1/x) with x = {0}% of CO<1>2</1> gives 19.4 kJ/mol, or {1} kWh for a tonne.
+da: Mindste arbejde for sortering: R T ln(1/x) med x = {0}% CO<1>2</1> giver 19.4 kJ/mol, eller {1} kWh for et ton.
+ar: أقل شغل للفرز: R T ln(1/x) مع x = {0}% من CO<1>2</1> يعطي 19.4 kJ/mol، أي {1} kWh للطن.
+
+en: Gibbs energy of methane: 50.5 kJ for 2 mol of hydrogen, or {0} kWh/kg. The plasma heats all of the gas, and that heat is not used again.
+da: Methans Gibbs-energi: 50.5 kJ for 2 mol brint, eller {0} kWh/kg. Plasmaet opvarmer hele gassen, og den varme bruges ikke igen.
+ar: طاقة Gibbs للميثان: 50.5 kJ لكل 2 mol من الهيدروجين، أي {0} kWh/kg. البلازما تسخّن الغاز كله، وتلك الحرارة لا تُستعمل ثانية.
+
+en: Gibbs energy of CO<1>2</1>: 257.2 kJ/mol ÷ 28.01 g/mol = {0} kWh/kg of CO. The rest warms the gas, or CO burns back to CO<2>2</2>.
+da: Gibbs-energi for CO<1>2</1>: 257.2 kJ/mol divideret med 28.01 g/mol = {0} kWh/kg CO. Resten varmer gassen, eller CO brænder tilbage til CO<2>2</2>.
+ar: طاقة Gibbs لـ CO<1>2</1>: 257.2 kJ/mol ÷ 28.01 g/mol = {0} kWh/kg من CO. والباقي يسخّن الغاز، أو يحترق CO عائدًا إلى CO<2>2</2>.
+
+en: Gibbs energy of nitric oxide: 87.6 kJ/mol ÷ 14.007 g/mol = {0} kWh for a kg of nitrogen. The arc heats all of the air, and only a few percent of it burn.
+da: Kvælstofmonoxids Gibbs-energi: 87.6 kJ/mol divideret med 14.007 g/mol = {0} kWh for et kg kvælstof. Lysbuen opvarmer al luften, og kun få procent af den brænder.
+ar: طاقة Gibbs لأكسيد النيتريك: 87.6 kJ/mol ÷ 14.007 g/mol = {0} kWh لكل kg من النيتروجين. القوس يسخّن الهواء كله، ولا يحترق منه إلا نسبة مئوية قليلة.
+
+en: the limit
+da: grænsen
+ar: الحد
+
+en: Play 1850 to 2050
+da: Afspil 1850 til 2050
+ar: شغّل من 1850 إلى 2050
+
+en: How it works
+da: Sådan virker det
+ar: كيف يعمل
+
+en: Not there yet. It comes in the {0}s.
+da: Findes ikke endnu. Den kommer i {0}'erne.
+ar: ليست موجودة بعد. تأتي في عقد {0}.
+
+en: {0} {1} in {2}. {3} {4}.
+da: {0} {1} i {2}. {3} {4}.
+ar: {0} {1} في {2}. {3} {4}.
+
+en: Nature allows
+da: Naturen tillader
+ar: الطبيعة تسمح بـ
+
+en: Nature asks for
+da: Naturen kræver
+ar: الطبيعة تطلب
+
+en: {0}% of the limit in the {1}s, {2}% in the 2040s.
+da: {0}% af grænsen i {1}'erne, {2}% i 2040'erne.
+ar: {0}% من الحد في عقد {1}، و{2}% في عقد 2040.
+
+en: Omid
+da: =
+ar: أوميد
+
+en: Fiona
+da: =
+ar: فيونا
+
+en: Kofi
+da: =
+ar: كوفي
+
+en: Maya
+da: =
+ar: مايا
+
+en: Inge
+da: =
+ar: إنغه
+
+en: Jonas
+da: =
+ar: يوناس
+
+en: Amina
+da: =
+ar: أمينة
+
+en: Samuel
+da: =
+ar: صموئيل
+
+en: goal €{0}
+da: mål €{0}
+ar: الهدف €{0}
+
+en: Chance to lose everything if the goal is missed
+da: Sandsynlighed for at miste alt, hvis målet ikke nås
+ar: احتمال خسارة كل شيء إذا لم يُبلَغ الهدف
+
+en: {0}% danger
+da: {0}% fare
+ar: خطر {0}%
+
+en: You
+da: Du
+ar: أنت
+
+en: Six people have €{0} each. In ten rounds each gives €0, €2 or €4 to the pot for the climate. With €{1} in it everybody keeps the rest. If not, everybody loses the rest with a chance of {2}%.
+da: Seks personer har €{0} hver. I ti runder giver hver €0, €2 eller €4 til puljen for klimaet. Med €{1} i den beholder alle resten. Hvis ikke, mister alle resten med en sandsynlighed på {2}%.
+ar: ستة أشخاص لدى كل منهم €{0}. في عشر جولات يعطي كل واحد €0 أو €2 أو €4 لصندوق المناخ. فإذا كان فيه €{1} احتفظ الجميع بالباقي. وإلا خسر الجميع الباقي باحتمال {2}%.
+
+en: Give €{0}
+da: Giv €{0}
+ar: أعطِ €{0}
+
+en: round {0} of {1}
+da: runde {0} af {1}
+ar: الجولة {0} من {1}
+
+en: all rounds played
+da: alle runder spillet
+ar: لُعبت كل الجولات
+
+en: The six gave €{0}. The pot has €{1}, {2}.
+da: De seks gav €{0}. Puljen har €{1}, {2}.
+ar: الستة أعطوا €{0}. في الصندوق €{1}، {2}.
+
+en: €{0} more than planned
+da: €{0} mere end planlagt
+ar: أكثر من المخطَّط بـ €{0}
+
+en: just as planned
+da: præcis som planlagt
+ar: تمامًا كما خُطِّط
+
+en: €{0} less than planned
+da: €{0} mindre end planlagt
+ar: أقل من المخطَّط بـ €{0}
+
+en: €{0} are missing. Now chance decides.
+da: €{0} mangler. Nu afgør tilfældet.
+ar: ينقص €{0}. الآن تقرّر الصدفة.
+
+en: A wheel, {0}% of it red
+da: Et hjul, {0}% af det rødt
+ar: عجلة، {0}% منها أحمر
+
+en: Your €{0} with a full pot leave €{1}. If nobody gave anything, you could expect €{2}. Of ten real groups with {3}% danger, {4} reached the goal; their pots held €{5} on average.
+da: Dine €{0} med en fuld pulje efterlader €{1}. Hvis ingen gav noget, kunne du forvente €{2}. Af ti virkelige grupper med {3}% fare nåede {4} målet; deres puljer rummede i gennemsnit €{5}.
+ar: مبلغك €{0} مع صندوق ممتلئ يترك €{1}. ولو لم يعطِ أحد شيئًا لأمكنك أن تتوقع €{2}. ومن عشر مجموعات حقيقية مع خطر {3}%، التي بلغت الهدف: {4}؛ وكان في صناديقها €{5} في المتوسط.
+
+en: <1>Goal reached.</1> You gave €{0} and keep €{1}.
+da: <1>Målet er nået.</1> Du gav €{0} og beholder €{1}.
+ar: <1>بُلِغ الهدف.</1> أعطيتَ €{0} وتحتفظ بـ €{1}.
+
+en: <1>Everything is lost.</1> €{0} were missing.
+da: <1>Alt er tabt.</1> Der manglede €{0}.
+ar: <1>ضاع كل شيء.</1> كان ينقص €{0}.
+
+en: <1>Lucky.</1> The goal was missed by €{0}, but chance was kind. You keep €{1}.
+da: <1>Heldigt.</1> Målet blev forfejlet med €{0}, men tilfældet var venligt. Du beholder €{1}.
+ar: <1>حالفك الحظ.</1> لم يُبلَغ الهدف بفارق €{0}، لكن الصدفة كانت رحيمة. تحتفظ بـ €{1}.
+
+en: Play again
+da: Spil igen
+ar: العب من جديد
+
+en: goal, €{0}
+da: mål, €{0}
+ar: الهدف، €{0}
+
+en: your games
+da: dine spil
+ar: ألعابك
+
+en: mean of ten real groups, with its standard error
+da: middelværdi for ti virkelige grupper, med dens standardfejl
+ar: متوسط عشر مجموعات حقيقية، مع خطئه المعياري
+
+en: Fair
+da: Retfærdig
+ar: العادل
+
+en: gives €2 in every round, whatever happens
+da: giver €2 i hver runde, uanset hvad der sker
+ar: يعطي €2 في كل جولة مهما حدث
+
+en: Echo
+da: Ekko
+ar: الصدى
+
+en: gives what the others gave on average in the round before
+da: giver det, de andre i gennemsnit gav i runden før
+ar: يعطي ما أعطاه الآخرون في المتوسط في الجولة السابقة
+
+en: Helper
+da: Hjælper
+ar: المساعد
+
+en: gives €4 while the group is behind and can still make it
+da: giver €4, så længe gruppen er bagud og stadig kan nå det
+ar: يعطي €4 ما دامت المجموعة متأخرة وما زال بإمكانها بلوغ الهدف
+
+en: Free rider
+da: Gratist
+ar: الراكب المجاني
+
+en: gives nothing, unless its own last euros would decide
+da: giver intet, medmindre dens egne sidste euro ville afgøre det
+ar: لا يعطي شيئًا، إلا إذا كانت يوروهاته الأخيرة هي الحاسمة
+
+en: IPCC 2021, Summary for Policymakers, D.1.1
+da: =
+ar: =
+
+en: Jones et al. 2023, Scientific Data
+da: Jones m.fl. 2023, Scientific Data
+ar: =
+
+en: Smith et al. 2021, npj Climate and Atmospheric Science
+da: Smith m.fl. 2021, npj Climate and Atmospheric Science
+ar: =
+
+en: Our World in Data, population with the projection of the United Nations
+da: Our World in Data, befolkning med FN's fremskrivning
+ar: Our World in Data، السكان مع إسقاط الأمم المتحدة
+
+en: Danish Energy Agency, Energistatistik 2024
+da: Energistyrelsen, Energistatistik 2024
+ar: وكالة الطاقة الدنماركية، Energistatistik 2024
+
+en: Global Macro Database, 2025
+da: =
+ar: =
+
+en: Fizaine and Court 2016, Energy Policy
+da: Fizaine og Court 2016, Energy Policy
+ar: =
+
+en: Greenhouse gas inventory of Denmark, Aarhus University
+da: Danmarks drivhusgasopgørelse, Aarhus Universitet
+ar: جرد غازات الدفيئة في الدنمارك، جامعة آرهوس
+
+en: Our World in Data with the Global Carbon Budget
+da: Our World in Data med Global Carbon Budget
+ar: Our World in Data مع Global Carbon Budget
+
+en: All tables of the game
+da: Alle spillets tabeller
+ar: كل جداول اللعبة
+
+en: How the game computes it
+da: Sådan beregner spillet det
+ar: كيف تحسبه اللعبة
+
+en: See how near it is to its limit
+da: Se, hvor tæt den er på sin grænse
+ar: انظر كم هي قريبة من حدّها
+
+en: The technology book
+da: Teknologibogen
+ar: كتاب التقنيات
+
+en: Fuss et al. 2018, Environmental Research Letters
+da: Fuss m.fl. 2018, Environmental Research Letters
+ar: =
+
+en: years of the decade
+da: årtiets år
+ar: سنوات العقد
+
+en: The game goes in steps of ten years.
+da: Spillet går i trin på ti år.
+ar: اللعبة تسير بخطوات من عشر سنوات.
+
+en: part of the bill that the purse can pay
+da: den del af regningen, som pungen kan betale
+ar: الجزء من الفاتورة الذي تستطيع المحفظة دفعه
+
+en: Rule of the game: when the bill is higher than the purse, everybody gets the same part less.
+da: Spillets regel: når regningen er højere end pungen, får alle den samme andel mindre.
+ar: قاعدة اللعبة: حين تكون الفاتورة أعلى من المحفظة، ينقص نصيب الجميع بالنسبة نفسها.
+
+en: people of Denmark
+da: Danmarks indbyggere
+ar: سكان الدنمارك
+
+en: Mean of the decade. From the 2020s on the middle projection of the United Nations.
+da: Årtiets middelværdi. Fra 2020'erne og frem FN's mellemste fremskrivning.
+ar: متوسط العقد. ومن عقد 2020 فصاعدًا الإسقاط المتوسط للأمم المتحدة.
+
+en: people of the world
+da: verdens indbyggere
+ar: سكان العالم
+
+en: The game asks: how warm would it get if everybody on Earth lived like your Denmark?
+da: Spillet spørger: hvor varmt ville det blive, hvis alle på Jorden levede som dit Danmark?
+ar: اللعبة تسأل: كم سترتفع الحرارة لو عاش كل من على الأرض مثل دنماركك؟
+
+en: warming per CO₂
+da: opvarmning pr. CO₂
+ar: الاحترار لكل CO₂
+
+en: °C per 1,000 Gt
+da: °C pr. 1,000 Gt
+ar: °C لكل 1,000 Gt
+
+en: 0.45 °C for every 1,000 billion tonnes of CO₂, likely between 0.27 and 0.63. All CO₂ that was ever let out counts the same, no matter when.
+da: 0.45 °C for hver 1,000 milliarder ton CO₂, sandsynligvis mellem 0.27 og 0.63. Al CO₂, der nogensinde er lukket ud, tæller lige meget, uanset hvornår.
+ar: 0.45 °C لكل 1,000 مليار طن من CO₂، والأرجح بين 0.27 و0.63. كل CO₂ أُطلق في أي وقت يُحسب بالقدر نفسه، مهما كان زمنه.
+
+en: 1 Gt = 1,000 million t
+da: 1 Gt = 1,000 millioner t
+ar: 1 Gt = 1,000 مليون t
+
+en: thousand Gt
+da: tusind Gt
+ar: ألف Gt
+
+en: If the whole world had lived like this Denmark. Three gases do nearly all of it.
+da: Hvis hele verden havde levet som dette Danmark. Tre gasser står for næsten det hele.
+ar: لو عاش العالم كله مثل هذه الدنمارك. ثلاثة غازات تسبّب ذلك كله تقريبًا.
+
+en: CO₂ of such a world in ten years
+da: CO₂ fra sådan en verden på ti år
+ar: CO₂ من عالم كهذا في عشر سنوات
+
+en: What one Dane lets out, times ten years, times all people of the world.
+da: Hvad én dansker lukker ud, gange ti år, gange alle verdens indbyggere.
+ar: ما يطلقه دنماركي واحد، مضروبًا في عشر سنوات، مضروبًا في كل سكان العالم.
+
+en: Every tonne of CO₂ warms by the same small step, and the step stays.
+da: Hvert ton CO₂ varmer med det samme lille trin, og trinnet bliver.
+ar: كل طن من CO₂ يسخّن بالخطوة الصغيرة نفسها، والخطوة تبقى.
+
+en: CO₂ of one Dane in a year
+da: CO₂ fra én dansker på et år
+ar: CO₂ من دنماركي واحد في سنة
+
+en: CO₂ of the country, shared by its people.
+da: Landets CO₂, delt på dets indbyggere.
+ar: CO₂ البلد، مقسومًا على سكانه.
+
+en: by laughing gas
+da: af lattergas
+ar: بغاز الضحك
+
+en: N₂O of such a world in ten years, as CO₂
+da: N₂O fra sådan en verden på ti år, som CO₂
+ar: N₂O من عالم كهذا في عشر سنوات، كـ CO₂
+
+en: as much as CO₂
+da: så meget som CO₂
+ar: بقدر CO₂
+
+en: N₂O of one Dane in a year
+da: N₂O fra én dansker på et år
+ar: N₂O من دنماركي واحد في سنة
+
+en: N₂O of Denmark, a year
+da: Danmarks N₂O, pr. år
+ar: N₂O الدنمارك، في السنة
+
+en: million kg
+da: millioner kg
+ar: مليون kg
+
+en: From manure and fertiliser on the fields, with a little from industry.
+da: Fra husdyrgødning og kunstgødning på markerne, med en smule fra industrien.
+ar: من السماد الطبيعي والأسمدة في الحقول، مع قليل من الصناعة.
+
+en: 1 Gt = a million million kg
+da: 1 Gt = en million millioner kg
+ar: 1 Gt = مليون مليون kg
+
+en: N₂O stays in the air for more than a century, so it is counted like CO₂.
+da: N₂O bliver i luften i mere end et århundrede, så den tælles som CO₂.
+ar: N₂O يبقى في الهواء أكثر من قرن، ولذلك يُحسب مثل CO₂.
+
+en: Methane of one Dane times the people of the world: {0} Mt a year, counted as CO₂ (1 kg of methane from farms counts as 27.2 kg, from fuels and waste as 29.8 kg).
+da: Methan fra én dansker gange verdens indbyggere: {0} Mt om året, talt som CO₂ (1 kg methan fra landbrug tæller som 27.2 kg, fra brændsler og affald som 29.8 kg).
+ar: ميثان دنماركي واحد مضروبًا في سكان العالم: {0} Mt في السنة، محسوبًا كـ CO₂ (1 kg من ميثان المزارع يُحسب 27.2 kg، ومن الوقود والنفايات 29.8 kg).
+
+en: by methane
+da: af methan
+ar: بالميثان
+
+en: methane of such a world in ten years, as CO₂
+da: methan fra sådan en verden på ti år, som CO₂
+ar: ميثان عالم كهذا في عشر سنوات، كـ CO₂
+
+en: factor of the authors
+da: forfatternes faktor
+ar: معامل المؤلفين
+
+en: From their fit to climate models.
+da: Fra deres tilpasning til klimamodeller.
+ar: من مواءمتهم لنماذج المناخ.
+
+en: what counts of the methane, a year
+da: hvad der tæller af methanen, pr. år
+ar: ما يُحسب من الميثان، في السنة
+
+en: 3.75 times the change in 20 years
+da: 3.75 gange ændringen på 20 år
+ar: 3.75 مرة من التغيّر في 20 سنة
+
+en: Now {0} Mt, 20 years before {1} Mt. A flow that stays the same hardly warms further, a growing one warms at once, a shrinking one cools.
+da: Nu {0} Mt, 20 år før {1} Mt. Et flow, der forbliver det samme, varmer næsten ikke yderligere, et voksende varmer straks, et faldende køler.
+ar: الآن {0} Mt، وقبل 20 سنة {1} Mt. تدفق يبقى على حاله لا يكاد يزيد الاحترار، وتدفق متزايد يسخّن فورًا، وتدفق متناقص يبرّد.
+
+en: Methane falls apart in about ten years, so its change counts more than its flow.
+da: Methan falder fra hinanden på omkring ti år, så dets ændring tæller mere end dets flow.
+ar: الميثان يتفكك في نحو عشر سنوات، ولذلك يُحسب تغيّره أكثر من تدفقه.
+
+en: The rule of Smith and others (GWP*).
+da: Reglen fra Smith m.fl. (GWP*).
+ar: قاعدة Smith وآخرين (GWP*).
+
+en: Methane does not pile up like CO₂. So it is counted by how its flow changes.
+da: Methan hober sig ikke op som CO₂. Derfor tælles det efter, hvordan dets flow ændrer sig.
+ar: الميثان لا يتراكم مثل CO₂. ولذلك يُحسب بحسب تغيّر تدفقه.
+
+en: Peat from the bogs, burnt in stoves: 0.38 Mt of CO₂ a TWh.
+da: Tørv fra moserne, brændt i ovne: 0.38 Mt CO₂ pr. TWh.
+ar: خُثّ من المستنقعات يُحرق في المواقد: 0.38 Mt من CO₂ لكل TWh.
+
+en: power bought abroad
+da: strøm købt i udlandet
+ar: كهرباء مشتراة من الخارج
+
+en: CO₂ of the stations of the neighbours for what is bought on balance.
+da: CO₂ fra nabolandenes værker for det, der købes netto.
+ar: CO₂ من محطات الجيران عمّا يُشترى في الصافي.
+
+en: fertiliser made abroad
+da: gødning fremstillet i udlandet
+ar: أسمدة مصنوعة في الخارج
+
+en: Ammonia from natural gas: 2.4 t of CO₂ a tonne.
+da: Ammoniak fra naturgas: 2.4 t CO₂ pr. ton.
+ar: أمونيا من الغاز الطبيعي: 2.4 t من CO₂ لكل طن.
+
+en: Limestone gives off CO₂ when it is burnt at Aalborg.
+da: Kalksten afgiver CO₂, når den brændes i Aalborg.
+ar: الحجر الجيري يطلق CO₂ حين يُحرق في ألبورغ.
+
+en: soils and forests
+da: jorde og skove
+ar: التربة والغابات
+
+en: The real fields, drained bogs and forests of that decade.
+da: De virkelige marker, drænede moser og skove i det årti.
+ar: الحقول الحقيقية والمستنقعات المجففة والغابات في ذلك العقد.
+
+en: cooling gases
+da: kølegasser
+ar: غازات التبريد
+
+en: F-gases of refrigerators and heat pumps, as CO₂.
+da: F-gasser fra køleskabe og varmepumper, som CO₂.
+ar: غازات F من الثلاجات والمضخات الحرارية، كـ CO₂.
+
+en: put into the ground
+da: lagt i jorden
+ar: موضوع في باطن الأرض
+
+en: CO₂ from chimneys and from the air, stored under the sea. The game lets a country take only its share of what the world can take out.
+da: CO₂ fra skorstene og fra luften, lagret under havet. Spillet lader et land tage kun sin andel af det, verden kan tage ud.
+ar: CO₂ من المداخن ومن الهواء، مخزَّن تحت البحر. واللعبة لا تسمح لبلد إلا بحصته مما يستطيع العالم سحبه.
+
+en: new forests
+da: nye skove
+ar: غابات جديدة
+
+en: Trees that the player planted.
+da: Træer, som spilleren har plantet.
+ar: أشجار زرعها اللاعب.
+
+en: charcoal in the fields
+da: trækul i markerne
+ar: فحم نباتي في الحقول
+
+en: Carbon of straw that stays in the soil.
+da: Kulstof fra halm, som bliver i jorden.
+ar: كربون القش الذي يبقى في التربة.
+
+en: wet soils again
+da: våde jorde igen
+ar: تربة رطبة من جديد
+
+en: Drained bogs that are flooded again lose no more carbon.
+da: Drænede moser, der oversvømmes igen, mister ikke mere kulstof.
+ar: المستنقعات المجففة التي تُغمر من جديد لا تفقد كربونًا بعد ذلك.
+
+en: solid carbon of the plasma plants
+da: fast kulstof fra plasmaanlæggene
+ar: الكربون الصلب من محطات البلازما
+
+en: Plasma splits methane into hydrogen and solid carbon.
+da: Plasma spalter methan til brint og fast kulstof.
+ar: البلازما تفكّك الميثان إلى هيدروجين وكربون صلب.
+
+en: CO₂ of Denmark, a year
+da: Danmarks CO₂, pr. år
+ar: CO₂ الدنمارك، في السنة
+
+en: Only CO₂ and the cooling gases. Methane and laughing gas are counted apart, because they behave differently in the air.
+da: Kun CO₂ og kølegasserne. Methan og lattergas tælles for sig, fordi de opfører sig anderledes i luften.
+ar: CO₂ وغازات التبريد فقط. الميثان وغاز الضحك يُحسبان على حدة، لأنهما يتصرفان في الهواء بشكل مختلف.
+
+en: natural gas
+da: naturgas
+ar: الغاز الطبيعي
+
+en: CO₂ of {0}
+da: CO₂ fra {0}
+ar: CO₂ من {0}
+
+en: Mt per TWh
+da: Mt pr. TWh
+ar: Mt لكل TWh
+
+en: {0} kg for every GJ of heat in the fuel. It follows from the carbon in it.
+da: {0} kg for hver GJ varme i brændslet. Det følger af kulstoffet i det.
+ar: {0} kg لكل GJ من الحرارة في الوقود. وهذا ينتج من الكربون الذي فيه.
+
+en: What is burnt, times the carbon in it.
+da: Det, der brændes, gange kulstoffet i det.
+ar: ما يُحرق، مضروبًا في الكربون الذي فيه.
+
+en: factories and farms
+da: fabrikker og gårde
+ar: المصانع والمزارع
+
+en: trains and cars
+da: tog og biler
+ar: القطارات والسيارات
+
+en: power stations
+da: kraftværker
+ar: محطات الكهرباء
+
+en: heating plants of the towns
+da: byernes varmeværker
+ar: محطات التدفئة في البلدات
+
+en: plasma plants
+da: plasmaanlæg
+ar: محطات البلازما
+
+en: ships, planes and machines
+da: skibe, fly og maskiner
+ar: السفن والطائرات والآلات
+
+en: replaced by biogas
+da: erstattet af biogas
+ar: حلّ محله الغاز الحيوي
+
+en: Gas from manure and straw takes the place of natural gas.
+da: Gas fra husdyrgødning og halm træder i stedet for naturgas.
+ar: غاز من السماد الطبيعي والقش يحل محل الغاز الطبيعي.
+
+en: {0} burnt, a year
+da: {0} brændt, pr. år
+ar: {0} المحروق، في السنة
+
+en: Who burns it. In the world wars only {0}% of the fuel from abroad arrived.
+da: Hvem der brænder det. Under verdenskrigene nåede kun {0}% af brændslet fra udlandet frem.
+ar: من يحرقه. في الحربين العالميتين لم يصل إلا {0}% من الوقود القادم من الخارج.
+
+en: Who burns it.
+da: Hvem der brænder det.
+ar: من يحرقه.
+
+en: power from {0}
+da: strøm fra {0}
+ar: كهرباء من {0}
+
+en: The engine balances power for every three hours of a year with the wind, the sun and the use of 2025. Stations run when wind and sun are not enough.
+da: Motoren afbalancerer strømmen for hver tre timer i et år med vinden, solen og forbruget fra 2025. Værker kører, når vind og sol ikke er nok.
+ar: المحرك يوازن الكهرباء لكل ثلاث ساعات من سنة برياح 2025 وشمسها واستهلاكها. والمحطات تعمل حين لا تكفي الرياح والشمس.
+
+en: mean efficiency
+da: middelvirkningsgrad
+ar: متوسط الكفاءة
+
+en: Each station keeps the efficiency of the decade in which it was built. {0}Heat for the town costs a little of the power.
+da: Hvert værk beholder virkningsgraden fra det årti, det blev bygget i. {0}Varme til byen koster lidt af strømmen.
+ar: كل محطة تحتفظ بكفاءة العقد الذي بُنيت فيه. {0}والحرارة للبلدة تكلّف قليلًا من الكهرباء.
+
+en: New ones reached 18% in the 1930s, 29% in the 1960s and 49% in the 2020s.
+da: Nye nåede 18% i 1930'erne, 29% i 1960'erne og 49% i 2020'erne.
+ar: الجديدة منها بلغت 18% في عقد 1930، و29% في عقد 1960، و49% في عقد 2020.
+
+en: First and second law in one line: of the heat of the fuel only a part becomes power.
+da: Første og anden hovedsætning på én linje: af brændslets varme bliver kun en del til strøm.
+ar: القانونان الأول والثاني في سطر واحد: من حرارة الوقود لا يصير كهرباء إلا جزء.
+
+en: homes that heat with {0}
+da: boliger, der varmer med {0}
+ar: منازل تتدفأ باستخدام {0}
+
+en: Your choice in each town, or what the Danes chose.
+da: Dit valg i hver by, eller hvad danskerne valgte.
+ar: اختيارك في كل بلدة، أو ما اختاره الدنماركيون.
+
+en: efficiency of the stove
+da: ovnens virkningsgrad
+ar: كفاءة الموقد
+
+en: efficiency of the boiler
+da: fyrets virkningsgrad
+ar: كفاءة الغلاية
+
+en: How much of the heat of the fuel reaches the room.
+da: Hvor meget af brændslets varme der når rummet.
+ar: كم من حرارة الوقود يصل إلى الغرفة.
+
+en: Steam engines and boilers: the work and the steam that are needed, divided by the efficiency of the machines of that decade.
+da: Dampmaskiner og kedler: det arbejde og den damp, der er brug for, divideret med virkningsgraden for det årtis maskiner.
+ar: المحركات البخارية والغلايات: الشغل والبخار اللازمان، مقسومين على كفاءة آلات ذلك العقد.
+
+en: The way of all people and goods, divided by the efficiency of steam trains, diesel trains and motors.
+da: Vejen for alle personer og varer, divideret med virkningsgraden for damptog, dieseltog og motorer.
+ar: المسافة التي يقطعها كل الناس والبضائع، مقسومةً على كفاءة القطارات البخارية وقطارات الديزل والمحركات.
+
+en: What the town networks still need after the waste heat of the power stations.
+da: Hvad byernes net stadig har brug for efter overskudsvarmen fra kraftværkerne.
+ar: ما تحتاج إليه شبكات البلدات بعد الحرارة المهدورة من محطات الكهرباء.
+
+en: Methane for the plasma plants. It is split, not burnt.
+da: Methan til plasmaanlæggene. Det spaltes, det brændes ikke.
+ar: ميثان لمحطات البلازما. يُفكَّك ولا يُحرق.
+
+en: Ships, planes, tractors and building machines, less what your e-fuel and ammonia replace.
+da: Skibe, fly, traktorer og entreprenørmaskiner, minus det, dit e-brændstof og din ammoniak erstatter.
+ar: السفن والطائرات والجرارات وآلات البناء، ناقص ما يعوّضه وقودك الإلكتروني وأمونياك.
+
+en: heat that the homes need
+da: varme, som boligerne har brug for
+ar: الحرارة التي تحتاج إليها المنازل
+
+en: need without insulation
+da: behov uden isolering
+ar: الحاجة بلا عزل
+
+en: Need of one person in that year, times the people. Straight lines between the years for which statistics exist.
+da: Én persons behov i det år, gange indbyggerne. Rette linjer mellem de år, der findes statistik for.
+ar: حاجة شخص واحد في تلك السنة، مضروبةً في عدد السكان. وخطوط مستقيمة بين السنوات التي توجد لها إحصاءات.
+
+en: what insulation leaves
+da: hvad isoleringen lader tilbage
+ar: ما يتركه العزل
+
+en: Walls, roofs and windows that you made better.
+da: Vægge, tage og vinduer, som du har gjort bedre.
+ar: جدران وأسقف ونوافذ حسّنتها.
+
+en: Energy bill
+da: Energiregning
+ar: فاتورة الطاقة
+
+en: new plants
+da: nye anlæg
+ar: محطات جديدة
+
+en: Plants, times their price in that decade.
+da: Anlæg, gange deres pris i det årti.
+ar: المحطات، مضروبةً في سعرها في ذلك العقد.
+
+en: care of the plants
+da: pasning af anlæggene
+ar: رعاية المحطات
+
+en: Upkeep of all that stands.
+da: Vedligehold af alt, der står.
+ar: صيانة كل ما هو قائم.
+
+en: Better walls, roofs and windows.
+da: Bedre vægge, tage og vinduer.
+ar: جدران وأسقف ونوافذ أفضل.
+
+en: machines of homes, works and roads
+da: maskiner i boliger, fabrikker og på veje
+ar: آلات المنازل والمصانع والطرق
+
+en: Stoves, boilers, heat pumps, steam engines, batteries of cars.
+da: Ovne, fyr, varmepumper, dampmaskiner, bilbatterier.
+ar: مواقد، غلايات، مضخات حرارية، محركات بخارية، بطاريات سيارات.
+
+en: pipes for town heating
+da: rør til fjernvarme
+ar: أنابيب تدفئة البلدات
+
+en: cables and caverns
+da: kabler og kaverner
+ar: كابلات وكهوف
+
+en: running and storing
+da: drift og lagring
+ar: التشغيل والتخزين
+
+en: What a plant needs for every MWh, and CO₂ that is put into the ground.
+da: Hvad et anlæg behøver for hver MWh, og CO₂, der lægges i jorden.
+ar: ما تحتاج إليه محطة لكل MWh، وCO₂ الذي يوضع في باطن الأرض.
+
+en: clean farms
+da: rene landbrug
+ar: مزارع نظيفة
+
+en: power bought and sold
+da: strøm købt og solgt
+ar: كهرباء مشتراة ومباعة
+
+en: Paid by the hour, at the prices of 2025.
+da: Betalt time for time, til priserne fra 2025.
+ar: تُدفع ساعة بساعة، بأسعار 2025.
+
+en: faster growth
+da: hurtigere vækst
+ar: نمو أسرع
+
+en: In euros of 2025. The purse of this decade holds {0} billion €. It is a rule of the game after a finding: an economy that spends more than about 11% of its income on energy stops growing.
+da: I 2025-euro. Dette årtis pung rummer {0} mia. €. Det er en regel i spillet efter et forskningsresultat: en økonomi, der bruger mere end omkring 11% af sin indkomst på energi, holder op med at vokse.
+ar: بيورو عام 2025. محفظة هذا العقد فيها {0} مليار €. وهي قاعدة في اللعبة مبنية على نتيجة بحثية: اقتصاد ينفق أكثر من نحو 11% من دخله على الطاقة يتوقف عن النمو.
+
+en: {0}, a year
+da: {0}, pr. år
+ar: {0}، في السنة
+
+en: € per MWh
+da: € pr. MWh
+ar: € لكل MWh
+
+en: Mean of the decade, in euros of 2025.
+da: Årtiets middelværdi, i 2025-euro.
+ar: متوسط العقد، بيورو عام 2025.
+
+en: 1 TWh × 1 € per MWh = 1 million €
+da: 1 TWh × 1 € pr. MWh = 1 million €
+ar: 1 TWh × 1 € لكل MWh = 1 مليون €
+
+en: wood and straw
+da: træ og halm
+ar: الخشب والقش
+
+en: gas for fertiliser
+da: gas til gødning
+ar: غاز للأسمدة
+
+en: income after the energy bill, a year
+da: indkomst efter energiregningen, pr. år
+ar: الدخل بعد فاتورة الطاقة، في السنة
+
+en: income of all, a year
+da: alles indkomst, pr. år
+ar: دخل الجميع، في السنة
+
+en: income of one person
+da: én persons indkomst
+ar: دخل شخص واحد
+
+en: Income of the real Danes in the year that your towns have reached.
+da: De virkelige danskeres indkomst i det år, dine byer har nået.
+ar: دخل الدنماركيين الحقيقيين في السنة التي بلغتها بلداتك.
+
+en: 1,000 million = 1 billion
+da: 1,000 millioner = 1 milliard
+ar: 1,000 مليون = 1 مليار
+
+en: energy bill, a year
+da: energiregning, pr. år
+ar: فاتورة الطاقة، في السنة
+
+en: the same of the real Danes
+da: det samme for de virkelige danskere
+ar: الشيء نفسه للدنماركيين الحقيقيين
+
+en: income of one Dane
+da: én danskers indkomst
+ar: دخل دنماركي واحد
+
+en: Middle of the decade, in euros of 2025.
+da: Midten af årtiet, i 2025-euro.
+ar: منتصف العقد، بيورو عام 2025.
+
+en: what the energy bill left
+da: hvad energiregningen lod tilbage
+ar: ما أبقته فاتورة الطاقة
+
+en: The energy bill of the real Denmark, played with the same engine.
+da: Det virkelige Danmarks energiregning, spillet med den samme motor.
+ar: فاتورة الطاقة للدنمارك الحقيقية، ملعوبةً بالمحرك نفسه.
+
+en: times 100 for per cent
+da: gange 100 for procent
+ar: مضروبًا في 100 للنسبة المئوية
+
+en: What is left after the energy bill, against the real Danes of the same decade.
+da: Hvad der er tilbage efter energiregningen, sammenlignet med de virkelige danskere i det samme årti.
+ar: ما يبقى بعد فاتورة الطاقة، مقارنةً بالدنماركيين الحقيقيين في العقد نفسه.
+
+en: Aalborg
+da: =
+ar: ألبورغ
+
+en: Holstebro
+da: =
+ar: هولستبرو
+
+en: Viborg
+da: =
+ar: فيبورغ
+
+en: Herning
+da: =
+ar: هيرنينغ
+
+en: Aarhus
+da: =
+ar: آرهوس
+
+en: Esbjerg
+da: =
+ar: إسبيرغ
+
+en: Kolding
+da: =
+ar: كولدينغ
+
+en: Odense
+da: =
+ar: أودنسه
+
+en: Kalundborg
+da: =
+ar: كالوندبورغ
+
+en: Nykøbing Falster
+da: =
+ar: نيكوبينغ فالستر
+
+en: Copenhagen
+da: København
+ar: كوبنهاغن
+
+en: A flame of 2,000 °C makes water of {0} °C. A perfect heat pump that takes the work out of the oil would bring {1} times its heat.
+da: En flamme på 2,000 °C laver vand på {0} °C. En perfekt varmepumpe, der tager arbejdet ud af olien, ville give {1} gange dens varme.
+ar: لهب عند 2,000 °C يصنع ماءً عند {0} °C. ومضخة حرارية مثالية تأخذ الشغل من النفط كانت ستعطي {1} مرة من حرارته.
+
+en: A cold electrolyser: nearly all of the energy must be power.
+da: En kold elektrolysør: næsten al energien skal være strøm.
+ar: محلّل كهربائي بارد: تكاد الطاقة كلها يجب أن تكون كهرباء.
+
+en: A new electron every {0} mm
+da: En ny elektron for hver {0} mm
+ar: إلكترون جديد كل {0} mm
+
+en: A new electron every {0} µm
+da: En ny elektron for hver {0} µm
+ar: إلكترون جديد كل {0} µm
+
+en: {0} thousand
+da: {0} tusind
+ar: {0} ألف
+
+en: {0} million
+da: {0} millioner
+ar: {0} مليون
+
+en: {0} townsend
+da: =
+ar: =
+
+en: A tonne of N₂O warms like 273 tonnes of CO₂ (over 100 years).
+da: Et ton N₂O varmer som 273 ton CO₂ (over 100 år).
+ar: طن من N₂O يسخّن مثل 273 طنًا من CO₂ (على مدى 100 سنة).
+
+en: A town that grows faster than Denmark did must invest more.
+da: En by, der vokser hurtigere, end Danmark gjorde, må investere mere.
+ar: بلدة تنمو أسرع مما نمت الدنمارك يجب أن تستثمر أكثر.
+
+en: A tenth of the bill of the decade: open "Money" to see its parts.
+da: En tiendedel af årtiets regning: åbn "Penge" for at se dens dele.
+ar: عُشر فاتورة العقد: افتح "المال" لترى أجزاءها.
+
+en: Rønne
+da: =
+ar: رونه
+
+en: coal
+da: kul
+ar: الفحم
+
+en: oil
+da: olie
+ar: النفط
+
+en: peat
+da: tørv
+ar: الخُثّ
+
+en: cement
+da: =
+ar: الأسمنت
+
+en: insulation
+da: isolering
+ar: العزل
+
+en: price
+da: pris
+ar: السعر
+
+en: fuel
+da: brændsel
+ar: الوقود
+
+en: years
+da: år
+ar: سنوات
+
+en: million
+da: millioner
+ar: مليون
+
+en: homes
+da: boliger
+ar: المنازل
+
+en: swings
+da: svinger
+ar: يهتز
+
+en: excited
+da: exciteres
+ar: يُثار
+
+en: splits
+da: spaltes
+ar: يتفكك
+
+en: {0}, {1}s
+da: {0}, {1}'erne
+ar: {0}، عقد {1}
+
+en: {0}s: {1}
+da: {0}'erne: {1}
+ar: عقد {0}: {1}
+
+en: <0.5%
+da: =
+ar: =
+in: chamber.js
+
+en: 0.01%
+da: =
+ar: =
+in: chamber.js
+
+en: by CO₂
+da: af CO₂
+ar: بـ CO₂
+
+en: a quarter of the flow
+da: en fjerdedel af flowet
+ar: ربع التدفق
+
+en: t per t
+da: t pr. t
+ar: t لكل t
+
+en: none
+da: ingen
+ar: ولا واحدة
+in: six.js
+
+en: one
+da: én
+ar: واحدة
+in: six.js
+
+en: two
+da: to
+ar: اثنتان
+in: six.js
+
+en: three
+da: tre
+ar: ثلاث
+in: six.js
+
+en: four
+da: fire
+ar: أربع
+in: six.js
+
+en: five
+da: fem
+ar: خمس
+in: six.js
+
+en: <0.05%
+da: =
+ar: =
+in: co2.js
+
+en: +{0}
+da: =
+ar: =
+in: six.js

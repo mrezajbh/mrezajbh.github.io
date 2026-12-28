@@ -88,8 +88,12 @@ export function translate(src, name, o) {
   const text = s => {
     const L = [...pieces(s).map(p => ({...p, body: 1})), ...words(s)].sort((x, y) => y.a - x.a);
     for (const p of L) { const t = get(p.key, true); if (t == null) continue; const x = fill(t, p, !p.body); if (decode(x) !== decode(s.slice(p.a, p.b))) s = s.slice(0, p.a) + x + s.slice(p.b); }
-    return s;
+    return math(s);
   };
+  // an equation: a word in it (<mtext>) is a text for the reader, and a number (<mn>) gets the decimal sign of the language
+  const math = s => s.replace(/<math\b[\s\S]*?<\/math>/g, m => m
+    .replace(/<mtext>([^<]*)<\/mtext>/g, (x, t) => { const k = t.trim(); if (!/\p{L}{2}/u.test(k) || same(k)) return x; const to = look(M, lang, k, name); return to == null ? x : "<mtext>" + t.replace(k, to) + "</mtext>"; })
+    .replace(/<mn>([^<]*)<\/mn>/g, (x, n) => da ? "<mn>" + danish(n) + "</mn>" : x));
   const paths = s => s.replace(/(["'(\s,])(?:\.\/)?assets\/([\w./-]*)/g, (m, a, p) => o.has("assets/" + p) ? m : a + "../assets/" + p)
     .replace(/(\bhref=")((?:feed\.xml|favicon\.ico|sitemap\.xml|robots\.txt|assets\/[^"]*\.(?:csv|md|pdf))")/g, (m, a, b) => a + "../" + b.replace(/^\.\.\//, ""))
     .replace(/(\bhref=")([a-z0-9-]+\.html)(?=["#?])/g, (m, a, p) => o.ready(p) ? m : a + "../" + p);

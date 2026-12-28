@@ -123,3 +123,9 @@
 @media(min-width:901px){.th-win.th-e{grid-template:"t t" auto "co co" auto "v s" auto "v f" auto "v m" auto "v k" 1fr/minmax(0,1.7fr) minmax(330px,1fr)}.th-co2-link{grid-area:co}}
 @media(max-width:900px){.th-co2-layout{grid-template-columns:1fr;gap:22px}.th-co2-metrics{gap:10px}.th-co2-control .th-f em{float:none;display:block}}
 .th-co2-scale{position:relative}.th-co2-scale span:nth-child(2){position:absolute;left:37.5%;transform:translateX(-50%)}.th-co2-sh li:first-child{order:0}
+/* Danish: the label of the two plasmas is longer than its range on a phone, so it may take two lines */
+:lang(da) .th-mk span{white-space:normal}
+/* the scale under a slider runs like the slider, from left to right in every language */
+.th-co2-scale{direction:ltr}
+/* the decades of "Open a number" are a time axis: it runs from left to right in every language, like the charts */
+.th-db,.th-dx{direction:ltr}

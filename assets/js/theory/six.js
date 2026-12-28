@@ -32,7 +32,7 @@ export function six(box,{danger=.9,told=()=>{}}={}){
     [...pp.children].forEach((li,i)=>{$(".fc",li).style.setProperty("--y",lost?2:1);if(lost)$("b",li).textContent="€0";const e=$("em",li);e.className="kd";e.textContent=i?MANNER[g.kinds[i]].name:""});
     const R=REAL[risk],full=expect(mine,true,risk),none=expect(0,false,risk);
     tx.innerHTML=(won?`<b class="ok">Goal reached.</b> You gave €${mine} and keep €${keep}.`:lost?`<b class="no">Everything is lost.</b> €${GOAL-g.pot} were missing.`:`<b class="ok">Lucky.</b> The goal was missed by €${GOAL-g.pot}, but chance was kind. You keep €${keep}.`)+
-      `<span class="th-why">Your €${mine} with a full pot leave €${num(full)}. If nobody gave anything, you could expect €${num(none)}. Of ten real groups with ${num(100*risk)}% danger, ${["none","one","two","three","four","five"][R.won]} reached the goal; their pots held €${num(R.pot)} on average.</span>
+      `<span class="th-why">Your €${mine} with a full pot leave €${num(full)}. If nobody gave anything, you could expect €${num(none)}. Of ten real groups with ${num(100*risk)}% danger, ${[/*t*/"none",/*t*/"one",/*t*/"two",/*t*/"three",/*t*/"four",/*t*/"five"][R.won]} reached the goal; their pots held €${num(R.pot)} on average.</span>
       <span class="th-why kd">${[...new Set(g.kinds.slice(1))].map(k=>`<b>${MANNER[k].name}</b> ${MANNER[k].say}`).join(". ")}.</span>`;
     bt.innerHTML=`<button type="button" class="pri">Play again</button>`;bt.firstChild.onclick=()=>fresh();dots()}
   // the 30 real groups and the own games on one line for each danger

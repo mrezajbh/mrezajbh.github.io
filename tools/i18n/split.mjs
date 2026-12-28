@@ -22,7 +22,9 @@ const UNIT = "k?Wh?|[MGT]Wh?|Wh|kVA?|V|m?A|A|K|°C|bar|[kM]?Pa|mbar|atm|k?mol|mm
 const SAME = new RegExp(`^(?:${UNIT}|e|x|y|z|n|i|j|k|p|q|r|T|P|R|S|U|I|F|E|ΔT|ΔH|ΔG|η|α|β|γ|σ|π|Δ)$`, "u");
 const plain = k => k.replace(/<\/?\d+\/?>/g, " ").replace(/\{\d+\}/g, " ");
 /** true for a key that reads the same in every language (its numbers may still be written in another way) */
+const DECADE = /(?:^|[^\d.,\p{L}])(?:1[5-9]|20)\d0s(?![\p{L}\d])/u;          // "1850s", "2020s: 5%": a decade, which other languages write with a word; not seconds
 export function same(key) {
+  if (DECADE.test(plain(key))) return false;
   const w = plain(key).replace(/[²³⁰¹⁴-⁹⁻⁺₀-₉]/g, "").split(/[\s\d.,;:()[\]{}/·×*+\-−–—=<>≈≤≥±~'"“”‘’…|°%€$&#@?!^_⁄→←↑↓•†]+/u).filter(Boolean);
   return w.every(x => SAME.test(x)) || /^(?:https?:\/\/|doi:|10\.\d{4,}\/)\S+$/.test(key) || /^[\w.-]+@[\w.-]+$/.test(key) || /^(?:[a-z0-9-]+\.)+(?:com|org|net|dk|eu|gov|edu|io|ai|uk|de|int|fr|nl|se|no|info)(?:\/\S*)?$/.test(key);
 }
@@ -119,12 +121,19 @@ export function isolate(s) {
     const rest = run.slice(g[0].length); return g[1] + LRI + piece + PDI + (rest ? parts(rest) : "");
   }
   function parts(run) {                                          // a run without Arabic letters: cut at the marks between sentences and entries
-    return run.split(/((?:\. |, (?!\d)| \((?=[^)]*$)|: | – | ← | · (?!10(?:[⁻⁺⁰-⁹]|<\d+>[−+-]?\d)))+)/).map((x, i) => { if (i % 2) return x.replace(" · ", " · " + RLM); const r = one(x); letters(x); return r; }).join("");
+    return run.split(/((?:\. |, (?!\d|[±−+]\d)| \((?=[^)]*$)|: | – | ← | · (?!10(?:[⁻⁺⁰-⁹]|<\d+>[−+-]?\d)))+)/).map((x, i) => { if (i % 2) return x.replace(" · ", " · " + RLM); const r = one(x); letters(x); return r; }).join("");
   }
   function one(x) {
+    const br = last !== "l" && new RegExp(`^((?:\\s|<\\d+>(?=\\s))*)\\((?=(?:<\\d+>)*(?:${SIGN} ?)?[€$£]?\\d)`).exec(x);   // a bracket that opens with a number, after Arabic words: the browser would show "(826 mm²)" as "(mm² 826)"
+    if (br) {
+      const y = x.slice(br[1].length), tail = /[\s.,:;·…]*$/.exec(y)[0], body = y.slice(0, y.length - tail.length), even = s => (s.match(/<\d+>/g) || []).length === (s.match(/<\/\d+>/g) || []).length;
+      let d = 0, close = -1; for (let i = 0; i < body.length; i++) { if (body[i] === "(") d++; else if (body[i] === ")" && --d === 0) { close = i; break; } }
+      if (close === body.length - 1) { const inner = body.slice(1, -1); if (/^(?:\d[\d.,]*|\{\d+\})[%٪]?$/.test(inner.replace(/<\/?\d+\/?>/g, "")) || !even(inner)) return x; return br[1] + "(" + FSI + inner + PDI + ")" + tail; }   // the bracket itself stays outside
+      if (close > 0 && even(body)) return br[1] + LRI + body + PDI + tail;                                                           // "(±26, ±26) mm", "(2023) 842 EUR": one piece from left to right
+    }
     let head = new RegExp(`^(?:\\s|\\((?=[^)]*$)|<\\d+>(?=\\s))*`).exec(x)[0], t = x.slice(head.length), rest = "";
     const op = last && /^[−+–—×=\/-] /.exec(t); if (op) { head += op[0]; t = t.slice(2); }                       // a sign between two values, not the sign of a number
-    if (!new RegExp(`^(?:<\\d+>)*(?:${SIGN} ?)?(?:\\d|\\{\\d+\\})`).test(t) || TAG.test(t) && /^(?:<\d+>)*$/.test(t)) return x;
+    if (!new RegExp(`^(?:<\\d+>)*(?:${SIGN} ?)?[€$£]?(?:\\d|\\{\\d+\\})`).test(t) || TAG.test(t) && /^(?:<\d+>)*$/.test(t)) return x;   // "€40" is one piece too: after Arabic words the browser would put the sign behind the number
     const open = () => (t.match(/<\d+>/g) || []).length - (t.match(/<\/\d+>/g) || []).length, more = c => (t.match(/\(/g) || []).length < (t.match(/\)/g) || []).length;
     for (let q; (q = /[\s.,:·…]$|\s[−+–—×=\/→←↑↓-]$/.exec(t)) || open() < 0 && (q = /<\/\d+>$/.exec(t)) || open() > 0 && (q = /<\d+>$/.exec(t)) || more() && (q = /\)$/.exec(t));) { rest = q[0] + rest; t = t.slice(0, -q[0].length); }
     if (last === "l" || !t || open() || /^(?:\d[\d.,]*|\{\d+\})[%٪]?$/.test(t.replace(/<\/?\d+\/?>/g, ""))) return x;

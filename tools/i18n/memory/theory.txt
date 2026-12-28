@@ -1,0 +1,708 @@
+en: The theory behind the game: limits, plasma, game theory · Mohammadreza Jahanbakhsh
+da: Teorien bag spillet: grænser, plasma, spilteori · Mohammadreza Jahanbakhsh
+ar: النظرية وراء اللعبة: الحدود، البلازما، نظرية الألعاب · Mohammadreza Jahanbakhsh
+
+en: The theory behind the game
+da: Teorien bag spillet
+ar: النظرية وراء اللعبة
+
+en: Every result of the game comes from an equation. Here you can take the most important ones in your hands.
+da: Hvert resultat i spillet kommer fra en ligning. Her kan du tage de vigtigste i hænderne.
+ar: كل نتيجة في اللعبة تأتي من معادلة. هنا يمكنك أن تمسك بأهمها بيديك.
+
+en: What nature allows
+da: Hvad naturen tillader
+ar: ما تسمح به الطبيعة
+
+en: 20 machines against their limits
+da: 20 maskiner mod deres grænser
+ar: 20 آلة في مواجهة حدودها
+
+en: One electron in a gas
+da: En elektron i en gas
+ar: إلكترون واحد في غاز
+
+en: the heart of every plasma
+da: hjertet i ethvert plasma
+ar: قلب كل بلازما
+
+en: The dilemma of six
+da: Dilemmaet med de seks
+ar: معضلة الستة
+
+en: game theory, to play
+da: spilteori, til at spille
+ar: نظرية الألعاب، للّعب
+
+en: Open a number
+da: Åbn et tal
+ar: افتح رقمًا
+
+en: your own Denmark in equations
+da: dit eget Danmark i ligninger
+ar: دنماركك أنت في معادلات
+
+en: Twenty machines of the game on one scale. A full bar would be a machine without any loss. The white tick shows how it began.
+da: Tyve af spillets maskiner på én skala. En fuld bjælke ville være en maskine uden noget tab. Den hvide streg viser, hvordan det begyndte.
+ar: عشرون آلة من آلات اللعبة على مقياس واحد. لو امتلأ الشريط لكانت الآلة بلا أي فقد. والعلامة البيضاء تبيّن كيف بدأت.
+
+en: This part loads here. It needs JavaScript.
+da: Denne del indlæses her. Den kræver JavaScript.
+ar: يُحمَّل هذا الجزء هنا. وهو يحتاج إلى JavaScript.
+
+en: Some machines are nearly finished. Batteries give back 95% of their power, and wind turbines reach 83% of what Betz allows. Others still have a long way to go: a gas boiler loses almost no heat, and yet it reaches only 14%, because water of 55 °C is worth little work. That is why a heat pump beats every boiler.
+da: Nogle maskiner er næsten færdige. Batterier giver 95% af deres strøm tilbage, og vindmøller når 83% af det, Betz tillader. Andre har stadig lang vej igen: et gasfyr mister næsten ingen varme, og alligevel når det kun 14%, fordi vand på 55 °C er lidt arbejde værd. Derfor slår en varmepumpe ethvert fyr.
+ar: بعض الآلات شبه مكتملة. البطاريات تعيد 95% من كهربائها، وتوربينات الرياح تبلغ 83% مما يسمح به Betz. وأخرى ما زال أمامها طريق طويل: غلاية الغاز لا تكاد تفقد حرارة، ومع ذلك لا تبلغ إلا 14%، لأن ماءً عند 55 °C لا يساوي إلا شغلًا قليلًا. ولهذا تتفوق المضخة الحرارية على كل غلاية.
+
+en: Work or heat?
+da: Arbejde eller varme?
+ar: شغل أم حرارة؟
+
+en: A reaction that needs energy needs two kinds of it. One part must be work, and that means power. The rest can be heat, which is cheaper. The hotter the reaction, the more of it can be heat.
+da: En reaktion, der kræver energi, kræver to slags af den. Én del skal være arbejde, og det betyder strøm. Resten kan være varme, som er billigere. Jo varmere reaktionen er, desto mere af den kan være varme.
+ar: التفاعل الذي يحتاج إلى طاقة يحتاج إلى نوعين منها. جزء يجب أن يكون شغلًا، وهذا يعني كهرباء. والباقي يمكن أن يكون حرارة، وهي أرخص. وكلما كان التفاعل أسخن، أمكن أن يكون جزء أكبر منها حرارة.
+
+en: This is why the game has an electrolyser for hot steam: at 800 °C only 76% of the energy must be power. Methane falls apart by heat alone from about 545 °C, CO2 only from about 3,065 °C.
+da: Derfor har spillet en elektrolysør til varm damp: ved 800 °C skal kun 76% af energien være strøm. Methan falder fra hinanden ved varme alene fra omkring 545 °C, CO2 først fra omkring 3,065 °C.
+ar: ولهذا في اللعبة محلّل كهربائي للبخار الساخن: عند 800 °C يجب أن يكون 76% فقط من الطاقة كهرباء. الميثان يتفكك بالحرارة وحدها ابتداءً من نحو 545 °C، أما CO2 فلا يتفكك إلا ابتداءً من نحو 3,065 °C.
+
+en: In a plasma the gas can stay cold, because the electric field gives its energy mostly to the light electrons. What an electron does with its energy decides what a plasma can make. Set the field and watch.
+da: I et plasma kan gassen forblive kold, fordi det elektriske felt mest giver sin energi til de lette elektroner. Hvad en elektron gør med sin energi, afgør, hvad et plasma kan lave. Indstil feltet, og se med.
+ar: في البلازما يمكن أن يبقى الغاز باردًا، لأن المجال الكهربائي يعطي طاقته في معظمها للإلكترونات الخفيفة. وما يفعله الإلكترون بطاقته يحدد ما تستطيع البلازما صنعه. اضبط المجال وراقب.
+
+en: Carbon dioxide: electron transport
+da: Kuldioxid: elektrontransport
+ar: ثاني أكسيد الكربون: انتقال الإلكترونات
+
+en: Explore pure CO2 at 300 K. Change the field to see how quickly the electrons drift, how much energy they carry, and where that energy goes. This is a separate two-term swarm calculation with nine solved fields from 20 to 100 Td.
+da: Udforsk ren CO2 ved 300 K. Ændr feltet for at se, hvor hurtigt elektronerne driver, hvor meget energi de bærer, og hvor den energi går hen. Dette er en særskilt sværmberegning med to led, med ni løste felter fra 20 til 100 Td.
+ar: استكشف CO2 النقي عند 300 K. غيّر المجال لترى سرعة انجراف الإلكترونات، ومقدار الطاقة التي تحملها، وأين تذهب تلك الطاقة. هذا حساب حشد منفصل بحدّين، بتسعة مجالات محلولة من 20 إلى 100 Td.
+
+en: <1>Check at 50 Td:</1> the computed mean electron energy is 1.97 eV and drift velocity 101.5 km/s. The latter is consistent with the approximately 100 km/s region of the measured and modeled swarm curves in <2>Grofulović (2019), Fig. 2.2</2>; the energy distribution has a similar falling shape to Fig. 2.3(b). This is a graph-level comparison, not a digitized experimental error estimate. Doubling the numerical grid from 320 to 640 cells changes mean energy and drift by less than 0.5% at all nine fields.
+da: <1>Kontrol ved 50 Td:</1> den beregnede middelenergi for elektronerne er 1.97 eV og drifthastigheden 101.5 km/s. Sidstnævnte stemmer med området omkring 100 km/s i de målte og modellerede sværmkurver i <2>Grofulović (2019), Fig. 2.2</2>; energifordelingen har en lignende faldende form som i Fig. 2.3(b). Dette er en sammenligning på grafniveau, ikke et digitaliseret skøn over den eksperimentelle fejl. En fordobling af det numeriske net fra 320 til 640 celler ændrer middelenergi og drift med mindre end 0.5% ved alle ni felter.
+ar: <1>فحص عند 50 Td:</1> متوسط طاقة الإلكترونات المحسوب هو 1.97 eV وسرعة الانجراف 101.5 km/s. والأخيرة تتوافق مع منطقة 100 km/s تقريبًا في منحنيات الحشد المقيسة والمنمذجة في <2>Grofulović (2019), Fig. 2.2</2>؛ ولتوزيع الطاقة شكل هابط مشابه لما في Fig. 2.3(b). هذه مقارنة على مستوى الرسم البياني، وليست تقديرًا مرقمنًا للخطأ التجريبي. ومضاعفة الشبكة العددية من 320 إلى 640 خلية تغيّر متوسط الطاقة والانجراف بأقل من 0.5% عند المجالات التسعة كلها.
+
+en: Source: <1>IST-Lisbon, LXCat</1>, complete 17-channel CO2 file generated {d1}; the 2016 set and its <2>2025 update</2>. Only calculated transport outputs are served here; original cross sections remain with the data provider. <3>Reproduce the calculation</3> with the original text export.
+da: Kilde: <1>IST-Lisbon, LXCat</1>, komplet CO2-fil med 17 kanaler, genereret {d1}; sættet fra 2016 og dets <2>opdatering fra 2025</2>. Kun beregnede transportresultater leveres her; de originale virkningstværsnit forbliver hos dataudbyderen. <3>Gentag beregningen</3> med den originale teksteksport.
+ar: المصدر: <1>IST-Lisbon, LXCat</1>، ملف CO2 كامل من 17 قناة أُنشئ في {d1}؛ مجموعة 2016 و<2>تحديثها لعام 2025</2>. لا يُقدَّم هنا إلا نواتج الانتقال المحسوبة؛ أما مقاطع التصادم الأصلية فتبقى لدى مزوّد البيانات. <3>أعد إجراء الحساب</3> باستخدام التصدير النصي الأصلي.
+
+en: What it means for the plasmas of the game
+da: Hvad det betyder for spillets plasmaer
+ar: ماذا يعني ذلك لبلازمات اللعبة
+
+en: <1>Silent discharge, above 100 to 200 Td.</1> Many electrons have the 6 eV that it takes to split oxygen, and that makes ozone. In pure oxygen it works best near 130 Td: 10.8 molecules for every 100 eV. <2>Make ozone in the laboratory</2>
+da: <1>Stille udladning, over 100 til 200 Td.</1> Mange elektroner har de 6 eV, som det kræver at spalte ilt, og det danner ozon. I ren ilt virker det bedst nær 130 Td: 10.8 molekyler for hver 100 eV. <2>Lav ozon i laboratoriet</2>
+ar: <1>التفريغ الصامت، فوق 100 إلى 200 Td.</1> كثير من الإلكترونات يملك 6 eV اللازمة لتفكيك الأكسجين، وهذا يصنع الأوزون. في الأكسجين النقي يعمل على أفضل وجه قرب 130 Td: 10.8 جزيء لكل 100 eV. <2>اصنع الأوزون في المختبر</2>
+
+en: <1>Gliding arc and microwaves, 5 to 100 Td.</1> Here the electrons mostly make molecules swing. In nitrogen 98% of the energy goes this way at 40 Td, in CO2 about 90% near 50 Td (Snoeckx and Bogaerts 2017). Swing after swing a molecule can climb until it breaks. For CO2 this takes 5.5 eV, one single hit more than 7 eV.
+da: <1>Glidende lysbue og mikrobølger, 5 til 100 Td.</1> Her får elektronerne mest molekylerne til at svinge. I kvælstof går 98% af energien den vej ved 40 Td, i CO2 omkring 90% nær 50 Td (Snoeckx og Bogaerts 2017). Sving efter sving kan et molekyle klatre, indtil det går i stykker. For CO2 kræver det 5.5 eV, ét enkelt stød mere end 7 eV.
+ar: <1>القوس المنزلق والميكروويف، 5 إلى 100 Td.</1> هنا تجعل الإلكترونات الجزيئات تهتز في الغالب. في النيتروجين يذهب 98% من الطاقة في هذا الطريق عند 40 Td، وفي CO2 نحو 90% قرب 50 Td (Snoeckx وBogaerts 2017). اهتزازة بعد اهتزازة يمكن للجزيء أن يصعد حتى ينكسر. وهذا يتطلب لـ CO2 مقدار 5.5 eV، أما ضربة واحدة فتتطلب أكثر من 7 eV.
+
+en: <1>How much of the ladder is left in a hot torch?</1> In the 1980s laboratories reported that 90% of the power ended in the CO. Nobody could repeat it (Shen and others 2026). Measured today are up to 50% at low pressure (van de Steeg and others 2021) and 29 ± 7% near the pressure of the air (Kiefer and others 2024). <2>Light the torch in the laboratory</2>
+da: <1>Hvor meget af stigen er tilbage i en varm fakkel?</1> I 1980'erne rapporterede laboratorier, at 90% af strømmen endte i CO'en. Ingen kunne gentage det (Shen m.fl. 2026). I dag måles op til 50% ved lavt tryk (van de Steeg m.fl. 2021) og 29 ± 7% nær luftens tryk (Kiefer m.fl. 2024). <2>Tænd faklen i laboratoriet</2>
+ar: <1>كم يبقى من السلّم في شعلة ساخنة؟</1> في عقد 1980 أفادت مختبرات بأن 90% من الكهرباء انتهى في CO. ولم يستطع أحد تكرار ذلك (Shen وآخرون 2026). والمقيس اليوم يصل إلى 50% عند ضغط منخفض (van de Steeg وآخرون 2021) و29 ± 7% قرب ضغط الهواء (Kiefer وآخرون 2024). <2>أشعل الشعلة في المختبر</2>
+
+en: Everybody gains when the climate is saved, and still it is hard to do. In 2008 researchers let 180 students play for real money to find out why. Play the same game.
+da: Alle vinder, når klimaet reddes, og alligevel er det svært at gøre. I 2008 lod forskere 180 studerende spille om rigtige penge for at finde ud af hvorfor. Spil det samme spil.
+ar: الجميع يربح حين يُنقَذ المناخ، ومع ذلك يصعب فعله. في عام 2008 جعل باحثون 180 طالبًا يلعبون بمال حقيقي ليعرفوا السبب. العب اللعبة نفسها.
+
+en: What the mathematics says
+da: Hvad matematikken siger
+ar: ما تقوله الرياضيات
+
+en: Giving is worth it only while it costs less than what the danger would take from you: at most €40 times the danger. With 90% that is €36, far more than a fair part of €20. With 10% it is only €4.
+da: At give kan kun betale sig, så længe det koster mindre end det, faren ville tage fra dig: højst €40 gange faren. Med 90% er det €36, langt mere end en rimelig andel på €20. Med 10% er det kun €4.
+ar: العطاء لا يستحق إلا ما دام يكلّف أقل مما سيأخذه الخطر منك: على الأكثر €40 مضروبًا في الخطر. مع 90% يكون ذلك €36، وهو أكثر بكثير من حصة عادلة قدرها €20. ومع 10% يكون €4 فقط.
+
+en: But nobody can fill the pot alone. If the others give nothing, your best is to give nothing, too. Leaving aside who gives which amount, there are 230,230 ways in which six people can give 0 to 40 euros each, in steps of two. With 90% danger there are 3,245 in which nobody gains by changing alone: 3,244 with exactly €120 in the pot, and one with nothing in it. Which one it becomes is a question of trust.
+da: Men ingen kan fylde puljen alene. Hvis de andre intet giver, er dit bedste også at give intet. Ser man bort fra, hvem der giver hvilket beløb, er der 230,230 måder, hvorpå seks personer kan give 0 til 40 euro hver, i trin på to. Med 90% fare er der 3,245, hvor ingen vinder ved at ændre alene: 3,244 med præcis €120 i puljen og én med intet i den. Hvilken det bliver, er et spørgsmål om tillid.
+ar: لكن لا أحد يستطيع أن يملأ الصندوق وحده. إذا لم يعطِ الآخرون شيئًا، فأفضل ما تفعله ألا تعطي شيئًا أنت أيضًا. وبصرف النظر عمّن يعطي أي مبلغ، هناك 230,230 طريقة يستطيع بها ستة أشخاص أن يعطي كل منهم 0 إلى 40 يورو، بخطوات من اثنين. ومع خطر 90% هناك 3,245 طريقة لا يربح فيها أحد بأن يغيّر وحده: 3,244 فيها €120 بالضبط في الصندوق، وواحدة لا شيء فيها. وأيها ستكون مسألة ثقة.
+
+en: What people did
+da: Hvad folk gjorde
+ar: ما فعله الناس
+
+en: With 90% danger five of ten groups reached the goal. With 50% it was one of ten, and with 10% none. The groups that failed at 90% were short of only €7 on average.
+da: Med 90% fare nåede fem af ti grupper målet. Med 50% var det én af ti, og med 10% ingen. De grupper, der ikke nåede det ved 90%, manglede i gennemsnit kun €7.
+ar: مع خطر 90% بلغت خمس مجموعات من عشر الهدف. ومع 50% كانت واحدة من عشر، ومع 10% لا شيء. والمجموعات التي أخفقت عند 90% لم ينقصها في المتوسط إلا €7.
+
+en: So what counts is how sure people are of the danger. The game asks how warm it would get if the whole world lived like your Denmark. In the real world the others decide for themselves, as at this table.
+da: Det, der tæller, er altså, hvor sikre folk er på faren. Spillet spørger, hvor varmt det ville blive, hvis hele verden levede som dit Danmark. I den virkelige verden bestemmer de andre selv, som ved dette bord.
+ar: فما يهمّ إذن هو مدى يقين الناس من الخطر. اللعبة تسأل كم سترتفع الحرارة لو عاش العالم كله مثل دنماركك. وفي العالم الحقيقي يقرّر الآخرون لأنفسهم، كما على هذه الطاولة.
+
+en: Tap a result and take it apart: from degrees to tonnes, from tonnes to coal, from coal to the efficiency of a power station, and down to the paper.
+da: Tryk på et resultat, og skil det ad: fra grader til ton, fra ton til kul, fra kul til et kraftværks virkningsgrad og helt ned til artiklen.
+ar: انقر على نتيجة وفكّكها: من الدرجات إلى الأطنان، ومن الأطنان إلى الفحم، ومن الفحم إلى كفاءة محطة كهرباء، ونزولًا إلى الورقة العلمية.
+
+en: The limits
+da: Grænserne
+ar: الحدود
+
+en: The most work that a change can give, or the least that it needs, is its Gibbs energy Δ<1>G</1>. The rest, <2>T</2>Δ<3>S</3>, is heat. Splitting water needs 237.1 kJ/mol of work, CO2 257.2 and methane 50.5. All at 25 °C and 1 atm. For motors, batteries and oil the limit is all of the energy.
+da: Det meste arbejde, en ændring kan give, eller det mindste, den kræver, er dens Gibbs-energi Δ<1>G</1>. Resten, <2>T</2>Δ<3>S</3>, er varme. At spalte vand kræver 237.1 kJ/mol arbejde, CO2 257.2 og methan 50.5. Alt ved 25 °C og 1 atm. For motorer, batterier og olie er grænsen hele energien.
+ar: أكبر شغل يمكن أن يعطيه تغيّر، أو أقل شغل يحتاج إليه، هو طاقة Gibbs له Δ<1>G</1>. والباقي، <2>T</2>Δ<3>S</3>، حرارة. تفكيك الماء يحتاج إلى 237.1 kJ/mol من الشغل، وCO2 257.2 والميثان 50.5. كلها عند 25 °C و1 atm. وللمحركات والبطاريات والنفط يكون الحد هو الطاقة كلها.
+
+en: The limit of heating
+da: Grænsen for opvarmning
+ar: حدّ التدفئة
+
+en: Radiators of 55 °C and 7 °C outside, in kelvin. A boiler could take the work out of its fuel and drive such a heat pump with it, so its limit is 6.8 times the work in the fuel.
+da: Radiatorer på 55 °C og 7 °C udenfor, i kelvin. Et fyr kunne tage arbejdet ud af sit brændsel og drive sådan en varmepumpe med det, så dets grænse er 6.8 gange arbejdet i brændslet.
+ar: مشعّات عند 55 °C و7 °C في الخارج، بالكلفن. يمكن لغلاية أن تأخذ الشغل من وقودها وتشغّل به مضخة حرارية كهذه، ولذلك فحدّها 6.8 مرة من الشغل الذي في الوقود.
+
+en: The electrons
+da: Elektronerne
+ar: الإلكترونات
+
+en: <1>F</1> is how many electrons have the energy <2>ε</2>, <3>E</3>/<4>N</4> the field for each molecule (1 Td = 10<5>−21</5> V m²), <6>σ</6><7>ε</7> what slow pushes take, <8>σ</8><9>m</9> how often an electron is thrown off its way, and <10>S</10> all hits that cost energy, make or catch electrons. This is the balance of Hagelaar and Pitchford with two terms.
+da: <1>F</1> er, hvor mange elektroner der har energien <2>ε</2>, <3>E</3>/<4>N</4> feltet for hvert molekyle (1 Td = 10<5>−21</5> V m²), <6>σ</6><7>ε</7> hvad langsomme skub tager, <8>σ</8><9>m</9> hvor ofte en elektron kastes ud af sin bane, og <10>S</10> alle stød, der koster energi, danner eller indfanger elektroner. Dette er Hagelaar og Pitchfords balance med to led.
+ar: <1>F</1> هو عدد الإلكترونات التي لها الطاقة <2>ε</2>، و<3>E</3>/<4>N</4> المجال لكل جزيء (1 Td = 10<5>−21</5> V m²)، و<6>σ</6><7>ε</7> ما تأخذه الدفعات البطيئة، و<8>σ</8><9>m</9> عدد المرات التي يُرمى فيها الإلكترون عن طريقه، و<10>S</10> كل الضربات التي تكلّف طاقة أو تصنع إلكترونات أو تلتقطها. هذا هو توازن Hagelaar وPitchford بحدّين.
+
+en: The same with dice
+da: Det samme med terninger
+ar: الشيء نفسه بالنرد
+
+en: 300 electrons fly one by one. Dice choose the time <1>t</1> to the next hit and what happens in it (<2>r</2> is a random number between 0 and 1). The dots of the second chart are counted from them.
+da: 300 elektroner flyver en ad gangen. Terninger vælger tiden <1>t</1> til det næste stød, og hvad der sker i det (<2>r</2> er et tilfældigt tal mellem 0 og 1). Prikkerne i det andet diagram er talt ud fra dem.
+ar: 300 إلكترون يطير واحدًا بعد الآخر. النرد يختار الزمن <1>t</1> حتى الضربة التالية وما يحدث فيها (<2>r</2> عدد عشوائي بين 0 و1). ونقاط الرسم الثاني معدودة منها.
+
+en: The dilemma
+da: Dilemmaet
+ar: المعضلة
+
+en: <1>G</1> is all that you give, <2>p</2> the danger. Left: what you keep when the pot is full. Right: what you can expect when you give nothing and the goal is missed.
+da: <1>G</1> er alt det, du giver, <2>p</2> faren. Til venstre: hvad du beholder, når puljen er fuld. Til højre: hvad du kan forvente, når du intet giver, og målet ikke nås.
+ar: <1>G</1> هو كل ما تعطيه، و<2>p</2> الخطر. يسارًا: ما تحتفظ به حين يمتلئ الصندوق. يمينًا: ما يمكنك أن تتوقعه حين لا تعطي شيئًا ولا يُبلَغ الهدف.
+
+en: The warming
+da: Opvarmningen
+ar: الاحترار
+
+en: The masses are those of a world in which everybody lives like your Denmark. Methane is counted by how its flow changes. The full way is in <1>the game’s own chapter</1>.
+da: Masserne er dem fra en verden, hvor alle lever som dit Danmark. Methan tælles efter, hvordan dets flow ændrer sig. Hele vejen står i <1>spillets eget kapitel</1>.
+ar: الكتل هي كتل عالم يعيش فيه الجميع مثل دنماركك. الميثان يُحسب بحسب تغيّر تدفقه. والطريق الكامل في <1>فصل اللعبة نفسها</1>.
+
+en: The twenty machines
+da: De tyve maskiner
+ar: الآلات العشرون
+
+en: Show all numbers
+da: Vis alle tal
+ar: اعرض كل الأرقام
+
+en: Twenty machines of the game and their limits
+da: Tyve af spillets maskiner og deres grænser
+ar: عشرون آلة من آلات اللعبة وحدودها
+
+en: Machine
+da: Maskine
+ar: الآلة
+
+en: What is counted
+da: Hvad der tælles
+ar: ما الذي يُحسب
+
+en: First value
+da: Første værdi
+ar: القيمة الأولى
+
+en: Limit of nature
+da: Naturens grænse
+ar: حدّ الطبيعة
+
+en: Part of the limit
+da: Andel af grænsen
+ar: الحصة من الحد
+
+en: Steam engine
+da: Dampmaskine
+ar: المحرك البخاري
+
+en: of the coal becomes work
+da: af kullet bliver til arbejde
+ar: من الفحم يصير شغلًا
+
+en: Coal power
+da: Kulkraft
+ar: كهرباء الفحم
+
+en: of the coal becomes power
+da: af kullet bliver til strøm
+ar: من الفحم يصير كهرباء
+
+en: Gas power
+da: Gaskraft
+ar: كهرباء الغاز
+
+en: of the gas becomes power
+da: af gassen bliver til strøm
+ar: من الغاز يصير كهرباء
+
+en: Diesel train
+da: Dieseltog
+ar: قطار الديزل
+
+en: of the fuel reaches the wheels
+da: af brændstoffet når hjulene
+ar: من الوقود يصل إلى العجلات
+
+en: Petrol car
+da: Benzinbil
+ar: سيارة البنزين
+
+en: Coal stove
+da: Kulovn
+ar: موقد الفحم
+
+en: units of heat from one unit of coal
+da: enheder varme fra én enhed kul
+ar: وحدات حرارة من وحدة واحدة من الفحم
+
+en: Oil boiler
+da: Oliefyr
+ar: غلاية النفط
+
+en: units of heat from one unit of oil
+da: enheder varme fra én enhed olie
+ar: وحدات حرارة من وحدة واحدة من النفط
+
+en: Gas boiler
+da: Gasfyr
+ar: غلاية الغاز
+
+en: units of heat from one unit of gas
+da: enheder varme fra én enhed gas
+ar: وحدات حرارة من وحدة واحدة من الغاز
+
+en: Heat pump
+da: Varmepumpe
+ar: المضخة الحرارية
+
+en: units of heat from one unit of power
+da: enheder varme fra én enhed strøm
+ar: وحدات حرارة من وحدة واحدة من الكهرباء
+
+en: Wind turbine
+da: Vindmølle
+ar: توربين الرياح
+
+en: of the wind that passes the rotor becomes power
+da: af vinden, der passerer rotoren, bliver til strøm
+ar: من الرياح التي تمر بالدوّار يصير كهرباء
+
+en: Solar cell
+da: Solcelle
+ar: الخلية الشمسية
+
+en: of the light becomes power
+da: af lyset bliver til strøm
+ar: من الضوء يصير كهرباء
+
+en: Electric car
+da: Elbil
+ar: السيارة الكهربائية
+
+en: of the power reaches the wheels
+da: af strømmen når hjulene
+ar: من الكهرباء يصل إلى العجلات
+
+en: of the power comes out again
+da: af strømmen kommer ud igen
+ar: من الكهرباء يخرج من جديد
+
+en: Electrolyser
+da: Elektrolysør
+ar: المحلّل الكهربائي
+
+en: of power for each kg of hydrogen
+da: strøm for hvert kg brint
+ar: من الكهرباء لكل kg من الهيدروجين
+
+en: of power for each kg of ammonia
+da: strøm for hvert kg ammoniak
+ar: من الكهرباء لكل kg من الأمونيا
+
+en: of power for each kg of methanol
+da: strøm for hvert kg methanol
+ar: من الكهرباء لكل kg من الميثانول
+
+en: CO2 from the air
+da: CO2 fra luften
+ar: CO2 من الهواء
+
+en: of power for each tonne of CO2
+da: strøm for hvert ton CO2
+ar: من الكهرباء لكل طن من CO2
+
+en: Methane plasma
+da: Methanplasma
+ar: بلازما الميثان
+
+en: CO2 plasma
+da: CO2-plasma
+ar: بلازما CO2
+
+en: of power for each kg of CO
+da: strøm for hvert kg CO
+ar: من الكهرباء لكل kg من CO
+
+en: Electric arc
+da: Elektrisk lysbue
+ar: القوس الكهربائي
+
+en: of power for each kg of nitrogen
+da: strøm for hvert kg kvælstof
+ar: من الكهرباء لكل kg من النيتروجين
+
+en: Values of the game for the middle of each decade. Wind turbines before the 2020s and solar cells are measured records.
+da: Spillets værdier for midten af hvert årti. Vindmøller før 2020'erne og solceller er målte rekorder.
+ar: قيم اللعبة لمنتصف كل عقد. توربينات الرياح قبل عقد 2020 والخلايا الشمسية أرقام قياسية مقيسة.
+
+en: Where the energy of the electrons goes
+da: Hvor elektronernes energi går hen
+ar: أين تذهب طاقة الإلكترونات
+
+en: Where the energy of the electrons goes, at eight fields
+da: Hvor elektronernes energi går hen, ved otte felter
+ar: أين تذهب طاقة الإلكترونات، عند ثمانية مجالات
+
+en: Field
+da: Felt
+ar: المجال
+
+en: Mean energy
+da: Middelenergi
+ar: متوسط الطاقة
+
+en: Speed to the plus
+da: Hastighed mod plus
+ar: السرعة نحو الموجب
+
+en: Swinging
+da: Svingning
+ar: الاهتزاز
+
+en: Excited states
+da: Exciterede tilstande
+ar: الحالات المثارة
+
+en: Splitting
+da: Spaltning
+ar: التفكيك
+
+en: New electrons
+da: Nye elektroner
+ar: إلكترونات جديدة
+
+en: Made for each one caught
+da: Dannet for hver indfanget
+ar: المصنوعة لكل إلكترون مُلتقَط
+
+en: Air
+da: Luft
+ar: الهواء
+
+en: Computed with the balance above, at 20 °C. The rest of 100% are pushes and turns.
+da: Beregnet med balancen ovenfor, ved 20 °C. Resten op til 100% er skub og drejninger.
+ar: محسوبة بالتوازن أعلاه، عند 20 °C. وباقي الـ 100% دفعات ودورانات.
+
+en: The game of six in numbers
+da: Spillet med de seks i tal
+ar: لعبة الستة بالأرقام
+
+en: The game of six: what the mathematics says, and what people did
+da: Spillet med de seks: hvad matematikken siger, og hvad folk gjorde
+ar: لعبة الستة: ما تقوله الرياضيات، وما فعله الناس
+
+en: Danger
+da: Fare
+ar: الخطر
+
+en: The most that is worth giving
+da: Det meste, det kan betale sig at give
+ar: أقصى ما يستحق أن يُعطى
+
+en: A fair part
+da: En rimelig andel
+ar: حصة عادلة
+
+en: So
+da: Altså
+ar: إذن
+
+en: Real groups that reached the goal
+da: Virkelige grupper, der nåede målet
+ar: مجموعات حقيقية بلغت الهدف
+
+en: Money in their pots
+da: Penge i deres puljer
+ar: المال في صناديقها
+
+en: giving pays, if the others give, too
+da: at give betaler sig, hvis de andre også giver
+ar: العطاء مُجدٍ إذا أعطى الآخرون أيضًا
+
+en: 5 of 10
+da: 5 af 10
+ar: 5 من 10
+
+en: both are worth the same
+da: begge dele er lige meget værd
+ar: كلاهما يساوي الآخر
+
+en: 1 of 10
+da: 1 af 10
+ar: 1 من 10
+
+en: giving does not pay
+da: at give betaler sig ikke
+ar: العطاء غير مُجدٍ
+
+en: 0 of 10
+da: 0 af 10
+ar: 0 من 10
+
+en: Money in the pots: mean and standard error (Milinski and others 2008). The five computer players follow simple rules of this page. In 20,000 groups of six such players 65%, 30% and 4% reach the goal, with €110, €88 and €63 in the pot. So they give less than people did when the danger is small.
+da: Penge i puljerne: middelværdi og standardfejl (Milinski m.fl. 2008). De fem computerspillere følger enkle regler fra denne side. I 20,000 grupper med seks sådanne spillere når 65%, 30% og 4% målet, med €110, €88 og €63 i puljen. De giver altså mindre, end folk gjorde, når faren er lille.
+ar: المال في الصناديق: المتوسط والخطأ المعياري (Milinski وآخرون 2008). اللاعبون الحاسوبيون الخمسة يتبعون قواعد بسيطة من هذه الصفحة. وفي 20,000 مجموعة من ستة لاعبين كهؤلاء يبلغ الهدف 65% و30% و4%، وفي الصندوق €110 و€88 و€63. فهم إذن يعطون أقل مما أعطى الناس حين يكون الخطر صغيرًا.
+
+en: Speed of electrons in nitrogen, 0.7 to 360 Td
+da: Elektroners hastighed i kvælstof, 0.7 til 360 Td
+ar: سرعة الإلكترونات في النيتروجين، 0.7 إلى 360 Td
+
+en: 53 speeds measured by Casey et al. (2019), table I
+da: 53 hastigheder målt af Casey m.fl. (2019), tabel I
+ar: 53 سرعة قاسها Casey وآخرون (2019)، الجدول I
+
+en: mean difference 5.8%, largest 9.7%. The authors say that programs of this kind come out a little above their values.
+da: middelforskel 5.8%, største 9.7%. Forfatterne siger, at programmer af denne art kommer ud lidt over deres værdier.
+ar: متوسط الفرق 5.8%، وأكبره 9.7%. ويقول المؤلفون إن برامج من هذا النوع تعطي قيمًا أعلى قليلًا من قيمهم.
+
+en: Field at which air makes as many electrons as it catches
+da: Felt, hvor luft danner lige så mange elektroner, som den indfanger
+ar: المجال الذي يصنع عنده الهواء من الإلكترونات بقدر ما يلتقط
+
+en: 28.7 kV/cm at 1 atm, after Morrow and Lowke in Cai et al. (2018)
+da: 28.7 kV/cm ved 1 atm, efter Morrow og Lowke i Cai m.fl. (2018)
+ar: 28.7 kV/cm عند 1 atm، عن Morrow وLowke في Cai وآخرين (2018)
+
+en: 29.0 kV/cm at 20 °C
+da: 29.0 kV/cm ved 20 °C
+ar: 29.0 kV/cm عند 20 °C
+
+en: Energy, speed and splitting of electrons in oxygen, 20 to 300 Td
+da: Elektroners energi, hastighed og spaltning i ilt, 20 til 300 Td
+ar: طاقة الإلكترونات وسرعتها وتفكيكها في الأكسجين، 20 إلى 300 Td
+
+en: a second program of my own, written separately in Python
+da: mit eget andet program, skrevet særskilt i Python
+ar: برنامج ثانٍ من عملي، كُتب بصورة مستقلة بلغة Python
+
+en: largest difference 0.19% in 6 fields
+da: største forskel 0.19% i 6 felter
+ar: أكبر فرق 0.19% في 6 مجالات
+
+en: The balance of all electrons in nitrogen, which has two terms
+da: Balancen for alle elektroner i kvælstof, som har to led
+ar: توازن كل الإلكترونات في النيتروجين، وله حدّان
+
+en: 300 electrons that fly one by one, with dice (Skullerud 1968)
+da: 300 elektroner, der flyver en ad gangen, med terninger (Skullerud 1968)
+ar: 300 إلكترون يطير واحدًا بعد الآخر، بالنرد (Skullerud 1968)
+
+en: with 30 times as many bounces, where two terms are exact, energy and speed agree within 1.3%, the noise of the dice. In the real gas at 100 Td the energy of the balance is 7% lower: the price of having only two terms.
+da: med 30 gange så mange tilbagestød, hvor to led er eksakte, stemmer energi og hastighed overens inden for 1.3%, terningernes støj. I den virkelige gas ved 100 Td er balancens energi 7% lavere: prisen for kun at have to led.
+ar: مع ارتدادات أكثر بـ 30 مرة، حيث يكون الحدّان مضبوطين، تتفق الطاقة والسرعة في حدود 1.3%، وهي ضجيج النرد. وفي الغاز الحقيقي عند 100 Td تكون طاقة التوازن أقل بـ 7%: ثمن الاكتفاء بحدّين فقط.
+
+en: Least work to split a mol of water
+da: Mindste arbejde for at spalte et mol vand
+ar: أقل شغل لتفكيك مول من الماء
+
+en: heat of formation and entropy of liquid water in the NIST Chemistry WebBook
+da: dannelsesvarme og entropi for flydende vand i NIST Chemistry WebBook
+ar: حرارة التكوين وإنتروبيا الماء السائل في NIST Chemistry WebBook
+
+en: All machines in all decades
+da: Alle maskiner i alle årtier
+ar: كل الآلات في كل العقود
+
+en: their limit of nature: none may pass it
+da: deres naturgrænse: ingen må overskride den
+ar: حدّها الطبيعي: لا يجوز لأي منها أن تتجاوزه
+
+en: the best comes to 95% of its limit
+da: den bedste når 95% af sin grænse
+ar: أفضلها تبلغ 95% من حدّها
+
+en: States of the game of six in which nobody gains by changing alone
+da: Tilstande i spillet med de seks, hvor ingen vinder ved at ændre alene
+ar: حالات لعبة الستة التي لا يربح فيها أحد بأن يغيّر وحده
+
+en: Milinski et al. (2008): with 90% danger every way that fills the pot exactly and asks nobody for more than €36
+da: Milinski m.fl. (2008): med 90% fare enhver måde, der fylder puljen præcist og ikke beder nogen om mere end €36
+ar: Milinski وآخرون (2008): مع خطر 90% كل طريقة تملأ الصندوق بالضبط ولا تطلب من أحد أكثر من €36
+
+en: all 230,230 ways tried: 3,245 at 90%, 2 at 50%, 1 at 10%, each with the empty pot
+da: alle 230,230 måder prøvet: 3,245 ved 90%, 2 ved 50%, 1 ved 10%, hver med den tomme pulje
+ar: جُرّبت الطرق الـ 230,230 كلها: 3,245 عند 90%، و2 عند 50%، و1 عند 10%، وكل منها مع الصندوق الفارغ
+
+en: The equations of “Open a number”
+da: Ligningerne i “Åbn et tal”
+ar: معادلات “افتح رقمًا”
+
+en: the engine of the game, in 38 decades of the real Denmark and of the best game
+da: spillets motor, i 38 årtier af det virkelige Danmark og af det bedste spil
+ar: محرك اللعبة، في 38 عقدًا من الدنمارك الحقيقية ومن أفضل لعبة
+
+en: 975 equations, largest difference 8e-12 of the value
+da: 975 ligninger, største forskel 8e-12 af værdien
+ar: 975 معادلة، أكبر فرق 8e-12 من القيمة
+
+en: The bars compare energy, not money. A machine far from its limit can still be the cheapest.
+da: Bjælkerne sammenligner energi, ikke penge. En maskine langt fra sin grænse kan stadig være den billigste.
+ar: الأشرطة تقارن الطاقة لا المال. وآلة بعيدة عن حدّها قد تكون مع ذلك الأرخص.
+
+en: The electrons fly in a gas that rests, at 20 °C, without walls, ions or hot molecules. In a real plasma swinging molecules also give energy back.
+da: Elektronerne flyver i en gas, der hviler, ved 20 °C, uden vægge, ioner eller varme molekyler. I et virkeligt plasma giver svingende molekyler også energi tilbage.
+ar: الإلكترونات تطير في غاز ساكن، عند 20 °C، بلا جدران ولا أيونات ولا جزيئات ساخنة. وفي بلازما حقيقية تعيد الجزيئات المهتزة طاقة أيضًا.
+
+en: Hits of an electron with two molecules at once are left out. They matter in weak fields and dense air.
+da: Stød mellem en elektron og to molekyler på én gang er udeladt. De betyder noget i svage felter og tæt luft.
+ar: ضربات الإلكترون بجزيئين في آن واحد متروكة. وهي مهمة في المجالات الضعيفة والهواء الكثيف.
+
+en: The separate CO2 transport view uses a ground-state, two-term Boltzmann approximation at 300 K. Superelastic collisions (especially important near 1 Td), electron–electron collisions, and gas chemistry are not included. The 20–100 Td range is a teaching calculation; no CO2 Monte Carlo animation or reactor dissociation yield is claimed.
+da: Den særskilte CO2-transportvisning bruger en Boltzmann-tilnærmelse med to led for grundtilstanden ved 300 K. Superelastiske stød (særligt vigtige nær 1 Td), elektron–elektron-stød og gaskemi er ikke med. Området 20–100 Td er en undervisningsberegning; der hævdes ingen Monte Carlo-animation for CO2 og intet dissociationsudbytte for en reaktor.
+ar: عرض انتقال CO2 المنفصل يستخدم تقريب Boltzmann بحدّين للحالة الأرضية عند 300 K. التصادمات فوق المرنة (وهي مهمة خصوصًا قرب 1 Td) وتصادمات إلكترون–إلكترون وكيمياء الغاز غير مشمولة. والمدى 20–100 Td حساب تعليمي؛ ولا يُدَّعى أي تحريك مونت كارلو لـ CO2 ولا أي مردود تفكك لمفاعل.
+
+en: The mathematics of the six takes the ten rounds as one decision. The real groups could lose real money, and nobody loses any here. The faces and manners of your five fellow players are invented.
+da: Matematikken for de seks tager de ti runder som én beslutning. De virkelige grupper kunne tabe rigtige penge, og her taber ingen noget. Dine fem medspilleres ansigter og manerer er opdigtede.
+ar: رياضيات الستة تعدّ الجولات العشر قرارًا واحدًا. المجموعات الحقيقية كان يمكن أن تخسر مالًا حقيقيًا، ولا أحد يخسر شيئًا هنا. ووجوه رفاقك الخمسة في اللعب وطباعهم خيالية.
+
+en: “Open a number” has the limits of <1>the game itself</1>.
+da: “Åbn et tal” har begrænsningerne fra <1>selve spillet</1>.
+ar: لـ “افتح رقمًا” حدود <1>اللعبة نفسها</1>.
+
+en: R. Snoeckx and A. Bogaerts, Plasma technology, a novel solution for CO2 conversion?, Chemical Society Reviews 46 (2017) 5805–5863: where the energy of electrons goes in CO2, fields of the plasmas
+da: R. Snoeckx og A. Bogaerts, Plasma technology, a novel solution for CO2 conversion?, Chemical Society Reviews 46 (2017) 5805–5863: hvor elektronernes energi går hen i CO2, plasmaernes felter
+ar: R. Snoeckx and A. Bogaerts, Plasma technology, a novel solution for CO2 conversion?, Chemical Society Reviews 46 (2017) 5805–5863: أين تذهب طاقة الإلكترونات في CO2، ومجالات البلازمات
+
+en: K. H. R. Rouwenhorst et al., From the Birkeland–Eyde process towards energy-efficient plasma-based NO<1>x</1> synthesis, Energy & Environmental Science 14 (2021) 2520–2534: fields and energies of plasmas that bind nitrogen
+da: K. H. R. Rouwenhorst m.fl., From the Birkeland–Eyde process towards energy-efficient plasma-based NO<1>x</1> synthesis, Energy & Environmental Science 14 (2021) 2520–2534: felter og energier i plasmaer, der binder kvælstof
+ar: K. H. R. Rouwenhorst et al., From the Birkeland–Eyde process towards energy-efficient plasma-based NO<1>x</1> synthesis, Energy & Environmental Science 14 (2021) 2520–2534: مجالات وطاقات البلازمات التي تثبّت النيتروجين
+
+en: <1>M. Grofulović, L. L. Alves and V. Guerra, Electron-neutral scattering cross sections for CO₂, J. Phys. D 49 (2016) 395207</1>: complete cross sections and swarm comparisons; <2>Y. Liu et al., Plasma Sources Sci. Technol. 34 (2025) 035003</2>: updated dissociation and transport cross sections.
+da: <1>M. Grofulović, L. L. Alves og V. Guerra, Electron-neutral scattering cross sections for CO₂, J. Phys. D 49 (2016) 395207</1>: komplette virkningstværsnit og sværmsammenligninger; <2>Y. Liu m.fl., Plasma Sources Sci. Technol. 34 (2025) 035003</2>: opdaterede virkningstværsnit for dissociation og transport.
+ar: <1>M. Grofulović, L. L. Alves and V. Guerra, Electron-neutral scattering cross sections for CO₂, J. Phys. D 49 (2016) 395207</1>: مقاطع تصادم كاملة ومقارنات حشد؛ <2>Y. Liu et al., Plasma Sources Sci. Technol. 34 (2025) 035003</2>: مقاطع تصادم محدّثة للتفكك والانتقال.
+
+en: G. J. M. Hagelaar and L. C. Pitchford, Solving the Boltzmann equation to obtain electron transport coefficients and rate coefficients for fluid models, Plasma Sources Science and Technology 14 (2005) 722–733: the equation of the electrons
+da: G. J. M. Hagelaar og L. C. Pitchford, Solving the Boltzmann equation to obtain electron transport coefficients and rate coefficients for fluid models, Plasma Sources Science and Technology 14 (2005) 722–733: elektronernes ligning
+ar: G. J. M. Hagelaar and L. C. Pitchford, Solving the Boltzmann equation to obtain electron transport coefficients and rate coefficients for fluid models, Plasma Sources Science and Technology 14 (2005) 722–733: معادلة الإلكترونات
+
+en: H. R. Skullerud, The stochastic computer simulation of ion motion in a gas subjected to a constant electric field, Journal of Physics D 1 (1968) 1567–1568: how to throw dice for the time between two hits
+da: H. R. Skullerud, The stochastic computer simulation of ion motion in a gas subjected to a constant electric field, Journal of Physics D 1 (1968) 1567–1568: hvordan man slår terninger om tiden mellem to stød
+ar: H. R. Skullerud, The stochastic computer simulation of ion motion in a gas subjected to a constant electric field, Journal of Physics D 1 (1968) 1567–1568: كيف يُرمى النرد لتحديد الزمن بين ضربتين
+
+en: M. J. E. Casey et al., arXiv 1904.06671 (2019), table I: measured speeds of electrons in nitrogen
+da: M. J. E. Casey m.fl., arXiv 1904.06671 (2019), tabel I: målte hastigheder for elektroner i kvælstof
+ar: M. J. E. Casey et al., arXiv 1904.06671 (2019), table I: سرعات مقيسة للإلكترونات في النيتروجين
+
+en: <1>Q. Cai, J. Jánský and V. P. Pasko, Initiation of streamers due to hydrometeor collisions in thunderclouds, Journal of Geophysical Research</1>: Atmospheres 123 (2018) 7050–7064, after <2>Morrow and Lowke (1997)</2>: the field at which air breaks down
+da: <1>Q. Cai, J. Jánský og V. P. Pasko, Initiation of streamers due to hydrometeor collisions in thunderclouds, Journal of Geophysical Research</1>: Atmospheres 123 (2018) 7050–7064, efter <2>Morrow og Lowke (1997)</2>: feltet, hvor luft slår igennem
+ar: <1>Q. Cai, J. Jánský and V. P. Pasko, Initiation of streamers due to hydrometeor collisions in thunderclouds, Journal of Geophysical Research</1>: Atmospheres 123 (2018) 7050–7064، عن <2>Morrow and Lowke (1997)</2>: المجال الذي ينهار عنده الهواء
+
+en: <1>Phelps collection of LXCat</1>: how likely an electron hits a molecule, and with what result. The data come with <2>Cantera</2>
+da: <1>Phelps-samlingen i LXCat</1>: hvor sandsynligt det er, at en elektron rammer et molekyle, og med hvilket resultat. Dataene følger med <2>Cantera</2>
+ar: <1>مجموعة Phelps في LXCat</1>: ما احتمال أن يضرب إلكترون جزيئًا، وبأي نتيجة. والبيانات تأتي مع <2>Cantera</2>
+
+en: J. Shen et al., arXiv 2608.13214 (2026), on the record of the 1980s for CO2
+da: J. Shen m.fl., arXiv 2608.13214 (2026), om 1980'ernes rekord for CO2
+ar: J. Shen et al., arXiv 2608.13214 (2026)، عن الرقم القياسي لعقد 1980 في CO2
+
+en: Van de Steeg et al., ACS Energy Letters 6 (2021) 2876: up to 50% measured in a microwave plasma
+da: Van de Steeg m.fl., ACS Energy Letters 6 (2021) 2876: op til 50% målt i et mikrobølgeplasma
+ar: Van de Steeg et al., ACS Energy Letters 6 (2021) 2876: حتى 50% مقيسة في بلازما ميكروويف
+
+en: Kiefer et al., Chemical Engineering Journal 481 (2024) 148326: 29 ± 7% near the pressure of the air
+da: Kiefer m.fl., Chemical Engineering Journal 481 (2024) 148326: 29 ± 7% nær luftens tryk
+ar: Kiefer et al., Chemical Engineering Journal 481 (2024) 148326: 29 ± 7% قرب ضغط الهواء
+
+en: M. Milinski, R. D. Sommerfeld, H.-J. Krambeck, F. A. Reed and J. Marotzke, The collective-risk social dilemma and the prevention of simulated dangerous climate change, PNAS 105 (2008) 2291–2294: the game of six
+da: M. Milinski, R. D. Sommerfeld, H.-J. Krambeck, F. A. Reed og J. Marotzke, The collective-risk social dilemma and the prevention of simulated dangerous climate change, PNAS 105 (2008) 2291–2294: spillet med de seks
+ar: M. Milinski, R. D. Sommerfeld, H.-J. Krambeck, F. A. Reed and J. Marotzke, The collective-risk social dilemma and the prevention of simulated dangerous climate change, PNAS 105 (2008) 2291–2294: لعبة الستة
+
+en: A. Pellegri, The complementary Betz’s theory, arXiv 2201.00181 (2022): the limit of Betz
+da: A. Pellegri, The complementary Betz’s theory, arXiv 2201.00181 (2022): Betz' grænse
+ar: A. Pellegri, The complementary Betz’s theory, arXiv 2201.00181 (2022): حد Betz
+
+en: W. Shockley and H. J. Queisser, Detailed balance limit of efficiency of p-n junction solar cells, Journal of Applied Physics 32 (1961) 510–519
+da: W. Shockley og H. J. Queisser, Detailed balance limit of efficiency of p-n junction solar cells, Journal of Applied Physics 32 (1961) 510–519
+ar: =
+
+en: NIST Chemistry WebBook: liquid water
+da: NIST Chemistry WebBook: flydende vand
+ar: NIST Chemistry WebBook: الماء السائل
+
+en: GRI-Mech 3.0: thermodynamic data of the gases
+da: GRI-Mech 3.0: termodynamiske data for gasserne
+ar: GRI-Mech 3.0: البيانات الترموديناميكية للغازات
+
+en: P. Lundsager, S. Frandsen and C. J. Christensen, Risø-M-2242 (1980), table 6.1: the turbine of Gedser caught 32% of the wind
+da: P. Lundsager, S. Frandsen og C. J. Christensen, Risø-M-2242 (1980), tabel 6.1: Gedsermøllen fangede 32% af vinden
+ar: P. Lundsager, S. Frandsen and C. J. Christensen, Risø-M-2242 (1980), table 6.1: توربين Gedser التقط 32% من الرياح
+
+en: E. Gaertner et al., reference wind turbine of 15 MW, NREL (2020): 48.9%
+da: E. Gaertner m.fl., referencevindmølle på 15 MW, NREL (2020): 48.9%
+ar: E. Gaertner et al.، توربين رياح مرجعي بقدرة 15 MW، NREL (2020): 48.9%
+
+en: <1>M. A. Green (2015)</1>: records of silicon cells, with <2>6% in 1954</2> and <3>28.29% in 2026</3>
+da: <1>M. A. Green (2015)</1>: rekorder for siliciumceller, med <2>6% i 1954</2> og <3>28.29% i 2026</3>
+ar: <1>M. A. Green (2015)</1>: الأرقام القياسية لخلايا السيليكون، ومنها <2>6% في 1954</2> و<3>28.29% في 2026</3>
+
+en: All tables of the game: the machines of each decade, with their sources
+da: Alle spillets tabeller: maskinerne i hvert årti, med deres kilder
+ar: كل جداول اللعبة: آلات كل عقد، مع مصادرها
+
+en: IPCC, Climate Change 2021, Summary for Policymakers: 0.45 °C for 1,000 Gt of CO2
+da: IPCC, Climate Change 2021, Summary for Policymakers: 0.45 °C for 1,000 Gt CO2
+ar: IPCC, Climate Change 2021, Summary for Policymakers: 0.45 °C لكل 1,000 Gt من CO2
+
+en: M. A. Smith, M. Cain and M. R. Allen, Further improvement of warming-equivalent emissions calculation, npj Climate and Atmospheric Science 4 (2021) 19: how methane counts
+da: M. A. Smith, M. Cain og M. R. Allen, Further improvement of warming-equivalent emissions calculation, npj Climate and Atmospheric Science 4 (2021) 19: hvordan methan tæller
+ar: M. A. Smith, M. Cain and M. R. Allen, Further improvement of warming-equivalent emissions calculation, npj Climate and Atmospheric Science 4 (2021) 19: كيف يُحسب الميثان
+
+en: Play with the science of the game: 20 machines against the limits of nature, electrons in a plasma, the climate as a game of six people, and every number of your own Denmark opened down to its paper.
+da: Leg med spillets videnskab: 20 maskiner mod naturens grænser, elektroner i et plasma, klimaet som et spil for seks personer og hvert tal i dit eget Danmark åbnet helt ned til sin artikel.
+ar: العب بعلم اللعبة: 20 آلة في مواجهة حدود الطبيعة، وإلكترونات في بلازما، والمناخ كلعبة من ستة أشخاص، وكل رقم من دنماركك أنت مفتوحًا حتى ورقته العلمية.
+
+en: The paths of electrons that fly through oxygen and hit its molecules
+da: Banerne for elektroner, der flyver gennem ilt og rammer dens molekyler
+ar: مسارات إلكترونات تطير عبر الأكسجين وتضرب جزيئاته
+
+en: Mill to Molecule
+da: =
+ar: =
+
+en: warm
+da: varm
+ar: دافئ
+
+en: cold
+da: kold
+ar: بارد
+
+en: CH₄, counted
+da: CH₄, talt
+ar: CH₄، المحسوب
+
+
+en: 2020s
+da: 2020'erne
+ar: عقد 2020
+
+en: 1850s: 5%
+da: 1850'erne: 5%
+ar: عقد 1850: 5%
+
+en: 1850s: 0.40
+da: 1850'erne: 0.40
+ar: عقد 1850: 0.40

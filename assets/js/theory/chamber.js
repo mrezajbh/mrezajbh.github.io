@@ -12,7 +12,7 @@ const lg=Math.log10,toTd=s=>+(10**(s/1000*lg(TOP/LOW))*LOW).toPrecision(3),toS=t
 export const TASKS=[
   {id:"swing",gas:"N2",title:"Make nitrogen swing",ask:"Give at least 98% of the energy to the swinging of nitrogen.",of:r=>r.share[1],ok:x=>x>=.98,say:x=>`${num(100*x,1)}% goes into swinging`},
   {id:"split",gas:"O2",title:"Split oxygen",ask:"Split as many molecules of oxygen as you can with the same energy.",of:(r,g)=>per100(g,r,3),ok:x=>x>=10.7,say:x=>`${num(x,1)} molecules split for 100 electronvolts`},
-  {id:"break",gas:"air",title:"Break through air",ask:"Find the field at which as many electrons are made as are caught.",of:r=>r.made/r.caught,ok:x=>x>.93&&x<1.075,say:x=>x<.01?"nearly no new electrons":x>99?"far more new electrons than caught ones":`${num(x,2)} new electrons for each one that is caught`}];
+  {id:"break",gas:"air",title:"Break through air",ask:"Find the field at which as many electrons are made as are caught.",of:r=>r.caught>0?r.made/r.caught:r.made>0?1/0:0,ok:x=>x>.93&&x<1.075,say:x=>x<.01?"nearly no new electrons":x>99?"far more new electrons than caught ones":`${num(x,2)} new electrons for each one that is caught`}];
 
 // ---------- the picture
 class View{
@@ -86,7 +86,7 @@ export function chamber(box,data,cross,{gas:first="air",at=60,told=()=>{}}={}){
     res.share.forEach((x,i)=>{bars[i].style.width=100*Math.max(0,x)+"%";li[i].textContent=x>0&&x<.005?"<0.5%":num(100*x)+"%";lis[i].classList.toggle("no",x<.0005);if(i===3)lis[i].classList.toggle("off",gk==="N2")});
     $(".th-ra b",box).textContent=num(res.mean,1)+" eV";$(".th-ra span",box).textContent=`like ${num(+(kelvin(res.mean)-273).toPrecision(2))} °C`;$(".th-rb b",box).textContent=num(res.drift/1e3)+" km/s";$(".th-rb span",box).textContent="towards the plus";
     const q=res.made/res.caught,way=res.drift/(res.made*sw.N);
-    $(".th-rc",box).textContent=gk==="N2"?(res.made<1e-21?"No new electrons":way>1e-3?`A new electron every ${num(1e3*way,way<1e-2?1:0)} mm`:`A new electron every ${num(1e6*way)} µm`):q<.01?"Sooner or later every electron is caught":q<.93?`${num(q,2)} new electrons for each one caught`:q<1.075?"As many new electrons as caught ones":`${num(q,q<10?1:0)} new electrons for each one caught`;
+    $(".th-rc",box).textContent=gk==="N2"||!(res.caught>0)?(res.made<1e-21?"No new electrons":way>1e-3?`A new electron every ${num(1e3*way,way<1e-2?1:0)} mm`:`A new electron every ${num(1e6*way)} µm`):q<.01?"Sooner or later every electron is caught":q<.93?`${num(q,2)} new electrons for each one caught`:q<1.075?"As many new electrons as caught ones":`${num(q,q<10?1:0)} new electrons for each one caught`;
     mark();lines()}
   function set(k,v,done){const other=k!==gk;gk=k;td=v;for(const b of box.querySelectorAll(".th-seg button"))b.setAttribute("aria-pressed",b.dataset.g===gk);rg.value=toS(td);
     if(other||!sw){sw=new Swarm(ga(gk),td,{n:300,seed:1+Date.now()%1e6});if(view)view.sw=sw;$('[data-c=share] .th-svg',box).innerHTML=frame()}sw.set(td);sw.clear();burn=360;look();told(gk,td);if(done)judge();if(view)go()}
@@ -96,7 +96,7 @@ export function chamber(box,data,cross,{gas:first="air",at=60,told=()=>{}}={}){
   const frame=()=>`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Shares of the energy of electrons in ${GASES[gk].toLowerCase()} from 1 to 1,000 townsend. The table below has the numbers.">${areas(J[gk],J.cols)}<g class="th-gr">${grid()}</g><path class="th-hand"/><circle class="th-hd" r="5"/><rect class="th-hit" x="${x0}" y="${y1}" width="${wide()-x0}" height="${y0-y1}"/></svg>`;
   function mark(){const p=$("[data-c=share] .th-hand",box);if(!p)return;const x=fx(td).toFixed(1);p.setAttribute("d",`M${x} ${y1-4}V${y0}`);const c=$(".th-hd",box);c.setAttribute("cx",x);c.setAttribute("cy",y1-4)}
   // chart two: the distribution, on a scale where each line is ten times the next. Marks: what the energy is enough for
-  const NEED={N2:[[.29,"swings"],[6.17,"excited"],[15.6,"new electron"]],air:[[.29,"N₂ swings"],[6,"O₂ splits"],[12.06,"new electron"]],O2:[[.19,"swings"],[6,"splits"],[12.06,"new electron"]]};
+  const NEED={N2:[[.29,/*t*/"swings"],[6.17,/*t*/"excited"],[15.6,"new electron"]],air:[[.29,"N₂ swings"],[6,"O₂ splits"],[12.06,"new electron"]],O2:[[.19,/*t*/"swings"],[6,/*t*/"splits"],[12.06,"new electron"]]};
   let sc=null;
   function lines(){
     const top=td<30?6:td<90?14:24,lo=-6,hi=.5,X=x=>x0+(wide()-x0)*x/top,Y=v=>y0-(y0-y1)*(Math.max(lo,lg(v))-lo)/(hi-lo),r=res;sc={X,Y,top};let d="";

@@ -13,7 +13,7 @@ import {createHash} from "node:crypto";
 import {execFileSync} from "node:child_process";
 import {fileURLToPath} from "node:url";
 import {LANGS, ready, isPage, data, memory} from "../tools/i18n/pages.mjs";
-import {numbers, danish, isolate, place} from "../tools/i18n/split.mjs";
+import {numbers, danish, isolate, place, same} from "../tools/i18n/split.mjs";
 
 const root = fileURLToPath(new URL("../", import.meta.url)), at = f => path.join(root, f), read = f => fs.readFileSync(at(f), "utf8"), SITE = "https://mrezajbh.dk/";
 const pages = fs.readdirSync(root).filter(isPage).sort(), of = lang => pages.filter(ready(root, lang)), langs = Object.keys(LANGS), url = (lang, p) => SITE + (lang === "en" ? "" : lang + "/") + (p === "index.html" ? "" : p);
@@ -88,5 +88,18 @@ test("languages: numbers are written as the readers write them", () => {
   assert.equal(isolate("السائل الأيوني [EpIm]Br على السيليكا"), "السائل الأيوني \u2066[EpIm]Br\u2069 على السيليكا");
   assert.equal(isolate("من أجل x في [−π, π]"), "من أجل x في \u2066[−π, π]\u2069");
   assert.equal(isolate("العمق تحت الجانب العلوي (mm)"), "العمق تحت الجانب العلوي (mm)");
+  // after Arabic words a browser puts the sign of a currency behind its number: "€40" is kept together, as the charts show it
+  assert.equal(isolate("على الأكثر €40 مضروبًا في الخطر"), "على الأكثر \u2068€40\u2069 مضروبًا في الخطر");
+  assert.equal(isolate("أعطِ €{0}"), "أعطِ \u2068€{0}\u2069");
+  assert.equal(isolate("{0} مليار €"), "{0} مليار €");
+  // after Arabic words a browser shows "(826 mm²)" as "(mm² 826)": the value inside is kept together and the bracket stays outside
+  assert.equal(isolate("حجم الرقاقة (826 mm²)، والمعالجات"), "حجم الرقاقة (\u2068826 mm²\u2069)، والمعالجات");
+  assert.equal(isolate("المجال لكل جزيء (1 Td = 10<5>−21</5> V m²)"), "المجال لكل جزيء (\u20681 Td = 10<5>−21</5> V m²\u2069)");
+  assert.equal(isolate("عند (0, 0) و(±26, ±26) mm."), "عند (\u20680, 0\u2069) و\u2066(±26, ±26) mm\u2069.");
+  assert.equal(isolate("وآخرون (2019)، الشكل"), "وآخرون (2019)، الشكل");
+  assert.equal(isolate("الخطر (90%) ثم"), "الخطر (90%) ثم");
+  // a value with its unit is the same in every language, but a decade is a text: "2020s" becomes "2020'erne" and "عقد 2020"
+  assert.equal(same("30 s"), true); assert.equal(same("30s"), true); assert.equal(same("1.5 kWh/kg"), true);
+  assert.equal(same("2020s"), false); assert.equal(same("1850s: 5%"), false);
   assert.equal(place("{0#يوم واحد|يومان|# أيام|# يومًا}", ["7"]).includes("7") || place("{0#يوم واحد|يومان|# أيام|# يومًا}", ["7"]).includes("#"), true);
 });
