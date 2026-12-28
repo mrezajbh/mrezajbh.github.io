@@ -9,3 +9,7 @@ assets/js/research-records.js
 assets/js/file-utils.js
 assets/js/lab-view.js
 assets/css/portfolio.css
+assets/js/plant-budget.js
+assets/js/operation.js
+assets/js/evidence.js
+assets/js/gas-balance.js

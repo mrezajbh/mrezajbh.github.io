@@ -1,4 +1,4 @@
-import {records, citation, bib, ris, matchingPapers, listHash, readList, save, copy, csv, researchIndex, answer} from './research-records.js';
+import {records, citation, bib, ris, matchingPapers, listHash, readList, save, copy, csv, researchIndex, answer, passages} from './research-records.js';
 
 const $=q=>document.querySelector(q);
 const el=(tag,cls='',text='')=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text)n.textContent=text;return n};
@@ -21,8 +21,10 @@ function ask(site,papers,matcher,lang){
   input.setAttribute('aria-label',labels[0]);
   const submit=el('button','btn pri',labels[1]);submit.type='submit';form.append(input,submit);
   out.setAttribute('aria-live','polite');
-  let index;
+  let index,full,request=0;
+  const t=(en,da,ar)=>({da,ar}[lang]||en);
   function show(){
+    const seq=++request,query=input.value;
     index??=researchIndex(site,papers,matcher);
     const matches=answer(index,input.value,matcher);
     out.replaceChildren();
@@ -38,6 +40,23 @@ function ask(site,papers,matcher,lang){
         out.append(art);
       }
     }
+    // Search full project, design and tool sections only when someone asks.
+    full??=fetch('assets/data/search.json').then(r=>r.json()).then(matcher.prepare);
+    full.then(data=>{
+      if(seq!==request||input.value!==query)return;
+      const more=passages(data,query,matcher).filter(h=>!matches.some(m=>m.url===h.url.split('#')[0]||m.excerpt===h.excerpt)).slice(0,2);
+      if(!more.length)return;
+      if(!matches.length)out.replaceChildren();
+      const section=el('details','mj-more');
+      section.open=!matches.length;
+      section.append(el('summary','',t('From the documentation','Fra dokumentationen','من الوثائق')));
+      for(const h of more){
+        const art=el('article');
+        if(h.partial)art.append(el('span','mj-label',labels[4]));
+        art.append(a(h.title,h.url,'mj-link'),el('p','',h.excerpt));section.append(art);
+      }
+      out.append(section);
+    }).catch(()=>{full=null});
   }
   for(const q of labels[8]){
     examples.append(button(q,()=>{input.value=q;show()},'mj-link'));
@@ -45,6 +64,7 @@ function ask(site,papers,matcher,lang){
   form.onsubmit=e=>{e.preventDefault();show()};
   input.oninput=()=>out.replaceChildren();
   host.replaceChildren(form,examples,out);
+  host.append(el('p','mj-note',t('Search runs on your device. Answers are excerpts from the site and summaries of linked code.','Søgningen foregår på din enhed. Svarene er uddrag fra siden og resuméer af den tilknyttede kode.','يتم البحث على جهازك. الإجابات مقتطفات من الموقع وملخصات للشيفرة المرتبطة.')));
 }
 // Shared controls use the page language. Titles, authors and DOIs retain the
 // published form. All result text and tables come from that language's SITE.
@@ -126,12 +146,20 @@ function publicationTools(page,site,papers,tools,unitPage,benchOf,{plain}){
       section.append(table,dl);content.append(section);
     }
     const result=p.result||((p.doi.endsWith('0c02116'))?j?.sections[0]?.p[0]:j?.summary);
-    if(result){
+    let illustration;
+    if(result||p.doi.endsWith('4778877')){
       const fig=el('figure'), cap=el('figcaption');
-      if(j){
-        const img=el('img');img.src=new URL('a/'+j.id+'-600.avif',images).href;img.alt=w.illustration;img.onerror=()=>{img.onerror=null;img.src=new URL(j.id+'.webp',images).href};fig.append(img);
-      }else fig.style.display='block';
-      cap.append(el('span','mj-label',p.correction?w.history:w.summary),document.createTextNode(result));
+      illustration=fig;
+      const img=el('img');img.alt=w.illustration;
+      import('./evidence.js').then(m=>{
+        const id=m.picture(p);
+        if(id){
+          img.src=new URL('a/'+id+'-600.avif',images).href;
+          img.onerror=()=>{img.onerror=()=>img.remove();img.src=new URL(id+'.webp',images).href};
+          fig.prepend(img);
+        }
+      });
+      cap.append(el('span','mj-label',(p.correction?w.history:w.summary)+' · '+w.illustration),document.createTextNode(result||p.title));
       fig.append(cap);content.append(fig);
     }
     if(j){
@@ -146,6 +174,7 @@ function publicationTools(page,site,papers,tools,unitPage,benchOf,{plain}){
       if(benchOf[j.id])sims.append(a(w.calculator,unitPage[benchOf[j.id]]));
       if(sims.childElementCount)content.append(heading(w.related),sims);
     }
+    import('./evidence.js').then(m=>m.publication(content,p,lang,illustration,primary));
     dialog.replaceChildren(head,content);
     if(!dialog.open)dialog.showModal();
     dialog.scrollTop=0;close.focus({preventScroll:true});
@@ -296,9 +325,69 @@ export function enhance(page,site,matcher,tools,unitPage,benchOf){
     if(location.hash==='#collaborate')link.scrollIntoView({behavior:'instant'});
     return;
   }
+  if(page==='home')plantRoutes(lang);
+  if(['home','design'].includes(page)){
+    import('./operation.js').then(m=>m.operation(page,lang)).catch(err=>console.warn('Operation view',err));
+  }
+  if(page==='project'&&document.body.dataset.id==='neutron-imaging-psi'){
+    const place=$('#pd .pd-body')||$('.pd-body');
+    if(place){
+      const host=el('section');host.id='measurements';place.append(host);
+      import('./evidence.js').then(m=>m.measurements(host,lang)).then(()=>{
+        if(location.hash==='#measurements')host.scrollIntoView({behavior:'instant'});
+      }).catch(()=>host.remove());
+    }
+  }
   if(lang==='en'&&['design','tools','project'].includes(page))crossLinks(page,site,benchOf);
   if(!['home','project','publications','research'].includes(page))return;
   const papers=records(site);
   if(page==='home')ask(site,papers,matcher,lang);
   publicationTools(page,site,papers,tools,unitPage,benchOf,matcher);
+}
+
+function plantRoutes(lang){
+  const dock=$('#dock'),hero=$('#hero'),info=$('#pinfo');
+  if(!dock||!info)return;
+  const t=(en,da,ar)=>({da,ar}[lang]||en);
+  const rail=el('div','mj-route'),row=el('div','wrap'),steps=el('div','mj-steps');
+  const menu=el('select'),name=t('Explore the plant','Udforsk anlægget','استكشف المنشأة');
+  menu.setAttribute('aria-label',name);
+  const routes=[
+    [t('Power to fuel','Fra el til brændstof','من الكهرباء إلى الوقود'),['power','pem','col','fuel'],'plant'],
+    [t('Hydrogen','Brint','الهيدروجين'),['water','pem','tank'],'pem'],
+    [t('Plasma reactors','Plasmareaktorer','مفاعلات البلازما'),['dbd','mw','cat','hx'],'dbd']
+  ];
+  routes.forEach(([title],i)=>menu.add(new Option(title,i)));
+  const run=a('','#bench','mj-btn primary');
+  const all=button(t('All stops','Alle stop','كل المحطات'),()=>{
+    dock.hidden=!dock.hidden;all.setAttribute('aria-expanded',!dock.hidden);
+  });
+  const controls=el('div','mj-route-actions');controls.append(run,all);
+  all.setAttribute('aria-controls','dock');all.setAttribute('aria-expanded','false');
+  function activate(){
+    const active=dock.querySelector('[aria-pressed=true]')?.dataset.k;
+    for(const b of steps.children)b.setAttribute('aria-pressed',String(b.dataset.stop===active));
+  }
+  function draw(){
+    const [,keys,unit]=routes[menu.selectedIndex];
+    steps.replaceChildren();
+    for(const [i,key] of keys.entries()){
+      const source=dock.querySelector('[data-k="'+key+'"]');
+      const b=button('',()=>{
+        window.dispatchEvent(new CustomEvent('lab:select',{detail:key}));
+        if(hero.getBoundingClientRect().top<0)hero.scrollIntoView({behavior:'instant'});
+      },'mj-stop');
+      b.dataset.stop=key;
+      b.append(el('small','',String(i+1).padStart(2,'0')),document.createTextNode(source.lastChild.textContent.trim()));
+      steps.append(b);
+    }
+    run.href=unit==='dbd'?'#operations':'#bench';
+    if(unit==='dbd')delete run.dataset.bench;
+    else run.dataset.bench=unit;
+    run.textContent=unit==='dbd'?t('View flow','Se flow','عرض التدفق'):t('Simulate','Simulér','محاكاة');
+    activate();
+  }
+  menu.onchange=draw;
+  draw();row.append(menu,steps,controls);rail.append(row);dock.before(rail);dock.hidden=true;
+  new MutationObserver(activate).observe(info,{childList:true,attributes:true,attributeFilter:['hidden']});
 }

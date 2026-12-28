@@ -160,7 +160,15 @@ export function connect(root,units){
     if(u.id==='dbd')more.append(link(l[12],'project-neutron-imaging-psi.html'),link(l[10],up+'tool-reaction-equilibrium.html?s=cracking'));
     if(u.id==='plant')more.append(link(l[11],up+'tool-levelized-cost.html'));
     panel.append(actions,more,info);key.append(panel);
+    let updateBudget;
+    if(u.id==='plant'){
+      const box=el('section','b-sec mj-budget');
+      root.querySelector('.b-out').prepend(box);
+      import('./plant-budget.js').then(m=>box.isConnected&&m.connectBudget(box,u,read,get,params,lang))
+        .then(fn=>{updateBudget=fn}).catch(()=>box.remove());
+    }
     refresh=()=>{
+      updateBudget?.(true);
       const prev=runs.get(u.id);
       jump.hidden=clear.hidden=compare.hidden=changes.hidden=!prev;
       saveBase.textContent=prev?l[1]:l[0];
@@ -183,7 +191,7 @@ export function connect(root,units){
   if(!panel)return;
   observer.observe(panel,{childList:true});
   root.addEventListener('input',event=>{
-    if(!active||event.target.closest('.mj-panel'))return;
+    if(!active||event.target.closest('.mj-panel,.mj-budget'))return;
     clearTimeout(timer);
     timer=setTimeout(()=>refresh(),120);
   });
