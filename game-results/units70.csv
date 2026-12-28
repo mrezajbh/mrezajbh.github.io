@@ -1,0 +1,185 @@
+﻿field,unit
+id,world identifier
+world,English world name
+plan,strategy identifier
+catalog,public plan source or policy
+period,full or decade
+start,first calendar year
+end,last calendar year inclusive
+years,years
+net_mt,Mt CO₂e
+annual_net_mt,Mt CO₂e/year
+per_person_t,t CO₂e/person/year
+national_fuel_mt,Mt CO₂e
+national_imports_mt,Mt CO₂e
+national_cement_mt,Mt CO₂e
+national_other_mt,Mt CO₂e
+national_land_mt,Mt CO₂e
+national_credits_mt,Mt CO₂e
+cost_eur,2025 EUR/person/year
+heat_pct,% of useful heat need met
+gap_pct,% of grid demand unmet before budget limits
+power_twh,TWh
+water_twh,TWh
+nuclear_twh,TWh
+wind_twh,TWh
+sea_twh,TWh
+sun_twh,TWh
+wood_twh,TWh
+gas_twh,TWh
+oil_twh,TWh
+coal_twh,TWh
+hydrogen_power_twh,TWh
+imports_twh,TWh
+exports_twh,TWh
+curtailed_twh,TWh
+demand_twh,TWh
+nrel_twh,TWh
+nrel_pct,% of primary domestic generation covered
+nrel_g_kwh,g CO₂e/kWh covered
+nrel_climate_mt,Mt CO₂e
+denmark_twh,TWh
+denmark_pct,% of primary domestic generation covered
+denmark_fossil,Mt oil eq
+denmark_marine,Mt N eq
+denmark_acid,Mt SO₂ eq
+denmark_radiation,Mt ²³⁵U eq
+denmark_fresh_tox,"Mt 1,4-DB eq"
+denmark_oxidants,Mt NMVOC
+denmark_land_tox,"Mt 1,4-DB eq"
+denmark_marine_tox,"Mt 1,4-DB eq"
+denmark_g_kwh,g CO₂e/kWh covered
+denmark_climate_mt,Mt CO₂e
+denmark_particles,Mt PM₁₀ eq
+denmark_human,"Mt 1,4-DB eq"
+denmark_metal,Mt Fe eq
+denmark_transform,km²
+denmark_urban,km²·yr
+denmark_water,km³
+denmark_freshwater,Mt P eq
+denmark_ozone,Mt CFC-11 eq
+denmark_agriculture,km²·yr
+unece_twh,TWh
+unece_pct,% of primary domestic generation covered
+unece_g_kwh,g CO₂e/kWh covered
+unece_climate_mt,Mt CO₂e
+unece_freshwater,t P eq
+unece_land,billion points
+unece_water,million m³
+unece_minerals,kg Sb eq
+thermal_twh,TWh
+thermal_pct,% of primary domestic generation covered
+thermal_g_kwh,g CO₂e/kWh covered
+thermal_climate_mt,Mt CO₂e
+thermal_freshwater,t P eq
+thermal_land,billion points
+thermal_water,million m³
+thermal_minerals,kg Sb eq
+ccs_twh,TWh
+ccs_pct,% of primary domestic generation covered
+ccs_g_kwh,g CO₂e/kWh covered
+ccs_climate_mt,Mt CO₂e
+ccs_freshwater,t P eq
+ccs_land,billion points
+ccs_water,million m³
+ccs_minerals,kg Sb eq
+net_imports_twh,TWh
+nordic_imports_mt,Mt CO₂e
+continental_imports_mt,Mt CO₂e
+hydrogen_twh,TWh
+hydrogen_2022_mt,Mt CO₂e
+hydrogen_2050_mt,Mt CO₂e
+ammonia_twh,TWh
+ammonia_2022_mt,Mt CO₂e
+ammonia_2050_mt,Mt CO₂e
+efuel_twh,TWh
+efuel_2022_mt,Mt CO₂e
+efuel_2050_mt,Mt CO₂e
+jrc_bituminous_twh,TWh
+jrc_bituminous_direct_mt,Mt CO₂e
+jrc_bituminous_full_mt,Mt CO₂e
+jrc_gas_twh,TWh
+jrc_gas_direct_mt,Mt CO₂e
+jrc_gas_full_mt,Mt CO₂e
+jrc_peat_twh,TWh
+jrc_peat_direct_mt,Mt CO₂e
+jrc_peat_full_mt,Mt CO₂e
+jrc_heating_twh,TWh
+jrc_heating_direct_mt,Mt CO₂e
+jrc_heating_full_mt,Mt CO₂e
+jrc_diesel_twh,TWh
+jrc_diesel_direct_mt,Mt CO₂e
+jrc_diesel_full_mt,Mt CO₂e
+jrc_petrol_twh,TWh
+jrc_petrol_direct_mt,Mt CO₂e
+jrc_petrol_full_mt,Mt CO₂e
+warming_c,°C
+goals,goals out of 4
+towns,towns out of 13
+living_pct,% of reference
+goal_towns,boolean
+goal_living,boolean
+goal_net,boolean
+goal_warming,boolean
+stress_pass,stress combinations passed
+stress_total,stress combinations tested
+turconi_co2e_low,Mt CO₂e
+turconi_co2e_low_rate,g CO₂e/kWh
+turconi_co2e_high,Mt CO₂e
+turconi_co2e_high_rate,g CO₂e/kWh
+turconi_nox_low,kt NOₓ
+turconi_nox_low_rate,mg NOₓ/kWh
+turconi_nox_high,kt NOₓ
+turconi_nox_high_rate,mg NOₓ/kWh
+turconi_so2_low,kt SO₂
+turconi_so2_low_rate,mg SO₂/kWh
+turconi_so2_high,kt SO₂
+turconi_so2_high_rate,mg SO₂/kWh
+fossil_heating_twh,TWh
+fossil_heating_direct_mt,Mt CO₂e
+fossil_heating_supply_mt,Mt CO₂e
+fossil_heating_full_mt,Mt CO₂e
+fossil_diesel_twh,TWh
+fossil_diesel_direct_mt,Mt CO₂e
+fossil_diesel_supply_mt,Mt CO₂e
+fossil_diesel_full_mt,Mt CO₂e
+fossil_petrol_twh,TWh
+fossil_petrol_direct_mt,Mt CO₂e
+fossil_petrol_supply_mt,Mt CO₂e
+fossil_petrol_full_mt,Mt CO₂e
+imports_continental_fossil,Mt oil eq
+imports_continental_marine,Mt N eq
+imports_continental_acid,Mt SO₂ eq
+imports_continental_radiation,Mt ²³⁵U eq
+imports_continental_fresh_tox,"Mt 1,4-DB eq"
+imports_continental_oxidants,Mt NMVOC
+imports_continental_land_tox,"Mt 1,4-DB eq"
+imports_continental_marine_tox,"Mt 1,4-DB eq"
+imports_continental_climate_mt,Mt CO₂e
+imports_continental_particles,Mt PM₁₀ eq
+imports_continental_human,"Mt 1,4-DB eq"
+imports_continental_metal,Mt Fe eq
+imports_continental_transform,km²
+imports_continental_urban,km²·yr
+imports_continental_water,km³
+imports_continental_freshwater,Mt P eq
+imports_continental_ozone,Mt CFC-11 eq
+imports_continental_agriculture,km²·yr
+imports_nordic_fossil,Mt oil eq
+imports_nordic_marine,Mt N eq
+imports_nordic_acid,Mt SO₂ eq
+imports_nordic_radiation,Mt ²³⁵U eq
+imports_nordic_fresh_tox,"Mt 1,4-DB eq"
+imports_nordic_oxidants,Mt NMVOC
+imports_nordic_land_tox,"Mt 1,4-DB eq"
+imports_nordic_marine_tox,"Mt 1,4-DB eq"
+imports_nordic_climate_mt,Mt CO₂e
+imports_nordic_particles,Mt PM₁₀ eq
+imports_nordic_human,"Mt 1,4-DB eq"
+imports_nordic_metal,Mt Fe eq
+imports_nordic_transform,km²
+imports_nordic_urban,km²·yr
+imports_nordic_water,km³
+imports_nordic_freshwater,Mt P eq
+imports_nordic_ozone,Mt CFC-11 eq
+imports_nordic_agriculture,km²·yr
