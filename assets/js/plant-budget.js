@@ -153,7 +153,7 @@ export async function connectBudget(host,unit,read,get,params,lang,changed){
   actions.append(download,share,btn(t('Use wind defaults','Brug landvind','قيم رياح البر'),()=>{reset();changed()}));
   host.append(h,intro,grid,error,results,actions,details);
   const fmt=new Intl.NumberFormat(lang,{maximumSignificantDigits:5});
-  function update(sync=false){
+  function update(syncAddress){
     const v=read(), opts={};
     for(const [k,f] of Object.entries(fields))opts[k]=f.value===''?null:Number(f.value);
     let b;
@@ -180,14 +180,10 @@ export async function connectBudget(host,unit,read,get,params,lang,changed){
     scenario=url.href;
     output=[['Scenario',scenario],['Source',D.doi],['EUR',2025],['Rate',RATE],...run.rows.filter(r=>r[0]==='Input'),
       ...Object.entries(opts).map(([k,x])=>[names[k],x]),...rows];
-    if(sync){
+    if(typeof syncAddress==='function'){
       clearTimeout(timer);
       timer=setTimeout(()=>{
-        if(!host.isConnected||!['','#bench'].includes(location.hash))return;
-        const live=new URL(location.href);
-        for(const [k,x] of live.searchParams)if(k.startsWith('base.'))url.searchParams.set(k,x);
-        url.hash=live.hash;
-        history.replaceState(history.state,'',url);
+        if(host.isConnected)syncAddress({unit:run.unit,href:scenario});
       },380);
     }
   }

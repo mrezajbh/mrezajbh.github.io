@@ -35,6 +35,15 @@ export function comparisonLink(current,base){
   return url.href;
 }
 
+// Only the fragment belongs to the live address. Its base.* inputs may be stale.
+export function benchAddress(current,baseline,href){
+  const {hash}=new URL(href);
+  if(hash&&hash!=='#bench')return null;
+  const url=new URL(baseline?comparisonLink(current,baseline):current.href);
+  url.hash=hash;
+  return url.href;
+}
+
 // A partial link must not silently fill missing visible inputs with defaults.
 // Only known options and legal slider steps can enter a restored calculation.
 export function readBaseline(unit,href){
@@ -174,8 +183,12 @@ export function connect(root,units){
           refresh(false);
         }).catch(()=>box.remove());
     }
+    const syncAddress=current=>{
+      const href=benchAddress(current,runs.get(u.id),location.href);
+      if(href)history.replaceState(history.state,'',href);
+    };
     refresh=(sync=true)=>{
-      updateBudget?.(sync);
+      updateBudget?.(sync?syncAddress:null);
       const prev=runs.get(u.id);
       jump.hidden=clear.hidden=compare.hidden=changes.hidden=!prev;
       saveBase.textContent=prev?l[1]:l[0];
