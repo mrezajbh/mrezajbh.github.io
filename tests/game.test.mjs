@@ -169,7 +169,22 @@ const planAll = (s, set) => { const P = L.history(s); for (const k in set) P[k].
 test("games of the first edition can still be read: the same choices, played with the rules of today", () => {
   const {version, turns} = C.split(OLD); assert.equal(version, 1); assert.equal(turns.length, N); const seen = new Set(), s = C.replay(OLD, (s, P) => { for (let k = 0; k < NK; k++) for (let a = 0; a < A; a++) if (P.n[k * A + a]) seen.add(k); });
   assert.equal(s.t, N); assert.ok(Number.isFinite(s.deg) && E.result(s).cities === A); assert.ok(seen.size > 8 && Math.max(...seen) < 19, "a plant that the first edition did not have");
-  const again = []; let q = E.start(); for (const x of turns) { const P = C.decodeTurn(q, x, 1); again.push(C.encodeTurn(q, P, P.helped)); q = E.step(q, P); } assert.equal(C.replay(C.join(again)).deg, s.deg);
+  const again = [], expected = [];
+  let q = E.start();
+  for (const x of turns) {
+    const P = C.decodeTurn(q, x, version);
+    again.push(C.encodeTurn(q, P, P.helped));
+    q = E.step(q, P);
+    expected.push([q, P]);
+  }
+  let count = 0;
+  const replayed = C.replay(C.join(again), (state, plan) => {
+    const [original, choice] = expected[count++];
+    assert.deepEqual(plan, choice, "first edition plan " + count);
+    assert.deepEqual(state, original, "first edition state " + count);
+  });
+  assert.equal(count, N);
+  assert.deepEqual(replayed, s);
 });
 test("farms: half the animals give half of their methane, the measures lower what they say, and both cost money", () => {
   const s = real(18), at = f => { let x = s; for (let n = 0; n < 2; n++) x = E.step(x, planAll(x, {f})); return x.last; }, [a0, half, clean, feed, all] = [0, 1, 2, 3, 4].map(at);
