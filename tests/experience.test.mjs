@@ -135,3 +135,25 @@ test('shared comparisons restore two independently priced runs and export both c
   p.append('ptx.price','999');
   assert.equal(withBudget(run,D,unit,p,'en',fields),run);
 });
+test('the plant address follows the saved baseline after replacement and clearing',async()=>{
+  const {capture,comparisonLink,benchAddress,readBaseline}=await import('../assets/js/lab-view.js');
+  const {withBudget}=await import('../assets/js/plant-budget.js');
+  const fields={hours:'Hours',year:'Year',price:'Price',target:'Target',carbon:'Factor'};
+  for(const lang of ['','da/','ar/']){
+    const unit=(await import('../'+lang+'assets/js/bench.js')).UNITS.find(u=>u.id==='plant');
+    const run=(v,price)=>{
+      const current=capture(unit,{...defaults(unit),v},'https://mrezajbh.dk/'+lang);
+      const p=new URLSearchParams('ptx.year=2030&ptx.hours=3600&ptx.price='+price);
+      return withBudget(current,D,unit,p,lang.slice(0,2)||'en',fields);
+    };
+    const old=run(7,0),saved=run(9,45),current=run(11,45);
+    const opened=comparisonLink(saved,old);
+    const replaced=benchAddress(current,saved,opened);
+    assert.equal(replaced,comparisonLink(current,saved));
+    const restored=withBudget(readBaseline(unit,replaced),D,unit,new URL(replaced).searchParams,lang.slice(0,2)||'en',fields,'base.');
+    assert.deepEqual(restored.rows,saved.rows);
+    assert.equal(benchAddress(current,null,replaced),current.href);
+    assert.equal(benchAddress(current,saved,current.href.split('#')[0]),replaced.split('#')[0]);
+    assert.equal(benchAddress(current,saved,'https://mrezajbh.dk/#operations'),null);
+  }
+});
