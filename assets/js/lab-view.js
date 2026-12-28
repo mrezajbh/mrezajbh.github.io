@@ -24,23 +24,80 @@ export function capture(u,values,base){
   if(r.warn)rows.push(['Warning','Check inputs',r.warn,'']);
   return {rows,href:url.href,unit:u.id,limits:u.lim};
 }
+// The current run stays a standard bench link. Only the extra base.* parameters
+// belong to this view. The link carries inputs, never calculated results.
+export function comparisonLink(current,base){
+  if(current.unit!==base.unit)throw new Error('Different models cannot share one comparison');
+  const url=new URL(current.href);
+  for(const [key,value] of new URL(base.href).searchParams){
+    if(key!=='unit')url.searchParams.set('base.'+key,value);
+  }
+  return url.href;
+}
+
+// A partial link must not silently fill missing visible inputs with defaults.
+// Only known options and legal slider steps can enter a restored calculation.
+export function readBaseline(unit,href){
+  const params=new URL(href).searchParams;
+  if(params.get('unit')!==unit.id)return null;
+  const fields=unit.groups.flatMap(g=>g.inputs),values={};
+  for(const f of fields){
+    const inputs=params.getAll('base.'+f.id);
+    values[f.id]=f.def;
+    if(!inputs.length)continue;
+    if(inputs.length!==1||!inputs[0].trim())return null;
+    const raw=inputs[0];
+    if(f.opts){
+      const choice=f.opts.find(([key])=>String(key)===raw);
+      if(!choice)return null;
+      values[f.id]=choice[0];
+    }else{
+      const n=Number(raw),step=(n-f.min)/f.step;
+      if(!Number.isFinite(n)||n<f.min||n>f.max||Math.abs(step-Math.round(step))>1e-7)return null;
+      values[f.id]=n;
+    }
+  }
+  for(const f of fields){
+    const visible=!f.when||f.when(values);
+    if(visible!==params.has('base.'+f.id))return null;
+  }
+  return capture(unit,values,href);
+}
+
+const compareText={
+  en:['Copy comparison link','Show changes only','No values have changed.','The shared baseline is incomplete or invalid. Only the current run is shown.'],
+  da:['Kopiér link til sammenligning','Vis kun ændringer','Ingen værdier er ændret.','Den delte reference er ufuldstændig eller ugyldig. Kun den aktuelle beregning vises.'],
+  ar:['نسخ رابط المقارنة','عرض التغييرات فقط','لم تتغير أي قيمة.','بيانات الحالة المرجعية في الرابط ناقصة أو غير صالحة. تُعرض الحالة الحالية فقط.']
+};
+
 export function csvRuns(current,baseline){
   const lines=[['Run','Section','Quantity','Displayed value','Unit','Parameter','Raw parameter','Note']];
   function add(name,run){
     lines.push([name,'Source',run.unit,run.href,'','','',run.limits]);
     for(const [type,l,v,unit,key,value,note] of run.rows)lines.push([name,type,l,v,unit,key,value,note]);
   }
-  if(baseline)add('Baseline',baseline);
+  if(baseline){
+    lines.push(['Comparison','Source',current.unit,comparisonLink(current,baseline),'','','','']);
+    add('Baseline',baseline);
+  }
   add('Current',current);
   return csv(lines);
 }
-function comparison(a,b,labels){
+// Preserve the model's displayed precision. Machine-readable links and CSV
+// retain decimal points even when the page presents a Danish decimal comma.
+export function displayValue(row,lang){
+  if(row?.[2]==null)return '—';
+  const value=String(row[2]);
+  const shown=lang==='da'?value.replace(/(\d)\.(?=\d)/g,'$1,'):value;
+  return (shown+' '+row[3]).trim();
+}
+function comparison(a,b,labels,lang){
   const pick=run=>new Map(run.rows.filter(r=>!r[0].startsWith('Balance')).map(r=>[r[0]+' '+r[1],r]));
   const first=pick(a),now=pick(b),grid=el('table','mj-table'),header=grid.createTHead().insertRow(),body=grid.createTBody();
   for(const text of labels.slice(6,9))header.append(Object.assign(el('th','',text),{scope:'col'}));
   for(const key of new Set([...first.keys(),...now.keys()])){
     const prev=first.get(key),curr=now.get(key),row=body.insertRow(), label=(prev||curr)[1];
-    const value=x=>x&&x[2]!=null?x[2]+' '+x[3]:'—';
+    const value=x=>displayValue(x,lang);
     row.append(Object.assign(el('th','',label),{scope:'row'}));
     for(const x of [prev,curr])row.insertCell().textContent=value(x);
     if(value(prev)!==value(curr))row.className='mj-changed';
@@ -50,11 +107,26 @@ function comparison(a,b,labels){
 export function connect(root,units){
   const lang=document.documentElement.lang,l=labels[lang]||labels.en,up=lang==='en'?'':'../';
   const runs=new Map();
-  let active, refresh, timer;
+  const t=compareText[lang]||compareText.en,params=new URL(location.href).searchParams;
+  const requested=units.find(unit=>unit.id===params.get('unit'));
+  let active,refresh,timer,failed,changedOnly=false;
+  if(requested&&[...params.keys()].some(key=>key.startsWith('base.'))){
+    const restored=readBaseline(requested,location.href);
+    if(restored)runs.set(requested.id,restored);
+    else failed=requested.id;
+  }
+  const jump=button(({da:'Gå til sammenligningen',ar:'الانتقال إلى المقارنة'})[lang]||'View comparison',()=>{
+    const table=root.querySelector('.mj-compare');
+    table.focus({preventScroll:true});
+    table.scrollIntoView({block:'start',behavior:'instant'});
+  });
+  jump.className='mj-link mj-jump';jump.hidden=true;
+  root.prepend(jump);
   function mount(){
     const tab=root.querySelector('[data-u][aria-selected="true"]');
     const u=units.find(unit=>unit.id===tab?.dataset.u),key=root.querySelector('.b-key');
     if(!u||!key||key.querySelector('.mj-panel'))return;
+    if(active!==u)changedOnly=false;
     active=u;
     const read=()=>{
       const values={};
@@ -68,9 +140,21 @@ export function connect(root,units){
     };
     const get=()=>capture(u,read(),location.href);
     const panel=el('div','mj-panel'),actions=el('div','mj-actions'),info=el('div','mj-compare'),more=el('div','mj-links');
-    const saveBase=button(l[0],()=>{runs.set(u.id,get());refresh()});
-    const clear=button(l[2],()=>{runs.delete(u.id);refresh();saveBase.focus()});
-    actions.append(saveBase,clear,button(l[3],()=>save(csvRuns(get(),runs.get(u.id)),u.id+'-scenarios.csv','text/csv')),button(l[4],ev=>copy(get().href,ev.currentTarget,lang)));
+    const compare=button(t[0],ev=>copy(comparisonLink(get(),runs.get(u.id)),ev.currentTarget,lang));
+    const changes=el('label','mj-only'),only=el('input'),message=el('p','mj-note'),out=el('div');
+    only.type='checkbox';
+    changes.append(only,document.createTextNode(t[1]));
+    only.onchange=()=>{changedOnly=only.checked;refresh()};
+    info.tabIndex=-1;info.append(message,changes,out);
+    message.setAttribute('role','status');
+    const saveBase=button(l[0],()=>{
+      runs.set(u.id,get());changedOnly=false;failed=null;refresh();
+    });
+    const clear=button(l[2],()=>{
+      runs.delete(u.id);changedOnly=false;refresh();saveBase.focus();
+    });
+    actions.append(saveBase,clear,button(l[3],()=>save(csvRuns(get(),runs.get(u.id)),u.id+'-scenarios.csv','text/csv')),
+      button(l[4],ev=>copy(get().href,ev.currentTarget,lang)),compare);
     const design=link(l[9],'design-'+cad[u.id]+'.html');
     if(cad[u.id])more.append(design);
     if(u.id==='dbd')more.append(link(l[12],'project-neutron-imaging-psi.html'),link(l[10],up+'tool-reaction-equilibrium.html?s=cracking'));
@@ -78,10 +162,18 @@ export function connect(root,units){
     panel.append(actions,more,info);key.append(panel);
     refresh=()=>{
       const prev=runs.get(u.id);
-      clear.hidden=!prev;saveBase.textContent=prev?l[1]:l[0];
+      jump.hidden=clear.hidden=compare.hidden=changes.hidden=!prev;
+      saveBase.textContent=prev?l[1]:l[0];
       if(u.id==='ga')design.href='design-'+(read().geo==='flat'?'planar-rev-b':cad.ga)+'.html';
-      if(prev)info.replaceChildren(el('p','mj-note',l[5]),comparison(prev,get(),l));
-      else info.replaceChildren();
+      const note=prev?l[5]:failed===u.id?t[3]:'';
+      if(message.textContent!==note)message.textContent=note;
+      if(!prev){out.replaceChildren();return;}
+      only.checked=changedOnly;
+      const table=comparison(prev,get(),l,lang);
+      if(changedOnly){
+        for(const row of table.tBodies[0].rows)row.hidden=!row.classList.contains('mj-changed');
+      }
+      out.replaceChildren(changedOnly&&!table.querySelector('.mj-changed')?el('p','mj-note',t[2]):table);
     };
     refresh();
   }
@@ -90,8 +182,8 @@ export function connect(root,units){
   const panel=root.querySelector('.b-panel');
   if(!panel)return;
   observer.observe(panel,{childList:true});
-  root.addEventListener('input',()=>{
-    if(!active)return;
+  root.addEventListener('input',event=>{
+    if(!active||event.target.closest('.mj-panel'))return;
     clearTimeout(timer);
     timer=setTimeout(()=>refresh(),120);
   });

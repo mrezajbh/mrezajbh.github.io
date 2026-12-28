@@ -1,10 +1,10 @@
-import {records, citation, bib, save, copy, csv, researchIndex, answer} from './research-records.js';
+import {records, citation, bib, ris, matchingPapers, listHash, readList, save, copy, csv, researchIndex, answer} from './research-records.js';
 
 const $=q=>document.querySelector(q);
 const el=(tag,cls='',text='')=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text)n.textContent=text;return n};
 const a=(name,href,cls='')=>Object.assign(el('a',cls,name),{href});
 const button=(name,fn,cls='mj-btn')=>Object.assign(el('button',cls,name),{type:'button',onclick:fn});
-const btnCopy=(label,value,cls)=>button(label,e=>copy(value,e.currentTarget),cls);
+const btnCopy=(label,value,cls)=>button(label,e=>copy(value,e.currentTarget,document.documentElement.lang),cls);
 const heading=(label,level=3)=>el('h'+level,'',label);
 function ask(site,papers,matcher,lang){
   const messages={
@@ -31,8 +31,10 @@ function ask(site,papers,matcher,lang){
       if(matches[0].partial)out.append(el('p','mj-note',labels[4]));
       for(const hit of matches){
         const art=el('article'), h=heading('');
-        h.append(a(hit.title,hit.url));
-        art.append(el('span','mj-label',labels[9][messages.en[9].indexOf(hit.kind)]),h,el('p','',hit.excerpt),a(hit.kind==='Project'?labels[5]:hit.kind==='Code'?labels[6]:labels[7],hit.url,'mj-link'));
+        const corrected=papers.find(p=>p.url===hit.url&&p.correction);
+        const destination=corrected?'publications.html#'+corrected.slug:hit.url;
+        h.append(a(hit.title,destination));
+        art.append(el('span','mj-label',labels[9][messages.en[9].indexOf(hit.kind)]),h,el('p','',hit.excerpt),a(corrected?paperText[lang].compare:hit.kind==='Project'?labels[5]:hit.kind==='Code'?labels[6]:labels[7],destination,'mj-link'));
         out.append(art);
       }
     }
@@ -44,77 +46,130 @@ function ask(site,papers,matcher,lang){
   input.oninput=()=>out.replaceChildren();
   host.replaceChildren(form,examples,out);
 }
+// Shared controls use the page language. Titles, authors and DOIs retain the
+// published form. All result text and tables come from that language's SITE.
+const paperText={
+  en:{
+    Article:'Journal article',Preprint:'Preprint',details:'Paper details',close:'Close',original:'Read original',
+    cite:'Copy citation',link:'Copy page link',view:'View BibTeX',copyBib:'Copy BibTeX',download:'Download',
+    compare:'Corrected model · December 2026 · Compare versions',revision:'Model corrected in December 2026',
+    note:'The DOI identifies the original preprint. The revised calculations have a separate record. The original levelized cost is invalid.',
+    columns:['Quantity','Original model','Corrected model'],csv:'Download comparison CSV',history:'Model history',summary:'Research summary',
+    illustration:'Illustration',methods:'Methods and materials',project:'Project and methods',findings:'Export project findings',
+    calculator:'Run related calculator',related:'Explore related models',correction:'See the model correction',
+    placeholder:'Title, author, DOI or year',search:'Filter papers',types:'All types',articles:'Journal articles',
+    preprints:'Preprints',corrected:'Corrected models',topics:'All topics',clear:'Clear',share:'Copy list link',
+    export:'Export',count:(n,total)=>n+' of '+total+' papers',empty:'No papers match. Clear the filters or try another term.',
+    risHint:'Download a RIS file for your reference manager'
+  },
+  da:{
+    Article:'Tidsskriftsartikel',Preprint:'Preprint',details:'Publikationsdetaljer',close:'Luk',original:'Læs originalen',
+    cite:'Kopiér reference',link:'Kopiér sidelink',view:'Vis BibTeX',copyBib:'Kopiér BibTeX',download:'Hent',
+    compare:'Rettet model · december 2026 · Sammenlign versioner',revision:'Modellen blev rettet i december 2026',
+    note:'DOI henviser til det oprindelige preprint. De reviderede beregninger er dokumenteret separat. Den oprindelige udjævnede omkostning er ugyldig.',
+    columns:['Størrelse','Oprindelig model','Rettet model'],csv:'Hent sammenligning som CSV',history:'Modellens historik',summary:'Resumé',
+    illustration:'Illustration',methods:'Metoder og materialer',project:'Projekt og metoder',findings:'Eksportér projektresultater',
+    calculator:'Åbn tilhørende beregner',related:'Udforsk relaterede modeller',correction:'Se rettelsen af modellen',
+    placeholder:'Titel, forfatter, DOI eller år',search:'Filtrér publikationer',types:'Alle typer',articles:'Tidsskriftsartikler',
+    preprints:'Preprints',corrected:'Rettede modeller',topics:'Alle emner',clear:'Nulstil',share:'Kopiér link',
+    export:'Eksportér',count:(n,total)=>n+' af '+total+' publikationer',empty:'Ingen publikationer matcher. Nulstil filtrene, eller prøv et andet søgeord.',
+    risHint:'Hent en RIS-fil til dit referenceprogram'
+  },
+  ar:{
+    Article:'مقالة علمية',Preprint:'مسودة بحث',details:'تفاصيل البحث',close:'إغلاق',original:'قراءة الأصل',
+    cite:'نسخ الاقتباس',link:'نسخ رابط الصفحة',view:'عرض BibTeX',copyBib:'نسخ BibTeX',download:'تنزيل',
+    compare:'النموذج المصحح · ديسمبر 2026 · مقارنة النسختين',revision:'صُحّح النموذج في ديسمبر 2026',
+    note:'يشير معرّف DOI إلى المسودة الأصلية. وُثّقت الحسابات المنقحة بشكل منفصل. التكلفة المستوية في النموذج الأصلي غير صالحة.',
+    columns:['الكمية','النموذج الأصلي','النموذج المصحح'],csv:'تنزيل المقارنة بصيغة CSV',history:'تاريخ النموذج',summary:'ملخص البحث',
+    illustration:'رسم توضيحي',methods:'المواد والطرق',project:'المشروع والمنهجية',findings:'تصدير نتائج المشروع',
+    calculator:'فتح الحاسبة ذات الصلة',related:'استكشف النماذج ذات الصلة',correction:'عرض تصحيح النموذج',
+    placeholder:'العنوان أو المؤلف أو DOI أو السنة',search:'تصفية الأبحاث',types:'كل الأنواع',articles:'مقالات علمية',
+    preprints:'مسودات بحثية',corrected:'نماذج مصححة',topics:'كل المواضيع',clear:'مسح',share:'نسخ رابط القائمة',
+    export:'تصدير',count:(n,total)=>'عدد الأبحاث المعروضة '+n+' من '+total,empty:'لا توجد أبحاث مطابقة. امسح الفلاتر أو جرّب عبارة أخرى.',
+    risHint:'تنزيل ملف RIS لبرنامج إدارة المراجع'
+  }
+};
 function publicationTools(page,site,papers,tools,unitPage,benchOf,{plain}){
+  const lang=document.documentElement.lang,w=paperText[lang]||paperText.en;
+  const images=new URL('../img/pj/',import.meta.url);
   const map=new Map(papers.map(p=>[p.url,p]));
   const dialog=el('dialog','mj-detail');dialog.setAttribute('aria-labelledby','paper-name');
-  document.body.append(dialog);
+  if(page==='publications')document.body.append(dialog);
   const target=p=>'publications.html#'+p.slug;
   function show(p){
     const j=p.project, head=el('header'), content=el('div','mj-content'), title=heading(p.title,2);
-    title.id='paper-name';
-    const close=button('Close',()=>dialog.close());
-    head.append(el('span','mj-label',p.type+' · '+p.year),close);
-    content.append(title,el('p','',p.authors),el('p','',p.journal+' '+p.volume));
+    title.id='paper-name';title.dir='auto';
+    const close=button(w.close,()=>dialog.close());
+    head.append(el('span','mj-label',w[p.type]+' · '+p.year),close);
+    const authors=el('p','',p.authors),journal=el('p','',p.journal+' '+p.volume);
+    authors.dir=journal.dir='auto';
+    const doi=a('doi:'+p.doi,p.url,'mj-link mj-doi');doi.dir='ltr';
+    content.append(title,authors,journal,doi);
     const primary=el('div','mj-actions');
-    primary.append(a('Read original',p.url,'mj-btn primary'),btnCopy('Copy citation',citation(p)),button('Download BibTeX',()=>save(bib(p),p.slug+'.bib','application/x-bibtex')),btnCopy('Copy page link',new URL(target(p),location.href).href));
+    const downloadRis=button(w.download+' RIS',()=>save(ris(p),p.slug+'.ris','application/x-research-info-systems'));
+    downloadRis.title=w.risHint;
+    primary.append(a(w.original,p.url,'mj-btn primary'),btnCopy(w.cite,citation(p)),
+      button(w.download+' BibTeX',()=>save(bib(p),p.slug+'.bib','application/x-bibtex')),downloadRis,
+      btnCopy(w.link,new URL(target(p),location.href).href));
     content.append(primary);
-    const code=el('details');code.append(el('summary','','View BibTeX'),el('pre','',bib(p)),btnCopy('Copy BibTeX',bib(p)));content.append(code);
+    const code=el('details');code.append(el('summary','',w.view),el('pre','',bib(p)),btnCopy(w.copyBib,bib(p)));content.append(code);
     if(p.correction){
       const section=el('section','mj-correction');
-      section.append(heading('Model corrected in December 2026'),el('p','','The DOI identifies the original preprint. The revised calculations have a separate record. The original levelized cost is invalid.'));
+      section.append(heading(w.revision),el('p','',w.note));
       const table=el('table','mj-table'), thead=table.createTHead().insertRow(), body=table.createTBody();
-      for(const col of ['Quantity','Original model','Corrected model'])thead.append(Object.assign(el('th','',col),{scope:'col'}));
+      for(const col of w.columns)thead.append(Object.assign(el('th','',col),{scope:'col'}));
       for(const values of p.correction.rows){
         const tr=body.insertRow();tr.append(Object.assign(el('th','',values[0]),{scope:'row'}));
         for(const v of values.slice(1))tr.insertCell().textContent=v;
       }
-      const dl=button('Download comparison CSV',()=>save(csv([['Original preprint',p.url],['Corrected model','December 2026','https://mrezajbh.dk/project-'+j.id+'.html'],['Quantity','Original','Corrected'],...p.correction.rows]),p.slug+'-correction.csv','text/csv'));
+      const dl=button(w.csv,()=>save(csv([['Original preprint',p.url],['Corrected model','December 2026','https://mrezajbh.dk/project-'+j.id+'.html'],w.columns,...p.correction.rows]),p.slug+'-correction.csv','text/csv'));
       section.append(table,dl);content.append(section);
     }
     const result=p.result||((p.doi.endsWith('0c02116'))?j?.sections[0]?.p[0]:j?.summary);
     if(result){
       const fig=el('figure'), cap=el('figcaption');
       if(j){
-        const img=el('img');img.src='assets/img/pj/a/'+j.id+'-600.avif';img.alt='Project illustration';img.onerror=()=>{img.onerror=null;img.src='assets/img/pj/'+j.id+'.webp'};fig.append(img);
+        const img=el('img');img.src=new URL('a/'+j.id+'-600.avif',images).href;img.alt=w.illustration;img.onerror=()=>{img.onerror=null;img.src=new URL(j.id+'.webp',images).href};fig.append(img);
       }else fig.style.display='block';
-      cap.append(el('span','mj-label',p.correction?'Model history':'Research summary'),document.createTextNode(result));
+      cap.append(el('span','mj-label',p.correction?w.history:w.summary),document.createTextNode(result));
       fig.append(cap);content.append(fig);
     }
     if(j){
-      const links=el('div','mj-links');links.append(a('Project and methods','project-'+j.id+'.html'));
+      const links=el('div','mj-links');links.append(a(w.project,'project-'+j.id+'.html'));
       for(const [label,url] of j.outputs.filter(([,u])=>u.includes('github.com/')))links.append(a(label,url));
-      content.append(heading('Methods and materials'),links);
+      content.append(heading(w.methods),links);
       if(j.results.length && j.id!=='co2-decomposition-dbd-plasma'){
-        links.append(button('Export project findings',()=>save(csv([['Project',j.title],['DOI',p.doi],['Basis',p.correction?'Corrected model, December 2026':'Project summary'],...j.results.map((t,i)=>['Finding '+(i+1),t])]),p.slug+'-findings.csv','text/csv'),'mj-link'));
+        links.append(button(w.findings,()=>save(csv([['Project',j.title],['DOI',p.doi],['Basis',p.correction?'Corrected model, December 2026':'Project summary'],...j.results.map((t,i)=>['Finding '+(i+1),t])]),p.slug+'-findings.csv','text/csv'),'mj-link'));
       }
       const sims=el('div','mj-links');
       for(const [href,title,short] of tools[j.id]||[])sims.append(a(short||title,href));
-      if(benchOf[j.id])sims.append(a('Run related calculator',unitPage[benchOf[j.id]]));
-      if(sims.childElementCount)content.append(heading('Explore related models'),sims);
+      if(benchOf[j.id])sims.append(a(w.calculator,unitPage[benchOf[j.id]]));
+      if(sims.childElementCount)content.append(heading(w.related),sims);
     }
     dialog.replaceChildren(head,content);
     if(!dialog.open)dialog.showModal();
     dialog.scrollTop=0;close.focus({preventScroll:true});
   }
-  function followHash(){
-    const paper=papers.find(p=>location.hash==='#'+p.slug);
-    if(paper)show(paper);else if(dialog.open)dialog.close();
+  function paperLink(p,text,cls=''){
+    const link=a(text,target(p),cls);
+    if(page==='publications')link.onclick=ev=>{
+      if(ev.ctrlKey||ev.metaKey||ev.shiftKey||ev.altKey)return;
+      ev.preventDefault();
+      history.pushState({fromPapers:true},'','#'+p.slug);
+      show(p);
+    };
+    return link;
   }
-  dialog.onclose=()=>{if(papers.some(p=>location.hash==='#'+p.slug))history.replaceState(null,'',location.pathname+location.search)};
-  dialog.addEventListener('click',ev=>{if(ev.target===dialog)dialog.close()});
   const rows=[];
   for(const link of document.querySelectorAll('main .row .vn a[href^="https://doi.org/"]')){
     const p=map.get(link.href);
     if(!p)continue;
     const row=link.closest('.row'), text=link.parentElement.parentElement;
     const actions=el('div','mj-links');
-    const details=a('Paper details',target(p));
-    if(page==='publications')details.onclick=ev=>{
-      if(ev.ctrlKey||ev.metaKey||ev.shiftKey||ev.altKey)return;
-      ev.preventDefault();history.replaceState(null,'','#'+p.slug);show(p);
-    };
-    actions.append(details,btnCopy('Copy citation',citation(p),'mj-link'),button('BibTeX',()=>save(bib(p),p.slug+'.bib','application/x-bibtex'),'mj-link'));
-    if(p.correction)link.parentElement.after(a('Corrected model · December 2026 · Compare versions',target(p),'mj-revision'));
+    const details=paperLink(p,w.details);
+    details.setAttribute('aria-label',w.details+' · '+p.title);
+    actions.append(details,btnCopy(w.cite,citation(p),'mj-link'),button('BibTeX',()=>save(bib(p),p.slug+'.bib','application/x-bibtex'),'mj-link'));
+    if(p.correction)link.parentElement.after(paperLink(p,w.compare,'mj-revision'));
     text.append(actions);
     rows.push({row,p});
   }
@@ -123,41 +178,72 @@ function publicationTools(page,site,papers,tools,unitPage,benchOf,{plain}){
     const place=$('#pd .pd-body')||$('.pd-body');
     if(place&&p.length){
       const block=el('div','mj-actions mj-paper-links');
-      p.forEach(r=>block.append(a(r.correction?'See the model correction':'Paper details · '+r.year,target(r),'mj-btn'),btnCopy('Copy '+r.year+' citation',citation(r))));
+      p.forEach(r=>block.append(a(r.correction?w.correction:w.details+' · '+r.year,target(r),'mj-btn'),btnCopy(w.cite+' · '+r.year,citation(r))));
       place.prepend(block);
     }
   }
   if(page!=='publications')return;
   const filters=el('div','mj-filter'), search=el('input'), status=el('p','mj-note');
-  search.type='search';search.placeholder='Title, author, journal, DOI or year';search.setAttribute('aria-label','Filter papers');
+  filters.setAttribute('role','search');
+  filters.setAttribute('aria-label',w.search);
+  search.type='search';search.maxLength=180;search.placeholder=w.placeholder;search.setAttribute('aria-label',w.search);
   const select=(label,options)=>{
     const s=el('select');s.setAttribute('aria-label',label);
     for(const [value,name] of [['',label],...options])s.append(new Option(name,value));
     return s;
   };
-  const kind=select('All types',[['Article','Journal articles'],['Preprint','Preprints'],['corrected','Corrected models']]);
-  const topic=select('All topics',[...new Set(papers.map(p=>p.theme))].map(k=>[k,site.SHORT[k]]));
+  const kind=select(w.types,[['Article',w.articles],['Preprint',w.preprints],['corrected',w.corrected]]);
+  const topic=select(w.topics,[...new Set(papers.map(p=>p.theme))].map(k=>[k,site.SHORT[k]]));
   status.setAttribute('role','status');
-  const dl=button('Export BibTeX',()=>save(rows.filter(({row})=>!row.hidden).map(({p})=>bib(p)).join('\n'),'selected-publications.bib','application/x-bibtex'));
-  function filter(){
-    const terms=plain(search.value).split(' ').filter(Boolean);
-    let count=0;
+  const state=()=>({q:search.value,type:kind.value,topic:topic.value});
+  const listURL=()=>location.pathname+location.search+listHash(state());
+  const share=button(w.share,e=>copy(new URL(listURL(),location.href).href,e.currentTarget,lang),'mj-link');
+  let matches=[];
+  const downloadBib=button(w.export+' BibTeX',()=>save(matches.map(bib).join('\n'),'selected-publications.bib','application/x-bibtex'),'mj-link');
+  const downloadRis=button(w.export+' RIS',()=>save(matches.map(ris).join(''),'selected-publications.ris','application/x-research-info-systems'),'mj-link');
+  downloadRis.title=w.risHint;
+  const clear=button(w.clear,()=>{search.value=kind.value=topic.value='';filter();search.focus()});
+  const fields=el('div','mj-fields'),bar=el('div','mj-filter-bar');
+  fields.append(search,kind,topic,clear);bar.append(status,share,downloadBib,downloadRis);
+  filters.append(fields,bar);
+  function filter(update=true){
+    matches=matchingPapers(papers,state(),plain);
+    const visible=new Set(matches);
     for(const {row,p} of rows){
-      const corpus=plain([p.title,p.doi,p.authors,p.journal,p.year,p.project?.title,p.result].join(' '));
-      row.hidden=!(terms.every(t=>corpus.includes(t))&&(!topic.value||p.theme===topic.value)&&(!kind.value||kind.value===p.type||kind.value==='corrected'&&p.correction));
-      if(!row.hidden){row.classList.add('in');count++;}
+      row.hidden=!visible.has(p);
+      if(!row.hidden)row.classList.add('in');
     }
     for(const id of ['#pubs','#pre']){
       const box=$(id);box.closest('section').hidden=![...box.children].some(r=>!r.hidden);
     }
-    status.textContent=count?count+' of '+rows.length+' papers':'No papers match. Clear the filters or try another term.';
-    dl.disabled=!count;
+    status.textContent=matches.length?w.count(matches.length,rows.length):w.empty;
+    downloadBib.disabled=downloadRis.disabled=share.disabled=!matches.length;
+    clear.disabled=!(search.value||kind.value||topic.value);
+    if(update&&location.hash!==listHash(state()))history.replaceState(null,'',listURL());
   }
-  filters.append(search,kind,topic,dl,button('Clear',()=>{search.value=kind.value=topic.value='';filter();search.focus()}),status);
-  if(rows.length===papers.length){
+  const enabled=rows.length===papers.length;
+  if(enabled){
     $('.page-hd .wrap').append(filters);
-    filters.oninput=filter;filter();
+    filters.oninput=()=>filter();
   }
+  function followHash(){
+    const paper=papers.find(p=>location.hash==='#'+p.slug);
+    if(paper){show(paper);return;}
+    if(dialog.open)dialog.close();
+    if(enabled){
+      const params=readList(location.hash,papers);
+      search.value=params.q;kind.value=params.type;topic.value=params.topic;filter(false);
+    }
+  }
+  // An in-list detail gets its own history entry. A directly shared paper can
+  // be closed without sending its reader back to the referring website.
+  dialog.onclose=()=>{
+    if(!papers.some(p=>location.hash==='#'+p.slug))return;
+    if(history.state?.fromPapers)history.back();
+    else history.replaceState(null,'',listURL());
+  };
+  dialog.addEventListener('click',ev=>{if(ev.target===dialog)dialog.close()});
+  if(enabled&&location.hash.startsWith('#paper-'))filter(false);
   window.addEventListener('hashchange',followHash);followHash();
 }
 function collaboration(site){
@@ -200,34 +286,17 @@ function crossLinks(page,site,units){
     place?.prepend(section);
   }
 }
-export async function enhance(page,site,matcher,tools,unitPage,benchOf){
+export function enhance(page,site,matcher,tools,unitPage,benchOf){
   const lang=document.documentElement.lang;
-  if(lang!=='en'){
-    if(page==='home')ask(site,records(site),matcher,lang);
-    if(page==='contact'){
-      const label=lang==='da'?'Drøft et projekt (EN)':'ناقش مشروعًا (EN)';
-      const link=a(label,'../contact.html#collaborate','mj-btn');
-      link.id='collaborate';$('#links').before(link);
-      if(location.hash==='#collaborate')link.scrollIntoView({behavior:'instant'});
-    }
-    if(['publications','research','home'].includes(page)){
-      const source=records((await import('./data.js')).SITE);
-      const isDa=lang==='da';
-      for(const row of document.querySelectorAll('main .row .vn a[href^="https://doi.org/"]')){
-        const record=source.find(p=>p.url===row.href);
-        if(!record)continue;
-        const links=el('div','mj-links');
-        links.append(a(isDa?'Artikeloplysninger (EN)':'تفاصيل البحث (EN)','../publications.html#'+record.slug),
-          button(isDa?'Kopiér reference':'نسخ الاقتباس',e=>copy(citation(record),e.currentTarget,lang),'mj-link'),
-          button('BibTeX',()=>save(bib(record),record.slug+'.bib','application/x-bibtex'),'mj-link'));
-        if(record.correction)links.prepend(a(isDa?'Rettet model · december 2026':'النموذج المصحح · ديسمبر 2026','../publications.html#'+record.slug,'mj-revision'));
-        row.parentElement.parentElement.append(links);
-      }
-    }
+  if(page==='contact'){
+    if(lang==='en')return collaboration(site);
+    const label=lang==='da'?'Drøft et projekt (EN)':'ناقش مشروعًا (EN)';
+    const link=a(label,'../contact.html#collaborate','mj-btn');
+    link.id='collaborate';$('#links').before(link);
+    if(location.hash==='#collaborate')link.scrollIntoView({behavior:'instant'});
     return;
   }
-  if(page==='contact')return collaboration(site);
-  if(['design','tools','project'].includes(page))crossLinks(page,site,benchOf);
+  if(lang==='en'&&['design','tools','project'].includes(page))crossLinks(page,site,benchOf);
   if(!['home','project','publications','research'].includes(page))return;
   const papers=records(site);
   if(page==='home')ask(site,papers,matcher,lang);
