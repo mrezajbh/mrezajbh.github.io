@@ -1,0 +1,3165 @@
+en: The technology book: how the energy change works · Mohammadreza Jahanbakhsh
+da: Teknologibogen: sådan virker energiomstillingen · Mohammadreza Jahanbakhsh
+ar: كتاب التقنيات: كيف يعمل تحوّل الطاقة · Mohammadreza Jahanbakhsh
+
+en: How 45 technologies of the game work. Each one has a drawing of its principle, the equation behind it, a sum that you can check by hand and its sources. The drawings are not to scale. At eight of them you can try it yourself on <1>the engineer’s desk</1>.
+da: Sådan virker 45 af spillets teknologier. Hver af dem har en tegning af sit princip, ligningen bag den, et regnestykke, som du kan kontrollere i hånden, og sine kilder. Tegningerne er ikke i målestok. Ved otte af dem kan du selv prøve det på <1>ingeniørens bord</1>.
+ar: كيف تعمل 45 تقنية من تقنيات اللعبة. لكل واحدة منها رسم لمبدئها، والمعادلة التي وراءها، وحساب يمكنك أن تتحقق منه باليد، ومصادرها. الرسوم ليست بمقياس رسم. وعند ثمانٍ منها يمكنك أن تجرّب بنفسك على <1>مكتب المهندس</1>.
+
+en: Find a technology
+da: Find en teknologi
+ar: ابحث عن تقنية
+
+en: Power from nature
+da: Strøm fra naturen
+ar: كهرباء من الطبيعة
+
+en: Water power
+da: Vandkraft
+ar: الطاقة المائية
+
+en: Solar cells
+da: Solceller
+ar: الخلايا الشمسية
+
+en: Nuclear power
+da: Kernekraft
+ar: الطاقة النووية
+
+en: Fire
+da: Ild
+ar: النار
+
+en: Steam power station
+da: Dampkraftværk
+ar: محطة كهرباء بخارية
+
+en: Gas turbine and combined cycle
+da: Gasturbine og kombineret kredsløb
+ar: التوربين الغازي والدورة المركبة
+
+en: Heat and power together
+da: Varme og strøm sammen
+ar: الحرارة والكهرباء معًا
+
+en: Wood and straw
+da: Træ og halm
+ar: الخشب والقش
+
+en: CO2 capture at stacks
+da: CO2-fangst ved skorstene
+ar: التقاط CO2 عند المداخن
+
+en: Warm homes
+da: Varme boliger
+ar: منازل دافئة
+
+en: Stoves and boilers
+da: Ovne og kedler
+ar: المواقد والغلايات
+
+en: Solar heat with a pit store
+da: Solvarme med damvarmelager
+ar: حرارة الشمس مع مخزن في حفرة
+
+en: Earth heat
+da: Jordvarme
+ar: حرارة الأرض
+
+en: The grid
+da: Elnettet
+ar: الشبكة
+
+en: Lines and transformers
+da: Ledninger og transformere
+ar: الخطوط والمحوّلات
+
+en: Direct current under the sea
+da: Jævnstrøm under havet
+ar: التيار المستمر تحت البحر
+
+en: Solid oxide electrolyser
+da: Fastoxid-elektrolysør
+ar: محلّل أكسيد صلب كهربائي
+
+en: Hydrogen store and station
+da: Brintlager og brintstation
+ar: مخزن الهيدروجين ومحطته
+
+en: Methanol and e-fuels
+da: Methanol og e-brændstoffer
+ar: الميثانول والوقود الإلكتروني
+
+en: Fertiliser from the electric arc
+da: Gødning fra den elektriske lysbue
+ar: سماد من القوس الكهربائي
+
+en: Plasma splitting of methane
+da: Plasmaspaltning af methan
+ar: شطر الميثان بالبلازما
+
+en: Plasma splitting of CO2
+da: Plasmaspaltning af CO2
+ar: شطر CO2 بالبلازما
+
+en: CO2 capture from air
+da: CO2-fangst fra luften
+ar: التقاط CO2 من الهواء
+
+en: Work and travel
+da: Arbejde og transport
+ar: العمل والتنقّل
+
+en: Electric motor
+da: Elmotor
+ar: المحرك الكهربائي
+
+en: Petrol and diesel engine
+da: Benzin- og dieselmotor
+ar: محرك البنزين والديزل
+
+en: Electric cars and lorries
+da: Elbiler og ellastbiler
+ar: السيارات والشاحنات الكهربائية
+
+en: Railway
+da: Jernbane
+ar: السكة الحديدية
+
+en: Ships and planes
+da: Skibe og fly
+ar: السفن والطائرات
+
+en: Land and farms
+da: Jord og landbrug
+ar: الأرض والمزارع
+
+en: Biogas
+da: Biogas
+ar: الغاز الحيوي
+
+en: Cows and their feed
+da: Køer og deres foder
+ar: الأبقار وعلفها
+
+en: Slurry and acid
+da: Gylle og syre
+ar: الروث السائل والحمض
+
+en: Fields and nitrous oxide
+da: Marker og lattergas
+ar: الحقول وغاز الضحك
+
+en: Climate
+da: Klima
+ar: المناخ
+
+en: CO2 and warming
+da: CO2 og opvarmning
+ar: CO2 والاحترار
+
+en: Taking CO2 out
+da: Fjernelse af CO2
+ar: إزالة CO2
+
+en: Falling water turns a wheel or a turbine.
+da: Faldende vand drejer et hjul eller en turbine.
+ar: الماء الساقط يدير عجلة أو توربينًا.
+
+in: game-book.html
+en: G
+da: =
+ar: =
+
+en: fall H
+da: fald H
+ar: السقوط H
+
+in: game-book.html
+en: flow q
+da: vandføring q
+ar: التدفق q
+
+in: game-book.html
+en: generator
+da: generator
+ar: المولّد
+
+in: game-book.html
+en: turbine
+da: turbine
+ar: التوربين
+
+en: Water gives up the energy of its fall. The power grows with the flow and with the height. What friction takes in canals and pipes counts as lost height.
+da: Vand afgiver energien fra sit fald. Effekten vokser med vandføringen og med højden. Det, som friktionen tager i kanaler og rør, tæller som tabt højde.
+ar: يتخلى الماء عن طاقة سقوطه. والقدرة تزداد مع التدفق ومع الارتفاع. وما يأخذه الاحتكاك في القنوات والأنابيب يُحسب ارتفاعًا مفقودًا.
+
+en: Denmark is flat. Few streams have both enough water and enough fall.
+da: Danmark er fladt. Få vandløb har både nok vand og nok fald.
+ar: الدنمارك مسطّحة. وقليل من المجاري المائية فيه ما يكفي من الماء ومن السقوط معًا.
+
+en: <1>η</1> efficiency, <2>ρ</2> density of water, <3>g</3> = 9.81 m/s², <4>q</4> flow, <5>H</5> height of the fall
+da: <1>η</1> virkningsgrad, <2>ρ</2> vandets densitet, <3>g</3> = 9.81 m/s², <4>q</4> vandføring, <5>H</5> faldets højde
+ar: <1>η</1> الكفاءة، <2>ρ</2> كثافة الماء، <3>g</3> = 9.81 m/s²، <4>q</4> التدفق، <5>H</5> ارتفاع السقوط
+
+en: By hand
+da: I hånden
+ar: باليد
+
+en: A stream of 1 m³ a second that falls 3 m carries 1,000 · 9.81 · 1 · 3 = 29.4 kW.
+da: Et vandløb på 1 m³ i sekundet, der falder 3 m, bærer 1,000 · 9.81 · 1 · 3 = 29.4 kW.
+ar: مجرى مائي من 1 m³ في الثانية يسقط 3 m يحمل 1,000 · 9.81 · 1 · 3 = 29.4 kW.
+
+en: In the game
+da: I spillet
+ar: في اللعبة
+
+en: All areas together have room for 7.5 MW of water mills and 11.2 MW of turbines. A turbine runs 3,000 full-load hours a year.
+da: Alle områder tilsammen har plads til 7.5 MW vandmøller og 11.2 MW turbiner. En turbine kører 3,000 fuldlasttimer om året.
+ar: في كل المناطق معًا متّسع لـ 7.5 MW من الطواحين المائية و11.2 MW من التوربينات. والتوربين يعمل 3,000 ساعة حمل كامل في السنة.
+
+en: Do the experiment
+da: Lav forsøget
+ar: أجرِ التجربة
+
+en: Hydropower, course notes of the University of Strathclyde
+da: Hydropower, kursusnoter fra University of Strathclyde
+ar: Hydropower، مذكرات مقرر من University of Strathclyde
+
+en: A rotor slows the wind down and takes a part of its energy.
+da: En rotor bremser vinden og tager en del af dens energi.
+ar: الدوّار يبطّئ الرياح ويأخذ جزءًا من طاقتها.
+
+in: game-book.html
+en: v
+da: =
+ar: =
+
+en: v / 3
+da: =
+ar: =
+
+en: rotor, area A
+da: rotor, areal A
+ar: الدوّار، المساحة A
+
+in: game-book.html
+en: wind
+da: vind
+ar: الرياح
+
+in: game-book.html
+en: slower and wider
+da: langsommere, bredere
+ar: أبطأ وأعرض
+
+en: the best case of Betz
+da: Betz' bedste tilfælde
+ar: أفضل حالة عند Betz
+
+en: The power of the wind grows with the cube of its speed. Twice the wind has eight times the power, so the place decides.
+da: Vindens effekt vokser med tredje potens af dens hastighed. Dobbelt så meget vind har otte gange så stor effekt, så stedet afgør det.
+ar: قدرة الرياح تزداد مع مكعّب سرعتها. ضعف الرياح له ثمانية أضعاف القدرة، ولذلك فالمكان هو ما يحسم.
+
+en: A rotor cannot take everything. Air that stood still behind it would block the way for the air that follows. Most is taken when the air leaves with one third of its speed. This limit, 16/27 or 59.3%, is named after Albert Betz.
+da: En rotor kan ikke tage alt. Luft, der stod stille bag den, ville spærre vejen for den luft, der følger efter. Mest tages, når luften forlader den med en tredjedel af sin hastighed. Denne grænse, 16/27 eller 59.3%, er opkaldt efter Albert Betz.
+ar: لا يستطيع الدوّار أن يأخذ كل شيء. فالهواء الذي يقف ساكنًا خلفه يسدّ الطريق على الهواء الذي يتبعه. ويؤخذ أكثر ما يمكن حين يغادر الهواء بثلث سرعته. وهذا الحدّ، 16/27 أو 59.3%، سُمّي باسم Albert Betz.
+
+en: <1>ρ</1> density of the air, <2>A</2> area of the rotor, <3>v</3> speed of the wind, <4>a</4> share of the speed that the air has lost when it reaches the rotor. The limit stands at <5>a</5> = 1/3.
+da: <1>ρ</1> luftens densitet, <2>A</2> rotorens areal, <3>v</3> vindens hastighed, <4>a</4> den andel af hastigheden, som luften har mistet, når den når rotoren. Grænsen ligger ved <5>a</5> = 1/3.
+ar: <1>ρ</1> كثافة الهواء، <2>A</2> مساحة الدوّار، <3>v</3> سرعة الرياح، <4>a</4> حصة السرعة التي فقدها الهواء حين يبلغ الدوّار. والحدّ يقع عند <5>a</5> = 1/3.
+
+en: A rotor of 100 m in a wind of 8 m/s: the passing air carries ½ · 1.225 · 7,854 · 8³ = 2.46 MW. No rotor can take more than 1.46 MW of it.
+da: En rotor på 100 m i en vind på 8 m/s: den forbistrømmende luft bærer ½ · 1.225 · 7,854 · 8³ = 2.46 MW. Ingen rotor kan tage mere end 1.46 MW af det.
+ar: دوّار من 100 m في رياح سرعتها 8 m/s: الهواء المارّ يحمل ½ · 1.225 · 7,854 · 8³ = 2.46 MW. ولا يستطيع أي دوّار أن يأخذ منها أكثر من 1.46 MW.
+
+en: On land a turbine of the 2000s gives 1,897 full-load hours a year, one of the 2020s 3,500. A kilowatt costs 2,560 euros in the 2000s and 1,440 in the 2020s.
+da: På land giver en vindmølle fra 2000'erne 1,897 fuldlasttimer om året, en fra 2020'erne 3,500. En kilowatt koster 2,560 euro i 2000'erne og 1,440 i 2020'erne.
+ar: على اليابسة يعطي توربين من عقد 2000 ما مقداره 1,897 ساعة حمل كامل في السنة، وتوربين من عقد 2020 يعطي 3,500. والكيلوواط يكلّف 2,560 يورو في عقد 2000 و1,440 في عقد 2020.
+
+en: First real use
+da: Første virkelige brug
+ar: أول استعمال حقيقي
+
+en: 1895: the wind power of Poul la Cour lights a school in Askov, by way of hydrogen (<1>videnskab.dk</1>). 1918: 120 Danish stations have a wind turbine (<2>history of Danish wind power</2>).
+da: 1895: Poul la Cours vindkraft giver lys til en skole i Askov, via brint (<1>videnskab.dk</1>). 1918: 120 danske elværker har en vindmølle (<2>dansk vindkrafts historie</2>).
+ar: 1895: طاقة الرياح عند Poul la Cour تضيء مدرسة في أسكوف، عن طريق الهيدروجين (<1>videnskab.dk</1>). 1918: 120 محطة دنماركية لديها توربين رياح (<2>تاريخ طاقة الرياح الدنماركية</2>).
+
+en: Try it yourself
+da: Prøv det selv
+ar: جرّب بنفسك
+
+en: Sources and more
+da: Kilder og mere
+ar: المصادر والمزيد
+
+en: A. Pellegri, The complementary Betz’s theory, arXiv 2201.00181 (2022)
+da: =
+ar: =
+
+en: Wind, sun and fuel, my calculator
+da: Vind, sol og brændstof, min beregner
+ar: الرياح والشمس والوقود، حاسبتي
+
+en: How near it comes to the limit of nature
+da: Hvor tæt det kommer på naturens grænse
+ar: كم يقترب من حدّ الطبيعة
+
+en: The same turbine in a steadier wind.
+da: Den samme vindmølle i en mere stabil vind.
+ar: التوربين نفسه في رياح أكثر ثباتًا.
+
+in: game-book.html
+en: over grass
+da: over græs
+ar: فوق العشب
+
+in: game-book.html
+en: over the sea
+da: over havet
+ar: فوق البحر
+
+en: Near the ground friction brakes the air. Grass brakes it more than water does, so at the same height the wind at sea is stronger.
+da: Nær jorden bremser friktionen luften. Græs bremser den mere end vand, så i samme højde er vinden til havs stærkere.
+ar: قرب الأرض يكبح الاحتكاك الهواء. والعشب يكبحه أكثر مما يكبحه الماء، ولذلك تكون الرياح في البحر أقوى عند الارتفاع نفسه.
+
+en: A kilowatt at sea costs more than on land, but it runs more hours.
+da: En kilowatt til havs koster mere end på land, men den kører flere timer.
+ar: الكيلوواط في البحر يكلّف أكثر منه على اليابسة، لكنه يعمل ساعات أكثر.
+
+en: <1>z</1> height in metres, <2>z</2>₀ roughness length: 0.0002 m for the open sea, 0.03 m for flat land with grass
+da: <1>z</1> højde i meter, <2>z</2>₀ ruhedslængde: 0.0002 m for åbent hav, 0.03 m for fladt land med græs
+ar: <1>z</1> الارتفاع بالأمتار، <2>z</2>₀ طول الخشونة: 0.0002 m للبحر المفتوح، و0.03 m للأرض المسطّحة ذات العشب
+
+en: 10 m above the sea the wind has ln(10/0.0002) / ln(100/0.0002) = 82% of its speed at 100 m. Above grass it is 72%.
+da: 10 m over havet har vinden ln(10 / 0.0002) / ln(100 / 0.0002) = 82% af sin hastighed i 100 m. Over græs er det 72%.
+ar: على ارتفاع 10 m فوق البحر تكون للرياح ln(10/0.0002) / ln(100/0.0002) = 82% من سرعتها عند 100 m. وفوق العشب تكون 72%.
+
+en: At sea a turbine of the 2020s gives 4,775 full-load hours a year, on land 3,500. A kilowatt costs 2,370 euros at sea and 1,440 on land.
+da: Til havs giver en vindmølle fra 2020'erne 4,775 fuldlasttimer om året, på land 3,500. En kilowatt koster 2,370 euro til havs og 1,440 på land.
+ar: في البحر يعطي توربين من عقد 2020 ما مقداره 4,775 ساعة حمل كامل في السنة، وعلى اليابسة 3,500. والكيلوواط يكلّف 2,370 يورو في البحر و1,440 على اليابسة.
+
+en: 1991: Vindeby, 4.95 MW. 2002: Horns Rev, 160 MW (<1>Wind Energy, The Facts</1>).
+da: 1991: Vindeby, 4.95 MW. 2002: Horns Rev, 160 MW (<1>Wind Energy, The Facts</1>).
+ar: 1991: فينديبي، 4.95 MW. 2002: هورنس ريف، 160 MW (<1>Wind Energy, The Facts</1>).
+
+en: Roughness length, Wikipedia
+da: =
+ar: =
+
+en: Light lifts electrons in a crystal, and a built-in field drives them into the wire.
+da: Lys løfter elektroner i en krystal, og et indbygget felt driver dem ud i ledningen.
+ar: الضوء يرفع الإلكترونات في بلّورة، ومجال مبنيّ فيها يدفعها إلى السلك.
+
+in: game-book.html
+en: light
+da: lys
+ar: الضوء
+
+in: game-book.html
+en: current
+da: strøm
+ar: التيار
+
+in: game-book.html
+en: silicon
+da: silicium
+ar: السيليكون
+
+en: One photon lifts one electron over the energy gap of silicon, 1.1 electronvolts. Photons with less energy pass through. Those with more lose the rest as heat.
+da: Én foton løfter én elektron over siliciums energigab, 1.1 elektronvolt. Fotoner med mindre energi går igennem. De med mere mister resten som varme.
+ar: فوتون واحد يرفع إلكترونًا واحدًا فوق فجوة الطاقة في السيليكون، 1.1 إلكترون فولت. والفوتونات ذات الطاقة الأقل تمرّ عبره. وذات الطاقة الأكبر تفقد الباقي حرارةً.
+
+en: So a cell with one junction has a limit, first computed by Shockley and Queisser. For sunlight at the ground it is 33.2%, for silicon about 32%.
+da: Derfor har en celle med én overgang en grænse, først beregnet af Shockley og Queisser. For sollys ved jorden er den 33.2%, for silicium omkring 32%.
+ar: ولذلك فلخلية ذات وصلة واحدة حدّ، حسبه أولًا Shockley وQueisser. لضوء الشمس عند الأرض هو 33.2%، وللسيليكون نحو 32%.
+
+en: <1>λ</1><2>max</2> longest wave that still lifts an electron, <3>h</3> Planck’s constant, <4>c</4> speed of light, <5>E</5><6>gap</6> energy gap
+da: <1>λ</1><2>max</2> den længste bølge, der stadig løfter en elektron, <3>h</3> Plancks konstant, <4>c</4> lysets hastighed, <5>E</5><6>gab</6> energigab
+ar: <1>λ</1><2>max</2> أطول موجة ما زالت ترفع إلكترونًا، <3>h</3> ثابت Planck، <4>c</4> سرعة الضوء، <5>E</5><6>الفجوة</6> فجوة الطاقة
+
+en: For silicon λ<1>max</1> = 1,240 / 1.1 = 1,127 nm. This is infrared light: the cell uses all that we see and some that we do not.
+da: For silicium er λ<1>max</1> = 1,240 / 1.1 = 1,127 nm. Det er infrarødt lys: cellen bruger alt det, vi ser, og noget af det, vi ikke ser.
+ar: للسيليكون λ<1>max</1> = 1,240 / 1.1 = 1,127 nm. وهذا ضوء تحت أحمر: الخلية تستخدم كل ما نراه وبعض ما لا نراه.
+
+en: A kilowatt costs 15,700 euros in the 1980s and 595 in the 2020s. It gives 1,414 full-load hours a year, most of them in summer.
+da: En kilowatt koster 15,700 euro i 1980'erne og 595 i 2020'erne. Den giver 1,414 fuldlasttimer om året, de fleste om sommeren.
+ar: الكيلوواط يكلّف 15,700 يورو في عقد 1980 و595 في عقد 2020. ويعطي 1,414 ساعة حمل كامل في السنة، معظمها في الصيف.
+
+en: 1954: the first practical silicon cell, with 6% (<1>APS</1>). 1970s: the price falls from 100 to 20 dollars per watt, and cells light sea marks and railway crossings (<2>US Department of Energy</2>).
+da: 1954: den første praktiske siliciumcelle, med 6% (<1>APS</1>). 1970'erne: prisen falder fra 100 til 20 dollar pr. watt, og celler giver lys til sømærker og jernbaneoverskæringer (<2>US Department of Energy</2>).
+ar: 1954: أول خلية سيليكون عملية، بـ 6% (<1>APS</1>). عقد 1970: السعر ينخفض من 100 إلى 20 دولارًا لكل واط، والخلايا تضيء علامات البحر ومعابر السكك الحديدية (<2>US Department of Energy</2>).
+
+en: S. Rühle, Tabulated values of the Shockley–Queisser limit for single junction solar cells, Solar Energy 130 (2016) 139–147
+da: =
+ar: =
+
+en: Shockley–Queisser limit, Wikipedia
+da: =
+ar: =
+
+en: The heat of split atoms makes steam.
+da: Varmen fra spaltede atomer laver damp.
+ar: حرارة الذرات المنشطرة تصنع البخار.
+
+in: game-book.html
+en: neutron
+da: neutron
+ar: نيوترون
+
+en: uranium-235
+da: uran-235
+ar: اليورانيوم 235
+
+in: game-book.html
+en: two pieces, very fast:
+da: to stykker, meget hurtige:
+ar: قطعتان سريعتان جدًا:
+
+in: game-book.html
+en: this is the heat
+da: det er varmen
+ar: هذه هي الحرارة
+
+in: game-book.html
+en: moderator
+da: moderator
+ar: المهدّئ
+
+in: game-book.html
+en: slows them
+da: bremser dem
+ar: يبطّئها
+
+in: game-book.html
+en: the next one
+da: den næste
+ar: التالية
+
+en: 2 or 3 new neutrons at each step
+da: 2 eller 3 nye neutroner ved hvert trin
+ar: 2 أو 3 نيوترونات جديدة في كل خطوة
+
+en: A slow neutron splits a nucleus of uranium-235. The two pieces fly apart at great speed: this is the heat. Two or three new neutrons fly out as well. A moderator of light atoms slows them, so that they can split the next nuclei.
+da: En langsom neutron spalter en kerne af uran-235. De to stykker flyver fra hinanden med stor fart: det er varmen. To eller tre nye neutroner flyver også ud. En moderator af lette atomer bremser dem, så de kan spalte de næste kerner.
+ar: نيوترون بطيء يشطر نواة من اليورانيوم 235. والقطعتان تتطايران بسرعة عظيمة: هذه هي الحرارة. ويخرج كذلك نيوترونان أو ثلاثة نيوترونات جديدة. ومهدّئ من ذرات خفيفة يبطّئها، لكي تستطيع أن تشطر النوى التالية.
+
+en: A few of the neutrons come late. They leave time to control the reactor. The spent fuel cools under water for at least five years. After about 50 years it can go into rock 250 to 1,000 m deep, as Finland plans it.
+da: Nogle få af neutronerne kommer sent. De giver tid til at styre reaktoren. Det brugte brændsel køler under vand i mindst fem år. Efter omkring 50 år kan det komme ned i klippe 250 til 1,000 m nede, som Finland planlægger det.
+ar: قليل من النيوترونات يأتي متأخرًا. وهي تترك وقتًا للتحكم في المفاعل. والوقود المستنفَد يبرد تحت الماء خمس سنوات على الأقل. وبعد نحو 50 سنة يمكن أن يذهب إلى صخر على عمق 250 إلى 1,000 m، كما تخطط فنلندا.
+
+en: U-235 + n → two pieces + 2 to 3 n + 200 MeV
+da: U-235 + n → to stykker + 2 til 3 n + 200 MeV
+ar: U-235 + n → ⁨قطعتان⁩ + 2 ⁨إلى⁩ 3 n + 200 MeV
+
+en: MeV = million electronvolts. A burnt carbon atom gives 4 electronvolts.
+da: MeV = millioner elektronvolt. Et brændt kulstofatom giver 4 elektronvolt.
+ar: MeV = مليون إلكترون فولت. وذرة كربون محترقة تعطي 4 إلكترون فولت.
+
+en: 1 kg of uranium-235 gives 82 TJ. Carbon gives 32.8 MJ per kg, so 1 kg of uranium-235 takes the place of 82,000,000 / 32.8 = 2.5 million kg of carbon.
+da: 1 kg uran-235 giver 82 TJ. Kulstof giver 32.8 MJ pr. kg, så 1 kg uran-235 træder i stedet for 82,000,000 / 32.8 = 2.5 millioner kg kulstof.
+ar: 1 kg من اليورانيوم 235 يعطي 82 TJ. والكربون يعطي 32.8 MJ لكل kg، ولذلك يحلّ 1 kg من اليورانيوم 235 محلّ 82,000,000 / 32.8 = 2.5 مليون kg من الكربون.
+
+en: The smallest step is one reactor: 900 MW in the 1970s, 300 MW from the 2030s on. It runs 7,709 full-load hours a year. A kilowatt costs 1,300 euros in the 1970s and 8,340 in the 2020s.
+da: Det mindste trin er én reaktor: 900 MW i 1970'erne, 300 MW fra 2030'erne og frem. Den kører 7,709 fuldlasttimer om året. En kilowatt koster 1,300 euro i 1970'erne og 8,340 i 2020'erne.
+ar: أصغر خطوة هي مفاعل واحد: 900 MW في عقد 1970، و300 MW من عقد 2030 فصاعدًا. ويعمل 7,709 ساعة حمل كامل في السنة. والكيلوواط يكلّف 1,300 يورو في عقد 1970 و8,340 في عقد 2020.
+
+en: 1956: Calder Hall in England, four reactors of 50 MW (<1>World Nuclear News</1>). 1985: the Danish parliament decides to plan without nuclear power (<2>lex.dk</2>).
+da: 1956: Calder Hall i England, fire reaktorer på 50 MW (<1>World Nuclear News</1>). 1985: Folketinget beslutter at planlægge uden kernekraft (<2>lex.dk</2>).
+ar: 1956: Calder Hall في إنجلترا، أربعة مفاعلات من 50 MW (<1>World Nuclear News</1>). 1985: البرلمان الدنماركي يقرر أن يخطط من دون طاقة نووية (<2>lex.dk</2>).
+
+en: Physics of uranium and nuclear energy, World Nuclear Association
+da: =
+ar: =
+
+en: Storage and disposal of radioactive waste, World Nuclear Association
+da: =
+ar: =
+
+en: Steam pushes a piston.
+da: Damp skubber et stempel.
+ar: البخار يدفع مكبسًا.
+
+in: game-book.html
+en: boiler
+da: kedel
+ar: الغلاية
+
+in: game-book.html
+en: steam
+da: damp
+ar: البخار
+
+in: game-book.html
+en: condenser
+da: kondensator
+ar: المكثّف
+
+in: game-book.html
+en: cylinder and piston
+da: cylinder og stempel
+ar: الأسطوانة والمكبس
+
+in: game-book.html
+en: wheel
+da: hjul
+ar: العجلة
+
+en: Water needs far more room as steam. In a closed cylinder this pushes a piston, and a wheel turns the push into a steady motion. Then the steam has to go, and its heat goes with it.
+da: Vand kræver langt mere plads som damp. I en lukket cylinder skubber det et stempel, og et hjul gør skubbet til en jævn bevægelse. Derefter skal dampen ud, og dens varme går med den.
+ar: الماء يحتاج إلى حيّز أكبر بكثير حين يكون بخارًا. وفي أسطوانة مغلقة يدفع هذا مكبسًا، وعجلة تحوّل الدفع إلى حركة منتظمة. ثم لا بدّ أن يخرج البخار، وحرارته تخرج معه.
+
+en: So the first engines wasted almost everything. Newcomen’s engine of 1712 turned 0.5% of the heat into work, Watt’s engine 2 to 3%, and the best engines of the early 20th century 25%.
+da: Derfor spildte de første maskiner næsten alt. Newcomens maskine fra 1712 gjorde 0.5% af varmen til arbejde, Watts maskine 2 til 3%, og de bedste maskiner fra det tidlige 20. århundrede 25%.
+ar: ولذلك أضاعت المحركات الأولى كل شيء تقريبًا. محرك Newcomen من عام 1712 حوّل 0.5% من الحرارة إلى شغل، ومحرك Watt من 2 إلى 3%، وأفضل محركات أوائل القرن الـ 20 حوّلت 25%.
+
+en: <1>W</1> work of one stroke, <2>p</2> pressure of the steam, <3>ΔV</3> room that the piston frees
+da: <1>W</1> arbejdet i ét slag, <2>p</2> dampens tryk, <3>ΔV</3> den plads, som stemplet frigør
+ar: <1>W</1> شغل شوط واحد، <2>p</2> ضغط البخار، <3>ΔV</3> الحيّز الذي يحرّره المكبس
+
+en: As an ideal gas 1 kg of steam at 100 °C and the pressure of the air fills 1.70 m³. As liquid water it fills about 1 litre. A piston of 0.1 m² that moves 1 m under 5 bar does 500,000 · 0.1 · 1 = 50 kJ of work.
+da: Som ideel gas fylder 1 kg damp ved 100 °C og luftens tryk 1.70 m³. Som flydende vand fylder det omkring 1 liter. Et stempel på 0.1 m², der bevæger sig 1 m under 5 bar, udfører 500,000 · 0.1 · 1 = 50 kJ arbejde.
+ar: كغاز مثالي يملأ 1 kg من البخار عند 100 °C وضغط الهواء 1.70 m³. وكماء سائل يملأ نحو 1 لتر. ومكبس من 0.1 m² يتحرك 1 m تحت 5 bar ينجز 500,000 · 0.1 · 1 = 50 kJ من الشغل.
+
+en: The engines of the 1850s turn 4.6% of the coal into work, those of the 1900s 10%.
+da: Maskinerne fra 1850'erne gør 4.6% af kullet til arbejde, dem fra 1900'erne 10%.
+ar: محركات عقد 1850 تحوّل 4.6% من الفحم إلى شغل، ومحركات عقد 1900 تحوّل 10%.
+
+en: 1788 to 1790: the first steam engine of Denmark is built at a naval yard in Copenhagen (<1>lex.dk</1>). 1872: the largest textile factories all have one (<2>lex.dk</2>).
+da: 1788 til 1790: Danmarks første dampmaskine bygges på et orlogsværft i København (<1>lex.dk</1>). 1872: de største tekstilfabrikker har alle en (<2>lex.dk</2>).
+ar: 1788 إلى 1790: أول محرك بخاري في الدنمارك يُبنى في حوض بحري في كوبنهاغن (<1>lex.dk</1>). 1872: أكبر مصانع النسيج لديها كلها واحد (<2>lex.dk</2>).
+
+en: Maximum efficiencies of engines and turbines, 1700–2000, Visualizing Energy, data of V. Smil
+da: Maximum efficiencies of engines and turbines, 1700–2000, Visualizing Energy, data fra V. Smil
+ar: Maximum efficiencies of engines and turbines, 1700–2000, Visualizing Energy، بيانات V. Smil
+
+en: Steam spins a turbine instead of pushing a piston.
+da: Damp drejer en turbine i stedet for at skubbe et stempel.
+ar: البخار يدير توربينًا بدل أن يدفع مكبسًا.
+
+in: game-book.html
+en: cold water in
+da: koldt vand ind
+ar: ماء بارد يدخل
+
+in: game-book.html
+en: warm water out
+da: varmt vand ud
+ar: ماء دافئ يخرج
+
+in: game-book.html
+en: pump
+da: pumpe
+ar: المضخة
+
+en: Water is pumped into a boiler, turns to steam, flows through a turbine and becomes water again in a cold condenser. The hotter the beginning and the colder the end, the more of the heat becomes power. No machine can beat the limit that Carnot found.
+da: Vand pumpes ind i en kedel, bliver til damp, strømmer gennem en turbine og bliver til vand igen i en kold kondensator. Jo varmere begyndelsen og jo koldere enden er, desto mere af varmen bliver til strøm. Ingen maskine kan slå den grænse, som Carnot fandt.
+ar: يُضخّ الماء إلى غلاية، فيصير بخارًا، ويجري عبر توربين، ثم يعود ماءً في مكثّف بارد. وكلما كانت البداية أسخن والنهاية أبرد، صار أكثر من الحرارة كهرباء. ولا تستطيع أي آلة أن تتجاوز الحدّ الذي وجده Carnot.
+
+en: At Skærbæk a gas-fired unit with steam of 580 °C and 285 bar reached 49% in 1997. The coal-fired unit in Vendsyssel reached 47% in 1998. Both were world records.
+da: I Skærbæk nåede en gasfyret blok med damp på 580 °C og 285 bar 49% i 1997. Den kulfyrede blok i Vendsyssel nåede 47% i 1998. Begge var verdensrekorder.
+ar: في سكيربيك بلغت وحدة تعمل بالغاز ببخار عند 580 °C و285 bar نسبة 49% في 1997. والوحدة التي تعمل بالفحم في فندسيسل بلغت 47% في 1998. وكلتاهما كانت رقمًا قياسيًا عالميًا.
+
+en: <1>T</1> in kelvin. The second formula, of Curzon and Ahlborn, holds for an ideal engine that gives as much power as it can.
+da: <1>T</1> i kelvin. Den anden formel, af Curzon og Ahlborn, gælder for en ideel maskine, der giver så meget effekt, som den kan.
+ar: <1>T</1> بالكلفن. والصيغة الثانية، لـ Curzon وAhlborn، تصحّ لمحرك مثالي يعطي أكبر قدرة يستطيعها.
+
+en: Steam of 565 °C and a cold end of 25 °C: Carnot allows 1 − 298/838 = 64%, an engine at full power 40%. The coal station West Thurrock in England reached 36%.
+da: Damp på 565 °C og en kold ende på 25 °C: Carnot tillader 1 − 298/838 = 64%, en maskine ved fuld effekt 40%. Kulkraftværket West Thurrock i England nåede 36%.
+ar: بخار عند 565 °C ونهاية باردة عند 25 °C: Carnot يسمح بـ 1 − 298/838 = 64%، ومحرك بكامل قدرته 40%. ومحطة الفحم West Thurrock في إنجلترا بلغت 36%.
+
+en: A new coal station turns 13% of the coal into power in the 1910s, 33% in the 1970s and 50% in the 2020s.
+da: Et nyt kulkraftværk gør 13% af kullet til strøm i 1910'erne, 33% i 1970'erne og 50% i 2020'erne.
+ar: محطة فحم جديدة تحوّل 13% من الفحم إلى كهرباء في عقد 1910، و33% في عقد 1970، و50% في عقد 2020.
+
+en: 1882: the first coal-fired stations for the public open in London and New York (<1>IET</1>). 1891: Køge has the first one in Denmark (<2>lex.dk</2>).
+da: 1882: de første kulfyrede værker for offentligheden åbner i London og New York (<1>IET</1>). 1891: Køge har det første i Danmark (<2>lex.dk</2>).
+ar: 1882: أولى المحطات العاملة بالفحم لعامة الناس تفتح في لندن ونيويورك (<1>IET</1>). 1891: كوغه لديها أول واحدة في الدنمارك (<2>lex.dk</2>).
+
+en: F. L. Curzon and B. Ahlborn, Efficiency of a Carnot engine at maximum power output, American Journal of Physics 43 (1975) 22–24
+da: F. L. Curzon og B. Ahlborn, Efficiency of a Carnot engine at maximum power output, American Journal of Physics 43 (1975) 22–24
+ar: =
+
+en: Endoreversible thermodynamics, Wikipedia (table of stations)
+da: Endoreversible thermodynamics, Wikipedia (tabel over kraftværker)
+ar: Endoreversible thermodynamics، Wikipedia (جدول المحطات)
+
+en: Danske kraftværker sætter verdensrekorder, Ingeniøren ({d1})
+da: =
+ar: =
+
+en: Two turbines use the same fire one after the other.
+da: To turbiner bruger den samme ild efter hinanden.
+ar: توربينان يستخدمان النار نفسها واحدًا بعد الآخر.
+
+in: game-book.html
+en: burner
+da: brænder
+ar: الحارق
+
+in: game-book.html
+en: compressor
+da: kompressor
+ar: الضاغط
+
+in: game-book.html
+en: gas turbine
+da: gasturbine
+ar: التوربين الغازي
+
+in: game-book.html
+en: air
+da: luft
+ar: الهواء
+
+in: game-book.html
+en: steam boiler
+da: dampkedel
+ar: غلاية البخار
+
+in: game-book.html
+en: steam turbine
+da: dampturbine
+ar: التوربين البخاري
+
+in: game-book.html
+en: cooler gas
+da: køligere gas
+ar: غاز أبرد
+
+en: Burning gas drives the first turbine. What leaves it is still hot enough to boil water, and the steam drives a second one.
+da: Brændende gas driver den første turbine. Det, der forlader den, er stadig varmt nok til at koge vand, og dampen driver en anden.
+ar: الغاز المحترق يدير التوربين الأول. وما يخرج منه ما زال ساخنًا بما يكفي لغلي الماء، والبخار يدير توربينًا ثانيًا.
+
+en: The plant at Bouchain in France reached 62.2% in 2016.
+da: Værket i Bouchain i Frankrig nåede 62.2% i 2016.
+ar: المحطة في Bouchain في فرنسا بلغت 62.2% في 2016.
+
+en: <1>η</1>₁ share of the first turbine, <2>η</2>₂ share that the second one takes from the rest
+da: <1>η</1>₁ den første turbines andel, <2>η</2>₂ den andel, som den anden tager af resten
+ar: <1>η</1>₁ حصة التوربين الأول، <2>η</2>₂ الحصة التي يأخذها الثاني من الباقي
+
+en: If the first turbine takes 40% and the second one 35% of the rest, together they reach 0.40 + 0.60 · 0.35 = 61%.
+da: Hvis den første turbine tager 40% og den anden 35% af resten, når de tilsammen 0.40 + 0.60 · 0.35 = 61%.
+ar: إذا أخذ التوربين الأول 40% والثاني 35% من الباقي، بلغا معًا 0.40 + 0.60 · 0.35 = 61%.
+
+en: Gas stations burn biogas first, then natural gas. A new one of the 2020s turns 57% into power.
+da: Gasværker brænder først biogas, derefter naturgas. Et nyt fra 2020'erne gør 57% til strøm.
+ar: محطات الغاز تحرق الغاز الحيوي أولًا، ثم الغاز الطبيعي. ومحطة جديدة من عقد 2020 تحوّل 57% إلى كهرباء.
+
+en: 1979: the parliament decides on a gas network (<1>lex.dk</1>). 1984: the network opens (<2>Ørsted</2>).
+da: 1979: Folketinget træffer beslutning om et gasnet (<1>lex.dk</1>). 1984: nettet åbner (<2>Ørsted</2>).
+ar: 1979: البرلمان يتخذ قرارًا بشأن شبكة غاز (<1>lex.dk</1>). 1984: الشبكة تُفتتح (<2>Ørsted</2>).
+
+en: The plant at Bouchain, GE (2016)
+da: Værket i Bouchain, GE (2016)
+ar: المحطة في Bouchain، GE (2016)
+
+en: The waste heat of a station warms a town.
+da: Overskudsvarmen fra et værk varmer en by.
+ar: الحرارة المهدورة من محطة تدفّئ بلدة.
+
+en: power 50%
+da: strøm 50%
+ar: كهرباء 50%
+
+en: lost 50%
+da: tabt 50%
+ar: مفقود 50%
+
+en: homes 47%
+da: boliger 47%
+ar: المنازل 47%
+
+in: game-book.html
+en: power only
+da: kun strøm
+ar: كهرباء فقط
+
+in: game-book.html
+en: power and heat
+da: strøm og varme
+ar: كهرباء وحرارة
+
+en: of 100% fuel; the rest of the right bar, 10%, is lost
+da: af 100% brændsel; resten af den højre søjle, 10%, går tabt
+ar: من 100% وقود؛ وباقي العمود الأيمن، 10%، يُفقد
+
+en: A station that makes only power loses the rest of its fuel to the cooling water. If the steam leaves the turbine a little hotter, it can warm the water of a town network.
+da: Et værk, der kun laver strøm, mister resten af sit brændsel til kølevandet. Hvis dampen forlader turbinen lidt varmere, kan den varme vandet i en bys net.
+ar: محطة لا تصنع إلا الكهرباء تخسر باقي وقودها في ماء التبريد. وإذا خرج البخار من التوربين أسخن قليلًا، استطاع أن يسخّن ماء شبكة بلدة.
+
+en: The turbine gives up some power for that: C<1>v</1> for each unit of heat. When all of the steam goes to the network, the station makes C<2>b</2> units of power for each unit of heat.
+da: Turbinen afgiver noget strøm for det: C<1>v</1> for hver enhed varme. Når al dampen går til nettet, laver værket C<2>b</2> enheder strøm for hver enhed varme.
+ar: يتخلى التوربين عن بعض الكهرباء مقابل ذلك: C<1>v</1> لكل وحدة حرارة. وحين يذهب البخار كله إلى الشبكة، تصنع المحطة C<2>b</2> وحدة كهرباء لكل وحدة حرارة.
+
+en: <1>P</1> power, <2>P</2>₀ power without heat, <3>Q</3> heat for the network
+da: <1>P</1> strøm, <2>P</2>₀ strøm uden varme, <3>Q</3> varme til nettet
+ar: <1>P</1> الكهرباء، <2>P</2>₀ الكهرباء من دون حرارة، <3>Q</3> الحرارة للشبكة
+
+en: The coal station of the 2020s: P₀ = 50% of the fuel, C<1>v</1> = 0.15, C<2>b</2> = 0.925. At full heat Q = 0.502 / (0.925 + 0.15) = 47% and P = 43%. Then 90% of the fuel is used instead of 50%.
+da: Kulkraftværket fra 2020'erne: P₀ = 50% af brændslet, C<1>v</1> = 0.15, C<2>b</2> = 0.925. Ved fuld varme er Q = 0.502 / (0.925 + 0.15) = 47% og P = 43%. Så bruges 90% af brændslet i stedet for 50%.
+ar: محطة الفحم في عقد 2020: P₀ = 50% من الوقود، C<1>v</1> = 0.15، C<2>b</2> = 0.925. عند الحرارة الكاملة Q = 0.502 / (0.925 + 0.15) = 47% وP = 43%. وعندها يُستخدم 90% من الوقود بدلًا من 50%.
+
+en: Stations, reactors and electrolysers warm the town networks first. Heat pumps and boilers add what is missing.
+da: Værker, reaktorer og elektrolysører varmer byernes net først. Varmepumper og kedler lægger det til, der mangler.
+ar: المحطات والمفاعلات والمحلّلات الكهربائية تدفّئ شبكات البلدات أولًا. والمضخات الحرارية والغلايات تضيف ما ينقص.
+
+en: 1903: the first plant for heat and power in Denmark, in Frederiksberg. 1920s: the larger cities build networks (<1>history of heat and power in Denmark</1>).
+da: 1903: det første værk til varme og strøm i Danmark, på Frederiksberg. 1920'erne: de større byer bygger net (<1>historien om varme og strøm i Danmark</1>).
+ar: 1903: أول محطة للحرارة والكهرباء في الدنمارك، في فريدريكسبرغ. عقد 1920: المدن الأكبر تبني شبكات (<1>تاريخ الحرارة والكهرباء في الدنمارك</1>).
+
+en: Technology data, definitions of C<1>b</1> and C<2>v</2>, Danish Energy Agency
+da: Teknologidata, definitioner af C<1>b</1> og C<2>v</2>, Energistyrelsen
+ar: بيانات التقنيات، تعريفا C<1>b</1> وC<2>v</2>، وكالة الطاقة الدنماركية
+
+en: A fuel that grows again, if it is dry.
+da: Et brændsel, der vokser igen, hvis det er tørt.
+ar: وقود ينمو من جديد، إذا كان جافًّا.
+
+en: air-dry, 15%: 15
+da: lufttørt, 15%: 15
+ar: جافّ في الهواء، 15%: 15
+
+en: fresh, 50%: 8
+da: frisk, 50%: 8
+ar: طازج، 50%: 8
+
+en: MJ per kg
+da: MJ pr. kg
+ar: ‏MJ لكل kg
+
+in: game-book.html
+en: water in the wood
+da: vand i træet
+ar: الماء في الخشب
+
+en: A fire must first boil away the water in the wood. Dry wood gives 18.5 MJ per kg, air-dry wood 13 to 16. Wood that is 88% water gives nothing.
+da: En ild må først koge vandet i træet væk. Tørt træ giver 18.5 MJ pr. kg, lufttørt træ 13 til 16. Træ, der er 88% vand, giver intet.
+ar: على النار أولًا أن تُغلي الماء الذي في الخشب حتى يذهب. الخشب الجاف يعطي 18.5 MJ لكل kg، والخشب الجاف في الهواء من 13 إلى 16. والخشب الذي 88% منه ماء لا يعطي شيئًا.
+
+en: Burning gives back the CO2 that the plant took from the air. The game counts no CO2 at the stack for wood and straw. In return both are limited by what grows.
+da: Forbrændingen giver den CO2 tilbage, som planten tog fra luften. Spillet tæller ingen CO2 ved skorstenen for træ og halm. Til gengæld er begge begrænset af det, der vokser.
+ar: الاحتراق يعيد CO2 الذي أخذه النبات من الهواء. واللعبة لا تحسب أي CO2 عند المدخنة للخشب والقش. وفي المقابل كلاهما محدود بما ينمو.
+
+en: <1>q</1> heat in MJ per kg, <2>w</2> share of water. It takes 2.44 MJ to evaporate 1 kg of water.
+da: <1>q</1> varme i MJ pr. kg, <2>w</2> andel af vand. Det kræver 2.44 MJ at fordampe 1 kg vand.
+ar: <1>q</1> الحرارة بـ MJ لكل kg، <2>w</2> حصة الماء. ويلزم 2.44 MJ لتبخير 1 kg من الماء.
+
+en: With 50% water: 18.5 · 0.5 − 2.44 · 0.5 = 8.0 MJ per kg.
+da: Med 50% vand: 18.5 · 0.5 − 2.44 · 0.5 = 8.0 MJ pr. kg.
+ar: مع 50% ماء: 18.5 · 0.5 − 2.44 · 0.5 = 8.0 MJ لكل kg.
+
+en: The forests of today give 9.3 TWh of wood a year, the fields 15.8 TWh of straw. Wood from abroad comes from the 2000s on.
+da: Skovene i dag giver 9.3 TWh træ om året, markerne 15.8 TWh halm. Træ fra udlandet kommer fra 2000'erne og frem.
+ar: غابات اليوم تعطي 9.3 TWh من الخشب في السنة، والحقول 15.8 TWh من القش. والخشب من الخارج يأتي من عقد 2000 فصاعدًا.
+
+en: Wood fuels, calorific value and moisture, FAO
+da: Træbrændsler, brændværdi og fugt, FAO
+ar: وقود الخشب، القيمة الحرارية والرطوبة، FAO
+
+en: A liquid takes the CO2 out of the smoke.
+da: En væske tager CO2 ud af røgen.
+ar: سائل يأخذ CO2 من الدخان.
+
+in: game-book.html
+en: absorber
+da: absorber
+ar: الممتصّ
+
+in: game-book.html
+en: smoke
+da: røg
+ar: الدخان
+
+in: game-book.html
+en: clean gas
+da: ren gas
+ar: غاز نظيف
+
+in: game-book.html
+en: stripper
+da: stripper
+ar: النازع
+
+en: pure CO₂
+da: ren CO₂
+ar: ‏CO₂ نقي
+
+en: liquid with CO₂
+da: væske med CO₂
+ar: سائل مع CO₂
+
+in: game-book.html
+en: liquid without
+da: væske uden
+ar: سائل من دونه
+
+en: Smoke rises through a tower while a liquid with amines runs down and binds the CO2. In a second tower steam heats the liquid and drives the CO2 out again, almost pure. Natural gas and hydrogen have been cleaned in this way since 1930.
+da: Røg stiger op gennem et tårn, mens en væske med aminer løber ned og binder CO2'en. I et andet tårn opvarmer damp væsken og driver CO2'en ud igen, næsten ren. Naturgas og brint er blevet renset på denne måde siden 1930.
+ar: الدخان يصعد عبر برج، بينما يجري سائل فيه أمينات إلى الأسفل ويربط CO2. وفي برج ثانٍ يسخّن البخار السائل ويطرد CO2 من جديد، شبه نقي. والغاز الطبيعي والهيدروجين يُنظَّفان بهذه الطريقة منذ 1930.
+
+en: For the smoke of a coal station the least work is 0.11 MWh for each tonne of CO2, with compression to 150 bar. About 0.2 MWh is within reach.
+da: For røgen fra et kulkraftværk er det mindste arbejde 0.11 MWh for hvert ton CO2, med kompression til 150 bar. Omkring 0.2 MWh er inden for rækkevidde.
+ar: لدخان محطة فحم يكون أقل شغل 0.11 MWh لكل طن من CO2، مع الضغط إلى 150 bar. ونحو 0.2 MWh في المتناول.
+
+en: 2 R–NH2 + CO2 ⇌ R–NH–COO⁻ + R–NH3⁺
+da: =
+ar: =
+
+en: R–NH2 amine, dissolved in water. Heat drives the reaction back.
+da: R–NH2 amin, opløst i vand. Varme driver reaktionen tilbage.
+ar: R–NH2 أمين، مذاب في الماء. والحرارة تدفع التفاعل إلى الوراء.
+
+en: 0.11 MWh per tonne are 17 kJ for each mol of CO2. The burnt carbon gave 394 kJ.
+da: 0.11 MWh pr. ton er 17 kJ for hvert mol CO2. Det brændte kulstof gav 394 kJ.
+ar: 0.11 MWh لكل طن هي 17 kJ لكل مول من CO2. والكربون المحترق أعطى 394 kJ.
+
+en: Capture takes 90% of the CO2 of a stack and needs 130 kWh of power for each tonne. The CO2 goes to e-fuels or into the ground.
+da: Fangsten tager 90% af en skorstens CO2 og kræver 130 kWh strøm for hvert ton. CO2'en går til e-brændstoffer eller ned i jorden.
+ar: الالتقاط يأخذ 90% من CO2 مدخنةٍ ويحتاج إلى 130 kWh من الكهرباء لكل طن. وCO2 يذهب إلى الوقود الإلكتروني أو إلى باطن الأرض.
+
+en: 1996: CO2 of the Sleipner field goes into the ground under the North Sea (<1>Vattenfall</1>).
+da: 1996: CO2 fra Sleipner-feltet går ned i jorden under Nordsøen (<1>Vattenfall</1>).
+ar: 1996: CO2 من حقل Sleipner يذهب إلى باطن الأرض تحت بحر الشمال (<1>Vattenfall</1>).
+
+en: G. T. Rochelle, Amine scrubbing for CO2 capture, Science 325 (2009) 1652–1654
+da: =
+ar: =
+
+en: My code for amines and CO2
+da: Min kode til aminer og CO2
+ar: شيفرتي للأمينات وCO2
+
+en: Least work of CO2 capture, my calculator
+da: Mindste arbejde for CO2-fangst, min beregner
+ar: أقل شغل لالتقاط CO2، حاسبتي
+
+en: What goes up the chimney does not warm the room.
+da: Det, der går op gennem skorstenen, varmer ikke rummet.
+ar: ما يصعد في المدخنة لا يدفّئ الغرفة.
+
+en: 42% up
+da: 42% op
+ar: 42% تصعد
+
+in: game-book.html
+en: the chimney
+da: gennem skorstenen
+ar: في المدخنة
+
+en: wood fire, smoke 400 °C
+da: brændeild, røg 400 °C
+ar: نار حطب، الدخان 400 °C
+
+en: smoke 60 °C
+da: røg 60 °C
+ar: الدخان 60 °C
+
+in: game-book.html
+en: gas boiler
+da: gaskedel
+ar: غلاية غاز
+
+en: The hotter the smoke and the more air it drags along, the more heat is lost.
+da: Jo varmere røgen er, og jo mere luft den trækker med sig, desto mere varme går tabt.
+ar: كلما كان الدخان أسخن وكلما جرّ معه هواءً أكثر، فُقدت حرارة أكثر.
+
+en: A boiler cools the smoke with the water that comes back from the radiators. When the water vapour in the smoke turns to water, even the heat of evaporation is won.
+da: En kedel køler røgen med det vand, der kommer tilbage fra radiatorerne. Når vanddampen i røgen bliver til vand, vindes selv fordampningsvarmen.
+ar: الغلاية تبرّد الدخان بالماء العائد من المشعّات. وحين يتحول بخار الماء في الدخان إلى ماء، تُكسب حتى حرارة التبخر.
+
+en: <1>n</1><2>i</2> amount of each gas in the smoke, <3>c</3><4>p,i</4> its heat capacity, <5>q</5><6>fuel</6> heat of the fuel
+da: <1>n</1><2>i</2> mængden af hver gas i røgen, <3>c</3><4>p,i</4> dens varmekapacitet, <5>q</5><6>brændsel</6> brændslets varme
+ar: <1>n</1><2>i</2> كمية كل غاز في الدخان، <3>c</3><4>p,i</4> سعته الحرارية، <5>q</5><6>الوقود</6> حرارة الوقود
+
+en: Carbon that burns with three times the air it needs and leaves smoke of 400 °C loses 42% of its heat. Natural gas with 1.2 times the air and smoke of 60 °C loses 1.7%.
+da: Kulstof, der brænder med tre gange den luft, det behøver, og efterlader røg på 400 °C, mister 42% af sin varme. Naturgas med 1.2 gange luften og røg på 60 °C mister 1.7%.
+ar: الكربون الذي يحترق بثلاثة أمثال الهواء الذي يحتاج إليه ويترك دخانًا عند 400 °C يخسر 42% من حرارته. والغاز الطبيعي مع 1.2 مثل الهواء ودخان عند 60 °C يخسر 1.7%.
+
+en: A stove keeps 40% of the heat. An oil burner of the 1950s keeps 55%, a new one of the 2010s 87%.
+da: En ovn beholder 40% af varmen. Et oliefyr fra 1950'erne beholder 55%, et nyt fra 2010'erne 87%.
+ar: الموقد يحتفظ بـ 40% من الحرارة. وحارق نفط من عقد 1950 يحتفظ بـ 55%، وحارق جديد من عقد 2010 بـ 87%.
+
+en: Late 1920s: 400,000 houses in the USA are heated with oil (<1>ACHR News</1>). 1950s: oil burners spread through Danish homes (<2>lex.dk</2>).
+da: Sidst i 1920'erne: 400,000 huse i USA opvarmes med olie (<1>ACHR News</1>). 1950'erne: oliefyr breder sig i danske hjem (<2>lex.dk</2>).
+ar: أواخر عقد 1920: 400,000 منزل في الولايات المتحدة تُدفَّأ بالنفط (<1>ACHR News</1>). عقد 1950: حارقات النفط تنتشر في المنازل الدنماركية (<2>lex.dk</2>).
+
+en: Thermodynamic data of my equilibrium tool
+da: Termodynamiske data i mit ligevægtsværktøj
+ar: البيانات الثرموديناميكية في أداتي للاتزان
+
+en: Still air in the wall keeps the heat inside.
+da: Stillestående luft i væggen holder varmen inde.
+ar: الهواء الساكن في الجدار يُبقي الحرارة في الداخل.
+
+en: 20 °C inside
+da: 20 °C inde
+ar: 20 °C في الداخل
+
+en: 0 °C outside
+da: 0 °C ude
+ar: 0 °C في الخارج
+
+in: game-book.html
+en: insulation, thickness d
+da: isolering, tykkelse d
+ar: العزل، السماكة d
+
+in: game-book.html
+en: heat
+da: varme
+ar: الحرارة
+
+in: game-book.html
+en: brick
+da: mursten
+ar: الطوب
+
+en: Heat flows from warm to cold through every material. Mineral wool, foam and paper flakes hold air or another gas in small pockets. They let through 0.02 to 0.05 W for each metre and kelvin.
+da: Varme strømmer fra varmt til koldt gennem ethvert materiale. Mineraluld, skum og papirflager holder luft eller en anden gas i små lommer. De slipper 0.02 til 0.05 W igennem for hver meter og kelvin.
+ar: الحرارة تجري من الدافئ إلى البارد عبر كل مادة. والصوف المعدني والرغوة ورقائق الورق تحبس الهواء أو غازًا آخر في جيوب صغيرة. وهي تمرّر من 0.02 إلى 0.05 W لكل متر وكلفن.
+
+en: The first centimetres save most. Twice the thickness halves the loss, and the next centimetre saves less and less.
+da: De første centimeter sparer mest. Den dobbelte tykkelse halverer tabet, og den næste centimeter sparer mindre og mindre.
+ar: السنتيمترات الأولى توفّر الأكثر. وضعف السماكة ينصّف الفقد، والسنتيمتر التالي يوفّر أقل فأقل.
+
+en: <1>q</1> heat through each square metre, <2>d</2> thickness and <3>λ</3> heat conductivity of each layer (Fourier’s law)
+da: <1>q</1> varme gennem hver kvadratmeter, <2>d</2> tykkelse og <3>λ</3> varmeledningsevne for hvert lag (Fouriers lov)
+ar: <1>q</1> الحرارة عبر كل متر مربع، <2>d</2> السماكة و<3>λ</3> الموصلية الحرارية لكل طبقة (قانون Fourier)
+
+en: 10 cm of mineral wool with λ = 0.035: R = 0.10 / 0.035 = 2.86 m² K/W. At 20 degrees of difference 7 W pass each square metre, with 20 cm 3.5 W.
+da: 10 cm mineraluld med λ = 0.035: R = 0.10 / 0.035 = 2.86 m² K/W. Ved 20 graders forskel går 7 W gennem hver kvadratmeter, med 20 cm 3.5 W.
+ar: 10 cm من الصوف المعدني مع λ = 0.035: R = 0.10 / 0.035 = 2.86 m² K/W. عند فرق 20 درجة يمرّ 7 W عبر كل متر مربع، ومع 20 cm يمرّ 3.5 W.
+
+en: The four steps leave 67, 57, 40 and 37% of the heat that an old house needs. The third step costs 490 euros for each MWh saved a year, the fourth 3,118.
+da: De fire trin efterlader 67, 57, 40 og 37% af den varme, som et gammelt hus behøver. Det tredje trin koster 490 euro for hver MWh, der spares om året, det fjerde 3,118.
+ar: الخطوات الأربع تُبقي 67 و57 و40 و37% من الحرارة التي يحتاج إليها منزل قديم. والخطوة الثالثة تكلّف 490 يورو لكل MWh يُوفَّر في السنة، والرابعة 3,118.
+
+en: 1961: the first of four changes of the insulation rules for new Danish buildings (<1>Aalborg University</1>). 1973 and 1979: the insulation rules change again (<2>Aalborg University</2>). 1991: the first passive house, in Darmstadt, needs about 10 kWh of heat a year for each square metre (<3>Passipedia</3>).
+da: 1961: den første af fire ændringer af isoleringsreglerne for nye danske bygninger (<1>Aalborg Universitet</1>). 1973 og 1979: isoleringsreglerne ændres igen (<2>Aalborg Universitet</2>). 1991: det første passivhus, i Darmstadt, behøver omkring 10 kWh varme om året for hver kvadratmeter (<3>Passipedia</3>).
+ar: 1961: أول تغيير من أربعة تغييرات في قواعد العزل للمباني الدنماركية الجديدة (<1>جامعة ألبورغ</1>). 1973 و1979: قواعد العزل تتغير من جديد (<2>جامعة ألبورغ</2>). 1991: أول منزل سلبي، في Darmstadt، يحتاج إلى نحو 10 kWh من الحرارة في السنة لكل متر مربع (<3>Passipedia</3>).
+
+en: B. P. Jelle, Traditional, state-of-the-art and future thermal building insulation materials and solutions, Energy and Buildings 43 (2011) 2549–2563
+da: =
+ar: =
+
+en: B. P. Jelle et al., Properties, requirements and possibilities for traditional, state-of-the-art and future thermal building insulation materials and solutions, slides of the Nordic Symposium on Building Physics (2011)
+da: B. P. Jelle m.fl., Properties, requirements and possibilities for traditional, state-of-the-art and future thermal building insulation materials and solutions, slides fra Nordic Symposium on Building Physics (2011)
+ar: B. P. Jelle et al., Properties, requirements and possibilities for traditional, state-of-the-art and future thermal building insulation materials and solutions، شرائح Nordic Symposium on Building Physics (2011)
+
+en: A refrigerator turned round: it pumps heat from outside into the house.
+da: Et køleskab vendt om: det pumper varme udefra ind i huset.
+ar: ثلاجة مقلوبة: تضخ الحرارة من الخارج إلى داخل المنزل.
+
+in: game-book.html
+en: heat from
+da: varme
+ar: حرارة من
+
+in: game-book.html
+en: outside
+da: udefra
+ar: الخارج
+
+in: game-book.html
+en: heat for
+da: varme til
+ar: حرارة
+
+in: game-book.html
+en: the house
+da: huset
+ar: للمنزل
+
+in: game-book.html
+en: power
+da: strøm
+ar: كهرباء
+
+in: game-book.html
+en: evaporates
+da: fordamper
+ar: يتبخر
+
+in: game-book.html
+en: condenses
+da: kondenserer
+ar: يتكثف
+
+in: game-book.html
+en: valve
+da: ventil
+ar: الصمام
+
+en: A liquid that boils far below 0 °C takes heat from the cold air and evaporates. A compressor squeezes the vapour, which makes it hot. It turns to liquid again and gives its heat to the water of the heating. A valve lets the pressure fall, and the circle begins anew.
+da: En væske, der koger langt under 0 °C, tager varme fra den kolde luft og fordamper. En kompressor presser dampen sammen, og det gør den varm. Den bliver til væske igen og afgiver sin varme til varmeanlæggets vand. En ventil lader trykket falde, og kredsløbet begynder forfra.
+ar: سائل يغلي تحت 0 °C بكثير يأخذ الحرارة من الهواء البارد ويتبخر. وضاغط يضغط البخار، فيجعله ذلك ساخنًا. ثم يعود سائلًا ويعطي حرارته لماء التدفئة. وصمام يترك الضغط ينخفض، وتبدأ الدورة من جديد.
+
+en: The smaller the lift from cold to warm, the less power is needed. Heat pumps for factories reach a factor of 1.6 at a lift of 130 degrees and 5.8 at 40 degrees.
+da: Jo mindre løftet fra koldt til varmt er, desto mindre strøm kræves der. Varmepumper til fabrikker når en faktor på 1.6 ved et løft på 130 grader og 5.8 ved 40 grader.
+ar: كلما صغر الرفع من البارد إلى الدافئ، قلّت الكهرباء اللازمة. والمضخات الحرارية للمصانع تبلغ معاملًا قدره 1.6 عند رفع 130 درجة و5.8 عند 40 درجة.
+
+en: COP heat <1>Q</1> for each unit of work <2>W</2>, <3>T</3> in kelvin (Carnot)
+da: COP varme <1>Q</1> for hver enhed arbejde <2>W</2>, <3>T</3> i kelvin (Carnot)
+ar: COP الحرارة <1>Q</1> لكل وحدة شغل <2>W</2>، <3>T</3> بالكلفن (Carnot)
+
+en: From air of 5 °C to water of 35 °C Carnot allows 308 / 30 = 10.3, to water of 55 °C only 328 / 50 = 6.6.
+da: Fra luft på 5 °C til vand på 35 °C tillader Carnot 308 / 30 = 10.3, til vand på 55 °C kun 328 / 50 = 6.6.
+ar: من هواء عند 5 °C إلى ماء عند 35 °C يسمح Carnot بـ 308 / 30 = 10.3، وإلى ماء عند 55 °C بـ 328 / 50 = 6.6 فقط.
+
+en: A heat pump of the 1930s gives 2.16 units of heat for one unit of power, like the one in the town hall of Zurich. A new one of the 2020s gives 3.5.
+da: En varmepumpe fra 1930'erne giver 2.16 enheder varme for én enhed strøm, ligesom den i rådhuset i Zürich. En ny fra 2020'erne giver 3.5.
+ar: مضخة حرارية من عقد 1930 تعطي 2.16 وحدة حرارة مقابل وحدة كهرباء واحدة، مثل التي في دار بلدية زيورخ. ومضخة جديدة من عقد 2020 تعطي 3.5.
+
+en: 1938: a heat pump of 100 kW warms the town hall of Zurich (<1>history of heat pumps</1>).
+da: 1938: en varmepumpe på 100 kW varmer rådhuset i Zürich (<1>varmepumpernes historie</1>).
+ar: 1938: مضخة حرارية من 100 kW تدفّئ دار بلدية زيورخ (<1>تاريخ المضخات الحرارية</1>).
+
+en: C. Arpagaus et al., High temperature heat pumps, Energy 152 (2018) 985–1010
+da: C. Arpagaus m.fl., High temperature heat pumps, Energy 152 (2018) 985–1010
+ar: =
+
+en: One source of heat for a whole town.
+da: Én varmekilde til en hel by.
+ar: مصدر واحد للحرارة لبلدة كاملة.
+
+in: game-book.html
+en: supply
+da: fremløb
+ar: الإمداد
+
+in: game-book.html
+en: return, cooler
+da: retur, køligere
+ar: العودة، أبرد
+
+in: game-book.html
+en: steel pipe
+da: stålrør
+ar: أنبوب فولاذ
+
+in: game-book.html
+en: in foam
+da: i skum
+ar: في رغوة
+
+in: game-book.html
+en: waste heat, sun,
+da: overskudsvarme, sol,
+ar: حرارة مهدورة، شمس،
+
+in: game-book.html
+en: heat pumps
+da: varmepumper
+ar: مضخات حرارية
+
+en: Hot water runs through insulated pipes to every house and comes back cooler. The network does not ask where the heat comes from: from stations, sun and earth, heat pumps or electrolysers.
+da: Varmt vand løber gennem isolerede rør til hvert hus og kommer køligere tilbage. Nettet spørger ikke, hvor varmen kommer fra: fra værker, sol og jord, varmepumper eller elektrolysører.
+ar: الماء الساخن يجري عبر أنابيب معزولة إلى كل منزل ويعود أبرد. والشبكة لا تسأل من أين تأتي الحرارة: من المحطات، والشمس والأرض، والمضخات الحرارية أو المحلّلات الكهربائية.
+
+en: The cooler the water, the less heat the pipes lose and the better heat pumps work. In a housing community in Aalborg 60 to 65 °C were enough, with 30 °C on the way back.
+da: Jo køligere vandet er, desto mindre varme mister rørene, og desto bedre virker varmepumper. I et boligfællesskab i Aalborg var 60 til 65 °C nok, med 30 °C på vej tilbage.
+ar: كلما كان الماء أبرد، قلّت الحرارة التي تخسرها الأنابيب وعملت المضخات الحرارية أفضل. وفي مجمّع سكني في ألبورغ كفت 60 إلى 65 °C، مع 30 °C في طريق العودة.
+
+en: <1>Q</1> heat and <2>m</2> water, the dot means in each second, <3>c</3><4>p</4> = 4.19 kJ/(kg K) heat capacity of water
+da: <1>Q</1> varme og <2>m</2> vand, prikken betyder i hvert sekund, <3>c</3><4>p</4> = 4.19 kJ/(kg K) vands varmekapacitet
+ar: <1>Q</1> الحرارة و<2>m</2> الماء، والنقطة تعني في كل ثانية، <3>c</3><4>p</4> = 4.19 kJ/(kg K) السعة الحرارية للماء
+
+en: 100 kg of water a second that cool from 80 to 40 °C carry 100 · 4.19 · 40 = 16.8 MW.
+da: 100 kg vand i sekundet, der køler fra 80 til 40 °C, bærer 100 · 4.19 · 40 = 16.8 MW.
+ar: 100 kg من الماء في الثانية تبرد من 80 إلى 40 °C تحمل 100 · 4.19 · 40 = 16.8 MW.
+
+en: The pipes lose 19% of the heat, in the dense city of Copenhagen 10%.
+da: Rørene mister 19% af varmen, i den tætte by København 10%.
+ar: الأنابيب تخسر 19% من الحرارة، وفي مدينة كوبنهاغن الكثيفة 10%.
+
+en: H. Lund et al., 4th Generation District Heating, Energy 68 (2014) 1–11
+da: H. Lund m.fl., 4th Generation District Heating, Energy 68 (2014) 1–11
+ar: =
+
+en: H. Lund et al., Fourth-generation district heating and motivation tariffs, ASME Open Journal of Engineering 1 (2022) 011002
+da: H. Lund m.fl., Fourth-generation district heating and motivation tariffs, ASME Open Journal of Engineering 1 (2022) 011002
+ar: =
+
+en: The summer waits in a hole in the ground.
+da: Sommeren venter i et hul i jorden.
+ar: الصيف ينتظر في حفرة في الأرض.
+
+in: game-book.html
+en: collectors
+da: solfangere
+ar: المجمّعات
+
+in: game-book.html
+en: floating cover
+da: flydende låg
+ar: غطاء عائم
+
+in: game-book.html
+en: cool below
+da: køligt forneden
+ar: بارد في الأسفل
+
+in: game-book.html
+en: town
+da: by
+ar: البلدة
+
+in: game-book.html
+en: pit with plastic lining
+da: dam foret med plast
+ar: حفرة مبطّنة بالبلاستيك
+
+en: Collectors warm water in summer. It goes into a lined pit under a floating cover and stays there until the winter.
+da: Solfangere varmer vand om sommeren. Det går ned i en foret dam under et flydende låg og bliver der til vinteren.
+ar: المجمّعات تسخّن الماء في الصيف. ويذهب إلى حفرة مبطّنة تحت غطاء عائم ويبقى هناك حتى الشتاء.
+
+en: Large pits lose little. A pit that is ten times as long, wide and deep holds a thousand times the water, but has only a hundred times the surface. The pit in Dronninglund kept 90% of its heat.
+da: Store damme mister lidt. En dam, der er ti gange så lang, bred og dyb, rummer tusind gange så meget vand, men har kun hundrede gange så stor overflade. Dammen i Dronninglund beholdt 90% af sin varme.
+ar: الحفر الكبيرة تخسر قليلًا. حفرة أطول وأعرض وأعمق عشر مرات تسع ألف مرة قدر الماء، وليس لها إلا مئة مرة قدر السطح. والحفرة في درونينغلوند احتفظت بـ 90% من حرارتها.
+
+en: <1>V</1> volume of the water, <2>ρ</2> its density, <3>c</3><4>p</4> its heat capacity
+da: <1>V</1> vandets volumen, <2>ρ</2> dets densitet, <3>c</3><4>p</4> dets varmekapacitet
+ar: <1>V</1> حجم الماء، <2>ρ</2> كثافته، <3>c</3><4>p</4> سعته الحرارية
+
+en: One cubic metre that cools from 90 to 10 °C gives 1,000 · 4.19 · 80 / 3,600 = 93 kWh. The 5,500 MWh of the store in Dronninglund so need about 59,000 m³.
+da: Én kubikmeter, der køler fra 90 til 10 °C, giver 1,000 · 4.19 · 80 / 3,600 = 93 kWh. De 5,500 MWh i lageret i Dronninglund kræver altså omkring 59,000 m³.
+ar: متر مكعب واحد يبرد من 90 إلى 10 °C يعطي 1,000 · 4.19 · 80 / 3,600 = 93 kWh. وهكذا تحتاج الـ 5,500 MWh التي في مخزن درونينغلوند إلى نحو 59,000 m³.
+
+en: Collectors and pits like those of Dronninglund feed the town networks. They need pipes to the homes and no fuel.
+da: Solfangere og damme som dem i Dronninglund forsyner byernes net. De kræver rør til boligerne og intet brændsel.
+ar: المجمّعات والحفر مثل التي في درونينغلوند تغذّي شبكات البلدات. وتحتاج إلى أنابيب إلى المنازل ولا تحتاج إلى وقود.
+
+en: 1988: the first solar plant for a Danish town network, in Saltum. 1996: Marstal, 8,000 m² (<1>IEA SHC Task 52</1>).
+da: 1988: det første solanlæg til en dansk bys net, i Saltum. 1996: Marstal, 8,000 m² (<1>IEA SHC Task 52</1>).
+ar: 1988: أول محطة شمسية لشبكة بلدة دنماركية، في سالتوم. 1996: مارستال، 8,000 m² (<1>IEA SHC Task 52</1>).
+
+en: Solites, Dronninglund, monitoring data 2015–2017 (2019)
+da: Solites, Dronninglund, måledata 2015–2017 (2019)
+ar: Solites، درونينغلوند، بيانات الرصد 2015–2017 (2019)
+
+en: Warm water from sandstone two kilometres down.
+da: Varmt vand fra sandsten to kilometer nede.
+ar: ماء دافئ من حجر رملي على عمق كيلومترين.
+
+in: game-book.html
+en: heat pump
+da: varmepumpe
+ar: مضخة حرارية
+
+in: game-book.html
+en: warm sandstone
+da: varm sandsten
+ar: حجر رملي دافئ
+
+in: game-book.html
+en: clay rock
+da: lersten
+ar: صخر طيني
+
+in: game-book.html
+en: up, hot
+da: op, varmt
+ar: صعود، ساخن
+
+in: game-book.html
+en: down, cool
+da: ned, køligt
+ar: نزول، بارد
+
+en: In Denmark the ground gets 25 to 30 °C warmer with each kilometre. In large parts of the country porous sandstone holds warm water at the right depth. One well lifts it, a second one gives it back cooled.
+da: I Danmark bliver jorden 25 til 30 °C varmere for hver kilometer. I store dele af landet rummer porøs sandsten varmt vand i den rigtige dybde. Én boring løfter det op, en anden giver det afkølet tilbage.
+ar: في الدنمارك تزداد الأرض دفئًا بـ 25 إلى 30 °C مع كل كيلومتر. وفي أجزاء كبيرة من البلاد يحوي حجر رملي مسامي ماءً دافئًا على العمق المناسب. بئر ترفعه، وبئر ثانية تعيده مبرَّدًا.
+
+en: The high ground under Ringkøbing and Fyn has only a low potential.
+da: Den høje grund under Ringkøbing og Fyn har kun et lavt potentiale.
+ar: الأرض المرتفعة تحت رينغكوبينغ وفيون ليس لها إلا إمكان منخفض.
+
+en: <1>z</1> depth, <2>T</2>₀ temperature at the surface, <3>G</3> rise with the depth
+da: <1>z</1> dybde, <2>T</2>₀ temperatur ved overfladen, <3>G</3> stigning med dybden
+ar: <1>z</1> العمق، <2>T</2>₀ درجة الحرارة عند السطح، <3>G</3> الارتفاع مع العمق
+
+en: At 2,000 m the rock is 50 to 60 °C warmer than at the surface. 200 m³ of water an hour that give off 40 degrees carry 200 · 1,000 · 4.19 · 40 / 3,600 = 9.3 MW.
+da: I 2,000 m er klippen 50 til 60 °C varmere end ved overfladen. 200 m³ vand i timen, der afgiver 40 grader, bærer 200 · 1,000 · 4.19 · 40 / 3,600 = 9.3 MW.
+ar: عند 2,000 m يكون الصخر أدفأ بـ 50 إلى 60 °C منه عند السطح. و200 m³ من الماء في الساعة تعطي 40 درجة تحمل 200 · 1,000 · 4.19 · 40 / 3,600 = 9.3 MW.
+
+en: Heat pumps lift the water to the temperature of the network, with 0.12 units of power for each unit of heat. Esbjerg, Kolding, Odense and Rønne have no earth heat in the game.
+da: Varmepumper løfter vandet til nettets temperatur, med 0.12 enheder strøm for hver enhed varme. Esbjerg, Kolding, Odense og Rønne har ingen jordvarme i spillet.
+ar: المضخات الحرارية ترفع الماء إلى درجة حرارة الشبكة، بـ 0.12 وحدة كهرباء لكل وحدة حرارة. وإسبيرغ وكولدينغ وأودنسه ورونه ليست لها حرارة أرض في اللعبة.
+
+en: 1984: the plant in Thisted. 2013: Sønderborg (<1>Danish Energy Agency</1>).
+da: 1984: anlægget i Thisted. 2013: Sønderborg (<1>Energistyrelsen</1>).
+ar: 1984: المحطة في تيستد. 2013: سوندربورغ (<1>وكالة الطاقة الدنماركية</1>).
+
+en: R. Weibel et al., Overview of potential geothermal reservoirs in Denmark, Netherlands Journal of Geosciences 99 (2020) e3
+da: R. Weibel m.fl., Overview of potential geothermal reservoirs in Denmark, Netherlands Journal of Geosciences 99 (2020) e3
+ar: =
+
+en: High voltage carries power far with little loss.
+da: Høj spænding fører el langt med lille tab.
+ar: الجهد العالي يحمل الكهرباء بعيدًا بفقد قليل.
+
+in: game-book.html
+en: up
+da: op
+ar: رفع
+
+in: game-book.html
+en: down
+da: ned
+ar: خفض
+
+in: game-book.html
+en: high voltage, small current, little loss
+da: høj spænding, lille strøm, lille tab
+ar: جهد عالٍ، تيار صغير، فقد قليل
+
+in: game-book.html
+en: station
+da: station
+ar: محطة
+
+en: ten times the voltage, a hundredth of the loss
+da: ti gange spændingen, en hundrededel af tabet
+ar: عشرة أمثال الجهد، جزء من مئة من الفقد
+
+en: Every wire gets warm when current flows. The loss grows with the square of the current. A transformer raises the voltage, so the same power needs a smaller current.
+da: Enhver ledning bliver varm, når der løber strøm. Tabet vokser med kvadratet på strømmen. En transformer hæver spændingen, så den samme effekt kræver en mindre strøm.
+ar: كل سلك يسخن حين يجري فيه تيار. والفقد ينمو مع مربع التيار. والمحوّل يرفع الجهد، فتحتاج القدرة نفسها إلى تيار أصغر.
+
+en: Two coils share one iron core. The changing current of the first one drives a current in the second, and the number of turns sets the voltage. This works with alternating current only.
+da: To spoler deler én jernkerne. Den skiftende strøm i den første driver en strøm i den anden, og antallet af vindinger bestemmer spændingen. Det virker kun med vekselstrøm.
+ar: ملفّان يتشاركان قلبًا حديديًا واحدًا. والتيار المتغير في الأول يدفع تيارًا في الثاني، وعدد اللفّات يحدد الجهد. وهذا يعمل بالتيار المتناوب فقط.
+
+en: <1>R</1> resistance of the line, <2>I</2> current, <3>U</3> voltage, <4>P</4> power that is carried
+da: <1>R</1> ledningens modstand, <2>I</2> strøm, <3>U</3> spænding, <4>P</4> effekt, der føres
+ar: <1>R</1> مقاومة الخط، <2>I</2> التيار، <3>U</3> الجهد، <4>P</4> القدرة المنقولة
+
+en: 100 MW over a line of 1 ohm: at 150 kV the loss is 1 · (100/150)² = 0.44 MW. At 10 kV it would be 100 MW, and nothing would arrive.
+da: 100 MW over en ledning på 1 ohm: ved 150 kV er tabet 1 · (100/150)² = 0.44 MW. Ved 10 kV ville det være 100 MW, og intet ville nå frem.
+ar: 100 MW عبر خط من 1 أوم: عند 150 kV يكون الفقد 1 · (100/150)² = 0.44 MW. وعند 10 kV كان سيكون 100 MW، ولا يصل شيء.
+
+en: The grid loses 6.8% of the power. Areas without a cable manage alone, so they cannot help each other when the wind sleeps.
+da: Elnettet mister 6.8% af strømmen. Områder uden et kabel klarer sig alene, så de kan ikke hjælpe hinanden, når vinden sover.
+ar: الشبكة تخسر 6.8% من الكهرباء. والمناطق التي بلا كابل تتدبّر أمرها وحدها، فلا يستطيع بعضها أن يساعد بعضًا حين تنام الرياح.
+
+en: 1891: three-phase current of 15,000 V runs 175 km from Lauffen to Frankfurt (<1>VDE</1>). About 1915: a sea cable from Helsingør to Helsingborg brings Swedish water power to the north of Copenhagen (<2>Bro 2025</2>).
+da: 1891: trefaset strøm på 15,000 V løber 175 km fra Lauffen til Frankfurt (<1>VDE</1>). Omkring 1915: et søkabel fra Helsingør til Helsingborg bringer svensk vandkraft til det nordlige København (<2>Bro 2025</2>).
+ar: 1891: تيار ثلاثي الأطوار من 15,000 V يجري 175 km من Lauffen إلى فرانكفورت (<1>VDE</1>). نحو 1915: كابل بحري من هلسنغور إلى Helsingborg يجلب الطاقة المائية السويدية إلى شمال كوبنهاغن (<2>Bro 2025</2>).
+
+en: Transformers, University Physics, volume 2, OpenStax
+da: Transformers, University Physics, bind 2, OpenStax
+ar: Transformers, University Physics، المجلد 2، OpenStax
+
+en: A steady current for long cables to the neighbours.
+da: En jævn strøm til lange kabler til nabolandene.
+ar: تيار ثابت لكابلات طويلة إلى الجيران.
+
+in: game-book.html
+en: one cable, direct current
+da: ét kabel, jævnstrøm
+ar: كابل واحد، تيار مستمر
+
+in: game-book.html
+en: converter
+da: omformer
+ar: المبدّل
+
+in: game-book.html
+en: sea
+da: hav
+ar: البحر
+
+en: beyond 50 to 100 km under the sea
+da: ud over 50 til 100 km under havet
+ar: أبعد من 50 إلى 100 km تحت البحر
+
+in: game-book.html
+en: alternating current only charges the cable
+da: vekselstrøm lader kun kablet op
+ar: التيار المتناوب لا يفعل إلا شحن الكابل
+
+en: A cable in the sea works like a long capacitor. Alternating current charges and empties it again and again, and beyond 50 to 100 km most of the current is needed for that alone. Direct current charges it only once.
+da: Et kabel i havet virker som en lang kondensator. Vekselstrøm lader det op og tømmer det igen og igen, og ud over 50 til 100 km bruges det meste af strømmen alene til det. Jævnstrøm lader det kun op én gang.
+ar: الكابل في البحر يعمل مثل مكثّف طويل. والتيار المتناوب يشحنه ويفرغه مرة بعد مرة، وأبعد من 50 إلى 100 km يلزم معظم التيار لذلك وحده. أما التيار المستمر فيشحنه مرة واحدة فقط.
+
+en: Stations at both ends turn one kind of current into the other. So power can go to a neighbour whose grid does not swing in time with ours.
+da: Stationer i begge ender gør den ene slags strøm til den anden. Så kan el gå til et naboland, hvis net ikke svinger i takt med vores.
+ar: محطات عند الطرفين تحوّل نوعًا من التيار إلى الآخر. وهكذا يمكن أن تذهب الكهرباء إلى جار لا تتأرجح شبكته على إيقاع شبكتنا.
+
+en: <1>f</1> = 50 Hz, <2>c</2> capacity of one kilometre of cable, <3>L</3> length, <4>U</4> voltage: the current that only charges the cable grows with its length
+da: <1>f</1> = 50 Hz, <2>c</2> kapacitans for én kilometer kabel, <3>L</3> længde, <4>U</4> spænding: den strøm, der kun lader kablet op, vokser med dets længde
+ar: <1>f</1> = 50 Hz، <2>c</2> سعة كيلومتر واحد من الكابل، <3>L</3> الطول، <4>U</4> الجهد: التيار الذي لا يفعل إلا شحن الكابل ينمو مع طوله
+
+en: Viking Link to Great Britain is 765 km long. That is 765 / 100 = 7.7 to 765 / 50 = 15 times the practical length of a cable for alternating current.
+da: Viking Link til Storbritannien er 765 km lang. Det er 765 / 100 = 7.7 til 765 / 50 = 15 gange den praktiske længde af et kabel til vekselstrøm.
+ar: Viking Link إلى بريطانيا العظمى طوله 765 km. وهذا من 765 / 100 = 7.7 إلى 765 / 50 = 15 مثلًا للطول العملي لكابل للتيار المتناوب.
+
+en: Seven areas can build cables to Norway, Sweden, Germany, the Netherlands and Great Britain. They sell power when the wind blows and buy it back when it sleeps. The CO2 of what is bought counts.
+da: Syv områder kan bygge kabler til Norge, Sverige, Tyskland, Nederlandene og Storbritannien. De sælger strøm, når vinden blæser, og køber den tilbage, når vinden sover. CO2'en i det, der købes, tæller.
+ar: سبع مناطق تستطيع أن تبني كابلات إلى النرويج والسويد وألمانيا وهولندا وبريطانيا العظمى. تبيع الكهرباء حين تهبّ الرياح وتشتريها من جديد حين تنام. وCO2 ما يُشترى يُحسب.
+
+en: About 1915: a sea cable from Helsingør to Helsingborg brings Swedish water power to the north of Copenhagen (<1>Bro 2025</1>). 1954: 96 km of sea cable take 20 MW to Gotland (<2>ETHW</2>). 2023: Viking Link to Great Britain, 765 km (<3>National Grid</3>).
+da: Omkring 1915: et søkabel fra Helsingør til Helsingborg bringer svensk vandkraft til det nordlige København (<1>Bro 2025</1>). 1954: 96 km søkabel fører 20 MW til Gotland (<2>ETHW</2>). 2023: Viking Link til Storbritannien, 765 km (<3>National Grid</3>).
+ar: نحو 1915: كابل بحري من هلسنغور إلى Helsingborg يجلب الطاقة المائية السويدية إلى شمال كوبنهاغن (<1>Bro 2025</1>). 1954: 96 km من الكابل البحري تنقل 20 MW إلى Gotland (<2>ETHW</2>). 2023: Viking Link إلى بريطانيا العظمى، 765 km (<3>National Grid</3>).
+
+en: M. Callavik, M. Larsson and S. Stoeter, Powering the world, ABB Review, special report
+da: M. Callavik, M. Larsson og S. Stoeter, Powering the world, ABB Review, special report
+ar: =
+
+en: Ions wander inside, electrons work outside.
+da: Ioner vandrer indeni, elektroner arbejder udenfor.
+ar: الأيونات تتجول في الداخل، والإلكترونات تعمل في الخارج.
+
+in: game-book.html
+en: Li⁺
+da: =
+ar: =
+
+in: game-book.html
+en: load
+da: last
+ar: الحِمل
+
+in: game-book.html
+en: electrons
+da: elektroner
+ar: الإلكترونات
+
+in: game-book.html
+en: metal oxide
+da: metaloxid
+ar: أكسيد فلزي
+
+in: game-book.html
+en: electrolyte
+da: elektrolyt
+ar: الإلكتروليت
+
+en: giving power; when it is charged, all arrows turn round
+da: giver strøm; når det lades, vender alle pile om
+ar: يعطي كهرباء؛ حين يُشحن تنقلب كل الأسهم
+
+en: Lithium ions move through a liquid from one electrode to the other. The electrons cannot follow them there. They take the way through the wire and do the work. Charging drives everything back.
+da: Lithiumioner bevæger sig gennem en væske fra den ene elektrode til den anden. Elektronerne kan ikke følge dem der. De tager vejen gennem ledningen og udfører arbejdet. Opladning driver alt tilbage.
+ar: أيونات الليثيوم تتحرك عبر سائل من قطب إلى الآخر. والإلكترونات لا تستطيع أن تتبعها هناك. فتأخذ الطريق عبر السلك وتنجز الشغل. والشحن يدفع كل شيء إلى الوراء.
+
+en: No reaction breaks the electrodes down, so this can be done again and again. The first lithium battery of the 1970s gave two volts. The metal oxide of John Goodenough gave four volts in 1980. Lithium-ion cells have been sold since 1991.
+da: Ingen reaktion nedbryder elektroderne, så det kan gøres igen og igen. Det første lithiumbatteri fra 1970'erne gav to volt. John Goodenoughs metaloxid gav fire volt i 1980. Lithium-ion-celler er blevet solgt siden 1991.
+ar: لا يهدم أيُّ تفاعل الأقطاب، ولذلك يمكن فعل هذا مرة بعد مرة. أول بطارية ليثيوم في عقد 1970 أعطت فولتين. وأكسيد John Goodenough الفلزي أعطى أربعة فولتات في 1980. وخلايا الليثيوم-أيون تُباع منذ 1991.
+
+en: <1>U</1> voltage, <2>n</2> amount of lithium that moves, <3>F</3> = 96,485 C/mol charge of one mol
+da: <1>U</1> spænding, <2>n</2> mængde lithium, der bevæger sig, <3>F</3> = 96,485 C/mol ladningen af ét mol
+ar: <1>U</1> الجهد، <2>n</2> كمية الليثيوم التي تتحرك، <3>F</3> = 96,485 C/mol شحنة مول واحد
+
+en: At 4 V one mol of lithium carries 4 · 96,485 = 386 kJ. So 1 kWh needs at least 3,600 / 386 · 6.94 = 65 g of lithium.
+da: Ved 4 V bærer ét mol lithium 4 · 96,485 = 386 kJ. Så kræver 1 kWh mindst 3,600 / 386 · 6.94 = 65 g lithium.
+ar: عند 4 V يحمل مول واحد من الليثيوم 4 · 96,485 = 386 kJ. ولذلك يحتاج 1 kWh إلى 3,600 / 386 · 6.94 = 65 g من الليثيوم على الأقل.
+
+en: A battery holds power for four hours. One kilowatt costs 10,900 euros in the 2000s, 3,230 in the 2010s and 1,580 in the 2020s.
+da: Et batteri holder strøm til fire timer. Én kilowatt koster 10,900 euro i 2000'erne, 3,230 i 2010'erne og 1,580 i 2020'erne.
+ar: البطارية تحفظ الكهرباء لأربع ساعات. والكيلوواط الواحد يكلّف 10,900 يورو في عقد 2000، و3,230 في عقد 2010، و1,580 في عقد 2020.
+
+en: 1991: the first lithium-ion cells are sold. From then to 2016 their price falls by 13% a year (<1>Ziegler and Trancik 2021</1>). 2017: the first battery in the Danish grid, in Nordhavn (<2>DTU</2>).
+da: 1991: de første lithium-ion-celler sælges. Fra da til 2016 falder deres pris med 13% om året (<1>Ziegler og Trancik 2021</1>). 2017: det første batteri i det danske elnet, i Nordhavn (<2>DTU</2>).
+ar: 1991: أولى خلايا الليثيوم-أيون تُباع. ومن ذلك الحين إلى 2016 ينخفض سعرها 13% في السنة (<1>Ziegler and Trancik 2021</1>). 2017: أول بطارية في الشبكة الدنماركية، في نوردهاون (<2>DTU</2>).
+
+en: The Nobel Prize in Chemistry 2019, press release
+da: The Nobel Prize in Chemistry 2019, pressemeddelelse
+ar: The Nobel Prize in Chemistry 2019، بيان صحفي
+
+en: Current splits water into hydrogen and oxygen.
+da: Strøm spalter vand til brint og ilt.
+ar: التيار يفكّك الماء إلى هيدروجين وأكسجين.
+
+en: 2 H₂
+da: =
+ar: =
+
+in: game-book.html
+en: O₂
+da: =
+ar: =
+
+in: game-book.html
+en: H⁺
+da: =
+ar: =
+
+in: game-book.html
+en: water
+da: vand
+ar: الماء
+
+in: game-book.html
+en: membrane
+da: membran
+ar: الغشاء
+
+en: 2 H₂O →
+da: =
+ar: =
+
+en: 2 H₂ + O₂
+da: =
+ar: =
+
+en: Two electrodes stand in water. At one of them oxygen forms and gives off electrons, at the other one hydrogen takes them up. A membrane keeps the gases apart.
+da: To elektroder står i vand. Ved den ene dannes ilt og afgiver elektroner, ved den anden optager brint dem. En membran holder gasserne adskilt.
+ar: قطبان يقفان في الماء. عند أحدهما يتكوّن الأكسجين ويعطي إلكترونات، وعند الآخر يأخذها الهيدروجين. وغشاء يُبقي الغازين منفصلين.
+
+en: At 25 °C the least voltage is 1.23 V. At 1.48 V the current also brings all the heat that the reaction takes up. Real cells run higher, and the difference becomes heat that can warm a town.
+da: Ved 25 °C er den mindste spænding 1.23 V. Ved 1.48 V bringer strømmen også al den varme, som reaktionen optager. Virkelige celler kører højere, og forskellen bliver til varme, der kan varme en by.
+ar: عند 25 °C يكون أقل جهد 1.23 V. وعند 1.48 V يجلب التيار أيضًا كل الحرارة التي يأخذها التفاعل. والخلايا الحقيقية تعمل أعلى من ذلك، والفرق يصير حرارة يمكن أن تدفّئ بلدة.
+
+en: 2 H2O → 2 H2 + O2
+da: =
+ar: =
+
+en: <1>e</1> energy for each kg of hydrogen, <2>F</2> = 96,485 C/mol, <3>U</3> voltage of the cell, <4>M</4> = 2.016 g/mol
+da: <1>e</1> energi for hvert kg brint, <2>F</2> = 96,485 C/mol, <3>U</3> cellens spænding, <4>M</4> = 2.016 g/mol
+ar: <1>e</1> الطاقة لكل kg من الهيدروجين، <2>F</2> = 96,485 C/mol، <3>U</3> جهد الخلية، <4>M</4> = 2.016 g/mol
+
+en: At 1.8 V one kilogram needs 2 · 96,485 · 1.8 / 2.016 / 3,600 = 47.9 kWh. The hydrogen holds 33.3 kWh of it.
+da: Ved 1.8 V kræver ét kilogram 2 · 96,485 · 1.8 / 2.016 / 3,600 = 47.9 kWh. Brinten rummer 33.3 kWh af det.
+ar: عند 1.8 V يحتاج كيلوغرام واحد إلى 2 · 96,485 · 1.8 / 2.016 / 3,600 = 47.9 kWh. والهيدروجين يحمل 33.3 kWh منها.
+
+en: New electrolysers turn 59% of the power into hydrogen in the 2020s and 68% in the 2040s. Another 26% warm the town network in the 2020s.
+da: Nye elektrolysører gør 59% af strømmen til brint i 2020'erne og 68% i 2040'erne. Yderligere 26% varmer byens net i 2020'erne.
+ar: المحلّلات الكهربائية الجديدة تحوّل 59% من الكهرباء إلى هيدروجين في عقد 2020 و68% في عقد 2040. و26% أخرى تدفّئ شبكة البلدة في عقد 2020.
+
+en: 1895: hydrogen from wind power in Askov (<1>videnskab.dk</1>). 2025: electrolysers of 52 MW in Kassø (<2>European Energy</2>).
+da: 1895: brint fra vindkraft i Askov (<1>videnskab.dk</1>). 2025: elektrolysører på 52 MW i Kassø (<2>European Energy</2>).
+ar: 1895: هيدروجين من طاقة الرياح في أسكوف (<1>videnskab.dk</1>). 2025: محلّلات كهربائية من 52 MW في كاسو (<2>European Energy</2>).
+
+en: A. Buttler and H. Spliethoff, Current status of water electrolysis, Renewable and Sustainable Energy Reviews 82 (2018) 2440–2454
+da: A. Buttler og H. Spliethoff, Current status of water electrolysis, Renewable and Sustainable Energy Reviews 82 (2018) 2440–2454
+ar: =
+
+en: PEM electrolyser, my calculator
+da: PEM-elektrolysør, min beregner
+ar: محلّل PEM الكهربائي، حاسبتي
+
+en: My electrolyser model
+da: Min elektrolysørmodel
+ar: نموذجي للمحلّل الكهربائي
+
+en: Heat does a part of the work.
+da: Varme gør en del af arbejdet.
+ar: الحرارة تنجز جزءًا من الشغل.
+
+in: game-book.html
+en: hydrogen
+da: brint
+ar: الهيدروجين
+
+en: H₂O + 2 e⁻ → H₂ + O²⁻
+da: =
+ar: =
+
+in: game-book.html
+en: O²⁻
+da: =
+ar: =
+
+in: game-book.html
+en: oxygen
+da: ilt
+ar: الأكسجين
+
+en: O²⁻ → ½ O₂ + 2 e⁻
+da: =
+ar: =
+
+en: ceramic cell at 600 to 850 °C
+da: keramisk celle ved 600 til 850 °C
+ar: خلية خزفية عند 600 إلى 850 °C
+
+en: A ceramic layer lets only oxygen ions through, and only when it is hot: 600 to 850 °C. The current pulls the oxygen out of steam and through the layer, and hydrogen stays behind.
+da: Et keramisk lag slipper kun iltioner igennem, og kun når det er varmt: 600 til 850 °C. Strømmen trækker ilten ud af damp og gennem laget, og brint bliver tilbage.
+ar: طبقة خزفية لا تمرّر إلا أيونات الأكسجين، ولا تمرّرها إلا وهي ساخنة: 600 إلى 850 °C. والتيار يسحب الأكسجين من البخار وعبر الطبقة، ويبقى الهيدروجين.
+
+en: At this heat the least voltage is 20 to 30% lower, and the reaction takes up heat from outside. The steam can come from plants that make ammonia or methanol. The best cells lose less than 0.5% of their performance in 1,000 hours.
+da: Ved denne varme er den mindste spænding 20 til 30% lavere, og reaktionen optager varme udefra. Dampen kan komme fra anlæg, der laver ammoniak eller methanol. De bedste celler mister mindre end 0.5% af deres ydeevne på 1,000 timer.
+ar: عند هذه الحرارة يكون أقل جهد أدنى بـ 20 إلى 30%، والتفاعل يأخذ حرارة من الخارج. والبخار يمكن أن يأتي من محطات تصنع الأمونيا أو الميثانول. وأفضل الخلايا تفقد أقل من 0.5% من أدائها في 1,000 ساعة.
+
+en: <1>ΔG</1> free energy and <2>ΔH</2> heat of the reaction, <3>F</3> = 96,485 C/mol. At <4>U</4><5>neutral</5> the cell neither cools nor heats itself.
+da: <1>ΔG</1> fri energi og <2>ΔH</2> reaktionens varme, <3>F</3> = 96,485 C/mol. Ved <4>U</4><5>neutral</5> hverken køler eller varmer cellen sig selv.
+ar: <1>ΔG</1> الطاقة الحرة و<2>ΔH</2> حرارة التفاعل، <3>F</3> = 96,485 C/mol. عند <4>U</4><5>محايد</5> لا تبرّد الخلية نفسها ولا تسخّنها.
+
+en: Steam at 800 °C: 0.98 V at least and 1.29 V without heat from outside. Water at 25 °C: 1.23 V and 1.48 V.
+da: Damp ved 800 °C: mindst 0.98 V og 1.29 V uden varme udefra. Vand ved 25 °C: 1.23 V og 1.48 V.
+ar: بخار عند 800 °C: 0.98 V على الأقل و1.29 V من دون حرارة من الخارج. ماء عند 25 °C: 1.23 V و1.48 V.
+
+en: In the 2020s 85% of the power become hydrogen, against 59% in other electrolysers. For each unit of power they take 0.26 units of steam.
+da: I 2020'erne bliver 85% af strømmen til brint, mod 59% i andre elektrolysører. For hver enhed strøm tager de 0.26 enheder damp.
+ar: في عقد 2020 يصير 85% من الكهرباء هيدروجينًا، مقابل 59% في المحلّلات الكهربائية الأخرى. ولكل وحدة كهرباء تأخذ 0.26 وحدة بخار.
+
+en: 2025: a factory for 500 MW of cells a year opens in Herning (<1>Topsoe</1>).
+da: 2025: en fabrik til 500 MW celler om året åbner i Herning (<1>Topsoe</1>).
+ar: 2025: مصنع لـ 500 MW من الخلايا في السنة يفتح في هيرنينغ (<1>Topsoe</1>).
+
+en: A. Hauch et al., Recent advances in solid oxide cell technology for electrolysis, Science 370 (2020) eaba6118
+da: A. Hauch m.fl., Recent advances in solid oxide cell technology for electrolysis, Science 370 (2020) eaba6118
+ar: =
+
+en: A store for calm weeks.
+da: Et lager til vindstille uger.
+ar: مخزن لأسابيع ساكنة.
+
+in: game-book.html
+en: salt
+da: salt
+ar: الملح
+
+in: game-book.html
+en: electrolyser
+da: elektrolysør
+ar: المحلّل الكهربائي
+
+in: game-book.html
+en: wind blows
+da: vinden blæser
+ar: الرياح تهبّ
+
+in: game-book.html
+en: calm
+da: vindstille
+ar: سكون
+
+in: game-book.html
+en: rock
+da: klippe
+ar: الصخر
+
+en: One kilogram of hydrogen holds 33.3 kWh, but at the pressure of the air it fills 12 m³. Hollows in salt rock keep it under pressure. Under Europe there is room for 84.8 PWh, 27% of it on land.
+da: Ét kilogram brint rummer 33.3 kWh, men ved luftens tryk fylder det 12 m³. Hulrum i saltklippe holder det under tryk. Under Europa er der plads til 84.8 PWh, 27% af det på land.
+ar: كيلوغرام واحد من الهيدروجين يحمل 33.3 kWh، لكنه يملأ 12 m³ عند ضغط الهواء. وتجاويف في الصخر الملحي تحفظه تحت الضغط. وتحت أوروبا متّسع لـ 84.8 PWh، 27% منها على اليابسة.
+
+en: Every change costs energy. For a few hours a battery loses far less, so hydrogen is the store for long calm weeks.
+da: Hver omdannelse koster energi. I nogle få timer mister et batteri langt mindre, så brint er lageret til lange vindstille uger.
+ar: كل تحويل يكلّف طاقة. ولساعات قليلة تخسر البطارية أقل بكثير، ولذلك فالهيدروجين هو المخزن للأسابيع الساكنة الطويلة.
+
+en: <1>w</1> least work to squeeze one kg of an ideal gas from <2>p</2>₁ to <3>p</3>₂ at the temperature <4>T</4>
+da: <1>w</1> mindste arbejde for at presse ét kg af en ideel gas sammen fra <2>p</2>₁ til <3>p</3>₂ ved temperaturen <4>T</4>
+ar: <1>w</1> أقل شغل لضغط kg واحد من غاز مثالي من <2>p</2>₁ إلى <3>p</3>₂ عند درجة الحرارة <4>T</4>
+
+en: From 1 to 100 bar at 25 °C: 1.57 kWh for each kg, 5% of what the hydrogen holds.
+da: Fra 1 til 100 bar ved 25 °C: 1.57 kWh for hvert kg, 5% af det, brinten rummer.
+ar: من 1 إلى 100 bar عند 25 °C: 1.57 kWh لكل kg، 5% مما يحمله الهيدروجين.
+
+en: 0.59 · 0.50 = 29% of the power come back in the 2020s. Batteries give back more but hold only four hours, so they come first.
+da: 0.59 · 0.50 = 29% af strømmen kommer tilbage i 2020'erne. Batterier giver mere tilbage, men holder kun fire timer, så de kommer først.
+ar: 0.59 · 0.50 = 29% من الكهرباء تعود في عقد 2020. والبطاريات تعيد أكثر لكنها تحفظ أربع ساعات فقط، ولذلك تأتي أولًا.
+
+en: 2008: five test homes on Lolland run on hydrogen from wind power (<1>Ingeniøren</1>).
+da: 2008: fem testboliger på Lolland kører på brint fra vindkraft (<1>Ingeniøren</1>).
+ar: 2008: خمسة منازل اختبار في لولاند تعمل بهيدروجين من طاقة الرياح (<1>Ingeniøren</1>).
+
+en: D. G. Caglayan et al., Technical potential of salt caverns for hydrogen storage in Europe, International Journal of Hydrogen Energy 45 (2020) 6793–6805
+da: D. G. Caglayan m.fl., Technical potential of salt caverns for hydrogen storage in Europe, International Journal of Hydrogen Energy 45 (2020) 6793–6805
+ar: =
+
+en: Gas compression, my calculator
+da: Gaskompression, min beregner
+ar: ضغط الغازات، حاسبتي
+
+en: Hydrogen leaks, my study
+da: Brintlækager, mit studie
+ar: تسرّبات الهيدروجين، دراستي
+
+en: Hydrogen and nitrogen from the air become fertiliser and fuel.
+da: Brint og kvælstof fra luften bliver til gødning og brændstof.
+ar: الهيدروجين والنيتروجين من الهواء يصيران سمادًا ووقودًا.
+
+en: N₂ + 3 H₂
+da: =
+ar: =
+
+in: game-book.html
+en: pressure
+da: tryk
+ar: الضغط
+
+in: game-book.html
+en: iron catalyst
+da: jernkatalysator
+ar: محفّز حديدي
+
+en: 400–450 °C
+da: =
+ar: =
+
+in: game-book.html
+en: cooler
+da: køler
+ar: المبرّد
+
+in: game-book.html
+en: ammonia
+da: ammoniak
+ar: الأمونيا
+
+in: game-book.html
+en: liquid
+da: væske
+ar: السائل
+
+in: game-book.html
+en: falls out
+da: falder ud
+ar: يسقط
+
+in: game-book.html
+en: the gas that did not
+da: den gas, der ikke
+ar: الغاز الذي لم
+
+in: game-book.html
+en: react goes round again
+da: reagerede, går rundt igen
+ar: يتفاعل يدور من جديد
+
+en: A threefold bond holds nitrogen together. An iron catalyst opens it at 400 to 450 °C. At this heat the balance does not favour ammonia, so the gas is pressed to 150 to 250 bar, and still only about 15% react in one pass. Ammonia is cooled out as a liquid, and the rest goes round again.
+da: En tredobbelt binding holder kvælstof sammen. En jernkatalysator åbner den ved 400 til 450 °C. Ved denne varme er ligevægten ikke til fordel for ammoniak, så gassen presses til 150 til 250 bar, og alligevel reagerer kun omkring 15% i ét gennemløb. Ammoniak køles ud som væske, og resten går rundt igen.
+ar: رابطة ثلاثية تمسك النيتروجين معًا. ومحفّز حديدي يفتحها عند 400 إلى 450 °C. وعند هذه الحرارة لا يميل الاتزان إلى الأمونيا، ولذلك يُضغط الغاز إلى 150 إلى 250 bar، ومع ذلك لا يتفاعل إلا نحو 15% في مرور واحد. وتُبرَّد الأمونيا فتخرج سائلًا، والباقي يدور من جديد.
+
+en: The best plants of today take their hydrogen from natural gas. All ammonia plants together give off 1.2% of the CO2 of mankind. With hydrogen from electrolysis this falls away.
+da: De bedste anlæg i dag tager deres brint fra naturgas. Alle ammoniakanlæg tilsammen afgiver 1.2% af menneskehedens CO2. Med brint fra elektrolyse falder dette væk.
+ar: أفضل محطات اليوم تأخذ هيدروجينها من الغاز الطبيعي. وكل محطات الأمونيا معًا تطلق 1.2% من CO2 البشرية. ومع هيدروجين من التحليل الكهربائي يزول هذا.
+
+en: N2 + 3 H2 ⇌ 2 NH3 ΔH = −91.8 kJ
+da: N2 + 3 H2 ⇌ 2 NH3   ΔH = −91.8 kJ
+ar: N2 + 3 H2 ⇌ 2 NH3   ΔH = −91.8 kJ
+
+en: Heat drives the balance to the left, pressure to the right.
+da: Varme driver ligevægten til venstre, tryk til højre.
+ar: الحرارة تدفع الاتزان إلى اليسار، والضغط إلى اليمين.
+
+en: If all came to rest at 200 bar, an ideal gas would hold 48% ammonia at 350 °C, 25% at 450 °C and 12% at 550 °C.
+da: Hvis alt faldt til ro ved 200 bar, ville en ideel gas rumme 48% ammoniak ved 350 °C, 25% ved 450 °C og 12% ved 550 °C.
+ar: لو استقرّ كل شيء عند 200 bar، لحوى غاز مثالي 48% أمونيا عند 350 °C، و25% عند 450 °C، و12% عند 550 °C.
+
+en: One unit of ammonia takes 1.15 units of hydrogen and 0.29 of power. It goes to the fields first, then to ships.
+da: Én enhed ammoniak tager 1.15 enheder brint og 0.29 strøm. Den går først til markerne, derefter til skibe.
+ar: وحدة واحدة من الأمونيا تأخذ 1.15 وحدة هيدروجين و0.29 من الكهرباء. وتذهب إلى الحقول أولًا، ثم إلى السفن.
+
+en: 1927 and 1928: electrolysers for ammonia with the water power of Norway (<1>Nel</1>).
+da: 1927 og 1928: elektrolysører til ammoniak med Norges vandkraft (<1>Nel</1>).
+ar: 1927 و1928: محلّلات كهربائية للأمونيا بطاقة النرويج المائية (<1>Nel</1>).
+
+en: C. Smith, A. K. Hill and L. Torrente-Murciano, Current and future role of Haber–Bosch ammonia, Energy & Environmental Science 13 (2020) 331–344
+da: C. Smith, A. K. Hill og L. Torrente-Murciano, Current and future role of Haber–Bosch ammonia, Energy & Environmental Science 13 (2020) 331–344
+ar: =
+
+en: An ammonia plant in Denmark, my model
+da: Et ammoniakanlæg i Danmark, min model
+ar: محطة أمونيا في الدنمارك، نموذجي
+
+en: Reaction equilibrium, my calculator
+da: Reaktionsligevægt, min beregner
+ar: اتزان التفاعلات، حاسبتي
+
+en: CO2 becomes a liquid fuel.
+da: CO2 bliver til et flydende brændstof.
+ar: CO2 يصير وقودًا سائلًا.
+
+in: game-book.html
+en: copper
+da: kobber-
+ar: محفّز
+
+in: game-book.html
+en: catalyst
+da: katalysator
+ar: نحاسي
+
+en: about 250 °C
+da: omkring 250 °C
+ar: نحو 250 °C
+
+en: mass in = mass out
+da: masse ind = masse ud
+ar: الكتلة الداخلة = الكتلة الخارجة
+
+en: Hydrogen takes one oxygen atom from CO2: methanol and water are left. A copper catalyst does this at about 250 °C and 50 to 100 bar. The water slows it down, and 30 to 45% of the CO2 react in one pass.
+da: Brint tager ét iltatom fra CO2: methanol og vand bliver tilbage. En kobberkatalysator gør dette ved omkring 250 °C og 50 til 100 bar. Vandet bremser det, og 30 til 45% af CO2'en reagerer i ét gennemløb.
+ar: الهيدروجين يأخذ ذرة أكسجين واحدة من CO2: فيبقى ميثانول وماء. ومحفّز نحاسي يفعل هذا عند نحو 250 °C و50 إلى 100 bar. والماء يبطّئه، و30 إلى 45% من CO2 يتفاعل في مرور واحد.
+
+en: Methanol is a liquid at room temperature. Ships can burn it, and fuel for planes can be made from it. The CO2 has to come from somewhere: from biogas, from wood smoke or from the air.
+da: Methanol er en væske ved stuetemperatur. Skibe kan brænde den, og brændstof til fly kan laves af den. CO2'en skal komme et sted fra: fra biogas, fra røg fra træ eller fra luften.
+ar: الميثانول سائل عند درجة حرارة الغرفة. السفن تستطيع أن تحرقه، ووقود للطائرات يمكن أن يُصنع منه. وCO2 لا بدّ أن يأتي من مكان ما: من الغاز الحيوي، أو من دخان الخشب، أو من الهواء.
+
+en: CO2 + 3 H2 → CH3OH + H2O ΔH = −49.3 kJ
+da: CO2 + 3 H2 → CH3OH + H2O   ΔH = −49.3 kJ
+ar: CO2 + 3 H2 → CH3OH + H2O   ΔH = −49.3 kJ
+
+en: All as gases at 25 °C.
+da: Alle som gasser ved 25 °C.
+ar: كلها غازات عند 25 °C.
+
+en: One tonne of methanol needs 44.01 / 32.04 = 1.37 tonnes of CO2 and 3 · 2.016 / 32.04 = 0.19 tonnes of hydrogen.
+da: Ét ton methanol kræver 44.01 / 32.04 = 1.37 ton CO2 og 3 · 2.016 / 32.04 = 0.19 ton brint.
+ar: طن واحد من الميثانول يحتاج إلى 44.01 / 32.04 = 1.37 طن من CO2 و3 · 2.016 / 32.04 = 0.19 طن من الهيدروجين.
+
+en: One unit of e-fuel takes 1.25 units of hydrogen and 0.29 of power. It goes to ships, planes and machines first, then to lorries and oil burners.
+da: Én enhed e-brændstof tager 1.25 enheder brint og 0.29 strøm. Det går først til skibe, fly og maskiner, derefter til lastbiler og oliefyr.
+ar: وحدة واحدة من الوقود الإلكتروني تأخذ 1.25 وحدة هيدروجين و0.29 من الكهرباء. ويذهب إلى السفن والطائرات والآلات أولًا، ثم إلى الشاحنات وحارقات النفط.
+
+en: 2012: a plant in Iceland makes 4,000 tonnes of methanol a year from CO2 and hydrogen (<1>Marlin et al. 2018</1>). 2025: Kassø (<2>European Energy</2>).
+da: 2012: et anlæg i Island laver 4,000 ton methanol om året af CO2 og brint (<1>Marlin m.fl. 2018</1>). 2025: Kassø (<2>European Energy</2>).
+ar: 2012: محطة في آيسلندا تصنع 4,000 طن من الميثانول في السنة من CO2 والهيدروجين (<1>Marlin et al. 2018</1>). 2025: كاسو (<2>European Energy</2>).
+
+en: V. Dieterich et al., Power-to-liquid via synthesis of methanol, DME or Fischer–Tropsch-fuels, Energy & Environmental Science 13 (2020) 3207–3252
+da: V. Dieterich m.fl., Power-to-liquid via synthesis of methanol, DME or Fischer–Tropsch-fuels, Energy & Environmental Science 13 (2020) 3207–3252
+ar: =
+
+en: An e-methanol plant in Denmark, my model
+da: Et e-methanolanlæg i Danmark, min model
+ar: محطة ميثانول إلكتروني في الدنمارك، نموذجي
+
+en: What a tonne costs, my calculator
+da: Hvad et ton koster, min beregner
+ar: كم يكلّف الطن، حاسبتي
+
+en: A flash of lightning, held in place, burns the air.
+da: Et lyn, holdt på plads, brænder luften.
+ar: وميض برق، مثبَّت في مكانه، يحرق الهواء.
+
+en: arc in the field of a magnet
+da: lysbue i feltet fra en magnet
+ar: قوس في مجال مغناطيس
+
+in: game-book.html
+en: copper electrodes
+da: kobberelektroder
+ar: أقطاب نحاسية
+
+in: game-book.html
+en: with water inside
+da: med vand indeni
+ar: في داخلها ماء
+
+in: game-book.html
+en: cooled
+da: kølet
+ar: يُبرَّد
+
+in: game-book.html
+en: in a flash
+da: på et øjeblik
+ar: في لمحة
+
+in: game-book.html
+en: nitric acid
+da: salpetersyre
+ar: حمض النيتريك
+
+in: game-book.html
+en: tower
+da: tårn
+ar: البرج
+
+en: Air is nitrogen and oxygen. In an electric arc a little of both joins to nitrogen oxide, NO. In 1903 Birkeland and Eyde spread the arc between the poles of a strong magnet and drew air through it. The gas held 1 to 2% NO.
+da: Luft er kvælstof og ilt. I en elektrisk lysbue forbinder lidt af begge sig til kvælstofoxid, NO. I 1903 bredte Birkeland og Eyde lysbuen ud mellem polerne på en stærk magnet og trak luft igennem den. Gassen indeholdt 1 til 2% NO.
+ar: الهواء نيتروجين وأكسجين. وفي قوس كهربائي يتّحد قليل من كليهما فيصير أكسيد النيتروجين، NO. وفي 1903 بسط Birkeland وEyde القوس بين قطبي مغناطيس قوي وسحبا الهواء عبره. وكان الغاز يحوي 1 إلى 2% NO.
+
+en: Left hot, the NO falls apart again. So the gas is cooled to 800 to 1,000 °C in a flash. In tall towers water takes the oxide up as nitric acid, and this becomes fertiliser. Air, water and power are enough, but it takes four to five times the power that ammonia from electrolysis needs.
+da: Forbliver NO varmt, falder det fra hinanden igen. Så gassen køles til 800 til 1,000 °C på et øjeblik. I høje tårne optager vand oxidet som salpetersyre, og den bliver til gødning. Luft, vand og strøm er nok, men det kræver fire til fem gange den strøm, som ammoniak fra elektrolyse behøver.
+ar: إذا تُرك NO ساخنًا تفكّك من جديد. ولذلك يُبرَّد الغاز إلى 800 إلى 1,000 °C في لمحة. وفي أبراج عالية يأخذ الماء الأكسيد حمضَ نيتريك، وهذا يصير سمادًا. والهواء والماء والكهرباء تكفي، لكنه يحتاج إلى أربعة إلى خمسة أمثال الكهرباء التي تحتاج إليها الأمونيا من التحليل الكهربائي.
+
+en: N2 + O2 ⇌ 2 NO ΔH = +182.5 kJ
+da: N2 + O2 ⇌ 2 NO   ΔH = +182.5 kJ
+ar: N2 + O2 ⇌ 2 NO   ΔH = +182.5 kJ
+
+en: Heat drives the balance to the right. If air came to rest at 2,000 K, it would hold 0.8% NO, at 3,000 K 4.1%.
+da: Varme driver ligevægten til højre. Hvis luft faldt til ro ved 2,000 K, ville den rumme 0.8% NO, ved 3,000 K 4.1%.
+ar: الحرارة تدفع الاتزان إلى اليمين. ولو استقرّ الهواء عند 2,000 K، لحوى 0.8% NO، وعند 3,000 K 4.1%.
+
+en: The bond itself takes 91.3 kJ for each mol of NO. That is 91.3 / 14.007 / 3.6 = 1.8 kWh for one kg of nitrogen. The old furnaces took 2.4 to 3.1 MJ, or 48 to 61 kWh. The best arc of today takes 1.8 MJ, or 36 kWh.
+da: Selve bindingen tager 91.3 kJ for hvert mol NO. Det er 91.3 / 14.007 / 3.6 = 1.8 kWh for ét kg kvælstof. De gamle ovne tog 2.4 til 3.1 MJ, eller 48 til 61 kWh. Den bedste lysbue i dag tager 1.8 MJ, eller 36 kWh.
+ar: الرابطة نفسها تأخذ 91.3 kJ لكل مول من NO. وهذا 91.3 / 14.007 / 3.6 = 1.8 kWh لكل kg واحد من النيتروجين. والأفران القديمة أخذت 2.4 إلى 3.1 MJ، أو 48 إلى 61 kWh. وأفضل قوس اليوم يأخذ 1.8 MJ، أو 36 kWh.
+
+en: One kilogram of nitrogen takes 61 kWh until the 1910s, 48 from the 1920s and 36 from the 2020s on. The fields take it before ammonia, and Denmark buys less fertiliser from abroad.
+da: Ét kilogram kvælstof tager 61 kWh indtil 1910'erne, 48 fra 1920'erne og 36 fra 2020'erne og frem. Markerne tager det før ammoniak, og Danmark køber mindre gødning fra udlandet.
+ar: كيلوغرام واحد من النيتروجين يأخذ 61 kWh حتى عقد 1910، و48 من عقد 1920، و36 من عقد 2020 فصاعدًا. والحقول تأخذه قبل الأمونيا، والدنمارك تشتري سمادًا أقل من الخارج.
+
+en: 1905: Norsk Hydro begins to make saltpetre from air with electric arcs (<1>Store norske leksikon</1>). {d1}: it is shown at the agricultural exhibition in Odense (<2>Hydro</2>).
+da: 1905: Norsk Hydro begynder at lave salpeter af luft med elektriske lysbuer (<1>Store norske leksikon</1>). {d1}: det vises på landbrugsudstillingen i Odense (<2>Hydro</2>).
+ar: 1905: Norsk Hydro تبدأ بصنع ملح البارود من الهواء بأقواس كهربائية (<1>Store norske leksikon</1>). {d1}: يُعرض في المعرض الزراعي في أودنسه (<2>Hydro</2>).
+
+en: K. H. R. Rouwenhorst et al., From the Birkeland–Eyde process towards energy-efficient plasma-based NO<1>x</1> synthesis, Energy & Environmental Science 14 (2021) 2520–2534
+da: K. H. R. Rouwenhorst m.fl., From the Birkeland–Eyde process towards energy-efficient plasma-based NO<1>x</1> synthesis, Energy & Environmental Science 14 (2021) 2520–2534
+ar: =
+
+en: I. Tsonev et al., Nitrogen fixation by an arc plasma at elevated pressure, ACS Sustainable Chemistry & Engineering 11 (2023) 1888–1897
+da: I. Tsonev m.fl., Nitrogen fixation by an arc plasma at elevated pressure, ACS Sustainable Chemistry & Engineering 11 (2023) 1888–1897
+ar: =
+
+en: Take the hydrogen and keep the carbon as a powder.
+da: Tag brinten, og behold kulstoffet som et pulver.
+ar: خذ الهيدروجين وأبقِ الكربون مسحوقًا.
+
+in: game-book.html
+en: electric arc
+da: elektrisk lysbue
+ar: قوس كهربائي
+
+en: methane, CH₄
+da: methan, CH₄
+ar: الميثان، CH₄
+
+in: game-book.html
+en: up to
+da: op til
+ar: حتى
+
+en: hydrogen, H₂
+da: brint, H₂
+ar: الهيدروجين، H₂
+
+in: game-book.html
+en: solid carbon
+da: fast kulstof
+ar: كربون صلب
+
+in: game-book.html
+en: filter
+da: filter
+ar: المرشّح
+
+in: game-book.html
+en: no oxygen,
+da: ingen ilt,
+ar: لا أكسجين،
+
+en: no CO₂
+da: ingen CO₂
+ar: لا CO₂
+
+en: In a jet of plasma methane falls apart into hydrogen and solid carbon. No oxygen is there, so no CO2 forms. The jet is hydrogen that an electric arc heats up to 2,900 °C. The gas leaves with 1,500 °C and is cooled at once, and filters hold back the black powder.
+da: I en stråle af plasma falder methan fra hinanden til brint og fast kulstof. Der er ingen ilt, så der dannes ingen CO2. Strålen er brint, som en elektrisk lysbue opvarmer til op til 2,900 °C. Gassen går ud med 1,500 °C og køles straks, og filtre holder det sorte pulver tilbage.
+ar: في نفث من البلازما يتفكك الميثان إلى هيدروجين وكربون صلب. ولا أكسجين هناك، فلا يتكوّن CO2. والنفث هيدروجين يسخّنه قوس كهربائي حتى 2,900 °C. والغاز يخرج بـ 1,500 °C ويُبرَّد في الحال، ومرشّحات تحجز المسحوق الأسود.
+
+en: With methane from waste the carbon comes out of the air, by way of the plants. For gas from food waste Diab and others find that each kilogram of hydrogen takes 5.2 kg of CO2 away. For natural gas they find that it still causes 0.9 kg.
+da: Med methan fra affald kommer kulstoffet ud af luften, ad vejen gennem planterne. For gas fra madaffald finder Diab m.fl., at hvert kilogram brint fjerner 5.2 kg CO2. For naturgas finder de, at det stadig forårsager 0.9 kg.
+ar: مع ميثان من النفايات يخرج الكربون من الهواء، عن طريق النباتات. ولغاز من نفايات الطعام يجد Diab وآخرون أن كل كيلوغرام من الهيدروجين يزيل 5.2 kg من CO2. وللغاز الطبيعي يجدون أنه ما زال يسبّب 0.9 kg.
+
+en: CH4 → C + 2 H2 ΔH = +74.6 kJ
+da: CH4 → C + 2 H2   ΔH = +74.6 kJ
+ar: CH4 → C + 2 H2   ΔH = +74.6 kJ
+
+en: For one mol of hydrogen this is 37 kJ. Steam needs 242 kJ to give up one mol of hydrogen.
+da: For ét mol brint er dette 37 kJ. Damp kræver 242 kJ for at afgive ét mol brint.
+ar: لمول واحد من الهيدروجين هذا 37 kJ. والبخار يحتاج إلى 242 kJ ليعطي مولًا واحدًا من الهيدروجين.
+
+en: One kg of hydrogen is 496 mol: 496 · 37.3 kJ = 5.1 kWh. The plant in the study of NETL takes 27 kWh, because the gas has to be made so hot. The electrolysers of the 2020s in this game take 57 kWh.
+da: Ét kg brint er 496 mol: 496 · 37.3 kJ = 5.1 kWh. Anlægget i NETL's studie tager 27 kWh, fordi gassen skal gøres så varm. Elektrolysørerne fra 2020'erne i dette spil tager 57 kWh.
+ar: kg واحد من الهيدروجين هو 496 مول: 496 · 37.3 kJ = 5.1 kWh. والمحطة في دراسة NETL تأخذ 27 kWh، لأن الغاز يجب أن يُجعل ساخنًا إلى هذا الحد. والمحلّلات الكهربائية من عقد 2020 في هذه اللعبة تأخذ 57 kWh.
+
+en: One unit of methane gives 0.50 units of hydrogen and takes 0.41 of power. These plants run on the biogas of your country. Their carbon stays solid: 193 g of CO2 for each kWh of methane never reach the air.
+da: Én enhed methan giver 0.50 enheder brint og tager 0.41 strøm. Disse anlæg kører på dit lands biogas. Deres kulstof forbliver fast: 193 g CO2 for hver kWh methan når aldrig luften.
+ar: وحدة واحدة من الميثان تعطي 0.50 وحدة هيدروجين وتأخذ 0.41 من الكهرباء. وهذه المحطات تعمل بالغاز الحيوي لبلدك. وكربونها يبقى صلبًا: 193 g من CO2 لكل kWh من الميثان لا تبلغ الهواء أبدًا.
+
+en: 1999: a plant in Canada makes carbon black and hydrogen from natural gas with plasma. 2020: a larger one opens in Nebraska (<1>Monolith, for the US Department of Energy</1>).
+da: 1999: et anlæg i Canada laver kønrøg og brint af naturgas med plasma. 2020: et større åbner i Nebraska (<1>Monolith, for US Department of Energy</1>).
+ar: 1999: محطة في كندا تصنع أسود الكربون والهيدروجين من الغاز الطبيعي بالبلازما. 2020: محطة أكبر تفتح في Nebraska (<1>Monolith، لـ US Department of Energy</1>).
+
+en: S. McNaul et al., H2 production via plasma pyrolysis of natural gas, National Energy Technology Laboratory (2026)
+da: S. McNaul m.fl., H2 production via plasma pyrolysis of natural gas, National Energy Technology Laboratory (2026)
+ar: =
+
+en: J. Diab et al., Why turquoise hydrogen will be a game changer for the energy transition, International Journal of Hydrogen Energy 47 (2022) 25831–25848
+da: J. Diab m.fl., Why turquoise hydrogen will be a game changer for the energy transition, International Journal of Hydrogen Energy 47 (2022) 25831–25848
+ar: =
+
+en: Fast electrons break CO2 apart.
+da: Hurtige elektroner bryder CO2 fra hinanden.
+ar: إلكترونات سريعة تفكّك CO2.
+
+in: game-book.html
+en: ½ O₂
+da: =
+ar: =
+
+in: game-book.html
+en: high
+da: høj
+ar: عالٍ
+
+in: game-book.html
+en: volts
+da: spænding
+ar: جهد
+
+in: game-book.html
+en: electrode
+da: elektrode
+ar: قطب
+
+in: game-book.html
+en: the arc climbs
+da: lysbuen klatrer
+ar: القوس يتسلّق
+
+en: In an electric discharge light electrons pick up energy and hit the molecules. They are far hotter than the gas. Hit after hit makes CO2 swing until a bond breaks. This way needs about 5.5 electronvolts, a single strong hit more than 7.
+da: I en elektrisk udladning optager lette elektroner energi og rammer molekylerne. De er langt varmere end gassen. Stød efter stød får CO2 til at svinge, indtil en binding brydes. Denne vej kræver omkring 5.5 elektronvolt, et enkelt stærkt stød mere end 7.
+ar: في تفريغ كهربائي تلتقط الإلكترونات الخفيفة طاقة وتصدم الجزيئات. وهي أسخن من الغاز بكثير. وصدمة بعد صدمة تجعل CO2 يهتز حتى تنكسر رابطة. وهذا الطريق يحتاج إلى نحو 5.5 إلكترون فولت، وصدمة قوية واحدة إلى أكثر من 7.
+
+en: In the 1980s laboratories reported that 90% of the power ended in the CO. Nobody could repeat it. The best reactors near the pressure of the air reach about 30% today. A plasma can be switched on and off at once, so it could follow the wind. My own research works on such reactors.
+da: I 1980'erne rapporterede laboratorier, at 90% af strømmen endte i CO. Ingen kunne gentage det. De bedste reaktorer nær luftens tryk når omkring 30% i dag. Et plasma kan tændes og slukkes på et øjeblik, så det kunne følge vinden. Min egen forskning arbejder med sådanne reaktorer.
+ar: في عقد 1980 أفادت مختبرات بأن 90% من الكهرباء انتهت في CO. ولم يستطع أحد أن يكرر ذلك. وأفضل المفاعلات قرب ضغط الهواء تبلغ نحو 30% اليوم. والبلازما يمكن تشغيلها وإطفاؤها في الحال، ولذلك يمكنها أن تتبع الرياح. وبحثي أنا يعمل على مثل هذه المفاعلات.
+
+en: CO2 → CO + ½ O2 ΔH = +283 kJ
+da: CO2 → CO + ½ O2   ΔH = +283 kJ
+ar: CO2 → CO + ½ O2   ΔH = +283 kJ
+
+en: <1>X</1> share of the CO2 that is split, SEI energy that the gas has taken up for each mol
+da: <1>X</1> andel af CO2'en, der spaltes, SEI energi, som gassen har optaget for hvert mol
+ar: <1>X</1> حصة CO2 التي تُشطر، SEI الطاقة التي أخذها الغاز لكل مول
+
+en: If 10% are split with one electronvolt for each molecule, that is 96.5 kJ/mol, η = 0.10 · 283 / 96.5 = 29%.
+da: Hvis 10% spaltes med én elektronvolt for hvert molekyle, det er 96.5 kJ/mol, er η = 0.10 · 283 / 96.5 = 29%.
+ar: إذا شُطر 10% بإلكترون فولت واحد لكل جزيء، وهذا 96.5 kJ/mol، فإن η = 0.10 · 283 / 96.5 = 29%.
+
+en: With CO a fuel plant needs one third less hydrogen. In the 2020s 27% of the power end in the CO, in the 2040s 43%. Electrolysis makes the hydrogen that is saved with less power. Splitting CO2 would draw level at 67% and 77%.
+da: Med CO behøver et brændstofanlæg en tredjedel mindre brint. I 2020'erne ender 27% af strømmen i CO, i 2040'erne 43%. Elektrolyse laver den brint, der spares, med mindre strøm. Spaltning af CO2 ville komme på højde ved 67% og 77%.
+ar: مع CO تحتاج محطة وقود إلى ثلث أقل من الهيدروجين. في عقد 2020 ينتهي 27% من الكهرباء في CO، وفي عقد 2040 تكون 43%. والتحليل الكهربائي يصنع الهيدروجين الموفَّر بكهرباء أقل. وشطر CO2 كان سيتعادل معه عند 67% و77%.
+
+en: 1980s: laboratories report that 90% of the power of a plasma ends in the CO. Nobody has repeated it since (<1>Shen et al. 2026</1>). {d1}: the first trial at a steelworks, in Gent (<2>Mitsubishi Heavy Industries</2>).
+da: 1980'erne: laboratorier rapporterer, at 90% af strømmen i et plasma ender i CO. Ingen har gentaget det siden (<1>Shen m.fl. 2026</1>). {d1}: det første forsøg på et stålværk, i Gent (<2>Mitsubishi Heavy Industries</2>).
+ar: عقد 1980: مختبرات تفيد بأن 90% من كهرباء بلازما تنتهي في CO. ولم يكرر أحد ذلك منذئذ (<1>Shen et al. 2026</1>). {d1}: أول تجربة في مصنع للصلب، في Gent (<2>Mitsubishi Heavy Industries</2>).
+
+en: R. Snoeckx and A. Bogaerts, Plasma technology, a novel solution for CO2 conversion?, Chemical Society Reviews 46 (2017) 5805–5863
+da: R. Snoeckx og A. Bogaerts, Plasma technology, a novel solution for CO2 conversion?, Chemical Society Reviews 46 (2017) 5805–5863
+ar: =
+
+en: J. Shen et al., arXiv 2608.13214 (2026), on the record of the 1980s
+da: J. Shen m.fl., arXiv 2608.13214 (2026), om rekorden fra 1980'erne
+ar: J. Shen et al., arXiv 2608.13214 (2026)، عن الرقم القياسي لعقد 1980
+
+en: G. J. van Rooij et al., Taming microwave plasma to beat thermodynamics in CO2 dissociation, Faraday Discussions 183 (2015) 233–248
+da: G. J. van Rooij m.fl., Taming microwave plasma to beat thermodynamics in CO2 dissociation, Faraday Discussions 183 (2015) 233–248
+ar: =
+
+en: R. J. Detz and B. van der Zwaan, Cost projections for microwave plasma CO production using renewable energy, Journal of Energy Chemistry 71 (2022) 507–513
+da: R. J. Detz og B. van der Zwaan, Cost projections for microwave plasma CO production using renewable energy, Journal of Energy Chemistry 71 (2022) 507–513
+ar: =
+
+en: Gliding arc in CO2, my calculator
+da: Glidende lysbue i CO2, min beregner
+ar: القوس المنزلق في CO2، حاسبتي
+
+en: Microwave plasma, my calculator
+da: Mikrobølgeplasma, min beregner
+ar: بلازما الميكروويف، حاسبتي
+
+en: My microwave plasma reactor
+da: Min mikrobølgeplasmareaktor
+ar: مفاعلي لبلازما الميكروويف
+
+en: What an electron does in a plasma
+da: Hvad en elektron gør i et plasma
+ar: ما يفعله الإلكترون في البلازما
+
+en: Fetching back what is already in the air.
+da: At hente det tilbage, der allerede er i luften.
+ar: استرجاع ما هو في الهواء من قبل.
+
+en: less CO₂
+da: mindre CO₂
+ar: ‏CO₂ أقل
+
+en: 1. air passes
+da: 1. luft passerer
+ar: 1. الهواء يمرّ
+
+in: game-book.html
+en: the filter fills
+da: filteret fyldes
+ar: المرشّح يمتلئ
+
+en: 2. closed and warmed
+da: 2. lukket og opvarmet
+ar: 2. يُغلق ويُدفَّأ
+
+in: game-book.html
+en: the filter lets go
+da: filteret slipper
+ar: المرشّح يُفلت
+
+en: Only about 4 of 10,000 molecules of the air are CO2. Fans blow the air through a filter that binds it. When the filter is full, it is closed and warmed, and pure CO2 comes out.
+da: Kun omkring 4 af 10,000 molekyler i luften er CO2. Ventilatorer blæser luften gennem et filter, der binder den. Når filteret er fuldt, lukkes og opvarmes det, og ren CO2 kommer ud.
+ar: نحو 4 فقط من كل 10,000 جزيء في الهواء هي CO2. ومراوح تنفخ الهواء عبر مرشّح يربطه. وحين يمتلئ المرشّح، يُغلق ويُدفَّأ، ويخرج CO2 نقي.
+
+en: The least work is small, about 20 kJ for each mol. Real separations reach 5 to 40% of the ideal, and for so thin a gas House and others expect less than 5%: more than 400 kJ.
+da: Det mindste arbejde er lille, omkring 20 kJ for hvert mol. Virkelige separationer når 5 til 40% af det ideelle, og for så tynd en gas forventer House m.fl. mindre end 5%: mere end 400 kJ.
+ar: أقل شغل صغير، نحو 20 kJ لكل مول. وعمليات الفصل الحقيقية تبلغ 5 إلى 40% من المثالي، ولغاز بهذه الرقّة يتوقع House وآخرون أقل من 5%: أكثر من 400 kJ.
+
+en: <1>w</1> work for each mol of CO2 when little of it is taken, <2>x</2> share of CO2 in the air
+da: <1>w</1> arbejde for hvert mol CO2, når kun lidt af den tages, <2>x</2> andel af CO2 i luften
+ar: <1>w</1> الشغل لكل مول من CO2 حين يؤخذ القليل منه، <2>x</2> حصة CO2 في الهواء
+
+en: With x = 0.0004 at 25 °C: 8.314 · 298 · ln(2,500) = 19.4 kJ/mol, or 122 kWh for each tonne.
+da: Med x = 0.0004 ved 25 °C: 8.314 · 298 · ln(2,500) = 19.4 kJ/mol, eller 122 kWh for hvert ton.
+ar: مع x = 0.0004 عند 25 °C: 8.314 · 298 · ln(2,500) = 19.4 kJ/mol، أو 122 kWh لكل طن.
+
+en: A plant of the 2020s needs 1,058 kWh of power for each tonne, with heat pumps for the heat. The CO2 goes to e-fuels or into the ground.
+da: Et anlæg fra 2020'erne kræver 1,058 kWh strøm for hvert ton, med varmepumper til varmen. CO2'en går til e-brændstoffer eller ned i jorden.
+ar: محطة من عقد 2020 تحتاج إلى 1,058 kWh من الكهرباء لكل طن، مع مضخات حرارية للحرارة. وCO2 يذهب إلى الوقود الإلكتروني أو إلى باطن الأرض.
+
+en: 2017: the plant in Hinwil, Switzerland, takes CO2 from the air (<1>Climeworks</1>).
+da: 2017: anlægget i Hinwil i Schweiz tager CO2 fra luften (<1>Climeworks</1>).
+ar: 2017: المحطة في Hinwil، سويسرا، تأخذ CO2 من الهواء (<1>Climeworks</1>).
+
+en: K. Z. House et al., Economic and energetic analysis of capturing CO2 from ambient air, PNAS 108 (2011) 20428–20433
+da: K. Z. House m.fl., Economic and energetic analysis of capturing CO2 from ambient air, PNAS 108 (2011) 20428–20433
+ar: =
+
+en: Back into the ground.
+da: Tilbage i jorden.
+ar: عودة إلى باطن الأرض.
+
+en: dense CO₂
+da: tæt CO₂
+ar: ‏CO₂ كثيف
+
+in: game-book.html
+en: clay rock, tight
+da: lersten, tæt
+ar: صخر طيني، كتيم
+
+en: deeper than 800 m
+da: dybere end 800 m
+ar: أعمق من 800 m
+
+en: CO2 is pressed into porous rock deeper than 800 m. The pressure there makes it dense, 50 to 80% as dense as water. Tight rock above holds it. With time it dissolves in the salty water, and over millions of years it can turn to stone.
+da: CO2 presses ned i porøs klippe dybere end 800 m. Trykket der gør den tæt, 50 til 80% så tæt som vand. Tæt klippe ovenover holder den. Med tiden opløses den i det salte vand, og over millioner af år kan den blive til sten.
+ar: يُضغط CO2 في صخر مسامي أعمق من 800 m. والضغط هناك يجعله كثيفًا، بكثافة 50 إلى 80% من كثافة الماء. وصخر كتيم فوقه يمسكه. ومع الوقت يذوب في الماء المالح، وعلى مدى ملايين السنين يمكن أن يتحول إلى حجر.
+
+en: The IPCC finds it likely that well chosen stores keep more than 99% over 1,000 years.
+da: IPCC finder det sandsynligt, at velvalgte lagre beholder mere end 99% over 1,000 år.
+ar: IPCC تجد من المرجّح أن المخازن المختارة جيدًا تحتفظ بأكثر من 99% على مدى 1,000 سنة.
+
+en: <1>p</1> pressure of the water in the rock at the depth <2>z</2>, <3>ρ</3> density of water, <4>g</4> = 9.81 m/s²
+da: <1>p</1> vandets tryk i klippen i dybden <2>z</2>, <3>ρ</3> vands densitet, <4>g</4> = 9.81 m/s²
+ar: <1>p</1> ضغط الماء في الصخر عند العمق <2>z</2>، <3>ρ</3> كثافة الماء، <4>g</4> = 9.81 m/s²
+
+en: At 800 m the pressure is 1,000 · 9.81 · 800 = 78 bar. Above 73.8 bar and 31 °C CO2 is neither gas nor liquid: it fills the pores like a gas and is dense like a liquid.
+da: I 800 m er trykket 1,000 · 9.81 · 800 = 78 bar. Over 73.8 bar og 31 °C er CO2 hverken gas eller væske: den fylder porerne som en gas og er tæt som en væske.
+ar: عند 800 m يكون الضغط 1,000 · 9.81 · 800 = 78 bar. وفوق 73.8 bar و31 °C لا يكون CO2 غازًا ولا سائلًا: يملأ المسام مثل غاز وهو كثيف مثل سائل.
+
+en: The world can store 5 billion tonnes a year from plants and 5 billion from the air, shared equally among all people. In the 2040s this is 0.53 tonnes for each person and each of the two ways.
+da: Verden kan lagre 5 milliarder ton om året fra planter og 5 milliarder fra luften, delt ligeligt mellem alle mennesker. I 2040'erne er det 0.53 ton for hver person og for hver af de to veje.
+ar: العالم يستطيع أن يخزّن 5 مليارات طن في السنة من النباتات و5 مليارات من الهواء، مقسومة بالتساوي بين كل الناس. وفي عقد 2040 هذا 0.53 طن لكل شخص ولكل من الطريقين.
+
+en: IPCC, Carbon dioxide capture and storage, technical summary (2005)
+da: =
+ar: =
+
+en: S. Fuss et al., Negative emissions, part 2, Environmental Research Letters 13 (2018) 063002
+da: S. Fuss m.fl., Negative emissions, part 2, Environmental Research Letters 13 (2018) 063002
+ar: =
+
+en: Equations of state of my gas compression tool
+da: Tilstandsligninger i mit værktøj til gaskompression
+ar: معادلات الحالة في أداتي لضغط الغازات
+
+en: A magnet pushes a wire that carries current.
+da: En magnet skubber til en ledning, der fører strøm.
+ar: مغناطيس يدفع سلكًا يحمل تيارًا.
+
+en: field B
+da: felt B
+ar: المجال B
+
+in: game-book.html
+en: force
+da: kraft
+ar: القوة
+
+en: current in on the left, out on the right
+da: strøm ind til venstre, ud til højre
+ar: التيار يدخل من اليسار ويخرج من اليمين
+
+en: Wound into a coil, the push becomes a turn. Nothing burns, so almost all of the energy becomes work. The motor of an electric car reached more than 97%, together with its electronics more than 96%.
+da: Viklet til en spole bliver skubbet til en drejning. Intet brænder, så næsten al energien bliver til arbejde. Motoren i en elbil nåede mere end 97%, sammen med sin elektronik mere end 96%.
+ar: وبلفّه في ملفّ يصير الدفع دورانًا. ولا شيء يحترق، ولذلك تصير الطاقة كلها تقريبًا شغلًا. ومحرك سيارة كهربائية بلغ أكثر من 97%، ومع إلكترونياته أكثر من 96%.
+
+en: The same machine also works the other way round: turn its shaft, and it gives current. Then it is a generator.
+da: Den samme maskine virker også den anden vej rundt: drej dens aksel, og den giver strøm. Så er den en generator.
+ar: الآلة نفسها تعمل أيضًا بالعكس: أدِر محورها فتعطي تيارًا. وعندئذ هي مولّد.
+
+en: <1>F</1> force on a wire of length <2>l</2>, <3>B</3> magnetic field, <4>I</4> current. <5>P</5> power, <6>M</6> torque, <7>ω</7> angular speed.
+da: <1>F</1> kraft på en ledning med længden <2>l</2>, <3>B</3> magnetfelt, <4>I</4> strøm. <5>P</5> effekt, <6>M</6> drejningsmoment, <7>ω</7> vinkelhastighed.
+ar: <1>F</1> القوة على سلك طوله <2>l</2>، <3>B</3> المجال المغناطيسي، <4>I</4> التيار. <5>P</5> القدرة، <6>M</6> عزم الدوران، <7>ω</7> السرعة الزاوية.
+
+en: 80 kW at 7,000 turns a minute: M = 80,000 / (2π · 7,000 / 60) = 109 N m.
+da: 80 kW ved 7,000 omdrejninger i minuttet: M = 80,000 / (2π · 7,000 / 60) = 109 N m.
+ar: 80 kW عند 7,000 دورة في الدقيقة: M = 80,000 / (2π · 7,000 / 60) = 109 N m.
+
+en: Electric motors take over the work of farms and factories. The heat for factories is a choice of its own: coal, oil, gas, wood or power.
+da: Elmotorer overtager arbejdet på gårde og fabrikker. Varmen til fabrikker er et valg for sig: kul, olie, gas, træ eller strøm.
+ar: المحركات الكهربائية تتولى عمل المزارع والمصانع. وحرارة المصانع اختيار قائم بذاته: فحم أو نفط أو غاز أو خشب أو كهرباء.
+
+en: 1834: Moritz Jacobi builds the first real rotating electric motor. In 1838 one moves a boat on the Neva (<1>KIT</1>). {d1}: Denmark lowers the tax on power for electric boilers in district heating (<2>Ingeniøren</2>).
+da: 1834: Moritz Jacobi bygger den første virkelige roterende elmotor. I 1838 driver en af dem en båd på Neva (<1>KIT</1>). {d1}: Danmark sænker afgiften på strøm til elkedler i fjernvarmen (<2>Ingeniøren</2>).
+ar: 1834: Moritz Jacobi يبني أول محرك كهربائي دوّار حقيقي. وفي 1838 يحرّك واحدٌ قاربًا على نيفا (<1>KIT</1>). {d1}: الدنمارك تخفض الضريبة على الكهرباء للغلايات الكهربائية في تدفئة المناطق (<2>Ingeniøren</2>).
+
+en: Benchmarking state-of-the-art technologies, Oak Ridge National Laboratory (2013)
+da: =
+ar: =
+
+en: Squeeze, burn, push.
+da: Pres, brænd, skub.
+ar: اضغط، أحرِق، ادفع.
+
+in: game-book.html
+en: before
+da: før
+ar: قبل
+
+in: game-book.html
+en: after
+da: efter
+ar: بعد
+
+in: game-book.html
+en: the crank
+da: krumtappen
+ar: المرفق
+
+in: game-book.html
+en: turns half round
+da: drejer en halv omgang
+ar: يدور نصف دورة
+
+en: The piston squeezes the air before the fuel burns. The more it squeezes, the further the hot gas can expand, and the more of the heat becomes work.
+da: Stemplet presser luften sammen, før brændstoffet brænder. Jo mere det presser, desto længere kan den varme gas udvide sig, og desto mere af varmen bliver til arbejde.
+ar: المكبس يضغط الهواء قبل أن يحترق الوقود. وكلما ضغط أكثر، استطاع الغاز الساخن أن يتمدد أبعد، وصار أكثر من الحرارة شغلًا.
+
+en: The engine of Benz of 1886 turned less than 5% into work, petrol engines of the 1950s about 30%. On the road 12 to 30% reach the wheels.
+da: Benz' motor fra 1886 gjorde mindre end 5% til arbejde, benzinmotorer fra 1950'erne omkring 30%. På vejen når 12 til 30% hjulene.
+ar: محرك Benz من عام 1886 حوّل أقل من 5% إلى شغل، ومحركات البنزين في عقد 1950 نحو 30%. وعلى الطريق يصل 12 إلى 30% إلى العجلات.
+
+en: <1>r</1> = V₁/V₂ how far the piston squeezes, <2>γ</2> = 1.4 for air: the ideal Otto engine
+da: <1>r</1> = V₁/V₂ hvor meget stemplet presser sammen, <2>γ</2> = 1.4 for luft: den ideelle Otto-motor
+ar: <1>r</1> = V₁/V₂ مقدار ما يضغطه المكبس، <2>γ</2> = 1.4 للهواء: محرك Otto المثالي
+
+en: With r = 10: 1 − 10<1>−0.4</1> = 60%. A real engine loses heat to its walls, and it has friction.
+da: Med r = 10: 1 − 10<1>−0.4</1> = 60%. En virkelig motor mister varme til sine vægge, og den har friktion.
+ar: مع r = 10: 1 − 10<1>−0.4</1> = 60%. والمحرك الحقيقي يخسر حرارة إلى جدرانه، وفيه احتكاك.
+
+en: A petrol car brings 21.5% of its fuel to the wheels, a diesel lorry of the 2010s 32%.
+da: En benzinbil bringer 21.5% af sit brændstof til hjulene, en diesellastbil fra 2010'erne 32%.
+ar: سيارة بنزين توصل 21.5% من وقودها إلى العجلات، وشاحنة ديزل من عقد 2010 توصل 32%.
+
+en: 1888: the first car is built in Copenhagen. 1939: Denmark has 109,000 private cars (<1>Aalborg University</1>).
+da: 1888: den første bil bygges i København. 1939: Danmark har 109,000 privatbiler (<1>Aalborg Universitet</1>).
+ar: 1888: أول سيارة تُبنى في كوبنهاغن. 1939: في الدنمارك 109,000 سيارة خاصة (<1>جامعة ألبورغ</1>).
+
+en: The ideal Otto cycle, course notes of MIT
+da: The ideal Otto cycle, kursusnoter fra MIT
+ar: The ideal Otto cycle، ملاحظات مقرر في MIT
+
+en: All-electric vehicles, US Department of Energy and EPA
+da: All-electric vehicles, US Department of Energy og EPA
+ar: =
+
+en: About three times as far with the same energy.
+da: Omkring tre gange så langt med den samme energi.
+ar: نحو ثلاثة أمثال المسافة بالطاقة نفسها.
+
+in: game-book.html
+en: electric car, power from the grid
+da: elbil, strøm fra elnettet
+ar: سيارة كهربائية، كهرباء من الشبكة
+
+en: 77% to the wheels
+da: 77% til hjulene
+ar: 77% إلى العجلات
+
+in: game-book.html
+en: lost
+da: tabt
+ar: مفقود
+
+in: game-book.html
+en: petrol car, fuel from the tank
+da: benzinbil, brændstof fra tanken
+ar: سيارة بنزين، وقود من الخزان
+
+en: heat, 70 to 88%
+da: varme, 70 til 88%
+ar: حرارة، 70 إلى 88%
+
+en: 12 to 30%
+da: 12 til 30%
+ar: 12 إلى 30%
+
+in: game-book.html
+en: to the wheels
+da: til hjulene
+ar: إلى العجلات
+
+en: Of the power from the grid more than 77% reach the wheels. Of the fuel of a petrol car it is 12 to 30%.
+da: Af strømmen fra elnettet når mere end 77% hjulene. Af brændstoffet i en benzinbil er det 12 til 30%.
+ar: من كهرباء الشبكة يصل أكثر من 77% إلى العجلات. ومن وقود سيارة بنزين 12 إلى 30%.
+
+en: What moves a car is the same in both: the tyres have to roll and the air has to be pushed aside. The air grows with the square of the speed.
+da: Det, der flytter en bil, er det samme i begge: dækkene skal rulle, og luften skal skubbes til side. Luften vokser med kvadratet på hastigheden.
+ar: ما يحرّك السيارة واحد في الحالتين: الإطارات يجب أن تتدحرج والهواء يجب أن يُدفع جانبًا. والهواء ينمو مع مربع السرعة.
+
+en: <1>C</1> rolling resistance, <2>m</2> mass, <3>ρ</3> density of the air, <4>c</4><5>w</5><6>A</6> drag area, <7>v</7> speed
+da: <1>C</1> rullemodstand, <2>m</2> masse, <3>ρ</3> luftens densitet, <4>c</4><5>w</5><6>A</6> luftmodstandsareal, <7>v</7> hastighed
+ar: <1>C</1> مقاومة التدحرج، <2>m</2> الكتلة، <3>ρ</3> كثافة الهواء، <4>c</4><5>w</5><6>A</6> مساحة السحب، <7>v</7> السرعة
+
+en: A car of 1,800 kg with C = 0.010 and a drag area of 0.6 m² at 90 km/h: 177 N for the tyres and 230 N for the air. For 100 km that is 11.3 kWh at the wheels.
+da: En bil på 1,800 kg med C = 0.010 og et luftmodstandsareal på 0.6 m² ved 90 km/h: 177 N til dækkene og 230 N til luften. For 100 km er det 11.3 kWh ved hjulene.
+ar: سيارة من 1,800 kg مع C = 0.010 ومساحة سحب 0.6 m² عند 90 km/h: 177 N للإطارات و230 N للهواء. ولـ 100 km هذا 11.3 kWh عند العجلات.
+
+en: 68% of the power reach the wheels of a car. Electric cars cost more than petrol cars until the 2020s, because of the battery.
+da: 68% af strømmen når hjulene på en bil. Elbiler koster mere end benzinbiler indtil 2020'erne, på grund af batteriet.
+ar: 68% من الكهرباء تصل إلى عجلات السيارة. والسيارات الكهربائية تكلّف أكثر من سيارات البنزين حتى عقد 2020، بسبب البطارية.
+
+en: 1991: the first lithium-ion cells are sold. From then to 2016 their price falls by 13% a year (<1>Ziegler and Trancik 2021</1>). 2017: the first electric lorry in series production (<2>SAE</2>).
+da: 1991: de første lithium-ion-celler sælges. Fra da til 2016 falder deres pris med 13% om året (<1>Ziegler og Trancik 2021</1>). 2017: den første ellastbil i serieproduktion (<2>SAE</2>).
+ar: 1991: أولى خلايا الليثيوم-أيون تُباع. ومن ذلك الحين إلى 2016 ينخفض سعرها 13% في السنة (<1>Ziegler and Trancik 2021</1>). 2017: أول شاحنة كهربائية في إنتاج متسلسل (<2>SAE</2>).
+
+en: Rolling resistance, Wikipedia (table of coefficients)
+da: Rolling resistance, Wikipedia (tabel over koefficienter)
+ar: Rolling resistance، Wikipedia (جدول المعاملات)
+
+en: Steel on steel rolls easily.
+da: Stål på stål ruller let.
+ar: الفولاذ على الفولاذ يتدحرج بسهولة.
+
+in: game-book.html
+en: train on rails
+da: tog på skinner
+ar: قطار على قضبان
+
+in: game-book.html
+en: lorry
+da: lastbil
+ar: شاحنة
+
+in: game-book.html
+en: car
+da: bil
+ar: سيارة
+
+en: force to roll, N for each kN of weight
+da: kraft til at rulle, N for hver kN vægt
+ar: القوة اللازمة للتدحرج، N لكل kN من الوزن
+
+en: a steel wheel on a steel rail is hardly pressed flat
+da: et stålhjul på en stålskinne trykkes næsten ikke fladt
+ar: عجلة فولاذية على قضيب فولاذي لا تكاد تتسطّح
+
+en: A tyre is pressed flat where it touches the road, and this costs energy at every turn. A steel wheel on a steel rail is hardly pressed. It needs 1.0 to 2.4 N for each kN of weight, a lorry 4.5 to 8.0 N.
+da: Et dæk trykkes fladt, hvor det rører vejen, og det koster energi ved hver omdrejning. Et stålhjul på en stålskinne trykkes næsten ikke. Det kræver 1.0 til 2.4 N for hver kN vægt, en lastbil 4.5 til 8.0 N.
+ar: الإطار يتسطّح حيث يلامس الطريق، وهذا يكلّف طاقة في كل دورة. وعجلة فولاذية على قضيب فولاذي لا تكاد تنضغط. وتحتاج إلى 1.0 إلى 2.4 N لكل kN من الوزن، والشاحنة إلى 4.5 إلى 8.0 N.
+
+en: A wire above the rails brings the power to the motors, so an electric train carries no fuel.
+da: En ledning over skinnerne bringer strømmen til motorerne, så et eltog bærer intet brændstof.
+ar: سلك فوق القضبان يوصل الكهرباء إلى المحركات، ولذلك لا يحمل القطار الكهربائي وقودًا.
+
+en: <1>F</1> force that keeps the wheels rolling, <2>C</2> rolling resistance, <3>m</3> mass, <4>g</4> = 9.81 m/s²
+da: <1>F</1> kraft, der holder hjulene rullende, <2>C</2> rullemodstand, <3>m</3> masse, <4>g</4> = 9.81 m/s²
+ar: <1>F</1> القوة التي تُبقي العجلات متدحرجة، <2>C</2> مقاومة التدحرج، <3>m</3> الكتلة، <4>g</4> = 9.81 m/s²
+
+en: 1,000 tonnes on rails with C = 0.0015 need 14.7 kN. On the tyres of lorries with C = 0.006 they need 58.9 kN.
+da: 1,000 ton på skinner med C = 0.0015 kræver 14.7 kN. På lastbildæk med C = 0.006 kræver de 58.9 kN.
+ar: 1,000 طن على قضبان مع C = 0.0015 تحتاج إلى 14.7 kN. وعلى إطارات الشاحنات مع C = 0.006 تحتاج إلى 58.9 kN.
+
+en: Steam trains come first. Electric trains need far less energy, and they run on whatever power your Denmark makes.
+da: Damptog kommer først. Eltog kræver langt mindre energi, og de kører på hvilken strøm dit Danmark end laver.
+ar: القطارات البخارية تأتي أولًا. والقطارات الكهربائية تحتاج إلى طاقة أقل بكثير، وتعمل بأي كهرباء تصنعها دنماركك.
+
+en: 1847: Copenhagen to Roskilde. 1862 to 1875: the main lines of Jutland (<1>lex.dk</1>). 1881: the first electric tram line, near Berlin (<2>Deutschlandmuseum</2>). 1934: electric S-trains in Copenhagen (<3>lex.dk</3>).
+da: 1847: København til Roskilde. 1862 til 1875: hovedbanerne i Jylland (<1>lex.dk</1>). 1881: den første elektriske sporvognslinje, nær Berlin (<2>Deutschlandmuseum</2>). 1934: elektriske S-tog i København (<3>lex.dk</3>).
+ar: 1847: من كوبنهاغن إلى روسكيلده. 1862 إلى 1875: الخطوط الرئيسية في يوتلاند (<1>lex.dk</1>). 1881: أول خط ترام كهربائي، قرب برلين (<2>Deutschlandmuseum</2>). 1934: قطارات S الكهربائية في كوبنهاغن (<3>lex.dk</3>).
+
+en: They carry their energy with them.
+da: De bærer deres energi med sig.
+ar: تحمل طاقتها معها.
+
+in: game-book.html
+en: gas oil
+da: gasolie
+ar: زيت الغاز
+
+en: −34 °C
+da: =
+ar: =
+
+en: tanks with the same energy, cubic metres
+da: tanke med den samme energi, kubikmeter
+ar: خزانات بالطاقة نفسها، أمتار مكعبة
+
+en: For the same energy methanol needs 2.3 times the room of marine gas oil, liquid ammonia 2.9 times and liquid hydrogen 4.3 times. Ammonia must be kept at −34 °C or under pressure, hydrogen at −253 °C.
+da: For den samme energi kræver methanol 2.3 gange så meget plads som marin gasolie, flydende ammoniak 2.9 gange og flydende brint 4.3 gange. Ammoniak skal holdes ved −34 °C eller under tryk, brint ved −253 °C.
+ar: للطاقة نفسها يحتاج الميثانول إلى 2.3 مثل حيّز زيت الغاز البحري، والأمونيا السائلة إلى 2.9 مثل، والهيدروجين السائل إلى 4.3 مثل. والأمونيا يجب أن تُحفظ عند −34 °C أو تحت الضغط، والهيدروجين عند −253 °C.
+
+en: <1>V</1> room for the energy <2>E</2>, <3>ρ</3> density and <4>q</4> heating value of the fuel
+da: <1>V</1> plads til energien <2>E</2>, <3>ρ</3> densitet og <4>q</4> brændværdi for brændstoffet
+ar: <1>V</1> الحيّز للطاقة <2>E</2>، <3>ρ</3> كثافة الوقود و<4>q</4> قيمته الحرارية
+
+en: Marine gas oil holds 36.6 GJ in a cubic metre, methanol 15.8: 36.6 / 15.8 = 2.3.
+da: Marin gasolie rummer 36.6 GJ i en kubikmeter, methanol 15.8: 36.6 / 15.8 = 2.3.
+ar: زيت الغاز البحري يحمل 36.6 GJ في المتر المكعب، والميثانول 15.8: 36.6 / 15.8 = 2.3.
+
+en: Ships, planes and machines can change to e-fuels. Green ammonia can cover a quarter of this need. With neither they burn oil until 2050.
+da: Skibe, fly og maskiner kan skifte til e-brændstoffer. Grøn ammoniak kan dække en fjerdedel af dette behov. Uden nogen af delene brænder de olie indtil 2050.
+ar: السفن والطائرات والآلات تستطيع أن تتحول إلى الوقود الإلكتروني. والأمونيا الخضراء تستطيع أن تغطي ربع هذه الحاجة. ومن دون أيٍّ منهما تحرق النفط حتى 2050.
+
+en: 1927 and 1928: electrolysers for ammonia with the water power of Norway (<1>Nel</1>). 2012: a plant in Iceland makes 4,000 tonnes of methanol a year from CO2 and hydrogen (<2>Marlin et al. 2018</2>). 2025: Kassø (<3>European Energy</3>).
+da: 1927 og 1928: elektrolysører til ammoniak med Norges vandkraft (<1>Nel</1>). 2012: et anlæg i Island laver 4,000 ton methanol om året af CO2 og brint (<2>Marlin m.fl. 2018</2>). 2025: Kassø (<3>European Energy</3>).
+ar: 1927 و1928: محلّلات كهربائية للأمونيا بطاقة النرويج المائية (<1>Nel</1>). 2012: محطة في آيسلندا تصنع 4,000 طن من الميثانول في السنة من CO2 والهيدروجين (<2>Marlin et al. 2018</2>). 2025: كاسو (<3>European Energy</3>).
+
+en: IRENA, A pathway to decarbonise the shipping sector by 2050 (2021), table 3
+da: IRENA, A pathway to decarbonise the shipping sector by 2050 (2021), tabel 3
+ar: IRENA, A pathway to decarbonise the shipping sector by 2050 (2021)، الجدول 3
+
+en: Microbes turn slurry and straw into gas.
+da: Mikrober gør gylle og halm til gas.
+ar: الميكروبات تحوّل الروث السائل والقش إلى غاز.
+
+in: game-book.html
+en: slurry,
+da: gylle,
+ar: الروث السائل،
+
+in: game-book.html
+en: straw
+da: halm
+ar: القش
+
+en: methane + CO₂
+da: methan + CO₂
+ar: الميثان + CO₂
+
+in: game-book.html
+en: back to
+da: tilbage til
+ar: عودة إلى
+
+in: game-book.html
+en: the fields
+da: markerne
+ar: الحقول
+
+in: game-book.html
+en: no air, weeks of time
+da: ingen luft, uger af tid
+ar: لا هواء، وأسابيع من الوقت
+
+en: Without air microbes break down slurry and straw in four steps. Long chains become sugars, then acids, then acetate and hydrogen, and in the end methane and CO2.
+da: Uden luft nedbryder mikrober gylle og halm i fire trin. Lange kæder bliver til sukkerarter, derefter syrer, derefter acetat og brint, og til sidst methan og CO2.
+ar: من دون هواء تفكّك الميكروبات الروث السائل والقش في أربع خطوات. السلاسل الطويلة تصير سكريات، ثم أحماضًا، ثم أسيتات وهيدروجينًا، وفي النهاية ميثانًا وCO2.
+
+en: What is left goes back to the fields. It gives off less methane than slurry that waits in an open tank.
+da: Det, der er tilbage, går tilbage til markerne. Det afgiver mindre methan end gylle, der venter i en åben tank.
+ar: وما يبقى يعود إلى الحقول. وهو يطلق ميثانًا أقل من روث سائل ينتظر في خزان مفتوح.
+
+en: C<1>6</1>H<2>10</2>O<3>5</3> + H2O → 3 CH4 + 3 CO2
+da: =
+ar: =
+
+en: The example is cellulose. Other matter gives other shares of methane.
+da: Eksemplet er cellulose. Andet stof giver andre andele methan.
+ar: المثال هو السليلوز. ومواد أخرى تعطي حصصًا أخرى من الميثان.
+
+en: 1 kg of cellulose can give 3 · 22.4 / 162.1 = 415 litres of methane and as much CO2.
+da: 1 kg cellulose kan give 3 · 22.4 / 162.1 = 415 liter methan og lige så meget CO2.
+ar: 1 kg من السليلوز يمكن أن يعطي 3 · 22.4 / 162.1 = 415 لترًا من الميثان ومثلها من CO2.
+
+en: There is slurry and straw for 14.4 TWh a year. Each MWh leaves 145 kg of pure CO2 for e-fuels.
+da: Der er gylle og halm til 14.4 TWh om året. Hver MWh efterlader 145 kg ren CO2 til e-brændstoffer.
+ar: هناك روث سائل وقش لـ 14.4 TWh في السنة. وكل MWh يترك 145 kg من CO2 النقي للوقود الإلكتروني.
+
+en: 1970s: after the oil crisis the first Danish farms build biogas plants (<1>DTU</1>).
+da: 1970'erne: efter oliekrisen bygger de første danske gårde biogasanlæg (<1>DTU</1>).
+ar: عقد 1970: بعد أزمة النفط تبني أولى المزارع الدنماركية محطات غاز حيوي (<1>DTU</1>).
+
+en: Anaerobic digestion, course notes of Penn State University
+da: Anaerobic digestion, kursusnoter fra Penn State University
+ar: Anaerobic digestion، ملاحظات مقرر في Penn State University
+
+en: Grass becomes milk, and a little of it becomes methane.
+da: Græs bliver til mælk, og lidt af det bliver til methan.
+ar: العشب يصير حليبًا، وقليل منه يصير ميثانًا.
+
+in: game-book.html
+en: rumen
+da: vom
+ar: الكرش
+
+in: game-book.html
+en: methane
+da: methan
+ar: الميثان
+
+in: game-book.html
+en: grass, feed
+da: græs, foder
+ar: عشب، علف
+
+en: CO₂ + 4 H₂
+da: =
+ar: =
+
+en: → CH₄ + 2 H₂O
+da: =
+ar: =
+
+en: Microbes in the first stomach of a cow break down grass. This sets hydrogen free. Other microbes use it to turn CO2 into methane, and the cow burps it out. 2 to 12% of the energy of the feed are lost in this way.
+da: Mikrober i en kos første mave nedbryder græs. Det sætter brint fri. Andre mikrober bruger den til at gøre CO2 til methan, og koen bøvser den ud. 2 til 12% af foderets energi går tabt på denne måde.
+ar: ميكروبات في المعدة الأولى للبقرة تفكّك العشب. وهذا يحرّر هيدروجينًا. وميكروبات أخرى تستخدمه لتحويل CO2 إلى ميثان، والبقرة تتجشّؤه. و2 إلى 12% من طاقة العلف تُفقد بهذه الطريقة.
+
+en: A feed additive, 3-NOP, blocks the enzyme that makes the last step. With 60 mg in each kg of feed dairy cows gave off 30% less methane.
+da: Et fodertilsætningsstof, 3-NOP, blokerer det enzym, der udfører det sidste trin. Med 60 mg i hvert kg foder afgav malkekøer 30% mindre methan.
+ar: مادة مضافة إلى العلف، 3-NOP، تعطّل الإنزيم الذي يقوم بالخطوة الأخيرة. ومع 60 mg في كل kg من العلف أطلقت الأبقار الحلوب ميثانًا أقل بـ 30%.
+
+en: CO2 + 4 H2 → CH4 + 2 H2O
+da: =
+ar: =
+
+en: The microbes live on the energy of this reaction.
+da: Mikroberne lever af energien fra denne reaktion.
+ar: الميكروبات تعيش على طاقة هذا التفاعل.
+
+en: The official inventory counts one tonne of methane as 28 tonnes of CO2. If a cow burps 100 kg a year, that counts 0.1 · 28 = 2.8 tonnes.
+da: Den officielle opgørelse tæller ét ton methan som 28 ton CO2. Hvis en ko bøvser 100 kg om året, tæller det som 0.1 · 28 = 2.8 ton.
+ar: الجرد الرسمي يحسب طنًا واحدًا من الميثان 28 طنًا من CO2. وإذا تجشّأت بقرة 100 kg في السنة، حُسب ذلك 0.1 · 28 = 2.8 طن.
+
+en: The additive takes 18% off the methane of all animals, from the 2020s on. Half the animals give off half of it, but the farms earn half as well.
+da: Tilsætningsstoffet tager 18% af methanen fra alle dyr, fra 2020'erne og frem. Halvt så mange dyr afgiver halvdelen af den, men gårdene tjener også det halve.
+ar: المادة المضافة تُنقص 18% من ميثان كل الحيوانات، من عقد 2020 فصاعدًا. ونصف الحيوانات يطلق نصفه، لكن المزارع تكسب النصف أيضًا.
+
+en: 2022: the EU countries approve a feed additive that takes 20 to 35% off the methane of dairy cows (<1>European Commission</1>).
+da: 2022: EU-landene godkender et fodertilsætningsstof, der tager 20 til 35% af methanen fra malkekøer (<1>Europa-Kommissionen</1>).
+ar: 2022: دول الاتحاد الأوروبي توافق على مادة مضافة إلى العلف تُنقص 20 إلى 35% من ميثان الأبقار الحلوب (<1>المفوضية الأوروبية</1>).
+
+en: K. A. Beauchemin et al., Fifty years of research on rumen methanogenesis, Animal 14 (2020) s2–s16
+da: K. A. Beauchemin m.fl., Fifty years of research on rumen methanogenesis, Animal 14 (2020) s2–s16
+ar: =
+
+en: E. C. Duin et al., Mode of action uncovered for the specific reduction of methane emissions from ruminants, PNAS 113 (2016) 6172–6177
+da: E. C. Duin m.fl., Mode of action uncovered for the specific reduction of methane emissions from ruminants, PNAS 113 (2016) 6172–6177
+ar: =
+
+en: Acid keeps the gases in the tank.
+da: Syre holder gasserne i tanken.
+ar: الحمض يُبقي الغازات في الخزان.
+
+en: pH 5.5
+da: =
+ar: =
+
+en: free ammonia at 20 °C
+da: fri ammoniak ved 20 °C
+ar: أمونيا حرة عند 20 °C
+
+in: game-book.html
+en: pH
+da: =
+ar: =
+
+en: Microbes go on working in slurry and make methane. Sulphuric acid brings it to a pH of about 5.5. Then the microbes stop, and the ammonia stays in the liquid as a salt.
+da: Mikrober arbejder videre i gylle og laver methan. Svovlsyre bringer den til en pH på omkring 5.5. Så stopper mikroberne, og ammoniakken bliver i væsken som et salt.
+ar: الميكروبات تواصل العمل في الروث السائل وتصنع الميثان. وحمض الكبريتيك يوصله إلى pH نحو 5.5. فتتوقف الميكروبات، وتبقى الأمونيا في السائل ملحًا.
+
+en: In a test with cattle slurry acid took away 61% of the methane and 75% of the ammonia.
+da: I et forsøg med kvæggylle fjernede syre 61% af methanen og 75% af ammoniakken.
+ar: في اختبار على روث الأبقار السائل أزال الحمض 61% من الميثان و75% من الأمونيا.
+
+en: NH4⁺ ⇌ NH3 + H⁺
+da: =
+ar: =
+
+en: pKa = 0.09018 + 2,729.92 / <1>T</1> (Emerson et al.), <2>T</2> in kelvin
+da: pKa = 0.09018 + 2,729.92 / <1>T</1> (Emerson m.fl.), <2>T</2> i kelvin
+ar: pKa = 0.09018 + 2,729.92 / <1>T</1> (Emerson وآخرون)، <2>T</2> بالكلفن
+
+en: At 20 °C pKa is 9.40. At pH 7.5 1.2% of the ammonia can leave as a gas, at pH 5.5 0.013%.
+da: Ved 20 °C er pKa 9.40. Ved pH 7.5 kan 1.2% af ammoniakken forsvinde som gas, ved pH 5.5 er det 0.013%.
+ar: عند 20 °C يكون pKa 9.40. وعند pH 7.5 يمكن أن يخرج 1.2% من الأمونيا غازًا، وعند pH 5.5 يكون 0.013%.
+
+en: Acid takes 48% off the gases of the slurry, from the 2000s on. It costs 182 euros for each tonne that is not given off.
+da: Syre tager 48% af gasserne fra gyllen, fra 2000'erne og frem. Det koster 182 euro for hvert ton, der ikke afgives.
+ar: الحمض يُنقص 48% من غازات الروث السائل، من عقد 2000 فصاعدًا. ويكلّف 182 يورو لكل طن لا يُطلق.
+
+en: 2003: the first commercial plants, in Denmark. 2012: about 10% of the Danish slurry is acidified (<1>Fangueiro et al. 2015</1>).
+da: 2003: de første kommercielle anlæg, i Danmark. 2012: omkring 10% af den danske gylle forsures (<1>Fangueiro m.fl. 2015</1>).
+ar: 2003: أولى المحطات التجارية، في الدنمارك. 2012: نحو 10% من الروث السائل الدنماركي يُحمَّض (<1>Fangueiro et al. 2015</1>).
+
+en: D. Fangueiro et al., Acidification of animal slurry, Journal of Environmental Management 149 (2015) 46–56
+da: D. Fangueiro m.fl., Acidification of animal slurry, Journal of Environmental Management 149 (2015) 46–56
+ar: =
+
+en: T. Misselbrook et al., Greenhouse gas and ammonia emissions from slurry storage, Journal of Environmental Quality 45 (2016) 1520–1530
+da: T. Misselbrook m.fl., Greenhouse gas and ammonia emissions from slurry storage, Journal of Environmental Quality 45 (2016) 1520–1530
+ar: =
+
+en: K. Emerson et al., Aqueous ammonia equilibrium calculations, Journal of the Fisheries Research Board of Canada 32 (1975) 2379–2383
+da: K. Emerson m.fl., Aqueous ammonia equilibrium calculations, Journal of the Fisheries Research Board of Canada 32 (1975) 2379–2383
+ar: =
+
+en: A little of each fertiliser becomes laughing gas.
+da: Lidt af hver gødning bliver til lattergas.
+ar: قليل من كل سماد يصير غاز الضحك.
+
+in: game-book.html
+en: NH₄⁺
+da: =
+ar: =
+
+en: about 1 kg of nitrogen in 100
+da: omkring 1 kg kvælstof ud af 100
+ar: نحو 1 kg من النيتروجين من كل 100
+
+in: game-book.html
+en: microbes in the soil
+da: mikrober i jorden
+ar: ميكروبات في التربة
+
+in: game-book.html
+en: fertiliser, slurry
+da: gødning, gylle
+ar: سماد، روث سائل
+
+en: Microbes in the soil turn ammonium into nitrate and nitrate into nitrogen gas. At both steps a little nitrous oxide escapes. The usual rule is 1% of the nitrogen. For wet climates newer data give 1.6% for mineral fertiliser and 0.6% for slurry.
+da: Mikrober i jorden gør ammonium til nitrat og nitrat til kvælstofgas. Ved begge trin slipper lidt lattergas ud. Den sædvanlige regel er 1% af kvælstoffet. For våde klimaer giver nyere data 1.6% for mineralsk gødning og 0.6% for gylle.
+ar: ميكروبات في التربة تحوّل الأمونيوم إلى نترات والنترات إلى غاز النيتروجين. وفي كلتا الخطوتين يفلت قليل من أكسيد النيتروز. والقاعدة المعتادة 1% من النيتروجين. وللمناخات الرطبة تعطي بيانات أحدث 1.6% للسماد المعدني و0.6% للروث السائل.
+
+en: Nitrous oxide stays in the air for more than 100 years. One tonne warms like 273 tonnes of CO2.
+da: Lattergas bliver i luften i mere end 100 år. Ét ton varmer som 273 ton CO2.
+ar: أكسيد النيتروز يبقى في الهواء أكثر من 100 سنة. وطن واحد يسخّن مثل 273 طنًا من CO2.
+
+en: <1>m</1><2>N</2> nitrogen on the field, <3>EF</3> share that escapes, 44/28 mass of N2O for its nitrogen
+da: <1>m</1><2>N</2> kvælstof på marken, <3>EF</3> andel, der slipper ud, 44/28 masse af N2O for dens kvælstof
+ar: <1>m</1><2>N</2> النيتروجين على الحقل، <3>EF</3> الحصة التي تفلت، 44/28 كتلة N2O مقابل نيتروجينه
+
+en: 100 kg of nitrogen on a hectare and 1%: 1 · 44/28 = 1.57 kg of nitrous oxide, which warm like 429 kg of CO2.
+da: 100 kg kvælstof på en hektar og 1%: 1 · 44/28 = 1.57 kg lattergas, som varmer som 429 kg CO2.
+ar: 100 kg من النيتروجين على هكتار و1%: 1 · 44/28 = 1.57 kg من أكسيد النيتروز، تسخّن مثل 429 kg من CO2.
+
+en: Better fertilising takes 16% off the nitrous oxide of the fields. It costs 208 euros for each tonne that is not given off.
+da: Bedre gødskning tager 16% af markernes lattergas. Det koster 208 euro for hvert ton, der ikke afgives.
+ar: تسميد أفضل يُنقص 16% من أكسيد نيتروز الحقول. ويكلّف 208 يورو لكل طن لا يُطلق.
+
+en: K. Hergoualc’h et al., Improved accuracy and reduced uncertainty in greenhouse gas inventories, Global Change Biology 27 (2021) 6536–6550
+da: K. Hergoualc’h m.fl., Improved accuracy and reduced uncertainty in greenhouse gas inventories, Global Change Biology 27 (2021) 6536–6550
+ar: =
+
+en: Understanding global warming potentials, US EPA
+da: =
+ar: =
+
+en: Drained peat rots, wet peat stays.
+da: Drænet tørv rådner, våd tørv bliver.
+ar: الخُثّ المجفَّف يتعفّن، والخُثّ الرطب يبقى.
+
+in: game-book.html
+en: air in the peat:
+da: luft i tørven:
+ar: هواء في الخُثّ:
+
+in: game-book.html
+en: microbes eat it
+da: mikrober æder den
+ar: الميكروبات تأكله
+
+in: game-book.html
+en: water deep down
+da: vand dybt nede
+ar: الماء عميق في الأسفل
+
+in: game-book.html
+en: little
+da: lidt
+ar: قليل
+
+in: game-book.html
+en: water up to the grass:
+da: vand op til græsset:
+ar: الماء حتى العشب:
+
+in: game-book.html
+en: no air, the peat stays
+da: ingen luft, tørven bliver
+ar: لا هواء، الخُثّ يبقى
+
+in: game-book.html
+en: drained
+da: drænet
+ar: مجفَّف
+
+in: game-book.html
+en: wet again
+da: våd igen
+ar: رطب من جديد
+
+en: Peat is made of plants that never rotted, because water kept the air away. Ditches let the air in, and microbes turn the peat to CO2. The loss grows until the water stands 40 to 50 cm deep, then it stays the same.
+da: Tørv består af planter, der aldrig rådnede, fordi vand holdt luften væk. Grøfter lukker luften ind, og mikrober gør tørven til CO2. Tabet vokser, indtil vandet står 40 til 50 cm dybt, derefter forbliver det det samme.
+ar: الخُثّ مصنوع من نباتات لم تتعفّن قط، لأن الماء أبعد الهواء. والخنادق تُدخل الهواء، والميكروبات تحوّل الخُثّ إلى CO2. والفقد ينمو حتى يقف الماء على عمق 40 إلى 50 cm، ثم يبقى كما هو.
+
+en: Water back on the land stops this. Where it stands less than 20 to 30 cm deep, some methane comes instead.
+da: Vand tilbage på jorden stopper dette. Hvor det står mindre end 20 til 30 cm dybt, kommer der noget methan i stedet.
+ar: عودة الماء إلى الأرض توقف هذا. وحيث يقف على عمق أقل من 20 إلى 30 cm، يأتي بعض الميثان بدلًا منه.
+
+en: C + O2 → CO2 ΔH = −394 kJ
+da: C + O2 → CO2   ΔH = −394 kJ
+ar: C + O2 → CO2   ΔH = −394 kJ
+
+en: The same reaction as in a fire, but slow.
+da: Den samme reaktion som i en ild, men langsom.
+ar: التفاعل نفسه كما في النار، لكنه بطيء.
+
+en: 74,000 hectares of farmed peat soil in Denmark give off 2.6 million tonnes a year: 2,600,000 / 74,000 = 35 tonnes for each hectare.
+da: 74,000 hektar dyrket tørvejord i Danmark afgiver 2.6 millioner ton om året: 2,600,000 / 74,000 = 35 ton for hver hektar.
+ar: 74,000 هكتار من تربة الخُثّ المزروعة في الدنمارك تطلق 2.6 مليون طن في السنة: 2,600,000 / 74,000 = 35 طنًا لكل هكتار.
+
+en: Wet land gives off 27 tonnes a year less for each hectare, on at most 74,000 hectares.
+da: Våd jord afgiver 27 ton mindre om året for hver hektar, på højst 74,000 hektar.
+ar: الأرض الرطبة تطلق 27 طنًا أقل في السنة لكل هكتار، على 74,000 هكتار على الأكثر.
+
+en: 2000 to 2002: the Skjern River gets its bends and wet meadows back (<1>Kristensen et al. 2014</1>).
+da: 2000 til 2002: Skjern Å får sine slyngninger og våde enge tilbage (<1>Kristensen m.fl. 2014</1>).
+ar: 2000 إلى 2002: نهر سكيرن يستعيد منعطفاته ومروجه الرطبة (<1>Kristensen et al. 2014</1>).
+
+en: J. Koch et al., Water-table-driven greenhouse gas emission estimates guide peatland restoration at national scale, Biogeosciences 20 (2023) 2387–2403
+da: J. Koch m.fl., Water-table-driven greenhouse gas emission estimates guide peatland restoration at national scale, Biogeosciences 20 (2023) 2387–2403
+ar: =
+
+en: Wood is CO2 put away.
+da: Træ er CO2, der er lagt væk.
+ar: الخشب هو CO2 موضوع جانبًا.
+
+in: game-book.html
+en: wood keeps
+da: træet beholder
+ar: الخشب يحتفظ
+
+in: game-book.html
+en: the carbon
+da: kulstoffet
+ar: بالكربون
+
+en: Leaves use light to make sugar from CO2 and water, and the tree builds it into wood. About 47% of dry wood is carbon.
+da: Blade bruger lys til at lave sukker af CO2 og vand, og træet bygger det om til ved. Omkring 47% af tørt træ er kulstof.
+ar: الأوراق تستخدم الضوء لصنع السكر من CO2 والماء، والشجرة تبنيه خشبًا. ونحو 47% من الخشب الجاف كربون.
+
+en: A forest takes up CO2 while it grows. For old forests the uptake had been set at least a third too high, as researchers in Copenhagen showed. Wood that burns or rots gives its CO2 back.
+da: En skov optager CO2, mens den vokser. For gamle skove var optaget sat mindst en tredjedel for højt, som forskere i København viste. Træ, der brænder eller rådner, giver sin CO2 tilbage.
+ar: الغابة تأخذ CO2 ما دامت تنمو. وللغابات القديمة كان الأخذ قد قُدّر أعلى مما ينبغي بثلث على الأقل، كما بيّن باحثون في كوبنهاغن. والخشب الذي يحترق أو يتعفّن يعيد CO2 الذي فيه.
+
+en: 6 CO2 + 6 H2O → C<1>6</1>H<2>12</2>O<3>6</3> + 6 O2
+da: =
+ar: =
+
+en: Light brings the energy for this reaction.
+da: Lys bringer energien til denne reaktion.
+ar: الضوء يجلب الطاقة لهذا التفاعل.
+
+en: One tonne of dry wood holds 0.47 · 44.01 / 12.01 = 1.72 tonnes of CO2.
+da: Ét ton tørt træ rummer 0.47 · 44.01 / 12.01 = 1.72 ton CO2.
+ar: طن واحد من الخشب الجاف يحمل 0.47 · 44.01 / 12.01 = 1.72 طن من CO2.
+
+en: A hectare of new forest takes up 5.4 tonnes of CO2 a year for about 50 years. It can be planted until a quarter of the land is forest.
+da: En hektar ny skov optager 5.4 ton CO2 om året i omkring 50 år. Den kan plantes, indtil en fjerdedel af landet er skov.
+ar: هكتار من غابة جديدة يأخذ 5.4 طن من CO2 في السنة لنحو 50 سنة. ويمكن أن تُزرع حتى يصير ربع الأرض غابة.
+
+en: M. Doraisami, G. M. Domke and A. R. Martin, Improving wood carbon fractions for multiscale forest carbon estimation, Carbon Balance and Management 19 (2024) 25
+da: M. Doraisami, G. M. Domke og A. R. Martin, Improving wood carbon fractions for multiscale forest carbon estimation, Carbon Balance and Management 19 (2024) 25
+ar: =
+
+en: P. Gundersen et al., Old-growth forest carbon sinks overestimated, Nature 591 (2021) E21–E23
+da: P. Gundersen m.fl., Old-growth forest carbon sinks overestimated, Nature 591 (2021) E21–E23
+ar: =
+
+en: Charcoal that stays in the soil.
+da: Trækul, der bliver i jorden.
+ar: فحم نباتي يبقى في التربة.
+
+in: game-book.html
+en: oven without air
+da: ovn uden luft
+ar: فرن بلا هواء
+
+in: game-book.html
+en: no flame inside
+da: ingen flamme indeni
+ar: لا لهب في الداخل
+
+in: game-book.html
+en: gas and oil
+da: gas og olie
+ar: غاز وزيت
+
+in: game-book.html
+en: char
+da: biokul
+ar: فحم حيوي
+
+in: game-book.html
+en: to the
+da: til
+ar: إلى
+
+in: game-book.html
+en: field
+da: marken
+ar: الحقل
+
+en: Straw that is heated without air cannot burn. It gives off gas and oil, which can take the place of other fuels, and a part of its carbon stays behind as char.
+da: Halm, der opvarmes uden luft, kan ikke brænde. Den afgiver gas og olie, som kan træde i stedet for andre brændsler, og en del af dens kulstof bliver tilbage som biokul.
+ar: القش الذي يُسخَّن بلا هواء لا يستطيع أن يحترق. ويطلق غازًا وزيتًا يمكن أن يحلّا محلّ وقود آخر، وجزء من كربونه يبقى فحمًا حيويًا.
+
+en: Microbes break char down very slowly. So the carbon that the plant took from the air stays in the soil.
+da: Mikrober nedbryder biokul meget langsomt. Så bliver det kulstof, som planten tog fra luften, i jorden.
+ar: الميكروبات تفكّك الفحم الحيوي ببطء شديد. ولذلك يبقى الكربون الذي أخذه النبات من الهواء في التربة.
+
+en: <1>y</1> share of the straw that becomes char, <2>x</2><3>C</3> carbon in the char, <4>f</4><5>100</5> share left after 100 years, 44/12 mass of CO2 for its carbon
+da: <1>y</1> andel af halmen, der bliver til biokul, <2>x</2><3>C</3> kulstof i biokullet, <4>f</4><5>100</5> andel, der er tilbage efter 100 år, 44/12 masse af CO2 for dens kulstof
+ar: <1>y</1> حصة القش التي تصير فحمًا حيويًا، <2>x</2><3>C</3> الكربون في الفحم الحيوي، <4>f</4><5>100</5> الحصة الباقية بعد 100 سنة، 44/12 كتلة CO2 مقابل كربونه
+
+en: For straw at Danish conditions Aarhus University gives 381 kg of CO2 for each tonne of dry straw after 100 years, all steps counted.
+da: For halm under danske forhold angiver Aarhus Universitet 381 kg CO2 for hvert ton tør halm efter 100 år, alle trin medregnet.
+ar: للقش في الظروف الدنماركية تعطي جامعة آرهوس 381 kg من CO2 لكل طن من القش الجاف بعد 100 سنة، مع حساب كل الخطوات.
+
+en: One MWh of straw gives 0.43 MWh of gas and oil and keeps 80 kg of CO2 out of the air. It needs the straw that could also warm homes.
+da: Én MWh halm giver 0.43 MWh gas og olie og holder 80 kg CO2 ude af luften. Det kræver den halm, der også kunne varme boliger.
+ar: MWh واحد من القش يعطي 0.43 MWh من الغاز والزيت ويُبقي 80 kg من CO2 خارج الهواء. ويحتاج إلى القش الذي يمكن أيضًا أن يدفّئ المنازل.
+
+en: 2024: a plant of 20 MW in Vrå, for the fibres of a biogas plant (<1>Energy Cluster Denmark</1>).
+da: 2024: et anlæg på 20 MW i Vrå, til fibrene fra et biogasanlæg (<1>Energy Cluster Denmark</1>).
+ar: 2024: محطة من 20 MW في فرو، لألياف محطة غاز حيوي (<1>Energy Cluster Denmark</1>).
+
+en: L. Elsgaard (ed.), Knowledge synthesis on biochar in Danish agriculture, DCA report 208 (2022)
+da: L. Elsgaard (red.), Knowledge synthesis on biochar in Danish agriculture, DCA-rapport 208 (2022)
+ar: =
+
+en: It adds up.
+da: Det lægger sig sammen.
+ar: إنه يتراكم.
+
+en: billion tonnes of CO₂ given off in all
+da: milliarder ton CO₂ afgivet i alt
+ar: مليارات الأطنان من CO₂ المنطلقة في المجموع
+
+en: CO2 holds back heat on its way to space. Each doubling adds the same push. What is given off raises the CO2 of the air for thousands of years.
+da: CO2 holder varme tilbage på dens vej ud i rummet. Hver fordobling lægger det samme skub til. Det, der afgives, hæver luftens CO2 i tusinder af år.
+ar: CO2 يحبس الحرارة وهي في طريقها إلى الفضاء. وكل تضاعف يضيف الدفعة نفسها. وما يُطلق يرفع CO2 الهواء لآلاف السنين.
+
+en: So the warming follows the sum of all CO2 that was ever given off: 0.45 °C for each 1,000 billion tonnes. It stops when nothing more is added.
+da: Så følger opvarmningen summen af al CO2, der nogensinde er afgivet: 0.45 °C for hver 1,000 milliarder ton. Den stopper, når der ikke lægges mere til.
+ar: ولذلك يتبع الاحترار مجموع كل CO2 الذي أُطلق في أي وقت: 0.45 °C لكل 1,000 مليار طن. ويتوقف حين لا يُضاف شيء آخر.
+
+en: <1>ΔF</1> push in W/m², <2>C</2> CO2 in the air, <3>C</3>₀ before. <4>ΔT</4> warming, <5>k</5> = 0.45 °C for 1,000 billion tonnes, <6>E</6> what is given off each year.
+da: <1>ΔF</1> skub i W/m², <2>C</2> CO2 i luften, <3>C</3>₀ før. <4>ΔT</4> opvarmning, <5>k</5> = 0.45 °C for 1,000 milliarder ton, <6>E</6> det, der afgives hvert år.
+ar: <1>ΔF</1> الدفعة بـ W/m²، <2>C</2> CO2 في الهواء، <3>C</3>₀ من قبل. <4>ΔT</4> الاحترار، <5>k</5> = 0.45 °C لكل 1,000 مليار طن، <6>E</6> ما يُطلق كل سنة.
+
+en: Twice the CO2: 5.35 · ln 2 = 3.7 W for each square metre of the Earth.
+da: Dobbelt så meget CO2: 5.35 · ln 2 = 3.7 W for hver kvadratmeter af Jorden.
+ar: ضعف CO2: 5.35 · ln 2 = 3.7 W لكل متر مربع من الأرض.
+
+en: The game shows the warming of a world in which every person had lived as the people in your Denmark.
+da: Spillet viser opvarmningen af en verden, hvor hvert menneske havde levet som menneskene i dit Danmark.
+ar: اللعبة تُظهر احترار عالم عاش فيه كل شخص مثل الناس في دنماركك.
+
+en: G. Myhre et al., New estimates of radiative forcing due to well mixed greenhouse gases, Geophysical Research Letters 25 (1998) 2715–2718
+da: G. Myhre m.fl., New estimates of radiative forcing due to well mixed greenhouse gases, Geophysical Research Letters 25 (1998) 2715–2718
+ar: =
+
+en: IPCC, Climate Change 2021, Summary for Policymakers
+da: =
+ar: =
+
+en: Strong, but short.
+da: Stærk, men kort.
+ar: قوي، لكنه قصير.
+
+en: years with the same amount given off every year
+da: år med den samme mængde afgivet hvert år
+ar: سنوات يُطلق فيها المقدار نفسه كل سنة
+
+in: game-book.html
+en: in the air
+da: i luften
+ar: في الهواء
+
+en: Methane lasts only about a decade in the air. When the same amount is given off every year, as much falls apart as comes in, and the level stays the same. More animals raise it, fewer let it fall.
+da: Methan holder kun omkring et årti i luften. Når den samme mængde afgives hvert år, falder lige så meget fra hinanden, som der kommer ind, og niveauet forbliver det samme. Flere dyr hæver det, færre lader det falde.
+ar: الميثان لا يدوم في الهواء إلا نحو عقد. وحين يُطلق المقدار نفسه كل سنة، يتفكك بقدر ما يدخل، والمستوى يبقى كما هو. وحيوانات أكثر ترفعه، وأقل تتركه ينخفض.
+
+en: CO2 is different: the same amount every year raises the level every year. So the game counts methane mainly by its change over 20 years.
+da: CO2 er anderledes: den samme mængde hvert år hæver niveauet hvert år. Så tæller spillet methan hovedsageligt efter dens ændring over 20 år.
+ar: CO2 مختلف: المقدار نفسه كل سنة يرفع المستوى كل سنة. ولذلك تحسب اللعبة الميثان في الأساس بتغيّره على مدى 20 سنة.
+
+en: <1>E</1> methane counted as CO2 over 100 years, <2>E</2>* the amount of CO2 with the same warming (GWP*, Smith et al.)
+da: <1>E</1> methan talt som CO2 over 100 år, <2>E</2>* den mængde CO2, der giver samme opvarmning (GWP*, Smith m.fl.)
+ar: <1>E</1> الميثان محسوبًا CO2 على مدى 100 سنة، <2>E</2>*‎ مقدار CO2 الذي له الاحترار نفسه (GWP*‎، Smith وآخرون)
+
+en: A country cuts its methane by a fifth in 20 years: 1.13 · (0.25 · 0.8 − 3.75 · 0.2) = −0.62. It is below zero, as if CO2 were taken out of the air.
+da: Et land skærer sin methan ned med en femtedel på 20 år: 1.13 · (0.25 · 0.8 − 3.75 · 0.2) = −0.62. Det er under nul, som om CO2 blev taget ud af luften.
+ar: بلد يخفض ميثانه بالخُمس في 20 سنة: 1.13 · (0.25 · 0.8 − 3.75 · 0.2) = −0.62. وهذا تحت الصفر، كأن CO2 أُخذ من الهواء.
+
+en: One tonne of methane counts as 28 tonnes in the yearly numbers of the game, as in the official inventory. The warming follows the formula above.
+da: Ét ton methan tæller som 28 ton i spillets årlige tal, som i den officielle opgørelse. Opvarmningen følger formlen ovenfor.
+ar: طن واحد من الميثان يُحسب 28 طنًا في أرقام اللعبة السنوية، كما في الجرد الرسمي. والاحترار يتبع الصيغة أعلاه.
+
+en: M. A. Smith, M. Cain and M. R. Allen, Further improvement of warming-equivalent emissions calculation, npj Climate and Atmospheric Science 4 (2021) 19
+da: M. A. Smith, M. Cain og M. R. Allen, Further improvement of warming-equivalent emissions calculation, npj Climate and Atmospheric Science 4 (2021) 19
+ar: =
+
+en: Minus is possible, but not without end.
+da: Minus er muligt, men ikke uden ende.
+ar: السالب ممكن، لكن ليس بلا نهاية.
+
+en: + 1 tonne
+da: + 1 ton
+ar: + 1 طن
+
+in: game-book.html
+en: trees
+da: træer
+ar: أشجار
+
+in: game-book.html
+en: air capture
+da: fangst fra luften
+ar: الالتقاط من الهواء
+
+in: game-book.html
+en: deep rock
+da: dyb klippe
+ar: صخر عميق
+
+in: game-book.html
+en: soil
+da: jord
+ar: التربة
+
+en: − 1 tonne
+da: − 1 ton
+ar: − 1 طن
+
+in: game-book.html
+en: the air is as before
+da: luften er som før
+ar: الهواء كما كان
+
+en: Forests, char, air capture and wood-fired plants that store their CO2 take it out of the air. On balance one tonne out makes up for one tonne in, as long as it stays out.
+da: Skove, biokul, fangst fra luften og træfyrede værker, der lagrer deres CO2, tager den ud af luften. Samlet set opvejer ét ton ud ét ton ind, så længe det bliver ude.
+ar: الغابات والفحم الحيوي والالتقاط من الهواء والمحطات العاملة بالخشب التي تخزّن CO2 الخاص بها تُخرجه من الهواء. وفي المحصّلة طن واحد يخرج يعوّض طنًا واحدًا يدخل، ما دام باقيًا خارجه.
+
+en: Each way has a limit: land for trees, straw for char, power for air capture. Fuss and others give up to 5 billion tonnes a year by 2050 for plants with storage that burn what grows, and the same for air capture.
+da: Hver vej har en grænse: jord til træer, halm til biokul, strøm til fangst fra luften. Fuss m.fl. angiver op til 5 milliarder ton om året i 2050 for værker med lagring, der brænder det, der vokser, og det samme for fangst fra luften.
+ar: لكل طريق حدّ: أرض للأشجار، وقش للفحم الحيوي، وكهرباء للالتقاط من الهواء. وFuss وآخرون يعطون ما يصل إلى 5 مليارات طن في السنة بحلول 2050 للمحطات ذات التخزين التي تحرق ما ينمو، والمقدار نفسه للالتقاط من الهواء.
+
+en: Net zero means that both are equal. It does not mean that nothing is given off.
+da: Netto nul betyder, at begge er lige store. Det betyder ikke, at intet afgives.
+ar: الصفر الصافي يعني أن الاثنين متساويان. ولا يعني أن لا شيء يُطلق.
+
+en: 5 billion tonnes shared by the 9.4 billion people of the 2040s are 0.53 tonnes for each person and year.
+da: 5 milliarder ton delt mellem de 9.4 milliarder mennesker i 2040'erne er 0.53 ton for hver person og hvert år.
+ar: 5 مليارات طن مقسومة على 9.4 مليار إنسان في عقد 2040 هي 0.53 طن لكل شخص ولكل سنة.
+
+en: One of the four goals: at most zero greenhouse gases on balance in 2050.
+da: Et af de fire mål: højst nul drivhusgasser samlet set i 2050.
+ar: أحد الأهداف الأربعة: صفر على الأكثر من غازات الدفيئة في المحصّلة في 2050.
+
+en: Numbers under “In the game” come from the <1>sources of the game</1>. Prices are in euros of 2025. Sums use the equation of the entry and the numbers next to it.
+da: Tal under “I spillet” kommer fra <1>spillets kilder</1>. Priser er i 2025-euro. Regnestykker bruger opslagets ligning og tallene ved siden af den.
+ar: الأرقام تحت “في اللعبة” تأتي من <1>مصادر اللعبة</1>. والأسعار بيورو 2025. والحسابات تستخدم معادلة المدخل والأرقام التي بجانبها.
+
+en: Technologies
+da: Teknologier
+ar: التقنيات
+
+en: A stream falls from a high pond through a pipe to a turbine that drives a generator.
+da: En bæk falder fra en højtliggende dam gennem et rør til en turbine, der driver en generator.
+ar: جدول يسقط من بركة عالية عبر أنبوب إلى توربين يدير مولّدًا.
+
+en: The stream of air that passes a rotor gets slower and wider behind it.
+da: Den luftstrøm, der passerer en rotor, bliver langsommere og bredere bag den.
+ar: تيار الهواء الذي يمرّ بدوّار يصير أبطأ وأعرض خلفه.
+
+en: Wind speed over land and over the sea: 10 metres above grass it is 72% of that at 100 metres, above the open sea 82%.
+da: Vindhastighed over land og over havet: 10 meter over græs er den 72% af den i 100 meter, over åbent hav 82%.
+ar: سرعة الرياح فوق اليابسة وفوق البحر: على ارتفاع 10 أمتار فوق العشب هي 72% من سرعتها عند 100 متر، وفوق البحر المفتوح 82%.
+
+en: Light lifts an electron in a crystal of silicon. The field between the two layers drives it into the wire.
+da: Lys løfter en elektron i en krystal af silicium. Feltet mellem de to lag driver den ud i ledningen.
+ar: الضوء يرفع إلكترونًا في بلّورة من السيليكون. والمجال بين الطبقتين يدفعه إلى السلك.
+
+en: A neutron splits a uranium nucleus into two pieces. New neutrons fly out, a moderator slows them, and they split the next nucleus.
+da: En neutron spalter en urankerne i to stykker. Nye neutroner flyver ud, en moderator bremser dem, og de spalter den næste kerne.
+ar: نيوترون يشطر نواة يورانيوم إلى قطعتين. ونيوترونات جديدة تخرج، ومهدّئ يبطّئها، فتشطر النواة التالية.
+
+en: Steam from a boiler pushes a piston to and fro; a rod turns a wheel.
+da: Damp fra en kedel skubber et stempel frem og tilbage; en stang drejer et hjul.
+ar: بخار من غلاية يدفع مكبسًا جيئة وذهابًا؛ وذراع يدير عجلة.
+
+en: Water turns to steam in a boiler, drives a turbine, turns back to water in a condenser and is pumped back.
+da: Vand bliver til damp i en kedel, driver en turbine, bliver til vand igen i en kondensator og pumpes tilbage.
+ar: الماء يصير بخارًا في غلاية، ويدير توربينًا، ويعود ماءً في مكثّف، ثم يُضخّ عائدًا.
+
+en: The hot gas of a gas turbine boils water for a second turbine that runs on steam.
+da: Den varme gas fra en gasturbine koger vand til en anden turbine, der kører på damp.
+ar: الغاز الساخن من توربين غازي يغلي الماء لتوربين ثانٍ يعمل بالبخار.
+
+en: A coal station turns 50% of the fuel into power. When it also warms a town, 43% become power and 47% heat for homes.
+da: Et kulkraftværk gør 50% af brændslet til strøm. Når det også varmer en by, bliver 43% til strøm og 47% til varme til boliger.
+ar: محطة فحم تحوّل 50% من الوقود إلى كهرباء. وحين تدفّئ بلدة أيضًا، يصير 43% كهرباء و47% حرارة للمنازل.
+
+en: What a kilogram of wood gives when it burns, against the water in it: 18.5 megajoules when dry, 8.0 when half of it is water.
+da: Hvad et kilogram træ giver, når det brænder, mod vandet i det: 18.5 megajoule, når det er tørt, 8.0, når halvdelen af det er vand.
+ar: ما يعطيه كيلوغرام من الخشب حين يحترق، مقابل الماء الذي فيه: 18.5 ميغاجول حين يكون جافًّا، و8.0 حين يكون نصفه ماء.
+
+en: Smoke rises through a tower against a falling liquid that binds CO₂. In a second tower steam drives the CO₂ out again.
+da: Røg stiger op gennem et tårn mod en faldende væske, der binder CO₂. I et andet tårn driver damp CO₂'en ud igen.
+ar: الدخان يصعد عبر برج في مواجهة سائل ساقط يربط CO₂. وفي برج ثانٍ يطرد البخار CO₂ من جديد.
+
+en: The smoke of a wood fire at 400 °C takes 42% of the heat up the chimney, that of a gas boiler at 60 °C 2%.
+da: Røgen fra en brændeild ved 400 °C tager 42% af varmen med op gennem skorstenen, røgen fra en gaskedel ved 60 °C 2%.
+ar: دخان نار حطب عند 400 °C يأخذ 42% من الحرارة صاعدًا في المدخنة، ودخان غلاية غاز عند 60 °C يأخذ 2%.
+
+en: The temperature in a wall falls most inside the layer of insulation.
+da: Temperaturen i en væg falder mest inde i isoleringslaget.
+ar: درجة الحرارة في جدار تنخفض أكثر ما تنخفض داخل طبقة العزل.
+
+en: A cold liquid takes heat from outside and evaporates. A compressor makes the vapour hot, it gives its heat to the house, and a valve cools the liquid again.
+da: En kold væske tager varme udefra og fordamper. En kompressor gør dampen varm, den afgiver sin varme til huset, og en ventil køler væsken igen.
+ar: سائل بارد يأخذ الحرارة من الخارج ويتبخر. وضاغط يجعل البخار ساخنًا، فيعطي حرارته للمنزل، وصمام يبرّد السائل من جديد.
+
+en: Hot water flows from a station to the homes and comes back cooler.
+da: Varmt vand strømmer fra et værk til boligerne og kommer køligere tilbage.
+ar: الماء الساخن يجري من محطة إلى المنازل ويعود أبرد.
+
+en: Solar collectors fill a covered pit with hot water in summer; the town takes it out in winter.
+da: Solfangere fylder en dækket dam med varmt vand om sommeren; byen tager det ud om vinteren.
+ar: المجمّعات الشمسية تملأ حفرة مغطاة بالماء الساخن في الصيف؛ والبلدة تأخذه منها في الشتاء.
+
+en: Warm water comes up from sandstone two kilometres down, gives its heat to the town and goes back.
+da: Varmt vand kommer op fra sandsten to kilometer nede, afgiver sin varme til byen og går tilbage.
+ar: ماء دافئ يصعد من حجر رملي على عمق كيلومترين، ويعطي حرارته للبلدة ويعود.
+
+en: A transformer raises the voltage for the long line; a second one lowers it again for the homes.
+da: En transformer hæver spændingen til den lange ledning; en anden sænker den igen til boligerne.
+ar: محوّل يرفع الجهد للخط الطويل؛ ومحوّل ثانٍ يخفضه من جديد للمنازل.
+
+en: Two stations turn alternating current into direct current for a long sea cable and back again.
+da: To stationer gør vekselstrøm til jævnstrøm til et langt søkabel og tilbage igen.
+ar: محطتان تحوّلان التيار المتناوب إلى تيار مستمر لكابل بحري طويل ثم تعيدانه.
+
+en: Lithium ions move through the liquid from one electrode to the other while the electrons take the way through the wire.
+da: Lithiumioner bevæger sig gennem væsken fra den ene elektrode til den anden, mens elektronerne tager vejen gennem ledningen.
+ar: أيونات الليثيوم تتحرك عبر السائل من قطب إلى الآخر، بينما تأخذ الإلكترونات الطريق عبر السلك.
+
+en: Current splits water: hydrogen rises on one side of a membrane, oxygen on the other.
+da: Strøm spalter vand: brint stiger op på den ene side af en membran, ilt på den anden.
+ar: التيار يفكّك الماء: الهيدروجين يصعد على جانب من غشاء، والأكسجين على الجانب الآخر.
+
+en: Steam gives its oxygen to a hot ceramic layer; hydrogen stays behind.
+da: Damp afgiver sin ilt til et varmt keramisk lag; brint bliver tilbage.
+ar: البخار يعطي أكسجينه لطبقة خزفية ساخنة؛ ويبقى الهيدروجين.
+
+en: Hydrogen waits in a hollow in the salt until a station needs it.
+da: Brint venter i et hulrum i saltet, indtil et værk har brug for den.
+ar: الهيدروجين ينتظر في تجويف في الملح حتى تحتاج إليه محطة.
+
+en: Nitrogen and hydrogen go round over an iron catalyst; what has become ammonia is cooled out.
+da: Kvælstof og brint går rundt over en jernkatalysator; det, der er blevet til ammoniak, køles ud.
+ar: النيتروجين والهيدروجين يدوران فوق محفّز حديدي؛ وما صار أمونيا يُبرَّد فيخرج.
+
+en: 1.37 tonnes of CO₂ and 0.19 tonnes of hydrogen give one tonne of methanol and 0.56 tonnes of water.
+da: 1.37 ton CO₂ og 0.19 ton brint giver ét ton methanol og 0.56 ton vand.
+ar: 1.37 طن من CO₂ و0.19 طن من الهيدروجين تعطي طنًا واحدًا من الميثانول و0.56 طن من الماء.
+
+en: A strong magnet spreads an electric arc into a disc of fire. Air flows through it and takes a little nitrogen oxide along. The gas is cooled in a flash, and water takes the oxide up.
+da: En stærk magnet breder en elektrisk lysbue ud til en skive af ild. Luft strømmer igennem den og tager lidt kvælstofoxid med. Gassen køles på et øjeblik, og vand optager oxidet.
+ar: مغناطيس قوي يبسط قوسًا كهربائيًا قرصًا من نار. والهواء يجري عبره ويأخذ معه قليلًا من أكسيد النيتروجين. ويُبرَّد الغاز في لمحة، والماء يأخذ الأكسيد.
+
+en: A jet of plasma breaks methane into hydrogen and solid carbon. A filter holds the carbon back.
+da: En stråle af plasma bryder methan ned til brint og fast kulstof. Et filter holder kulstoffet tilbage.
+ar: نفث من البلازما يفكّك الميثان إلى هيدروجين وكربون صلب. ومرشّح يحجز الكربون.
+
+en: Gas flows between two bent electrodes. An arc jumps across, is carried along and splits CO₂.
+da: Gas strømmer mellem to bøjede elektroder. En lysbue springer over, føres med og spalter CO₂.
+ar: الغاز يجري بين قطبين منحنيين. وقوس يقفز بينهما، ويُحمل معه ويشطر CO₂.
+
+en: A fan pulls air through a filter that holds CO₂. When the filter is full it is closed and warmed, and pure CO₂ comes out.
+da: En ventilator trækker luft gennem et filter, der holder CO₂. Når filteret er fuldt, lukkes og opvarmes det, og ren CO₂ kommer ud.
+ar: مروحة تسحب الهواء عبر مرشّح يمسك CO₂. وحين يمتلئ المرشّح يُغلق ويُدفَّأ، ويخرج CO₂ نقي.
+
+en: CO₂ goes down through a well into sandstone. Clay rock above keeps it there.
+da: CO₂ går ned gennem en boring i sandsten. Lersten ovenover holder den der.
+ar: CO₂ ينزل عبر بئر إلى حجر رملي. وصخر طيني فوقه يُبقيه هناك.
+
+en: A coil that carries current turns between the poles of a magnet.
+da: En spole, der fører strøm, drejer mellem polerne på en magnet.
+ar: ملفّ يحمل تيارًا يدور بين قطبي مغناطيس.
+
+en: A piston squeezes air and fuel. The more it squeezes, the more of the heat becomes work.
+da: Et stempel presser luft og brændstof sammen. Jo mere det presser, desto mere af varmen bliver til arbejde.
+ar: مكبس يضغط الهواء والوقود. وكلما ضغط أكثر، صار أكثر من الحرارة شغلًا.
+
+en: Of the power from the grid 77% reach the wheels of an electric car; of the fuel of a petrol car 12 to 30%.
+da: Af strømmen fra elnettet når 77% hjulene på en elbil; af brændstoffet i en benzinbil 12 til 30%.
+ar: من كهرباء الشبكة يصل 77% إلى عجلات سيارة كهربائية؛ ومن وقود سيارة بنزين 12 إلى 30%.
+
+en: Rolling resistance in newtons for each kilonewton of weight: steel wheel on rail 1.0 to 2.4, lorry tyre 4.5 to 8.0, car tyre 6.2 to 15.
+da: Rullemodstand i newton for hver kilonewton vægt: stålhjul på skinne 1.0 til 2.4, lastbildæk 4.5 til 8.0, bildæk 6.2 til 15.
+ar: مقاومة التدحرج بالنيوتن لكل كيلونيوتن من الوزن: عجلة فولاذية على قضيب 1.0 إلى 2.4، إطار شاحنة 4.5 إلى 8.0، إطار سيارة 6.2 إلى 15.
+
+en: Tanks that hold the same energy: marine gas oil 1, methanol 2.3, ammonia 2.9, liquid hydrogen 4.3 cubic metres.
+da: Tanke, der rummer den samme energi: marin gasolie 1, methanol 2.3, ammoniak 2.9, flydende brint 4.3 kubikmeter.
+ar: خزانات تحمل الطاقة نفسها: زيت الغاز البحري 1، الميثانول 2.3، الأمونيا 2.9، الهيدروجين السائل 4.3 متر مكعب.
+
+en: Microbes in a closed warm tank turn slurry and straw into biogas.
+da: Mikrober i en lukket varm tank gør gylle og halm til biogas.
+ar: ميكروبات في خزان مغلق دافئ تحوّل الروث السائل والقش إلى غاز حيوي.
+
+en: In the first stomach of a cow microbes break down grass. Others turn the hydrogen and CO₂ that arise into methane, which she burps.
+da: I en kos første mave nedbryder mikrober græs. Andre gør den brint og CO₂, der opstår, til methan, som hun bøvser ud.
+ar: في المعدة الأولى للبقرة تفكّك ميكروبات العشب. وأخرى تحوّل الهيدروجين وCO₂ الناشئين إلى ميثان تتجشّؤه.
+
+en: Share of the ammonia in slurry that is free to leave as a gas, against the pH: next to nothing at pH 5.5, more than half at pH 9.5.
+da: Andel af ammoniakken i gylle, der frit kan forsvinde som gas, mod pH: næsten intet ved pH 5.5, mere end halvdelen ved pH 9.5.
+ar: حصة الأمونيا في الروث السائل التي يمكنها أن تخرج غازًا، مقابل pH: تكاد تكون لا شيء عند pH 5.5، وأكثر من النصف عند pH 9.5.
+
+en: Microbes in the soil turn ammonium into nitrate and nitrate into nitrogen gas. A little leaks out as nitrous oxide.
+da: Mikrober i jorden gør ammonium til nitrat og nitrat til kvælstofgas. Lidt siver ud som lattergas.
+ar: ميكروبات في التربة تحوّل الأمونيوم إلى نترات والنترات إلى غاز النيتروجين. وقليل يتسرّب أكسيدَ نيتروز.
+
+en: Where peat is drained, air reaches it and it rots to CO₂. Under water it stays.
+da: Hvor tørv er drænet, når luften den, og den rådner til CO₂. Under vand bliver den.
+ar: حيث يُجفَّف الخُثّ يصل إليه الهواء فيتعفّن إلى CO₂. وتحت الماء يبقى.
+
+en: A tree takes up CO₂ and water, gives off oxygen and builds the carbon into its wood.
+da: Et træ optager CO₂ og vand, afgiver ilt og bygger kulstoffet ind i sit ved.
+ar: شجرة تأخذ CO₂ والماء، وتطلق الأكسجين، وتبني الكربون في خشبها.
+
+en: Straw is heated without air. Gas and oil leave, and a part of the carbon stays as char.
+da: Halm opvarmes uden luft. Gas og olie går ud, og en del af kulstoffet bliver som biokul.
+ar: القش يُسخَّن بلا هواء. فيخرج غاز وزيت، ويبقى جزء من الكربون فحمًا حيويًا.
+
+en: Warming against all CO₂ ever given off: a straight line, 0.45 °C for each 1,000 billion tonnes.
+da: Opvarmning mod al CO₂, der nogensinde er afgivet: en ret linje, 0.45 °C for hver 1,000 milliarder ton.
+ar: الاحترار مقابل كل CO₂ الذي أُطلق في أي وقت: خط مستقيم، 0.45 °C لكل 1,000 مليار طن.
+
+en: The same amount is given off every year. Methane in the air rises for some decades and then stays level, CO₂ goes on rising.
+da: Den samme mængde afgives hvert år. Methan i luften stiger i nogle årtier og bliver så på samme niveau, CO₂ bliver ved med at stige.
+ar: المقدار نفسه يُطلق كل سنة. الميثان في الهواء يرتفع لبضعة عقود ثم يبقى على مستواه، وCO₂ يواصل الارتفاع.
+
+en: A tonne of CO₂ that leaves the air undoes a tonne that was given off, if it stays out.
+da: Et ton CO₂, der forlader luften, ophæver et ton, der blev afgivet, hvis det bliver ude.
+ar: طن من CO₂ يغادر الهواء يُبطل طنًا أُطلق، إذا بقي خارجه.
+
+en: How 45 technologies of the energy change work: the principle in a drawing, the equation, a sum by hand and the sources. From the water mill to Power-to-X.
+da: Hvordan 45 teknologier i energiomstillingen virker: princippet i en tegning, ligningen, et regnestykke i hånden og kilderne. Fra vandmøllen til Power-to-X.
+ar: كيف تعمل 45 تقنية من تقنيات تحوّل الطاقة: المبدأ في رسم، والمعادلة، وحساب باليد، والمصادر. من الطاحونة المائية إلى Power-to-X.
+
+en: Drawings of a wind turbine, an electrolyser, a heat pump and a plasma reactor from the technology book
+da: Tegninger af en vindmølle, en elektrolysør, en varmepumpe og en plasmareaktor fra teknologibogen
+ar: رسوم لتوربين رياح ومحلّل كهربائي ومضخة حرارية ومفاعل بلازما من كتاب التقنيات
+
+in: game-book.html
+en: loss
+da: tab
+ar: الفقد
+
+in: game-book.html
+en: gap
+da: gab
+ar: الفجوة
+
+in: game-book.html
+en: hot
+da: varm
+ar: ساخن
+
+in: game-book.html
+en: full power
+da: fuld effekt
+ar: قدرة كاملة
+
+in: game-book.html
+en: at full heat
+da: ved fuld varme
+ar: عند الحرارة الكاملة
+
+in: game-book.html
+en: dry
+da: tør
+ar: جاف
+
+in: game-book.html
+en: in
+da: inde
+ar: الداخل
+
+in: game-book.html
+en: out
+da: ude
+ar: الخارج
+
+in: game-book.html
+en: return
+da: retur
+ar: العودة
+
+in: game-book.html
+en: charge
+da: ladning
+ar: الشحن
+
+in: game-book.html
+en: least
+da: mindst
+ar: أقل
+
+in: game-book.html
+en: neutral
+da: =
+ar: محايد
+
+in: game-book.html
+en: free share
+da: fri andel
+ar: الحصة الحرة
+
+in: game-book.html
+en: stays
+da: bliver
+ar: يبقى
+
+in: game-book.html
+en: now
+da: nu
+ar: الآن
+
+in: game-book.html
+en: 20 years ago
+da: for 20 år siden
+ar: قبل 20 سنة
+
+in: game-book.html
+en: net
+da: netto
+ar: الصافي
+
+in: game-book.html
+en: given off
+da: afgivet
+ar: المنطلق
+
+in: game-book.html
+en: taken out
+da: taget ud
+ar: المأخوذ

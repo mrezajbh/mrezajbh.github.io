@@ -20,7 +20,7 @@ const S={
   law:["Fizaine og Court 2016, Energy Policy","https://doi.org/10.1016/j.enpol.2016.04.039"],
   inv:["Danmarks drivhusgasopgørelse, Aarhus Universitet","https://envs.au.dk/fileadmin/envs/Emission_inventories/GHG/GHG_table.htm"],
   owid:["Our World in Data med Global Carbon Budget","https://github.com/owid/co2-data"],
-  data:["Alle spillets tabeller","../game.html#data"],method:["Sådan beregner spillet det","../game.html#method"],race:["Se, hvor tæt den er på sin grænse","#nature"],book:["Teknologibogen","../game-book.html"],
+  data:["Alle spillets tabeller","../game.html#data"],method:["Sådan beregner spillet det","../game.html#method"],race:["Se, hvor tæt den er på sin grænse","#nature"],book:["Teknologibogen","game-book.html"],
   fuss:["Fuss m.fl. 2018, Environmental Research Letters","https://doi.org/10.1088/1748-9326/aabf9f"]};
 const leaf=(n,v,u,say,...src)=>({n,v,u,say,src:src.map(k=>S[k])});
 const add=(n,v,u,p,say,...src)=>({n,v,u,how:"sum",p:p.filter(x=>Math.abs(x.v)>1e-12),say,src:src.map(k=>S[k])});

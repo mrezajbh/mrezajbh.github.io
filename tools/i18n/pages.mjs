@@ -64,7 +64,7 @@ function joined(M, lang, key, where) {
 }
 
 /* ---------- markup that is set again after the translation ---------- */
-const FORMULA = /\b(CO|CeO|HCO|CH|CuCl|NH|H|O|N)([2-4])(?=O?(?!\w))/g;
+const FORMULA = /\b(CO|CeO|HCO|CH|CuCl|NH|H|O|N)([2-4])(?=(?:OH?)?(?!\w))/g;                        // H2, H2O, CH3OH
 /** Chemical formulas and short words with hyphens without the tags that only set them. */
 export const html = s => s.replace(/\b(CO|CeO|HCO|CH|CuCl|NH|H|O|N)<sub>([2-4])<\/sub>/g, "$1$2").replace(/<span class="nb">([^<]*)<\/span>/g, "$1");
 const formulas = s => s.replace(/<(script|style|svg|code|pre|sub|title|math|option|textarea)\b[\s\S]*?<\/\1>|<!--[\s\S]*?-->|<(?:"[^"]*"|'[^']*'|[^'">])*>|[^<]+/g, m => m[0] === "<" ? m : m.replace(FORMULA, "$1<sub>$2</sub>"));
@@ -93,9 +93,11 @@ export function translate(src, name, o) {
     return math(s);
   };
   // an equation: a word in it (<mtext>) is a text for the reader, and a number (<mn>) gets the decimal sign of the language
-  const math = s => s.replace(/<math\b[\s\S]*?<\/math>/g, m => m
+  const math = s => s.replace(/<math\b[\s\S]*?<\/math>/g, m => rtl(m
     .replace(/<mtext>([^<]*)<\/mtext>/g, (x, t) => { const k = t.trim(); if (!/\p{L}{2}/u.test(k) || same(k)) return x; const to = look(M, lang, k, name); return to == null ? x : "<mtext>" + t.replace(k, to) + "</mtext>"; })
-    .replace(/<mn>([^<]*)<\/mn>/g, (x, n) => da ? "<mn>" + danish(n) + "</mn>" : x));
+    .replace(/<mn>([^<]*)<\/mn>/g, (x, n) => da ? "<mn>" + danish(n) + "</mn>" : x)));
+  // an equation of Arabic words alone ("net = given off − taken out") is read from the right like the words; one with symbols stays as it is
+  const rtl = m => lang === "ar" && !/<m[in]\b/.test(m) && /<mtext>[^<]*[\u0600-\u06ff]/.test(m) && !/<mtext>[^<]*[A-Za-z]/.test(m) ? m.replace(/^<math\b(?![^>]*\bdir=)/, '<math dir="rtl"') : m;
   const paths = s => s.replace(/(["'(\s,])(?:\.\/)?assets\/([\w./-]*)/g, (m, a, p) => o.has("assets/" + p) ? m : a + "../assets/" + p)
     .replace(/(\bhref=")((?:feed\.xml|favicon\.ico|sitemap\.xml|robots\.txt|assets\/[^"]*\.(?:csv|md|pdf))")/g, (m, a, b) => a + "../" + b.replace(/^\.\.\//, ""))
     .replace(/(\bhref=")([a-z0-9-]+\.html)(?=["#?])/g, (m, a, p) => o.ready(p) ? m : a + "../" + p);

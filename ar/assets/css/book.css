@@ -52,4 +52,6 @@
 @media(max-width:560px){.th-nav{gap:9px}.th-nav a{grid-template-columns:36px minmax(0,1fr);gap:1px 10px;padding:11px 10px}.th-nav svg{width:36px;height:36px}.th-nav b{font-size:15px}.th-nav span{font-size:13.5px}}
 /* Arabic: an equation in two parts reads from left to right like its signs, and it stands at the side where the lines begin */
 :lang(ar) .dk-how .eq{direction:ltr;text-align:end}
-/* made by a program from /assets/css/book.css, sha256 79acab4de9a82013 */
+/* a reaction is read from the left in every language; in Arabic it stands at the right, where the lines begin */
+:lang(ar) .bk-ce{direction:ltr;text-align:end}
+/* made by a program from /assets/css/book.css, sha256 220e287ce19fb6ae */
