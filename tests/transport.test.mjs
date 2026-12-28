@@ -1,7 +1,7 @@
 // Run with: npm test
-// The finite elements of the two transport tools (src/tools/fem.js) and the models of the pages "Heat in a GPU chip" (src/tools/chip.js)
-// and "CO₂ into an ionic liquid" (src/tools/absorb.js): what the pages promise beyond the numbers of their "Checks" tables, which
-// tests/tools.test.mjs holds to their limits.
+// The finite elements of the transport tools (src/tools/fem.js) and the models of the pages "Heat in a GPU chip" (src/tools/chip.js),
+// "CO₂ into an ionic liquid" (src/tools/absorb.js) and "Melting a phase change material in the sun" (src/tools/melt.js): what the
+// pages promise beyond the numbers of their "Checks" tables, which tests/tools.test.mjs holds to their limits.
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
@@ -9,6 +9,7 @@ import {mesh, stiffness, nodal, side, exchange, solver, stepper, times, mean} fr
 import {A100, COLS, ROWS, BLOCKS, PATTERNS, pattern, toText, fromText, plate, powerMap, load, steady, warming, blockMeans, dieMean, series} from "../src/tools/chip.js";
 import {nafemsT3, exactT3} from "./transport-checks.mjs";
 import * as ab from "../src/tools/absorb.js";
+import * as me from "../src/tools/melt.js";
 
 function random(seed) { return () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
 const rnd = random(7), share = A100.share / 100, P = plate(A100, [3, 4]);
@@ -151,4 +152,88 @@ test("CO₂ into a liquid: the page opens with the values of the notebook of 202
   assert.deepEqual(ab.NOTEBOOK, {D: 1.5, k: 25, side: 0.7, time: 60, ceq: 0.04});
   const L = ab.layer(ab.NOTEBOOK); assert.ok(Math.abs(L.D - 1.5e-9) < 1e-24 && Math.abs(L.k - 2.5e-5) < 1e-20 && Math.abs(L.side - 7e-4) < 1e-18);
   assert.equal(L.m.n, 73 * 73); assert.equal(ab.STEPS, 600);
+});
+
+// ---- melting a phase change material in the sun ----
+const wax = {sun: 1000, loss: me.NOTEBOOK.loss, side: me.NOTEBOOK.side, tm: me.NOTEBOOK.tm, lf: me.NOTEBOOK.lf}, small = me.block(wax, {cells: 12});
+const light = () => Uint8Array.from({length: me.PARTS}, () => (rnd() < 0.5 ? 1 : 0));
+
+test("melting: every pattern of light and every own choice survives the address of the page", () => {
+  for (const k of Object.keys(me.PATTERNS)) { assert.equal(me.toText(me.pattern(k)), k); assert.deepEqual(me.fromText(k), me.pattern(k)); }
+  for (let i = 0; i < 40; i++) { const lit = light(); assert.deepEqual(me.fromText(me.toText(lit)), lit); }
+  for (const bad of ["", "zz", "12345", "own", null, undefined]) assert.equal(me.fromText(bad), null);
+  assert.equal(me.pattern("wide").reduce((a, b) => a + b, 0), 8); assert.equal(me.pattern("middle").reduce((a, b) => a + b, 0), 4);
+});
+
+test("melting: the page opens with the values of the notebook, and the numbers of the block follow from them", () => {
+  assert.deepEqual(me.NOTEBOOK, {k: 0.25, rho: 900, cp: 2100, tm: 320, lf: 180, ta: 300, loss: 25, side: 20});
+  const B = me.block(wax);
+  assert.equal(B.n, 37 * 37); assert.equal(me.CELLS % me.PARTS, 0);
+  assert.ok(Math.abs(B.biot - 2) < 1e-12 && Math.abs(B.top - 340) < 1e-12 && Math.abs(B.stefan - 2100 * 20 / 180000) < 1e-12 && Math.abs(B.cold - B.stefan) < 1e-12);
+  assert.ok(Math.abs(B.time - 0.02 ** 2 * 900 * 2100 / 0.25) < 1e-9 && Math.abs(B.alpha - 0.25 / (900 * 2100)) < 1e-20);
+});
+
+test("melting: the enthalpy gives the temperature: the solid below the melting temperature, the melt above it, and nothing warms while it melts", () => {
+  const r = me.melting(small, null, 10), rc = small.rc, rl = small.rl;
+  r.H.fill(-5 * rc); assert.ok(Math.abs(r.frame().hi - 315) < 1e-12 && r.frame().melted === 0);
+  r.H.fill(0.3 * rl); { const f = r.frame(); assert.ok(f.hi === 320 && f.lo === 320 && Math.abs(f.melted - 0.3) < 1e-12 && Math.abs(f.share[5] - 0.3) < 1e-12); }
+  r.H.fill(rl + 7 * rc); { const f = r.frame(); assert.ok(Math.abs(f.lo - 327) < 1e-12 && f.melted === 1); }
+  // the heat of melting of the whole block, per metre of the third direction
+  r.H.fill(rl); assert.ok(Math.abs(r.frame().latent / (900 * 180000 * 0.02 * 0.02) - 1) < 1e-12);
+});
+
+test("melting: the time step stays below the largest stable one, and the longest run of the page stays below 200,000 steps", () => {
+  for (let i = 0; i < 30; i++) {
+    const v = {sun: 100 + 1900 * rnd(), loss: 2 + 48 * rnd(), side: 5 + 35 * rnd(), tm: 320, lf: 180}, B = me.block(v), t = B.time * 10 ** (-2 + 3.4 * rnd()), r = me.melting(B, light(), Math.min(t, me.CAP * B.time));
+    assert.ok(r.dt <= me.SAFETY * B.limit / (1 + v.loss * B.h / (2 * B.k)) * (1 + 1e-12)); assert.ok(r.steps % me.FRAMES === 0 && r.steps <= 200000, `${r.steps} steps`);
+  }
+});
+
+test("melting: nothing melts if a lit surface cannot reach the melting temperature, and the exact start of the melting says so", () => {
+  const B = me.block({...wax, sun: 400}, {cells: 12});                             // 300 K + 400 / 25 = 316 K, below 320 K
+  const r = me.runAll(B, me.pattern("all"), 20 * B.time, {frames: 12});
+  assert.equal(r.first, null); assert.equal(r.all, null); assert.equal(me.meltStart(B), null);
+  assert.ok(r.frames.every(f => f.melted === 0 && f.hi <= B.top));
+  assert.ok(Math.abs(r.frames.at(-1).lo - B.top) < 1e-6);                          // in the end the whole block is at that temperature
+  assert.ok(me.meltStart(me.block({...wax, sun: 501})) > me.meltStart(me.block(wax)));
+});
+
+test("melting: with the whole side lit every column of the block is the same, and one column gives it", () => {
+  const all = me.runAll(small, me.pattern("all"), 3 * 3600, {frames: 6}), col = me.runAll(me.block(wax, {cells: 12, wide: 1}), null, 3 * 3600, {frames: 6});
+  assert.equal(all.steps, col.steps); assert.equal(all.first, col.first);
+  all.frames.forEach((f, i) => { assert.ok(Math.abs(f.melted - col.frames[i].melted) < 1e-12); f.temp.forEach((x, k) => assert.ok(Math.abs(x - col.frames[i].temp[Math.floor(k / small.w) * 2]) < 1e-9)); });
+});
+
+test("melting: more light never makes a place colder or less melted, and the melted share never falls", () => {
+  for (let i = 0; i < 5; i++) {
+    const lit = light(), more = Uint8Array.from(lit, x => (x || rnd() < 0.4 ? 1 : 0)), a = me.runAll(small, lit, 2 * 3600, {frames: 8}), b = me.runAll(small, more, 2 * 3600, {frames: 8});
+    a.frames.forEach((f, k) => { f.temp.forEach((x, n) => assert.ok(b.frames[k].temp[n] >= x - 1e-9)); f.share.forEach((x, n) => assert.ok(b.frames[k].share[n] >= x - 1e-12)); if (k) assert.ok(f.melted >= a.frames[k - 1].melted); });
+    const z = me.zoneMeans(small, b.frames.at(-1)); assert.ok(Math.abs(z.melted.reduce((t, x) => t + x, 0) / z.melted.length - b.frames.at(-1).melted) < 1e-12);
+  }
+});
+
+test("melting: the error function, its complement and Neumann's coefficient", () => {
+  for (const x of [0, 0.01, 0.4, 1.3, 1.999, 2, 2.001, 2.5, 4.2, 6]) {
+    assert.ok(Math.abs(me.erf(x) + me.erfc(x) - 1) < 1e-15); assert.ok(Math.abs(me.erf(-x) + me.erf(x)) < 1e-16); assert.ok(Math.abs(me.erfc(-x) - 2 + me.erfc(x)) < 1e-15);
+    // the slope is 2 exp(−x²) / √π; far out it is taken from the complement, which is small there while erf is close to 1
+    if (x) { const h = 1e-5, f = x < 1.5 ? me.erf : y => -me.erfc(y); assert.ok(Math.abs((f(x + h) - f(x - h)) / (2 * h) / (2 / Math.sqrt(Math.PI) * Math.exp(-x * x)) - 1) < 1e-5, `slope of erf at ${x}`); }
+  }
+  assert.ok(Math.abs(me.erfc(1.9999999) / me.erfc(2.0000001) - 1) < 1e-6);          // the series and the continued fraction meet at 2
+  // a small Stefan number: erf λ ≈ 2 λ / √π, so that 2 λ² ≈ St
+  for (const st of [1e-4, 1e-3]) assert.ok(Math.abs(me.neumann(st) / Math.sqrt(st / 2) - 1) < st);
+  let last = 0; for (const st of [0.01, 0.1, 0.2333, 1, 5]) { const lam = me.neumann(st); assert.ok(lam > last); assert.ok(me.neumann(st, 0.5) < lam && me.neumann(st, 2) < me.neumann(st, 0.5)); last = lam; }
+  // the temperatures of Neumann's solution: the face, the front and far away
+  const o = {face: 340, tm: 320, start: 300, alpha: 1.3e-7, lam: me.neumann(0.2333, 0.2333)}, s = 2 * o.lam * Math.sqrt(o.alpha * 1000);
+  assert.equal(me.neumannAt(0, 1000, o), 340); assert.ok(Math.abs(me.neumannAt(s * (1 - 1e-9), 1000, o) - 320) < 1e-6 && Math.abs(me.neumannAt(s * (1 + 1e-9), 1000, o) - 320) < 1e-6); assert.ok(Math.abs(me.neumannAt(1, 1000, o) - 300) < 1e-12);
+});
+
+test("melting: the line of the front lies at the melted depth of a flat melt, to within a twentieth of a cell", () => {
+  const B = me.block(wax, {cells: 12});
+  for (const [row, part] of [[9, 0], [9, 0.25], [9, 0.5], [9, 0.75], [9, 1], [4, 0.6]]) {
+    // the rows above "row" are melted, the row itself in part: a node holds half a cell above and half below its height
+    const share = Float64Array.from({length: B.n}, (_, k) => { const j = Math.floor(k / B.w); return j > row ? 1 : j === row ? part : 0; }), want = (row + 0.5 - part) / B.nz, line = me.front(B, share);
+    assert.equal(line.length, B.nx);
+    for (const [x1, y1, x2, y2] of line) { assert.ok(Math.abs(y1 - want) < 0.05 / B.nz && Math.abs(y2 - want) < 0.05 / B.nz, `row ${row}, part ${part}: ${y1} against ${want}`); assert.ok(Math.abs(Math.abs(x2 - x1) - 1 / B.nx) < 1e-12); }
+  }
+  assert.equal(me.front(B, new Float64Array(B.n)).length, 0); assert.equal(me.front(B, new Float64Array(B.n).fill(1)).length, 0);
 });

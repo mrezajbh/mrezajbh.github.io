@@ -123,7 +123,7 @@ function methanol(el,D){
  scatter(el,{series:D.groups.map((n,i)=>[METAL[i],n==="أخرى"?"محفّزات أخرى":n]),marks,group:"المكوّن النشط في المحفّز",all:"كل المحفّزات",
   label:`مخطط نقطي يضم ${$D(num(marks.length))} من النتائج المنشورة لمحفّزات تصنع الميثانول من CO₂: مردود الميثانول مقابل درجة الحرارة، مع أعلى مردود عند الاتزان لعدة ضغوط. استخدم مفاتيح الأسهم للتنقل بين النتائج ومفتاح Enter لتثبيت إحداها؛ ويلخّصها الجدول أدناه.`,
   filter:{label:"الضغط",items:[["all","كل الضغوط"],...BANDS.map(b=>b.slice(0,2))]},
-  X:{at:v=>(v-x0)/(x1-x0),ticks:[150,200,250,300,350,400],name:"درجة الحرارة (°C)"},Y:{at:v=>v/25,ticks:[0,5,10,15,20,25],name:"مردود الميثانول (% من CO₂ المُغذّى)"},
+  X:{at:v=>(v-x0)/(x1-x0),ticks:[150,200,250,300,350,400],name:"درجة الحرارة ⁦(°C)⁩"},Y:{at:v=>v/25,ticks:[0,5,10,15,20,25],name:"مردود الميثانول (% من CO₂ المُغذّى)"},
   size:(W,small)=>{const H=Math.round(small?Math.max(380,W*1.12):Math.min(620,Math.max(460,W*.66)));return{H,x0:34,x1:W-54,y0:H-46,y1:small?30:32}},
   back({small,x1:r,y1,sx,sy,clip,id},svg){const G=S("g",{class:"eq"});
    for(const p of P){const L=D.limit[p],a=L.findIndex(v=>v[0]>x1),[t0,v0]=L[a-1],[t1,v1]=L[a],end=v0+(v1-v0)*(x1-t0)/(t1-t0);   // height of the curve where it leaves the plot
@@ -133,7 +133,7 @@ function methanol(el,D){
   // a result of the visitor, with the limit at equilibrium for its own temperature, pressure and gas mixture (the polynomials of the lines hold from 200 to 1000 K)
   own:{param:"mm",add:"أضف نتيجتك",name:"نتيجتك",outside:"تقع خارج محاور الشكل.",
    hint:"اكتب درجة الحرارة ومردود الميثانول في اختبارك، والضغط لحساب الحد عند الاتزان. تُرسم نتيجتك كمعيّن بين النتائج المنشورة.",
-   fields:[["t","درجة الحرارة (°C)",-73,726],["p","الضغط (bar)",0,""],["h","H₂ لكل CO₂ في التغذية",0,"",3],["y","مردود الميثانول (% من CO₂ المُغذّى)",0,100]],
+   fields:[["t","درجة الحرارة ⁦(°C)⁩",-73,726],["p","الضغط (bar)",0,""],["h","H₂ لكل CO₂ في التغذية",0,"",3],["y","مردود الميثانول (% من CO₂ المُغذّى)",0,100]],
    refuse:v=>v.y>100?"لا يمكن أن يزيد المردود على 100%.":v.y<0||v.p<0||v.h<0?"لا يمكن أن يكون المردود أو الضغط أو خليط الغاز سالبًا.":v.t< -273.15?"لا يمكن أن تقل درجة الحرارة عن ⁨−273.15 °C⁩.":"",
    point:v=>Number.isFinite(v.t)&&v.y>=0?{x:v.t,y:v.y,p:v.p,h:v.h>0?v.h:3}:null,
    to:p=>{const y=p.p>0?100*limit(D.thermo,p.x+273.15,p.p,p.h):NaN;return y>=0?{y,name:"حدّها"}:null},

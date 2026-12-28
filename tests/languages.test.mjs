@@ -82,5 +82,11 @@ test("languages: numbers are written as the readers write them", () => {
   assert.equal(danish("1,234.5 kg at 0.3 V, version 3.12, 10.1021/acs.12, 2,000 runs"), "1.234,5 kg at 0,3 V, version 3.12, 10.1021/acs.12, 2.000 runs");
   assert.equal(isolate("عند −5 °C و30 bar"), "عند \u2068−5 °C\u2069 و\u206830 bar\u2069");
   assert.equal(isolate("ضغط 3 مراحل"), "ضغط 3 مراحل");
+  // after Arabic words a browser turns "(°C)" into "(C°)" and "[EpIm]Br" into "Br[EpIm]": such a piece is kept together, from left to right
+  assert.equal(isolate("درجة الحرارة (°C)"), "درجة الحرارة \u2066(°C)\u2069");
+  assert.equal(isolate("بوحدة °C؛ بالخط العريض"), "بوحدة \u2066°C\u2069؛ بالخط العريض");
+  assert.equal(isolate("السائل الأيوني [EpIm]Br على السيليكا"), "السائل الأيوني \u2066[EpIm]Br\u2069 على السيليكا");
+  assert.equal(isolate("من أجل x في [−π, π]"), "من أجل x في \u2066[−π, π]\u2069");
+  assert.equal(isolate("العمق تحت الجانب العلوي (mm)"), "العمق تحت الجانب العلوي (mm)");
   assert.equal(place("{0#يوم واحد|يومان|# أيام|# يومًا}", ["7"]).includes("7") || place("{0#يوم واحد|يومان|# أيام|# يومًا}", ["7"]).includes("#"), true);
 });

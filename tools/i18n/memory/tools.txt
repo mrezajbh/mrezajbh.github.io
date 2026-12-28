@@ -3137,3 +3137,447 @@ ar: انتشار CO2 إلى داخل طبقة من سائل أيوني بالع�
 en: Checked against the exact series of Crank at 5,329 nodes
 da: Kontrolleret mod Cranks eksakte række i 5,329 knuder
 ar: جرى التحقق منها مقابل المتسلسلة الدقيقة لـ Crank عند 5,329 عقدة
+
+en: Melting a phase change material in the sun: conduction and melting with the enthalpy method · Mohammadreza Jahanbakhsh
+da: Smeltning af et faseskiftemateriale i solen: varmeledning og smeltning med entalpimetoden · Mohammadreza Jahanbakhsh
+ar: انصهار مادة متغيرة الطور تحت الشمس: التوصيل الحراري والانصهار بطريقة الإنثالبي · Mohammadreza Jahanbakhsh
+
+en: Melting a phase change material in the sun
+da: Smeltning af et faseskiftemateriale i solen
+ar: انصهار مادة متغيرة الطور تحت الشمس
+
+en: How a block of paraffin wax melts when the sun shines on its upper side: conduction, melting and heat loss, solved with the enthalpy method. Light and shade parts of the upper side on the map and watch the melting front move down. The model completes a notebook of mine that stops before the melting is in it, and it is checked against the exact solution of Neumann.
+da: Hvordan en blok paraffinvoks smelter, når solen skinner på dens overside: varmeledning, smeltning og varmetab, løst med entalpimetoden. Belys og skyg dele af oversiden på kortet, og se smeltefronten bevæge sig nedad. Modellen fuldfører en af mine notebooks, som stopper, før smeltningen er med, og den er kontrolleret mod Neumanns eksakte løsning.
+ar: كيف تنصهر كتلة من شمع البارافين عندما تسطع الشمس على جانبها العلوي: التوصيل الحراري والانصهار وفقد الحرارة، محلولة بطريقة الإنثالبي. أضئ أجزاءً من الجانب العلوي أو ظلّلها على الخريطة وراقب جبهة الانصهار وهي تتحرك إلى الأسفل. يُكمل النموذج دفترًا لي يتوقف قبل أن يدخل فيه الانصهار، وقد جرى التحقق منه مقابل حل Neumann الدقيق.
+
+en: The page looks at a square block of the material in cross-section. The sun shines on parts of its upper side; the three other sides are insulated. Inside the block heat moves by conduction alone, in the solid and in the melt. The page follows the heat <1>H</1> that a volume of the material holds, counted from the solid at the melting temperature. This is the enthalpy method: one balance holds in the solid, in the melt and at the front between them (source 1, equation 2.8 of the report).
+da: Siden ser på en kvadratisk blok af materialet i tværsnit. Solen skinner på dele af dens overside; de tre andre sider er isolerede. Inde i blokken bevæger varmen sig kun ved varmeledning, i det faste stof og i smelten. Siden følger den varme <1>H</1>, som et volumen af materialet indeholder, regnet fra det faste stof ved smeltetemperaturen. Det er entalpimetoden: én balance gælder i det faste stof, i smelten og ved fronten mellem dem (kilde 1, ligning 2.8 i rapporten).
+ar: تنظر الصفحة إلى كتلة مربعة من المادة في مقطع عرضي. تسطع الشمس على أجزاء من جانبها العلوي، والجوانب الثلاثة الأخرى معزولة. داخل الكتلة تنتقل الحرارة بالتوصيل وحده، في الصلب وفي المصهور. تتتبّع الصفحة الحرارة <1>H</1> التي يحتويها حجم من المادة، محسوبةً من الصلب عند درجة حرارة الانصهار. هذه هي طريقة الإنثالبي: موازنة واحدة تصحّ في الصلب وفي المصهور وعند الجبهة بينهما (المصدر 1، المعادلة 2.8 في التقرير).
+
+en: The enthalpy gives the temperature <1>T</1> (source 1, equation 2.7, which the report writes without units). Below zero the material is solid. Between zero and the heat of melting of the volume, ρ <2>L</2><3>f</3>, it melts and stays at the melting temperature <4>T</4><5>m</5>. Above that it is liquid. The page uses one conductivity <6>k</6>, one density ρ and one specific heat <7>c</7> for the solid and the melt.
+da: Entalpien giver temperaturen <1>T</1> (kilde 1, ligning 2.7, som rapporten skriver uden enheder). Under nul er materialet fast. Mellem nul og volumenets smeltevarme, ρ <2>L</2><3>f</3>, smelter det og bliver ved smeltetemperaturen <4>T</4><5>m</5>. Derover er det flydende. Siden bruger én varmeledningsevne <6>k</6>, én densitet ρ og én specifik varmekapacitet <7>c</7> for det faste stof og smelten.
+ar: يعطي الإنثالبي درجة الحرارة <1>T</1> (المصدر 1، المعادلة 2.7، التي يكتبها التقرير بلا وحدات). تحت الصفر تكون المادة صلبة. وبين الصفر وحرارة انصهار الحجم، ρ <2>L</2><3>f</3>، تنصهر وتبقى عند درجة حرارة الانصهار <4>T</4><5>m</5>. وفوق ذلك تكون سائلة. تستخدم الصفحة موصلية حرارية واحدة <6>k</6> وكثافة واحدة ρ وحرارة نوعية واحدة <7>c</7> للصلب والمصهور.
+
+en: A lit part of the upper side takes up the sunlight <1>q</1>. The whole upper side loses heat to the surroundings, which have the temperature <2>T</2><3>a</3>, with the heat transfer coefficient <4>h</4>; <5>n</5> is the direction out of the block:
+da: En belyst del af oversiden optager sollyset <1>q</1>. Hele oversiden afgiver varme til omgivelserne, som har temperaturen <2>T</2><3>a</3>, med varmeovergangstallet <4>h</4>; <5>n</5> er retningen ud af blokken:
+ar: الجزء المضاء من الجانب العلوي يمتص ضوء الشمس <1>q</1>. والجانب العلوي كله يفقد حرارة إلى المحيط، الذي درجة حرارته <2>T</2><3>a</3>، بمعامل انتقال الحرارة <4>h</4>؛ و <5>n</5> هو الاتجاه إلى خارج الكتلة:
+
+en: At a shaded part <1>q</1> is zero, and at the three insulated sides the whole right side is zero. At the start the block has the temperature of the surroundings.
+da: Ved en skygget del er <1>q</1> nul, og ved de tre isolerede sider er hele højresiden nul. Ved starten har blokken omgivelsernes temperatur.
+ar: عند الجزء المظلَّل تكون <1>q</1> صفرًا، وعند الجوانب الثلاثة المعزولة يكون الطرف الأيمن كله صفرًا. في البداية تكون للكتلة درجة حرارة المحيط.
+
+en: A lit surface gives back all that it takes up when it has reached the temperature <1>T</1><2>∞</2>; in this model no place can get hotter. With the side <3>a</3> of the block, three numbers describe a case. The Biot number Bi compares the resistance of the conduction through the block, <4>a</4>/<5>k</5>, with the resistance at the surface, 1/<6>h</6>. The Stefan number St is the heat that warms the melt from the melting temperature to <7>T</7><8>∞</8>, as a share of the heat of melting; source 3 describes it as the ratio of sensible to latent heat. The time <9>a</9>²/α, with the thermal diffusivity α, is the scale of the conduction through the block.
+da: En belyst overflade afgiver alt, hvad den optager, når den har nået temperaturen <1>T</1><2>∞</2>; i denne model kan intet sted blive varmere. Med blokkens side <3>a</3> beskriver tre tal et tilfælde. Biot-tallet Bi sammenligner modstanden mod varmeledningen gennem blokken, <4>a</4>/<5>k</5>, med modstanden ved overfladen, 1/<6>h</6>. Stefan-tallet St er den varme, der opvarmer smelten fra smeltetemperaturen til <7>T</7><8>∞</8>, som andel af smeltevarmen; kilde 3 beskriver det som forholdet mellem følbar og latent varme. Tiden <9>a</9>²/α, med den termiske diffusivitet α, er skalaen for varmeledningen gennem blokken.
+ar: السطح المضاء يعيد كل ما يمتصه عندما يبلغ درجة الحرارة <1>T</1><2>∞</2>؛ وفي هذا النموذج لا يمكن لأي موضع أن يصير أسخن. مع ضلع الكتلة <3>a</3> تصف ثلاثة أعداد الحالة. عدد بيو Bi يقارن مقاومة التوصيل عبر الكتلة، <4>a</4>/<5>k</5>، بالمقاومة عند السطح، 1/<6>h</6>. وعدد ستيفان St هو الحرارة التي تسخّن المصهور من درجة حرارة الانصهار إلى <7>T</7><8>∞</8>، كحصة من حرارة الانصهار؛ ويصفه المصدر 3 بأنه نسبة الحرارة المحسوسة إلى الحرارة الكامنة. والزمن <9>a</9>²/α، مع الانتشارية الحرارية α، هو مقياس التوصيل عبر الكتلة.
+
+en: With the values at which the page opens, <1>T</1><2>∞</2> is 340 K (66.85 °C), the Biot number 2, the Stefan number 0.23 and <3>a</3>²/α 3,024 s, which is 50.4 min.
+da: Med de værdier, siden åbner med, er <1>T</1><2>∞</2> 340 K (66.85 °C), Biot-tallet 2, Stefan-tallet 0.23 og <3>a</3>²/α 3,024 s, hvilket er 50.4 min.
+ar: بالقيم التي تفتح بها الصفحة تكون <1>T</1><2>∞</2> 340 K (66.85 °C)، وعدد بيو 2، وعدد ستيفان 0.23، و <3>a</3>²/α 3,024 s، أي 50.4 min.
+
+en: The block is cut into 36 × 36 square cells with a node at every corner, 1,369 nodes. A node exchanges heat with its four neighbours; a node on a side of the block holds half a cell, a node in a corner a quarter. For a node inside the block, a time step Δ<1>t</1> with the cell size Δ reads
+da: Blokken deles i 36 × 36 kvadratiske celler med en knude i hvert hjørne, 1,369 knuder. En knude udveksler varme med sine fire naboer; en knude på en side af blokken har en halv celle, en knude i et hjørne en kvart. For en knude inde i blokken lyder et tidsskridt Δ<1>t</1> med cellestørrelsen Δ
+ar: تُقسَّم الكتلة إلى 36 × 36 خلية مربعة مع عقدة عند كل ركن، أي 1,369 عقدة. تتبادل العقدة الحرارة مع جاراتها الأربع؛ والعقدة على جانب من الكتلة لها نصف خلية، والعقدة في ركن لها ربع. لعقدة داخل الكتلة تُكتب الخطوة الزمنية Δ<1>t</1> مع حجم الخلية Δ هكذا
+
+en: These are the equations of the linear triangles of the pages <1>Heat in a GPU chip</1> and <2>CO2 into an ionic liquid</2>, with the capacity of every cell placed in quarters at its corners; one of the checks below compares a time step of this page with their matrices. The nodes of the upper side also take up the sunlight and lose heat by the condition above. The time steps are explicit, as in the explicit scheme of source 1: the new enthalpy follows from the old temperatures alone, so no system of equations has to be solved. Such a scheme is stable only while the step is short enough. The page uses nine tenths of the largest step for which no coefficient of the scheme is negative; the nodes of the upper side set it:
+da: Det er ligningerne for de lineære trekanter på siderne <1>Varme i en GPU-chip</1> og <2>CO2 ind i en ionisk væske</2>, med hver celles kapacitet lagt i kvarte i dens hjørner; en af kontrollerne nedenfor sammenligner et tidsskridt på denne side med deres matricer. Oversidens knuder optager desuden sollyset og afgiver varme efter betingelsen ovenfor. Tidsskridtene er eksplicitte, som i det eksplicitte skema i kilde 1: den nye entalpi følger alene af de gamle temperaturer, så der skal ikke løses noget ligningssystem. Et sådant skema er kun stabilt, så længe skridtet er kort nok. Siden bruger ni tiendedele af det største skridt, for hvilket ingen koefficient i skemaet er negativ; oversidens knuder bestemmer det:
+ar: هذه هي معادلات المثلثات الخطية في الصفحتين <1>الحرارة في شريحة معالج رسومي</1> و <2>دخول CO2 إلى سائل أيوني</2>، مع وضع سعة كل خلية أرباعًا عند أركانها؛ وإحدى عمليات التحقق أدناه تقارن خطوة زمنية من هذه الصفحة بمصفوفاتهما. وعقد الجانب العلوي تمتص كذلك ضوء الشمس وتفقد الحرارة وفق الشرط أعلاه. الخطوات الزمنية صريحة، كما في المخطط الصريح في المصدر 1: الإنثالبي الجديد ينتج من درجات الحرارة القديمة وحدها، فلا حاجة إلى حل نظام معادلات. ومثل هذا المخطط لا يكون مستقرًا إلا ما دامت الخطوة قصيرة بما يكفي. تستخدم الصفحة تسعة أعشار أكبر خطوة لا يكون معها أي معامل في المخطط سالبًا؛ وعقد الجانب العلوي هي التي تحددها:
+
+en: With such a step no computed temperature can fall below the surroundings, rise above <1>T</1><2>∞</2> or fall from one time step to the next; the check of the range below confirms it. The opening case takes 35,280 time steps of 0.51 s.
+da: Med et sådant skridt kan ingen beregnet temperatur falde under omgivelserne, stige over <1>T</1><2>∞</2> eller falde fra et tidsskridt til det næste; kontrollen af området nedenfor bekræfter det. Starteksemplet tager 35,280 tidsskridt på 0.51 s.
+ar: مع خطوة كهذه لا يمكن لأي درجة حرارة محسوبة أن تنخفض تحت المحيط، ولا أن ترتفع فوق <1>T</1><2>∞</2>، ولا أن تنخفض من خطوة زمنية إلى التي تليها؛ والتحقق من المدى أدناه يؤكد ذلك. يأخذ مثال البداية 35,280 خطوة زمنية مقدار كل منها 0.51 s.
+
+en: The melting front is not followed as a line of its own: it lies where the material is half melted. For the picture the page smooths the melted share over the neighbouring nodes and draws the line at one half.
+da: Smeltefronten følges ikke som en selvstændig linje: den ligger dér, hvor materialet er halvt smeltet. Til billedet udglatter siden den smeltede andel over naboknuderne og tegner linjen ved en halv.
+ar: جبهة الانصهار لا تُتتبَّع كخط مستقل: فهي تقع حيث تكون المادة نصف منصهرة. ومن أجل الصورة تنعّم الصفحة الحصة المنصهرة على العقد المجاورة وترسم الخط عند النصف.
+
+en: For a deep layer whose face is held at one temperature <1>T</1><2>0</2>, the solution of Neumann gives the front and the temperatures exactly. Tarzia writes it for a liquid that freezes (source 2, equations 10 to 17). For melting the two phases change places. With the same conductivity, density and specific heat in both phases, the front lies at the depth <3>s</3> below the face after the time <4>t</4>, and the coefficient λ is the root of one equation:
+da: For et dybt lag, hvis flade holdes ved én temperatur <1>T</1><2>0</2>, giver Neumanns løsning fronten og temperaturerne eksakt. Tarzia skriver den for en væske, der fryser (kilde 2, ligning 10 til 17). Ved smeltning bytter de to faser plads. Med samme varmeledningsevne, densitet og specifikke varmekapacitet i begge faser ligger fronten i dybden <3>s</3> under fladen efter tiden <4>t</4>, og koefficienten λ er roden i én ligning:
+ar: لطبقة عميقة يُثبَّت وجهها عند درجة حرارة واحدة <1>T</1><2>0</2> يعطي حل Neumann الجبهة ودرجات الحرارة بدقة تامة. يكتبه Tarzia لسائل يتجمد (المصدر 2، المعادلات 10 إلى 17). وفي الانصهار يتبادل الطوران موضعيهما. وبالموصلية الحرارية والكثافة والحرارة النوعية نفسها في الطورين تقع الجبهة على العمق <3>s</3> تحت الوجه بعد الزمن <4>t</4>، والمعامل λ هو جذر معادلة واحدة:
+
+en: <1>T</1><2>i</2> is the temperature of the solid at the start. If the solid starts at the melting temperature, St<3>2</3> is zero, and the equation is that of source 3 (equations 12.4 to 12.6). At the depth <4>x</4>, the temperature of the melt between the face and the front and the temperature of the solid below the front are
+da: <1>T</1><2>i</2> er det faste stofs temperatur ved starten. Hvis det faste stof starter ved smeltetemperaturen, er St<3>2</3> nul, og ligningen er den fra kilde 3 (ligning 12.4 til 12.6). I dybden <4>x</4> er temperaturen i smelten mellem fladen og fronten og temperaturen i det faste stof under fronten
+ar: <1>T</1><2>i</2> هي درجة حرارة الصلب في البداية. إذا بدأ الصلب عند درجة حرارة الانصهار كان St<3>2</3> صفرًا، وكانت المعادلة هي معادلة المصدر 3 (المعادلات 12.4 إلى 12.6). عند العمق <4>x</4> تكون درجة حرارة المصهور بين الوجه والجبهة ودرجة حرارة الصلب تحت الجبهة
+
+en: One of the checks below confirms that the solution as it is written here fulfils the balance of heat at its front.
+da: En af kontrollerne nedenfor bekræfter, at løsningen, som den er skrevet her, opfylder varmebalancen ved sin front.
+ar: إحدى عمليات التحقق أدناه تؤكد أن الحل كما هو مكتوب هنا يحقق موازنة الحرارة عند جبهته.
+
+en: Before the melting begins the block only warms. With the whole upper side lit, nothing depends on the place along the side, and the block is one half of the plane sheet with a resistance at its surface that Crank solves (source 4, section 4.3.6): the lower side is the middle of his sheet, and <1>T</1><2>∞</2> stands for his surroundings. Crank writes the series for diffusion (equations 4.50 and 4.51). The conduction of heat has the same equation and the same condition at the surface, with the temperature in place of the concentration, α in place of the diffusivity and the Biot number in place of his parameter <3>L</3>. With <4>z</4> the height above the lower side as a share of <5>a</5>:
+da: Før smeltningen begynder, bliver blokken kun varmere. Med hele oversiden belyst afhænger intet af stedet langs siden, og blokken er den ene halvdel af den plane plade med en modstand ved overfladen, som Crank løser (kilde 4, afsnit 4.3.6): undersiden er midten af hans plade, og <1>T</1><2>∞</2> står for hans omgivelser. Crank skriver rækken for diffusion (ligning 4.50 og 4.51). Varmeledningen har samme ligning og samme betingelse ved overfladen, med temperaturen i stedet for koncentrationen, α i stedet for diffusiviteten og Biot-tallet i stedet for hans parameter <3>L</3>. Med <4>z</4> som højden over undersiden som andel af <5>a</5>:
+ar: قبل أن يبدأ الانصهار تسخن الكتلة فقط. ومع إضاءة الجانب العلوي كله لا يعتمد شيء على الموضع على امتداد الجانب، وتكون الكتلة نصف الصفيحة المستوية ذات المقاومة عند سطحها التي يحلها Crank (المصدر 4، القسم 4.3.6): الجانب السفلي هو منتصف صفيحته، و <1>T</1><2>∞</2> تقوم مقام محيطه. يكتب Crank المتسلسلة للانتشار (المعادلتان 4.50 و 4.51). ولتوصيل الحرارة المعادلة نفسها والشرط نفسه عند السطح، مع درجة الحرارة بدل التركيز، و α بدل معامل الانتشار، وعدد بيو بدل معامله <3>L</3>. ومع <4>z</4> الارتفاع فوق الجانب السفلي كحصة من <5>a</5>:
+
+en: The surface of this series reaches the melting temperature at one moment. The page states it as the start of the melting with the whole side lit, and it draws the series beside the model until then.
+da: Overfladen i denne række når smeltetemperaturen i ét øjeblik. Siden angiver det som smeltningens start med hele siden belyst, og den tegner rækken ved siden af modellen indtil da.
+ar: سطح هذه المتسلسلة يبلغ درجة حرارة الانصهار في لحظة واحدة. تذكرها الصفحة على أنها بداية الانصهار مع إضاءة الجانب كله، وترسم المتسلسلة بجانب النموذج حتى ذلك الحين.
+
+en: The Python code holds the same model with NumPy and SciPy. Started with <1/>, it compares itself with the exact solutions. Started with <2/> and a file name, it stores the fields over time in one file.
+da: Python-koden indeholder den samme model med NumPy og SciPy. Startet med <1/> sammenligner den sig selv med de eksakte løsninger. Startet med <2/> og et filnavn gemmer den felterne over tid i én fil.
+ar: تحتوي شيفرة Python على النموذج نفسه باستخدام NumPy و SciPy. وعند تشغيلها مع <1/> تقارن نفسها بالحلول الدقيقة. وعند تشغيلها مع <2/> واسم ملف تخزّن الحقول عبر الزمن في ملف واحد.
+
+en: Upper side lit by the sun
+da: Overside belyst af solen
+ar: الجانب العلوي المضاء بالشمس
+
+en: The middle two thirds: 8 of 12 parts
+da: De midterste to tredjedele: 8 af 12 dele
+ar: الثلثان الأوسطان: 8 من 12 جزءًا
+
+en: A choice of this page, so that the map shows a front that is curved. My notebook defines a function for sunlight on the whole upper side and never calls it.
+da: Et valg på denne side, så kortet viser en front, der er krum. Min notebook definerer en funktion for sollys på hele oversiden og kalder den aldrig.
+ar: اختيار من هذه الصفحة، لكي تُظهر الخريطة جبهة منحنية. يعرّف دفتري دالة لضوء الشمس على الجانب العلوي كله ولا يستدعيها أبدًا.
+
+en: Sunlight taken up by a lit part
+da: Sollys optaget af en belyst del
+ar: ضوء الشمس الذي يمتصه جزء مضاء
+
+en: 1,000 W per m²
+da: 1,000 W pr. m²
+ar: 1,000 W لكل m²
+
+en: The irradiance at which solar modules are tested under standard test conditions (source 7). The slider is the part of the sunlight that the surface takes up. My notebook names 1,000 W for the whole block and divides it by the area of the cross-section, 4 cm², which would be 2.5 MW per m².
+da: Den bestrålingsstyrke, som solcellemoduler testes ved under standardtestbetingelser (kilde 7). Skyderen er den del af sollyset, som overfladen optager. Min notebook nævner 1,000 W for hele blokken og dividerer det med tværsnittets areal, 4 cm², hvilket ville være 2.5 MW pr. m².
+ar: شدة الإشعاع التي تُختبر عندها الألواح الشمسية في ظروف الاختبار القياسية (المصدر 7). وشريط التمرير هو الجزء من ضوء الشمس الذي يمتصه السطح. يذكر دفتري 1,000 W للكتلة كلها ويقسمها على مساحة المقطع العرضي، 4 cm²، وهو ما كان سيساوي 2.5 MW لكل m².
+
+en: Heat loss coefficient of the upper side
+da: Oversidens varmetabskoefficient
+ar: معامل فقد الحرارة للجانب العلوي
+
+en: 25 W per m² and K
+da: 25 W pr. m² og K
+ar: 25 W لكل m² و K
+
+en: Side of the block
+da: Blokkens side
+ar: ضلع الكتلة
+
+en: The block of my notebook, 20 mm × 20 mm.
+da: Blokken fra min notebook, 20 mm × 20 mm.
+ar: كتلة دفتري، 20 mm × 20 mm.
+
+en: A choice of this page. With the whole upper side lit, the block of the opening case is all melted after 4.25 h. My notebook defines neither its time step nor the number of its steps.
+da: Et valg på denne side. Med hele oversiden belyst er starteksemplets blok helt smeltet efter 4.25 h. Min notebook definerer hverken sit tidsskridt eller antallet af sine skridt.
+ar: اختيار من هذه الصفحة. مع إضاءة الجانب العلوي كله تنصهر كتلة مثال البداية كلها بعد 4.25 h. لا يعرّف دفتري خطوته الزمنية ولا عدد خطواته.
+
+en: Melting temperature
+da: Smeltetemperatur
+ar: درجة حرارة الانصهار
+
+en: 320 K, which is 46.85 °C
+da: 320 K, hvilket er 46.85 °C
+ar: 320 K، أي 46.85 °C
+
+en: The value of my notebook, which names no source. The data sheet of the paraffin RT44HC gives a melting range of 41 to 44 °C (source 5, Table 2). For the paraffin RT55, source 6 quotes a range of 51 to 57 °C from the manufacturer.
+da: Værdien fra min notebook, som ikke nævner nogen kilde. Databladet for paraffinen RT44HC angiver et smelteområde på 41 til 44 °C (kilde 5, tabel 2). For paraffinen RT55 citerer kilde 6 et område på 51 til 57 °C fra producenten.
+ar: قيمة دفتري الذي لا يذكر مصدرًا. تعطي صحيفة بيانات البارافين RT44HC مدى انصهار من 41 إلى 44 °C (المصدر 5، الجدول 2). وللبارافين RT55 ينقل المصدر 6 عن الشركة المصنّعة مدى من 51 إلى 57 °C.
+
+en: Heat of melting
+da: Smeltevarme
+ar: حرارة الانصهار
+
+en: 180 kJ per kg
+da: 180 kJ pr. kg
+ar: 180 kJ لكل kg
+
+en: The value of my notebook, which names no source. For RT55, source 6 quotes 170 kJ per kg from the manufacturer and gives 177 kJ per kg on heating and 178 on cooling as its own measurement. Barz and others measured 224.9 J per g for the paraffin RT35HC and 229.8 for RT44HC (source 8). The slider covers these values.
+da: Værdien fra min notebook, som ikke nævner nogen kilde. For RT55 citerer kilde 6 producentens værdi på 170 kJ pr. kg og angiver 177 kJ pr. kg ved opvarmning og 178 ved afkøling som sin egen måling. Barz m.fl. målte 224.9 J pr. g for paraffinen RT35HC og 229.8 for RT44HC (kilde 8). Skyderen dækker disse værdier.
+ar: قيمة دفتري الذي لا يذكر مصدرًا. لـ RT55 ينقل المصدر 6 عن الشركة المصنّعة 170 kJ لكل kg ويعطي 177 kJ لكل kg عند التسخين و 178 عند التبريد كقياس خاص به. وقاس Barz وآخرون 224.9 J لكل g للبارافين RT35HC و 229.8 لـ RT44HC (المصدر 8). ويغطي شريط التمرير هذه القيم.
+
+en: Thermal conductivity (no slider)
+da: Varmeledningsevne (ingen skyder)
+ar: الموصلية الحرارية (بلا شريط تمرير)
+
+en: The value of my notebook, which names no source. The data sheet of RT44HC gives 0.2 W per m and K for both phases (source 5, Table 2). For RT55, source 6 quotes 0.2 from the manufacturer and measured 0.15 in the solid and 0.18 in the liquid.
+da: Værdien fra min notebook, som ikke nævner nogen kilde. Databladet for RT44HC angiver 0.2 W pr. m og K for begge faser (kilde 5, tabel 2). For RT55 citerer kilde 6 producentens værdi på 0.2 og målte 0.15 i det faste stof og 0.18 i væsken.
+ar: قيمة دفتري الذي لا يذكر مصدرًا. تعطي صحيفة بيانات RT44HC 0.2 W لكل m و K للطورين (المصدر 5، الجدول 2). ولـ RT55 ينقل المصدر 6 عن الشركة المصنّعة 0.2 وقاس 0.15 في الصلب و 0.18 في السائل.
+
+en: Density (no slider)
+da: Densitet (ingen skyder)
+ar: الكثافة (بلا شريط تمرير)
+
+en: 900 kg per m³
+da: 900 kg pr. m³
+ar: 900 kg لكل m³
+
+en: The value of my notebook, which names no source. The data sheet of RT44HC gives 800 kg per m³ for the solid at 25 °C and 700 for the liquid at 80 °C (source 5, Table 2). Source 6 lists 770 kg per m³ for RT55 (its Table 3).
+da: Værdien fra min notebook, som ikke nævner nogen kilde. Databladet for RT44HC angiver 800 kg pr. m³ for det faste stof ved 25 °C og 700 for væsken ved 80 °C (kilde 5, tabel 2). Kilde 6 anfører 770 kg pr. m³ for RT55 (dens tabel 3).
+ar: قيمة دفتري الذي لا يذكر مصدرًا. تعطي صحيفة بيانات RT44HC 800 kg لكل m³ للصلب عند 25 °C و 700 للسائل عند 80 °C (المصدر 5، الجدول 2). ويورد المصدر 6 لـ RT55 القيمة 770 kg لكل m³ (جدوله 3).
+
+en: Specific heat (no slider)
+da: Specifik varmekapacitet (ingen skyder)
+ar: الحرارة النوعية (بلا شريط تمرير)
+
+en: 2,100 J per kg and K
+da: 2,100 J pr. kg og K
+ar: 2,100 J لكل kg و K
+
+en: The value of my notebook, which names no source. The data sheet of RT44HC gives 2.0 kJ per kg and K (source 5, Table 2). For RT55, source 6 quotes 2 from the manufacturer and measured 2.06 to 2.12 in the liquid at 58 °C and 4.24 to 4.54 in the solid at 48 °C. Barz and others use 2.6 J per g and K for the solid and 2.8 for the liquid of RT35HC and RT44HC (source 8).
+da: Værdien fra min notebook, som ikke nævner nogen kilde. Databladet for RT44HC angiver 2.0 kJ pr. kg og K (kilde 5, tabel 2). For RT55 citerer kilde 6 producentens værdi på 2 og målte 2.06 til 2.12 i væsken ved 58 °C og 4.24 til 4.54 i det faste stof ved 48 °C. Barz m.fl. bruger 2.6 J pr. g og K for det faste stof og 2.8 for væsken for RT35HC og RT44HC (kilde 8).
+ar: قيمة دفتري الذي لا يذكر مصدرًا. تعطي صحيفة بيانات RT44HC 2.0 kJ لكل kg و K (المصدر 5، الجدول 2). ولـ RT55 ينقل المصدر 6 عن الشركة المصنّعة 2 وقاس 2.06 إلى 2.12 في السائل عند 58 °C و 4.24 إلى 4.54 في الصلب عند 48 °C. ويستخدم Barz وآخرون 2.6 J لكل g و K للصلب و 2.8 للسائل لـ RT35HC و RT44HC (المصدر 8).
+
+en: Temperature of the surroundings and of the block at the start (no slider)
+da: Omgivelsernes og blokkens temperatur ved starten (ingen skyder)
+ar: درجة حرارة المحيط والكتلة في البداية (بلا شريط تمرير)
+
+en: 300 K, which is 26.85 °C
+da: 300 K, hvilket er 26.85 °C
+ar: 300 K، أي 26.85 °C
+
+en: The value of my notebook.
+da: Værdien fra min notebook.
+ar: قيمة دفتري.
+
+en: What my notebook lacked and what was corrected
+da: Hvad min notebook manglede, og hvad der blev rettet
+ar: ما كان ينقص دفتري وما جرى تصحيحه
+
+en: The model comes from a notebook of mine with the name “pcm solar”: a block of paraffin wax of 20 mm × 20 mm that the sun heats at its upper side. The notebook shares its finite elements, its time stepping and its solver with the notebooks of my page <1>2D heat transfer simulation of an A100 GPU microchip</1>, and it stops before the melting is in it. In {d1} I completed the model and checked it against the literature and against exact solutions:
+da: Modellen kommer fra en af mine notebooks med navnet “pcm solar”: en blok paraffinvoks på 20 mm × 20 mm, som solen opvarmer på oversiden. Notebooken deler sine finite elementer, sin tidsintegration og sin løser med notebookene på min side <1>2D-simulering af varmeoverførsel i en A100-GPU-mikrochip</1>, og den stopper, før smeltningen er med. I {d1} fuldførte jeg modellen og kontrollerede den mod litteraturen og mod eksakte løsninger:
+ar: يأتي النموذج من دفتر لي باسم “pcm solar”: كتلة من شمع البارافين مقاسها 20 mm × 20 mm تسخّنها الشمس عند جانبها العلوي. يشترك الدفتر في عناصره المحدودة وتقدّمه الزمني وحلّاله مع دفاتر صفحتي <1>محاكاة انتقال الحرارة ثنائية الأبعاد لشريحة المعالج الرسومي A100</1>، ويتوقف قبل أن يدخل فيه الانصهار. وفي {d1} أكملتُ النموذج وتحققتُ منه مقابل الأدبيات ومقابل حلول دقيقة:
+
+en: The notebook defines the heat of melting and the melting temperature and uses them nowhere: its equations are those of conduction without melting. The completed model follows the enthalpy, so that the material stays at the melting temperature until it has taken up the heat of melting (source 1).
+da: Notebooken definerer smeltevarmen og smeltetemperaturen og bruger dem ingen steder: dens ligninger er ligningerne for varmeledning uden smeltning. Den fuldførte model følger entalpien, så materialet bliver ved smeltetemperaturen, indtil det har optaget smeltevarmen (kilde 1).
+ar: يعرّف الدفتر حرارة الانصهار ودرجة حرارة الانصهار ولا يستخدمهما في أي موضع: فمعادلاته هي معادلات التوصيل الحراري بلا انصهار. والنموذج المكتمل يتتبّع الإنثالبي، فتبقى المادة عند درجة حرارة الانصهار إلى أن تمتص حرارة الانصهار (المصدر 1).
+
+en: The notebook cannot run as it is. Its time step, the number of its steps, and the coefficient and the temperature of the heat pipe that cools its lower side are not defined, and it holds no results. On this page the time is an input. The lower side is insulated, because the notebook gives no values for the heat pipe.
+da: Notebooken kan ikke køre, som den er. Dens tidsskridt, antallet af dens skridt samt koefficienten og temperaturen for det varmerør, der køler dens underside, er ikke defineret, og den indeholder ingen resultater. På denne side er tiden et input. Undersiden er isoleret, fordi notebooken ikke giver nogen værdier for varmerøret.
+ar: لا يمكن تشغيل الدفتر كما هو. فخطوته الزمنية وعدد خطواته ومعامل ودرجة حرارة الأنبوب الحراري الذي يبرّد جانبه السفلي غير معرّفة، ولا يحتوي على نتائج. في هذه الصفحة الزمن أحد المدخلات. والجانب السفلي معزول، لأن الدفتر لا يعطي قيمًا للأنبوب الحراري.
+
+en: The sunlight never enters the computation of the notebook: the function for it is never called. The heat that is used is a bell-shaped source in the middle of the block. On this page the lit parts of the upper side take up the sunlight.
+da: Sollyset indgår aldrig i notebookens beregning: funktionen for det kaldes aldrig. Den varme, der bruges, er en klokkeformet kilde midt i blokken. På denne side optager de belyste dele af oversiden sollyset.
+ar: ضوء الشمس لا يدخل أبدًا في حساب الدفتر: فالدالة الخاصة به لا تُستدعى أبدًا. والحرارة المستخدمة هي مصدر جرسي الشكل في منتصف الكتلة. في هذه الصفحة تمتص الأجزاء المضاءة من الجانب العلوي ضوء الشمس.
+
+en: The heat loss was set at the nodes and not integrated along the sides: a coefficient in W per m² and K times a temperature difference times the area of the cross-section, at every node of a side. Its size therefore depended on the number of nodes. On this page the loss is integrated along the upper side.
+da: Varmetabet blev sat i knuderne og ikke integreret langs siderne: en koefficient i W pr. m² og K gange en temperaturforskel gange tværsnittets areal, i hver knude på en side. Dets størrelse afhang derfor af antallet af knuder. På denne side integreres tabet langs oversiden.
+ar: وُضع فقد الحرارة عند العقد ولم يُكامَل على امتداد الجوانب: معامل بوحدة W لكل m² و K مضروب في فرق درجة حرارة مضروب في مساحة المقطع العرضي، عند كل عقدة من عقد الجانب. ولذلك كان مقداره يعتمد على عدد العقد. في هذه الصفحة يُكامَل الفقد على امتداد الجانب العلوي.
+
+en: The time stepping counted the conduction twice: it solved (<1>M</1> + Δ<2>t</2> <3>K</3>) <4>T</4><5><6>n</6>+1</5> = (<7>M</7> − Δ<8>t</8> <9>K</9>) <10>T</10><11><12>n</12></11> + Δ<13>t</13> <14>f</14>. When nothing changes any more, this equation reads 2 <15>K</15> <16>T</16> = <17>f</17>, where the equation that it stands for reads <18>K</18> <19>T</19> = <20>f</20>.
+da: Tidsintegrationen talte varmeledningen to gange: den løste (<1>M</1> + Δ<2>t</2> <3>K</3>) <4>T</4><5><6>n</6>+1</5> = (<7>M</7> − Δ<8>t</8> <9>K</9>) <10>T</10><11><12>n</12></11> + Δ<13>t</13> <14>f</14>. Når intet ændrer sig længere, lyder denne ligning 2 <15>K</15> <16>T</16> = <17>f</17>, hvor den ligning, den står for, lyder <18>K</18> <19>T</19> = <20>f</20>.
+ar: التقدّم الزمني حسب التوصيل مرتين: فقد حلّ (<1>M</1> + Δ<2>t</2> <3>K</3>) <4>T</4><5><6>n</6>+1</5> = (<7>M</7> − Δ<8>t</8> <9>K</9>) <10>T</10><11><12>n</12></11> + Δ<13>t</13> <14>f</14>. وعندما لا يتغير شيء بعد ذلك تصير هذه المعادلة 2 <15>K</15> <16>T</16> = <17>f</17>، في حين أن المعادلة التي تمثلها هي <18>K</18> <19>T</19> = <20>f</20>.
+
+en: The linear system was solved with GMRES stopped after at most ten iterations, and the notebook did not look at whether the solver had converged. The time steps of this page are explicit and need no solver.
+da: Det lineære system blev løst med GMRES, stoppet efter højst ti iterationer, og notebooken så ikke på, om løseren var konvergeret. Tidsskridtene på denne side er eksplicitte og behøver ingen løser.
+ar: حُلّ النظام الخطي بطريقة GMRES مع إيقافها بعد عشرة تكرارات على الأكثر، ولم ينظر الدفتر في ما إذا كان الحلّال قد تقارب. والخطوات الزمنية في هذه الصفحة صريحة ولا تحتاج إلى حلّال.
+
+en: The mesh was set to element sizes of 8 and 10 mm for a block of 20 mm. The page uses 36 cells along every side.
+da: Nettet blev sat til elementstørrelser på 8 og 10 mm for en blok på 20 mm. Siden bruger 36 celler langs hver side.
+ar: ضُبطت الشبكة على أحجام عناصر 8 و 10 mm لكتلة مقاسها 20 mm. وتستخدم الصفحة 36 خلية على امتداد كل جانب.
+
+en: The notebook names no source for its values of paraffin wax. The page keeps them as the start of its inputs, names them as the values of the notebook and sets values from the literature beside them (sources 5, 6 and 8).
+da: Notebooken nævner ingen kilde til sine værdier for paraffinvoks. Siden beholder dem som start for sine input, betegner dem som notebookens værdier og sætter værdier fra litteraturen ved siden af (kilde 5, 6 og 8).
+ar: لا يذكر الدفتر مصدرًا لقيمه لشمع البارافين. تُبقيها الصفحة بدايةً لمدخلاتها، وتسميها قيم الدفتر، وتضع بجانبها قيمًا من الأدبيات (المصادر 5 و 6 و 8).
+
+en: The notebook compares nothing with an exact solution. The completed model is compared with the solution of Neumann and with the series of Crank (see the checks).
+da: Notebooken sammenligner intet med en eksakt løsning. Den fuldførte model sammenlignes med Neumanns løsning og med Cranks række (se kontrollerne).
+ar: لا يقارن الدفتر شيئًا بحل دقيق. والنموذج المكتمل يُقارَن بحل Neumann وبمتسلسلة Crank (انظر عمليات التحقق).
+
+en: Melting front in a column of 36 cells whose upper side is held 20 K above the melting temperature, the solid at the melting temperature at the start
+da: Smeltefront i en søjle på 36 celler, hvis overside holdes 20 K over smeltetemperaturen, med det faste stof ved smeltetemperaturen ved starten
+ar: جبهة الانصهار في عمود من 36 خلية يُثبَّت جانبه العلوي عند 20 K فوق درجة حرارة الانصهار، والصلب عند درجة حرارة الانصهار في البداية
+
+en: the exact solution of Neumann (source 2), while the front crosses nine tenths of the 20 mm
+da: Neumanns eksakte løsning (kilde 2), mens fronten krydser ni tiendedele af de 20 mm
+ar: حل Neumann الدقيق (المصدر 2)، بينما تقطع الجبهة تسعة أعشار الـ 20 mm
+
+en: largest distance 0.014 mm, 0.07% of the side; coefficient of the front λ = 0.3294
+da: største afstand 0.014 mm, 0.07% af siden; frontens koefficient λ = 0.3294
+ar: أكبر مسافة 0.014 mm، أي 0.07% من الضلع؛ معامل الجبهة λ = 0.3294
+
+en: The same with the solid 20 K below the melting temperature at the start, in a column twelve sides deep
+da: Det samme med det faste stof 20 K under smeltetemperaturen ved starten, i en søjle, der er tolv sider dyb
+ar: الأمر نفسه والصلب عند 20 K تحت درجة حرارة الانصهار في البداية، في عمود عمقه اثنا عشر ضلعًا
+
+en: the exact solution of Neumann for two phases, front and temperatures
+da: Neumanns eksakte løsning for to faser, front og temperaturer
+ar: حل Neumann الدقيق لطورين، الجبهة ودرجات الحرارة
+
+en: largest distance of the front 0.031 mm, 0.15% of the side; largest difference of the temperatures at the end 0.24 K of the 40 K between the face and the start; λ = 0.2588
+da: største afstand for fronten 0.031 mm, 0.15% af siden; største forskel i temperaturerne ved slutningen 0.24 K af de 40 K mellem fladen og starten; λ = 0.2588
+ar: أكبر مسافة للجبهة 0.031 mm، أي 0.15% من الضلع؛ أكبر فرق في درجات الحرارة عند النهاية 0.24 K من الـ 40 K بين الوجه والبداية؛ λ = 0.2588
+
+en: The exact solution as this page writes it, for five pairs of Stefan numbers
+da: Den eksakte løsning, som denne side skriver den, for fem par af Stefan-tal
+ar: الحل الدقيق كما تكتبه هذه الصفحة، لخمسة أزواج من أعداد ستيفان
+
+en: the balance at its front: the heat that arrives through the melt minus the heat that leaves into the solid must be the heat of melting that the moving front takes up
+da: balancen ved dens front: den varme, der ankommer gennem smelten, minus den varme, der forlader fronten ind i det faste stof, skal være den smeltevarme, som den bevægelige front optager
+ar: الموازنة عند جبهته: الحرارة التي تصل عبر المصهور ناقص الحرارة التي تغادر إلى داخل الصلب يجب أن تساوي حرارة الانصهار التي تمتصها الجبهة المتحركة
+
+en: largest difference 3.4 · 10<1>−10</1> of that heat
+da: største forskel 3.4 · 10<1>−10</1> af den varme
+ar: أكبر فرق 3.4 · 10<1>−10</1> من تلك الحرارة
+
+en: Warming with the whole side lit and the melting temperature out of reach, at all 1,369 nodes
+da: Opvarmning med hele siden belyst og smeltetemperaturen uden for rækkevidde, i alle 1,369 knuder
+ar: التسخين مع إضاءة الجانب كله ودرجة حرارة الانصهار بعيدة المنال، عند كل العقد الـ 1,369
+
+en: the exact series of Crank for a layer with a resistance at its surface (source 4, section 4.3.6), with 400 terms, at seven times in the first hour
+da: Cranks eksakte række for et lag med en modstand ved overfladen (kilde 4, afsnit 4.3.6), med 400 led, til syv tidspunkter i den første time
+ar: المتسلسلة الدقيقة لـ Crank لطبقة ذات مقاومة عند سطحها (المصدر 4، القسم 4.3.6)، بـ 400 حد، عند سبعة أزمنة في الساعة الأولى
+
+en: largest difference 0.023% of the final rise of 40 K
+da: største forskel 0.023% af den endelige stigning på 40 K
+ar: أكبر فرق 0.023% من الارتفاع النهائي البالغ 40 K
+
+en: Time at which the melting begins with the whole side lit
+da: Tidspunkt, hvor smeltningen begynder med hele siden belyst
+ar: الزمن الذي يبدأ عنده الانصهار مع إضاءة الجانب كله
+
+en: the time at which the surface of the same exact series reaches the melting temperature
+da: det tidspunkt, hvor overfladen i den samme eksakte række når smeltetemperaturen
+ar: الزمن الذي يبلغ عنده سطح المتسلسلة الدقيقة نفسها درجة حرارة الانصهار
+
+en: 446.9 s against 446.9 s; the time steps are 0.51 s
+da: 446.9 s mod 446.9 s; tidsskridtene er 0.51 s
+ar: 446.9 s مقابل 446.9 s؛ الخطوات الزمنية 0.51 s
+
+en: Heat stored in the block at the end
+da: Varme lagret i blokken ved slutningen
+ar: الحرارة المخزّنة في الكتلة عند النهاية
+
+en: the sunlight taken up minus the heat given back, added up over the time steps, in 30 random blocks with random lit parts
+da: det optagne sollys minus den afgivne varme, lagt sammen over tidsskridtene, i 30 tilfældige blokke med tilfældige belyste dele
+ar: ضوء الشمس الممتص ناقص الحرارة المعادة، مجموعةً على الخطوات الزمنية، في 30 كتلة عشوائية بأجزاء مضاءة عشوائية
+
+en: largest difference 1.4 · 10<1>−15</1> of the sunlight taken up
+da: største forskel 1.4 · 10<1>−15</1> af det optagne sollys
+ar: أكبر فرق 1.4 · 10<1>−15</1> من ضوء الشمس الممتص
+
+en: Every temperature in every kept field
+da: Hver temperatur i hvert gemt felt
+ar: كل درجة حرارة في كل حقل محفوظ
+
+en: the range that the equations allow: not below the surroundings, not above the temperature at which a lit surface gives back all it takes up, and never falling; the same random blocks
+da: det område, som ligningerne tillader: ikke under omgivelserne, ikke over den temperatur, hvor en belyst overflade afgiver alt, hvad den optager, og aldrig faldende; de samme tilfældige blokke
+ar: المدى الذي تسمح به المعادلات: ليس تحت المحيط، وليس فوق درجة الحرارة التي يعيد عندها السطح المضاء كل ما يمتصه، ولا تنخفض أبدًا؛ الكتل العشوائية نفسها
+
+en: The left half of the upper side lit
+da: Den venstre halvdel af oversiden belyst
+ar: النصف الأيسر من الجانب العلوي مضاء
+
+en: the mirror image of the field with the right half lit, after one hour
+da: spejlbilledet af feltet med den højre halvdel belyst, efter en time
+ar: الصورة المرآتية للحقل والنصف الأيمن مضاء، بعد ساعة واحدة
+
+en: no difference
+da: ingen forskel
+ar: لا فرق
+
+en: The heat that a time step of this page moves to every node
+da: Den varme, som et tidsskridt på denne side flytter til hver knude
+ar: الحرارة التي تنقلها خطوة زمنية من هذه الصفحة إلى كل عقدة
+
+en: the matrices of the finite elements that the pages on the chip and on CO₂ use and that were run on the NAFEMS benchmarks T3 and T4, for a random field of temperatures
+da: matricerne for de finite elementer, som siderne om chippen og om CO₂ bruger, og som blev kørt på NAFEMS-benchmarkene T3 og T4, for et tilfældigt felt af temperaturer
+ar: مصفوفات العناصر المحدودة التي تستخدمها الصفحتان عن الرقاقة وعن CO₂ والتي شُغّلت على الاختبارين المرجعيين T3 و T4 من NAFEMS، لحقل عشوائي من درجات الحرارة
+
+en: largest difference 2.7 · 10<1>−15</1> of the largest flow
+da: største forskel 2.7 · 10<1>−15</1> af den største strøm
+ar: أكبر فرق 2.7 · 10<1>−15</1> من أكبر تدفق
+
+en: my Python code of the same model (numpy 2.5.5, SciPy): the opening case after 2.5 and 5 h, the whole side lit, the start of the melting and the two columns
+da: min Python-kode af den samme model (numpy 2.5.5, SciPy): starteksemplet efter 2.5 og 5 h, hele siden belyst, smeltningens start og de to søjler
+ar: شيفرتي بلغة Python للنموذج نفسه (numpy 2.5.5, SciPy): مثال البداية بعد 2.5 و 5 h، والجانب كله مضاء، وبداية الانصهار، والعمودان
+
+en: largest difference 5.7 · 10<1>−14</1>: temperatures in K, times in s, the other numbers as shares
+da: største forskel 5.7 · 10<1>−14</1>: temperaturer i K, tider i s, de øvrige tal som andele
+ar: أكبر فرق 5.7 · 10<1>−14</1>: درجات الحرارة بوحدة K، والأزمنة بوحدة s، والأعداد الأخرى كحصص
+
+en: The exact solutions are computed from their formulas, not read from a table: the coefficient λ by bisection, the series with 400 terms. The tests of this website also confirm that λ tends to the root of St/2 for small Stefan numbers, that nothing melts where a lit surface cannot reach the melting temperature, and that more light never makes a place colder.
+da: De eksakte løsninger beregnes ud fra deres formler og læses ikke i en tabel: koefficienten λ ved bisektion, rækken med 400 led. Testene af dette websted bekræfter også, at λ går mod roden af St/2 for små Stefan-tal, at intet smelter, hvor en belyst overflade ikke kan nå smeltetemperaturen, og at mere lys aldrig gør et sted koldere.
+ar: الحلول الدقيقة تُحسب من صيغها ولا تُقرأ من جدول: المعامل λ بالتنصيف، والمتسلسلة بـ 400 حد. واختبارات هذا الموقع تؤكد أيضًا أن λ يؤول إلى جذر St/2 لأعداد ستيفان الصغيرة، وأن لا شيء ينصهر حيث لا يستطيع السطح المضاء بلوغ درجة حرارة الانصهار، وأن زيادة الضوء لا تجعل أي موضع أبرد أبدًا.
+
+en: Heat moves by conduction alone. There is no flow in the melt.
+da: Varmen bevæger sig kun ved varmeledning. Der er ingen strømning i smelten.
+ar: تنتقل الحرارة بالتوصيل وحده. ولا يوجد جريان في المصهور.
+
+en: Nothing but melting happens to the material: the model has no boiling and no decomposition, and the values of the material do not change with the temperature. With much light and little loss the computed temperatures pass 80 °C, the highest temperature at which the data sheet of RT44HC gives a value (source 5, Table 2). The page says so when that happens.
+da: Der sker ikke andet med materialet end smeltning: modellen har ingen kogning og ingen nedbrydning, og materialets værdier ændrer sig ikke med temperaturen. Med meget lys og lille tab kommer de beregnede temperaturer over 80 °C, den højeste temperatur, som databladet for RT44HC angiver en værdi ved (kilde 5, tabel 2). Siden siger det, når det sker.
+ar: لا يحدث للمادة شيء غير الانصهار: فليس في النموذج غليان ولا تحلل، وقيم المادة لا تتغير مع درجة الحرارة. ومع ضوء كثير وفقد قليل تتجاوز درجات الحرارة المحسوبة 80 °C، وهي أعلى درجة حرارة تعطي عندها صحيفة بيانات RT44HC قيمة (المصدر 5، الجدول 2). وتقول الصفحة ذلك عندما يحدث.
+
+en: One density for the solid and the melt, so the block keeps its shape. The data sheet of RT44HC gives a volume expansion of 12.5% (source 5, Table 2).
+da: Én densitet for det faste stof og smelten, så blokken beholder sin form. Databladet for RT44HC angiver en volumenudvidelse på 12.5% (kilde 5, tabel 2).
+ar: كثافة واحدة للصلب والمصهور، فتحتفظ الكتلة بشكلها. وتعطي صحيفة بيانات RT44HC تمددًا حجميًا مقداره 12.5% (المصدر 5، الجدول 2).
+
+en: One conductivity and one specific heat for the solid and the melt. Measured values differ between the two (source 6).
+da: Én varmeledningsevne og én specifik varmekapacitet for det faste stof og smelten. Målte værdier er forskellige for de to (kilde 6).
+ar: موصلية حرارية واحدة وحرارة نوعية واحدة للصلب والمصهور. والقيم المقيسة تختلف بين الاثنين (المصدر 6).
+
+en: One melting temperature. The data sheets give melting ranges, 41 to 44 °C for RT44HC and 51 to 57 °C for RT55 (sources 5 and 6), and Barz and others describe the melted share of such paraffins as a curve over the temperature (source 8).
+da: Én smeltetemperatur. Databladene angiver smelteområder, 41 til 44 °C for RT44HC og 51 til 57 °C for RT55 (kilde 5 og 6), og Barz m.fl. beskriver den smeltede andel af sådanne paraffiner som en kurve over temperaturen (kilde 8).
+ar: درجة حرارة انصهار واحدة. تعطي صحائف البيانات مديات انصهار، 41 إلى 44 °C لـ RT44HC و 51 إلى 57 °C لـ RT55 (المصدران 5 و 6)، ويصف Barz وآخرون الحصة المنصهرة لمثل هذه البارافينات كمنحنى على درجة الحرارة (المصدر 8).
+
+en: The values of the material are those of my notebook, which names no source; the table above sets values from the literature beside them.
+da: Materialets værdier er dem fra min notebook, som ikke nævner nogen kilde; tabellen ovenfor sætter værdier fra litteraturen ved siden af.
+ar: قيم المادة هي قيم دفتري الذي لا يذكر مصدرًا؛ والجدول أعلاه يضع بجانبها قيمًا من الأدبيات.
+
+en: The sunlight is taken up at the surface, and the heat loss is proportional to the difference in temperature to the surroundings, with one coefficient. The notebook names no source for its coefficient.
+da: Sollyset optages ved overfladen, og varmetabet er proportionalt med temperaturforskellen til omgivelserne, med én koefficient. Notebooken nævner ingen kilde til sin koefficient.
+ar: يُمتص ضوء الشمس عند السطح، وفقد الحرارة يتناسب مع فرق درجة الحرارة عن المحيط، بمعامل واحد. ولا يذكر الدفتر مصدرًا لمعامله.
+
+en: The three other sides are insulated. The heat pipe at the lower side of my notebook is not in the model.
+da: De tre andre sider er isolerede. Varmerøret ved undersiden i min notebook er ikke med i modellen.
+ar: الجوانب الثلاثة الأخرى معزولة. والأنبوب الحراري عند الجانب السفلي في دفتري ليس في النموذج.
+
+en: The front is known to about one cell, 0.56 mm for the block of 20 mm. Against the solution of Neumann the front of the model lies at most 0.014 mm off when the solid starts at the melting temperature and 0.031 mm when it starts 20 K below (see the checks). The line on the map is smoothed.
+da: Fronten kendes på omkring én celle, 0.56 mm for blokken på 20 mm. Mod Neumanns løsning ligger modellens front højst 0.014 mm ved siden af, når det faste stof starter ved smeltetemperaturen, og 0.031 mm, når det starter 20 K under (se kontrollerne). Linjen på kortet er udglattet.
+ar: تُعرف الجبهة بدقة خلية واحدة تقريبًا، 0.56 mm للكتلة ذات الـ 20 mm. ومقابل حل Neumann تبتعد جبهة النموذج 0.014 mm على الأكثر عندما يبدأ الصلب عند درجة حرارة الانصهار و 0.031 mm عندما يبدأ 20 K تحتها (انظر عمليات التحقق). والخط على الخريطة منعَّم.
+
+en: The time shown is limited to 30 times <1>a</1>²/α, so that a run stays below 200,000 time steps.
+da: Den viste tid er begrænset til 30 gange <1>a</1>²/α, så en kørsel bliver under 200,000 tidsskridt.
+ar: الزمن المعروض محدود بـ 30 ضعف <1>a</1>²/α، لكي يبقى التشغيل تحت 200,000 خطوة زمنية.
+
+en: A. B. Crowley, Numerical solution of Stefan problems, <1>International Journal of Heat and Mass Transfer 21 (2), 215–219 (1978)</1>; read in the <2>report of the same title, TR/69, Department of Mathematics, Brunel University, {d1}</2>. Used for: the enthalpy method in two dimensions, the relation between enthalpy and temperature (equation 2.7), the balance (equation 2.8) and the explicit scheme.
+da: A. B. Crowley, Numerical solution of Stefan problems, <1>International Journal of Heat and Mass Transfer 21 (2), 215–219 (1978)</1>; læst i <2>rapporten med samme titel, TR/69, Department of Mathematics, Brunel University, {d1}</2>. Brugt til: entalpimetoden i to dimensioner, sammenhængen mellem entalpi og temperatur (ligning 2.7), balancen (ligning 2.8) og det eksplicitte skema.
+ar: A. B. Crowley, Numerical solution of Stefan problems، <1>International Journal of Heat and Mass Transfer 21 (2), 215–219 (1978)</1>؛ قُرئ في <2>التقرير الذي يحمل العنوان نفسه، TR/69, Department of Mathematics, Brunel University، {d1}</2>. استُخدم لـ: طريقة الإنثالبي في بعدين، والعلاقة بين الإنثالبي ودرجة الحرارة (المعادلة 2.7)، والموازنة (المعادلة 2.8)، والمخطط الصريح.
+
+en: D. A. Tarzia, Relationship between Neumann solutions for two-phase Lamé-Clapeyron-Stefan problems with convective and temperature boundary conditions, <1>Thermal Science 21 (1) Part A, 187–197 (2017)</1>; read in the <2>copy arXiv:1406.0552</2>. Used for: the solution of Neumann with a temperature at the fixed face (equations 10 to 17). Tarzia cites H. S. Carslaw and J. C. Jaeger, Conduction of Heat in Solids, Clarendon Press, Oxford, 1959, for it.
+da: D. A. Tarzia, Relationship between Neumann solutions for two-phase Lamé-Clapeyron-Stefan problems with convective and temperature boundary conditions, <1>Thermal Science 21 (1) Part A, 187–197 (2017)</1>; læst i <2>kopien arXiv:1406.0552</2>. Brugt til: Neumanns løsning med en temperatur ved den faste flade (ligning 10 til 17). Tarzia citerer H. S. Carslaw og J. C. Jaeger, Conduction of Heat in Solids, Clarendon Press, Oxford, 1959, for den.
+ar: D. A. Tarzia, Relationship between Neumann solutions for two-phase Lamé-Clapeyron-Stefan problems with convective and temperature boundary conditions، <1>Thermal Science 21 (1) Part A, 187–197 (2017)</1>؛ قُرئ في <2>النسخة arXiv:1406.0552</2>. استُخدم لـ: حل Neumann مع درجة حرارة عند الوجه الثابت (المعادلات 10 إلى 17). ويستشهد Tarzia له بـ H. S. Carslaw and J. C. Jaeger, Conduction of Heat in Solids, Clarendon Press, Oxford, 1959.
+
+en: RWTH Aachen University, script of the course “cmm”, chapter 12: <1>Solid-liquid phase change</1>. Used for: the Stefan number and the solution for a solid that starts at the melting temperature (equations 12.4 to 12.6).
+da: RWTH Aachen University, script til kurset “cmm”, kapitel 12: <1>Solid-liquid phase change</1>. Brugt til: Stefan-tallet og løsningen for et fast stof, der starter ved smeltetemperaturen (ligning 12.4 til 12.6).
+ar: RWTH Aachen University، مذكرة المقرر “cmm”، الفصل 12: <1>Solid-liquid phase change</1>. استُخدم لـ: عدد ستيفان والحل لصلب يبدأ عند درجة حرارة الانصهار (المعادلات 12.4 إلى 12.6).
+
+en: J. Crank, The Mathematics of Diffusion, second edition, Clarendon Press, Oxford, 1975. Used for: the series for a plane sheet with a resistance at its surface and the equation of its roots (section 4.3.6, equations 4.49 to 4.52).
+da: J. Crank, The Mathematics of Diffusion, anden udgave, Clarendon Press, Oxford, 1975. Brugt til: rækken for en plan plade med en modstand ved overfladen og ligningen for dens rødder (afsnit 4.3.6, ligning 4.49 til 4.52).
+ar: J. Crank, The Mathematics of Diffusion، الطبعة الثانية، Clarendon Press, Oxford, 1975. استُخدم لـ: المتسلسلة لصفيحة مستوية ذات مقاومة عند سطحها ومعادلة جذورها (القسم 4.3.6، المعادلات 4.49 إلى 4.52).
+
+en: Ł. Amanowicz and M. Turski, PCM-Filled Capsules (RT44HC) for Heat Storage—Laboratory Scale Pilot Study, <1>Energies 18 (2), 345 (2025)</1>. Used for: the values of the data sheet of the paraffin RT44HC (Table 2).
+da: Ł. Amanowicz og M. Turski, PCM-Filled Capsules (RT44HC) for Heat Storage—Laboratory Scale Pilot Study, <1>Energies 18 (2), 345 (2025)</1>. Brugt til: værdierne fra databladet for paraffinen RT44HC (tabel 2).
+ar: Ł. Amanowicz and M. Turski, PCM-Filled Capsules (RT44HC) for Heat Storage—Laboratory Scale Pilot Study، <1>Energies 18 (2), 345 (2025)</1>. استُخدم لـ: قيم صحيفة بيانات البارافين RT44HC (الجدول 2).
+
+en: P. Rolka, R. Kwidzinski, T. Przybylinski and A. Tomaszewski, Thermal Characterization of Medium-Temperature Phase Change Materials (PCMs) for Thermal Energy Storage Using the T-History Method, <1>Materials 14 (23), 7371 (2021)</1>. Used for: the values of the manufacturer and the measured values of the paraffin RT55.
+da: P. Rolka, R. Kwidzinski, T. Przybylinski og A. Tomaszewski, Thermal Characterization of Medium-Temperature Phase Change Materials (PCMs) for Thermal Energy Storage Using the T-History Method, <1>Materials 14 (23), 7371 (2021)</1>. Brugt til: producentens værdier og de målte værdier for paraffinen RT55.
+ar: P. Rolka, R. Kwidzinski, T. Przybylinski and A. Tomaszewski, Thermal Characterization of Medium-Temperature Phase Change Materials (PCMs) for Thermal Energy Storage Using the T-History Method، <1>Materials 14 (23), 7371 (2021)</1>. استُخدم لـ: قيم الشركة المصنّعة والقيم المقيسة للبارافين RT55.
+
+en: CalLab PV Modules, on the website of Fraunhofer ISE: <1>Measurement conditions (STC)</1>. Used for: the irradiance of the standard test conditions, 1,000 W per m².
+da: CalLab PV Modules, på Fraunhofer ISE's websted: <1>Measurement conditions (STC)</1>. Brugt til: standardtestbetingelsernes bestrålingsstyrke, 1,000 W pr. m².
+ar: CalLab PV Modules، على موقع Fraunhofer ISE: <1>Measurement conditions (STC)</1>. استُخدم لـ: شدة الإشعاع في ظروف الاختبار القياسية، 1,000 W لكل m².
+
+en: T. Barz, J. Krämer and J. Emhofer, Identification of Phase Fraction–Temperature Curves from Heat Capacity Data for Numerical Modeling of Heat Transfer in Commercial Paraffin Waxes, <1>Energies 13 (19), 5149 (2020)</1>. Used for: the measured heats of melting of the paraffins RT35HC and RT44HC, their specific heats and the melted share as a curve over the temperature.
+da: T. Barz, J. Krämer og J. Emhofer, Identification of Phase Fraction–Temperature Curves from Heat Capacity Data for Numerical Modeling of Heat Transfer in Commercial Paraffin Waxes, <1>Energies 13 (19), 5149 (2020)</1>. Brugt til: de målte smeltevarmer for paraffinerne RT35HC og RT44HC, deres specifikke varmekapaciteter og den smeltede andel som en kurve over temperaturen.
+ar: T. Barz, J. Krämer and J. Emhofer, Identification of Phase Fraction–Temperature Curves from Heat Capacity Data for Numerical Modeling of Heat Transfer in Commercial Paraffin Waxes، <1>Energies 13 (19), 5149 (2020)</1>. استُخدم لـ: حرارات الانصهار المقيسة للبارافينين RT35HC و RT44HC، وحرارتيهما النوعيتين، والحصة المنصهرة كمنحنى على درجة الحرارة.
+
+en: Model: CO2 into an ionic liquid, with the same finite elements
+da: Model: CO2 ind i en ionisk væske, med de samme finite elementer
+ar: نموذج: دخول CO2 إلى سائل أيوني، بالعناصر المحدودة نفسها
+
+en: Illustration: Melting a phase change material in the sun
+da: Illustration: Smeltning af et faseskiftemateriale i solen
+ar: رسم توضيحي: انصهار مادة متغيرة الطور تحت الشمس
+
+en: Heat storage model in the browser: a block of paraffin wax, a phase change material, heated by the sun on its upper side, with conduction, melting and heat loss, solved in time with the enthalpy method. Checked against the exact solution of Neumann for a melting front and against the exact series of Crank (1975). With the Python code.
+da: Varmelagringsmodel i browseren: en blok paraffinvoks, et faseskiftemateriale, opvarmet af solen på oversiden, med varmeledning, smeltning og varmetab, løst i tid med entalpimetoden. Kontrolleret mod Neumanns eksakte løsning for en smeltefront og mod Cranks eksakte række (1975). Med Python-koden.
+ar: نموذج لتخزين الحرارة في المتصفح: كتلة من شمع البارافين، وهو مادة متغيرة الطور، تسخّنها الشمس على جانبها العلوي، مع التوصيل الحراري والانصهار وفقد الحرارة، محلولة زمنيًا بطريقة الإنثالبي. جرى التحقق منه مقابل حل Neumann الدقيق لجبهة انصهار ومقابل متسلسلة Crank الدقيقة (1975). مع شيفرة Python.
+
+en: Temperature in the block: a chart of the tool “Melting a phase change material in the sun”
+da: Temperatur i blokken: et diagram fra værktøjet “Smeltning af et faseskiftemateriale i solen”
+ar: درجة الحرارة في الكتلة: مخطط من أداة “انصهار مادة متغيرة الطور تحت الشمس”
+
+en: Melting of a block of paraffin wax in the sun with the enthalpy method: light and shade parts of its upper side and watch the melting front move down.
+da: Smeltning af en blok paraffinvoks i solen med entalpimetoden: belys og skyg dele af dens overside, og se smeltefronten bevæge sig nedad.
+ar: انصهار كتلة من شمع البارافين تحت الشمس بطريقة الإنثالبي: أضئ أجزاءً من جانبها العلوي أو ظلّلها وراقب جبهة الانصهار وهي تتحرك إلى الأسفل.
+
+en: Checked against the exact solution of Neumann for a melting front
+da: Kontrolleret mod Neumanns eksakte løsning for en smeltefront
+ar: جرى التحقق منه مقابل حل Neumann الدقيق لجبهة انصهار

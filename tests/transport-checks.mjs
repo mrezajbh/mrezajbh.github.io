@@ -1,12 +1,15 @@
-// The checks of the two transport tools: heat in a GPU chip (src/tools/chip.js), CO₂ into an ionic liquid (src/tools/absorb.js)
-// and, with the same finite elements (src/tools/fem.js), the benchmarks T3 and T4 of NAFEMS. Each check compares the model with
-// something outside it: an exact solution, a published target or my Python code of the same model (assets/code/gpu-chip-heat-fem.py
-// and co2-ionic-liquid-fem.py, numbers in tests/data/chip-python.json and absorb-python.json).
+// The checks of the three transport tools: heat in a GPU chip (src/tools/chip.js), CO₂ into an ionic liquid (src/tools/absorb.js),
+// melting a phase change material in the sun (src/tools/melt.js) and, with the same finite elements (src/tools/fem.js), the
+// benchmarks T3 and T4 of NAFEMS. Each check compares the model with something outside it: an exact solution, a published target
+// or my Python code of the same model (assets/code/gpu-chip-heat-fem.py, co2-ionic-liquid-fem.py and pcm-solar-melting.py,
+// numbers in tests/data/chip-python.json, absorb-python.json and melt-python.json).
 import fs from "node:fs";
 import {fileURLToPath} from "node:url";
 import {mesh, stiffness, nodal, side, exchange, solver, stepper} from "../src/tools/fem.js";
 import {A100, COLS, ROWS, BLOCKS, pattern, plate, powerMap, load, steady, dieMean, series} from "../src/tools/chip.js";
 import {PARTS, NOTEBOOK, STEPS, pattern as open, layer, surface, absorb, saturation, inflow, roots, sheet, uptake, uptakeFree} from "../src/tools/absorb.js";
+import {times} from "../src/tools/fem.js";
+import * as M from "../src/tools/melt.js";
 
 const json = f => JSON.parse(fs.readFileSync(fileURLToPath(new URL(f, import.meta.url)), "utf8"));
 const sci = v => { if (v === 0) return "0"; const e = Math.floor(Math.log10(v)), m = (v / 10 ** e).toFixed(1); return e > -4 ? String(+v.toPrecision(2)) : `${m} · 10^${e}`; };
@@ -139,5 +142,80 @@ export function absorbChecks() {
     {id: "mirror", what: "The left half of the surface open", against: "the mirror image of the field with the right half open", value: mirror, limit: 1e-12, result: `largest difference ${sci(mirror)} of the equilibrium`},
     {id: "python", what: "The version in the browser", against: `my Python code of the same model (${ref.program.replace("co2-ionic-liquid-fem.py with ", "")}, SciPy): the opening case after 30 and 60 s, the whole surface open, the roots and the uptake`, href: "assets/code/co2-ionic-liquid-fem.py",
       value: py, limit: 1e-9, result: `largest difference ${sci(py)} of the equilibrium`},
+  ];
+}
+
+// ---- melting a phase change material in the sun ----
+export function meltChecks() {
+  const ref = json("./data/melt-python.json"), rnd = random(47), N = M.NOTEBOOK, V = {sun: 1000, loss: N.loss, side: N.side, tm: N.tm, lf: N.lf}, B = M.block(V), side = B.side;
+  const pc = (x, n = 2) => (100 * x).toFixed(n), cp = N.cp, lf = 1000 * N.lf, face = N.tm + 20;
+  // 1. a column whose upper side is held 20 K above the melting temperature, against Neumann's solution
+  const column = (start, deep) => {
+    const lam = M.neumann(cp * (face - N.tm) / lf, cp * (N.tm - start) / lf), time = (0.9 * side / (2 * lam)) ** 2 / B.alpha, C = M.block(V, {wide: 1, deep: deep * M.CELLS});
+    const r = M.runAll(C, null, time, {fixed: face, start, frames: 90}), depth = deep * side, end = r.frames.at(-1);
+    let f = 0; r.frames.forEach((fr, i) => { if (i >= 9) f = Math.max(f, Math.abs(fr.melted * depth - 2 * lam * Math.sqrt(B.alpha * fr.t))); });
+    let t = 0; for (let j = 0; j <= C.nz; j++) t = Math.max(t, Math.abs(end.temp[j * C.w] - M.neumannAt((C.nz - j) * C.h, time, {face, tm: N.tm, start, alpha: B.alpha, lam})));
+    return {lam, front: f, field: t, time};
+  };
+  const one = column(N.tm, 1), two = column(N.ta, 12);
+  // 2. Neumann's solution itself: the heat that reaches the front through the melt, minus the heat that leaves into the solid,
+  //    against the heat of melting that the moving front takes up. The slopes are taken from the temperatures by differences.
+  let stefan = 0;
+  for (const [near, far] of [[0.05, 0], [cp * 20 / lf, 0], [cp * 20 / lf, cp * 20 / lf], [1, 0.5], [3, 2]]) {
+    const lam = M.neumann(near, far), alpha = 1e-7, t = 1000, s = 2 * lam * Math.sqrt(alpha * t), o = {face: 1 + near, tm: 1, start: 1 - far, alpha, lam}, d = 1e-5 * s;
+    const slope = (a, b) => (M.neumannAt(b, t, o) - M.neumannAt(a, t, o)) / (b - a), into = -slope(s - 2 * d, s - d) * 2.5 + slope(s - 3 * d, s - 2 * d) * 1.5, out = -slope(s + d, s + 2 * d) * 2.5 + slope(s + 2 * d, s + 3 * d) * 1.5;   // slopes at the front itself, from the two differences next to it
+    stefan = Math.max(stefan, Math.abs(alpha * (into - out) / (lam * Math.sqrt(alpha / t)) - 1));     // with c = 1 and L = 1: α (slopes) = speed of the front
+  }
+  // 3. the whole side lit and the melting temperature out of reach: the exact series of the conduction
+  const hot = M.block({...V, tm: 400}), cold = M.runAll(hot, M.pattern("all"), 3600), s = Array.from({length: hot.nz + 1}, (_, j) => j / hot.nz);
+  let series = 0;
+  for (const i of [1, 2, 5, 10, 30, 60, 120]) { const ex = sheet(hot.biot, hot.alpha * cold.frames[i].t / side ** 2, s); cold.frames[i].temp.forEach((x, k) => { series = Math.max(series, Math.abs(x - hot.ta - (hot.top - hot.ta) * ex[Math.floor(k / hot.w)]) / (hot.top - hot.ta)); }); }
+  const whole = M.runAll(M.block(V, {wide: 1}), null, 5 * 3600), begin = M.meltStart(B);
+  // 4. random blocks with random lit parts: the balance of the heat, the range of the temperature, no fall in time
+  let balance = 0, range = 0, fall = 0, n = 0;
+  for (; n < 30; n++) {
+    const v = {sun: 100 + 1900 * rnd(), loss: 2 + 48 * rnd(), side: 5 + 35 * rnd(), tm: 305 + 40 * rnd(), lf: 100 + 160 * rnd()}, Br = M.block(v, {cells: 12}), parts = Uint8Array.from({length: M.PARTS}, () => (rnd() < 0.5 ? 1 : 0));
+    if (!parts.some(x => x)) parts[Math.floor(M.PARTS * rnd())] = 1;
+    const r = M.runAll(Br, parts, Br.time * 10 ** (-1 + 1.7 * rnd()), {frames: 24}), end = r.frames.at(-1);
+    balance = Math.max(balance, Math.abs((end.taken - end.lost - end.stored) / end.taken));
+    r.frames.forEach((f, i) => { range = Math.max(range, f.hi - Br.top, Br.ta - f.lo); if (i) f.temp.forEach((x, k) => { fall = Math.max(fall, r.frames[i - 1].temp[k] - x); }); });
+  }
+  // 5. the mirror image
+  const lit = M.runAll(B, M.pattern("left"), 3600).frames.at(-1).temp, other = M.runAll(B, Uint8Array.from({length: M.PARTS}, (_, p) => (p >= M.PARTS / 2 ? 1 : 0)), 3600).frames.at(-1).temp;
+  const mirror = lit.reduce((e, x, k) => Math.max(e, Math.abs(x - other[Math.floor(k / B.w) * B.w + B.nx - k % B.w])), 0);
+  // 6. one time step of the page against the matrices of fem.js: a random solid block, half of its upper side lit
+  const m = mesh(side, side, B.nx, B.nz), K = stiffness(m, B.k), d = new Float64Array(m.n), f = new Float64Array(m.n), parts = M.pattern("left");
+  exchange(m, "top", B.loss, B.ta, d, f);
+  for (let c = 0; c < B.nx; c++) if (parts[Math.floor(c * M.PARTS / B.nx)]) for (const k of [B.nz * B.w + c, B.nz * B.w + c + 1]) f[k] += B.sun * B.h / 2;
+  const one1 = M.melting(B, parts, 100), T = Float64Array.from({length: m.n}, () => B.ta + (B.tm - B.ta) * rnd()), before = Float64Array.from(T, t => B.rc * (t - B.tm));
+  one1.H.set(before); one1.advance(1);
+  const KT = times(m, K, d, T); let kernel = 0, scale = 0;
+  for (let k = 0; k < m.n; k++) { const i = k % B.w, j = Math.floor(k / B.w), vol = B.h * B.h * (i % B.nx ? 1 : 0.5) * (j % B.nz ? 1 : 0.5), flow = (one1.H[k] - before[k]) * vol / one1.dt, want = f[k] - KT[k]; kernel = Math.max(kernel, Math.abs(flow - want)); scale = Math.max(scale, Math.abs(want)); }
+  // 7. the Python code of the same model
+  const open5 = M.runAll(B, M.pattern("wide"), 5 * 3600), end = open5.frames.at(-1), at = a => ref.nodes.map(i => a[i]);
+  const py = Math.max(worst(at(end.temp), ref.opening), worst(at(open5.frames[M.FRAMES / 2].temp), ref.half), worst(at(Float64Array.from(end.share, x => Math.max(0, Math.min(1, x)))), ref.share),
+    worst(ref.melted.map((_, i) => open5.frames[12 * i].melted), ref.melted), Math.abs(end.stored / ref.stored - 1), Math.abs(end.lost / ref.lost - 1), Math.abs(open5.first - ref.first), Math.abs(whole.frames.at(-1).melted - ref.whole.melted),
+    Math.abs(whole.first - ref.whole.first), Math.abs(whole.all - ref.whole.all), Math.abs(begin - ref.start), Math.abs(one.lam - ref.lam[0]), Math.abs(two.lam - ref.lam[1]), Math.abs(one.front - ref.front[0]), Math.abs(two.front - ref.front[1]),
+    Math.abs(two.field - ref.field), ...ref.erf.map(([x, a, b]) => Math.max(Math.abs(M.erf(x) - a), Math.abs(M.erfc(x) / b - 1))));
+  return [
+    {id: "front", what: `Melting front in a column of ${M.CELLS} cells whose upper side is held 20 K above the melting temperature, the solid at the melting temperature at the start`, against: "the exact solution of Neumann (source 2), while the front crosses nine tenths of the 20 mm",
+      value: one.front / side, limit: 0.003, result: `largest distance ${(1000 * one.front).toFixed(3)} mm, ${pc(one.front / side)}% of the side; coefficient of the front λ = ${one.lam.toFixed(4)}`, extra: {lam: one.lam, mm: 1000 * one.front}},
+    {id: "front2", what: "The same with the solid 20 K below the melting temperature at the start, in a column twelve sides deep", against: "the exact solution of Neumann for two phases, front and temperatures",
+      value: two.front / side, limit: 0.003, result: `largest distance of the front ${(1000 * two.front).toFixed(3)} mm, ${pc(two.front / side)}% of the side; largest difference of the temperatures at the end ${two.field.toFixed(2)} K of the 40 K between the face and the start; λ = ${two.lam.toFixed(4)}`, extra: {lam: two.lam, mm: 1000 * two.front, field: two.field}},
+    {id: "neumann", what: "The exact solution as this page writes it, for five pairs of Stefan numbers", against: "the balance at its front: the heat that arrives through the melt minus the heat that leaves into the solid must be the heat of melting that the moving front takes up",
+      value: stefan, limit: 1e-6, result: `largest difference ${sci(stefan)} of that heat`},
+    {id: "sheet", what: `Warming with the whole side lit and the melting temperature out of reach, at all ${B.n.toLocaleString("en-US")} nodes`, against: "the exact series of Crank for a layer with a resistance at its surface (source 4, section 4.3.6), with 400 terms, at seven times in the first hour",
+      value: series, limit: 0.002, result: `largest difference ${pc(series, 3)}% of the final rise of ${(B.top - B.ta).toFixed(0)} K`},
+    {id: "start", what: "Time at which the melting begins with the whole side lit", against: "the time at which the surface of the same exact series reaches the melting temperature",
+      value: Math.abs(whole.first - begin), limit: 2, result: `${whole.first.toFixed(1)} s against ${begin.toFixed(1)} s; the time steps are ${whole.dt.toFixed(2)} s`, extra: {run: whole.first, exact: begin, all: whole.all}},
+    {id: "balance", what: "Heat stored in the block at the end", against: `the sunlight taken up minus the heat given back, added up over the time steps, in ${n} random blocks with random lit parts`, value: balance, limit: 1e-10,
+      result: `largest difference ${sci(balance)} of the sunlight taken up`},
+    {id: "bounds", what: "Every temperature in every kept field", against: "the range that the equations allow: not below the surroundings, not above the temperature at which a lit surface gives back all it takes up, and never falling; the same random blocks", value: Math.max(0, range, fall), limit: 1e-9,
+      result: Math.max(range, fall) <= 0 ? "never outside this range, never falling" : `outside by at most ${sci(Math.max(range, fall))} K`},
+    {id: "mirror", what: "The left half of the upper side lit", against: "the mirror image of the field with the right half lit, after one hour", value: mirror, limit: 1e-9, result: mirror === 0 ? "no difference" : `largest difference ${sci(mirror)} K`},
+    {id: "kernel", what: "The heat that a time step of this page moves to every node", against: "the matrices of the finite elements that the pages on the chip and on CO₂ use and that were run on the NAFEMS benchmarks T3 and T4, for a random field of temperatures", value: kernel / scale, limit: 1e-10,
+      result: `largest difference ${sci(kernel / scale)} of the largest flow`},
+    {id: "python", what: "The version in the browser", against: `my Python code of the same model (${ref.program.replace("pcm-solar-melting.py with ", "")}, SciPy): the opening case after 2.5 and 5 h, the whole side lit, the start of the melting and the two columns`, href: "assets/code/pcm-solar-melting.py",
+      value: py, limit: 1e-7, result: `largest difference ${sci(py)}: temperatures in K, times in s, the other numbers as shares`, extra: {steps: open5.steps, dt: open5.dt, melted: end.melted, first: open5.first, nodes: B.n}},
   ];
 }

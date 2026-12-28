@@ -100,7 +100,7 @@ export function fill(text, p, attr = false) {
 }
 
 /* ---------- Arabic: a number with its unit, a range or a number with a sign reads from left to right ---------- */
-const FSI = "\u2068", PDI = "\u2069", RLM = "\u200f", SIGN = "[+−±≈~<>≤≥-]", TAG = /^<\/?\d+\/?>/;
+const FSI = "\u2068", LRI = "\u2066", PDI = "\u2069", RLM = "\u200f", SIGN = "[+−±≈~<>≤≥-]", TAG = /^<\/?\d+\/?>/;
 /** Sets the marks of the Unicode standard around such parts of an Arabic text (first strong isolate), and a mark after a comma between Latin words. */
 export function isolate(s) {
   if (s.includes(FSI)) return s;
@@ -110,8 +110,14 @@ export function isolate(s) {
   }
   let out = "", at = 0, last = "";                                 // last: the last letter before, Arabic (r) or another one (l)
   const RUN = /(?:<\/?\d+\/?>|[^\u0600-\u06ff\u2068\u2069\n])+/g, letters = t => { for (const c of t.replace(/<\/?\d+\/?>|\{\d+\}/g, "")) if (/\p{L}/u.test(c)) last = /[\u0600-\u06ff]/.test(c) ? "r" : "l"; };
-  for (const m of s.matchAll(RUN)) { letters(s.slice(at, m.index)); if (/[،؛؟]/.test(s[m.index - 1] || "")) last = "r"; out += s.slice(at, m.index) + parts(m[0]); at = m.index + m[0].length; }
+  for (const m of s.matchAll(RUN)) { letters(s.slice(at, m.index)); if (/[،؛؟]/.test(s[m.index - 1] || "")) last = "r"; out += s.slice(at, m.index) + lead(m[0]); at = m.index + m[0].length; }
   return (out + s.slice(at)).replace(/([،؛])(?= ?(?:<\d+>)*[\dA-Za-zΑ-ω{\u2068])/g, "$1" + RLM);
+  function lead(run) {                                           // after Arabic words, a unit or a name that begins with a bracket or a sign is turned round by the browser: "(°C)" reads "(C°)", "[EpIm]Br" reads "Br[EpIm]". It becomes one piece from left to right
+    const g = last !== "l" && /^((?:[\s.,:;!?]|<\d+>)*)(?:([(\[])([^()\[\]<>]*)([)\]])([\p{L}\d]*)|(°[CFK])(?![\p{L}\d]))/u.exec(run); if (!g) return parts(run);
+    const piece = g[6] || ((g[2] === "(") === (g[4] === ")") && (g[5] || /^[^\p{L}\d\s]/u.test(g[3])) && /[A-Za-zΑ-ω]/.test(g[3] + g[5]) ? g[2] + g[3] + g[4] + g[5] : "");
+    if (!piece) return parts(run);
+    const rest = run.slice(g[0].length); return g[1] + LRI + piece + PDI + (rest ? parts(rest) : "");
+  }
   function parts(run) {                                          // a run without Arabic letters: cut at the marks between sentences and entries
     return run.split(/((?:\. |, (?!\d)| \((?=[^)]*$)|: | – | ← | · (?!10(?:[⁻⁺⁰-⁹]|<\d+>[−+-]?\d)))+)/).map((x, i) => { if (i % 2) return x.replace(" · ", " · " + RLM); const r = one(x); letters(x); return r; }).join("");
   }

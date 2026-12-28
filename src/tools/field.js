@@ -28,7 +28,8 @@ export function ramp(dark) {
 /* box: an empty element. o: {label, cols, rows, ratio: width over height, tip(zone): HTML of the note for a zone, toggle(zone) or null, keys: text for screen readers}.
    Returns draw({nx, ny, u, lo, hi, on: marks of the zones or null, cut: height of a line as a share from the lower edge or null,
    cutx: place of an upright line as a share from the left edge or null, lid: for every column 1 if the upper edge is open there
-   and 0 if it is covered (a bar is drawn over the covered parts) or null, ends: [text, text]}). */
+   and 0 if it is covered (a bar is drawn over the covered parts) or null, front: pieces of a line [x1, y1, x2, y2] in shares of
+   the rectangle, x from the left and y from the lower edge, or null, ends: [text, text]}). */
 export function fieldMap(box, o) {
   box.innerHTML = `<div class="hm" style="aspect-ratio:${o.ratio}"><canvas aria-hidden="true"></canvas><svg class="hm-s" viewBox="0 0 ${1000 * o.ratio} 1000" preserveAspectRatio="none" tabindex="0" role="group"></svg><div class="b-tt" hidden></div></div>
 <div class="hm-leg" dir="ltr" aria-hidden="true"><span></span><i></i><span></span></div><p class="vh" aria-live="polite"></p>`;
@@ -65,7 +66,9 @@ export function fieldMap(box, o) {
     const lid = S("g", {class: "lid"});
     if (F.lid) for (let c = 0; c < o.cols; c++) if (!F.lid[c]) lid.append(S("rect", {x: c * cw, y: 0, width: cw, height: 30}));
     const at = hot == null ? "" : S("rect", {class: "at", x: (hot % o.cols) * cw, y: (o.rows - 1 - Math.floor(hot / o.cols)) * ch, width: cw, height: ch});
-    svg.replaceChildren(g, dots, cut, cutx, lid, at);
+    const d = F.front && F.front.length ? F.front.map(p => `M${(W * p[0]).toFixed(1)},${(1000 * (1 - p[1])).toFixed(1)}L${(W * p[2]).toFixed(1)},${(1000 * (1 - p[3])).toFixed(1)}`).join("") : null;
+    const fr = d ? S("g", {class: "fr"}, S("path", {class: "u", d}), S("path", {d})) : "";
+    svg.replaceChildren(g, dots, fr, cut, cutx, lid, at);
   }
   const off = () => { hot = null; tt.hidden = true; marks(); };
   function point(z, say) {

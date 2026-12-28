@@ -2478,7 +2478,7 @@ da: Biot-tal
 ar: عدد بيو
 
 en: the resistance of the diffusion through the liquid, side ÷ D, over the resistance at the surface, 1 ÷ k
-da: modstanden for diffusionen gennem væsken, side ÷ D, over modstanden ved overfladen, 1 ÷ k
+da: modstanden for diffusionen gennem væsken, side / D, over modstanden ved overfladen, 1 / k
 ar: مقاومة الانتشار عبر السائل، الضلع ÷ D، على المقاومة عند السطح، 1 ÷ k
 
 en: Diffusion time
@@ -2486,7 +2486,7 @@ da: Diffusionstid
 ar: زمن الانتشار
 
 en: side² ÷ D
-da: side² ÷ D
+da: side² / D
 ar: الضلع² ÷ D
 
 en: under part {0} of the surface, {1}{2}
@@ -2600,3 +2600,335 @@ ar: أقل من 0.01
 en: after {0}
 da: efter {0}
 ar: بعد {0}
+
+en: The middle two thirds (8 of 12 parts)
+da: De midterste to tredjedele (8 af 12 dele)
+ar: الثلثان الأوسطان (8 من 12 جزءًا)
+
+en: The whole side (12 parts)
+da: Hele siden (12 dele)
+ar: الجانب كله (12 جزءًا)
+
+en: The middle third (4)
+da: Den midterste tredjedel (4)
+ar: الثلث الأوسط (4)
+
+en: of it as heat of melting
+da: heraf som smeltevarme
+ar: منها كحرارة انصهار
+
+en: stored in the block
+da: lagret i blokken
+ar: مخزّنة في الكتلة
+
+en: given back to the surroundings
+da: afgivet til omgivelserne
+ar: معادة إلى المحيط
+
+en: sunlight taken up
+da: optaget sollys
+ar: ضوء الشمس الممتص
+
+en: Where the sunlight goes
+da: Hvor sollyset bliver af
+ar: أين يذهب ضوء الشمس
+
+en: exact series before the melting begins, whole side lit
+da: eksakt række, før smeltningen begynder, hele siden belyst
+ar: المتسلسلة الدقيقة قبل أن يبدأ الانصهار، والجانب كله مضاء
+
+en: melting temperature
+da: smeltetemperatur
+ar: درجة حرارة الانصهار
+
+en: this model
+da: denne model
+ar: هذا النموذج
+
+en: Part of the upper side above the cut
+da: Del af oversiden over snittet
+ar: جزء الجانب العلوي فوق المقطع
+
+en: Let the sun shine and watch
+da: Lad solen skinne, og se med
+ar: دع الشمس تسطع وراقب
+
+en: Time after the sun comes out
+da: Tid efter at solen kommer frem
+ar: الزمن بعد ظهور الشمس
+
+en: melting front, the melt above it
+da: smeltefront, smelten over den
+ar: جبهة الانصهار، والمصهور فوقها
+
+en: shaded part of the upper side
+da: del af oversiden i skygge
+ar: جزء مظلَّل من الجانب العلوي
+
+en: Temperature in the block
+da: Temperatur i blokken
+ar: درجة الحرارة في الكتلة
+
+en: The hottest place is above 80 °C, the highest temperature at which the data sheet quoted on this page gives a value (source 5). Nothing but melting happens to the material in this model: it has no boiling and no decomposition.
+da: Det varmeste sted er over 80 °C, den højeste temperatur, som databladet citeret på denne side angiver en værdi ved (kilde 5). Der sker ikke andet med materialet i denne model end smeltning: den har ingen kogning og ingen nedbrydning.
+ar: أسخن موضع فوق 80 °C، وهي أعلى درجة حرارة تعطي عندها صحيفة البيانات المقتبسة في هذه الصفحة قيمة (المصدر 5). لا يحدث للمادة في هذا النموذج شيء غير الانصهار: فليس فيه غليان ولا تحلل.
+
+en: The block at the end of the time shown
+da: Blokken ved slutningen af den viste tid
+ar: الكتلة في نهاية الزمن المعروض
+
+en: Solar modules are tested with 1,000 W per m² (source 7).
+da: Solcellemoduler testes med 1,000 W pr. m² (kilde 7).
+ar: تُختبر الألواح الشمسية عند 1,000 W لكل m² (المصدر 7).
+
+en: Press a part in the top row of the map to light or shade the upper side there.
+da: Tryk på en del i kortets øverste række for at belyse oversiden dér eller lægge den i skygge.
+ar: اضغط على جزء في الصف العلوي من الخريطة لإضاءة الجانب العلوي هناك أو تظليله.
+
+en: Upper side lit by the sun
+da: Overside belyst af solen
+ar: الجانب العلوي المضاء بالشمس
+
+en: Sunlight taken up by a lit part
+da: Sollys optaget af en belyst del
+ar: ضوء الشمس الذي يمتصه جزء مضاء
+
+en: Heat loss coefficient of the upper side
+da: Oversidens varmetabskoefficient
+ar: معامل فقد الحرارة للجانب العلوي
+
+en: Side of the block
+da: Blokkens side
+ar: ضلع الكتلة
+
+en: Melting temperature
+da: Smeltetemperatur
+ar: درجة حرارة الانصهار
+
+en: Heat of melting
+da: Smeltevarme
+ar: حرارة الانصهار
+
+en: Map of the temperature in the block
+da: Kort over temperaturen i blokken
+ar: خريطة درجة الحرارة في الكتلة
+
+en: The arrow keys choose a zone. In the top row, Enter lights or shades the upper side there.
+da: Piletasterne vælger en zone. I den øverste række belyser Enter oversiden dér eller lægger den i skygge.
+ar: مفاتيح الأسهم تختار منطقة. وفي الصف العلوي يضيء مفتاح Enter الجانب العلوي هناك أو يظلّله.
+
+en: of this zone is melted
+da: af denne zone er smeltet
+ar: من هذه المنطقة منصهر
+
+en: mean temperature of this zone
+da: middeltemperatur i denne zone
+ar: متوسط درجة حرارة هذه المنطقة
+
+en: The sun shines here. Press to shade it.
+da: Solen skinner her. Tryk for at lægge delen i skygge.
+ar: الشمس تسطع هنا. اضغط للتظليل.
+
+en: This part is shaded. Press to let the sun in.
+da: Denne del ligger i skygge. Tryk for at lukke solen ind.
+ar: هذا الجزء مظلَّل. اضغط للسماح بدخول الشمس.
+
+en: {0} after the sun comes out
+da: {0} efter at solen kommer frem
+ar: {0} بعد ظهور الشمس
+
+en: Mean temperature of every zone in °C; bold: more than half of the zone is melted
+da: Middeltemperatur i hver zone i °C; fed: mere end halvdelen af zonen er smeltet
+ar: متوسط درجة حرارة كل منطقة بوحدة °C؛ بالخط العريض: أكثر من نصف المنطقة منصهر
+
+en: {0} of {1} parts of the upper side lit{2}
+da: {0} af {1} dele af oversiden belyst{2}
+ar: {0} من {1} جزءًا من الجانب العلوي مضاءة{2}
+
+en: with the whole side lit the surface cannot reach the melting temperature
+da: med hele siden belyst kan overfladen ikke nå smeltetemperaturen
+ar: مع إضاءة الجانب كله لا يستطيع السطح بلوغ درجة حرارة الانصهار
+
+en: with the whole side lit after {0} by the exact series of the conduction
+da: med hele siden belyst efter {0} ifølge varmeledningens eksakte række
+ar: مع إضاءة الجانب كله بعد {0} وفق المتسلسلة الدقيقة للتوصيل الحراري
+
+en: Melted
+da: Smeltet
+ar: المنصهر
+
+en: All melted after
+da: Alt smeltet efter
+ar: انصهر الكل بعد
+
+en: with the whole side lit after {0}
+da: med hele siden belyst efter {0}
+ar: مع إضاءة الجانب كله بعد {0}
+
+en: with the whole side lit not within the time shown either
+da: med hele siden belyst heller ikke inden for den viste tid
+ar: ومع إضاءة الجانب كله ليس ضمن الزمن المعروض أيضًا
+
+en: Melting begins after
+da: Smeltningen begynder efter
+ar: يبدأ الانصهار بعد
+
+en: Hottest place
+da: Varmeste sted
+ar: أسخن موضع
+
+en: Heat stored
+da: Lagret varme
+ar: الحرارة المخزّنة
+
+en: MJ per m²
+da: MJ pr. m²
+ar: MJ لكل m²
+
+en: of the upper side
+da: af oversiden
+ar: من الجانب العلوي
+
+en: Stefan number
+da: Stefan-tal
+ar: عدد ستيفان
+
+en: the heat that warms the melt from the melting temperature to {0}, over the heat of melting. Biot number {1}
+da: den varme, der opvarmer smelten fra smeltetemperaturen til {0}, divideret med smeltevarmen. Biot-tal {1}
+ar: الحرارة التي تسخّن المصهور من درجة حرارة الانصهار إلى {0}، مقسومة على حرارة الانصهار. عدد بيو {1}
+
+en: the block cannot melt: a lit surface stays below {0}. Biot number {1}
+da: blokken kan ikke smelte: en belyst overflade bliver under {0}. Biot-tal {1}
+ar: لا يمكن للكتلة أن تنصهر: السطح المضاء يبقى تحت {0}. عدد بيو {1}
+
+en: under part {0} of the upper side, {1}
+da: under del {0} af oversiden, {1}
+ar: تحت الجزء {0} من الجانب العلوي، {1}
+
+en: Temperature under part {0} of the upper side in °C
+da: Temperatur under del {0} af oversiden i °C
+ar: درجة الحرارة تحت الجزء {0} من الجانب العلوي بوحدة °C
+
+en: This model
+da: Denne model
+ar: هذا النموذج
+
+en: Exact series of the conduction
+da: Varmeledningens eksakte række
+ar: المتسلسلة الدقيقة للتوصيل الحراري
+
+en: heat per m² of the upper side, from the first sunlight to {0}
+da: varme pr. m² af oversiden, fra det første sollys til {0}
+ar: الحرارة لكل m² من الجانب العلوي، من أول ضوء الشمس حتى {0}
+
+en: Heat in MJ per m² of the upper side, and the melted share of the material
+da: Varme i MJ pr. m² af oversiden og den smeltede andel af materialet
+ar: الحرارة بوحدة MJ لكل m² من الجانب العلوي، والحصة المنصهرة من المادة
+
+en: Sunlight taken up
+da: Optaget sollys
+ar: ضوء الشمس الممتص
+
+en: Given back to the surroundings
+da: Afgivet til omgivelserne
+ar: المعاد إلى المحيط
+
+en: Stored in the block
+da: Lagret i blokken
+ar: المخزّن في الكتلة
+
+en: Of it as heat of melting
+da: Heraf som smeltevarme
+ar: منه كحرارة انصهار
+
+en: Melted (%)
+da: Smeltet (%)
+ar: المنصهر (%)
+
+en: For a block of {0} mm the page computes up to {1}.
+da: For en blok på {0} mm beregner siden op til {1}.
+ar: لكتلة مقاسها {0} mm تحسب الصفحة حتى {1}.
+
+en: W per m²
+da: W pr. m²
+ar: W لكل m²
+
+en: W per m² and K
+da: W pr. m² og K
+ar: W لكل m² و K
+
+en: K, {0} °C
+da: =
+ar: =
+
+en: kJ per kg
+da: kJ pr. kg
+ar: kJ لكل kg
+
+en: Depth below the upper side (mm)
+da: Dybde under oversiden (mm)
+ar: العمق تحت الجانب العلوي (mm)
+
+en: {0} mm below the upper side
+da: {0} mm under oversiden
+ar: {0} mm تحت الجانب العلوي
+
+en: {0} MJ per m²
+da: {0} MJ pr. m²
+ar: {0} MJ لكل m²
+
+en: Time after the sun comes out ({0})
+da: Tid efter at solen kommer frem ({0})
+ar: الزمن بعد ظهور الشمس ({0})
+
+en: Heat (MJ per m² of the upper side)
+da: Varme (MJ pr. m² af oversiden)
+ar: الحرارة (MJ لكل m² من الجانب العلوي)
+
+en: Line chart: temperature along the depth under a part of the upper side, with the melting temperature
+da: Linjediagram: temperatur langs dybden under en del af oversiden, med smeltetemperaturen
+ar: مخطط خطي: درجة الحرارة على امتداد العمق تحت جزء من الجانب العلوي، مع درجة حرارة الانصهار
+
+en: Line chart: the sunlight taken up, the heat given back to the surroundings and the heat stored in the block against the time
+da: Linjediagram: det optagne sollys, den varme, der er afgivet til omgivelserne, og den varme, der er lagret i blokken, mod tiden
+ar: مخطط خطي: ضوء الشمس الممتص والحرارة المعادة إلى المحيط والحرارة المخزّنة في الكتلة مقابل الزمن
+
+en: x from the left side (mm)
+da: x fra venstre side (mm)
+ar: x من الجانب الأيسر (mm)
+
+en: depth below the upper side (mm)
+da: dybde under oversiden (mm)
+ar: العمق تحت الجانب العلوي (mm)
+
+en: temperature (K)
+da: temperatur (K)
+ar: درجة الحرارة (K)
+
+en: heat of melting taken up (share)
+da: optaget smeltevarme (andel)
+ar: حرارة الانصهار الممتصة (حصة)
+
+en: ; {0} time steps of {1}
+da: ; {0} tidsskridt på {1}
+ar: ؛ {0} خطوة زمنية مقدار كل منها {1}
+
+en: of the material after {0}; with the whole side lit {1}%
+da: af materialet efter {0}; med hele siden belyst {1}%
+ar: من المادة بعد {0}؛ ومع إضاءة الجانب كله {1}%
+
+en: not within the time shown;
+da: ikke inden for den viste tid;
+ar: ليس ضمن الزمن المعروض؛
+
+en: a lit surface gives back all it takes up at {0}: the surroundings plus the sunlight ÷ the loss coefficient
+da: en belyst overflade afgiver alt, hvad den optager, ved {0}: omgivelserne plus sollyset divideret med tabskoefficienten
+ar: السطح المضاء يعيد كل ما يمتصه عند {0}: المحيط زائد ضوء الشمس ÷ معامل الفقد
+
+en: of the upper side; {0}% of it as heat of melting. It is {1}% of the sunlight taken up
+da: af oversiden; {0}% heraf som smeltevarme. Det er {1}% af det optagne sollys
+ar: من الجانب العلوي؛ {0}% منها كحرارة انصهار. وهي {1}% من ضوء الشمس الممتص
+
+en: pcm-solar-melting-{0}-{1}-s.csv
+da: =
+ar: =

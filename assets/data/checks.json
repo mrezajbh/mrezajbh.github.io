@@ -816,6 +816,110 @@
    "result": "largest difference 9.5 · 10^-14 of the equilibrium"
   }
  ],
+ "pcm-solar-melting": [
+  {
+   "id": "front",
+   "what": "Melting front in a column of 36 cells whose upper side is held 20 K above the melting temperature, the solid at the melting temperature at the start",
+   "against": "the exact solution of Neumann (source 2), while the front crosses nine tenths of the 20 mm",
+   "value": 0.0006770486582994943,
+   "limit": 0.003,
+   "result": "largest distance 0.014 mm, 0.07% of the side; coefficient of the front λ = 0.3294",
+   "extra": {
+    "lam": 0.32935008238104524,
+    "mm": 0.013540973165989886
+   }
+  },
+  {
+   "id": "front2",
+   "what": "The same with the solid 20 K below the melting temperature at the start, in a column twelve sides deep",
+   "against": "the exact solution of Neumann for two phases, front and temperatures",
+   "value": 0.0015261112647382662,
+   "limit": 0.003,
+   "result": "largest distance of the front 0.031 mm, 0.15% of the side; largest difference of the temperatures at the end 0.24 K of the 40 K between the face and the start; λ = 0.2588",
+   "extra": {
+    "lam": 0.2587611309867506,
+    "mm": 0.030522225294765323,
+    "field": 0.23628179103656066
+   }
+  },
+  {
+   "id": "neumann",
+   "what": "The exact solution as this page writes it, for five pairs of Stefan numbers",
+   "against": "the balance at its front: the heat that arrives through the melt minus the heat that leaves into the solid must be the heat of melting that the moving front takes up",
+   "value": 3.4286817829354277e-10,
+   "limit": 0.000001,
+   "result": "largest difference 3.4 · 10^-10 of that heat"
+  },
+  {
+   "id": "sheet",
+   "what": "Warming with the whole side lit and the melting temperature out of reach, at all 1,369 nodes",
+   "against": "the exact series of Crank for a layer with a resistance at its surface (source 4, section 4.3.6), with 400 terms, at seven times in the first hour",
+   "value": 0.00023471237847880744,
+   "limit": 0.002,
+   "result": "largest difference 0.023% of the final rise of 40 K"
+  },
+  {
+   "id": "start",
+   "what": "Time at which the melting begins with the whole side lit",
+   "against": "the time at which the surface of the same exact series reaches the melting temperature",
+   "value": 0.030577581368049778,
+   "limit": 2,
+   "result": "446.9 s against 446.9 s; the time steps are 0.51 s",
+   "extra": {
+    "run": 446.9387755102041,
+    "exact": 446.90819792883605,
+    "all": 15306.122448979591
+   }
+  },
+  {
+   "id": "balance",
+   "what": "Heat stored in the block at the end",
+   "against": "the sunlight taken up minus the heat given back, added up over the time steps, in 30 random blocks with random lit parts",
+   "value": 1.4162330954327006e-15,
+   "limit": 1e-10,
+   "result": "largest difference 1.4 · 10^-15 of the sunlight taken up"
+  },
+  {
+   "id": "bounds",
+   "what": "Every temperature in every kept field",
+   "against": "the range that the equations allow: not below the surroundings, not above the temperature at which a lit surface gives back all it takes up, and never falling; the same random blocks",
+   "value": 0,
+   "limit": 1e-9,
+   "result": "never outside this range, never falling"
+  },
+  {
+   "id": "mirror",
+   "what": "The left half of the upper side lit",
+   "against": "the mirror image of the field with the right half lit, after one hour",
+   "value": 0,
+   "limit": 1e-9,
+   "result": "no difference"
+  },
+  {
+   "id": "kernel",
+   "what": "The heat that a time step of this page moves to every node",
+   "against": "the matrices of the finite elements that the pages on the chip and on CO₂ use and that were run on the NAFEMS benchmarks T3 and T4, for a random field of temperatures",
+   "value": 2.6851492930763406e-15,
+   "limit": 1e-10,
+   "result": "largest difference 2.7 · 10^-15 of the largest flow"
+  },
+  {
+   "id": "python",
+   "what": "The version in the browser",
+   "against": "my Python code of the same model (numpy 2.5.5, SciPy): the opening case after 2.5 and 5 h, the whole side lit, the start of the melting and the two columns",
+   "href": "assets/code/pcm-solar-melting.py",
+   "value": 5.684341886080802e-14,
+   "limit": 1e-7,
+   "result": "largest difference 5.7 · 10^-14: temperatures in K, times in s, the other numbers as shares",
+   "extra": {
+    "steps": 35280,
+    "dt": 0.5102040816326531,
+    "melted": 0.48916096538467013,
+    "first": 896.4285714285714,
+    "nodes": 1369
+   }
+  }
+ ],
  "methanol-limit": [
   {
    "id": "cantera",

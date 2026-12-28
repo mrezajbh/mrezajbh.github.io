@@ -158,5 +158,12 @@
   "checked": "Checked against the exact series of Crank at 5,329 nodes",
   "chart": "Saturation of the liquid with CO₂",
   "alt": "Saturation of the liquid with CO₂: a chart of the tool “CO₂ into an ionic liquid”"
+ },
+ "tool-pcm-solar-melting.html": {
+  "picture": "tool-pcm-solar-melting.jpg",
+  "title": "Melting a phase change material in the sun",
+  "checked": "Checked against the exact solution of Neumann for a melting front",
+  "chart": "Temperature in the block",
+  "alt": "Temperature in the block: a chart of the tool “Melting a phase change material in the sun”"
  }
 }
