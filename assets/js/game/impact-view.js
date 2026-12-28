@@ -1,6 +1,30 @@
 // Localized presentation for the optional report only. All quantities are
 // computed from the selected replay. The links are ordinary citations.
+import { emissionLCA } from "./emission-lca.js";
+import { importImpacts } from "./power-lca.js";
+
 const words = {
+  emissions:["Electricity and air emissions","El og udledning til luften","الكهرباء والانبعاثات الهوائية"],
+  nox:["Nitrogen oxides","Kvælstofoxider","أكاسيد النيتروجين"],
+  so2:["Sulfur dioxide","Svovldioxid","ثاني أكسيد الكبريت"],
+  basis:[
+    "How much could the same electricity mix emit over its life cycle? Multiply each source’s output by the low or high factor in the review, then sum across sources. Wood uses biomass, coal uses hard coal and both wind types share one range.",
+    "Hvor stor kan udledningen fra samme elmiks være over livscyklussen? Gang hver kildes produktion med den lave eller høje faktor i studiet, og læg bidragene sammen. Træ følger biomasse, kul følger stenkul, og landvind og havvind har samme interval.",
+    "ما مقدار انبعاثات مزيج الكهرباء نفسه على امتداد دورة حياته؟ نضرب إنتاج كل مصدر في المعامل الأدنى أو الأعلى في المراجعة ثم نجمع المساهمات. نستخدم الكتلة الحيوية للخشب والفحم الحجري للفحم والنطاق نفسه للرياح البرية والبحرية."
+  ],
+  caveat:[
+    "Studies differ in how they cover fuel supply, operation, maintenance and plant construction and retirement. Some wind estimates include storage. The endpoints are comparison cases. They give no probabilities or local pollution levels.",
+    "Studierne dækker brændselsforsyning, drift, vedligehold, opførelse og nedtagning forskelligt. Nogle skøn for vind omfatter lagring. Yderpunkterne er regneeksempler. De angiver hverken sandsynligheder eller lokal luftforurening.",
+    "تختلف الدراسات في شمولها لتوريد الوقود والتشغيل والصيانة وبناء المحطات وتفكيكها. تشمل بعض تقديرات الرياح التخزين. الطرفان حالتان للمقارنة ولا يحددان احتمالات أو مستويات التلوث المحلي."
+  ],
+  otherImpacts:["Other impacts of imports","Andre virkninger af import","الآثار الأخرى للواردات"],
+  fuelCases:["All fossil fuels by oil use","Alle fossile brændsler efter oliens brug","إجمالي الوقود الأحفوري حسب استخدام النفط"],
+  oilCase:[
+    "Each case counts coal, gas and peat once and treats all oil as the named product. Supply is the difference between the life-cycle and use estimates. Compare cases separately.",
+    "Hvert eksempel medregner kul, gas og tørv én gang og regner al olie som det angivne produkt. Forsyning er forskellen mellem skønnene for hele livscyklussen og for brugen alene. Se hvert eksempel for sig.",
+    "تحتسب كل حالة الفحم والغاز والخث مرة واحدة وتفترض استخدام كل النفط في صورة المنتج المحدد. أثر التوريد هو الفرق بين تقدير دورة الحياة وتقدير الاستخدام وحده. قارن الحالات كلًا على حدة."
+  ],
+  single:["Individual fuels","Hvert brændsel for sig","كل وقود على حدة"],
   title:["Life-cycle comparisons","Livscyklussammenligninger","مقارنات دورة الحياة"],
   intro:[
     "What if the systems in these studies supplied the same amounts of energy? Each study has its own boundaries. Keep the results separate from each other and from the national balance.",
@@ -153,6 +177,15 @@ export function impactMarkup(report, i, number) {
   const effects = method => method.impacts.map(a =>
     [t(a.key === "water" && method !== p.denmark ? "dissipated" : a.key), total(a)]);
   const co2 = p.nrel.impacts[0], trade = products.trade;
+  const emissions = emissionLCA(p, fossil), imported = importImpacts(trade.netImports);
+  const range = (low, high, unit) => low == null ? "—" :
+    isolate(number(low, "").trim() + " – " + number(high, unit));
+  const intervals = emissions ? fold(t("emissions"), note(t("basis")) +
+    matrix(t("mean"), emissions.electricity.map((r,j) => [t(r.key),
+      range(r.lowRate, r.highRate, ["g CO₂e/kWh", "mg NOₓ/kWh", "mg SO₂/kWh"][j])])) +
+    matrix(t("period") + " · " + energy(p.total), emissions.electricity.map((r,j) => [t(r.key),
+      range(r.low, r.high, ["Mt CO₂e", "kt NOₓ", "kt SO₂"][j])])) + note(t("caveat")),
+    cite("https://doi.org/10.1016/j.rser.2013.08.013", "Turconi, Boldrin &amp; Astrup (2013) · 2")) : "";
   const credit = t("dkCredit") + " " + dk;
   const nrelSource = cite("https://www.nrel.gov/docs/fy21osti/80580.pdf#page=3", "NREL (2021) · 1");
   const header = '<section class="g-impact" style="margin-block:1.5em;overflow-wrap:anywhere">' +
@@ -177,11 +210,17 @@ export function impactMarkup(report, i, number) {
     cite("https://unece.org/sites/default/files/2022-07/LCA_0708_correction.pdf#page=84", "UNECE (2022) · 13"));
   const imports = fold(t("trade"), note(t("tradeNote")) +
     matrix(t("imports") + " · " + energy(trade.netImports),
-      [[t("nordic"), mt(trade.nordic)], [t("continental"), mt(trade.continental)]]), credit);
+      [[t("nordic"), mt(trade.nordic)], [t("continental"), mt(trade.continental)]]) +
+    (imported ? fold(t("otherImpacts"), ["nordic","continental"].map(region =>
+      matrix(t(region), imported[region].filter(a => a.key !== "climate").map(a =>
+        [t(a.key), total(a)]))).join(""), credit) : ""), credit);
+  const jrc = cite("https://doi.org/10.2760/014585", "Bastos, Monforti-Ferrario &amp; Melica (2024) · 4");
   const fuels = fold(t("fuel"), note(t("fuelNote")) +
-    fossil.map(r => matrix(t(r.key) + " · " + energy(r.twh),
-      [[t("direct"), mt(r.direct)], [t("full"), mt(r.full)]])).join(""),
-    cite("https://doi.org/10.2760/014585", "Bastos, Monforti-Ferrario &amp; Melica (2024) · 4"));
+    (emissions ? '<h4>' + t("fuelCases") + '</h4>' + note(t("oilCase")) +
+      emissions.fuels.map(r => matrix(t(r.key) + " · " + energy(r.twh),
+        [[t("supply"), mt(r.supply)], [t("direct"), mt(r.direct)], [t("full"), mt(r.full)]])).join("") : "") +
+    fold(t("single"), fossil.map(r => matrix(t(r.key) + " · " + energy(r.twh),
+      [[t("direct"), mt(r.direct)], [t("full"), mt(r.full)]])).join(""), jrc), jrc);
   const ships = fold(t("ships"), note(t("shipsNote")) + note(t("routes")) +
     products.fuels.map(f => matrix(t(f.key === "hydrogen" ? "h2" : f.key) + " · " + energy(f.twh),
       f.cases.flatMap(c => [
@@ -190,5 +229,5 @@ export function impactMarkup(report, i, number) {
         [t("full") + " · " + c.year, pair(mt(c.total), qty(c.intensity, "g CO₂e/MJ"))]
       ]))).join(""),
     cite("https://doi.org/10.1016/j.rser.2025.116219", "Ha et al. (2026) · §3.1 &amp; 13"));
-  return header + electric + denmark + unece + imports + fuels + ships + '</section>';
+  return header + electric + intervals + denmark + unece + imports + fuels + ships + '</section>';
 }

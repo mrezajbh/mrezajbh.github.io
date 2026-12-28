@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import {powerLCA} from "../assets/js/game/power-lca.js";
+import {powerLCA, importImpacts} from "../assets/js/game/power-lca.js";
 import * as E from "../assets/js/game/engine.js";
 import * as C from "../assets/js/game/code.js";
 import * as L from "../assets/js/game/policy.js";
@@ -43,6 +43,34 @@ test("Danish Table 1 covers seven columns and preserves all eighteen midpoint un
   assert.equal(impact(d,"water").totalUnit,"km³");
   const wind = powerLCA(state({wind:0.1,sea:0.2})).denmark;
   near(impact(wind,"climate").value,0.0126 + 2*0.0158);
+});
+
+test("Table 1 exchange columns apply separately to net imports in Danish period units", () => {
+  const {impacts} = powerLCA(state({})).denmark;
+  const results = importImpacts(2.5);
+  // Totals for 1 TWh after converting land transformation and occupation to km² and km²·yr.
+  const expected = {
+    continental:[.169,.00021,.00096,.129,.0139,.00071,.0000176,.0132,.648,
+      .00036,.499,.0122,.041,2.71,2.22,.00085,3.79e-8,60.4],
+    nordic:[.0073,.00000399,.0000813,.0104,.00029,.0000645,.00000138,.00027,.0278,
+      .0000521,.0073,.00279,.0159,.27,1.32,.00000717,3.46e-9,9.68]
+  };
+  for (const [grid,values] of Object.entries(expected)) {
+    assert.equal(results[grid].length,18);
+    results[grid].forEach(({key,value,totalUnit},i) => {
+      assert.deepEqual([key,totalUnit], [impacts[i].key,impacts[i].totalUnit]);
+      near(value / values[i],2.5);
+    });
+  }
+});
+
+test("zero net imports give zero impacts and invalid or overflowing amounts fail closed", () => {
+  for (const rows of Object.values(importImpacts(0))) {
+    assert.equal(rows.length,18);
+    assert.ok(rows.every(row => row.value === 0));
+  }
+  for (const value of [undefined,null,"1",-1,Infinity,NaN,Number.MAX_VALUE,1e307])
+    assert.equal(importImpacts(value),null);
 });
 
 test("small Danish factors retain the printed exponents in the image of Table 1", () => {
