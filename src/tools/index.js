@@ -5,8 +5,9 @@ import {mount as cost} from "./cost-ui.js";
 import {mount as gas} from "./gas-ui.js";
 import {mount as methanol} from "./methanol-plant-ui.js";
 import {mount as chip} from "./chip-ui.js";
+import {mount as absorb} from "./absorb-ui.js";
 import {wideTables} from "./ui.js";
-const TOOLS = {equilibrium, plant, cost, gas, methanol, chip};
+const TOOLS = {equilibrium, plant, cost, gas, methanol, chip, absorb};
 for (const el of document.querySelectorAll("[data-tool]")) {
   const mount = TOOLS[el.dataset.tool];
   if (mount) { mount(el); wideTables(el); }

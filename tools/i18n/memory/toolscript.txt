@@ -2320,3 +2320,283 @@ ar: انطلاقًا من درجة حرارة وسيط التبريد، مع ت�
 en: gpu-chip-heat-{0}-{1}-W.csv
 da: =
 ar: =
+
+en: The middle third (4 of 12 parts)
+da: Den midterste tredjedel (4 af 12 dele)
+ar: الثلث الأوسط (4 من 12 جزءًا)
+
+en: The whole surface (12 parts)
+da: Hele overfladen (12 dele)
+ar: السطح كله (12 جزءًا)
+
+en: Every second part (6)
+da: Hver anden del (6)
+ar: جزء من كل جزأين (6)
+
+en: One part
+da: Én del
+ar: جزء واحد
+
+en: whole surface open, no resistance at the surface
+da: hele overfladen åben, ingen modstand ved overfladen
+ar: السطح كله مفتوح، بلا مقاومة عند السطح
+
+en: exact series, whole surface open
+da: eksakt række, hele overfladen åben
+ar: المتسلسلة الدقيقة، السطح كله مفتوح
+
+en: finite elements, the surface of the map
+da: finite elementer, kortets overflade
+ar: العناصر المحدودة، سطح الخريطة
+
+en: Uptake over time
+da: Optag over tid
+ar: الامتصاص مع الزمن
+
+en: Part of the surface above the cut
+da: Del af overfladen over snittet
+ar: جزء السطح الذي فوق المقطع
+
+en: A cut through the depth
+da: Et snit gennem dybden
+ar: مقطع عبر العمق
+
+en: Let the gas in and watch
+da: Luk gassen ind og se med
+ar: أدخِل الغاز وشاهد
+
+en: Time after the gas arrives
+da: Tid efter gassens ankomst
+ar: الزمن بعد وصول الغاز
+
+en: covered part of the surface
+da: dækket del af overfladen
+ar: جزء مغطًّى من السطح
+
+en: Saturation of the liquid with CO₂
+da: Væskens mætning med CO₂
+ar: تشبع السائل بـ CO₂
+
+en: The liquid at the end of the time shown
+da: Væsken ved slutningen af den viste tid
+ar: السائل عند نهاية الزمن المعروض
+
+en: Measured in four ionic liquids: 0.06 to 3.8 × 10⁻⁹ m² per s (source 2).
+da: Målt i fire ioniske væsker: 0.06 til 3.8 × 10⁻⁹ m² pr. s (kilde 2).
+ar: قيس في أربعة سوائل أيونية: 0.06 إلى 3.8 × 10⁻⁹ m² لكل s (المصدر 2).
+
+en: Press a part in the top row of the map to open or cover the surface there.
+da: Tryk på en del i kortets øverste række for at åbne eller dække overfladen dér.
+ar: اضغط على جزء في الصف العلوي من الخريطة لفتح السطح هناك أو تغطيته.
+
+en: Surface open to the gas
+da: Overflade åben mod gassen
+ar: السطح المفتوح للغاز
+
+en: Diffusivity of CO₂ in the liquid
+da: Diffusivitet af CO₂ i væsken
+ar: معامل انتشار CO₂ في السائل
+
+en: Mass transfer coefficient at the surface
+da: Stofovergangskoefficient ved overfladen
+ar: معامل انتقال الكتلة عند السطح
+
+en: Side of the square of liquid
+da: Side af væskekvadratet
+ar: ضلع مربع السائل
+
+en: Time shown
+da: Vist tid
+ar: الزمن المعروض
+
+en: Map of the saturation of the liquid with CO₂
+da: Kort over væskens mætning med CO₂
+ar: خريطة تشبع السائل بـ CO₂
+
+en: The arrow keys choose a zone. In the top row, Enter opens or covers the surface there.
+da: Piletasterne vælger en zone. I den øverste række åbner eller dækker Enter overfladen dér.
+ar: مفاتيح الأسهم تختار منطقة. وفي الصف العلوي يفتح Enter السطح هناك أو يغطيه.
+
+en: mean saturation of this zone
+da: middelmætning af denne zone
+ar: متوسط التشبع في هذه المنطقة
+
+en: Part {0} from the left, {1} to {2} mm deep
+da: Del {0} fra venstre, {1} til {2} mm dybt
+ar: الجزء {0} من اليسار، على عمق {1} إلى {2} mm
+
+en: The surface is open here. Press to cover it.
+da: Overfladen er åben her. Tryk for at dække den.
+ar: السطح مفتوح هنا. اضغط لتغطيته.
+
+en: The surface is covered here. Press to open it.
+da: Overfladen er dækket her. Tryk for at åbne den.
+ar: السطح مغطًّى هنا. اضغط لفتحه.
+
+en: {0} after the gas arrives
+da: {0} efter gassens ankomst
+ar: {0} بعد وصول الغاز
+
+en: Mean saturation of every zone in % of the equilibrium; bold in the first row: the surface is open there
+da: Middelmætning af hver zone i % af ligevægten; fed i første række: overfladen er åben dér
+ar: متوسط التشبع في كل منطقة بـ % من التوازن؛ الخط العريض في الصف الأول: السطح مفتوح هناك
+
+en: Depth (mm)
+da: Dybde (mm)
+ar: العمق (mm)
+
+en: with the whole surface open after {0} by the exact series
+da: med hele overfladen åben efter {0} ifølge den eksakte række
+ar: والسطح كله مفتوح بعد {0} وفق المتسلسلة الدقيقة
+
+en: Mean saturation
+da: Middelmætning
+ar: متوسط التشبع
+
+en: Whole surface open
+da: Hele overfladen åben
+ar: السطح كله مفتوح
+
+en: by the exact series after {0}
+da: ifølge den eksakte række efter {0}
+ar: وفق المتسلسلة الدقيقة بعد {0}
+
+en: Half saturated after
+da: Halvt mættet efter
+ar: نصف التشبع بعد
+
+en: Lowest saturation
+da: Laveste mætning
+ar: أدنى تشبع
+
+en: highest {0}%
+da: højeste {0}%
+ar: الأعلى {0}%
+
+en: Biot number
+da: Biot-tal
+ar: عدد بيو
+
+en: the resistance of the diffusion through the liquid, side ÷ D, over the resistance at the surface, 1 ÷ k
+da: modstanden for diffusionen gennem væsken, side ÷ D, over modstanden ved overfladen, 1 ÷ k
+ar: مقاومة الانتشار عبر السائل، الضلع ÷ D، على المقاومة عند السطح، 1 ÷ k
+
+en: Diffusion time
+da: Diffusionstid
+ar: زمن الانتشار
+
+en: side² ÷ D
+da: side² ÷ D
+ar: الضلع² ÷ D
+
+en: under part {0} of the surface, {1}{2}
+da: under del {0} af overfladen, {1}{2}
+ar: تحت الجزء {0} من السطح، {1}{2}
+
+en: Saturation under part {0} of the surface in % of the equilibrium
+da: Mætning under del {0} af overfladen i % af ligevægten
+ar: التشبع تحت الجزء {0} من السطح بـ % من التوازن
+
+en: Exact series, whole surface open
+da: Eksakt række, hele overfladen åben
+ar: المتسلسلة الدقيقة، السطح كله مفتوح
+
+en: mean saturation of the liquid from the arrival of the gas to {0}
+da: væskens middelmætning fra gassens ankomst til {0}
+ar: متوسط تشبع السائل من وصول الغاز حتى {0}
+
+en: Mean saturation of the liquid in % of the equilibrium
+da: Væskens middelmætning i % af ligevægten
+ar: متوسط تشبع السائل بـ % من التوازن
+
+en: Time (s)
+da: Tid (s)
+ar: الزمن (s)
+
+en: Finite elements, the surface of the map
+da: Finite elementer, kortets overflade
+ar: العناصر المحدودة، سطح الخريطة
+
+en: Whole surface open, no resistance at the surface
+da: Hele overfladen åben, ingen modstand ved overfladen
+ar: السطح كله مفتوح، بلا مقاومة عند السطح
+
+en: × 10⁻⁹ m² per s
+da: × 10⁻⁹ m² pr. s
+ar: × 10⁻⁹ m² لكل s
+
+en: µm per s
+da: µm pr. s
+ar: µm لكل s
+
+en: Depth below the surface (mm)
+da: Dybde under overfladen (mm)
+ar: العمق تحت السطح (mm)
+
+en: Saturation (% of the equilibrium)
+da: Mætning (% af ligevægten)
+ar: التشبع (% من التوازن)
+
+en: {0} mm below the surface
+da: {0} mm under overfladen
+ar: {0} mm تحت السطح
+
+en: Time after the gas arrives (s)
+da: Tid efter gassens ankomst (s)
+ar: الزمن بعد وصول الغاز (s)
+
+en: Mean saturation (% of the equilibrium)
+da: Middelmætning (% af ligevægten)
+ar: متوسط التشبع (% من التوازن)
+
+en: Line chart: saturation along the depth under a part of the surface, finite elements and exact series
+da: Linjediagram: mætning langs dybden under en del af overfladen, finite elementer og eksakt række
+ar: مخطط خطي: التشبع على امتداد العمق تحت جزء من السطح، العناصر المحدودة والمتسلسلة الدقيقة
+
+en: Line chart: mean saturation of the liquid against the time after the gas arrives
+da: Linjediagram: væskens middelmætning mod tiden efter gassens ankomst
+ar: مخطط خطي: متوسط تشبع السائل مقابل الزمن بعد وصول الغاز
+
+en: x from the left wall (mm)
+da: x fra venstre væg (mm)
+ar: x من الجدار الأيسر (mm)
+
+en: depth below the surface (mm)
+da: dybde under overfladen (mm)
+ar: العمق تحت السطح (mm)
+
+en: saturation C / C*
+da: mætning C / C*
+ar: التشبع C / C*
+
+en: co2-ionic-liquid-{0}-{1}-s.csv
+da: =
+ar: =
+
+en: {0} of {1} parts of the surface open; {2} time steps of {3}
+da: {0} af {1} dele af overfladen åbne; {2} tidsskridt på {3}
+ar: {0} من {1} جزءًا من السطح مفتوحة؛ {2} خطوة زمنية مقدار كل منها {3}
+
+en: after {0}; with the {1} mol per m³ of my notebook this is {2} mol per m³
+da: efter {0}; med de {1} mol pr. m³ fra min notebook er det {2} mol pr. m³
+ar: بعد {0}؛ وبقيمة دفتري {1} mol لكل m³ يساوي ذلك {2} mol لكل m³
+
+en: not within the time shown; with the whole surface open after {0} by the exact series
+da: ikke inden for den viste tid; med hele overfladen åben efter {0} ifølge den eksakte række
+ar: ليس ضمن الزمن المعروض؛ والسطح كله مفتوح بعد {0} وفق المتسلسلة الدقيقة
+
+en: in time steps of {0}; with the whole surface open after {1} by the exact series
+da: i tidsskridt på {0}; med hele overfladen åben efter {1} ifølge den eksakte række
+ar: بخطوات زمنية مقدار كل منها {0}؛ والسطح كله مفتوح بعد {1} وفق المتسلسلة الدقيقة
+
+en: ; largest difference between the two {0}% of the equilibrium
+da: ; største forskel mellem de to {0}% af ligevægten
+ar: ؛ أكبر فرق بينهما {0}% من التوازن
+
+en: below 0.01
+da: under 0.01
+ar: أقل من 0.01
+
+en: after {0}
+da: efter {0}
+ar: بعد {0}

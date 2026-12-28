@@ -4349,3 +4349,43 @@ ar: شغّل النموذج المصحّح: الحرارة في شريحة مع�
 en: Heat in a GPU chip
 da: Varme i en GPU-chip
 ar: الحرارة في شريحة معالج رسومي
+
+en: Finite element model in Python of the 2D mass transfer of CO₂ into the ionic liquid silica-supported [EpIm]Br, built to generate training data for convolutional recurrent neural networks (CRNN). The model was corrected in {d1}: the corrected version runs as a tool on this website and can be downloaded as Python code.
+da: Finite element-model i Python af 2D-stofoverførsel af CO₂ til den ioniske væske [EpIm]Br på silica, bygget til at danne træningsdata til convolutional recurrent neural networks (CRNN). Modellen blev rettet i {d1}: den rettede version kører som et værktøj på dette websted og kan hentes som Python-kode.
+ar: نموذج عناصر محدودة بلغة Python لانتقال الكتلة ثنائي الأبعاد لـ CO₂ إلى السائل الأيوني [EpIm]Br المدعّم بالسيليكا، بُني لتوليد بيانات تدريب للشبكات العصبية الالتفافية التكرارية (CRNN). صُحّح النموذج في {d1}: النسخة المصحّحة تعمل كأداة في هذا الموقع ويمكن تنزيلها كشيفرة Python.
+
+en: The notebook added the exchange with the gas at every point inside the liquid, with a mass transfer coefficient in metres per second, so its units did not close. In the corrected model CO₂ is exchanged only at the surface of the liquid, by the condition that Crank gives for a surface with evaporation.
+da: Notebooken lagde udvekslingen med gassen til i hvert punkt inde i væsken, med en stofovergangskoefficient i meter pr. sekund, så dens enheder gik ikke op. I den rettede model udveksles CO₂ kun ved væskens overflade, ved den betingelse, Crank giver for en overflade med fordampning.
+ar: كان الدفتر يضيف التبادل مع الغاز عند كل نقطة داخل السائل، بمعامل انتقال كتلة بالمتر لكل ثانية، فلم تتطابق وحداته. وفي النموذج المصحّح يجري تبادل CO₂ عند سطح السائل فقط، وفق الشرط الذي يعطيه Crank لسطح فيه تبخر.
+
+en: The upper side was a concentration profile whose width was drawn at random again at every time step. The corrected surface does not change during a run: each of its twelve parts is open to the gas or covered.
+da: Oversiden var en koncentrationsprofil, hvis bredde blev trukket tilfældigt på ny i hvert tidsskridt. Den rettede overflade ændrer sig ikke under en kørsel: hver af dens tolv dele er åben mod gassen eller dækket.
+ar: كان الجانب العلوي منحنى تركيز يُسحب عرضه عشوائيًا من جديد في كل خطوة زمنية. أما السطح المصحّح فلا يتغير أثناء التشغيل: كل جزء من أجزائه الاثني عشر مفتوح للغاز أو مغطًّى.
+
+en: The left wall was never set, so it kept the concentration zero and took CO₂ out of the liquid. In the corrected model the three walls are sealed.
+da: Den venstre væg blev aldrig sat, så den beholdt koncentrationen nul og tog CO₂ ud af væsken. I den rettede model er de tre vægge tætte.
+ar: لم يُحدَّد الجدار الأيسر قط، فاحتفظ بالتركيز صفر وأخرج CO₂ من السائل. وفي النموذج المصحّح الجدران الثلاثة مُحكمة.
+
+en: The finite element version of the notebooks described another case, with the concentration held at zero on all four sides. The corrected model is solved with finite elements, in the browser and in the Python code.
+da: Notebookenes finite element-version beskrev et andet tilfælde, med koncentrationen holdt på nul på alle fire sider. Den rettede model løses med finite elementer, i browseren og i Python-koden.
+ar: كانت نسخة العناصر المحدودة في الدفاتر تصف حالة أخرى، التركيز فيها مثبَّت عند الصفر على الجوانب الأربعة كلها. والنموذج المصحّح يُحَل بالعناصر المحدودة، في المتصفح وفي شيفرة Python.
+
+en: The notebooks compared no field with an exact solution. The corrected model is compared with one at every node.
+da: Notebookene sammenlignede intet felt med en eksakt løsning. Den rettede model sammenlignes med en i hver knude.
+ar: لم تقارن الدفاتر أي حقل بحل دقيق. والنموذج المصحّح يُقارَن بحل دقيق عند كل عقدة.
+
+en: With the whole surface open, the corrected model is compared at every node with the exact solution of its equation, the series of Crank (1975) for a sheet with evaporation at its surface. A second case, with the surface and one wall open, is compared with the product of two such series. The balance of CO₂ and the agreement with the Python code are tested as well. The results stand in the table of checks of the tool.
+da: Med hele overfladen åben sammenlignes den rettede model i hver knude med den eksakte løsning af dens ligning, Cranks (1975) række for en plade med fordampning ved overfladen. Et andet tilfælde, med overfladen og én væg åbne, sammenlignes med produktet af to sådanne rækker. CO₂-balancen og overensstemmelsen med Python-koden testes også. Resultaterne står i værktøjets tabel over kontroller.
+ar: عندما يكون السطح كله مفتوحًا يُقارَن النموذج المصحّح عند كل عقدة بالحل الدقيق لمعادلته، وهو متسلسلة Crank (1975) لصفيحة فيها تبخر عند سطحها. وحالة ثانية، السطح وجدار واحد فيها مفتوحان، تُقارَن بحاصل ضرب متسلسلتين من هذا النوع. ويُختبَر كذلك توازن CO₂ والتطابق مع شيفرة Python. والنتائج موجودة في جدول عمليات التحقق في الأداة.
+
+en: The diffusivity, the mass transfer coefficient and the concentration in equilibrium with the gas are the values of the notebook, which names no source for them. The tool sets beside them the diffusivities that Sohaib and others (2023) measured for CO₂ in four other ionic liquids. No published values were found for [EpIm]Br on silica.
+da: Diffusiviteten, stofovergangskoefficienten og koncentrationen i ligevægt med gassen er notebookens værdier, og den nævner ingen kilde til dem. Værktøjet sætter ved siden af dem de diffusiviteter, som Sohaib m.fl. (2023) målte for CO₂ i fire andre ioniske væsker. Der blev ikke fundet offentliggjorte værdier for [EpIm]Br på silica.
+ar: معامل الانتشار ومعامل انتقال الكتلة والتركيز المتوازن مع الغاز هي قيم الدفتر الذي لا يذكر مصدرًا لها. وتضع الأداة إلى جانبها معاملات الانتشار التي قاسها Sohaib وآخرون (2023) لـ CO₂ في أربعة سوائل أيونية أخرى. ولم يُعثر على قيم منشورة لـ [EpIm]Br على السيليكا.
+
+en: Run the corrected model: CO₂ into an ionic liquid
+da: Kør den rettede model: CO₂ ind i en ionisk væske
+ar: شغّل النموذج المصحّح: دخول CO₂ إلى سائل أيوني
+
+en: CO₂ into an ionic liquid
+da: CO₂ ind i en ionisk væske
+ar: دخول CO₂ إلى سائل أيوني

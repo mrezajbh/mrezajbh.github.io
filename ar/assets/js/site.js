@@ -35,7 +35,7 @@ export const UNIT_PAGE={plant:"tool-wind-solar-fuel.html",pem:"tool-pem-electrol
 /* the tools that belong to a project: links above the way to its calculator */
 const EQ="tool-reaction-equilibrium.html?s=";
 const TOOL_OF={"e-methanol-denmark-optimization":[["tool-e-methanol-plant.html","استكشف هذه المحطة: التكلفة والأحجام ومجرى السنة","مستكشف محطة الميثانول الإلكتروني"],["tool-levelized-cost.html?t=methanol","التكلفة المستوية للميثانول من الهيدروجين وCO2، بتكاليف منشورة"]],
- "compressor-power-capex-python":[["tool-gas-compression.html","ضغط الغازات بمعادلات الحالة للغاز الحقيقي","ضغط الغازات"]],"gpu-heat-transfer-fem":[["tool-gpu-chip-heat.html","شغّل النموذج المصحّح: الحرارة في شريحة معالج رسومي","الحرارة في شريحة معالج رسومي"]],"renewable-ammonia-denmark-tea":[["tool-ammonia-plant.html","استكشف هذه المحطة: التكلفة والأحجام ومجرى السنة","مستكشف محطة الأمونيا"],[EQ+"ammonia","اتزان تخليق الأمونيا"],["tool-levelized-cost.html?t=ammonia","التكلفة المستوية للأمونيا بتكاليف منشورة، خطوة بخطوة"]],"ammonia-plasma-cracking-energy-balance":[[EQ+"cracking","اتزان تكسير الأمونيا"]],
+ "compressor-power-capex-python":[["tool-gas-compression.html","ضغط الغازات بمعادلات الحالة للغاز الحقيقي","ضغط الغازات"]],"gpu-heat-transfer-fem":[["tool-gpu-chip-heat.html","شغّل النموذج المصحّح: الحرارة في شريحة معالج رسومي","الحرارة في شريحة معالج رسومي"]],"co2-ionic-liquid-mass-transfer-fem":[["tool-co2-ionic-liquid.html","شغّل النموذج المصحّح: دخول CO₂ إلى سائل أيوني","دخول CO₂ إلى سائل أيوني"]],"renewable-ammonia-denmark-tea":[["tool-ammonia-plant.html","استكشف هذه المحطة: التكلفة والأحجام ومجرى السنة","مستكشف محطة الأمونيا"],[EQ+"ammonia","اتزان تخليق الأمونيا"],["tool-levelized-cost.html?t=ammonia","التكلفة المستوية للأمونيا بتكاليف منشورة، خطوة بخطوة"]],"ammonia-plasma-cracking-energy-balance":[[EQ+"cracking","اتزان تكسير الأمونيا"]],
  "plasma-co2-methanol":[[EQ+"methanol","اتزان الميثانول من CO2"]],"co2-to-co-heat-recovery":[[EQ+"co2","اتزان تفكيك CO2"]],"solar-co2-decomposition-reactor":[[EQ+"co2","اتزان تفكيك CO2"]],
  "microwave-plasma-reactor":[[EQ+"dry","اتزان إعادة تشكيل الميثان مع CO2"]],"methane-partial-oxidation-hydrogen-co2":[[EQ+"partial","اتزان الأكسدة الجزئية للميثان"]],"autothermal-reforming-carbon-capture-hysys":[[EQ+"steam","اتزان إعادة التشكيل بالبخار"]]};
 const toolLinks=id=>TOOL_OF[id]?`<section class="tlk"><h2>أدوات لهذا المشروع</h2><p class="btns">${TOOL_OF[id].map(([h,t])=>`<a class="btn" href="${h}">${$D(t)} ${$D(ARR)}</a>`).join("")}</p></section>`:"";
@@ -555,4 +555,4 @@ if(MO&&matchMedia("(hover:hover) and (pointer:fine)").matches){
 }
 reveal();
 export {e,col,formulas,regroup,calm,ARR,themeHead};   // for literature.js
-/* made by a program from /assets/js/site.js, sha256 a3186f0f46b01b0a */
+/* made by a program from /assets/js/site.js, sha256 ea98561d467e92b1 */

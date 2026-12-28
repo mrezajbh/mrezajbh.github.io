@@ -2809,3 +2809,331 @@ ar: الاختباران المرجعيان T3 و T4 من NAFEMS. تذكر ال�
 en: Temperature of the die: a chart of the tool “Heat in a GPU chip”
 da: Chippens temperatur: et diagram fra værktøjet “Varme i en GPU-chip”
 ar: درجة حرارة الرقاقة: مخطط من أداة “الحرارة في شريحة معالج رسومي”
+
+en: CO2 into an ionic liquid: diffusion and mass transfer with finite elements · Mohammadreza Jahanbakhsh
+da: CO2 ind i en ionisk væske: diffusion og stofoverførsel med finite elementer · Mohammadreza Jahanbakhsh
+ar: دخول CO2 إلى سائل أيوني: الانتشار وانتقال الكتلة بالعناصر المحدودة · Mohammadreza Jahanbakhsh
+
+en: CO₂ into an ionic liquid
+da: CO₂ ind i en ionisk væske
+ar: دخول CO₂ إلى سائل أيوني
+
+en: How fast a layer of ionic liquid takes up CO2: diffusion in the liquid and mass transfer at its surface, solved with finite elements. Open and cover parts of the surface on the map and watch the CO2 go in. This is my model of 2024, corrected and checked against the exact solution of Crank.
+da: Hvor hurtigt et lag ionisk væske optager CO2: diffusion i væsken og stofoverførsel ved dens overflade, løst med finite elementer. Åbn og dæk dele af overfladen på kortet, og se CO2 trænge ind. Dette er min model fra 2024, rettet og kontrolleret mod Cranks eksakte løsning.
+ar: ما سرعة امتصاص طبقة من سائل أيوني لـ CO2: الانتشار في السائل وانتقال الكتلة عند سطحه، محلولان بالعناصر المحدودة. افتح أجزاء من السطح وغطِّها على الخريطة وشاهد CO2 يدخل. هذا نموذجي لعام 2024، مصحَّحًا ومتحقَّقًا منه مقابل الحل الدقيق لـ Crank.
+
+en: The page looks at a square piece of the liquid in cross-section. The gas lies on its upper side; the three other sides are walls that let no CO2 pass. In the liquid the CO2 moves by diffusion alone. Its concentration <1>C</1> follows the equation of diffusion with the diffusivity <2>D</2> of CO2 in the liquid (source 1):
+da: Siden ser på et kvadratisk stykke af væsken i tværsnit. Gassen ligger på dets overside; de tre andre sider er vægge, som ikke lader CO2 passere. I væsken bevæger CO2 sig kun ved diffusion. Dens koncentration <1>C</1> følger diffusionsligningen med diffusiviteten <2>D</2> af CO2 i væsken (kilde 1):
+ar: تنظر الصفحة إلى قطعة مربعة من السائل في مقطع عرضي. يقع الغاز على جانبها العلوي؛ والجوانب الثلاثة الأخرى جدران لا تسمح بمرور CO2. وفي السائل ينتقل CO2 بالانتشار وحده. ويتبع تركيزه <1>C</1> معادلة الانتشار بمعامل الانتشار <2>D</2> لـ CO2 في السائل (المصدر 1):
+
+en: Where the surface is open to the gas, CO2 crosses it at a rate that is proportional to the distance from equilibrium. Crank gives this condition for evaporation at a surface (source 1, section 4.3.6); the equations are the same for a gas that enters the liquid:
+da: Hvor overfladen er åben mod gassen, krydser CO2 den med en hastighed, der er proportional med afstanden fra ligevægt. Crank giver denne betingelse for fordampning ved en overflade (kilde 1, afsnit 4.3.6); ligningerne er de samme for en gas, der trænger ind i væsken:
+ar: حيث يكون السطح مفتوحًا للغاز يعبره CO2 بمعدل يتناسب مع البعد عن التوازن. يعطي Crank هذا الشرط للتبخر عند سطح (المصدر 1، القسم 4.3.6)؛ والمعادلات هي نفسها لغاز يدخل السائل:
+
+en: <1>C</1>* is the concentration in the liquid that is in equilibrium with the gas, <2>k</2> the mass transfer coefficient at the surface and <3>n</3> the direction out of the liquid. At the walls and at the covered parts of the surface the left side of this condition is zero. At the start the liquid holds no CO2.
+da: <1>C</1>* er den koncentration i væsken, som er i ligevægt med gassen, <2>k</2> stofovergangskoefficienten ved overfladen og <3>n</3> retningen ud af væsken. Ved væggene og ved de dækkede dele af overfladen er venstre side af denne betingelse nul. Ved starten indeholder væsken ingen CO2.
+ar: <1>C</1>* هو التركيز في السائل المتوازن مع الغاز، و<2>k</2> معامل انتقال الكتلة عند السطح، و<3>n</3> الاتجاه إلى خارج السائل. وعند الجدران وعند الأجزاء المغطاة من السطح يكون الطرف الأيسر من هذا الشرط صفرًا. وفي البداية لا يحتوي السائل على CO2.
+
+en: Both equations are linear in <1>C</1>. The page therefore shows the saturation <2>c</2>, the concentration as a share of <3>C</3>*, from 0 to 100%; the value of <4>C</4>* only scales the field. With the side <5>L</5> of the square, two numbers decide the shape of the solution. The Biot number Bi (Crank writes <6>L</6> for it) compares the resistance of the diffusion through the liquid, <7>L</7>/<8>D</8>, with the resistance at the surface, 1/<9>k</9>. The Fourier number Fo is the time in units of the diffusion time <10>L</10>²/<11>D</11>.
+da: Begge ligninger er lineære i <1>C</1>. Siden viser derfor mætningen <2>c</2>, koncentrationen som andel af <3>C</3>*, fra 0 til 100%; værdien af <4>C</4>* skalerer kun feltet. Med kvadratets side <5>L</5> bestemmer to tal løsningens form. Biot-tallet Bi (Crank skriver <6>L</6> for det) sammenligner modstanden for diffusionen gennem væsken, <7>L</7>/<8>D</8>, med modstanden ved overfladen, 1/<9>k</9>. Fourier-tallet Fo er tiden i enheder af diffusionstiden <10>L</10>²/<11>D</11>.
+ar: المعادلتان كلتاهما خطيتان في <1>C</1>. لذلك تعرض الصفحة التشبع <2>c</2>، أي التركيز كنسبة من <3>C</3>*، من 0 إلى 100%؛ وقيمة <4>C</4>* لا تفعل سوى تغيير مقياس الحقل. ومع ضلع المربع <5>L</5> يحدد عددان شكل الحل. عدد بيو Bi (يكتبه Crank بالحرف <6>L</6>) يقارن مقاومة الانتشار عبر السائل، <7>L</7>/<8>D</8>، بالمقاومة عند السطح، 1/<9>k</9>. وعدد فورييه Fo هو الزمن بوحدات زمن الانتشار <10>L</10>²/<11>D</11>.
+
+en: The field is computed with finite elements. The square is cut into 72 × 72 cells and every cell into two triangles, 10,368 triangles with 5,329 nodes, and the saturation is linear on every triangle. With the weight functions <1>N<2>i</2></1> of the nodes, the Galerkin method turns the two equations into one linear equation for every node. A time step Δ<3>t</3> of backward Euler reads
+da: Feltet beregnes med finite elementer. Kvadratet deles i 72 × 72 celler og hver celle i to trekanter, 10,368 trekanter med 5,329 knuder, og mætningen er lineær i hver trekant. Med knudernes vægtfunktioner <1>N<2>i</2></1> gør Galerkins metode de to ligninger til én lineær ligning for hver knude. Et tidsskridt Δ<3>t</3> med baglæns Euler lyder
+ar: يُحسب الحقل بالعناصر المحدودة. يُقسَّم المربع إلى 72 × 72 خلية وكل خلية إلى مثلثين، أي 10,368 مثلثًا لها 5,329 عقدة، والتشبع خطي في كل مثلث. وبدوالّ الوزن <1>N<2>i</2></1> للعقد تحوّل طريقة غاليركن المعادلتين إلى معادلة خطية واحدة لكل عقدة. وخطوة زمنية Δ<3>t</3> بطريقة أويلر الخلفية تُكتب هكذا
+
+en: The capacity of every cell is placed in quarters at its four corners, and the exchange of every open piece of the surface in halves at its two ends; <1>A<2>i</2></1> is the area and <3>s<4>i</4></3> the open length of surface that belong to node <5>i</5>. On this mesh the matrix of a time step has no positive entry beside its diagonal and is diagonally dominant, so its inverse has no negative entry. The computed saturation therefore cannot fall below 0, rise above 100% or fall from one time step to the next, whatever the time step; the check of the range below confirms it. The matrix is factorized once, and the page takes 600 equal time steps for the time shown.
+da: Hver celles kapacitet lægges i fjerdedele ved dens fire hjørner, og udvekslingen for hvert åbent stykke af overfladen i halvdele ved dets to ender; <1>A<2>i</2></1> er det areal og <3>s<4>i</4></3> den åbne længde af overfladen, som hører til knude <5>i</5>. På dette net har matricen for et tidsskridt intet positivt element uden for diagonalen og er diagonaldominant, så dens inverse har intet negativt element. Den beregnede mætning kan derfor ikke falde under 0, stige over 100% eller falde fra et tidsskridt til det næste, uanset tidsskridtet; kontrollen af området nedenfor bekræfter det. Matricen faktoriseres én gang, og siden tager 600 lige store tidsskridt for den viste tid.
+ar: تُوضَع سعة كل خلية أرباعًا عند أركانها الأربعة، وتبادل كل قطعة مفتوحة من السطح أنصافًا عند طرفيها؛ و<1>A<2>i</2></1> هي المساحة و<3>s<4>i</4></3> الطول المفتوح من السطح التابعان للعقدة <5>i</5>. وعلى هذه الشبكة ليس لمصفوفة الخطوة الزمنية أي عنصر موجب خارج قطرها وهي ذات هيمنة قطرية، فليس لمعكوسها أي عنصر سالب. لذلك لا يمكن للتشبع المحسوب أن ينزل تحت 0 أو يرتفع فوق 100% أو ينخفض من خطوة زمنية إلى التي تليها، أيًّا كانت الخطوة الزمنية؛ ويؤكد ذلك اختبار المجال أدناه. تُحلَّل المصفوفة مرة واحدة، وتأخذ الصفحة 600 خطوة زمنية متساوية للزمن المعروض.
+
+en: With the whole surface open nothing depends on the place along the surface, and the square is one half of the plane sheet of the same section of Crank: the lower wall is the middle of his sheet, through which nothing passes. With <1>z</1> the height above the lower wall as a share of <2>L</2>, separation of variables gives the saturation as a series over the positive roots <3>β<4>n</4></3> of one equation (equations 4.50 and 4.51 of source 1, in the letters of this page):
+da: Med hele overfladen åben afhænger intet af stedet langs overfladen, og kvadratet er den ene halvdel af den plane plade i samme afsnit hos Crank: den nederste væg er midten af hans plade, som intet passerer igennem. Med <1>z</1> som højden over den nederste væg som andel af <2>L</2> giver separation af de variable mætningen som en række over de positive rødder <3>β<4>n</4></3> i én ligning (ligning 4.50 og 4.51 i kilde 1, med denne sides bogstaver):
+ar: عندما يكون السطح كله مفتوحًا لا يعتمد شيء على الموضع على امتداد السطح، ويكون المربع نصف الصفيحة المستوية في القسم نفسه عند Crank: فالجدار السفلي هو منتصف صفيحته الذي لا يمر عبره شيء. وإذا كان <1>z</1> الارتفاع فوق الجدار السفلي كنسبة من <2>L</2>، فإن فصل المتغيرات يعطي التشبع كمتسلسلة على الجذور الموجبة <3>β<4>n</4></3> لمعادلة واحدة (المعادلتان 4.50 و 4.51 في المصدر 1، بحروف هذه الصفحة):
+
+en: The mean of this series over the layer is the uptake, the CO2 taken up so far as a share of the CO2 that the layer can hold:
+da: Middelværdien af denne række over laget er optaget, den hidtil optagne CO2 som andel af den CO2, laget kan rumme:
+ar: متوسط هذه المتسلسلة على الطبقة هو الامتصاص، أي CO2 الممتص حتى الآن كنسبة من CO2 الذي تستطيع الطبقة احتواءه:
+
+en: Without a resistance at the surface the Biot number is infinite and the surface is at equilibrium from the first moment. The uptake is then equation 4.18 of Crank (sources 1 and 3):
+da: Uden en modstand ved overfladen er Biot-tallet uendeligt, og overfladen er i ligevægt fra første øjeblik. Optaget er da ligning 4.18 hos Crank (kilde 1 og 3):
+ar: من دون مقاومة عند السطح يكون عدد بيو لانهائيًا ويكون السطح في توازن منذ اللحظة الأولى. والامتصاص عندئذ هو المعادلة 4.18 عند Crank (المصدران 1 و 3):
+
+en: The page draws the finite elements for the surface that you choose, and beside them the two series for the whole surface open. When you open the whole surface, the finite elements and the first series describe the same case, and the page states their largest difference.
+da: Siden tegner de finite elementer for den overflade, du vælger, og ved siden af dem de to rækker for hele overfladen åben. Når du åbner hele overfladen, beskriver de finite elementer og den første række det samme tilfælde, og siden angiver deres største forskel.
+ar: ترسم الصفحة العناصر المحدودة للسطح الذي تختاره، وإلى جانبها المتسلسلتين للسطح المفتوح كله. وعندما تفتح السطح كله تصف العناصر المحدودة والمتسلسلة الأولى الحالة نفسها، وتذكر الصفحة أكبر فرق بينهما.
+
+en: The Python code holds the same model with NumPy and SciPy. Started with <1/>, it compares itself with the exact series. Started with <2/> and a file name, it stores the fields over time in one file, the kind of data that my notebooks made for the training of neural networks.
+da: Python-koden indeholder den samme model med NumPy og SciPy. Startet med <1/> sammenligner den sig selv med de eksakte rækker. Startet med <2/> og et filnavn gemmer den felterne over tid i én fil, den slags data, som mine notebooks lavede til træning af neurale netværk.
+ar: تحتوي شيفرة Python على النموذج نفسه باستخدام NumPy و SciPy. وعند تشغيلها مع <1/> تقارن نفسها بالمتسلسلات الدقيقة. وعند تشغيلها مع <2/> واسم ملف تخزّن الحقول عبر الزمن في ملف واحد، وهو نوع البيانات التي أنتجتها دفاتري لتدريب الشبكات العصبية.
+
+en: Surface open to the gas
+da: Overflade åben mod gassen
+ar: السطح المفتوح للغاز
+
+en: The middle third: 4 of 12 parts
+da: Den midterste tredjedel: 4 af 12 dele
+ar: الثلث الأوسط: 4 من 12 جزءًا
+
+en: A choice of this page. My notebook supplied CO2 over a spot in the middle of the upper side.
+da: Et valg på denne side. Min notebook tilførte CO2 over en plet midt på oversiden.
+ar: اختيار من هذه الصفحة. كان دفتري يزوّد CO2 عبر بقعة في منتصف الجانب العلوي.
+
+en: Diffusivity of CO2 in the liquid
+da: Diffusivitet af CO2 i væsken
+ar: معامل انتشار CO2 في السائل
+
+en: 1.5 × 10⁻⁹ m² per s
+da: 1.5 × 10⁻⁹ m² pr. s
+ar: 1.5 × 10⁻⁹ m² لكل s
+
+en: The value of my notebook, which names no source. Sohaib and others measured CO2 in four ionic liquids with the 1-ethyl-3-methylimidazolium cation between 302 and 333 K and found 0.6 to 38 × 10⁻¹⁰ m² per s with two ways of evaluation (source 2, Table 6). The values of other authors that they list lie between 2.2 and 19 × 10⁻¹⁰ m² per s (their Table 7). No published value was found for the liquid of my post, [EpIm]Br on silica. The slider covers the range of the measured values.
+da: Værdien fra min notebook, som ikke nævner nogen kilde. Sohaib m.fl. målte CO2 i fire ioniske væsker med 1-ethyl-3-methylimidazolium-kationen mellem 302 og 333 K og fandt 0.6 til 38 × 10⁻¹⁰ m² pr. s med to måder at evaluere på (kilde 2, tabel 6). Værdierne fra andre forfattere, som de opfører, ligger mellem 2.2 og 19 × 10⁻¹⁰ m² pr. s (deres tabel 7). Der blev ikke fundet nogen offentliggjort værdi for væsken i mit opslag, [EpIm]Br på silica. Skyderen dækker området for de målte værdier.
+ar: قيمة دفتري الذي لا يذكر مصدرًا. قاس Sohaib وآخرون CO2 في أربعة سوائل أيونية ذات كاتيون 1-ethyl-3-methylimidazolium بين 302 و 333 K ووجدوا 0.6 إلى 38 × 10⁻¹⁰ m² لكل s بطريقتين للتقييم (المصدر 2، الجدول 6). وقيم المؤلفين الآخرين التي يوردونها تقع بين 2.2 و 19 × 10⁻¹⁰ m² لكل s (جدولهم 7). ولم يُعثر على قيمة منشورة لسائل منشوري، [EpIm]Br على السيليكا. ويغطي شريط التمرير مجال القيم المقيسة.
+
+en: Mass transfer coefficient at the surface
+da: Stofovergangskoefficient ved overfladen
+ar: معامل انتقال الكتلة عند السطح
+
+en: 25 µm per s, which is 2.5 × 10⁻⁵ m per s
+da: 25 µm pr. s, hvilket er 2.5 × 10⁻⁵ m pr. s
+ar: 25 µm لكل s، أي 2.5 × 10⁻⁵ m لكل s
+
+en: The value of my notebook, which names no source.
+da: Værdien fra min notebook, som ikke nævner nogen kilde.
+ar: قيمة دفتري الذي لا يذكر مصدرًا.
+
+en: Side of the square of liquid
+da: Side af væskekvadratet
+ar: ضلع مربع السائل
+
+en: The square of my notebook, 0.7 mm × 0.7 mm.
+da: Kvadratet i min notebook, 0.7 mm × 0.7 mm.
+ar: المربع في دفتري، 0.7 mm × 0.7 mm.
+
+en: Time shown
+da: Vist tid
+ar: الزمن المعروض
+
+en: The end of the run of my notebook.
+da: Slutningen af kørslen i min notebook.
+ar: نهاية التشغيل في دفتري.
+
+en: Concentration in equilibrium with the gas (no slider)
+da: Koncentration i ligevægt med gassen (ingen skyder)
+ar: التركيز المتوازن مع الغاز (بلا شريط تمرير)
+
+en: 0.04 mol per m³
+da: 0.04 mol pr. m³
+ar: 0.04 mol لكل m³
+
+en: The value of my notebook, there called the bulk concentration; the notebook names no source. It only scales the field, so the page shows shares of it.
+da: Værdien fra min notebook, der kaldt bulkkoncentrationen; notebooken nævner ingen kilde. Den skalerer kun feltet, så siden viser andele af den.
+ar: قيمة دفتري، وتُسمّى فيه التركيز الكلي (bulk concentration)؛ ولا يذكر الدفتر مصدرًا. وهي لا تفعل سوى تغيير مقياس الحقل، لذلك تعرض الصفحة نسبًا منها.
+
+en: The page <1>2D mass transfer of CO2 into a supported ionic liquid, as data for deep learning</1> describes the notebooks of 2024. In {d1} I checked them against the literature and against exact solutions, and corrected these points:
+da: Siden <1>2D-stofoverførsel af CO2 til en ionisk væske på bærer, som data til dyb læring</1> beskriver notebookene fra 2024. I {d1} kontrollerede jeg dem mod litteraturen og mod eksakte løsninger og rettede disse punkter:
+ar: تصف الصفحة <1>انتقال الكتلة ثنائي الأبعاد لـ CO2 إلى سائل أيوني مدعّم، كبيانات للتعلّم العميق</1> دفاتر عام 2024. وفي {d1} تحققتُ منها مقابل الأدبيات ومقابل حلول دقيقة، وصحّحتُ هذه النقاط:
+
+en: The notebook added the exchange with the gas, <1>k</1> (<2>C</2>* − <3>C</3>), at every point inside the liquid at every time step. A mass transfer coefficient in metres per second belongs to a surface; inside the liquid the term would need a rate in 1 per second, so the units did not close. In the corrected model CO2 is exchanged only at the surface, by the condition of Crank (source 1).
+da: Notebooken lagde udvekslingen med gassen, <1>k</1> (<2>C</2>* − <3>C</3>), til i hvert punkt inde i væsken i hvert tidsskridt. En stofovergangskoefficient i meter pr. sekund hører til en overflade; inde i væsken ville leddet kræve en rate i 1 pr. sekund, så enhederne gik ikke op. I den rettede model udveksles CO2 kun ved overfladen, ved Cranks betingelse (kilde 1).
+ar: كان الدفتر يضيف التبادل مع الغاز، <1>k</1> (<2>C</2>* − <3>C</3>)، عند كل نقطة داخل السائل في كل خطوة زمنية. ومعامل انتقال الكتلة بالمتر لكل ثانية يخص سطحًا؛ أما داخل السائل فكان الحد يحتاج إلى معدل بوحدة 1 لكل ثانية، فلم تتطابق الوحدات. وفي النموذج المصحّح يجري تبادل CO2 عند السطح فقط، وفق شرط Crank (المصدر 1).
+
+en: The upper side was not a surface with a mass transfer but a given concentration: a bell-shaped profile whose width was drawn at random again at every time step. The corrected surface does not change during a run: each of its twelve parts is open to the gas or covered.
+da: Oversiden var ikke en overflade med stofoverførsel, men en given koncentration: en klokkeformet profil, hvis bredde blev trukket tilfældigt på ny i hvert tidsskridt. Den rettede overflade ændrer sig ikke under en kørsel: hver af dens tolv dele er åben mod gassen eller dækket.
+ar: لم يكن الجانب العلوي سطحًا فيه انتقال كتلة بل تركيزًا معطًى: منحنى جرسي الشكل يُسحب عرضه عشوائيًا من جديد في كل خطوة زمنية. أما السطح المصحّح فلا يتغير أثناء التشغيل: كل جزء من أجزائه الاثني عشر مفتوح للغاز أو مغطًّى.
+
+en: The left wall was never set, so it kept the concentration zero of the start and took CO2 out of the liquid; the right and the lower wall were sealed. In the corrected model all three walls are sealed.
+da: Den venstre væg blev aldrig sat, så den beholdt startens koncentration nul og tog CO2 ud af væsken; den højre og den nederste væg var tætte. I den rettede model er alle tre vægge tætte.
+ar: لم يُحدَّد الجدار الأيسر قط، فاحتفظ بتركيز البداية صفر وأخرج CO2 من السائل؛ وكان الجداران الأيمن والسفلي مُحكمَين. وفي النموذج المصحّح الجدران الثلاثة كلها مُحكمة.
+
+en: One notebook solved the equation with explicit finite differences. Another set it up with finite elements for a different case: the concentration held at zero on all four sides and a bell-shaped field at the start. The corrected model is solved with finite elements, in the browser and in the Python code.
+da: Én notebook løste ligningen med eksplicitte finite differenser. En anden stillede den op med finite elementer for et andet tilfælde: koncentrationen holdt på nul på alle fire sider og et klokkeformet felt ved starten. Den rettede model løses med finite elementer, i browseren og i Python-koden.
+ar: حلّ أحد الدفاتر المعادلة بالفروق المحدودة الصريحة. وصاغها دفتر آخر بالعناصر المحدودة لحالة مختلفة: التركيز مثبَّت عند الصفر على الجوانب الأربعة كلها وحقل جرسي الشكل في البداية. والنموذج المصحّح يُحَل بالعناصر المحدودة، في المتصفح وفي شيفرة Python.
+
+en: The notebooks compared no field with an exact solution. The corrected model is compared with the series above at every node (see the checks).
+da: Notebookene sammenlignede intet felt med en eksakt løsning. Den rettede model sammenlignes med rækken ovenfor i hver knude (se kontrollerne).
+ar: لم تقارن الدفاتر أي حقل بحل دقيق. والنموذج المصحّح يُقارَن بالمتسلسلة أعلاه عند كل عقدة (انظر عمليات التحقق).
+
+en: The notebooks name no source for the diffusivity, the mass transfer coefficient and the concentration in equilibrium. The page keeps the three values as the start of its sliders, names them as the values of the notebook and sets measured diffusivities beside them (source 2).
+da: Notebookene nævner ingen kilde for diffusiviteten, stofovergangskoefficienten og koncentrationen i ligevægt. Siden beholder de tre værdier som start for sine skydere, nævner dem som notebookens værdier og sætter målte diffusiviteter ved siden af dem (kilde 2).
+ar: لا تذكر الدفاتر مصدرًا لمعامل الانتشار ولا لمعامل انتقال الكتلة ولا للتركيز عند التوازن. وتُبقي الصفحة القيم الثلاث بدايةً لأشرطة التمرير فيها، وتسمّيها قيم الدفتر، وتضع إلى جانبها معاملات انتشار مقيسة (المصدر 2).
+
+en: The notebooks went on to train neural networks on the computed fields. That part is not on this page. A network that was trained on the fields of the first version would have to be trained again on the corrected fields.
+da: Notebookene gik videre med at træne neurale netværk på de beregnede felter. Den del er ikke på denne side. Et netværk, der blev trænet på den første versions felter, skulle trænes igen på de rettede felter.
+ar: واصلت الدفاتر بتدريب شبكات عصبية على الحقول المحسوبة. وهذا الجزء ليس في هذه الصفحة. والشبكة التي دُرّبت على حقول النسخة الأولى يجب أن تُدرَّب من جديد على الحقول المصحّحة.
+
+en: Saturation with the whole surface open, at all 5,329 nodes, with the values of the opening case
+da: Mætning med hele overfladen åben, i alle 5,329 knuder, med starteksemplets værdier
+ar: التشبع والسطح كله مفتوح، عند جميع العقد الـ 5,329، بقيم مثال البداية
+
+en: the exact series of Crank for a layer with a resistance at its surface (section 4.3.6), with 400 terms, after 6, 15, 30 and 60 s
+da: Cranks eksakte række for et lag med en modstand ved overfladen (afsnit 4.3.6), med 400 led, efter 6, 15, 30 og 60 s
+ar: المتسلسلة الدقيقة لـ Crank لطبقة ذات مقاومة عند سطحها (القسم 4.3.6)، بـ 400 حد، بعد 6 و 15 و 30 و 60 s
+
+en: largest difference 0.18% of the equilibrium, after 6 s; 0.02% after 60 s. Earlier it is larger: 3.5% after the first of the 600 time steps of the page and 0.74% after 1 s
+da: største forskel 0.18% af ligevægten, efter 6 s; 0.02% efter 60 s. Tidligere er den større: 3.5% efter det første af sidens 600 tidsskridt og 0.74% efter 1 s
+ar: أكبر فرق 0.18% من التوازن، بعد 6 s؛ و 0.02% بعد 60 s. وقبل ذلك يكون أكبر: 3.5% بعد أولى الخطوات الزمنية الـ 600 للصفحة و 0.74% بعد 1 s
+
+en: Mean saturation of the same layer after 60 s
+da: Middelmætning af det samme lag efter 60 s
+ar: متوسط التشبع للطبقة نفسها بعد 60 s
+
+en: the uptake by the same exact series
+da: optaget ifølge den samme eksakte række
+ar: الامتصاص وفق المتسلسلة الدقيقة نفسها
+
+en: 40.72% against 40.72%
+da: 40.72% mod 40.72%
+ar: 40.72% مقابل 40.72%
+
+en: Surface and right wall open at once, the wall with a quarter of the mass transfer coefficient
+da: Overflade og højre væg åbne samtidig, væggen med en fjerdedel af stofovergangskoefficienten
+ar: السطح والجدار الأيمن مفتوحان معًا، والجدار بربع معامل انتقال الكتلة
+
+en: the product of two exact series, one over the depth and one over the width, at all nodes after 60 s
+da: produktet af to eksakte rækker, én over dybden og én over bredden, i alle knuder efter 60 s
+ar: حاصل ضرب متسلسلتين دقيقتين، واحدة على العمق وواحدة على العرض، عند جميع العقد بعد 60 s
+
+en: largest difference 0.03% of the equilibrium
+da: største forskel 0.03% af ligevægten
+ar: أكبر فرق 0.03% من التوازن
+
+en: The first 400 roots of β tan β = Bi, for Biot numbers from 0.01 to 10,000
+da: De første 400 rødder i β tan β = Bi, for Biot-tal fra 0.01 til 10,000
+ar: أول 400 جذر للمعادلة β tan β = Bi، لأعداد بيو من 0.01 إلى 10,000
+
+en: the equation itself: how far each root is from fulfilling it, as an angle
+da: ligningen selv: hvor langt hver rod er fra at opfylde den, som en vinkel
+ar: المعادلة نفسها: مدى بُعد كل جذر عن تحقيقها، كزاوية
+
+en: at most 2.3 · 10<1>−13</1> rad; the coefficients of the uptake add up to 1 to within 2.2 · 10<2>−13</2>
+da: højst 2.3 · 10<1>−13</1> rad; koefficienterne i optaget summerer til 1 inden for 2.2 · 10<2>−13</2>
+ar: على الأكثر 2.3 · 10<1>−13</1> rad؛ ومعاملات الامتصاص مجموعها 1 ضمن 2.2 · 10<2>−13</2>
+
+en: The exact series for a Biot number of one billion
+da: Den eksakte række for et Biot-tal på en milliard
+ar: المتسلسلة الدقيقة لعدد بيو يساوي مليارًا
+
+en: the series of Crank for a sheet whose surface is at equilibrium from the start (equation 4.18), at seven times
+da: Cranks række for en plade, hvis overflade er i ligevægt fra starten (ligning 4.18), ved syv tidspunkter
+ar: متسلسلة Crank لصفيحة سطحها في توازن منذ البداية (المعادلة 4.18)، عند سبعة أزمنة
+
+en: largest difference 1.0 · 10<1>−9</1> of the equilibrium
+da: største forskel 1.0 · 10<1>−9</1> af ligevægten
+ar: أكبر فرق 1.0 · 10<1>−9</1> من التوازن
+
+en: CO₂ in the liquid at the end
+da: CO₂ i væsken ved slutningen
+ar: CO₂ في السائل عند النهاية
+
+en: the CO₂ that crossed the surface, added up over the time steps, in 60 random liquids with random open parts
+da: den CO₂, der krydsede overfladen, lagt sammen over tidsskridtene, i 60 tilfældige væsker med tilfældige åbne dele
+ar: CO₂ الذي عبر السطح، مجموعًا على الخطوات الزمنية، في 60 سائلًا عشوائيًا بأجزاء مفتوحة عشوائية
+
+en: largest difference 8.5 · 10<1>−13</1> of the amount
+da: største forskel 8.5 · 10<1>−13</1> af mængden
+ar: أكبر فرق 8.5 · 10<1>−13</1> من الكمية
+
+en: Every value of the saturation at every time step
+da: Hver værdi af mætningen i hvert tidsskridt
+ar: كل قيمة للتشبع في كل خطوة زمنية
+
+en: the range that the equation allows: not below the empty liquid, not above the equilibrium, and never falling; the same random liquids
+da: det område, ligningen tillader: ikke under den tomme væske, ikke over ligevægten og aldrig faldende; de samme tilfældige væsker
+ar: المجال الذي تسمح به المعادلة: لا تحت السائل الفارغ، ولا فوق التوازن، ولا انخفاض أبدًا؛ السوائل العشوائية نفسها
+
+en: never outside this range, never falling
+da: aldrig uden for dette område, aldrig faldende
+ar: لا خروج عن هذا المجال أبدًا، ولا انخفاض أبدًا
+
+en: The left half of the surface open
+da: Den venstre halvdel af overfladen åben
+ar: النصف الأيسر من السطح مفتوح
+
+en: the mirror image of the field with the right half open
+da: spejlbilledet af feltet med den højre halvdel åben
+ar: الصورة المرآتية للحقل والنصف الأيمن مفتوح
+
+en: largest difference 1.6 · 10<1>−14</1> of the equilibrium
+da: største forskel 1.6 · 10<1>−14</1> af ligevægten
+ar: أكبر فرق 1.6 · 10<1>−14</1> من التوازن
+
+en: my Python code of the same model (numpy 2.5.5, SciPy): the opening case after 30 and 60 s, the whole surface open, the roots and the uptake
+da: min Python-kode af den samme model (numpy 2.5.5, SciPy): starteksemplet efter 30 og 60 s, hele overfladen åben, rødderne og optaget
+ar: شيفرتي بلغة Python للنموذج نفسه (numpy 2.5.5, SciPy): مثال البداية بعد 30 و 60 s، والسطح كله مفتوح، والجذور والامتصاص
+
+en: largest difference 9.5 · 10<1>−14</1> of the equilibrium
+da: største forskel 9.5 · 10<1>−14</1> af ligevægten
+ar: أكبر فرق 9.5 · 10<1>−14</1> من التوازن
+
+en: The exact series are computed from their formulas with 400 terms, not read from a table. The tests of this website also confirm that the first series fulfils the condition at the surface, the sealed wall and the equation of diffusion. The finite elements share their stiffness matrix, their exchange at an edge, their solver and their time steps with the page <1>Heat in a GPU chip</1>, where they are run on the NAFEMS benchmarks T3 and T4.
+da: De eksakte rækker beregnes ud fra deres formler med 400 led, ikke aflæst fra en tabel. Dette websteds tests bekræfter også, at den første række opfylder betingelsen ved overfladen, den tætte væg og diffusionsligningen. De finite elementer deler deres stivhedsmatrix, deres udveksling ved en kant, deres løser og deres tidsskridt med siden <1>Varme i en GPU-chip</1>, hvor de køres på NAFEMS-benchmarkene T3 og T4.
+ar: تُحسب المتسلسلات الدقيقة من صيغها بـ 400 حد، ولا تُقرأ من جدول. وتؤكد اختبارات هذا الموقع أيضًا أن المتسلسلة الأولى تحقق الشرط عند السطح والجدار المُحكم ومعادلة الانتشار. وتشترك العناصر المحدودة في مصفوفة الصلابة والتبادل عند حافة والحالّ والخطوات الزمنية مع صفحة <1>الحرارة في شريحة معالج رسومي</1>، حيث تُشغَّل على الاختبارين المرجعيين T3 و T4 من NAFEMS.
+
+en: The support is not in the model. The liquid is one homogeneous layer at rest, without the pores and grains of silica.
+da: Bæreren er ikke med i modellen. Væsken er ét homogent lag i hvile, uden silicaens porer og korn.
+ar: المادة الحاملة ليست في النموذج. السائل طبقة واحدة متجانسة ساكنة، من دون مسام السيليكا وحبيباتها.
+
+en: Diffusion only: no reaction of CO2 with the liquid, no flow in the liquid, one temperature.
+da: Kun diffusion: ingen reaktion mellem CO2 og væsken, ingen strømning i væsken, én temperatur.
+ar: انتشار فقط: لا تفاعل لـ CO2 مع السائل، ولا جريان في السائل، ودرجة حرارة واحدة.
+
+en: The diffusivity is one constant. Sohaib and others also evaluated their measurements with a variable diffusivity (source 2).
+da: Diffusiviteten er én konstant. Sohaib m.fl. evaluerede også deres målinger med en variabel diffusivitet (kilde 2).
+ar: معامل الانتشار ثابت واحد. وقد قيّم Sohaib وآخرون قياساتهم أيضًا بمعامل انتشار متغير (المصدر 2).
+
+en: The open surface has one mass transfer coefficient, and the gas is the same everywhere, with one <1>C</1>*. The slider of the coefficient starts at the value of my notebook, which names no source.
+da: Den åbne overflade har én stofovergangskoefficient, og gassen er den samme overalt, med ét <1>C</1>*. Koefficientens skyder starter ved værdien fra min notebook, som ikke nævner nogen kilde.
+ar: للسطح المفتوح معامل انتقال كتلة واحد، والغاز هو نفسه في كل مكان، بقيمة واحدة لـ <1>C</1>*. ويبدأ شريط تمرير المعامل عند قيمة دفتري الذي لا يذكر مصدرًا.
+
+en: <1>C</1>* is not computed from a pressure: the solubility of CO2 in the liquid is not in the model. The page shows shares of <2>C</2>*.
+da: <1>C</1>* beregnes ikke ud fra et tryk: opløseligheden af CO2 i væsken er ikke med i modellen. Siden viser andele af <2>C</2>*.
+ar: لا يُحسب <1>C</1>* من ضغط: فذوبانية CO2 في السائل ليست في النموذج. وتعرض الصفحة نسبًا من <2>C</2>*.
+
+en: Two dimensions: nothing changes along the third direction.
+da: To dimensioner: intet ændrer sig langs den tredje retning.
+ar: بُعدان: لا شيء يتغير على امتداد الاتجاه الثالث.
+
+en: The time steps are of first order, and the gas arrives all at once. The difference to the exact series is largest in the first time steps: with the opening values and the whole surface open it is 3.5% of the equilibrium after the first of the 600 time steps, 0.74% after 1 s, 0.18% after 6 s and 0.02% after 60 s (see the checks).
+da: Tidsskridtene er af første orden, og gassen kommer på én gang. Forskellen til den eksakte række er størst i de første tidsskridt: med startværdierne og hele overfladen åben er den 3.5% af ligevægten efter det første af de 600 tidsskridt, 0.74% efter 1 s, 0.18% efter 6 s og 0.02% efter 60 s (se kontrollerne).
+ar: الخطوات الزمنية من الرتبة الأولى، والغاز يصل دفعة واحدة. والفرق عن المتسلسلة الدقيقة أكبر ما يكون في الخطوات الزمنية الأولى: بقيم البداية والسطح كله مفتوح يكون 3.5% من التوازن بعد أولى الخطوات الزمنية الـ 600، و 0.74% بعد 1 s، و 0.18% بعد 6 s، و 0.02% بعد 60 s (انظر عمليات التحقق).
+
+en: No published values were found for the liquid of my post, [EpIm]Br on silica. The range of the diffusivity is that of four other ionic liquids (source 2).
+da: Der blev ikke fundet offentliggjorte værdier for væsken i mit opslag, [EpIm]Br på silica. Området for diffusiviteten er det for fire andre ioniske væsker (kilde 2).
+ar: لم يُعثر على قيم منشورة لسائل منشوري، [EpIm]Br على السيليكا. ومجال معامل الانتشار هو مجال أربعة سوائل أيونية أخرى (المصدر 2).
+
+en: J. Crank, The Mathematics of Diffusion, second edition, Clarendon Press, Oxford, 1975. Used for: the equation of diffusion, the condition at a surface with evaporation, the series for a plane sheet, the equation of its roots and the parameter <1>L</1> (section 4.3.6, equations 4.49 to 4.52), and the uptake of a sheet whose surface is at equilibrium (section 4.3.2, equation 4.18).
+da: J. Crank, The Mathematics of Diffusion, anden udgave, Clarendon Press, Oxford, 1975. Brugt til: diffusionsligningen, betingelsen ved en overflade med fordampning, rækken for en plan plade, ligningen for dens rødder og parameteren <1>L</1> (afsnit 4.3.6, ligning 4.49 til 4.52) samt optaget for en plade, hvis overflade er i ligevægt (afsnit 4.3.2, ligning 4.18).
+ar: J. Crank، The Mathematics of Diffusion، الطبعة الثانية، Clarendon Press، Oxford، 1975. استُخدم لـ: معادلة الانتشار، والشرط عند سطح فيه تبخر، والمتسلسلة لصفيحة مستوية، ومعادلة جذورها والمعامل <1>L</1> (القسم 4.3.6، المعادلات 4.49 إلى 4.52)، والامتصاص لصفيحة سطحها في توازن (القسم 4.3.2، المعادلة 4.18).
+
+en: Q. Sohaib, M. A. Kazemi, C. Charmette, J. Cartier, M. Younas, A. Azarafza, M. Rezakazemi and J. Sanchez-Marcano, CO2 solubility and diffusivity in 1-ethyl-3-methylimidazolium cation-based ionic liquids; isochoric pressure drop approach, <1>Fluid Phase Equilibria 563, 113581 (2023)</1>; read in the <2>open copy at HAL</2>. Used for: the measured diffusivities of CO2 in four ionic liquids (Table 6), the values of other authors (Table 7) and the evaluation with a variable diffusivity.
+da: Q. Sohaib, M. A. Kazemi, C. Charmette, J. Cartier, M. Younas, A. Azarafza, M. Rezakazemi og J. Sanchez-Marcano, CO2 solubility and diffusivity in 1-ethyl-3-methylimidazolium cation-based ionic liquids; isochoric pressure drop approach, <1>Fluid Phase Equilibria 563, 113581 (2023)</1>; læst i den <2>åbne kopi hos HAL</2>. Brugt til: de målte diffusiviteter af CO2 i fire ioniske væsker (tabel 6), værdierne fra andre forfattere (tabel 7) og evalueringen med en variabel diffusivitet.
+ar: Q. Sohaib و M. A. Kazemi و C. Charmette و J. Cartier و M. Younas و A. Azarafza و M. Rezakazemi و J. Sanchez-Marcano، CO2 solubility and diffusivity in 1-ethyl-3-methylimidazolium cation-based ionic liquids; isochoric pressure drop approach، <1>Fluid Phase Equilibria 563, 113581 (2023)</1>؛ قُرئ في <2>النسخة المفتوحة لدى HAL</2>. استُخدم لـ: معاملات الانتشار المقيسة لـ CO2 في أربعة سوائل أيونية (الجدول 6)، وقيم المؤلفين الآخرين (الجدول 7)، والتقييم بمعامل انتشار متغير.
+
+en: PolyKin, a Python package: <1>documentation of its function uptake_sheet</1>. Used for: the printed form of equation 4.18 of Crank, which it cites from page 48 of the book.
+da: PolyKin, en Python-pakke: <1>dokumentation af dens funktion uptake_sheet</1>. Brugt til: den trykte form af ligning 4.18 hos Crank, som den citerer fra side 48 i bogen.
+ar: PolyKin، حزمة Python: <1>توثيق دالتها uptake_sheet</1>. استُخدم لـ: الصيغة المطبوعة للمعادلة 4.18 عند Crank، التي يستشهد بها من الصفحة 48 من الكتاب.
+
+en: Model: heat in a GPU chip, with the same finite elements
+da: Model: varme i en GPU-chip, med de samme finite elementer
+ar: نموذج: الحرارة في شريحة معالج رسومي، بالعناصر المحدودة نفسها
+
+en: Illustration: CO₂ into an ionic liquid
+da: Illustration: CO₂ ind i en ionisk væske
+ar: رسم توضيحي: دخول CO₂ إلى سائل أيوني
+
+en: Mass transfer model in the browser: CO2 diffusing into a square layer of ionic liquid from the gas at its surface, with a mass transfer coefficient at the surface, solved in time with linear finite elements. Checked against the exact series of Crank (1975) for a sheet with a resistance at its surface. With the corrected Python code.
+da: Stofoverførselsmodel i browseren: CO2 diffunderer ind i et kvadratisk lag ionisk væske fra gassen ved dets overflade, med en stofovergangskoefficient ved overfladen, løst i tid med lineære finite elementer. Kontrolleret mod Cranks (1975) eksakte række for en plade med en modstand ved overfladen. Med den rettede Python-kode.
+ar: نموذج لانتقال الكتلة في المتصفح: CO2 ينتشر إلى داخل طبقة مربعة من سائل أيوني من الغاز عند سطحها، بمعامل انتقال كتلة عند السطح، محلول زمنيًا بعناصر محدودة خطية. جرى التحقق منه مقابل المتسلسلة الدقيقة لـ Crank (1975) لصفيحة ذات مقاومة عند سطحها. مع شيفرة Python المصحّحة.
+
+en: Saturation of the liquid with CO₂: a chart of the tool “CO₂ into an ionic liquid”
+da: Væskens mætning med CO₂: et diagram fra værktøjet “CO₂ ind i en ionisk væske”
+ar: تشبع السائل بـ CO₂: مخطط من أداة “دخول CO₂ إلى سائل أيوني”
+
+en: Diffusion of CO2 into a layer of ionic liquid with finite elements: open and cover parts of the surface and watch the CO2 go in.
+da: Diffusion af CO2 ind i et lag ionisk væske med finite elementer: åbn og dæk dele af overfladen, og se CO2 trænge ind.
+ar: انتشار CO2 إلى داخل طبقة من سائل أيوني بالعناصر المحدودة: افتح أجزاء من السطح وغطِّها وشاهد CO2 يدخل.
+
+en: Checked against the exact series of Crank at 5,329 nodes
+da: Kontrolleret mod Cranks eksakte række i 5,329 knuder
+ar: جرى التحقق منها مقابل المتسلسلة الدقيقة لـ Crank عند 5,329 عقدة

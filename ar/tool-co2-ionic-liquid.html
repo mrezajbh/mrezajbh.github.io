@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f3f4f6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1114" media="(prefers-color-scheme: dark)">
+<script>(function(d){d.classList.replace("no-js","js");try{var t=localStorage.getItem("theme");if(t==="dark"||t==="light")d.dataset.theme=t}catch(e){}})(document.documentElement)</script>
+<title>دخول CO2 إلى سائل أيوني: الانتشار وانتقال الكتلة بالعناصر المحدودة · Mohammadreza Jahanbakhsh</title>
+<meta name="description" content="نموذج لانتقال الكتلة في المتصفح: CO2 ينتشر إلى داخل طبقة مربعة من سائل أيوني من الغاز عند سطحها، بمعامل انتقال كتلة عند السطح، محلول زمنيًا بعناصر محدودة خطية. جرى التحقق منه مقابل المتسلسلة الدقيقة لـ Crank (1975) لصفيحة ذات مقاومة عند سطحها. مع شيفرة Python المصحّحة.">
+<link rel="canonical" href="https://mrezajbh.dk/ar/tool-co2-ionic-liquid.html">
+<meta property="og:url" content="https://mrezajbh.dk/ar/tool-co2-ionic-liquid.html">
+<link rel="alternate" hreflang="en" href="https://mrezajbh.dk/tool-co2-ionic-liquid.html">
+<link rel="alternate" hreflang="da" href="https://mrezajbh.dk/da/tool-co2-ionic-liquid.html">
+<link rel="alternate" hreflang="ar" href="https://mrezajbh.dk/ar/tool-co2-ionic-liquid.html">
+<link rel="alternate" hreflang="x-default" href="https://mrezajbh.dk/tool-co2-ionic-liquid.html">
+<meta property="og:site_name" content="Mohammadreza Jahanbakhsh">
+<meta property="og:title" content="دخول CO2 إلى سائل أيوني: الانتشار وانتقال الكتلة بالعناصر المحدودة · Mohammadreza Jahanbakhsh">
+<meta property="og:description" content="نموذج لانتقال الكتلة في المتصفح: CO2 ينتشر إلى داخل طبقة مربعة من سائل أيوني من الغاز عند سطحها، بمعامل انتقال كتلة عند السطح، محلول زمنيًا بعناصر محدودة خطية. جرى التحقق منه مقابل المتسلسلة الدقيقة لـ Crank (1975) لصفيحة ذات مقاومة عند سطحها. مع شيفرة Python المصحّحة.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar">
+<meta property="og:image" content="https://mrezajbh.dk/assets/img/og/tool-co2-ionic-liquid.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="تشبع السائل بـ CO₂: مخطط من أداة “دخول CO₂ إلى سائل أيوني”">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.ico" sizes="16x16 32x32 48x48 64x64 128x128 256x256">
+<link rel="icon" href="../assets/img/favicon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+<link rel="alternate" type="application/atom+xml" hreflang="en" title="Posts by Mohammadreza Jahanbakhsh" href="../feed.xml">
+<link rel="preload" href="assets/fonts/arabic-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="../assets/css/portfolio.css">
+<link rel="stylesheet" href="assets/css/ar.css">
+<script src="assets/js/rtl.js"></script>
+<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@type": "WebPage",
+ "@id": "https://mrezajbh.dk/ar/tool-co2-ionic-liquid.html",
+ "url": "https://mrezajbh.dk/ar/tool-co2-ionic-liquid.html",
+ "name": "دخول CO₂ إلى سائل أيوني",
+ "description": "نموذج لانتقال الكتلة في المتصفح: CO2 ينتشر إلى داخل طبقة مربعة من سائل أيوني من الغاز عند سطحها، بمعامل انتقال كتلة عند السطح، محلول زمنيًا بعناصر محدودة خطية. جرى التحقق منه مقابل المتسلسلة الدقيقة لـ Crank (1975) لصفيحة ذات مقاومة عند سطحها. مع شيفرة Python المصحّحة.",
+ "isPartOf": {
+  "@type": "WebSite",
+  "@id": "https://mrezajbh.dk/#website",
+  "name": "Mohammadreza Jahanbakhsh",
+  "url": "https://mrezajbh.dk/"
+ },
+ "mainEntity": {
+  "@type": "Person",
+  "@id": "https://mrezajbh.dk/#person",
+  "name": "Mohammadreza Jahanbakhsh",
+  "url": "https://mrezajbh.dk/"
+ }
+}</script>
+<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "الأدوات",
+   "item": "https://mrezajbh.dk/ar/tools.html"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "دخول CO₂ إلى سائل أيوني"
+  }
+ ]
+}</script>
+</head>
+<body data-page="tool" data-id="co2-ionic-liquid">
+<a class="skip" href="#main">انتقل إلى المحتوى</a>
+<header class="hdr" id="hdr"><!--pre--><div class="in">
+ <a class="logo" href="index.html" aria-label="Mohammadreza Jahanbakhsh، الصفحة الرئيسية"><img src="../assets/img/favicon.svg" alt="" width="36" height="36"><span class="fn">Mohammadreza Jahanbakhsh</span><span class="sn">⁦M. Jahanbakhsh⁩</span></a>
+ <nav class="nav grouped" id="nav" aria-label="القائمة الرئيسية"><a href="index.html" class="home">الرئيسية</a><details><summary>الأبحاث</summary><div><a href="research.html">الأبحاث</a><a href="projects.html">المشاريع</a><a href="project-neutron-imaging-psi.html">التجارب</a><a href="index.html#ask">اسأل عن البحث</a></div></details><a href="publications.html">المنشورات</a><details class="here"><summary>المختبر الافتراضي</summary><div><a href="index.html?unit=dbd#bench">محاكي العمليات</a><a href="index.html?unit=plant#bench">منظومة Power-to-X</a><a href="designs.html">مختبر CAD</a><a href="tools.html" aria-current="page">الأدوات</a></div></details><details><summary>المصادر</summary><div><a href="literature.html">الأدبيات</a><a href="posts.html">التدوينات</a></div></details><a href="../game.html">اللعبة</a><details><summary>نبذة عني</summary><div><a href="about.html">نبذة عني</a><a href="cv.html">السيرة الذاتية</a><a href="contact.html">تواصل</a><a href="../contact.html#collaborate">التعاون (EN)</a></div></details><span class="nav-l"><a href="../tool-co2-ionic-liquid.html" hreflang="en" lang="en">English</a><a href="../da/tool-co2-ionic-liquid.html" hreflang="da" lang="da">Dansk</a><a href="../ar/tool-co2-ionic-liquid.html" hreflang="ar" lang="ar" aria-current="true">العربية</a></span></nav>
+ <button class="srch" type="button" data-search="" aria-haspopup="dialog" aria-keyshortcuts="/ Control+K" aria-label="ابحث في هذا الموقع" title="بحث (اضغط /)"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.7" cy="8.7" r="5.5"></circle><path d="m12.8 12.8 4.6 4.6"></path></svg></button>
+ <details class="lng"><summary aria-label="اللغة" title="اللغة"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.6"></circle><path d="M2.6 10h14.8M10 2.4c4.6 4.6 4.6 10.6 0 15.2M10 2.4c-4.6 4.6-4.6 10.6 0 15.2"></path></svg><span>AR</span></summary><div class="lng-m"><a href="../tool-co2-ionic-liquid.html" hreflang="en" lang="en">English</a><a href="../da/tool-co2-ionic-liquid.html" hreflang="da" lang="da">Dansk</a><a href="../ar/tool-co2-ionic-liquid.html" hreflang="ar" lang="ar" aria-current="true">العربية</a></div></details>
+ <button class="mode" type="button" aria-label="التبديل بين الفاتح والداكن"><svg class="moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.6 12.2A7 7 0 0 1 7.8 3.4a7 7 0 1 0 8.8 8.8Z"></path></svg><svg class="sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.6"></circle><path d="M10 1.8v2M10 16.2v2M1.8 10h2M16.2 10h2M4.2 4.2l1.4 1.4M14.4 14.4l1.4 1.4M4.2 15.8l1.4-1.4M14.4 5.6l1.4-1.4"></path></svg></button>
+ <button class="menu" type="button" aria-expanded="false" aria-controls="nav" aria-label="القائمة"><span></span><span></span><span></span></button>
+</div><!--/pre--></header>
+<main id="main">
+<div class="sec tight solo-sec"><div class="wrap">
+ <a class="tl-up" href="tools.html"><svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg> كل الأدوات</a>
+ <header class="tl-hd" style="--k0:#1b554d;--k1:#29665d;--k2:#065f56"><div class="shot"><picture><source type="image/avif" srcset="../assets/img/tl/co2-ionic-liquid-480.avif 480w, ../assets/img/tl/co2-ionic-liquid-800.avif 800w, ../assets/img/tl/co2-ionic-liquid-1200.avif 1200w, ../assets/img/tl/co2-ionic-liquid-1600.avif 1600w" sizes="(max-width:860px) 100vw, 600px"><img src="../assets/img/tl/co2-ionic-liquid.webp" alt="رسم توضيحي: دخول CO₂ إلى سائل أيوني" width="800" height="500" fetchpriority="high" decoding="async"></picture><a class="what" href="../assets/img/tl/co2-ionic-liquid.webp" data-full="../assets/img/tl/co2-ionic-liquid-1600.avif" data-cap="رسم توضيحي: دخول CO₂ إلى سائل أيوني">رسم توضيحي<span class="vh">: عرض الصورة كاملة</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M9.6 2.5h3.9v3.9M13.5 2.5 9.4 6.6M6.4 13.5H2.5V9.6M2.5 13.5l4.1-4.1"/></svg></a></div>
+  <div class="txt"><p class="kick">نموذج من شيفرتي</p><h1>دخول CO₂ إلى سائل أيوني</h1><p class="lede">ما سرعة امتصاص طبقة من سائل أيوني لـ CO<sub>2</sub>: الانتشار في السائل وانتقال الكتلة عند سطحه، محلولان بالعناصر المحدودة. افتح أجزاء من السطح وغطِّها على الخريطة وشاهد CO<sub>2</sub> يدخل. هذا نموذجي لعام 2024، مصحَّحًا ومتحقَّقًا منه مقابل الحل الدقيق لـ Crank.</p></div></header>
+ <div class="tl" id="tool" data-tool="absorb" data-live><p class="tl-wait">تُحمَّل الحاسبة هنا. وهي تحتاج إلى JavaScript.</p></div>
+ <div class="tl-more">
+<section class="wide" id="method"><h2>كيف يُحسب ذلك</h2>
+ <p>تنظر الصفحة إلى قطعة مربعة من السائل في مقطع عرضي. يقع الغاز على جانبها العلوي؛ والجوانب الثلاثة الأخرى جدران لا تسمح بمرور CO<sub>2</sub>. وفي السائل ينتقل CO<sub>2</sub> بالانتشار وحده. ويتبع تركيزه ⁨<i>C</i>⁩ معادلة الانتشار بمعامل الانتشار ⁨<i>D</i>⁩ لـ CO<sub>2</sub> في السائل (المصدر 1):</p>
+ <div class="mdl-eq"><div class="eq"><math displaystyle="true"><mfrac><mrow><mi mathvariant="normal">∂</mi><mi>C</mi></mrow><mrow><mi mathvariant="normal">∂</mi><mi>t</mi></mrow></mfrac><mo>=</mo><mi>D</mi><mrow><mo>(</mo><mfrac><mrow><msup><mi mathvariant="normal">∂</mi><mn>2</mn></msup><mi>C</mi></mrow><mrow><mi mathvariant="normal">∂</mi><msup><mi>x</mi><mn>2</mn></msup></mrow></mfrac><mo>+</mo><mfrac><mrow><msup><mi mathvariant="normal">∂</mi><mn>2</mn></msup><mi>C</mi></mrow><mrow><mi mathvariant="normal">∂</mi><msup><mi>y</mi><mn>2</mn></msup></mrow></mfrac><mo>)</mo></mrow></math></div></div>
+ <p>حيث يكون السطح مفتوحًا للغاز يعبره CO<sub>2</sub> بمعدل يتناسب مع البعد عن التوازن. يعطي Crank هذا الشرط للتبخر عند سطح (المصدر 1، القسم 4.3.6)؛ والمعادلات هي نفسها لغاز يدخل السائل:</p>
+ <div class="mdl-eq"><div class="eq"><math displaystyle="true"><mo>−</mo><mi>D</mi><mfrac><mrow><mi mathvariant="normal">∂</mi><mi>C</mi></mrow><mrow><mi mathvariant="normal">∂</mi><mi>n</mi></mrow></mfrac><mo>=</mo><mi>k</mi><mrow><mo>(</mo><mi>C</mi><mo>−</mo><msup><mi>C</mi><mo>*</mo></msup><mo>)</mo></mrow></math></div></div>
+ <p>⁨<i>C</i>*⁩ هو التركيز في السائل المتوازن مع الغاز، و⁨<i>k</i>⁩ معامل انتقال الكتلة عند السطح، و⁨<i>n</i>⁩ الاتجاه إلى خارج السائل. وعند الجدران وعند الأجزاء المغطاة من السطح يكون الطرف الأيسر من هذا الشرط صفرًا. وفي البداية لا يحتوي السائل على CO<sub>2</sub>.</p>
+ <p>المعادلتان كلتاهما خطيتان في ⁨<i>C</i>⁩. لذلك تعرض الصفحة التشبع ⁨<i>c</i>⁩، أي التركيز كنسبة من ⁨<i>C</i>*⁩، من 0 إلى 100%؛ وقيمة ⁨<i>C</i>*⁩ لا تفعل سوى تغيير مقياس الحقل. ومع ضلع المربع ⁨<i>L</i>⁩ يحدد عددان شكل الحل. عدد بيو Bi (يكتبه Crank بالحرف ⁨<i>L</i>⁩) يقارن مقاومة الانتشار عبر السائل،‏ ⁨<i>L</i>/<i>D</i>⁩، بالمقاومة عند السطح،‏ ⁨1/<i>k</i>⁩. وعدد فورييه Fo هو الزمن بوحدات زمن الانتشار ⁨<i>L</i>²/<i>D</i>⁩.</p>
+ <div class="mdl-eq"><div class="eq"><math displaystyle="true"><mi>c</mi><mo>=</mo><mfrac><mrow><mi>C</mi></mrow><mrow><msup><mi>C</mi><mo>*</mo></msup></mrow></mfrac></math><math displaystyle="true"><mspace width="1.4em"/><mi mathvariant="normal">Bi</mi><mo>=</mo><mfrac><mrow><mi>k</mi><mi>L</mi></mrow><mrow><mi>D</mi></mrow></mfrac></math><math displaystyle="true"><mspace width="1.4em"/><mi mathvariant="normal">Fo</mi><mo>=</mo><mfrac><mrow><mi>D</mi><mi>t</mi></mrow><mrow><msup><mrow><mi>L</mi></mrow><mrow><mn>2</mn></mrow></msup></mrow></mfrac></math></div></div>
+ <p>يُحسب الحقل بالعناصر المحدودة. يُقسَّم المربع إلى ⁨72 × 72⁩ خلية وكل خلية إلى مثلثين، أي 10,368 مثلثًا لها 5,329 عقدة، والتشبع خطي في كل مثلث. وبدوالّ الوزن ⁨<i>N<sub>i</sub></i>⁩ للعقد تحوّل طريقة غاليركن المعادلتين إلى معادلة خطية واحدة لكل عقدة. وخطوة زمنية Δ<i>t</i> بطريقة أويلر الخلفية تُكتب هكذا</p>
+ <div class="mdl-eq"><div class="eq"><math displaystyle="true"><mrow><mo>(</mo><mfrac><mi mathvariant="bold">M</mi><mrow><mi mathvariant="normal">Δ</mi><mi>t</mi></mrow></mfrac><mo>+</mo><mi mathvariant="bold">K</mi><mo>+</mo><mi mathvariant="bold">H</mi><mo>)</mo></mrow><msup><mi mathvariant="bold">c</mi><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></msup><mo>=</mo><mfrac><mi mathvariant="bold">M</mi><mrow><mi mathvariant="normal">Δ</mi><mi>t</mi></mrow></mfrac><msup><mi mathvariant="bold">c</mi><mi>n</mi></msup><mo>+</mo><mi mathvariant="bold">f</mi></math></div></div>
+ <div class="mdl-eq"><div class="eq"><math displaystyle="true"><msub><mrow><mi>K</mi></mrow><mrow><mrow><mi>i</mi><mi>j</mi></mrow></mrow></msub><mo>=</mo><mi>D</mi><mo>∫</mo><mo>∇</mo><msub><mrow><mi>N</mi></mrow><mrow><mi>i</mi></mrow></msub><mo>·</mo><mo>∇</mo><msub><mrow><mi>N</mi></mrow><mrow><mi>j</mi></mrow></msub><mi mathvariant="normal">d</mi><mi>A</mi></math><math displaystyle="true"><mspace width="1.4em"/><msub><mrow><mi>M</mi></mrow><mrow><mrow><mi>i</mi><mi>i</mi></mrow></mrow></msub><mo>=</mo><msub><mrow><mi>A</mi></mrow><mrow><mi>i</mi></mrow></msub></math><math displaystyle="true"><mspace width="1.4em"/><msub><mrow><mi>H</mi></mrow><mrow><mrow><mi>i</mi><mi>i</mi></mrow></mrow></msub><mo>=</mo><mi>k</mi><msub><mrow><mi>s</mi></mrow><mrow><mi>i</mi></mrow></msub></math><math displaystyle="true"><mspace width="1.4em"/><msub><mrow><mi>f</mi></mrow><mrow><mi>i</mi></mrow></msub><mo>=</mo><mi>k</mi><msub><mrow><mi>s</mi></mrow><mrow><mi>i</mi></mrow></msub></math></div></div>
+ <p>تُوضَع سعة كل خلية أرباعًا عند أركانها الأربعة، وتبادل كل قطعة مفتوحة من السطح أنصافًا عند طرفيها؛ و⁨<i>A<sub>i</sub></i>⁩ هي المساحة و⁨<i>s<sub>i</sub></i>⁩ الطول المفتوح من السطح التابعان للعقدة ⁨<i>i</i>⁩. وعلى هذه الشبكة ليس لمصفوفة الخطوة الزمنية أي عنصر موجب خارج قطرها وهي ذات هيمنة قطرية، فليس لمعكوسها أي عنصر سالب. لذلك لا يمكن للتشبع المحسوب أن ينزل تحت 0 أو يرتفع فوق 100% أو ينخفض من خطوة زمنية إلى التي تليها، أيًّا كانت الخطوة الزمنية؛ ويؤكد ذلك اختبار المجال أدناه. تُحلَّل المصفوفة مرة واحدة، وتأخذ الصفحة 600 خطوة زمنية متساوية للزمن المعروض.</p>
+ <p>عندما يكون السطح كله مفتوحًا لا يعتمد شيء على الموضع على امتداد السطح، ويكون المربع نصف الصفيحة المستوية في القسم نفسه عند Crank: فالجدار السفلي هو منتصف صفيحته الذي لا يمر عبره شيء. وإذا كان ⁨<i>z</i>⁩ الارتفاع فوق الجدار السفلي كنسبة من ⁨<i>L</i>⁩، فإن فصل المتغيرات يعطي التشبع كمتسلسلة على الجذور الموجبة ⁨<i>β<sub>n</sub></i>⁩ لمعادلة واحدة (المعادلتان 4.50 و 4.51 في المصدر 1، بحروف هذه الصفحة):</p>
+ <div class="mdl-eq"><div class="eq"><math displaystyle="true"><mi>c</mi><mo>=</mo><mn>1</mn><mo>−</mo><munderover><mo>∑</mo><mrow><mi>n</mi><mo>=</mo><mn>1</mn></mrow><mi mathvariant="normal">∞</mi></munderover><mfrac><mrow><mn>2</mn><mi>sin</mi><mo>&#8289;</mo><msub><mrow><mi>β</mi></mrow><mrow><mi>n</mi></mrow></msub></mrow><mrow><msub><mrow><mi>β</mi></mrow><mrow><mi>n</mi></mrow></msub><mo>+</mo><mi>sin</mi><mo>&#8289;</mo><msub><mrow><mi>β</mi></mrow><mrow><mi>n</mi></mrow></msub><mi>cos</mi><mo>&#8289;</mo><msub><mrow><mi>β</mi></mrow><mrow><mi>n</mi></mrow></msub></mrow></mfrac><mi>cos</mi><mo>&#8289;</mo><mrow><mo>(</mo><msub><mrow><mi>β</mi></mrow><mrow><mi>n</mi></mrow></msub><mi>z</mi><mo>)</mo></mrow><msup><mi>e</mi><mrow><mo>−</mo><msubsup><mi>β</mi><mi>n</mi><mn>2</mn></msubsup><mi mathvariant="normal">Fo</mi></mrow></msup></math><math displaystyle="true"><mspace width="1.4em"/><msub><mrow><mi>β</mi></mrow><mrow><mi>n</mi></mrow></msub><mi>tan</mi><mo>&#8289;</mo><msub><mrow><mi>β</mi></mrow><mrow><mi>n</mi></mrow></msub><mo>=</mo><mi mathvariant="normal">Bi</mi></math></div></div>
+ <p>متوسط هذه المتسلسلة على الطبقة هو الامتصاص، أي CO<sub>2</sub> الممتص حتى الآن كنسبة من CO<sub>2</sub> الذي تستطيع الطبقة احتواءه:</p>
+ <div class="mdl-eq"><div class="eq"><math displaystyle="true"><mover><mi>c</mi><mo>¯</mo></mover><mo>=</mo><mn>1</mn><mo>−</mo><munderover><mo>∑</mo><mrow><mi>n</mi><mo>=</mo><mn>1</mn></mrow><mi mathvariant="normal">∞</mi></munderover><mfrac><mrow><mn>2</mn><msup><mi>sin</mi><mn>2</mn></msup><mo>&#8289;</mo><msub><mrow><mi>β</mi></mrow><mrow><mi>n</mi></mrow></msub></mrow><mrow><msub><mrow><mi>β</mi></mrow><mrow><mi>n</mi></mrow></msub><mrow><mo>(</mo><msub><mrow><mi>β</mi></mrow><mrow><mi>n</mi></mrow></msub><mo>+</mo><mi>sin</mi><mo>&#8289;</mo><msub><mrow><mi>β</mi></mrow><mrow><mi>n</mi></mrow></msub><mi>cos</mi><mo>&#8289;</mo><msub><mrow><mi>β</mi></mrow><mrow><mi>n</mi></mrow></msub><mo>)</mo></mrow></mrow></mfrac><msup><mi>e</mi><mrow><mo>−</mo><msubsup><mi>β</mi><mi>n</mi><mn>2</mn></msubsup><mi mathvariant="normal">Fo</mi></mrow></msup></math></div></div>
+ <p>من دون مقاومة عند السطح يكون عدد بيو لانهائيًا ويكون السطح في توازن منذ اللحظة الأولى. والامتصاص عندئذ هو المعادلة 4.18 عند Crank (المصدران 1 و 3):</p>
+ <div class="mdl-eq"><div class="eq"><math displaystyle="true"><mover><mi>c</mi><mo>¯</mo></mover><mo>=</mo><mn>1</mn><mo>−</mo><munderover><mo>∑</mo><mrow><mi>n</mi><mo>=</mo><mn>0</mn></mrow><mi mathvariant="normal">∞</mi></munderover><mfrac><mn>8</mn><mrow><msup><mrow><mrow><mo>(</mo><mn>2</mn><mi>n</mi><mo>+</mo><mn>1</mn><mo>)</mo></mrow></mrow><mrow><mn>2</mn></mrow></msup><msup><mrow><mi>π</mi></mrow><mrow><mn>2</mn></mrow></msup></mrow></mfrac><msup><mi>e</mi><mrow><mo>−</mo><msup><mrow><mrow><mo>(</mo><mn>2</mn><mi>n</mi><mo>+</mo><mn>1</mn><mo>)</mo></mrow></mrow><mrow><mn>2</mn></mrow></msup><msup><mrow><mi>π</mi></mrow><mrow><mn>2</mn></mrow></msup><mi mathvariant="normal">Fo</mi><mo>/</mo><mn>4</mn></mrow></msup></math></div></div>
+ <p>ترسم الصفحة العناصر المحدودة للسطح الذي تختاره، وإلى جانبها المتسلسلتين للسطح المفتوح كله. وعندما تفتح السطح كله تصف العناصر المحدودة والمتسلسلة الأولى الحالة نفسها، وتذكر الصفحة أكبر فرق بينهما.</p>
+ <p class="btns"><a class="btn pri" href="../assets/code/co2-ionic-liquid-fem.py" download>تنزيل شيفرة Python</a></p>
+ <p class="note">تحتوي شيفرة Python على النموذج نفسه باستخدام NumPy و SciPy. وعند تشغيلها مع ⁨<code>--check</code>⁩ تقارن نفسها بالمتسلسلات الدقيقة. وعند تشغيلها مع ⁨<code>--data</code>⁩ واسم ملف تخزّن الحقول عبر الزمن في ملف واحد، وهو نوع البيانات التي أنتجتها دفاتري لتدريب الشبكات العصبية.</p></section>
+<section class="wide" id="start"><h2>أين تبدأ أشرطة التمرير</h2>
+ <div class="lc-tw"><table class="lc-t ck" role="table"><caption class="vh">أين يبدأ كل مُدخل في الصفحة ومن أين تأتي قيمته</caption><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">المُدخل</th><th scope="col" role="columnheader">البداية</th><th scope="col" role="columnheader">من أين يأتي</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">السطح المفتوح للغاز</th><td role="cell" data-l="البداية">الثلث الأوسط: 4 من 12 جزءًا</td><td role="cell" data-l="من أين يأتي">اختيار من هذه الصفحة. كان دفتري يزوّد CO<sub>2</sub> عبر بقعة في منتصف الجانب العلوي.</td></tr><tr role="row"><th scope="row" role="rowheader">معامل انتشار CO<sub>2</sub> في السائل</th><td role="cell" data-l="البداية">⁨1.5 × 10⁻⁹ m²⁩ لكل s</td><td role="cell" data-l="من أين يأتي">قيمة دفتري الذي لا يذكر مصدرًا. قاس Sohaib وآخرون CO<sub>2</sub> في أربعة سوائل أيونية ذات كاتيون ⁨1-ethyl-3-methylimidazolium⁩ بين 302 و ⁨333 K⁩ ووجدوا 0.6 إلى ⁨38 × 10⁻¹⁰ m²⁩ لكل s بطريقتين للتقييم (المصدر 2، الجدول 6). وقيم المؤلفين الآخرين التي يوردونها تقع بين 2.2 و ⁨19 × 10⁻¹⁰ m²⁩ لكل s (جدولهم 7). ولم يُعثر على قيمة منشورة لسائل منشوري، [EpIm]Br على السيليكا. ويغطي شريط التمرير مجال القيم المقيسة.</td></tr><tr role="row"><th scope="row" role="rowheader">معامل انتقال الكتلة عند السطح</th><td role="cell" data-l="البداية">⁨25 µm⁩ لكل s، أي ⁨2.5 × 10⁻⁵ m⁩ لكل s</td><td role="cell" data-l="من أين يأتي">قيمة دفتري الذي لا يذكر مصدرًا.</td></tr><tr role="row"><th scope="row" role="rowheader">ضلع مربع السائل</th><td role="cell" data-l="البداية">⁦0.7 mm⁩</td><td role="cell" data-l="من أين يأتي">المربع في دفتري،‏ ⁨0.7 mm × 0.7 mm⁩.</td></tr><tr role="row"><th scope="row" role="rowheader">الزمن المعروض</th><td role="cell" data-l="البداية">⁦60 s⁩</td><td role="cell" data-l="من أين يأتي">نهاية التشغيل في دفتري.</td></tr><tr role="row"><th scope="row" role="rowheader">التركيز المتوازن مع الغاز (بلا شريط تمرير)</th><td role="cell" data-l="البداية">⁨0.04 mol⁩ لكل m³</td><td role="cell" data-l="من أين يأتي">قيمة دفتري، وتُسمّى فيه التركيز الكلي (bulk concentration)؛ ولا يذكر الدفتر مصدرًا. وهي لا تفعل سوى تغيير مقياس الحقل، لذلك تعرض الصفحة نسبًا منها.</td></tr></tbody></table></div></section>
+<section class="wide" id="corrected"><h2>ما الذي صُحّح في دفاتري</h2>
+ <p>تصف الصفحة <a href="project-co2-ionic-liquid-mass-transfer-fem.html">انتقال الكتلة ثنائي الأبعاد لـ CO<sub>2</sub> إلى سائل أيوني مدعّم، كبيانات للتعلّم العميق</a> دفاتر عام 2024. وفي ديسمبر 2026 تحققتُ منها مقابل الأدبيات ومقابل حلول دقيقة، وصحّحتُ هذه النقاط:</p>
+ <ul>
+ <li>كان الدفتر يضيف التبادل مع الغاز،‏ ⁨<i>k</i> (<i>C</i>* − <i>C</i>)⁩، عند كل نقطة داخل السائل في كل خطوة زمنية. ومعامل انتقال الكتلة بالمتر لكل ثانية يخص سطحًا؛ أما داخل السائل فكان الحد يحتاج إلى معدل بوحدة 1 لكل ثانية، فلم تتطابق الوحدات. وفي النموذج المصحّح يجري تبادل CO<sub>2</sub> عند السطح فقط، وفق شرط Crank (المصدر 1).</li>
+ <li>لم يكن الجانب العلوي سطحًا فيه انتقال كتلة بل تركيزًا معطًى: منحنى جرسي الشكل يُسحب عرضه عشوائيًا من جديد في كل خطوة زمنية. أما السطح المصحّح فلا يتغير أثناء التشغيل: كل جزء من أجزائه الاثني عشر مفتوح للغاز أو مغطًّى.</li>
+ <li>لم يُحدَّد الجدار الأيسر قط، فاحتفظ بتركيز البداية صفر وأخرج CO<sub>2</sub> من السائل؛ وكان الجداران الأيمن والسفلي مُحكمَين. وفي النموذج المصحّح الجدران الثلاثة كلها مُحكمة.</li>
+ <li>حلّ أحد الدفاتر المعادلة بالفروق المحدودة الصريحة. وصاغها دفتر آخر بالعناصر المحدودة لحالة مختلفة: التركيز مثبَّت عند الصفر على الجوانب الأربعة كلها وحقل جرسي الشكل في البداية. والنموذج المصحّح يُحَل بالعناصر المحدودة، في المتصفح وفي شيفرة Python.</li>
+ <li>لم تقارن الدفاتر أي حقل بحل دقيق. والنموذج المصحّح يُقارَن بالمتسلسلة أعلاه عند كل عقدة (انظر عمليات التحقق).</li>
+ <li>لا تذكر الدفاتر مصدرًا لمعامل الانتشار ولا لمعامل انتقال الكتلة ولا للتركيز عند التوازن. وتُبقي الصفحة القيم الثلاث بدايةً لأشرطة التمرير فيها، وتسمّيها قيم الدفتر، وتضع إلى جانبها معاملات انتشار مقيسة (المصدر 2).</li>
+ </ul>
+ <p>واصلت الدفاتر بتدريب شبكات عصبية على الحقول المحسوبة. وهذا الجزء ليس في هذه الصفحة. والشبكة التي دُرّبت على حقول النسخة الأولى يجب أن تُدرَّب من جديد على الحقول المصحّحة.</p></section>
+<section class="wide" id="checks"><h2>الفحوص</h2>
+ <div class="lc-tw"><table class="lc-t ck" role="table"><caption class="vh">كيف جرى التحقق من هذه الأداة</caption><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">البند</th><th scope="col" role="columnheader">المقارنة مع</th><th scope="col" role="columnheader">الناتج</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">التشبع والسطح كله مفتوح، عند جميع العقد الـ 5,329، بقيم مثال البداية</th><td role="cell" data-l="المقارنة مع">المتسلسلة الدقيقة لـ Crank لطبقة ذات مقاومة عند سطحها (القسم 4.3.6)، بـ 400 حد، بعد 6 و 15 و 30 و ⁨60 s⁩</td><td role="cell" data-l="الناتج">أكبر فرق 0.18% من التوازن، بعد ⁨6 s⁩؛ و 0.02% بعد ⁨60 s⁩. وقبل ذلك يكون أكبر: 3.5% بعد أولى الخطوات الزمنية الـ 600 للصفحة و 0.74% بعد ⁨1 s⁩</td></tr><tr role="row"><th scope="row" role="rowheader">متوسط التشبع للطبقة نفسها بعد ⁨60 s⁩</th><td role="cell" data-l="المقارنة مع">الامتصاص وفق المتسلسلة الدقيقة نفسها</td><td role="cell" data-l="الناتج">40.72% مقابل 40.72%</td></tr><tr role="row"><th scope="row" role="rowheader">السطح والجدار الأيمن مفتوحان معًا، والجدار بربع معامل انتقال الكتلة</th><td role="cell" data-l="المقارنة مع">حاصل ضرب متسلسلتين دقيقتين، واحدة على العمق وواحدة على العرض، عند جميع العقد بعد ⁨60 s⁩</td><td role="cell" data-l="الناتج">أكبر فرق 0.03% من التوازن</td></tr><tr role="row"><th scope="row" role="rowheader">أول 400 جذر للمعادلة β tan β = Bi، لأعداد بيو من 0.01 إلى 10,000</th><td role="cell" data-l="المقارنة مع">المعادلة نفسها: مدى بُعد كل جذر عن تحقيقها، كزاوية</td><td role="cell" data-l="الناتج">على الأكثر ⁨2.3 · 10<sup>−13</sup> rad⁩؛ ومعاملات الامتصاص مجموعها 1 ضمن ⁨2.2 · 10<sup>−13</sup>⁩</td></tr><tr role="row"><th scope="row" role="rowheader">المتسلسلة الدقيقة لعدد بيو يساوي مليارًا</th><td role="cell" data-l="المقارنة مع">متسلسلة Crank لصفيحة سطحها في توازن منذ البداية (المعادلة 4.18)، عند سبعة أزمنة</td><td role="cell" data-l="الناتج">أكبر فرق ⁨1.0 · 10<sup>−9</sup>⁩ من التوازن</td></tr><tr role="row"><th scope="row" role="rowheader">CO₂ في السائل عند النهاية</th><td role="cell" data-l="المقارنة مع">CO₂ الذي عبر السطح، مجموعًا على الخطوات الزمنية، في 60 سائلًا عشوائيًا بأجزاء مفتوحة عشوائية</td><td role="cell" data-l="الناتج">أكبر فرق ⁨8.5 · 10<sup>−13</sup>⁩ من الكمية</td></tr><tr role="row"><th scope="row" role="rowheader">كل قيمة للتشبع في كل خطوة زمنية</th><td role="cell" data-l="المقارنة مع">المجال الذي تسمح به المعادلة: لا تحت السائل الفارغ، ولا فوق التوازن، ولا انخفاض أبدًا؛ السوائل العشوائية نفسها</td><td role="cell" data-l="الناتج">لا خروج عن هذا المجال أبدًا، ولا انخفاض أبدًا</td></tr><tr role="row"><th scope="row" role="rowheader">النصف الأيسر من السطح مفتوح</th><td role="cell" data-l="المقارنة مع">الصورة المرآتية للحقل والنصف الأيمن مفتوح</td><td role="cell" data-l="الناتج">أكبر فرق ⁨1.6 · 10<sup>−14</sup>⁩ من التوازن</td></tr><tr role="row"><th scope="row" role="rowheader">النسخة العاملة في المتصفح</th><td role="cell" data-l="المقارنة مع"><a href="../assets/code/co2-ionic-liquid-fem.py">شيفرتي بلغة Python للنموذج نفسه (numpy 2.5.5, SciPy): مثال البداية بعد 30 و ⁨60 s⁩، والسطح كله مفتوح، والجذور والامتصاص</a></td><td role="cell" data-l="الناتج">أكبر فرق ⁨9.5 · 10<sup>−14</sup>⁩ من التوازن</td></tr></tbody></table></div>
+ <p class="note">عمليات التحقق عامة ويُعاد تشغيلها مع كل تغيير في هذا الموقع: <a href="https://github.com/mrezajbh/mrezajbh.github.io/tree/main/tests">الاختبارات على GitHub</a>.</p>
+ <p class="note">تُحسب المتسلسلات الدقيقة من صيغها بـ 400 حد، ولا تُقرأ من جدول. وتؤكد اختبارات هذا الموقع أيضًا أن المتسلسلة الأولى تحقق الشرط عند السطح والجدار المُحكم ومعادلة الانتشار. وتشترك العناصر المحدودة في مصفوفة الصلابة والتبادل عند حافة والحالّ والخطوات الزمنية مع صفحة <a href="tool-gpu-chip-heat.html#checks">الحرارة في شريحة معالج رسومي</a>، حيث تُشغَّل على الاختبارين المرجعيين T3 و T4 من NAFEMS.</p></section>
+<section id="limits"><h2>الحدود</h2><ul>
+ <li>المادة الحاملة ليست في النموذج. السائل طبقة واحدة متجانسة ساكنة، من دون مسام السيليكا وحبيباتها.</li>
+ <li>انتشار فقط: لا تفاعل لـ CO<sub>2</sub> مع السائل، ولا جريان في السائل، ودرجة حرارة واحدة.</li>
+ <li>معامل الانتشار ثابت واحد. وقد قيّم Sohaib وآخرون قياساتهم أيضًا بمعامل انتشار متغير (المصدر 2).</li>
+ <li>للسطح المفتوح معامل انتقال كتلة واحد، والغاز هو نفسه في كل مكان، بقيمة واحدة لـ ⁨<i>C</i>*⁩. ويبدأ شريط تمرير المعامل عند قيمة دفتري الذي لا يذكر مصدرًا.</li>
+ <li>لا يُحسب ⁨<i>C</i>*⁩ من ضغط: فذوبانية CO<sub>2</sub> في السائل ليست في النموذج. وتعرض الصفحة نسبًا من ⁨<i>C</i>*⁩.</li>
+ <li>بُعدان: لا شيء يتغير على امتداد الاتجاه الثالث.</li>
+ <li>الخطوات الزمنية من الرتبة الأولى، والغاز يصل دفعة واحدة. والفرق عن المتسلسلة الدقيقة أكبر ما يكون في الخطوات الزمنية الأولى: بقيم البداية والسطح كله مفتوح يكون 3.5% من التوازن بعد أولى الخطوات الزمنية الـ 600، و 0.74% بعد ⁨1 s⁩، و 0.18% بعد ⁨6 s⁩، و 0.02% بعد ⁨60 s⁩ (انظر عمليات التحقق).</li>
+ <li>لم يُعثر على قيم منشورة لسائل منشوري، [EpIm]Br على السيليكا. ومجال معامل الانتشار هو مجال أربعة سوائل أيونية أخرى (المصدر 2).</li></ul></section>
+<section id="sources"><h2>المصادر</h2><ol>
+ <li>J. Crank،‏ The Mathematics of Diffusion، الطبعة الثانية،‏ Clarendon Press،‏ Oxford،‏ 1975. استُخدم لـ: معادلة الانتشار، والشرط عند سطح فيه تبخر، والمتسلسلة لصفيحة مستوية، ومعادلة جذورها والمعامل ⁨<i>L</i>⁩ (القسم 4.3.6، المعادلات 4.49 إلى 4.52)، والامتصاص لصفيحة سطحها في توازن (القسم 4.3.2، المعادلة 4.18).</li>
+ <li>Q. Sohaib و M. A. Kazemi و C. Charmette و J. Cartier و M. Younas و A. Azarafza و M. Rezakazemi و J. Sanchez-Marcano،‏ CO<sub>2</sub> solubility and diffusivity in 1-ethyl-3-methylimidazolium cation-based ionic liquids; isochoric pressure drop approach،‏ ⁨<a href="https://doi.org/10.1016/j.fluid.2022.113581">Fluid Phase Equilibria 563, 113581 (2023)</a>⁩؛ قُرئ في <a href="https://hal.umontpellier.fr/hal-03762986">النسخة المفتوحة لدى HAL</a>. استُخدم لـ: معاملات الانتشار المقيسة لـ CO<sub>2</sub> في أربعة سوائل أيونية (الجدول 6)، وقيم المؤلفين الآخرين (الجدول 7)، والتقييم بمعامل انتشار متغير.</li>
+ <li>PolyKin، حزمة Python: <a href="https://hugomvale.github.io/polykin/reference/transport/diffusion/uptake_sheet">توثيق دالتها uptake_sheet</a>. استُخدم لـ: الصيغة المطبوعة للمعادلة 4.18 عند Crank، التي يستشهد بها من الصفحة 48 من الكتاب.</li></ol></section>
+<section class="wide" id="related"><h2>ذو صلة في هذا الموقع</h2>
+ <ul class="tl-rel"><li><a href="project-co2-ionic-liquid-mass-transfer-fem.html">انتقال الكتلة ثنائي الأبعاد لـ CO₂ إلى سائل أيوني مدعّم، كبيانات للتعلّم العميق</a></li><li><a href="project-pinn-mass-transfer-equation.html">حل معادلة انتقال الكتلة بشبكة عصبية مستنيرة بالفيزياء (PINN)</a></li><li><a href="tool-gpu-chip-heat.html">نموذج: الحرارة في شريحة معالج رسومي، بالعناصر المحدودة نفسها</a></li><li><a href="tools.html">كل الأدوات</a></li></ul></section>
+ </div>
+</div></div>
+</main>
+<footer class="ftr" id="ftr"><!--pre--><div class="wrap in">
+ <div><b>Mohammadreza Jahanbakhsh</b><br>زمالة دكتوراه، جامعة جنوب الدنمارك (SDU)<br>سوندربورغ، الدنمارك</div>
+ <nav aria-label="تذييل الصفحة"><a href="index.html">الرئيسية</a><a href="research.html">الأبحاث</a><a href="projects.html">المشاريع</a><a href="tools.html">الأدوات</a><a href="../game.html">اللعبة</a><a href="publications.html">المنشورات</a><a href="literature.html">الأدبيات</a><a href="designs.html">مختبر CAD</a><a href="posts.html">التدوينات</a><a href="about.html">نبذة عني</a><a href="contact.html">تواصل</a><a href="cv.html">السيرة الذاتية</a></nav>
+ <nav aria-label="الملفات الشخصية"><a href="https://www.linkedin.com/in/mohammadreza-jahanbakhsh-9972001a7" rel="me noopener">LinkedIn</a><a href="https://scholar.google.com/citations?user=gFLbyOYAAAAJ&amp;hl=en" rel="me noopener">Google Scholar</a><a href="https://orcid.org/0000-0001-5876-6189" rel="me noopener">ORCID</a><a href="https://www.researchgate.net/profile/Mohammad-Jahanbakhsh-2" rel="me noopener">ResearchGate</a><a href="https://github.com/mrezajbh" rel="me noopener">GitHub</a></nav>
+ <div class="fine">© 2026 Mohammadreza Jahanbakhsh. حُوّلت نماذج CAD من تجميعات STEP الأصلية؛ وكل صورة أخرى هي رسم توضيحي. التصيير ببرنامج Blender، والعرض ثلاثي الأبعاد الحي بمكتبة three.js. <span class="tr-n">تُرجمت هذه الصفحة من الإنجليزية بالذكاء الاصطناعي. <a href="../tool-co2-ionic-liquid.html" hreflang="en">الصفحة الإنجليزية</a> هي الأصل.</span></div>
+</div><!--/pre--></footer>
+<script type="module" src="assets/js/site.js"></script>
+<script type="module" src="assets/js/tools.js"></script>
+</body>
+</html>

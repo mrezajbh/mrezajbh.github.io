@@ -20,7 +20,7 @@ triangle are placed at its three corners (nodal quadrature), which keeps every t
 between the coolant and the hottest steady value. Time: theta method, backward Euler by default.
 
 What was corrected against the notebooks of 2024 is listed on the page named above.
-Run "python gpu_chip_heat_fem.py" for the opening case and "python gpu_chip_heat_fem.py --check"
+Run "python gpu-chip-heat-fem.py" for the opening case and "python gpu-chip-heat-fem.py --check"
 for the comparison with exact solutions and with the NAFEMS benchmarks T3 and T4.
 Needs numpy and scipy.
 """

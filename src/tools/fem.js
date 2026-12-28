@@ -40,6 +40,17 @@ export function nodal(m, value) {
   }
   return out;
 }
+// The same by cells: a quarter of every cell goes to each of its four corners (the trapezoidal rule on the cell). The thirds of
+// the triangles give a node on eight triangles twice the share of a node on four; the quarters give every inner node the same
+// share, so a field that does not depend on x stays so at every time step.
+export function quarters(m, value) {
+  const out = new Float64Array(m.n), quarter = m.hx * m.hy / 4, w = m.nx + 1;
+  for (let j = 0; j < m.ny; j++) for (let i = 0; i < m.nx; i++) {
+    const v = each(value, j * m.nx + i) * quarter, k = j * w + i;
+    if (v) { out[k] += v; out[k + 1] += v; out[k + w] += v; out[k + w + 1] += v; }
+  }
+  return out;
+}
 // the nodes of a side, from its start to its end
 export function side(m, name) {
   const {nx, ny} = m, along = name === "bottom" || name === "top";

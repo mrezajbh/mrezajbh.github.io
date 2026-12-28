@@ -151,5 +151,12 @@
   "checked": "Checked against the exact series at 5,329 nodes and against the NAFEMS benchmarks T3 and T4",
   "chart": "Temperature of the die",
   "alt": "Temperature of the die: a chart of the tool “Heat in a GPU chip”"
+ },
+ "tool-co2-ionic-liquid.html": {
+  "picture": "tool-co2-ionic-liquid.jpg",
+  "title": "CO₂ into an ionic liquid",
+  "checked": "Checked against the exact series of Crank at 5,329 nodes",
+  "chart": "Saturation of the liquid with CO₂",
+  "alt": "Saturation of the liquid with CO₂: a chart of the tool “CO₂ into an ionic liquid”"
  }
 }

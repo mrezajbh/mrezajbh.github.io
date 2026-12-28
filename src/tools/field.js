@@ -26,7 +26,9 @@ export function ramp(dark) {
 }
 
 /* box: an empty element. o: {label, cols, rows, ratio: width over height, tip(zone): HTML of the note for a zone, toggle(zone) or null, keys: text for screen readers}.
-   Returns draw({nx, ny, u, lo, hi, on: marks of the zones or null, cut: height of a line as a share from the lower edge or null, ends: [text, text]}). */
+   Returns draw({nx, ny, u, lo, hi, on: marks of the zones or null, cut: height of a line as a share from the lower edge or null,
+   cutx: place of an upright line as a share from the left edge or null, lid: for every column 1 if the upper edge is open there
+   and 0 if it is covered (a bar is drawn over the covered parts) or null, ends: [text, text]}). */
 export function fieldMap(box, o) {
   box.innerHTML = `<div class="hm" style="aspect-ratio:${o.ratio}"><canvas aria-hidden="true"></canvas><svg class="hm-s" viewBox="0 0 ${1000 * o.ratio} 1000" preserveAspectRatio="none" tabindex="0" role="group"></svg><div class="b-tt" hidden></div></div>
 <div class="hm-leg" dir="ltr" aria-hidden="true"><span></span><i></i><span></span></div><p class="vh" aria-live="polite"></p>`;
@@ -59,8 +61,11 @@ export function fieldMap(box, o) {
     const dots = S("g", {class: "on"});
     if (F.on) for (let z = 0; z < o.cols * o.rows; z++) if (F.on[z]) dots.append(S("circle", {cx: (z % o.cols + 0.5) * cw, cy: (o.rows - 1 - Math.floor(z / o.cols) + 0.5) * ch, r: 16}));
     const cut = F.cut == null ? "" : S("line", {class: "cut", x1: 0, x2: W, y1: 1000 * (1 - F.cut), y2: 1000 * (1 - F.cut)});
+    const cutx = F.cutx == null ? "" : S("line", {class: "cut", x1: W * F.cutx, x2: W * F.cutx, y1: 0, y2: 1000});
+    const lid = S("g", {class: "lid"});
+    if (F.lid) for (let c = 0; c < o.cols; c++) if (!F.lid[c]) lid.append(S("rect", {x: c * cw, y: 0, width: cw, height: 30}));
     const at = hot == null ? "" : S("rect", {class: "at", x: (hot % o.cols) * cw, y: (o.rows - 1 - Math.floor(hot / o.cols)) * ch, width: cw, height: ch});
-    svg.replaceChildren(g, dots, cut, at);
+    svg.replaceChildren(g, dots, cut, cutx, lid, at);
   }
   const off = () => { hot = null; tt.hidden = true; marks(); };
   function point(z, say) {

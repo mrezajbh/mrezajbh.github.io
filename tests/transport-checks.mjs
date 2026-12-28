@@ -1,10 +1,12 @@
-// The checks of the two transport tools: heat in a GPU chip (src/tools/chip.js) and, with the same finite elements (src/tools/fem.js),
-// the benchmarks T3 and T4 of NAFEMS. Each check compares the model with something outside it: an exact solution, a published
-// target or my Python code of the same model (assets/code/gpu-chip-heat-fem.py, numbers in tests/data/chip-python.json).
+// The checks of the two transport tools: heat in a GPU chip (src/tools/chip.js), CO₂ into an ionic liquid (src/tools/absorb.js)
+// and, with the same finite elements (src/tools/fem.js), the benchmarks T3 and T4 of NAFEMS. Each check compares the model with
+// something outside it: an exact solution, a published target or my Python code of the same model (assets/code/gpu-chip-heat-fem.py
+// and co2-ionic-liquid-fem.py, numbers in tests/data/chip-python.json and absorb-python.json).
 import fs from "node:fs";
 import {fileURLToPath} from "node:url";
 import {mesh, stiffness, nodal, side, exchange, solver, stepper} from "../src/tools/fem.js";
 import {A100, COLS, ROWS, BLOCKS, pattern, plate, powerMap, load, steady, dieMean, series} from "../src/tools/chip.js";
+import {PARTS, NOTEBOOK, STEPS, pattern as open, layer, surface, absorb, saturation, inflow, roots, sheet, uptake, uptakeFree} from "../src/tools/absorb.js";
 
 const json = f => JSON.parse(fs.readFileSync(fileURLToPath(new URL(f, import.meta.url)), "utf8"));
 const sci = v => { if (v === 0) return "0"; const e = Math.floor(Math.log10(v)), m = (v / 10 ** e).toFixed(1); return e > -4 ? String(+v.toPrecision(2)) : `${m} · 10^${e}`; };
@@ -81,5 +83,61 @@ export function chipChecks() {
       value: Math.abs(t3 - 36.6), limit: 0.1, result: `${t3.toFixed(2)} °C with 40 cells and steps of 1/16 s; separation of variables gives ${t3x.toFixed(2)} °C`, extra: {t3, exact: t3x}},
     {id: "python", what: "The version in the browser", against: `my Python code of the same model (${ref.program.replace("gpu-chip-heat-fem.py with ", "")}, SciPy): the opening case, its warming, the hard case and both benchmarks`, href: "assets/code/gpu-chip-heat-fem.py",
       value: py, limit: 1e-8, result: `largest difference ${sci(py)} K`},
+  ];
+}
+
+// ---- CO₂ into an ionic liquid ----
+export function absorbChecks() {
+  const ref = json("./data/absorb-python.json"), rnd = random(43), L = layer(NOTEBOOK), dt = NOTEBOOK.time / STEPS, fo = t => L.D * t / L.side ** 2, w = L.m.nx + 1;
+  const s = Array.from({length: L.m.ny + 1}, (_, j) => j / L.m.ny), pc = (x, n = 2) => (100 * x).toFixed(n);
+  const march = (S, keepAt = []) => { const step = absorb(L, S, dt), kept = {}; let u = new Float64Array(L.m.n); for (let n = 1; n <= STEPS; n++) { u = step(u); if (keepAt.includes(n)) kept[n] = Float64Array.from(u); } return {u, kept}; };
+  // 1. the whole surface open: the field depends on the depth alone and has the exact series
+  const at = [60, 150, 300, 600], whole = march(surface(L, open("all")), [1, 10, ...at]);
+  const apart = n => { const ex = sheet(L.biot, fo(n * dt), s); return whole.kept[n].reduce((e, x, k) => Math.max(e, Math.abs(x - ex[Math.floor(k / w)])), 0); };
+  const errs = at.map(apart), early = [apart(1), apart(10)];     // the gas arrives all at once, so the first time steps are the least exact
+  const meanEnd = saturation(L, whole.u), exactEnd = uptake(L.biot, fo(NOTEBOOK.time));
+  // 2. surface and right wall open: the exact field is a product of two series
+  const both = march(surface(L, open("all"), L.k / 4)).u, ey = sheet(L.biot, fo(NOTEBOOK.time), s), ex = sheet(L.biot / 4, fo(NOTEBOOK.time), s);
+  const product = both.reduce((e, x, k) => Math.max(e, Math.abs(x - (1 - (1 - ey[Math.floor(k / w)]) * (1 - ex[k % w])))), 0);
+  // 3. the roots and the series themselves
+  let rootErr = 0; for (const b of [0.01, 0.1, 1, L.biot, 100, 1e4]) for (const r of roots(b, 400)) rootErr = Math.max(rootErr, Math.abs(r * Math.sin(r) - b * Math.cos(r)) / Math.hypot(r, b));
+  let sum = 0; for (const r of roots(L.biot, 20000)) sum += 2 * Math.sin(r) ** 2 / (r * (r + Math.sin(r) * Math.cos(r)));
+  let free = 0; for (const f of [0.001, 0.01, 0.05, 0.2, 0.5, 1, 2]) free = Math.max(free, Math.abs(uptake(1e9, f) - uptakeFree(f)));
+  // 4. random liquids with random open parts: the balance of CO₂, the range of the saturation, no fall in time
+  let balance = 0, range = 0, fall = 0, n = 0;
+  for (; n < 60; n++) {
+    const Lr = layer({D: 10 ** (-1.3 + 1.9 * rnd()), k: 10 ** (-1 + 4 * rnd()), side: 10 ** (-1 + 1.3 * rnd())}, 3), parts = Uint8Array.from({length: PARTS}, () => (rnd() < 0.5 ? 1 : 0));
+    if (!parts.some(x => x)) parts[Math.floor(PARTS * rnd())] = 1;
+    const S = surface(Lr, parts), d = Lr.time * 10 ** (-2 + 2.5 * rnd()) / 60, step = absorb(Lr, S, d);
+    let u = new Float64Array(Lr.m.n), entered = 0, held = 0;
+    for (let k = 0; k < 60; k++) { const next = step(u); entered += d * inflow(S, next); for (let i = 0; i < u.length; i++) { range = Math.max(range, -next[i], next[i] - 1); fall = Math.max(fall, u[i] - next[i]); } u = next; }
+    for (let i = 0; i < u.length; i++) held += Lr.capacity[i] * u[i];
+    balance = Math.max(balance, Math.abs(entered / held - 1));
+  }
+  // 5. the mirror image
+  const Lm = layer(NOTEBOOK, 3), wm = Lm.m.nx + 1, run = parts => { const step = absorb(Lm, surface(Lm, parts), NOTEBOOK.time / 120); let u = new Float64Array(Lm.m.n); for (let k = 0; k < 120; k++) u = step(u); return u; };
+  const a = run(open("left")), b = run(Uint8Array.from({length: PARTS}, (_, p) => (p >= PARTS / 2 ? 1 : 0))), mirror = a.reduce((e, x, k) => Math.max(e, Math.abs(x - b[Math.floor(k / wm) * wm + Lm.m.nx - k % wm])), 0);
+  // 6. the Python code of the same model
+  const first = march(surface(L, open("middle")), [STEPS / 2]);
+  const py = Math.max(worst(ref.nodes.map(i => first.u[i]), ref.opening), worst(ref.nodes.map(i => first.kept[STEPS / 2][i]), ref.half), worst(ref.nodes.map(i => whole.u[i]), ref.all),
+    worst(Array.from(roots(L.biot, 8)), ref.roots), ...ref.uptake.map(([f, x]) => Math.abs(uptake(L.biot, f) - x)), Math.abs(product - ref.product));
+  return [
+    {id: "sheet", what: `Saturation with the whole surface open, at all ${L.m.n.toLocaleString("en-US")} nodes, with the values of the opening case`, against: "the exact series of Crank for a layer with a resistance at its surface (section 4.3.6), with 400 terms, after 6, 15, 30 and 60 s",
+      value: Math.max(...errs), limit: 0.005, result: `largest difference ${pc(Math.max(...errs))}% of the equilibrium, after 6 s; ${pc(errs[3])}% after 60 s. Earlier it is larger: ${pc(early[0], 1)}% after the first of the ${STEPS} time steps of the page and ${pc(early[1])}% after 1 s`, extra: {errors: errs, nodes: L.m.n, first: early[0], tenth: early[1]}},
+    {id: "uptake", what: "Mean saturation of the same layer after 60 s", against: "the uptake by the same exact series", value: Math.abs(meanEnd - exactEnd), limit: 0.003,
+      result: `${pc(meanEnd)}% against ${pc(exactEnd)}%`, extra: {fem: meanEnd, exact: exactEnd}},
+    {id: "product", what: "Surface and right wall open at once, the wall with a quarter of the mass transfer coefficient", against: "the product of two exact series, one over the depth and one over the width, at all nodes after 60 s",
+      value: product, limit: 0.005, result: `largest difference ${pc(product)}% of the equilibrium`},
+    {id: "roots", what: "The first 400 roots of β tan β = Bi, for Biot numbers from 0.01 to 10,000", against: "the equation itself: how far each root is from fulfilling it, as an angle",
+      value: rootErr, limit: 1e-12, result: `at most ${sci(rootErr)} rad; the coefficients of the uptake add up to 1 to within ${sci(Math.abs(sum - 1))}`, extra: {sum: sum - 1}},
+    {id: "free", what: "The exact series for a Biot number of one billion", against: "the series of Crank for a sheet whose surface is at equilibrium from the start (equation 4.18), at seven times",
+      value: free, limit: 1e-8, result: `largest difference ${sci(free)} of the equilibrium`},
+    {id: "balance", what: "CO₂ in the liquid at the end", against: `the CO₂ that crossed the surface, added up over the time steps, in ${n} random liquids with random open parts`, value: balance, limit: 1e-9,
+      result: `largest difference ${sci(balance)} of the amount`},
+    {id: "bounds", what: "Every value of the saturation at every time step", against: "the range that the equation allows: not below the empty liquid, not above the equilibrium, and never falling; the same random liquids", value: Math.max(range, fall), limit: 1e-12,
+      result: Math.max(range, fall) <= 0 ? "never outside this range, never falling" : `outside by at most ${sci(Math.max(range, fall))}`},
+    {id: "mirror", what: "The left half of the surface open", against: "the mirror image of the field with the right half open", value: mirror, limit: 1e-12, result: `largest difference ${sci(mirror)} of the equilibrium`},
+    {id: "python", what: "The version in the browser", against: `my Python code of the same model (${ref.program.replace("co2-ionic-liquid-fem.py with ", "")}, SciPy): the opening case after 30 and 60 s, the whole surface open, the roots and the uptake`, href: "assets/code/co2-ionic-liquid-fem.py",
+      value: py, limit: 1e-9, result: `largest difference ${sci(py)} of the equilibrium`},
   ];
 }
