@@ -929,3 +929,8 @@ ar: Q02، منفذان 6 OD
 en: groundable
 da: kan jordes
 ar: قابل للتأريض
+
+in: apart-data.js
+en: groundable
+da: kan jordes
+ar: قابل للتأريض

@@ -124,7 +124,7 @@ export function translate(src, name, o) {
 /** A copy of a data file in which every text that the memory knows is translated. */
 export function data(src, lang, M, where = "") {
   const da = lang === "da"; const go = v => {
-    if (Array.isArray(v)) return v.map(go); if (v && typeof v === "object") { const r = {}; for (const k in v) r[k] = go(v[k]); return r; } if (typeof v !== "string" || !letters(v)) return v;
+    if (Array.isArray(v)) return v.map(go); if (v && typeof v === "object") { const r = {}; for (const k in v) r[k] = go(v[k]); return r; } if (typeof v !== "string" || !letters(v) || /^[a-z][a-z0-9_-]*$/.test(v)) return v;   // one small word is a name for the program
     if (/<[a-z]/.test(v)) { let s = v; for (const p of [...pieces(v).map(p => ({...p, body: 1})), ...words(v)].sort((x, y) => y.a - x.a)) { const t = look(M, lang, p.key, where); if (t != null) s = s.slice(0, p.a) + fill(da ? danish(t) : t, p, !p.body) + s.slice(p.b); } return s; }
     const t = look(M, lang, v, where); return t == null ? v : da ? danish(t) : t; };
   return JSON.stringify(go(JSON.parse(src)));

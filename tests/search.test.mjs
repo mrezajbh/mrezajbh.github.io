@@ -132,7 +132,7 @@ test("search: Danish and Arabic words", () => {
   const top = (lang, q, n = 3) => find(prepare(JSON.parse(read(`${lang}/assets/data/search.json`))), q).results.slice(0, n).map(r => r.url.split("#")[0]);
   assert.ok(top("da", "brændselscelle", 6).includes("project-pem-fuel-cell-model.html"));
   assert.ok(top("da", "neutronbilleder").includes("project-neutron-imaging-psi.html"));
-  assert.ok(top("ar", "ميثانول").includes("project-plasma-co2-methanol.html"));
-  assert.ok(top("ar", "الميثانول").includes("project-plasma-co2-methanol.html"));
+  assert.ok(top("ar", "ميثانول", 6).includes("project-plasma-co2-methanol.html"));               // behind the three tools on methanol, as in English
+  assert.ok(top("ar", "الميثانول", 6).includes("project-plasma-co2-methanol.html"));
   assert.ok(top("ar", "methanol", 40).includes("project-plasma-co2-methanol.html"), "the English title is searched too");
 });

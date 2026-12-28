@@ -11,7 +11,7 @@ const UNIT = {wind: "MW", pv: "MW", electrolyzer: "MW", battery: "MWh", h2tank: 
 const ORDER = Object.keys(NAME), COLOUR = Object.fromEntries(ORDER.map((k, i) => [k, `var(--s${i + 1})`]));
 // where the electricity of the year goes; the order keeps colours apart that are hard to tell apart side by side
 export const USE = [["electrolyzer", "Electrolyzers", COLOUR.electrolyzer], ["plasma", "Plasma units", COLOUR.plasma], ["synthesis", "Synthesis and compression", COLOUR.synthesis], ["unused", "Not used", "var(--axis)"]];
-const date = d => dayName(d, 2018), plural = (n, word) => `${fix(n)} ${word}${n === 1 ? "" : "s"}`, cap = t => t[0].toUpperCase() + t.slice(1), BLUE = "var(--s1)";
+const date = d => dayName(d, 2018), nDays = n => (n === 1 ? "1 day" : `${fix(n)} days`), nPeriods = n => (n === 1 ? "1 period" : `${fix(n)} periods`), cap = t => t[0].toUpperCase() + t.slice(1), BLUE = "var(--s1)";
 
 export async function mount(el) {
   let A;
@@ -53,7 +53,7 @@ export async function mount(el) {
   let Y = null;
 
   function figures() {
-    const r = run(), d = days[at], power = r.wind + r.sun, mine = set === own, when = `${which(set)}, ${plural(d, "day")} below full output`;
+    const r = run(), d = days[at], power = r.wind + r.sun, mine = set === own, when = `${which(set)}, ${nDays(d)} below full output`;
     setSlider(iE, `${pct(set)}<small> · ${mwh(set)} MWh per t of CO</small>`);
     setSlider(iD, `${d}<small> ${d === 1 ? "day" : "days"} · ${fix(24 * d)} hours</small>`);
     $("wi").hidden = mine;
@@ -64,10 +64,10 @@ export async function mount(el) {
     $("n1").textContent = when;
     $("size").innerHTML = tiles([
       ...ORDER.map(k => [NAME[k], fix(r.sizes[ix[k]], r.sizes[ix[k]] < 100 ? 1 : 0), UNIT[k], k === "synthesis" ? "set by the full output" : r.lowest.includes(ix[k]) ? "lowest size allowed" : ""]),
-      ["Hours below full output", fix(r.below), "", r.below ? `of ${fix(r.allowed)} allowed, in ${plural(r.periods, "period")}` : ""], ["Power not used", fix(100 * r.use.unused / power, 1), "%", `of ${sig(power / 1000, 3)} TWh from wind and sun`]]);
-    $("n6").textContent = `${plural(d, "day")} below full output, in EUR per tonne. Each dot is one run of the program; the line only joins them.`;
+      ["Hours below full output", fix(r.below), "", r.below ? `of ${fix(r.allowed)} allowed, in ${nPeriods(r.periods)}` : ""], ["Power not used", fix(100 * r.use.unused / power, 1), "%", `of ${sig(power / 1000, 3)} TWh from wind and sun`]]);
+    $("n6").textContent = `${nDays(d)} below full output, in EUR per tonne. Each dot is one run of the program; the line only joins them.`;
     $("lg0").innerHTML = `<li><i class="ap" style="--spot:${BLUE}"></i>My model, ${pct(own)}</li><li><i class="ap h" style="--spot:${BLUE}"></i>What-if</li>`;
-    $("t0").innerHTML = table(`Cost of methanol per tonne and the sizes of the plant for every setting of the plasma units, with ${plural(d, "day")} below full output`,
+    $("t0").innerHTML = table(`Cost of methanol per tonne and the sizes of the plant for every setting of the plasma units, with ${nDays(d)} below full output`,
       ["Energy efficiency of the plasma units", "Electricity (MWh per tonne of CO)", "Cost (EUR per tonne)", "No plant can cost less than", ...sizeHead, "Investment (million EUR)"],
       sets.map(s => { const x = run(s); return [`${pct(s)}${s === own ? ", my model" : ""}`, mwh(s), fix(x.cost, 1), fix(x.bound, 1), ...sizes(x), fix(x.capex)]; }));
     const worst = Math.max(...days.map((_, i) => gap(run(set, i))));
@@ -101,7 +101,7 @@ export async function mount(el) {
   const chart1 = ({small}) => {
     const runs = days.map((_, i) => run(set, i));
     return {H: small ? 300 : 330, left: small ? 48 : 56, X: {min: 0, max: 90, ticks: [0, 15, 30, 45, 60, 75, 90], name: "Days below full output", show: v => fix(v)}, Y: axis(Math.min(...runs.map(r => r.bound)), Math.max(...runs.map(r => r.cost))),
-      now: days[at], xs: days, head: i => `${plural(days[i], "day")} below full output`,
+      now: days[at], xs: days, head: i => `${nDays(days[i])} below full output`,
       series: [{name: "Cost of the plant found", c: BLUE, d: runs.map((r, i) => [days[i], r.cost])}], dots: runs.map((r, i) => [days[i], r.cost, BLUE, set !== own]), at: i => rows(runs[i])};
   };
   const draw1 = chart($("c1"), "Line chart: cost of methanol per tonne against the days below full output", chart1, x => { at = days.indexOf(x); iD.value = at; update(); });
@@ -125,7 +125,7 @@ export async function mount(el) {
   async function showYear() {
     const s = set, d = days[at]; $("n4").textContent = "loading";
     try { const y = await year(s, d); if (s !== set || d !== days[at]) return; Y = y; } catch { $("n4").textContent = "the year of this run could not be loaded"; return; }
-    $("n4").textContent = `${cap(which(s))}, ${plural(d, "day")} below full output, weather of 2018. Tanks: from the lowest to the highest level of each day.`;
+    $("n4").textContent = `${cap(which(s))}, ${nDays(d)} below full output, weather of 2018. Tanks: from the lowest to the highest level of each day.`;
     $("lg2").innerHTML = `<li><i style="--c:var(--s1)"></i>Wind</li><li><i style="--c:var(--s2)"></i>Sun</li><li><i style="--c:var(--ink)"></i>Used by the plant</li>`;
     drawYear();
     const sum = (a, m) => a.slice(START[m], START[m + 1]).reduce((t, v) => t + v, 0), all = a => a.reduce((t, v) => t + v, 0), cols = ["wind", "sun", "plasma", "electrolyzer", "unused"];

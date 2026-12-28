@@ -1,0 +1,546 @@
+en: Key papers and data on plasma, hydrogen and CO2 · Mohammadreza Jahanbakhsh
+da: Nøgleartikler og data om plasma, brint og CO2 · Mohammadreza Jahanbakhsh
+ar: أوراق أساسية وبيانات عن البلازما والهيدروجين وCO2 · Mohammadreza Jahanbakhsh
+
+en: The key papers and open datasets on the subjects of my projects, with 2,100 published results and a year of Danish wind and solar power to explore.
+da: Nøgleartiklerne og de åbne datasæt om emnerne i mine projekter, med 2,100 offentliggjorte resultater og et år med dansk vind- og solkraft at udforske.
+ar: الأوراق الأساسية ومجموعات البيانات المفتوحة في موضوعات مشاريعي، مع 2,100 نتيجة منشورة وسنة من طاقة الرياح والشمس في الدنمارك للاستكشاف.
+
+en: CO2 plasma results
+da: CO2-plasmaresultater
+ar: نتائج بلازما CO2
+
+en: methanol catalyst results
+da: resultater for methanolkatalysatorer
+ar: نتائج محفّزات الميثانول
+
+en: hours of wind and solar power
+da: timer med vind- og solkraft
+ar: ساعة من طاقة الرياح والشمس
+
+en: Each mark is one published result: how much of the CO2 was converted, and with which energy efficiency. A sloped line joins results with the same energy input per CO2 molecule. Choose a plasma type, or point at a mark to read it.<1> Under the figure you can add a result of your own and see where it stands.</1>
+da: Hvert mærke er ét offentliggjort resultat: hvor meget af CO2'en der blev omsat, og med hvilken energieffektivitet. En skrå linje forbinder resultater med samme energitilførsel pr. CO2-molekyle. Vælg en plasmatype, eller peg på et mærke for at læse det.<1> Under figuren kan du tilføje dit eget resultat og se, hvor det ligger.</1>
+ar: كل علامة نتيجة منشورة واحدة: كم من CO2 تحوّل، وبأي كفاءة طاقة. ويصل خط مائل بين النتائج ذات الطاقة المُدخلة نفسها لكل جزيء CO2. اختر نوع بلازما، أو أشر إلى علامة لتقرأها.<1> وتحت الشكل يمكنك إضافة نتيجة لك لترى أين تقع.</1>
+
+en: Where the results come from
+da: Hvor resultaterne kommer fra
+ar: من أين تأتي النتائج
+
+en: The marks are the points of figure 7b in <1>Salden et al. (2023)</1>, read from the figure: 1,329 of its 1,431 points lie inside the axes. They come from the open <2>PIONEER database</2>, which held data of 193 papers in {d1}. Licence: CC BY 4.0.
+da: Mærkerne er punkterne i figur 7b hos <1>Salden m.fl. (2023)</1>, aflæst fra figuren: 1,329 af dens 1,431 punkter ligger inden for akserne. De kommer fra den åbne <2>PIONEER-database</2>, som rummede data fra 193 artikler i {d1}. Licens: CC BY 4.0.
+ar: العلامات هي نقاط الشكل 7b في <1>Salden وآخرون (2023)</1>، مقروءة من الشكل: تقع 1,329 من نقاطه وعددها 1,431 داخل المحورين. وهي من <2>قاعدة بيانات PIONEER</2> المفتوحة، التي كانت تضم بيانات 193 ورقة في {d1}. الرخصة: CC BY 4.0.
+
+en: How the efficiency is defined
+da: Hvordan effektiviteten er defineret
+ar: كيف تُعرَّف الكفاءة
+
+en: The database compares the energy input with the enthalpy of CO2 splitting (283 kJ/mol, or 2.93 eV per molecule) for every reaction: splitting, methanation, dry reforming and others. A value can differ from the one printed in its paper. The authors call the plot more referential than an exact measure. A result that you add follows the same rule: its energy efficiency is its conversion times 2.93 eV, divided by the energy input per CO2 molecule.
+da: Databasen sammenligner energitilførslen med entalpien for spaltning af CO2 (283 kJ/mol eller 2.93 eV pr. molekyle) for enhver reaktion: spaltning, methanisering, tørreformering og andre. En værdi kan afvige fra den, der er trykt i artiklen. Forfatterne kalder diagrammet mere vejledende end et nøjagtigt mål. Et resultat, som du tilføjer, følger samme regel: dets energieffektivitet er dets omsætning gange 2.93 eV, divideret med energitilførslen pr. CO2-molekyle.
+ar: تقارن قاعدة البيانات الطاقة المُدخلة بإنثالبي تفكيك CO2 (283 kJ/mol، أو 2.93 eV لكل جزيء) لكل تفاعل: التفكيك والمَيثنة وإعادة التشكيل الجاف وغيرها. وقد تختلف قيمة عن القيمة المطبوعة في ورقتها. ويصف المؤلفون المخطط بأنه مرجعي أكثر منه قياسًا دقيقًا. والنتيجة التي تضيفها تتبع القاعدة نفسها: كفاءة طاقتها هي تحويلها مضروبًا في 2.93 eV ومقسومًا على الطاقة المُدخلة لكل جزيء CO2.
+
+en: What to keep in mind
+da: Hvad man skal huske på
+ar: ما ينبغي تذكّره
+
+en: The high values of dielectric barrier discharges belong to CO2 methanation with catalysts. The thermal line is the equilibrium of pure CO2 at 1 bar from the <1>microwave calculator</1> of this site. The target of 60% is the one named by <2>Snoeckx and Bogaerts (2017)</2>.
+da: De høje værdier for dielektriske barriereudladninger hører til methanisering af CO2 med katalysatorer. Den termiske linje er ligevægten for ren CO2 ved 1 bar fra <1>mikrobølgeberegneren</1> på dette websted. Målet på 60% er det, som <2>Snoeckx og Bogaerts (2017)</2> nævner.
+ar: القيم العالية للتفريغ بحاجز عازل تعود إلى مَيثنة CO2 بالمحفّزات. والخط الحراري هو اتزان CO2 النقي عند 1 bar من <1>حاسبة الميكروويف</1> في هذا الموقع. وهدف 60% هو الذي ذكره <2>Snoeckx وBogaerts (2017)</2>.
+
+en: Numbers by plasma type
+da: Tal efter plasmatype
+ar: الأرقام حسب نوع البلازما
+
+en: Published results by plasma type
+da: Offentliggjorte resultater efter plasmatype
+ar: النتائج المنشورة حسب نوع البلازما
+
+en: Conversion, median
+da: Omsætning, median
+ar: التحويل، الوسيط
+
+en: Conversion, highest
+da: Omsætning, højeste
+ar: التحويل، الأعلى
+
+en: Efficiency, median
+da: Effektivitet, median
+ar: الكفاءة، الوسيط
+
+en: Efficiency, highest
+da: Effektivitet, højeste
+ar: الكفاءة، الأعلى
+
+en: All 1,329 results as a table (CSV)
+da: Alle 1,329 resultater som tabel (CSV)
+ar: كل النتائج وعددها 1,329 جدولًا (CSV)
+
+en: Each mark is one published test of a catalyst: its temperature, and how much of the CO2 became methanol. The lines give the highest yield at equilibrium. Choose a type of catalyst or a pressure, or select a mark to open its paper.<1> Under the figure you can add a result of your own; it gets the limit for its own conditions.</1>
+da: Hvert mærke er ét offentliggjort forsøg med en katalysator: dens temperatur, og hvor meget af CO2'en der blev til methanol. Linjerne viser det højeste udbytte ved ligevægt. Vælg en type katalysator eller et tryk, eller vælg et mærke for at åbne dets artikel.<1> Under figuren kan du tilføje dit eget resultat; det får grænsen for sine egne betingelser.</1>
+ar: كل علامة تجربة منشورة واحدة لمحفّز: درجة حرارته، وكم من CO2 صار ميثانولًا. وتعطي الخطوط أعلى مردود عند الاتزان. اختر نوع محفّز أو ضغطًا، أو اختر علامة لتفتح ورقتها.<1> وتحت الشكل يمكنك إضافة نتيجة لك؛ وتُعطى الحدّ الخاص بشروطها.</1>
+
+en: The marks come from 47 papers, collected in the open dataset <1>TheMeCat</1> by <2>Toldy et al. (2026)</2>. Licence of the data: CC BY 4.0. Every mark names its paper.
+da: Mærkerne kommer fra 47 artikler, samlet i det åbne datasæt <1>TheMeCat</1> af <2>Toldy m.fl. (2026)</2>. Dataenes licens: CC BY 4.0. Hvert mærke nævner sin artikel.
+ar: العلامات من 47 ورقة، جُمعت في مجموعة البيانات المفتوحة <1>TheMeCat</1> من <2>Toldy وآخرون (2026)</2>. رخصة البيانات: CC BY 4.0. وتسمّي كل علامة ورقتها.
+
+en: How the limit is computed
+da: Hvordan grænsen beregnes
+ar: كيف يُحسب الحد
+
+en: The lines hold for CO2 + 3 H2 ⇌ CH₃OH + H2O alone, for ideal gases, 3 H2 per CO2 and the NASA polynomials of <1>McBride, Gordon and Reno (NASA TM-4513, 1993)</1>, as distributed with <2>Cantera</2>; carbon monoxide as a further product is not included. At 250 °C and 70 bar this gives 26.6%. <3>Cui and Kær (2019)</3> found 26% with a real-gas equation. A result that you add gets the limit for its own temperature, pressure and gas mixture from the same polynomials. A <4>public test</4> compares this limit with the equilibrium solver of Cantera 3.2.0 in 756 states: largest difference 2.4 · 10<5>−14</5> mol of methanol per mol of CO2 fed.
+da: Linjerne gælder for CO2 + 3 H2 ⇌ CH₃OH + H2O alene, for ideelle gasser, 3 H2 pr. CO2 og NASA-polynomierne fra <1>McBride, Gordon og Reno (NASA TM-4513, 1993)</1>, som de distribueres med <2>Cantera</2>; kulilte som yderligere produkt er ikke medregnet. Ved 250 °C og 70 bar giver det 26.6%. <3>Cui og Kær (2019)</3> fandt 26% med en ligning for virkelige gasser. Et resultat, som du tilføjer, får grænsen for sin egen temperatur, sit eget tryk og sin egen gasblanding fra de samme polynomier. En <4>offentlig test</4> sammenligner denne grænse med ligevægtsløseren i Cantera 3.2.0 i 756 tilstande: største forskel 2.4 · 10<5>−14</5> mol methanol pr. mol tilført CO2.
+ar: تصحّ الخطوط للتفاعل CO2 + 3 H2 ⇌ CH₃OH + H2O وحده، لغازات مثالية و3 H2 لكل CO2 وكثيرات حدود NASA من <1>McBride وGordon وReno (NASA TM-4513, 1993)</1>، كما تُوزَّع مع <2>Cantera</2>؛ ولا يدخل أول أكسيد الكربون بوصفه ناتجًا آخر. وعند 250 °C و70 bar يعطي ذلك 26.6%. ووجد <3>Cui وKær (2019)</3> 26% بمعادلة غاز حقيقي. والنتيجة التي تضيفها تُعطى الحدّ الخاص بدرجة حرارتها وضغطها وخليط غازها من كثيرات الحدود نفسها. ويقارن <4>اختبار عام</4> هذا الحد بحلّال الاتزان في Cantera 3.2.0 في 756 حالة: أكبر فرق 2.4 · 10<5>−14</5> mol من الميثانول لكل mol من CO2 المغذّى.
+
+en: What was left out
+da: Hvad der er udeladt
+ar: ما الذي تُرك
+
+en: Of the 821 rows of the dataset, 47 lie above this limit at their own temperature, pressure and gas mixture, one has a yield that is not its conversion times its selectivity, and two lack a value. They are not shown. The table file gives the limit for each result.
+da: Af datasættets 821 rækker ligger 47 over denne grænse ved deres egen temperatur, deres eget tryk og deres egen gasblanding, én har et udbytte, der ikke er dens omsætning gange dens selektivitet, og to mangler en værdi. De vises ikke. Tabelfilen giver grænsen for hvert resultat.
+ar: من صفوف مجموعة البيانات وعددها 821، يقع 47 فوق هذا الحد عند درجة حرارتها وضغطها وخليط غازها، ولصف واحد مردود لا يساوي تحويله مضروبًا في انتقائيته، وينقص صفين قيمة. وهي لا تُعرض. ويعطي ملف الجدول الحد لكل نتيجة.
+
+en: Numbers by catalyst, and the 47 papers
+da: Tal efter katalysator og de 47 artikler
+ar: الأرقام حسب المحفّز، والأوراق وعددها 47
+
+en: Published results by active component of the catalyst
+da: Offentliggjorte resultater efter katalysatorens aktive komponent
+ar: النتائج المنشورة حسب المكوّن الفعّال للمحفّز
+
+en: Yield, median
+da: Udbytte, median
+ar: المردود، الوسيط
+
+en: Yield, highest
+da: Udbytte, højeste
+ar: المردود، الأعلى
+
+en: Conditions of the highest yield
+da: Betingelser for det højeste udbytte
+ar: شروط أعلى مردود
+
+en: Paper
+da: Artikel
+ar: الورقة
+
+en: Copper
+da: Kobber
+ar: النحاس
+
+en: 250 °C, 50 bar, 3 H2 per CO2
+da: 250 °C, 50 bar, 3 H2 pr. CO2
+ar: 250 °C، 50 bar، 3 H2 لكل CO2
+
+en: Yang et al. 2006
+da: Yang m.fl. 2006
+ar: Yang وآخرون 2006
+
+en: Indium oxide
+da: Indiumoxid
+ar: أكسيد الإنديوم
+
+en: 300 °C, 30 bar, 3 H2 per CO2
+da: 300 °C, 30 bar, 3 H2 pr. CO2
+ar: 300 °C، 30 bar، 3 H2 لكل CO2
+
+en: Sharma et al. 2023
+da: Sharma m.fl. 2023
+ar: Sharma وآخرون 2023
+
+en: Palladium
+da: Palladium
+ar: البلاديوم
+
+en: 300 °C, 50 bar, 4 H2 per CO2
+da: 300 °C, 50 bar, 4 H2 pr. CO2
+ar: 300 °C، 50 bar، 4 H2 لكل CO2
+
+en: Rui et al. 2017
+da: Rui m.fl. 2017
+ar: Rui وآخرون 2017
+
+en: 250 °C, 40 bar, 10 H2 per CO2
+da: 250 °C, 40 bar, 10 H2 pr. CO2
+ar: 250 °C، 40 bar، 10 H2 لكل CO2
+
+en: Meng et al. 2024
+da: Meng m.fl. 2024
+ar: Meng وآخرون 2024
+
+en: Papers with their number of results. <1>All 771 results as a table (CSV)</1>
+da: Artikler med deres antal resultater. <1>Alle 771 resultater som tabel (CSV)</1>
+ar: الأوراق مع عدد نتائجها. <1>كل النتائج وعددها 771 جدولًا (CSV)</1>
+
+en: Arena et al. 2007
+da: Arena m.fl. 2007
+ar: Arena وآخرون 2007
+
+en: Journal of Catalysis
+da: =
+ar: =
+
+en: Bahruji et al. 2016
+da: Bahruji m.fl. 2016
+ar: Bahruji وآخرون 2016
+
+en: Bansode et al. 2013
+da: Bansode m.fl. 2013
+ar: Bansode وآخرون 2013
+
+en: Catal. Sci. Technol.
+da: =
+ar: =
+
+en: Chen et al. 2019
+da: Chen m.fl. 2019
+ar: Chen وآخرون 2019
+
+en: Energy Technology
+da: =
+ar: =
+
+en: ACS Catalysis
+da: =
+ar: =
+
+en: Chen et al. 2024
+da: Chen m.fl. 2024
+ar: Chen وآخرون 2024
+
+en: Angewandte Chemie International Edition
+da: =
+ar: =
+
+en: Chou and Lobo 2019
+da: Chou og Lobo 2019
+ar: Chou وLobo 2019
+
+en: Applied Catalysis A: General
+da: =
+ar: =
+
+en: Dasireddy et al. 2018
+da: Dasireddy m.fl. 2018
+ar: Dasireddy وآخرون 2018
+
+en: Ding et al. 2024
+da: Ding m.fl. 2024
+ar: Ding وآخرون 2024
+
+en: Journal of Environmental Sciences
+da: =
+ar: =
+
+en: Fujitani et al. 1995
+da: Fujitani m.fl. 1995
+ar: Fujitani وآخرون 1995
+
+en: Gao et al. 2013
+da: Gao m.fl. 2013
+ar: Gao وآخرون 2013
+
+en: Ghosh et al. 2022
+da: Ghosh m.fl. 2022
+ar: Ghosh وآخرون 2022
+
+en: Chemical Engineering Journal
+da: =
+ar: =
+
+en: Guo et al. 2011
+da: Guo m.fl. 2011
+ar: Guo وآخرون 2011
+
+en: Journal of Molecular Catalysis A: Chemical
+da: =
+ar: =
+
+en: Guo et al. 2024
+da: Guo m.fl. 2024
+ar: Guo وآخرون 2024
+
+en: Hou et al. 2024
+da: Hou m.fl. 2024
+ar: Hou وآخرون 2024
+
+en: Jia et al. 2010
+da: Jia m.fl. 2010
+ar: Jia وآخرون 2010
+
+en: Journal of Rare Earths
+da: =
+ar: =
+
+en: Jiang et al. 2020
+da: Jiang m.fl. 2020
+ar: Jiang وآخرون 2020
+
+en: Lei et al. 2016
+da: Lei m.fl. 2016
+ar: Lei وآخرون 2016
+
+en: Fuel
+da: =
+ar: =
+
+en: Lin et al. 2021
+da: Lin m.fl. 2021
+ar: Lin وآخرون 2021
+
+en: Catalysis Today
+da: =
+ar: =
+
+en: Lin et al. 2022
+da: Lin m.fl. 2022
+ar: Lin وآخرون 2022
+
+en: Liu et al. 2016
+da: Liu m.fl. 2016
+ar: Liu وآخرون 2016
+
+en: Ma et al. 1998
+da: Ma m.fl. 1998
+ar: Ma وآخرون 1998
+
+en: Ma et al. 2023
+da: Ma m.fl. 2023
+ar: Ma وآخرون 2023
+
+en: Malik et al. 2018
+da: Malik m.fl. 2018
+ar: Malik وآخرون 2018
+
+en: Malik et al. 2020
+da: Malik m.fl. 2020
+ar: Malik وآخرون 2020
+
+en: Ota et al. 2012
+da: Ota m.fl. 2012
+ar: Ota وآخرون 2012
+
+en: Applied Catalysis B: Environmental
+da: =
+ar: =
+
+en: Samson et al. 2014
+da: Samson m.fl. 2014
+ar: Samson وآخرون 2014
+
+en: Shi et al. 2018
+da: Shi m.fl. 2018
+ar: Shi وآخرون 2018
+
+en: Materials Chemistry and Physics
+da: =
+ar: =
+
+en: Shi et al. 2019
+da: Shi m.fl. 2019
+ar: Shi وآخرون 2019
+
+en: Shi et al. 2020
+da: Shi m.fl. 2020
+ar: Shi وآخرون 2020
+
+en: Journal of Saudi Chemical Society
+da: =
+ar: =
+
+en: Shi et al. 2023
+da: Shi m.fl. 2023
+ar: Shi وآخرون 2023
+
+en: Journal of Colloid and Interface Science
+da: =
+ar: =
+
+en: Song et al. 2020
+da: Song m.fl. 2020
+ar: Song وآخرون 2020
+
+en: Wang et al. 2017
+da: Wang m.fl. 2017
+ar: Wang وآخرون 2017
+
+en: Science Advances
+da: =
+ar: =
+
+en: RSC Advances
+da: =
+ar: =
+
+en: Wang et al. 2020
+da: Wang m.fl. 2020
+ar: Wang وآخرون 2020
+
+en: Molecular Catalysis
+da: =
+ar: =
+
+en: Wu et al. 2017
+da: Wu m.fl. 2017
+ar: Wu وآخرون 2017
+
+en: Industrial & Engineering Chemistry Research
+da: =
+ar: =
+
+en: Xiao et al. 2017
+da: Xiao m.fl. 2017
+ar: Xiao وآخرون 2017
+
+en: Yang et al. 2024
+da: Yang m.fl. 2024
+ar: Yang وآخرون 2024
+
+en: ChemPhysChem
+da: =
+ar: =
+
+en: Zaman et al. 2023
+da: Zaman m.fl. 2023
+ar: Zaman وآخرون 2023
+
+en: Zhang et al. 2006
+da: Zhang m.fl. 2006
+ar: Zhang وآخرون 2006
+
+en: Zhang et al. 2017
+da: Zhang m.fl. 2017
+ar: Zhang وآخرون 2017
+
+en: Zhang et al. 2024
+da: Zhang m.fl. 2024
+ar: Zhang وآخرون 2024
+
+en: Zhuang et al. 2010
+da: Zhuang m.fl. 2010
+ar: Zhuang وآخرون 2010
+
+en: Journal of Fuel Chemistry and Technology
+da: =
+ar: =
+
+en: Each cell is one hour of 2025 in Denmark west of the Great Belt. In the blue hours, wind and solar power were higher than the whole electricity consumption of the region. Point at an hour or a month to read it.
+da: Hver celle er én time i 2025 i Danmark vest for Storebælt. I de blå timer var vind- og solkraften højere end hele regionens elforbrug. Peg på en time eller en måned for at læse den.
+ar: كل خلية ساعة واحدة من عام 2025 في الدنمارك غرب الحزام الكبير. وفي الساعات الزرقاء كانت طاقة الرياح والشمس أعلى من كامل استهلاك الكهرباء في المنطقة. أشر إلى ساعة أو شهر لتقرأه.
+
+en: Where the data come from
+da: Hvor dataene kommer fra
+ar: من أين تأتي البيانات
+
+en: Hourly values of the transmission system operator <1>Energinet</1> for price area DK1, all 8,760 hours of 2025, used under the <2>conditions for use of Danish public-sector data</2>. Hours of the day are counted in UTC+1 the whole year.
+da: Timeværdier fra systemoperatøren <1>Energinet</1> for prisområdet DK1, alle 8,760 timer i 2025, brugt under <2>betingelserne for brug af danske offentlige data</2>. Døgnets timer regnes i UTC+1 hele året.
+ar: قيم ساعية من مشغّل شبكة النقل <1>Energinet</1> لمنطقة السعر DK1، كل ساعات عام 2025 وعددها 8,760، وتُستخدم وفق <2>شروط استخدام بيانات القطاع العام الدنماركي</2>. وتُحسب ساعات اليوم بتوقيت UTC+1 طوال السنة.
+
+en: How the share is computed
+da: Hvordan andelen beregnes
+ar: كيف تُحسب الحصة
+
+en: Wind and solar power of the hour, divided by the gross consumption of the same hour, which includes the grid losses. Of the solar power, 0.21 TWh is the estimate of Energinet for power used behind the meter.
+da: Timens vind- og solkraft divideret med samme times bruttoforbrug, som omfatter nettabet. Af solkraften er 0.21 TWh Energinets skøn over strøm brugt bag måleren.
+ar: طاقة الرياح والشمس في الساعة مقسومة على الاستهلاك الإجمالي للساعة نفسها، وهو يشمل فواقد الشبكة. ومن طاقة الشمس 0.21 TWh هي تقدير Energinet للكهرباء المستخدمة خلف العدّاد.
+
+en: Power above the consumption is not idle: in each of the 1,945 hours the region exported more than it imported. The <1>wind calculator</1> shows how much hydrogen, methanol or ammonia the energy above the consumption could make.
+da: Strøm over forbruget står ikke ubrugt hen: i hver af de 1,945 timer eksporterede regionen mere, end den importerede. <1>Vindberegneren</1> viser, hvor meget brint, methanol eller ammoniak energien over forbruget kunne lave.
+ar: الكهرباء الزائدة على الاستهلاك ليست معطّلة: ففي كل ساعة من الساعات وعددها 1,945 صدّرت المنطقة أكثر مما استوردت. وتُظهر <1>حاسبة الرياح</1> كم من الهيدروجين أو الميثانول أو الأمونيا يمكن أن تصنع الطاقة الزائدة على الاستهلاك.
+
+en: Numbers by month
+da: Tal efter måned
+ar: الأرقام حسب الشهر
+
+en: Wind power, solar power and consumption by month
+da: Vindkraft, solkraft og forbrug efter måned
+ar: طاقة الرياح وطاقة الشمس والاستهلاك حسب الشهر
+
+en: Month of 2025
+da: Måned i 2025
+ar: الشهر من عام 2025
+
+en: Solar (GWh)
+da: Sol (GWh)
+ar: الشمس (GWh)
+
+en: Consumption (GWh)
+da: Forbrug (GWh)
+ar: الاستهلاك (GWh)
+
+en: Wind and solar, share of the consumption
+da: Vind og sol, andel af forbruget
+ar: الرياح والشمس، الحصة من الاستهلاك
+
+en: Hours above the consumption
+da: Timer over forbruget
+ar: ساعات فوق الاستهلاك
+
+en: Whole year
+da: Hele året
+ar: السنة كاملة
+
+en: All 8,760 hours as a table (CSV)
+da: Alle 8,760 timer som tabel (CSV)
+ar: كل الساعات وعددها 8,760 جدولًا (CSV)
+
+en: 250 key papers, 1934 to 2026
+da: 250 nøgleartikler, 1934 til 2026
+ar: 250 ورقة أساسية، من 1934 إلى 2026
+
+en: Chosen topic by topic, for how well they fit the subject and how often they are cited. They are background reading, not the reference list of a project. Records and citation counts come from Crossref, open copies from Crossref and OpenAlex ({d1}); every copy in a repository was opened and checked. The pictures of the themes are illustrations.
+da: Valgt emne for emne efter, hvor godt de passer til emnet, og hvor ofte de er citeret. De er baggrundslæsning, ikke et projekts litteraturliste. Poster og citationstal kommer fra Crossref, åbne kopier fra Crossref og OpenAlex ({d1}); hver kopi i et arkiv er åbnet og kontrolleret. Billederne til temaerne er illustrationer.
+ar: اختيرت موضوعًا بموضوع، بحسب مناسبتها للموضوع وعدد مرات الاستشهاد بها. وهي قراءة خلفية وليست قائمة مراجع لمشروع. وتأتي السجلات وأعداد الاستشهادات من Crossref، والنسخ المفتوحة من Crossref وOpenAlex ({d1})؛ وفُتحت كل نسخة في مستودع وفُحصت. وصور المحاور رسوم توضيحية.
+
+en: Search the papers
+da: Søg i artiklerne
+ar: ابحث في الأوراق
+
+en: Free to read <1>79</1>
+da: Frit tilgængelige <1>79</1>
+ar: متاحة مجانًا <1>79</1>
+
+en: No paper matches this search.
+da: Ingen artikel passer til denne søgning.
+ar: لا توجد ورقة تطابق هذا البحث.
+
+en: Show all papers
+da: Vis alle artikler
+ar: أظهر كل الأوراق
+
+en: 47 datasets anyone can open
+da: 47 datasæt, som alle kan åbne
+ar: 47 مجموعة بيانات يستطيع أي شخص فتحها
+
+en: Databases, data behind published figures, weather and power data, and benchmark problems. Each entry names the owner, the article that describes the data and, where its page states them, the terms of use.
+da: Databaser, data bag offentliggjorte figurer, vejr- og eldata og sammenligningsopgaver. Hver post nævner ejeren, artiklen, der beskriver dataene, og, hvor siden angiver dem, brugsbetingelserne.
+ar: قواعد بيانات، وبيانات وراء أشكال منشورة، وبيانات طقس وكهرباء، ومسائل معيارية. ويسمّي كل مدخل المالك والورقة التي تصف البيانات، وشروط الاستخدام حيث تذكرها صفحته.
+
+en: Published data as charts
+da: [@] Offentliggjorte data som diagrammer
+ar: [@] البيانات المنشورة في مخططات
+
+en: Title, author, journal or topic
+da: [@] Titel, forfatter, tidsskrift eller emne
+ar: [@] العنوان أو المؤلف أو المجلة أو الموضوع
+
+en: 250 key papers in 65 topics and 47 open datasets on plasma, hydrogen, CO2 capture and use, process design and energy, with charts of 2,100 published CO2 plasma and methanol catalyst results.
+da: [@] 250 nøgleartikler i 65 emner og 47 åbne datasæt om plasma, brint, fangst og brug af CO2, procesdesign og energi, med diagrammer over 2,100 offentliggjorte resultater for CO2-plasma og methanolkatalysatorer.
+ar: [@] 250 ورقة أساسية في 65 موضوعًا و47 مجموعة بيانات مفتوحة عن البلازما والهيدروجين واحتجاز CO2 واستخدامه وتصميم العمليات والطاقة، مع مخططات لعدد 2,100 نتيجة منشورة لبلازما CO2 ومحفّزات الميثانول.
+
+en: Chart of published CO2 plasma results: energy efficiency against conversion
+da: [@] Diagram over offentliggjorte CO2-plasmaresultater: energieffektivitet mod omsætning
+ar: [@] مخطط لنتائج منشورة لبلازما CO2: كفاءة الطاقة مقابل التحويل
+
+in: charts.js
+en: result
+da: resultat|resultater
+ar: نتيجة واحدة|نتيجتان|# نتائج|# نتيجة
+
+in: charts.js
+en: paper
+da: artikel|artikler
+ar: ورقة واحدة|ورقتين|# أوراق|# ورقة
+
+in: charts.js
+en: consumption
+da: forbruget
+ar: الاستهلاك

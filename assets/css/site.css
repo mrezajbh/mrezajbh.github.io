@@ -70,7 +70,7 @@ sub{font-size:inherit;line-height:inherit;vertical-align:baseline;font-feature-s
 .nav a[aria-current=page]{opacity:1}
 .nav .home{display:none}
 @media(min-width:1284px){:root:lang(da) .nav a{padding:0 8px}:root:lang(da) .nav a::after{left:8px;right:8px}}   /* longer words */
-@media(max-width:480px){:root:lang(da) :is(h1,h2,h3){-webkit-hyphens:auto;hyphens:auto;hyphenate-limit-chars:12 5 4;overflow-wrap:break-word}}   /* Danish joins its words */
+@media(max-width:480px){:root:lang(da) :is(h1,h2,h3,.xt span,.lc-l button span){-webkit-hyphens:auto;hyphens:auto;hyphenate-limit-chars:12 5 4;overflow-wrap:break-word}}   /* Danish joins its words */
 .mode,.menu,.srch{flex:none;width:44px;height:44px;padding:0;border:0;border-radius:var(--rs);background:none;color:inherit;cursor:pointer;display:grid;place-items:center}
 .mode:hover,.menu:hover,.srch:hover{background:color-mix(in srgb,currentColor 9%,transparent)}
 .mode svg,.srch svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}

@@ -1,0 +1,1994 @@
+en: temperature outside the range of the data (200 to 3500 K)
+da: temperaturen er uden for dataenes område (200 til 3500 K)
+ar: درجة الحرارة خارج مدى البيانات (200 إلى 3500 K)
+
+en: pressure must be positive
+da: trykket skal være positivt
+ar: يجب أن يكون الضغط موجبًا
+
+en: the feed is empty
+da: føden er tom
+ar: التغذية فارغة
+
+en: no data for {0}
+da: ingen data for {0}
+ar: لا بيانات للمكوّن {0}
+
+en: the element balances fix the amounts of these species: there is no equilibrium to compute
+da: grundstofbalancerne fastlægger mængderne af disse stoffer: der er ingen ligevægt at beregne
+ar: تحدد موازين العناصر كميات هذه المكوّنات: فلا اتزان يُحسب
+
+en: the species do not span the elements of the feed
+da: stofferne dækker ikke alle grundstoffer i føden
+ar: لا تغطي المكوّنات كل عناصر التغذية
+
+en: {0} and {1} lie on each other in this chart and are drawn as one striped line.
+da: {0} og {1} ligger oven i hinanden i dette diagram og er tegnet som én stribet linje.
+ar: يقع {0} و{1} أحدهما فوق الآخر في هذا المخطط ويُرسمان خطًا واحدًا مخططًا.
+
+en: Stop the play of the year
+da: Stop afspilningen af året
+ar: أوقف تشغيل السنة
+
+en: Play the year, day by day
+da: Afspil året, dag for dag
+ar: شغّل السنة يومًا بيوم
+
+en: Play<1> the year</1>
+da: Afspil<1> året</1>
+ar: شغّل<1> السنة</1>
+
+en: CO2 and hydrogen
+da: CO2 og brint
+ar: CO2 والهيدروجين
+
+en: Reverse water-gas shift
+da: Omvendt vandgas-skift
+ar: انزياح الماء-الغاز العكسي
+
+en: Methanol from CO2
+da: Methanol af CO2
+ar: الميثانول من CO2
+
+en: CO2 methanation
+da: Methanisering af CO2
+ar: مَيثنة CO2
+
+en: Water-gas shift
+da: Vandgas-skift
+ar: انزياح الماء-الغاز
+
+en: Methane
+da: Methan
+ar: الميثان
+
+en: Steam reforming of methane
+da: Dampreformering af methan
+ar: إعادة تشكيل الميثان بالبخار
+
+en: Partial oxidation of methane
+da: Partiel oxidation af methan
+ar: الأكسدة الجزئية للميثان
+
+en: Methane pyrolysis
+da: Pyrolyse af methan
+ar: التحلل الحراري للميثان
+
+en: Ammonia cracking
+da: Spaltning af ammoniak
+ar: تكسير الأمونيا
+
+en: Splitting at high temperature
+da: Spaltning ved høj temperatur
+ar: التفكيك عند درجة حرارة عالية
+
+en: CO2 splitting
+da: Spaltning af CO2
+ar: تفكيك CO2
+
+en: Water splitting
+da: Spaltning af vand
+ar: تفكيك الماء
+
+en: Mixture at your temperature
+da: Blandingen ved din temperatur
+ar: الخليط عند درجة حرارتك
+
+en: at four pressures
+da: ved fire tryk
+ar: عند أربعة ضغوط
+
+en: Download CSV
+da: Hent CSV
+ar: تنزيل CSV
+
+en: Species at equilibrium <1>up to {0}</1>
+da: Stoffer ved ligevægt <1>op til {0}</1>
+ar: المكوّنات عند الاتزان <1>حتى {0}</1>
+
+en: Inputs
+da: Indtastning
+ar: المدخلات
+
+en: Reaction system
+da: Reaktionssystem
+ar: نظام التفاعل
+
+en: graphite
+da: grafit
+ar: الغرافيت
+
+en: Scale of the amounts
+da: Mængdernes skala
+ar: مقياس الكميات
+
+en: Linear
+da: Lineær
+ar: خطي
+
+en: Logarithmic
+da: Logaritmisk
+ar: لوغاريتمي
+
+en: {0} in the feed
+da: {0} i føden
+ar: {0} في التغذية
+
+en: mol per mol of {0}
+da: mol pr. mol {0}
+ar: mol لكل mol من {0}
+
+en: K · {0} °C
+da: =
+ar: =
+
+en: mol per mol of {0} fed
+da: mol pr. mol tilført {0}
+ar: mol لكل mol من {0} المغذّى
+
+en: No equilibrium could be computed for these inputs. Choose more species or another feed.
+da: Der kunne ikke beregnes nogen ligevægt for disse værdier. Vælg flere stoffer eller en anden føde.
+ar: تعذّر حساب اتزان لهذه المدخلات. اختر مكوّنات أكثر أو تغذية أخرى.
+
+en: Conversion of {0}
+da: Omsætning af {0}
+ar: تحويل {0}
+
+en: Gas after the reaction
+da: Gas efter reaktionen
+ar: الغاز بعد التفاعل
+
+en: Solid carbon
+da: Fast kulstof
+ar: كربون صلب
+
+en: Δ<1>H</1>° of {0}
+da: Δ<1>H</1>° for {0}
+ar: Δ<1>H</1>° للتفاعل {0}
+
+en: Δ<1>G</1>°
+da: =
+ar: =
+
+en: Equilibrium constant <1>K</1>
+da: Ligevægtskonstant <1>K</1>
+ar: ثابت الاتزان <1>K</1>
+
+en: pressures in atm
+da: tryk i atm
+ar: الضغوط بوحدة atm
+
+en: {0} K and {1} bar
+da: {0} K og {1} bar
+ar: {0} K و{1} bar
+
+en: Amounts and gas composition at {0} K and {1} bar
+da: Mængder og gassammensætning ved {0} K og {1} bar
+ar: الكميات وتركيب الغاز عند {0} K و{1} bar
+
+en: Species
+da: Stof
+ar: المكوّن
+
+en: Amount, {0}
+da: Mængde, {0}
+ar: الكمية، {0}
+
+en: Share of the gas
+da: Andel af gassen
+ar: الحصة من الغاز
+
+en: against temperature at {0} bar, in {1}
+da: mod temperaturen ved {0} bar, i {1}
+ar: مقابل درجة الحرارة عند {0} bar، بوحدة {1}
+
+en: your pressure, {0} bar
+da: dit tryk, {0} bar
+ar: ضغطك، {0} bar
+
+en: Amounts at equilibrium at {0} bar, in {1}
+da: Mængder ved ligevægt ved {0} bar, i {1}
+ar: الكميات عند الاتزان عند {0} bar، بوحدة {1}
+
+en: Conversion of {0} at equilibrium, in %
+da: Omsætning af {0} ved ligevægt, i %
+ar: تحويل {0} عند الاتزان، %
+
+en: Amount ({0}), logarithmic
+da: Mængde ({0}), logaritmisk
+ar: الكمية ({0})، لوغاريتمي
+
+en: Amount ({0})
+da: Mængde ({0})
+ar: الكمية ({0})
+
+en: Conversion of {0} (%)
+da: Omsætning af {0} (%)
+ar: تحويل {0} (%)
+
+en: your pressure
+da: dit tryk
+ar: ضغطك
+
+en: Line chart: amount of every species at equilibrium against the temperature
+da: Linjediagram: mængden af hvert stof ved ligevægt mod temperaturen
+ar: مخطط خطي: كمية كل مكوّن عند الاتزان مقابل درجة الحرارة
+
+en: Line chart: conversion at equilibrium against the temperature at 1, 10 and 100 bar and at the chosen pressure
+da: Linjediagram: omsætning ved ligevægt mod temperaturen ved 1, 10 og 100 bar og ved det valgte tryk
+ar: مخطط خطي: التحويل عند الاتزان مقابل درجة الحرارة عند 1 و10 و100 bar وعند الضغط المختار
+
+en: Wind turbines
+da: Vindmøller
+ar: توربينات الرياح
+
+en: Air separation
+da: Luftseparation
+ar: فصل الهواء
+
+en: The results could not be loaded. Please load the page again.
+da: Resultaterne kunne ikke indlæses. Genindlæs siden.
+ar: تعذّر تحميل النتائج. يرجى إعادة تحميل الصفحة.
+
+en: Table by month
+da: Tabel efter måned
+ar: جدول حسب الشهر
+
+en: The year, day by day
+da: Året, dag for dag
+ar: السنة يومًا بيوم
+
+en: What a tonne costs
+da: Hvad et ton koster
+ar: كم يكلف الطن
+
+en: Table of this chart, with all three sets of costs
+da: Tabel over dette diagram med alle tre sæt omkostninger
+ar: جدول هذا المخطط بمجموعات التكلفة الثلاث كلها
+
+en: Cost against the days below full output
+da: Omkostning mod dagene under fuld produktion
+ar: التكلفة مقابل الأيام دون الإنتاج الكامل
+
+en: The plant
+da: Anlægget
+ar: المحطة
+
+en: Download the year (CSV)
+da: Hent året (CSV)
+ar: تنزيل السنة (CSV)
+
+en: Full output is 1,500 t of ammonia a day. The plant may run below it on this many days of the year. Every setting is one run of the model: {0} days.
+da: Fuld produktion er 1,500 t ammoniak om dagen. Anlægget må køre under den på så mange af årets dage. Hver indstilling er én kørsel af modellen: {0} dage.
+ar: الإنتاج الكامل 1,500 t من الأمونيا في اليوم. ويجوز للمحطة أن تعمل دونه في هذا العدد من أيام السنة. وكل إعداد تشغيل واحد للنموذج: {0} يومًا.
+
+en: Unit costs
+da: Enhedsomkostninger
+ar: تكاليف الوحدة
+
+en: Days below full output
+da: Dage under fuld produktion
+ar: الأيام دون الإنتاج الكامل
+
+en: {0} · {1} hours
+da: {0} · {1} timer
+ar: {0} · {1} ساعة
+
+en: with {0} days below full output, for all three sets of costs
+da: med {0} dage under fuld produktion, for alle tre sæt omkostninger
+ar: مع {0#يوم واحد|يومين|# أيام|# يومًا} دون الإنتاج الكامل، لمجموعات التكلفة الثلاث كلها
+
+en: no plant can cost less than {0}
+da: intet anlæg kan koste mindre end {0}
+ar: لا يمكن لأي محطة أن تكلف أقل من {0}
+
+en: {0} per tonne
+da: {0} pr. ton
+ar: {0} للطن
+
+en: The plant found for {0} days costs less, {1}, and keeps these rules too.
+da: Det anlæg, der blev fundet for {0} dage, koster mindre, {1}, og overholder også disse regler.
+ar: المحطة التي وُجدت مع {0#يوم واحد|يومين|# أيام|# يومًا} تكلف أقل، {1}، وتلتزم بهذه القواعد أيضًا.
+
+en: lowest size the model allows
+da: den mindste størrelse, modellen tillader
+ar: أدنى حجم يسمح به النموذج
+
+en: Ammonia in the year
+da: Årets ammoniak
+ar: أمونيا السنة
+
+en: at least {0} t asked
+da: mindst {0} t kræves
+ar: المطلوب {0} t على الأقل
+
+en: Investment
+da: Investering
+ar: الاستثمار
+
+en: Hours below full output
+da: Timer under fuld produktion
+ar: الساعات دون الإنتاج الكامل
+
+en: in {0} periods
+da: i {0} perioder
+ar: في {0#فترة واحدة|فترتين|# فترات|# فترة}
+
+en: of {0} TWh from wind and sun
+da: af {0} TWh fra vind og sol
+ar: من {0} TWh من الرياح والشمس
+
+en: {0}, in {1} per tonne
+da: {0}, i {1} pr. ton
+ar: {0}، بعملة {1} للطن
+
+en: No plant can cost less
+da: Intet anlæg kan koste mindre
+ar: لا يمكن لأي محطة أن تكلف أقل
+
+en: Cost of ammonia per tonne for every run, and the cost that no plant can go below
+da: Ammoniaks omkostning pr. ton for hver kørsel og den omkostning, som intet anlæg kan komme under
+ar: تكلفة طن الأمونيا لكل تشغيل، والتكلفة التي لا يمكن لأي محطة أن تنزل دونها
+
+en: lower bound
+da: nedre grænse
+ar: الحد الأدنى
+
+en: Power not used
+da: Ubrugt strøm
+ar: الكهرباء غير المستخدمة
+
+en: {0} per tonne, yearly cost of each part divided by the ammonia made
+da: {0} pr. ton, hver dels årlige omkostning divideret med den fremstillede ammoniak
+ar: {0} للطن، التكلفة السنوية لكل جزء مقسومة على الأمونيا المنتجة
+
+en: Stacked bar: {0} {1} per tonne
+da: Stablet søjle: {0} {1} pr. ton
+ar: شريط مكدّس: {0} {1} للطن
+
+en: {0}: {1} {2} per tonne
+da: {0}: {1} {2} pr. ton
+ar: {0}: {1} {2} للطن
+
+en: Cost per tonne of ammonia by part of the plant
+da: Omkostning pr. ton ammoniak fordelt på anlæggets dele
+ar: تكلفة طن الأمونيا موزعة على أجزاء المحطة
+
+en: Sum
+da: I alt
+ar: المجموع
+
+en: Cost ({0} per tonne)
+da: Omkostning ({0} pr. ton)
+ar: التكلفة ({0} للطن)
+
+en: {0} days below full output
+da: {0} dage under fuld produktion
+ar: {0#يوم واحد|يومان|# أيام|# يومًا} دون الإنتاج الكامل
+
+en: cost of the plant found
+da: omkostning for det fundne anlæg
+ar: تكلفة المحطة التي وُجدت
+
+en: no plant can cost less
+da: intet anlæg kan koste mindre
+ar: لا يمكن لأي محطة أن تكلف أقل
+
+en: Line chart: cost of ammonia per tonne against the days below full output, with the lower bound
+da: Linjediagram: ammoniaks omkostning pr. ton mod dagene under fuld produktion, med den nedre grænse
+ar: مخطط خطي: تكلفة طن الأمونيا مقابل الأيام دون الإنتاج الكامل، مع الحد الأدنى
+
+en: Four charts over the 365 days of 2018: power from wind and sun and power used by the electrolyzers, ammonia made, hydrogen in the tank, and charge of the battery
+da: Fire diagrammer over de 365 dage i 2018: strøm fra vind og sol og strøm brugt af elektrolysørerne, fremstillet ammoniak, brint i tanken og batteriets ladning
+ar: أربعة مخططات لأيام عام 2018 وعددها 365: الكهرباء من الرياح والشمس والكهرباء التي تستخدمها المحلّلات، والأمونيا المنتجة، والهيدروجين في الخزان، وشحنة البطارية
+
+en: Power per day (GWh)
+da: Strøm pr. dag (GWh)
+ar: الكهرباء في اليوم (GWh)
+
+en: Ammonia per day (t)
+da: Ammoniak pr. dag (t)
+ar: الأمونيا في اليوم (t)
+
+en: Hydrogen in the tank (t)
+da: Brint i tanken (t)
+ar: الهيدروجين في الخزان (t)
+
+en: Charge of the battery (MWh)
+da: Batteriets ladning (MWh)
+ar: شحنة البطارية (MWh)
+
+en: used by the electrolyzers
+da: brugt af elektrolysørerne
+ar: تستخدمها المحلّلات
+
+en: not used
+da: ikke brugt
+ar: غير مستخدمة
+
+en: hydrogen in the tank
+da: brint i tanken
+ar: الهيدروجين في الخزان
+
+en: in the battery
+da: i batteriet
+ar: في البطارية
+
+en: the year of this run could not be loaded
+da: denne kørsels år kunne ikke indlæses
+ar: تعذّر تحميل سنة هذا التشغيل
+
+en: {0}, {1} days below full output, weather of 2018. Tank and battery: from the lowest to the highest level of each day.
+da: {0}, {1} dage under fuld produktion, vejret i 2018. Tank og batteri: fra det laveste til det højeste niveau hver dag.
+ar: {0}، {1#يوم واحد|يومان|# أيام|# يومًا} دون الإنتاج الكامل، طقس عام 2018. الخزان والبطارية: من أدنى مستوى إلى أعلى مستوى في كل يوم.
+
+en: Used by the electrolyzers
+da: Brugt af elektrolysørerne
+ar: تستخدمها المحلّلات
+
+en: Sun
+da: Sol
+ar: الشمس
+
+en: The year of the run by month
+da: Kørslens år efter måned
+ar: سنة هذا التشغيل حسب الشهر
+
+en: Month
+da: Måned
+ar: الشهر
+
+en: Wind (GWh)
+da: Vind (GWh)
+ar: الرياح (GWh)
+
+en: Sun (GWh)
+da: Sol (GWh)
+ar: الشمس (GWh)
+
+en: Electrolyzers (GWh)
+da: Elektrolysører (GWh)
+ar: المحلّلات الكهربائية (GWh)
+
+en: Not used (GWh)
+da: Ikke brugt (GWh)
+ar: غير مستخدمة (GWh)
+
+en: Ammonia (t)
+da: Ammoniak (t)
+ar: الأمونيا (t)
+
+en: Days below 1,500 t
+da: Dage under 1,500 t
+ar: أيام دون 1,500 t
+
+en: Year
+da: År
+ar: السنة
+
+en: wind (MWh)
+da: vind (MWh)
+ar: الرياح (MWh)
+
+en: sun (MWh)
+da: sol (MWh)
+ar: الشمس (MWh)
+
+en: electrolyzers (MWh)
+da: elektrolysører (MWh)
+ar: المحلّلات الكهربائية (MWh)
+
+en: not used (MWh)
+da: ikke brugt (MWh)
+ar: غير مستخدمة (MWh)
+
+en: ammonia (t)
+da: ammoniak (t)
+ar: الأمونيا (t)
+
+en: tank lowest (t)
+da: tank, laveste (t)
+ar: الخزان، الأدنى (t)
+
+en: tank highest (t)
+da: tank, højeste (t)
+ar: الخزان، الأعلى (t)
+
+en: battery lowest (MWh)
+da: batteri, laveste (MWh)
+ar: البطارية، الأدنى (MWh)
+
+en: battery highest (MWh)
+da: batteri, højeste (MWh)
+ar: البطارية، الأعلى (MWh)
+
+en: the lifetime must be a number of years above zero
+da: levetiden skal være et antal år over nul
+ar: يجب أن يكون العمر التشغيلي عددًا من السنوات أكبر من الصفر
+
+en: the rate must be a number above -1
+da: renten skal være et tal over -1
+ar: يجب أن يكون المعدل عددًا أكبر من -1
+
+en: {0} must be zero or above
+da: {0} skal være nul eller derover
+ar: يجب أن تكون قيمة {0} صفرًا أو أكثر
+
+en: the full-load hours must be above zero and not more than the hours of a year
+da: fuldlasttimerne skal være over nul og højst et års timer
+ar: يجب أن تكون ساعات الحمل الكامل أكبر من الصفر وألا تزيد على ساعات السنة
+
+en: the efficiency must be above zero
+da: virkningsgraden skal være over nul
+ar: يجب أن تكون الكفاءة أكبر من الصفر
+
+en: amount and price of {0} must be zero or above
+da: mængden og prisen for {0} skal være nul eller derover
+ar: يجب أن تكون كمية {0} وسعره صفرًا أو أكثر
+
+en: EUR per kW
+da: EUR pr. kW
+ar: EUR لكل kW
+
+en: Fixed operation and maintenance
+da: Fast drift og vedligehold
+ar: التشغيل والصيانة الثابتان
+
+en: % a year
+da: % om året
+ar: % سنويًا
+
+en: % of the investment a year
+da: % af investeringen om året
+ar: % من الاستثمار سنويًا
+
+en: Variable operation and maintenance
+da: Variabel drift og vedligehold
+ar: التشغيل والصيانة المتغيران
+
+en: EUR per MWh
+da: EUR pr. MWh
+ar: EUR لكل MWh
+
+en: Lifetime
+da: Levetid
+ar: العمر التشغيلي
+
+en: % of the electricity, lower heating value
+da: % af strømmen, nedre brændværdi
+ar: % من الكهرباء، القيمة الحرارية الدنيا
+
+en: Full-load hours
+da: Fuldlasttimer
+ar: ساعات الحمل الكامل
+
+en: hours a year
+da: timer om året
+ar: ساعة في السنة
+
+en: Price of hydrogen
+da: Brintpris
+ar: سعر الهيدروجين
+
+en: EUR per kg
+da: EUR pr. kg
+ar: EUR لكل kg
+
+en: Price of CO₂
+da: CO₂-pris
+ar: سعر CO₂
+
+en: Price of electricity
+da: Strømpris
+ar: سعر الكهرباء
+
+en: Discount rate
+da: Diskonteringsrente
+ar: معدل الخصم
+
+en: Investment, paid over the lifetime
+da: Investering, betalt over levetiden
+ar: الاستثمار، مدفوعًا على مدى العمر التشغيلي
+
+en: Electricity for the plant
+da: Strøm til anlægget
+ar: كهرباء المحطة
+
+en: Electricity and steam for the plant
+da: Strøm og damp til anlægget
+ar: كهرباء المحطة وبخارها
+
+en: Wind on land
+da: Vind på land
+ar: الرياح البرية
+
+en: Wind at sea
+da: Vind til havs
+ar: الرياح البحرية
+
+en: Sun, fixed
+da: Sol, fast
+ar: الشمس، ألواح ثابتة
+
+en: Sun, tracking
+da: Sol, solfølgende
+ar: الشمس، ألواح متتبّعة
+
+en: EUR per kW of electricity
+da: EUR pr. kW el
+ar: EUR لكل kW من الكهرباء
+
+en: EUR per kW of ammonia
+da: EUR pr. kW ammoniak
+ar: EUR لكل kW من الأمونيا
+
+en: EUR per kW of methanol
+da: EUR pr. kW methanol
+ar: EUR لكل kW من الميثانول
+
+en: The cost data could not be loaded. Please load the page again.
+da: Omkostningsdataene kunne ikke indlæses. Genindlæs siden.
+ar: تعذّر تحميل بيانات التكلفة. يرجى إعادة تحميل الصفحة.
+
+en: electricity from {0}
+da: strøm fra {0}
+ar: كهرباء من {0}
+
+en: The cost data behind the sliders
+da: Omkostningsdataene bag skyderne
+ar: بيانات التكلفة وراء أشرطة التمرير
+
+en: Cost by year of the cost data
+da: Omkostning efter omkostningsdataenes år
+ar: التكلفة حسب سنة بيانات التكلفة
+
+en: Cost against full-load hours
+da: Omkostning mod fuldlasttimer
+ar: التكلفة مقابل ساعات الحمل الكامل
+
+en: What it is made of
+da: Hvad den består af
+ar: ممَّ تتكون
+
+en: Back to the cost data
+da: Tilbage til omkostningsdataene
+ar: العودة إلى بيانات التكلفة
+
+en: Electricity from
+da: Strøm fra
+ar: الكهرباء من
+
+en: A new year or plant sets the sliders below to its cost data.
+da: Et nyt år eller anlæg sætter skyderne nedenfor til dets omkostningsdata.
+ar: تضبط سنة جديدة أو محطة جديدة أشرطة التمرير أدناه على بيانات تكلفتها.
+
+en: Plant
+da: Anlæg
+ar: المحطة
+
+en: Year of the cost data
+da: Omkostningsdataenes år
+ar: سنة بيانات التكلفة
+
+en: Nitrogen from an air separation unit
+da: Kvælstof fra et luftseparationsanlæg
+ar: النيتروجين من وحدة فصل الهواء
+
+en: Counted
+da: Regnet med
+ar: محسوب
+
+en: Left out
+da: Udeladt
+ar: غير محسوب
+
+en: {0} EUR per MWh, {1} full-load hours
+da: {0} EUR pr. MWh, {1} fuldlasttimer
+ar: {0} EUR لكل MWh، {1} ساعة حمل كامل
+
+en: The price of electricity and the full-load hours start at those of this source in the same year: as if the electrolyzer were as large as the plant and took all its electricity.
+da: Strømprisen og fuldlasttimerne starter ved dem for denne kilde i samme år: som om elektrolysøren var lige så stor som anlægget og tog al dets strøm.
+ar: يبدأ سعر الكهرباء وساعات الحمل الكامل من قيم هذا المصدر في السنة نفسها: كأن المحلّل الكهربائي بحجم المحطة ويأخذ كل كهربائها.
+
+en: The price of electricity and the full-load hours start at those of this source in the same year, and the price of hydrogen follows them: as if every step took all that the step before it makes. Nothing is stored on the way.
+da: Strømprisen og fuldlasttimerne starter ved dem for denne kilde i samme år, og brintprisen følger dem: som om hvert trin tog alt det, trinnet før det laver. Intet lagres undervejs.
+ar: يبدأ سعر الكهرباء وساعات الحمل الكامل من قيم هذا المصدر في السنة نفسها، ويتبعها سعر الهيدروجين: كأن كل خطوة تأخذ كل ما تصنعه الخطوة التي قبلها. ولا يُخزَّن شيء في الطريق.
+
+en: The price of electricity and the full-load hours start at those of this source in the same year, and the prices of hydrogen and of CO₂ follow them: as if every step took all that the step before it makes. Nothing is stored on the way. The CO₂ comes from the air, with heat from an electric boiler.
+da: Strømprisen og fuldlasttimerne starter ved dem for denne kilde i samme år, og priserne på brint og på CO₂ følger dem: som om hvert trin tog alt det, trinnet før det laver. Intet lagres undervejs. CO₂'en kommer fra luften, med varme fra en elkedel.
+ar: يبدأ سعر الكهرباء وساعات الحمل الكامل من قيم هذا المصدر في السنة نفسها، ويتبعها سعرا الهيدروجين وCO₂: كأن كل خطوة تأخذ كل ما تصنعه الخطوة التي قبلها. ولا يُخزَّن شيء في الطريق. ويأتي CO₂ من الهواء، بحرارة من غلاية كهربائية.
+
+en: The data sheet of the plant leaves the unit out and gives a factor for it: the investment is {0}% higher, and the unit takes {1} MWh of electricity per tonne of nitrogen.
+da: Anlæggets datablad udelader enheden og giver en faktor for den: investeringen er {0}% højere, og enheden tager {1} MWh strøm pr. ton kvælstof.
+ar: تترك صحيفة بيانات المحطة هذه الوحدة خارج الحساب وتعطي معاملًا لها: الاستثمار أعلى بنسبة {0}%، وتأخذ الوحدة {1} MWh من الكهرباء لكل طن من النيتروجين.
+
+en: As the data sheet of the plant counts: the nitrogen costs nothing and takes no electricity.
+da: Som anlæggets datablad regner: kvælstoffet koster intet og tager ingen strøm.
+ar: كما تحسب صحيفة بيانات المحطة: النيتروجين لا يكلف شيئًا ولا يأخذ كهرباء.
+
+en: Your value. {0}: {1}.
+da: Din værdi. {0}: {1}.
+ar: قيمتك. {0}: {1}.
+
+en: This page's result for the source
+da: Denne sides resultat for kilden
+ar: نتيجة هذه الصفحة للمصدر
+
+en: This page's result for the electrolyzer at this price of electricity and these hours
+da: Denne sides resultat for elektrolysøren ved denne strømpris og disse timer
+ar: نتيجة هذه الصفحة للمحلّل الكهربائي عند سعر الكهرباء هذا وهذه الساعات
+
+en: This page's result for direct air capture at this price of electricity and these hours
+da: Denne sides resultat for direkte fangst fra luft ved denne strømpris og disse timer
+ar: نتيجة هذه الصفحة للاحتجاز المباشر من الهواء عند سعر الكهرباء هذا وهذه الساعات
+
+en: The cost data
+da: Omkostningsdataene
+ar: بيانات التكلفة
+
+en: {0}, {1}, discount rate {2}%
+da: {0}, {1}, diskonteringsrente {2}%
+ar: {0}، {1}، معدل الخصم {2}%
+
+en: with your values
+da: med dine værdier
+ar: بقيمك
+
+en: cost data for {0}
+da: omkostningsdata for {0}
+ar: بيانات التكلفة لعام {0}
+
+en: Fixed cost of a year
+da: Årets faste omkostning
+ar: التكلفة الثابتة للسنة
+
+en: Levelized cost of methanol
+da: Udjævnet omkostning for methanol
+ar: التكلفة المستوية للميثانول
+
+en: {0} EUR per MWh of methanol, at {1} MWh per tonne as the data sheet counts
+da: {0} EUR pr. MWh methanol, med {1} MWh pr. ton, som databladet regner
+ar: {0} EUR لكل MWh من الميثانول، بواقع {1} MWh للطن كما تحسب صحيفة البيانات
+
+en: Hydrogen per tonne of methanol
+da: Brint pr. ton methanol
+ar: الهيدروجين لكل طن من الميثانول
+
+en: {0} MWh, lower heating value, at {1} EUR per kg
+da: {0} MWh, nedre brændværdi, til {1} EUR pr. kg
+ar: {0} MWh، القيمة الحرارية الدنيا، بسعر {1} EUR لكل kg
+
+en: CO₂ per tonne of methanol
+da: CO₂ pr. ton methanol
+ar: CO₂ لكل طن من الميثانول
+
+en: at {0} EUR per tonne
+da: til {0} EUR pr. ton
+ar: بسعر {0} EUR للطن
+
+en: Electricity per tonne of methanol
+da: Strøm pr. ton methanol
+ar: الكهرباء لكل طن من الميثانول
+
+en: {0} for the electrolyzer, {1} for the capture of the CO₂ with its heat, {2} for the steam and {3} for the plant
+da: {0} til elektrolysøren, {1} til fangsten af CO₂ med dens varme, {2} til dampen og {3} til anlægget
+ar: {0} للمحلّل الكهربائي، و{1} لاحتجاز CO₂ مع حرارته، و{2} للبخار، و{3} للمحطة
+
+en: the hydrogen and the CO₂ are bought
+da: brinten og CO₂'en købes
+ar: الهيدروجين وCO₂ يُشتريان
+
+en: the hydrogen is bought
+da: brinten købes
+ar: الهيدروجين يُشترى
+
+en: the CO₂ is bought
+da: CO₂'en købes
+ar: CO₂ يُشترى
+
+en: Levelized cost of ammonia
+da: Udjævnet omkostning for ammoniak
+ar: التكلفة المستوية للأمونيا
+
+en: {0} EUR per MWh of ammonia, at {1} MWh per tonne as the data sheet counts
+da: {0} EUR pr. MWh ammoniak, med {1} MWh pr. ton, som databladet regner
+ar: {0} EUR لكل MWh من الأمونيا، بواقع {1} MWh للطن كما تحسب صحيفة البيانات
+
+en: Hydrogen per tonne of ammonia
+da: Brint pr. ton ammoniak
+ar: الهيدروجين لكل طن من الأمونيا
+
+en: Electricity per tonne of ammonia
+da: Strøm pr. ton ammoniak
+ar: الكهرباء لكل طن من الأمونيا
+
+en: {0} for the electrolyzer, {1} for the synthesis{2}
+da: {0} til elektrolysøren, {1} til syntesen{2}
+ar: {0} للمحلّل الكهربائي، و{1} للتخليق{2}
+
+en: and {0} for the air separation unit
+da: og {0} til luftseparationsanlægget
+ar: و{0} لوحدة فصل الهواء
+
+en: Levelized cost of hydrogen
+da: Udjævnet omkostning for brint
+ar: التكلفة المستوية للهيدروجين
+
+en: {0} EUR per MWh of hydrogen, lower heating value
+da: {0} EUR pr. MWh brint, nedre brændværdi
+ar: {0} EUR لكل MWh من الهيدروجين، القيمة الحرارية الدنيا
+
+en: Electricity per kg of hydrogen
+da: Strøm pr. kg brint
+ar: الكهرباء لكل kg من الهيدروجين
+
+en: lower heating value {0} kWh per kg
+da: nedre brændværdi {0} kWh pr. kg
+ar: القيمة الحرارية الدنيا {0} kWh لكل kg
+
+en: Hydrogen in a year
+da: Brint på et år
+ar: الهيدروجين في السنة
+
+en: kg per kW
+da: kg pr. kW
+ar: kg لكل kW
+
+en: {0} full-load hours
+da: {0} fuldlasttimer
+ar: {0} ساعة حمل كامل
+
+en: Levelized cost of electricity
+da: Udjævnet omkostning for el
+ar: التكلفة المستوية للكهرباء
+
+en: Electricity in a year
+da: El på et år
+ar: الكهرباء في السنة
+
+en: kWh per kW
+da: kWh pr. kW
+ar: kWh لكل kW
+
+en: capacity factor {0}%
+da: kapacitetsfaktor {0}%
+ar: معامل القدرة {0}%
+
+en: of ammonia
+da: ammoniak
+ar: من الأمونيا
+
+en: of methanol
+da: methanol
+ar: من الميثانول
+
+en: of hydrogen
+da: brint
+ar: من الهيدروجين
+
+en: Stacked bar: {0} {1}
+da: Stablet søjle: {0} {1}
+ar: شريط مكدّس: {0} {1}
+
+en: of which {0}
+da: heraf {0}
+ar: منها {0}
+
+en: electricity for the electrolyzer
+da: strøm til elektrolysøren
+ar: كهرباء المحلّل الكهربائي
+
+en: the electrolyzer itself
+da: selve elektrolysøren
+ar: المحلّل الكهربائي نفسه
+
+en: electricity for the capture unit and its heat
+da: strøm til fangstenheden og dens varme
+ar: كهرباء وحدة الاحتجاز وحرارتها
+
+en: the capture unit and its boiler
+da: fangstenheden og dens kedel
+ar: وحدة الاحتجاز وغلايتها
+
+en: electricity for pumps and cooling
+da: strøm til pumper og køling
+ar: كهرباء المضخات والتبريد
+
+en: steam from the electric boiler
+da: damp fra elkedlen
+ar: البخار من الغلاية الكهربائية
+
+en: Parts of the levelized cost
+da: Den udjævnede omkostnings dele
+ar: أجزاء التكلفة المستوية
+
+en: Electricity makes up {0} of the cost, the electrolyzer {1} and the ammonia plant{2} {3}.
+da: Strøm udgør {0} af omkostningen, elektrolysøren {1} og ammoniakanlægget{2} {3}.
+ar: تشكّل الكهرباء {0} من التكلفة، والمحلّل الكهربائي {1}، ومحطة الأمونيا{2} {3}.
+
+en: with its air separation unit
+da: med dets luftseparationsanlæg
+ar: مع وحدة فصل الهواء التابعة لها
+
+en: With a price of hydrogen of your own, the page cannot tell how much of it is electricity.
+da: Med din egen brintpris kan siden ikke sige, hvor meget af den der er strøm.
+ar: إذا وضعت بنفسك سعر الهيدروجين، فلا تستطيع الصفحة أن تعرف كم منه كهرباء.
+
+en: Electricity makes up {0} of the cost, the electrolyzer {1}, the capture unit and the boiler {2} and the methanol plant {3}.
+da: Strøm udgør {0} af omkostningen, elektrolysøren {1}, fangstenheden og kedlen {2} og methanolanlægget {3}.
+ar: تشكّل الكهرباء {0} من التكلفة، والمحلّل الكهربائي {1}، ووحدة الاحتجاز والغلاية {2}، ومحطة الميثانول {3}.
+
+en: With a price of {0} of your own, the page cannot tell how much of the cost is electricity.
+da: Med din egen pris på {0} kan siden ikke sige, hvor meget af omkostningen der er strøm.
+ar: إذا وضعت بنفسك سعر {0}، فلا تستطيع الصفحة أن تعرف كم من التكلفة كهرباء.
+
+en: hydrogen and of CO₂
+da: brint og på CO₂
+ar: الهيدروجين وسعر CO₂
+
+en: and of hydrogen
+da: og brint
+ar: وللهيدروجين
+
+en: and of CO₂
+da: og CO₂
+ar: ولغاز CO₂
+
+en: {0}, with the cost data of three years and with your inputs{1}
+da: {0}, med omkostningsdataene for tre år og med dine indtastninger{1}
+ar: {0}، ببيانات التكلفة لثلاث سنوات وبمدخلاتك{1}
+
+en: , at your price of electricity{0}{1}
+da: , ved din pris på strøm{0}{1}
+ar: ، بسعرك للكهرباء{0}{1}
+
+en: , at your price of electricity
+da: , ved din pris på strøm
+ar: ، بسعرك للكهرباء
+
+en: your inputs
+da: dine indtastninger
+ar: مدخلاتك
+
+en: {0}, source of electricity, electrolyzer, capture unit, boiler and methanol plant with the cost data of each year and the full-load hours of the source
+da: {0}, strømkilde, elektrolysør, fangstenhed, kedel og methanolanlæg med hvert års omkostningsdata og kildens fuldlasttimer
+ar: {0}، مصدر الكهرباء والمحلّل الكهربائي ووحدة الاحتجاز والغلاية ومحطة الميثانول ببيانات التكلفة لكل سنة وبساعات الحمل الكامل للمصدر
+
+en: {0}, source of electricity, electrolyzer and ammonia plant with the cost data of each year and the full-load hours of the source
+da: {0}, strømkilde, elektrolysør og ammoniakanlæg med hvert års omkostningsdata og kildens fuldlasttimer
+ar: {0}، مصدر الكهرباء والمحلّل الكهربائي ومحطة الأمونيا ببيانات التكلفة لكل سنة وبساعات الحمل الكامل للمصدر
+
+en: {0}, electrolyzer and source of electricity with the cost data of each year and the full-load hours of the source
+da: {0}, elektrolysør og strømkilde med hvert års omkostningsdata og kildens fuldlasttimer
+ar: {0}، المحلّل الكهربائي ومصدر الكهرباء ببيانات التكلفة لكل سنة وبساعات الحمل الكامل للمصدر
+
+en: {0}, with the cost data and the full-load hours of each year's data sheet
+da: {0}, med omkostningsdataene og fuldlasttimerne fra hvert års datablad
+ar: {0}، ببيانات التكلفة وساعات الحمل الكامل من صحيفة بيانات كل سنة
+
+en: Levelized cost against full-load hours, in {0}
+da: Udjævnet omkostning mod fuldlasttimer, i {0}
+ar: التكلفة المستوية مقابل ساعات الحمل الكامل، بوحدة {0}
+
+en: cost data of {0}
+da: omkostningsdata for {0}
+ar: بيانات التكلفة لعام {0}
+
+en: Levelized cost by year of the cost data, in {0}, at a discount rate of {1}%
+da: Udjævnet omkostning efter omkostningsdataenes år, i {0}, ved en diskonteringsrente på {1}%
+ar: التكلفة المستوية حسب سنة بيانات التكلفة، بوحدة {0}، عند معدل خصم {1}%
+
+en: Result of this page for {0} in {1}
+da: Denne sides resultat for {0} i {1}
+ar: نتيجة هذه الصفحة عن {0} في عام {1}
+
+en: Result of this page for the electrolyzer with the cost data of {0}, at the price of electricity and the full-load hours of this table
+da: Denne sides resultat for elektrolysøren med omkostningsdataene for {0}, ved strømprisen og fuldlasttimerne i denne tabel
+ar: نتيجة هذه الصفحة للمحلّل الكهربائي ببيانات التكلفة لعام {0}، عند سعر الكهرباء وساعات الحمل الكامل في هذا الجدول
+
+en: Result of this page for direct air capture with the cost data of {0}, at the price of electricity and the full-load hours of this table; the values of the capture unit and of its boiler follow below
+da: Denne sides resultat for direkte fangst fra luft med omkostningsdataene for {0}, ved strømprisen og fuldlasttimerne i denne tabel; værdierne for fangstenheden og for dens kedel følger nedenfor
+ar: نتيجة هذه الصفحة للاحتجاز المباشر من الهواء ببيانات التكلفة لعام {0}، عند سعر الكهرباء وساعات الحمل الكامل في هذا الجدول؛ وترد قيم وحدة الاحتجاز وغلايتها أدناه
+
+en: Full-load hours of {0}: {1}. {2}
+da: Fuldlasttimer for {0}: {1}. {2}
+ar: ساعات الحمل الكامل، {0}: {1}. {2}
+
+en: Hydrogen (MWh per tonne of methanol, lower heating value)
+da: Brint (MWh pr. ton methanol, nedre brændværdi)
+ar: الهيدروجين (MWh لكل طن من الميثانول، القيمة الحرارية الدنيا)
+
+en: CO₂ (tonnes per tonne of methanol)
+da: CO₂ (ton pr. ton methanol)
+ar: CO₂ (طن لكل طن من الميثانول)
+
+en: Electricity of the plant (MWh per tonne of methanol)
+da: Strøm til anlægget (MWh pr. ton methanol)
+ar: كهرباء المحطة (MWh لكل طن من الميثانول)
+
+en: Net steam (MWh per tonne of methanol)
+da: Netto damp (MWh pr. ton methanol)
+ar: صافي البخار (MWh لكل طن من الميثانول)
+
+en: Energy in a tonne of methanol (GJ)
+da: Energi i et ton methanol (GJ)
+ar: الطاقة في طن من الميثانول (GJ)
+
+en: Steam from the electric boiler (EUR per MWh)
+da: Damp fra elkedlen (EUR pr. MWh)
+ar: البخار من الغلاية الكهربائية (EUR لكل MWh)
+
+en: Result of this page for the boiler with the cost data of {0}, at the price of electricity and the full-load hours of this table
+da: Denne sides resultat for kedlen med omkostningsdataene for {0}, ved strømprisen og fuldlasttimerne i denne tabel
+ar: نتيجة هذه الصفحة للغلاية ببيانات التكلفة لعام {0}، عند سعر الكهرباء وساعات الحمل الكامل في هذا الجدول
+
+en: Boiler: investment (EUR per kW of heat)
+da: Kedel: investering (EUR pr. kW varme)
+ar: الغلاية: الاستثمار (EUR لكل kW من الحرارة)
+
+en: Boiler: fixed operation and maintenance (% of the investment a year)
+da: Kedel: fast drift og vedligehold (% af investeringen om året)
+ar: الغلاية: التشغيل والصيانة الثابتان (% من الاستثمار سنويًا)
+
+en: Boiler: variable operation and maintenance (EUR per MWh)
+da: Kedel: variabel drift og vedligehold (EUR pr. MWh)
+ar: الغلاية: التشغيل والصيانة المتغيران (EUR لكل MWh)
+
+en: Boiler: lifetime (years)
+da: Kedel: levetid (år)
+ar: الغلاية: العمر التشغيلي (بالسنوات)
+
+en: Boiler: efficiency (%)
+da: Kedel: virkningsgrad (%)
+ar: الغلاية: الكفاءة (%)
+
+en: Capture unit: investment (EUR per tonne of CO₂ an hour)
+da: Fangstenhed: investering (EUR pr. ton CO₂ i timen)
+ar: وحدة الاحتجاز: الاستثمار (EUR لكل طن من CO₂ في الساعة)
+
+en: Capture unit: fixed operation and maintenance (% of the investment a year)
+da: Fangstenhed: fast drift og vedligehold (% af investeringen om året)
+ar: وحدة الاحتجاز: التشغيل والصيانة الثابتان (% من الاستثمار سنويًا)
+
+en: Capture unit: lifetime (years)
+da: Fangstenhed: levetid (år)
+ar: وحدة الاحتجاز: العمر التشغيلي (بالسنوات)
+
+en: Capture unit: electricity (MWh per tonne of CO₂)
+da: Fangstenhed: strøm (MWh pr. ton CO₂)
+ar: وحدة الاحتجاز: الكهرباء (MWh لكل طن من CO₂)
+
+en: Capture unit: electricity of its compressor (MWh per tonne of CO₂)
+da: Fangstenhed: strøm til dens kompressor (MWh pr. ton CO₂)
+ar: وحدة الاحتجاز: كهرباء ضاغطها (MWh لكل طن من CO₂)
+
+en: Capture unit: heat (MWh per tonne of CO₂)
+da: Fangstenhed: varme (MWh pr. ton CO₂)
+ar: وحدة الاحتجاز: الحرارة (MWh لكل طن من CO₂)
+
+en: Hydrogen (MWh per MWh of ammonia, lower heating value)
+da: Brint (MWh pr. MWh ammoniak, nedre brændværdi)
+ar: الهيدروجين (MWh لكل MWh من الأمونيا، القيمة الحرارية الدنيا)
+
+en: {0}, divided by the row {1}
+da: {0}, divideret med rækken {1}
+ar: {0}، مقسومًا على الصف {1}
+
+en: Electricity of the synthesis (MWh per MWh of ammonia)
+da: Strøm til syntesen (MWh pr. MWh ammoniak)
+ar: كهرباء التخليق (MWh لكل MWh من الأمونيا)
+
+en: {0}, divided by the same row
+da: {0}, divideret med den samme række
+ar: {0}، مقسومًا على الصف نفسه
+
+en: Investment with the air separation unit (factor)
+da: Investering med luftseparationsanlægget (faktor)
+ar: الاستثمار مع وحدة فصل الهواء (معامل)
+
+en: Nitrogen (tonnes per tonne of ammonia)
+da: Kvælstof (ton pr. ton ammoniak)
+ar: النيتروجين (طن لكل طن من الأمونيا)
+
+en: Electricity of the air separation unit (MWh per tonne of nitrogen)
+da: Strøm til luftseparationsanlægget (MWh pr. ton kvælstof)
+ar: كهرباء وحدة فصل الهواء (MWh لكل طن من النيتروجين)
+
+en: Row "air separation unit" of the cost data. {0}
+da: Rækken "air separation unit" i omkostningsdataene. {0}
+ar: الصف "air separation unit" في بيانات التكلفة. {0}
+
+en: Energy in a tonne of ammonia (GJ)
+da: Energi i et ton ammoniak (GJ)
+ar: الطاقة في طن من الأمونيا (GJ)
+
+en: Values of the cost data for this plant and year, with their sources
+da: Omkostningsdataenes værdier for dette anlæg og år med deres kilder
+ar: قيم بيانات التكلفة لهذه المحطة وهذه السنة مع مصادرها
+
+en: Value
+da: Værdi
+ar: القيمة
+
+en: Cost data
+da: Omkostningsdata
+ar: بيانات التكلفة
+
+en: Used here
+da: Brugt her
+ar: المستخدمة هنا
+
+en: Source as the cost data name it
+da: Kilden, som omkostningsdataene nævner den
+ar: المصدر كما تسمّيه بيانات التكلفة
+
+en: Full-load hours a year
+da: Fuldlasttimer om året
+ar: ساعات الحمل الكامل في السنة
+
+en: Cost ({0})
+da: Omkostning ({0})
+ar: التكلفة ({0})
+
+en: Cost data of {0}
+da: Omkostningsdata for {0}
+ar: بيانات التكلفة لعام {0}
+
+en: Line chart: levelized cost against full-load hours
+da: Linjediagram: udjævnet omkostning mod fuldlasttimer
+ar: مخطط خطي: التكلفة المستوية مقابل ساعات الحمل الكامل
+
+en: Line chart: levelized cost by year of the cost data
+da: Linjediagram: udjævnet omkostning efter omkostningsdataenes år
+ar: مخطط خطي: التكلفة المستوية حسب سنة بيانات التكلفة
+
+en: full-load hours
+da: fuldlasttimer
+ar: ساعات الحمل الكامل
+
+en: cost data of {0} ({1})
+da: omkostningsdata for {0} ({1})
+ar: بيانات التكلفة لعام {0} ({1})
+
+en: your inputs ({0})
+da: dine indtastninger ({0})
+ar: مدخلاتك ({0})
+
+en: in 1 period
+da: i 1 periode
+ar: في فترة واحدة
+
+en: pressures: the outlet above the inlet, and at most the highest pressure of the equation of state
+da: tryk: udløbet over indløbet og højst tilstandsligningens højeste tryk
+ar: الضغوط: المخرج أعلى من المدخل، ولا يزيد على أعلى ضغط لمعادلة الحالة
+
+en: temperatures: from 273.15 K to the upper temperature of the equation of state
+da: temperaturer: fra 273.15 K til tilstandsligningens øvre temperatur
+ar: درجات الحرارة: من 273.15 K إلى درجة الحرارة العليا لمعادلة الحالة
+
+en: stages: a whole number from 1
+da: trin: et helt tal fra 1
+ar: المراحل: عدد صحيح ابتداءً من 1
+
+en: isentropic efficiency: above 0 and at most 1
+da: isentropisk virkningsgrad: over 0 og højst 1
+ar: الكفاءة الأيزنتروبية: أكبر من 0 ولا تزيد على 1
+
+en: Carbon monoxide
+da: Kulilte
+ar: أول أكسيد الكربون
+
+en: Argon
+da: Argon
+ar: الأرغون
+
+en: Carbon dioxide
+da: Kuldioxid
+ar: ثاني أكسيد الكربون
+
+en: The equations of state could not be loaded. Please load the page again.
+da: Tilstandsligningerne kunne ikke indlæses. Genindlæs siden.
+ar: تعذّر تحميل معادلات الحالة. يرجى إعادة تحميل الصفحة.
+
+en: Energy against the number of stages
+da: Energi mod antallet af trin
+ar: الطاقة مقابل عدد المراحل
+
+en: Energy against the outlet pressure
+da: Energi mod udløbstrykket
+ar: الطاقة مقابل ضغط المخرج
+
+en: The stages
+da: Trinnene
+ar: المراحل
+
+en: Back to the opening case
+da: Tilbage til starteksemplet
+ar: العودة إلى مثال البداية
+
+en: Every stage has the same pressure ratio. A cooler follows every stage.
+da: Hvert trin har samme trykforhold. Efter hvert trin følger en køler.
+ar: لكل مرحلة نسبة الضغط نفسها. ويتبع كل مرحلة مبرّد.
+
+en: Pure gases
+da: Rene gasser
+ar: غازات نقية
+
+en: Inlet pressure
+da: Indløbstryk
+ar: ضغط المدخل
+
+en: Outlet pressure
+da: Udløbstryk
+ar: ضغط المخرج
+
+en: Inlet temperature
+da: Indløbstemperatur
+ar: درجة حرارة المدخل
+
+en: Stages
+da: Trin
+ar: المراحل
+
+en: Temperature after each cooler
+da: Temperatur efter hver køler
+ar: درجة الحرارة بعد كل مبرّد
+
+en: Isentropic efficiency of a stage
+da: Isentropisk virkningsgrad for et trin
+ar: الكفاءة الأيزنتروبية للمرحلة
+
+en: Efficiency of the motor
+da: Motorens virkningsgrad
+ar: كفاءة المحرّك
+
+en: Mass flow
+da: Massestrøm
+ar: التدفق الكتلي
+
+en: 1 stage
+da: 1 trin
+ar: مرحلة واحدة
+
+en: The outlet pressure must be above the inlet pressure.
+da: Udløbstrykket skal være over indløbstrykket.
+ar: يجب أن يكون ضغط المخرج أعلى من ضغط المدخل.
+
+en: Stage {0} would end above {1} °C, the upper limit of the equation of state for {2}. Use more stages, a higher efficiency or a lower outlet pressure.
+da: Trin {0} ville ende over {1} °C, den øvre grænse i tilstandsligningen for {2}. Brug flere trin, en højere virkningsgrad eller et lavere udløbstryk.
+ar: ستنتهي المرحلة {0} فوق {1} °C، وهو الحد الأعلى لمعادلة حالة {2}. استخدم مراحل أكثر أو كفاءة أعلى أو ضغط مخرج أقل.
+
+en: At {0} °C {1} is a liquid at {2} bar: its vapour pressure there is {3} bar.
+da: Ved {0} °C er {1} en væske ved {2} bar: damptrykket er der {3} bar.
+ar: عند {0} °C يكون {1} سائلًا عند {2} bar: فضغط بخاره هناك {3} bar.
+
+en: {0} The cooler after stage {1} would reach that state. This page computes gases only: set the coolers above {2}, the critical temperature, or change the pressures or the number of stages.
+da: {0} Køleren efter trin {1} ville nå den tilstand. Denne side beregner kun gasser: sæt kølerne over {2}, den kritiske temperatur, eller ændr trykkene eller antallet af trin.
+ar: {0} سيبلغ المبرّد الذي بعد المرحلة {1} تلك الحالة. تحسب هذه الصفحة الغازات فقط: اضبط المبرّدات فوق {2}، وهي درجة الحرارة الحرجة، أو غيّر الضغوط أو عدد المراحل.
+
+en: {0} This page computes gases only: lower the inlet pressure or set the inlet above {1}, the critical temperature.
+da: {0} Denne side beregner kun gasser: sænk indløbstrykket, eller sæt indløbet over {1}, den kritiske temperatur.
+ar: {0} تحسب هذه الصفحة الغازات فقط: اخفض ضغط المدخل، أو اضبط المدخل فوق {1}، وهي درجة الحرارة الحرجة.
+
+en: kg per hour
+da: kg i timen
+ar: kg في الساعة
+
+en: Equation of state of {0}, used here up to {1} °C and {2} bar.
+da: Tilstandsligning fra {0}, brugt her op til {1} °C og {2} bar.
+ar: معادلة الحالة من {0}، وتُستخدم هنا حتى {1} °C و{2} bar.
+
+en: {0} from {1} to {2} bar
+da: {0} fra {1} til {2} bar
+ar: {0} من {1} إلى {2} bar
+
+en: {0}, isentropic efficiency {1}%, motor {2}%
+da: {0}, isentropisk virkningsgrad {1}%, motor {2}%
+ar: {0}، الكفاءة الأيزنتروبية {1}%، المحرّك {2}%
+
+en: kWh per kg
+da: kWh pr. kg
+ar: kWh لكل kg
+
+en: {0} kJ per kg at the shaft, divided by the efficiency of the motor{1}
+da: {0} kJ pr. kg ved akslen, divideret med motorens virkningsgrad{1}
+ar: {0} kJ لكل kg عند العمود، مقسومًا على كفاءة المحرّك{1}
+
+en: Power of the motor
+da: Motorens effekt
+ar: قدرة المحرّك
+
+en: for {0} kg per hour, {1} kg a day
+da: for {0} kg i timen, {1} kg om dagen
+ar: لتدفق {0} kg في الساعة، {1} kg في اليوم
+
+en: Hottest gas
+da: Varmeste gas
+ar: أسخن غاز
+
+en: Heat to take away
+da: Varme, der skal fjernes
+ar: الحرارة التي يجب سحبها
+
+en: {0} kJ per kg of gas {1}
+da: {0} kJ pr. kg gas {1}
+ar: {0} kJ لكل kg من الغاز {1}
+
+en: in the cooler
+da: i køleren
+ar: في المبرّد
+
+en: in the coolers
+da: i kølerne
+ar: في المبرّدات
+
+en: Least work by the second law
+da: Mindste arbejde efter anden hovedsætning
+ar: أقل شغل بحسب القانون الثاني
+
+en: compression at a constant {0} °C without losses
+da: kompression ved konstant {0} °C uden tab
+ar: انضغاط عند درجة حرارة ثابتة {0} °C دون فواقد
+
+en: between the same inlet and delivered gas, heat given off at {0} °C
+da: mellem samme indløb og leveret gas, varme afgivet ved {0} °C
+ar: بين المدخل نفسه والغاز المُسلَّم نفسه، مع طرح الحرارة عند {0} °C
+
+en: Real gas against ideal gas
+da: Virkelig gas mod ideel gas
+ar: الغاز الحقيقي مقابل الغاز المثالي
+
+en: the same stages would need {0} kWh per kg if {1} were an ideal gas
+da: de samme trin ville kræve {0} kWh pr. kg, hvis {1} var en ideel gas
+ar: كانت المراحل نفسها ستحتاج إلى {0} kWh لكل kg لو كان {1} غازًا مثاليًا
+
+en: The stages of the compressor for {0}
+da: Kompressorens trin for {0}
+ar: مراحل الضاغط، {0}
+
+en: Stage
+da: Trin
+ar: المرحلة
+
+en: Inlet (bar)
+da: Indløb (bar)
+ar: المدخل (bar)
+
+en: Inlet (°C)
+da: Indløb (°C)
+ar: المدخل (°C)
+
+en: Compressibility factor at the inlet
+da: Kompressibilitetsfaktor ved indløbet
+ar: معامل الانضغاطية عند المدخل
+
+en: Volume flow at the inlet (m³ per hour)
+da: Volumenstrøm ved indløbet (m³ i timen)
+ar: التدفق الحجمي عند المدخل (m³ في الساعة)
+
+en: Outlet (bar)
+da: Udløb (bar)
+ar: المخرج (bar)
+
+en: Outlet without losses (°C)
+da: Udløb uden tab (°C)
+ar: المخرج دون فواقد (°C)
+
+en: Outlet (°C)
+da: Udløb (°C)
+ar: المخرج (°C)
+
+en: Work (kJ per kg)
+da: Arbejde (kJ pr. kg)
+ar: الشغل (kJ لكل kg)
+
+en: Heat taken away after it (kJ per kg)
+da: Varme fjernet efter trinnet (kJ pr. kg)
+ar: الحرارة المسحوبة بعدها (kJ لكل kg)
+
+en: kWh per kg of {0}, {1} from {2} bar
+da: kWh pr. kg {0}, {1} fra {2} bar
+ar: kWh لكل kg من {0}، {1} ابتداءً من {2} bar
+
+en: least work by the second law
+da: mindste arbejde efter anden hovedsætning
+ar: أقل شغل بحسب القانون الثاني
+
+en: electricity, if the gas were ideal
+da: strøm, hvis gassen var ideel
+ar: الكهرباء لو كان الغاز مثاليًا
+
+en: electricity, this compressor
+da: strøm, denne kompressor
+ar: كهرباء هذا الضاغط
+
+en: Energy against the outlet pressure, in kWh per kg of {0}
+da: Energi mod udløbstrykket, i kWh pr. kg {0}
+ar: الطاقة مقابل ضغط المخرج، بوحدة kWh لكل kg من {0}
+
+en: Outlet pressure (bar)
+da: Udløbstryk (bar)
+ar: ضغط المخرج (bar)
+
+en: Electricity, this compressor
+da: Strøm, denne kompressor
+ar: كهرباء هذا الضاغط
+
+en: Electricity, if the gas were ideal
+da: Strøm, hvis gassen var ideel
+ar: الكهرباء لو كان الغاز مثاليًا
+
+en: kWh per kg of {0}, from {1} to {2} bar
+da: kWh pr. kg {0}, fra {1} til {2} bar
+ar: kWh لكل kg من {0}، من {1} إلى {2} bar
+
+en: Energy against the number of stages, in kWh per kg of {0}
+da: Energi mod antallet af trin, i kWh pr. kg {0}
+ar: الطاقة مقابل عدد المراحل، بوحدة kWh لكل kg من {0}
+
+en: Hottest gas (°C)
+da: Varmeste gas (°C)
+ar: أسخن غاز (°C)
+
+en: above the limit or a liquid
+da: over grænsen eller en væske
+ar: فوق الحد أو سائل
+
+en: {0} kWh per kg
+da: {0} kWh pr. kg
+ar: {0} kWh لكل kg
+
+en: Energy (kWh per kg)
+da: Energi (kWh pr. kg)
+ar: الطاقة (kWh لكل kg)
+
+en: {0} bar at the outlet
+da: {0} bar ved udløbet
+ar: {0} bar عند المخرج
+
+en: Number of stages
+da: Antal trin
+ar: عدد المراحل
+
+en: , hottest gas {0} °C
+da: , varmeste gas {0} °C
+ar: ، أسخن غاز {0} °C
+
+en: : above the limit of the equation of state, or a liquid
+da: : over tilstandsligningens grænse eller en væske
+ar: : فوق حد معادلة الحالة، أو سائل
+
+en: Line chart: energy for a kg of gas against the outlet pressure
+da: Linjediagram: energi til et kg gas mod udløbstrykket
+ar: مخطط خطي: الطاقة لكل kg من الغاز مقابل ضغط المخرج
+
+en: Line chart: energy for a kg of gas against the number of stages
+da: Linjediagram: energi til et kg gas mod antallet af trin
+ar: مخطط خطي: الطاقة لكل kg من الغاز مقابل عدد المراحل
+
+en: inlet pressure (bar)
+da: indløbstryk (bar)
+ar: ضغط المدخل (bar)
+
+en: inlet temperature (°C)
+da: indløbstemperatur (°C)
+ar: درجة حرارة المدخل (°C)
+
+en: compressibility factor at the inlet
+da: kompressibilitetsfaktor ved indløbet
+ar: معامل الانضغاطية عند المدخل
+
+en: density at the inlet (kg/m3)
+da: massefylde ved indløbet (kg/m3)
+ar: الكثافة عند المدخل (kg/m3)
+
+en: outlet pressure (bar)
+da: udløbstryk (bar)
+ar: ضغط المخرج (bar)
+
+en: outlet temperature without losses (°C)
+da: udløbstemperatur uden tab (°C)
+ar: درجة حرارة المخرج دون فواقد (°C)
+
+en: outlet temperature (°C)
+da: udløbstemperatur (°C)
+ar: درجة حرارة المخرج (°C)
+
+en: work (kJ/kg)
+da: arbejde (kJ/kg)
+ar: الشغل (kJ/kg)
+
+en: heat taken away after the stage (kJ/kg)
+da: varme fjernet efter trinnet (kJ/kg)
+ar: الحرارة المسحوبة بعد المرحلة (kJ/kg)
+
+en: CO tank
+da: CO-tank
+ar: خزان CO
+
+en: Synthesis and compression
+da: Syntese og kompression
+ar: التخليق والضغط
+
+en: Not used
+da: Ikke brugt
+ar: غير مستخدمة
+
+en: 1 day
+da: 1 dag
+ar: يوم واحد
+
+en: 1 period
+da: 1 periode
+ar: فترة واحدة
+
+en: Where the electricity of the year goes
+da: Hvor årets strøm går hen
+ar: أين تذهب كهرباء السنة
+
+en: Table of this chart, with the sizes of every run
+da: Tabel over dette diagram med størrelserne for hver kørsel
+ar: جدول هذا المخطط مع أحجام كل تشغيل
+
+en: Cost against the efficiency of the plasma units
+da: Omkostning mod plasmaenhedernes effektivitet
+ar: التكلفة مقابل كفاءة وحدات البلازما
+
+en: Download all {0} runs (CSV)
+da: Hent alle {0} kørsler (CSV)
+ar: تنزيل كل التشغيلات وعددها {0} (CSV)
+
+en: Full output is {0} t of methanol a day. For each day that you allow, the plant may run below it in 24 hours, anywhere in the year, and {1} t less methanol is asked of the year. Every setting is one run of the program: {2} days.
+da: Fuld produktion er {0} t methanol om dagen. For hver dag, du tillader, må anlægget køre under den i 24 timer, hvor som helst i året, og der kræves {1} t mindre methanol af året. Hver indstilling er én kørsel af programmet: {2} dage.
+ar: الإنتاج الكامل {0} t من الميثانول في اليوم. ومقابل كل يوم تسمح به، يجوز للمحطة أن تعمل دونه 24 ساعة، في أي وقت من السنة، ويُطلب من السنة ميثانول أقل بمقدار {1} t. وكل إعداد تشغيل واحد للبرنامج: {2} يومًا.
+
+en: My model takes {0} MWh of electricity for a tonne of CO. If the CO is made from CO2, this is an energy efficiency of {1}. The other settings are a what-if: the same program with {2}%.
+da: Min model bruger {0} MWh strøm til et ton CO. Hvis CO'en er lavet af CO2, er det en energieffektivitet på {1}. De andre indstillinger er et hvad nu hvis: det samme program med {2}%.
+ar: يأخذ نموذجي {0} MWh من الكهرباء لكل طن من CO. وإذا كان CO مصنوعًا من CO2، فهذه كفاءة طاقة قدرها {1}. أما الإعدادات الأخرى فهي سؤال ماذا لو: البرنامج نفسه مع {2}%.
+
+en: Energy efficiency of the plasma units
+da: Plasmaenhedernes energieffektivitet
+ar: كفاءة طاقة وحدات البلازما
+
+en: the least cost under these rules
+da: den mindste omkostning under disse regler
+ar: أقل تكلفة ضمن هذه القواعد
+
+en: at most {0} EUR above the least cost under these rules
+da: højst {0} EUR over den mindste omkostning under disse regler
+ar: أعلى بما لا يزيد على {0} EUR من أقل تكلفة ضمن هذه القواعد
+
+en: my model
+da: min model
+ar: نموذجي
+
+en: what-if with {0} efficiency of the plasma units
+da: hvad nu hvis med {0} effektivitet for plasmaenhederne
+ar: ماذا لو كانت كفاءة وحدات البلازما {0}
+
+en: {0}, {1} below full output
+da: {0}, {1} under fuld produktion
+ar: {0}، {1} دون الإنتاج الكامل
+
+en: · {0} MWh per t of CO
+da: · {0} MWh pr. t CO
+ar: · {0} MWh لكل t من CO
+
+en: <1>What-if.</1> The plasma units take {0} MWh of electricity for a tonne of CO instead of the {1} MWh of my model. If the CO is made from CO2, that is an energy efficiency of {2} instead of {3}. Everything else is the program as it is, and the plasma units cost the same per MW.
+da: <1>Hvad nu hvis.</1> Plasmaenhederne bruger {0} MWh strøm til et ton CO i stedet for de {1} MWh i min model. Hvis CO'en er lavet af CO2, er det en energieffektivitet på {2} i stedet for {3}. Alt andet er programmet, som det er, og plasmaenhederne koster det samme pr. MW.
+ar: <1>ماذا لو.</1> تأخذ وحدات البلازما {0} MWh من الكهرباء لكل طن من CO بدلًا من {1} MWh في نموذجي. وإذا كان CO مصنوعًا من CO2، فتلك كفاءة طاقة قدرها {2} بدلًا من {3}. وكل ما عدا ذلك هو البرنامج كما هو، وتكلف وحدات البلازما المبلغ نفسه لكل MW.
+
+en: million EUR
+da: mio. EUR
+ar: مليون EUR
+
+en: Cost of a year
+da: Et års omkostning
+ar: تكلفة السنة
+
+en: annuity of the investment and upkeep
+da: investeringens annuitet og vedligehold
+ar: القسط السنوي للاستثمار والصيانة
+
+en: Methanol in the year
+da: Årets methanol
+ar: ميثانول السنة
+
+en: set by the full output
+da: fastlagt af den fulde produktion
+ar: يحدده الإنتاج الكامل
+
+en: lowest size allowed
+da: mindste tilladte størrelse
+ar: أدنى حجم مسموح به
+
+en: of {0} allowed, in {1}
+da: af {0} tilladte, i {1}
+ar: من {0} مسموح بها، في {1}
+
+en: What-if
+da: Hvad nu hvis
+ar: ماذا لو
+
+en: My model, {0}
+da: Min model, {0}
+ar: نموذجي، {0}
+
+en: Cost of methanol per tonne and the sizes of the plant for every setting of the plasma units, with {0} below full output
+da: Methanolens omkostning pr. ton og anlæggets størrelser for hver indstilling af plasmaenhederne, med {0} under fuld produktion
+ar: تكلفة طن الميثانول وأحجام المحطة لكل إعداد لوحدات البلازما، مع {0} دون الإنتاج الكامل
+
+en: Electricity (MWh per tonne of CO)
+da: Strøm (MWh pr. ton CO)
+ar: الكهرباء (MWh لكل طن من CO)
+
+en: Cost (EUR per tonne)
+da: Omkostning (EUR pr. ton)
+ar: التكلفة (EUR للطن)
+
+en: No plant can cost less than
+da: Intet anlæg kan koste mindre end
+ar: لا يمكن لأي محطة أن تكلف أقل من
+
+en: Investment (million EUR)
+da: Investering (mio. EUR)
+ar: الاستثمار (مليون EUR)
+
+en: , my model
+da: , min model
+ar: ، نموذجي
+
+en: {0}, in EUR per tonne. The plant found has the least cost under these rules{1}.
+da: {0}, i EUR pr. ton. Det fundne anlæg har den mindste omkostning under disse regler{1}.
+ar: {0}، بوحدة EUR للطن. للمحطة التي وُجدت أقل تكلفة ضمن هذه القواعد{1}.
+
+en: , or at most {0} EUR more
+da: , eller højst {0} EUR mere
+ar: ، أو أكثر منها بما لا يزيد على {0} EUR
+
+en: Cost of methanol per tonne and the sizes of the plant for every number of days below full output, {0}
+da: Methanolens omkostning pr. ton og anlæggets størrelser for hvert antal dage under fuld produktion, {0}
+ar: تكلفة طن الميثانول وأحجام المحطة لكل عدد من الأيام دون الإنتاج الكامل، {0}
+
+en: Methanol (t)
+da: Methanol (t)
+ar: الميثانول (t)
+
+en: EUR per tonne: the yearly cost of each part divided by the methanol made
+da: EUR pr. ton: hver dels årlige omkostning divideret med den fremstillede methanol
+ar: EUR للطن: التكلفة السنوية لكل جزء مقسومة على الميثانول المنتج
+
+en: Stacked bar: {0} EUR per tonne
+da: Stablet søjle: {0} EUR pr. ton
+ar: شريط مكدّس: {0} EUR للطن
+
+en: {0}: {1} EUR per tonne
+da: {0}: {1} EUR pr. ton
+ar: {0}: {1} EUR للطن
+
+en: Investment and cost per tonne of methanol by part of the plant
+da: Investering og omkostning pr. ton methanol fordelt på anlæggets dele
+ar: الاستثمار وتكلفة طن الميثانول موزعين على أجزاء المحطة
+
+en: {0} TWh: {1} from wind and {2} from sun
+da: {0} TWh: {1} fra vind og {2} fra sol
+ar: {0} TWh: منها {1} من الرياح و{2} من الشمس
+
+en: Stacked bar: {0}
+da: Stablet søjle: {0}
+ar: شريط مكدّس: {0}
+
+en: Lost in the battery
+da: Tabt i batteriet
+ar: المفقود في البطارية
+
+en: Sum: wind and sun
+da: I alt: vind og sol
+ar: المجموع: الرياح والشمس
+
+en: no plant can cost less than
+da: intet anlæg kan koste mindre end
+ar: لا يمكن لأي محطة أن تكلف أقل من
+
+en: Energy efficiency of the plasma units (%)
+da: Plasmaenhedernes energieffektivitet (%)
+ar: كفاءة طاقة وحدات البلازما (%)
+
+en: {0}, {1} MWh per tonne of CO: {2}
+da: {0}, {1} MWh pr. ton CO: {2}
+ar: {0}، {1} MWh لكل طن من CO: {2}
+
+en: Line chart: cost of methanol per tonne against the energy efficiency of the plasma units, for my model and six what-if settings
+da: Linjediagram: methanolens omkostning pr. ton mod plasmaenhedernes energieffektivitet, for min model og seks hvad nu hvis-indstillinger
+ar: مخطط خطي: تكلفة طن الميثانول مقابل كفاءة طاقة وحدات البلازما، لنموذجي ولستة إعدادات ماذا لو
+
+en: {0} below full output
+da: {0} under fuld produktion
+ar: {0} دون الإنتاج الكامل
+
+en: Line chart: cost of methanol per tonne against the days below full output
+da: Linjediagram: methanolens omkostning pr. ton mod dagene under fuld produktion
+ar: مخطط خطي: تكلفة طن الميثانول مقابل الأيام دون الإنتاج الكامل
+
+en: Four charts over the 365 days of 2018: power from wind and sun and power used by the plant, methanol made, hydrogen in its tank, and CO in its tank
+da: Fire diagrammer over de 365 dage i 2018: strøm fra vind og sol og strøm brugt af anlægget, fremstillet methanol, brint i tanken og CO i tanken
+ar: أربعة مخططات لأيام عام 2018 وعددها 365: الكهرباء من الرياح والشمس والكهرباء التي تستخدمها المحطة، والميثانول المنتج، والهيدروجين في خزانه، وCO في خزانه
+
+en: Methanol per day (t)
+da: Methanol pr. dag (t)
+ar: الميثانول في اليوم (t)
+
+en: CO in the tank (t)
+da: CO i tanken (t)
+ar: CO في الخزان (t)
+
+en: used by the plant
+da: brugt af anlægget
+ar: تستخدمها المحطة
+
+en: CO in the tank
+da: CO i tanken
+ar: CO في الخزان
+
+en: {0}, {1} below full output, weather of 2018. Tanks: from the lowest to the highest level of each day.
+da: {0}, {1} under fuld produktion, vejret i 2018. Tanke: fra det laveste til det højeste niveau hver dag.
+ar: {0}، {1} دون الإنتاج الكامل، طقس عام 2018. الخزانات: من أدنى مستوى إلى أعلى مستوى في كل يوم.
+
+en: Used by the plant
+da: Brugt af anlægget
+ar: تستخدمها المحطة
+
+en: Plasma units (GWh)
+da: Plasmaenheder (GWh)
+ar: وحدات البلازما (GWh)
+
+en: date (UTC)
+da: dato (UTC)
+ar: التاريخ (UTC)
+
+en: plasma units (MWh)
+da: plasmaenheder (MWh)
+ar: وحدات البلازما (MWh)
+
+en: synthesis and compression (MWh)
+da: syntese og kompression (MWh)
+ar: التخليق والضغط (MWh)
+
+en: battery charging (MWh)
+da: opladning af batteriet (MWh)
+ar: شحن البطارية (MWh)
+
+en: battery discharging (MWh)
+da: afladning af batteriet (MWh)
+ar: تفريغ البطارية (MWh)
+
+en: methanol (t)
+da: methanol (t)
+ar: الميثانول (t)
+
+en: hours below full output
+da: timer under fuld produktion
+ar: الساعات دون الإنتاج الكامل
+
+en: hydrogen tank lowest (t)
+da: brinttank, laveste (t)
+ar: خزان الهيدروجين، الأدنى (t)
+
+en: hydrogen tank highest (t)
+da: brinttank, højeste (t)
+ar: خزان الهيدروجين، الأعلى (t)
+
+en: CO tank lowest (t)
+da: CO-tank, laveste (t)
+ar: خزان CO، الأدنى (t)
+
+en: CO tank highest (t)
+da: CO-tank, højeste (t)
+ar: خزان CO، الأعلى (t)
+
+en: electricity of the plasma units (MWh per t of CO)
+da: strøm til plasmaenhederne (MWh pr. t CO)
+ar: كهرباء وحدات البلازما (MWh لكل t من CO)
+
+en: energy efficiency of the plasma units (%)
+da: plasmaenhedernes energieffektivitet (%)
+ar: كفاءة طاقة وحدات البلازما (%)
+
+en: days below full output
+da: dage under fuld produktion
+ar: الأيام دون الإنتاج الكامل
+
+en: cost (EUR per t)
+da: omkostning (EUR pr. t)
+ar: التكلفة (EUR لكل t)
+
+en: no plant can cost less than (EUR per t)
+da: intet anlæg kan koste mindre end (EUR pr. t)
+ar: لا يمكن لأي محطة أن تكلف أقل من (EUR لكل t)
+
+en: investment (million EUR)
+da: investering (mio. EUR)
+ar: الاستثمار (مليون EUR)
+
+en: cost of a year (million EUR)
+da: et års omkostning (mio. EUR)
+ar: تكلفة السنة (مليون EUR)
+
+en: methanol asked (t)
+da: krævet methanol (t)
+ar: الميثانول المطلوب (t)
+
+en: hydrogen (t)
+da: brint (t)
+ar: الهيدروجين (t)
+
+en: hours allowed
+da: tilladte timer
+ar: الساعات المسموح بها
+
+en: wind (GWh)
+da: vind (GWh)
+ar: الرياح (GWh)
+
+en: sun (GWh)
+da: sol (GWh)
+ar: الشمس (GWh)
+
+en: lost in the battery (GWh)
+da: tabt i batteriet (GWh)
+ar: المفقود في البطارية (GWh)
+
+en: C (graphite)
+da: C (grafit)
+ar: C (غرافيت)
+
+en: million {0}
+da: mio. {0}
+ar: مليون {0}
+
+en: at the plant: {0} for the steam and {1} for pumps and cooling; {2}
+da: på anlægget: {0} til dampen og {1} til pumper og køling; {2}
+ar: في المحطة: {0} للبخار و{1} للمضخات والتبريد؛ {2}
+
+en: at the plant: {0} for the synthesis{1}; the hydrogen is bought
+da: på anlægget: {0} til syntesen{1}; brinten købes
+ar: في المحطة: {0} للتخليق{1}؛ الهيدروجين يُشترى
+
+en: ; the capture unit runs the same hours
+da: ; fangstenheden kører de samme timer
+ar: ؛ وتعمل وحدة الاحتجاز الساعات نفسها
+
+en: ; the electrolyzer and the capture unit run the same hours
+da: ; elektrolysøren og fangstenheden kører de samme timer
+ar: ؛ ويعمل المحلّل الكهربائي ووحدة الاحتجاز الساعات نفسها
+
+en: ; the electrolyzer runs the same hours
+da: ; elektrolysøren kører de samme timer
+ar: ؛ ويعمل المحلّل الكهربائي الساعات نفسها
+
+en: {0}, {1}; money in {2}
+da: {0}, {1}; beløb i {2}
+ar: {0}، {1}؛ المبالغ بوحدة {2}
+
+en: {0} stages
+da: {0} trin
+ar: {0#مرحلة واحدة|مرحلتان|# مراحل|# مرحلة}
+
+en: {0}; {1}% of the work at the shaft
+da: {0}; {1}% af arbejdet ved akslen
+ar: {0}؛ {1}% من الشغل عند العمود
+
+en: pressure ratio {0} each; the volume flow for {1} kg per hour
+da: trykforhold {0} for hvert trin; volumenstrømmen ved {1} kg i timen
+ar: نسبة الضغط {0} لكل مرحلة؛ والتدفق الحجمي عند {1} kg في الساعة
+
+en: {0} periods
+da: {0} perioder
+ar: {0#فترة واحدة|فترتين|# فترات|# فترة}
+
+en: {0} below full output, in EUR per tonne. Each dot is one run of the program; the line only joins them.
+da: {0} under fuld produktion, i EUR pr. ton. Hvert punkt er én kørsel af programmet; linjen forbinder dem kun.
+ar: {0} دون الإنتاج الكامل، بوحدة EUR للطن. كل نقطة تشغيل واحد للبرنامج؛ والخط يصل بينها فقط.
+
+en: {0}{1}% of the investment for the annuity and {2}% for operation
+da: {0}{1}% af investeringen til annuiteten og {2}% til drift
+ar: {0}{1}% من الاستثمار للقسط السنوي و{2}% للتشغيل
+
+en: per kW of ammonia:
+da: pr. kW ammoniak:
+ar: لكل kW من الأمونيا:
+
+en: per kW of methanol:
+da: pr. kW methanol:
+ar: لكل kW من الميثانول:
+
+en: at the outlet of stage {0} of {1}; pressure ratio of a stage {2}
+da: ved udløbet af trin {0} af {1}; trykforhold pr. trin {2}
+ar: عند مخرج المرحلة {0} من {1}؛ نسبة الضغط لكل مرحلة {2}
+
+en: at the outlet of stage {0}; pressure ratio of a stage {1}
+da: ved udløbet af trin {0}; trykforhold pr. trin {1}
+ar: عند مخرج المرحلة {0}؛ نسبة الضغط لكل مرحلة {1}
+
+en: ; {0}% of the lower heating value of hydrogen, {1} kWh per kg
+da: ; {0}% af brints nedre brændværdi, {1} kWh pr. kg
+ar: ؛ {0}% من القيمة الحرارية الدنيا للهيدروجين، {1} kWh لكل kg
+
+en: the ideal gas
+da: den ideelle gas
+ar: الغاز المثالي
+
+en: the least work
+da: det mindste arbejde
+ar: أقل شغل
+
+en: this compressor
+da: denne kompressor
+ar: هذا الضاغط
+
+en: the lower bound
+da: den nedre grænse
+ar: الحد الأدنى
+
+en: the cost of the plant found
+da: omkostningen for det fundne anlæg
+ar: تكلفة المحطة التي وُجدت
+
+en: Cost of the plant found
+da: Omkostning for det fundne anlæg
+ar: تكلفة المحطة التي وُجدت
+
+en: days
+da: dage
+ar: يوم
+in: tools.js
+
+en: day
+da: dag
+ar: يوم
+in: tools.js
+
+en: efficiency
+da: =
+ar: =
+in: tools.js
+
+en: run
+da: kørsel
+ar: تشغيل
+in: tools.js
+
+en: what-if
+da: hvad nu hvis
+ar: ماذا لو
+in: tools.js
+
+en: date
+da: dato
+ar: التاريخ
+in: tools.js
+
+in: tools.js
+en: tonnes
+da: ton
+ar: طن

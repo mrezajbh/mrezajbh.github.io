@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f3f4f6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1114" media="(prefers-color-scheme: dark)">
+<script>(function(d){d.classList.replace("no-js","js");try{var t=localStorage.getItem("theme");if(t==="dark"||t==="light")d.dataset.theme=t}catch(e){}})(document.documentElement)</script>
+<title>حاسبة ضغط الغازات: الشغل والقدرة للهيدروجين وCO2 وأربعة غازات أخرى · Mohammadreza Jahanbakhsh</title>
+<meta name="description" content="حاسبة لضغط الغازات في المتصفح: الشغل والقدرة ودرجات حرارة الخروج والتبريد لضاغط متعدد المراحل بمبرّدات، للهيدروجين والنيتروجين والميثان وأول أكسيد الكربون والأرغون وCO2 حتى 1,000 bar، من معادلات الحالة المرجعية. جرى التحقق منها مقابل CoolProp وسجل لوزارة الطاقة الأمريكية.">
+<link rel="canonical" href="https://mrezajbh.dk/ar/tool-gas-compression.html">
+<meta property="og:url" content="https://mrezajbh.dk/ar/tool-gas-compression.html">
+<link rel="alternate" hreflang="en" href="https://mrezajbh.dk/tool-gas-compression.html">
+<link rel="alternate" hreflang="da" href="https://mrezajbh.dk/da/tool-gas-compression.html">
+<link rel="alternate" hreflang="ar" href="https://mrezajbh.dk/ar/tool-gas-compression.html">
+<link rel="alternate" hreflang="x-default" href="https://mrezajbh.dk/tool-gas-compression.html">
+<meta property="og:site_name" content="Mohammadreza Jahanbakhsh">
+<meta property="og:title" content="حاسبة ضغط الغازات: الشغل والقدرة للهيدروجين وCO2 وأربعة غازات أخرى · Mohammadreza Jahanbakhsh">
+<meta property="og:description" content="حاسبة لضغط الغازات في المتصفح: الشغل والقدرة ودرجات حرارة الخروج والتبريد لضاغط متعدد المراحل بمبرّدات، للهيدروجين والنيتروجين والميثان وأول أكسيد الكربون والأرغون وCO2 حتى 1,000 bar، من معادلات الحالة المرجعية. جرى التحقق منها مقابل CoolProp وسجل لوزارة الطاقة الأمريكية.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar">
+<meta property="og:image" content="https://mrezajbh.dk/assets/img/og/tool-gas-compression.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="الطاقة مقابل ضغط الخروج: مخطط من أداة “ضغط الغازات”">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.ico" sizes="16x16 32x32 48x48 64x64 128x128 256x256">
+<link rel="icon" href="../assets/img/favicon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+<link rel="alternate" type="application/atom+xml" hreflang="en" title="Posts by Mohammadreza Jahanbakhsh" href="../feed.xml">
+<link rel="preload" href="assets/fonts/arabic-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="../assets/css/portfolio.css">
+<link rel="stylesheet" href="assets/css/ar.css">
+<script src="assets/js/rtl.js"></script>
+<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@type": "WebPage",
+ "@id": "https://mrezajbh.dk/ar/tool-gas-compression.html",
+ "url": "https://mrezajbh.dk/ar/tool-gas-compression.html",
+ "name": "ضغط الغازات",
+ "description": "حاسبة لضغط الغازات في المتصفح: الشغل والقدرة ودرجات حرارة الخروج والتبريد لضاغط متعدد المراحل بمبرّدات، للهيدروجين والنيتروجين والميثان وأول أكسيد الكربون والأرغون وCO2 حتى 1,000 bar، من معادلات الحالة المرجعية. جرى التحقق منها مقابل CoolProp وسجل لوزارة الطاقة الأمريكية.",
+ "isPartOf": {
+  "@type": "WebSite",
+  "@id": "https://mrezajbh.dk/#website",
+  "name": "Mohammadreza Jahanbakhsh",
+  "url": "https://mrezajbh.dk/"
+ },
+ "mainEntity": {
+  "@type": "Person",
+  "@id": "https://mrezajbh.dk/#person",
+  "name": "Mohammadreza Jahanbakhsh",
+  "url": "https://mrezajbh.dk/"
+ }
+}</script>
+<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "الأدوات",
+   "item": "https://mrezajbh.dk/ar/tools.html"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "ضغط الغازات"
+  }
+ ]
+}</script>
+</head>
+<body data-page="tool" data-id="gas-compression">
+<a class="skip" href="#main">انتقل إلى المحتوى</a>
+<header class="hdr" id="hdr"><!--pre--><div class="in">
+ <a class="logo" href="index.html" aria-label="Mohammadreza Jahanbakhsh، الصفحة الرئيسية"><img src="../assets/img/favicon.svg" alt="" width="36" height="36"><span class="fn">Mohammadreza Jahanbakhsh</span><span class="sn">⁦M. Jahanbakhsh⁩</span></a>
+ <nav class="nav grouped" id="nav" aria-label="القائمة الرئيسية"><a href="index.html" class="home">الرئيسية</a><details><summary>الأبحاث</summary><div><a href="research.html">الأبحاث</a><a href="projects.html">المشاريع</a><a href="project-neutron-imaging-psi.html">التجارب</a><a href="index.html#ask">اسأل عن البحث</a></div></details><a href="publications.html">المنشورات</a><details class="here"><summary>المختبر الافتراضي</summary><div><a href="index.html?unit=dbd#bench">محاكي العمليات</a><a href="index.html?unit=plant#bench">منظومة Power-to-X</a><a href="designs.html">مختبر CAD</a><a href="tools.html" aria-current="page">الأدوات</a></div></details><details><summary>المصادر</summary><div><a href="literature.html">الأدبيات</a><a href="posts.html">التدوينات</a></div></details><a href="../game.html">اللعبة</a><details><summary>نبذة عني</summary><div><a href="about.html">نبذة عني</a><a href="cv.html">السيرة الذاتية</a><a href="contact.html">تواصل</a><a href="../contact.html#collaborate">التعاون (EN)</a></div></details><span class="nav-l"><a href="../tool-gas-compression.html" hreflang="en" lang="en">English</a><a href="../da/tool-gas-compression.html" hreflang="da" lang="da">Dansk</a><a href="../ar/tool-gas-compression.html" hreflang="ar" lang="ar" aria-current="true">العربية</a></span></nav>
+ <button class="srch" type="button" data-search="" aria-haspopup="dialog" aria-keyshortcuts="/ Control+K" aria-label="ابحث في هذا الموقع" title="بحث (اضغط /)"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.7" cy="8.7" r="5.5"></circle><path d="m12.8 12.8 4.6 4.6"></path></svg></button>
+ <details class="lng"><summary aria-label="اللغة" title="اللغة"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.6"></circle><path d="M2.6 10h14.8M10 2.4c4.6 4.6 4.6 10.6 0 15.2M10 2.4c-4.6 4.6-4.6 10.6 0 15.2"></path></svg><span>AR</span></summary><div class="lng-m"><a href="../tool-gas-compression.html" hreflang="en" lang="en">English</a><a href="../da/tool-gas-compression.html" hreflang="da" lang="da">Dansk</a><a href="../ar/tool-gas-compression.html" hreflang="ar" lang="ar" aria-current="true">العربية</a></div></details>
+ <button class="mode" type="button" aria-label="التبديل بين الفاتح والداكن"><svg class="moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.6 12.2A7 7 0 0 1 7.8 3.4a7 7 0 1 0 8.8 8.8Z"></path></svg><svg class="sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.6"></circle><path d="M10 1.8v2M10 16.2v2M1.8 10h2M16.2 10h2M4.2 4.2l1.4 1.4M14.4 14.4l1.4 1.4M4.2 15.8l1.4-1.4M14.4 5.6l1.4-1.4"></path></svg></button>
+ <button class="menu" type="button" aria-expanded="false" aria-controls="nav" aria-label="القائمة"><span></span><span></span><span></span></button>
+</div><!--/pre--></header>
+<main id="main">
+<div class="sec tight solo-sec"><div class="wrap">
+ <a class="tl-up" href="tools.html"><svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg> كل الأدوات</a>
+ <header class="tl-hd" style="--k0:#904334;--k1:#8b2906;--k2:#973311"><div class="shot"><picture><source type="image/avif" srcset="../assets/img/tl/gas-compression-480.avif 480w, ../assets/img/tl/gas-compression-800.avif 800w, ../assets/img/tl/gas-compression-1200.avif 1200w, ../assets/img/tl/gas-compression-1600.avif 1600w" sizes="(max-width:860px) 100vw, 600px"><img src="../assets/img/tl/gas-compression.webp" alt="رسم توضيحي: ضغط الغازات" width="800" height="500" fetchpriority="high" decoding="async"></picture><a class="what" href="../assets/img/tl/gas-compression.webp" data-full="../assets/img/tl/gas-compression-1600.avif" data-cap="رسم توضيحي: ضغط الغازات">رسم توضيحي<span class="vh">: عرض الصورة كاملة</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M9.6 2.5h3.9v3.9M13.5 2.5 9.4 6.6M6.4 13.5H2.5V9.6M2.5 13.5l4.1-4.1"/></svg></a></div>
+  <div class="txt"><p class="kick">حاسبة</p><h1>ضغط الغازات</h1><p class="lede">الكهرباء التي يحتاجها ضاغط متعدد المراحل بمبرّدات لكل kg من الهيدروجين أو النيتروجين أو الميثان أو أول أكسيد الكربون أو الأرغون أو CO<sub>2</sub>، حتى ⁨1,000 bar⁩. ويتبع الغاز معادلة الحالة المرجعية الخاصة به، لا قانون الغاز المثالي.</p></div></header>
+ <div class="tl" id="tool" data-tool="gas" data-live><p class="tl-wait">تُحمَّل الحاسبة هنا. وهي تحتاج إلى JavaScript.</p></div>
+ <div class="tl-more">
+<section class="wide" id="method"><h2>كيف يُحسب ذلك</h2>
+ <p>تعطي معادلة الحالة المرجعية طاقة هلمهولتز ⁨<i>a</i>⁩ لغاز كدالة في درجة حرارته ⁨<i>T</i>⁩ وكثافته ⁨<i>ρ</i>⁩. ولها جزآن: ⁨<i>α</i>°⁩ هو الغاز المثالي، و⁨<i>α</i><sup>r</sup>⁩، وهو الجزء المتبقي، يضم كل ما يجعل الغاز حقيقيًا. ويُكتب كلاهما بالكثافة المختزلة ⁨<i>δ</i>⁩ ومقلوب درجة الحرارة المختزلة ⁨<i>τ</i>⁩؛ و⁨<i>ρ</i><sub>r</sub>⁩ و⁨<i>T</i><sub>r</sub>⁩ هما الكثافة ودرجة الحرارة عند النقطة الحرجة.</p>
+ <div class="mdl-eq"><div class="eq"><math displaystyle="true"><mfrac><mrow><mi>a</mi></mrow><mrow><mi>R</mi><mi>T</mi></mrow></mfrac><mo>=</mo><msup><mi>α</mi><mo>°</mo></msup><mo>+</mo><msup><mi>α</mi><mi mathvariant="normal">r</mi></msup></math><math displaystyle="true"><mspace width="1.4em"/><mi>δ</mi><mo>=</mo><mfrac><mrow><mi>ρ</mi></mrow><mrow><msub><mrow><mi>ρ</mi></mrow><mrow><mi mathvariant="normal">r</mi></mrow></msub></mrow></mfrac></math><math displaystyle="true"><mspace width="1.4em"/><mi>τ</mi><mo>=</mo><mfrac><mrow><msub><mrow><mi>T</mi></mrow><mrow><mi mathvariant="normal">r</mi></mrow></msub></mrow><mrow><mi>T</mi></mrow></mfrac></math></div></div>
+ <p>ينتج الضغط والإنثالبي والإنتروبي من مشتقات الجزأين؛ ويعني الدليل السفلي المشتقة بالنسبة إلى ذلك المتغير.</p>
+ <div class="mdl-eq"><div class="eq"><math displaystyle="true"><mi>p</mi><mo>=</mo><mi>ρ</mi><mi>R</mi><mi>T</mi><mrow><mo>(</mo><mn>1</mn><mo>+</mo><mi>δ</mi><msubsup><mi>α</mi><mi>δ</mi><mi mathvariant="normal">r</mi></msubsup><mo>)</mo></mrow></math></div><div class="eq"><math displaystyle="true"><mfrac><mrow><mi>h</mi></mrow><mrow><mi>R</mi><mi>T</mi></mrow></mfrac><mo>=</mo><mn>1</mn><mo>+</mo><mi>τ</mi><mrow><mo>(</mo><msubsup><mi>α</mi><mi>τ</mi><mo>°</mo></msubsup><mo>+</mo><msubsup><mi>α</mi><mi>τ</mi><mi mathvariant="normal">r</mi></msubsup><mo>)</mo></mrow><mo>+</mo><mi>δ</mi><msubsup><mi>α</mi><mi>δ</mi><mi mathvariant="normal">r</mi></msubsup></math><math displaystyle="true"><mspace width="1.4em"/><mfrac><mrow><mi>s</mi></mrow><mrow><mi>R</mi></mrow></mfrac><mo>=</mo><mi>τ</mi><mrow><mo>(</mo><msubsup><mi>α</mi><mi>τ</mi><mo>°</mo></msubsup><mo>+</mo><msubsup><mi>α</mi><mi>τ</mi><mi mathvariant="normal">r</mi></msubsup><mo>)</mo></mrow><mo>−</mo><msup><mi>α</mi><mo>°</mo></msup><mo>−</mo><msup><mi>α</mi><mi mathvariant="normal">r</mi></msup></math></div></div>
+ <p>في الأجزاء المتبقية للمعادلات الست ما بين 12 و42 حدًا. ومعاملاتها منسوخة من ملفات الموائع في CoolProp (المصدر 8). وحيث يكون المُدخل ضغطًا، تجد الصفحة بطريقة نيوتن الكثافة التي تعطيه. ومعامل الانضغاطية في جدول المراحل هو ⁨<i>p</i>/(<i>ρRT</i>)⁩، أي القوس في معادلة الضغط؛ وهو 1 للغاز المثالي.</p>
+ <p>تنقل المرحلة الغاز من الضغط ⁨<i>p</i><sub>1</sub>⁩ إلى ⁨<i>p</i><sub>2</sub>⁩. ومن دون فواقد يبقى الإنتروبي ⁨<i>s</i>⁩ نفسه، وهذا يحدد درجة حرارة خروج ⁨<i>T</i><sub>2s</sub>⁩:</p>
+ <div class="mdl-eq"><div class="eq"><math displaystyle="true"><mi>s</mi><mrow><mo>(</mo><msub><mi>T</mi><mrow><mn>2</mn><mi mathvariant="normal">s</mi></mrow></msub><mo>,</mo><msub><mrow><mi>p</mi></mrow><mrow><mn>2</mn></mrow></msub><mo>)</mo></mrow><mo>=</mo><mi>s</mi><mrow><mo>(</mo><msub><mrow><mi>T</mi></mrow><mrow><mn>1</mn></mrow></msub><mo>,</mo><msub><mrow><mi>p</mi></mrow><mrow><mn>1</mn></mrow></msub><mo>)</mo></mrow></math></div></div>
+ <p>تحتاج المرحلة الحقيقية إلى الشغل ⁨<i>w</i>⁩: وهو الشغل من دون فواقد مقسومًا على الكفاءة الأيزنتروبية ⁨<i>η</i><sub>s</sub>⁩. ولا تغادر المرحلة حرارة، فيبقى هذا الشغل كله في الغاز، وهذا يحدد درجة حرارة الخروج الحقيقية ⁨<i>T</i><sub>2</sub>⁩:</p>
+ <div class="mdl-eq"><div class="eq"><math displaystyle="true"><mi>w</mi><mo>=</mo><mfrac><mrow><mi>h</mi><mrow><mo>(</mo><msub><mi>T</mi><mrow><mn>2</mn><mi mathvariant="normal">s</mi></mrow></msub><mo>,</mo><msub><mrow><mi>p</mi></mrow><mrow><mn>2</mn></mrow></msub><mo>)</mo></mrow><mo>−</mo><mi>h</mi><mrow><mo>(</mo><msub><mrow><mi>T</mi></mrow><mrow><mn>1</mn></mrow></msub><mo>,</mo><msub><mrow><mi>p</mi></mrow><mrow><mn>1</mn></mrow></msub><mo>)</mo></mrow></mrow><mrow><msub><mrow><mi>η</mi></mrow><mrow><mi mathvariant="normal">s</mi></mrow></msub></mrow></mfrac></math><math displaystyle="true"><mo>=</mo><mi>h</mi><mrow><mo>(</mo><msub><mrow><mi>T</mi></mrow><mrow><mn>2</mn></mrow></msub><mo>,</mo><msub><mrow><mi>p</mi></mrow><mrow><mn>2</mn></mrow></msub><mo>)</mo></mrow><mo>−</mo><mi>h</mi><mrow><mo>(</mo><msub><mrow><mi>T</mi></mrow><mrow><mn>1</mn></mrow></msub><mo>,</mo><msub><mrow><mi>p</mi></mrow><mrow><mn>1</mn></mrow></msub><mo>)</mo></mrow></math></div></div>
+ <p>مع ⁨<i>N</i>⁩ من المراحل، لكل مرحلة نسبة الضغط نفسها:</p>
+ <div class="mdl-eq"><div class="eq"><math displaystyle="true"><mfrac><mrow><msub><mrow><mi>p</mi></mrow><mrow><mn>2</mn></mrow></msub></mrow><mrow><msub><mrow><mi>p</mi></mrow><mrow><mn>1</mn></mrow></msub></mrow></mfrac><mo>=</mo><msup><mrow><mrow><mo>(</mo><mfrac><mrow><msub><mrow><mi>p</mi></mrow><mrow><mi mathvariant="normal">out</mi></mrow></msub></mrow><mrow><msub><mrow><mi>p</mi></mrow><mrow><mi mathvariant="normal">in</mi></mrow></msub></mrow></mfrac><mo>)</mo></mrow></mrow><mrow><mfrac><mn>1</mn><mi>N</mi></mfrac></mrow></msup></math></div></div>
+ <p>بعد كل مرحلة يوصل مبرّد الغاز إلى درجة الحرارة التي تختارها، عند ضغط تلك المرحلة. والغاز الذي يغادر مرحلة أبرد من ذلك يمر دون تغيير. والكهرباء هي مجموع شغل المراحل مقسومًا على كفاءة المحرك.</p>
+ <p>يضع القانون الثاني حدًا أدنى للشغل بين الغاز عند المدخل والغاز المُسلَّم، حين لا يمكن طرح الحرارة إلا عند درجة حرارة المبرّدات ⁨<i>T</i><sub>c</sub>⁩:</p>
+ <div class="mdl-eq"><div class="eq"><math displaystyle="true"><msub><mrow><mi>w</mi></mrow><mrow><mi mathvariant="normal">min</mi></mrow></msub><mo>=</mo><mrow><mo>(</mo><msub><mrow><mi>h</mi></mrow><mrow><mi mathvariant="normal">out</mi></mrow></msub><mo>−</mo><msub><mrow><mi>h</mi></mrow><mrow><mi mathvariant="normal">in</mi></mrow></msub><mo>)</mo></mrow><mo>−</mo><msub><mrow><mi>T</mi></mrow><mrow><mi mathvariant="normal">c</mi></mrow></msub><mrow><mo>(</mo><msub><mrow><mi>s</mi></mrow><mrow><mi mathvariant="normal">out</mi></mrow></msub><mo>−</mo><msub><mrow><mi>s</mi></mrow><mrow><mi mathvariant="normal">in</mi></mrow></msub><mo>)</mo></mrow></math></div></div>
+ <p>إذا كان المدخل عند درجة حرارة المبرّدات، فهذا هو شغل الضغط عند درجة حرارة ثابتة من دون فواقد. ويسميه سجل وزارة الطاقة الأمريكية (المصدر 7) الطاقة النظرية.</p>
+ <p>تُفتح الصفحة بحالة ذلك السجل: هيدروجين يُنتج عند ⁨20 bar⁩ و⁨300 K⁩ (هنا ⁨27 °C⁩) ويُضغط إلى ⁨350 bar⁩، بالكفاءة الأيزنتروبية نحو 56% وكفاءة المحرك 92% اللتين يذكرهما السجل لمحطات بسعة ⁨1,000 kg⁩ في اليوم. ولا يذكر السجل عدد المراحل. وثلاث مراحل، ومبرّدات عند درجة حرارة المدخل، هي خيارات هذه الصفحة.</p>
+ <p>تضم هذه الصفحة الطريقة المصحّحة في شيفرتي بلغة Python <a href="project-compressor-power-capex-python.html">Compressor sizing and capex</a>. لم تحسب النسخة الأولى من تلك الشيفرة شغل الضغط. وقد <a href="https://github.com/mrezajbh/mrezajbh/pull/7">صُحّحت في ديسمبر 2026</a> وهي تحسب الآن مرحلة واحدة لغاز مثالي بسعة حرارية ثابتة؛ وتقارنها اختباراتها مع CoolProp، برنامج عمليات التحقق أدناه. وتضيف هذه الصفحة الغاز الحقيقي وعدة مراحل والمبرّدات.</p></section>
+<section class="wide" id="gases"><h2>معادلات الحالة الست</h2>
+ <div class="lc-tw"><table class="lc-t ck" role="table"><caption class="vh">الغازات الستة ومعادلات حالتها</caption><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">الغاز</th><th scope="col" role="columnheader">معادلة الحالة</th><th scope="col" role="columnheader">مستخدمة هنا حتى</th><th scope="col" role="columnheader">عدم اليقين في الكثافة كما تذكره ورقتها</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">الهيدروجين (H<sub>2</sub>)</th><td role="cell" data-l="معادلة الحالة"><a href="https://doi.org/10.1063/1.3160306">Leachman وJacobsen وPenoncello وLemmon (2009)</a></td><td role="cell" data-l="مستخدمة هنا حتى">⁦727 °C⁩</td><td role="cell" data-l="عدم اليقين في الكثافة">0.04% بين 250 و⁨450 K⁩ حتى ⁨3,000 bar⁩</td></tr><tr role="row"><th scope="row" role="rowheader">النيتروجين (N<sub>2</sub>)</th><td role="cell" data-l="معادلة الحالة"><a href="https://doi.org/10.1063/1.1349047">Span وLemmon وJacobsen وWagner وYokozeki (2000)</a></td><td role="cell" data-l="مستخدمة هنا حتى">⁦727 °C⁩</td><td role="cell" data-l="عدم اليقين في الكثافة">0.02% تحت ⁨300 bar⁩، وحتى 0.6% عند ضغوط عالية جدًا</td></tr><tr role="row"><th scope="row" role="rowheader">الميثان (CH<sub>4</sub>)</th><td role="cell" data-l="معادلة الحالة"><a href="https://doi.org/10.1063/1.555898">Setzmann وWagner (1991)</a></td><td role="cell" data-l="مستخدمة هنا حتى">⁦352 °C⁩</td><td role="cell" data-l="عدم اليقين في الكثافة">0.03% تحت ⁨120 bar⁩ و⁨350 K⁩، ومن 0.03% إلى 0.15% فوق ذلك</td></tr><tr role="row"><th scope="row" role="rowheader">أول أكسيد الكربون (CO)</th><td role="cell" data-l="معادلة الحالة"><a href="https://doi.org/10.1021/je050186n">Lemmon وSpan (2006)</a></td><td role="cell" data-l="مستخدمة هنا حتى">⁦227 °C⁩</td><td role="cell" data-l="عدم اليقين في الكثافة">عادةً 0.2% حتى ⁨300 bar⁩ و0.5% فوق ذلك، لمعادلات تلك الورقة وعددها 20</td></tr><tr role="row"><th scope="row" role="rowheader">الأرغون (Ar)</th><td role="cell" data-l="معادلة الحالة"><a href="https://doi.org/10.1063/1.556037">Tegeler وSpan وWagner (1999)</a></td><td role="cell" data-l="مستخدمة هنا حتى">⁦427 °C⁩</td><td role="cell" data-l="عدم اليقين في الكثافة">أقل من 0.02% حتى ⁨120 bar⁩ و⁨340 K⁩، وأقل من 0.03% حتى ⁨300 bar⁩ بين 235 و⁨520 K⁩</td></tr><tr role="row"><th scope="row" role="rowheader">ثاني أكسيد الكربون (CO<sub>2</sub>)</th><td role="cell" data-l="معادلة الحالة"><a href="https://doi.org/10.1063/1.555991">Span وWagner (1996)</a></td><td role="cell" data-l="مستخدمة هنا حتى">⁦827 °C⁩</td><td role="cell" data-l="عدم اليقين في الكثافة">0.03% إلى 0.05% حتى ⁨300 bar⁩ و⁨523 K⁩</td></tr></tbody></table></div>
+ <p class="note">درجات الحرارة العليا هي التي تذكرها الأوراق؛ ولأول أكسيد الكربون هي الحد في ملف المائع في CoolProp. وتصل المعادلات الست كلها إلى ⁨1,000 bar⁩. والهيدروجين يعني الهيدروجين العادي بنسبة 25% من البارا هيدروجين، كما في سجل وزارة الطاقة.</p></section>
+<section class="wide" id="checks"><h2>الفحوص</h2>
+ <div class="lc-tw"><table class="lc-t ck" role="table"><caption class="vh">كيف جرى التحقق من هذه الأداة</caption><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">البند</th><th scope="col" role="columnheader">المقارنة مع</th><th scope="col" role="columnheader">الناتج</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">كثافة الغازات الستة وإنثالبيها وإنتروبيها</th><td role="cell" data-l="المقارنة مع"><a href="https://doi.org/10.1021/ie4033999">CoolProp 8.1.0 بمعادلات الحالة نفسها: 728 حالة بين ⁨0 °C⁩ ودرجة الحرارة العليا لكل معادلة، من 0.1 إلى ⁨1,000 bar⁩</a></td><td role="cell" data-l="الناتج">أكبر فرق 7.4 · ‏⁨10<sup>−13</sup>⁩ من الكثافة، و1.6 · ‏⁨10<sup>−12</sup>⁩ من الإنثالبي على RT ومن الإنتروبي على R</td></tr><tr role="row"><th scope="row" role="rowheader">شغل مرحلة واحدة ودرجة حرارة خروجها</th><td role="cell" data-l="المقارنة مع"><a href="https://doi.org/10.1021/ie4033999">CoolProp 8.1.0: 1,188 مرحلة من 0 إلى ⁨60 °C⁩ ومن 1 إلى ⁨350 bar⁩ عند المدخل، بنسب ضغط من 1.5 إلى 4، وكفاءة أيزنتروبية 100% و75%</a></td><td role="cell" data-l="الناتج">الشغل ضمن 7.0 · ‏⁨10<sup>−9</sup>⁩، ودرجة حرارة الخروج ضمن 5.2 · ‏⁨10<sup>−7</sup> K⁩</td></tr><tr role="row"><th scope="row" role="rowheader">شغل ضواغط كاملة بمبرّدات وحرارتها</th><td role="cell" data-l="المقارنة مع"><a href="https://doi.org/10.1021/ie4033999">سلسلة المراحل والمبرّدات نفسها محسوبة ببرنامج CoolProp 8.1.0 وحده: 679 ضاغطًا من 2 و3 و5 مراحل، حتى ⁨1,000 bar⁩</a></td><td role="cell" data-l="الناتج">الشغل ضمن 1.4 · ‏⁨10<sup>−9</sup>⁩، والحرارة ضمن 3.7 · ‏⁨10<sup>−9</sup>⁩ من الشغل</td></tr><tr role="row"><th scope="row" role="rowheader">أقل شغل لضغط الهيدروجين عند ⁨300 K⁩ ثابتة</th><td role="cell" data-l="المقارنة مع"><a href="https://www.hydrogen.energy.gov/pdfs/9013_energy_requirements_for_hydrogen_gas_compression.pdf">السجل 9013 لبرنامج الهيدروجين في وزارة الطاقة الأمريكية (2009): 1.05 و1.15 و1.35 و⁨1.47 kWh/kg⁩ من ⁨20 bar⁩ إلى 350 و440 و700 و⁨880 bar⁩، و1.02 من ⁨1 atm⁩ إلى ⁨20 bar⁩</a></td><td role="cell" data-l="الناتج">1.053 و1.151 و1.368 و1.486 و⁨1.029 kWh/kg⁩: حتى 1.3% فوق السجل، الذي يعطي ثلاث منازل</td></tr><tr role="row"><th scope="row" role="rowheader">شغل مرحلة للأرغون من دون الجزء المتبقي من معادلته</th><td role="cell" data-l="المقارنة مع">الصيغة المغلقة لغاز مثالي مع cp = 5/2 R، في 1,000 مرحلة عشوائية</td><td role="cell" data-l="الناتج">أكبر فرق 5.7 · ‏⁨10<sup>−14</sup>⁩</td></tr><tr role="row"><th scope="row" role="rowheader">الشغل عند العمود</th><td role="cell" data-l="المقارنة مع">أقل شغل يسمح به القانون الثاني، في 2,664 ضاغطًا عشوائيًا للغازات الستة على كامل مدى أشرطة التمرير</td><td role="cell" data-l="الناتج">لا يقل عنه أبدًا؛ وأقربها يحتاج إلى 0.2% أكثر</td></tr><tr role="row"><th scope="row" role="rowheader">الشغل عند العمود ناقص الحرارة المسحوبة</th><td role="cell" data-l="المقارنة مع">الإنثالبي الذي يكسبه الغاز بين المدخل والتسليم، الضواغط نفسها</td><td role="cell" data-l="الناتج">أكبر فرق 1.7 · ‏⁨10<sup>−15</sup>⁩ من الشغل</td></tr><tr role="row"><th scope="row" role="rowheader">ضغط بخار ثاني أكسيد الكربون من المعادلة القصيرة</th><td role="cell" data-l="المقارنة مع"><a href="https://doi.org/10.1021/ie4033999">CoolProp 8.1.0، الذي يجده من معادلة الحالة: 8 درجات حرارة من 0 إلى ⁨30.35 °C⁩</a></td><td role="cell" data-l="الناتج">ضمن 0.0010%</td></tr></tbody></table></div>
+ <p class="note">عمليات التحقق عامة ويُعاد تشغيلها مع كل تغيير في هذا الموقع: <a href="https://github.com/mrezajbh/mrezajbh.github.io/tree/main/tests">الاختبارات على GitHub</a>.</p>
+ <p class="note">يستشهد السجل أيضًا بنموذج التوصيل HDSAM التابع للوزارة: كفاءة طاقة للضغط قدرها 52% لمحطات تملأ حتى ⁨350 bar⁩، وهي بحسب السجل تقابل ⁨2.23 kWh⁩ لكل kg للضغط إلى ⁨440 bar⁩. وللمقارنة، فإن طاقته النظرية إلى ⁨440 bar⁩، وهي ⁨1.15 kWh⁩ لكل kg، مقسومة على 52% تساوي ⁨2.21 kWh⁩ لكل kg. ولا يذكر السجل عددًا للمراحل، فلا تستطيع هذه الصفحة تكرار رقم النموذج. ومن ⁨20 bar⁩ و⁨300 K⁩ إلى ⁨440 bar⁩، بالكفاءة الأيزنتروبية في السجل 56% وكفاءة المحرك فيه 92% ومبرّدات عند ⁨300 K⁩، تعطي هذه الصفحة ⁨2.58 kWh⁩ لكل kg بثلاث مراحل، و2.43 بخمس، و2.35 بثمانٍ.</p></section>
+<section id="limits"><h2>الحدود</h2><ul>
+ <li>غازات نقية وجافة فقط. ولا تُحسب المخاليط مثل الهواء أو الغاز الطبيعي أو غاز الاصطناع، ولا بخار الماء.</li>
+ <li>الكفاءة الأيزنتروبية رقم واحد لكل المراحل، وهي مُدخل: فالصفحة لا تتنبأ بها.</li>
+ <li>لكل مرحلة نسبة الضغط نفسها، ولا هبوط للضغط في المبرّدات. ولغاز مثالي بسعة حرارية ثابتة يدخل كل مرحلة بدرجة الحرارة نفسها، تحتاج النسب المتساوية إلى أقل شغل. ولا تبحث الصفحة عن تقسيم أفضل لغاز حقيقي.</li>
+ <li>يُحسب الشغل على الغاز والفقد في المحرك فقط. ولا تُحسب التسربات ولا الاحتكاك في المحامل والتروس ولا قدرة نظام التبريد.</li>
+ <li>تُرك الأكسجين: فمعادلة حالته مذكورة صالحة حتى ⁨300 K⁩ فقط (المصدر 9)، والضاغط يخرج عن ذلك المدى.</li>
+ <li>يُحسب CO<sub>2</sub> كغاز أو فوق درجة حرارته الحرجة ⁨31.0 °C⁩. وتحتها تتوقف الصفحة حيث يتكوّن سائل. وهي تأخذ ضغط البخار من معادلة قصيرة في ملف المائع في CoolProp، تقارنها عمليات التحقق مع معادلة الحالة.</li>
+ <li>لا تُعرض نتيجة إلا ما دامت كل مرحلة تحت درجة الحرارة العليا لمعادلة الحالة.</li></ul></section>
+<section id="sources"><h2>المصادر</h2><ol>
+ <li>الهيدروجين: J. W. Leachman, R. T Jacobsen, S. G. Penoncello and E. W. Lemmon, <a href="https://doi.org/10.1063/1.3160306">Journal of Physical and Chemical Reference Data 38, 721–748 (2009)</a>.</li>
+ <li>النيتروجين: R. Span, E. W. Lemmon, R. T Jacobsen, W. Wagner and A. Yokozeki, <a href="https://doi.org/10.1063/1.1349047">Journal of Physical and Chemical Reference Data 29, 1361–1433 (2000)</a>.</li>
+ <li>الميثان: U. Setzmann and W. Wagner, <a href="https://doi.org/10.1063/1.555898">Journal of Physical and Chemical Reference Data 20, 1061–1155 (1991)</a>.</li>
+ <li>أول أكسيد الكربون: E. W. Lemmon and R. Span, <a href="https://doi.org/10.1021/je050186n">Journal of Chemical &amp; Engineering Data 51, 785–850 (2006)</a>.</li>
+ <li>الأرغون: Ch. Tegeler, R. Span and W. Wagner, <a href="https://doi.org/10.1063/1.556037">Journal of Physical and Chemical Reference Data 28, 779–850 (1999)</a>.</li>
+ <li>⁦CO<sub>2</sub>: R. Span and W. Wagner, <a href="https://doi.org/10.1063/1.555991">Journal of Physical and Chemical Reference Data 25, 1509–1596 (1996)</a>.⁩</li>
+ <li>وزارة الطاقة الأمريكية،‏ Hydrogen and Fuel Cells Program Record 9013, <a href="https://www.hydrogen.energy.gov/pdfs/9013_energy_requirements_for_hydrogen_gas_compression.pdf">Energy requirements for hydrogen gas compression and liquefaction as related to vehicle storage needs</a>, M. Gardiner،‏ 7 يوليو 2009.</li>
+ <li>CoolProp، الإصدار 8.1.0: I. H. Bell, J. Wronski, S. Quoilin and V. Lemort, <a href="https://doi.org/10.1021/ie4033999">Industrial &amp; Engineering Chemistry Research 53, 2498–2508 (2014)</a>. وتأتي المعاملات من <a href="https://github.com/CoolProp/CoolProp/tree/v8.1.0/dev/fluids">ملفات الموائع</a> فيه، وهو برنامج عمليات التحقق.</li>
+ <li>مدى معادلة حالة الأكسجين: R. B. Stewart, R. T Jacobsen and W. Wagner, <a href="https://doi.org/10.1063/1.555897">Journal of Physical and Chemical Reference Data 20, 917–1021 (1991)</a>.</li>
+ <li>القيمة الحرارية الدنيا للهيدروجين: GRI-Mech 3.0، كما في <a href="tool-reaction-equilibrium.html#sources">أداة الاتزان</a>.</li></ol></section>
+<section class="wide" id="related"><h2>ذو صلة في هذا الموقع</h2>
+ <ul class="tl-rel"><li><a href="project-compressor-power-capex-python.html">تقدير قدرة الضاغط وتكلفته الرأسمالية (CAPEX) بلغة Python</a></li><li><a href="tool-pem-electrolyzer.html">حاسبة: محلّل كهربائي PEM</a></li><li><a href="tool-levelized-cost.html">أداة: التكلفة المستوية للهيدروجين</a></li><li><a href="tool-co2-capture-minimum-work.html">حاسبة: الشغل الأدنى لاحتجاز CO<sub>2</sub></a></li></ul></section>
+ </div>
+</div></div>
+</main>
+<footer class="ftr" id="ftr"><!--pre--><div class="wrap in">
+ <div><b>Mohammadreza Jahanbakhsh</b><br>زمالة دكتوراه، جامعة جنوب الدنمارك (SDU)<br>سوندربورغ، الدنمارك</div>
+ <nav aria-label="تذييل الصفحة"><a href="index.html">الرئيسية</a><a href="research.html">الأبحاث</a><a href="projects.html">المشاريع</a><a href="tools.html">الأدوات</a><a href="../game.html">اللعبة</a><a href="publications.html">المنشورات</a><a href="literature.html">الأدبيات</a><a href="designs.html">مختبر CAD</a><a href="posts.html">التدوينات</a><a href="about.html">نبذة عني</a><a href="contact.html">تواصل</a><a href="cv.html">السيرة الذاتية</a></nav>
+ <nav aria-label="الملفات الشخصية"><a href="https://www.linkedin.com/in/mohammadreza-jahanbakhsh-9972001a7" rel="me noopener">LinkedIn</a><a href="https://scholar.google.com/citations?user=gFLbyOYAAAAJ&amp;hl=en" rel="me noopener">Google Scholar</a><a href="https://orcid.org/0000-0001-5876-6189" rel="me noopener">ORCID</a><a href="https://www.researchgate.net/profile/Mohammad-Jahanbakhsh-2" rel="me noopener">ResearchGate</a><a href="https://github.com/mrezajbh" rel="me noopener">GitHub</a></nav>
+ <div class="fine">© 2026 Mohammadreza Jahanbakhsh. حُوّلت نماذج CAD من تجميعات STEP الأصلية؛ وكل صورة أخرى هي رسم توضيحي. التصيير ببرنامج Blender، والعرض ثلاثي الأبعاد الحي بمكتبة three.js. <span class="tr-n">تُرجمت هذه الصفحة من الإنجليزية بالذكاء الاصطناعي. <a href="../tool-gas-compression.html" hreflang="en">الصفحة الإنجليزية</a> هي الأصل.</span></div>
+</div><!--/pre--></footer>
+<script type="module" src="assets/js/site.js"></script>
+<script type="module" src="assets/js/tools.js"></script>
+</body>
+</html>

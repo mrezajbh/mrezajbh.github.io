@@ -1,0 +1,435 @@
+en: PyPSA technology-data, version 0.16.0
+da: =
+ar: =
+
+en: EUR of 2025
+da: 2025-EUR
+ar: EUR بأسعار 2025
+
+en: Wind turbines on land
+da: Vindmøller på land
+ar: توربينات رياح برية
+
+en: Danish Energy Agency, inputs/technology_data_for_el_and_dh.xlsx
+da: Energistyrelsen, inputs/technology_data_for_el_and_dh.xlsx
+ar: وكالة الطاقة الدنماركية، inputs/technology_data_for_el_and_dh.xlsx
+
+en: 20 Onshore turbines: Nominal investment
+da: =
+ar: =
+
+en: 20 Onshore turbines: Fixed O&M
+da: =
+ar: =
+
+en: 20 Onshore turbines: Variable O&M
+da: =
+ar: =
+
+en: 20 Onshore turbines: Technical lifetime
+da: =
+ar: =
+
+en: 20 Onshore turbines: Average annual full-load hours
+da: =
+ar: =
+
+en: Wind turbines at sea
+da: Vindmøller til havs
+ar: توربينات رياح بحرية
+
+en: 21 Offshore turbines
+da: =
+ar: =
+
+en: 21 Offshore turbines: Nominal investment (*total) [M€/MW_e, 2020], in money of 2025
+da: 21 Offshore turbines: Nominal investment (*total) [M€/MW_e, 2020], i 2025-priser
+ar: 21 Offshore turbines: Nominal investment (*total) [M€/MW_e, 2020]، بأسعار 2025
+
+en: 21 Offshore turbines: Fixed O&M (*total) [€/MW_e/y, 2020], as a share of the investment in the row above
+da: 21 Offshore turbines: Fixed O&M (*total) [€/MW_e/y, 2020], som andel af investeringen i rækken ovenfor
+ar: 21 Offshore turbines: Fixed O&M (*total) [€/MW_e/y, 2020]، كحصة من الاستثمار في الصف أعلاه
+
+en: 21 Offshore turbines: Variable O&M (*total) [€/MWh_e, 2020], in money of 2025
+da: 21 Offshore turbines: Variable O&M (*total) [€/MWh_e, 2020], i 2025-priser
+ar: 21 Offshore turbines: Variable O&M (*total) [€/MWh_e, 2020]، بأسعار 2025
+
+en: 21 Offshore turbines: Technical lifetime [years]
+da: =
+ar: =
+
+en: 21 Offshore turbines: Average annual full-load hours [MWh_e/MW_e]
+da: =
+ar: =
+
+en: Solar PV on the ground, fixed
+da: Solceller på jorden, faste
+ar: ألواح شمسية أرضية، ثابتة
+
+en: 22 Utility-scale PV: Nominal investment [2020-MEUR/MW_e]
+da: =
+ar: =
+
+en: 22 Utility-scale PV: Fixed O&M [2020-EUR/MW_e/y]
+da: =
+ar: =
+
+en: 22 Utility-scale PV: Technical lifetime [years]
+da: =
+ar: =
+
+en: 22 Utility-scale PV: Average annual full-load hours [MWh_e/MW_e]
+da: =
+ar: =
+
+en: Solar PV on the ground, single-axis tracking
+da: Solceller på jorden, solfølgende om én akse
+ar: ألواح شمسية أرضية، متتبّعة على محور واحد
+
+en: 22 Utility-scale PV tracker: Nominal investment [2020-MEUR/MW_e]
+da: =
+ar: =
+
+en: 22 Utility-scale PV tracker: Fixed O&M [2020-EUR/MW_e/y]
+da: =
+ar: =
+
+en: 22 Utility-scale PV tracker: Technical lifetime [years]
+da: =
+ar: =
+
+en: 22 Utility-scale PV tracker: Average annual full-load hours [MWh_e/MW_e]
+da: =
+ar: =
+
+en: Alkaline electrolysis, 100 MW
+da: Alkalisk elektrolyse, 100 MW
+ar: التحليل الكهربائي القلوي، 100 MW
+
+en: Danish Energy Agency, inputs/data_sheets_for_renewable_fuels.xlsx
+da: Energistyrelsen, inputs/data_sheets_for_renewable_fuels.xlsx
+ar: وكالة الطاقة الدنماركية، inputs/data_sheets_for_renewable_fuels.xlsx
+
+en: 86 AEC 100 MW: Fixed O&M
+da: =
+ar: =
+
+en: 86 AEC 100 MW: Technical lifetime
+da: =
+ar: =
+
+en: per unit
+da: =
+ar: =
+
+en: 86 AEC 100 MW: Hydrogen Output
+da: =
+ar: =
+
+en: Ammonia from hydrogen and nitrogen
+da: Ammoniak af brint og kvælstof
+ar: الأمونيا من الهيدروجين والنيتروجين
+
+en: Haber-Bosch
+da: =
+ar: =
+
+en: 103 Hydrogen to Ammonia: Specific investment
+da: =
+ar: =
+
+en: 103 Hydrogen to Ammonia: Fixed O&M
+da: =
+ar: =
+
+en: 103 Hydrogen to Ammonia: Variable O&M
+da: =
+ar: =
+
+en: 103 Hydrogen to Ammonia: Technical lifetime
+da: =
+ar: =
+
+en: MWh/MWh total input
+da: =
+ar: =
+
+en: 103 Hydrogen to Ammonia: Hydrogen Consumption, [MWh/MWh Total Input]
+da: =
+ar: =
+
+en: 103 Hydrogen to Ammonia: Electricity Consumption, [MWh/MWh Total Input]
+da: =
+ar: =
+
+en: 103 Hydrogen to Ammonia: Ammonia Output, [MWh/MWh Total Input]
+da: =
+ar: =
+
+en: 103 Hydrogen to Ammonia: N2 Consumption, [t/t] Ammonia
+da: =
+ar: =
+
+en: 103 Hydrogen to Ammonia: Specific investment mark-up factor optional ASU
+da: =
+ar: =
+
+en: 103 Hydrogen to Ammonia: Specific energy content [GJ/ton Ammonia]
+da: =
+ar: =
+
+en: DEA (2022): Technology Data for Renewable Fuels (https://ens.dk/en/our-services/projections-and-models/technology-data/technology-data-renewable-fuels), p.288.
+da: =
+ar: =
+
+en: For consistency reasons use value from Danish Energy Agency. DEA also reports range of values (0.2-0.4 MWh/t_N2) on pg. 288. Other efficienices reported are even higher, e.g. 0.11 Mwh/t_N2 from Morgan (2013): Techno-Economic Feasibility Study of Ammonia Plants Powered by Offshore Wind .
+da: =
+ar: =
+
+en: Methanol from hydrogen and CO₂
+da: Methanol af brint og CO₂
+ar: الميثانول من الهيدروجين وCO₂
+
+en: 98 Methanol from hydrogen: Specific investment
+da: =
+ar: =
+
+en: 98 Methanol from hydrogen: Fixed O&M
+da: =
+ar: =
+
+en: 98 Methanol from hydrogen: Technical lifetime
+da: =
+ar: =
+
+en: 98 Methanol from hydrogen: Hydrogen [MWh/ton-methanol]
+da: =
+ar: =
+
+en: 98 Methanol from hydrogen: CO2 [ton/ton-methanol]
+da: =
+ar: =
+
+en: 98 Methanol from hydrogen: Electricity [MWh/ton-methanol]
+da: =
+ar: =
+
+en: 98 Methanol from hydrogen: Net steam [MWh/ton-methanol]
+da: =
+ar: =
+
+en: 98 Methanol from hydrogen: Specific energy content [GJ/ton-methanol]
+da: =
+ar: =
+
+en: Direct air capture of CO₂
+da: Direkte fangst af CO₂ fra luft
+ar: الاحتجاز المباشر لغاز CO₂ من الهواء
+
+en: direct air capture
+da: =
+ar: =
+
+en: Danish Energy Agency, inputs/technology_data_for_carbon_capture_transport_storage.xlsx
+da: Energistyrelsen, inputs/technology_data_for_carbon_capture_transport_storage.xlsx
+ar: وكالة الطاقة الدنماركية، inputs/technology_data_for_carbon_capture_transport_storage.xlsx
+
+en: 403.a Direct air capture
+da: =
+ar: =
+
+en: 403.a Direct air capture: C1) Heat input (MWh/t CO2-output)
+da: =
+ar: =
+
+en: 403.a Direct air capture: C2) Eletricity input (MWh/t CO2-output)
+da: =
+ar: =
+
+en: 403.a Direct air capture: CO₂ compression and dehydration - Electricity input (MWh/t CO₂ output)
+da: =
+ar: =
+
+en: Electric boiler for steam
+da: Elkedel til damp
+ar: غلاية كهربائية للبخار
+
+en: electric boiler steam
+da: =
+ar: =
+
+en: Danish Energy Agency, inputs/technology_data_for_industrial_process_heat.xlsx
+da: Energistyrelsen, inputs/technology_data_for_industrial_process_heat.xlsx
+ar: وكالة الطاقة الدنماركية، inputs/technology_data_for_industrial_process_heat.xlsx
+
+en: 310.1 Electric boiler steam : Nominal investment
+da: =
+ar: =
+
+en: 310.1 Electric boiler steam : Fixed O&M
+da: =
+ar: =
+
+en: 310.1 Electric boiler steam : Variable O&M
+da: =
+ar: =
+
+en: 310.1 Electric boiler steam : Technical lifetime
+da: =
+ar: =
+
+en: 310.1 Electric boiler steam : Total efficiency, net, annual average
+da: =
+ar: =
+
+en: Eurostat, HICP, annual average rate of change, all items (prc_hicp_aind), European Economic Area
+da: =
+ar: =
+
+en: 21 Offshore turbines: Nominal investment [MEUR/MW_e, 2020] grid connection costs subtracted from investment costs
+da: =
+ar: =
+
+en: 21 Offshore turbines: Fixed O&M [EUR/MW_e/y, 2020]
+da: =
+ar: =
+
+en: RES costs made up to fix curtailment order
+da: =
+ar: =
+
+en: from old pypsa cost assumptions
+da: =
+ar: =
+
+en: 103 Hydrogen to Ammonia
+da: =
+ar: =
+
+en: Green Ammonia plant: Hydrogen to ammonia (excl. electrolyzer and excl. ASU)
+da: =
+ar: =
+
+en: air separation unit
+da: =
+ar: =
+
+en: DECHEMA 2017: DECHEMA: Low carbon energy and feedstock for the European chemical industry (https://dechema.de/dechema_media/Downloads/Positionspapiere/Technology_study_Low_carbon_energy_and_feedstock_for_the_European_chemical_industry.pdf), pg. 57.
+da: =
+ar: =
+
+en: 178 kg_H2 per t_NH3, LHV for both assumed.
+da: =
+ar: =
+
+en: DECHEMA 2017: DECHEMA: Low carbon energy and feedstock for the European chemical industry (https://dechema.de/dechema_media/Downloads/Positionspapiere/Technology_study_Low_carbon_energy_and_feedstock_for_the_European_chemical_industry.pdf), table 11.
+da: =
+ar: =
+
+en: Assume 5 GJ/t_NH3 for compressors and NH3 LHV = 5.16666 MWh/t_NH3.
+da: =
+ar: =
+
+en: 98 Methanol from hydrogen
+da: =
+ar: =
+
+en: Methanol from hydrogen and carbon dioxide
+da: =
+ar: =
+
+en: DECHEMA 2017: DECHEMA: Low carbon energy and feedstock for the European chemical industry (https://dechema.de/dechema_media/Downloads/Positionspapiere/Technology_study_Low_carbon_energy_and_feedstock_for_the_European_chemical_industry.pdf) , pg. 64.
+da: =
+ar: =
+
+en: 189 kg_H2 per t_MeOH
+da: =
+ar: =
+
+en: DECHEMA 2017: DECHEMA: Low carbon energy and feedstock for the European chemical industry (https://dechema.de/dechema_media/Downloads/Positionspapiere/Technology_study_Low_carbon_energy_and_feedstock_for_the_European_chemical_industry.pdf) , pg. 66.
+da: =
+ar: =
+
+en: DECHEMA 2017: DECHEMA: Low carbon energy and feedstock for the European chemical industry (https://dechema.de/dechema_media/Downloads/Positionspapiere/Technology_study_Low_carbon_energy_and_feedstock_for_the_European_chemical_industry.pdf) , pg. 65.
+da: =
+ar: =
+
+en: steam generation of 2 GJ/t_MeOH
+da: =
+ar: =
+
+en: Beuttler et al (2019): The Role of Direct Air Capture in Mitigation of Antropogenic Greenhouse Gas emissions (https://doi.org/10.3389/fclim.2019.00010), alternative: Breyer et al (2019).
+da: =
+ar: =
+
+en: 0.4 MWh based on Beuttler et al (2019) for Climeworks LT DAC, alternative value: 0.182 MWh based on Breyer et al (2019). Should already include electricity for water scrubbing and compression (high quality CO2 output).
+da: =
+ar: =
+
+en: Thermal energy demand. Provided via air-sourced heat pumps. 1.6 MWh based on Beuttler et al (2019) for Climeworks LT DAC, alternative value: 1.102 MWh based on Breyer et al (2019).
+da: =
+ar: =
+
+en: 310.1 Electric boiler steam
+da: =
+ar: =
+
+en: Costs of my first notebook
+da: Omkostningerne i min første notebook
+ar: تكاليف دفتري الأول
+
+en: electrolyzers 610 USD/kW
+da: elektrolysører 610 USD/kW
+ar: المحلّلات الكهربائية 610 USD/kW
+
+en: Published costs for 2030
+da: Offentliggjorte omkostninger for 2030
+ar: تكاليف منشورة لعام 2030
+
+en: electrolyzers 692 EUR/kW
+da: elektrolysører 692 EUR/kW
+ar: المحلّلات الكهربائية 692 EUR/kW
+
+en: electrolyzers 1,886 EUR/kW
+da: elektrolysører 1,886 EUR/kW
+ar: المحلّلات الكهربائية 1,886 EUR/kW
+
+en: CoolProp 8.1.0, fluid files
+da: CoolProp 8.1.0, stoffiler
+ar: CoolProp 8.1.0، ملفات الموائع
+
+en: Leachman-JPCRD-2009
+da: =
+ar: =
+
+en: Span-JPCRD-2000
+da: =
+ar: =
+
+en: Setzmann-JPCRD-1991
+da: =
+ar: =
+
+en: Lemmon-JCED-2006
+da: =
+ar: =
+
+en: CarbonMonoxide
+da: =
+ar: =
+
+en: Tegeler-JPCRD-1999
+da: =
+ar: =
+
+en: Ar
+da: =
+ar: =
+
+en: Span-JPCRD-1996
+da: =
+ar: =
+
+en: CarbonDioxide
+da: =
+ar: =

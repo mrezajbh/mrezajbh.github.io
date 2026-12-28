@@ -1,9 +1,9 @@
-import {groupNavigation} from "../../../assets/js/navigation.js";
+import{$D,$P}from"./i18n.js";import {groupNavigation} from "../../../assets/js/navigation.js";
 if(!document.querySelector('link[href$="portfolio.css"]')){
   const sheet=document.createElement("link");
-  sheet.rel="stylesheet";sheet.href=new URL("../../../assets/js/../css/portfolio.css",import.meta.url).href;document.head.append(sheet);
+  sheet.rel="stylesheet";sheet.href=new URL("../../../assets/css/portfolio.css",import.meta.url).href;document.head.append($D(sheet));
 }
-import{$D,$P}from"./i18n.js";// Shared layout (header, footer, menu, reveal) and page renderers. Content comes from data.js.
+// Shared layout (header, footer, menu, reveal) and page renderers. Content comes from data.js.
 import {SITE} from "./data.js";
 import {DESIGNS,FAMILIES} from "./designs.js";
 import {PICS,NEAR} from "../../../assets/js/pics.js";
@@ -31,11 +31,11 @@ const BENCH_N={plant:"من الرياح والشمس إلى الوقود",pem:"�
 /* research theme -> its section of the Tools page */
 const TOOLS_AT={plasma:"plasma",h2:"h2",co2:"co2",proc:"reactions",energy:"energy"};
 /* the page of each calculator (the same names as in src/bench/units.js) */
-export const UNIT_PAGE={plant:"../tool-wind-solar-fuel.html",pem:"../tool-pem-electrolyzer.html",fc:"../tool-pem-fuel-cell.html",mw:"../tool-microwave-plasma-co2.html",ga:"../tool-gliding-arc-co2.html",dbd:"../tool-dbd-plasma-ammonia.html",cc:"../tool-co2-capture-minimum-work.html"};
+export const UNIT_PAGE={plant:"tool-wind-solar-fuel.html",pem:"tool-pem-electrolyzer.html",fc:"tool-pem-fuel-cell.html",mw:"tool-microwave-plasma-co2.html",ga:"tool-gliding-arc-co2.html",dbd:"tool-dbd-plasma-ammonia.html",cc:"tool-co2-capture-minimum-work.html"};
 /* the tools that belong to a project: links above the way to its calculator */
-const EQ="../tool-reaction-equilibrium.html?s=";
-const TOOL_OF={"e-methanol-denmark-optimization":[["../tool-e-methanol-plant.html","استكشف هذه المحطة: التكلفة والأحجام ومجرى السنة","مستكشف محطة الميثانول الإلكتروني"],["../tool-levelized-cost.html?t=methanol","التكلفة المستوية للميثانول من الهيدروجين وCO2، بتكاليف منشورة"]],
- "compressor-power-capex-python":[["../tool-gas-compression.html","ضغط الغازات بمعادلات الحالة للغاز الحقيقي","ضغط الغازات"]],"renewable-ammonia-denmark-tea":[["../tool-ammonia-plant.html","استكشف هذه المحطة: التكلفة والأحجام ومجرى السنة","مستكشف محطة الأمونيا"],[EQ+"ammonia","اتزان تخليق الأمونيا"],["../tool-levelized-cost.html?t=ammonia","التكلفة المستوية للأمونيا بتكاليف منشورة، خطوة بخطوة"]],"ammonia-plasma-cracking-energy-balance":[[EQ+"cracking","اتزان تكسير الأمونيا"]],
+const EQ="tool-reaction-equilibrium.html?s=";
+const TOOL_OF={"e-methanol-denmark-optimization":[["tool-e-methanol-plant.html","استكشف هذه المحطة: التكلفة والأحجام ومجرى السنة","مستكشف محطة الميثانول الإلكتروني"],["tool-levelized-cost.html?t=methanol","التكلفة المستوية للميثانول من الهيدروجين وCO2، بتكاليف منشورة"]],
+ "compressor-power-capex-python":[["tool-gas-compression.html","ضغط الغازات بمعادلات الحالة للغاز الحقيقي","ضغط الغازات"]],"renewable-ammonia-denmark-tea":[["tool-ammonia-plant.html","استكشف هذه المحطة: التكلفة والأحجام ومجرى السنة","مستكشف محطة الأمونيا"],[EQ+"ammonia","اتزان تخليق الأمونيا"],["tool-levelized-cost.html?t=ammonia","التكلفة المستوية للأمونيا بتكاليف منشورة، خطوة بخطوة"]],"ammonia-plasma-cracking-energy-balance":[[EQ+"cracking","اتزان تكسير الأمونيا"]],
  "plasma-co2-methanol":[[EQ+"methanol","اتزان الميثانول من CO2"]],"co2-to-co-heat-recovery":[[EQ+"co2","اتزان تفكيك CO2"]],"solar-co2-decomposition-reactor":[[EQ+"co2","اتزان تفكيك CO2"]],
  "microwave-plasma-reactor":[[EQ+"dry","اتزان إعادة تشكيل الميثان مع CO2"]],"methane-partial-oxidation-hydrogen-co2":[[EQ+"partial","اتزان الأكسدة الجزئية للميثان"]],"autothermal-reforming-carbon-capture-hysys":[[EQ+"steam","اتزان إعادة التشكيل بالبخار"]]};
 const toolLinks=id=>TOOL_OF[id]?`<section class="tlk"><h2>أدوات لهذا المشروع</h2><p class="btns">${TOOL_OF[id].map(([h,t])=>`<a class="btn" href="${h}">${$D(t)} ${$D(ARR)}</a>`).join("")}</p></section>`:"";
@@ -64,7 +64,7 @@ let io;
 document.documentElement.classList.remove("no-js");
 
 /* ---------- header and footer ---------- */
-const NAV=[["index.html","الرئيسية","home"],["research.html","الأبحاث","research"],["projects.html","المشاريع","projects"],["../tools.html","الأدوات","tools"],["../game.html","اللعبة","game"],["publications.html","المنشورات","publications"],["../literature.html","الأدبيات","literature"],["designs.html","مختبر CAD","designs"],["posts.html","التدوينات","posts"],["about.html","نبذة عني","about"],["contact.html","تواصل","contact"],["cv.html","السيرة الذاتية","cv"]];
+const NAV=[["index.html","الرئيسية","home"],["research.html","الأبحاث","research"],["projects.html","المشاريع","projects"],["tools.html","الأدوات","tools"],["../game.html","اللعبة","game"],["publications.html","المنشورات","publications"],["literature.html","الأدبيات","literature"],["designs.html","مختبر CAD","designs"],["posts.html","التدوينات","posts"],["about.html","نبذة عني","about"],["contact.html","تواصل","contact"],["cv.html","السيرة الذاتية","cv"]];
 const cur=page==="project"?"projects":page==="design"?"designs":page==="post"?"posts":page==="tool"?"tools":page;
 const hdr=$("#hdr"),root=document.documentElement;
 /* languages: the English page is the original, da/ and ar/ hold its Danish and Arabic versions. A page names its versions in its head
@@ -330,7 +330,7 @@ const R={
    const P=pubs.filter(p=>p[7]===t),S=pre.filter(p=>p[5]===t),C=code.filter(c=>c[4]===t),J=projects.filter(p=>p.theme===t);
    return `<section id="${t}" class="area" style="--c:${col(t)}">
    ${$D(themeHead(t,BAND[t],[[P,"مقالة علمية واحدة|مقالتان علميتان|# مقالات علمية|# مقالة علمية"],[S,"نسخة أولية واحدة|نسختان أوليتان|# نسخ أولية|# نسخة أولية"],[C,"شيفرة منشورة واحدة|شيفرتان منشورتان|# شيفرات منشورة|# شيفرة منشورة"]].filter(([l])=>l.length).map(([l,w])=>`${$P(l.length,w)}`).join(", "),{near:true}))}
-   ${J.length?`<div class="cards">${J.slice(0,3).map(p=>projCard(p)).join("")}</div><p class="more-pj btns">${J.length>3?`<a class="btn" href="projects.html?theme=${t}">كل مشاريع هذا المحور وعددها ${$D(J.length)}</a>`:""}<a class="btn" href="../literature.html?theme=${t}#papers">أوراق أساسية في هذا المحور</a>${TOOLS_AT[t]?`<a class="btn" href="../tools.html#${TOOLS_AT[t]}">أدوات في هذا المحور</a>`:""}</p>`:""}
+   ${J.length?`<div class="cards">${J.slice(0,3).map(p=>projCard(p)).join("")}</div><p class="more-pj btns">${J.length>3?`<a class="btn" href="projects.html?theme=${t}">كل مشاريع هذا المحور وعددها ${$D(J.length)}</a>`:""}<a class="btn" href="literature.html?theme=${t}#papers">أوراق أساسية في هذا المحور</a>${TOOLS_AT[t]?`<a class="btn" href="tools.html#${TOOLS_AT[t]}">أدوات في هذا المحور</a>`:""}</p>`:""}
    ${P.length+S.length?`<div class="rows">${P.map(p=>pubRow(p,true)).join("")}${S.map(p=>preRow(p,true)).join("")}</div>`:""}
    ${C.length?`<ul class="code">${C.map(c=>codeItem(c)).join("")}</ul>`:""}</section>`}).join(""));
  },
@@ -431,7 +431,7 @@ const R={
    ${d.renders.length?`<h2 class="h-s">أوراق من حزمة التصميم</h2><div class="renders n${d.renders.length}">${d.renders.map(([f,c,w,h,g])=>{const b=`../assets/img/cad/${e(d.id)}/${e(f.slice(0,-5))}`,s=[700,1200].filter(x=>x<w*.65).concat(w);      // a sheet at the size of the original file; g: colour of its ground, for the box around it
     return `<figure class="rv"><a href="${b}.webp" data-full="${b}-${w}.avif"><picture><source type="image/avif" srcset="${s.map(x=>`${b}-${x}.avif ${x}w`).join(", ")}" sizes="${sheetSizes(d.renders.length)}"><img src="${b}.webp" alt="${e(c)}" width="${w}" height="${h}"${g?` style="background:${g}"`:""} loading="lazy" decoding="async"></picture></a><figcaption>${$D(e(c))}</figcaption></figure>`}).join("")}</div>`:""}
    ${d.videos?`<h2 class="h-s">مقاطع عرض</h2><div class="vids">${d.videos.map(([v,po,c,w,h])=>`<figure class="rv"><video width="${w}" height="${h}" poster="${e(po)}" muted loop playsinline preload="none" controls><source src="${e(v.slice(0,-4))}.av1.mp4" type='video/mp4; codecs="av01.0.08M.10"'><source src="${e(v)}" type="video/mp4"></video><figcaption>${$D(e(c))}</figcaption></figure>`).join("")}</div>`:""}
-   <div class="d-end">${$D(sect("الملفات",`<ul class="outs"><li><a href="${e(d.model.glb)}" download><span>نموذج ويب ثلاثي الأبعاد لهذا التصميم (glTF ثنائي، يُفتح في أي عارض glTF)</span><span>تنزيل .glb</span></a></li>${proj?`<li><a href="project-${e(proj.id)}.html"><span>مشروع ذو صلة: ${$D(e(proj.title))}</span><span>افتح المشروع</span></a></li>`:""}${lit?`<li><a href="../literature.html#${lit[0]}"><span>أوراق أساسية عن ${$D(lit[1])}</span><span>افتح القائمة</span></a></li>`:""}</ul>`))}</div>
+   <div class="d-end">${$D(sect("الملفات",`<ul class="outs"><li><a href="${e(d.model.glb)}" download><span>نموذج ويب ثلاثي الأبعاد لهذا التصميم (glTF ثنائي، يُفتح في أي عارض glTF)</span><span>تنزيل .glb</span></a></li>${proj?`<li><a href="project-${e(proj.id)}.html"><span>مشروع ذو صلة: ${$D(e(proj.title))}</span><span>افتح المشروع</span></a></li>`:""}${lit?`<li><a href="literature.html#${lit[0]}"><span>أوراق أساسية عن ${$D(lit[1])}</span><span>افتح القائمة</span></a></li>`:""}</ul>`))}</div>
   </div>`;
   hdr.classList.add("over");if(!dk)hdr.classList.add("ink");
   const pg=$("#pg"),pgA=(x,l)=>`<a href="design-${e(x.id)}.html"><span class="pic">${$D(pic("cad",x.id,{thumb:true}))}</span><span><small>${$D(l)}</small><b>${$D(whole(x.title))}</b></span></a>`;

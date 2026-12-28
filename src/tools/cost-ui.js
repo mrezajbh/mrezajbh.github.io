@@ -53,7 +53,6 @@ export async function mount(el) {
   const T = () => D.tech[id], kind = () => T().makes, h2 = () => kind() === "hydrogen", nh3 = () => kind() === "ammonia", meoh = () => kind() === "methanol", made = () => nh3() || meoh(), fed = () => h2() || made();
   const keys = () => ["investment", "fom", ...(T().VOM ? ["vom"] : []), "lifetime", ...(h2() ? ["efficiency"] : []), ...(made() ? ["h2price"] : []), ...(meoh() ? ["co2price"] : []), ...(fed() ? ["price"] : []), "hours", "rate"];
   const needs = (i = yi) => (meoh() ? methanolNeeds(D.tech.methanol, i) : ammoniaNeeds(D.tech.ammonia, i, asu));
-  const product = () => kind();        // "ammonia" or "methanol" in the texts
   const kg = c => c * LHV_H2 / 1000;   // EUR per MWh of hydrogen to EUR per kg
   // what one plant costs with the values of the cost table for year i and the rate of the page
   const plain = (k, i, rate = val.rate) => levelized({...fromTable(D.tech[k], i), rate: rate / 100});
@@ -153,7 +152,7 @@ export async function mount(el) {
     }
     $("h0").textContent = meoh() ? "Methanol" : nh3() ? "Ammonia" : h2() ? "Hydrogen" : "Electricity";
     $("n0").textContent = `${t.name}, ${own.size ? "with your values" : "cost data for " + year}, discount rate ${trim(val.rate, 1)}%`;
-    const yearly = ["Fixed cost of a year", fix(c.yearly, 1), "EUR per kW", `${made() ? `per kW of ${product()}: ` : ""}${fix(100 * c.annuity, 2)}% of the investment for the annuity and ${trim(val.fom, 2)}% for operation`];
+    const yearly = ["Fixed cost of a year", fix(c.yearly, 1), "EUR per kW", `${nh3() ? "per kW of ammonia: " : meoh() ? "per kW of methanol: " : ""}${fix(100 * c.annuity, 2)}% of the investment for the annuity and ${trim(val.fom, 2)}% for operation`];
     // electricity of the whole chain per MWh of ammonia or methanol: known when the hydrogen (and the CO2) come from the plants of the page
     const eff = made() ? fromTable(D.tech.electrolysis, yi).efficiency : null, boil = meoh() ? steam(yi, val.hours, val.price) : null, capt = meoh() ? dac(yi, val.hours, val.price) : null;
     const whole = nh3() && !own.has("h2price") ? n.hydrogen / eff + n.electricity : meoh() && !own.has("h2price") && !own.has("co2price") ? n.hydrogen / eff + n.electricity + n.steam * boil.electricity + n.co2 * capt.power : null;
@@ -162,7 +161,7 @@ export async function mount(el) {
       ["Hydrogen per tonne of methanol", fix(1000 * n.hydrogen * n.tonne / LHV_H2), "kg", `${fix(n.hydrogen * n.tonne, 2)} MWh, lower heating value, at ${fix(val.h2price, 2)} EUR per kg`],
       ["CO₂ per tonne of methanol", fix(n.co2 * n.tonne, 2), "tonnes", `at ${fix(val.co2price)} EUR per tonne`],
       whole != null ? ["Electricity per tonne of methanol", fix(whole * n.tonne, 2), "MWh", `${fix(n.hydrogen / eff * n.tonne, 2)} for the electrolyzer, ${fix(n.co2 * capt.power * n.tonne, 2)} for the capture of the CO₂ with its heat, ${fix(n.steam * boil.electricity * n.tonne, 2)} for the steam and ${fix(n.electricity * n.tonne, 2)} for the plant`]
-        : ["Electricity per tonne of methanol", fix((n.electricity + n.steam * boil.electricity) * n.tonne, 2), "MWh", `at the plant: ${fix(n.steam * boil.electricity * n.tonne, 2)} for the steam and ${fix(n.electricity * n.tonne, 2)} for pumps and cooling; ${own.has("h2price") && own.has("co2price") ? "the hydrogen and the CO₂ are" : own.has("h2price") ? "the hydrogen is" : "the CO₂ is"} bought`]] : nh3() ? [
+        : ["Electricity per tonne of methanol", fix((n.electricity + n.steam * boil.electricity) * n.tonne, 2), "MWh", `at the plant: ${fix(n.steam * boil.electricity * n.tonne, 2)} for the steam and ${fix(n.electricity * n.tonne, 2)} for pumps and cooling; ${own.has("h2price") && own.has("co2price") ? "the hydrogen and the CO₂ are bought" : own.has("h2price") ? "the hydrogen is bought" : "the CO₂ is bought"}`]] : nh3() ? [
       ["Levelized cost of ammonia", fix(c.total * n.tonne), "EUR per tonne", `${fix(c.total, 1)} EUR per MWh of ammonia, at ${trim(n.tonne, 2)} MWh per tonne as the data sheet counts`],
       ["Hydrogen per tonne of ammonia", fix(1000 * n.hydrogen * n.tonne / LHV_H2), "kg", `${fix(n.hydrogen * n.tonne, 2)} MWh, lower heating value, at ${fix(val.h2price, 2)} EUR per kg`],
       whole != null ? ["Electricity per tonne of ammonia", fix(whole * n.tonne, 2), "MWh", `${fix(n.hydrogen / eff * n.tonne, 2)} for the electrolyzer, ${fix(n.synthesis * n.tonne, 2)} for the synthesis${asu ? ` and ${fix(n.air * n.tonne, 2)} for the air separation unit` : ""}`]
@@ -176,7 +175,7 @@ export async function mount(el) {
       yearly,
       ["Electricity in a year", fix(1000 * c.output), "kWh per kW", `capacity factor ${fix(100 * val.hours / 8760, 1)}%`]]);
     const parts = PART[kind()].filter(([k]) => part(c, k) > 0 || k === "capital");
-    $("n1").textContent = `${unit()}${made() ? " of " + product() : h2() ? " of hydrogen" : ""}`;
+    $("n1").textContent = `${unit()}${{ammonia: " of ammonia", methanol: " of methanol", hydrogen: " of hydrogen"}[kind()] || ""}`;
     $("bar").setAttribute("aria-label", `Stacked bar: ${parts.map(([k, name]) => `${name} ${show(part(c, k))}`).join(", ")} ${unit()}`);
     $("bar").innerHTML = parts.map(([k, name, col]) => `<i style="--c:${col};flex:${part(c, k)} 0 0" title="${name}: ${show(part(c, k))} ${unit()}"></i>`).join("");
     const share = v => fix(100 * v / c.total, 1) + "%", rows1 = [];
@@ -196,8 +195,8 @@ export async function mount(el) {
     if (meoh()) { const cell = c.inputs.hydrogen - n.hydrogen * val.price / eff, plant = c.capital + c.fixed + c.variable;
       $("x1").textContent = whole != null ? `Electricity makes up ${share(whole * val.price)} of the cost, the electrolyzer ${share(cell)}, the capture unit and the boiler ${share(c.total - whole * val.price - cell - plant)} and the methanol plant ${share(plant)}.`
         : `With a price of ${own.has("h2price") && own.has("co2price") ? "hydrogen and of CO₂" : own.has("h2price") ? "hydrogen" : "CO₂"} of your own, the page cannot tell how much of the cost is electricity.`; }
-    const bought = FOLLOW.filter(k => own.has(k)).map(k => (k === "h2price" ? "of hydrogen" : "of CO₂")), runs = meoh() ? (own.has("h2price") ? "the capture unit runs" : own.has("co2price") ? "the electrolyzer runs" : "the electrolyzer and the capture unit run") : "the electrolyzer runs";
-    $("n2").textContent = `${unit()}, with the cost data of three years and with your inputs${made() ? `, at your price of electricity${bought.length ? " and " + bought.join(" and ") : ""}${bought.length < (meoh() ? 2 : 1) ? `; ${runs} the same hours` : ""}` : h2() ? ", at your price of electricity" : ""}`;
+    const bought = FOLLOW.filter(k => own.has(k)).map(k => (k === "h2price" ? " and of hydrogen" : " and of CO₂")), runs = meoh() && own.has("h2price") ? "; the capture unit runs the same hours" : meoh() && !own.has("co2price") ? "; the electrolyzer and the capture unit run the same hours" : "; the electrolyzer runs the same hours";
+    $("n2").textContent = `${unit()}, with the cost data of three years and with your inputs${made() ? `, at your price of electricity${bought.join("")}${bought.length < (meoh() ? 2 : 1) ? runs : ""}` : h2() ? ", at your price of electricity" : ""}`;
     $("lg").innerHTML = THREE.map((y, i) => `<li><i style="--c:${SHADE[i]}"></i>${y}</li>`).join("") + `<li><i class="you"></i>your inputs</li>`;
     $("n3").textContent = meoh() ? `${unit()}, source of electricity, electrolyzer, capture unit, boiler and methanol plant with the cost data of each year and the full-load hours of the source`
       : nh3() ? `${unit()}, source of electricity, electrolyzer and ammonia plant with the cost data of each year and the full-load hours of the source`
@@ -258,7 +257,7 @@ export async function mount(el) {
     const G = curve(), all = [...G.lines.flat(), ...G.mine].map(scale), top = axis(Math.max(...all)), max = top[top.length - 1];
     return {H: small ? 300 : 330, left: small ? 44 : 52, X: {min: G.lo, max: G.hi, ticks: ticks(G.lo, G.hi, small ? 4 : 6).filter(v => v >= G.lo && v <= G.hi), name: "Full-load hours a year", show: v => fix(v)},
       Y: {min: 0, max, ticks: top, name: `Cost (${unit()})`, show: v => trim(v, 1)}, now: val.hours, xs: G.xs, head: i => `${fix(G.xs[i])} full-load hours`,
-      series: [...G.lines.map((l, j) => ({name: THREE[j], c: SHADE[j], d: G.xs.map((x, i) => [x, scale(l[i])])})), {name: "yours", c: "var(--ink)", dash: "5 4", d: G.xs.map((x, i) => [x, scale(G.mine[i])])}],
+      series: [...G.lines.map((l, j) => ({name: THREE[j], c: SHADE[j], d: G.xs.map((x, i) => [x, scale(l[i])])})), {name: "your inputs", c: "var(--ink)", dash: "5 4", d: G.xs.map((x, i) => [x, scale(G.mine[i])])}],
       at: i => [...G.lines.map((l, j) => [`cost data of ${THREE[j]}`, show(l[i]), SHADE[j], scale(l[i])]), ["your inputs", show(G.mine[i]), "var(--ink)", scale(G.mine[i])]]};
   };
   const chart2 = ({small}) => {

@@ -134,6 +134,7 @@ def head(title, desc, canon, extra="", og_type="website", img=None, alt=None):
 <link rel="alternate" type="application/atom+xml" title="Posts by {NAME}" href="feed.xml">
 <link rel="preload" href="assets/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="assets/css/portfolio.css">
 {extra}</head>
 '''
 

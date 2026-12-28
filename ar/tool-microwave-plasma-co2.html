@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f3f4f6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1114" media="(prefers-color-scheme: dark)">
+<script>(function(d){d.classList.replace("no-js","js");try{var t=localStorage.getItem("theme");if(t==="dark"||t==="light")d.dataset.theme=t}catch(e){}})(document.documentElement)</script>
+<title>حاسبة تفكيك CO2 في بلازما الميكروويف: الكيمياء الحرارية والتبريد المفاجئ · Mohammadreza Jahanbakhsh</title>
+<meta name="description" content="حاسبة في المتصفح للتفكيك الحراري لغاز CO2 في بلازما الميكروويف: الاتزان، وثلاثة تفاعلات من GRI-Mech 3.0 في المنطقة الساخنة وأثناء التبريد، والتحويل، وكفاءة الطاقة، وكم من CO يبقى بعد التبريد المفاجئ، إلى جانب نتائج منشورة ومقيسة. جرى التحقق منها مقابل Cantera وجداول NIST-JANAF ومرجع منشور.">
+<link rel="canonical" href="https://mrezajbh.dk/ar/tool-microwave-plasma-co2.html">
+<meta property="og:url" content="https://mrezajbh.dk/ar/tool-microwave-plasma-co2.html">
+<link rel="alternate" hreflang="en" href="https://mrezajbh.dk/tool-microwave-plasma-co2.html">
+<link rel="alternate" hreflang="da" href="https://mrezajbh.dk/da/tool-microwave-plasma-co2.html">
+<link rel="alternate" hreflang="ar" href="https://mrezajbh.dk/ar/tool-microwave-plasma-co2.html">
+<link rel="alternate" hreflang="x-default" href="https://mrezajbh.dk/tool-microwave-plasma-co2.html">
+<meta property="og:site_name" content="Mohammadreza Jahanbakhsh">
+<meta property="og:title" content="حاسبة تفكيك CO2 في بلازما الميكروويف: الكيمياء الحرارية والتبريد المفاجئ · Mohammadreza Jahanbakhsh">
+<meta property="og:description" content="حاسبة في المتصفح للتفكيك الحراري لغاز CO2 في بلازما الميكروويف: الاتزان، وثلاثة تفاعلات من GRI-Mech 3.0 في المنطقة الساخنة وأثناء التبريد، والتحويل، وكفاءة الطاقة، وكم من CO يبقى بعد التبريد المفاجئ، إلى جانب نتائج منشورة ومقيسة. جرى التحقق منها مقابل Cantera وجداول NIST-JANAF ومرجع منشور.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar">
+<meta property="og:image" content="https://mrezajbh.dk/assets/img/og/tool-microwave-plasma-co2.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="نقطتك بين النتائج المنشورة: مخطط من أداة “بلازما الميكروويف”">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.ico" sizes="16x16 32x32 48x48 64x64 128x128 256x256">
+<link rel="icon" href="../assets/img/favicon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+<link rel="alternate" type="application/atom+xml" hreflang="en" title="Posts by Mohammadreza Jahanbakhsh" href="../feed.xml">
+<link rel="preload" href="assets/fonts/arabic-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="../assets/css/portfolio.css">
+<link rel="stylesheet" href="assets/css/ar.css">
+<script src="assets/js/rtl.js"></script>
+<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@type": "WebPage",
+ "@id": "https://mrezajbh.dk/ar/tool-microwave-plasma-co2.html",
+ "url": "https://mrezajbh.dk/ar/tool-microwave-plasma-co2.html",
+ "name": "بلازما الميكروويف",
+ "description": "حاسبة في المتصفح للتفكيك الحراري لغاز CO2 في بلازما الميكروويف: الاتزان، وثلاثة تفاعلات من GRI-Mech 3.0 في المنطقة الساخنة وأثناء التبريد، والتحويل، وكفاءة الطاقة، وكم من CO يبقى بعد التبريد المفاجئ، إلى جانب نتائج منشورة ومقيسة. جرى التحقق منها مقابل Cantera وجداول NIST-JANAF ومرجع منشور.",
+ "isPartOf": {
+  "@type": "WebSite",
+  "@id": "https://mrezajbh.dk/#website",
+  "name": "Mohammadreza Jahanbakhsh",
+  "url": "https://mrezajbh.dk/"
+ },
+ "mainEntity": {
+  "@type": "Person",
+  "@id": "https://mrezajbh.dk/#person",
+  "name": "Mohammadreza Jahanbakhsh",
+  "url": "https://mrezajbh.dk/"
+ }
+}</script>
+<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "الأدوات",
+   "item": "https://mrezajbh.dk/ar/tools.html"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "بلازما الميكروويف"
+  }
+ ]
+}</script>
+</head>
+<body data-page="tool" data-id="microwave-plasma-co2">
+<a class="skip" href="#main">انتقل إلى المحتوى</a>
+<header class="hdr" id="hdr"><!--pre--><div class="in">
+ <a class="logo" href="index.html" aria-label="Mohammadreza Jahanbakhsh، الصفحة الرئيسية"><img src="../assets/img/favicon.svg" alt="" width="36" height="36"><span class="fn">Mohammadreza Jahanbakhsh</span><span class="sn">⁦M. Jahanbakhsh⁩</span></a>
+ <nav class="nav grouped" id="nav" aria-label="القائمة الرئيسية"><a href="index.html" class="home">الرئيسية</a><details><summary>الأبحاث</summary><div><a href="research.html">الأبحاث</a><a href="projects.html">المشاريع</a><a href="project-neutron-imaging-psi.html">التجارب</a><a href="index.html#ask">اسأل عن البحث</a></div></details><a href="publications.html">المنشورات</a><details class="here"><summary>المختبر الافتراضي</summary><div><a href="index.html?unit=dbd#bench">محاكي العمليات</a><a href="index.html?unit=plant#bench">منظومة Power-to-X</a><a href="designs.html">مختبر CAD</a><a href="tools.html" aria-current="page">الأدوات</a></div></details><details><summary>المصادر</summary><div><a href="literature.html">الأدبيات</a><a href="posts.html">التدوينات</a></div></details><a href="../game.html">اللعبة</a><details><summary>نبذة عني</summary><div><a href="about.html">نبذة عني</a><a href="cv.html">السيرة الذاتية</a><a href="contact.html">تواصل</a><a href="../contact.html#collaborate">التعاون (EN)</a></div></details><span class="nav-l"><a href="../tool-microwave-plasma-co2.html" hreflang="en" lang="en">English</a><a href="../da/tool-microwave-plasma-co2.html" hreflang="da" lang="da">Dansk</a><a href="../ar/tool-microwave-plasma-co2.html" hreflang="ar" lang="ar" aria-current="true">العربية</a></span></nav>
+ <button class="srch" type="button" data-search="" aria-haspopup="dialog" aria-keyshortcuts="/ Control+K" aria-label="ابحث في هذا الموقع" title="بحث (اضغط /)"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.7" cy="8.7" r="5.5"></circle><path d="m12.8 12.8 4.6 4.6"></path></svg></button>
+ <details class="lng"><summary aria-label="اللغة" title="اللغة"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.6"></circle><path d="M2.6 10h14.8M10 2.4c4.6 4.6 4.6 10.6 0 15.2M10 2.4c-4.6 4.6-4.6 10.6 0 15.2"></path></svg><span>AR</span></summary><div class="lng-m"><a href="../tool-microwave-plasma-co2.html" hreflang="en" lang="en">English</a><a href="../da/tool-microwave-plasma-co2.html" hreflang="da" lang="da">Dansk</a><a href="../ar/tool-microwave-plasma-co2.html" hreflang="ar" lang="ar" aria-current="true">العربية</a></div></details>
+ <button class="mode" type="button" aria-label="التبديل بين الفاتح والداكن"><svg class="moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.6 12.2A7 7 0 0 1 7.8 3.4a7 7 0 1 0 8.8 8.8Z"></path></svg><svg class="sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.6"></circle><path d="M10 1.8v2M10 16.2v2M1.8 10h2M16.2 10h2M4.2 4.2l1.4 1.4M14.4 14.4l1.4 1.4M4.2 15.8l1.4-1.4M14.4 5.6l1.4-1.4"></path></svg></button>
+ <button class="menu" type="button" aria-expanded="false" aria-controls="nav" aria-label="القائمة"><span></span><span></span><span></span></button>
+</div><!--/pre--></header>
+<main id="main">
+<div class="sec tight solo-sec"><div class="wrap">
+ <a class="tl-up" href="tools.html"><svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg> كل الأدوات</a>
+ <div class="bench solo" id="bench-app" data-unit="mw" data-solo data-live><div class="b-panel" style="--c:var(--t-plasma)"><div class="b-stage" style="--k:#552a64;--x0:0.402;--xw:0.516"><div class="b-pic"><div class="b-sc in"><picture><source media="(max-width:720px)" type="image/avif" srcset="../assets/img/bench/mw-m.avif"><source media="(max-width:720px)" srcset="../assets/img/bench/mw-m.webp"><source type="image/avif" srcset="../assets/img/bench/mw-s.avif 1280w, ../assets/img/bench/mw.avif 2560w" sizes="(max-width:1160px) 143vw, 1280px"><img src="../assets/img/bench/mw-s.webp" alt="رسم توضيحي: بلازما الميكروويف، مفتوحة بالقطع" width="1280" height="500" decoding="async" fetchpriority="high"></picture></div></div><div class="b-txt"><p class="b-kick">التفكيك الحراري لـ CO₂ مع التبريد المفاجئ</p><h1>بلازما الميكروويف</h1><p class="b-lede">يمر CO₂ عبر منطقة ساخنة عند درجة حرارة الغاز التي تحددها ثم يُبرَّد. يتتبع النموذج CO₂ وCO وO وO₂ بثلاثة تفاعلات من GRI-Mech 3.0، فيبيّن كم من CO ينجو من التبريد. وهو كيمياء حرارية فقط.</p></div></div><p class="tl-wait">تُحمَّل الحاسبة هنا. وهي تحتاج إلى JavaScript.</p></div></div>
+ <div class="tl-more">
+<section class="wide" id="method"><h2>كيف يُحسب ذلك</h2>
+ <p class="b-at">معادلات هذه الحاسبة، كل منها بقيمتها عند المدخلات التي تُفتح بها الصفحة.</p>
+ <div class="b-eqs"><div class="b-eq"><span class="l">التفاعل الصافي</span><code class="e">CO₂ → CO + ½ O₂,  ΔH°(298 K) = +283 kJ/mol = 2.93 eV per molecule</code><span class="v"></span></div><div class="b-eq"><span class="l">إعادة الاتحاد</span><code class="e">O + CO (+M) ⇌ CO₂ (+M):  k∞ = 1.8 × 10¹⁰ exp(−2385/RT)</code><span class="v">⁦1.28 × 10¹⁰ cm³/(mol·s)⁩</span></div><div class="b-eq"><span class="l"></span><code class="e">low-pressure limit  k₀ = 6.02 × 10¹⁴ exp(−3000/RT);  M: CO₂ 3.5, CO 1.5, O₂ 6</code><span class="v">⁦3.91 × 10¹⁴ cm⁶/(mol²·s)⁩</span></div><div class="b-eq"><span class="l">التبادل</span><code class="e">O₂ + CO ⇌ O + CO₂:  k = 2.5 × 10¹² exp(−47800/RT)</code><span class="v">⁦2.59 × 10⁹ cm³/(mol·s)⁩</span></div><div class="b-eq"><span class="l">ذرات الأكسجين</span><code class="e">2 O + M ⇌ O₂ + M:  k = 1.2 × 10¹⁷ T⁻¹;  M: CO₂ 3.6, CO 1.75</code><span class="v">⁦3.43 × 10¹³ cm⁶/(mol²·s)⁩</span></div><div class="b-eq"><span class="l">ثابت الاتزان</span><code class="e">Kp of CO₂ ⇌ CO + ½ O₂ from the NASA polynomials</code><span class="v">⁦1.58 bar½⁩</span></div><div class="b-eq"><span class="l">كفاءة الطاقة</span><code class="e">η = χ · ΔH° / (heat put into the gas per mol CO₂)</code><span class="v">24.0%</span></div><div class="b-eq"><span class="l">الطاقة النوعية المُدخلة</span><code class="e">1 kJ/L = 0.254 eV per molecule (24.5 L/mol)</code><span class="v">⁦19.54 kJ/L⁩</span></div></div>
+ <div class="b-notes"><p class="b-note">تستخدم ثوابت السرعة cm³ وmol وs وcal، مع R = 1.9872 cal/(mol·K). وتنتج السرعات العكسية من ثوابت الاتزان.</p><p class="b-note">تحقق مقابل المرجع الحراري في المراجعة: عند ⁨2000 K⁩ يعطي النموذج تحويلًا 1.5% وكفاءة 4.5% (المراجعة: 1.5% و4.4%)؛ وعند ⁨3500 K⁩ يعطي 80% و47% (المراجعة: 80% و47%).</p><p class="b-note">سلاسل مقيسة: التحويل من مطياف كتلة الغاز الخارج، والكفاءة كما يعطيها المؤلفون. أعلى القيم: تحويل 43.6% عند ⁨2.8 L/min⁩ و⁨0.12 bar⁩، وكفاءة 40.3% عند ⁨14 L/min⁩ و⁨0.39 bar⁩. تُحسب تدفقاتهم عند ⁨0 °C⁩: كل ⁨1 L/min⁩ هناك يساوي ⁨1.09 L/min⁩ عند ⁨25 °C⁩.</p><p class="b-note">النتائج المنشورة هي نقاط الشكل ⁨7b⁩ في Salden وآخرين 2023، لكل تفاعل مع CO₂ (التفكيك وإعادة تشكيل الميثان وغيرهما). تحسب قاعدة البيانات كل كفاءة بطريقة واحدة، بإنثالبية تفكيك CO₂ وعند ⁨300 K⁩، لذلك قد تختلف قيمة ما عن المطبوعة في ورقتها؛ ويصف المؤلفون الرسم بأنه مرجعي أكثر منه دقيقًا.</p></div>
+ <div class="b-def"><h3>التفاعلات</h3><ul class="b-rx"><li><span>التفكك</span><code>CO₂ (+M) ⇌ CO + O (+M)</code></li><li><span>التبادل</span><code>CO₂ + O ⇌ CO + O₂</code></li><li><span>الأكسجين</span><code>O₂ + M ⇌ 2 O + M</code></li><li><span>الصافي</span><code>CO₂ → CO + ½ O₂</code></li></ul>
+ <h3>المدخلات التي تُفتح بها الصفحة</h3><div class="b-tv"><div class="tw"><table><tbody><tr><th scope="row">درجة حرارة الغاز</th><td>⁦3,500 K⁩</td></tr><tr><th scope="row">الضغط</th><td>⁦1.00 bar⁩</td></tr><tr><th scope="row">زمن المكوث</th><td>⁦1.00 ms⁩</td></tr><tr><th scope="row">معدل التبريد</th><td>⁦1.0 × 10⁶ K/s⁩</td></tr><tr><th scope="row">تدفق CO₂ عند ⁨25 °C⁩،‏ ⁨1 atm⁩</th><td>⁦10 L/min⁩</td></tr></tbody></table></div></div></div></section>
+<section class="wide" id="checks"><h2>الفحوص</h2>
+ <p>وجدت أول مقارنة مع Cantera، في 23 ديسمبر 2026، خطأً في هذه الحاسبة. فبياناتها الديناميكية الحرارية تعتمد الحالة القياسية عند ⁨1 atm⁩، وكانت الحاسبة قد استخدمتها بضغوط بوحدة bar، والفرق بينهما 1.3%. وكانت كميات الاتزان خاطئة بما يصل إلى ⁨0.0025 mol⁩ لكل mol من CO<sub>2</sub> المغذّى، والسرعات الصافية بما يصل إلى 1.3%. وقد صُحّحت في اليوم نفسه، ويبيّن الجدول ما تبقى.</p>
+ <div class="lc-tw"><table class="lc-t ck" role="table"><caption class="vh">كيف جرى التحقق من هذه الأداة</caption><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">البند</th><th scope="col" role="columnheader">المقارنة مع</th><th scope="col" role="columnheader">الناتج</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">CO وذرات الأكسجين عند الاتزان</th><td role="cell" data-l="المقارنة مع"><a href="https://cantera.org">Cantera 3.2.0 بالبيانات نفسها: 123 حالة، من 1,000 إلى ⁨5,000 K⁩، ومن 0.1 إلى ⁨1 bar⁩</a></td><td role="cell" data-l="الناتج">أكبر فرق 1.8 · ‏⁨10<sup>−14</sup> mol⁩ لكل mol من CO<sub>2</sub> المغذّى</td></tr><tr role="row"><th scope="row" role="rowheader">السرعات الصافية لتكوّن CO وذرات الأكسجين</th><td role="cell" data-l="المقارنة مع"><a href="https://cantera.org">Cantera 3.2.0 بالتفاعلات الثلاثة من GRI-Mech 3.0: 300 خليط بعيد عن الاتزان، من 1,500 إلى ⁨4,900 K⁩</a></td><td role="cell" data-l="الناتج">أكبر فرق 1.1 · ‏⁨10<sup>−10</sup>⁩ من دوران المكوّن</td></tr><tr role="row"><th scope="row" role="rowheader">السرعة الصافية لكل تفاعل في خليط الاتزان</th><td role="cell" data-l="المقارنة مع">صفر، في 108 حالات من ⁨1,500 K⁩: فعند الاتزان يجري كل تفاعل إلى الأمام بسرعة جريانه إلى الخلف</td><td role="cell" data-l="الناتج">أكبر سرعة صافية 3.4 · ‏⁨10<sup>−13</sup>⁩ من السرعة الأمامية</td></tr><tr role="row"><th scope="row" role="rowheader">التحويل بعد ⁨1,000 s⁩ في المنطقة الساخنة، وهو أطول بكثير من أي مكوث تتيحه الصفحة</th><td role="cell" data-l="المقارنة مع">تحويل الاتزان،‏ 21 حالة من 2,000 إلى ⁨5,000 K⁩ ومن 0.1 إلى ⁨1 bar⁩</td><td role="cell" data-l="الناتج">أكبر فرق 3.7 · ‏⁨10<sup>−14</sup>⁩</td></tr><tr role="row"><th scope="row" role="rowheader">التحويل والكفاءة من دون فقد عند التبريد، عند 2,000 و⁨3,500 K⁩ و⁨1 bar⁩</th><td role="cell" data-l="المقارنة مع"><a href="https://doi.org/10.1039/C6CS00066E">المرجع الحراري لدى Snoeckx وBogaerts (2017): 1.5% و4.4%، و80% و47%</a></td><td role="cell" data-l="الناتج">1.5% و4.5%، و80% و47%: ضمن 0.2 نقطة مئوية</td></tr><tr role="row"><th scope="row" role="rowheader">ثابت الاتزان للتفاعل CO<sub>2</sub> = CO + 1/2 O<sub>2</sub></th><td role="cell" data-l="المقارنة مع"><a href="https://janaf.nist.gov">جداول NIST-JANAF لغازي CO وCO<sub>2</sub>، من 298 إلى ⁨3,000 K⁩</a></td><td role="cell" data-l="الناتج">log10 K ضمن 0.007</td></tr><tr role="row"><th scope="row" role="rowheader">إنثالبي التفاعل عند ⁨298.15 K⁩ من كثيرات الحدود،‏ ⁨282.98 kJ/mol⁩</th><td role="cell" data-l="المقارنة مع"><a href="https://janaf.nist.gov">إنثالبيات تكوين CO وCO<sub>2</sub> في NIST-JANAF: 282.995 kJ/mol</a></td><td role="cell" data-l="الناتج">الفرق ⁨0.02 kJ/mol⁩</td></tr></tbody></table></div>
+ <p class="note">عمليات التحقق عامة ويُعاد تشغيلها مع كل تغيير في هذا الموقع: <a href="https://github.com/mrezajbh/mrezajbh.github.io/tree/main/tests">الاختبارات على GitHub</a>.</p></section>
+<section id="limits"><h2>الحدود</h2><ul><li>كيمياء حرارية فقط، في جريان مكبسي: منطقة ساخنة منتظمة، ثم تبريد خطي إلى ⁨300 K⁩.</li><li>ليس في النموذج: حركية تصادم الإلكترونات والحركية الاهتزازية، وتوزّع درجة الحرارة عبر الأنبوب، والاختلاط بالغاز البارد، واسترجاع الحرارة، وكفاءة مصدر الميكروويف.</li><li>تُرك التفاعل الرابع في جدول المصدر، وفيه الكربون الذري.</li></ul></section>
+<section id="sources"><h2>المصادر</h2><ol><li><a href="https://doi.org/10.1016/j.fuel.2022.126734">Mercer, Van Alphen, van Deursen, Righart, Bongers, Snyders, Bogaerts, van de Sanden and Peeters, Post-plasma quenching to improve conversion and energy efficiency in a CO₂ microwave plasma, Fuel 334 (2023) 126734</a>. استُخدمت في: مجموعة تفاعلات CO₂ الحرارية (المعلومات الداعمة، الجدول S.T1) وفكرة التبريد المفاجئ بعد البلازما.</li><li><a href="https://github.com/Cantera/cantera/blob/main/data/gri30.yaml">GRI-Mech 3.0 (Smith et al.), rate parameters as distributed with Cantera, gri30.yaml</a>. استُخدمت في: معاملات السرعة للتفاعلات الثلاثة.</li><li><a href="https://github.com/Cantera/cantera/blob/main/data/nasa_gas.yaml">McBride, Gordon and Reno, NASA TM-4513 (1993): thermodynamic polynomials, as distributed with Cantera, nasa_gas.yaml</a>. استُخدمت في: الإنثالبي والإنتروبي وثوابت الاتزان لكل من CO₂ وCO وO وO₂.</li><li><a href="https://doi.org/10.1039/C6CS00066E">Snoeckx and Bogaerts, Plasma technology: a novel solution for CO₂ conversion?, Chem. Soc. Rev. 46 (2017) 5805–5863</a>. استُخدمت في: تعريفات الطاقة النوعية المُدخلة وكفاءة الطاقة، والمرجع الحراري، وهدف 60%.</li><li><a href="https://doi.org/10.1016/j.jechem.2023.07.022">Salden et al., Meta-analysis of CO₂ conversion, energy efficiency, and other performance data of plasma-catalysis reactors with the open access PIONEER database, J. Energy Chem. 86 (2023) 318–342 (CC BY 4.0)</a>. استُخدمت في: النتائج المنشورة لبلازما الميكروويف.</li><li><a href="https://doi.org/10.1021/acs.jpcc.0c03637">Wolf, Peeters, Groen, Bongers and van de Sanden, CO₂ conversion in nonuniform discharges: disentangling dissociation and recombination mechanisms, J. Phys. Chem. C 124 (2020) 16806–16819</a>. استُخدمت في: الكفاءة والتحويل المقيسين مقابل الضغط، سبعة تدفقات عند ⁨950 W⁩. <a href="https://doi.org/10.5281/zenodo.3909487">بيانات مفتوحة</a>.</li><li>⁨<a href="https://cantera.org">Cantera</a>⁩، الإصدار 3.2.0. استُخدم برنامجًا لأول عمليتي تحقق.</li><li>⁨<a href="https://janaf.nist.gov">NIST-JANAF Thermochemical Tables</a>⁩، الطبعة الرابعة (M. W. Chase, 1998). استُخدمت في: جدولي CO وCO<sub>2</sub> في عمليات التحقق.</li></ol></section>
+<section class="wide" id="related"><h2>ذو صلة في هذا الموقع</h2>
+ <ul class="tl-rel"><li><a href="literature.html#x-plasma">مخطط النتائج المنشورة لبلازما CO₂</a></li><li><a href="literature.html#microwave">أوراق أساسية عن بلازما الميكروويف</a></li><li><a href="design-three-pass-mw.html">CAD: مفاعل ميكروويف بثلاثة ممرات</a></li><li><a href="design-mw-co2-plasma.html">CAD: مشعل ⁨2.45 GHz⁩</a></li><li><a href="tool-reaction-equilibrium.html?s=co2">أداة: اتزان تفكيك CO<sub>2</sub></a></li><li><a href="tool-gliding-arc-co2.html">حاسبة: القوس المنزلق</a></li></ul>
+ <h3>منشوراتي على LinkedIn حول هذا</h3>
+ <ul class="tl-rel"><li><a href="https://www.linkedin.com/posts/mohammadreza-jahanbakhsh-9972001a7_greenenergy-methanolsynthesis-pemelectrolysis-activity-7470056216363356160-39oI" rel="noopener">ورقتنا في Energy Conversion and Management: تحويل CO₂ إلى ميثانول بالبلازما مع استرجاع الحرارة</a></li><li><a href="https://www.linkedin.com/posts/mohammadreza-jahanbakhsh-9972001a7_plasma-hydrogen-doe-activity-7489348946721591296-Ugtr" rel="noopener">من مقبض الجهد إلى عوامل تجريبية حقيقية، لمفاعلات DBD أو النبضية أو RF أو الميكروويف</a></li></ul></section>
+ </div>
+</div></div>
+</main>
+<footer class="ftr" id="ftr"><!--pre--><div class="wrap in">
+ <div><b>Mohammadreza Jahanbakhsh</b><br>زمالة دكتوراه، جامعة جنوب الدنمارك (SDU)<br>سوندربورغ، الدنمارك</div>
+ <nav aria-label="تذييل الصفحة"><a href="index.html">الرئيسية</a><a href="research.html">الأبحاث</a><a href="projects.html">المشاريع</a><a href="tools.html">الأدوات</a><a href="../game.html">اللعبة</a><a href="publications.html">المنشورات</a><a href="literature.html">الأدبيات</a><a href="designs.html">مختبر CAD</a><a href="posts.html">التدوينات</a><a href="about.html">نبذة عني</a><a href="contact.html">تواصل</a><a href="cv.html">السيرة الذاتية</a></nav>
+ <nav aria-label="الملفات الشخصية"><a href="https://www.linkedin.com/in/mohammadreza-jahanbakhsh-9972001a7" rel="me noopener">LinkedIn</a><a href="https://scholar.google.com/citations?user=gFLbyOYAAAAJ&amp;hl=en" rel="me noopener">Google Scholar</a><a href="https://orcid.org/0000-0001-5876-6189" rel="me noopener">ORCID</a><a href="https://www.researchgate.net/profile/Mohammad-Jahanbakhsh-2" rel="me noopener">ResearchGate</a><a href="https://github.com/mrezajbh" rel="me noopener">GitHub</a></nav>
+ <div class="fine">© 2026 Mohammadreza Jahanbakhsh. حُوّلت نماذج CAD من تجميعات STEP الأصلية؛ وكل صورة أخرى هي رسم توضيحي. التصيير ببرنامج Blender، والعرض ثلاثي الأبعاد الحي بمكتبة three.js. <span class="tr-n">تُرجمت هذه الصفحة من الإنجليزية بالذكاء الاصطناعي. <a href="../tool-microwave-plasma-co2.html" hreflang="en">الصفحة الإنجليزية</a> هي الأصل.</span></div>
+</div><!--/pre--></footer>
+<script type="module" src="assets/js/site.js"></script>
+<script type="module" src="assets/js/bench.js"></script>
+</body>
+</html>

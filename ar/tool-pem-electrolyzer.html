@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f3f4f6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1114" media="(prefers-color-scheme: dark)">
+<script>(function(d){d.classList.replace("no-js","js");try{var t=localStorage.getItem("theme");if(t==="dark"||t==="light")d.dataset.theme=t}catch(e){}})(document.documentElement)</script>
+<title>حاسبة محلّل كهربائي PEM: جهد الخلية والهيدروجين واستهلاك الطاقة · Mohammadreza Jahanbakhsh</title>
+<meta name="description" content="حاسبة لمحلّل كهربائي PEM في المتصفح: جهد الخلية بجزأيه التنشيطي والأومي، ومنحنى الاستقطاب، والهيدروجين، واستهلاك الطاقة، وكفاءة المكدس وحرارته، وفق نموذج الخلية من Liso وآخرين (2018). قورنت بالجهود التي قاستها خمسة مختبرات عند 1 A/cm².">
+<link rel="canonical" href="https://mrezajbh.dk/ar/tool-pem-electrolyzer.html">
+<meta property="og:url" content="https://mrezajbh.dk/ar/tool-pem-electrolyzer.html">
+<link rel="alternate" hreflang="en" href="https://mrezajbh.dk/tool-pem-electrolyzer.html">
+<link rel="alternate" hreflang="da" href="https://mrezajbh.dk/da/tool-pem-electrolyzer.html">
+<link rel="alternate" hreflang="ar" href="https://mrezajbh.dk/ar/tool-pem-electrolyzer.html">
+<link rel="alternate" hreflang="x-default" href="https://mrezajbh.dk/tool-pem-electrolyzer.html">
+<meta property="og:site_name" content="Mohammadreza Jahanbakhsh">
+<meta property="og:title" content="حاسبة محلّل كهربائي PEM: جهد الخلية والهيدروجين واستهلاك الطاقة · Mohammadreza Jahanbakhsh">
+<meta property="og:description" content="حاسبة لمحلّل كهربائي PEM في المتصفح: جهد الخلية بجزأيه التنشيطي والأومي، ومنحنى الاستقطاب، والهيدروجين، واستهلاك الطاقة، وكفاءة المكدس وحرارته، وفق نموذج الخلية من Liso وآخرين (2018). قورنت بالجهود التي قاستها خمسة مختبرات عند 1 A/cm².">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar">
+<meta property="og:image" content="https://mrezajbh.dk/assets/img/og/tool-pem-electrolyzer.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="منحنى الاستقطاب: مخطط من أداة “محلّل كهربائي PEM”">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.ico" sizes="16x16 32x32 48x48 64x64 128x128 256x256">
+<link rel="icon" href="../assets/img/favicon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+<link rel="alternate" type="application/atom+xml" hreflang="en" title="Posts by Mohammadreza Jahanbakhsh" href="../feed.xml">
+<link rel="preload" href="assets/fonts/arabic-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="../assets/css/portfolio.css">
+<link rel="stylesheet" href="assets/css/ar.css">
+<script src="assets/js/rtl.js"></script>
+<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@type": "WebPage",
+ "@id": "https://mrezajbh.dk/ar/tool-pem-electrolyzer.html",
+ "url": "https://mrezajbh.dk/ar/tool-pem-electrolyzer.html",
+ "name": "محلّل كهربائي PEM",
+ "description": "حاسبة لمحلّل كهربائي PEM في المتصفح: جهد الخلية بجزأيه التنشيطي والأومي، ومنحنى الاستقطاب، والهيدروجين، واستهلاك الطاقة، وكفاءة المكدس وحرارته، وفق نموذج الخلية من Liso وآخرين (2018). قورنت بالجهود التي قاستها خمسة مختبرات عند 1 A/cm².",
+ "isPartOf": {
+  "@type": "WebSite",
+  "@id": "https://mrezajbh.dk/#website",
+  "name": "Mohammadreza Jahanbakhsh",
+  "url": "https://mrezajbh.dk/"
+ },
+ "mainEntity": {
+  "@type": "Person",
+  "@id": "https://mrezajbh.dk/#person",
+  "name": "Mohammadreza Jahanbakhsh",
+  "url": "https://mrezajbh.dk/"
+ }
+}</script>
+<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "الأدوات",
+   "item": "https://mrezajbh.dk/ar/tools.html"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "محلّل كهربائي PEM"
+  }
+ ]
+}</script>
+</head>
+<body data-page="tool" data-id="pem-electrolyzer">
+<a class="skip" href="#main">انتقل إلى المحتوى</a>
+<header class="hdr" id="hdr"><!--pre--><div class="in">
+ <a class="logo" href="index.html" aria-label="Mohammadreza Jahanbakhsh، الصفحة الرئيسية"><img src="../assets/img/favicon.svg" alt="" width="36" height="36"><span class="fn">Mohammadreza Jahanbakhsh</span><span class="sn">⁦M. Jahanbakhsh⁩</span></a>
+ <nav class="nav grouped" id="nav" aria-label="القائمة الرئيسية"><a href="index.html" class="home">الرئيسية</a><details><summary>الأبحاث</summary><div><a href="research.html">الأبحاث</a><a href="projects.html">المشاريع</a><a href="project-neutron-imaging-psi.html">التجارب</a><a href="index.html#ask">اسأل عن البحث</a></div></details><a href="publications.html">المنشورات</a><details class="here"><summary>المختبر الافتراضي</summary><div><a href="index.html?unit=dbd#bench">محاكي العمليات</a><a href="index.html?unit=plant#bench">منظومة Power-to-X</a><a href="designs.html">مختبر CAD</a><a href="tools.html" aria-current="page">الأدوات</a></div></details><details><summary>المصادر</summary><div><a href="literature.html">الأدبيات</a><a href="posts.html">التدوينات</a></div></details><a href="../game.html">اللعبة</a><details><summary>نبذة عني</summary><div><a href="about.html">نبذة عني</a><a href="cv.html">السيرة الذاتية</a><a href="contact.html">تواصل</a><a href="../contact.html#collaborate">التعاون (EN)</a></div></details><span class="nav-l"><a href="../tool-pem-electrolyzer.html" hreflang="en" lang="en">English</a><a href="../da/tool-pem-electrolyzer.html" hreflang="da" lang="da">Dansk</a><a href="../ar/tool-pem-electrolyzer.html" hreflang="ar" lang="ar" aria-current="true">العربية</a></span></nav>
+ <button class="srch" type="button" data-search="" aria-haspopup="dialog" aria-keyshortcuts="/ Control+K" aria-label="ابحث في هذا الموقع" title="بحث (اضغط /)"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.7" cy="8.7" r="5.5"></circle><path d="m12.8 12.8 4.6 4.6"></path></svg></button>
+ <details class="lng"><summary aria-label="اللغة" title="اللغة"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.6"></circle><path d="M2.6 10h14.8M10 2.4c4.6 4.6 4.6 10.6 0 15.2M10 2.4c-4.6 4.6-4.6 10.6 0 15.2"></path></svg><span>AR</span></summary><div class="lng-m"><a href="../tool-pem-electrolyzer.html" hreflang="en" lang="en">English</a><a href="../da/tool-pem-electrolyzer.html" hreflang="da" lang="da">Dansk</a><a href="../ar/tool-pem-electrolyzer.html" hreflang="ar" lang="ar" aria-current="true">العربية</a></div></details>
+ <button class="mode" type="button" aria-label="التبديل بين الفاتح والداكن"><svg class="moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.6 12.2A7 7 0 0 1 7.8 3.4a7 7 0 1 0 8.8 8.8Z"></path></svg><svg class="sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.6"></circle><path d="M10 1.8v2M10 16.2v2M1.8 10h2M16.2 10h2M4.2 4.2l1.4 1.4M14.4 14.4l1.4 1.4M4.2 15.8l1.4-1.4M14.4 5.6l1.4-1.4"></path></svg></button>
+ <button class="menu" type="button" aria-expanded="false" aria-controls="nav" aria-label="القائمة"><span></span><span></span><span></span></button>
+</div><!--/pre--></header>
+<main id="main">
+<div class="sec tight solo-sec"><div class="wrap">
+ <a class="tl-up" href="tools.html"><svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg> كل الأدوات</a>
+ <div class="bench solo" id="bench-app" data-unit="pem" data-solo data-live><div class="b-panel" style="--c:var(--t-h2)"><div class="b-stage" style="--k:#104d8e;--x0:0.402;--xw:0.516"><div class="b-pic"><div class="b-sc in"><picture><source media="(max-width:720px)" type="image/avif" srcset="../assets/img/bench/pem-m.avif"><source media="(max-width:720px)" srcset="../assets/img/bench/pem-m.webp"><source type="image/avif" srcset="../assets/img/bench/pem-s.avif 1280w, ../assets/img/bench/pem.avif 2560w" sizes="(max-width:1160px) 143vw, 1280px"><img src="../assets/img/bench/pem-s.webp" alt="رسم توضيحي: محلّل كهربائي PEM، مفتوح بالقطع" width="1280" height="500" decoding="async" fetchpriority="high"></picture></div></div><div class="b-txt"><p class="b-kick">نموذج خلية، مكبَّر إلى مكدس</p><h1>محلّل كهربائي PEM</h1><p class="b-lede">خلية ذات غشاء لتبادل البروتونات تفكّك الماء إلى هيدروجين وأكسجين. جهد الخلية هو جهد الدارة المفتوحة مضافًا إليه مفاقيد التنشيط عند القطبين والفقد الأومي في الغشاء؛ ويتبع الهيدروجين والماء والأكسجين قانون فاراداي.</p></div></div><p class="tl-wait">تُحمَّل الحاسبة هنا. وهي تحتاج إلى JavaScript.</p></div></div>
+ <div class="tl-more">
+<section class="wide" id="method"><h2>كيف يُحسب ذلك</h2>
+ <p class="b-at">معادلات هذه الحاسبة، كل منها بقيمتها عند المدخلات التي تُفتح بها الصفحة.</p>
+ <div class="b-eqs"><div class="b-eq"><span class="l">جهد الخلية</span><code class="e">U = Uoc + η(anode) + η(cathode) + η(ohmic)</code><span class="v">⁦1.909 V⁩</span></div><div class="b-eq"><span class="l">الدارة المفتوحة</span><code class="e">Uoc = E + (RT/2F) · ln[(p(H₂)/p(cat)) · √(p(O₂)/p(an))]</code><span class="v">⁦1.168 V⁩</span></div><div class="b-eq"><span class="l">الجهد العكوس</span><code class="e">E = 1.229 − 8.5 × 10⁻⁴ · (T − 298.15)</code><span class="v">⁦1.182 V⁩</span></div><div class="b-eq"><span class="l">التنشيط، الأنود</span><code class="e">η = (RT/αF) · asinh(i / 2i₀),  α = 1.2</code><span class="v">⁦0.366 V⁩</span></div><div class="b-eq"><span class="l">التنشيط، الكاثود</span><code class="e">η = (RT/αF) · asinh(i / 2i₀),  α = 0.5</code><span class="v">⁦0.099 V⁩</span></div><div class="b-eq"><span class="l">تيار التبادل، الأنود</span><code class="e">i₀ = γ · 5 × 10⁻¹² · exp[−(76 kJ/mol / R)(1/T − 1/298)]</code><span class="v">⁦7.98 × 10⁻⁷ A/cm²⁩</span></div><div class="b-eq"><span class="l">تيار التبادل، الكاثود</span><code class="e">i₀ = γ · 1 × 10⁻³ · exp[−(4.3 kJ/mol / R)(1/T − 1/298)]</code><span class="v">⁦0.306 A/cm²⁩</span></div><div class="b-eq"><span class="l">معامل الخشونة</span><code class="e">γ = φ · m · 6 / (ρ · d),  φ = 0.75</code><span class="v">1,326 للأنود،‏ 233 للكاثود</span></div><div class="b-eq"><span class="l">موصلية الغشاء</span><code class="e">σ = F² · C(H⁺) · D(H⁺) / (RT)</code><span class="v">⁦9.51 S/m⁩</span></div><div class="b-eq"><span class="l">الفقد الأومي</span><code class="e">η = δ · i / σ,  δ = 175 µm</code><span class="v">⁦0.276 V⁩</span></div><div class="b-eq"><span class="l">الهيدروجين</span><code class="e">ṅ(H₂) = N · I / (2F)</code><span class="v">⁦5.64 kg/h⁩</span></div><div class="b-eq"><span class="l">ضغط البخار</span><code class="e">log₁₀ p = 8.07131 − 1730.63 / (233.426 + T),  mm Hg, °C</code><span class="v">⁦0.466 atm⁩</span></div></div>
+ <div class="b-notes"><details class="b-tv" open><summary>معاملات النموذج الأخرى</summary><div class="tw"><table><tbody><tr><th scope="row">حمولة المحفّز</th><td>⁨1.0 mg/cm²⁩ للأنود،‏ ⁨0.3 mg/cm²⁩ للكاثود</td></tr><tr><th scope="row">قطر البلورات</th><td>⁨2.9 nm⁩ للأنود،‏ ⁨2.7 nm⁩ للكاثود</td></tr><tr><th scope="row">الكثافة</th><td>Pt 21.45 g/cm³؛‏ IrO₂ 11.7 g/cm³ (ليست في جدول الورقة)</td></tr><tr><th scope="row">تركيز البروتونات</th><td>⁦1000 mol/m³⁩</td></tr><tr><th scope="row">انتشارية البروتونات</th><td>⁨3.0 × 10⁻⁹ m²/s⁩ عند ⁨80 °C⁩</td></tr><tr><th scope="row">الضغط</th><td>⁨1 atm⁩ على الجانبين</td></tr></tbody></table></div></details><p class="b-note">عند ⁨1 A/cm²⁩ و⁨80 °C⁩ يعطي النموذج ⁨1.785 V⁩؛ وقاست المختبرات الخمسة ⁨1.709 ± 0.006 V⁩ (Bender وآخرون 2019)، وأعطت خلية واحدة بمساحة ⁨5 cm²⁩ قيمة ⁨1.766 V⁩ (Beigzadeh Arough وآخرون 2025).</p></div>
+ <div class="b-def"><h3>التفاعلات</h3><ul class="b-rx"><li><span>الأنود</span><code>2 H₂O → O₂ + 4 H⁺ + 4 e⁻</code></li><li><span>الكاثود</span><code>4 H⁺ + 4 e⁻ → 2 H₂</code></li><li><span>الإجمالي</span><code>H₂O(l) → H₂ + ½ O₂,  ΔH° = +285.83 kJ/mol</code></li></ul>
+ <h3>المدخلات التي تُفتح بها الصفحة</h3><div class="b-tv"><div class="tw"><table><tbody><tr><th scope="row">كثافة التيار</th><td>⁦1.50 A/cm²⁩</td></tr><tr><th scope="row">درجة حرارة الخلية</th><td>⁦80 °C⁩</td></tr><tr><th scope="row">المساحة الفعّالة لكل خلية</th><td>⁦1,000 cm²⁩</td></tr><tr><th scope="row">الخلايا</th><td>100</td></tr></tbody></table></div></div></div></section>
+<section class="wide" id="checks"><h2>الفحوص</h2>
+ <div class="lc-tw"><table class="lc-t ck" role="table"><caption class="vh">كيف جرى التحقق من هذه الأداة</caption><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">البند</th><th scope="col" role="columnheader">المقارنة مع</th><th scope="col" role="columnheader">الناتج</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">جهد الخلية عند ⁨1 A/cm²⁩، و60 و⁨80 °C⁩</th><td role="cell" data-l="المقارنة مع"><a href="https://doi.org/10.1016/j.ijhydene.2019.02.074">متوسط خمسة مختبرات،‏ Bender وآخرون (2019): ⁨1.787 ± 0.010 V⁩ و⁨1.709 ± 0.006 V⁩</a></td><td role="cell" data-l="الناتج">⁨1.862 V⁩ و⁨1.785 V⁩: أعلى من المتوسطين بمقدار 75 و⁨76 mV⁩، وهو أكثر من التشتت بين المختبرات</td></tr><tr role="row"><th scope="row" role="rowheader">الجهدان نفسهما</th><td role="cell" data-l="المقارنة مع"><a href="https://doi.org/10.3390/en18092217">خلية واحدة بمساحة ⁨5 cm²⁩،‏ Beigzadeh Arough وآخرون (2025): ⁨1.786 V⁩ و⁨1.766 V⁩</a></td><td role="cell" data-l="الناتج">أعلى من تلك الخلية بمقدار 76 و⁨19 mV⁩</td></tr><tr role="row"><th scope="row" role="rowheader">ضغط بخار الماء عند 60 و⁨80 °C⁩، معادلة أنطوان من المصدر</th><td role="cell" data-l="المقارنة مع"><a href="https://doi.org/10.3390/membranes10110310">صيغة Springer وآخرين (1991) كما يوردها Dickinson وSmith (2020)</a></td><td role="cell" data-l="الناتج">0.1961 و⁨0.4665 atm⁩: ضمن 0.12%</td></tr><tr role="row"><th scope="row" role="rowheader">استهلاك الخلية للطاقة، الفولت مضروبًا في ⁨26.59 kWh/kg⁩</th><td role="cell" data-l="المقارنة مع">قدرة المكدس على تدفق الهيدروجين،‏ 1,000 مكدس عشوائي</td><td role="cell" data-l="الناتج">أكبر فرق 4.4 · ‏⁨10<sup>−16</sup>⁩</td></tr><tr role="row"><th scope="row" role="rowheader">الكهرباء الداخلة إلى المكدس</th><td role="cell" data-l="المقارنة مع">الحرارة مع القيمة الحرارية العليا للهيدروجين،‏ ⁨39.38 kWh/kg⁩ من إنثالبي الماء (NIST)، المكدسات نفسها</td><td role="cell" data-l="الناتج">أكبر فرق 5.6 · ‏⁨10<sup>−16</sup>⁩</td></tr><tr role="row"><th scope="row" role="rowheader">الماء الداخل</th><td role="cell" data-l="المقارنة مع">الهيدروجين والأكسجين الخارجان، المكدسات نفسها</td><td role="cell" data-l="الناتج">أكبر فرق 4.4 · ‏⁨10<sup>−16</sup>⁩ من الكتلة</td></tr></tbody></table></div>
+ <p class="note">عمليات التحقق عامة ويُعاد تشغيلها مع كل تغيير في هذا الموقع: <a href="https://github.com/mrezajbh/mrezajbh.github.io/tree/main/tests">الاختبارات على GitHub</a>.</p></section>
+<section id="limits"><h2>الحدود</h2><ul><li>متروك من النموذج: حد التركيز (انتقال الكتلة) في المصدر، وعبور الغاز، وبقية تجهيزات المحطة.</li><li>في النموذج ⁨1 atm⁩ على الجانبين؛ أما الخلية المقيسة من عام 2026 فعملت عند ⁨30 bar⁩ على جهة الهيدروجين.</li><li>أرقام المكدس هي خلية واحدة مضروبة في المساحة وعدد الخلايا.</li><li>العلامات المقيسة من خلايا أخرى بنوع الغشاء نفسه، وهي معروضة للمقارنة لا كتحقق من صحة هذا المكدس.</li><li>مقارنةً مع متوسط خمسة مختبرات عند ⁨1 A/cm²⁩ و60 و⁨80 °C⁩ (Bender وآخرون 2019) يعطي النموذج ⁨1.862 V⁩ و⁨1.785 V⁩: أعلى من المتوسطين بمقدار 75 و⁨76 mV⁩، وهو أكثر من التشتت بين المختبرات. وقد واءم المصدر النموذج مع خليته الخاصة، بغشاء Nafion N117 ومساحة ⁨2.89 cm²⁩.</li></ul></section>
+<section id="sources"><h2>المصادر</h2><ol><li><a href="https://doi.org/10.3390/en11123273">Liso, Savoia, Araya, Cinti and Kær, Modelling and experimental analysis of a polymer electrolyte membrane water electrolysis cell at different operating temperatures, Energies 11 (2018) 3273</a>. استُخدمت في: نموذج الخلية ومعاملاته، وقد تحقق منها المؤلفون عند 60 و⁨80 °C⁩.</li><li><a href="https://doi.org/10.1149/1.2043959">Amphlett, Baumert, Mann, Peppley, Roberge and Harris, Performance modeling of the Ballard Mark IV solid polymer electrolyte fuel cell: II. Empirical model development, J. Electrochem. Soc. 142 (1995) 9–15</a>. استُخدمت في: حد درجة الحرارة في الجهد العكوس، وهو نفسه الذي أستخدمه في شيفرة نموذج PEM الخاصة بي.</li><li><a href="https://doi.org/10.1016/j.ijhydene.2019.02.074">Bender et al., Initial approaches in benchmarking and round robin testing for proton exchange membrane water electrolyzers, Int. J. Hydrogen Energy 44 (2019) 9174–9187</a>. استُخدمت في: جهود الخلايا المقيسة عند ⁨1 A/cm²⁩ من خمسة مختبرات على Nafion N117، معروضة كعلامات.</li><li><a href="https://doi.org/10.1039/d6ey00106h">Brundiers et al., Time-resolved performance and stability of different gas recombination catalysts in PEM water electrolysis, EES Catal. 4 (2026) 1190–1209</a>. استُخدمت في: منحنيات الاستقطاب والهيدروجين في الأكسجين، مقيسة على مدى 1,500 ساعة؛ وحد 4% هو الذي يستخدمه المؤلفون. <a href="https://doi.org/10.5281/zenodo.19361280">بيانات مفتوحة</a>.</li><li><a href="https://doi.org/10.3390/en18092217">Beigzadeh Arough, Moranda, Niyati and Paladino, Parametric sensitivity of a PEM electrolyzer mathematical model: experimental validation on a single-cell test bench, Energies 18 (2025) 2217</a>. استُخدمت في: خلية مقيسة أخرى، انظر الملاحظة.</li><li><a href="https://webbook.nist.gov/cgi/cbook.cgi?ID=C7732185&amp;Mask=2">NIST Chemistry WebBook: standard enthalpy of formation of liquid water, −285.83 kJ/mol</a>. استُخدمت في: إنثالبي تفكيك الماء، والجهد المتعادل حراريًا ⁨1.481 V⁩.</li><li><a href="https://winter.group.shef.ac.uk/webelements/compounds/iridium/iridium_dioxide.html">WebElements (University of Sheffield): density of iridium dioxide, 11.7 g/cm³</a>. استُخدمت في: كثافة أكسيد الإيريديوم في معامل الخشونة.</li><li>E. J. F. Dickinson and G. Smith, <a href="https://doi.org/10.3390/membranes10110310">Membranes 10, 310 (2020)</a>، وصول مفتوح. استُخدمت في: صيغة ضغط البخار من Springer وآخرين (1991)، التي يقارن معها التحقق من ضغط البخار.</li></ol></section>
+<section class="wide" id="related"><h2>ذو صلة في هذا الموقع</h2>
+ <ul class="tl-rel"><li><a href="literature.html#pem-electrolysis">أوراق أساسية عن التحليل الكهربائي PEM</a></li><li><a href="literature.html#crossover">أوراق أساسية عن عبور الغاز</a></li><li><a href="project-pem-electrolyzer-dataset-neural-networks.html#network">شبكتي العصبية لمكدس PEM</a></li><li><a href="project-pem-electrolyzer-ohmic-overpotential.html#membrane">الجهد المفقود في غشاء Nafion</a></li><li><a href="project-geothermal-plasma-ammonia.html">التوليد المتعدد مع التحليل الكهربائي PEM</a></li><li><a href="tool-levelized-cost.html">أداة: التكلفة المستوية للهيدروجين من محلّل كهربائي</a></li><li><a href="tool-pem-fuel-cell.html">حاسبة: خلية وقود PEM</a></li><li><a href="tool-wind-solar-fuel.html">حاسبة: من الرياح والشمس إلى الوقود</a></li></ul>
+ <h3>منشوراتي على LinkedIn حول هذا</h3>
+ <ul class="tl-rel"><li><a href="https://www.linkedin.com/posts/mohammadreza-jahanbakhsh-9972001a7_hydrogentechnology-renewableenergy-electrochemicalengineering-activity-7256584716668035072-n-fc" rel="noopener">نمذجة متقدمة لفرط الجهد الأومي في المحلّل الكهربائي PEM</a></li><li><a href="https://www.linkedin.com/posts/mohammadreza-jahanbakhsh-9972001a7_hydrogen-cleanenergy-electrochemistry-activity-7224015591982944258-owyc" rel="noopener">محاكاة شاملة لمحلّل كهربائي بلغة Python</a></li><li><a href="https://www.linkedin.com/posts/mohammadreza-jahanbakhsh-9972001a7_github-mrezajbhcrossover-activity-7364009025585242112-FFko" rel="noopener">محاكاة الهيدروجين الأخضر بلغة Julia: عبور الغاز في غشاء محلّل كهربائي PEM</a></li><li><a href="https://www.linkedin.com/posts/mohammadreza-jahanbakhsh-9972001a7_electrolyzer-hydrogen-energy-activity-7197269638143971328-sNse" rel="noopener">مجموعة بيانات من 5,000 نقطة محاكاة لمحلّل كهربائي PEM</a></li></ul></section>
+ </div>
+</div></div>
+</main>
+<footer class="ftr" id="ftr"><!--pre--><div class="wrap in">
+ <div><b>Mohammadreza Jahanbakhsh</b><br>زمالة دكتوراه، جامعة جنوب الدنمارك (SDU)<br>سوندربورغ، الدنمارك</div>
+ <nav aria-label="تذييل الصفحة"><a href="index.html">الرئيسية</a><a href="research.html">الأبحاث</a><a href="projects.html">المشاريع</a><a href="tools.html">الأدوات</a><a href="../game.html">اللعبة</a><a href="publications.html">المنشورات</a><a href="literature.html">الأدبيات</a><a href="designs.html">مختبر CAD</a><a href="posts.html">التدوينات</a><a href="about.html">نبذة عني</a><a href="contact.html">تواصل</a><a href="cv.html">السيرة الذاتية</a></nav>
+ <nav aria-label="الملفات الشخصية"><a href="https://www.linkedin.com/in/mohammadreza-jahanbakhsh-9972001a7" rel="me noopener">LinkedIn</a><a href="https://scholar.google.com/citations?user=gFLbyOYAAAAJ&amp;hl=en" rel="me noopener">Google Scholar</a><a href="https://orcid.org/0000-0001-5876-6189" rel="me noopener">ORCID</a><a href="https://www.researchgate.net/profile/Mohammad-Jahanbakhsh-2" rel="me noopener">ResearchGate</a><a href="https://github.com/mrezajbh" rel="me noopener">GitHub</a></nav>
+ <div class="fine">© 2026 Mohammadreza Jahanbakhsh. حُوّلت نماذج CAD من تجميعات STEP الأصلية؛ وكل صورة أخرى هي رسم توضيحي. التصيير ببرنامج Blender، والعرض ثلاثي الأبعاد الحي بمكتبة three.js. <span class="tr-n">تُرجمت هذه الصفحة من الإنجليزية بالذكاء الاصطناعي. <a href="../tool-pem-electrolyzer.html" hreflang="en">الصفحة الإنجليزية</a> هي الأصل.</span></div>
+</div><!--/pre--></footer>
+<script type="module" src="assets/js/site.js"></script>
+<script type="module" src="assets/js/bench.js"></script>
+</body>
+</html>

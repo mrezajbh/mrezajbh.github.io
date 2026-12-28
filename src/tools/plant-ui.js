@@ -44,7 +44,7 @@ export async function mount(el) {
     $("size").innerHTML = tiles([
       ...r.sizes.map((v, i) => [PART[i], fix(v), UNIT[i], r.lowest.includes(i) ? "lowest size the model allows" : ""]),
       ["Ammonia in the year", fix(r.ammonia), "t", `at least ${fix(r.minimum)} t asked`], ["Investment", fix(r.capex), `million ${cur}`],
-      ["Hours below full output", fix(r.below), "", `in ${fix(r.periods)} ${r.periods === 1 ? "period" : "periods"}`], ["Power not used", fix(100 * r.curtailed / r.power, 1), "%", `of ${sig(r.power, 3)} TWh from wind and sun`]]);
+      ["Hours below full output", fix(r.below), "", r.periods === 1 ? "in 1 period" : `in ${fix(r.periods)} periods`], ["Power not used", fix(100 * r.curtailed / r.power, 1), "%", `of ${sig(r.power, 3)} TWh from wind and sun`]]);
     $("n2").textContent = `${set.note}, in ${cur} per tonne`;
     $("lg").innerHTML = `<li><i style="--c:var(--s1)"></i>Cost of the plant found</li><li><i style="--c:var(--axis)"></i>No plant can cost less</li>`;
     $("t1").innerHTML = table("Cost of ammonia per tonne for every run, and the cost that no plant can go below", ["Days below full output", ...sets.flatMap(s => [`${esc(s.note)}, ${money(s)}`, "lower bound"])], days.map((x, i) => [x, ...sets.flatMap(s => [fix(run(s, i).cost, 1), fix(run(s, i).bound, 1)])]));
@@ -59,7 +59,7 @@ export async function mount(el) {
     const runs = days.map((_, i) => run(set, i)), lo = Math.min(...runs.map(r => r.bound)), hi = Math.max(...runs.map(r => r.cost)), step = hi - lo > 300 ? 100 : 50, min = Math.floor(lo / step) * step, max = Math.ceil(hi / step) * step;
     return {H: small ? 300 : 330, left: small ? 48 : 56, X: {min: 0, max: 90, ticks: [0, 15, 30, 45, 60, 75, 90], name: "Days below full output", show: v => fix(v)},
       Y: {min, max, ticks: Array.from({length: Math.round((max - min) / step) + 1}, (_, i) => min + i * step), name: `Cost (${money(set)} per tonne)`, show: v => fix(v)}, now: days[at], xs: days, head: i => `${days[i]} days below full output`,
-      series: [{name: "bound", c: "var(--axis)", d: runs.map((r, i) => [days[i], r.bound])}, {name: "cost", c: "var(--s1)", d: runs.map((r, i) => [days[i], r.cost])}],
+      series: [{name: "the lower bound", c: "var(--axis)", d: runs.map((r, i) => [days[i], r.bound])}, {name: "the cost of the plant found", c: "var(--s1)", d: runs.map((r, i) => [days[i], r.cost])}],
       dots: [...runs.map((r, i) => [days[i], r.bound, "var(--axis)"]), ...runs.map((r, i) => [days[i], r.cost, "var(--s1)"])],
       at: i => [["cost of the plant found", fix(runs[i].cost, 1), "var(--s1)", runs[i].cost], ["no plant can cost less", fix(runs[i].bound, 1), "var(--axis)", runs[i].bound]]};
   };

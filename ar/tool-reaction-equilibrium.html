@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f3f4f6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1114" media="(prefers-color-scheme: dark)">
+<script>(function(d){d.classList.replace("no-js","js");try{var t=localStorage.getItem("theme");if(t==="dark"||t==="light")d.dataset.theme=t}catch(e){}})(document.documentElement)</script>
+<title>حاسبة الاتزان الكيميائي لغاز CO2 والميثان والأمونيا والهيدروجين · Mohammadreza Jahanbakhsh</title>
+<meta name="description" content="حاسبة للاتزان الكيميائي في المتصفح: تصغير طاقة غيبس لهدرجة CO2 والميثانول والمَيثنة وإعادة التشكيل والتحلل الحراري للميثان والأمونيا وتفكيك CO2 والماء. جرى التحقق منها مقابل Cantera وجداول NIST-JANAF.">
+<link rel="canonical" href="https://mrezajbh.dk/ar/tool-reaction-equilibrium.html">
+<meta property="og:url" content="https://mrezajbh.dk/ar/tool-reaction-equilibrium.html">
+<link rel="alternate" hreflang="en" href="https://mrezajbh.dk/tool-reaction-equilibrium.html">
+<link rel="alternate" hreflang="da" href="https://mrezajbh.dk/da/tool-reaction-equilibrium.html">
+<link rel="alternate" hreflang="ar" href="https://mrezajbh.dk/ar/tool-reaction-equilibrium.html">
+<link rel="alternate" hreflang="x-default" href="https://mrezajbh.dk/tool-reaction-equilibrium.html">
+<meta property="og:site_name" content="Mohammadreza Jahanbakhsh">
+<meta property="og:title" content="حاسبة الاتزان الكيميائي لغاز CO2 والميثان والأمونيا والهيدروجين · Mohammadreza Jahanbakhsh">
+<meta property="og:description" content="حاسبة للاتزان الكيميائي في المتصفح: تصغير طاقة غيبس لهدرجة CO2 والميثانول والمَيثنة وإعادة التشكيل والتحلل الحراري للميثان والأمونيا وتفكيك CO2 والماء. جرى التحقق منها مقابل Cantera وجداول NIST-JANAF.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar">
+<meta property="og:image" content="https://mrezajbh.dk/assets/img/og/tool-reaction-equilibrium.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="الكميات عند الاتزان: مخطط من أداة “اتزان التفاعلات”">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.ico" sizes="16x16 32x32 48x48 64x64 128x128 256x256">
+<link rel="icon" href="../assets/img/favicon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+<link rel="alternate" type="application/atom+xml" hreflang="en" title="Posts by Mohammadreza Jahanbakhsh" href="../feed.xml">
+<link rel="preload" href="assets/fonts/arabic-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="../assets/css/portfolio.css">
+<link rel="stylesheet" href="assets/css/ar.css">
+<script src="assets/js/rtl.js"></script>
+<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@type": "WebPage",
+ "@id": "https://mrezajbh.dk/ar/tool-reaction-equilibrium.html",
+ "url": "https://mrezajbh.dk/ar/tool-reaction-equilibrium.html",
+ "name": "اتزان التفاعلات",
+ "description": "حاسبة للاتزان الكيميائي في المتصفح: تصغير طاقة غيبس لهدرجة CO2 والميثانول والمَيثنة وإعادة التشكيل والتحلل الحراري للميثان والأمونيا وتفكيك CO2 والماء. جرى التحقق منها مقابل Cantera وجداول NIST-JANAF.",
+ "isPartOf": {
+  "@type": "WebSite",
+  "@id": "https://mrezajbh.dk/#website",
+  "name": "Mohammadreza Jahanbakhsh",
+  "url": "https://mrezajbh.dk/"
+ },
+ "mainEntity": {
+  "@type": "Person",
+  "@id": "https://mrezajbh.dk/#person",
+  "name": "Mohammadreza Jahanbakhsh",
+  "url": "https://mrezajbh.dk/"
+ }
+}</script>
+<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "الأدوات",
+   "item": "https://mrezajbh.dk/ar/tools.html"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "اتزان التفاعلات"
+  }
+ ]
+}</script>
+</head>
+<body data-page="tool" data-id="reaction-equilibrium">
+<a class="skip" href="#main">انتقل إلى المحتوى</a>
+<header class="hdr" id="hdr"><!--pre--><div class="in">
+ <a class="logo" href="index.html" aria-label="Mohammadreza Jahanbakhsh، الصفحة الرئيسية"><img src="../assets/img/favicon.svg" alt="" width="36" height="36"><span class="fn">Mohammadreza Jahanbakhsh</span><span class="sn">⁦M. Jahanbakhsh⁩</span></a>
+ <nav class="nav grouped" id="nav" aria-label="القائمة الرئيسية"><a href="index.html" class="home">الرئيسية</a><details><summary>الأبحاث</summary><div><a href="research.html">الأبحاث</a><a href="projects.html">المشاريع</a><a href="project-neutron-imaging-psi.html">التجارب</a><a href="index.html#ask">اسأل عن البحث</a></div></details><a href="publications.html">المنشورات</a><details class="here"><summary>المختبر الافتراضي</summary><div><a href="index.html?unit=dbd#bench">محاكي العمليات</a><a href="index.html?unit=plant#bench">منظومة Power-to-X</a><a href="designs.html">مختبر CAD</a><a href="tools.html" aria-current="page">الأدوات</a></div></details><details><summary>المصادر</summary><div><a href="literature.html">الأدبيات</a><a href="posts.html">التدوينات</a></div></details><a href="../game.html">اللعبة</a><details><summary>نبذة عني</summary><div><a href="about.html">نبذة عني</a><a href="cv.html">السيرة الذاتية</a><a href="contact.html">تواصل</a><a href="../contact.html#collaborate">التعاون (EN)</a></div></details><span class="nav-l"><a href="../tool-reaction-equilibrium.html" hreflang="en" lang="en">English</a><a href="../da/tool-reaction-equilibrium.html" hreflang="da" lang="da">Dansk</a><a href="../ar/tool-reaction-equilibrium.html" hreflang="ar" lang="ar" aria-current="true">العربية</a></span></nav>
+ <button class="srch" type="button" data-search="" aria-haspopup="dialog" aria-keyshortcuts="/ Control+K" aria-label="ابحث في هذا الموقع" title="بحث (اضغط /)"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.7" cy="8.7" r="5.5"></circle><path d="m12.8 12.8 4.6 4.6"></path></svg></button>
+ <details class="lng"><summary aria-label="اللغة" title="اللغة"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.6"></circle><path d="M2.6 10h14.8M10 2.4c4.6 4.6 4.6 10.6 0 15.2M10 2.4c-4.6 4.6-4.6 10.6 0 15.2"></path></svg><span>AR</span></summary><div class="lng-m"><a href="../tool-reaction-equilibrium.html" hreflang="en" lang="en">English</a><a href="../da/tool-reaction-equilibrium.html" hreflang="da" lang="da">Dansk</a><a href="../ar/tool-reaction-equilibrium.html" hreflang="ar" lang="ar" aria-current="true">العربية</a></div></details>
+ <button class="mode" type="button" aria-label="التبديل بين الفاتح والداكن"><svg class="moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.6 12.2A7 7 0 0 1 7.8 3.4a7 7 0 1 0 8.8 8.8Z"></path></svg><svg class="sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.6"></circle><path d="M10 1.8v2M10 16.2v2M1.8 10h2M16.2 10h2M4.2 4.2l1.4 1.4M14.4 14.4l1.4 1.4M4.2 15.8l1.4-1.4M14.4 5.6l1.4-1.4"></path></svg></button>
+ <button class="menu" type="button" aria-expanded="false" aria-controls="nav" aria-label="القائمة"><span></span><span></span><span></span></button>
+</div><!--/pre--></header>
+<main id="main">
+<div class="sec tight solo-sec"><div class="wrap">
+ <a class="tl-up" href="tools.html"><svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg> كل الأدوات</a>
+ <header class="tl-hd" style="--k0:#7a3223;--k1:#842b13;--k2:#97310f"><div class="shot"><picture><source type="image/avif" srcset="../assets/img/tl/reaction-equilibrium-480.avif 480w, ../assets/img/tl/reaction-equilibrium-800.avif 800w, ../assets/img/tl/reaction-equilibrium-1200.avif 1200w, ../assets/img/tl/reaction-equilibrium-1600.avif 1600w" sizes="(max-width:860px) 100vw, 600px"><img src="../assets/img/tl/reaction-equilibrium.webp" alt="رسم توضيحي: اتزان التفاعلات" width="800" height="500" fetchpriority="high" decoding="async"></picture><a class="what" href="../assets/img/tl/reaction-equilibrium.webp" data-full="../assets/img/tl/reaction-equilibrium-1600.avif" data-cap="رسم توضيحي: اتزان التفاعلات">رسم توضيحي<span class="vh">: عرض الصورة كاملة</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M9.6 2.5h3.9v3.9M13.5 2.5 9.4 6.6M6.4 13.5H2.5V9.6M2.5 13.5l4.1-4.1"/></svg></a></div>
+  <div class="txt"><p class="kick">حاسبة</p><h1>اتزان التفاعلات</h1><p class="lede">الخليط الذي يبلغه غاز التغذية عند الاتزان الكيميائي، محسوبًا بتصغير طاقة غيبس له. اثنا عشر نظام تفاعل من هدرجة CO<sub>2</sub> إلى الأمونيا، مع 16 مكوّنًا بين 300 و⁨3,000 K⁩.</p></div></header>
+ <div class="tl" id="tool" data-tool="equilibrium" data-live><p class="tl-wait">تُحمَّل الحاسبة هنا. وهي تحتاج إلى JavaScript.</p></div>
+ <div class="tl-more">
+<section class="wide" id="method"><h2>كيف يُحسب ذلك</h2>
+ <p>عند الاتزان تجعل كميات المكوّنات ⁨<i>n<sub>i</sub></i>⁩ طاقة غيبس ⁨<i>G</i>⁩ للخليط صغيرة بقدر ما تسمح ذرات التغذية. و⁨<i>a<sub>ij</sub></i>⁩ هو عدد ذرات العنصر ⁨<i>j</i>⁩ في المكوّن ⁨<i>i</i>⁩، و⁨<i>b<sub>j</sub></i>⁩ هي كمية ذلك العنصر في التغذية.</p>
+ <div class="mdl-eq"><div class="eq"><math displaystyle="true"><mfrac><mrow><mi>G</mi></mrow><mrow><mi>R</mi><mi>T</mi></mrow></mfrac><mo>=</mo><munder><mo>∑</mo><mi>i</mi></munder><msub><mrow><mi>n</mi></mrow><mrow><mi>i</mi></mrow></msub><mfrac><mrow><msub><mrow><mi>μ</mi></mrow><mrow><mi>i</mi></mrow></msub></mrow><mrow><mi>R</mi><mi>T</mi></mrow></mfrac><mo>→</mo><mi mathvariant="normal">min</mi></math><math displaystyle="true"><mspace width="1.4em"/><munder><mo>∑</mo><mi>i</mi></munder><msub><mrow><mi>a</mi></mrow><mrow><mrow><mi>i</mi><mi>j</mi></mrow></mrow></msub><msub><mrow><mi>n</mi></mrow><mrow><mi>i</mi></mrow></msub><mo>=</mo><msub><mrow><mi>b</mi></mrow><mrow><mi>j</mi></mrow></msub></math></div></div>
+ <p>للغاز تعطي المعادلة الأولى أدناه الجهد الكيميائي ⁨<i>μ<sub>i</sub></i>⁩؛ وللغرافيت المعادلة الثانية. و⁨<i>N</i>⁩ هي كمية الغاز، و⁨<i>p</i>° = 1 atm⁩ هو الضغط المرجعي للبيانات، و⁨<i>v<sub>i</sub></i>⁩ هو الحجم المولي للغرافيت. والغاز مثالي.</p>
+ <div class="mdl-eq"><div class="eq"><math displaystyle="true"><mfrac><mrow><msub><mrow><mi>μ</mi></mrow><mrow><mi>i</mi></mrow></msub></mrow><mrow><mi>R</mi><mi>T</mi></mrow></mfrac><mo>=</mo><mfrac><mrow><msubsup><mi>g</mi><mi>i</mi><mo>°</mo></msubsup></mrow><mrow><mi>R</mi><mi>T</mi></mrow></mfrac><mo>+</mo><mi mathvariant="normal">ln</mi><mfrac><mrow><mi>p</mi></mrow><mrow><msup><mi>p</mi><mo>°</mo></msup></mrow></mfrac><mo>+</mo><mi mathvariant="normal">ln</mi><mfrac><mrow><msub><mrow><mi>n</mi></mrow><mrow><mi>i</mi></mrow></msub></mrow><mrow><mi>N</mi></mrow></mfrac></math></div><div class="eq"><math displaystyle="true"><mfrac><mrow><msub><mrow><mi>μ</mi></mrow><mrow><mi>i</mi></mrow></msub></mrow><mrow><mi>R</mi><mi>T</mi></mrow></mfrac><mo>=</mo><mfrac><mrow><msubsup><mi>g</mi><mi>i</mi><mo>°</mo></msubsup></mrow><mrow><mi>R</mi><mi>T</mi></mrow></mfrac><mo>+</mo><mfrac><mrow><msub><mrow><mi>v</mi></mrow><mrow><mi>i</mi></mrow></msub><mrow><mo>(</mo><mi>p</mi><mo>−</mo><msup><mi>p</mi><mo>°</mo></msup><mo>)</mo></mrow></mrow><mrow><mi>R</mi><mi>T</mi></mrow></mfrac></math></div></div>
+ <p>تأتي طاقة غيبس القياسية ⁨<i>g<sub>i</sub></i>° = <i>h<sub>i</sub></i>° − <i>T</i> <i>s<sub>i</sub></i>°⁩ لكل مكوّن من كثيرتي حدود من NASA بسبعة معاملات، واحدة لدرجات الحرارة المنخفضة وأخرى للعالية. وتنتج الأرقام الرئيسية لتفاعل بالأعداد المتكافئة ⁨<i>ν<sub>i</sub></i>⁩ من البيانات نفسها:</p>
+ <div class="mdl-eq"><div class="eq"><math displaystyle="true"><mi>K</mi><mo>=</mo><mspace width=".17em"/><mi>exp</mi><mrow><mo>(</mo><mo>−</mo><mfrac><mrow><mi mathvariant="normal">Δ</mi><msup><mi>G</mi><mo>°</mo></msup></mrow><mrow><mi>R</mi><mi>T</mi></mrow></mfrac><mo>)</mo></mrow></math><math displaystyle="true"><mspace width="1.4em"/><mi mathvariant="normal">Δ</mi><msup><mi>G</mi><mo>°</mo></msup><mo>=</mo><munder><mo>∑</mo><mi>i</mi></munder><msub><mrow><mi>ν</mi></mrow><mrow><mi>i</mi></mrow></msub><msubsup><mi>g</mi><mi>i</mi><mo>°</mo></msubsup></math></div></div>
+ <p>يبدأ البحث من المركز التحليلي لكل الكميات التي تسمح بها موازين العناصر، ويُحسب بطريقة نيوتن من بداية غير مستوفية للقيود (Boyd وVandenberghe 2004، الفصل 10). ثم يخطو خطوات نيوتن على امتداد مديات تفاعلات تكوين مستقلة، بحيث تحفظ كل خطوة موازين العناصر، مع بحث خطي على ⁨<i>G</i>⁩. ويتوقف حين لا يستطيع أي تفاعل بين المكوّنات خفض ⁨<i>G</i>⁩.</p></section>
+<section class="wide" id="checks"><h2>الفحوص</h2>
+ <div class="lc-tw"><table class="lc-t ck" role="table"><caption class="vh">كيف جرى التحقق من هذه الأداة</caption><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">البند</th><th scope="col" role="columnheader">المقارنة مع</th><th scope="col" role="columnheader">الناتج</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">الكميات عند الاتزان</th><td role="cell" data-l="المقارنة مع"><a href="https://cantera.org">Cantera 3.2.0 بالبيانات نفسها: 1,100 حالة من 11 نظامًا، من 300 إلى ⁨3,000 K⁩، ومن 0.01 إلى ⁨200 bar⁩</a></td><td role="cell" data-l="الناتج">أكبر فرق 1.6 · ‏⁨10<sup>−11</sup> mol⁩ لكل mol من الخليط</td></tr><tr role="row"><th scope="row" role="rowheader">ميزان العناصر</th><td role="cell" data-l="المقارنة مع">الذرات في التغذية، في الحالات نفسها</td><td role="cell" data-l="الناتج">أكبر خطأ 2.2 · ‏⁨10<sup>−15</sup>⁩ من كمية العنصر</td></tr><tr role="row"><th scope="row" role="rowheader">الحد الأدنى لطاقة غيبس</th><td role="cell" data-l="المقارنة مع">41,920 خليطًا مجاورًا يحفظ موازين العناصر</td><td role="cell" data-l="الناتج">ليس لأي منها طاقة غيبس أقل</td></tr><tr role="row"><th scope="row" role="rowheader">ثوابت تكوين CO<sub>2</sub> وCO وH<sub>2</sub>O وNH<sub>3</sub></th><td role="cell" data-l="المقارنة مع"><a href="https://janaf.nist.gov">جداول NIST-JANAF، من 298 إلى ⁨3,000 K⁩ (وNH<sub>3</sub> حتى ⁨2,000 K⁩)</a></td><td role="cell" data-l="الناتج">log10 K ضمن 0.006</td></tr><tr role="row"><th scope="row" role="rowheader">ثابت تكوين CH<sub>4</sub></th><td role="cell" data-l="المقارنة مع"><a href="https://janaf.nist.gov/tables/C-067.html">جدول NIST-JANAF، من 298 إلى ⁨3,000 K⁩</a></td><td role="cell" data-l="الناتج">log10 K ضمن 0.047 حتى ⁨1,000 K⁩ وضمن 0.11 حتى ⁨3,000 K⁩</td></tr><tr role="row"><th scope="row" role="rowheader">الميثانول من CO<sub>2</sub> وحده عند ⁨250 °C⁩ و⁨70 bar⁩ و⁨3 H<sub>2</sub>⁩ لكل CO<sub>2</sub></th><td role="cell" data-l="المقارنة مع"><a href="https://doi.org/10.1021/acs.iecr.9b01312">Cui وKær (2019)، بمعادلة غاز حقيقي: تحويل 26%</a></td><td role="cell" data-l="الناتج">تحويل 26.6% مع غازات مثالية</td></tr></tbody></table></div>
+ <p class="note">عمليات التحقق عامة ويُعاد تشغيلها مع كل تغيير في هذا الموقع: <a href="https://github.com/mrezajbh/mrezajbh.github.io/tree/main/tests">الاختبارات على GitHub</a>.</p></section>
+<section id="limits"><h2>الحدود</h2><ul>
+ <li>الغاز مثالي. وعند الضغط العالي تختلف الغازات الحقيقية: فللميثانول من CO<sub>2</sub> وحده عند ⁨250 °C⁩ و⁨70 bar⁩ و⁨3 H<sub>2</sub>⁩ لكل CO<sub>2</sub> تعطي الأداة تحويلًا 26.6%، ووجد <a href="https://doi.org/10.1021/acs.iecr.9b01312">Cui وKær (2019)</a> القيمة 26% بمعادلة غاز حقيقي.</li>
+ <li>لا يتكوّن إلا المكوّنات التي تحددها. وأيها يتكوّن في مفاعل حقيقي يتوقف على المحفّز وعلى الزمن؛ فالاتزان لا يقول شيئًا عن السرعات.</li>
+ <li>للخليط كله درجة حرارة واحدة: هذه كيمياء حرارية فقط.</li>
+ <li>يُحسب الكربون الصلب غرافيتًا.</li>
+ <li>تصح البيانات من 300 إلى ⁨3,000 K⁩. وللميثان يختلف ثابت التكوين عن جدول NIST-JANAF بما يصل إلى 0.11 في log10 <i>K</i> عند ⁨3,000 K⁩.</li></ul></section>
+<section id="sources"><h2>المصادر</h2><ol>
+ <li>بيانات الغازات وعددها 15: GRI-Mech 3.0 (Smith et al.)، كثيرات الحدود الديناميكية الحرارية كما توزَّع مع Cantera 3.2.0،‏ ⁨<a href="https://github.com/Cantera/cantera/blob/main/data/gri30.yaml">gri30.yaml</a>⁩.</li>
+ <li>بيانات الغرافيت: Gordon and McBride, NASA SP-273 (1971)، وMcBride, Gordon and Reno, <a href="https://ntrs.nasa.gov/citations/19940013151">NASA TM-4513 (1993)</a>، كما توزَّع مع Cantera 3.2.0،‏ ⁨<a href="https://github.com/Cantera/cantera/blob/main/data/graphite.yaml">graphite.yaml</a>⁩.</li>
+ <li>⁨<a href="https://cantera.org">Cantera</a>⁩، برنامج عملية التحقق الأولى.</li>
+ <li>⁨<a href="https://janaf.nist.gov">NIST-JANAF Thermochemical Tables</a>⁩، جداول CO<sub>2</sub> وCO وH<sub>2</sub>O وCH₄ وNH₃.</li>
+ <li>⁦S. Boyd and L. Vandenberghe, <a href="https://doi.org/10.1017/CBO9780511804441">Convex Optimization</a>, Cambridge University Press, 2004.⁩</li>
+ <li>⁦X. Cui and S. K. Kær, <a href="https://doi.org/10.1021/acs.iecr.9b01312">Industrial &amp; Engineering Chemistry Research (2019)</a>.⁩</li></ol></section>
+<section class="wide" id="related"><h2>مشاريعي بهذه التفاعلات</h2>
+ <ul class="tl-rel"><li><a href="project-co2-to-co-heat-recovery.html">التبريد السريع واسترجاع الحرارة لتحويل CO₂ إلى CO بالكهرباء</a></li><li><a href="project-microwave-plasma-reactor.html">مفاعل بلازما ميكروويف بحقن مزدوج</a></li><li><a href="project-solar-co2-decomposition-reactor.html">مفاعل بتركيز الشمس لتفكيك CO₂ في ANSYS Fluent</a></li><li><a href="project-plasma-co2-methanol.html">توليد مشترك مع تحويل CO<sub>2</sub> إلى ميثانول بالبلازما</a></li><li><a href="project-methane-partial-oxidation-hydrogen-co2.html">محطة أكسدة جزئية للميثان لإنتاج الهيدروجين والكهرباء وCO₂ السائل</a></li><li><a href="project-autothermal-reforming-carbon-capture-hysys.html">إعادة التشكيل الذاتي الحرارة مع احتجاز الكربون في Aspen HYSYS</a></li><li><a href="project-renewable-ammonia-denmark-tea.html">التحليل التقني الاقتصادي لإنتاج الأمونيا المتجددة في الدنمارك</a></li><li><a href="project-ammonia-plasma-cracking-energy-balance.html">ميزان الطاقة لإطلاق الهيدروجين من الأمونيا بالتكسير البلازمي</a></li><li><a href="tool-microwave-plasma-co2.html">حاسبة: كيمياء CO<sub>2</sub> الحرارية بسرعات التفاعل</a></li><li><a href="literature.html#x-methanol">مخطط: محفّزات الميثانول المنشورة مقابل هذا الحد</a></li></ul></section>
+ </div>
+</div></div>
+</main>
+<footer class="ftr" id="ftr"><!--pre--><div class="wrap in">
+ <div><b>Mohammadreza Jahanbakhsh</b><br>زمالة دكتوراه، جامعة جنوب الدنمارك (SDU)<br>سوندربورغ، الدنمارك</div>
+ <nav aria-label="تذييل الصفحة"><a href="index.html">الرئيسية</a><a href="research.html">الأبحاث</a><a href="projects.html">المشاريع</a><a href="tools.html">الأدوات</a><a href="../game.html">اللعبة</a><a href="publications.html">المنشورات</a><a href="literature.html">الأدبيات</a><a href="designs.html">مختبر CAD</a><a href="posts.html">التدوينات</a><a href="about.html">نبذة عني</a><a href="contact.html">تواصل</a><a href="cv.html">السيرة الذاتية</a></nav>
+ <nav aria-label="الملفات الشخصية"><a href="https://www.linkedin.com/in/mohammadreza-jahanbakhsh-9972001a7" rel="me noopener">LinkedIn</a><a href="https://scholar.google.com/citations?user=gFLbyOYAAAAJ&amp;hl=en" rel="me noopener">Google Scholar</a><a href="https://orcid.org/0000-0001-5876-6189" rel="me noopener">ORCID</a><a href="https://www.researchgate.net/profile/Mohammad-Jahanbakhsh-2" rel="me noopener">ResearchGate</a><a href="https://github.com/mrezajbh" rel="me noopener">GitHub</a></nav>
+ <div class="fine">© 2026 Mohammadreza Jahanbakhsh. حُوّلت نماذج CAD من تجميعات STEP الأصلية؛ وكل صورة أخرى هي رسم توضيحي. التصيير ببرنامج Blender، والعرض ثلاثي الأبعاد الحي بمكتبة three.js. <span class="tr-n">تُرجمت هذه الصفحة من الإنجليزية بالذكاء الاصطناعي. <a href="../tool-reaction-equilibrium.html" hreflang="en">الصفحة الإنجليزية</a> هي الأصل.</span></div>
+</div><!--/pre--></footer>
+<script type="module" src="assets/js/site.js"></script>
+<script type="module" src="assets/js/tools.js"></script>
+</body>
+</html>

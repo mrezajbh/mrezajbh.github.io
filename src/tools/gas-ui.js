@@ -52,6 +52,7 @@ export async function mount(el) {
  </div>
 </div>`;
   const $ = k => el.querySelector("#gc-" + k), C = T => T - ZERO, kwh = j => j / KWH;
+  const nStages = n => (n === 1 ? "1 stage" : `${n} stages`);
   const name = () => NAME[v.g], low = () => name().toLowerCase();
   const inputs = (more = {}) => ({p1: v.p1 * BAR, p2: v.p2 * BAR, T1: v.t1 + ZERO, Tcool: v.tc + ZERO, stages: v.n, eta: v.e / 100, ...more});
   const run = (ideal, more) => (inputs(more).p2 > inputs(more).p1 ? compressor(model(v.g, ideal), inputs(more)) : {error: "order"});
@@ -78,16 +79,16 @@ export async function mount(el) {
     R = run(false);
     const msg = $("msg"); msg.hidden = !R.error; msg.textContent = R.error ? reason(R) : "";
     $("h0").textContent = `${name()} from ${bar(v.p1)} to ${bar(v.p2)} bar`;
-    $("n0").textContent = `${v.n} ${v.n === 1 ? "stage" : "stages"}, isentropic efficiency ${v.e}%, motor ${v.m}%`;
+    $("n0").textContent = `${nStages(v.n)}, isentropic efficiency ${v.e}%, motor ${v.m}%`;
     if (R.error) { $("k").innerHTML = ""; $("x1").innerHTML = ""; $("n1").textContent = ""; }
     else {
       const I = run(true), e = kwh(R.work) / per, [hot, at] = hottest(R), kW = e * flow, heat = kwh(R.heat) * flow, same = v.t1 === v.tc && R.last.T === R.first.T;
       const power = x => (x >= 1000 ? [fix(x / 1000, 2), "MW"] : [sig(x, 3), "kW"]);
       $("k").innerHTML = tiles([
-        ["Electricity", sig(e, 3), "kWh per kg", `${fix(R.work / 1000, 1)} kJ per kg at the shaft, divided by the efficiency of the motor${v.g === "hydrogen" ? `. ${fix(100 * e / LHV_H2, 1)}% of the lower heating value of hydrogen, ${fix(LHV_H2, 1)} kWh per kg` : ""}`],
+        ["Electricity", sig(e, 3), "kWh per kg", `${fix(R.work / 1000, 1)} kJ per kg at the shaft, divided by the efficiency of the motor${v.g === "hydrogen" ? `; ${fix(100 * e / LHV_H2, 1)}% of the lower heating value of hydrogen, ${fix(LHV_H2, 1)} kWh per kg` : ""}`],
         ["Power of the motor", ...power(kW), `for ${fix(flow)} kg per hour, ${fix(24 * flow)} kg a day`],
-        ["Hottest gas", fix(C(hot)), "°C", `at the outlet of stage ${at}${v.n > 1 ? ` of ${v.n}` : ""}; pressure ratio of a stage ${sig(R.ratio, 3)}`],
-        ["Heat to take away", ...power(heat), `${fix(R.heat / 1000, 1)} kJ per kg of gas in ${R.rows.filter(r => r.heat > 0).length === 1 ? "the cooler" : "the coolers"}`],
+        ["Hottest gas", fix(C(hot)), "°C", v.n > 1 ? `at the outlet of stage ${at} of ${v.n}; pressure ratio of a stage ${sig(R.ratio, 3)}` : `at the outlet of stage ${at}; pressure ratio of a stage ${sig(R.ratio, 3)}`],
+        ["Heat to take away", ...power(heat), `${fix(R.heat / 1000, 1)} kJ per kg of gas ${R.rows.filter(r => r.heat > 0).length === 1 ? "in the cooler" : "in the coolers"}`],
         ["Least work by the second law", sig(kwh(R.least), 3), "kWh per kg", `${same ? `compression at a constant ${v.t1} °C without losses` : `between the same inlet and delivered gas, heat given off at ${v.tc} °C`}; ${fix(100 * R.least / R.work, 1)}% of the work at the shaft`],
         ["Real gas against ideal gas", I.error ? "–" : (R.work >= I.work ? "+" : "−") + fix(100 * Math.abs(R.work / I.work - 1), 1), "%", I.error ? "" : `the same stages would need ${sig(kwh(I.work) / per, 3)} kWh per kg if ${low()} were an ideal gas`]]);
       $("n1").textContent = `pressure ratio ${sig(R.ratio, 3)} each; the volume flow for ${fix(flow)} kg per hour`;
@@ -103,7 +104,7 @@ export async function mount(el) {
     const ns = [1, 2, 3, 4, 5, 6, 7, 8], each = ns.map(N => one(false, {stages: N}));
     steps = {ns, el: each.map(c => (c ? kwh(c.work) / per : NaN)), least: each.map(c => (c ? kwh(c.least) : NaN)), hot: each.map(c => (c ? C(hottest(c)[0]) : NaN))};
     const num = x => (Number.isFinite(x) ? sig(x, 3) : "–");
-    $("n2").textContent = `kWh per kg of ${low()}, ${v.n} ${v.n === 1 ? "stage" : "stages"} from ${bar(v.p1)} bar`;
+    $("n2").textContent = `kWh per kg of ${low()}, ${nStages(v.n)} from ${bar(v.p1)} bar`;
     $("lg1").innerHTML = `<li><i style="--c:var(--s1)"></i>electricity, this compressor</li><li><i style="--c:var(--s2)"></i>electricity, if the gas were ideal</li><li><i class="you"></i>least work by the second law</li>`;
     $("x2").innerHTML = table(`Energy against the outlet pressure, in kWh per kg of ${low()}`, ["Outlet pressure (bar)", "Electricity, this compressor", "Electricity, if the gas were ideal", "Least work by the second law"],
       xs.filter((_, i) => i % 3 === 0).map((p, j) => [bar(p), num(sweep.real[3 * j]), num(sweep.ideal[3 * j]), num(sweep.least[3 * j])]));
@@ -119,14 +120,14 @@ export async function mount(el) {
     const S = sweep, t = top([S.real, S.ideal, S.least]), lo = S.xs[0], show = x => (Number.isFinite(x) ? sig(x, 3) + " kWh per kg" : null);
     return {H: small ? 300 : 330, left: small ? 44 : 52, X: {min: lo, max: TOP, log: true, ticks: DECADE.filter(x => x >= lo && x <= TOP && (!small || String(x)[0] !== "2")), name: "Outlet pressure (bar)", show: x => fix(x)},
       Y: {min: 0, max: t[t.length - 1], ticks: t, name: "Energy (kWh per kg)", show: x => sig(x, 3)}, now: v.p2 > lo ? v.p2 : null, xs: S.xs, head: i => `${bar(S.xs[i])} bar at the outlet`,
-      series: [{name: "ideal", c: "var(--s2)", d: S.xs.map((x, i) => [x, S.ideal[i]])}, {name: "least", c: "var(--ink)", dash: "5 4", d: S.xs.map((x, i) => [x, S.least[i]])}, {name: "real", c: "var(--s1)", d: S.xs.map((x, i) => [x, S.real[i]])}],
+      series: [{name: "the ideal gas", c: "var(--s2)", d: S.xs.map((x, i) => [x, S.ideal[i]])}, {name: "the least work", c: "var(--ink)", dash: "5 4", d: S.xs.map((x, i) => [x, S.least[i]])}, {name: "this compressor", c: "var(--s1)", d: S.xs.map((x, i) => [x, S.real[i]])}],
       at: i => [["electricity, this compressor", show(S.real[i]), "var(--s1)", S.real[i]], ["electricity, if the gas were ideal", show(S.ideal[i]), "var(--s2)", S.ideal[i]], ["least work by the second law", show(S.least[i]), "var(--ink)", S.least[i]]]};
   };
   const chart2 = ({small}) => {
     const S = steps, t = top([S.el, S.least]), show = x => (Number.isFinite(x) ? sig(x, 3) + " kWh per kg" : null);
     return {H: small ? 300 : 330, left: small ? 44 : 52, X: {min: 1, max: 8, ticks: S.ns, name: "Number of stages", show: x => String(x)},
-      Y: {min: 0, max: t[t.length - 1], ticks: t, name: "Energy (kWh per kg)", show: x => sig(x, 3)}, now: v.n, xs: S.ns, head: i => `${S.ns[i]} ${S.ns[i] === 1 ? "stage" : "stages"}${Number.isFinite(S.hot[i]) ? `, hottest gas ${fix(S.hot[i])} °C` : ": above the limit of the equation of state, or a liquid"}`,
-      series: [{name: "least", c: "var(--ink)", dash: "5 4", d: S.ns.map((x, i) => [x, S.least[i]])}, {name: "real", c: "var(--s1)", d: S.ns.map((x, i) => [x, S.el[i]])}],
+      Y: {min: 0, max: t[t.length - 1], ticks: t, name: "Energy (kWh per kg)", show: x => sig(x, 3)}, now: v.n, xs: S.ns, head: i => `${nStages(S.ns[i])}${Number.isFinite(S.hot[i]) ? `, hottest gas ${fix(S.hot[i])} °C` : ": above the limit of the equation of state, or a liquid"}`,
+      series: [{name: "the least work", c: "var(--ink)", dash: "5 4", d: S.ns.map((x, i) => [x, S.least[i]])}, {name: "this compressor", c: "var(--s1)", d: S.ns.map((x, i) => [x, S.el[i]])}],
       dots: S.ns.map((x, i) => [x, S.el[i], "var(--s1)"]).filter(d => Number.isFinite(d[1])),
       at: i => [["electricity, this compressor", show(S.el[i]), "var(--s1)", S.el[i]], ["least work by the second law", show(S.least[i]), "var(--ink)", S.least[i]]]};
   };

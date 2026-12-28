@@ -71,7 +71,7 @@ sub{font-size:inherit;line-height:inherit;vertical-align:baseline;font-feature-s
 .nav a[aria-current=page]{opacity:1}
 .nav .home{display:none}
 @media(min-width:1284px){:root:lang(da) .nav a{padding:0 8px}:root:lang(da) .nav a::after{right:8px;left:8px}}   /* longer words */
-@media(max-width:480px){:root:lang(da) :is(h1,h2,h3){-webkit-hyphens:auto;hyphens:auto;hyphenate-limit-chars:12 5 4;overflow-wrap:break-word}}   /* Danish joins its words */
+@media(max-width:480px){:root:lang(da) :is(h1,h2,h3,.xt span,.lc-l button span){-webkit-hyphens:auto;hyphens:auto;hyphenate-limit-chars:12 5 4;overflow-wrap:break-word}}   /* Danish joins its words */
 .mode,.menu,.srch{flex:none;width:44px;height:44px;padding:0;border:0;border-radius:var(--rs);background:none;color:inherit;cursor:pointer;display:grid;place-items:center}
 .mode:hover,.menu:hover,.srch:hover{background:color-mix(in srgb,currentColor 9%,transparent)}
 .mode svg,.srch svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
@@ -1897,4 +1897,4 @@ ol.b-src{margin:0;padding-right:20px;font-size:15px;color:var(--mute);max-width:
 /* ---- the words in this sheet, on the translated pages ---- */
 :root:lang(da){--w-cost:"Omkostningsdata ";--w-new:"Nyt";--w-webgl:"3D-visningen kræver WebGL. Renderingerne længere nede viser dette design.";--w-chart:"Diagrammet kunne ikke indlæses. Tabellen nedenfor har tallene.";--w-model:"Modellen kunne ikke indlæses. Koden nedenfor beregner de samme værdier.";--w-used:"Bruges her "}
 :root:lang(ar){--w-cost:"بيانات التكلفة ";--w-new:"جديد";--w-webgl:"يحتاج العرض ثلاثي الأبعاد إلى WebGL. تعرض الصور أدناه هذا التصميم.";--w-chart:"تعذّر تحميل المخطط. الجدول أدناه يحوي الأرقام.";--w-model:"تعذّر تحميل النموذج. الشيفرة أدناه تحسب القيم نفسها.";--w-used:"تُستخدم هنا "}
-/* made by a program from /assets/css/site.css, sha256 52f65cbbc927b623 */
+/* made by a program from /assets/css/site.css, sha256 1c4dee68e7eacfb1 */

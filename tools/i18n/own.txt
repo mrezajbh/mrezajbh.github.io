@@ -1,0 +1,11 @@
+# Scripts that carry their own Danish and Arabic words (or show no words at all), and style sheets that are written
+# with logical properties (inline-start, inline-end) and so need no mirrored copy for Arabic.
+# They get no copy in da/ and ar/: the pages of every language load them from /assets.
+# A new file of this kind needs a line here. Every other script gets its words from tools/i18n/memory,
+# and every other style sheet gets a mirrored copy in ar/assets/css.
+assets/js/navigation.js
+assets/js/portfolio.js
+assets/js/research-records.js
+assets/js/file-utils.js
+assets/js/lab-view.js
+assets/css/portfolio.css
