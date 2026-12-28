@@ -1,0 +1,99 @@
+en: PhD Fellow · University of Southern Denmark
+da: Ph.d.-stipendiat · Syddansk Universitet
+ar: باحث دكتوراه · جامعة جنوب الدنمارك
+
+en: I design plasma reactors and model how renewable power, hydrogen and CO2 can become fuels.
+da: Jeg designer plasmareaktorer og modellerer, hvordan vedvarende strøm, brint og CO2 kan blive til brændstoffer.
+ar: أصمّم مفاعلات البلازما وأدرس بالنمذجة كيف يمكن تحويل الكهرباء المتجددة والهيدروجين وCO2 إلى وقود.
+
+en: Explore research
+da: Se forskning
+ar: استكشف الأبحاث
+
+en: Virtual lab
+da: Virtuelt lab
+ar: المختبر الافتراضي
+
+en: Load interactive 3D plant
+da: Indlæs interaktivt 3D-anlæg
+ar: تحميل النموذج التفاعلي ثلاثي الأبعاد
+
+en: Selected research
+da: Udvalgt forskning
+ar: أبحاث مختارة
+
+en: Project images are illustrations.
+da: Projektbillederne er illustrationer.
+ar: صور المشاريع رسوم توضيحية.
+
+en: Turning CO₂ into methanol
+da: Fra CO₂ til methanol
+ar: تحويل CO₂ إلى ميثانول
+
+en: The study modeled a plasma reactor with heat recovery. The cogeneration system reached 73.33% energy efficiency and 30.34% exergy efficiency.
+da: Studiet modellerede en plasmareaktor med varmegenvinding. Kraftvarmesystemet nåede en energivirkningsgrad på 73.33% og en eksergivirkningsgrad på 30.34%.
+ar: تناولت الدراسة نمذجة مفاعل بلازما مع استعادة الحرارة. بلغت كفاءة الطاقة في نموذج التوليد المشترك 73.33% وكفاءة الإكسرجي 30.34%.
+
+en: Read the study and code
+da: Se artiklen og koden
+ar: اقرأ الدراسة واطّلع على الشيفرة
+
+en: Experiment · Paul Scherrer Institute
+da: Forsøg · Paul Scherrer Institut
+ar: تجربة · معهد بول شيرر
+
+en: Inside a plasma reactor
+da: Inde i en plasmareaktor
+ar: داخل مفاعل البلازما
+
+en: At the ICON beamline, we used neutron imaging to observe a DBD reactor during experiments on hydrogen plasma reduction of iron ore.
+da: Ved ICON-strålelinjen brugte vi neutronbilleddannelse til at observere en DBD-reaktor under forsøg med reduktion af jernmalm med brintplasma.
+ar: استخدمنا التصوير بالنيوترونات في خط حزمة ICON لمراقبة مفاعل DBD أثناء تجارب اختزال خام الحديد ببلازما الهيدروجين.
+
+en: Explore the experiment
+da: Se forsøget
+ar: استكشف التجربة
+
+en: Revised model · December 2026
+da: Revideret model · december 2026
+ar: نموذج منقّح · ديسمبر 2026
+
+en: Sizing a Danish e-methanol plant
+da: Dimensionering af et dansk e-methanolanlæg
+ar: تحديد سعات مصنع ميثانول كهربائي في الدنمارك
+
+en: See how the required wind, solar and storage capacities changed when the corrected model accounted for all 8,760 hours of 2018.
+da: Se hvordan behovet for vindkraft, solenergi og lagring ændrede sig, da den rettede model medtog alle 8,760 timer i 2018.
+ar: تعرّف على تغيّر السعات المطلوبة لطاقة الرياح والطاقة الشمسية والتخزين عندما شمل النموذج المصحح جميع ساعات عام 2018 البالغ عددها 8,760 ساعة.
+
+en: Compare model versions
+da: Sammenlign modellerne
+ar: قارن نسختي النموذج
+
+en: Ask about my research
+da: Spørg om min forskning
+ar: اسأل عن أبحاثي
+
+en: Find answers in my project notes, papers and public code. Each excerpt links to its source.
+da: Find svar i mine projektnoter, artikler og offentliggjorte kode. Hvert uddrag har et link til kilden.
+ar: ابحث عن الإجابات في ملاحظات مشاريعي وأوراقي البحثية والشيفرة المنشورة. لكل مقتطف رابط إلى مصدره.
+
+en: Browse publications
+da: Se publikationer
+ar: تصفّح المنشورات
+
+en: Virtual laboratory
+da: Virtuelt laboratorium
+ar: المختبر الافتراضي
+
+en: Change an input to see how the model responds. Save a baseline to compare two runs, or download the inputs and results as a CSV file.
+da: Skift en værdi og se, hvordan modellen reagerer. Gem en reference for at sammenligne to kørsler, eller hent input og resultater i en CSV-fil.
+ar: غيّر إحدى القيم لترى استجابة النموذج. احفظ حالة مرجعية لمقارنة تشغيلين، أو نزّل المدخلات والنتائج في ملف CSV.
+
+en: Research collaborations
+da: Forskningssamarbejde
+ar: التعاون البحثي
+
+en: Discuss a project
+da: Drøft et projekt
+ar: ناقش مشروعًا
