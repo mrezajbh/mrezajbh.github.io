@@ -1,9 +1,14 @@
+import {groupNavigation} from "../../../assets/js/navigation.js";
+if(!document.querySelector('link[href$="portfolio.css"]')){
+  const sheet=document.createElement("link");
+  sheet.rel="stylesheet";sheet.href=new URL("../../../assets/js/../css/portfolio.css",import.meta.url).href;document.head.append(sheet);
+}
 import{$D,$P}from"./i18n.js";// Shared layout (header, footer, menu, reveal) and page renderers. Content comes from data.js.
 import {SITE} from "./data.js";
 import {DESIGNS,FAMILIES} from "./designs.js";
 import {PICS,NEAR} from "../../../assets/js/pics.js";
 import {APART} from "./apart-data.js";
-import "./search.js";   // the search: opened by the button in the header, by "/" and by Ctrl+K
+import * as matcher from "./search.js";   // the search: opened by the button in the header, by "/" and by Ctrl+K
 const {TOP,SHORT,jobs,pubs,pre,code,profile,education,skills,courses,languages,projects}=SITE;
 
 const e=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -90,19 +95,7 @@ const menu=o=>{mb.setAttribute("aria-expanded",o);nv.classList.toggle("open",o);
 mb.addEventListener("click",()=>menu(mb.getAttribute("aria-expanded")!=="true"));
 nv.addEventListener("click",ev=>{if(ev.target.closest("a"))menu(false)});
 document.addEventListener("keydown",ev=>{if(ev.key==="Escape"&&nv.classList.contains("open")){menu(false);mb.focus()}});
-/* one mark for the whole menu: it stands under the page that is open, travels to the entry under the pointer or the keyboard focus,
-   and goes back. On a page change the browser moves it from the old entry to the new one (view transition "navi") */
-if(MO){const ind=document.createElement("i");ind.className="nav-i";ind.setAttribute("aria-hidden","true");nv.append($D(ind));
- const here=nv.querySelector("[aria-current]");let at;
- const put=(a,jump)=>{if(a===at&&!jump)return;at=a;
-  if(!a||!a.offsetParent||getComputedStyle(nv).position==="fixed"){ind.classList.remove("on");return}
-  if(jump||!ind.classList.contains("on")){ind.style.transition="none";requestAnimationFrame(()=>requestAnimationFrame(()=>ind.style.transition=""))}   // no travel from nowhere
-  const gap=parseFloat(getComputedStyle(a).paddingLeft);ind.style.width=a.offsetWidth-2*gap+"px";ind.style.translate=a.offsetLeft+gap+"px 0";ind.classList.add("on")};
- nv.addEventListener("pointerover",ev=>{const a=ev.target.closest("a");if(a&&ev.pointerType==="mouse")put(a)});
- nv.addEventListener("pointerleave",()=>put(here));
- nv.addEventListener("focusin",ev=>{const a=ev.target.closest("a");if(a&&a.matches(":focus-visible"))put(a)});
- nv.addEventListener("focusout",()=>put(here));
- put(here,true);new ResizeObserver(()=>put(at,true)).observe(nv);document.fonts?.ready.then(()=>put(at,true))}
+groupNavigation(nv,NAV,cur,lang,menu);
 /* a change of language keeps the place and the inputs of the page (they stand in its address) and is remembered in this browser. A visitor
    who asked for another language, here or in the settings of the browser, is offered it once; no page changes by itself */
 {const box=$(".lng"),choose=l=>{try{localStorage.setItem("lang",l)}catch{}},links=a=>a.addEventListener("click",()=>{a.search=location.search;a.hash=location.hash;choose(a.hreflang)});
@@ -313,7 +306,7 @@ const R={
  home(){
   $("#stats").innerHTML=$D(stats());
   $("#themes").innerHTML=$D(Object.keys(FACE).map((t,i)=>`<a class="tile rv" href="research.html#${t}" style="${kOf(FACE[t])}">${$D(pjImg(FACE[t],{sizes:i<2?"(max-width:620px) 104vw, (max-width:1000px) 92vw, (max-width:1400px) 54vw, 740px":"(max-width:620px) 104vw, (max-width:1000px) 62vw, (max-width:1400px) 44vw, 575px"}))}<h3>${$D(e(TOP[t][0]))}</h3><span>${$D(themeCount(t))} من الأعمال: مقالات ونسخ أولية وشيفرات</span></a>`).join(""));
-  $("#featured").innerHTML=$D(projects.filter(p=>p.outputs.some(o=>!isPost(o[1]))).slice(0,3).map(p=>projCard(p,{sizes:W_BIG})).join(""));
+  // Three editorial summaries are part of index.html in each language.
   const il=$("#ilinks");if(il)il.innerHTML=$D(profile.links.map(([k,v,u])=>`<li><a href="${e(u)}" rel="me noopener">${$D(e(k))}</a></li>`).join(""));
   const cl=$("#ctalinks");if(cl)cl.innerHTML=$D([...profile.links,...(profile.chat||[])].map(([k,v,u,a])=>`<li><a href="${e(u)}" rel="${a?"":"me "}noopener"><b>${$D(e(k))}</b><span>${$D(e(v))}</span></a></li>`).join(""));
   $("#latest").innerHTML=$D([...pubs].sort((a,b)=>a[6]<b[6]?1:-1).slice(0,3).map(p=>pubRow(p,true)).join(""));
@@ -472,6 +465,9 @@ const R={
  }
 };
 R[page]?.();
+if (["publications","research","home","project","contact","design","tools"].includes(page)) {
+  import("../../../assets/js/portfolio.js").then(m=>m.enhance(page,SITE,matcher,TOOL_OF,UNIT_PAGE,BENCH_OF)).catch(err=>console.warn("Portfolio enhancements",err));
+}
 /* a page head that this script has written sets in like the static ones, but only if nothing has been painted yet */
 const FRESH=MO&&!performance.getEntriesByType("paint").length&&performance.now()<2500;if(FRESH)root.classList.add("m-go");
 
@@ -559,4 +555,4 @@ if(MO&&matchMedia("(hover:hover) and (pointer:fine)").matches){
 }
 reveal();
 export {e,col,formulas,regroup,calm,ARR,themeHead};   // for literature.js
-/* made by a program from /assets/js/site.js, sha256 30c9e1a255cc2368 */
+/* made by a program from /assets/js/site.js, sha256 b716c3752e7ddb4e */

@@ -1,0 +1,60 @@
+// The same destinations remain directly accessible in the footer and without JavaScript.
+const labels = {
+  en: ['Virtual lab','Resources','Process simulator','Experiments','Ask about the research','Collaborate','Power-to-X plant'],
+  da: ['Virtuelt lab','Ressourcer','Processimulator','Forsøg','Spørg om forskningen','Samarbejde (EN)','Power-to-X-anlæg'],
+  ar: ['المختبر الافتراضي','المصادر','محاكي العمليات','التجارب','اسأل عن البحث','التعاون (EN)','منظومة Power-to-X']
+};
+export function groupNavigation(nav, items, current, lang, closeMenu) {
+  const [lab, resources, run, experiments, ask, collab, plant] = labels[lang] || labels.en;
+  const up = lang === 'en' ? '' : '../';
+  const by = Object.fromEntries(items.map(([url, name, key]) => [key, [url, name, key]]));
+  const link = ([url, name, key]) => {
+    const a = document.createElement('a');
+    a.textContent = name;
+    a.href = url;
+    if (key === current) a.setAttribute('aria-current','page');
+    return a;
+  };
+  const sets = [];
+  const close = except => sets.forEach(d => { if (d !== except) d.open = false; });
+  function group(name, entries) {
+    const d = document.createElement('details'), s = document.createElement('summary'), links = document.createElement('div');
+    s.textContent = name;
+    links.append(...entries.map(link));
+    if (links.querySelector('[aria-current]')) d.className = 'here';
+    d.append(s,links);
+    d.addEventListener('toggle', () => { if (d.open) close(d); });
+    d.addEventListener('focusout', ev => { if (ev.relatedTarget && !d.contains(ev.relatedTarget)) d.open = false; });
+    sets.push(d);
+    return d;
+  }
+  const home = link(by.home), languages = nav.querySelector('.nav-l');
+  home.className = 'home';
+  nav.classList.add('grouped');
+  nav.replaceChildren(home,
+    group(by.research[1],[by.research,by.projects,['project-neutron-imaging-psi.html',experiments],['index.html#ask',ask]]),
+    link(by.publications),
+    group(lab,[['index.html?unit=dbd#bench',run],['index.html?unit=plant#bench',plant],by.designs,by.tools]),
+    group(resources,[by.literature,by.posts]),link(by.game),
+    group(by.about[1],[by.about,by.cv,by.contact,[up+'contact.html#collaborate',collab]]));
+  if (languages) nav.append(languages);
+  nav.addEventListener('click',ev => { if(ev.target.closest('a')) close(); });
+  document.addEventListener('click',ev => { if(!nav.contains(ev.target)) close(); });
+  nav.addEventListener('keydown',ev => {
+    if(ev.key === 'Escape' && sets.some(d=>d.open)){
+      ev.stopPropagation();
+      const d = sets.find(d=>d.open);
+      close();
+      d.querySelector('summary').focus();
+    }
+  });
+  const button = document.querySelector('.hdr .menu');
+  button.addEventListener('click', () => {
+    if(nav.classList.contains('open')) home.focus();
+    else close();
+  });
+  document.addEventListener('focusin',ev => {
+    if(nav.classList.contains('open') && !nav.contains(ev.target) && ev.target!==button) { close(); closeMenu(false); }
+  });
+  matchMedia('(max-width: 1099px)').addEventListener('change',()=>{ close(); closeMenu(false); });
+}
