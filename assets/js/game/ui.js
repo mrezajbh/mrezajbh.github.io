@@ -227,7 +227,11 @@ function charts(){const el=q(".g-charts",box);if(!el||el.childElementCount)retur
 // who follows, and the stress test: loaded and computed when the end page is open and one scrolls to them
 let trial=null;
 async function beyond(){
-  trial&&trial();trial=null;const who=q(".g-who",box),trl=q(".g-trl",box),T=text(),w=g.S.world,n0=g.turns.findIndex(x=>x[0]!=="~"),M=await import("./after.js"),B=await import("./worldpage.js").then(x=>x.best()).then(x=>x[w]).catch(()=>null);
+  trial&&trial();trial=null;const who=q(".g-who",box),trl=q(".g-trl",box),T=text(),w=g.S.world,n0=g.turns.findIndex(x=>x[0]!=="~");
+  import("./lifecycle-view.js").then(({mountInventory})=>{
+    if(g.phase==="end"&&who.isConnected&&text()===T)mountInventory(who,T,g.S);
+  }).catch(e=>console.warn(e));
+  const M=await import("./after.js"),B=await import("./worldpage.js").then(x=>x.best()).then(x=>x[w]).catch(()=>null);
   if(g.phase!=="end"||!who.isConnected||text()!==T)return;M.question(who,g.S,Math.max(0,n0),g.shown?"this Denmark":"your Denmark");
   if(w&&B&&!g.shown){const e=q(".g-bst",box);if(e)e.textContent=` The best game of the computer players in this world: ${B.deg.toFixed(2)} °C.`}
   const go=()=>{trial=M.stress(trl,T,{beside:B?`The best game of the computer players holds in ${B.holds}, the real choices of Denmark in ${B.realHolds}.`:"",mine:!g.shown,end:n=>{if(!g.shown)Store.mark(T,{holds:n})}})};
