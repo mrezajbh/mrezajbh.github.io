@@ -35,7 +35,7 @@ export const UNIT_PAGE={plant:"tool-wind-solar-fuel.html",pem:"tool-pem-electrol
 /* the tools that belong to a project: links above the way to its calculator */
 const EQ="tool-reaction-equilibrium.html?s=";
 const TOOL_OF={"e-methanol-denmark-optimization":[["tool-e-methanol-plant.html","Udforsk anlægget: pris, størrelser og året","Udforsk e-methanolanlægget"],["tool-levelized-cost.html?t=methanol","Udjævnet omkostning for methanol af brint og CO2, med offentliggjorte omkostninger"]],
- "compressor-power-capex-python":[["tool-gas-compression.html","Gaskompression med tilstandsligninger for reelle gasser","Gaskompression"]],"renewable-ammonia-denmark-tea":[["tool-ammonia-plant.html","Udforsk anlægget: pris, størrelser og året","Udforsk ammoniakanlægget"],[EQ+"ammonia","Ligevægten i ammoniaksyntesen"],["tool-levelized-cost.html?t=ammonia","Udjævnet omkostning for ammoniak med offentliggjorte omkostninger, trin for trin"]],"ammonia-plasma-cracking-energy-balance":[[EQ+"cracking","Ligevægten i ammoniakspaltning"]],
+ "compressor-power-capex-python":[["tool-gas-compression.html","Gaskompression med tilstandsligninger for reelle gasser","Gaskompression"]],"gpu-heat-transfer-fem":[["tool-gpu-chip-heat.html","Kør den rettede model: varme i en GPU-chip","Varme i en GPU-chip"]],"renewable-ammonia-denmark-tea":[["tool-ammonia-plant.html","Udforsk anlægget: pris, størrelser og året","Udforsk ammoniakanlægget"],[EQ+"ammonia","Ligevægten i ammoniaksyntesen"],["tool-levelized-cost.html?t=ammonia","Udjævnet omkostning for ammoniak med offentliggjorte omkostninger, trin for trin"]],"ammonia-plasma-cracking-energy-balance":[[EQ+"cracking","Ligevægten i ammoniakspaltning"]],
  "plasma-co2-methanol":[[EQ+"methanol","Ligevægten for methanol af CO2"]],"co2-to-co-heat-recovery":[[EQ+"co2","Ligevægten i spaltning af CO2"]],"solar-co2-decomposition-reactor":[[EQ+"co2","Ligevægten i spaltning af CO2"]],
  "microwave-plasma-reactor":[[EQ+"dry","Ligevægten i reformering af methan og CO2"]],"methane-partial-oxidation-hydrogen-co2":[[EQ+"partial","Ligevægten i partiel oxidation af methan"]],"autothermal-reforming-carbon-capture-hysys":[[EQ+"steam","Ligevægten i dampreformering"]]};
 const toolLinks=id=>TOOL_OF[id]?`<section class="tlk"><h2>Værktøjer til dette projekt</h2><p class="btns">${TOOL_OF[id].map(([h,t])=>`<a class="btn" href="${h}">${$D(t)} ${$D(ARR)}</a>`).join("")}</p></section>`:"";
@@ -555,4 +555,4 @@ if(MO&&matchMedia("(hover:hover) and (pointer:fine)").matches){
 }
 reveal();
 export {e,col,formulas,regroup,calm,ARR,themeHead};   // for literature.js
-/* made by a program from /assets/js/site.js, sha256 b716c3752e7ddb4e */
+/* made by a program from /assets/js/site.js, sha256 a3186f0f46b01b0a */

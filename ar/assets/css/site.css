@@ -1560,6 +1560,7 @@ ol.b-src{margin:0;padding-right:20px;font-size:15px;color:var(--mute);max-width:
 .lc-t.acc tbody tr:last-child>*{font-weight:450}.lc-t.acc tbody tr:last-child>th{font-weight:560}
 .mdl-eq{margin:clamp(22px,2.6vw,34px) 0 0}
 .mdl-eq .eq{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px .3em;margin:0 0 20px;padding:2px 0;overflow-x:auto}
+:lang(ar) .eq{flex-direction:row-reverse;justify-content:flex-end}
 .mdl-eq math{font-family:"STIX Two Math","Cambria Math",math,var(--serif);font-size:clamp(18px,1.6vw,22px);flex:none}
 .mdl-eq p math{font-size:1.1em}.mdl-eq p span{white-space:nowrap}.mdl-eq p{margin:0;font-size:15px;line-height:1.52;color:var(--mute)}
 @media(max-width:1000px){.acc thead th>span:not([class]),.mdls .lc-d thead th span{display:none}.lc-t.acc thead th{white-space:nowrap}.nn-t{grid-template-columns:repeat(4,minmax(0,1fr))}.nn-t .l{min-height:0}.nn-t button{min-height:44px}.mc-g{grid-template-columns:minmax(0,1fr)}.mc .mc-i{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:0 26px}.mc .lc-r dl{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}.mc .lc-r dl>div:nth-child(n):nth-child(n){grid-column:auto}}
@@ -1897,4 +1898,27 @@ ol.b-src{margin:0;padding-right:20px;font-size:15px;color:var(--mute);max-width:
 /* ---- the words in this sheet, on the translated pages ---- */
 :root:lang(da){--w-cost:"Omkostningsdata ";--w-new:"Nyt";--w-webgl:"3D-visningen kræver WebGL. Renderingerne længere nede viser dette design.";--w-chart:"Diagrammet kunne ikke indlæses. Tabellen nedenfor har tallene.";--w-model:"Modellen kunne ikke indlæses. Koden nedenfor beregner de samme værdier.";--w-used:"Bruges her "}
 :root:lang(ar){--w-cost:"بيانات التكلفة ";--w-new:"جديد";--w-webgl:"يحتاج العرض ثلاثي الأبعاد إلى WebGL. تعرض الصور أدناه هذا التصميم.";--w-chart:"تعذّر تحميل المخطط. الجدول أدناه يحوي الأرقام.";--w-model:"تعذّر تحميل النموذج. الشيفرة أدناه تحسب القيم نفسها.";--w-used:"تُستخدم هنا "}
-/* made by a program from /assets/css/site.css, sha256 1c4dee68e7eacfb1 */
+/* the map of a field in the two transport tools (src/tools/field.js): heat in a chip, a gas into a liquid layer */
+.hm{position:relative;width:100%;max-width:540px;border-radius:6px;overflow:hidden;background:var(--soft);touch-action:manipulation}
+.hm canvas,.hm-s{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hm-s{cursor:pointer;-webkit-tap-highlight-color:transparent}
+.hm-s:focus-visible{outline:2px solid var(--ink);outline-offset:-2px}
+.hm-s .gr line{stroke:var(--bg);stroke-opacity:.38;stroke-width:1;vector-effect:non-scaling-stroke}
+.hm-s .on circle{fill:var(--bg);stroke:var(--ink);stroke-width:1.5;vector-effect:non-scaling-stroke}
+.hm-s .cut{stroke:var(--ink);stroke-width:1.5;stroke-dasharray:6 5;vector-effect:non-scaling-stroke}
+.hm-s .at{fill:none;stroke:var(--ink);stroke-width:2;vector-effect:non-scaling-stroke}
+.hm .b-tt{max-width:230px}
+.hm-leg{display:flex;align-items:center;gap:10px;max-width:540px;margin:10px 0 0;font-size:13.5px;color:var(--mute);font-variant-numeric:tabular-nums}
+.hm-leg i{flex:1;height:8px;border-radius:4px}
+.hm-two{display:grid;grid-template-columns:minmax(0,540px) minmax(200px,1fr);gap:18px 30px;align-items:start}
+.hm-side{display:grid;gap:18px;align-content:start}
+.hm-side .b-f,.hm-side .btns,.hm-row{margin:0}
+.hm-key{display:flex;flex-wrap:wrap;gap:6px 18px;margin:0;font-size:13.5px;color:var(--mute)}
+.hm-key span{display:inline-flex;align-items:center;gap:8px}
+.hm-key i{flex:none;width:9px;height:9px;border-radius:50%;background:var(--bg);border:1.5px solid var(--ink)}
+.hm-key i.c{width:20px;height:0;border-radius:0;background:none;border:0;border-top:1.5px dashed var(--ink)}
+.hm-row{max-width:260px;margin-bottom:12px}
+.b-lg i.hm-o{width:10px;height:10px;border-radius:50%;background:none;border:1.75px solid var(--ink)}
+.hm-t td b{font-weight:680}
+@media(max-width:1180px){.hm-two{grid-template-columns:1fr}}
+/* made by a program from /assets/css/site.css, sha256 10df4f5707db0dfa */

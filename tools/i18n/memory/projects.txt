@@ -4293,3 +4293,59 @@ ar: عملية ترشيح ديناميكية بمعدلات تدفق متغير�
 en: A packed DBD plasma reactor with polyurethane foam and various coatings, for cost-effective CO₂ recovery. The post reports boosts in conversion and energy efficiency, with certain coatings showing up to 203% enhancement. The paper appeared in the Journal of CO2 Utilization in 2021.
 da: En pakket DBD-plasmareaktor med polyurethanskum og forskellige belægninger til omkostningseffektiv genvinding af CO₂. Opslaget beskriver stigninger i omsætning og energieffektivitet, hvor nogle belægninger gav op til 203% forbedring. Artiklen udkom i Journal of CO2 Utilization i 2021.
 ar: مفاعل بلازما DBD محشو برغوة البولي يوريثان وطلاءات مختلفة، لاستعادة CO₂ بتكلفة مجدية. يذكر المنشور زيادات في التحويل وكفاءة الطاقة، وأظهرت بعض الطلاءات تحسّنًا يصل إلى 203%. نُشرت الورقة في Journal of CO2 Utilization عام 2021.
+
+en: Finite element model in Python of the transient 2D heat transfer across an A100 GPU microchip, with a synthetic power map for the streaming multiprocessors and the memory modules. The model was corrected in {d1}: the corrected version runs as a tool on this website and can be downloaded as Python code.
+da: Finite element-model i Python af transient 2D-varmeoverførsel i en A100-GPU-mikrochip, med et syntetisk effektkort for streaming-multiprocessorerne og hukommelsesmodulerne. Modellen blev rettet i {d1}: den rettede version kører som et værktøj på dette websted og kan hentes som Python-kode.
+ar: نموذج عناصر محدودة بلغة Python لانتقال الحرارة العابر ثنائي الأبعاد عبر شريحة المعالج الرسومي A100، مع خريطة قدرة اصطناعية للمعالجات المتعددة التدفقية ووحدات الذاكرة. صُحّح النموذج في {d1}: النسخة المصحّحة تعمل كأداة على هذا الموقع ويمكن تنزيلها كشيفرة Python.
+
+en: Code: the corrected model in Python ({d1})
+da: Kode: den rettede model i Python ({d1})
+ar: الشيفرة: النموذج المصحّح بلغة Python ({d1})
+
+en: Method of the notebooks of 2024
+da: Metoden i notebookene fra 2024
+ar: طريقة دفاتر عام 2024
+
+en: The notebooks cooled the die through two of its narrow edges. The corrected model has the cooler on the face of the die, as a thermal resistance.
+da: Notebookene kølede chippen gennem to af dens smalle kanter. Den rettede model har køleren på chippens flade, som en termisk modstand.
+ar: برّدت الدفاتر الرقاقة عبر اثنتين من حوافها الضيقة. وفي النموذج المصحّح يقع المبرّد على وجه الرقاقة، كمقاومة حرارية.
+
+en: The equation in plan view had no thickness, so its units did not close. The corrected equation is the energy balance of a plate with the thickness of the die.
+da: Ligningen set oppefra havde ingen tykkelse, så dens enheder gik ikke op. Den rettede ligning er energibalancen for en plade med chippens tykkelse.
+ar: لم تكن للمعادلة في المسقط الأفقي سماكة، فلم تتوافق وحداتها. والمعادلة المصحّحة هي ميزان الطاقة لصفيحة لها سماكة الرقاقة.
+
+en: The time step counted the conduction twice, so its steady state had half of the true rise of temperature. The corrected step is backward Euler.
+da: Tidsskridtet talte ledningen to gange, så dets stationære tilstand havde halvdelen af den sande temperaturstigning. Det rettede skridt er baglæns Euler.
+ar: كانت الخطوة الزمنية تحسب التوصيل مرتين، فكان في حالتها المستقرة نصف الارتفاع الحقيقي في درجة الحرارة. والخطوة المصحّحة هي أويلر الخلفية.
+
+en: The power map did not add up to the power of the chip. The corrected map is made of 108 blocks, one for each streaming multiprocessor, and adds up to the power released.
+da: Effektkortet summerede ikke til chippens effekt. Det rettede kort består af 108 blokke, én for hver streaming-multiprocessor, og summerer til den afgivne effekt.
+ar: لم يكن مجموع خريطة القدرة يساوي قدرة الشريحة. والخريطة المصحّحة مكوّنة من 108 خانات، واحدة لكل معالج متعدد تدفقي، ومجموعها يساوي القدرة المتحرّرة.
+
+en: The notebooks placed eight memory modules on the die. NVIDIA describes the memory of the A100 as stacks of memory dies on the same package as the GPU. The corrected model has no memory on the die.
+da: Notebookene placerede otte hukommelsesmoduler på chippen. NVIDIA beskriver A100's hukommelse som stakke af hukommelseschips på samme pakke som GPU'en. Den rettede model har ingen hukommelse på chippen.
+ar: وضعت الدفاتر ثماني وحدات ذاكرة على الرقاقة. وتصف NVIDIA ذاكرة A100 بأنها أكداس من رقاقات الذاكرة على الحزمة نفسها مع المعالج الرسومي. والنموذج المصحّح لا ذاكرة فيه على الرقاقة.
+
+en: The solver was stopped after 10 iterations without a test of its convergence. The corrected code solves the equations directly.
+da: Løseren blev stoppet efter 10 iterationer uden en test af dens konvergens. Den rettede kode løser ligningerne direkte.
+ar: أُوقف الحلّال بعد 10 تكرارات دون اختبار لتقاربه. والشيفرة المصحّحة تحلّ المعادلات مباشرة.
+
+en: How the corrected model was checked
+da: Sådan blev den rettede model kontrolleret
+ar: كيف جرى التحقق من النموذج المصحّح
+
+en: The corrected model is compared at every node with the exact solution of its equation, a double cosine series, in steady state and during the warming. The same finite elements are run on the NAFEMS benchmarks T3 and T4. The results stand in the table of checks of the tool.
+da: Den rettede model sammenlignes i hver knude med den eksakte løsning af dens ligning, en dobbelt cosinusrække, i stationær tilstand og under opvarmningen. De samme finite elementer køres på NAFEMS-benchmarkene T3 og T4. Resultaterne står i værktøjets tabel over kontroller.
+ar: يُقارَن النموذج المصحّح عند كل عقدة بالحل الدقيق لمعادلته، وهو متسلسلة جيب تمام مزدوجة، في الحالة المستقرة وأثناء التسخّن. وتُشغَّل العناصر المحدودة نفسها على الاختبارين المرجعيين T3 و T4 من NAFEMS. والنتائج موجودة في جدول عمليات التحقق في الأداة.
+
+en: The area of the die and the power are those that NVIDIA publishes for the A100. No published values were found for the thickness of the die, the resistance of the cooler, the places of the multiprocessors on the die and the share of the power in them. The page of the tool names where each of these values comes from.
+da: Chippens areal og effekten er dem, NVIDIA offentliggør for A100. Der blev ikke fundet offentliggjorte værdier for chippens tykkelse, kølerens modstand, multiprocessorernes placeringer på chippen og andelen af effekten i dem. Værktøjets side nævner, hvor hver af disse værdier kommer fra.
+ar: مساحة الرقاقة والقدرة هما ما تنشره NVIDIA عن A100. ولم يُعثر على قيم منشورة لسماكة الرقاقة ومقاومة المبرّد ومواضع المعالجات المتعددة على الرقاقة وحصة القدرة فيها. وتذكر صفحة الأداة من أين تأتي كل قيمة من هذه القيم.
+
+en: Run the corrected model: heat in a GPU chip
+da: Kør den rettede model: varme i en GPU-chip
+ar: شغّل النموذج المصحّح: الحرارة في شريحة معالج رسومي
+
+en: Heat in a GPU chip
+da: Varme i en GPU-chip
+ar: الحرارة في شريحة معالج رسومي

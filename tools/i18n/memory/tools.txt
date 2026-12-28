@@ -2421,3 +2421,391 @@ ar: حاسبة في المتصفح: قدرة مزرعة رياح من منحني
 en: Wind farm power against wind speed: a chart of the tool “Wind and solar to fuel”
 da: Vindmølleparkens effekt mod vindhastigheden: et diagram fra værktøjet “Vind og sol til brændstof”
 ar: قدرة مزرعة الرياح مقابل سرعة الرياح: مخطط من أداة “من الرياح والشمس إلى الوقود”
+
+en: Heat in a GPU chip: temperature map of an A100 die with finite elements · Mohammadreza Jahanbakhsh
+da: Varme i en GPU-chip: temperaturkort over en A100-chip med finite elementer · Mohammadreza Jahanbakhsh
+ar: الحرارة في شريحة معالج رسومي: خريطة درجة حرارة رقاقة A100 بالعناصر المحدودة · Mohammadreza Jahanbakhsh
+
+en: Heat in a GPU chip
+da: Varme i en GPU-chip
+ar: الحرارة في شريحة معالج رسومي
+
+en: The temperature of the die of an NVIDIA A100 graphics processor: the heat equation of a thin plate of silicon, solved with finite elements. Switch its 108 multiprocessors on and off on the map and watch the die warm up. This is my model of 2024, corrected and checked against exact solutions.
+da: Temperaturen i chippen i en NVIDIA A100-grafikprocessor: varmeledningsligningen for en tynd plade af silicium, løst med finite elementer. Tænd og sluk dens 108 multiprocessorer på kortet, og se chippen blive varm. Det er min model fra 2024, rettet og kontrolleret mod eksakte løsninger.
+ar: درجة حرارة رقاقة معالج الرسوميات NVIDIA A100: معادلة الحرارة لصفيحة رقيقة من السيليكون، محلولة بالعناصر المحدودة. شغّل معالجاتها المتعددة الـ 108 وأطفئها على الخريطة وشاهد الرقاقة تسخن. هذا نموذجي لعام 2024، بعد تصحيحه والتحقق منه مقابل حلول دقيقة.
+
+en: The die is a thin plate of silicon. Its circuits release heat at one face, and a cooler takes the heat away through a face; the four narrow edges are taken as insulated. The model follows the temperature <1>T</1> over the face and averages it over the thickness <2>d</2> of the die. The energy balance of a small piece of the plate, per square metre of face, is the heat equation with a source and a sink:
+da: Chippen er en tynd plade af silicium. Dens kredsløb afgiver varme ved den ene flade, og en køler fører varmen bort gennem en flade; de fire smalle kanter regnes som isolerede. Modellen følger temperaturen <1>T</1> hen over fladen og tager middelværdien over chippens tykkelse <2>d</2>. Energibalancen for et lille stykke af pladen, pr. kvadratmeter flade, er varmeledningsligningen med en kilde og et dræn:
+ar: الرقاقة صفيحة رقيقة من السيليكون. تُطلق دوائرها الحرارة عند أحد الوجهين، ويسحب مبرّدٌ الحرارة عبر وجه؛ وتُعدّ الحواف الضيقة الأربع معزولة. يتتبّع النموذج درجة الحرارة <1>T</1> على الوجه ويأخذ متوسطها على سماكة الرقاقة <2>d</2>. وميزان الطاقة لقطعة صغيرة من الصفيحة، لكل متر مربع من الوجه، هو معادلة الحرارة مع مصدر ومصرف:
+
+en: <1>q</1> is the power map, the heat released per area. <2>k</2>, <3>ρ</3> and <4>c</4> are the thermal conductivity, the density and the specific heat of silicon, and <5>T</5><6>c</6> is the temperature of the coolant. Everything between the die and the coolant is one thermal resistance <7>R</7>, spread evenly over the face of the area <8>A</8>:
+da: <1>q</1> er effektkortet, den afgivne varme pr. areal. <2>k</2>, <3>ρ</3> og <4>c</4> er siliciums varmeledningsevne, densitet og specifikke varmekapacitet, og <5>T</5><6>c</6> er kølemidlets temperatur. Alt mellem chippen og kølemidlet er én termisk modstand <7>R</7>, fordelt jævnt over fladen med arealet <8>A</8>:
+ar: <1>q</1> هي خريطة القدرة، أي الحرارة المتحرّرة لكل مساحة. و <2>k</2> و <3>ρ</3> و <4>c</4> هي الموصلية الحرارية والكثافة والحرارة النوعية للسيليكون، و <5>T</5><6>c</6> هي درجة حرارة وسيط التبريد. وكل ما بين الرقاقة ووسيط التبريد مقاومة حرارية واحدة <7>R</7>، موزّعة بالتساوي على الوجه ذي المساحة <8>A</8>:
+
+en: Three numbers follow from the equation before any field is computed: the length ℓ over which a difference of temperature inside the die fades, the time constant <1>τ</1> of the die, and the Biot number Bi, which compares the cooling at the face with the conduction through the thickness.
+da: Tre tal følger af ligningen, før noget felt er beregnet: længden ℓ, over hvilken en temperaturforskel inde i chippen klinger af, chippens tidskonstant <1>τ</1> og Biot-tallet Bi, som sammenligner kølingen ved fladen med ledningen gennem tykkelsen.
+ar: تنتج من المعادلة ثلاثة أعداد قبل حساب أي حقل: الطول ℓ الذي يتلاشى عليه فرق في درجة الحرارة داخل الرقاقة، والثابت الزمني <1>τ</1> للرقاقة، وعدد بيو Bi الذي يقارن التبريد عند الوجه بالتوصيل عبر السماكة.
+
+en: The A100 has 108 streaming multiprocessors (source 1). Sources 1 and 2 do not say where they lie on the die. As in my notebook, the die is divided into 12 × 9 equal blocks, one for each multiprocessor. Every working block releases the same power, its part of the share that you set; the rest of the power at full load is spread evenly over the die and stays on. These are assumptions of the model, not data of the A100.
+da: A100 har 108 streaming-multiprocessorer (kilde 1). Kilde 1 og 2 siger ikke, hvor de ligger på chippen. Som i min notebook er chippen delt i 12 × 9 lige store blokke, én for hver multiprocessor. Hver blok, der arbejder, afgiver den samme effekt, sin del af den andel, du indstiller; resten af effekten ved fuld last er fordelt jævnt over chippen og bliver ved med at være tændt. Det er modellens antagelser, ikke data for A100.
+ar: يحتوي A100 على 108 معالجًا متعددًا تدفقيًا (المصدر 1). ولا يذكر المصدران 1 و 2 مواضعها على الرقاقة. وكما في دفتري، تُقسَّم الرقاقة إلى 12 × 9 خانات متساوية، واحدة لكل معالج متعدد. كل خانة عاملة تُطلق القدرة نفسها، أي نصيبها من الحصة التي تضبطها؛ وباقي القدرة عند الحمل الكامل موزّع بالتساوي على الرقاقة ويبقى مشغَّلًا. هذه افتراضات النموذج وليست بيانات عن A100.
+
+en: The field is computed with finite elements, as in my notebook. The face is cut into 72 × 72 cells and every cell into two triangles, 10,368 triangles with 5,329 nodes, and the temperature is linear on every triangle. With the weight functions <1>N<2>i</2></1> of the nodes, the Galerkin method turns the equation into one linear equation for every node. A time step Δ<3>t</3> of backward Euler reads
+da: Feltet beregnes med finite elementer, som i min notebook. Fladen deles i 72 × 72 celler og hver celle i to trekanter, 10,368 trekanter med 5,329 knuder, og temperaturen er lineær i hver trekant. Med knudernes vægtfunktioner <1>N<2>i</2></1> gør Galerkins metode ligningen til én lineær ligning for hver knude. Et tidsskridt Δ<3>t</3> med baglæns Euler lyder
+ar: يُحسب الحقل بالعناصر المحدودة، كما في دفتري. يُقسَّم الوجه إلى 72 × 72 خلية وكل خلية إلى مثلثين، أي 10,368 مثلثًا لها 5,329 عقدة، ودرجة الحرارة خطية في كل مثلث. وبدوالّ الوزن <1>N<2>i</2></1> للعقد تحوّل طريقة غاليركن المعادلة إلى معادلة خطية واحدة لكل عقدة. وخطوة زمنية Δ<3>t</3> بطريقة أويلر الخلفية تُكتب هكذا
+
+en: The heat capacity and the cooling of a triangle are placed at its three corners; <1>A<2>i</2></1> is the area that belongs to node <3>i</3>, a third of the triangles around it. On these right-angled triangles the computed field then cannot fall below the coolant or rise above the hottest value that the power map allows, whatever the time step. The matrix is factorized once, so that a new power map or a time step costs one substitution. The steady state is the same equation without the terms of the time step.
+da: En trekants varmekapacitet og køling lægges i dens tre hjørner; <1>A<2>i</2></1> er det areal, der hører til knude <3>i</3>, en tredjedel af trekanterne omkring den. På disse retvinklede trekanter kan det beregnede felt så ikke falde under kølemidlet eller stige over den varmeste værdi, som effektkortet tillader, uanset tidsskridtet. Matricen faktoriseres én gang, så et nyt effektkort eller et tidsskridt koster én substitution. Den stationære tilstand er den samme ligning uden tidsskridtets led.
+ar: تُوضع السعة الحرارية والتبريد لكل مثلث عند رؤوسه الثلاثة؛ و <1>A<2>i</2></1> هي المساحة التابعة للعقدة <3>i</3>، أي ثلث المثلثات المحيطة بها. وعلى هذه المثلثات القائمة الزاوية لا يمكن للحقل المحسوب عندئذٍ أن ينخفض تحت وسيط التبريد ولا أن يرتفع فوق أسخن قيمة تسمح بها خريطة القدرة، مهما كانت الخطوة الزمنية. تُحلَّل المصفوفة إلى عواملها مرة واحدة، فتكلّف خريطة قدرة جديدة أو خطوة زمنية تعويضًا واحدًا. والحالة المستقرة هي المعادلة نفسها دون حدود الخطوة الزمنية.
+
+en: For a square with insulated edges and a power map of blocks the equation also has an exact solution, a double cosine series over the side <1>a</1> of the die, in steady state and at any time <2>t</2> after the power is switched on:
+da: For et kvadrat med isolerede kanter og et effektkort af blokke har ligningen også en eksakt løsning, en dobbelt cosinusrække over chippens side <1>a</1>, i stationær tilstand og til ethvert tidspunkt <2>t</2>, efter at effekten er tændt:
+ar: لمربّع حوافه معزولة وخريطة قدرة من خانات، للمعادلة أيضًا حل دقيق، هو متسلسلة جيب تمام مزدوجة على ضلع الرقاقة <1>a</1>، في الحالة المستقرة وعند أي زمن <2>t</2> بعد تشغيل القدرة:
+
+en: <1>Q<2>mn</2></1> is the cosine coefficient of the power map. The page computes this series beside the finite elements on the cut through the die, and the checks compare the two at every node. The first term of the series is the mean temperature of the die. It depends only on the power <3>P</3> released now, on the resistance and on the time constant, not on where the heat is released:
+da: <1>Q<2>mn</2></1> er effektkortets cosinuskoefficient. Siden beregner denne række ved siden af de finite elementer på snittet gennem chippen, og kontrollerne sammenligner de to i hver knude. Rækkens første led er chippens middeltemperatur. Den afhænger kun af den effekt <3>P</3>, der afgives nu, af modstanden og af tidskonstanten, ikke af hvor varmen afgives:
+ar: <1>Q<2>mn</2></1> هو معامل جيب التمام لخريطة القدرة. تحسب الصفحة هذه المتسلسلة إلى جانب العناصر المحدودة على المقطع عبر الرقاقة، وتقارن عمليات التحقق بين الاثنين عند كل عقدة. والحد الأول من المتسلسلة هو متوسط درجة حرارة الرقاقة. وهو لا يعتمد إلا على القدرة <3>P</3> المتحرّرة الآن وعلى المقاومة وعلى الثابت الزمني، لا على موضع تحرّر الحرارة:
+
+en: Download the Python code
+da: Hent Python-koden
+ar: تنزيل شيفرة Python
+
+en: The Python code holds the same model with NumPy and SciPy. Started with <1/>, it compares itself with the exact series and with the two benchmarks below.
+da: Python-koden indeholder den samme model med NumPy og SciPy. Startet med <1/> sammenligner den sig selv med den eksakte række og med de to benchmarks nedenfor.
+ar: تحتوي شيفرة Python على النموذج نفسه باستخدام NumPy و SciPy. وعند تشغيلها مع <1/> تقارن نفسها بالمتسلسلة الدقيقة وبالاختبارين المرجعيين أدناه.
+
+en: Where every input of the page starts and where the value comes from
+da: Hvor hvert af sidens input starter, og hvor værdien kommer fra
+ar: أين يبدأ كل مُدخل في الصفحة ومن أين تأتي قيمته
+
+en: Input
+da: Input
+ar: المُدخل
+
+en: Start
+da: Start
+ar: البداية
+
+en: Where it comes from
+da: Hvor det kommer fra
+ar: من أين يأتي
+
+en: Area of the die
+da: Chippens areal
+ar: مساحة الرقاقة
+
+en: 826 mm², drawn as a square with sides of 28.7 mm
+da: 826 mm², tegnet som et kvadrat med sider på 28.7 mm
+ar: 826 mm²، مرسومة كمربّع طول ضلعه 28.7 mm
+
+en: NVIDIA (source 1). It gives the area, not the lengths of the sides. My notebook used 829 mm².
+da: NVIDIA (kilde 1). Den angiver arealet, ikke sidernes længder. Min notebook brugte 829 mm².
+ar: NVIDIA (المصدر 1). يذكر المساحة لا أطوال الأضلاع. واستخدم دفتري 829 mm².
+
+en: Power of the die at full load
+da: Chippens effekt ved fuld last
+ar: قدرة الرقاقة عند الحمل الكامل
+
+en: NVIDIA gives 400 W as the thermal design power of the A100 (source 1); its data sheet gives 400 W for the module with NVLink and 250 W for the PCIe card (source 2). The sources do not say how much of it is released in the die, so 400 W is an upper bound for the die. My notebook used 350 W.
+da: NVIDIA angiver 400 W som A100's termiske designeffekt (kilde 1); databladet angiver 400 W for modulet med NVLink og 250 W for PCIe-kortet (kilde 2). Kilderne siger ikke, hvor meget af den der afgives i chippen, så 400 W er en øvre grænse for chippen. Min notebook brugte 350 W.
+ar: تذكر NVIDIA أنّ القدرة الحرارية التصميمية لـ A100 هي 400 W (المصدر 1)؛ وتذكر ورقة بياناته 400 W للوحدة المزوّدة بـ NVLink و 250 W لبطاقة PCIe (المصدر 2). ولا تذكر المصادر مقدار ما يتحرّر منها في الرقاقة، ولذلك فإن 400 W حدّ أعلى للرقاقة. واستخدم دفتري 350 W.
+
+en: Share released in the multiprocessors
+da: Andel afgivet i multiprocessorerne
+ar: الحصة المتحرّرة في المعالجات المتعددة
+
+en: The value of my notebook. It has no source.
+da: Værdien fra min notebook. Den har ingen kilde.
+ar: قيمة دفتري. وهي بلا مصدر.
+
+en: Thermal resistance from the die to the coolant
+da: Termisk modstand fra chippen til kølemidlet
+ar: المقاومة الحرارية من الرقاقة إلى وسيط التبريد
+
+en: 0.10 K per W
+da: 0.10 K pr. W
+ar: 0.10 K لكل W
+
+en: The resistance between a heat sink and the air in a test case of Huang and others (source 4). It is only one part of the way from a die to the coolant, and no published value was found for the resistance of the cooler of the A100. For comparison: a water-cooled heat sink with microscopic channels, made as one piece with the silicon, kept the silicon at most 71 K above the entering water at 790 W per cm² (Tuckerman and Pease, source 5). That is 0.09 K per W for each cm²; the same cooling over the area of this die would be 0.011 K per W.
+da: Modstanden mellem et kølelegeme og luften i et testtilfælde hos Huang m.fl. (kilde 4). Den er kun én del af vejen fra en chip til kølemidlet, og der blev ikke fundet nogen offentliggjort værdi for modstanden i A100's køler. Til sammenligning: et vandkølet kølelegeme med mikroskopiske kanaler, lavet i ét stykke med siliciummet, holdt siliciummet højst 71 K over det indstrømmende vand ved 790 W pr. cm² (Tuckerman og Pease, kilde 5). Det er 0.09 K pr. W for hver cm²; den samme køling over denne chips areal ville være 0.011 K pr. W.
+ar: المقاومة بين مشتّت حراري والهواء في حالة اختبار لدى Huang وآخرين (المصدر 4). وهي جزء واحد فقط من الطريق من رقاقة إلى وسيط التبريد، ولم يُعثر على قيمة منشورة لمقاومة مبرّد A100. وللمقارنة: مشتّت حراري مبرَّد بالماء بقنوات مجهرية، مصنوع قطعة واحدة مع السيليكون، أبقى السيليكون عند 71 K على الأكثر فوق الماء الداخل عند 790 W لكل cm² (Tuckerman و Pease، المصدر 5). أي 0.09 K لكل W لكل cm²؛ والتبريد نفسه على مساحة هذه الرقاقة يساوي 0.011 K لكل W.
+
+en: Temperature of the coolant
+da: Kølemidlets temperatur
+ar: درجة حرارة وسيط التبريد
+
+en: The ambient temperature in source 4.
+da: Omgivelsestemperaturen i kilde 4.
+ar: درجة حرارة المحيط في المصدر 4.
+
+en: Thickness of the die
+da: Chippens tykkelse
+ar: سماكة الرقاقة
+
+en: The die of the test cases of source 4. No published value was found for the thickness of the die of the A100.
+da: Chippen i testtilfældene i kilde 4. Der blev ikke fundet nogen offentliggjort værdi for tykkelsen af A100's chip.
+ar: رقاقة حالات الاختبار في المصدر 4. ولم يُعثر على قيمة منشورة لسماكة رقاقة A100.
+
+en: Thermal conductivity of silicon
+da: Siliciums varmeledningsevne
+ar: الموصلية الحرارية للسيليكون
+
+en: 130 W per m and K
+da: 130 W pr. m og K
+ar: 130 W لكل m و K
+
+en: The archive of the Ioffe Institute (source 3): 1.3 W per cm and K. My notebook used 150; source 4 uses about 100.
+da: Ioffe-instituttets arkiv (kilde 3): 1.3 W pr. cm og K. Min notebook brugte 150; kilde 4 bruger omkring 100.
+ar: أرشيف معهد Ioffe (المصدر 3): 1.3 W لكل cm و K. واستخدم دفتري 150؛ ويستخدم المصدر 4 نحو 100.
+
+en: Density and specific heat of silicon (no sliders)
+da: Siliciums densitet og specifikke varmekapacitet (ingen skydere)
+ar: كثافة السيليكون وحرارته النوعية (بلا أشرطة تمرير)
+
+en: 2,329 kg per m³ and 700 J per kg and K
+da: 2,329 kg pr. m³ og 700 J pr. kg og K
+ar: 2,329 kg لكل m³ و 700 J لكل kg و K
+
+en: The same archive (source 3): 2.329 g per cm³ and 0.7 J per g and K. These are also the values of my notebook.
+da: Det samme arkiv (kilde 3): 2.329 g pr. cm³ og 0.7 J pr. g og K. Det er også værdierne i min notebook.
+ar: الأرشيف نفسه (المصدر 3): 2.329 g لكل cm³ و 0.7 J لكل g و K. وهذه أيضًا قيم دفتري.
+
+en: What was corrected in my notebooks
+da: Hvad der blev rettet i mine notebooks
+ar: ما الذي صُحّح في دفاتري
+
+en: The page <1>2D heat transfer simulation of an A100 GPU microchip</1> describes the notebooks of 2024. In {d1} I checked them against the literature and against exact solutions, and corrected these points:
+da: Siden <1>2D-simulering af varmeoverførsel i en A100-GPU-mikrochip</1> beskriver notebookene fra 2024. I {d1} kontrollerede jeg dem mod litteraturen og mod eksakte løsninger og rettede disse punkter:
+ar: تصف الصفحة <1>محاكاة انتقال الحرارة ثنائية الأبعاد لشريحة المعالج الرسومي A100</1> دفاتر عام 2024. وفي {d1} تحققتُ منها مقابل الأدبيات ومقابل حلول دقيقة، وصحّحتُ هذه النقاط:
+
+en: The notebooks computed the die in plan view and cooled it through two of its narrow edges, with heat transfer coefficients between 5 and 1,000 W per m² and K. In the test cases of source 4 the heat leaves a die through its face. The corrected model has the cooler on the face, as a thermal resistance.
+da: Notebookene beregnede chippen set oppefra og kølede den gennem to af dens smalle kanter, med varmeovergangstal mellem 5 og 1,000 W pr. m² og K. I testtilfældene i kilde 4 forlader varmen en chip gennem dens flade. Den rettede model har køleren på fladen, som en termisk modstand.
+ar: حسبت الدفاتر الرقاقة في المسقط الأفقي وبرّدتها عبر اثنتين من حوافها الضيقة، بمعاملات انتقال حرارة بين 5 و 1,000 W لكل m² و K. وفي حالات الاختبار في المصدر 4 تغادر الحرارة الرقاقة عبر وجهها. وفي النموذج المصحّح يقع المبرّد على الوجه، كمقاومة حرارية.
+
+en: The equation in plan view had no thickness, so a power per area stood where a power per volume belongs, and the units did not close. The corrected equation is the balance of a plate of the thickness <1>d</1>.
+da: Ligningen set oppefra havde ingen tykkelse, så en effekt pr. areal stod, hvor en effekt pr. volumen hører hjemme, og enhederne gik ikke op. Den rettede ligning er balancen for en plade med tykkelsen <1>d</1>.
+ar: لم تكن للمعادلة في المسقط الأفقي سماكة، فوقعت قدرة لكل مساحة حيث ينبغي أن تكون قدرة لكل حجم، ولم تتوافق الوحدات. والمعادلة المصحّحة هي ميزان صفيحة سماكتها <1>d</1>.
+
+en: The heat source and the cooling were added node by node, without the areas of the elements and the lengths of the edges. They are now integrated over the elements.
+da: Varmekilden og kølingen blev lagt til knude for knude, uden elementernes arealer og kanternes længder. De integreres nu over elementerne.
+ar: أُضيف مصدر الحرارة والتبريد عقدةً عقدةً، دون مساحات العناصر وأطوال الحواف. وهما الآن يُكامَلان على العناصر.
+
+en: The time step was (<1>M</1> + Δ<2>t</2> <3>K</3>) <4>T</4><5><6>n</6>+1</5> = (<7>M</7> − Δ<8>t</8> <9>K</9>) <10>T</10><11><12>n</12></11> + Δ<13>t</13> <14>f</14>. It counts the conduction twice: its steady state is <15>K T</15> = <16>f</16>/2, half of the true rise. The corrected step is backward Euler.
+da: Tidsskridtet var (<1>M</1> + Δ<2>t</2> <3>K</3>) <4>T</4><5><6>n</6>+1</5> = (<7>M</7> − Δ<8>t</8> <9>K</9>) <10>T</10><11><12>n</12></11> + Δ<13>t</13> <14>f</14>. Det tæller ledningen to gange: dets stationære tilstand er <15>K T</15> = <16>f</16>/2, halvdelen af den sande stigning. Det rettede skridt er baglæns Euler.
+ar: كانت الخطوة الزمنية ⁨(<1>M</1> + Δ<2>t</2> <3>K</3>) <4>T</4><5><6>n</6>+1</5> = (<7>M</7> − Δ<8>t</8> <9>K</9>) <10>T</10><11><12>n</12></11> + Δ<13>t</13> <14>f</14>⁩. وهي تحسب التوصيل مرتين: حالتها المستقرة هي ⁨<15>K T</15> = <16>f</16>/2⁩، أي نصف الارتفاع الحقيقي. والخطوة المصحّحة هي أويلر الخلفية.
+
+en: The power map did not add up to the power: every multiprocessor added its power divided by 1 + distance² on a grid from 0 to 1, while the places of the multiprocessors were given in metres. The corrected map is made of blocks and adds up to the power released.
+da: Effektkortet summerede ikke til effekten: hver multiprocessor lagde sin effekt divideret med 1 + afstand² til på et net fra 0 til 1, mens multiprocessorernes placeringer var givet i meter. Det rettede kort består af blokke og summerer til den afgivne effekt.
+ar: لم يكن مجموع خريطة القدرة يساوي القدرة: كان كل معالج متعدد يضيف قدرته مقسومة على 1 + المسافة² على شبكة من 0 إلى 1، في حين كانت مواضع المعالجات المتعددة معطاة بالمتر. والخريطة المصحّحة مكوّنة من خانات ومجموعها يساوي القدرة المتحرّرة.
+
+en: The notebooks placed eight memory modules on the die. NVIDIA describes the memory of the A100 as stacks of memory dies on the same package as the GPU (source 1): they are dies of their own and not a part of the GPU die. The corrected model has no memory on the die.
+da: Notebookene placerede otte hukommelsesmoduler på chippen. NVIDIA beskriver A100's hukommelse som stakke af hukommelseschips på samme pakke som GPU'en (kilde 1): de er selvstændige chips og ikke en del af GPU-chippen. Den rettede model har ingen hukommelse på chippen.
+ar: وضعت الدفاتر ثماني وحدات ذاكرة على الرقاقة. وتصف NVIDIA ذاكرة A100 بأنها أكداس من رقاقات الذاكرة على الحزمة نفسها مع المعالج الرسومي (المصدر 1): فهي رقاقات مستقلة وليست جزءًا من رقاقة المعالج الرسومي. والنموذج المصحّح لا ذاكرة فيه على الرقاقة.
+
+en: The solver, GMRES, was stopped after 10 iterations without a test of its convergence. The corrected code factorizes the matrix and solves it directly.
+da: Løseren, GMRES, blev stoppet efter 10 iterationer uden en test af dens konvergens. Den rettede kode faktoriserer matricen og løser den direkte.
+ar: أُوقف الحلّال GMRES بعد 10 تكرارات دون اختبار لتقاربه. والشيفرة المصحّحة تحلّل المصفوفة إلى عواملها وتحلّها مباشرة.
+
+en: The formula for the heat pipe had no source and its units did not close. It is left out; a heat pipe is part of the resistance <1>R</1>.
+da: Formlen for varmerøret havde ingen kilde, og dens enheder gik ikke op. Den er udeladt; et varmerør er en del af modstanden <1>R</1>.
+ar: لم يكن لصيغة الأنبوب الحراري مصدر ولم تتوافق وحداتها. وقد حُذفت؛ فالأنبوب الحراري جزء من المقاومة <1>R</1>.
+
+en: One version gave 290.9 K for a heated die in surroundings of 298 K. In the corrected model no temperature can fall below the coolant (see the check of the hottest and coolest point below).
+da: Én version gav 290.9 K for en opvarmet chip i omgivelser på 298 K. I den rettede model kan ingen temperatur falde under kølemidlet (se kontrollen af det varmeste og det koldeste punkt nedenfor).
+ar: أعطت إحدى النسخ 290.9 K لرقاقة مسخَّنة في محيط درجة حرارته 298 K. وفي النموذج المصحّح لا يمكن لأي درجة حرارة أن تنخفض تحت وسيط التبريد (انظر التحقق من أسخن نقطة وأبرد نقطة أدناه).
+
+en: The notebooks went on to train a neural network (ConvLSTM) on the computed fields. That part is not on this page. A network that was trained on the fields of the first version would have to be trained again on the corrected fields.
+da: Notebookene gik videre med at træne et neuralt netværk (ConvLSTM) på de beregnede felter. Den del er ikke på denne side. Et netværk, der blev trænet på den første versions felter, skulle trænes igen på de rettede felter.
+ar: واصلت الدفاتر بتدريب شبكة عصبية (ConvLSTM) على الحقول المحسوبة. وهذا الجزء ليس في هذه الصفحة. والشبكة التي دُرّبت على حقول النسخة الأولى يجب أن تُدرَّب من جديد على الحقول المصحّحة.
+
+en: Temperature field of the opening case, at all 5,329 nodes
+da: Starteksemplets temperaturfelt, i alle 5,329 knuder
+ar: حقل درجة الحرارة لمثال البداية، عند جميع العقد الـ 5,329
+
+en: the exact solution for a plate with insulated edges, a double cosine series with 960 terms in each direction
+da: den eksakte løsning for en plade med isolerede kanter, en dobbelt cosinusrække med 960 led i hver retning
+ar: الحل الدقيق لصفيحة حوافها معزولة، متسلسلة جيب تمام مزدوجة بـ 960 حدًّا في كل اتجاه
+
+en: largest difference 0.020 K of a rise of 39.9 K; 0.005 K with twice as many cells in each direction
+da: største forskel 0.020 K af en stigning på 39.9 K; 0.005 K med dobbelt så mange celler i hver retning
+ar: أكبر فرق 0.020 K من ارتفاع قدره 39.9 K؛ و 0.005 K بضعف عدد الخلايا في كل اتجاه
+
+en: A small hot group on a thin die: 12 multiprocessors in the middle, die of 0.1 mm, cooler of 0.02 K per W
+da: En lille varm gruppe på en tynd chip: 12 multiprocessorer i midten, chip på 0.1 mm, køler på 0.02 K pr. W
+ar: مجموعة ساخنة صغيرة على رقاقة رقيقة: 12 معالجًا متعددًا في الوسط، رقاقة بسماكة 0.1 mm، ومبرّد بمقاومة 0.02 K لكل W
+
+en: the same exact series, with 1,920 terms in each direction
+da: den samme eksakte række, med 1,920 led i hver retning
+ar: المتسلسلة الدقيقة نفسها، بـ 1,920 حدًّا في كل اتجاه
+
+en: largest difference 0.11 K of a rise of 8.0 K; the spreading length there is 0.46 mm, little more than a cell of 0.40 mm
+da: største forskel 0.11 K af en stigning på 8.0 K; spredningslængden er dér 0.46 mm, lidt mere end en celle på 0.40 mm
+ar: أكبر فرق 0.11 K من ارتفاع قدره 8.0 K؛ وطول الانتشار هناك 0.46 mm، أي أكثر بقليل من خلية طولها 0.40 mm
+
+en: All 108 multiprocessors working: the power is even over the die
+da: Alle 108 multiprocessorer arbejder: effekten er jævn over chippen
+ar: جميع المعالجات المتعددة الـ 108 تعمل: القدرة متساوية على الرقاقة
+
+en: the temperature that the equation then gives everywhere, the coolant plus power times resistance
+da: den temperatur, som ligningen så giver overalt, kølemidlet plus effekt gange modstand
+ar: درجة الحرارة التي تعطيها المعادلة عندئذٍ في كل مكان، أي وسيط التبريد زائد القدرة مضروبة في المقاومة
+
+en: largest difference 9.7 · 10<1>−13</1> K
+da: største forskel 9.7 · 10<1>−13</1> K
+ar: أكبر فرق 9.7 · 10<1>−13</1> K
+
+en: Warming of the opening case after the power is switched on, with the time step of the page
+da: Starteksemplets opvarmning, efter at effekten er tændt, med sidens tidsskridt
+ar: تسخّن مثال البداية بعد تشغيل القدرة، بالخطوة الزمنية للصفحة
+
+en: the exact series in time, after 0.5, 1, 2 and 4 time constants
+da: den eksakte række i tid, efter 0.5, 1, 2 og 4 tidskonstanter
+ar: المتسلسلة الدقيقة في الزمن، بعد 0.5 و 1 و 2 و 4 ثوابت زمنية
+
+en: largest difference 0.082 K; the time steps are backward Euler, one hundredth of the time constant each
+da: største forskel 0.082 K; tidsskridtene er baglæns Euler, hvert på en hundrededel af tidskonstanten
+ar: أكبر فرق 0.082 K؛ والخطوات الزمنية بطريقة أويلر الخلفية، كل منها جزء من مئة من الثابت الزمني
+
+en: Mean temperature of the die
+da: Chippens middeltemperatur
+ar: متوسط درجة حرارة الرقاقة
+
+en: the coolant plus the power released times the resistance, in 300 random dies with random multiprocessors working
+da: kølemidlet plus den afgivne effekt gange modstanden, i 300 tilfældige chips med tilfældige multiprocessorer i arbejde
+ar: وسيط التبريد زائد القدرة المتحرّرة مضروبة في المقاومة، في 300 رقاقة عشوائية تعمل فيها معالجات متعددة عشوائية
+
+en: largest difference 3.4 · 10<1>−14</1> of the rise: all the heat released reaches the coolant
+da: største forskel 3.4 · 10<1>−14</1> af stigningen: al den afgivne varme når kølemidlet
+ar: أكبر فرق 3.4 · 10<1>−14</1> من الارتفاع: كل الحرارة المتحرّرة تصل إلى وسيط التبريد
+
+en: Hottest and coolest point
+da: Varmeste og koldeste punkt
+ar: أسخن نقطة وأبرد نقطة
+
+en: the range that the power map allows: from a die that releases everywhere what its weakest block releases to a die that releases everywhere what its strongest block releases; the same random dies
+da: det interval, som effektkortet tillader: fra en chip, der overalt afgiver det, som dens svageste blok afgiver, til en chip, der overalt afgiver det, som dens stærkeste blok afgiver; de samme tilfældige chips
+ar: المدى الذي تسمح به خريطة القدرة: من رقاقة تُطلق في كل مكان ما تُطلقه أضعف خاناتها إلى رقاقة تُطلق في كل مكان ما تُطلقه أقوى خاناتها؛ الرقاقات العشوائية نفسها
+
+en: never outside this range
+da: aldrig uden for dette interval
+ar: لا تخرج عن هذا المدى أبدًا
+
+en: The finite elements of this page on NAFEMS benchmark T4: steady conduction in a plate with exchange at two edges
+da: Denne sides finite elementer på NAFEMS-benchmark T4: stationær varmeledning i en plade med udveksling ved to kanter
+ar: العناصر المحدودة لهذه الصفحة على الاختبار المرجعي T4 من NAFEMS: توصيل مستقر في صفيحة مع تبادل عند حافتين
+
+en: the target of the benchmark, 18.25 °C at the point (0.6 m, 0.2 m)
+da: benchmarkens målværdi, 18.25 °C i punktet (0.6 m, 0.2 m)
+ar: القيمة المستهدفة للاختبار المرجعي، ⁨18.25 °C⁩ عند النقطة ⁨(0.6 m, 0.2 m)⁩
+
+en: 18.27 °C with 30 × 50 cells, 18.26 °C with 60 × 100 cells
+da: 18.27 °C med 30 × 50 celler, 18.26 °C med 60 × 100 celler
+ar: 18.27 °C بـ 30 × 50 خلية، و 18.26 °C بـ 60 × 100 خلية
+
+en: The time steps of this page on NAFEMS benchmark T3: a bar whose end follows a sine in time
+da: Denne sides tidsskridt på NAFEMS-benchmark T3: en stang, hvis ende følger en sinus i tid
+ar: الخطوات الزمنية لهذه الصفحة على الاختبار المرجعي T3 من NAFEMS: قضيب يتبع طرفه دالة جيب في الزمن
+
+en: the target of the benchmark, 36.60 °C at 0.08 m after 32 s
+da: benchmarkens målværdi, 36.60 °C ved 0.08 m efter 32 s
+ar: القيمة المستهدفة للاختبار المرجعي، 36.60 °C عند 0.08 m بعد 32 s
+
+en: 36.53 °C with 40 cells and steps of 1/16 s; separation of variables gives 36.60 °C
+da: 36.53 °C med 40 celler og skridt på 1/16 s; separation af de variable giver 36.60 °C
+ar: 36.53 °C بـ 40 خلية وخطوات مقدارها 1/16 s؛ وفصل المتغيرات يعطي 36.60 °C
+
+en: The version in the browser
+da: Versionen i browseren
+ar: النسخة العاملة في المتصفح
+
+en: my Python code of the same model (numpy 2.5.5, SciPy): the opening case, its warming, the hard case and both benchmarks
+da: min Python-kode af den samme model (numpy 2.5.5, SciPy): starteksemplet, dets opvarmning, det svære tilfælde og begge benchmarks
+ar: شيفرتي بلغة Python للنموذج نفسه (numpy 2.5.5, SciPy): مثال البداية وتسخّنه والحالة الصعبة وكلا الاختبارين المرجعيين
+
+en: largest difference 8.9 · 10<1>−13</1> K
+da: største forskel 8.9 · 10<1>−13</1> K
+ar: أكبر فرق 8.9 · 10<1>−13</1> K
+
+en: The two benchmarks are cases with a known answer from the collection of NAFEMS (source 6). Their descriptions were read in the manuals named there. For T4 the target is given there as 18.25 °C (COMSOL) and as 18.3 °C (Abaqus). The finite elements of this page come within 0.01 K of it on the finer mesh. For T3 they stay 0.07 K below the target with 40 cells and time steps of 1/16 s; the exact solution of the case by separation of variables is 36.60 °C.
+da: De to benchmarks er tilfælde med et kendt svar fra NAFEMS' samling (kilde 6). Deres beskrivelser er læst i de manualer, der er nævnt dér. For T4 er målværdien dér angivet som 18.25 °C (COMSOL) og som 18.3 °C (Abaqus). Denne sides finite elementer kommer inden for 0.01 K af den på det finere net. For T3 bliver de 0.07 K under målværdien med 40 celler og tidsskridt på 1/16 s; tilfældets eksakte løsning ved separation af de variable er 36.60 °C.
+ar: الاختباران المرجعيان حالتان لهما جواب معروف من مجموعة NAFEMS (المصدر 6). وقد قُرئ وصفهما في الأدلّة المذكورة هناك. للاختبار T4 تُذكر القيمة المستهدفة هناك 18.25 °C (COMSOL) و 18.3 °C (Abaqus). والعناصر المحدودة لهذه الصفحة تقترب منها ضمن 0.01 K على الشبكة الأدق. وللاختبار T3 تبقى أقل من القيمة المستهدفة بمقدار 0.07 K بـ 40 خلية وخطوات زمنية مقدارها 1/16 s؛ والحل الدقيق للحالة بفصل المتغيرات هو 36.60 °C.
+
+en: One layer. Only the die conducts heat sideways in this model. In a real package the heat spreader and the heat sink spread heat too: source 4 states that spreaders and heat sinks of copper spread heat much better than silicon. This model leaves that spreading out.
+da: Ét lag. Kun chippen leder varme sidelæns i denne model. I en rigtig pakke spreder varmesprederen og kølelegemet også varme: kilde 4 skriver, at varmespredere og kølelegemer af kobber spreder varme meget bedre end silicium. Denne model udelader den spredning.
+ar: طبقة واحدة. الرقاقة وحدها توصل الحرارة جانبيًا في هذا النموذج. وفي الحزمة الحقيقية ينشر ناشر الحرارة والمشتّت الحراري الحرارة أيضًا: يذكر المصدر 4 أن ناشرات الحرارة والمشتّتات الحرارية النحاسية تنشر الحرارة أفضل بكثير من السيليكون. وهذا النموذج لا يتضمّن ذلك الانتشار.
+
+en: The cooler is one resistance, the same at every point of the face, and the coolant has one temperature.
+da: Køleren er én modstand, den samme i hvert punkt på fladen, og kølemidlet har én temperatur.
+ar: المبرّد مقاومة واحدة، هي نفسها عند كل نقطة من الوجه، ولوسيط التبريد درجة حرارة واحدة.
+
+en: The temperature is averaged over the thickness. The heat crosses the die from the circuits to the cooler at most once, which for a working block of the opening case is a difference of at most <1>q d</1>/<2>k</2> = 1.9 K between the two faces. The model does not show it. The Biot number of the opening case is 0.047.
+da: Temperaturen er en middelværdi over tykkelsen. Varmen krydser chippen fra kredsløbene til køleren højst én gang, hvilket for en arbejdende blok i starteksemplet er en forskel på højst <1>q d</1>/<2>k</2> = 1.9 K mellem de to flader. Modellen viser den ikke. Starteksemplets Biot-tal er 0.047.
+ar: تُؤخذ درجة الحرارة متوسطًا على السماكة. تعبر الحرارة الرقاقة من الدوائر إلى المبرّد مرة واحدة على الأكثر، وهذا لخانة عاملة في مثال البداية فرق لا يتجاوز ⁨<1>q d</1>/<2>k</2> = 1.9 K⁩ بين الوجهين. والنموذج لا يُظهره. وعدد بيو لمثال البداية 0.047.
+
+en: The properties of silicon are constant. Its thermal conductivity depends on the temperature (source 3 shows the curve); the model uses one value for the whole die.
+da: Siliciums egenskaber er konstante. Dets varmeledningsevne afhænger af temperaturen (kilde 3 viser kurven); modellen bruger én værdi for hele chippen.
+ar: خواص السيليكون ثابتة. وموصليته الحرارية تعتمد على درجة الحرارة (يعرض المصدر 3 المنحنى)؛ والنموذج يستخدم قيمة واحدة للرقاقة كلها.
+
+en: The warming is that of the die alone, against a cooler that stays at its temperature. The heat capacity of the heat spreader, the heat sink and the coolant is not in the model.
+da: Opvarmningen er chippens alene, mod en køler, der bliver ved sin temperatur. Varmekapaciteten af varmesprederen, kølelegemet og kølemidlet er ikke med i modellen.
+ar: التسخّن هو تسخّن الرقاقة وحدها، مقابل مبرّد يبقى عند درجة حرارته. والسعة الحرارية لناشر الحرارة والمشتّت الحراري ووسيط التبريد ليست في النموذج.
+
+en: The places of the multiprocessors, the share of the power in them and the even rest are assumptions. Sources 1 and 2 give no power map of the A100.
+da: Multiprocessorernes placeringer, andelen af effekten i dem og den jævne rest er antagelser. Kilde 1 og 2 giver intet effektkort over A100.
+ar: مواضع المعالجات المتعددة وحصة القدرة فيها والباقي الموزّع بالتساوي افتراضات. ولا يعطي المصدران 1 و 2 خريطة قدرة لـ A100.
+
+en: No published value was found for the thickness of the die of the A100 and for the resistance of its cooler. Their sliders start at the values of a published test case (source 4).
+da: Der blev ikke fundet nogen offentliggjort værdi for tykkelsen af A100's chip og for modstanden i dens køler. Deres skydere starter ved værdierne fra et offentliggjort testtilfælde (kilde 4).
+ar: لم يُعثر على قيمة منشورة لسماكة رقاقة A100 ولا لمقاومة مبرّده. ويبدأ شريطا التمرير الخاصان بهما عند قيم حالة اختبار منشورة (المصدر 4).
+
+en: NVIDIA, <1>NVIDIA Ampere Architecture In-Depth</1>, NVIDIA Technical Blog. Used for: the size of the die (826 mm²), the 108 streaming multiprocessors, the thermal design power of 400 W, and the memory stacks on the same package as the GPU.
+da: NVIDIA, <1>NVIDIA Ampere Architecture In-Depth</1>, NVIDIA Technical Blog. Brugt til: chippens størrelse (826 mm²), de 108 streaming-multiprocessorer, den termiske designeffekt på 400 W og hukommelsesstakkene på samme pakke som GPU'en.
+ar: NVIDIA، <1>NVIDIA Ampere Architecture In-Depth</1>، NVIDIA Technical Blog. استُخدم لـ: حجم الرقاقة (826 mm²)، والمعالجات المتعددة التدفقية الـ 108، والقدرة الحرارية التصميمية 400 W، وأكداس الذاكرة على الحزمة نفسها مع المعالج الرسومي.
+
+en: NVIDIA, <1>data sheet of the A100</1>. Used for: the maximum thermal design power of 400 W (module with NVLink) and 250 W (PCIe card).
+da: NVIDIA, <1>datablad for A100</1>. Brugt til: den maksimale termiske designeffekt på 400 W (modul med NVLink) og 250 W (PCIe-kort).
+ar: NVIDIA، <1>ورقة بيانات A100</1>. استُخدمت لـ: القدرة الحرارية التصميمية القصوى 400 W (الوحدة المزوّدة بـ NVLink) و 250 W (بطاقة PCIe).
+
+en: Ioffe Institute, NSM archive of the physical properties of semiconductors, silicon: <1>thermal properties</1> and <2>mechanical properties</2>. Used for: thermal conductivity, specific heat and density.
+da: Ioffe-instituttet, NSM-arkivet over halvlederes fysiske egenskaber, silicium: <1>termiske egenskaber</1> og <2>mekaniske egenskaber</2>. Brugt til: varmeledningsevne, specifik varmekapacitet og densitet.
+ar: معهد Ioffe، أرشيف NSM للخواص الفيزيائية لأشباه الموصلات، السيليكون: <1>الخواص الحرارية</1> و<2>الخواص الميكانيكية</2>. استُخدم لـ: الموصلية الحرارية والحرارة النوعية والكثافة.
+
+en: W. Huang, K. Sankaranarayanan, K. Skadron, R. J. Ribando and M. R. Stan, Accurate, pre-RTL temperature-aware design using a parameterized, geometric thermal model, <1>IEEE Transactions on Computers 57, 1277–1288 (2008)</1>; read in the <2>copy of the authors</2>. Used for: the thickness of a die (0.5 mm), the resistance between a heat sink and the air (0.1 K per W) and the ambient temperature (25 °C) of its test cases, the thermal conductivity of about 100 W per m and K that it uses for silicon, and its statement on spreaders and heat sinks of copper.
+da: W. Huang, K. Sankaranarayanan, K. Skadron, R. J. Ribando og M. R. Stan, Accurate, pre-RTL temperature-aware design using a parameterized, geometric thermal model, <1>IEEE Transactions on Computers 57, 1277–1288 (2008)</1>; læst i <2>forfatternes kopi</2>. Brugt til: tykkelsen af en chip (0.5 mm), modstanden mellem et kølelegeme og luften (0.1 K pr. W) og omgivelsestemperaturen (25 °C) i dens testtilfælde, den varmeledningsevne på omkring 100 W pr. m og K, som den bruger for silicium, og dens udsagn om varmespredere og kølelegemer af kobber.
+ar: W. Huang و K. Sankaranarayanan و K. Skadron و R. J. Ribando و M. R. Stan، Accurate, pre-RTL temperature-aware design using a parameterized, geometric thermal model، <1>IEEE Transactions on Computers 57, 1277–1288 (2008)</1>؛ قُرئت في <2>نسخة المؤلفين</2>. استُخدمت لـ: سماكة الرقاقة (0.5 mm)، والمقاومة بين مشتّت حراري والهواء (0.1 K لكل W)، ودرجة حرارة المحيط (25 °C) في حالات اختبارها، والموصلية الحرارية البالغة نحو 100 W لكل m و K التي تستخدمها للسيليكون، وما تذكره عن ناشرات الحرارة والمشتّتات الحرارية النحاسية.
+
+en: D. B. Tuckerman and R. F. W. Pease, High-performance heat sinking for VLSI, <1>IEEE Electron Device Letters 2, 126–129 (1981)</1>. Used for: the comparison in the table of the sliders.
+da: D. B. Tuckerman og R. F. W. Pease, High-performance heat sinking for VLSI, <1>IEEE Electron Device Letters 2, 126–129 (1981)</1>. Brugt til: sammenligningen i tabellen over skyderne.
+ar: D. B. Tuckerman و R. F. W. Pease، High-performance heat sinking for VLSI، <1>IEEE Electron Device Letters 2, 126–129 (1981)</1>. استُخدمت لـ: المقارنة في جدول أشرطة التمرير.
+
+en: NAFEMS benchmark tests T3 and T4. The manuals name as their origin: The Standard NAFEMS Benchmarks, TNSB Rev. 3, 1990 (Abaqus), and Cameron, Casey and Simpson, NAFEMS Benchmark Tests for Thermal Analysis (Summary), NAFEMS, Glasgow, 1986 (COMSOL). The cases were read in: COMSOL, <1>model documentation of benchmark T4</1> (plate, edges, target of 18.25 °C); Abaqus, benchmarks guide, <2>T4</2> (target of 18.3 °C) and <3>T3</3> (material, ends, target of 36.60 °C); Altair OptiStruct, <4>verification problem T3</4> (the end follows 100 sin(π<5>t</5>/40) °C); MOOSE, <6>verification of T3</6> (bar of 0.1 m).
+da: NAFEMS' benchmarktest T3 og T4. Manualerne nævner som deres oprindelse: The Standard NAFEMS Benchmarks, TNSB Rev. 3, 1990 (Abaqus), og Cameron, Casey og Simpson, NAFEMS Benchmark Tests for Thermal Analysis (Summary), NAFEMS, Glasgow, 1986 (COMSOL). Tilfældene er læst i: COMSOL, <1>modeldokumentation for benchmark T4</1> (plade, kanter, målværdi på 18.25 °C); Abaqus, benchmarkvejledning, <2>T4</2> (målværdi på 18.3 °C) og <3>T3</3> (materiale, ender, målværdi på 36.60 °C); Altair OptiStruct, <4>verifikationsproblem T3</4> (enden følger 100 sin(π<5>t</5>/40) °C); MOOSE, <6>verifikation af T3</6> (stang på 0.1 m).
+ar: الاختباران المرجعيان T3 و T4 من NAFEMS. تذكر الأدلّة أن أصلهما: The Standard NAFEMS Benchmarks, TNSB Rev. 3, 1990 (Abaqus)، و Cameron و Casey و Simpson، NAFEMS Benchmark Tests for Thermal Analysis (Summary), NAFEMS, Glasgow, 1986 (COMSOL). وقد قُرئت الحالتان في: COMSOL، <1>توثيق نموذج الاختبار المرجعي T4</1> (الصفيحة والحواف والقيمة المستهدفة 18.25 °C)؛ Abaqus، دليل الاختبارات المرجعية، <2>T4</2> (القيمة المستهدفة 18.3 °C) و<3>T3</3> (المادة والطرفان والقيمة المستهدفة 36.60 °C)؛ Altair OptiStruct، <4>مسألة التحقق T3</4> (الطرف يتبع 100 sin(π<5>t</5>/40) °C)؛ MOOSE، <6>التحقق من T3</6> (قضيب طوله 0.1 m).
+
+en: Illustration: Heat in a GPU chip
+da: Illustration: Varme i en GPU-chip
+ar: رسم توضيحي: الحرارة في شريحة معالج رسومي
+
+en: Heat transfer model in the browser: the temperature field of the die of an NVIDIA A100 graphics processor (826 mm², up to 400 W) as a thin plate of silicon, solved with linear finite elements in steady state and in time. Checked against the exact cosine series and the NAFEMS benchmarks T3 and T4. With the corrected Python code.
+da: Varmeoverførselsmodel i browseren: temperaturfeltet i chippen i en NVIDIA A100-grafikprocessor (826 mm², op til 400 W) som en tynd plade af silicium, løst med lineære finite elementer i stationær tilstand og i tid. Kontrolleret mod den eksakte cosinusrække og NAFEMS-benchmarkene T3 og T4. Med den rettede Python-kode.
+ar: نموذج انتقال حرارة في المتصفح: حقل درجة الحرارة في رقاقة معالج الرسوميات NVIDIA A100 (826 mm²، حتى 400 W) كصفيحة رقيقة من السيليكون، محلولًا بعناصر محدودة خطية في الحالة المستقرة وفي الزمن. جرى التحقق منه مقابل متسلسلة جيب التمام الدقيقة والاختبارين المرجعيين T3 و T4 من NAFEMS. مع شيفرة Python المصحّحة.
+
+en: Heat transfer
+da: Varmeoverførsel
+ar: انتقال الحرارة
+
+en: Temperature map of the die of an A100 graphics processor with finite elements: switch multiprocessors on and off and watch the die warm up.
+da: Temperaturkort over chippen i en A100-grafikprocessor med finite elementer: tænd og sluk multiprocessorer, og se chippen blive varm.
+ar: خريطة درجة حرارة رقاقة معالج الرسوميات A100 بالعناصر المحدودة: شغّل المعالجات المتعددة وأطفئها وشاهد الرقاقة تسخن.
+
+en: Checked against the exact series at 5,329 nodes and against the NAFEMS benchmarks T3 and T4
+da: Kontrolleret mod den eksakte række i 5,329 knuder og mod NAFEMS-benchmarkene T3 og T4
+ar: جرى التحقق منها مقابل المتسلسلة الدقيقة عند 5,329 عقدة ومقابل الاختبارين المرجعيين T3 و T4 من NAFEMS
+
+en: NAFEMS benchmark tests T3 and T4. The manuals name as their origin: The Standard NAFEMS Benchmarks, TNSB Rev. 3, 1990 (Abaqus), and Cameron, Casey and Simpson, NAFEMS Benchmark Tests for Thermal Analysis (Summary), NAFEMS, Glasgow, 1986 (COMSOL). The cases were read in: COMSOL, <1>model documentation of benchmark T4</1> (plate, edges, target of 18.25 °C); Abaqus, benchmarks guide, <2>T4</2> (target of 18.3 °C) and <3>T3</3> (material, ends, target of 36.60 °C); Altair OptiStruct, <4>verification problem T3</4> (the end follows 100 sin(πt/40) °C); MOOSE, <5>verification of T3</5> (bar of 0.1 m).
+da: NAFEMS' benchmarktest T3 og T4. Manualerne nævner som deres oprindelse: The Standard NAFEMS Benchmarks, TNSB Rev. 3, 1990 (Abaqus), og Cameron, Casey og Simpson, NAFEMS Benchmark Tests for Thermal Analysis (Summary), NAFEMS, Glasgow, 1986 (COMSOL). Tilfældene er læst i: COMSOL, <1>modeldokumentation for benchmark T4</1> (plade, kanter, målværdi på 18.25 °C); Abaqus, benchmarkvejledning, <2>T4</2> (målværdi på 18.3 °C) og <3>T3</3> (materiale, ender, målværdi på 36.60 °C); Altair OptiStruct, <4>verifikationsproblem T3</4> (enden følger 100 sin(πt/40) °C); MOOSE, <5>verifikation af T3</5> (stang på 0.1 m).
+ar: الاختباران المرجعيان T3 و T4 من NAFEMS. تذكر الأدلّة أن أصلهما: The Standard NAFEMS Benchmarks, TNSB Rev. 3, 1990 (Abaqus)، و Cameron و Casey و Simpson، NAFEMS Benchmark Tests for Thermal Analysis (Summary), NAFEMS, Glasgow, 1986 (COMSOL). وقد قُرئت الحالتان في: COMSOL، <1>توثيق نموذج الاختبار المرجعي T4</1> (الصفيحة والحواف والقيمة المستهدفة 18.25 °C)؛ Abaqus، دليل الاختبارات المرجعية، <2>T4</2> (القيمة المستهدفة 18.3 °C) و <3>T3</3> (المادة والطرفان والقيمة المستهدفة 36.60 °C)؛ Altair OptiStruct، <4>مسألة التحقق T3</4> (الطرف يتبع 100 sin(πt/40) °C)؛ MOOSE، <5>التحقق من T3</5> (قضيب طوله 0.1 m).
+
+en: Temperature of the die: a chart of the tool “Heat in a GPU chip”
+da: Chippens temperatur: et diagram fra værktøjet “Varme i en GPU-chip”
+ar: درجة حرارة الرقاقة: مخطط من أداة “الحرارة في شريحة معالج رسومي”

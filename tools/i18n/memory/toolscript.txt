@@ -1992,3 +1992,331 @@ in: tools.js
 en: tonnes
 da: ton
 ar: طن
+
+en: The left half (54)
+da: Den venstre halvdel (54)
+ar: النصف الأيسر (54)
+
+en: All 108
+da: Alle 108
+ar: جميع الـ 108
+
+en: Every second one, like a chessboard (54)
+da: Hver anden, som et skakbræt (54)
+ar: واحد من كل اثنين، كرقعة الشطرنج (54)
+
+en: None
+da: Ingen
+ar: لا شيء
+in: tools.js
+
+en: mean by the exact formula
+da: middel efter den eksakte formel
+ar: المتوسط بالصيغة الدقيقة
+
+en: coolest point
+da: koldeste punkt
+ar: أبرد نقطة
+
+en: mean of the die
+da: chippens middel
+ar: متوسط الرقاقة
+
+en: hottest point
+da: varmeste punkt
+ar: أسخن نقطة
+
+en: Warming up after the power is switched on
+da: Opvarmning, efter at effekten er tændt
+ar: التسخّن بعد تشغيل القدرة
+
+en: exact series
+da: eksakt række
+ar: المتسلسلة الدقيقة
+
+en: finite elements
+da: finite elementer
+ar: العناصر المحدودة
+
+en: Row of the cut
+da: Snittets række
+ar: صفّ المقطع
+
+en: A cut through the die
+da: Et snit gennem chippen
+ar: مقطع عبر الرقاقة
+
+en: Switch the power on and watch
+da: Tænd for effekten og se med
+ar: شغّل القدرة وشاهد
+
+en: Time after the power is switched on
+da: Tid efter at effekten er tændt
+ar: الزمن بعد تشغيل القدرة
+
+en: line of the cut below
+da: linjen for snittet nedenfor
+ar: خط المقطع أدناه
+
+en: a multiprocessor that works
+da: en multiprocessor, der arbejder
+ar: معالج متعدد يعمل
+
+en: Temperature of the die
+da: Chippens temperatur
+ar: درجة حرارة الرقاقة
+
+en: The die in steady state
+da: Chippen i stationær tilstand
+ar: الرقاقة في الحالة المستقرة
+
+en: The rest is spread evenly over the die and stays on.
+da: Resten er fordelt jævnt over chippen og bliver ved med at være tændt.
+ar: الباقي موزّع بالتساوي على الرقاقة ويبقى مشغَّلًا.
+
+en: Press a block of the map to switch its multiprocessor on or off.
+da: Tryk på en blok på kortet for at tænde eller slukke dens multiprocessor.
+ar: اضغط على خانة في الخريطة لتشغيل معالجها المتعدد أو إطفائه.
+
+en: Multiprocessors that work
+da: Multiprocessorer, der arbejder
+ar: المعالجات المتعددة العاملة
+
+en: Patterns
+da: Mønstre
+ar: أنماط
+in: tools.js
+
+en: Your own choice on the map
+da: Dit eget valg på kortet
+ar: اختيارك الخاص على الخريطة
+
+en: Power of the die at full load
+da: Chippens effekt ved fuld last
+ar: قدرة الرقاقة عند الحمل الكامل
+
+en: Share of it released in the multiprocessors
+da: Andel af den, der afgives i multiprocessorerne
+ar: الحصة المتحرّرة منها في المعالجات المتعددة
+
+en: Thermal resistance from the die to the coolant
+da: Termisk modstand fra chippen til kølemidlet
+ar: المقاومة الحرارية من الرقاقة إلى وسيط التبريد
+
+en: Temperature of the coolant
+da: Kølemidlets temperatur
+ar: درجة حرارة وسيط التبريد
+
+en: Thickness of the die
+da: Chippens tykkelse
+ar: سماكة الرقاقة
+
+en: Thermal conductivity of silicon
+da: Siliciums varmeledningsevne
+ar: الموصلية الحرارية للسيليكون
+
+en: Map of the temperature of the die
+da: Kort over chippens temperatur
+ar: خريطة درجة حرارة الرقاقة
+
+en: The arrow keys choose a block, Enter switches its multiprocessor on or off.
+da: Piletasterne vælger en blok, Enter tænder eller slukker dens multiprocessor.
+ar: مفاتيح الأسهم تختار خانة، ومفتاح Enter يشغّل معالجها المتعدد أو يطفئه.
+
+en: heat released
+da: afgivet varme
+ar: الحرارة المتحرّرة
+
+en: {0} W per cm²
+da: {0} W pr. cm²
+ar: {0} W لكل cm²
+
+en: mean of the block
+da: blokkens middel
+ar: متوسط الخانة
+
+en: {0} °C
+da: =
+ar: =
+
+en: Column {0}, row {1}: {2}
+da: Kolonne {0}, række {1}: {2}
+ar: العمود {0}، الصف {1}: {2}
+
+en: the multiprocessor works
+da: multiprocessoren arbejder
+ar: المعالج المتعدد يعمل
+
+en: the multiprocessor is off
+da: multiprocessoren er slukket
+ar: المعالج المتعدد مطفأ
+
+en: steady state
+da: stationær tilstand
+ar: الحالة المستقرة
+
+en: {0} after the power is switched on, with the die at the temperature of the coolant before
+da: {0} efter at effekten er tændt, med chippen ved kølemidlets temperatur forinden
+ar: {0} بعد تشغيل القدرة، والرقاقة قبل ذلك عند درجة حرارة وسيط التبريد
+
+en: Mean temperature of every block in °C; bold: its multiprocessor works
+da: Middeltemperatur for hver blok i °C; fed: dens multiprocessor arbejder
+ar: متوسط درجة حرارة كل خانة بوحدة °C؛ بالخط العريض: معالجها المتعدد يعمل
+
+en: Row
+da: Række
+ar: الصف
+in: tools.js
+
+en: Column {0}
+da: Kolonne {0}
+ar: العمود {0}
+
+en: K per W
+da: K pr. W
+ar: K لكل W
+
+en: W per m and K
+da: W pr. m og K
+ar: W لكل m و K
+
+en: On the face of the die this is a heat transfer coefficient of {0} W per m² and K.
+da: På chippens flade svarer det til et varmeovergangstal på {0} W pr. m² og K.
+ar: على وجه الرقاقة يساوي ذلك معامل انتقال حرارة مقداره {0} W لكل m² و K.
+
+en: Hottest point
+da: Varmeste punkt
+ar: أسخن نقطة
+
+en: {0} K above the coolant
+da: {0} K over kølemidlet
+ar: {0} K فوق وسيط التبريد
+
+en: Mean of the die
+da: Chippens middel
+ar: متوسط الرقاقة
+
+en: the coolant plus power times resistance: {0} + {1} × {2}
+da: kølemidlet plus effekt gange modstand: {0} + {1} × {2}
+ar: وسيط التبريد زائد القدرة مضروبة في المقاومة: {0} + {1} × {2}
+
+en: Coolest point
+da: Koldeste punkt
+ar: أبرد نقطة
+
+en: {0} K below the hottest point
+da: {0} K under det varmeste punkt
+ar: {0} K تحت أسخن نقطة
+
+en: Power released now
+da: Effekt, der afgives nu
+ar: القدرة المتحرّرة الآن
+
+en: {0} W per cm² on average, {1} W per cm² at most
+da: {0} W pr. cm² i gennemsnit, højst {1} W pr. cm²
+ar: {0} W لكل cm² في المتوسط، و {1} W لكل cm² على الأكثر
+
+en: Spreading length
+da: Spredningslængde
+ar: طول الانتشار
+
+en: Time constant of the die
+da: Chippens tidskonstant
+ar: الثابت الزمني للرقاقة
+
+en: heat capacity over heat transfer coefficient, for the die alone
+da: varmekapacitet divideret med varmeovergangstal, for chippen alene
+ar: السعة الحرارية مقسومة على معامل انتقال الحرارة، للرقاقة وحدها
+
+en: below 0.001
+da: under 0.001
+ar: أقل من 0.001
+
+en: Temperature along the cut through row {0} in °C
+da: Temperatur langs snittet gennem række {0} i °C
+ar: درجة الحرارة على طول المقطع عبر الصف {0} بوحدة °C
+
+en: Place from the left edge (mm)
+da: Afstand fra venstre kant (mm)
+ar: الموضع من الحافة اليسرى (mm)
+
+en: Finite elements
+da: Finite elementer
+ar: العناصر المحدودة
+
+en: Exact series
+da: Eksakt række
+ar: المتسلسلة الدقيقة
+
+en: Difference (K)
+da: Forskel (K)
+ar: الفرق (K)
+
+en: is being computed
+da: beregnes
+ar: قيد الحساب
+
+en: Temperature of the die after the power is switched on, in °C
+da: Chippens temperatur, efter at effekten er tændt, i °C
+ar: درجة حرارة الرقاقة بعد تشغيل القدرة، بوحدة °C
+
+en: Time
+da: Tid
+ar: الزمن
+in: tools.js
+
+en: Mean by the exact formula
+da: Middel efter den eksakte formel
+ar: المتوسط بالصيغة الدقيقة
+
+en: {0} mm from the left edge
+da: {0} mm fra venstre kant
+ar: {0} mm من الحافة اليسرى
+
+en: Time after the power is switched on (ms)
+da: Tid efter at effekten er tændt (ms)
+ar: الزمن بعد تشغيل القدرة (ms)
+
+en: Time after the power is switched on (s)
+da: Tid efter at effekten er tændt (s)
+ar: الزمن بعد تشغيل القدرة (s)
+
+en: {0} after the power is switched on
+da: {0} efter at effekten er tændt
+ar: {0} بعد تشغيل القدرة
+
+en: Line chart: temperature along a cut through the die, finite elements and exact series
+da: Linjediagram: temperatur langs et snit gennem chippen, finite elementer og eksakt række
+ar: مخطط خطي: درجة الحرارة على طول مقطع عبر الرقاقة، العناصر المحدودة والمتسلسلة الدقيقة
+
+en: Line chart: hottest point, mean and coolest point of the die against the time after the power is switched on
+da: Linjediagram: chippens varmeste punkt, middel og koldeste punkt mod tiden, efter at effekten er tændt
+ar: مخطط خطي: أسخن نقطة والمتوسط وأبرد نقطة في الرقاقة مقابل الزمن بعد تشغيل القدرة
+
+en: temperature in steady state (°C)
+da: temperatur i stationær tilstand (°C)
+ar: درجة الحرارة في الحالة المستقرة (°C)
+
+en: A group of 12 in the middle
+da: En gruppe på 12 i midten
+ar: مجموعة من 12 في الوسط
+
+en: {0} of {1} multiprocessors work; die {2} mm square, {3} mm²
+da: {0} af {1} multiprocessorer arbejder; chip {2} mm i kvadrat, {3} mm²
+ar: يعمل {0} من {1} معالجًا متعددًا؛ الرقاقة مربّعة بضلع {2} mm، ومساحتها {3} mm²
+
+en: a difference of temperature inside the die fades over this length; a block is {0} mm wide and {1} mm high
+da: en temperaturforskel inde i chippen klinger af over denne længde; en blok er {0} mm bred og {1} mm høj
+ar: يتلاشى فرق في درجة الحرارة داخل الرقاقة على هذا الطول؛ وعرض الخانة {0} mm وارتفاعها {1} mm
+
+en: through the middle of row {0}, steady state; largest difference between the two {1} K
+da: gennem midten af række {0}, stationær tilstand; største forskel mellem de to {1} K
+ar: عبر منتصف الصف {0}، الحالة المستقرة؛ أكبر فرق بين الاثنين {1} K
+
+en: from the temperature of the coolant, {0} W switched on at once; {1} time steps of {2}
+da: fra kølemidlets temperatur, {0} W tændt på én gang; {1} tidsskridt på {2}
+ar: انطلاقًا من درجة حرارة وسيط التبريد، مع تشغيل {0} W دفعة واحدة؛ {1} خطوة زمنية مقدار كل منها {2}
+
+en: gpu-chip-heat-{0}-{1}-W.csv
+da: =
+ar: =

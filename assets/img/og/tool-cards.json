@@ -35,6 +35,7 @@
    "Plasma",
    "CO2 capture and use",
    "Energy systems and cost",
+   "Heat transfer",
    "Water"
   ],
   "charts": [
@@ -143,5 +144,12 @@
    "licence": "CC BY-NC 4.0",
    "entry": "Wind and solar power of each day in the e-methanol plant explorer"
   }
+ },
+ "tool-gpu-chip-heat.html": {
+  "picture": "tool-gpu-chip-heat.jpg",
+  "title": "Heat in a GPU chip",
+  "checked": "Checked against the exact series at 5,329 nodes and against the NAFEMS benchmarks T3 and T4",
+  "chart": "Temperature of the die",
+  "alt": "Temperature of the die: a chart of the tool “Heat in a GPU chip”"
  }
 }

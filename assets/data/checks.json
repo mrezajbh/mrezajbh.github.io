@@ -616,6 +616,113 @@
    "result": "within 0.0010%"
   }
  ],
+ "gpu-chip-heat": [
+  {
+   "id": "series",
+   "what": "Temperature field of the opening case, at all 5,329 nodes",
+   "against": "the exact solution for a plate with insulated edges, a double cosine series with 960 terms in each direction",
+   "value": 0.020341277750418385,
+   "limit": 0.05,
+   "result": "largest difference 0.020 K of a rise of 39.9 K; 0.005 K with twice as many cells in each direction",
+   "extra": {
+    "errors": [
+     0.07873479788781879,
+     0.020341277750418385,
+     0.005106443625265911
+    ],
+    "order": 1.994019522582128,
+    "nodes": 5329
+   }
+  },
+  {
+   "id": "hard",
+   "what": "A small hot group on a thin die: 12 multiprocessors in the middle, die of 0.1 mm, cooler of 0.02 K per W",
+   "against": "the same exact series, with 1,920 terms in each direction",
+   "value": 0.10874731997748999,
+   "limit": 0.3,
+   "result": "largest difference 0.11 K of a rise of 8.0 K; the spreading length there is 0.46 mm, little more than a cell of 0.40 mm",
+   "extra": {
+    "length": 0.00046342205385587767
+   }
+  },
+  {
+   "id": "uniform",
+   "what": "All 108 multiprocessors working: the power is even over the die",
+   "against": "the temperature that the equation then gives everywhere, the coolant plus power times resistance",
+   "value": 9.734435479913373e-13,
+   "limit": 1e-9,
+   "result": "largest difference 9.7 · 10^-13 K"
+  },
+  {
+   "id": "warming",
+   "what": "Warming of the opening case after the power is switched on, with the time step of the page",
+   "against": "the exact series in time, after 0.5, 1, 2 and 4 time constants",
+   "value": 0.08194343646527358,
+   "limit": 0.2,
+   "result": "largest difference 0.082 K; the time steps are backward Euler, one hundredth of the time constant each",
+   "extra": {
+    "times": [
+     0.07626239984743499,
+     0.08194343646527358,
+     0.058138144090555954,
+     0.03033108435885623
+    ]
+   }
+  },
+  {
+   "id": "balance",
+   "what": "Mean temperature of the die",
+   "against": "the coolant plus the power released times the resistance, in 300 random dies with random multiprocessors working",
+   "value": 3.375077994860476e-14,
+   "limit": 1e-10,
+   "result": "largest difference 3.4 · 10^-14 of the rise: all the heat released reaches the coolant"
+  },
+  {
+   "id": "bounds",
+   "what": "Hottest and coolest point",
+   "against": "the range that the power map allows: from a die that releases everywhere what its weakest block releases to a die that releases everywhere what its strongest block releases; the same random dies",
+   "value": 0,
+   "limit": 1e-9,
+   "result": "never outside this range"
+  },
+  {
+   "id": "t4",
+   "what": "The finite elements of this page on NAFEMS benchmark T4: steady conduction in a plate with exchange at two edges",
+   "against": "the target of the benchmark, 18.25 °C at the point (0.6 m, 0.2 m)",
+   "href": "https://doc.comsol.com/6.4/doc/com.comsol.help.models.mph.heat_convection_2d/heat_convection_2d.html",
+   "value": 0.017643754807203038,
+   "limit": 0.05,
+   "result": "18.27 °C with 30 × 50 cells, 18.26 °C with 60 × 100 cells",
+   "extra": {
+    "t4": [
+     18.267643754807203,
+     18.257221189645627
+    ]
+   }
+  },
+  {
+   "id": "t3",
+   "what": "The time steps of this page on NAFEMS benchmark T3: a bar whose end follows a sine in time",
+   "against": "the target of the benchmark, 36.60 °C at 0.08 m after 32 s",
+   "href": "https://docs.software.vt.edu/abaqusv2025/English/SIMACAEBMKRefMap/simabmk-c-t3.htm",
+   "value": 0.07144478659822084,
+   "limit": 0.1,
+   "result": "36.53 °C with 40 cells and steps of 1/16 s; separation of variables gives 36.60 °C",
+   "extra": {
+    "t3": 36.52855521340178,
+    "exact": 36.60311588764528
+   }
+  },
+  {
+   "id": "python",
+   "what": "The version in the browser",
+   "against": "my Python code of the same model (numpy 2.5.5, SciPy): the opening case, its warming, the hard case and both benchmarks",
+   "href": "assets/code/gpu-chip-heat-fem.py",
+   "value": 8.881784197001252e-13,
+   "limit": 1e-8,
+   "result": "largest difference 8.9 · 10^-13 K"
+  }
+ ],
  "methanol-limit": [
   {
    "id": "cantera",

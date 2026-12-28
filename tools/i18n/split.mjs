@@ -113,7 +113,7 @@ export function isolate(s) {
   for (const m of s.matchAll(RUN)) { letters(s.slice(at, m.index)); if (/[،؛؟]/.test(s[m.index - 1] || "")) last = "r"; out += s.slice(at, m.index) + parts(m[0]); at = m.index + m[0].length; }
   return (out + s.slice(at)).replace(/([،؛])(?= ?(?:<\d+>)*[\dA-Za-zΑ-ω{\u2068])/g, "$1" + RLM);
   function parts(run) {                                          // a run without Arabic letters: cut at the marks between sentences and entries
-    return run.split(/((?:\. |, (?!\d)| \((?=[^)]*$)|: | – | ← | · (?!10[⁻⁺⁰-⁹]))+)/).map((x, i) => { if (i % 2) return x.replace(" · ", " · " + RLM); const r = one(x); letters(x); return r; }).join("");
+    return run.split(/((?:\. |, (?!\d)| \((?=[^)]*$)|: | – | ← | · (?!10(?:[⁻⁺⁰-⁹]|<\d+>[−+-]?\d)))+)/).map((x, i) => { if (i % 2) return x.replace(" · ", " · " + RLM); const r = one(x); letters(x); return r; }).join("");
   }
   function one(x) {
     let head = new RegExp(`^(?:\\s|\\((?=[^)]*$)|<\\d+>(?=\\s))*`).exec(x)[0], t = x.slice(head.length), rest = "";
