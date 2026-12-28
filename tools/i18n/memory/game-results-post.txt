@@ -7,8 +7,8 @@ da: Hvornår betaler det sig at begynde tidligt? I 70 spil opfyldte planer tilpa
 ar: متى يجدي البدء مبكرًا؟ في 70 جولة من اللعبة، حققت الخطط المصمّمة لكل عالم منذ عام 1850 الأهداف الأربعة في 13 عالمًا من أصل 14.
 
 en: For plans starting in 2020, tailoring the orders to each world reduced national net emissions over 2020–49 in every world compared with fixed orders. The median increase in the annual energy bill was €247.80 per person.
-da: For planer med start i 2020 gav ordrer tilpasset den enkelte verden lavere nationale nettoudledninger i 2020–49 end faste ordrer i alle verdener. Medianen af stigningen i den årlige energiregning var 247,80 € pr. person.
-ar: بالنسبة إلى الخطط التي بدأت عام 2020، أدّى تكييف الأوامر مع كل عالم إلى خفض صافي الانبعاثات الوطنية خلال الفترة 2020–2049 في جميع العوالم مقارنةً بالأوامر الثابتة. وبلغ وسيط الزيادة في فاتورة الطاقة السنوية 247.80 يورو للفرد.
+da: For planer med start i 2020 gav ordrer tilpasset den enkelte verden lavere nationale nettoudledninger i 2020–49 end faste ordrer i alle verdener. Medianen af stigningen i den årlige energiregning var 247.80 € pr. person.
+ar: بالنسبة إلى الخطط التي بدأت عام 2020، أدّى تكييف الأوامر مع كل عالم إلى خفض صافي الانبعاثات الوطنية خلال الفترة 2020–49 في جميع العوالم مقارنةً بالأوامر الثابتة. وبلغ وسيط الزيادة في فاتورة الطاقة السنوية 247.80 يورو للفرد.
 
 en: The working paper includes every run, the maps and the code to replay the scenarios. These are game outcomes, not forecasts for Denmark. The paper has not been peer reviewed.
 da: Arbejdspapiret indeholder alle spil, kortene og koden til at gentage scenarierne. Resultaterne gælder spillet og er ikke prognoser for Danmark. Arbejdspapiret er ikke fagfællebedømt.
