@@ -3,19 +3,25 @@ import { replay } from "./code.js";
 import { enter, world, N } from "./engine.js";
 import { lifeCycle } from "./lifecycle.js";
 
+import { impactMarkup } from "./impact-view.js";
+import { mountScenarios } from "./scenario-view.js";
+
 const words = {
   title: ["Sustainability", "Bæredygtighed", "الاستدامة"],
-  open: ["Explore the inventory", "Se opgørelsen", "استعرض الجرد"],
+  open: ["Compare scenarios and impacts", "Sammenlign scenarier og påvirkninger", "قارن السيناريوهات والآثار"],
   period: ["Period", "Periode", "الفترة"],
+  delta: ["Selected plan minus your game for this period", "Valgt plan minus dit spil i perioden", "الخطة المختارة ناقص نتيجتك في هذه الفترة"],
+  points: ["percentage points", "procentpoint", "نقطة مئوية"],
+  intensity: ["Electricity intensity · NREL", "Elintensitet · NREL", "كثافة الانبعاثات الكهربائية · NREL"],
   scope: [
-    "This partial life-cycle inventory covers the whole simulated country. The balance includes fuel use, selected imports and land measures. A negative balance does not establish a negative product footprint.",
-    "Denne delvise livscyklusopgørelse dækker hele det simulerede land. Balancen omfatter brændsler, udvalgt import og arealtiltag. En negativ balance betyder ikke nødvendigvis, at et produkt har et negativt klimaaftryk.",
-    "يشمل هذا الجرد الجزئي لدورة الحياة كامل البلد في المحاكاة. يشمل الرصيد الوقود وبعض الواردات وتدابير استخدام الأراضي. لا يعني الرصيد السالب أن البصمة الكربونية لمنتج ما سالبة."
+    "See how your choices affected emissions, energy access and costs. Explore published plans in all 14 worlds. Life-cycle comparisons use research data and have no effect on your score.",
+    "Se, hvordan dine valg påvirkede udledning, energiforsyning og omkostninger. Udforsk offentliggjorte planer i alle 14 verdener. Livscyklussammenligninger bygger på forskning og påvirker ikke dine point.",
+    "اكتشف أثر اختياراتك على الانبعاثات وتوفر الطاقة والتكلفة. استعرض الخطط المنشورة في العوالم الأربعة عشر. تستند مقارنات دورة الحياة إلى بيانات بحثية ولا تغيّر نتيجتك."
   ],
   missing: [
-    "Extraction, transport, equipment production and disposal lack a separate assessment. Water use, toxicity and biodiversity remain unknown. The game assigns no score here.",
-    "Udvinding, transport, fremstilling af udstyr og bortskaffelse er ikke vurderet særskilt. Vandforbrug, toksicitet og biodiversitet er ukendte. Spillet giver ingen point her.",
-    "لم يُقيّم الاستخراج والنقل وتصنيع المعدات والتخلص منها بصورة منفصلة. لا تتوفر نتائج لاستهلاك المياه أو السمية أو التنوع الحيوي. لا يمنح اللعب نقاطًا على هذا الجرد."
+    "The national balance covers the game’s emissions and removals. A complete countrywide life-cycle assessment would also need supply chains, equipment disposal, impacts on biodiversity, long-term storage and a way to divide impacts among products. Missing impacts remain unknown.",
+    "Landets balance viser spillets udledninger og optag. En fuld livscyklusvurdering af landet kræver også viden om forsyningskæder, bortskaffelse af udstyr, biodiversitet, langtidslagring og fordeling mellem produkter. Manglende påvirkninger er ukendte.",
+    "يعرض الرصيد الوطني انبعاثات اللعبة وما أزيل منها. يتطلب التقييم الوطني الكامل لدورة الحياة بيانات سلاسل التوريد والتخلص من المعدات والتنوع الحيوي والتخزين الطويل الأجل وتوزيع الآثار بين المنتجات. تظل الآثار الناقصة مجهولة."
   ],
   failed: ["The replay could not be verified.", "Gengivelsen kunne ikke bekræftes.", "تعذّر التحقق من إعادة اللعب."],
   net: ["Net emissions", "Nettoudledning", "صافي الانبعاثات"],
@@ -24,9 +30,9 @@ const words = {
   outcomes: ["Costs and access to energy", "Omkostninger og adgang til energi", "التكاليف والحصول على الطاقة"],
   activity: ["Physical flows", "Fysiske strømme", "التدفقات المادية"],
   note: [
-    "Totals cover the selected years. Fuel use includes power generation. Methane and nitrous oxide already count in net emissions. Do not add these flows to the balance. A dash means no demand.",
-    "Tallene dækker de valgte år. Brændsler omfatter elproduktion. Metan og lattergas indgår allerede i nettoudledningen. Læg ikke strømmene til balancen. En streg betyder intet behov.",
-    "تغطي المجاميع السنوات المحددة. يشمل الوقود توليد الكهرباء. يحتسب صافي الانبعاثات الميثان وأكسيد النيتروز بالفعل. لا تُضف هذه التدفقات إلى الرصيد. تعني الشرطة عدم وجود طلب."
+    "Totals cover the selected years. Fuel use includes power generation. Methane and nitrous oxide already count in net emissions. Do not add these flows to the balance. A dash in the service indicators means there was no demand.",
+    "Tallene dækker de valgte år. Brændsler omfatter elproduktion. Metan og lattergas indgår allerede i nettoudledningen. Læg ikke strømmene til balancen. En streg ved forsyning betyder, at der ikke var noget behov.",
+    "تغطي المجاميع السنوات المحددة. يشمل الوقود توليد الكهرباء. يحتسب صافي الانبعاثات الميثان وأكسيد النيتروز بالفعل. لا تُضف هذه التدفقات إلى الرصيد. تعني الشرطة في مؤشرات تلبية الاحتياجات عدم وجود طلب."
   ],
   fuel: ["Fuels", "Brændsler", "الوقود"],
   imports: ["Imported power and fertiliser", "Importeret el og gødning", "الكهرباء والأسمدة المستوردة"],
@@ -53,22 +59,23 @@ const words = {
 const language = lang => ({da:1, ar:2})[lang.split("-")[0]] || 0;
 
 // The engine installs a world's tables globally. Restore them even if decoding fails.
-export function inventoryPeriods(text, final) {
+export function inventoryPeriods(text, final, expectedWorld = final?.world) {
   const before = world(), states = [];
   try {
     const end = replay(text, s => states.push(s));
-    if (end.t !== N || final.t !== N || end.world !== final.world ||
+    if (end.t !== N || end.world !== expectedWorld) return [];
+    if (final && (final.t !== N || end.world !== final.world ||
         end.deg !== final.deg || end.wel !== final.wel || end.paid !== final.paid ||
         end.built.length !== final.built.length || end.built.some((v, i) => v !== final.built[i]) ||
         end.co2.length !== final.co2.length ||
-        end.co2.some((v, i) => v !== final.co2[i])) return [];
+        end.co2.some((v, i) => v !== final.co2[i]))) return [];
     return [lifeCycle(states), ...states.map((s, i) => lifeCycle(s, states[i-1]))];
   } finally {
     if (world() !== before) enter(before);
   }
 }
 
-export function inventoryMarkup(report, lang) {
+export function inventoryMarkup(report, lang, own = report) {
   const i = language(lang), label = k => words[k][i];
   const format = new Intl.NumberFormat(["en", "da", "ar"][i], {maximumSignificantDigits: 4});
   const number = (value, unit) => {
@@ -78,15 +85,27 @@ export function inventoryMarkup(report, lang) {
   };
   const table = (key, rows) => '<table style="width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums">' +
     '<caption style="text-align:start;font-weight:650;padding:1.15em 0 .45em;color:var(--ink)">' + label(key) + '</caption><tbody>' +
-    rows.map(({key, value, unit}) =>
+    rows.map(({key, value, unit, signed}) =>
       '<tr style="border-top:1px solid var(--line);font-weight:' + (key === "net" ? 700 : 400) +
       '"><th scope="row" style="text-align:start;font-weight:inherit;padding:.36em 0;overflow-wrap:anywhere">' +
-      label(key) + '</th><td style="text-align:end;padding-inline-start:.6em;white-space:nowrap"><bdi dir="ltr">' +
-      number(value, unit) + '</bdi></td></tr>').join("") + '</tbody></table>';
-  return table("sources", [...report.rows,
+      label(key) + '</th><td style="text-align:end;padding-inline-start:.6em;overflow-wrap:anywhere"><bdi dir="ltr">' +
+      (signed && value > 0 ? "+" : "") + number(value, unit) + '</bdi></td></tr>').join("") + '</tbody></table>';
+  // Match the time interval and units. Percentages differ in percentage points.
+  const difference = (key, selected, base, unit) => ({
+    key, signed:true, unit, value:selected == null || base == null ? null : selected - base
+  });
+  const delta = own !== report && own.start === report.start && own.end === report.end
+    ? table("delta", [
+      difference("net", report.net, own.net, "Mt CO₂e"),
+      ...report.sustainability.map(r => difference(r.key, r.value,
+        own.sustainability.find(x => x.key === r.key).value, r.unit === "%" ? label("points") : r.unit)),
+      difference("intensity", report.power?.nrel.impacts[0].intensity, own.power?.nrel.impacts[0].intensity, "g CO₂e/kWh")
+    ]) : "";
+  return delta + table("sources", [...report.rows,
     {key:"net", value:report.net, unit:"Mt CO₂e"},
     {key:"per", value:report.perPerson, unit:"t CO₂e"}]) +
-    table("outcomes", report.sustainability) + table("activity", report.flows) +
+    table("outcomes", report.sustainability) +
+    impactMarkup(report, i, number) + table("activity", report.flows) +
     '<p class="g-hint">' + label("note") + '</p><p class="g-hint">' + label("missing") + '</p>';
 }
 
@@ -97,8 +116,8 @@ export function mountInventory(anchor, text, final) {
   section.className = "g-af";
   section.innerHTML = '<h3>' + label("title") + '</h3><p>' + label("scope") +
     '</p><details><summary style="cursor:pointer;padding:.75em 0;font-weight:600">' + label("open") +
-    '</summary><label>' + label("period") +
-    ' <select dir="ltr" style="font:inherit;padding:.45em"></select></label><div></div></details>';
+    '</summary><div class="g-scenarios"></div><label>' + label("period") +
+    ' <select data-period class="g-period" dir="ltr" style="font:inherit;padding:.45em"></select></label><div class="g-inventory"></div></details>';
   const details = section.querySelector("details"), select = section.querySelector("select");
   details.addEventListener("toggle", () => {
     if (!details.open || select.options.length) return;
@@ -113,9 +132,19 @@ export function mountInventory(anchor, text, final) {
       option.textContent = start + "–" + (end - 1);
       select.append(option);
     }
-    const show = () => { details.querySelector("div").innerHTML = inventoryMarkup(reports[select.selectedIndex], lang); };
+    const own = reports;
+    const show = () => {
+      const box = details.querySelector(".g-inventory"), index = select.selectedIndex;
+      const expanded = Array.from(box.querySelectorAll("details"), d => d.open);
+      box.innerHTML = inventoryMarkup(reports[index], lang, own[index]);
+      box.querySelectorAll("details").forEach((d, j) => { if (expanded[j]) d.open = true; });
+    };
     select.addEventListener("change", show);
     show();
+    mountScenarios(details.querySelector(".g-scenarios"), reports, inventoryPeriods, updated => {
+      reports = updated;
+      show();
+    }, lang);
   });
   anchor.before(section);
 }

@@ -1,7 +1,9 @@
-// Review draft, English. A partial national life-cycle inventory of the game.
-// No replay, world selection, new impact factors, or changes to the game here.
-import { A, KINDS, N, YEAR } from "./engine.js";
+// The national inventory and the independent reference cases have overlapping
+// boundaries. Keep them separate, including in the data returned to the view.
+import { A, KINDS, N, YEAR, result } from "./engine.js";
 import { G } from "./data.js";
+import { powerLCA } from "./power-lca.js";
+import { fuelLCA, fossilLCA } from "./fuel-lca.js";
 
 const sum = (items, read) => items.reduce((total, item) => total + read(item), 0);
 const duration = YEAR(1) - YEAR(0);
@@ -94,11 +96,14 @@ export function lifeCycle(input, previous = null) {
       "Total game spending divided by person-years. The bill includes infrastructure and growth costs.")
   ];
   const gaps = [
-    "Fuel extraction, refining and transport have no separate life-cycle inventory.",
-    "Equipment materials, manufacturing, construction, maintenance, dismantling and recycling lack impact factors.",
+    "The game does not trace the actual supply chains for fuels or equipment.",
+    "Construction, maintenance, decommissioning and recycling are not inventoried for individual facilities.",
     "No product-level allocation, complete downstream use and disposal model, or checks on storage beyond this period.",
-    "Water use, biodiversity and toxicity are unquantified. Missing burdens remain unknown."
+    "Power benchmarks cannot establish national water use, biodiversity loss or toxicity."
   ];
-  return {start, end, years, millionPersonYears, net, annualNet: net / years,
-    perPerson: net / millionPersonYears, rows, flows, generators, sustainability, gaps};
+  const last = states[states.length-1];
+  const outcome = from === 0 && last.t === N ? {goals:result(last).marks, warming:last.deg} : {};
+  return {start, end, years, world:first.world, ...outcome, millionPersonYears, net, annualNet: net / years,
+    perPerson: net / millionPersonYears, rows, flows, generators, sustainability, gaps,
+    power:powerLCA(states), products:fuelLCA({flows}), fossil:fossilLCA({flows})};
 }

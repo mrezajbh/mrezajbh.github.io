@@ -165,8 +165,34 @@ test("each language has readable rows, distinguishes no demand and keeps a small
   for (const [lang, heading] of [["en","Greenhouse gas balance"],["da-DK","Drivhusgasbalance"],["ar","رصيد غازات الدفيئة"]]) {
     const html = inventoryMarkup(report,lang);
     assert.ok(html.includes(heading));
-    assert.equal((html.match(/scope="row"/g)||[]).length,23);
+    const [main, after] = html.split('<section class="g-impact"');
+    const [references, flows] = after.split("</section>");
+    const count = part => (part.match(/scope="row"/g)||[]).length;
+    assert.equal(count(main),11);
+    assert.equal(count(flows),12);
+    assert.equal(count(references),93);
+    assert.equal((references.match(/<details/g)||[]).length,7);
+    for (const source of ["80580.pdf", "10.1016/j.dib.2019.01.032", "LCA_0708_correction.pdf", "10.2760/014585", "10.1016/j.rser.2025.116219"]) {
+      assert.ok(references.includes(source));
+    }
+    assert.ok(references.includes("&lt;5") && references.includes("g CO₂e/MJ"));
     assert.ok(html.includes("—") && html.includes("&lt;"));
     assert.doesNotMatch(html,/undefined|NaN|Infinity/);
   }
+});
+
+test("the selected plan is compared with the same period in the original game", () => {
+  const own = lifeCycle(end), other = structuredClone(own);
+  other.net += 4;
+  other.sustainability[0].value = 9;
+  own.sustainability[0].value = 3;
+  other.power.nrel.impacts[0].intensity = null;
+  const html = inventoryMarkup(other, "en", own);
+  const delta = html.split("</table>")[0];
+  assert.match(delta, /Selected plan minus your game/);
+  assert.ok(delta.includes("+4 Mt CO₂e"));
+  assert.ok(delta.includes("+6 percentage points"));
+  assert.ok(delta.includes("—"));
+  assert.doesNotMatch(inventoryMarkup(other, "en", lifeCycle(states[0])), /Selected plan minus/);
+  assert.doesNotMatch(inventoryMarkup(own, "en", own), /Selected plan minus/);
 });
