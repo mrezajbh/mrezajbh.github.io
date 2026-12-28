@@ -5,6 +5,7 @@ import {hide,notes,show} from "./strips.js";
 const q=(s,e=document)=>e.querySelector(s),all=(s,e=document)=>[...e.querySelectorAll(s)],get=u=>fetch(u).then(r=>{if(!r.ok)throw new Error(u);return r.json()});
 const n=x=>x.toLocaleString("en-US"),f1=(x,k=1)=>x.toFixed(k).replace("-","−"),mt=x=>Math.abs(x)<.05?"0":f1(x);
 let lessons=null;const data=()=>lessons=lessons||get("assets/data/game-lessons.json");
+const LANG=document.documentElement.lang||"en";   // the date of the visitors' games is written as the language of the page writes it
 
 notes();
 for(const f of all(".gl-p")){
@@ -21,7 +22,7 @@ data().then(J=>{const c=q("#gl-c");if(c)columns(c,{x:Array.from({length:20},(_,t
 const GOAL=["All 13 towns reach the life of today","A living standard like the real Danes","No greenhouse gas left over in the 2040s","Less than 1.5 °C"];
 get("assets/data/game-players.json").then(P=>{
   const v=q("#gl-v");q("#gl-n").textContent=n(P.games);if(!P.games)return;
-  const top=Math.max(...P.warm.n),day=new Date(P.made+"T12:00:00Z").toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric",timeZone:"UTC"}),first=Object.entries(P.first).map(([y,c])=>`${n(c)} from ${y}`).join(", ");
+  const top=Math.max(...P.warm.n),day=new Date(P.made+"T12:00:00Z").toLocaleDateString(LANG==="en"?"en-GB":LANG+"-u-nu-latn",{day:"numeric",month:"long",year:"numeric",timeZone:"UTC"}),first=Object.entries(P.first).map(([y,c])=>`${n(c)} from ${y}`).reduce((a,b)=>`${a}, ${b}`);
   const last=P.warm.n.reduce((m,c,i)=>c?i:m,0),bins=P.warm.n.slice(0,Math.max(last+1,10));
   v.innerHTML=`<p>${n(P.games)} saved game${P.games>1?"s":""} until ${day} (${first}). Each one was played again from its text.</p>
 <div class="gl-two"><div><h3>Goals reached</h3><ul class="gl-g">${GOAL.map((g,i)=>`<li><span>${g}</span><b>${n(P.goals[i])} of ${n(P.games)}</b></li>`).join("")}<li><span>All four goals</span><b>${n(P.goals[4])} of ${n(P.games)}</b></li></ul></div>

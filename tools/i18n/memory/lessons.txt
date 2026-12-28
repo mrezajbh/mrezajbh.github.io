@@ -1,0 +1,1240 @@
+en: What the games teach: strategies for a green Denmark · Mohammadreza Jahanbakhsh
+da: Hvad spillene lærer os: strategier for et grønt Danmark · Mohammadreza Jahanbakhsh
+ar: ماذا تعلّمنا الألعاب: استراتيجيات لدنمارك خضراء · Mohammadreza Jahanbakhsh
+
+en: Which strategies keep Denmark rich and make it green? Computer players have played <1>Mill to Molecule</1> more than six million times, and the games that visitors save are read once a day. All of this is true in the rules of the game. It is not a forecast.
+da: Hvilke strategier holder Danmark rigt og gør det grønt? Computerspillere har spillet <1>Mill to Molecule</1> mere end seks millioner gange, og de spil, som besøgende gemmer, læses én gang om dagen. Alt dette er sandt inden for spillets regler. Det er ikke en prognose.
+ar: أي الاستراتيجيات تُبقي الدنمارك غنية وتجعلها خضراء؟ لعب لاعبون حاسوبيون <1>Mill to Molecule</1> أكثر من ستة ملايين مرة، والألعاب التي يحفظها الزوّار تُقرأ مرة في اليوم. كل هذا صحيح ضمن قواعد اللعبة. وليس تنبؤًا.
+
+en: of warming if the whole world had lived so. With the choices of the real Denmark: 3.44 °C.
+da: opvarmning, hvis hele verden havde levet sådan. Med det virkelige Danmarks valg: 3.44 °C.
+ar: من الاحترار لو عاش العالم كله هكذا. وبخيارات الدنمارك الحقيقية: 3.44 °C.
+
+en: By chance
+da: Ved tilfældighed
+ar: بالمصادفة
+
+en: random games reached all four goals. 30 brought all 13 towns to modern life.
+da: tilfældige spil nåede alle fire mål. 30 bragte alle 13 byer til moderne liv.
+ar: لعبة عشوائية بلغت الأهداف الأربعة كلها. و30 أوصلت البلدات الـ 13 كلها إلى الحياة الحديثة.
+
+en: The model explains
+da: Modellen forklarer
+ar: النموذج يفسّر
+
+en: of the differences in warming, in 4,357 games it had not seen.
+da: af forskellene i opvarmning, i 4,357 spil, som den ikke havde set.
+ar: من الفروق في الاحترار، في 4,357 لعبة لم يكن قد رآها.
+
+en: Games of visitors
+da: Besøgendes spil
+ar: ألعاب الزوّار
+
+en: saved so far. <1>Add yours</1>
+da: gemt indtil nu. <1>Tilføj dit</1>
+ar: محفوظة حتى الآن. <1>أضف لعبتك</1>
+
+en: In short
+da: Kort sagt
+ar: باختصار
+
+en: What the best games do
+da: Hvad de bedste spil gør
+ar: ما تفعله أفضل الألعاب
+
+en: Which choices decide
+da: Hvilke valg afgør det
+ar: أي الخيارات تحسم
+
+en: What if it did not exist?
+da: Hvad hvis det ikke fandtes?
+ar: ماذا لو لم يكن موجودًا؟
+
+en: Only one thing changed
+da: Kun én ting ændret
+ar: تغيير شيء واحد فقط
+
+en: From 2020
+da: Fra 2020
+ar: من 2020
+
+en: One plan for ten worlds
+da: Én plan for ti verdener
+ar: خطة واحدة لعشرة عوالم
+
+en: Knowing the weather before
+da: At kende vejret på forhånd
+ar: معرفة الطقس مسبقًا
+
+en: Games of the visitors
+da: De besøgendes spil
+ar: ألعاب الزوّار
+
+en: <1>Not one thing, but many.</1> With only one field changed after 2020 the most comes from farms: 0.32 °C of warming avoided. Then comes taking CO2 out with 0.19 °C. All fields together avoid 0.91 °C.
+da: <1>Ikke én ting, men mange.</1> Når kun ét område ændres efter 2020, kommer det meste fra landbruget: 0.32 °C opvarmning undgået. Derefter kommer fjernelse af CO2 med 0.19 °C. Alle områder tilsammen undgår 0.91 °C.
+ar: <1>ليس شيئًا واحدًا، بل أشياء كثيرة.</1> حين يتغيّر مجال واحد فقط بعد 2020 يأتي أكثر الأثر من المزارع: 0.32 °C من الاحترار يُتجنَّب. ثم تأتي إزالة CO2 بـ 0.19 °C. والمجالات كلها معًا تتجنّب 0.91 °C.
+
+en: <1>Fewer animals are the hardest to replace.</1> Without them the best game from 2020 ends 0.15 °C warmer. Then come electric cars and lorries (0.15 °C), CO2 storage (0.13 °C) and Power-to-X (0.11 °C).
+da: <1>Færre husdyr er det sværeste at erstatte.</1> Uden dem ender det bedste spil fra 2020 0.15 °C varmere. Derefter kommer elbiler og ellastbiler (0.15 °C), CO2-lagring (0.13 °C) og Power-to-X (0.11 °C).
+ar: <1>تقليل الحيوانات هو الأصعب تعويضًا.</1> من دونه تنتهي أفضل لعبة من 2020 أدفأ بـ 0.15 °C. ثم تأتي السيارات والشاحنات الكهربائية (0.15 °C) وتخزين CO2 (0.13 °C) و Power-to-X (0.11 °C).
+
+en: <1>Much can be replaced.</1> Without new insulation, solar cells, batteries, biogas, reactors, cables to the neighbours, sun and earth heat in the pipes or solid oxide electrolysers the best game from 2020 ends as well as with them. One by one, not all together.
+da: <1>Meget kan erstattes.</1> Uden ny isolering, solceller, batterier, biogas, reaktorer, kabler til nabolandene, sol- og jordvarme i rørene eller fastoxid-elektrolysører ender det bedste spil fra 2020 lige så godt som med dem. Én ad gangen, ikke alle på én gang.
+ar: <1>كثير يمكن تعويضه.</1> من دون عزل جديد أو خلايا شمسية أو بطاريات أو غاز حيوي أو مفاعلات أو كابلات إلى الجيران أو حرارة الشمس والأرض في الأنابيب أو محلّلات الأكسيد الصلب الكهربائية تنتهي أفضل لعبة من 2020 بالجودة نفسها التي تنتهي بها معها. واحدًا واحدًا، لا كلها معًا.
+
+en: <1>Nobody has to know the future to begin.</1> One plan from 2020 on is good in ten very different worlds. In no world does it end more than 0.04 °C warmer than the best plan made for that world alone. Only a <2>speed limit</2> for wind and sun breaks it.
+da: <1>Ingen behøver at kende fremtiden for at begynde.</1> Én plan fra 2020 og frem er god i ti meget forskellige verdener. I ingen verden ender den mere end 0.04 °C varmere end den bedste plan, der er lavet for den verden alene. Kun en <2>hastighedsgrænse</2> for vind og sol bryder den.
+ar: <1>لا أحد يحتاج إلى معرفة المستقبل ليبدأ.</1> خطة واحدة من 2020 فصاعدًا جيدة في عشرة عوالم مختلفة جدًا. وفي أي عالم لا تنتهي أدفأ بأكثر من 0.04 °C من أفضل خطة وُضعت لذلك العالم وحده. ولا يكسرها إلا <2>حدّ للسرعة</2> على الرياح والشمس.
+
+en: <1>Time counts.</1> With the same rules the best game that starts in 1850 ends at 1.03 °C, the best that starts in 2020 at 2.53 °C.
+da: <1>Tiden tæller.</1> Med de samme regler ender det bedste spil, der begynder i 1850, på 1.03 °C, og det bedste, der begynder i 2020, på 2.53 °C.
+ar: <1>الوقت له وزنه.</1> بالقواعد نفسها تنتهي أفضل لعبة تبدأ في 1850 عند 1.03 °C، وأفضل لعبة تبدأ في 2020 عند 2.53 °C.
+
+en: Chance does not build a good country
+da: Tilfældighed bygger ikke et godt land
+ar: المصادفة لا تبني بلدًا جيدًا
+
+en: Every square holds the games that ended with this living standard and this warming. Low warming alone is no success: most random games stay poor, and the poor burn little.
+da: Hvert kvadrat rummer de spil, der endte med denne levestandard og denne opvarmning. Lav opvarmning alene er ingen succes: de fleste tilfældige spil forbliver fattige, og de fattige brænder lidt af.
+ar: كل مربع يضم الألعاب التي انتهت بهذا المستوى من المعيشة وهذا الاحترار. والاحترار المنخفض وحده ليس نجاحًا: معظم الألعاب العشوائية تبقى فقيرة، والفقراء يحرقون القليل.
+
+en: <1>Played by chance.</1> 58,978 games
+da: <1>Spillet ved tilfældighed.</1> 58,978 spil
+ar: <1>لُعبت بالمصادفة.</1> 58,978 لعبة
+
+en: goal
+da: mål
+ar: الهدف
+
+en: the real Denmark
+da: det virkelige Danmark
+ar: الدنمارك الحقيقية
+
+en: Living standard, % of the real Danes
+da: Levestandard, % af de virkelige danskeres
+ar: مستوى المعيشة، % من مستوى الدنماركيين الحقيقيين
+
+en: Warming, °C
+da: Opvarmning, °C
+ar: الاحترار، °C
+
+en: <1>All games.</1> 173,779 games, two of three by players that learn from their own games
+da: <1>Alle spil.</1> 173,779 spil, to af tre af spillere, der lærer af deres egne spil
+ar: <1>كل الألعاب.</1> 173,779 لعبة، اثنتان من كل ثلاث للاعبين يتعلمون من ألعابهم هم
+
+en: best game
+da: bedste spil
+ar: أفضل لعبة
+
+en: 1 to 9 games
+da: 1 til 9 spil
+ar: من 1 إلى 9 ألعاب
+
+en: 10 to 99
+da: 10 til 99
+ar: من 10 إلى 99
+
+en: 1,000 or more
+da: 1,000 eller flere
+ar: 1,000 أو أكثر
+
+en: The squares at the edge also hold the games beyond it.
+da: Kvadraterne ved kanten rummer også spillene uden for den.
+ar: المربعات عند الحافة تضم أيضًا الألعاب التي تقع خارجها.
+
+en: What the best games do, and when
+da: Hvad de bedste spil gør, og hvornår
+ar: ما تفعله أفضل الألعاب، ومتى
+
+en: The first decade in which a choice covers half of the need, or half of what is possible
+da: Det første årti, hvor et valg dækker halvdelen af behovet eller halvdelen af det mulige
+ar: أول عقد يغطي فيه خيارٌ نصف الحاجة، أو نصف الممكن
+
+en: Choice
+da: Valg
+ar: الخيار
+
+en: Best games
+da: Bedste spil
+ar: أفضل الألعاب
+
+en: The real Denmark
+da: Det virkelige Danmark
+ar: الدنمارك الحقيقية
+
+en: Electric motors
+da: Elmotorer
+ar: المحركات الكهربائية
+
+en: District heating
+da: Fjernvarme
+ar: تدفئة المناطق
+
+en: Electric trains
+da: Eltog
+ar: القطارات الكهربائية
+
+en: Heat pumps
+da: Varmepumper
+ar: المضخات الحرارية
+
+en: not yet
+da: endnu ikke
+ar: ليس بعد
+
+en: Reactors
+da: Reaktorer
+ar: المفاعلات
+
+en: Half the animals
+da: Halvdelen af husdyrene
+ar: نصف الحيوانات
+
+en: New forest
+da: Ny skov
+ar: غابة جديدة
+
+en: Electric cars
+da: Elbiler
+ar: السيارات الكهربائية
+
+en: Electric lorries
+da: Ellastbiler
+ar: الشاحنات الكهربائية
+
+en: Wet peat soils
+da: Våde tørvejorde
+ar: ترب الخُثّ الرطبة
+
+en: CO2 storage
+da: CO2-lagring
+ar: تخزين CO2
+
+en: E-fuels
+da: E-brændstoffer
+ar: الوقود الإلكتروني
+
+en: Biochar
+da: Biokul
+ar: الفحم الحيوي
+
+en: Mean of the best games of four separate searches<1><2>1850</2><3>1900</3><4>1950</4><5>2000</5></1>
+da: Gennemsnit af de bedste spil fra fire separate søgninger<1><2>1850</2><3>1900</3><4>1950</4><5>2000</5></1>
+ar: متوسط أفضل الألعاب من أربع عمليات بحث منفصلة<1><2>1850</2><3>1900</3><4>1950</4><5>2000</5></1>
+
+en: The real Denmark<1><2>1850</2><3>1900</3><4>1950</4><5>2000</5></1>
+da: Det virkelige Danmark<1><2>1850</2><3>1900</3><4>1950</4><5>2000</5></1>
+ar: الدنمارك الحقيقية<1><2>1850</2><3>1900</3><4>1950</4><5>2000</5></1>
+
+en: Homes
+da: Boliger
+ar: المنازل
+
+en: Coal, oil or gas
+da: Kul, olie eller gas
+ar: الفحم أو النفط أو الغاز
+
+en: Heat pumps, own or in the network
+da: Varmepumper, egne eller i nettet
+ar: المضخات الحرارية، الخاصة أو في الشبكة
+
+en: Sun and earth heat in the pipes
+da: Sol- og jordvarme i rørene
+ar: حرارة الشمس والأرض في الأنابيب
+
+en: Heat saved by insulation
+da: Varme sparet ved isolering
+ar: حرارة وفّرها العزل
+
+en: Work
+da: Arbejde
+ar: العمل
+
+en: Electric motors for all work
+da: Elmotorer til alt arbejde
+ar: محركات كهربائية لكل عمل
+
+en: Factory heat from power or wood
+da: Fabriksvarme fra strøm eller træ
+ar: حرارة المصانع من الكهرباء أو الخشب
+
+en: Travel
+da: Rejser
+ar: التنقّل
+
+en: Farms
+da: Landbrug
+ar: المزارع
+
+en: Clean slurry, better feed, careful fields
+da: Ren gylle, bedre foder, marker dyrket med omhu
+ar: روث سائل نظيف، علف أفضل، حقول تُدار بعناية
+
+en: From coal, oil and gas
+da: Fra kul, olie og gas
+ar: من الفحم والنفط والغاز
+
+en: From reactors
+da: Fra reaktorer
+ar: من المفاعلات
+
+en: From wood and straw
+da: Fra træ og halm
+ar: من الخشب والقش
+
+en: From wind on land
+da: Fra vind på land
+ar: من الرياح على اليابسة
+
+en: From wind at sea
+da: Fra vind til havs
+ar: من الرياح في البحر
+
+en: From the sun
+da: Fra solen
+ar: من الشمس
+
+en: Green ammonia for fertiliser and ships
+da: Grøn ammoniak til gødning og skibe
+ar: أمونيا خضراء للأسمدة والسفن
+
+en: E-fuels for ships, planes and machines
+da: E-brændstoffer til skibe, fly og maskiner
+ar: وقود إلكتروني للسفن والطائرات والآلات
+
+en: CO2 taken out
+da: CO2 fjernet
+ar: CO2 المُزال
+
+en: New forest, on the land left for it
+da: Ny skov, på den jord, der er tilbage til den
+ar: غابة جديدة، على الأرض المتروكة لها
+
+en: Peat soils made wet again
+da: Tørvejorde gjort våde igen
+ar: ترب خُثّ أُعيد ترطيبها
+
+en: Straw turned into biochar
+da: Halm lavet til biokul
+ar: قش حُوّل إلى فحم حيوي
+
+en: CO2 into the ground, full = 1.5 tonnes a person
+da: CO2 ned i jorden, fuldt = 1.5 ton pr. person
+ar: CO2 إلى باطن الأرض، الكامل = 1.5 طن للشخص
+
+en: none
+da: ingen
+ar: لا شيء
+
+en: up to 20%
+da: op til 20%
+ar: حتى ⁨20%⁩
+
+en: not known yet
+da: endnu ikke kendt
+ar: غير معروف بعد
+
+en: Share of the need, or of the power made. After the 2020s the real Denmark keeps its choices and replaces old plants by new ones of the same kind.
+da: Andel af behovet eller af den producerede strøm. Efter 2020'erne beholder det virkelige Danmark sine valg og erstatter gamle anlæg med nye af samme slags.
+ar: الحصة من الحاجة، أو من الكهرباء المنتَجة. بعد عقد 2020 تُبقي الدنمارك الحقيقية على خياراتها وتستبدل بالمحطات القديمة محطات جديدة من النوع نفسه.
+
+en: The best game, decade by decade
+da: Det bedste spil, årti for årti
+ar: أفضل لعبة، عقدًا بعد عقد
+
+en: It ends with a living standard of 99.0% of the real one, and in the 2040s it takes 6.2 million tonnes a year more out of the air than it puts in, all greenhouse gases counted as CO2. <1>Open this game</1>, watch it from 1850, or take it over in any decade and do better.
+da: Det ender med en levestandard på 99.0% af den virkelige, og i 2040'erne tager det 6.2 millioner ton om året mere ud af luften, end det tilfører, alle drivhusgasser regnet som CO2. <1>Åbn dette spil</1>, se det fra 1850, eller overtag det i et hvilket som helst årti og gør det bedre.
+ar: تنتهي بمستوى معيشة يساوي 99.0% من الحقيقي، وفي عقد 2040 تسحب من الهواء 6.2 مليون طن في السنة أكثر مما تضع فيه، مع حساب كل غازات الدفيئة كـ CO2. <1>افتح هذه اللعبة</1>، شاهدها من 1850، أو تسلّمها في أي عقد وافعل أفضل.
+
+en: All greenhouse gases as CO2, million tonnes a year
+da: Alle drivhusgasser som CO2, millioner ton om året
+ar: كل غازات الدفيئة كـ CO2، مليون طن في السنة
+
+en: Which choices decide, and when
+da: Hvilke valg afgør det, og hvornår
+ar: أي الخيارات تحسم، ومتى
+
+en: A model learned to predict the warming of a game from its choices alone, from the 21,784 games that did well. Then the choices of one field in one era were mixed among the games. The more the prediction suffers, the more these choices matter. Travel from 2020 to 2049 matters most (11.2), then work from 1990 to 2019 (9.5) and power from 2020 to 2049 (9.2).
+da: En model lærte at forudsige et spils opvarmning ud fra dets valg alene, ud fra de 21,784 spil, der klarede sig godt. Derefter blev valgene på ét område i én æra blandet mellem spillene. Jo mere forudsigelsen lider, jo mere betyder disse valg. Rejser fra 2020 til 2049 betyder mest (11.2), derefter arbejde fra 1990 til 2019 (9.5) og strøm fra 2020 til 2049 (9.2).
+ar: تعلّم نموذجٌ أن يتنبأ باحترار لعبة من خياراتها وحدها، من 21,784 لعبة أبلت حسنًا. ثم خُلطت خيارات مجال واحد في حقبة واحدة بين الألعاب. وكلما تضرر التنبؤ أكثر، كانت هذه الخيارات أهم. التنقّل من 2020 إلى 2049 هو الأهم (11.2)، ثم العمل من 1990 إلى 2019 (9.5) والكهرباء من 2020 إلى 2049 (9.2).
+
+en: What the model loses when these choices are mixed, in points of 100 (R²)
+da: Hvad modellen mister, når disse valg blandes, i point af 100 (R²)
+ar: ما يخسره النموذج حين تُخلط هذه الخيارات، بنقاط من 100 (R²)
+
+en: Choices
+da: Valg
+ar: الخيارات
+
+en: Insulation
+da: Isolering
+ar: العزل
+
+en: Growth and money
+da: Vækst og penge
+ar: النمو والمال
+
+en: A choice that all good games share, such as insulation, shows a low number here: it no longer makes a difference between them. The next test shows what it is worth.
+da: Et valg, som alle gode spil deler, såsom isolering, viser et lavt tal her: det gør ikke længere nogen forskel mellem dem. Den næste test viser, hvad det er værd.
+ar: خيار تشترك فيه كل الألعاب الجيدة، مثل العزل، يُظهر هنا رقمًا منخفضًا: لم يعد يصنع فرقًا بينها. والاختبار التالي يبيّن قيمته.
+
+en: Here nothing is estimated. One thing is forbidden from 1850 to 2050, and the computer players search again. With everything allowed the greenest game ends at 1.03 °C, without fewer animals at 1.31 °C, without CO2 storage at 1.30 °C and without Power-to-X at 1.26 °C. In each decade a country may also choose one pioneer technology and have it before everyone else. Without these pioneers it ends at 1.50 °C.
+da: Her estimeres intet. Én ting er forbudt fra 1850 til 2050, og computerspillerne søger igen. Med alt tilladt ender det grønneste spil på 1.03 °C, uden færre husdyr på 1.31 °C, uden CO2-lagring på 1.30 °C og uden Power-to-X på 1.26 °C. I hvert årti må et land også vælge én pionerteknologi og have den før alle andre. Uden disse pionerer ender det på 1.50 °C.
+ar: هنا لا شيء يُقدَّر. يُمنع شيء واحد من 1850 إلى 2050، ويبحث اللاعبون الحاسوبيون من جديد. مع السماح بكل شيء تنتهي اللعبة الأكثر خضرة عند 1.03 °C، ومن دون تقليل الحيوانات عند 1.31 °C، ومن دون تخزين CO2 عند 1.30 °C، ومن دون Power-to-X عند 1.26 °C. وفي كل عقد يجوز للبلد أيضًا أن يختار تقنية رائدة واحدة ويحصل عليها قبل الجميع. ومن دون هذه التقنيات الرائدة تنتهي عند 1.50 °C.
+
+en: Gases in the 2040s
+da: Gasser i 2040'erne
+ar: الغازات في عقد 2040
+
+en: Everything allowed
+da: Alt tilladt
+ar: كل شيء مسموح
+
+en: −6.2 Mt a year
+da: −6.2 Mt om året
+ar: −6.2 Mt في السنة
+
+en: Without pioneers
+da: Uden pionerer
+ar: من دون تقنيات رائدة
+
+en: Without fewer animals
+da: Uden færre husdyr
+ar: من دون تقليل الحيوانات
+
+en: Without CO2 storage
+da: Uden CO2-lagring
+ar: من دون تخزين CO2
+
+en: 4.4 Mt a year
+da: 4.4 Mt om året
+ar: 4.4 Mt في السنة
+
+en: Without Power-to-X
+da: Uden Power-to-X
+ar: من دون Power-to-X
+
+en: Without reactors
+da: Uden reaktorer
+ar: من دون مفاعلات
+
+en: Without electric trains and cars
+da: Uden eltog og elbiler
+ar: من دون قطارات وسيارات كهربائية
+
+en: Without clean slurry and better feed
+da: Uden ren gylle og bedre foder
+ar: من دون روث سائل نظيف وعلف أفضل
+
+en: Without new forest
+da: Uden ny skov
+ar: من دون غابة جديدة
+
+en: Without electric cars and lorries
+da: Uden elbiler og ellastbiler
+ar: من دون سيارات وشاحنات كهربائية
+
+en: Without wind turbines on land
+da: Uden vindmøller på land
+ar: من دون توربينات رياح على اليابسة
+
+en: Without insulation
+da: Uden isolering
+ar: من دون عزل
+
+en: Without wind turbines at sea
+da: Uden vindmøller til havs
+ar: من دون توربينات رياح في البحر
+
+en: Without heat pumps
+da: Uden varmepumper
+ar: من دون مضخات حرارية
+
+en: Without cables to the neighbours
+da: Uden kabler til nabolandene
+ar: من دون كابلات إلى الجيران
+
+en: Without cables between the areas
+da: Uden kabler mellem områderne
+ar: من دون كابلات بين المناطق
+
+en: Without wet peat soils
+da: Uden våde tørvejorde
+ar: من دون ترب خُثّ رطبة
+
+en: Without district heating
+da: Uden fjernvarme
+ar: من دون تدفئة المناطق
+
+en: Without electric heat for factories
+da: Uden elvarme til fabrikker
+ar: من دون حرارة كهربائية للمصانع
+
+en: Without solar cells
+da: Uden solceller
+ar: من دون خلايا شمسية
+
+en: Each bar is the best of 88,000 to 288,000 games: four searches of 75 to 300 seconds that start from the best plans without the forbidden thing, then longer ones that start from the best plans of all searches. At the end <1>every single change</1> of the best plan is tried. The bar “Everything allowed” is the best game above, from whatever search it came. The thin line ends where the second best of two or three searches from really different plans ended. Where it is long, the computer players get stuck easily, and the bar itself may be too long as well. All of these games bring the 13 towns to modern life and keep the living standard.
+da: Hver søjle er det bedste af 88,000 til 288,000 spil: fire søgninger på 75 til 300 sekunder, der starter fra de bedste planer uden den forbudte ting, og derefter længere, der starter fra de bedste planer fra alle søgninger. Til sidst prøves <1>hver eneste ændring</1> af den bedste plan. Søjlen “Alt tilladt” er det bedste spil ovenfor, uanset hvilken søgning det kom fra. Den tynde streg ender, hvor det næstbedste af to eller tre søgninger fra virkelig forskellige planer endte. Hvor den er lang, sidder computerspillerne let fast, og selve søjlen kan også være for lang. Alle disse spil bringer de 13 byer til moderne liv og holder levestandarden.
+ar: كل عمود هو الأفضل من بين 88,000 إلى 288,000 لعبة: أربع عمليات بحث من 75 إلى 300 ثانية تبدأ من أفضل الخطط من دون الشيء الممنوع، ثم عمليات أطول تبدأ من أفضل خطط كل عمليات البحث. وفي النهاية يُجرَّب <1>كل تغيير منفرد</1> في أفضل خطة. والعمود “كل شيء مسموح” هو أفضل لعبة أعلاه، أيًّا كان البحث الذي جاءت منه. والخط الرفيع ينتهي حيث انتهى ثاني أفضل بحث من بين بحثين أو ثلاثة من خطط مختلفة فعلًا. وحيث يكون طويلًا، يعلق اللاعبون الحاسوبيون بسهولة، وقد يكون العمود نفسه أطول مما ينبغي أيضًا. كل هذه الألعاب توصل البلدات الـ 13 إلى الحياة الحديثة وتحافظ على مستوى المعيشة.
+
+en: If Denmark had changed only one thing
+da: Hvis Danmark kun havde ændret én ting
+ar: لو غيّرت الدنمارك شيئًا واحدًا فقط
+
+en: Everything is as in the real Denmark, and the computer players may change one field from 1850 on. Power alone would have avoided most, 0.67 °C, then taking CO2 out with 0.55 °C. All fields together avoid 2.41 °C.
+da: Alt er som i det virkelige Danmark, og computerspillerne må ændre ét område fra 1850 og frem. Strøm alene ville have undgået mest, 0.67 °C, derefter fjernelse af CO2 med 0.55 °C. Alle områder tilsammen undgår 2.41 °C.
+ar: كل شيء كما في الدنمارك الحقيقية، ويجوز للاعبين الحاسوبيين أن يغيّروا مجالًا واحدًا من 1850 فصاعدًا. الكهرباء وحدها كانت ستتجنّب الأكثر، 0.67 °C، ثم إزالة CO2 بـ 0.55 °C. والمجالات كلها معًا تتجنّب 2.41 °C.
+
+en: Warming avoided
+da: Opvarmning undgået
+ar: الاحترار المُتجنَّب
+
+en: All fields together
+da: Alle områder tilsammen
+ar: المجالات كلها معًا
+
+en: Power alone
+da: Strøm alene
+ar: الكهرباء وحدها
+
+en: Taking CO2 out alone
+da: Fjernelse af CO2 alene
+ar: إزالة CO2 وحدها
+
+en: Homes alone
+da: Boliger alene
+ar: المنازل وحدها
+
+en: Farms alone
+da: Landbrug alene
+ar: المزارع وحدها
+
+en: Insulation alone
+da: Isolering alene
+ar: العزل وحده
+
+en: Power-to-X alone
+da: Power-to-X alene
+ar: Power-to-X وحده
+
+en: Work alone
+da: Arbejde alene
+ar: العمل وحده
+
+en: Growth and money alone
+da: Vækst og penge alene
+ar: النمو والمال وحدهما
+
+en: Travel alone
+da: Rejser alene
+ar: التنقّل وحده
+
+en: Each bar is the best of four searches of 60 seconds and of a last one that tries every single change of the best plan, together 14,000 to 25,000 games. The last round still gained up to 0.01 °C. The real Denmark makes no change after the 2020s.
+da: Hver søjle er det bedste af fire søgninger på 60 sekunder og af en sidste, der prøver hver eneste ændring af den bedste plan, tilsammen 14,000 til 25,000 spil. Den sidste runde vandt stadig op til 0.01 °C. Det virkelige Danmark foretager ingen ændring efter 2020'erne.
+ar: كل عمود هو الأفضل من أربع عمليات بحث من 60 ثانية ومن عملية أخيرة تجرّب كل تغيير منفرد في أفضل خطة، ومجموعها 14,000 إلى 25,000 لعبة. والجولة الأخيرة كسبت بعدُ ما يصل إلى 0.01 °C. الدنمارك الحقيقية لا تُجري أي تغيير بعد عقد 2020.
+
+en: From 2020: what can still be done
+da: Fra 2020: hvad der stadig kan gøres
+ar: من 2020: ما يمكن فعله بعدُ
+
+en: These 134,078 games start in the real Denmark of 2020. A world that had lived like the Danes would be 2.76 °C warmer by then, so the goal of 1.5 °C is lost. Three decades still decide much. Without a change after the 2020s it ends at 3.44 °C, in the best game at 2.53 °C. In the 2040s that game takes 5.8 million tonnes a year more out of the air than it puts in, all greenhouse gases counted as CO2. <1>Open this game</1>
+da: Disse 134,078 spil begynder i det virkelige Danmark i 2020. En verden, der havde levet som danskerne, ville være 2.76 °C varmere på det tidspunkt, så målet på 1.5 °C er tabt. Tre årtier afgør stadig meget. Uden en ændring efter 2020'erne ender det på 3.44 °C, i det bedste spil på 2.53 °C. I 2040'erne tager det spil 5.8 millioner ton om året mere ud af luften, end det tilfører, alle drivhusgasser regnet som CO2. <1>Åbn dette spil</1>
+ar: هذه الألعاب الـ 134,078 تبدأ في الدنمارك الحقيقية لعام 2020. عالمٌ عاش مثل الدنماركيين كان سيكون أدفأ بـ 2.76 °C حينئذ، فهدف 1.5 °C ضاع. وثلاثة عقود ما زالت تحسم الكثير. من دون تغيير بعد عقد 2020 تنتهي عند 3.44 °C، وفي أفضل لعبة عند 2.53 °C. وفي عقد 2040 تسحب تلك اللعبة من الهواء 5.8 مليون طن في السنة أكثر مما تضع فيه، مع حساب كل غازات الدفيئة كـ CO2. <1>افتح هذه اللعبة</1>
+
+en: The best games do much at once. In the 2020s all homes change to heat pumps, their own or in the network, and all cars become electric. Factories take their heat from power or wood. The number of animals falls by half, new forest grows on all the land left for it, and the drained peat soils become wet again. In the 2030s the lorries become electric, the farms use clean slurry and better feed, and green ammonia covers the fertiliser and a part of the ships. In the 2040s e-fuels carry 88% of the ships, planes and machines, and 1.3 tonnes of CO2 a person go into the ground each year. Four searches that shared nothing agree on this, but not on the power. In the 2040s 46% to 88% of it comes from wind, 4% to 34% from the sun and 0% to 16% from reactors. They end only 0.01 °C apart. On the way, in the 2030s, the town networks burn gas for ten years in two of these four games.
+da: De bedste spil gør meget på én gang. I 2020'erne skifter alle boliger til varmepumper, deres egne eller i nettet, og alle biler bliver elektriske. Fabrikker tager deres varme fra strøm eller træ. Antallet af husdyr falder til det halve, ny skov vokser på al den jord, der er tilbage til den, og de drænede tørvejorde bliver våde igen. I 2030'erne bliver lastbilerne elektriske, landbruget bruger ren gylle og bedre foder, og grøn ammoniak dækker gødningen og en del af skibene. I 2040'erne driver e-brændstoffer 88% af skibene, flyene og maskinerne, og 1.3 ton CO2 pr. person går ned i jorden hvert år. Fire søgninger, der intet delte, er enige om dette, men ikke om strømmen. I 2040'erne kommer 46% til 88% af den fra vind, 4% til 34% fra solen og 0% til 16% fra reaktorer. De ender kun 0.01 °C fra hinanden. Undervejs, i 2030'erne, brænder byernes net gas i ti år i to af disse fire spil.
+ar: أفضل الألعاب تفعل الكثير دفعة واحدة. في عقد 2020 تتحول كل المنازل إلى المضخات الحرارية، الخاصة بها أو في الشبكة، وتصير كل السيارات كهربائية. والمصانع تأخذ حرارتها من الكهرباء أو الخشب. وينخفض عدد الحيوانات إلى النصف، وتنمو غابة جديدة على كل الأرض المتروكة لها، وتعود ترب الخُثّ المصرَّفة رطبة. وفي عقد 2030 تصير الشاحنات كهربائية، وتستخدم المزارع روثًا سائلًا نظيفًا وعلفًا أفضل، وتغطي الأمونيا الخضراء الأسمدة وجزءًا من السفن. وفي عقد 2040 يسيّر الوقود الإلكتروني 88% من السفن والطائرات والآلات، ويذهب 1.3 طن من CO2 للشخص إلى باطن الأرض كل سنة. أربع عمليات بحث لم تتشارك شيئًا تتفق على هذا، لكن ليس على الكهرباء. ففي عقد 2040 يأتي 46% إلى 88% منها من الرياح، و4% إلى 34% من الشمس و0% إلى 16% من المفاعلات. وتنتهي متباعدة بـ 0.01 °C فقط. وفي الطريق، في عقد 2030، تحرق شبكات البلدات الغاز عشر سنوات في اثنتين من هذه الألعاب الأربع.
+
+en: Why the animals count so much: methane lasts only about a decade in the air (<1>US EPA</1>). When fewer animals give off less of it, a part of the warming goes back again. The game counts this as <2>Smith and others (2021)</2> do.
+da: Hvorfor husdyrene tæller så meget: methan holder sig kun omkring et årti i luften (<1>US EPA</1>). Når færre husdyr afgiver mindre af det, går en del af opvarmningen tilbage igen. Spillet regner dette, som <2>Smith m.fl. (2021)</2> gør.
+ar: لماذا للحيوانات هذا الوزن الكبير: الميثان يبقى في الهواء نحو عقد واحد فقط (<1>US EPA</1>). وحين تُطلق حيوانات أقل مقدارًا أقل منه، يتراجع جزء من الاحترار من جديد. واللعبة تحسب هذا كما يفعل <2>Smith وآخرون (2021)</2>.
+
+en: Mean of the best games of four separate searches. A new choice counts for half in its first decade and in full in the next.
+da: Gennemsnit af de bedste spil fra fire separate søgninger. Et nyt valg tæller halvt i sit første årti og fuldt i det næste.
+ar: متوسط أفضل الألعاب من أربع عمليات بحث منفصلة. الخيار الجديد يُحسب بالنصف في عقده الأول وكاملًا في العقد التالي.
+
+en: Denmark, 2010s
+da: Danmark, 2010'erne
+ar: الدنمارك، عقد 2010
+
+en: Farms with half the animals
+da: Landbrug med halvdelen af husdyrene
+ar: المزارع بنصف الحيوانات
+
+en: Farms with clean slurry and better feed
+da: Landbrug med ren gylle og bedre foder
+ar: المزارع بروث سائل نظيف وعلف أفضل
+
+en: Travel with electric cars
+da: Rejser med elbiler
+ar: التنقّل بالسيارات الكهربائية
+
+en: Transport with electric lorries
+da: Transport med ellastbiler
+ar: النقل بالشاحنات الكهربائية
+
+en: Homes on district heating
+da: Boliger på fjernvarme
+ar: المنازل على تدفئة المناطق
+
+en: Homes on heat pumps, own or in the network
+da: Boliger på varmepumper, egne eller i nettet
+ar: المنازل على المضخات الحرارية، الخاصة أو في الشبكة
+
+en: Power from reactors
+da: Strøm fra reaktorer
+ar: الكهرباء من المفاعلات
+
+en: Power from wind on land
+da: Strøm fra vind på land
+ar: الكهرباء من الرياح على اليابسة
+
+en: Power from wind at sea
+da: Strøm fra vind til havs
+ar: الكهرباء من الرياح في البحر
+
+en: Power from the sun
+da: Strøm fra solen
+ar: الكهرباء من الشمس
+
+en: Power from wood and straw
+da: Strøm fra træ og halm
+ar: الكهرباء من الخشب والقش
+
+en: Power from coal, oil and gas
+da: Strøm fra kul, olie og gas
+ar: الكهرباء من الفحم والنفط والغاز
+
+en: Fertiliser and ships on green ammonia
+da: Gødning og skibe på grøn ammoniak
+ar: الأسمدة والسفن على الأمونيا الخضراء
+
+en: Ships, planes and machines on e-fuels
+da: Skibe, fly og maskiner på e-brændstoffer
+ar: السفن والطائرات والآلات على الوقود الإلكتروني
+
+en: CO2 into the ground, tonnes a person
+da: CO2 ned i jorden, ton pr. person
+ar: CO2 إلى باطن الأرض، طن للشخص
+
+en: One field alone is not enough
+da: Ét område alene er ikke nok
+ar: مجال واحد وحده لا يكفي
+
+en: Here only one field changes after 2020. The most comes from farms, 0.32 °C, then from taking CO2 out, 0.19 °C. All fields together avoid 0.91 °C.
+da: Her ændres kun ét område efter 2020. Det meste kommer fra landbruget, 0.32 °C, derefter fra fjernelse af CO2, 0.19 °C. Alle områder tilsammen undgår 0.91 °C.
+ar: هنا يتغيّر مجال واحد فقط بعد 2020. يأتي أكثر الأثر من المزارع، 0.32 °C، ثم من إزالة CO2، 0.19 °C. والمجالات كلها معًا تتجنّب 0.91 °C.
+
+en: Each bar is the best of four searches of 30 seconds and of a last one that tries every single change of the best plan, together 10,000 to 28,000 games. The last round gained less than 0.01 °C. Without a change means: homes, cars and plants are replaced by new ones of the same kind.
+da: Hver søjle er det bedste af fire søgninger på 30 sekunder og af en sidste, der prøver hver eneste ændring af den bedste plan, tilsammen 10,000 til 28,000 spil. Den sidste runde vandt mindre end 0.01 °C. Uden en ændring betyder: boliger, biler og anlæg erstattes af nye af samme slags.
+ar: كل عمود هو الأفضل من أربع عمليات بحث من 30 ثانية ومن عملية أخيرة تجرّب كل تغيير منفرد في أفضل خطة، ومجموعها 10,000 إلى 28,000 لعبة. والجولة الأخيرة كسبت أقل من 0.01 °C. ومن دون تغيير يعني: المنازل والسيارات والمحطات يُستبدل بها جديدة من النوع نفسه.
+
+en: What if one thing is left out?
+da: Hvad hvis én ting udelades?
+ar: ماذا لو تُرك شيء واحد؟
+
+en: Nothing new of it is built or bought after 2020. What stands stays until it is worn out, and the computer players look for the best way without it. Without fewer animals the best game ends 0.15 °C warmer, without electric cars and lorries 0.15 °C, without CO2 storage 0.13 °C. Twelve of the 23 things can be replaced by others: without them it is 0.01 °C or less.
+da: Intet nyt af det bygges eller købes efter 2020. Det, der står, bliver stående, til det er slidt op, og computerspillerne leder efter den bedste vej uden det. Uden færre husdyr ender det bedste spil 0.15 °C varmere, uden elbiler og ellastbiler 0.15 °C, uden CO2-lagring 0.13 °C. Tolv af de 23 ting kan erstattes af andre: uden dem er det 0.01 °C eller mindre.
+ar: لا يُبنى ولا يُشترى شيء جديد منه بعد 2020. وما هو قائم يبقى حتى يبلى، واللاعبون الحاسوبيون يبحثون عن أفضل طريق من دونه. من دون تقليل الحيوانات تنتهي أفضل لعبة أدفأ بـ 0.15 °C، ومن دون السيارات والشاحنات الكهربائية 0.15 °C، ومن دون تخزين CO2 بـ 0.13 °C. اثنا عشر من الأشياء الـ 23 يمكن تعويضها بغيرها: من دونها يكون الفرق 0.01 °C أو أقل.
+
+en: Warmer by
+da: Varmere med
+ar: أدفأ بمقدار
+
+en: No cut in the number of animals
+da: Ingen nedgang i antallet af husdyr
+ar: لا خفض في عدد الحيوانات
+
+en: No electric cars and lorries
+da: Ingen elbiler og ellastbiler
+ar: لا سيارات ولا شاحنات كهربائية
+
+en: No CO2 storage
+da: Ingen CO2-lagring
+ar: لا تخزين لـ CO2
+
+en: No Power-to-X
+da: Ingen Power-to-X
+ar: لا Power-to-X
+
+en: No clean slurry and better feed
+da: Ingen ren gylle og bedre foder
+ar: لا روث سائل نظيف ولا علف أفضل
+
+en: No CO2 caught from the air
+da: Ingen CO2 fanget fra luften
+ar: لا CO2 ملتقَط من الهواء
+
+en: No peat soils made wet again
+da: Ingen tørvejorde gjort våde igen
+ar: لا ترب خُثّ يُعاد ترطيبها
+
+en: No pioneers
+da: Ingen pionerer
+ar: لا تقنيات رائدة
+
+en: No new forest
+da: Ingen ny skov
+ar: لا غابة جديدة
+
+en: No new wind turbines at sea
+da: Ingen nye vindmøller til havs
+ar: لا توربينات رياح جديدة في البحر
+
+en: No biochar
+da: Intet biokul
+ar: لا فحم حيوي
+
+en: No new district heating
+da: Ingen ny fjernvarme
+ar: لا تدفئة مناطق جديدة
+
+en: No new wind turbines on land
+da: Ingen nye vindmøller på land
+ar: لا توربينات رياح جديدة على اليابسة
+
+en: No new heat pumps
+da: Ingen nye varmepumper
+ar: لا مضخات حرارية جديدة
+
+en: No electric heat for factories
+da: Ingen elvarme til fabrikker
+ar: لا حرارة كهربائية للمصانع
+
+en: No sun and earth heat in the pipes
+da: Ingen sol- og jordvarme i rørene
+ar: لا حرارة شمس وأرض في الأنابيب
+
+en: No more insulation
+da: Ikke mere isolering
+ar: لا مزيد من العزل
+
+en: No new solar cells
+da: Ingen nye solceller
+ar: لا خلايا شمسية جديدة
+
+en: No batteries in the grid
+da: Ingen batterier i elnettet
+ar: لا بطاريات في الشبكة
+
+en: No new cables to the neighbours
+da: Ingen nye kabler til nabolandene
+ar: لا كابلات جديدة إلى الجيران
+
+en: No reactors
+da: Ingen reaktorer
+ar: لا مفاعلات
+
+en: No solid oxide electrolysers
+da: Ingen fastoxid-elektrolysører
+ar: لا محلّلات أكسيد صلب كهربائية
+
+en: No new biogas plants
+da: Ingen nye biogasanlæg
+ar: لا محطات غاز حيوي جديدة
+
+en: Each bar is the best of 40,000 to 100,000 games, compared with the best game of all: four searches of 40 seconds, then longer ones that start from the best plans of all searches and at the end try <1>every single change</1>. The thin line ends where a search from a really different plan ended.
+da: Hver søjle er det bedste af 40,000 til 100,000 spil, sammenlignet med det bedste spil af alle: fire søgninger på 40 sekunder, derefter længere, der starter fra de bedste planer fra alle søgninger og til sidst prøver <1>hver eneste ændring</1>. Den tynde streg ender, hvor en søgning fra en virkelig anderledes plan endte.
+ar: كل عمود هو الأفضل من بين 40,000 إلى 100,000 لعبة، مقارنةً بأفضل لعبة على الإطلاق: أربع عمليات بحث من 40 ثانية، ثم عمليات أطول تبدأ من أفضل خطط كل عمليات البحث وتجرّب في النهاية <1>كل تغيير منفرد</1>. والخط الرفيع ينتهي حيث انتهى بحثٌ من خطة مختلفة فعلًا.
+
+en: Which choices decide after 2020
+da: Hvilke valg afgør det efter 2020
+ar: أي الخيارات تحسم بعد 2020
+
+en: A second model, for these games only, explains 90% of the differences in 8,000 games it had not seen. Travel in the 2030s matters most (11.8), then travel in the 2020s (2.8) and power in the 2040s (2.7).
+da: En anden model, kun for disse spil, forklarer 90% af forskellene i 8,000 spil, som den ikke havde set. Rejser i 2030'erne betyder mest (11.8), derefter rejser i 2020'erne (2.8) og strøm i 2040'erne (2.7).
+ar: نموذج ثانٍ، لهذه الألعاب فقط، يفسّر 90% من الفروق في 8,000 لعبة لم يكن قد رآها. التنقّل في عقد 2030 هو الأهم (11.8)، ثم التنقّل في عقد 2020 (2.8) والكهرباء في عقد 2040 (2.7).
+
+en: Nobody knows what comes. The plan was made in ten <1>worlds of the game</1>. In nine of them one thing is different: cheap fuel, slow inventors, no cables abroad, little wind. The computer players searched for one plan from 2020 on that does well in all of them, with the least warming on average. The plan is the same everywhere: the same choices for homes, work, travel and farms, and the same shares of plants. How many plants that makes is counted in each world, and where a world does not have a thing, or not yet, the plan takes the nearest one that it has.
+da: Ingen ved, hvad der kommer. Planen blev lavet i ti <1>verdener i spillet</1>. I ni af dem er én ting anderledes: billigt brændsel, langsomme opfindere, ingen kabler til udlandet, lidt vind. Computerspillerne søgte efter én plan fra 2020 og frem, der klarer sig godt i dem alle, med den mindste opvarmning i gennemsnit. Planen er den samme overalt: de samme valg for boliger, arbejde, rejser og landbrug og de samme andele af anlæg. Hvor mange anlæg det giver, regnes ud i hver verden, og hvor en verden ikke har en ting, eller ikke endnu, tager planen den nærmeste, som den har.
+ar: لا أحد يعرف ما سيأتي. وُضعت الخطة في عشرة <1>عوالم للعبة</1>. في تسعة منها شيء واحد مختلف: وقود رخيص، مخترعون بطيئون، لا كابلات إلى الخارج، رياح قليلة. بحث اللاعبون الحاسوبيون عن خطة واحدة من 2020 فصاعدًا تُبلي حسنًا فيها كلها، بأقل احترار في المتوسط. والخطة هي نفسها في كل مكان: الخيارات نفسها للمنازل والعمل والتنقّل والمزارع، والحصص نفسها من المحطات. وكم محطة ينتج عن ذلك يُحسب في كل عالم، وحيث لا يملك عالمٌ شيئًا ما، أو لا يملكه بعد، تأخذ الخطة أقرب شيء يملكه.
+
+en: It ends between 2.43 °C (“Fast inventors”) and 2.87 °C (“Slow inventors”). In no world does it end more than 0.04 °C warmer than the best plan made for that world alone. So nobody has to know the future to begin.
+da: Den ender mellem 2.43 °C (“Hurtige opfindere”) og 2.87 °C (“Langsomme opfindere”). I ingen verden ender den mere end 0.04 °C varmere end den bedste plan, der er lavet for den verden alene. Så ingen behøver at kende fremtiden for at begynde.
+ar: تنتهي بين 2.43 °C (“مخترعون سريعون”) و2.87 °C (“مخترعون بطيئون”). وفي أي عالم لا تنتهي أدفأ بأكثر من 0.04 °C من أفضل خطة وُضعت لذلك العالم وحده. فلا أحد يحتاج إلى معرفة المستقبل ليبدأ.
+
+en: Warming at the end, if the whole world lived so. All games start in the Denmark of 2020 <1><2></2>The one plan <3></3>Best for this world <4></4>Real choices</1>
+da: Opvarmning til sidst, hvis hele verden levede sådan. Alle spil begynder i Danmark i 2020 <1><2></2>Den ene plan <3></3>Bedst for denne verden <4></4>Virkelige valg</1>
+ar: الاحترار في النهاية، لو عاش العالم كله هكذا. كل الألعاب تبدأ في دنمارك عام 2020 <1><2></2>الخطة الواحدة <3></3>الأفضل لهذا العالم <4></4>الخيارات الحقيقية</1>
+
+en: World
+da: Verden
+ar: العالم
+
+en: The one plan
+da: Den ene plan
+ar: الخطة الواحدة
+
+en: Best for this world
+da: Bedst for denne verden
+ar: الأفضل لهذا العالم
+
+en: Real choices
+da: Virkelige valg
+ar: الخيارات الحقيقية
+
+en: As it was
+da: Som det var
+ar: كما كان
+
+en: Cheap fuel
+da: Billigt brændsel
+ar: وقود رخيص
+
+en: The crisis that stays
+da: Krisen, der bliver
+ar: الأزمة التي تبقى
+
+en: Fast inventors
+da: Hurtige opfindere
+ar: مخترعون سريعون
+
+en: Slow inventors
+da: Langsomme opfindere
+ar: مخترعون بطيئون
+
+en: Alone
+da: Alene
+ar: وحدها
+
+en: No atoms
+da: Ingen atomer
+ar: لا ذرّات
+
+en: The ground stays closed
+da: Jorden forbliver lukket
+ar: باطن الأرض يبقى مغلقًا
+
+en: Little wind
+da: Lidt vind
+ar: رياح قليلة
+
+en: A full country
+da: Et fuldt land
+ar: بلد ممتلئ
+
+en: The best plan of a world is the best of all plans that any search has found, played in that world. The searches in one world played 17,512 to 43,647 games. The one plan is the best of 36,497 that were tried in the ten worlds. A dot inside its ring: the one plan is as good as the best.
+da: Den bedste plan for en verden er den bedste af alle planer, som nogen søgning har fundet, spillet i den verden. Søgningerne i én verden spillede 17,512 til 43,647 spil. Den ene plan er den bedste af 36,497, der blev prøvet i de ti verdener. En prik inde i sin ring: den ene plan er lige så god som den bedste.
+ar: أفضل خطة لعالمٍ هي الأفضل من بين كل الخطط التي وجدها أي بحث، ملعوبةً في ذلك العالم. عمليات البحث في عالم واحد لعبت 17,512 إلى 43,647 لعبة. والخطة الواحدة هي الأفضل من بين 36,497 جُرّبت في العوالم العشرة. نقطة داخل حلقتها: الخطة الواحدة بجودة الأفضل.
+
+en: What is right in every world
+da: Hvad der er rigtigt i enhver verden
+ar: ما هو صحيح في كل عالم
+
+en: In the 2040s the best plans of all ten worlds have half the animals, clean slurry and better feed, electric cars, electric lorries, green ammonia for fertiliser and ships, new forest on all the land left for it, wet peat soils and biochar from straw in common. They differ in the power: 0% to 28% from reactors, 23% to 37% from wind on land, 26% to 60% from wind at sea and 1% to 33% from the sun.
+da: I 2040'erne har de bedste planer for alle ti verdener halvdelen af husdyrene, ren gylle og bedre foder, elbiler, ellastbiler, grøn ammoniak til gødning og skibe, ny skov på al den jord, der er tilbage til den, våde tørvejorde og biokul fra halm til fælles. De adskiller sig i strømmen: 0% til 28% fra reaktorer, 23% til 37% fra vind på land, 26% til 60% fra vind til havs og 1% til 33% fra solen.
+ar: في عقد 2040 تشترك أفضل خطط العوالم العشرة كلها في نصف الحيوانات، والروث السائل النظيف والعلف الأفضل، والسيارات الكهربائية، والشاحنات الكهربائية، والأمونيا الخضراء للأسمدة والسفن، وغابة جديدة على كل الأرض المتروكة لها، وترب الخُثّ الرطبة والفحم الحيوي من القش. وتختلف في الكهرباء: 0% إلى 28% من المفاعلات، و23% إلى 37% من الرياح على اليابسة، و26% إلى 60% من الرياح في البحر و1% إلى 33% من الشمس.
+
+en: The 2040s. First column: the one plan, mean of the ten worlds. Then the best plan of each world
+da: 2040'erne. Første kolonne: den ene plan, gennemsnit af de ti verdener. Derefter den bedste plan for hver verden
+ar: عقد 2040. العمود الأول: الخطة الواحدة، متوسط العوالم العشرة. ثم أفضل خطة لكل عالم
+
+en: Four worlds that the plan had never seen
+da: Fire verdener, som planen aldrig havde set
+ar: أربعة عوالم لم ترها الخطة قط
+
+en: The plan was made before the game had its four <1>worlds from research papers</1>, so they are a fair test. In three of them it holds: it ends at most 0.04 °C warmer than the best plan that a search has found there. Under the speed limit it breaks down. In the plain world the plan builds wind turbines for 76 TWh a year in the 2020s: each year adds 14% of all the power that the country uses in that decade. Ireland, the fastest country so far, reached 2.6% (<2>Cherp and others 2021</2>). Where nobody can be faster than that, power is missing, the living standard falls to 87% in the 2030s, and only 4 of the 13 towns reach modern life.
+da: Planen blev lavet, før spillet fik sine fire <1>verdener fra forskningsartikler</1>, så de er en fair test. I tre af dem holder den: den ender højst 0.04 °C varmere end den bedste plan, som en søgning har fundet dér. Under hastighedsgrænsen bryder den sammen. I den almindelige verden bygger planen vindmøller til 76 TWh om året i 2020'erne: hvert år tilføjer 14% af al den strøm, som landet bruger i det årti. Irland, det hurtigste land indtil nu, nåede 2.6% (<2>Cherp m.fl. 2021</2>). Hvor ingen kan være hurtigere end det, mangler der strøm, levestandarden falder til 87% i 2030'erne, og kun 4 af de 13 byer når moderne liv.
+ar: وُضعت الخطة قبل أن يكون للعبة أربعة <1>عوالم من أوراق بحثية</1>، فهي اختبار عادل. في ثلاثة منها تصمد: تنتهي أدفأ بما لا يزيد على 0.04 °C من أفضل خطة وجدها بحثٌ هناك. وتحت حدّ السرعة تنهار. في العالم العادي تبني الخطة توربينات رياح لـ 76 TWh في السنة في عقد 2020: كل سنة تضيف 14% من كل الكهرباء التي يستخدمها البلد في ذلك العقد. أيرلندا، أسرع بلد حتى الآن، بلغت 2.6% (<2>Cherp وآخرون 2021</2>). وحيث لا يستطيع أحد أن يكون أسرع من ذلك، تنقص الكهرباء، وينخفض مستوى المعيشة إلى 87% في عقد 2030، ولا يبلغ الحياة الحديثة إلا 4 من البلدات الـ 13.
+
+en: Learning by doing
+da: Læring ved at gøre
+ar: التعلّم بالممارسة
+
+en: The speed limit
+da: Hastighedsgrænsen
+ar: حدّ السرعة
+
+en: Enough
+da: Nok
+ar: ما يكفي
+
+en: The current stops
+da: Havstrømmen stopper
+ar: التيار يتوقف
+
+en: The best plan found under the speed limit takes 57% to 66% of the power from reactors, because only wind and sun have a limit in that world. So speed decides as much as cost, and the good results of this page ask for a speed that no country has shown yet.
+da: Den bedste plan, der er fundet under hastighedsgrænsen, tager 57% til 66% af strømmen fra reaktorer, fordi kun vind og sol har en grænse i den verden. Så hastighed afgør lige så meget som omkostninger, og de gode resultater på denne side kræver en hastighed, som intet land har vist endnu.
+ar: أفضل خطة وُجدت تحت حدّ السرعة تأخذ 57% إلى 66% من الكهرباء من المفاعلات، لأن الرياح والشمس وحدهما لهما حدّ في ذلك العالم. فالسرعة تحسم بقدر ما تحسم التكلفة، والنتائج الجيدة في هذه الصفحة تتطلب سرعة لم يُظهرها أي بلد بعد.
+
+en: * Power is missing in this game. The searches in one of these worlds played 77,981 to 112,924 games, from 2020 on. The rules of the four worlds and their papers: <1>questions of science</1>.
+da: * Der mangler strøm i dette spil. Søgningerne i én af disse verdener spillede 77,981 til 112,924 spil, fra 2020 og frem. Reglerne for de fire verdener og deres artikler: <1>videnskabens spørgsmål</1>.
+ar: * الكهرباء ناقصة في هذه اللعبة. عمليات البحث في أحد هذه العوالم لعبت 77,981 إلى 112,924 لعبة، من 2020 فصاعدًا. قواعد العوالم الأربعة وأوراقها البحثية: <1>أسئلة العلم</1>.
+
+en: The price of safety
+da: Prisen for sikkerhed
+ar: ثمن الأمان
+
+en: The best game from 2020 holds in 112 of the 256 bad years of the <1>stress test</1>. It trusts its neighbours: when the cables abroad are cut, 1.2% of the power is missing. A reserve helps. With 2.5 GW of gas turbines built in the 2040s nothing is missing in any of the eight bad years alone, for 72 euros a year for each person. With 8.75 GW nothing is missing when all eight come together, for 216 euros. For scale: the whole country uses 10 GW on average in that decade. The warming stays the same, within 0.02 °C.
+da: Det bedste spil fra 2020 holder i 112 af de 256 dårlige år i <1>stresstesten</1>. Det stoler på sine naboer: når kablerne til udlandet er kappet, mangler 1.2% af strømmen. En reserve hjælper. Med 2.5 GW gasturbiner bygget i 2040'erne mangler der intet i nogen af de otte dårlige år alene, for 72 euro om året for hver person. Med 8.75 GW mangler der intet, når alle otte kommer sammen, for 216 euro. Til sammenligning: hele landet bruger 10 GW i gennemsnit i det årti. Opvarmningen forbliver den samme, inden for 0.02 °C.
+ar: أفضل لعبة من 2020 تصمد في 112 من السنوات السيئة الـ 256 في <1>اختبار الإجهاد</1>. وهي تثق بجيرانها: حين تُقطع الكابلات إلى الخارج، ينقص 1.2% من الكهرباء. والاحتياطي يساعد. بـ 2.5 GW من التوربينات الغازية المبنية في عقد 2040 لا ينقص شيء في أي من السنوات السيئة الثماني منفردةً، مقابل 72 يورو في السنة لكل شخص. وبـ 8.75 GW لا ينقص شيء حين تأتي الثماني كلها معًا، مقابل 216 يورو. وللمقارنة: البلد كله يستخدم 10 GW في المتوسط في ذلك العقد. والاحترار يبقى كما هو، في حدود 0.02 °C.
+
+en: <1>Bad years in which nothing is missing</1>, of 256, by the reserve that is built in the 2040s
+da: <1>Dårlige år, hvor der intet mangler</1>, af 256, efter den reserve, der bygges i 2040'erne
+ar: <1>سنوات سيئة لا ينقص فيها شيء</1>، من 256، بحسب الاحتياطي الذي يُبنى في عقد 2040
+
+en: From 0.75 GW: 128 of 256 years, 21 € a year for each person
+da: Fra 0.75 GW: 128 af 256 år, 21 € om året for hver person
+ar: من 0.75 GW: 128 من 256 سنة، 21 € في السنة لكل شخص
+
+en: Gas turbines in reserve, GW
+da: Gasturbiner i reserve, GW
+ar: توربينات غازية في الاحتياط، GW
+
+en: As it was found
+da: Som det blev fundet
+ar: كما وُجدت
+
+en: 2.5 GW: each of the eight alone
+da: 2.5 GW: hvert af de otte alene
+ar: 2.5 GW: كل واحدة من الثماني منفردةً
+
+en: 8.75 GW: all eight at once
+da: 8.75 GW: alle otte på én gang
+ar: 8.75 GW: الثماني كلها دفعة واحدة
+
+en: As found
+da: Som fundet
+ar: كما وُجدت
+
+en: 2.5 GW: each alone
+da: 2.5 GW: hvert alene
+ar: 2.5 GW: كل واحدة منفردةً
+
+en: 8.75 GW: all at once
+da: 8.75 GW: alle på én gang
+ar: 8.75 GW: كلها دفعة واحدة
+
+en: Table
+da: Tabel
+ar: جدول
+
+en: Reserve
+da: Reserve
+ar: الاحتياطي
+
+en: Years without a gap
+da: År uden mangel
+ar: سنوات بلا نقص
+
+en: Single bad years without a gap
+da: Enkelte dårlige år uden mangel
+ar: سنوات سيئة منفردة بلا نقص
+
+en: Cost, a year for each person
+da: Omkostning, om året for hver person
+ar: التكلفة، في السنة لكل شخص
+
+en: Computed with the rules of the game: the same game, played again with more turbines in the 2040s, each time in all 256 years. Euros of 2025.
+da: Beregnet med spillets regler: det samme spil, spillet igen med flere turbiner i 2040'erne, hver gang i alle 256 år. 2025-euro.
+ar: محسوب بقواعد اللعبة: اللعبة نفسها، ملعوبةً من جديد بتوربينات أكثر في عقد 2040، وفي كل مرة في السنوات الـ 256 كلها. بيورو عام 2025.
+
+en: What is it worth to know the weather before?
+da: Hvad er det værd at kende vejret på forhånd?
+ar: ما قيمة معرفة الطقس مسبقًا؟
+
+en: In the <1>control room</1> of the game you run the best Denmark that was found, in the 2040s, through the real hours of 2025. Its electrolysers can take 17 GW, its power stations give 6.8 GW, its cables carry 5.6 GW. Three hands ran it through 52 weeks. The autopilot balances at home first and never looks at a price: with it, power and hydrogen bring 3.63 billion € in the year. Somebody who knew every hour before gets 4.63 billion €. So perfect foresight is worth 1.00 billion € a year.
+da: I spillets <1>kontrolrum</1> kører du det bedste Danmark, der blev fundet, i 2040'erne, gennem de virkelige timer i 2025. Dets elektrolysører kan tage 17 GW, dets kraftværker giver 6.8 GW, dets kabler bærer 5.6 GW. Tre hænder kørte det gennem 52 uger. Autopiloten afbalancerer først hjemme og ser aldrig på en pris: med den indbringer strøm og brint 3.63 mia. € på året. En, der kendte hver time på forhånd, får 4.63 mia. €. Så perfekt forudviden er 1.00 mia. € værd om året.
+ar: في <1>غرفة التحكم</1> في اللعبة تدير أفضل دنمارك وُجدت، في عقد 2040، عبر الساعات الحقيقية لعام 2025. محلّلاتها الكهربائية تستطيع أخذ 17 GW، ومحطات كهربائها تعطي 6.8 GW، وكابلاتها تحمل 5.6 GW. ثلاث أيادٍ أدارتها عبر 52 أسبوعًا. الطيار الآلي يوازن في الداخل أولًا ولا ينظر إلى سعر أبدًا: معه تجلب الكهرباء والهيدروجين 3.63 مليار € في السنة. ومن عرف كل ساعة مسبقًا يحصل على 4.63 مليار €. فالمعرفة المسبقة التامة تساوي 1.00 مليار € في السنة.
+
+en: <1>What each week of 2025 could save</1> against the autopilot, million € <2><3><4></4>With every hour known before</3> <5><6></6>With the simple hand</5></2>
+da: <1>Hvad hver uge i 2025 kunne spare</1> i forhold til autopiloten, millioner € <2><3><4></4>Med hver time kendt på forhånd</3> <5><6></6>Med den enkle hånd</5></2>
+ar: <1>ما كان يمكن أن يوفّره كل أسبوع من 2025</1> مقارنةً بالطيار الآلي، مليون € <2><3><4></4>مع معرفة كل ساعة مسبقًا</3> <5><6></6>باليد البسيطة</5></2>
+
+en: Week from 1 January: 12.3 million € possible, 6.1 with the simple hand
+da: Uge fra 1. januar: 12.3 millioner € mulige, 6.1 med den enkle hånd
+ar: الأسبوع من 1 يناير: 12.3 مليون € ممكنة، 6.1 باليد البسيطة
+
+en: Week from 5 February: 23.2 million € possible, 10.8 with the simple hand
+da: Uge fra 5. februar: 23.2 millioner € mulige, 10.8 med den enkle hånd
+ar: الأسبوع من 5 فبراير: 23.2 مليون € ممكنة، 10.8 باليد البسيطة
+
+en: Week from 5 March: 16.1 million € possible, 8.2 with the simple hand
+da: Uge fra 5. marts: 16.1 millioner € mulige, 8.2 med den enkle hånd
+ar: الأسبوع من 5 مارس: 16.1 مليون € ممكنة، 8.2 باليد البسيطة
+
+en: Week from 2 April: 24.9 million € possible, 11.3 with the simple hand
+da: Uge fra 2. april: 24.9 millioner € mulige, 11.3 med den enkle hånd
+ar: الأسبوع من 2 أبريل: 24.9 مليون € ممكنة، 11.3 باليد البسيطة
+
+en: Week from 7 May: 26.7 million € possible, 12.8 with the simple hand
+da: Uge fra 7. maj: 26.7 millioner € mulige, 12.8 med den enkle hånd
+ar: الأسبوع من 7 مايو: 26.7 مليون € ممكنة، 12.8 باليد البسيطة
+
+en: Week from 4 June: 24.4 million € possible, 12.6 with the simple hand
+da: Uge fra 4. juni: 24.4 millioner € mulige, 12.6 med den enkle hånd
+ar: الأسبوع من 4 يونيو: 24.4 مليون € ممكنة، 12.6 باليد البسيطة
+
+en: Week from 2 July: 16.4 million € possible, 7.8 with the simple hand
+da: Uge fra 2. juli: 16.4 millioner € mulige, 7.8 med den enkle hånd
+ar: الأسبوع من 2 يوليو: 16.4 مليون € ممكنة، 7.8 باليد البسيطة
+
+en: Week from 6 August: 25.1 million € possible, 11.9 with the simple hand
+da: Uge fra 6. august: 25.1 millioner € mulige, 11.9 med den enkle hånd
+ar: الأسبوع من 6 أغسطس: 25.1 مليون € ممكنة، 11.9 باليد البسيطة
+
+en: Week from 3 September: 26.3 million € possible, 13.3 with the simple hand
+da: Uge fra 3. september: 26.3 millioner € mulige, 13.3 med den enkle hånd
+ar: الأسبوع من 3 سبتمبر: 26.3 مليون € ممكنة، 13.3 باليد البسيطة
+
+en: Week from 1 October: 29.4 million € possible, 14.5 with the simple hand
+da: Uge fra 1. oktober: 29.4 millioner € mulige, 14.5 med den enkle hånd
+ar: الأسبوع من 1 أكتوبر: 29.4 مليون € ممكنة، 14.5 باليد البسيطة
+
+en: Week from 5 November: 12.3 million € possible, 4.8 with the simple hand
+da: Uge fra 5. november: 12.3 millioner € mulige, 4.8 med den enkle hånd
+ar: الأسبوع من 5 نوفمبر: 12.3 مليون € ممكنة، 4.8 باليد البسيطة
+
+en: Week from 3 December: 11.4 million € possible, 5.3 with the simple hand
+da: Uge fra 3. december: 11.4 millioner € mulige, 5.3 med den enkle hånd
+ar: الأسبوع من 3 ديسمبر: 11.4 مليون € ممكنة، 5.3 باليد البسيطة
+
+en: Week from
+da: Uge fra
+ar: الأسبوع من
+
+en: Every hour known, million €
+da: Hver time kendt, millioner €
+ar: كل ساعة معروفة، مليون €
+
+en: Simple hand, million €
+da: Enkel hånd, millioner €
+ar: اليد البسيطة، مليون €
+
+en: 1 January
+da: 1. januar
+ar: 1 يناير
+
+en: 5 February
+da: 5. februar
+ar: 5 فبراير
+
+en: 5 March
+da: 5. marts
+ar: 5 مارس
+
+en: 2 April
+da: 2. april
+ar: 2 أبريل
+
+en: 7 May
+da: 7. maj
+ar: 7 مايو
+
+en: 4 June
+da: 4. juni
+ar: 4 يونيو
+
+en: 2 July
+da: 2. juli
+ar: 2 يوليو
+
+en: 6 August
+da: 6. august
+ar: 6 أغسطس
+
+en: 3 September
+da: 3. september
+ar: 3 سبتمبر
+
+en: 1 October
+da: 1. oktober
+ar: 1 أكتوبر
+
+en: 5 November
+da: 5. november
+ar: 5 نوفمبر
+
+en: 3 December
+da: 3. december
+ar: 3 ديسمبر
+
+en: The third hand is a simple one. It looks half an hour back and half an hour ahead, buys while power abroad is cheaper than at home, sells while it is dearer, and stays 2.8 GW away from the edge of the cables. It gets 50% of what foresight is worth, and no town ever sits in the dark. The nearer it goes to the edge, the more it earns and the more often the electrolysers must be cut off: 60% and 24 times a year at 2 GW, 44% and never at 3.2 GW. For a store of power in the USA <1>Sioshansi, Denholm and Jenkin (2011)</1> found that a rule which knows only the prices of the week before earns at least 91% of what perfect foresight earns.
+da: Den tredje hånd er en enkel hånd. Den ser en halv time tilbage og en halv time frem, køber, mens strøm i udlandet er billigere end hjemme, sælger, mens den er dyrere, og holder sig 2.8 GW fra kablernes kant. Den får 50% af det, forudviden er værd, og ingen by sidder nogensinde i mørke. Jo nærmere den går til kanten, jo mere tjener den, og jo oftere må elektrolysørerne kobles fra: 60% og 24 gange om året ved 2 GW, 44% og aldrig ved 3.2 GW. For et strømlager i USA fandt <1>Sioshansi, Denholm og Jenkin (2011)</1>, at en regel, der kun kender priserne fra ugen før, tjener mindst 91% af det, perfekt forudviden tjener.
+ar: اليد الثالثة يد بسيطة. تنظر نصف ساعة إلى الوراء ونصف ساعة إلى الأمام، وتشتري ما دامت الكهرباء في الخارج أرخص منها في الداخل، وتبيع ما دامت أغلى، وتبقى على بُعد 2.8 GW من حافة الكابلات. تحصل على 50% مما تساويه المعرفة المسبقة، ولا تجلس أي بلدة في الظلام أبدًا. وكلما اقتربت من الحافة، كسبت أكثر وتكرر أكثر وجوب فصل المحلّلات الكهربائية: 60% و24 مرة في السنة عند 2 GW، و44% ولا مرة عند 3.2 GW. ولمخزن كهرباء في الولايات المتحدة وجد <1>Sioshansi وDenholm وJenkin (2011)</1> أن قاعدة لا تعرف إلا أسعار الأسبوع السابق تكسب ما لا يقل عن 91% مما تكسبه المعرفة المسبقة التامة.
+
+en: The wind that nobody wanted
+da: Vinden, som ingen ville have
+ar: الرياح التي لم يُردها أحد
+
+en: In 833 hours of 2025 a MWh cost less than 3 € in Germany, often less than nothing. In these hours the wind farms at sea west of the Great Belt gave 19% of their capacity, although the forecast of the day before had said 48%. In all other hours the forecast was about right on average. The wind was there, but the farms had been switched off: by the count of the CIP Foundation they stood still for a fifth of the summer (<1>DK Havenergi</1>). In the best Denmark of the game an electrolyser earns with every MWh that costs less than 68 €, so there this wind would have a use.
+da: I 833 timer i 2025 kostede en MWh mindre end 3 € i Tyskland, ofte mindre end ingenting. I disse timer gav havvindmølleparkerne vest for Storebælt 19% af deres kapacitet, selv om prognosen fra dagen før havde sagt 48%. I alle andre timer passede prognosen nogenlunde i gennemsnit. Vinden var der, men parkerne var blevet slukket: efter CIP Foundations optælling stod de stille en femtedel af sommeren (<1>DK Havenergi</1>). I spillets bedste Danmark tjener en elektrolysør på hver MWh, der koster mindre end 68 €, så dér ville denne vind have en anvendelse.
+ar: في 833 ساعة من 2025 كلّفت MWh أقل من 3 € في ألمانيا، وكثيرًا أقل من لا شيء. في هذه الساعات أعطت مزارع الرياح البحرية غرب الحزام الكبير 19% من قدرتها، مع أن توقّع اليوم السابق كان قد قال 48%. وفي كل الساعات الأخرى كان التوقّع صحيحًا تقريبًا في المتوسط. الرياح كانت موجودة، لكن المزارع كانت قد أُوقفت: بحسب إحصاء CIP Foundation ظلت واقفة خُمس الصيف (<1>DK Havenergi</1>). وفي أفضل دنمارك في اللعبة يكسب المحلّل الكهربائي مع كل MWh تكلّف أقل من 68 €، فهناك يكون لهذه الرياح استعمال.
+
+en: Wind farms at sea, west and east of the Great Belt, mean part of their capacity, by the price of a MWh in Germany <1><2></2>Forecast of the day before <3></3>What came</1>
+da: Havvindmølleparker vest og øst for Storebælt, gennemsnitlig del af deres kapacitet, efter prisen på en MWh i Tyskland <1><2></2>Prognose fra dagen før <3></3>Hvad der kom</1>
+ar: مزارع الرياح البحرية، غرب الحزام الكبير وشرقه، متوسط الجزء من قدرتها، بحسب سعر MWh في ألمانيا <1><2></2>توقّع اليوم السابق <3></3>ما جاء</1>
+
+en: Price
+da: Pris
+ar: السعر
+
+en: Forecast
+da: Prognose
+ar: التوقّع
+
+en: What came
+da: Hvad der kom
+ar: ما جاء
+
+en: less than 3 €, west
+da: mindre end 3 €, vest
+ar: أقل من 3 €، غرب
+
+en: less than 3 €, east
+da: mindre end 3 €, øst
+ar: أقل من 3 €، شرق
+
+en: 3 to 55 €, west
+da: 3 til 55 €, vest
+ar: من 3 إلى 55 €، غرب
+
+en: 3 to 55 €, east
+da: 3 til 55 €, øst
+ar: من 3 إلى 55 €، شرق
+
+en: more than 55 €, west
+da: mere end 55 €, vest
+ar: أكثر من 55 €، غرب
+
+en: more than 55 €, east
+da: mere end 55 €, øst
+ar: أكثر من 55 €، شرق
+
+en: Hours: Energinet, <1>Energi Data Service</1>. Each forecast is brought to the energy that really came in the year. The prices of the neighbours stay as they were in 2025, however much this Denmark trades. The rules: <2>the control room</2>. Computed with <3>week.js</3>.
+da: Timer: Energinet, <1>Energi Data Service</1>. Hver prognose er bragt til den energi, der virkelig kom i året. Nabolandenes priser forbliver, som de var i 2025, uanset hvor meget dette Danmark handler. Reglerne: <2>kontrolrummet</2>. Beregnet med <3>week.js</3>.
+ar: الساعات: Energinet، <1>Energi Data Service</1>. كل توقّع عُدّل إلى الطاقة التي جاءت فعلًا في السنة. أسعار الجيران تبقى كما كانت في 2025، مهما تاجرت هذه الدنمارك. القواعد: <2>غرفة التحكم</2>. محسوب بـ <3>week.js</3>.
+
+en: The games of the visitors
+da: De besøgendes spil
+ar: ألعاب الزوّار
+
+en: The saved games are read once a day. <1>Play and save yours</1>.
+da: De gemte spil læses én gang om dagen. <1>Spil og gem dit</1>.
+ar: الألعاب المحفوظة تُقرأ مرة في اليوم. <1>العب واحفظ لعبتك</1>.
+
+en: A third of the games is random. In the others the best plans are kept, changed a little or crossed with each other, and played again. This is an evolutionary search. It has no knowledge of energy, only the result of each game. The best plans then go into four separate searches that share nothing (148,233 games), and at last into one search together. At the end every single change of the best plans is tried, one after the other: another choice for homes, insulation, work, travel or farms, faster or slower growth, another share of a kind of plant, another pioneer, for one decade, for three or for all that follow. What helps is kept and the round begins again, until nothing helps any more or the time is over. Then every bar is searched again from one or two plans that are really different, to see how far apart the searches end. Really different means: the share of the choices that differ and the share of the plants that differ add up to at least 12%. The best game of this page comes from these last rounds.
+da: En tredjedel af spillene er tilfældige. I de andre beholdes de bedste planer, ændres lidt eller krydses med hinanden og spilles igen. Dette er en evolutionær søgning. Den har ingen viden om energi, kun resultatet af hvert spil. De bedste planer går derefter ind i fire separate søgninger, der intet deler (148,233 spil), og til sidst ind i én søgning sammen. Til sidst prøves hver eneste ændring af de bedste planer, den ene efter den anden: et andet valg for boliger, isolering, arbejde, rejser eller landbrug, hurtigere eller langsommere vækst, en anden andel af en slags anlæg, en anden pioner, for ét årti, for tre eller for alle, der følger. Det, der hjælper, beholdes, og runden begynder igen, indtil intet hjælper længere, eller tiden er gået. Derefter søges hver søjle igen fra en eller to planer, der er virkelig forskellige, for at se, hvor langt fra hinanden søgningerne ender. Virkelig forskellige betyder: andelen af de valg, der er forskellige, og andelen af de anlæg, der er forskellige, giver tilsammen mindst 12%. Det bedste spil på denne side kommer fra disse sidste runder.
+ar: ثلث الألعاب عشوائي. وفي الأخرى تُحفظ أفضل الخطط، وتُغيَّر قليلًا أو تُهجَّن فيما بينها، وتُلعب من جديد. هذا بحث تطوّري. لا معرفة له بالطاقة، وإنما نتيجة كل لعبة فقط. ثم تدخل أفضل الخطط في أربع عمليات بحث منفصلة لا تتشارك شيئًا (148,233 لعبة)، وأخيرًا في بحث واحد معًا. وفي النهاية يُجرَّب كل تغيير منفرد في أفضل الخطط، واحدًا بعد الآخر: خيار آخر للمنازل أو العزل أو العمل أو التنقّل أو المزارع، نمو أسرع أو أبطأ، حصة أخرى من نوع من المحطات، تقنية رائدة أخرى، لعقد واحد، لثلاثة أو لكل ما يليه. ما ينفع يُحفظ وتبدأ الجولة من جديد، إلى أن لا ينفع شيء بعدُ أو ينتهي الوقت. ثم يُبحث كل عمود من جديد من خطة أو خطتين مختلفتين فعلًا، لمعرفة مدى تباعد نهايات عمليات البحث. ومختلفتان فعلًا تعني: حصة الخيارات المختلفة وحصة المحطات المختلفة مجموعهما 12% على الأقل. وأفضل لعبة في هذه الصفحة تأتي من هذه الجولات الأخيرة.
+
+en: A game did well when at least ten of the 13 towns reach modern life and the living standard is at least 90% of the real one.
+da: Et spil klarede sig godt, når mindst ti af de 13 byer når moderne liv, og levestandarden er mindst 90% af den virkelige.
+ar: اللعبة أبلت حسنًا حين تبلغ عشر على الأقل من البلدات الـ 13 الحياة الحديثة ويكون مستوى المعيشة 90% على الأقل من الحقيقي.
+
+en: The model is a sum of 200 small decision trees (<1>Friedman 2001</1>). It sees shares only, for example the homes on heat pumps in each era, and is tested on a fifth of the games that it never saw. Mixing the choices of a field follows <2>Breiman 2001</2>.
+da: Modellen er en sum af 200 små beslutningstræer (<1>Friedman 2001</1>). Den ser kun andele, for eksempel boligerne på varmepumper i hver æra, og testes på en femtedel af spillene, som den aldrig har set. Blandingen af valgene på et område følger <2>Breiman 2001</2>.
+ar: النموذج مجموع 200 شجرة قرار صغيرة (<1>Friedman 2001</1>). يرى الحصص فقط، مثل المنازل على المضخات الحرارية في كل حقبة، ويُختبر على خُمس الألعاب التي لم يرها قط. وخلط خيارات مجال ما يتبع <2>Breiman 2001</2>.
+
+en: The same program reads the games of the visitors: <1>tools/game on GitHub</1>. A decade that an agent played, or that was planned as Denmark did, is marked in the text of the game. Games of which the visitor played less than half, counted from the visitor’s first own decade, are left out. In a game in real time the same goes for ten years without any order, in which the crews worked by themselves, and the towns outside the border follow the real Denmark until they join.
+da: Det samme program læser de besøgendes spil: <1>tools/game på GitHub</1>. Et årti, som en agent spillede, eller som blev planlagt, som Danmark gjorde, er markeret i spillets tekst. Spil, hvoraf den besøgende spillede mindre end halvdelen, regnet fra den besøgendes første eget årti, udelades. I et spil i realtid gælder det samme for ti år uden nogen ordre, hvor holdene arbejdede af sig selv, og byerne uden for grænsen følger det virkelige Danmark, indtil de slutter sig til.
+ar: البرنامج نفسه يقرأ ألعاب الزوّار: <1>tools/game على GitHub</1>. العقد الذي لعبه وكيل، أو الذي خُطّط كما فعلت الدنمارك، يُعلَّم في نص اللعبة. والألعاب التي لعب الزائر أقل من نصفها، محسوبًا من أول عقد خاص بالزائر، تُترك. وفي لعبة في الزمن الحقيقي يسري الأمر نفسه على عشر سنوات بلا أي أمر، عملت فيها الفرق من تلقاء نفسها، والبلدات خارج الحدود تتبع الدنمارك الحقيقية إلى أن تنضم.
+
+en: The numbers of this page: <1>game-lessons.json</1> and, for the worlds, <2>game-robust.json</2>.
+da: Tallene på denne side: <1>game-lessons.json</1> og, for verdenerne, <2>game-robust.json</2>.
+ar: أرقام هذه الصفحة: <1>game-lessons.json</1> و، للعوالم، <2>game-robust.json</2>.
+
+en: The findings hold for the rules of the game. See <1>what the rules leave out</1>.
+da: Resultaterne gælder for spillets regler. Se <1>hvad reglerne udelader</1>.
+ar: النتائج تصحّ لقواعد اللعبة. انظر <1>ما تتركه القواعد</1>.
+
+en: In the rules a technology can spread through the whole country in ten years. No country has been that fast with wind and sun, see <1>the worlds that the plan had never seen</1>.
+da: I reglerne kan en teknologi sprede sig gennem hele landet på ti år. Intet land har været så hurtigt med vind og sol, se <1>de verdener, som planen aldrig havde set</1>.
+ar: في القواعد يمكن لتقنية أن تنتشر في البلد كله في عشر سنوات. لم يكن أي بلد بهذه السرعة مع الرياح والشمس، انظر <1>العوالم التي لم ترها الخطة قط</1>.
+
+en: A search can miss a better game, and a longer one can only make a bar shorter. The stricter search of {d1} did so: without reactors, for example, 1.42 °C became 1.25 °C. Where the searches of a bar end far apart, the bar is less sure.
+da: En søgning kan overse et bedre spil, og en længere kan kun gøre en søjle kortere. Den strengere søgning fra {d1} gjorde det: uden reaktorer blev for eksempel 1.42 °C til 1.25 °C. Hvor søgningerne for en søjle ender langt fra hinanden, er søjlen mindre sikker.
+ar: قد يفوت بحثًا لعبةٌ أفضل، والبحث الأطول لا يمكنه إلا أن يجعل العمود أقصر. والبحث الأشد صرامة في {d1} فعل ذلك: من دون مفاعلات مثلًا تحوّلت 1.42 °C إلى 1.25 °C. وحيث تنتهي عمليات البحث لعمود متباعدة، يكون العمود أقل يقينًا.
+
+en: Ships, planes and machines have no green fuels here but e-fuels and green ammonia. With more ways, such as fuels from crops or waste, Power-to-X would be easier to replace.
+da: Skibe, fly og maskiner har her ingen grønne brændstoffer ud over e-brændstoffer og grøn ammoniak. Med flere veje, såsom brændstoffer fra afgrøder eller affald, ville Power-to-X være lettere at erstatte.
+ar: السفن والطائرات والآلات ليس لها هنا وقود أخضر سوى الوقود الإلكتروني والأمونيا الخضراء. ومع طرق أكثر، مثل وقود من المحاصيل أو النفايات، يكون تعويض Power-to-X أسهل.
+
+en: When Denmark has fewer animals, other countries may keep more. The game does not count that.
+da: Når Danmark har færre husdyr, kan andre lande holde flere. Det tæller spillet ikke med.
+ar: حين يكون لدى الدنمارك حيوانات أقل، قد تربّي بلدان أخرى أكثر. واللعبة لا تحسب ذلك.
+
+en: The players know what comes, the real Danes of 1920 did not. That is why the best games use a technology decades before the real Denmark did.
+da: Spillerne ved, hvad der kommer, det gjorde de virkelige danskere i 1920 ikke. Derfor bruger de bedste spil en teknologi årtier før, det virkelige Danmark gjorde.
+ar: اللاعبون يعرفون ما سيأتي، والدنماركيون الحقيقيون في 1920 لم يعرفوا. لهذا تستخدم أفضل الألعاب تقنية ما قبل الدنمارك الحقيقية بعقود.
+
+en: Some old prices are not known. A wind turbine of before 1980 costs as much here as a windmill of 1850 and runs 1,000 full-load hours a year.
+da: Nogle gamle priser kendes ikke. En vindmølle fra før 1980 koster her lige så meget som en vejrmølle fra 1850 og kører 1,000 fuldlasttimer om året.
+ar: بعض الأسعار القديمة غير معروفة. توربين رياح من قبل 1980 يكلّف هنا بقدر طاحونة هواء من 1850 ويعمل 1,000 ساعة حمل كامل في السنة.
+
+en: The computer players kept one crew of builders in every town. With the same plans and better-sent builders, their best game from 2020 ends at 2.523 °C instead of 2.533 °C, and the one from 1850 at 1.025 °C instead of 1.031 °C.
+da: Computerspillerne holdt ét hold bygningsarbejdere i hver by. Med de samme planer og bedre udsendte bygningsarbejdere ender deres bedste spil fra 2020 på 2.523 °C i stedet for 2.533 °C, og det fra 1850 på 1.025 °C i stedet for 1.031 °C.
+ar: أبقى اللاعبون الحاسوبيون فريقًا واحدًا من البنّائين في كل بلدة. وبالخطط نفسها وبنّائين أُحسن إرسالهم، تنتهي أفضل لعبة لهم من 2020 عند 2.523 °C بدلًا من 2.533 °C، واللعبة من 1850 عند 1.025 °C بدلًا من 1.031 °C.
+
+en: Visitors who save a game are not a sample of all people.
+da: Besøgende, der gemmer et spil, er ikke en stikprøve af alle mennesker.
+ar: الزوّار الذين يحفظون لعبة ليسوا عيّنة من كل الناس.
+
+en: J. H. Friedman, Greedy function approximation: a gradient boosting machine, <1>The Annals of Statistics 29</1> (2001) 1189–1232.
+da: =
+ar: =
+
+en: L. Breiman, Random forests, <1>Machine Learning 45</1> (2001) 5–32: the worth of a choice as the loss when it is mixed among the cases.
+da: L. Breiman, Random forests, <1>Machine Learning 45</1> (2001) 5–32: værdien af et valg som tabet, når det blandes mellem tilfældene.
+ar: L. Breiman, Random forests, <1>Machine Learning 45</1> (2001) 5–32: قيمة خيارٍ بوصفها الخسارة حين يُخلط بين الحالات.
+
+en: R. Sioshansi, P. Denholm and T. Jenkin, A comparative analysis of the value of pure and hybrid electricity storage, <1>Energy Economics 33</1> (2011) 56–66 (<2>free copy</2>).
+da: R. Sioshansi, P. Denholm og T. Jenkin, A comparative analysis of the value of pure and hybrid electricity storage, <1>Energy Economics 33</1> (2011) 56–66 (<2>gratis kopi</2>).
+ar: R. Sioshansi, P. Denholm and T. Jenkin, A comparative analysis of the value of pure and hybrid electricity storage, <1>Energy Economics 33</1> (2011) 56–66 (<2>نسخة مجانية</2>).
+
+en: All numbers of the real world: <1>sources of the game</1>.
+da: Alle tal fra den virkelige verden: <1>spillets kilder</1>.
+ar: كل أرقام العالم الحقيقي: <1>مصادر اللعبة</1>.
+
+en: On this page
+da: På denne side
+ar: في هذه الصفحة
+
+en: Games played by chance: most end with a living standard below 40% of the real one.
+da: Spil spillet ved tilfældighed: de fleste ender med en levestandard under 40% af den virkelige.
+ar: ألعاب لُعبت بالمصادفة: معظمها ينتهي بمستوى معيشة دون 40% من الحقيقي.
+
+en: All games of the computer players: the players that learn reach a full living standard and little warming.
+da: Alle computerspillernes spil: de spillere, der lærer, når en fuld levestandard og lidt opvarmning.
+ar: كل ألعاب اللاعبين الحاسوبيين: اللاعبون الذين يتعلمون يبلغون مستوى معيشة كاملًا واحترارًا قليلًا.
+
+en: The second best search ended at 1.05 °C
+da: Den næstbedste søgning endte på 1.05 °C
+ar: ثاني أفضل بحث انتهى عند 1.05 °C
+
+en: The other search ended 0.16 °C warmer than the best game
+da: Den anden søgning endte 0.16 °C varmere end det bedste spil
+ar: البحث الآخر انتهى أدفأ بـ 0.16 °C من أفضل لعبة
+
+en: Without a reserve 112 of 256 years, with 2.5 GW 144, with 8.75 GW all 256.
+da: Uden reserve 112 af 256 år, med 2.5 GW 144, med 8.75 GW alle 256.
+ar: من دون احتياطي 112 من 256 سنة، ومع 2.5 GW 144، ومع 8.75 GW كل الـ 256.
+
+en: Every week of 2025: between 6 and 40 million € could be saved, the simple hand got about half of it
+da: Hver uge i 2025: mellem 6 og 40 millioner € kunne spares, den enkle hånd fik omkring halvdelen af det
+ar: كل أسبوع من 2025: كان يمكن توفير ما بين 6 و40 مليون €، واليد البسيطة حصلت على نحو نصفه
+
+en: Which strategies keep Denmark rich and make it green? Findings from more than six million games of the strategy game Mill to Molecule, played by computer players, and from the games that visitors save.
+da: Hvilke strategier holder Danmark rigt og gør det grønt? Resultater fra mere end seks millioner spil af strategispillet Mill to Molecule, spillet af computerspillere, og fra de spil, som besøgende gemmer.
+ar: أي الاستراتيجيات تُبقي الدنمارك غنية وتجعلها خضراء؟ نتائج من أكثر من ستة ملايين لعبة من اللعبة الاستراتيجية Mill to Molecule، لعبها لاعبون حاسوبيون، ومن الألعاب التي يحفظها الزوّار.
+
+en: Chart: the living standard and the warming at the end of every game of the computer players
+da: Diagram: levestandarden og opvarmningen ved slutningen af hvert spil fra computerspillerne
+ar: مخطط: مستوى المعيشة والاحترار في نهاية كل لعبة للاعبين الحاسوبيين
+
+en: Mean of the best games of four separate searches
+da: Gennemsnit af de bedste spil fra fire separate søgninger
+ar: متوسط أفضل الألعاب من أربع عمليات بحث منفصلة
+
+en: 1850s 0%
+da: 1850'erne 0%
+ar: عقد 1850: 0%
+
+en: 1990s 0.6 t
+da: 1990'erne 0.6 t
+ar: عقد 1990: 0.6 t
+
+in: game-lessons.html
+en: Power
+da: Strøm
+ar: الكهرباء

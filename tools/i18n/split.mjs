@@ -142,9 +142,11 @@ export function isolate(s) {
 }
 
 /* ---------- numbers ---------- */
-/** 1,234.5 becomes 1.234,5 (Danish). Left as they are: DOIs, versions, licences, numbers of sections, file names. */
+/** 1,234.5 becomes 1.234,5 (Danish). Left as they are: DOIs, arXiv numbers, versions, licences, numbers of sections, equations and tables ("ligning 4.50 og 4.51"), file names. */
+const LABEL = /\b(?:[Ll]igning(?:erne)?|[Tt]abel(?:lerne)?|[Aa]fsnit|[Ff]igur|Fig\.|Section)[\s\u00a0](?:\d+(?:\.\d+)+[\s\u00a0](?:og|til)[\s\u00a0])?$/;
 export const danish = s => s.replace(/(^|[^\p{L}\d_./:#-]|(?<=\d)-|(?<=[\s(])-)(\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+\.\d+)(?![\d\p{L}_/]|\.\d|,\d)/gu, (m, before, n, at) => {
-  if (/(?:\b(?:BY|BY-NC|BY-SA|BY-NC-ND|BY-NC-SA|Python|Python 3\.\d+ og|[Rr]ev\.|[Rr]evision|[Vv]ersion|[Vv]|Node|Cantera|Blender|CoolProp|Keras|OPEM|GRI-Mech|HIAD|Aspen Plus|HYSYS|Section|[Aa]fsnit|three\.js|Fig\.|figur|GPL-|Apache|MIT|PyPSA|numpy|Julia|RC)[\s\u00a0]?)$/.test(s.slice(0, at + before.length)) || /^10\.\d{4,}$/.test(n) && s[at + m.length] === "/") return m;
+  const head = s.slice(0, at + before.length);   // a number with a comma for the thousands is a value, whatever stands before it
+  if (!n.includes(",") && (/(?:\b(?:BY|BY-NC|BY-SA|BY-NC-ND|BY-NC-SA|Python|Python 3\.\d+ og|[Rr]ev\.|[Rr]evision|[Vv]ersion|[Vv]|Node|Cantera|Blender|CoolProp|Keras|OPEM|GRI-Mech|HIAD|Aspen Plus|HYSYS|Section|[Aa]fsnit|three\.js|Fig\.|figur|GPL-|Apache|MIT|PyPSA|numpy|Julia|RC|arXiv)[\s\u00a0]?)$/.test(head) || LABEL.test(head)) || /^10\.\d{4,}$/.test(n) && s[at + m.length] === "/") return m;
   return before + n.replace(/[.,]/g, c => c === "," ? "." : ",");
 });
 /** The numbers of a text, sorted: a translation must have the same ones. */

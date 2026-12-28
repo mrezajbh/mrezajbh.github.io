@@ -47,12 +47,14 @@ export function look(M, lang, key, where = "") {
 }
 /** The first author of a paper: "Keith et al." */
 const NAMES = /^((?:(?:van|de|den|der|von|la|le|di|da|dos) )*\p{Lu}[^\d<>{}:;,()“”]*) et al\.$/u;
-/** Texts that a program puts together from others: titles of pages ("… · Mohammadreza Jahanbakhsh"), labels of pictures, summaries with key figures. */
+/** Texts that a program puts together from others: titles of pages ("… · Mohammadreza Jahanbakhsh"), labels of pictures, summaries with key figures, rows of a chart by decade. */
 const KINDS = new Set(["SSRN", "Code", "Grant", "Calculator", "Tool", "Project"]);
 const FRONT = ["Illustration: ", "Rendering of my CAD model: ", "CAD model of "], FIGURES = " Key figures: ";
 function joined(M, lang, key, where) {
   const part = k => !letters(k) || same(k) ? k : look(M, lang, k, where), all = (L, by) => { const T = L.map(part); return T.some(t => t == null) ? null : T.join(by); };
   if (key.includes(" · ") && !/<\/?\d/.test(key)) return all(key.split(" · "), " · ");
+  const row = /^([^:<>{}]+): ((?:1[5-9]|20)\d0s [^,<>{}]+(?:, (?:1[5-9]|20)\d0s [^,<>{}]+)+)$/.exec(key);                       // a chart read aloud, decade by decade: "The real Denmark: 1850s 0%, 1860s 37%"
+  if (row) { const h = part(row[1]), T = row[2].split(", ").map(part); return h == null || T.some(t => t == null) ? null : h + ": " + T.join(lang === "ar" ? "، " : ", "); }
   const c = /^(SSRN|Code|Grant|Calculator|Tool|Project|(?:[A-Z&][\w&]*|of|and|for)(?: (?:[A-Z&][\w&]*|of|and|for|in|the))*): (.+)$/.exec(key); if (c && KINDS.has(c[1]) || c && M.get(c[1])?.[lang] === c[1]) { const a = part(c[1]), t = part(c[2]); if (a != null && t != null) return a + ": " + t; }
   const f = FRONT.find(x => key.startsWith(x)); if (f) { const a = M.get(f.trim())?.[lang], t = part(key.slice(f.length)); return a == null || t == null ? null : a + " " + t; }
   const i = key.indexOf(FIGURES); if (i < 0 || !key.endsWith(".")) return null;

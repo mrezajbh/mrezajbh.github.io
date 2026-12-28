@@ -16,6 +16,10 @@ h3{line-height:1.42}
 .lede{line-height:1.72}
 /* figures, maps, models and equations keep their order from left to right; the words in them are still read from the right */
 svg,canvas,math,pre,code,kbd,samp,input[type=range]{direction:ltr}
+/* charts that a page builds from boxes run from left to right like the drawn ones: the strips by decade with their axis, the bars of the visitors' games */
+.gl-s,.gl-x,.gl-w,.gl-wx{direction:ltr}
+/* bars without an axis grow from their names: the track is mirrored whole, with the marks that the page places in it */
+.gl-b .tr{transform:scaleX(-1)}
 svg text{unicode-bidi:plaintext}
 pre,code,kbd,samp,math{unicode-bidi:isolate}
 input[type=number]{direction:ltr;text-align:right}

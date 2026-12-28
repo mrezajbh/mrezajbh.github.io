@@ -2,7 +2,7 @@
 // step(state, plan) plays one decade. All numbers come from data.js; what is a rule of the game and not a number from a source says so here ("Rule").
 import {G} from "./data.js";
 import "./plasma.js";
-import {WORLDS} from "../../../../assets/js/game/worlds.js";
+import {WORLDS} from "./worlds.js";
 
 export const N=20,A=G.areas.length,YEAR=t=>1850+10*t;
 export const KINDS=["watermill","windmill","turbine","coal","oilst","gasst","woodst","wind","sea","sun","biogas","battery","electro","efuel","ammonia","capture","dac","h2st","forest","nuclear","abroad","solheat","geo","soec","char","wet","arc","pyro","split"];

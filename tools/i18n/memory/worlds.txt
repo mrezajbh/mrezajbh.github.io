@@ -1,0 +1,139 @@
+en: The prices, the inventions and the neighbours of the real Denmark.
+da: Det virkelige Danmarks priser, opfindelser og naboer.
+ar: أسعار الدنمارك الحقيقية واختراعاتها وجيرانها.
+
+en: No number is changed.
+da: Intet tal er ændret.
+ar: لم يُغيَّر أي رقم.
+
+en: The oil crisis never comes. Coal, oil and gas stay cheap, and nothing forces anybody to save.
+da: Oliekrisen kommer aldrig. Kul, olie og gas forbliver billige, og intet tvinger nogen til at spare.
+ar: أزمة النفط لا تأتي أبدًا. الفحم والنفط والغاز تبقى رخيصة، ولا شيء يُجبر أحدًا على التوفير.
+
+en: From the 1970s on, coal, oil and gas cost no more than in their cheapest decade until then.
+da: Fra 1970'erne og frem koster kul, olie og gas ikke mere end i deres billigste årti indtil da.
+ar: من عقد 1970 فصاعدًا لا يكلّف الفحم والنفط والغاز أكثر مما كلّف في أرخص عقد لها حتى ذلك الحين.
+
+en: The oil crisis of the 1970s never ends. No fuel becomes cheaper again.
+da: Oliekrisen i 1970'erne slutter aldrig. Intet brændsel bliver billigere igen.
+ar: أزمة النفط في عقد 1970 لا تنتهي أبدًا. لا وقود يصير أرخص من جديد.
+
+en: From the 1970s on, coal, oil and gas cost as much as in their dearest decade since then.
+da: Fra 1970'erne og frem koster kul, olie og gas lige så meget som i deres dyreste årti siden da.
+ar: من عقد 1970 فصاعدًا يكلّف الفحم والنفط والغاز بقدر ما كلّف في أغلى عقد لها منذ ذلك الحين.
+
+en: Everything new comes ten years early, better and cheaper.
+da: Alt nyt kommer ti år før tiden, bedre og billigere.
+ar: كل جديد يأتي قبل أوانه بعشر سنوات، أفضل وأرخص.
+
+en: From the 1970s on, every technology has the first use, the price and the efficiency of the decade after.
+da: Fra 1970'erne og frem har enhver teknologi det følgende årtis første brug, pris og virkningsgrad.
+ar: من عقد 1970 فصاعدًا يكون لكل تقنية أول استخدام وسعر وكفاءة العقد التالي.
+
+en: Everything new comes ten years late, and it is dear for longer.
+da: Alt nyt kommer ti år for sent, og det er dyrt i længere tid.
+ar: كل جديد يأتي متأخرًا عشر سنوات، ويبقى غاليًا مدة أطول.
+
+en: From the 1970s on, every technology has the first use, the price and the efficiency of the decade before.
+da: Fra 1970'erne og frem har enhver teknologi det foregående årtis første brug, pris og virkningsgrad.
+ar: من عقد 1970 فصاعدًا يكون لكل تقنية أول استخدام وسعر وكفاءة العقد السابق.
+
+en: No cables to Norway, Sweden and Germany. The calm nights are your own problem.
+da: Ingen kabler til Norge, Sverige og Tyskland. De vindstille nætter er dit eget problem.
+ar: لا كابلات إلى النرويج والسويد وألمانيا. الليالي الساكنة مشكلتك أنت.
+
+en: Cables abroad cannot be laid.
+da: Kabler til udlandet kan ikke lægges.
+ar: لا يمكن مدّ كابلات إلى الخارج.
+
+en: In 1985 parliament said no to nuclear power. In this world it stays with that, as in the real one.
+da: I 1985 sagde Folketinget nej til atomkraft. I denne verden bliver det ved det, som i den virkelige.
+ar: في 1985 قال البرلمان لا للطاقة النووية. وفي هذا العالم يبقى الأمر على ذلك، كما في العالم الحقيقي.
+
+en: Reactors cannot be built.
+da: Reaktorer kan ikke bygges.
+ar: لا يمكن بناء مفاعلات.
+
+en: Nobody wants CO₂ under the seabed. What is caught can only become fuel.
+da: Ingen vil have CO₂ under havbunden. Det, der fanges, kan kun blive til brændstof.
+ar: لا أحد يريد CO₂ تحت قاع البحر. وما يُلتقط لا يمكن إلا أن يصير وقودًا.
+
+en: CO₂ from chimneys and from the air cannot be stored, only used.
+da: CO₂ fra skorstene og fra luften kan ikke lagres, kun bruges.
+ar: CO₂ من المداخن ومن الهواء لا يمكن تخزينه، وإنما استخدامه فقط.
+
+en: The wind of 2010, every year. The mills of the miller already feel it.
+da: Vinden fra 2010, hvert år. Møllerens møller mærker det allerede.
+ar: رياح 2010، كل سنة. وطواحين الطحّان تشعر بها منذ الآن.
+
+en: Windmills and wind turbines give 84% of their power in every decade.
+da: Vejrmøller og vindmøller giver 84% af deres ydelse i hvert årti.
+ar: طواحين الهواء وتوربينات الرياح تعطي 84% من قدرتها في كل عقد.
+
+en: The Danes become as many as the Dutch did in the same years, on the same land.
+da: Danskerne bliver lige så mange, som hollænderne blev i de samme år, på det samme land.
+ar: يصير الدنماركيون بعدد ما صار إليه الهولنديون في السنوات نفسها، على الأرض نفسها.
+
+en: The number of people grows as in the Netherlands: 9.4 million in the 2040s instead of 6.1 million.
+da: Antallet af mennesker vokser som i Nederlandene: 9.4 millioner i 2040'erne i stedet for 6.1 millioner.
+ar: عدد الناس ينمو كما في هولندا: 9.4 مليون في عقد 2040 بدلًا من 6.1 مليون.
+
+en: Nothing gets cheaper while you wait. What you build makes the next one cheaper.
+da: Intet bliver billigere, mens du venter. Det, du bygger, gør det næste billigere.
+ar: لا شيء يصير أرخص وأنت تنتظر. ما تبنيه يجعل التالي أرخص.
+
+en: From the 2020s on, sun, wind, batteries and electrolysers lose 21%, 9%, 20% and 10% of their price each time the world has built twice as much. The world builds as much for each person as you do.
+da: Fra 2020'erne og frem mister sol, vind, batterier og elektrolysører 21%, 9%, 20% og 10% af deres pris, hver gang verden har bygget dobbelt så meget. Verden bygger lige så meget for hver person, som du gør.
+ar: من عقد 2020 فصاعدًا تفقد الشمس والرياح والبطاريات والمحلّلات الكهربائية 21% و9% و20% و10% من سعرها في كل مرة يكون العالم قد بنى ضعف ما بناه. والعالم يبني لكل شخص بقدر ما تبني أنت.
+
+en: Glenk, Meier and Reichelstein 2021
+da: Glenk, Meier og Reichelstein 2021
+ar: =
+
+en: Money is not everything. Wind and sun grow no faster than in the fastest country that ever was.
+da: Penge er ikke alt. Vind og sol vokser ikke hurtigere end i det hurtigste land, der nogensinde har været.
+ar: المال ليس كل شيء. الرياح والشمس لا تنموان أسرع مما في أسرع بلد كان على الإطلاق.
+
+en: From the 1970s on, wind power grows by at most 2.6% of all power in a year, as in Ireland, and the sun by at most 1.8%, as in Chile.
+da: Fra 1970'erne og frem vokser vindkraften med højst 2.6% af al strøm på et år, som i Irland, og solen med højst 1.8%, som i Chile.
+ar: من عقد 1970 فصاعدًا تنمو طاقة الرياح بما لا يزيد على 2.6% من كل الكهرباء في السنة، كما في أيرلندا، والشمس بما لا يزيد على 1.8%، كما في تشيلي.
+
+en: Cherp and others 2021, Nature Energy
+da: Cherp m.fl. 2021, Nature Energy
+ar: Cherp وآخرون 2021، Nature Energy
+
+en: More trains and bicycles, fewer cars and flights, shorter showers. Life stays good, and it needs less.
+da: Flere tog og cykler, færre biler og flyrejser, kortere brusebade. Livet forbliver godt, og det behøver mindre.
+ar: قطارات ودراجات أكثر، سيارات ورحلات جوية أقل، استحمام أقصر. الحياة تبقى جيدة، وتحتاج إلى أقل.
+
+en: From the 2020s on, the Danes drive, fly, wash and send their goods as in the Danish part of the CLEVER scenario.
+da: Fra 2020'erne og frem kører, flyver, vasker og sender danskerne deres varer som i den danske del af CLEVER-scenariet.
+ar: من عقد 2020 فصاعدًا يقود الدنماركيون ويطيرون ويغتسلون ويرسلون بضائعهم كما في الجزء الدنماركي من سيناريو CLEVER.
+
+en: Wiese and others 2024, Nature Communications
+da: Wiese m.fl. 2024, Nature Communications
+ar: Wiese وآخرون 2024، Nature Communications
+
+en: data for Denmark
+da: data for Danmark
+ar: بيانات الدنمارك
+
+en: The warm current of the Atlantic has come to rest. The winters are long, and the sea freezes.
+da: Atlanterhavets varme havstrøm er gået i stå. Vintrene er lange, og havet fryser til.
+ar: تيار الأطلسي الدافئ قد سكن. الشتاءات طويلة، والبحر يتجمد.
+
+en: From the 2030s on, a winter has −4.5 °C on average instead of 2.0 °C, and the need for heat is 43% larger.
+da: Fra 2030'erne og frem har en vinter −4.5 °C i gennemsnit i stedet for 2.0 °C, og varmebehovet er 43% større.
+ar: من عقد 2030 فصاعدًا يكون متوسط الشتاء −4.5 °C بدلًا من 2.0 °C، والحاجة إلى الحرارة أكبر بـ 43%.
+
+en: van Westen and Baatsen 2025
+da: van Westen og Baatsen 2025
+ar: =
+
+en: their data
+da: deres data
+ar: بياناتهما
+
+en: Danish Meteorological Institute
+da: Danmarks Meteorologiske Institut
+ar: المعهد الدنماركي للأرصاد الجوية

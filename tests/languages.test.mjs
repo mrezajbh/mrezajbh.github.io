@@ -12,7 +12,7 @@ import path from "node:path";
 import {createHash} from "node:crypto";
 import {execFileSync} from "node:child_process";
 import {fileURLToPath} from "node:url";
-import {LANGS, ready, isPage, data, memory} from "../tools/i18n/pages.mjs";
+import {LANGS, ready, isPage, data, memory, look} from "../tools/i18n/pages.mjs";
 import {numbers, danish, isolate, place, same} from "../tools/i18n/split.mjs";
 
 const root = fileURLToPath(new URL("../", import.meta.url)), at = f => path.join(root, f), read = f => fs.readFileSync(at(f), "utf8"), SITE = "https://mrezajbh.dk/";
@@ -80,6 +80,9 @@ test("languages: a translation keeps the numbers and the tags of its text", () =
 
 test("languages: numbers are written as the readers write them", () => {
   assert.equal(danish("1,234.5 kg at 0.3 V, version 3.12, 10.1021/acs.12, 2,000 runs"), "1.234,5 kg at 0,3 V, version 3.12, 10.1021/acs.12, 2.000 runs");
+  assert.equal(danish("J. Shen m.fl., arXiv 2608.13214 (2026): 0.5 °C"), "J. Shen m.fl., arXiv 2608.13214 (2026): 0,5 °C");   // the number of a preprint is a name
+  assert.equal(danish("ligning 4.50 og 4.51 i kilde 1 (afsnit 4.3.6, ligning 4.49 til 4.52), tabel 6.1: 0.5 mm og 0.2 mm"), "ligning 4.50 og 4.51 i kilde 1 (afsnit 4.3.6, ligning 4.49 til 4.52), tabel 6.1: 0,5 mm og 0,2 mm");   // so is the number of an equation or a table
+  assert.equal(danish("der bruger OPEM 96,484.6 C/mol, OPEM 1.4"), "der bruger OPEM 96.484,6 C/mol, OPEM 1.4");   // a value after the name of a program is still a value
   assert.equal(isolate("عند −5 °C و30 bar"), "عند \u2068−5 °C\u2069 و\u206830 bar\u2069");
   assert.equal(isolate("ضغط 3 مراحل"), "ضغط 3 مراحل");
   // after Arabic words a browser turns "(°C)" into "(C°)" and "[EpIm]Br" into "Br[EpIm]": such a piece is kept together, from left to right
@@ -102,4 +105,12 @@ test("languages: numbers are written as the readers write them", () => {
   assert.equal(same("30 s"), true); assert.equal(same("30s"), true); assert.equal(same("1.5 kWh/kg"), true);
   assert.equal(same("2020s"), false); assert.equal(same("1850s: 5%"), false);
   assert.equal(place("{0#يوم واحد|يومان|# أيام|# يومًا}", ["7"]).includes("7") || place("{0#يوم واحد|يومان|# أيام|# يومًا}", ["7"]).includes("#"), true);
+});
+
+test("languages: a chart that is read aloud decade by decade is translated part by part", () => {
+  const M = memory();
+  assert.equal(look(M, "da", "The real Denmark: 1850s 0%, 1960s 100%, 2040s 24%"), "Det virkelige Danmark: 1850'erne 0%, 1960'erne 100%, 2040'erne 24%");
+  assert.equal(look(M, "ar", "The real Denmark: 1850s 0%, 1960s 100%"), "الدنمارك الحقيقية: عقد 1850: 0%، عقد 1960: 100%");
+  assert.equal(look(M, "da", "The real Denmark: 1990s 0.0 t, 2040s 0.1 t"), "Det virkelige Danmark: 1990'erne 0.0 t, 2040'erne 0.1 t");   // the numbers get their Danish form when the page is written
+  assert.equal(look(M, "da", "The real Denmark: 1850s of a text that has no entry, 1860s 2%"), null);
 });

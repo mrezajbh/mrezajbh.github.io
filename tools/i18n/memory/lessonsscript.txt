@@ -1,0 +1,154 @@
+en: Warming {0} to {1} °C
+da: Opvarmning {0} til {1} °C
+ar: الاحترار من {0} إلى {1} °C
+
+en: Living standard {0} to {1}%
+da: Levestandard {0} til {1}%
+ar: مستوى المعيشة من {0} إلى {1}%
+
+en: {0} game{1}
+da: {0} spil
+ar: {0#لعبة واحدة|لعبتان|# ألعاب|# لعبة}
+
+en: Mt a year
+da: Mt om året
+ar: Mt في السنة
+
+en: All 13 towns reach the life of today
+da: Alle 13 byer når nutidens liv
+ar: كل البلدات الـ 13 تبلغ حياة اليوم
+
+en: A living standard like the real Danes
+da: En levestandard som de virkelige danskeres
+ar: مستوى معيشة مثل الدنماركيين الحقيقيين
+
+en: No greenhouse gas left over in the 2040s
+da: Ingen drivhusgas til overs i 2040'erne
+ar: لا غاز دفيئة متبقٍّ في عقد 2040
+
+en: Less than 1.5 °C
+da: Mindre end 1.5 °C
+ar: أقل من 1.5 °C
+
+en: The greenest games
+da: De grønneste spil
+ar: الألعاب الأكثر خضرة
+
+en: °C, if the whole world lived so
+da: °C, hvis hele verden levede sådan
+ar: °C، لو عاش العالم كله هكذا
+
+en: Games by warming: {0}
+da: Spil efter opvarmning: {0}
+ar: الألعاب بحسب الاحترار: {0}
+
+en: Warming at the end
+da: Opvarmning til sidst
+ar: الاحترار في النهاية
+
+en: All four goals
+da: Alle fire mål
+ar: الأهداف الأربعة كلها
+
+en: Goals reached
+da: Nåede mål
+ar: الأهداف المبلوغة
+
+en: {0} saved game{1} until {2} ({3}). Each one was played again from its text.
+da: {0## gemt spil|# gemte spil} indtil {2} ({3}). Hvert af dem blev spillet igen ud fra sin tekst.
+ar: {0#لعبة محفوظة واحدة|لعبتان محفوظتان|# ألعاب محفوظة|# لعبة محفوظة} حتى {2} ({3}). وكل واحدة منها لُعبت من جديد من نصها.
+
+en: living standard {0}%, {1} of 13 towns, {2} Mt of greenhouse gases a year in the 2040s, own choices from {3}
+da: levestandard {0}%, {1} af 13 byer, {2} Mt drivhusgasser om året i 2040'erne, egne valg fra {3}
+ar: مستوى المعيشة {0}%، {1} من 13 بلدة، {2} Mt من غازات الدفيئة في السنة في عقد 2040، خيارات خاصة من {3}
+
+en: {0} to {1} °C
+da: {0} til {1} °C
+ar: من {0} إلى {1} °C
+
+en: All that did well
+da: Alle, der klarede sig godt
+ar: كل التي أبلت حسنًا
+
+en: Greenest quarter
+da: Grønneste fjerdedel
+ar: الربع الأكثر خضرة
+
+en: Time
+da: Tid
+ar: الزمن
+
+en: What the greenest quarter does differently
+da: Hvad den grønneste fjerdedel gør anderledes
+ar: ما يفعله الربع الأكثر خضرة بشكل مختلف
+
+en: It explains {0}% of the differences in warming, in {1} games it had not seen.
+da: Den forklarer {0}% af forskellene i opvarmning, i {1} spil, som den ikke havde set.
+ar: يفسّر {0}% من الفروق في الاحترار، في {1} لعبة لم يكن قد رآها.
+
+en: What the model learned from them
+da: Hvad modellen lærte af dem
+ar: ما تعلّمه النموذج منها
+
+en: Bars for each decade of the game.
+da: Søjler for hvert årti i spillet.
+ar: أعمدة لكل عقد من اللعبة.
+
+en: Bars for each decade of the game, and a line at the value with the real choices of Denmark. The table below holds the values.
+da: Søjler for hvert årti i spillet og en linje ved værdien med Danmarks virkelige valg. Tabellen nedenfor indeholder værdierne.
+ar: أعمدة لكل عقد من اللعبة، وخط عند القيمة بخيارات الدنمارك الحقيقية. والجدول أدناه يضم القيم.
+
+en: Decade
+da: Årti
+ar: العقد
+
+en: With the real choices, all together
+da: Med de virkelige valg, alt i alt
+ar: بالخيارات الحقيقية، الكل معًا
+
+en: With the real choices
+da: Med de virkelige valg
+ar: بالخيارات الحقيقية
+
+en: {0} to {1}{2}
+da: {0} til {1}{2}
+ar: من {0} إلى {1}{2}
+
+en: With the real choices: {0}
+da: Med de virkelige valg: {0}
+ar: بالخيارات الحقيقية: {0}
+
+en: CO₂ taken out
+da: CO₂ fjernet
+ar: CO₂ المُزال
+
+en: CO₂ into the ground, full = 1.5 tonnes a person
+da: CO₂ ned i jorden, fuldt = 1.5 ton pr. person
+ar: CO₂ إلى باطن الأرض، الكامل = 1.5 طن للشخص
+
+en: {0} t a person
+da: {0} t pr. person
+ar: {0} t للشخص
+
+in: lessons.js
+en: {0}, {1}
+da: =
+ar: {0}، {1}
+
+in: lessons.js
+en: {0} from {1}
+da: {0} fra {1}
+ar: {0} من {1}
+
+en: {0} to {1} °C {2}
+da: {0} til {1} °C {2}
+ar: من {0} إلى {1} °C: {2}
+
+en: {0}s {1}
+da: {0}'erne {1}
+ar: عقد {0}: {1}
+
+in: strips.js
+en: Power
+da: Strøm
+ar: الكهرباء
