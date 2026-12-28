@@ -47,9 +47,46 @@ export function budget(D,{mw,sec,prod,year,hours,price,target=null,carbon=null})
   return out;
 }
 
+function resultRows(v,b,t){
+    const fuel=v.prod==='meoh'?'CH₃OH':'NH₃';
+    return [
+      [fuel,b.daily,'t/d'],[t('Levelized cost','Niveauiseret pris','التكلفة المستوية'),b.cost,'€/t'],
+      [t('Output','Produktion','الإنتاج'),b.annual,'t/y'],[t('Shortfall','Underskud','العجز'),b.shortfall,'t/d'],
+      ['H₂',b.hydrogen,'kg/h'],[v.prod==='meoh'?'CO₂':'N₂',b.feed,'t/h'],
+      [t('Available','Til rådighed','المتاح'),b.mw,'MW'],[t('Electrolysis','Elektrolyse','التحليل الكهربائي'),b.electrolyzer,'MW'],
+      [t('Other loads','Øvrigt forbrug','أحمال أخرى'),b.auxiliary,'MW'],[t('Unused','Ubrugt','غير مستخدم'),b.unused,'MW'],
+      [t('Electricity','El','الكهرباء'),b.specific,'MWh/t'],['CAPEX',b.investment,'€'],['OPEX',b.opex,'€/y'],
+      [t('Capital charge','Kapitalomkostning','تكلفة رأس المال'),b.capital,'€/y'],
+      [t('Power emissions','Udledning fra el','انبعاثات الكهرباء'),b.emissions,'kg CO₂e/t']];
+}
+
+// Only serialize the inputs. A restored comparison is always recalculated.
+export function withBudget(run,D,unit,params,lang,names,prefix=''){
+  const url=new URL(run.href);
+  if(unit.id!=='plant'||!params.has(prefix+'ptx.year'))return run;
+  const opts={};
+  for(const key of ['year','hours','price','target','carbon']){
+    const raw=params.getAll(prefix+'ptx.'+key);
+    if(raw.length>1||raw.length&&!raw[0].trim())return run;
+    opts[key]=raw.length?Number(raw[0]):null;
+    if(opts[key]!==null)url.searchParams.set('ptx.'+key,opts[key]);
+  }
+  const v=Object.fromEntries(unit.groups.flatMap(g=>g.inputs).map(f=>[f.id,f.def]));
+  for(const row of run.rows)if(row[0]==='Input')v[row[4]]=row[5];
+  const t=(en,da,ar)=>({da,ar}[lang]||en);
+  let b;
+  try{b=budget(D,{...opts,mw:supply(unit,v),sec:v.sec,prod:v.prod})}catch{return run}
+  const name=t('Plant','Anlæg','المنشأة')+' · ';
+  const items=Object.entries(opts).map(([k,x])=>['Plant input',name+names[k],x,'','ptx.'+k,x]);
+  for(const [label,x,u] of resultRows(v,b,t)){
+    items.push(['Plant estimate',name+label,x===null?null:Number(x.toPrecision(5)),u,'','',D.doi]);
+  }
+  return {...run,href:url.href,rows:[...run.rows,...items]};
+}
+
 const node=(tag,text='',cls='')=>Object.assign(document.createElement(tag),{textContent:text,className:cls});
 const data=name=>new URL('../data/'+name+'.json',import.meta.url);
-export async function connectBudget(host,unit,read,get,params,lang){
+export async function connectBudget(host,unit,read,get,params,lang,changed){
   const t=(en,da,ar)=>({da,ar}[lang]||en);
   const D=await fetch(data('levelized-cost')).then(r=>r.json());
   const h=node('h3',t('Production & cost','Produktion og omkostninger','الإنتاج والتكلفة'));
@@ -77,7 +114,7 @@ export async function connectBudget(host,unit,read,get,params,lang){
       if(k==='hours')f.max=8760;
       f.required=k in def;
       f.placeholder=k==='target'?t('Maximum','Maksimum','الحد الأقصى'):'—';
-      f.value=params.get('ptx.'+k)??def[k]??'';
+      f.value=params.get('ptx.'+k)??(k==='price'?def.price.toFixed(4):def[k])??'';
     }
     label.append(f);grid.append(label);
   }
@@ -111,9 +148,9 @@ export async function connectBudget(host,unit,read,get,params,lang){
   const share=btn(t('Copy scenario link','Kopiér scenarielink','نسخ رابط السيناريو'),e=>copy(scenario,e.currentTarget,lang));
   const reset=()=>{
     const defaults=reference(D,+fields.year.value);
-    fields.hours.value=defaults.hours;fields.price.value=defaults.price;
+    fields.hours.value=defaults.hours;fields.price.value=defaults.price.toFixed(4);
   };
-  actions.append(download,share,btn(t('Use wind defaults','Brug landvind','قيم رياح البر'),()=>{reset();update(true)}));
+  actions.append(download,share,btn(t('Use wind defaults','Brug landvind','قيم رياح البر'),()=>{reset();changed()}));
   host.append(h,intro,grid,error,results,actions,details);
   const fmt=new Intl.NumberFormat(lang,{maximumSignificantDigits:5});
   function update(sync=false){
@@ -128,16 +165,7 @@ export async function connectBudget(host,unit,read,get,params,lang){
       results.replaceChildren();share.disabled=download.disabled=true;clearTimeout(timer);return;
     }
     error.textContent='';share.disabled=download.disabled=false;
-    const fuel=v.prod==='meoh'?'CH₃OH':'NH₃';
-    const rows=[
-      [fuel,b.daily,'t/d'],[t('Levelized cost','Niveauiseret pris','التكلفة المستوية'),b.cost,'€/t'],
-      [t('Output','Produktion','الإنتاج'),b.annual,'t/y'],[t('Shortfall','Underskud','العجز'),b.shortfall,'t/d'],
-      ['H₂',b.hydrogen,'kg/h'],[v.prod==='meoh'?'CO₂':'N₂',b.feed,'t/h'],
-      [t('Available','Til rådighed','المتاح'),b.mw,'MW'],[t('Electrolysis','Elektrolyse','التحليل الكهربائي'),b.electrolyzer,'MW'],
-      [t('Other loads','Øvrigt forbrug','أحمال أخرى'),b.auxiliary,'MW'],[t('Unused','Ubrugt','غير مستخدم'),b.unused,'MW'],
-      [t('Electricity','El','الكهرباء'),b.specific,'MWh/t'],['CAPEX',b.investment,'€'],['OPEX',b.opex,'€/y'],
-      [t('Capital charge','Kapitalomkostning','تكلفة رأس المال'),b.capital,'€/y'],
-      [t('Power emissions','Udledning fra el','انبعاثات الكهرباء'),b.emissions,'kg CO₂e/t']];
+    const rows=resultRows(v,b,t);
     const table=node('table','','mj-table'), body=table.createTBody();
     for(const [label,x,u] of rows){
       const tr=body.insertRow();tr.append(Object.assign(node('th',label),{scope:'row'}));
@@ -163,6 +191,7 @@ export async function connectBudget(host,unit,read,get,params,lang){
       },380);
     }
   }
-  grid.oninput=e=>{if(e.target===fields.year)reset();update(true)};
+  grid.oninput=e=>{if(e.target===fields.year)reset();changed()};
+  update.attach=(run,base=false)=>!base&&share.disabled?run:withBudget(run,D,unit,params,lang,names,base?'base.':'');
   update();return update;
 }

@@ -93,6 +93,7 @@ test('saved-run selectors reproduce each model JSON record and its bound',()=>{
     const d=json(me?'e-methanol-plant':'ammonia-plant');
     for(const s of studies(d,me)){
       assert.equal(s.values.length,d.days.length);
+      assert.deepEqual(s.proof,d.days.map(day=>d.runs[s.id][day].proved??null));
       for(const [x,y,lower,output,capex] of s.values){
         const r=d.runs[s.id][x];
         assert.deepEqual([y,lower,output,capex],[r.cost,r.bound,me?r.methanol:r.ammonia,r.capex]);
@@ -116,4 +117,21 @@ test('documentation and repository answers are source-linked and suppress empty 
   assert.ok(answer(index,'BOLSIG hydrogen yield',matcher).some(h=>h.url.endsWith('/Plasma#readme')));
   assert.ok(passages(full,'gliding arc',matcher).some(h=>h.url.startsWith('tool-gliding-arc')));
   assert.deepEqual(passages(full,'xzqwewf',matcher),[]);
+});
+test('shared comparisons restore two independently priced runs and export both cost estimates',async()=>{
+  const {capture,comparisonLink,readBaseline,csvRuns}=await import('../assets/js/lab-view.js');
+  const {withBudget}=await import('../assets/js/plant-budget.js');
+  const unit=(await import('../assets/js/bench.js')).UNITS.find(u=>u.id==='plant');
+  const run=capture(unit,defaults(unit),'https://mrezajbh.dk/index.html');
+  const fields={hours:'Hours',year:'Year',price:'Price',target:'Target',carbon:'Factor'};
+  const priceRun=price=>withBudget(run,D,unit,new URLSearchParams('ptx.year=2030&ptx.price='+price+'&ptx.hours=3600&ptx.carbon=0'),'en',fields);
+  const a=priceRun(0),b=priceRun(45),href=comparisonLink(b,a);
+  const p=new URL(href).searchParams;
+  const restored=withBudget(readBaseline(unit,href),D,unit,p,'en',fields,'base.');
+  assert.deepEqual(restored.rows,a.rows);
+  const cost=x=>x.rows.find(r=>r[1].endsWith('Levelized cost'))[2];
+  assert.ok(cost(b)>cost(a));assert.equal(p.get('base.ptx.price'),'0');assert.equal(p.get('ptx.price'),'45');
+  assert.equal(csvRuns(b,restored).split('Plant · Levelized cost').length,3);
+  p.append('ptx.price','999');
+  assert.equal(withBudget(run,D,unit,p,'en',fields),run);
 });

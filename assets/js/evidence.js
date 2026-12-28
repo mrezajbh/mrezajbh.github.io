@@ -59,6 +59,7 @@ function graphical(p,lang,steps){
 export function studies(d,me){
   return d.sets.map(s=>({
     id:s.id,currency:s.currency||'EUR',energy:s.energy,
+    proof:d.days.map(day=>d.runs[s.id][day].proved??null),
     values:d.days.map(day=>{
       const r=d.runs[s.id][day];
       return [day,r.cost,r.bound,me?r.methanol:r.ammonia,r.capex];
@@ -81,7 +82,7 @@ function explorer(host,lang,groups,meta){
   const table=node('table','','mj-table');data.append(table);
   const download=btn(t('Download series','Hent serie','تنزيل السلسلة')+' CSV',()=>{
     const g=groups[select.selectedIndex];
-    save(csv([['Source',meta.source],['Series',g.name],...meta.info,[...g.columns],...g.values]),meta.key+'-'+g.id+'.csv','text/csv');
+    save(csv([['Source',meta.source],['Series',g.name],...meta.info,[...g.columns,...(g.proof?['Proved optimal']:[])],...g.values.map((row,i)=>g.proof?[...row,g.proof[i]]:row)]),meta.key+'-'+g.id+'.csv','text/csv');
   });
   const share=btn(t('Copy view link','Kopiér visning','نسخ رابط العرض'),e=>copy(url().href,e.currentTarget,lang));
   panel.append(download,share);
@@ -94,7 +95,10 @@ function explorer(host,lang,groups,meta){
   let timer;
   function selectPoint(sync){
     const g=groups[select.selectedIndex],at=+slider.value,point=g.values[at];
-    const message=g.columns.map((name,i)=>name+' '+fmt.format(point[i])).join('  ·  ');
+    const values=g.columns.map((name,i)=>name+' '+fmt.format(point[i]));
+    if(g.proof?.[at]===false)values.push(t('Optimality unproved','Optimum ikke bevist','لم تثبت الأمثلية'));
+    if(g.proof?.[at]===true)values.push(t('Proven optimum','Optimum bevist','ثبتت الأمثلية'));
+    const message=values.join('  ·  ');
     readout.textContent=message;slider.setAttribute('aria-valuetext',message);
     Array.from(table.tBodies[0].rows).forEach((row,i)=>row.classList.toggle('mj-changed',i===at));
     chart.querySelectorAll('circle').forEach((point,i)=>{
@@ -156,8 +160,8 @@ async function sensitivity(host,p,lang){
       'كل نقطة محاكاة محفوظة بطقس 2018. الأيام هي الحد المسموح. قد تتجاوز التكلفة المحسوبة القيمة المثلى، لذا قارِنها بالحد الأدنى.')));
   const info=[['Correction','December 2026'],['Original preprint',p.url],['Weather',d.year]];
   const all=btn(t('All runs','Alle kørsler','كل المحاكاة')+' CSV',()=>save(csv([...info,
-    ['Series','Currency','MWh/t CO','Allowed days','Cost/t','Lower bound/t','Output t/y','CAPEX million'],
-    ...sims.flatMap(s=>s.values.map(row=>[s.id,s.currency,s.energy??'',...row]))]),key+'-runs.csv','text/csv'));
+    ['Series','Currency','MWh/t CO','Allowed days','Cost/t','Lower bound/t','Output t/y','CAPEX million','Proved optimal'],
+    ...sims.flatMap(s=>s.values.map((row,i)=>[s.id,s.currency,s.energy??'',...row,s.proof[i]]))]),key+'-runs.csv','text/csv'));
   explorer(host,lang,groups,{key,source:file.href,info,label:me?t('Plasma electricity','El til plasma','كهرباء البلازما'):t('Electrolyzer cost','Pris på elektrolyse','تكلفة المحلل الكهربائي'),extra:all});
   host.append(link(t('Source data','Kildedata','البيانات المصدرية')+' · JSON',file));
 }
@@ -171,7 +175,7 @@ export function publication(content,p,lang,fig,primary){
     const dl=btn(label+' · SVG',()=>save(new XMLSerializer().serializeToString(svg),p.slug+'.svg','image/svg+xml'));
     const record=btn(t('Research record','Forskningsdata','سجل البحث')+' · JSON',()=>{
       const {title,doi,authors,journal,year,url,correction,project}=p;
-      save(JSON.stringify({title,doi,authors,journal,year,url,summary:fig?.querySelector('figcaption')?.textContent,
+      save(JSON.stringify({title,doi,authors,journal,year,url,summary:fig?.querySelector('figcaption')?.lastChild?.textContent,
         diagram:steps,revision:correction?{date:'2026-12',...correction}:undefined,links:project?.outputs},null,2),p.slug+'.json','application/json');
     });
     actions.append(dl,record);box.append(actions);
