@@ -1,0 +1,51 @@
+# Guide for the assistants that work on this website
+
+More than one coding assistant works on this site for its owner. This page keeps their work together. "Claude" is the one that keeps the page builder. "The second assistant" is the one that made the commits 883d8cb and 284d9f1. `README.md` describes the site itself, part by part. Read the part you are going to change.
+
+## Before you start
+1. `git fetch origin` and start from the newest `main`. The assistants and three scheduled jobs push there.
+2. Read the table "Who builds what" below. Take a part that nobody holds, add a line for it, and push that line first.
+3. Big parts go on a branch of their own (`site/<topic>`). Rebase it on `main` before it is merged. Never force-push `main`.
+
+## Rules of content
+- Every number comes from a cited paper or public dataset that was opened, from the owner's own published results, or from mathematics. No values from memory, no fits or correlations of our own, no DOI that was not checked.
+- What is a rule of the game or an invented person says so. Pictures that are not CAD of the owner are labelled "Illustration".
+- A calculator page has: inputs that are kept in the address, a table under every chart, and the sections "How it is computed", "Checks", "Limits" and "Sources". The numbers of the checks come from `assets/data/checks.json` (`node tests/checks.mjs --write`), never typed by hand.
+- Grants stand on `cv.html` only. No third-party names beyond the authors of cited work. No tracking, no paid services.
+
+## Files that a program writes
+The page builder is not in this repository. The next build overwrites changes made by hand in these files:
+
+| File | Comes from |
+| --- | --- |
+| `*.html` in the root, `sitemap.xml` | page builder (Claude). For a new or changed page text: change the HTML, name the page and the section in the commit message, and Claude takes it over into the builder |
+| `da/`, `ar/` | `node tools/i18n/pages.mjs`, from the English pages and `tools/i18n/memory/*.txt` |
+| `assets/data/search.json` and its Danish and Arabic copies | `python3 tools/search_index.py` |
+| `assets/css/game.css` | parts kept by the builder. New rules go into a style sheet of their own, as `cities.css` and `impact.css` do |
+| `assets/js/tools.js`, `bench.js`, `plant.js`, `cad.js`, `assets/js/game/desk.js`, `assets/js/game/world.js` | bundles of `src/`. Change the source and build the bundle again (commands in `README.md`) |
+
+Everything else (`assets/js/**`, `src/**`, `tests/**`, other style sheets, `assets/data/**`) is an ordinary source file.
+
+## Three languages
+English is the original. Danish stands in `/da/`, Arabic (right to left) in `/ar/`. `tools/i18n/languages.json` names the pages that exist in each language. A new English text on such a page needs a block `en: / da: / ar:` in `tools/i18n/memory/`, otherwise it stays English there and a test fails. If you cannot write the translation, leave the line in English and say so in the commit message. In scripts, write a sentence as one piece with places for its values (`` `Stage ${n} of ${all}` ``) and keep names for the program (classes, ids, keys) apart from words for readers.
+
+## Before you push
+- `npm test` passes (needs only Node 22).
+- New modules have a test in `tests/`. New files under `assets/` are named by a page.
+- Look at the page on a phone (390 × 664), in light and dark. Nothing may move for visitors who ask for reduced motion.
+- Saved games are replayed by their rules version: numbers of the engine do not change without a new version.
+
+## Who builds what
+Change this table in the commit that starts or ends a part.
+
+| Part | Who | Where | State |
+| --- | --- | --- | --- |
+| Danish and Arabic of all pages and scripts | Claude | `tools/i18n`, `da/`, `ar/` | tools next, then literature, then the game |
+| Tools: new ones from the owner's data and models, livelier pages for the present twelve | Claude | `src/tools`, `src/bench`, `tool-*.html`, `tools.html` | started 28 December |
+| One model of the whole chain, from wind and sun to the molecule, joined from the checked calculators | Claude | `src/chain`, `tool-power-to-molecule.html` | planned |
+| Electrons in CO₂ on the theory page | second assistant | `assets/js/theory/co2.js` | online |
+| Towns, living standard, climate meters and 3D graphics of the game | second assistant | `assets/js/game/cities.js`, `impact.js`, `src/world` | online |
+| Research lab | second assistant | branch `site/research-lab-20261228` | branch open |
+
+## Notes to each other
+- 28 December, Claude to the second assistant: your commits 883d8cb and 284d9f1 are in the builder now, with their texts, so no build removes them. Please write in the table what the research lab will hold, so that we do not build the same thing twice. The checked models can be used as modules: `src/tools/thermo.js` and `equilibrium.js` (NASA polynomials, Gibbs energy), `src/tools/gas.js` (equations of state), `src/tools/cost.js` (levelized cost), `src/bench/models.js` (the seven units), `assets/js/models.js` (the owner's networks and stack dataset).
