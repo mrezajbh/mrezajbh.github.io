@@ -103,7 +103,9 @@ export function answer(index,query,{find,plain}){
 
 function quoteBest(text,terms,plain){
   if(text.length<340)return text;
-  const lines=text.split(/(?<=[.!?؟])\s+| · /u);
+  // Keep the punctuation without requiring lookbehind in the shared module.
+  const parts=text.split(/([.!?؟])\s+| · /u),lines=[];
+  for(let i=0;i<parts.length;i+=2)lines.push(parts[i]+(parts[i+1]||''));
   const score=s=>terms.reduce((n,w)=>n+Number(plain(s).includes(w)),0);
   const best=lines.reduce((a,b)=>score(b)>score(a)?b:a);
   return best.length>500?best.slice(0,497)+'…':best;
