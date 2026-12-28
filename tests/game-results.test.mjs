@@ -43,8 +43,27 @@ test('all 72 published game render derivatives match their checksums and paper l
   for(const match of html.matchAll(/(?:href|src)="([^"]+)"/g)){
     const target=match[1];
     if(/^(?:https?:|#)/.test(target))continue;
-    // Root game and publication pages are owned by the page builder.
+    // Root game and Posts pages are owned by the page builder.
     assert.ok(existsSync(new URL(target,base)),target);
   }
   assert.ok(readFileSync(new URL('paper.pdf',base)).subarray(0,5).toString()==='%PDF-');
+});
+
+test('the project post connects Posts to the working paper, files and game',()=>{
+  // The publisher builds the three post pages only after the source merges.
+  const slug='mill-to-molecule-results';
+  const posts=JSON.parse(read('../posts/posts.json')).posts.filter(p=>p.slug===slug);
+  assert.equal(posts.length,1);
+  const [post]=posts;
+  assert.equal(post.type,'project');
+  assert.equal(post.date,'2026-12-28');
+  const paper='https://mrezajbh.dk/game-results/';
+  const links=new Set([...post.sources,...post.related].map(([,href])=>href));
+  for(const href of [paper,paper+'paper.pdf',paper+'#data','game.html']){
+    assert.ok(links.has(href),href);
+  }
+  const html=read('index.html');
+  assert.match(html,/<link\b[^>]*href="\.\.\/assets\/css\/site\.css"/);
+  assert.match(html,/<a\b[^>]*href="\.\.\/posts\.html"/);
+  assert.match(html,/<section\b[^>]*id="data"/);
 });
