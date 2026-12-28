@@ -170,11 +170,13 @@ test("each language has readable rows, distinguishes no demand and keeps a small
     const count = part => (part.match(/scope="row"/g)||[]).length;
     assert.equal(count(main),11);
     assert.equal(count(flows),12);
-    assert.equal(count(references),93);
-    assert.equal((references.match(/<details/g)||[]).length,7);
-    for (const source of ["80580.pdf", "10.1016/j.dib.2019.01.032", "LCA_0708_correction.pdf", "10.2760/014585", "10.1016/j.rser.2025.116219"]) {
+    assert.equal(count(references),142);
+    assert.equal((references.match(/<details/g)||[]).length,10);
+    for (const source of ["10.1016/j.rser.2013.08.013", "80580.pdf", "10.1016/j.dib.2019.01.032", "LCA_0708_correction.pdf", "10.2760/014585", "10.1016/j.rser.2025.116219"]) {
       assert.ok(references.includes(source));
     }
+    for (const unit of ["mg NOₓ/kWh", "mg SO₂/kWh", "kt NOₓ", "kt SO₂"]) assert.ok(references.includes(unit));
+    assert.ok(references.includes(({en:"Electricity and air emissions", "da-DK":"El og udledning til luften", ar:"الكهرباء والانبعاثات الهوائية"})[lang]));
     assert.ok(references.includes("&lt;5") && references.includes("g CO₂e/MJ"));
     assert.ok(html.includes("—") && html.includes("&lt;"));
     assert.doesNotMatch(html,/undefined|NaN|Infinity/);

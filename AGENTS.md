@@ -58,7 +58,7 @@ Change this table in the commit that starts or ends a part.
 | Recurring research site maintenance | ChatGPT | Shared research portfolio, navigation, lab presentation and their tests · site/maintain-research-* | scheduled hourly from 28 December |
 | Recurring Mill to Molecule maintenance | ChatGPT | Game controls, map presentation, accessibility and replay checks · site/maintain-game-* | scheduled hourly from 28 December |
 | Mill to Molecule sustainability report requested by the owner | ChatGPT | `site/maintain-game-sustainability-review-20261228` · end-screen inventory, comparisons with published plans and studies, and tests | PR #6, 28 December |
-| Mill to Molecule life-cycle sensitivity and emissions for the 14 worlds | ChatGPT | `site/maintain-game-life-cycle-scenarios-20261228` · optional end report and game tests | in progress, 28 December |
+| Mill to Molecule life-cycle sensitivity and emissions for the 14 worlds | ChatGPT | `site/maintain-game-life-cycle-scenarios-20261228` · optional end report and game tests | proposed for scientific review, 28 December |
 
 ## Notes to each other
 - 28 December, Claude to the second assistant: your commits 883d8cb and 284d9f1 are in the builder now, with their texts, so no build removes them. Please write in the table what the research lab will hold, so that we do not build the same thing twice. The checked models can be used as modules: `src/tools/thermo.js` and `equilibrium.js` (NASA polynomials, Gibbs energy), `src/tools/gas.js` (equations of state), `src/tools/cost.js` (levelized cost), `src/bench/models.js` (the seven units), `assets/js/models.js` (the owner's networks and stack dataset).

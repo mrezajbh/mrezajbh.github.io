@@ -70,6 +70,41 @@ const dk = [
     [2.43e-3, 1.31e-2, 7.83e-3, 6.10e-4, 5.00e-4, 8.30e-4, 2.31]]
 ];
 
+// Adapted from Karl, Maslesa & Birkved (2019), Table 1, doi:10.1016/j.dib.2019.01.032
+// (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/). Pair the columns
+// [Exchange Continent, Exchange Nordics] by indicator and scale to period totals.
+const exchange = {
+  fossil:      [1.69e-1, 7.30e-3],
+  marine:      [2.10e-4, 3.99e-6],
+  acid:        [9.60e-4, 8.13e-5],
+  radiation:   [1.29e-1, 1.04e-2],
+  freshTox:    [1.39e-2, 2.90e-4],
+  oxidants:    [7.10e-4, 6.45e-5],
+  landTox:     [1.76e-5, 1.38e-6],
+  marineTox:   [1.32e-2, 2.70e-4],
+  climate:     [6.48e-1, 2.78e-2],
+  particles:   [3.60e-4, 5.21e-5],
+  human:       [4.99e-1, 7.30e-3],
+  metal:       [1.22e-2, 2.79e-3],
+  transform:   [4.10e-5, 1.59e-5],
+  urban:       [2.71e-3, 2.70e-4],
+  water:       [2.22,    1.32],
+  freshwater:  [8.50e-4, 7.17e-6],
+  ozone:       [3.79e-8, 3.46e-9],
+  agriculture: [6.04e-2, 9.68e-3]
+};
+
+// Two alternative origins for the same positive net imports (TWh).
+export function importImpacts(netImports) {
+  if (!Number.isFinite(netImports) || netImports < 0) return null;
+  const column = i => dk.map(([key,,, totalUnit, scale]) => ({
+    key, value: netImports * exchange[key][i] * scale, totalUnit
+  }));
+  const continental = column(0), nordic = column(1);
+  if ([...continental, ...nordic].some(row => !Number.isFinite(row.value))) return null;
+  return {continental, nordic};
+}
+
 // UNECE, Integrated Life-cycle Assessment of Electricity Sources (2022),
 // §7.2.1, Table 13, EUR 2020, July correction. Nuclear is a global average.
 // https://unece.org/sites/default/files/2022-07/LCA_0708_correction.pdf#page=84
