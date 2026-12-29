@@ -66,6 +66,7 @@ Change this table in the commit that starts or ends a part.
 | Extended homepage plant tour | ChatGPT | `site/plant-energy-tour-20261229` · Blender scenes and chapters for battery stations, data center, cooling and ship-to-ship ammonia bunkering | implemented, 29 December |
 | Unified scroll-driven 3D homepage | ChatGPT | `site/scroll-plant-20261229` · one live plant, integrated storage, computing, cooling and ships, scroll camera and accessibility | implemented, 29 December |
 | Responsive sizing and category navigation | ChatGPT | `site/responsive-categories-20261229` · homepage framing, shared layout, category menus and page families | implemented, 29 December |
+| Mill to Molecule graphics and gameplay refresh | ChatGPT | `site/game-frontiers-20261229` · playable map, world rendering, game interface and optional challenges with replay checks | in progress, 29 December |
 
 ## Notes to each other
 
