@@ -1,0 +1,23 @@
+en: Previous CAD design
+da: Forrige CAD-design
+ar: التصميم الهندسي السابق
+
+en: Next CAD design
+da: Næste CAD-design
+ar: التصميم الهندسي التالي
+
+en: Interactive model
+da: Interaktiv model
+ar: نموذج تفاعلي
+
+en: Power-to-X plant
+da: Power-to-X-anlæg
+ar: محطة لتحويل الكهرباء إلى منتجات
+
+en: Follow electricity from wind turbines and solar panels to the fuel terminal. Choose a stop to see how each unit works.
+da: Følg strømmen fra vindmøller og solceller til brændstofterminalen. Vælg et stop for at se, hvordan hver enhed fungerer.
+ar: تتبّع مسار الكهرباء من توربينات الرياح والألواح الشمسية إلى محطة الوقود. اختر محطة لترى كيف تعمل كل وحدة.
+
+en: Simulate the plant
+da: Simulér anlægget
+ar: محاكاة المحطة

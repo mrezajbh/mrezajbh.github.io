@@ -1,0 +1,110 @@
+const $=q=>document.querySelector(q);
+
+// The first CAD plate and its link are part of the static page. Unrequested
+// views stay in a template so that opening the page costs one image.
+export function studio(){
+  const stage=$('#assembly'), plates=$('#plates'), arrows=$('.studio-arrows');
+  if(!stage||!plates||!arrows)return;
+  const active=stage.querySelector('a');
+  const slides=[active.cloneNode(true),...plates.content.querySelectorAll('a')];
+  const label=$('.studio-caption a'), count=$('.studio-count b');
+  const rtl=document.documentElement.dir==='rtl';
+  let chosen=0, revision=0, touch;
+  async function step(by){
+    const request=++revision;
+    chosen=(chosen+by+slides.length)%slides.length;
+    // Template elements belong to a document with no browsing context. Import
+    // the requested image here so that responsive source selection can run.
+    const slide=slides[chosen], img=document.importNode(slide.querySelector('img'));
+    const old=active.querySelector('img');
+    stage.setAttribute('aria-busy','true');
+    try {await img.decode()} catch {
+      if(request!==revision)return;
+      // The smaller source is a fallback if the high-density file failed.
+      img.removeAttribute('srcset');
+      try {await img.decode()} catch {
+        if(request===revision)stage.removeAttribute('aria-busy');
+        return;
+      }
+    }
+    if(request!==revision)return;
+    active.href=label.href=slide.getAttribute('href');
+    label.querySelector('span').textContent=img.alt.replace(/CO2/g,'CO₂');
+    count.textContent=String(chosen+1).padStart(2,'0');
+    old.replaceWith(img);
+    stage.removeAttribute('aria-busy');
+  }
+  const [previous,next]=arrows.querySelectorAll('button');
+  previous.onclick=()=>step(-1);
+  next.onclick=()=>step(1);
+  for(const area of [stage,arrows]){
+    area.addEventListener('keydown',e=>{
+      if(e.altKey||e.ctrlKey||e.metaKey||!['ArrowLeft','ArrowRight'].includes(e.key))return;
+      e.preventDefault();
+      step((e.key==='ArrowRight')!==rtl?1:-1);
+    });
+  }
+  stage.addEventListener('touchstart',e=>{
+    touch=e.touches.length===1?e.touches[0]:null;
+  },{passive:true});
+  stage.addEventListener('touchend',e=>{
+    if(!touch)return;
+    const end=e.changedTouches[0], dx=touch.clientX-end.clientX;
+    if(Math.abs(dx)>48&&Math.abs(dx)>1.5*Math.abs(touch.clientY-end.clientY)){
+      if(e.cancelable)e.preventDefault();
+      step((dx>0)!==rtl?1:-1);
+    }
+    touch=null;
+  },{passive:false});
+  arrows.hidden=false;
+}
+
+// Keep the plant off the critical path. A stop can be selected before the
+// viewer has loaded, either through a dock button or a lab:select event.
+export function watchPlant(host,importPlant,win=window){
+  const launch=host.querySelector('.start-plant'), dock=host.querySelector('#dock');
+  let loading, mounted=false, pending, observer;
+  const start=()=>{
+    if(loading)return loading;
+    observer?.disconnect();
+    launch.hidden=true;
+    loading=importPlant().then(({mountPlant})=>{
+      // mountPlant installs the stop listeners before it loads the WebGL mesh.
+      const ready=mountPlant(host);
+      mounted=true;
+      if(pending)win.dispatchEvent(new CustomEvent('lab:select',{detail:pending}));
+      return ready;
+    }).catch(()=>{
+      host.classList.add('noscene');
+      if(!mounted){
+        loading=null;
+        launch.hidden=false;
+      }
+    });
+    return loading;
+  };
+  launch.addEventListener('click',start);
+  dock.addEventListener('click',event=>{
+    if(mounted)return;
+    const key=event.target.closest('[data-k]')?.dataset.k;
+    if(key){pending=key;start()}
+  });
+  win.addEventListener('lab:select',event=>{
+    if(typeof event.detail!=='string')return;
+    if(!mounted){pending=event.detail;start()}
+    // The bench also requests a scroll to the old top-of-page position.
+    // Align with the model's actual location after the click has completed.
+    win.requestAnimationFrame(()=>{
+      const top=host.getBoundingClientRect().top;
+      if(top<0||top>win.innerHeight/2)host.scrollIntoView({block:'start',behavior:'instant'});
+    });
+  });
+  if(win.matchMedia('(max-width: 760px), (prefers-reduced-motion: reduce)').matches||win.navigator.connection?.saveData){
+    if(!win.navigator.connection?.saveData)launch.hidden=false;
+  }else if(win.IntersectionObserver){
+    observer=new win.IntersectionObserver(entries=>{
+      if(entries.some(entry=>entry.isIntersecting))start();
+    },{rootMargin:'450px'});
+    observer.observe(host);
+  }else start();
+}

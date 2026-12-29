@@ -33,7 +33,11 @@ export function groupNavigation(nav, items, current, lang, closeMenu) {
   nav.classList.add('grouped');
   nav.replaceChildren(home,
     group(by.research[1],[by.research,by.projects,by.publications,['project-neutron-imaging-psi.html',experiments],['index.html#ask',ask]]),
-    group(lab,[['index.html#operations',({da:"Reaktoren i drift",ar:"تشغيل المفاعل"})[lang]||"Reactor operation"],['index.html?unit=dbd#bench',run],['index.html?unit=plant#bench',plant],by.designs,by.tools]),
+    group(lab,[
+      ['index.html#hero',({da:'3D-anlæg',ar:'المحطة ثلاثية الأبعاد'})[lang]||'3D plant tour'],
+      ['index.html#operations',({da:"Reaktoren i drift",ar:"تشغيل المفاعل"})[lang]||"Reactor operation"],
+      ['index.html?unit=dbd#bench',run],['index.html?unit=plant#bench',plant],by.designs,by.tools
+    ]),
     group(resources,[by.literature,by.posts]),link(by.game),
     group(by.about[1],[by.about,by.cv,by.contact,[up+'contact.html#collaborate',collab]]));
   if (languages) nav.append(languages);

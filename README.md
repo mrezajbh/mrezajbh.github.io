@@ -3,7 +3,7 @@
 Personal website of Mohammadreza Jahanbakhsh. Static site on GitHub Pages. Page text is rendered from `assets/js/data.js` and `assets/js/designs.js`, and the same text is also stored in the HTML for search engines (see below).
 
 ## Pages
-- `index.html`: home: the model plant (live 3D, twelve stops), about, research themes, the process bench (calculators for seven units), selected projects, latest articles and posts, the CAD line-up, contact
+- `index.html`: home with the CAD gallery, selected projects, research search, profile, themes, model plant (live 3D, twelve stops), process bench (calculators for seven units), latest articles and posts, CAD line-up and contact
 - `about.html`, `research.html`, `projects.html`, `publications.html`, `contact.html`. The wall at the top of `research.html` shows one picture for each article, preprint and code release and rearranges them by year, theme or kind (`output()` in `assets/js/site.js`); papers stand in the year they are cited with, code in the year of its first commit.
 - `project-<project id>.html`: one page per project, filled from data (`project.html?id=<project id>` forwards to it)
 - `literature.html`: three interactive charts of published data (CO₂ plasma results, CO₂-to-methanol catalysts, a year of wind and solar power by the hour), key papers by topic, and open datasets. A visitor can add a result of their own to the first two charts
@@ -34,6 +34,20 @@ Models: `assets/models/<id>.glb`, converted from the original STEP assemblies wi
 "Taken apart": while a visitor scrolls, the page of a design shows the model coming apart, at the end with the names and sizes of its parts. The pictures are rendered from the same CAD (`assets/apart/<id>/`: 36 steps as `<step>-2000.avif`, `<step>-1200.avif` for phones, the two ends also 2880 pixels wide, `end.webp` for browsers without AVIF). `assets/js/apart-data.js` lists the designs that have them, with the places of the names. With reduced motion, without JavaScript, in print and in browsers without AVIF only the last picture is shown.
 
 ## Pictures
+### Homepage CAD gallery
+The first plate in `#studio` is a static link to the interactive CAD viewer. The other seven live in `template#plates`. The captions come from the localized image descriptions. `assets/js/studio.js` loads a plate on request, supports touch and keyboard navigation and starts the 3D plant when it nears the screen. The model still owns `#hero` so existing plant links keep working. On small screens and with reduced motion the visitor starts the model explicitly. The calculator can select a stop before the 3D viewer has loaded.
+
+To reproduce the images, run the following from the root of a Git checkout. The renderer uses Blender Cycles via Python and defaults to NVIDIA OptiX. Set `DEVICE=NONE` for CPU rendering. The source meshes come from the same GLB files as the viewers. The studio finish and exploded spacing are illustrative. Selected covers, internal volumes and supports are hidden to reveal the parts. Geometry, scale relationships within the parts and the interactive models are unchanged.
+
+```sh
+npm install --no-save --no-package-lock --prefix tools/studio meshoptimizer@1.3.0
+node tools/studio/unpack.mjs
+uv run --python 3.13 --no-project --with bpy==5.3.1 --with numpy --with Pillow tools/studio/render.py
+```
+
+By default the renderer writes eight 2400 × 1800 transparent PNG masters to `.git/studio/` and 960 and 1920 pixel WebP versions to `assets/img/studio/`. Pass a design id to render just one assembly. Only the WebP files are served. The gallery icons are from Lucide 0.468.0, with the license in the sprite.
+
+### Other images
 All pictures are path-traced with Blender Cycles. Browsers load them as AVIF in the width that suits the screen; the WebP file beside them is for browsers without AVIF, and it is the address that search engines read.
 
 - Every project has its own picture: `assets/img/pj/a/<project id>-<width>.avif` (600, 900, 1200 and 2000 pixels wide, 4:3), `assets/img/pj/<project id>.webp` (1200 × 900), `assets/img/pj/s/<project id>.webp` (600 × 450) and `assets/img/pj/og/<project id>.jpg` (1200 × 630, link previews). `pic()` in `assets/js/site.js` and `photo()` in `tools/publish_posts.py` write the picture tags. Its backdrop has the colour of the project's theme. The project page labels it "Illustration", or "Rendering of my CAD model" where it shows one of the CAD designs. A paper or code release that has no project page, or shares it with another work, has a picture of its own in the same folders (table `OWN` in `assets/js/site.js`); on the project page it stands beside the section or the list of outputs.
@@ -52,6 +66,8 @@ All pictures are path-traced with Blender Cycles. Browsers load them as AVIF in 
 - `tests/pictures.test.mjs` (part of `npm test`): every file of `assets/` that a page names exists, a picture that is offered in several widths has the widths that the page states, the model of the home page finds its geometry and maps, and a post about a CAD design shows a close-up of that design with the caption of the design page.
 
 ## Look
+`assets/css/portfolio.css` is loaded after the base style sheet and shared across languages. It controls the navigation, CAD gallery, directory and detail layouts and research and lab features. The screen styles of the standalone CV live in `assets/css/cv.css`. The print layout is independent.
+
 `assets/css/site.css` holds the styles of the site, `assets/css/cv.css` the site look of `cv.html` (it prints as a plain CV). The colours are variables at the top of `site.css`, one set for light and one for dark. The visitor's system decides which one is used; the switch in the header overrides it and is remembered in that browser only. Orange is kept for the main button, active marks, links and the cut faces of the CAD. Chemical formulas are written with plain numbers in the data ("CO2"); `formulas()` in `site.js` and in `tools/publish_posts.py` sets the numbers low on the page. While a page is scrolled, the picture of its header moves a little slower than the text (scroll-driven animations at the end of `site.css`; browsers without them and visitors who prefer reduced motion get a still picture).
 
 Fonts, served from `assets/fonts/`: Archivo (text and headings) and STIX Two Text (paper titles and equations), both under the SIL Open Font License 1.1.
