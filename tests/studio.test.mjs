@@ -76,7 +76,8 @@ function plant(small,saveData=false){
   const frames=[], doc={body:{matches:()=>false}};
   doc.activeElement=doc.body;
   const control=selector=>({
-    isConnected:true,closest:()=>null,matches:q=>q===selector,focus(){doc.activeElement=this}
+    isConnected:true,closest:()=>null,matches:q=>q===selector,focus(){doc.activeElement=this},
+    getBoundingClientRect:()=>({bottom:410})
   });
   const bench=control('#bench .b-acts button:focus-visible'), intro=control();
   const info=Object.assign(new EventTarget(),{
@@ -98,7 +99,7 @@ function plant(small,saveData=false){
     }
   });
   const selected=[];
-  const route=control();
+  const route=control(), stop=control('.mj-stop:focus-visible,#dock [data-k]:focus-visible');
   const host=Object.assign(new EventTarget(),{
     ownerDocument:doc,
     querySelector:key=>({'#dock':dock,'#pinfo':info,'.intro .btn':intro,'.start-plant':launch,
@@ -115,7 +116,7 @@ function plant(small,saveData=false){
     }};
   };
   watchPlant(host,load,events);
-  return {launch,selected,info,bench,doc,intro,route,frame:()=>frames.splice(0).forEach(fn=>fn()),
+  return {launch,selected,info,bench,doc,intro,route,stop,dock,frame:()=>frames.splice(0).forEach(fn=>fn()),
     imports:()=>imports,scrolls:()=>scrolls,
     choose:key=>events.dispatchEvent(new CustomEvent('lab:select',{detail:key})),
     approach:()=>fire([{isIntersecting:true}])};
@@ -185,6 +186,30 @@ test('a keyboard jump from the bench survives deferred loading, stepping, close 
   assert.equal(doc.activeElement,info.heading);
   navigate(0,true);
   assert.equal(doc.activeElement,bench);
+});
+
+test('guided route and expanded dock transfer keyboard focus to the selected stop',async()=>{
+  const app=plant(true),{stop,doc,info,dock}=app;
+  stop.focus();
+  app.choose('pem');
+  await Promise.resolve();
+  app.frame();
+  assert.equal(doc.activeElement,info.heading);
+  const select=()=>{
+    stop.focus();
+    const click=new Event('click');
+    Object.defineProperty(click,'target',{value:{closest:()=>stop}});
+    Object.assign(click,{detail:0});
+    dock.dispatchEvent(click);
+  };
+  select();
+  info.show();
+  app.frame();
+  assert.equal(doc.activeElement,info.heading);
+  select();
+  info.hidden=true;
+  app.frame();
+  assert.equal(doc.activeElement,stop);
 });
 
 test('a delayed plant selection respects a new focus target and Data Saver defers all imports',async()=>{

@@ -115,11 +115,24 @@ export function watchPlant(host,importPlant,win=window){
   host.addEventListener('click',event=>{
     if(event.target.closest('.pin,.tour'))opener=null;
   },true);
+  // The text of a long stop can push the route or dock below the viewport.
+  // Move keyboard focus with the content unless the user has already moved on.
+  function focusStop(from){
+    if(!from||opener!==from||doc.activeElement!==from||info.hidden)return;
+    const heading=info.querySelector('h2');
+    if(!heading)return;
+    heading.focus({preventScroll:true});
+    host.scrollIntoView({block:'start',behavior:'instant'});
+    // In landscape the viewer above the text can fill the entire screen.
+    if(heading.getBoundingClientRect().bottom>win.innerHeight)
+      heading.scrollIntoView({block:'center',behavior:'instant'});
+  }
   dock.addEventListener('click',event=>{
-    opener=event.detail===0?event.target.closest('[data-k]'):null;
-    if(mounted)return;
-    const key=event.target.closest('[data-k]')?.dataset.k;
-    if(key){pending=key;start()}
+    const button=event.target.closest('[data-k]');
+    if(!button)return;
+    opener=event.detail===0?button:null;
+    if(!mounted){pending=button.dataset.k;start()}
+    else if(opener)win.requestAnimationFrame(()=>focusStop(button));
   });
   win.addEventListener('lab:select',event=>{
     if(typeof event.detail!=='string')return;
@@ -132,8 +145,8 @@ export function watchPlant(host,importPlant,win=window){
     // Align with the model's actual location after the click has completed.
     win.requestAnimationFrame(()=>{
       const top=host.getBoundingClientRect().top;
-      if(top<0||top>win.innerHeight/2)host.scrollIntoView({block:'start',behavior:'instant'});
-      if(fromBench&&doc.activeElement===from&&!info.hidden)info.querySelector('h2')?.focus({preventScroll:true});
+      if(opener===from&&doc.activeElement===from&&!info.hidden)focusStop(from);
+      else if(top<0||top>win.innerHeight/2)host.scrollIntoView({block:'start',behavior:'instant'});
     });
   });
   if(win.matchMedia('(max-width: 760px), (prefers-reduced-motion: reduce)').matches||win.navigator.connection?.saveData){
