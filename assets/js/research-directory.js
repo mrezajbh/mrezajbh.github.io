@@ -4,18 +4,21 @@ const copy = {
   en:{
     projects:'Search projects', posts:'Search posts', projectHint:'Search by topic, method or year',
     postHint:'Search by title, topic or date', code:'With code', clear:'Clear filters',
+    themes:'All themes', types:'All types',
     view:'View', cards:'Cards', list:'List', empty:'No matches. Try another term or clear the filters.',
     count:(n,total,projects)=>n+' of '+total+(projects?' projects':' posts')
   },
   da:{
     projects:'Søg i projekter', posts:'Søg i indlæg', projectHint:'Søg efter emne, metode eller år',
     postHint:'Søg efter titel, emne eller dato', code:'Med kode', clear:'Ryd filtre',
+    themes:'Alle temaer', types:'Alle typer',
     view:'Visning', cards:'Kort', list:'Liste', empty:'Ingen resultater. Prøv et andet søgeord, eller ryd filtrene.',
     count:(n,total,projects)=>n+' af '+total+(projects?' projekter':' indlæg')
   },
   ar:{
     projects:'البحث في المشاريع', posts:'البحث في التدوينات', projectHint:'ابحث بالموضوع أو المنهج أو السنة',
     postHint:'ابحث بالعنوان أو الموضوع أو التاريخ', code:'مع شيفرة', clear:'مسح الفلاتر',
+    themes:'كل المحاور', types:'كل الأنواع',
     view:'طريقة العرض', cards:'بطاقات', list:'قائمة', empty:'لا توجد نتائج. جرّب كلمة أخرى أو امسح الفلاتر.',
     count:(n,total,projects)=>(projects?'المشاريع':'التدوينات')+' المعروضة '+n+' من '+total
   }
@@ -49,6 +52,29 @@ export function directoryAddress(base,page,{category,q,code,list}){
     else url.searchParams.delete(k);
   }
   return url.pathname+url.search+url.hash;
+}
+
+// The phone selector and the wide category bar use the same localised
+// names, counts and click handler. Changing width must not reset a filter.
+export function connectCategories(select,buttons,all){
+  const choices=buttons.map(chip=>{
+    const option=select.ownerDocument.createElement('option');
+    option.value=chip.dataset.t;
+    const name=chip.cloneNode(true);
+    name.querySelector('small')?.remove();
+    const title=option.value==='all'?all:name.textContent.trim().replace(/CO2/g,'CO₂');
+    select.append(option);
+    return {option,count:chip.querySelector('small'),title};
+  });
+  select.onchange=()=>buttons[select.selectedIndex]?.click();
+  return (selected,counts)=>{
+    for(const {option,count,title} of choices){
+      const size=String(counts.get(option.value)||0);
+      if(count)count.textContent=size;
+      option.textContent=title+' ('+size+')';
+    }
+    select.value=selected;
+  };
 }
 
 export async function enhanceDirectory(page,site,matcher){
@@ -93,6 +119,11 @@ export async function enhanceDirectory(page,site,matcher){
   if(icon)field.append(icon);
   field.append(input);
   form.append(field);
+  const categories=el('select','rd-category'), all=projects?t.themes:t.types;
+  categories.setAttribute('aria-label',bar.getAttribute('aria-label')||all);
+  categories.setAttribute('aria-controls',grid.id);
+  const updateCategories=connectCategories(categories,buttons,all);
+  form.append(categories);
   const code=el('input');
   if(projects){
     const label=el('label','rd-code');
@@ -135,10 +166,7 @@ export async function enhanceDirectory(page,site,matcher){
         }
       }
     });
-    for(const chip of buttons){
-      const count=chip.querySelector('small');
-      if(count)count.textContent=String(counts.get(chip.dataset.t)||0);
-    }
+    updateCategories(state.category,counts);
     const n=counts.get(state.category)||0;
     status.textContent=n?t.count(n,cards.length,projects):t.empty;
     reset.hidden=!(state.code||state.q||state.category!=='all');

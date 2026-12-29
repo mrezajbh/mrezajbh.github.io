@@ -73,6 +73,10 @@ All pictures are path-traced with Blender Cycles. Browsers load them as AVIF in 
 ## Look
 `assets/css/portfolio.css` is loaded after the base style sheet and shared across languages. It controls the navigation, CAD gallery, directory and detail layouts and research and lab features. The screen styles of the standalone CV live in `assets/css/cv.css`. The print layout is independent.
 
+The shared screen styles scale page titles, section spacing and previews with the viewport. The category menu in `assets/js/navigation.js` highlights the parent directory on detail pages. Use the arrow keys to move through a group and Escape to close it. On phones, the project and post lists offer the same categories and result counts in a selector. The tool finder keeps the full subject titles in its search index.
+
+The homepage has an **On this page** index after the profile. `assets/js/reading.js` links to the existing sections in page order, adding stable anchors where none exist. Links to the sections below the lab stay in place as the calculator loads, until the reader starts navigating. The index collapses on small screens.
+
 `assets/css/site.css` holds the styles of the site, `assets/css/cv.css` the site look of `cv.html` (it prints as a plain CV). The colours are variables at the top of `site.css`, one set for light and one for dark. The visitor's system decides which one is used; the switch in the header overrides it and is remembered in that browser only. Orange is kept for the main button, active marks, links and the cut faces of the CAD. Chemical formulas are written with plain numbers in the data ("CO2"); `formulas()` in `site.js` and in `tools/publish_posts.py` sets the numbers low on the page. While a page is scrolled, the picture of its header moves a little slower than the text (scroll-driven animations at the end of `site.css`; browsers without them and visitors who prefer reduced motion get a still picture).
 
 Fonts, served from `assets/fonts/`: Archivo (text and headings) and STIX Two Text (paper titles and equations), both under the SIL Open Font License 1.1.
@@ -102,7 +106,7 @@ Choose a chapter with the buttons or use the left and right arrow keys while the
 
 ### Blender fallback illustrations
 
-When Data Saver is on or the 3D model cannot load, the chapter controls show individual Blender illustrations. The research stops remain available as text. Five images use the original plant mesh with modelled people and vehicles. Separate scenes show battery storage, the server hall, rooftop dry coolers, the export berth and bunkering.
+When Data Saver is on or the 3D model cannot load, the overview keeps the 800-pixel campus preview. Choosing a later chapter loads its 960-pixel Blender illustration on demand. The research stops remain available as text. Separate scenes show battery storage, the server hall, rooftop dry coolers, the export berth and bunkering.
 
 To reproduce the ten 3840 × 2160 images in a Git checkout, use Python 3.13 with `bpy==5.3.1`, NumPy and Pillow. Run these commands from the repository root.
 

@@ -278,6 +278,10 @@ body:has(.mj-detail[open]){overflow:hidden}
 @media screen{
  :root{
   --r:12px;--rs:9px;--hdr:78px;--gut:clamp(22px,5.55vw,88px);
+  --page-title:clamp(2.125rem,1.42rem + 2.85vw,4.35rem);
+  --section-title:clamp(1.62rem,1.19rem + 1.45vw,2.55rem);
+  --section-gap:clamp(42px,5.45vw,82px);
+  --page-inset:clamp(26px,3.8vw,60px);
   --line:light-dark(#dadddf,#2c3036);--line2:light-dark(#b6bbc2,#50555d);
   --ink:light-dark(#15171a,#f6f7f8);--mute:light-dark(#51575f,#b2b7c0);
   --bg:light-dark(#f8f9fa,#101215);--bg2:light-dark(#eef0f2,#171a1e);
@@ -316,7 +320,7 @@ body:has(.mj-detail[open]){overflow:hidden}
  #nav.grouped :is(a,summary){font-weight:530}
  .hdr .lng summary{font-weight:550}
  .sec-hd h2,.me h2,.cta h2,.lineup h2,.lit-t h2,.gm-t h2,.ask-panel h2,.mj-collab h2,.plant h2{
-  font-stretch:100%;font-weight:595;letter-spacing:-.046em;line-height:1.07
+  font-size:var(--section-title);font-stretch:100%;font-weight:600;letter-spacing:-.038em;line-height:1.1
  }
  :is(.pc,.dcard,.pcard) h3{font-stretch:100%;font-weight:615;letter-spacing:-.023em;line-height:1.2}
  :is(.pc,.dcard,.pcard) .pic{border-radius:var(--r)}
@@ -382,7 +386,7 @@ body:has(.mj-detail[open]){overflow:hidden}
  background-image:radial-gradient(circle,light-dark(#24344d38,#c4cede35) .8px,transparent 1px);
  background-size:24px 24px;mask-image:radial-gradient(ellipse at center,#000 20%,transparent 72%)
 }
-.studio-grid{display:grid;align-items:center;grid-template-columns:48% 52%;min-height:clamp(480px,calc(100svh - var(--hdr) - 92px),760px);padding-block:clamp(18px,calc((100svh - 42vw - 175px)/2),52px)}
+.studio-grid{display:grid;align-items:center;grid-template-columns:48% 52%;min-height:clamp(430px,41vw,590px);padding-block:clamp(24px,3vw,48px)}
 .studio-copy{position:relative;z-index:1;container:copy / inline-size}
 .studio-copy .role,.plant .intro .role{
  display:flex;align-items:center;gap:12px;margin:0 0 clamp(20px,2vw,30px);
@@ -524,23 +528,23 @@ body:has(.mj-detail[open]){overflow:hidden}
    are optional: publication filters and related lab links arrive after load. */
 @media screen{
  :is([data-page=projects],[data-page=research],[data-page=publications],[data-page=posts],[data-page=literature],[data-page=about],[data-page=tools]) .page-hd{
-  padding-block:calc(var(--hdr) + clamp(38px,5.6vw,86px)) clamp(24px,3.8vw,56px)
+  padding-block:calc(var(--hdr) + var(--page-inset)) clamp(18px,2.1vw,32px)
  }
  [data-page] main>header.page-hd>.wrap,[data-page=designs] .cadhd>.top{
-  display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);
-  gap:20px clamp(36px,5vw,86px);align-items:end
+  display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);
+  gap:16px clamp(28px,4vw,62px);align-items:center
  }
- [data-page=designs] .cadhd>.top{padding-block:clamp(38px,5.6vw,86px) clamp(28px,3.8vw,56px)}
+ [data-page=designs] .cadhd>.top{padding-block:var(--page-inset) clamp(20px,2.4vw,36px)}
  [data-page] main>header:is(.page-hd,.cadhd) h1{
-  font-size:clamp(2.6rem,6.1vw,5.55rem);font-weight:600;font-stretch:100%;
-  letter-spacing:-.052em;line-height:1;overflow-wrap:anywhere
+  font-size:var(--page-title);font-weight:600;font-stretch:100%;
+  letter-spacing:-.044em;line-height:1.05;overflow-wrap:anywhere
  }
  [data-page] main>header:is(.page-hd,.cadhd) .lede{
-  margin:0;max-width:48ch;font-size:clamp(1.05rem,1.36vw,1.24rem);text-wrap:pretty
+  margin:0;max-width:52ch;font-size:clamp(1rem,.92rem + .35vw,1.18rem);line-height:1.5;text-wrap:pretty
  }
  [data-page=tools] .page-hd .mj-lab-links{grid-column:1/-1;margin:0}
- [data-page=publications] .mj-filter{grid-column:1/-1;max-width:none;margin-block-start:clamp(8px,1.25vw,22px)}
- [data-page=publications] .mj-fields :is(input,select){min-height:50px;border-radius:var(--rs)}
+ [data-page=publications] .mj-filter{grid-column:1/-1;max-width:none;margin-block-start:0}
+ [data-page=publications] .mj-fields :is(input,select){min-height:46px;border-radius:var(--rs);font-size:1rem}
  [data-page=publications] .mj-filter-bar{font-variant-numeric:tabular-nums}
  :is([data-page=projects],[data-page=posts],[data-page=publications],[data-page=research],[data-page=tools]) .page-hd+.sec{padding-block-start:0}
  :is([data-page=projects],[data-page=posts],[data-page=designs]) .chips.bar{
@@ -564,14 +568,14 @@ body:has(.mj-detail[open]){overflow:hidden}
  [data-page=designs] .row-list small{margin-block-start:4px;font-variant-numeric:tabular-nums}
  [data-page=posts] .plist .lead{min-height:0;padding-block-end:clamp(28px,3vw,46px);border-block-end:1px solid var(--line)}
  [data-page=posts] .pcard.lead h3{font-weight:600;font-stretch:100%;letter-spacing:-.037em}
- [data-page=research] .wall-hd{padding-block-start:clamp(22px,2.4vw,36px);border-block-start:1px solid var(--line2)}
+ [data-page=research] .wall-hd{padding-block-start:0;border-block-start:0}
  [data-page=research] .wall .g>b{font-stretch:100%;font-weight:560}
  [data-page=research] .wall .wl{font-variant-numeric:tabular-nums}
  [data-page=research] .wall-key{padding-block-start:12px}
 
  /* Journal index. Serif titles distinguish the published work from the
     metadata, the author's notes and citation actions. */
- :is([data-page=publications],[data-page=research]) .row{padding-block:clamp(24px,2.8vw,42px)}
+ :is([data-page=publications],[data-page=research]) .row{padding-block:clamp(20px,2.1vw,32px)}
  :is([data-page=publications],[data-page=research]) .row .yr,[data-page=about] .xp .when{
   font-variant-numeric:tabular-nums;font-weight:580;font-stretch:100%;color:var(--acc-t)
  }
@@ -594,8 +598,8 @@ body:has(.mj-detail[open]){overflow:hidden}
   text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px
  }
  :is([data-page=project],[data-page=post],[data-page=design]) .band h1{
-  font-size:clamp(2rem,3.92vw,3.95rem);font-stretch:100%;font-weight:600;
-  letter-spacing:-.044em;line-height:1.04;overflow-wrap:anywhere
+  font-size:clamp(1.85rem,1.32rem + 2.1vw,3.4rem);font-stretch:100%;font-weight:600;
+  letter-spacing:-.036em;line-height:1.1;overflow-wrap:anywhere
  }
  :is([data-page=project],[data-page=post],[data-page=design]) .band .lede{max-width:51ch;margin-block-start:22px}
  :is([data-page=project],[data-page=post],[data-page=design]) .band .tag{font-weight:540}
@@ -648,8 +652,8 @@ body:has(.mj-detail[open]){overflow:hidden}
  [data-page=contact] .mj-collab :is(.mj-actions,p,.mj-links){grid-column:2;margin:0}
 }
 @media screen and (max-width:960px){
- [data-page] main>header.page-hd>.wrap,[data-page=designs] .cadhd>.top{grid-template-columns:minmax(0,1fr);gap:16px}
- [data-page] main>header:is(.page-hd,.cadhd) h1{font-size:clamp(2.4rem,8vw,4rem);max-width:22ch}
+ [data-page] main>header.page-hd>.wrap,[data-page=designs] .cadhd>.top{grid-template-columns:minmax(0,1fr);gap:12px}
+ [data-page] main>header:is(.page-hd,.cadhd) h1{max-width:26ch}
  [data-page] main>header:is(.page-hd,.cadhd) .lede{max-width:60ch}
 }
 @media screen and (max-width:600px){
@@ -762,3 +766,210 @@ body:has(.mj-detail[open]){overflow:hidden}
  .mj-guide a:not([hidden]){border-block-start:1px solid var(--line)}
 }
 @media print{.mj-output,.mj-guide,.mj-up,.mj-editor,#collaborate{display:none!important}}
+
+/* The same category menu is present in the static header and the live site.
+   The CV has a separate header. Keep the document behind the phone menu still. */
+@media screen{
+ #nav.grouped summary::after{flex:none}
+ #nav.grouped :is(a,summary){line-height:1.35}
+ #nav.grouped details a{
+  min-height:46px;padding-block:9px;white-space:normal;overflow-wrap:anywhere;
+  letter-spacing:normal;font-stretch:100%;border-radius:8px
+ }
+ #nav.grouped details a[aria-current]{font-weight:640}
+ #nav.grouped details a[aria-current]::before{
+  content:"";position:absolute;inset-inline-start:0;inset-block:28%;width:3px;
+  background:currentColor;border-radius:4px
+ }
+ #nav.grouped details a:focus-visible,#hdr .lng-m a:focus-visible{outline-offset:-3px}
+ #hdr .lng-m,#nav.grouped details>div{overscroll-behavior:contain}
+ #hdr .lng-m{
+  max-height:calc(100dvh - var(--hdr) - 12px);overflow-y:auto;
+  max-width:min(20rem,80vw)
+ }
+}
+@media screen and (min-width:1100px){
+ #nav.grouped{gap:clamp(6px,3vw - 26px,26px)}
+ #nav.grouped>a,#nav.grouped summary{
+  font-size:clamp(.94rem,.60rem + .44vw,1.05rem);
+  padding-inline:clamp(6px,.72vw,12px);white-space:nowrap;min-height:46px
+ }
+ #nav.grouped details>div{
+  min-width:15rem;max-width:min(23rem,32vw);max-height:calc(100dvh - var(--hdr) - 12px);
+  overflow-y:auto;scroll-padding-block:8px
+ }
+ #nav.grouped details a{font-size:.98rem}
+}
+@media screen and (max-width:1099px){
+ :root:not(.no-js) #nav.grouped{
+  padding-inline:max(var(--gut),(100% - 42rem)/2);
+  padding-block:8px max(20px,env(safe-area-inset-bottom));scroll-padding-block:8px
+ }
+ :root:not(.no-js) #nav.grouped>:is(a,details){flex:none}
+ :root:not(.no-js) #nav.grouped>a,:root:not(.no-js) #nav.grouped summary{
+  min-height:clamp(48px,8.5svh,62px);font-size:clamp(1.16rem,1rem + 1vw,1.42rem);
+  padding:7px 10px;font-weight:600;white-space:normal;overflow-wrap:anywhere;
+  font-stretch:100%;border-block-end:1px solid var(--line);border-radius:0
+ }
+ :root:not(.no-js) #nav.grouped details[open] summary{
+  background:var(--bg2);border-radius:12px 12px 0 0
+ }
+ :root:not(.no-js) #nav.grouped details>div{
+  background:var(--bg2);min-width:0;max-width:none;padding:6px 10px 10px;
+  border-radius:0 0 12px 12px
+ }
+ :root:not(.no-js) #nav.grouped details a{
+  font-size:clamp(1rem,.95rem + .4vw,1.1rem);padding-inline:14px;border:0
+ }
+ :root:not(.no-js) #nav.grouped .nav-l{margin-block-start:18px;gap:8px}
+ :root:not(.no-js) #nav.grouped .nav-l a{
+  flex:1 1 4.75rem;min-height:46px;font-size:1rem;white-space:normal;overflow-wrap:anywhere
+ }
+}
+
+/* Keep the directories and the sections they lead to on the same type scale.
+   The game canvas, calculator plots and printable layouts size themselves. */
+@media screen{
+ :is([data-page=home],[data-page=research],[data-page=projects],[data-page=publications],
+     [data-page=literature],[data-page=about],[data-page=designs],[data-page=posts],
+     [data-page=contact],[data-page=tools]) main>.sec{
+  padding-block-end:var(--section-gap)
+ }
+ [data-page=home] main>.sec:not(.tight){padding-block-start:var(--section-gap)}
+ .sec-hd{gap:12px 24px;margin-block-end:clamp(18px,2vw,30px)}
+ .sec-hd h2,.mj-collab h2,.tile h3,.cta h2,.wall-hd h2,.row .ti,.tcard h3{overflow-wrap:anywhere}
+ :is(.page-hd,.cadhd,.band,.sec-hd,.me-grid,.mj-collab,.cta,.tile,.ask-panel):lang(ar) :is(h1,h2,h3){
+  line-height:1.28;letter-spacing:normal
+ }
+ :is(.me-grid,.biog,.me) .photo img,.photo>img{height:auto}
+ .me-grid{grid-template-columns:minmax(0,29%) minmax(0,1fr);margin-block-end:clamp(26px,3vw,44px)}
+ .me-grid .sum{max-width:68ch;font-size:clamp(1rem,.93rem + .32vw,1.18rem);line-height:1.58}
+ .me-grid .photo{justify-self:center}
+ .me .stats b{font-size:clamp(2rem,4vw,3.8rem)}
+ .me .stats span{font-size:.94rem;margin-block-start:6px}
+ .studio-foot .intro-links a,.ftr nav a{min-height:44px;display:flex;align-items:center;overflow-wrap:anywhere}
+ .ftr nav{column-gap:18px}
+ .ftr .in{row-gap:22px}
+ .ftr .fine{line-height:1.55}
+ .cta-links a{row-gap:3px;min-height:48px;padding-block:11px}
+ .cta-links span{text-align:end}
+ .cta-links b{font-size:1rem}
+ .mj-output a{padding-block:clamp(14px,1.6vw,24px)}
+ .mj-output strong{font-size:clamp(1.95rem,3vw,3rem)}
+ /* The homepage index can span the whole lab and a pinned camera track. */
+ html:has(.mj-home-guide){scroll-behavior:auto}
+ .mj-home-guide details{border-block-start:0}
+ .mj-home-guide details>div{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 16px}
+ .mj-home-guide details[open] summary{float:none;margin:0;padding-block-end:10px}
+ .mj-home-guide details[open]>div{padding:0 0 12px}
+ .mj-home-guide a:not([hidden]){justify-content:space-between;border-block-start:1px solid var(--line);font-size:1rem}
+ .mj-home-guide a::after{content:"";flex:none;width:6px;height:6px;border-inline-end:1.5px solid var(--acc-t);
+  border-block-end:1.5px solid var(--acc-t);transform:rotate(45deg);margin-inline-end:6px}
+ .mj-home-guide:lang(ar) a::after{transform:rotate(-45deg)}
+ .mj-home-guide a:focus-visible{outline-offset:0}
+ .page-hd .mj-guide:not(.mj-article) details,.mj-home-guide:not(.mj-article) details{margin-block-start:0}
+ [data-page=home] .mj-up{padding-block:0}
+ :is([data-page=research],[data-page=publications]) .row .ti,#latest .row .ti{
+  font-size:clamp(1.23rem,1rem + .62vw,1.57rem);line-height:1.28
+ }
+ .row .mj-links :is(a,button),.mj-lab-links a{min-height:44px;display:inline-flex;align-items:center}
+ .row .mj-links{gap:0 18px}
+ /* Reserve a row of publication actions during the portfolio module import,
+    so a bookmarked section below the journals stays at its intended height. */
+ html.js #latest .row>div:not(:has(.mj-links)){padding-block-end:48px}
+ .row .lks{column-gap:16px}
+ .row .lks .pj{margin-block:0;display:inline-flex;align-items:center;min-height:44px;line-height:1.4}
+ .row .kr+.lks,.row .vn+.lks{margin-block-start:8px}
+ :is([data-page=research],[data-page=publications]) .row .mj-links,#latest .row .mj-links{margin-block-start:4px}
+ [data-page=contact] .mb h1{font-size:var(--page-title)}
+ [data-page=contact] .links .k{font-size:clamp(1.4rem,1.1rem + 1.4vw,2.4rem)}
+ [data-page=about] .sum{font-size:clamp(1.06rem,.98rem + .36vw,1.29rem)}
+ [data-page=publications] .mj-filter-bar{gap:0 18px}
+ [data-page=publications] .mj-filter-bar button{min-height:44px;line-height:1.3}
+ [data-page=publications] .mj-filter-bar .mj-note{min-width:0}
+ [data-page=publications] .sec-hd{margin-block-end:16px}
+ [data-page=home] .tgrid.five .tcp{aspect-ratio:2}
+ [data-page=home] .tgrid.five .k{flex-wrap:wrap}
+ [data-page=home] .tgrid.five .ck{font-size:.9rem}
+ [data-page=home] .gm-t{padding:clamp(18px,2.2vw,34px)}
+ [data-page=home] .gm-t p{line-height:1.5}
+ [data-page=home] .gm-t .btns{margin-block:18px 0}
+}
+@media screen and (min-width:861px){
+ :is([data-page=project],[data-page=design],[data-page=post]) header.band .in{
+  min-height:clamp(440px,min(54vw,76svh),660px);padding-block:calc(var(--hdr) + var(--page-inset)) var(--page-inset)
+ }
+ :is([data-page=project],[data-page=design],[data-page=post]) .band .txt{max-width:min(40rem,48vw)}
+ [data-page=research] .mj-guide details[open]>div{gap:0 22px}
+ [data-page=research] .mj-guide details[open] summary{margin-inline-end:16px}
+}
+@media screen and (min-width:1001px){
+ #themes .tile,#themes .tile:nth-child(-n+2){min-height:clamp(225px,20vw,320px)}
+ #themes .tile:nth-child(-n+2){min-height:clamp(260px,24vw,365px)}
+ #themes .tile::after{inset-block-start:20%}
+}
+@media screen and (max-width:1000px){
+ #themes .tile,#themes .tile:nth-child(-n+2){min-height:clamp(215px,28vw,288px)}
+ #themes .tile::after{inset-block-start:10%}
+ #themes .tile h3{font-size:1.28rem;line-height:1.14}
+ .me-grid{grid-template-columns:minmax(0,32%) minmax(0,1fr);gap:24px;align-items:start}
+ .ftr .in{grid-template-columns:1fr 1.15fr}
+ .ftr .in>nav{grid-column:2;grid-row:1/3}
+}
+@media screen and (max-width:860px){
+ .mj-home-guide details>div{grid-template-columns:repeat(3,minmax(0,1fr))}
+ :is([data-page=home],[data-page=research],[data-page=publications]) .row .mj-links{column-gap:14px}
+ .me-grid{grid-template-columns:minmax(0,1fr)}
+ .me .photo{width:min(54vw,238px);text-align:center}
+ #featured .pc .pic,.plist .pcard:not(.lead) .pic{aspect-ratio:16/9}
+}
+@media screen and (min-width:621px) and (max-width:849px){
+ #featured,[data-page=home] .plist{grid-template-columns:repeat(2,minmax(0,1fr))}
+ :is(#featured,[data-page=home] .plist)>:last-child:nth-child(odd){grid-column:1/-1}
+ :is(#featured,[data-page=home] .plist)>:last-child:nth-child(odd) .pic{aspect-ratio:2.6}
+}
+@media screen and (max-width:620px){
+ .mj-home-guide details>div{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:20px}
+ .mj-home-guide a:not([hidden]){font-size:.94rem}
+ [data-page=publications] .mj-filter-bar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px;margin-block-start:8px}
+ [data-page=publications] .mj-filter-bar .mj-note{grid-column:1/-1;margin-block:0 2px}
+ [data-page=publications] .mj-filter-bar button{justify-self:start;text-align:start}
+ [data-page=publications] .mj-fields .mj-btn{min-height:46px;line-height:1.2;overflow-wrap:anywhere}
+ .ftr .in{grid-template-columns:minmax(0,1fr)}
+ .ftr .in>nav{grid-column:auto;grid-row:auto}
+ .cta-links a{flex-wrap:wrap;gap:2px 12px}
+ .cta-links span{flex:1 1 11rem;text-align:end}
+ .sec-hd .btn{padding-inline:16px}
+ .studio-foot .intro-links{justify-content:start;column-gap:18px}
+ .studio-foot .intro-links a{font-size:.925rem}
+ #themes{gap:0}
+ #themes .tile,#themes .tile:nth-child(-n+2){
+  grid-column:1/-1;min-height:0;padding:14px 0;display:grid;grid-template-columns:clamp(78px,25vw,120px) minmax(0,1fr);
+  gap:5px 16px;border-block-start:1px solid var(--line);border-radius:0;color:var(--ink);background:none;align-content:center
+ }
+ #themes .tile picture{display:block;position:relative;grid-row:1/3;align-self:stretch;border-radius:var(--rs);overflow:hidden;min-height:82px}
+ #themes .tile img{position:absolute;z-index:auto}
+ #themes .tile::after,#themes .tile::before{display:none}
+ #themes .tile h3{font-size:1.18rem;align-self:end;max-width:none}
+ #themes .tile span{margin:0;line-height:1.4;font-size:.92rem;color:var(--mute)}
+ #themes .tile:focus-visible h3,#themes .tile:hover h3{color:var(--acc-t)}
+ [data-page=home] .tgrid.five .in{
+  display:grid;grid-template-columns:clamp(72px,21vw,104px) minmax(0,1fr);gap:8px 14px;padding:16px
+ }
+ [data-page=home] .tgrid.five .tcp{margin:0;grid-row:1/3;border-radius:8px;aspect-ratio:1;align-self:center}
+ [data-page=home] .tgrid.five .k{font-size:.76rem;align-self:end;line-height:1.3}
+ [data-page=home] .tgrid.five h3{font-size:1.16rem}
+ [data-page=home] .tgrid.five :is(.in>p:not(.k),.go){grid-column:1/-1}
+ [data-page=home] .tgrid.five .go{padding-block-start:3px}
+ [data-page=home] .tgrid.five .ck{border-block-start:1px solid var(--line);padding-block-start:8px}
+}
+@media screen and (max-width:360px){
+ .cta-links span{flex-basis:100%;text-align:start}
+}
+@media screen and (max-width:560px){
+ :is(#latest,[data-page=publications],[data-page=research]) .row:has(.pic){
+  grid-template-columns:minmax(0,1fr) clamp(86px,26vw,126px);align-items:center;row-gap:12px
+ }
+ :is(#latest,[data-page=publications],[data-page=research]) .row:has(.pic)>div{grid-column:1/-1;grid-row:2}
+ :is(#latest,[data-page=publications],[data-page=research]) .row .pic{grid-area:1/2;margin:0;aspect-ratio:3/2}
+}

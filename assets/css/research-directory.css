@@ -1,12 +1,13 @@
 /* Only the enhanced Projects and Posts directories load these styles. */
 @media screen{
 .rd-search,.rd-field,.rd-code,.rd-views,.rd-summary{display:flex;align-items:center}
-.rd-search{gap:12px clamp(18px,2.4vw,36px);flex-wrap:wrap}
+.rd-search{gap:12px clamp(14px,1.9vw,28px);flex-wrap:wrap}
+.rd-category{display:none}
 .rd-field{
  flex:1 1 270px;gap:12px;padding-inline:18px 12px;border:1px solid var(--line2);border-radius:28px;
  background:var(--panel);color:var(--mute);cursor:text
 }
-.rd-field:focus-within{outline:2px solid var(--acc-t);outline-offset:2px}
+.rd-field:focus-within,.rd-category:focus-visible{outline:2px solid var(--acc-t);outline-offset:2px}
 .rd-field svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;flex:none}
 .rd-field input{
  width:100%;min-width:0;height:50px;border:0;padding:0;background:transparent;color:var(--ink);
@@ -14,7 +15,7 @@
 }
 .rd-field input::placeholder{color:var(--mute);opacity:1}
 .rd-code{gap:9px;min-height:44px;font-size:.95rem;font-weight:540;cursor:pointer}
-.rd-code input{width:18px;height:18px;margin:0;accent-color:var(--acc-t)}
+.rd-code input{flex:none;width:20px;height:20px;margin:0;accent-color:var(--acc-t)}
 .rd-views{border:1px solid var(--line);border-radius:30px;background:var(--bg2);padding:3px}
 .rd-views button,.rd-summary button{
  cursor:pointer;min-height:44px;padding:0 18px;font:550 .94rem/1.3 var(--sans);
@@ -25,6 +26,8 @@
 :is([data-page=projects],[data-page=posts]) .rd-search+.chips.bar{
  border-block:0;padding-block:16px;margin:0;gap:8px
 }
+.rd-search+.chips .chip{max-width:100%;overflow-wrap:anywhere}
+.rd-search+.chips .chip :is(i,small){flex:none}
 .rd-summary{
  border-block-start:1px solid var(--line);justify-content:space-between;gap:0 18px;
  min-height:54px;margin-block-end:12px;flex-wrap:wrap;color:var(--mute);font-size:.92rem;font-variant-numeric:tabular-nums
@@ -54,16 +57,21 @@
 }
 @media(max-width:680px){
  .rd-field{flex-basis:100%}
- .rd-search{gap:8px;justify-content:space-between}
+ .rd-search{gap:10px;justify-content:space-between;margin-block-end:12px}
+ .rd-category{
+  display:block;flex:1 1 11rem;min-height:48px;min-width:0;max-width:100%;
+  padding-inline:14px;border:1px solid var(--line2);border-radius:24px;
+  background:var(--panel);color:var(--ink);font:500 1rem/1.35 var(--sans);cursor:pointer
+ }
+ [data-page=projects] .rd-category{flex-basis:100%}
  .rd-views{margin-inline-start:auto;padding:2px}
- .rd-views button{padding-inline:13px;font-size:.91rem}
+ .rd-views button{min-width:60px;padding-inline:12px;font-size:.93rem}
  .rd-field input{height:46px}
- :is([data-page=projects],[data-page=posts]) .rd-search+.chips.bar{padding-block:10px 14px;gap:6px}
- :is([data-page=projects],[data-page=posts]) .rd-search+.chips.bar button.chip{padding-inline:10px;gap:6px}
+ :is([data-page=projects],[data-page=posts]) .rd-search+.chips.bar{display:none}
  .rd-summary{min-height:46px;margin-block-end:6px}
- .rd-list>:is(.pc,.pcard):not([hidden]){padding-block:16px;gap:5px 12px}
- .rd-list :is(.pc,.pcard) h3{font-size:1.05rem}
- .rd-list :is(.pc,.pcard) .tag{font-size:.8rem}
+ .rd-list>:is(.pc,.pcard):not([hidden]){padding-block:16px;gap:5px 14px;grid-template-columns:clamp(72px,22vw,116px) minmax(0,1fr)}
+ .rd-list :is(.pc,.pcard) h3{font-size:1.075rem}
+ .rd-list :is(.pc,.pcard) .tag{font-size:.85rem;overflow-wrap:anywhere}
 }
 }
 @media print{

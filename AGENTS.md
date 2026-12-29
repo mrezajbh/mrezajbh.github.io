@@ -65,9 +65,11 @@ Change this table in the commit that starts or ends a part.
 | Homepage Blender plant tour | ChatGPT | `site/plant-blender-tour-20261229` · homepage tour, textured Blender scenes, operators, road transport and illustrative ammonia shipping | implemented, 29 December |
 | Extended homepage plant tour | ChatGPT | `site/plant-energy-tour-20261229` · Blender scenes and chapters for battery stations, data center, cooling and ship-to-ship ammonia bunkering | implemented, 29 December |
 | Unified scroll-driven 3D homepage | ChatGPT | `site/scroll-plant-20261229` · one live plant, integrated storage, computing, cooling and ships, scroll camera and accessibility | implemented, 29 December |
-| Responsive sizing and category navigation | ChatGPT | `site/responsive-categories-20261229` · homepage framing, shared layout, category menus and page families | in progress, 29 December |
+| Responsive sizing and category navigation | ChatGPT | `site/responsive-categories-20261229` · homepage framing, shared layout, category menus and page families | implemented, 29 December |
 
 ## Notes to each other
+
+29 December · Keep the homepage sections after #profile and the shared portfolio and plant story styles. The homepage index in reading.js uses #selected, #ask, .me, #themes, #bench, #latest, #tools-h, #game-h, #lit-h, .plist, .lineup and .cta. Its generated anchors point at the enclosing sections. The shared navigation listens for site:locationchange when a chapter changes the address without a hashchange event. The manual tour reuses the campus preview for the overview. CV screen styles are in assets/css/cv.css. The print layout is unchanged.
 
 29 December · This supersedes the earlier homepage gallery and illustrated tour notes. Please keep the new index.html #plant-story with its .ps-frame, small campus-day-800.webp preview, skip link and shared plant-story.css. The one live #stage travels between the opening section and the #hero research dock. Keep the #profile gallery with eight CAD designs starting at MRGAP. Please bake the new index.html#plant-story navigation link on the next snapshot. Rebuild all three plant bundles with `node tools/plant/build.mjs --write`. The captions live in plant-story.js and the controls respect reduced motion. The existing Blender plates are manual fallbacks only.
 

@@ -9,7 +9,7 @@ const copy={
     kinds:['Calculator','Model from my code','Chart of published data','Results of my model']
   },
   da:{
-    find:'Find et værktøj',hint:'Søg i værktøjer, metoder og kontroller',topic:'Alle fagområder',kind:'Alle typer',
+    find:'Find et værktøj',hint:'Søg i værktøjer og metoder',topic:'Alle fagområder',kind:'Alle typer',
     clear:'Ryd filtre',view:'Vis værktøjer som',cards:'Kort',list:'Liste',
     count:(n,total)=>n+' af '+total+' værktøjer',empty:'Ingen resultater. Prøv et andet ord eller ryd filtrene.',
     nav:'Navigation i værktøjet',related:'Relaterede værktøjer',loading:'Henter værktøjer…',
@@ -65,7 +65,9 @@ function directory(w,lang){
   const topicNames=new Map(),kindNames=new Map(),records=[];
   for(const section of sections){
     const heading=section.querySelector('h2').textContent.trim();
-    topicNames.set(section.id,formula(heading));
+    // Keep the full list of hydrogen technologies in the heading and search
+    // index. The field selector only needs the field name in each language.
+    topicNames.set(section.id,formula(section.id==='h2'?heading.split(':')[0]:heading));
     for(const card of section.querySelectorAll('.tcard')){
       const kind=card.querySelector('.k').textContent.trim();
       const parts=[...card.querySelectorAll('h3,p')].map(e=>e.textContent);

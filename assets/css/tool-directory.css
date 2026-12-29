@@ -1,6 +1,7 @@
 /* The finder shares the existing field colours and card grid. */
-.td-find{display:grid;gap:12px;margin-block:0 clamp(16px,2vw,28px)}
-.td-fields{display:grid;grid-template-columns:1.55fr 1fr .8fr;gap:10px}
+.td-find{display:grid;gap:12px;margin-block:0 clamp(16px,2vw,28px);container:finder/inline-size}
+/* Selects must fit the chosen field and type, including the longer translated names. */
+.td-fields{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
 .td-query,.td-fields select{
   width:100%;min-height:50px;border:1px solid var(--line2);border-radius:28px;
   color:var(--ink);background:var(--panel);padding-inline:15px;
@@ -11,8 +12,8 @@
 .td-query svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;flex:none}
 .td-query input{width:100%;height:50px;padding:0;border:0;background:transparent;font:450 1rem/1.35 var(--sans);color:var(--ink);outline:none}
 .td-query input::placeholder{color:var(--mute);opacity:1}
-.td-fields select{cursor:pointer}
-.td-fields :is(input,select):focus-visible{outline-offset:2px}
+.td-fields select{cursor:pointer;min-width:0}
+.td-fields select:focus-visible{outline:2px solid var(--acc-t);outline-offset:2px}
 .td-bar,.td-modes,.td-nav,.td-jumps{display:flex;align-items:center}
 .td-bar{gap:4px 20px;flex-wrap:wrap}
 .td-count{color:var(--mute);font-size:.94rem;font-variant-numeric:tabular-nums}
@@ -20,11 +21,11 @@
   min-height:44px;background:transparent;color:var(--acc-t);
   padding:0;border:0;font:580 .93rem var(--sans);cursor:pointer
 }
-.td-bar>button:disabled{visibility:hidden}
+.td-bar>button:disabled{display:none}
 .td-bar>button:hover{text-decoration:underline;text-underline-offset:4px}
 .td-modes{margin-inline-start:auto;border:1px solid var(--line);border-radius:30px;background:var(--bg2);padding:3px}
-.td-modes button{min-width:76px;padding-inline:16px;border-radius:24px;color:var(--mute)}
-.td-modes button:hover{color:var(--ink)}
+.td-modes button{min-width:76px;padding-inline:16px;border-radius:24px;color:var(--ink)}
+.td-modes button[aria-pressed=false]:hover{color:var(--acc-t)}
 .td-modes button[aria-pressed=true]{color:var(--bg);background:var(--ink)}
 .tgrid.rows.td-list{display:flex;flex-direction:column;gap:9px}
 .td-list .tcard .in{
@@ -36,7 +37,7 @@
 .td-list .tcard .in>.tcp{
   grid-area:1/1/-1/2;position:relative;width:100%;align-self:center;aspect-ratio:1.6;border-radius:calc(var(--rs) - 2px)
 }
-.td-list .tcard .in>.k{grid-area:1/2;align-self:end}
+.td-list .tcard .in>.k{grid-area:1/2;align-self:end;overflow-wrap:anywhere;line-height:1.35}
 .td-list .tcard .in>.k::after,.td-list .tcard .in>p:not(.k){display:none}
 .td-list .tcard .in>h3{grid-area:2/2;align-self:start;font-size:clamp(1rem,1.35vw,1.24rem);overflow-wrap:anywhere}
 .td-list .tcard .in>.go{grid-area:1/3/-1/4;align-self:center;margin:0;padding:0}
@@ -48,7 +49,7 @@
 .td-nav summary{cursor:pointer;gap:10px;list-style:none}
 .td-nav summary::-webkit-details-marker{display:none}
 .td-nav summary::after{
-  content:"";width:6px;height:6px;border:solid currentColor;border-width:0 1.5px 1.5px 0;
+  content:"";width:6px;height:6px;flex:none;border:solid currentColor;border-width:0 1.5px 1.5px 0;
   transform:rotate(45deg);margin-block-start:-4px
 }
 .td-nav details[open] summary::after{transform:rotate(225deg);margin-block-start:4px}
@@ -62,26 +63,29 @@
 }
 .td-siblings a{padding:9px 14px;border-radius:var(--rs);overflow-wrap:anywhere}
 .td-siblings a:hover{background:var(--panel2)}
-@media(max-width:980px){
-  .td-fields{grid-template-columns:repeat(2,minmax(0,1fr))}
+@container finder (41rem <= width < 64rem){
+  .td-fields{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
   .td-query{grid-column:1/-1}
 }
-@media(max-width:650px){
-  .td-nav{justify-content:space-between;margin-block-end:8px}
-  .td-jumps{width:100%;gap:0 20px;border-block-start:1px solid var(--line)}
-  .td-jumps a{font-size:.88rem}
-  .td-bar{column-gap:12px}
-  .td-bar button,.td-count{font-size:.875rem}
-  .td-modes button{min-width:54px;padding-inline:9px}
-  .td-fields{gap:8px}
-  .td-fields select{min-height:46px;padding-inline:10px}
-  .td-list .tcard .in{grid-template-columns:72px minmax(0,1fr);column-gap:12px;min-height:76px}
-  .td-list .tcard .in>.go{display:none}
-  .td-list .tcard .in>.k{font-size:.69rem}
+@container finder (width >= 64rem){
+  .td-fields{grid-template-columns:minmax(0,1.3fr) minmax(0,1.15fr) minmax(0,1fr)}
 }
-@media(max-width:370px){
-  .td-bar>button:disabled{display:none}
-  .td-fields select{grid-column:1/-1}
-  .td-nav{column-gap:10px;font-size:.875rem}
+@container finder (width < 41rem){
+  .td-query,.td-fields select{min-height:48px}
+  .td-query input{height:46px}
+  .td-bar{column-gap:10px}
+  .td-bar button,.td-count{font-size:.91rem}
+  .td-modes{padding:2px}
+  .td-modes button{min-width:60px;padding-inline:10px}
+}
+@media(max-width:680px){
+  .td-nav{display:grid;grid-template-columns:auto auto;justify-content:space-between;column-gap:12px;margin-block-end:8px}
+  .td-nav details{justify-self:end}
+  .td-jumps{grid-column:1/-1;width:100%;gap:0 20px;border-block-start:1px solid var(--line)}
+  .td-jumps a{font-size:.925rem}
+  .td-list .tcard .in{grid-template-columns:clamp(72px,22vw,116px) minmax(0,1fr);column-gap:14px;min-height:80px}
+  .td-list .tcard .in>.go{display:none}
+  .td-list .tcard .in>.k{font-size:.8rem;letter-spacing:.025em}
+  .td-list .tcard .in>h3{font-size:1.075rem}
 }
 @media print{.td-nav,.td-find{display:none}}

@@ -110,6 +110,9 @@ aside{padding-top:36px}
  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media screen and (max-width:600px){
+ .nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px;white-space:normal;overflow:visible}
+ .nav a{display:flex;align-items:center;overflow-wrap:anywhere;line-height:1.35}
+ .nav a:nth-child(n+3){border-block-start:1px solid var(--rule)}
  .sitebar .in{gap:10px;height:62px}
  .sitebar .me::before{font-size:26px}
  .sitebar .lng summary{width:44px;padding:0;justify-content:center}
@@ -130,4 +133,4 @@ aside{padding-top:36px}
  main h2{margin:17px 0 7px;padding-bottom:4px;font-size:14.5pt}
  li,.proj div,.g{break-inside:avoid}h2,h3{break-after:avoid}
 }
-/* made by a program from /assets/css/cv.css, sha256 e60a93ff41879314 */
+/* made by a program from /assets/css/cv.css, sha256 52c9ff1f86d92296 */
