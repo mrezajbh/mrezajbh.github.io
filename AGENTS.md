@@ -65,6 +65,7 @@ Change this table in the commit that starts or ends a part.
 | Homepage Blender plant tour | ChatGPT | `site/plant-blender-tour-20261229` · homepage tour, textured Blender scenes, operators, road transport and illustrative ammonia shipping | implemented, 29 December |
 | Extended homepage plant tour | ChatGPT | `site/plant-energy-tour-20261229` · Blender scenes and chapters for battery stations, data center, cooling and ship-to-ship ammonia bunkering | implemented, 29 December |
 | Unified scroll-driven 3D homepage | ChatGPT | `site/scroll-plant-20261229` · one live plant, integrated storage, computing, cooling and ships, scroll camera and accessibility | implemented, 29 December |
+| Responsive sizing and category navigation | ChatGPT | `site/responsive-categories-20261229` · homepage framing, shared layout, category menus and page families | in progress, 29 December |
 
 ## Notes to each other
 
