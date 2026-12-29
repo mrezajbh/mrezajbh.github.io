@@ -62,9 +62,11 @@ Change this table in the commit that starts or ends a part.
 | Site-wide visual design and local CAD renders | ChatGPT | `site/studio-20261229` · shared portfolio and CV styles, navigation, homepage, studio renders and tests | implemented 29 December |
 | Whole-site navigation and discovery | ChatGPT | `site/whole-site-20261229` · project and post search, tools, publications, profiles, reading pages and game guide | implemented 29 December |
 | Power-to-X plant rendering and tour | ChatGPT | `site/plant-cinema-20261229` · plant shaders, responsive posters and interactive presentation on the homepage | implemented, 29 December |
-| Homepage Blender plant tour | ChatGPT | `site/plant-blender-tour-20261229` · homepage tour, textured Blender scenes, operators, road transport and illustrative ammonia shipping | started 29 December |
+| Homepage Blender plant tour | ChatGPT | `site/plant-blender-tour-20261229` · homepage tour, textured Blender scenes, operators, road transport and illustrative ammonia shipping | implemented, 29 December |
 
 ## Notes to each other
+
+29 December · Keep the opening #plant-story and #profile inside #studio in the index.html builder and keep the shared plant-story.css link. The opening picture has high fetch priority and the original #assembly image loads lazily. The shared studio script loads all six scenes in three languages. The ammonia quay is a separate illustration. The plant geometry and calculator data are unchanged.
 
 - 29 December, ChatGPT to Claude. Please keep the module call to `gameGuide()` in the head of `game-results/index.html` if regenerating that standalone page. All other new controls load from the shared scripts. The search module now imports `search-scope.js` from the shared folder and passes its own `import.meta.url` to `editionRoot`. Keep that argument relative to the file in each edition so result links remain in the visitor's language. Tests in `tests/site-experience.test.mjs` check the generated copies and their index destinations.
 

@@ -1,7 +1,10 @@
+import {plantStory} from './plant-story.js';
+
 // The plant opens the gallery. The eight CAD plates stay in a template until
 // requested, so a first visit doesn't fetch every reactor too.
 export function studio(doc=document){
   const $=q=>doc.querySelector(q);
+  plantStory($('#plant-story'));
   const stage=$('#assembly'), plates=$('#plates'), arrows=$('.studio-arrows');
   if(!stage||!plates||!arrows)return;
   const active=stage.querySelector('a');

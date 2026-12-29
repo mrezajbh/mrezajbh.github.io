@@ -18,7 +18,9 @@ test('the studio opens on the wind and solar plant and defers all eight CAD asse
     assert.equal(art.split('<template')[1].match(/<img /g).length,models.length);
     assert.ok(html.includes('<b>01</b> / 09'));
     assert.equal(art.split('<template')[0].match(/<img /g).length,1);
-    assert.equal(art.match(/fetchpriority="high"/g).length,1);
+    assert.ok(art.split('<template')[0].includes('loading="lazy"'));
+    assert.equal(html.match(/<img [^>]+fetchpriority="high"/g).length,1);
+    assert.match(html,/<img [^>]+plant\/story\/coast-960\.webp[^>]+fetchpriority="high"/);
     for(const [,id,attrs] of plates){
       assert.ok(read(lang+'design-'+id+'.html').includes('id="viewer"'));
       assert.ok(attrs.includes(id+'-960.webp 960w'));

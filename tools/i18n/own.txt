@@ -27,3 +27,5 @@ assets/js/citation-selection.js
 assets/css/citation-selection.css
 assets/js/plant-tour.js
 assets/css/plant-tour.css
+assets/js/plant-story.js
+assets/css/plant-story.css

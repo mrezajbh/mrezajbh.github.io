@@ -319,7 +319,7 @@ export async function installTour(host,load){
     if(Math.abs(dy)>58&&Math.abs(dy)>1.65*Math.abs(dx))select(active+Math.sign(dy));
     touch=null;
   },{passive:true});
-  function open(source){
+  function open(source,initial=0){
     if(dialog.open)return;
     preview.release();
     const ticket=++session;lastWheel=-Infinity;
@@ -327,7 +327,7 @@ export async function installTour(host,load){
     if(location.hash!=='#plant-tour')history.replaceState(history.state,'','#plant-tour');
     const theme=document.documentElement.dataset.theme;
     setLight(theme?theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches);
-    select(0,true);
+    select(initial,true);
     dialog.showModal();shell.scrollTop=0;close.focus({preventScroll:true});
     if(navigator.connection?.saveData)return;
     load().then(api=>{
@@ -371,6 +371,16 @@ export async function installTour(host,load){
   more.onclick=()=>exit(true);
   dialog.oncancel=e=>{e.preventDefault();exit()};
   const preview=plantCover(host,stage,load,dialog,open);
+  const storyLink=document.querySelector('#plant-story .ps-live');
+  if(storyLink){
+    storyLink.setAttribute('href','#plant-tour');
+    storyLink.setAttribute('aria-haspopup','dialog');
+    storyLink.addEventListener('click',e=>{
+      if(e.altKey||e.ctrlKey||e.shiftKey||e.metaKey)return;
+      e.preventDefault();
+      open(storyLink,Number(storyLink.dataset.pose)||0);
+    });
+  }
   const hash=()=>{if(location.hash==='#plant-tour')open(null);else if(dialog.open)exit()};
   window.addEventListener('hashchange',hash);
   hash();
