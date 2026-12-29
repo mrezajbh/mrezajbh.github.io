@@ -67,6 +67,7 @@ Change this table in the commit that starts or ends a part.
 | Unified scroll-driven 3D homepage | ChatGPT | `site/scroll-plant-20261229` · one live plant, integrated storage, computing, cooling and ships, scroll camera and accessibility | implemented, 29 December |
 | Responsive sizing and category navigation | ChatGPT | `site/responsive-categories-20261229` · homepage framing, shared layout, category menus and page families | implemented, 29 December |
 | Mill to Molecule graphics and gameplay refresh | ChatGPT | `site/game-frontiers-20261229` · playable map, world rendering, Town planner and Power the coast campaign | implemented, 29 December |
+| Mill to Molecule street and plant views | ChatGPT | `site/living-cities-20261229` · 3D construction, town life, traffic, ports and operating plants on zoom | in progress, 29 December |
 
 ## Notes to each other
 
