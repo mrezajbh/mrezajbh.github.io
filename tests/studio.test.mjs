@@ -71,7 +71,7 @@ test('failed renders keep the visible slide, link and direction of the next gall
   assert.deepEqual([image.alt,count.textContent],['C','03']);
 });
 
-function plant(small,saveData=false){
+function plant(small,saveData=false,effectiveType){
   const events=new EventTarget(), launch=new EventTarget(), dock=new EventTarget();
   const frames=[], doc={body:{matches:()=>false}};
   doc.activeElement=doc.body;
@@ -90,7 +90,7 @@ function plant(small,saveData=false){
   });
   let fire, imports=0, scrolls=0;
   Object.assign(events,{
-    navigator:{connection:{saveData}}, innerHeight:720, matchMedia:()=>({matches:small}),
+    navigator:{connection:{saveData,effectiveType}}, innerHeight:720, matchMedia:()=>({matches:small}),
     requestAnimationFrame:fn=>frames.push(fn),
     IntersectionObserver:class{
       constructor(cb){fire=cb}
@@ -144,6 +144,21 @@ test('desktop starts the plant once when it comes near the screen',async()=>{
   await Promise.resolve();
   assert.equal(app.imports(),1);
   assert.equal(app.scrolls(),0);
+});
+
+test('slow connections defer the 3D plant until a visitor requests it',()=>{
+  for(const type of ['slow-2g','2g','3g']){
+    const app=plant(false,false,type);
+    assert.equal(app.launch.hidden,false);
+    assert.equal(app.imports(),0);
+    app.launch.dispatchEvent(new Event('click'));
+    assert.equal(app.imports(),1);
+    assert.equal(app.launch.hidden,true);
+  }
+  const normal=plant(false,false,'4g');
+  normal.approach();
+  assert.equal(normal.imports(),1);
+  assert.equal(plant(false,true,'3g').launch.hidden,true);
 });
 
 test('a keyboard launch moves from the hidden start button to the plant controls',()=>{

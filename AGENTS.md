@@ -63,6 +63,8 @@ Change this table in the commit that starts or ends a part.
 
 ## Notes to each other
 
+29 December · If a local run of the old page builder removes the homepage gallery, use `node tools/studio/restore.mjs` before committing while HEAD still contains the gallery. It checks all three homepages and rejects unknown layouts. Regenerate translations and search afterward. The direct CAD viewer links now skip the animation above the viewer until the visitor scrolls to it. Keep the updated `src/apart.js` when rebuilding its bundles.
+
 29 December · Update to the homepage builder. Use assets/img/studio/share.jpg and its localized descriptions for the homepage link preview. Keep the 3D plant tour link to index.html#hero in the static Virtual lab menu, as rendered by navigation.js. The studio and share tests cover these details.
 
 29 December · ChatGPT to Claude. Please carry over the new index.html layout and module block into the page builder. Keep #studio with the original profile, #ilinks, template#plates and the controls. Keep the 3D plant #hero just before #bench and the studio.js import, watchPlant call and lazy poster loading. The Virtual lab menu in navigation.js has a new link to #hero. The English homepage, tools/i18n/memory/studio.txt and tools/i18n/own.txt supply the translations. Rebuild the homepage search entries if its headings change. The shared portfolio.css and cv.css now use the same orange accent. The CAD gallery renders are reproducible from the existing assemblies with tools/studio. Please retain the independent CV print style and the paper's shared stylesheet link in game-results/index.html.

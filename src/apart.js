@@ -8,6 +8,31 @@ const clamp=(v,a,b)=>v<a?a:v>b?b:v,part=(p,a,b)=>clamp((p-a)/(b-a),0,1),soft=t=>
 // can this browser show AVIF? (a picture of 2 by 2 pixels)
 const avif=()=>new Promise(r=>{const i=new Image();i.onload=()=>r(i.width===2);i.onerror=()=>r(false);i.src="data:image/avif;base64,AAAAIGZ0eXBhdmlmAAAAAGF2aWZtaWYxbWlhZk1BMUIAAADrbWV0YQAAAAAAAAAhaGRscgAAAAAAAAAAcGljdAAAAAAAAAAAAAAAAAAAAAAOcGl0bQAAAAAAAQAAAB5pbG9jAAAAAEQAAAEAAQAAAAEAAAETAAAAJQAAAChpaW5mAAAAAAABAAAAGmluZmUCAAAAAAEAAGF2MDFDb2xvcgAAAABqaXBycAAAAEtpcGNvAAAAFGlzcGUAAAAAAAAAAgAAAAIAAAAQcGl4aQAAAAADCAgIAAAADGF2MUOBAAwAAAAAE2NvbHJuY2x4AAEADQAGgAAAABdpcG1hAAAAAAAAAAEAAQQBAoMEAAAALW1kYXQSAAoIGAA2iAhoNCAyFxxHh4Xd0000wsAAAJA1jjx2WQOsIJag"});
 
+// #viewer follows the sequence. A direct link scrolls past it, sometimes
+// after load. Exclude the strip left under the fixed header at that anchor.
+export function watchFrames(root,load,win=window){
+  const direct=win.location.hash==="#viewer";
+  const inset=direct?Math.ceil(parseFloat(win.getComputedStyle(root.ownerDocument.documentElement).scrollPaddingTop)||0)+24:0;
+  let timer;
+  function observe(){
+    win.clearTimeout(timer);
+    win.removeEventListener("scroll",settle);
+    const rootMargin=direct?`-${inset}px 0px 900px 0px`:"900px";
+    new win.IntersectionObserver((entries,observer)=>{
+      if(entries[entries.length-1].isIntersecting){observer.disconnect();load()}
+    },{rootMargin}).observe(root);
+  }
+  function settle(){
+    win.clearTimeout(timer);
+    if(root.getBoundingClientRect().bottom<=inset)return observe();
+    // History restoration can leave the visitor inside the sequence instead.
+    timer=win.setTimeout(observe,500);
+  }
+  if(!direct)return observe();
+  win.addEventListener("scroll",settle,{passive:true});
+  settle();
+}
+
 export async function mountApart(root,id,d){
   if(!root||!d)return;
   const inn=root.querySelector(".ap-in"),hd=root.querySelector(".ap-hd"),box=root.querySelector(".ap-l"),still=root.querySelector(".ap-still"),ratio=d.w/d.h,n=d.n;
@@ -70,5 +95,5 @@ export async function mountApart(root,id,d){
     let busy=0;const next=()=>{while(busy<5&&order.length){const i=order.shift();busy++;one(String(i).padStart(2,"0"),im=>{busy--;if(im){pics[i]=im;kick()}next()})}
       if(!busy&&!order.length&&geo&&geo.W*geo.k>2100)for(const [i,x] of [[0,"start"],[n-1,"end"]])if(!big[i])one(x,im=>{if(im){big[i]=im;kick()}})};next()}
   place();cur=where();draw(cur);new ResizeObserver(()=>{place();kick()}).observe(inn);addEventListener("scroll",kick,{passive:true});
-  const start=()=>new IntersectionObserver((e,o)=>{if(e.some(x=>x.isIntersecting)){o.disconnect();load()}},{rootMargin:"900px"}).observe(root);
+  const start=()=>watchFrames(root,load);
   document.readyState==="complete"?start():addEventListener("load",start,{once:true})}

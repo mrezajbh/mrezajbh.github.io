@@ -1,4 +1,9 @@
 /* Shared additions for the research portfolio. Retain the site's type, diagram and CAD palettes. */
+/* A viewer link skips the long scroll-driven assembly directly above it. */
+html:has(#viewer:target){scroll-behavior:auto}
+/* Keep the CAD toolbar clear when following a direct viewer link.
+   The header language selector remains available. */
+body[data-page=design]:has(#viewer:target) .lng-h{display:none}
 :root{--accent-link:var(--acc-t);--accent-bg:#b63810;--tint:color-mix(in srgb,var(--accent-link) 8%,var(--panel))}
 #nav.grouped{gap:clamp(5px,1vw,18px)}
 #nav.grouped summary{display:flex;align-items:center;gap:9px;min-height:44px;font-size:15px;cursor:pointer;list-style:none;font-weight:550;padding:0 7px}
@@ -654,4 +659,42 @@ body:has(.mj-detail[open]){overflow:hidden}
  [data-page=contact] .links a{column-gap:12px}
  [data-page=about] .xp>li{padding-block:22px}
  [data-page=about] .xp h3{margin-block-start:6px}
+}
+
+/* The boot script removes no-js before loading this sheet. Without scripts,
+   keep the native disclosures and language menu, and skip dead controls. */
+@media screen{
+ .no-js #hdr :is(.menu,.mode,.srch),.no-js #nav.grouped .nav-l,
+ .no-js #nav.grouped a:is([href$="#operations"],[href$="#collaborate"]),
+ .no-js #dock,.no-js .studio-count,.no-js :is(#filter,#dfilter,#wallby){display:none}
+ .no-js #nav.grouped details:focus-within,.no-js #hdr .lng[open]{z-index:2}
+}
+@media screen and (max-width:1099px){
+ :root.no-js{--hdr:0px}
+ .no-js #hdr{position:relative;height:auto;color:var(--ink);background:var(--bg)}
+ .no-js #hdr.hdr .in{flex-wrap:wrap;row-gap:0;padding-block:6px}
+ .no-js #hdr .logo{padding-block:8px}
+ .no-js #hdr.hdr .lng{margin-inline-start:auto}
+ .no-js #nav.grouped{
+  order:1;flex:0 0 100%;position:static;height:auto;visibility:visible;opacity:1;
+  padding:0;margin:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));
+  align-items:start;overflow:visible
+ }
+ .no-js #nav.grouped :is(a,summary){
+  min-height:44px;padding:4px;justify-content:center;gap:7px;border:0;
+  font-size:.94rem;line-height:1.35;text-align:center;white-space:normal;overflow-wrap:anywhere
+ }
+ .no-js #nav.grouped summary::after{flex:none}
+ .no-js #nav.grouped details[open]{grid-column:1/-1}
+ .no-js #nav.grouped details>div{
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));
+  min-width:0;max-width:none;padding:4px;background:var(--bg2)
+ }
+ .no-js #nav.grouped details[open]>div{display:grid}
+}
+@media screen and (max-width:740px){
+ .no-js #nav.grouped{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media screen and (max-width:380px){
+ .no-js #nav.grouped{grid-template-columns:repeat(2,minmax(0,1fr))}
 }

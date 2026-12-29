@@ -149,8 +149,12 @@ export function watchPlant(host,importPlant,win=window){
       else if(top<0||top>win.innerHeight/2)host.scrollIntoView({block:'start',behavior:'instant'});
     });
   });
-  if(win.matchMedia('(max-width: 760px), (prefers-reduced-motion: reduce)').matches||win.navigator.connection?.saveData){
-    if(!win.navigator.connection?.saveData)launch.hidden=false;
+  const connection=win.navigator.connection;
+  const slow=/^(slow-2g|2g|3g)$/.test(connection?.effectiveType);
+  if(win.matchMedia('(max-width: 760px), (prefers-reduced-motion: reduce)').matches||slow||connection?.saveData){
+    // Data Saver keeps the text-only stops. On a slow connection visitors
+    // can still choose the full viewer without downloading it on scroll.
+    if(!connection?.saveData)launch.hidden=false;
   }else if(win.IntersectionObserver){
     observer=new win.IntersectionObserver(entries=>{
       if(entries.some(entry=>entry.isIntersecting))start();
