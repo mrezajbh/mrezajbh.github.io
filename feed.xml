@@ -5,8 +5,18 @@
  <link rel="self" type="application/atom+xml" href="https://mrezajbh.dk/feed.xml"/>
  <link rel="alternate" type="text/html" href="https://mrezajbh.dk/posts.html"/>
  <id>https://mrezajbh.dk/posts.html</id>
- <updated>2026-12-28T00:00:00Z</updated>
+ <updated>2026-12-29T00:00:00Z</updated>
  <author><name>Mohammadreza Jahanbakhsh</name><uri>https://mrezajbh.dk/</uri></author>
+ <entry>
+  <title>A least-cost renewable energy system for e-methanol in Denmark</title>
+  <link rel="alternate" type="text/html" href="https://mrezajbh.dk/post-e-methanol-renewable-system-denmark.html"/>
+  <id>https://mrezajbh.dk/post-e-methanol-renewable-system-denmark.html</id>
+  <published>2026-12-29T00:00:00Z</published>
+  <updated>2026-12-29T00:00:00Z</updated>
+  <category term="Preprint"/>
+  <summary>My SSRN preprint of 2025 sizes a renewable energy system for e-methanol production in Denmark at the lowest cost. In December 2026 I corrected the public model and sized the system again on all 8,760 hours of 2018.</summary>
+  <content type="html">&lt;p&gt;The system integrates solar PV, wind, electrolyzers, plasma units, battery storage, and hydrogen and carbon monoxide storage. The objective is the lowest levelized cost of methanol.&lt;/p&gt;&lt;p&gt;In the first model the representative hours added up to 365 hours a year instead of 8,760. With the right weights, the first size limits no longer cover the energy that the plant needs, so the corrected system is larger.&lt;/p&gt;&lt;p&gt;The result holds for the weather of 2018 and for the cost assumptions of the first model. It is not an estimate of commercial methanol prices.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Wind 11.1 GW&lt;/li&gt;&lt;li&gt;Solar PV 8.5 GW&lt;/li&gt;&lt;li&gt;Plasma units 4.5 GW&lt;/li&gt;&lt;li&gt;Electrolyzers 1.2 GW&lt;/li&gt;&lt;li&gt;Methanol 502,526 t a year&lt;/li&gt;&lt;li&gt;Levelized cost 7,288 EUR per tonne&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;Sources: &lt;a href=&quot;https://doi.org/10.2139/ssrn.5184752&quot;&gt;Jahanbakhsh (2025). Optimal Renewable Energy System for e-Methanol Production: A Case Study for Denmark. SSRN preprint&lt;/a&gt;; &lt;a href=&quot;https://github.com/mrezajbh/mrezajbh/blob/main/README_emethanol.md&quot;&gt;Corrected model, notes and results on GitHub (December 2026)&lt;/a&gt;&lt;/p&gt;</content>
+ </entry>
  <entry>
   <title>Mill to Molecule across 14 worlds</title>
   <link rel="alternate" type="text/html" href="https://mrezajbh.dk/post-mill-to-molecule-results.html"/>
