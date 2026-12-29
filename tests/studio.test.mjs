@@ -6,7 +6,7 @@ import {studio,watchPlant} from '../assets/js/studio.js';
 
 const read=file=>readFileSync(new URL('../'+file,import.meta.url),'utf8');
 
-test('the studio presents each CAD assembly once and defers the other seven images',()=>{
+test('the studio opens on the wind and solar plant and defers all eight CAD assemblies',()=>{
   const models=DESIGNS.map(d=>d.id).sort();
   for(const lang of ['','ar/','da/']){
     const html=read(lang+'index.html');
@@ -14,6 +14,9 @@ test('the studio presents each CAD assembly once and defers the other seven imag
     const art=html.match(/<div class="studio-art"[^>]*>([\s\S]*?)<\/div>/)[1];
     const plates=[...art.matchAll(/<a class="assembly" href="design-([a-z0-9-]+)\.html#viewer"><img ([^>]+)>/g)];
     assert.deepEqual(plates.map(m=>m[1]).sort(),models);
+    assert.match(art.split('<template')[0],/href="#hero"><img [^>]+plant\/day-800\.webp/);
+    assert.equal(art.split('<template')[1].match(/<img /g).length,models.length);
+    assert.ok(html.includes('<b>01</b> / 09'));
     assert.equal(art.split('<template')[0].match(/<img /g).length,1);
     assert.equal(art.match(/fetchpriority="high"/g).length,1);
     for(const [,id,attrs] of plates){
@@ -48,6 +51,8 @@ test('failed renders keep the visible slide, link and direction of the next gall
   const stage=Object.assign(new EventTarget(),{
     querySelector:()=>active,setAttribute:()=>busy=true,removeAttribute:()=>busy=false
   });
+  const updates=[];
+  stage.addEventListener('studio:slide',e=>updates.push([e.detail,active.href,image.alt,busy]));
   const arrows=Object.assign(new EventTarget(),{querySelectorAll:()=>[previous,next]});
   const nodes={'#assembly':stage,'#plates':{content:{querySelectorAll:()=>slides.slice(1)}},
     '.studio-arrows':arrows,'.studio-caption a':label,'.studio-count b':count};
@@ -63,12 +68,15 @@ test('failed renders keep the visible slide, link and direction of the next gall
   await next.onclick();
   await next.onclick();
   assert.deepEqual(visits,['B','C','C']);
+  assert.deepEqual(updates,[['B.html','B.html','B',false]]);
   assert.equal(busy,false);
   assert.deepEqual([image.alt,caption.textContent,count.textContent,label.href,active.href],
     ['B','B','02','B.html','B.html']);
   failed=false;
   await next.onclick();
   assert.deepEqual([image.alt,count.textContent],['C','03']);
+  await next.onclick();
+  assert.deepEqual(updates.at(-1),['A.html','A.html','A',false]);
 });
 
 function plant(small,saveData=false,effectiveType){

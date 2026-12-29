@@ -1,5 +1,5 @@
-// The first CAD plate and its link are part of the static page. Unrequested
-// views stay in a template so that opening the page costs one image.
+// The plant opens the gallery. The eight CAD plates stay in a template until
+// requested, so a first visit doesn't fetch every reactor too.
 export function studio(doc=document){
   const $=q=>doc.querySelector(q);
   const stage=$('#assembly'), plates=$('#plates'), arrows=$('.studio-arrows');
@@ -30,12 +30,14 @@ export function studio(doc=document){
       }
     }
     if(request!==revision)return;
-    active.href=label.href=slide.getAttribute('href');
+    const href=slide.getAttribute('href');
+    active.href=label.href=href;
     label.querySelector('span').textContent=img.alt.replace(/CO2/g,'CO₂');
     count.textContent=String(chosen+1).padStart(2,'0');
     old.replaceWith(img);
     displayed=chosen;
     stage.removeAttribute('aria-busy');
+    stage.dispatchEvent(new CustomEvent('studio:slide',{detail:href}));
   }
   const [previous,next]=arrows.querySelectorAll('button');
   previous.onclick=()=>step(-1);
@@ -48,7 +50,7 @@ export function studio(doc=document){
     });
   }
   stage.addEventListener('touchstart',e=>{
-    touch=e.touches.length===1?e.touches[0]:null;
+    touch=e.touches.length===1&&!e.target.closest('#stage')?e.touches[0]:null;
   },{passive:true});
   stage.addEventListener('touchend',e=>{
     if(!touch)return;
@@ -150,6 +152,10 @@ export function watchPlant(host,importPlant,win=window){
     });
   });
   const connection=win.navigator.connection;
+  // The tour reuses the same scene and import promise as the twelve research stops.
+  if(host.querySelector('#stage') && doc.createElement){
+    import('./plant-tour.js').then(m=>m.installTour(host,start)).catch(e=>console.warn('Plant tour',e));
+  }
   const slow=/^(slow-2g|2g|3g)$/.test(connection?.effectiveType);
   if(win.matchMedia('(max-width: 760px), (prefers-reduced-motion: reduce)').matches||slow||connection?.saveData){
     // Data Saver keeps the text-only stops. On a slow connection visitors

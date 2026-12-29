@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Power-to-X · Local poster studio</title>
+<link rel="icon" href="data:,">
+<style>
+ :root{font:16px/1.5 system-ui,sans-serif;background:#14181e;color:#eef3f6;color-scheme:dark}
+ *{box-sizing:border-box}
+ body{margin:0 auto;width:min(1440px,100%);padding:clamp(16px,3vw,42px)}
+ h1,p{margin:0}h1{font-size:clamp(20px,3vw,32px);font-weight:550;letter-spacing:-.03em}
+ .bar,.controls,nav{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+ .bar{justify-content:space-between;margin-block-end:20px}
+ select,button{font:inherit;border:1px solid #65737d;background:#222933;border-radius:8px;padding:10px 15px;cursor:pointer}
+ select{max-inline-size:100%}button{font-weight:600}button:first-of-type{background:#ff7144;color:#101419;border-color:#ff7144}
+ :focus-visible{outline:2px solid #ff8e69;outline-offset:4px}button:hover{border-color:white}
+ :disabled{opacity:.55;cursor:progress}a{color:#b4ddff;text-underline-offset:3px}
+ #status{color:#cfdee8;margin-block:14px;min-height:1.55em;white-space:pre-wrap;overflow-wrap:anywhere}
+ #status[data-error]{color:#ff997e}
+ .frame{border-radius:16px;display:grid;place-items:center;overflow:hidden;background:#f3f4f6;min-height:200px}
+ .frame.night{background:#0f1114}
+ canvas{display:block;width:min(100%,95vh);height:auto;aspect-ratio:10/7}
+ footer{margin-block:14px;color:#aab8c5;font-size:.92rem}
+</style>
+</head>
+<body>
+<div class="bar">
+ <h1>Power-to-X <span style="color:#9eafbf">/ Local poster studio</span></h1>
+ <nav><a href="/render.html?width=1200">Preview</a><a href="/render.html">Full resolution</a></nav>
+</div>
+<div class="controls">
+ <label for="view">Camera</label>
+ <select id="view">
+  <option value="overview">Overview · original home view</option>
+  <option value="wind">Offshore wind</option>
+  <option value="solar">Solar field</option>
+  <option value="hydrogen">Hydrogen</option>
+  <option value="fuel">Fuel terminal</option>
+ </select>
+ <button type="button" id="day" disabled>Render day</button>
+ <button type="button" id="night" disabled>Render night</button>
+ <button type="button" id="all" disabled>Render all 10</button>
+</div>
+<p id="status" role="status">Loading the local renderer…</p>
+<div class="frame"><canvas width="1000" height="700" aria-label="Transparent plant poster"></canvas></div>
+<footer>Each render saves a transparent PNG on this computer. Previews and detail views are stored separately. The canvas background is for inspection only.</footer>
+<script type="module" src="/assets/js/plate.js"></script>
+</body>
+</html>

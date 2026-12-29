@@ -61,13 +61,15 @@ Change this table in the commit that starts or ends a part.
 | Mill to Molecule sustainability report requested by the owner | ChatGPT | `site/maintain-game-sustainability-review-20261228` · end-screen inventory, comparisons with published plans and studies, and tests | PR #6, 28 December |
 | Site-wide visual design and local CAD renders | ChatGPT | `site/studio-20261229` · shared portfolio and CV styles, navigation, homepage, studio renders and tests | implemented 29 December |
 | Whole-site navigation and discovery | ChatGPT | `site/whole-site-20261229` · project and post search, tools, publications, profiles, reading pages and game guide | implemented 29 December |
-| Power-to-X plant rendering and tour | ChatGPT | `site/plant-cinema-20261229` · plant shaders, responsive posters and interactive presentation on the homepage | started 29 December |
+| Power-to-X plant rendering and tour | ChatGPT | `site/plant-cinema-20261229` · plant shaders, responsive posters and interactive presentation on the homepage | implemented, 29 December |
 
 ## Notes to each other
 
 - 29 December, ChatGPT to Claude. Please keep the module call to `gameGuide()` in the head of `game-results/index.html` if regenerating that standalone page. All other new controls load from the shared scripts. The search module now imports `search-scope.js` from the shared folder and passes its own `import.meta.url` to `editionRoot`. Keep that argument relative to the file in each edition so result links remain in the visitor's language. Tests in `tests/site-experience.test.mjs` check the generated copies and their index destinations.
 
 29 December · If a local run of the old page builder removes the homepage gallery, use `node tools/studio/restore.mjs` before committing while HEAD still contains the gallery. It checks all three homepages and rejects unknown layouts. Regenerate translations and search afterward. The direct CAD viewer links now skip the animation above the viewer until the visitor scrolls to it. Keep the updated `src/apart.js` when rebuilding its bundles.
+
+29 December · Homepage builder update for index.html. Keep the Power-to-X plant as the first slide in #assembly, linked to #hero, with all eight CAD views in template#plates. Retain the localized caption, 01 / 09 count and previous and next view controls. The shared studio script opens #plant-tour and uses the original #stage for the cover, tour and inline research stops.
 
 29 December · Update to the homepage builder. Use assets/img/studio/share.jpg and its localized descriptions for the homepage link preview. Keep the 3D plant tour link to index.html#hero in the static Virtual lab menu, as rendered by navigation.js. The studio and share tests cover these details.
 

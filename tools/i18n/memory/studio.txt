@@ -6,13 +6,13 @@ en: 3D plant tour
 da: 3D-anlæg
 ar: المحطة ثلاثية الأبعاد
 
-en: Previous CAD design
-da: Forrige CAD-design
-ar: التصميم الهندسي السابق
+en: Previous view
+da: Forrige visning
+ar: المشهد السابق
 
-en: Next CAD design
-da: Næste CAD-design
-ar: التصميم الهندسي التالي
+en: Next view
+da: Næste visning
+ar: المشهد التالي
 
 en: Interactive model
 da: Interaktiv model

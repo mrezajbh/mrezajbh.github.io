@@ -25,3 +25,5 @@ assets/js/search-scope.js
 assets/css/search-scope.css
 assets/js/citation-selection.js
 assets/css/citation-selection.css
+assets/js/plant-tour.js
+assets/css/plant-tour.css
