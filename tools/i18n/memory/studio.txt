@@ -1,3 +1,11 @@
+en: Exploded CAD view of the MRGAP plasmatron beside the name Mohammadreza Jahanbakhsh
+da: Eksploderet CAD-tegning af MRGAP-plasmatronen ved siden af navnet Mohammadreza Jahanbakhsh
+ar: اسم محمدرضا جهانبخش بجوار رسم هندسي مفكّك لمولّد البلازما MRGAP الذي صمّمه
+
+en: 3D plant tour
+da: 3D-anlæg
+ar: المحطة ثلاثية الأبعاد
+
 en: Previous CAD design
 da: Forrige CAD-design
 ar: التصميم الهندسي السابق

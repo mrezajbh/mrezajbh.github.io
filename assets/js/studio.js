@@ -1,21 +1,20 @@
-const $=q=>document.querySelector(q);
-
 // The first CAD plate and its link are part of the static page. Unrequested
 // views stay in a template so that opening the page costs one image.
-export function studio(){
+export function studio(doc=document){
+  const $=q=>doc.querySelector(q);
   const stage=$('#assembly'), plates=$('#plates'), arrows=$('.studio-arrows');
   if(!stage||!plates||!arrows)return;
   const active=stage.querySelector('a');
   const slides=[active.cloneNode(true),...plates.content.querySelectorAll('a')];
   const label=$('.studio-caption a'), count=$('.studio-count b');
-  const rtl=document.documentElement.dir==='rtl';
-  let chosen=0, revision=0, touch;
+  const rtl=doc.documentElement.dir==='rtl';
+  let chosen=0, displayed=0, revision=0, touch;
   async function step(by){
     const request=++revision;
     chosen=(chosen+by+slides.length)%slides.length;
     // Template elements belong to a document with no browsing context. Import
     // the requested image here so that responsive source selection can run.
-    const slide=slides[chosen], img=document.importNode(slide.querySelector('img'));
+    const slide=slides[chosen], img=doc.importNode(slide.querySelector('img'));
     const old=active.querySelector('img');
     stage.setAttribute('aria-busy','true');
     try {await img.decode()} catch {
@@ -23,7 +22,10 @@ export function studio(){
       // The smaller source is a fallback if the high-density file failed.
       img.removeAttribute('srcset');
       try {await img.decode()} catch {
-        if(request===revision)stage.removeAttribute('aria-busy');
+        if(request===revision){
+          chosen=displayed;
+          stage.removeAttribute('aria-busy');
+        }
         return;
       }
     }
@@ -32,6 +34,7 @@ export function studio(){
     label.querySelector('span').textContent=img.alt.replace(/CO2/g,'CO₂');
     count.textContent=String(chosen+1).padStart(2,'0');
     old.replaceWith(img);
+    displayed=chosen;
     stage.removeAttribute('aria-busy');
   }
   const [previous,next]=arrows.querySelectorAll('button');
@@ -63,7 +66,28 @@ export function studio(){
 // viewer has loaded, either through a dock button or a lab:select event.
 export function watchPlant(host,importPlant,win=window){
   const launch=host.querySelector('.start-plant'), dock=host.querySelector('#dock');
-  let loading, mounted=false, pending, observer;
+  const doc=host.ownerDocument, info=host.querySelector('#pinfo');
+  let loading, mounted=false, pending, observer, opener;
+
+  // The viewer replaces all of the stop's controls on every step. Remember
+  // which button was activated before it disappears, regardless of language.
+  function followStop(event){
+    const from=event.target;
+    if(event.type==='keydown'){
+      if(event.key!=='Escape')return;
+    }else if(event.detail!==0||!from.matches('.nav-b'))return;
+    const index=[...info.querySelectorAll('.nav-b')].indexOf(from);
+    win.requestAnimationFrame(()=>{
+      if(doc.activeElement!==from&&doc.activeElement!==doc.body)return;
+      if(info.hidden){
+        const back=opener?.isConnected&&!opener.closest('[hidden]')?opener:host.querySelector('.intro .btn');
+        opener=null;
+        back?.focus();
+      }else if(index>=0)info.querySelectorAll('.nav-b')[index]?.focus();
+    });
+  }
+  info.addEventListener('click',followStop,true);
+  info.addEventListener('keydown',followStop,true);
   const start=()=>{
     if(loading)return loading;
     observer?.disconnect();
@@ -83,8 +107,16 @@ export function watchPlant(host,importPlant,win=window){
     });
     return loading;
   };
-  launch.addEventListener('click',start);
+  launch.addEventListener('click',event=>{
+    const keyboard=event.detail===0&&doc.activeElement===launch;
+    start();
+    if(keyboard)host.querySelector('.mj-route select,#dock [data-k]')?.focus();
+  });
+  host.addEventListener('click',event=>{
+    if(event.target.closest('.pin,.tour'))opener=null;
+  },true);
   dock.addEventListener('click',event=>{
+    opener=event.detail===0?event.target.closest('[data-k]'):null;
     if(mounted)return;
     const key=event.target.closest('[data-k]')?.dataset.k;
     if(key){pending=key;start()}
@@ -92,11 +124,16 @@ export function watchPlant(host,importPlant,win=window){
   win.addEventListener('lab:select',event=>{
     if(typeof event.detail!=='string')return;
     if(!mounted){pending=event.detail;start()}
+    const from=doc.activeElement;
+    const fromBench=from?.matches('#bench .b-acts button:focus-visible');
+    const fromStop=from?.matches('.mj-stop:focus-visible,#dock [data-k]:focus-visible');
+    opener=(fromBench||fromStop)?from:null;
     // The bench also requests a scroll to the old top-of-page position.
     // Align with the model's actual location after the click has completed.
     win.requestAnimationFrame(()=>{
       const top=host.getBoundingClientRect().top;
       if(top<0||top>win.innerHeight/2)host.scrollIntoView({block:'start',behavior:'instant'});
+      if(fromBench&&doc.activeElement===from&&!info.hidden)info.querySelector('h2')?.focus({preventScroll:true});
     });
   });
   if(win.matchMedia('(max-width: 760px), (prefers-reduced-motion: reduce)').matches||win.navigator.connection?.saveData){

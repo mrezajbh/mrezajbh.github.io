@@ -29,6 +29,22 @@ function jpegSize(b) {
   assert.fail("no frame header");
 }
 
+test("the homepages share the rendered CAD preview with localized descriptions", () => {
+  const picture = "assets/img/studio/share.jpg";
+  assert.deepEqual(jpegSize(fs.readFileSync(new URL(picture, root))), [1200, 630]);
+  const descriptions = new Set();
+  for (const prefix of ["", "da/", "ar/"]) {
+    const page = prefix + "index.html", html = read(page);
+    assert.equal(meta(html, "og:image"), SITE + picture, page);
+    assert.equal(meta(html, "og:image:width"), "1200", page);
+    assert.equal(meta(html, "og:image:height"), "630", page);
+    const alt = meta(html, "og:image:alt");
+    assert.match(alt, /MRGAP/, page);
+    descriptions.add(alt);
+  }
+  assert.equal(descriptions.size, 3);
+});
+
 // the cards of the Tools page: address -> title and line of checks
 const hub = read("tools.html"), cards = {};
 for (const li of hub.match(/<li class="tcard[^"]*"[^>]*>[\s\S]*?<\/li>/g)) {

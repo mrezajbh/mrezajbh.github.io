@@ -40,12 +40,13 @@ The first plate in `#studio` is a static link to the interactive CAD viewer. The
 To reproduce the images, run the following from the root of a Git checkout. The renderer uses Blender Cycles via Python and defaults to NVIDIA OptiX. Set `DEVICE=NONE` for CPU rendering. The source meshes come from the same GLB files as the viewers. The studio finish and exploded spacing are illustrative. Selected covers, internal volumes and supports are hidden to reveal the parts. Geometry, scale relationships within the parts and the interactive models are unchanged.
 
 ```sh
-npm install --no-save --no-package-lock --prefix tools/studio meshoptimizer@1.3.0
+npm install --no-save --no-package-lock --prefix tools/studio meshoptimizer@1.3.0 @napi-rs/canvas@1.2.1 wawoff2@2.0.1
 node tools/studio/unpack.mjs
 uv run --python 3.13 --no-project --with bpy==5.3.1 --with numpy --with Pillow tools/studio/render.py
+node tools/studio/share.mjs
 ```
 
-By default the renderer writes eight 2400 × 1800 transparent PNG masters to `.git/studio/` and 960 and 1920 pixel WebP versions to `assets/img/studio/`. Pass a design id to render just one assembly. Only the WebP files are served. The gallery icons are from Lucide 0.468.0, with the license in the sprite.
+By default the renderer writes eight 2400 × 1800 transparent PNG masters to `.git/studio/` and 960 and 1920 pixel WebP versions to `assets/img/studio/`. Pass a design id to render just one assembly. The gallery serves the WebP versions. The final command uses the MRGAP master and the site's Archivo font to draw the 1200 × 630 link preview shared by the three homepages. The gallery icons are from Lucide 0.468.0, with the license in the sprite.
 
 ### Other images
 All pictures are path-traced with Blender Cycles. Browsers load them as AVIF in the width that suits the screen; the WebP file beside them is for browsers without AVIF, and it is the address that search engines read.
