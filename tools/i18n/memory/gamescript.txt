@@ -13141,3 +13141,38 @@ in: after.js
 en: all of the gases
 da: alle gasserne
 ar: كل الغازات
+
+in: install.js
+en: Saving the game on this device …
+da: Gemmer spillet på denne enhed …
+ar: جارٍ حفظ اللعبة على هذا الجهاز …
+
+in: install.js
+en: Saved on this device. The game also runs without a connection.
+da: Gemt på denne enhed. Spillet kører også uden forbindelse.
+ar: حُفظت على هذا الجهاز. تعمل اللعبة أيضًا من دون اتصال.
+
+in: install.js
+en: The game could not be saved on this device. It runs while you are connected.
+da: Spillet kunne ikke gemmes på denne enhed. Det kører, mens du har forbindelse.
+ar: تعذّر حفظ اللعبة على هذا الجهاز. تعمل ما دمت متصلًا.
+
+in: install.js
+en: On the iPhone or iPad: open this page in Safari, tap the Share button and choose “Add to Home Screen”. Leave “Open as Web App” switched on, then tap “Add”.
+da: På iPhone eller iPad: åbn denne side i Safari, tryk på deleknappen, og vælg at føje siden til hjemmeskærmen. Lad valget om at åbne den som webapp være slået til, og bekræft.
+ar: على iPhone أو iPad: افتح هذه الصفحة في Safari، واضغط زر المشاركة، ثم اختر إضافة الصفحة إلى الشاشة الرئيسية. اترك خيار فتحها كتطبيق ويب مفعّلًا، ثم أكّد الإضافة.
+
+in: install.js
+en: Open the menu of your browser and choose its entry that installs this page as an app or adds it to the home screen.
+da: Åbn browserens menu, og vælg det punkt, der installerer denne side som app eller føjer den til hjemmeskærmen.
+ar: افتح قائمة متصفحك، واختر البند الذي يثبّت هذه الصفحة كتطبيق أو يضيفها إلى الشاشة الرئيسية.
+
+in: install.js
+en: Install as an app
+da: Installér som app
+ar: التثبيت كتطبيق
+
+in: install.js
+en: The app is free and needs no account. After its first start it also runs without a connection.
+da: Appen er gratis og kræver ingen konto. Efter den første start kører den også uden forbindelse.
+ar: التطبيق مجاني ولا يحتاج إلى حساب. بعد تشغيله الأول يعمل أيضًا من دون اتصال.

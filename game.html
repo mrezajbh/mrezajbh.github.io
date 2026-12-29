@@ -25,7 +25,11 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48 64x64 128x128 256x256">
 <link rel="icon" href="assets/img/favicon-192.png" type="image/png" sizes="192x192">
-<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="apple-touch-icon" href="assets/img/game/app/apple-touch-icon.png">
+<link rel="manifest" href="game.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Mill to Molecule">
 <link rel="alternate" type="application/atom+xml" title="Posts by Mohammadreza Jahanbakhsh" href="feed.xml">
 <link rel="preload" href="assets/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
 <script>var gPic=(function(){var t=document.documentElement.dataset.theme,n=(t?t==="dark":matchMedia("(prefers-color-scheme: dark)").matches)?"n":"",b="assets/img/game/hero"+n,s=innerWidth<760,z=s?[[750,"t-750"],[1125,"t-1125"]]:[[1440,"-1440"],[2560,"-2560"]],a=z.map(function(x){return b+x[1]+".avif "+x[0]+"w"}).join(", "),l=document.createElement("link");l.rel="preload";l.as="image";l.type="image/avif";l.imageSrcset=a;l.imageSizes="100vw";l.fetchPriority="high";document.head.append(l);return'<source type="image/avif" srcset="'+a+'" sizes="100vw"><img src="'+b+z[0][1]+'.webp" alt="" fetchpriority="high">'})()</script>
@@ -79,6 +83,7 @@
 <link rel="stylesheet" href="assets/css/game-frontier.css">
 <link rel="stylesheet" href="assets/css/game-atlas.css">
 <link rel="stylesheet" href="assets/css/game-campaign.css">
+<link rel="stylesheet" href="assets/css/game-app.css">
 <link rel="modulepreload" fetchpriority="low" href="assets/js/game/engine.js">
 <link rel="modulepreload" fetchpriority="low" href="assets/js/game/data.js">
 <link rel="modulepreload" fetchpriority="low" href="assets/js/game/worlds.js">
@@ -262,5 +267,6 @@
 </div><!--/pre--></footer>
 <script type="module" src="assets/js/site.js"></script>
 <script type="module" src="assets/js/game/ui.js"></script>
+<script type="module" src="assets/js/game/install.js"></script>
 </body>
 </html>

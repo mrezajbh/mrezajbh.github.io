@@ -1,0 +1,13 @@
+/* The game as an app: the line under the start buttons, written by assets/js/game/install.js.
+   In a browser it offers to install the game. In the installed app it says whether the game is saved on the device. */
+.g-hero .g-app-i{pointer-events:auto;margin-block-start:14px;max-width:min(100%,46ch);font-size:.875rem;line-height:1.45;color:#e3edf2}
+.g-hero button.g-app-i,.g-hero .g-app-i>summary{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:1px solid rgba(255,255,255,.3);border-radius:12px;background:rgba(6,27,41,.62);color:#fff;font:inherit;font-size:.875rem;font-weight:600;cursor:pointer;list-style:none;-webkit-tap-highlight-color:transparent}
+.g-hero .g-app-i>summary::-webkit-details-marker{display:none}
+.g-hero button.g-app-i:hover,.g-hero .g-app-i>summary:hover{background:rgba(11,51,64,.88)}
+.g-hero button.g-app-i:focus-visible,.g-hero .g-app-i>summary:focus-visible{outline:2px solid #ffe1a0;outline-offset:2px}
+.g-hero .g-app-i svg{width:18px;height:18px;flex:none}
+.g-hero .g-app-i p{margin:10px 0 0}
+.g-hero div.g-app-i{display:flex;align-items:center;gap:8px;color:#cfe0e7}
+.g-hero div.g-app-i::before{content:"";width:8px;height:8px;border-radius:50%;background:#9cf2d5;flex:none}
+.g-hero div.g-app-i[data-state="saving"]::before{background:#ffe1a0}
+.g-hero div.g-app-i[data-state="failed"]::before{background:#ffb4a1}

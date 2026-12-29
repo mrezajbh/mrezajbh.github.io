@@ -1,4 +1,4 @@
-// Chart for browsers without the 3D renderer, with the same town, worker and map calls as stage.js.
+import{$D,$P}from"../i18n.js";// Chart for browsers without the 3D renderer, with the same town, worker and map calls as stage.js.
 import {G} from "./data.js";
 import * as E from "./engine.js";
 import {MAP} from "../../../../assets/js/game/map.js";
@@ -112,7 +112,7 @@ export function createFlat(el,o){
   let sel=-1,night=!!o.night,view=atlasView(),tick=0,pan=null,skip=false;
   let free=!!el.parentElement?.classList.contains("free");
   let latest=null,members=null,lastPieces="",travel="",moving=[],working=0;
-  el.innerHTML=chart();
+  el.innerHTML=$D(chart());
   const w=q(".g-world"),paths=all(".ar path"),towns=all(".g-town"),lines=all(".ln path");
   const route=q(".ga-traffic"),tokens=q(".g-tokens");
   function base(){
@@ -199,7 +199,7 @@ export function createFlat(el,o){
       ).join("");
     }).join("");
     if(lastPieces!==markup){
-      tokens.innerHTML=markup;
+      tokens.innerHTML=$D(markup);
       lastPieces=markup;
     }
   }
@@ -218,7 +218,7 @@ export function createFlat(el,o){
         b.classList.toggle("ga-site",!!city?.project);
         if(b.dataset.lots!==lots.join()){
           b.dataset.lots=lots.join();
-          b.innerHTML=lots.length?`<span class="ga-street">${lots.map(i=>`<i style="--d:${i}"></i>`).join("")}</span>`:"";
+          b.innerHTML=$D(lots.length?`<span class="ga-street">${lots.map(i=>`<i style="--d:${i}"></i>`).join("")}</span>`:"");
         }
       });
       lines.forEach((p,l)=>{
@@ -251,7 +251,7 @@ export function createFlat(el,o){
       const key=onRoad.map(c=>c.a+"-"+c.b).join();
       if(key!==travel){
         travel=key;
-        route.innerHTML=onRoad.map(c=>`<path d="${crewArc(c.a,c.b,0).d}"/><circle r="6"/>`).join("");
+        route.innerHTML=$D(onRoad.map(c=>`<path d="${crewArc(c.a,c.b,0).d}"/><circle r="6"/>`).join(""));
         moving=all(".ga-traffic circle");
       }
       if(!o.calm)onRoad.forEach((c,i)=>{
