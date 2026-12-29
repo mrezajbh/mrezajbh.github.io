@@ -13176,3 +13176,63 @@ in: install.js
 en: The app is free and needs no account. After its first start it also runs without a connection.
 da: Appen er gratis og kræver ingen konto. Efter den første start kører den også uden forbindelse.
 ar: التطبيق مجاني ولا يحتاج إلى حساب. بعد تشغيله الأول يعمل أيضًا من دون اتصال.
+
+in: hud.js
+en: Advisers’ strength
+da: Rådgivernes styrke
+ar: قوة المستشارين
+
+in: hud.js
+en: How strong the advisers play
+da: Hvor stærkt rådgiverne spiller
+ar: مدى قوة لعب المستشارين
+
+in: hud.js
+en: Calm
+da: Rolig
+ar: هادئة
+
+in: hud.js
+en: Steady
+da: Jævn
+ar: ثابتة
+
+in: hud.js
+en: Strong
+da: Stærk
+ar: قوية
+
+in: hud.js
+en: They give no orders. Their crews only mend what their towns would lack.
+da: De giver ingen ordrer. Deres hold udbedrer kun det, deres byer ville mangle.
+ar: لا يصدرون أوامر. فِرقهم تُصلح فقط ما قد ينقص بلداتهم.
+
+in: hud.js
+en: They plan during the first quarter of the game. After that their crews only mend what their towns would lack.
+da: De planlægger i den første fjerdedel af spillet. Derefter udbedrer deres hold kun det, deres byer ville mangle.
+ar: يخططون خلال الربع الأول من اللعبة. بعد ذلك تُصلح فِرقهم فقط ما قد ينقص بلداتهم.
+
+in: hud.js
+en: They plan every ten years, to the end of the game.
+da: De planlægger hvert tiende år, til spillets slutning.
+ar: يخططون كل عشر سنوات، حتى نهاية اللعبة.
+
+in: hud.js
+en: The three advisers play the same game as you, with the same start, the same clock and the same rules. Here you choose how much they plan.
+da: De tre rådgivere spiller det samme spil som dig, med den samme start, det samme ur og de samme regler. Her vælger du, hvor meget de planlægger.
+ar: المستشارون الثلاثة يلعبون اللعبة نفسها التي تلعبها، بالبداية نفسها والساعة نفسها والقواعد نفسها. هنا تختار مقدار تخطيطهم.
+
+in: hud.js
+en: You can change this until the first ten years of a game are over.
+da: Du kan ændre dette, indtil de første ti år af et spil er gået.
+ar: يمكنك تغيير هذا إلى أن تنقضي السنوات العشر الأولى من اللعبة.
+
+in: hud.js
+en: The first ten years are over. This game keeps its choice.
+da: De første ti år er gået. Dette spil beholder sit valg.
+ar: انقضت السنوات العشر الأولى. هذه اللعبة تحتفظ باختيارها.
+
+in: hud.js
+en: {0} How much the advisers plan is a rule of this game.
+da: {0} Hvor meget rådgiverne planlægger, er en regel i dette spil.
+ar: {0} مقدار تخطيط المستشارين قاعدة من قواعد هذه اللعبة.
