@@ -97,6 +97,17 @@ test("the page holds the pictures and the words of how to play", () => {
   assert.equal(NK, 29);
 });
 
+test("leaving the game focuses the first visible start button, skipping a hidden resume", () => {
+  const html = fs.readFileSync(new URL("../game.html", import.meta.url), "utf8");
+  const ui = fs.readFileSync(new URL("../assets/js/game/ui.js", import.meta.url), "utf8");
+  const hero = html.slice(html.indexOf('class="g-hero"'), html.indexOf('class="g-bar"'));
+  const buttons = [...hero.matchAll(/<button\b[^>]*class="btn\b[^>]*>/g)].map(m => m[0]);
+  assert.match(buttons[0], /data-do="resume"/);
+  assert.match(buttons.find(b => !/\bhidden\b/.test(b)), /data-do="live"/);
+  const leave = ui.split("function leave()")[1].split("\n}")[0];
+  assert.ok(leave.split("hero();")[1].includes('q(".g-hero .btn:not([hidden])")?.focus('));
+});
+
 test("a planned piece can be carried from town to town, and off the plan again", () => {
   for (const [t, who] of [[3, "treasurer"], [9, "engineer"], [14, "engineer"], [17, "forester"], [18, "engineer"]]) {
     const s = real(t), plan = solve(s, null, who, 300).plan, year = 1850 + 10 * t; open(s, copyP(plan)); const quiet = E.plan(s); let moves = 0, off = 0;
