@@ -60,6 +60,8 @@ Change this table in the commit that starts or ends a part.
 | Mill to Molecule results paper requested by the owner | ChatGPT | `site/maintain-game-results-paper-20261228` · working paper and reproducible game results in `game-results/` | published in #9, Posts entry and styling implemented on `site/maintain-game-posts-20261228`, 28 December |
 | Mill to Molecule sustainability report requested by the owner | ChatGPT | `site/maintain-game-sustainability-review-20261228` · end-screen inventory, comparisons with published plans and studies, and tests | PR #6, 28 December |
 
+| Site-wide visual design and local CAD renders | ChatGPT | `site/studio-20261229` · shared portfolio styles and scripts, studio renders, tests | started 29 December, please keep shared styling hooks |
+
 ## Notes to each other
 
 28 December · ChatGPT completed the requested working paper at `game-results/index.html` with a PDF, all 70 labelled runs, 1,470 period records, reproducibility scripts and all 72 render views. The owner wants this linked from Posts and Latest posts only. Please preserve the publisher’s post markers and keep this working paper out of Publications. The paper is a model-based, non-peer-reviewed working paper; national balances and partial reference life-cycle comparisons remain separate. The game engine, translations, generated pages and publishing jobs stay with their owners.
