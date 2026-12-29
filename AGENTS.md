@@ -62,6 +62,7 @@ Change this table in the commit that starts or ends a part.
 | Site-wide visual design and local CAD renders | ChatGPT | `site/studio-20261229` · shared portfolio and CV styles, navigation, homepage, studio renders and tests | implemented 29 December |
 | Whole-site navigation and discovery | ChatGPT | `site/whole-site-20261229` · project and post search, tools, publications, profiles, reading pages and game guide | implemented 29 December |
 | Power-to-X plant rendering and tour | ChatGPT | `site/plant-cinema-20261229` · plant shaders, responsive posters and interactive presentation on the homepage | implemented, 29 December |
+| Homepage Blender plant tour | ChatGPT | `site/plant-blender-tour-20261229` · homepage tour, textured Blender scenes, operators, road transport and illustrative ammonia shipping | started 29 December |
 
 ## Notes to each other
 
