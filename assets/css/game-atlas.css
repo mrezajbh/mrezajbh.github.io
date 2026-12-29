@@ -1,0 +1,120 @@
+/* Denmark chart for the non-WebGL renderer. Coordinates, unlike text, run
+   west to east in every language. Town names keep the page's direction. */
+.g-stage .g-flat{
+  --ga-water:#246779;--ga-deep:#10364c;--ga-shallow:#4ab0b3;
+  --ga-ink:#103344;--ga-line:#fffee9;--ga-work:#ffe697;--ga-grid:#ffffff0b;
+  --ga-gold:#ffcf74;--ga-cable:#143646;--ga-light:#ebf9fc;
+  --g-ik:var(--g-ikd);
+  background:
+    linear-gradient(var(--ga-grid) 1px,transparent 1px) center/62px 62px,
+    linear-gradient(90deg,var(--ga-grid) 1px,transparent 1px) center/62px 62px,
+    radial-gradient(ellipse at 42% 42%,#52a3a933,transparent 58%),
+    radial-gradient(ellipse at 50% 49%,var(--ga-water) 12%,var(--ga-deep) 82%);
+  overflow:hidden;
+}
+.g-stage .g-flat.nt{
+  --ga-water:#153c51;--ga-deep:#081624;--ga-shallow:#2f8096;
+  --ga-line:#bcdfec;--ga-grid:#ffffff08;--ga-cable:#ffdb89;--ga-light:#142433;
+  --g-ik:var(--g-ikn);background-color:var(--ga-deep)
+}
+.g-flat .g-fit{direction:ltr}
+.g-flat .g-map{-webkit-mask:none;mask:none;pointer-events:none}
+.g-flat .g-map img{filter:saturate(.89) contrast(1.05);user-select:none}
+.g-flat.nt .g-map img{filter:saturate(.8) brightness(1.12)}
+.g-flat .ga-reef{
+  position:absolute;inset:0;width:100%;height:100%;overflow:visible;
+  pointer-events:none;fill:none;stroke-linejoin:round;color:var(--ga-shallow)
+}
+.ga-reef rect{fill:var(--ga-water);stroke:var(--ga-line);stroke-width:1.75;opacity:.72}
+.ga-reef use{stroke:currentColor}
+.ga-outer{stroke-width:56;stroke-opacity:.18}
+.ga-inner{stroke-width:25;stroke-opacity:.38}
+.ga-reef .ga-edge{stroke:var(--ga-deep);stroke-width:6;fill:var(--ga-deep);opacity:.74}
+.ga-rose{stroke:currentColor;stroke-width:1.7;color:var(--ga-line);opacity:.48}
+.ga-rose circle:first-child{stroke-width:6}
+.g-stage.free .g-flat{touch-action:pinch-zoom;user-select:none}
+.g-stage.free .g-flat.ga-pan{cursor:grab}
+.g-stage.free .g-flat.ga-pan:active{cursor:grabbing}
+
+/* Territorial borders and the movable building layer use the same polygons. */
+.g-flat .g-svg{overflow:visible}
+.g-flat .ar path{
+  stroke:var(--ga-line);stroke-opacity:.81;stroke-linejoin:round;
+  stroke-width:calc(1.65px/var(--z))
+}
+.g-flat .ar path.ga-far:not(.can,.not,.on,.over){fill:#122e4078;stroke-opacity:.42}
+.g-flat .ar path.ga-mine:not(.on,.over){stroke:var(--ga-gold);stroke-width:calc(3px/var(--z));stroke-opacity:1}
+.g-flat .ar path.on:not(.can,.not){fill:#ffe28c35}
+.g-flat .ar path:is(.on,.over){stroke:#ff641d;stroke-opacity:1;stroke-width:calc(5px/var(--z))}
+.g-flat .ar path.over{fill:#fff6ae8c}
+.g-flat .ar path:not(.can,.not,.over,.on):hover{fill:#fffbcb55}
+.g-flat .ln path{
+  stroke:var(--ga-cable);stroke-width:calc(2.8px/var(--z));
+  filter:drop-shadow(0 1px 1px var(--ga-light));
+}
+.g-flat .ln path.on{opacity:.95}
+.g-flat .ln path.ga-plan{
+  stroke:var(--ga-work);stroke-width:calc(4px/var(--z));stroke-dasharray:7 7;
+  filter:drop-shadow(0 1px 1px var(--ga-ink));opacity:1
+}
+.ga-traffic{pointer-events:none;stroke:var(--ga-work);fill:none}
+.ga-traffic path{stroke-width:3;stroke-linecap:round;stroke-dasharray:2 8}
+.ga-traffic circle{fill:var(--ga-ink);stroke-width:4}
+.g-flat .g-tokens .g-tok.ga-far{opacity:.48}
+.g-flat .g-tokens .g-tok.ga-plan{
+  opacity:.88;outline:1.5px dashed var(--ga-work);outline-offset:-1px;
+  background-color:#1033448c;border-radius:20%;
+  filter:drop-shadow(0 2px 2px #122c478c)
+}
+
+/* Day/night town sprites receive contact shadows and grounded selection
+   rings. District tiles appear in construction order, using the game art. */
+.g-flat .g-town{
+  isolation:isolate;filter:drop-shadow(0 2px 1px #0a233977);
+  --ga-ring:#17364670;--ga-disc:#132d4566;
+}
+.g-flat .g-town.ga-far:not(.ga-focus,.ga-hover){opacity:.7;filter:saturate(.45)}
+.g-flat.nt .g-town:not(.ga-far){--ga-disc:#ffbb434d}
+.g-flat .g-town::before{
+  content:"";position:absolute;inset:56% 8% 13%;border-radius:50%;
+  background:radial-gradient(ellipse closest-side,transparent 30%,var(--ga-disc) 76%,transparent);
+  box-shadow:0 0 0 1px var(--ga-ring);z-index:-1;pointer-events:none
+}
+.g-flat .g-town:is(.ga-focus,.ga-hover,:hover)::before{
+  --ga-disc:#fff8ba66;box-shadow:0 0 0 2px #fff3bd,0 0 0 4px #ff602b,0 3px 8px #132f4d80
+}
+.g-flat .g-town:is(.ga-work,.ga-site)::after{
+  content:"";position:absolute;inset-inline-start:67%;inset-block-start:18%;
+  width:53%;aspect-ratio:232/200;pointer-events:none;
+  background:var(--g-ik) 16.6667% 0/700% 100% no-repeat;
+  filter:drop-shadow(0 1px 1px #102e37)
+}
+.ga-street{
+  position:absolute;display:flex;justify-content:center;align-items:end;inset:66% 6% auto;
+  pointer-events:none
+}
+.ga-street i{flex:0 1 32%;aspect-ratio:1.2;background:url(../img/game/districts.webp) calc(var(--d)*50%) 0/300% 100% no-repeat}
+.g-flat.nt .ga-street{filter:brightness(.77)}
+.g-stage.still .g-nm>b{
+  color:#112d36;background:#fff9e8;
+  border-radius:5px;font-weight:650;letter-spacing:.005em;
+  box-shadow:0 1px 0 #fff8df55 inset,0 0 0 1px #102d3a6b,0 2px 5px #07152166
+}
+.g-stage.still .g-flat.nt~.g-names .g-nm>b{background:#152c3e;color:#fff4d3;box-shadow:0 0 0 1px #accfcf8c,0 2px 6px #051524b3}
+.g-stage.still .g-names .g-nm.lv-far>b{background:#142d3ce6;color:#edf4f1;font-weight:550}
+.g-stage.still .g-flat~.g-names .g-nm:is(:hover,.hov,.on,:focus-visible)>b{
+  color:#102734;background:#ffdc81;box-shadow:0 0 0 1.5px #163448,0 3px 7px #12253885
+}
+@media(max-width:759px){
+  /* Leave the Rønne inset and its label clear of the vertical map controls. */
+  .play:not(.lie) .g-flat .g-fit{margin-inline:-8px 50px}
+  .play.live:not(.lie,.pick) .g-flat .g-fit{margin-block-end:46px}
+  .g-flat .ar path{stroke-width:calc(2.25px/var(--z))}
+  .g-flat .g-world:not(.ga-near) .ga-street i{min-width:23%;margin-inline:-2%}
+}
+.g-flat.ga-calm .ga-traffic circle{display:none}
+.g-flat.ga-calm *{animation:none!important;transition:none!important}
+@media(prefers-reduced-motion:reduce){
+  .g-flat .ga-traffic circle{display:none}
+  .g-flat *{animation:none!important;transition:none!important}
+}

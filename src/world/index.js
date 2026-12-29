@@ -17,6 +17,7 @@ import {createRealm,createRoutes,RW,RH} from "./realm.js";
 import {createRise} from "./rise.js";
 import {createOcclusion} from "./occlusion.js";
 import {createReflections} from "./reflections.js";
+import {PLANT,wakeOf,writeSites} from "./effects.js";
 const asset=p=>new URL("../../"+p,import.meta.url).href;
 const lerp=(a,b,t)=>a+(b-a)*t,clamp=(x,a,b)=>x<a?a:x>b?b:x,sm=(a,b,x)=>{const t=clamp((x-a)/(b-a),0,1);return t*t*(3-2*t)};
 
@@ -50,6 +51,7 @@ export async function createWorld(canvas,o={}){
   const lamp0=new Float32Array(13),lampK=new Float32Array(13).fill(1),lampG=new Float32Array(13).fill(1);          // the light of each town, and the part of it that burns in this hour
   const v3=a=>new Vector3(...a),U={uQuality:{value:o.high===false?0:1},uT:{value:0},uGo:{value:0},uMix:{value:o.night?1:0},uPx:{value:1},uSun:{value:v3(DAY.sun).normalize()},uSunC:{value:v3(DAY.sunC)},uSkyC:{value:v3(DAY.sky)},uGndC:{value:v3(DAY.gnd)},uHaze:{value:v3(DAY.haze)},uEye:{value:new Vector3()},uFog:{value:new Vector2(300,900)},uShF:{value:new Matrix4()},uShN:{value:new Matrix4()},uShP:{value:new Vector4(1/2048,0,.0009,.12)},uMapF:{value:null},uMapN:{value:null},uCloud:{value:CC.map(()=>new Vector4())},uVP:{value:new Matrix4()},uLight:{value:new Float32Array(14)},uRight:{value:new Vector3()},uUp:{value:new Vector3()},uWind:{value:new Vector2(.94,-.34)},
     uScale:{value:new Vector3(450,450,8)},uBox:{value:new Vector4(-190,-172,200,205)},uBoxS:{value:new Vector4(-430,-330,440,232)},uSel:{value:0},uFar:{value:0},uRs:{value:new Vector4()},uTown:{value:map.towns.map(t=>new Vector4(t.c[0]/100,t.c[1]/100,4,0))},uSwell:{value:SWELL.map(v3)},uNear:{value:1},uFrame:{value:new Vector4(...map.frame.map(x=>x/100))},uWay:{value:Array.from({length:15},()=>new Vector4())},uLink:{value:new Float32Array(32)},uFlow:{value:new Float32Array(32)},uCl:{value:1},uLev:{value:new Float32Array(13).fill(-1)},uPaint:{value:0},uHov:{value:-1},uReal:{value:0},uOld:{value:0},uRealK:{value:1},uYa:{value:new Vector4()},uYb:{value:new Vector2()},uFl:{value:new Vector4(0,0,0,100)},uFk:{value:new Vector2()}};
+  U.uStill={value:o.still?1:0};
   const tex=(im,f,mip,gen)=>{const t=new Texture(im);t.format=f;t.flipY=false;t.colorSpace=NoColorSpace;t.minFilter=mip?LinearMipmapLinearFilter:LinearFilter;t.magFilter=LinearFilter;t.generateMipmaps=!!mip;t.anisotropy=small?1:2;t.needsUpdate=true;return t};
   U.uMask={value:tex(mask,RedFormat,true)};U.uBase={value:tex(base,RGBAFormat,true)};U.uSea={value:tex(sea,RedFormat,false)};
   const P=new Float32Array(128*4);H.pal.forEach((h,i)=>P.set([...lin(h),1],i*4));const pt=new DataTexture(P,128,1,RGBAFormat,FloatType);pt.needsUpdate=true;U.uPal={value:pt};
@@ -121,6 +123,14 @@ export async function createWorld(canvas,o={}){
   const smG=quad(),SC=small?1300:3600,smS=inst(smG,"iS",SC,4),smQ=inst(smG,"iQ",SC,4);mesh(smG,mat(S.SMOKEV,S.SMOKEF,pm),8);smG.instanceCount=0;
   const blG=quad(),BC=320,blS=inst(blG,"iS",BC,4);mesh(blG,mat(S.BLOBV,S.BLOBF,pm),4.5);blG.instanceCount=0;let blobs=0;const blob=(x,y,z,r)=>{if(blobs<BC)blS.array.set([x,y,z,r],4*blobs++)};
   const glG=quad(),GC=420,glS=inst(glG,"iS",GC,4);mesh(glG,mat(S.GLOWV,S.GLOWF,{...pm,depthTest:false}),7);glG.instanceCount=0;
+  // Fixed instance buffers. Hide an empty batch entirely and omit both
+  // from reflections and shadows. The actual buildings still cast shadows.
+  const sitesG=quad(),siteP=inst(sitesG,"iS",160,4),siteT=inst(sitesG,"iQ",160,4);
+  const siteM=mesh(sitesG,mat(S.SITEV,S.SITEF,pm),6.5);
+  let siteEnd=0;
+  const wakeG=quad(),wakeP=inst(wakeG,"iS",64,4),wakeT=inst(wakeG,"iQ",64,4);
+  const wakeM=mesh(wakeG,mat(S.WAKEV,S.WAKEF,pm),2.5);
+  siteM.visible=wakeM.visible=false;
   // what falls from the sky
   const FC=small?300:520,flG=quad(),flS=inst(flG,"iS",FC,4);for(let i=0;i<FC;i++)flS.array.set([rand(i,61),rand(i,62),rand(i,63),rand(i,64)],i*4);flS.needsUpdate=true;flG.instanceCount=FC;const flM=mesh(flG,mat(S.FALLV,S.FALLF,{...pm,depthTest:false}),10);flM.visible=false;
   // trees of the woods: they stand there from the beginning
@@ -148,7 +158,7 @@ export async function createWorld(canvas,o={}){
   // ---------- the state: what stands, what comes, what goes
   const items=new Map(),plotI=new Map();let dying=[],src=[],glows=[],view=null,moving=[];
   // plan: what the state before did not have stands as a light copy until a state without plan is set. more: a second look whose plants stand as light copies beside those of v (the game by the clock). pace: for each area the part of the time after which its new things stand
-  let fixed=new Set();const PLANT=/^(coal|gasst|woodst|oilst|electro|efuel|battery|ammonia|h2st|capture|dac|nuclear|abroad|solheat|geo|soec|char|arc|pyro|split|wet|net|mills?|wmw?|hy|bio|pv|w[tb]|o[tb]|wo|ccs)(\d+)/;
+  let fixed=new Set();
   function set(v,sec=0,plan=false,more=null){
     v.areas.forEach((a,i)=>{
       if(!a.districts?.length||map.towns[i].core)return;
@@ -191,6 +201,9 @@ export async function createWorld(canvas,o={}){
     i=0;const N=small?8:12;for(const s of src){const h=s.m?(H.models[s.m].smoke||(s.m==="workshop"?[[.30,.40,1.36,.07]]:[])):[[0,0,0,s.r]];for(const q of h){const c=Math.cos(s.a||0),n=Math.sin(s.a||0),k=s.s||1,x=s.x+(q[0]*c-q[1]*n)*k,y=s.y+(q[0]*n+q[1]*c)*k,z=s.z+q[2]*k,r=rand(i,9);for(let j=0;j<N&&i<SC;j++){smS.array.set([x,y,z,q[3]*k*1.7],i*4);smQ.array.set([Math.min(1,s.p),s.d||0,j/N,(s.i??13)+Math.min(.999,r)],i*4);i++}}}
     smG.instanceCount=i;smS.needsUpdate=smQ.needsUpdate=true;
     i=0;for(const q of glows){if(i>=GC)break;glS.array.set(q,i*4);i++}glG.instanceCount=i;glS.needsUpdate=true;
+    const marks=writeSites(items,dims,U.uT.value,siteP.array,siteT.array);
+    siteEnd=marks.end;sitesG.instanceCount=marks.count;
+    if(marks.count)siteP.needsUpdate=siteT.needsUpdate=true;
   }
   // ---------- ships, trains, cars and carts: they run along their ways
   const path=(Q,z)=>{const L=[0];for(let i=1;i<Q.length;i++)L.push(L[i-1]+Math.hypot(Q[i][0]-Q[i-1][0],Q[i][1]-Q[i-1][1])/100);return{Q,L,len:L[L.length-1],z}},lanes=map.lanes.map(q=>path(q)),ports=map.port.map(q=>path(q.p)),rails=map.ways.map(w=>path(w.p,1));
@@ -210,13 +223,27 @@ export async function createWorld(canvas,o={}){
   const aside=x=>(x.o||0)*(x.quay?clamp((x.s-2)/6,0,1):1);                 // at the quay a ship keeps to its line exactly
   function run(dt){
     blobs=0;if(crowd)crowd.clear();for(const n in lists)if(lists[n].dyn)lists[n].c=0;const near2=cur.d<150;
+    let wakes=0;
+    siteM.visible=U.uT.value<siteEnd;
     for(const x of moving){
       const L=x.p.len,low=x.s0||0;if(x.rest>0)x.rest-=dt;else x.s+=x.v*dt*(x.quay?clamp(.16+x.s/5,0,1):1);if(x.back){if(x.s>L){x.s=L;x.v=-Math.abs(x.v)}if(x.s<low){x.s=low;x.v=Math.abs(x.v);if(x.quay)x.rest=9+7*rand(x.p.Q.length,1)}}else x.s=(x.s+L)%L;
       if(x.road&&!near2)continue;const l=lists["$"+x.m];if(!l)continue;const d=x.v<0?-1:1,edge=x.sea&&!x.back?clamp(Math.min(x.s,L-x.s)/6,0,1):1,q=spot(x.p,x.s,aside(x)*(x.road?1:d));if(q[4]&&x.road)continue;
-      if(x.sea){const astern=x.quay&&d>0&&x.s<4.2?-1:1,e=astern*d,f=spot(x.p,x.s+e*1.2>0?x.s+e*1.2:x.s+1.2,aside(x)*d);let g=x.s+e*1.2>0?Math.atan2(f[1]-q[1],f[0]-q[0]):Math.atan2(q[1]-f[1],q[0]-f[0]);if(x.quay&&x.s<1.4&&x.yaw!==undefined)g=Math.cos(x.yaw-x.lie)<0?x.lie+Math.PI:x.lie;x.yaw=turn(x.yaw??g,g,dt*1.2);push(l,q[0],q[1],0,x.k*edge,x.yaw,-9,0,WHITE,WHITE,13,rand(l.c,1));continue}
+      if(x.sea){const astern=x.quay&&d>0&&x.s<4.2?-1:1,e=astern*d,f=spot(x.p,x.s+e*1.2>0?x.s+e*1.2:x.s+1.2,aside(x)*d);let g=x.s+e*1.2>0?Math.atan2(f[1]-q[1],f[0]-q[0]):Math.atan2(q[1]-f[1],q[0]-f[0]);if(x.quay&&x.s<1.4&&x.yaw!==undefined)g=Math.cos(x.yaw-x.lie)<0?x.lie+Math.PI:x.lie;x.yaw=turn(x.yaw??g,g,dt*1.2);push(l,q[0],q[1],0,x.k*edge,x.yaw,-9,0,WHITE,WHITE,13,rand(l.c,1));
+        if(!still&&U.uQuality.value&&wakes<wakeP.count){
+          const w=wakeOf(x,q,edge,dims(x.m)[1],U.uFar.value,spot);
+          if(w){
+            wakeP.array.set([q[0],q[1],w.x,w.y],wakes*4);
+            wakeT.array.set([w.hull,w.span,w.bend,w.strength],wakes*4);
+            wakes++;
+          }
+        }
+        continue;
+      }
       push(l,q[0],q[1],q[2],x.road?x.k*lerp(1.5,1,sm(34,110,cur.d)):x.k,q[3]+(d<0?Math.PI:0),-9,0,x.c||WHITE,WHITE,13,.5);
       if(x.train){const wl=lists["$"+(x.m==="loco"?"wagon":"etrain")],st=x.m==="loco"?.60:1.2;for(let j=1;j<x.train;j++){const r=spot(x.p,x.s-d*j*st*x.k,0);wl&&push(wl,r[0],r[1],r[2],x.k,r[3]+(d<0?Math.PI:0)+(x.m==="etrain"?Math.PI:0),-9,0,x.m==="loco"?wag[j%4]:WHITE,WHITE,13,.5)}}
     }
+    wakeG.instanceCount=wakes;wakeM.visible=wakes>0;
+    if(wakes)wakeP.needsUpdate=wakeT.needsUpdate=true;
     people(dt);marksNow();crewsNow();heroesNow(dt);carry(dt);if(crowd)crowd.flush();for(const n in lists)if(lists[n].dyn)flush(lists[n]);blG.instanceCount=blobs;blS.needsUpdate=true;
   }
   const turn=(a,b,k)=>{let d=(b-a+Math.PI*3)%(Math.PI*2)-Math.PI;return a+d*Math.min(1,k)};
@@ -428,6 +455,8 @@ export async function createWorld(canvas,o={}){
     const[a,b,c,w,f,snow,leaf,ice]=year;U.uYa.value.set(a,b,c,w);U.uYb.value.set(f,ice);if(w>0){const d=1-U.uMix.value;U.uSunC.value.multiply(new Vector3(1-.13*w,1-.07*w,1+.03*w));U.uGndC.value.multiplyScalar(1+.75*w);U.uSkyC.value.multiply(new Vector3(1-.06*w*d,1-.02*w*d,1+.03*w*d))}
     const dry1=leaf*.30*clamp((95-cur.d)/40,0,1),fall=still?0:Math.max(snow*(cur.d>200?.7:1),dry1);flM.visible=fall>.01;if(fall>.01){U.uFk.value.set(fall,snow>=dry1?0:1);U.uFl.value.set(cur.x,cur.y,0,clamp(cur.d*1.35,16,470))}}
   function draw(dt){
+    U.uStill.value=still?1:0;
+    U.uPx.value=2*Math.tan(cam.fov*Math.PI/360)/Ht;
     if(paceTo){pace+=(paceTo-pace)*(1-Math.exp(-dt*2.2));if(Math.abs(Math.log(goal.d/cur.d))<.012&&Math.hypot(goal.x-cur.x,goal.y-cur.y)<cur.d*.01)paceTo=0}
     U.uT.value+=dt;const T=U.uT.value,k=1-Math.exp(-dt*(paceTo?pace:4.2));
     if(still){Object.assign(cur,goal);night=nightGoal}

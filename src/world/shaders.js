@@ -68,12 +68,28 @@ float realm(vec2 p){vec2 u=vec2((p.x+190.)/390.,(205.-p.y)/377.);if(min(u.x,u.y)
 /* what does not belong to the player yet is an old map on paper, drawn in ink with a little water colour. It comes alive where the border runs over it. out1: how much of the old map shows at a place, 0 to 1 */
 const vec3 INK=vec3(.050,.027,.013);
 float out1(vec2 p){if(uOld<=0.)return 0.;float s=realm(p)+.55*sin(p.x*.93+2.1*sin(p.y*.57))+.35*sin(p.y*1.71+1.7*sin(p.x*.83));return smoothstep(.1,-1.3,s)*uOld;}
-vec3 paper(vec2 p){float a=.5+.27*sin(p.x*.041+1.7*sin(p.y*.029))+.23*sin(p.y*.063+1.9*sin(p.x*.023));return mix(vec3(.60,.385,.195),vec3(.80,.555,.315),a)*mix(vec3(1.),vec3(.17,.20,.31),uMix);}
-vec3 wash(vec2 p,float n){return mix(vec3(.405,.560,.470),paper(p)*vec3(.56,.88,.98)/mix(vec3(1.),vec3(.17,.20,.31),uMix),.45)*(1.+.16*n)*mix(vec3(1.),vec3(.17,.20,.31),uMix);}      /* the sea on it */
+vec3 paper(vec2 p){float a=.5+.27*sin(p.x*.041+1.7*sin(p.y*.029))+.23*sin(p.y*.063+1.9*sin(p.x*.023));return mix(vec3(.63,.409,.213),vec3(.91,.70,.41),a)*mix(vec3(1.),vec3(.16,.20,.32),uMix);}
+/* Mineral blue wash. The chart preserves the same shore as the living sea. */
+vec3 wash(vec2 p,float n){return mix(vec3(.184,.349,.385),paper(p)*vec3(.36,.79,1.14)/mix(vec3(1.),vec3(.16,.20,.32),uMix),.44)*(1.+.22*n)*mix(vec3(1.),vec3(.12,.19,.30),uMix);}
 /* a thing that stands on the old map: ink, with a breath of its own colour */
 vec3 veil(vec3 c,vec2 p,float k){float m=out1(p)*k;if(m<=0.)return c;float g=dot(c,vec3(.3,.55,.15))/mix(1.,.40,uMix);vec3 w=paper(p);return mix(c,mix(INK*mix(1.,.5,uMix),w*1.16,smoothstep(.02,.58,g))*mix(vec3(1.),c/max(dot(c,vec3(.3,.55,.15)),.02),.26),m);}
-vec3 rim(vec3 c,vec2 p,float px){if(uReal<=0.)return c;float s=realm(p),w=max(.30,px*1.5),day=mix(1.,.62,uMix);vec3 gold=vec3(1.85,1.10,.30);
- c=mix(c,c*vec3(1.22,1.06,.76)+gold*.13*day,exp(-max(s,0.)/3.4)*smoothstep(-w*.4,w*.4,s)*.8*uReal);c=mix(c,c*.30,smoothstep(w*3.4,w*1.1,abs(s+w*.8))*.5*uReal);float line=smoothstep(w,w*.5,abs(s));if(uRealK<1.)line*=smoothstep(.5,1.4,length(vec2(realm(p+vec2(1.,0.))-realm(p-vec2(1.,0.)),realm(p+vec2(0.,1.))-realm(p-vec2(0.,1.)))));return mix(c,gold*day,line*uReal);}
+vec3 rim(vec3 c,vec2 p,float px){
+ if(uReal<=0.)return c;
+ float s=realm(p),w=max(.23,px*1.12),day=mix(1.,.64,uMix);
+ if(abs(s)>11.*w+4.)return c;
+ // A warm bevel on the inside, blue-black key line outside. A second,
+ // thinner rule recedes with the expanding frontier when a town joins.
+ float line=1.-smoothstep(.46,1.16,abs(s)/w);
+ float key=1.-smoothstep(1.1,2.1,abs(s+.32*w)/w);
+ float inset=1.-smoothstep(.22,.96,abs(s+3.*w)/w);
+ float strength=uReal;
+ if(uRealK<1.)strength*=smoothstep(.5,1.4,length(vec2(realm(p+vec2(1.,0.))-realm(p-vec2(1.,0.)),realm(p+vec2(0.,1.))-realm(p-vec2(0.,1.)))));
+ vec3 gold=mix(vec3(1.8,.77,.09),vec3(2.5,1.8,.56),smoothstep(-.8,.55,s/w))*day;
+ float glow=exp(-abs(s)/(2.2+w))*smoothstep(-2.*w,0.,s);
+ c=mix(c,c*vec3(1.10,1.01,.92)+vec3(.31,.14,.026)*day,glow*strength);
+ c=mix(c,vec3(.017,.041,.046)*day,max(key*.82,inset*.44)*strength);
+ return mix(c,gold,line*strength);
+}
 /* seen from afar a town is drawn larger, and a little further from the sea: its things move away from its middle, first in step with the houses, then less and less. gives the place, and the size of the houses */
 #ifdef TOWNS
 uniform float uFar;uniform vec4 uTown[13],uBox;uniform vec3 uSwell[13];uniform sampler2D uHigh;
@@ -87,12 +103,14 @@ vec3 octn(vec2 e){vec3 n=vec3(e,1.-abs(e.x)-abs(e.y));if(n.z<0.)n.xy=(1.-abs(n.y
 /* models that stand on the map many times. iP: place and size, iR: direction (cos, sin), born, gone; iA, iB: colours of walls and roof, seed, town */
 export const MODELV=`#define TOWNS
 ${HEAD}
+uniform float uStill;
 in vec3 position;in vec2 aN;in float aC,aK,aS;in vec2 aU;in vec4 iP,iR,iA,iB;uniform mat4 uVP;uniform sampler2D uPal;uniform float uLight[14];
 out vec3 vP,vN,vC;out vec2 vU;out float vS;flat out float vK,vL,vH,vG,vM;out vec3 vQ;
 float ease(float x){x=clamp(x,0.,1.);float s=1.-x;return 1.-s*s*s*(1.-2.2*x*1.0);}
 void main(){
  vec3 p=position*8.,n=octn(aN);float g=iR.w>0.&&uT>iR.w?1.-smoothstep(0.,.5,uT-iR.w):ease((uT-iR.z)*1.35);
  vG=iR.w<0.&&uT<iR.z?1.:0.;if(vG>.5)g=ease((uT+iR.w+2.)*1.8);      /* planned, not built yet */
+ if(uStill>.5&&vG>.5)g=1.;      /* a stopped clock cannot animate a ghost in */
 #ifdef ROTOR
  #ifdef WHEEL
  float w=uT*ROTOR+iA.w*40.;
@@ -154,7 +172,32 @@ void main(){
   float on=step(r,.20+.32*vL)*vL,r2=fract(r*7.3);vec3 warm=mix(vec3(1.,.46,.13),vec3(1.,.74,.40),r2);if(k==4||k==3||k==12)warm=mix(warm,vec3(.70,.84,1.),r2>.62?.75:.12);
   E=warm*m*mix(.34*vL,on*(.50+1.05*fract(r*13.7)),fine)*uMix*1.35;
   if(vL<.03&&k!=4)E=vec3(1.,.50,.16)*m*step(r,.34)*uMix*.55;                 /* before there is power: candles and oil lamps */
- }else if(k==6||k==10){float t=vU.y>0.||vU.x>0.?vU.y:vQ.z*14.,px=fwidth(t);C*=mix(1.,.80+.34*smoothstep(.0,.75,fract(t)),clamp(1.4-px*2.,0.,1.));C*=.92+.16*hash(floor(vec2(vU.x*3.+vH*50.,t)));}
+  if(detail>0.&&fine>0.){
+   // A shadow under the lintel and the receding sides of the reveal.
+   // Change the horizon in the glass with the camera, not the window ID.
+   vec2 pane=d/vec2(ww,hh);
+   float recess=smoothstep(.58,1.,max(abs(pane.x),pane.y));
+   vec3 reflection=reflect(-V,N);
+   float horizon=smoothstep(-.40,.17,reflection.z+pane.y*.18);
+   vec3 tint=mix(vec3(.71,.81,.82),vec3(.94,1.10,1.19),horizon);
+   C=mix(C,C*tint*(1.-.38*recess),m*fine*detail);
+   float side=1.-smoothstep(.72,.93,abs(pane.x));
+   float shadeTop=.84+.16*side;
+   E*=mix(1.,shadeTop*(1.-.34*recess),fine*detail);
+   // Small dark joint below a sill, bright face above.
+   float lip=bar(d.y+hh+.055,.028,f.y)*bar(d.x,ww+.075,f.x);
+   if(k!=4)C*=1.+lip*fine*detail*(d.y+hh+.055>0.?.21:-.31);
+  }
+ }else if(k==6||k==10){
+  float t=vU.y>0.||vU.x>0.?vU.y:vQ.z*14.,px=fwidth(t);
+  float grainX=(vQ.x+vQ.y)*9.7;
+  float sharp=1.-smoothstep(.19,.62,max(px,fwidth(grainX)));
+  vec2 tile=vec2(grainX+.5*mod(floor(t),2.)+vH*11.,t);
+  float seam=min(abs(fract(tile.x)-.5),min(fract(t),1.-fract(t)));
+  float seamShadow=1.-smoothstep(.015,.095,seam);
+  float baked=.90+.20*hash(floor(tile+vec2(.5,0.)));
+  C*=mix(1.,(.81+.36*smoothstep(.0,.78,fract(t)))*baked*(1.-.27*seamShadow),sharp);
+ }
  else if(k==7){C*=.80+.36*hash(floor(vec2(dot(vQ.xy,vec2(31.,27.)),vQ.z*42.)));}
  else if(k==8){vec2 g=vec2(vU.x*1.,vU.y*3.),fg=fwidth(g);vec2 h=abs(fract(g)-.5);float l=max(smoothstep(.46-fg.x,.5,h.x),smoothstep(.44-fg.y,.5,h.y))*clamp(1.4-max(fg.x,fg.y)*2.,0.,1.);C=mix(C*(.85+.3*hash(floor(g))),vec3(.42,.47,.55),l*.55);gl=.9;}
  else if(k==13){E=vec3(1.,.72,.36)*(.15+3.2*uMix*vL);}
@@ -194,8 +237,15 @@ void main(){
  else c+=uSunC*.018*pow(max(dot(reflect(-V,N),uSun),0.),12.)*sh;
  if(coat>0.)c=varnish(c,N,V,sh,rough,coat,ao);
  c=veil(c,vP.xy,1.);
- /* a plan is no building: every second point is left out, and the rest is light */
- if(vG>.5){if(mod(floor(gl_FragCoord.x)+floor(gl_FragCoord.y),2.)<.5)discard;c=mix(c,vec3(.62,.92,1.25)*(.9+.12*sin(uT*3.))*mix(1.,.6,uMix),.58);}
+ /* Cyan blueprint with the original silhouette. Stripe frequency follows
+    the model, with the drawing becoming a solid tint in the distance. */
+ if(vG>.5){
+  float band=1.-smoothstep(.26,.39,abs(fract((vQ.z+.33*vQ.x)*4.)-.5));
+  float hatch=mix(.54,band,1.-smoothstep(.03,.13,length(dQ)));
+  float rimLight=pow(1.-clamp(dot(N,V),0.,1.),2.);
+  vec3 plan=mix(vec3(.026,.275,.49),vec3(.32,1.38,1.65),hatch*.73+.27*rimLight);
+  c=mix(c,plan*mix(1.,.65,uMix),.70);
+ }
  o=vec4(out3(haze(c,vP)),1.);
 }`;
 /* the people on the map. iP: place and size, iR: direction (cos, sin), how far a movement is, which one; iA: colour of their clothes, town. aB: the limb a point belongs to, how much of its upper and lower turn it takes, how much it leans.
@@ -302,8 +352,12 @@ vec3 OLD(vec2 p,vec2 uv,vec3 N,float z,float px,float lake,float coast,vec2 eg){
  #ifndef QUIET
  float ks=clamp(log2(px/.028),0.,3.4),k0=floor(ks),sz=exp2(k0)*3.2,tr=textureLod(uMask,vec2(uv.x,uv.y*.5),log2(max(px*3.6,1.))).r;vec4 cr=textureLod(uCrown,p/sz,log2(max(px*512./sz,1.)));float w=smoothstep(.40,.62,tr+(cr.r-.5)*.35)*(1.-lake);
  c=mix(c,c*vec3(.74,.84,.60),w*.75);c=mix(c,INK*day,w*smoothstep(.40,.12,cr.r)*.55);c*=1.+w*.28*dot(cr.gb*2.-1.,vec2(-.7,.7));
- c=mix(c,c*vec3(.55,.86,1.06),lake*.9);
+ c=mix(c,c*vec3(.49,.83,1.15),lake*.9);
  #endif
+ /* Fine hachures follow the shaded relief of the original height mesh. */
+ float cut=abs(fract((p.x+p.y*.66+.7*z)*.55)-.5);
+ float hatch=(1.-smoothstep(.055,.078+px*.68,cut))*(1.-smoothstep(.32,.90,px));
+ c*=1.-.33*hatch*smoothstep(.03,.31,dot(N.xy,vec2(.62,-.78)))*(1.-lake);
  c=mix(c,vec3(.34,.135,.045)*day,max(l1*.46,l2*.30)*(1.-lake)*smoothstep(.045,.13,px));
  c=mix(c,INK*day,(1.-smoothstep(.515+ec*.5,.525+ec*1.7,coast))*mix(.45,1.,smoothstep(.03,.22,px)));
  return c;}
@@ -365,6 +419,12 @@ void main(){
    N=normalize(N+micro*.33*nearMask);ao*=mix(1.,sand.a,.75*nearMask);
    C*=1.+nearMask*(.50-sand.b)*.33;
  }
+ // Let the cooler skylight collect in the valleys. Keep snow bright and
+ // leave the coast walls and the engraved sheet in their own palettes.
+ #if !defined(WALL) && !defined(QUIET)
+ float ridge=smoothstep(.32,2.4,vP.z),slope=dot(normalize(vN).xy,uSun.xy);
+ C*=mix(vec3(.85,.96,1.07),vec3(1.09,1.01,.92),clamp(.24+.58*ridge+slope,0.,1.))*(1.-.055*uYa.w);
+ #endif
  float sh=min(shade(vP,N),dim)*cloudy(vP);vec3 c=mix(C*lit(N,ao*mix(1.,dim,.45),sh),old,om);
 #ifndef QUIET
  if(uSel>0.){float s=texture(uSelT,uv).r,e=fwidth(s),in2=smoothstep(.5-e,.5+e,s);c=mix(mix(vec3(dot(c,vec3(.3,.55,.15))),c,mix(.55,.92,om))*mix(.66,.90,om),c*1.06,mix(1.-uSel,1.,in2));c=mix(c,vec3(1.,.95,.85)*mix(1.,.55,uMix),smoothstep(.10+e,.05,abs(s-.5))*uSel*.75);}
@@ -395,6 +455,26 @@ uniform sampler2D uMirror;uniform mat4 uMirrorVP;uniform float uMirrorAmount;uni
 /* the drawings on the sea of the old map (old.js): middle, half size, which one (below zero: it looks the other way) */
 const vec4 INKS[${DRAWN.length}]=vec4[${DRAWN.length}](${DRAWN.map(k=>`vec4(${k.map(x=>x.toFixed(1))})`)});
 float drawn(vec2 q,float px){float a=0.;for(int i=0;i<${DRAWN.length};i++){vec4 k=INKS[i];vec2 u=(q-k.xy)/k.z;if(max(abs(u.x),abs(u.y))<1.)a=textureLod(uOldT,vec2((abs(k.w)-.5+.5*u.x*sign(k.w))/4.,.5-.5*u.y),max(0.,log2(px*180./k.z)-.35)).r;}return min(1.,a*1.3);}
+/* Chart rules in map coordinates. The rhumb lines meet the actual compass
+   rose, including when the player rotates the map. No screen-space drift. */
+vec3 chart(vec3 c,vec2 q,float px,float d,float day,float n){
+ vec2 p=q-INKS[0].xy;
+ float r=length(p),aw=max(.07,px*.62);
+ vec2 g=abs(fract(p/42.+.5)-.5)*42.;
+ float grid=1.-smoothstep(.025,.025+aw,min(g.x,g.y));
+ float ticks=(1.-smoothstep(.08,.08+aw,max(g.x,g.y)-1.12))*grid;
+ // Fold into a half-octant, then draw both edges of it.
+ vec2 j=abs(p);
+ j=vec2(max(j.x,j.y),min(j.x,j.y));
+ float edge=min(min(j.y,(j.x-j.y)*.707107),abs(dot(j,vec2(.382683,-.923880))));
+ float spoke=(1.-smoothstep(.06,.06+aw,edge))*smoothstep(.82,1.,r/INKS[0].z)*(1.-smoothstep(65.,290.,r));
+ float ring=1.-smoothstep(.08,.08+aw,abs(r-INKS[0].z*1.12));
+ float level=smoothstep(.05,.46,px);
+ float ink=max(max(grid*.18,ticks*.35),max(spoke*.31,ring*.54))*level*smoothstep(.65,4.,d);
+ float shore=1.-smoothstep(.5,11.,d);
+ c*=1.-.18*shore+.10*n;
+ return mix(c,vec3(.010,.059,.074)*day,ink);
+}
 void main(){
  vec2 uv=(vP.xy-uBoxS.xy)/(uBoxS.zw-uBoxS.xy);uv.y=1.-uv.y;vec2 cu=clamp(uv,.002,.998);float k=texture(uSea,vec2(cu.x,cu.y*.5)).r,d=texture(uSea,vec2(cu.x,cu.y*.5+.5)).r;d=d*d*12.;float px=length(fwidth(vP.xy));
  vec3 V=uEye-vP;float D=length(V);V/=D;vec2 q=vP.xy;float ed2=smoothstep(.02,.10,min(min(uv.x,1.-uv.x),min(uv.y,1.-uv.y)));d=mix(12.,d,ed2);k=mix(.9,k,ed2);
@@ -408,7 +488,12 @@ void main(){
  vec2 big=vec2(textureLod(uTile,qr/190.,3.5).b,textureLod(uTile,q/210.+.37,3.5).b)-.5,qw=q+big*17.,qv=qr-big.yx*17.;      /* the pattern of the waves is bent a little, so that it never repeats; calm water and gusts */
  float gust=mix(.30,1.20,smoothstep(-.10,.10,big.y));vec3 w1=gust*.62*(texture(uWave,qw/11.+vec2(uT*.010,uT*.004)).rgb+texture(uWave,qv/17.3-vec2(uT*.007,uT*.005)).rgb-1.),w2=vec3(0.),w3=.62*(texture(uWave,qr/37.-vec2(uT*.0021,uT*.0033)).rgb+texture(uWave,q/61.7).rgb-1.);      /* (read inside a branch: at its edge the old map covers what could be read wrongly) */
  float calm=smoothstep(.46,.10,px);if(calm>0.)w2=gust*(textureGrad(uWave,qw.yx/4.1-vec2(uT*.017,-uT*.012),dFdx(q.yx)/4.1,dFdy(q.yx)/4.1).rgb-.5);float mid=smoothstep(1.5,.25,px);vec3 N=normalize(vec3((w1.xy*.55*mix(.07,1.,mid)+w2.xy*.45*calm+w3.xy*mix(.12,.22,mid))*.50,1.));
- vec3 c0=vec3(.150,.400,.420),c1=vec3(.040,.190,.270),c2=vec3(.016,.090,.165);vec3 C=k<.42?mix(c0,c1,k/.42):mix(c1,c2,(k-.42)/.58);C*=.94+(.5*w3.z+.16*w1.z)*mix(.35,1.,mid)+.35*nn;C=mix(C,vec3(dot(C,vec3(.2,.5,.3)))*vec3(.86,1.02,1.12),.34*uYa.w);
+ vec3 c0=vec3(.108,.420,.379),c1=vec3(.024,.158,.237),c2=vec3(.012,.065,.150);vec3 C=k<.42?mix(c0,c1,k/.42):mix(c1,c2,(k-.42)/.58);C*=.94+(.5*w3.z+.16*w1.z)*mix(.35,1.,mid)+.35*nn;C=mix(C,vec3(dot(C,vec3(.2,.5,.3)))*vec3(.86,1.02,1.12),.34*uYa.w);
+ /* Turquoise shallows, wind streaks and caustics which disappear gently
+    before the wavelets become subpixel. Use the existing wave textures. */
+ float shelf=(1.-smoothstep(.45,6.8,d))*(1.-.86*uYa.w);
+ float lens=1.-smoothstep(.018,.11,abs(w1.z+.44*w2.z+.32*w3.z));
+ C=mix(C,vec3(.062,.36,.33)*(.78+.36*nn+.27*lens*calm),shelf*.62);
  float sh=shade(vec3(vP.xy,.02+uRs.y),vec3(0.,0.,1.))*cloudy(vP);
 #ifdef RISE
  if(drown>0.){C=mix(C,field*vec3(.36,.62,.52)+vec3(.010,.045,.050),drown*.62);sh=mix(sh,cloudy(vP),min(1.,drown*3.));}
@@ -441,10 +526,77 @@ void main(){
  vec2 fr=max(uFrame.xy-q,q-uFrame.zw);float e=max(fr.x,fr.y),w=max(.42,px*.9);
  /* the sea of the old map: a pale wash, lines that follow the coast (further apart from afar), and drawings */
  if(om>0.){float fk=clamp(log2(px/.05)*.5,0.,1.6),f0=floor(fk),fs=3.4*exp2(-f0),fa=sq*fs,day=mix(1.,.45,uMix),nr=smoothstep(11.5,.5,d),la=1.-smoothstep(.5,1.25,abs(fract(fa)-.5)/max(es*fs,1e-4)),lb=1.-smoothstep(.5,1.25,abs(fract(fa*.5)-.5)/max(es*fs*.5,1e-4)),ln=mix(la,lb,smoothstep(.5,1.,fk-f0));
-  vec3 w=paper(q),a=mix(wash(q,nn),w*vec3(.86,1.,.95),nr*nr*.9);a=mix(a,INK*day,max(ln*nr*.46,drawn(q,px)*.80));c=mix(c,a,om);}
+  vec3 w=paper(q),a=mix(wash(q,nn),w*vec3(.76,1.03,1.18),nr*nr*.95);
+  a=chart(a,q,px,d,day,nn);
+  a=mix(a,INK*day,max(ln*nr*.51,drawn(q,px)*.88));c=mix(c,a,om);}
  c=mix(c,om>.5?INK*mix(1.,.45,uMix):vec3(1.)*mix(.95,.35,uMix),smoothstep(w,w*.6,abs(e))*.85);
  c=rim(c,q,px);
  o=vec4(out3(haze(c,vP)),1.);
+}`;
+/* Kelvin-like bow waves and a trail of bubbles. The strip starts beside
+   the bow, follows the heading and bends back towards the shipping lane. */
+export const WAKEV=`${HEAD}
+in vec3 position;in vec4 iS,iQ;uniform mat4 uVP;
+out vec3 vP;out vec2 vU;flat out vec3 vWake;
+void main(){
+ float span=iQ.y/iQ.x;
+ vU=vec2(mix(-.83,span,position.x*.5+.5),-position.y*(.70*span+.65));
+ vWake=vec3(span,iQ.z,iQ.w);
+ vec2 p=iS.xy+iQ.x*(-vU.x*iS.zw+vU.y*vec2(-iS.w,iS.z));
+ vP=vec3(p,uRs.y+.006);
+ gl_Position=uVP*vec4(vP,1.);
+ gl_Position.z-=.000001*gl_Position.w;
+}`;
+export const WAKEF=`${HEAD}
+in vec3 vP;in vec2 vU;flat in vec3 vWake;uniform sampler2D uWave;
+out vec4 o;
+void main(){
+ float x=vU.x,t=max(0.,x/vWake.x),y=abs(vU.y-vWake.y*x*t);
+ float width=fwidth(y)*.46,coarse=smoothstep(.04,.48,width);
+ float gain=vWake.z*(1.-smoothstep(.45,1.,t))*(1.-uYb.y)*(1.-out1(vP.xy));
+ float arm=.13+.235*(x+.83);
+ if(gain<.01||y>arm+.25+width)discard;
+ vec3 chop=textureLod(uWave,vP.xy*.32+vec2(.044,-.029)*uT,coarse*4.).rgb-.5;
+ float crest=1.-smoothstep(.02,.10+width,abs(y-arm+.17*chop.x));
+ float bow=crest*smoothstep(-.83,-.40,x)*(1.-.55*t);
+ float pulse=.68+.32*cos(14.*(x-.75*y)-uT*5.);
+ float wash=(1.-smoothstep(.02,.20+.085*x+width,y))*smoothstep(.55,1.1,x);
+ float a=gain*clamp((.55*bow+.66*wash*mix(pulse,.72,coarse))*(.96+1.25*chop.z),0.,.86);
+ vec3 colour=mix(vec3(.87,.99,.98),vec3(.39,.66,.77),uMix);
+ o=vec4(colour*a,a);
+}`;
+
+/* A dashed footprint marks the plan. A single gold ripple follows a
+   building rising on the ground, with no new animation timer. */
+export const SITEV=`#define TOWNS
+${HEAD}
+in vec3 position;in vec4 iS,iQ;uniform mat4 uVP;uniform float uNear,uStill;
+out vec2 vU;flat out vec3 vSite;
+void main(){
+ int town=int(iQ.y+.5);
+ vec3 sw=swell(iS.xy,town);vec2 lf=lift(iS.xy,sw.xy,town);
+ float age=uT-iQ.x,plan=iQ.z;
+ vec3 centre=vec3(sw.xy,iS.z+lf.x+uRs.y*step(iS.z,.05)+.041);
+ float radius=max(iS.w*(1.+uFar),uPx*length(centre-uEye)*8.);
+ float pulse=clamp(age/1.2,0.,1.);
+ float size=mix(.58+1.32*pulse,1.,plan);
+ vU=position.xy;vSite=vec3(pulse,plan,iQ.w);
+ gl_Position=uVP*vec4(centre+vec3(radius*size*vU,0.),1.);
+ gl_Position.z-=2.*uNear*mix(.10,.62,uFar)/gl_Position.w;
+ if(lf.y<.5||(plan<.5&&(age<0.||age>=1.2||uStill>.5)))gl_Position=vec4(2.,2.,2.,1.);
+}`;
+export const SITEF=`${HEAD}
+in vec2 vU;flat in vec3 vSite;out vec4 o;
+void main(){
+ float d=length(vU),w=clamp(fwidth(d),.015,.15);
+ float key=1.-smoothstep(.03,.10+w,abs(d-.80));
+ float line=1.-smoothstep(.014,.028+w,abs(d-.80));
+ float glow=1.-smoothstep(.08,.38,abs(d-.67));
+ float tick=step(.24,fract(atan(vU.y,vU.x+.00001)*1.27324+vSite.z));
+ float light=mix(1.-smoothstep(.20,1.,vSite.x),.90,vSite.y);
+ float alpha=light*max(.20*glow,key*mix(1.,tick,vSite.y));
+ vec3 accent=mix(vec3(1.,.78,.26),vec3(.41,.96,1.),vSite.y);
+ o=vec4(mix(vec3(.017,.108,.13),accent,line)*alpha,alpha);
 }`;
 /* streets and yards under the houses, railways, roads */
 export const PLOTV=`#define TOWNS
@@ -466,7 +618,35 @@ void main(){
  /* gardens behind the houses, paved courts in the inner town, gravel and concrete at the works */
  vec3 lawn=mix(vec3(.130,.255,.055),vec3(.205,.320,.085),clamp(t.b*1.3-.15,0.,1.)),court=mix(vec3(.415,.345,.255),lawn,smoothstep(.52,.64,t.b)*.7),plant=mix(vec3(.385,.350,.285),vec3(.455,.375,.255),t.b),yard=zone<.5?mix(cob*1.15,pave,step(.5,fract(floor(vU.x*9.)*.5+floor(vU.y*9.)*.5))*.35):mix(mix(lawn,court,inner),plant,work);
  yard*=.86+.28*t2.b;street*=.92+.16*t2.b;float s=smoothstep(e-px,e+px,m);vec3 C=mix(yard,street,s),N=vec3(0.,0.,1.);
- if(age>1.5){C=mix(C,pave,(smoothstep(e-.075-px,e-.075+px,m)-s)*.9*(1.-fr));if(age>2.5){float a=q.x>q.y?vU.y:vU.x,l=smoothstep(.985-px,.985+px,m)*step(.5,fract(a*4.5));C=mix(C,vec3(.72),l*s*.7*smoothstep(.05,.015,px));}}
+ float along=min(q.x,q.y),clear=1.-smoothstep(.018,.056,px);
+ if(age>1.5){
+  float kerb=smoothstep(e-.075-px,e-.075+px,m)-s;
+  C=mix(C,pave,kerb*.9*(1.-fr));
+  if(age>2.5){
+   float lane=smoothstep(.985-px,.985+px,m)*step(.5,fract(along*4.5))*(1.-smoothstep(.65,.69,along));
+   C=mix(C,vec3(.72),lane*s*.7*clear);
+  }
+  if(uQuality>.5&&clear>0.){
+   float bevel=1.-smoothstep(.004,.012+px,abs(m-e));
+   float joints=1.-smoothstep(.015,.09+px*10.,abs(fract(along*13.)-.5));
+   C*=1.+clear*(bevel*(m>e?-.44:.26)-.20*joints*kerb);
+   // Leave the corners clear. A pair of neighbouring quarters forms a
+   // complete crossing, each covering its half of the carriageway.
+   if(age>3.5&&zone<3.5){
+    float width=1.-smoothstep(.034,.042+px,abs(along-.712));
+    float bars=1.-smoothstep(.18,.28+px*13.,abs(fract((1.-m)*16.)-.5));
+    C=mix(C,vec3(.77,.78,.70),width*bars*s*.90*clear);
+   }
+  }
+ }
+ if(uQuality>.5&&age>.5&&age<2.5&&clear>0.){
+  // Stagger the joints of the cobbles and darken the mortar.
+  vec2 st=vec2(along*13.,m*20.);
+  st.x+=mod(floor(st.y),2.)*.5;
+  vec2 edge=abs(fract(st)-.5);
+  float joint=smoothstep(.39,.46+px*10.,max(edge.x,edge.y));
+  C*=1.+s*clear*(.25*(hash(floor(st)+seed)-.5)-.28*joint);
+ }
  /* trees and hedges of the gardens */
  float hd=min(q.x,q.y),leaf=max(smoothstep(.50,.58,t.b+(cr.r-.5)*.34+old*.05),smoothstep(.085+px*.5,.045,hd-(cr.r-.45)*.07)*(1.-old)*step(1.5,zone))*(garden+.35*inner*step(.5,zone))*(1.-smoothstep(e-.10-px,e-.04,m));
  float wd=0.,pk=length(fwidth(vP.xy))*.7;if(uYa.z>0.&&leaf>0.){wd=mix(.62+.5*(t2.b-.5),twigs(cr,pk*3.7),smoothstep(.040,.014,pk)*(1.-fr));leaf*=1.-uYa.z*(1.-mix(.16,.95,wd)*smoothstep(.10,.45,cr.r+.10));}

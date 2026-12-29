@@ -160,6 +160,7 @@ With the same dependencies installed, rebuild the affected source using its comm
 npx esbuild src/cad.js --bundle --format=esm --minify --target=es2020 --outfile=assets/js/cad.js
 npx esbuild src/apart.js --bundle --format=esm --minify --target=es2020 --outfile=assets/js/apart.js
 npx esbuild src/world/index.js --bundle --format=esm --minify --target=es2020 --define:DEBUG=false --outfile=assets/js/game/world.js
+node tools/game/world-links.mjs --write
 ```
 
 ## Process bench
@@ -228,6 +229,12 @@ Rule for every tool: equations and data come from a source that is named on the 
 - `assets/js/charts.js`: the three charts. Each loads its file when its tab is first opened: `assets/data/co2-plasma.json` (1,329 results), `co2-methanol.json` (771 results with the thermodynamic limit) and `west-denmark-2025.json` (8,760 hours). The same data as CSV files, and the tables under the charts, are written into the page. Under the first two charts a visitor can type a result of their own (`own` in `scatter`): it is drawn as a diamond among the published results, the page counts how many of the results in view are higher, and the result is kept in the address of the page. Nothing of it is sent anywhere. `assets/js/methanol-limit.js`: the highest yield of methanol at equilibrium for any temperature, pressure and gas mixture, from the NASA polynomials that `co2-methanol.json` holds under `thermo` (the lines of the chart come from the same polynomials). No page code. `src/bench/measured.js`: measured curves and published values that the process bench shows next to its models. Sources, licences and changes: `assets/data/LICENSES.md`.
 
 ## The game
+Open [Mill to Molecule](game.html) for a regular game. During real-time play press **B** or choose **Town planner** on the map. Rank towns by delay, construction cost or emissions, order work, invite towns and check on crews. **More ways to play** on the opening screen holds the other modes.
+
+[Power the coast](game.html#campaign) is a separate, single-session campaign. Build offshore wind or solar power, then choose between electrifying heat and transport and supplying ships with ammonia. A forecast includes pending orders. Only completed work counts at the deadlines. The dates, targets and rewards are game rules. Leaving the campaign discards its progress and preserves the regular save.
+
+The interface lives in `launch.js`, `dispatch.js` and `campaign-view.js`. The campaign rules live in `campaign.js`. The three languages share the 3D world from `src/world`. Browsers without WebGL use the interactive chart in `flat.js`. Rebuild the language entry points with the world bundle as shown above.
+
 `game.html` runs in the browser alone. All rules are in `assets/js/game/`, without page code, so that Node plays the same game:
 - `data.js`: the numbers (people, needs, greenhouse gases, prices, plants, farms, the 13 areas, wind, sun, use and price of power of 2025 every three hours). Every number has a source on the page.
 - `engine.js`: `start()`, `step(state, plan)` for one decade, `result(state)`. It counts the energy, the money and all greenhouse gases of a decade, and the warming they would cause if the whole world lived that way. There is no chance in it: the same plans give the same game.

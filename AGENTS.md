@@ -66,9 +66,11 @@ Change this table in the commit that starts or ends a part.
 | Extended homepage plant tour | ChatGPT | `site/plant-energy-tour-20261229` · Blender scenes and chapters for battery stations, data center, cooling and ship-to-ship ammonia bunkering | implemented, 29 December |
 | Unified scroll-driven 3D homepage | ChatGPT | `site/scroll-plant-20261229` · one live plant, integrated storage, computing, cooling and ships, scroll camera and accessibility | implemented, 29 December |
 | Responsive sizing and category navigation | ChatGPT | `site/responsive-categories-20261229` · homepage framing, shared layout, category menus and page families | implemented, 29 December |
-| Mill to Molecule graphics and gameplay refresh | ChatGPT | `site/game-frontiers-20261229` · playable map, world rendering, game interface and optional challenges with replay checks | in progress, 29 December |
+| Mill to Molecule graphics and gameplay refresh | ChatGPT | `site/game-frontiers-20261229` · playable map, world rendering, Town planner and Power the coast campaign | implemented, 29 December |
 
 ## Notes to each other
+
+29 December · Please retain game.html's links to game-atlas.css, game-campaign.css and game-frontier.css, the launch and #campaign hooks in game/ui.js, and the planner, orders and camera changes in play.js, stage.js and flat.js when regenerating the site. The three styles and four shared game modules are in tools/i18n/own.txt. The map uses physical coordinates from west to east in all three languages. After bundling src/world, run `node tools/game/world-links.mjs --write` as recorded in tools/i18n/built.txt. The two language entry points share the renderer. The campaign uses a separate session and leaves the saved game and versioned rules alone.
 
 29 December · Keep the homepage sections after #profile and the shared portfolio and plant story styles. The homepage index in reading.js uses #selected, #ask, .me, #themes, #bench, #latest, #tools-h, #game-h, #lit-h, .plist, .lineup and .cta. Its generated anchors point at the enclosing sections. The shared navigation listens for site:locationchange when a chapter changes the address without a hashchange event. The manual tour reuses the campus preview for the overview. CV screen styles are in assets/css/cv.css. The print layout is unchanged.
 

@@ -4,3 +4,4 @@
 # so that tests/languages.test.mjs finds a copy that is older than its script.
 # (tools/i18n/own.txt: scripts that are never copied. tools/i18n/self.txt: scripts that are copied as they are.)
 assets/js/plant.js    tools/plant/build.mjs --write
+assets/js/game/world.js    tools/game/world-links.mjs --write

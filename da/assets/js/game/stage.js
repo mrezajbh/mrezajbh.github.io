@@ -17,13 +17,13 @@ export function createStage(root,o){
   const box=(i,m)=>{const[w,h,u,v]=wide[i];return m===LOW?[-w/2,0,w/2,h]:m===UP?[-w/2,-h,w/2,0]:[-u/2,-v,u/2,0]};
   const stand=(api,i)=>{const l=how[i]===LOW,[x,y]=xy[i]=api.town(i,l);tag[i].style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px) translate(-50%,${l?0:-100}%)`};
   function follow(api){
-    for(let i=0;i<A;i++)stand(api,i);const t=performance.now();if(t-seen<180&&!o.calm())return;seen=t;if(!wide||!wide[0][0])measure();
+    for(let i=0;i<A;i++)stand(api,i);const t=performance.now();if(!api.flat&&t-seen<180&&!o.calm())return;seen=t;if(!wide||!wide[0][0])measure();
     const W=root.clientWidth,H=root.clientHeight,put=[],signs=new Map,rank=i=>i===sel?2:wide[i][3]?1:0;
     const at=(i,m,more=0)=>{const l=m===LOW,[x,y,ok]=l===(how[i]===LOW)?xy[i]:api.town(i,l),r=box(i,m);return ok&&x>=pads.l-10&&x<=W-pads.r+10&&y+r[m===BARE?3:1]>=pads.t-4&&y+r[m===BARE?1:3]<=H-pads.b+4?[x+r[0]-3-more,y+r[1]-2-more,x+r[2]+3+more,y+r[3]+2+more]:null};
     for(let i=0;i<A;i++)if(wide[i][3]){const b=at(i,BARE);b&&signs.set(i,b)}
     for(const i of order.slice().sort((a,b)=>rank(b)-rank(a))){
-      const own=signs.get(i);signs.delete(i);const free=b=>b&&!put.some(p=>meet(b,p))&&![...signs.values()].some(p=>meet(b,p));
-      const m=free(at(i,UP,how[i]===LOW?5:0))?UP:free(at(i,LOW))?LOW:own?BARE:CUT;if(m!==CUT)put.push(at(i,m));
+      const own=signs.get(i);signs.delete(i);const fits=b=>b&&!put.some(p=>meet(b,p)),free=b=>fits(b)&&(api.flat&&i===sel||![...signs.values()].some(p=>meet(b,p)));
+      const m=free(at(i,UP,how[i]===LOW?5:0))?UP:free(at(i,LOW))?LOW:(api.flat?fits(own):own)?BARE:CUT;if(m!==CUT)put.push(at(i,m));
       if(m!==how[i]){how[i]=m;tag[i].classList.toggle("cut",m===CUT);tag[i].classList.toggle("bare",m===BARE);stand(api,i)}
     }
   }
@@ -57,7 +57,7 @@ export function createStage(root,o){
     show:(x,sec=.9)=>draw(x,o.calm()||lazy?0:sec),
     // the game by the clock: what stands today (b), and beside it as light copies what is ordered (x)
     // (more: how many models of a kind stand in a town at least, now and with what is ordered)
-    today(b,x,t,sec=.9,more=[],town){now={s:b,t,R:b.last,town};shown=null;if(!map)return;if(map.flat)map.show(now);else map.set(look(b,t,b.last,more[0],town),o.calm()||lazy?0:sec,false,x&&look({...x,clock:b.clock},t,x.last,more[1],town))},
+    today(b,x,t,sec=.9,more=[],town){now={s:b,t,R:b.last,town,orders:x};shown=null;if(!map)return;if(map.flat)map.show(now);else map.set(look(b,t,b.last,more[0],town),o.calm()||lazy?0:sec,false,x&&look({...x,clock:b.clock},t,x.last,more[1],town))},
     select(i){sel=i;if(map)map.select(i);tag.forEach((b,a)=>b.classList.toggle("on",a===i));if(i>=0){place=[i,1];map&&map.visit(i,1)}},
     // the towns of a list fill the free part of the map; mark: a town is chosen, and the map stays where it is; near: a town from nearby, which stays the chosen one
     frame(l,now=false){place=[null,l];if(map){stay(now)}},mark(i){sel=i;if(map)point(i);tag.forEach((b,a)=>b.classList.toggle("on",a===i))},near(i,k){place=[i,k];if(map)map.visit(i,k)},
@@ -67,7 +67,7 @@ export function createStage(root,o){
     // into the streets of a town, where its people and the persons of the game are (3D map only). slow: how fast the camera flies
     lookAt(x,y,d){place=["at",x,y,d];if(map&&!map.flat)map.look(x,y,d)},
     street(i,slow){sel=-1;place=["st",i];tag.forEach(b=>b.classList.remove("on"));if(map&&!map.flat){map.select(-1);map.street(i);if(slow)map.glide(slow)}},
-    pad(p,soft){if(soft&&map&&map.strayed)return;pads={...pads,...p};if(map){map.pad(room());if(!(map.strayed&&place&&(place[0]==="st"||place[0]==="at")))stay(false)}},
+    pad(p,soft){if(soft&&map&&map.strayed)return;wide=null;pads={...pads,...p};if(map){map.pad(room());if(!(map.strayed&&place&&(place[0]==="st"||place[0]==="at")))stay(false)}},
     // one picture of the whole country, w by h pixels, for the postcard; null where only the still map can be drawn. The view of the player comes back in the same moment
     async photo(w,h,dark){
       const m=await live();if(!m||m.flat)return null;const c=document.createElement("canvas"),css=canvas.style.cssText,goal={...m.goal},cur={...m.cur},mark=m.U.uSel.value;c.width=w;c.height=h;
@@ -92,4 +92,4 @@ export function createStage(root,o){
     names(L){state=L;tag.forEach((b,i)=>{const x=L[i]||{};b.classList.toggle("stop",!!x.stop);b.classList.toggle("lv-far",!!x.out);b.setAttribute("aria-label",$Z($D(x.say)||$D(AREA[i])));b.title=$Z($D(x.say)||$D(AREA[i]));b.setAttribute("aria-pressed",i===sel)})},
     rise(L){if(o.calm())return;tag.forEach((b,i)=>{const d=L[i];if(!d)return;const e=document.createElement("span");e.className="g-up"+(d<0?" dn":"");e.textContent=$Z(`${(d>0?"+":"−")+(Math.abs(d))} år`);b.append($Z($D(e)));setTimeout(()=>e.remove(),2300)})}};
 }
-/* made by a program from /assets/js/game/stage.js, sha256 0bf309fffee977db */
+/* made by a program from /assets/js/game/stage.js, sha256 1efe2915c519edcc */

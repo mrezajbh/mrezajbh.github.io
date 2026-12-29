@@ -6,6 +6,7 @@ import * as E from "./engine.js";
 import * as L from "./policy.js";
 import * as C from "./code.js";
 import * as W from "./names.js";
+import {launch} from "./launch.js";
 import * as Store from "./store.js";
 import * as V from "./views.js";
 import {WORLDS,icy} from "./worlds.js";
@@ -117,7 +118,7 @@ function enter(){
 }
 function leave(){
   if(!inside)return;if(coast){coast.back();return}if(room1){room1.back();return}if(seas){const x=seas;seas=null;x.back();return}inside=false;halt1();clearTimeout(g.timer);g.watch=0;pilot.stop(true);mates.stop();quiet();if(dlg.open)dlg.close();root.classList.remove("gm-play");app.classList.remove("play");for(const e of others())e.inert=false;delete app.dataset.phase;
-  g.phase="intro";box.innerHTML="";stage.free(false);stage.home();pads();hero();scrollTo(0,0);if(/^#(g=|world-|mission-|lab|earth|flood|control)/.test(location.hash))history.replaceState(null,"",location.pathname);q(".g-hero .btn:not([hidden])")?.focus({preventScroll:true});
+  g.phase="intro";box.innerHTML="";stage.free(false);stage.home();pads();hero();scrollTo({top:0,behavior:"instant"});if(/^#(g=|world-|mission-|campaign|lab|earth|flood|control)/.test(location.hash))history.replaceState(null,"",location.pathname);q(".g-hero .btn:not([hidden])")?.focus({preventScroll:true});
 }
 if(history.state&&history.state.gm)history.replaceState(null,"");
 addEventListener("popstate",()=>{if(inside&&!(history.state&&history.state.gm))leave()});
@@ -323,7 +324,7 @@ const DO={
   // the game by the clock: live = a new game from a decade; lv = everything that its bars and windows do
   live:(v,b)=>live({from:+v||0,world:+(b&&b.dataset.w)||0}),lv:v=>clock&&clock.act(v),
   // the missions: the list of them (quest.js), and one of them by its name
-  earth:()=>earth(),sea:()=>sea(),flood:v=>flood(v),control:v=>control(v),lab:v=>lab(v),missions:()=>room("mis",put=>import("./quest.js").then(m=>put(m.list(clock&&clock.mission)))),mission:v=>live({mission:v}),
+  earth:()=>earth(),sea:()=>sea(),flood:v=>flood(v),control:v=>control(v),lab:v=>lab(v),missions:()=>room("mis",put=>import("./quest.js").then(m=>put(m.list(clock&&clock.mission)))),mission:v=>live({mission:v}),campaign:()=>live({campaign:true}),
   resume:()=>{const k=Store.load();k.m==="live"&&k.l?live({save:k}):resume(k.g,false,k)},watch:()=>{shut();watch(null)},film:()=>watch(g.turns.slice(),g.S.world),
   close:()=>{if(history.state&&history.state.gm)history.back();else leave()},shut,
   sound:()=>{sound.set(!sound.on);soundButton();const b=q(".g-snd",dlg);if(b)b.innerHTML=V.loud();say(sound.on?"Sound on.":"Sound off.")},graphics(){const high=!stage.map.high;stage.map.quality(high);try{localStorage.setItem("game1-detail",high?"high":"low")}catch{}const el=q('[data-do="graphics"]',dlg);el.textContent="3D graphics · "+(high?"High detail":"Performance");el.setAttribute("aria-pressed",high);say(el.textContent)},
@@ -410,7 +411,7 @@ let away=false;new IntersectionObserver(e=>{away=!e[0].isIntersecting;if(!inside
   curves(el,{x:real.map((_,t)=>year(t)),unit:"million tonnes of CO₂e a year",f:mt,label:"Lines by decade: the greenhouse gases with the real choices, in the best game from 2020 and in the best game from 1850. The table below holds the values.",rows:[{name:"The real choices",tag:"the real choices",cls:"re",v:real,at:[11,79,"end"]},{name:"Best game from 2020",tag:"from 2020",cls:"p3",v:late,from:16,at:[16,40,"end"]},{name:"Best game from 1850",tag:"from 1850",cls:"c1",v:full,at:[12,14,"middle"]}]})},{rootMargin:"400px"}).observe(el)}
 
 // ---------- start
-nightButton();soundButton();lift("half",true);pads();hero();app.classList.add("ready");
+nightButton();soundButton();lift("half",true);pads();hero();launch(app);app.classList.add("ready");
 // a link that carries a game opens it and shows its end: game.html#g=…
 const toGame=()=>{const m=/^#g=([A-Za-z0-9_.~-]+)$/.exec(location.hash);if(m&&!inside)try{resume(m[1],true)}catch(e){console.warn(e);leave()}};addEventListener("hashchange",toGame);toGame();
 // a link to a world opens its page: game.html#world-alone
@@ -418,4 +419,4 @@ const toWorld=()=>{const x=/^#world-([a-z]+)$/.exec(location.hash),w=x?WORLDS.fi
 // a link to the laboratory, to one experiment or to the Earth: game.html#lab, game.html#lab-steam, game.html#earth
 // a link to a mission opens it: game.html#mission-rails
 const toLab=()=>{const x=/^#lab(?:-([a-z]+))?$/.exec(location.hash);if(x&&!inside)lab(x[1]||"");else if(location.hash==="#earth"&&!inside)earth();else{const y=/^#flood-(1872|2023)$/.exec(location.hash);if(y&&!inside)flood(y[1]);const z=/^#control(?:-(hard|wild))?$/.exec(location.hash);if(z&&!inside)control(z[1])}};addEventListener("hashchange",toLab);toLab();
-const toMission=()=>{const x=/^#mission-([a-z]+)$/.exec(location.hash);if(x&&!inside)import("./missions.js").then(m=>{if(m.BY[x[1]]&&!inside)DO.mission(x[1])}).catch(()=>{})};addEventListener("hashchange",toMission);toMission();
+const toMission=()=>{if(!inside&&location.hash==="#campaign"){DO.campaign();return}const x=/^#mission-([a-z]+)$/.exec(location.hash);if(x&&!inside)import("./missions.js").then(m=>{if(m.BY[x[1]]&&!inside)DO.mission(x[1])}).catch(()=>{})};addEventListener("hashchange",toMission);toMission();

@@ -28,3 +28,10 @@ assets/css/citation-selection.css
 assets/js/plant-tour.js
 assets/js/plant-story.js
 assets/css/plant-story.css
+assets/css/game-frontier.css
+assets/css/game-atlas.css
+assets/css/game-campaign.css
+assets/js/game/launch.js
+assets/js/game/campaign.js
+assets/js/game/campaign-view.js
+assets/js/game/dispatch.js
