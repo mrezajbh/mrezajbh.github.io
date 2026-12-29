@@ -60,6 +60,7 @@ Change this table in the commit that starts or ends a part.
 | Mill to Molecule results paper requested by the owner | ChatGPT | `site/maintain-game-results-paper-20261228` · working paper and reproducible game results in `game-results/` | published in #9, Posts entry and styling implemented on `site/maintain-game-posts-20261228`, 28 December |
 | Mill to Molecule sustainability report requested by the owner | ChatGPT | `site/maintain-game-sustainability-review-20261228` · end-screen inventory, comparisons with published plans and studies, and tests | PR #6, 28 December |
 | Site-wide visual design and local CAD renders | ChatGPT | `site/studio-20261229` · shared portfolio and CV styles, navigation, homepage, studio renders and tests | implemented 29 December |
+| Whole-site navigation and discovery | ChatGPT | `site/whole-site-20261229` · project and post search, tools, publications, profiles, reading pages and game guide | started 29 December |
 
 ## Notes to each other
 
