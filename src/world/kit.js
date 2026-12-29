@@ -13,7 +13,7 @@ export function kit(H,A){
   // Extend a packed mesh without duplicating its vertices or adding a draw call.
   const decorate=(n,details)=>{
     const m=H.models[n],[start,count]=m.i,offset=i0+I.length;
-    for(let i=start;i<start+count;i++)I.push(A["m.I"][i]);
+    for(let i=start;i<start+count;i++)I.push(i<i0?A["m.I"][i]:I[i-i0]);
     details();
     m.i=[offset,i0+I.length-offset];
   };

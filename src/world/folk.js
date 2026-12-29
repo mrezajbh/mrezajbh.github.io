@@ -7,6 +7,9 @@ import {marketPeople} from "./streets.js";
 // without a renderer so the routes can be checked against the packed map.
 export const STAND=0,WALK=1,WORK=2,CHEER=3,DIG=4,WAVE=5,RIDE=6,CYCLE=7,SERVE=8;
 const clamp=(x,a,b)=>x<a?a:x>b?b:x;
+// PLOTV draws the quarter .022 above its base. Leave just enough room
+// for the depth bias. People walking on the pavement clear the kerb.
+const PAVEMENT=.023;
 
 // ---------- things made of a few boxes (kit.js)
 export function figures({box,quad,make}){
@@ -54,9 +57,11 @@ export function walkers(tw,v,i,small,t=0,dry=()=>true,dryWay=()=>true){
   for(let j=0;j<most;j++){
     const h=home[Math.floor(rand(i*97+j,11)*home.length)],a=h.q[Math.floor(rand(i*97+j,12)*4)],field=rand(i*97+j,13)<(v.age<2?.42:v.age<4?.18:.07)&&sites.length;let w=null,end=null;
     if(field){end=sites[Math.floor(rand(i*97+j,14)*sites.length)];let bd=1e9;for(const q of T.all){const d=Math.hypot(q.x-end[0],q.y-end[1]);if(d<bd){bd=d;w=q}}if(!w||!dryWay([w.x,w.y],end))continue}else w=work[Math.floor(rand(i*97+j,15)*work.length)].q[Math.floor(rand(i*97+j,16)*4)];
-    const R=route(a,w);if(!R||R.length+(end?1:0)<2)continue;const side=(rand(i*97+j,17)<.5?-1:1)*(.30+.08*rand(i*97+j,37)),p=R.map((q,k)=>{const e=R[Math.min(R.length-1,k+1)],b=R[Math.max(0,k-1)],l=Math.hypot(e.x-b.x,e.y-b.y)||1;return[q.x-(e.y-b.y)/l*side,q.y+(e.x-b.x)/l*side,q.z]});if(end)p.push([end[0]+(rand(j,18)-.5)*1.2,end[1]+(rand(j,19)-.5)*1.2,end[2]]);
+    const R=route(a,w);if(!R||R.length+(end?1:0)<2)continue;const side=(rand(i*97+j,17)<.5?-1:1)*(.361+.03*rand(i*97+j,37)),p=R.map((q,k)=>{const e=R[Math.min(R.length-1,k+1)],b=R[Math.max(0,k-1)],l=Math.hypot(e.x-b.x,e.y-b.y)||1;return[q.x-(e.y-b.y)/l*side,q.y+(e.x-b.x)/l*side,q.z]});if(end)p.push([end[0]+(rand(j,18)-.5)*1.2,end[1]+(rand(j,19)-.5)*1.2,end[2]]);
     const L=[0];for(let k=1;k<p.length;k++)L.push(L[k-1]+Math.hypot(p[k][0]-p[k-1][0],p[k][1]-p[k-1][1]));const len=L[L.length-1];
-    const m=field&&t<5?"farmer":WHO[time(t)][Math.floor(rand(j,20)*6)];out.push({m,p,L,len,v:.46+.24*rand(j,21),rest:3+7*rand(j,22),s:0,phase:rand(i*97+j,23)*(2*len/.6+16),c:C[Math.floor(rand(j,24)*C.length)],k:(/girl|boy/.test(m)?.68:.95)+.12*rand(j,25)});
+    const m=field&&t<5?"farmer":WHO[time(t)][Math.floor(rand(j,20)*6)];
+    const speed=.149+.083*rand(j,21),rest=3+7*rand(j,22);
+    out.push({m,p,L,len,v:speed,rest,s:0,phase:rand(i*97+j,23)*(2*len/speed+2*rest),c:C[Math.floor(rand(j,24)*C.length)],k:(/girl|boy/.test(m)?.68:.95)+.12*rand(j,25)});
   }
   // some stand on the pavement near a corner and talk
   const ca=Math.cos(tw.a/1000),sa=Math.sin(tw.a/1000);
@@ -73,7 +78,7 @@ export function walkers(tw,v,i,small,t=0,dry=()=>true,dryWay=()=>true){
     }
   }
   if(T.all.length)for(let j=0;j<(small?7:12);j++){const q=T.all[Math.floor(rand(i*53+j,31)*T.all.length)],e=rand(i*53+j,32)<.5?-1:1,f=rand(i*53+j,38)<.5?-1:1,turned=rand(i*53+j,39)<.5,at=l=>{const u=turned?f*l:e*.345,v=turned?e*.345:f*l;return[q.x+u*ca-v*sa,q.y+u*sa+v*ca]},A=at(.62),B=at(1.10);if(!dry(...A)||!dry(...B))continue;
-    const a=Math.atan2(B[1]-A[1],B[0]-A[0]);for(const s of[1,-1]){const p=s>0?A:B;out.push({m:WHO[time(t)][Math.floor(rand(j*2+(s>0?1:0),33)*5)],at:[p[0],p[1],q.z+.05,a+(s>0?0:Math.PI)],phase:9*rand(j*2+(s>0?1:0),34),c:C[Math.floor(rand(j*2+(s>0?1:0),35)*C.length)],k:.95+.12*rand(j,36)})}}
+    const a=Math.atan2(B[1]-A[1],B[0]-A[0]);for(const s of[1,-1]){const p=s>0?A:B;out.push({m:WHO[time(t)][Math.floor(rand(j*2+(s>0?1:0),33)*5)],at:[p[0],p[1],q.z+PAVEMENT,a+(s>0?0:Math.PI)],phase:9*rand(j*2+(s>0?1:0),34),c:C[Math.floor(rand(j*2+(s>0?1:0),35)*C.length)],k:.95+.12*rand(j,36)})}}
   // Two blocks sharing a street corner need not have the same elevation.
   // Keep the feet on the actual pavement and ease onto raised foundation
   // edges before the crossing, particularly on the hills of Bornholm.
@@ -119,7 +124,7 @@ export function placeOf(w,T){
   const walk=w.len/w.v,cycle=2*walk+2*w.rest;let t=(T+w.phase)%cycle,d,back=false;if(t<w.rest)return null;t-=w.rest;if(t<walk)d=t*w.v;else{t-=walk;if(t<w.rest)return null;t-=w.rest;d=w.len-t*w.v;back=true}
   const L=w.L;let a=0;while(a<L.length-2&&L[a+1]<d)a++;const p=w.p[a],q=w.p[a+1],l=L[a+1]-L[a]||1,f=clamp((d-L[a])/l,0,1);
   let dx=q[0]-p[0],dy=q[1]-p[1],x=p[0]+dx*f,y=p[1]+dy*f;
-  const z=p[2]+(q[2]-p[2])*f+.05;
+  const z=p[2]+(q[2]-p[2])*f+PAVEMENT;
   // Follow a short quadratic arc at a junction instead of snapping through
   // a right angle. The tangent also steers the body as it leaves the kerb.
   const j=f<.5?a:a+1;

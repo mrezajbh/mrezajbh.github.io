@@ -24,7 +24,27 @@ void main(){
 }`;
 
 export const SURFACE=`
-uniform sampler2D uSurface;
+uniform sampler2D uSurface,uColour,uRelief;
+uniform float uScans;
+// 4x4 atlas. Gradients are taken before wrapping, clamped within the
+// repeated border as the surface shrinks towards a grazing angle.
+vec3 swatch(int tile,vec2 uv,out vec3 surface){
+ if(uScans<.5){surface=vec3(.5,.5,.75);return vec3(.5);}
+ vec2 grid=vec2(tile%4,tile/4);
+ vec2 d=vec2(.234375,-.234375);
+ vec2 texel=grid*.25+.0078125+vec2(0.,.234375)+d*fract(uv);
+ vec2 a=dFdx(uv)*d,b=dFdy(uv)*d;
+ float w=min(1.,.006*inversesqrt(max(1.e-16,max(dot(a,a),dot(b,b)))));
+ surface=textureGrad(uRelief,texel,a*w,b*w).rgb;
+ return textureGrad(uColour,texel,a*w,b*w).rgb;
+}
+vec3 unpackRelief(vec3 p,vec2 uv,vec3 N,vec2 normal){
+ vec3 x=cross(dFdy(p),N),y=cross(N,dFdx(p));
+ vec2 a=dFdx(uv),b=dFdy(uv);
+ vec3 T=x*a.x+y*b.x,B=x*a.y+y*b.y;
+ float w=inversesqrt(max(1.e-21,max(dot(T,T),dot(B,B))));
+ return w*(T*(normal.x*2.-1.)+B*(normal.y*2.-1.));
+}
 // Derive the frame from world-space position and the original, unposed
 // coordinates so grain follows the timber, skin or cloth as it moves.
 vec4 grainMap(vec3 p,vec3 local,vec3 N,out vec3 bump){

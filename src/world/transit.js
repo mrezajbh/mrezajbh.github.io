@@ -19,14 +19,14 @@ export function trafficModels({make,box,tube,rod,face}){
   const wheel=(x,r,span)=>{
     for(const d of [-1,1]){
       const y=d*span;
-      tube(1,[x,y-.008,r],r,r,.016,black,{n:10});
-      tube(1,[x,y+d*.009-.0015,r],r*.55,r*.55,.003,steel,{n:7});
+      tube(1,[x,y-.008,r],r,r,.016,black,{n:10,k:25});
+      tube(1,[x,y+d*.009-.0015,r],r*.55,r*.55,.003,steel,{n:7,k:26});
     }
   };
   const lights=(x,z)=>{
     for(const d of [-1,1]){
       end(x,d*.032,.018,z,.009,47,13);
-      end(-x,d*.032,.019,z,.011,red);
+      end(-x,d*.032,.019,z,.011,red,31);
     }
     end(-x,0,.026,z-.006,.008,white);
   };
@@ -68,7 +68,7 @@ export function trafficModels({make,box,tube,rod,face}){
     lights(.201,.047);
     box(-.198,.083,-.051,.051,.056,.066,steel);
     if(kind==="tankTruck"){
-      tube(0,[-.174,0,.11],.047,.047,.232,white,{n:14,cap:-1});
+      tube(0,[-.174,0,.11],.047,.047,.232,white,{n:14,k:26,cap:-1});
       for(const d of [-1,1]){
         const x=d<0?-.174:.058;
         rod([x,0,.11],[x+d*.018,0,.11],.047,white,14,.033);
@@ -81,13 +81,13 @@ export function trafficModels({make,box,tube,rod,face}){
       box(-.173,.063,-.010,.010,.155,.16,steel);
     }else if(kind==="towerTruck"){
       // A section of a wind tower with an open centre, resting on two chocks.
-      tube(0,[-.197,0,.112],.046,.042,.28,white,{n:14,cap:-1});
+      tube(0,[-.197,0,.112],.046,.042,.28,white,{n:14,k:23,cap:-1});
       for(const x of [-.153,.038]){
         box(x-.011,x+.011,-.052,.052,.065,.09,amber);
         tube(0,[x-.005,0,.112],.047,.047,.01,29,{n:14,cap:-1});
       }
     }else{
-      box(-.198,.081,-.051,.051,.066,.160,49,0,.001);
+      box(-.198,.081,-.051,.051,.066,.160,49,23,.001);
       for(const d of [-1,1]){
         for(let x=-.187;x<.08;x+=.026)
           rod([x,.051*d,.067],[x,.051*d,.157],.002,25,4);

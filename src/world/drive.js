@@ -3,6 +3,8 @@
 // They are drawings of the game: no real makes, and no vehicle stands for a counted number.
 import {rand} from "./town.js";
 import {trafficModels,bodyOf} from "./transit.js";
+import {coachwork} from "./coachwork.js";
+export {streetBody,wheelPhase} from "./coachwork.js";
 const PITCH=3.05,LANE=.145,CUT=.37,RUN=PITCH-2*CUT,clamp=(x,a,b)=>x<a?a:x>b?b:x;
 // how large a vehicle is drawn, its length in the street, its speed
 export const FLEET={cart:[2.5,1.12,.46],oldcar:[2.9,.62,1.02],car:[2.8,.64,1.08],lorry:[2.55,1.04,.98],bus:[2.7,1.12,.98],bike:[1,.36,.80],bikeb:[1,.36,.78],boxbike:[1,.50,.74]};
@@ -11,16 +13,17 @@ export const FLEET={cart:[2.5,1.12,.46],oldcar:[2.9,.62,1.02],car:[2.8,.64,1.08]
 export function vehicles(kit){
   const {make,box,round,tube,rod,hue}=kit;
   trafficModels(kit);
+  coachwork(kit);
   const DARK=34,BAY=46,GLASS=32,LAMP=47,STEEL=11,PLANK=3,RED=27,RUBBER=hue("#2b2d31"),CREAM=hue("#f3ead6"),WICKER=hue("#c79a5b"),GREEN=hue("#5fd08a");
-  const wheel=(x,y,z,r,w,hub=STEEL)=>{tube(1,[x,y-w,z],r,r,2*w,RUBBER,{n:12});const o=y<0?-1:1;tube(1,[x,y+o*w-(o<0?.003:0),z],r*.58,r*.58,.003,hub,{n:8})};
+  const wheel=(x,y,z,r,w,hub=STEEL)=>{tube(1,[x,y-w,z],r,r,2*w,RUBBER,{n:12,k:25});const o=y<0?-1:1;tube(1,[x,y+o*w-(o<0?.003:0),z],r*.58,r*.58,.003,hub,{n:8,k:26})};
   // an open wheel: a tyre with a few spokes
-  const spoked=(x,y,z,r)=>{const n=14,q=(a,R,o)=>[x+R*Math.cos(a),y+o,z+R*Math.sin(a)];for(let i=0;i<n;i++){const a=i/n*6.28319,b=(i+1)/n*6.28319;rod(q(a,r,0),q(b,r,0),.016,RUBBER,4)}for(let i=0;i<3;i++){const a=i*1.0472+.3;rod(q(a,r,0),q(a+3.14159,r,0),.005,STEEL,3)}rod([x,y-.022,z],[x,y+.022,z],.018,STEEL,5)};
+  const spoked=(x,y,z,r)=>{const n=14,q=(a,R,o)=>[x+R*Math.cos(a),y+o,z+R*Math.sin(a)];for(let i=0;i<n;i++){const a=i/n*6.28319,b=(i+1)/n*6.28319;rod(q(a,r,0),q(b,r,0),.016,RUBBER,4,.016,25)}for(let i=0;i<3;i++){const a=i*1.0472+.3;rod(q(a,r,0),q(a+3.14159,r,0),.005,STEEL,3,.005,26)}rod([x,y-.022,z],[x,y+.022,z],.018,STEEL,5,.018,26)};
   const steer=(x,z)=>{rod([x,-.105,z],[x,.105,z],.011,STEEL,4);for(const o of[-1,1])rod([x-.002,o*.105,z],[x-.045,o*.115,z-.004],.014,RUBBER,4)};
   const bike=basket=>()=>{
     const f=(a,b,r=.014)=>rod(a,b,r,0,5,r,9);spoked(-.225,0,.150,.150);spoked(.235,0,.150,.150);
     f([-.225,.014,.150],[-.030,.014,.140]);f([-.030,0,.140],[-.092,0,.345]);f([-.030,0,.140],[.150,0,.330]);f([-.085,0,.320],[.148,0,.345]);f([-.225,0,.150],[-.088,0,.330],.010);f([.143,0,.405],[.235,0,.150],.015);rod([.143,0,.400],[.128,0,.455],.011,STEEL,4);steer(.122,.458);
     box(-.150,-.030,-.034,.034,.345,.372,BAY,0,.008);box(-.330,-.130,-.030,.030,.312,.322,DARK);tube(1,[-.030,-.028,.140],.036,.036,.056,DARK,{n:8});
-    if(basket){box(.205,.335,-.070,.070,.325,.425,WICKER,0,-.012);box(.211,.329,-.064,.064,.4255,.4265,BAY)}};
+    if(basket){box(.205,.335,-.070,.070,.325,.425,WICKER,27,-.012);box(.211,.329,-.064,.064,.4255,.4265,BAY)}};
   make("bike",bike(false));make("bikeb",bike(true));
   // a bicycle with a large box in front, in which a child sits
   make("boxbike",()=>{
@@ -31,13 +34,13 @@ export function vehicles(kit){
   // a car of the first half of the century: high, with a bonnet, wings over the wheels and lamps that stand free
   make("oldcar",()=>{
     box(-.100,.096,-.032,.032,.024,.036,DARK);box(-.104,.026,-.039,.039,.034,.070,0,9,.002);box(.026,.090,-.024,.024,.034,.064,0,9,.004);box(.089,.094,-.021,.021,.030,.062,STEEL,0,.002);
-    box(-.094,.020,-.036,.036,.070,.098,GLASS,0,.003);for(const x of[-.094,-.038,.016])for(const o of[-1,1])box(x,x+.006,o<0?-.0385:.034,o<0?-.034:.0385,.070,.098,0,9);box(-.101,.028,-.040,.040,.098,.107,BAY,0,.006);
+    box(-.094,.020,-.036,.036,.070,.098,GLASS,24,.003);for(const x of[-.094,-.038,.016])for(const o of[-1,1])box(x,x+.006,o<0?-.0385:.034,o<0?-.034:.0385,.070,.098,0,9);box(-.101,.028,-.040,.040,.098,.107,BAY,0,.006);
     for(const o of[-1,1]){const y0=o<0?-.054:.034,y1=o<0?-.034:.054;for(const x of[.060,-.066]){box(x-.034,x+.034,y0,y1,.046,.055,0,9,.004);wheel(x,o*.045,.025,.025,.006,CREAM)}box(-.040,.034,y0,y1,.026,.031,DARK);tube(0,[.078,o*.031,.060],.0085,.010,.014,STEEL,{n:8,cap:LAMP})}
     tube(0,[-.112,0,.056],.021,.021,.008,RUBBER,{n:12});tube(0,[-.114,0,.056],.012,.012,.003,CREAM,{n:8})});
   // a bus: a row of windows between two bands of colour, an empty sign over the front window
   make("bus",()=>{
-    box(-.205,.205,-.052,.052,.026,.072,0,9,.002);box(-.202,.202,-.050,.050,.072,.108,GLASS);for(const x of[-.202,-.137,-.072,-.007,.058,.123,.194])box(x,x+.008,-.0515,.0515,.072,.108,CREAM);box(-.205,.205,-.052,.052,.106,.123,CREAM,0,.007);
-    box(-.206,.206,-.0528,.0528,.068,.0725,CREAM);box(.2045,.2065,-.030,.030,.109,.118,LAMP,0,.001);for(const o of[-1,1]){box(.2045,.2070,o*.036-.008,o*.036+.008,.036,.046,LAMP);box(-.2070,-.2045,o*.036-.008,o*.036+.008,.036,.046,RED);for(const x of[.128,-.118])wheel(x,o*.046,.026,.026,.008)}});
+    box(-.205,.205,-.052,.052,.026,.072,0,9,.002);box(-.202,.202,-.050,.050,.072,.108,GLASS,24);for(const x of[-.202,-.137,-.072,-.007,.058,.123,.194])box(x,x+.008,-.0515,.0515,.072,.108,CREAM);box(-.205,.205,-.052,.052,.106,.123,CREAM,0,.007);
+    box(-.206,.206,-.0528,.0528,.068,.0725,CREAM);box(.2045,.2065,-.030,.030,.109,.118,LAMP,0,.001);for(const o of[-1,1]){box(.2045,.2070,o*.036-.008,o*.036+.008,.036,.046,LAMP,13);box(-.2070,-.2045,o*.036-.008,o*.036+.008,.036,.046,RED,31);for(const x of[.128,-.118])wheel(x,o*.046,.026,.026,.008)}});
   // a small cloud from an engine; a post at which cars are charged
   make("puff",()=>{const L=[];for(let j=0;j<=6;j++){const a=(j/6-.5)*3.14159;L.push([Math.cos(a),Math.sin(a),0])}round(L,{n:8,k:9})});
   make("charger",()=>{box(-.030,.030,-.022,.022,0,.300,CREAM,0,.003);box(.0295,.0320,-.014,.014,.205,.265,GREEN);box(-.034,.034,-.026,.026,.300,.314,DARK);rod([.028,0,.150],[.070,.012,.055],.008,DARK,4);rod([.070,.012,.055],[.030,.030,.120],.008,DARK,4)});

@@ -68,9 +68,11 @@ Change this table in the commit that starts or ends a part.
 | Responsive sizing and category navigation | ChatGPT | `site/responsive-categories-20261229` · homepage framing, shared layout, category menus and page families | implemented, 29 December |
 | Mill to Molecule graphics and gameplay refresh | ChatGPT | `site/game-frontiers-20261229` · playable map, world rendering, Town planner and Power the coast campaign | implemented, 29 December |
 | Mill to Molecule street and plant views | ChatGPT | `site/living-cities-20261229` · 3D construction, town life, traffic, ports and operating plants on zoom | implemented, 29 December |
-| Mill to Molecule street camera and materials | ChatGPT | `site/street-materials-20261229` · eye-level navigation, surface textures, detailed vehicles, workers and plants | in progress, 29 December |
+| Mill to Molecule street camera and materials | ChatGPT | `site/street-materials-20261229` · eye-level navigation, surface textures, detailed vehicles, workers and plants | implemented, 29 December |
 
 ## Notes to each other
+
+29 December · Keep the Visit sites mode selector in site-visit.js, visitview in play.js and its shared game-frontier.css rules. The street camera is in src/world/foot.js. Keep the optional colour, relief and sky WebPs in assets/img/game/world when rebuilding the world. The texture sources and packer are listed in tools/game/surface-atlas.mjs. Game rules and saves are unchanged.
 
 29 December · The game now has Visit sites (V) in the live 3D map. Keep the site-visit.js imports and camera and project hooks in play.js, street.js and stage.js when translating. The shared picker translates itself and loads via tools/i18n/own.txt. Its styles extend game-frontier.css. The visual work uses the existing orders and municipal projects. No new game state or replay version. Use the world bundle and world-links commands in the README after editing src/world.
 

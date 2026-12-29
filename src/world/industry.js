@@ -14,8 +14,8 @@ export function industryModels(k){
   const pipe=(c,r,...p)=>{
     for(let i=1;i<p.length;i++){
       const a=p[i-1],b=p[i];
-      rod(a,b,r,c,7);
-      if(i+1<p.length)tube(2,[b[0],b[1],b[2]-r],r*1.04,r*1.04,r*2,c,{n:7});
+      rod(a,b,r,c,12,r,26);
+      if(i+1<p.length)tube(2,[b[0],b[1],b[2]-r],r*1.04,r*1.04,r*2,c,{n:12,k:26});
     }
   };
   const lamp=(x,y,z)=>{
@@ -25,12 +25,18 @@ export function industryModels(k){
     box(x-.036,x+.036,y-.19,y-.126,z-.046,z-.035,47,13);
   };
   function dial(x,y,z){
-    tube(1,[x,y,z],.065,.065,.044,CAST,{n:10,cap:CREAM});
-    rod([x,y-.006,z],[x+.024,y-.006,z+.032],.006,RED,4);
+    tube(1,[x,y,z],.065,.065,.044,CAST,{n:18,k:26,cap:CREAM});
+    for(let j=0;j<11;j++){
+      const a=j*TAU/14-TAU/9;
+      const p=r=>[x+Math.cos(a)*r,y-.002,z+Math.sin(a)*r];
+      rod(p(j%2?.049:.044),p(.057),.002,j<3?RED:BLACK,4);
+    }
+    rod([x,y-.006,z],[x+.024,y-.006,z+.032],.004,RED,4);
+    tube(1,[x,y-.011,z],.009,.009,.021,CAST,{n:8,k:26});
     rod([x,y+.018,z-.135],[x,y+.018,z-.04],.012,STEEL);
   }
   function base(industrial){
-    box(-1.36,1.36,-.715,.35,-.21,.045,industrial?STONE:TIMBER);
+    box(-1.36,1.36,-.715,.35,-.21,.045,industrial?STONE:TIMBER,industrial?28:27);
     if(industrial){
       for(const y of [-.685,-.31])box(-1.31,1.31,y,y+.026,.046,.048,GOLD);
       for(let i=0;i<7;i++){
@@ -40,7 +46,7 @@ export function industryModels(k){
     }else{
       for(let i=0;i<8;i++){
         const x=-1.346+i*.337;
-        box(x,x+.331,-.714,.34,.045,.055,i%3===0?21:BOARD);
+        box(x,x+.331,-.714,.34,.045,.055,i%3===0?21:BOARD,27);
       }
     }
   }
@@ -50,8 +56,17 @@ export function industryModels(k){
     base(true);
     box(-1.235,-.555,-.265,.265,.046,.481,TEAL);
     for(let j=0;j<5;j++)box(-1.16,-.63,-.286,-.264,.13+j*.055,.154+j*.055,CAST);
-    tube(2,[FAN[0],0,.469],.261,.261,.049,BLACK,{n:16});
-    tube(2,[FAN[0],0,.475],.268,.268,.096,STEEL,{n:16,cap:-1});
+    tube(2,[FAN[0],0,.469],.261,.261,.049,BLACK,{n:28});
+    tube(2,[FAN[0],0,.475],.268,.268,.096,STEEL,{n:28,cap:-1,k:26});
+    // Grille above the fan, clear of the sweeping blades and shaft cap.
+    for(let i=0;i<14;i++){
+      const a=i*TAU/14,x=.268*Math.cos(a),y=.268*Math.sin(a);
+      rod([FAN[0]+x,y,.57],[FAN[0],0,.606],.005,CAST,5,.005,26);
+    }
+    for(const r of [.115,.203]){
+      const z=.606-.036*r/.268;
+      tube(2,[FAN[0],0,z],r,r,.01,CAST,{n:24,k:26,cap:-1});
+    }
     for(const x of [-.43,.44]){
       for(const y of [-.10,.137])box(x-.022,x+.022,y-.022,y+.022,.049,.714,CAST);
       for(const z of [.286,.682])box(x-.024,x+.024,-.174,.20,z,z+.034,STEEL);
@@ -60,18 +75,37 @@ export function industryModels(k){
     rod([-.43,.15,.546],[.44,.15,.13],.021,IRON);
     for(const [z,y,c] of [[.352,-.10,BLUE],[.362,.088,SILVER],[.758,.095,COPPER],[.762,-.092,CREAM]]){
       pipe(c,.039,[-.62,y,z], [.79,y,z]);
-      for(const x of [-.28,.235])tube(0,[x,y,z],.059,.059,.046,IRON,{n:8,cap:-1});
+      for(const x of [-.28,.235]){
+        // Paired flanges with bolts around the exposed pipe joints.
+        for(const d of [0,.028])tube(0,[x+d,y,z],.059,.059,.018,IRON,{n:12,k:26});
+        for(let i=0;i<6;i++){
+          const a=i*TAU/6,Y=y+.049*Math.cos(a),Z=z+.049*Math.sin(a);
+          tube(0,[x-.008,Y,Z],.006,.006,.062,SILVER,{n:5,k:26});
+        }
+      }
       if(z>.6)pipe(c,.039,[-.62,y,z],[-.62,y,.46]);
     }
     round([[.17,.055,CAST],[.17,.126,SILVER],[.215,.20,SILVER],[.215,.787,TEAL],
-      [.215,.861,SILVER],[.19,.94,SILVER],[.11,1.013,SILVER],[.005,1.036,SILVER]],{x:.906,n:14});
-    for(const z of [.307,.701])tube(2,[.906,0,z],.223,.223,.026,IRON,{n:14,cap:-1});
+      [.215,.861,SILVER],[.19,.94,SILVER],[.11,1.013,SILVER],[.005,1.036,SILVER]],{x:.906,n:26,k:26});
+    for(const z of [.307,.701])tube(2,[.906,0,z],.223,.223,.026,IRON,{n:26,cap:-1,k:26});
+    // Hand wheel, spindle, cast socket and the three radial spokes.
+    tube(1,[.49,-.231,.352],.015,.015,.132,STEEL,{n:8,k:26});
+    tube(1,[.49,-.197,.352],.038,.038,.094,BLUE,{n:10,k:26});
+    const rim=a=>[.49+.081*Math.cos(a),-.229,.352+.081*Math.sin(a)];
+    for(let i=0;i<18;i++){
+      rod(rim(i*TAU/18),rim((i+1)*TAU/18),.008,RED,6,.008,26);
+      if(i%6===0)rod(rim(i*TAU/18),[.49,-.229,.352],.007,RED,5,.007,26);
+    }
     pipe(STEEL,.033,[.91,0,.98],[.91,0,1.175],[.91,.54,1.175],[.91,.54,.11]);
     for(const x of [1.149,1.276])rod([x,-.052,.05],[x,-.052,1.05],.013,GOLD);
     for(let i=0;i<8;i++)rod([1.145,-.052,.136+i*.11],[1.28,-.052,.136+i*.11],.011,GOLD,4);
     box(-.213,.167,-.243,-.154,.121,.398,IRON);
     box(-.191,.147,-.252,-.242,.216,.375,DARK);
-    box(-.166,.026,-.258,-.253,.244,.347,43,13);
+    box(-.166,.026,-.258,-.253,.244,.347,43,24);
+    for(let i=0;i<8;i++){
+      const x=-.15+i*.02,h=.018+.044*(.5+.5*Math.cos(i));
+      box(x,x+.012,-.261,-.258,.257,.257+h,i===5?RED:GREEN,13);
+    }
     for(const x of [-.132,-.018,.092])tube(1,[x,-.258,.167],.023,.023,.02,x<0?GREEN:RED,{n:6});
     dial(.893,-.237,.594);lamp(-1.26,.187,1.05);
   });
@@ -95,9 +129,13 @@ export function industryModels(k){
         rod([x+u,0,.709],[x+u,.562,.457],.012,BLACK,4);
       }
     }
-    box(-.28,.28,-.227,.194,.046,.625,STEEL);
+    box(-.28,.28,-.227,.194,.046,.625,STEEL,26);
     box(-.255,.255,-.246,-.227,.08,.56,45);
-    box(-.166,.166,-.25,-.246,.315,.497,GLASS);
+    box(-.166,.166,-.25,-.246,.315,.497,GLASS,24);
+    for(const x of [-.20,.20]){
+      rod([x,-.26,.162],[x,-.26,.252],.009,CAST,6,.009,26);
+      for(const z of [.172,.242])rod([x,-.26,z],[x,-.24,z],.008,CAST,6,.008,26);
+    }
     for(const x of [-.11,0,.11])box(x-.032,x+.032,-.258,-.251,.363,.451,x===0?28:GREEN,13);
     box(-.301,.301,-.25,.214,.59,.65,RED);
     lamp(-1.265,.174,.973);
@@ -112,8 +150,8 @@ export function industryModels(k){
     tube(0,[-.284,-.195,.403],.127,.127,.573,TEAL,{n:12});
     for(const x of [-.28,.224])tube(0,[x,-.195,.403],.147,.147,.05,COPPER,{n:12});
     box(.406,1.188,-.263,.29,.055,.275,5);
-    tube(0,[.409,.018,.485],.241,.241,.782,CAST,{n:14});
-    for(const x of [.426,.78,1.105])tube(0,[x,.018,.485],.25,.25,.053,COPPER,{n:14,cap:-1});
+    tube(0,[.409,.018,.485],.241,.241,.782,CAST,{n:24,k:26});
+    for(const x of [.426,.78,1.105])tube(0,[x,.018,.485],.25,.25,.053,COPPER,{n:24,cap:-1,k:26});
     tube(2,[.924,0,.64],.10,.079,.52,BLACK,{n:10});
     tube(2,[.924,0,1.124],.115,.115,.063,COPPER,{n:10});
     pipe(COPPER,.039,[.591,0,.639],[.591,0,.906],[.046,0,.906],[.046,-.195,.906],[.046,-.195,.447]);
@@ -150,7 +188,7 @@ export function industryModels(k){
     }
     for(let i=0;i<7;i++){
       const x=-1.337+i*.168;
-      face([[x,-.344,.85],[x+.164,-.344,.85],[x+.164,.316,1.01],[x,.316,1.01]],i%2?20:35);
+      face([[x,-.344,.85],[x+.164,-.344,.85],[x+.164,.316,1.01],[x,.316,1.01]],i%2?20:35,27);
     }
     for(const [x,y,z] of [[-1.026,-.109,0],[-.68,-.103,0],[-.348,-.118,0],[-.86,-.119,.303]]){
       round([[.1,.055,2],[.159,.134,2],[.14,.291,2],[.033,.352,19],[.04,.38,2],[.072,.41,2],[0,.43,2]],{x,y,z,n:7});
@@ -166,7 +204,7 @@ export function industryModels(k){
 
 // [apron, distance from the local origin to the facade, apron scale].
 // The same physical plot can host different buildings as the years pass.
-const SITES={
+export const SITES={
   mill:['indMill',.65,.53],watermill:['indMill',.72,.56],power1:['indSteam',.57,.82],
   coal:['indProcess',.88,1],woodst:['indProcess',.45,.82],oilst:['indProcess',.49,.84],
   gasst:['indProcess',.79,.75],electro:['indProcess',.86,.88],efuel:['indProcess',.55,.94],

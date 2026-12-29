@@ -1,5 +1,5 @@
 // Model space, not construction metrics. A preview stays blue until a
-// crew arrives. A mast and its separate rotor share the same cutting plane.
+// crew arrives. A rotor is fitted when the lift reaches the hub.
 import {PLANT} from './effects.js';
 const rotor={mill:'mills',wm:'wmw',ot:'ob',wt:'wb'};
 const aliases={mill:'windmill',wm:'watermill',hy:'turbine',pv:'sun',wt:'wind',ot:'sea',bio:'biogas',wo:'forest'};
@@ -131,7 +131,7 @@ export function construction({sites,cur,T,era,emit,worker,small,still}){
   for(const s of sites){
     if(!s.job)continue;
     const {x,y,z}=s.plant;
-    if(Math.hypot(x-cur.x,y-cur.y)>cur.d*.52)continue;
+    if(Math.hypot(x-cur.x,y-cur.y)>Math.max(s.sea?9:4.5,cur.d*.52))continue;
     if(n++>=max)break;
     const a=s.plant.a,c=Math.cos(a),d=Math.sin(a),r=s.r;
     const local=(u,v)=>[x+u*c-v*d,y+v*c+u*d];

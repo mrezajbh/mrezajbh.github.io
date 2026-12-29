@@ -231,7 +231,7 @@ Rule for every tool: equations and data come from a source that is named on the 
 ## The game
 Open [Mill to Molecule](game.html) for a regular game. During real-time play press **B** or choose **Town planner** on the map. Rank towns by delay, construction cost or emissions, order work, invite towns and check on crews. **More ways to play** on the opening screen holds the other modes.
 
-On the 3D map, press **V** or choose **Visit sites** during real-time play, including the campaign. The game clock pauses while you choose a place. Active jobs appear first. Use the arrows to switch towns, then choose a market, street, harbour, district or plant. Scroll or pinch to zoom. Drag to move the map, and Shift-drag or twist with two fingers to turn the camera.
+On the 3D map, press **V** or choose **Visit sites** during real-time play, including the campaign. The game clock pauses while you choose a place. Active jobs appear first. Use the arrows to switch towns, then choose a market, street, harbour, district or plant. **Street level** opens at eye height. Select **From above** before choosing a place for a wider view. Scroll or pinch to zoom. Drag to move, and Shift-drag or twist with two fingers to turn. At street level you turn in place. The free camera can pass through scenery.
 
 The scenes are illustrations. A blue outline marks planned equipment. Crews and municipal projects determine how much of a new structure is visible. Extra capacity can share a site, and households can receive upgrades inside existing buildings. Workers, cargo and vehicles illustrate the activity of the era. They do not measure throughput or add costs. The 2D chart stays available when WebGL is unavailable.
 
@@ -240,6 +240,8 @@ The scenes are illustrations. A blue outline marks planned equipment. Crews and 
 The interface lives in `launch.js`, `dispatch.js` and `campaign-view.js`. The campaign rules live in `campaign.js`. The three languages share the 3D world from `src/world`. Browsers without WebGL use the interactive chart in `flat.js`. Rebuild the language entry points with the world bundle as shown above.
 
 The shared `site-visit.js` maps the locations supplied by `src/world/buildings.js` to the camera. The model kit expands its element indices in memory for the extra geometry. `industry.js`, `streets.js`, `transit.js` and `shipping.js` add close-up scenes. The game clock drives construction, and the renderer's visual clock drives motion.
+
+The street camera and the transition back to the map live in `src/world/foot.js`. Close views add details from `architecture.js`, `people.js` and `coachwork.js`. The renderer combines the packed models with material tags in `finish.js` and local colour, surface relief and sky textures in `assets/img/game/world`. The map can still draw while those files load. Rebuilding the world bundle uses the committed WebPs. To regenerate only the images, see the input list and command in `tools/game/surface-atlas.mjs`.
 
 `game.html` runs in the browser alone. All rules are in `assets/js/game/`, without page code, so that Node plays the same game:
 - `data.js`: the numbers (people, needs, greenhouse gases, prices, plants, farms, the 13 areas, wind, sun, use and price of power of 2025 every three hours). Every number has a source on the page.

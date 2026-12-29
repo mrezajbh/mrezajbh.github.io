@@ -28,9 +28,18 @@ export function blocksOf(tw,v){
 }
 // the way a plant is drawn: [places, first place, step, models by era]
 const SMOKY={coal:1,power1:1,oilst:.75,gasst:.32,woodst:.42,factory:1,workshop:.8};
+// Parked cycles share the scale of ridden cycles at street zoom. Adapt
+// seats, planters and lamps to the same people in all public squares.
+const FURNITURE={bike:.45,bikeb:.45,parkseat:.36,lantern:.49,charger:.55,flowers:.57};
 export function compose(map,view,small){
   const out=[],plots=[],smoke=[],glow=[],T=map.towns;
-  const put=(key,m,x,y,z,s=1,a=0,A=WHITE,B=WHITE,t=13,seed=0)=>out.push({key,m,x,y,z,s,a,A,B,t,seed});
+  const put=(key,m,x,y,z,s=1,a=0,A=WHITE,B=WHITE,t=13,seed=0)=>{
+    if(FURNITURE[m]){
+      s*=FURNITURE[m];
+      z+=m==='bike'||m==='bikeb'?.027:.021;
+    }
+    out.push({key,m,x,y,z,s,a,A,B,t,seed});
+  };
   T.forEach((tw,i)=>{
     const v=view.areas[i],c=Math.cos(tw.a/1000),s=Math.sin(tw.a/1000),n=blocksOf(tw,v),N=tw.core||tw.b.length,age=v.age,S0=i*997;
     const lots=districtLots(tw,v);

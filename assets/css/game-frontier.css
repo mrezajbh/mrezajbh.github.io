@@ -229,6 +229,10 @@
 #g-app.live .vs-launch:hover{background:#fff0c7}
 .vs-board{padding-block-end:14px;--vs-border:1px solid #90c5d557;--vs-mint:#9cf2d5}
 .vs-board p{font-size:.96rem;line-height:1.45;color:#d4e4eb;max-width:48ch}
+.vs-lens{display:flex;gap:4px;padding:4px;background:#0a2332;border-radius:14px;max-width:29rem;margin-block:14px 10px}
+.vs-board .vs-lens button{flex:1;justify-content:center;text-align:center;padding:8px;min-height:44px;background:transparent;border-color:transparent}
+.vs-board .vs-lens button[aria-pressed=true]{color:#102d38;background:#ffe1a0}
+.vs-board .vs-lens button:hover,.vs-board .vs-lens button:focus-visible{outline:2px solid #9cf2d5;outline-offset:1px}
 .vs-board h3{margin:21px 0 9px;color:var(--vs-mint);font-size:1rem}
 .vs-board .vs-nav{display:flex;align-items:center;justify-content:space-between;gap:5px;margin:18px 0 9px;padding-block:10px;border-block-start:var(--vs-border)}
 .vs-nav strong{margin-inline:auto;font-size:1.19rem}

@@ -1,23 +1,36 @@
 // Extra fittings share each ship's geometry, so the visiting ships, ferries
 // and moored fleet can use the same detail without individual draw calls.
-export function shippingModels({make,decorate,box,tube,rod,face}){
+export function shippingModels({make,decorate,box,tube,rod,face,U}){
   const iron=10,glass=32,steel=11,white=45,safety=28;
   const side=(a,b,y,z,h)=>{
     const x0=y>0?b:a,x1=y>0?a:b;
-    face([[x0,y,z],[x1,y,z],[x1,y,z+h],[x0,y,z+h]],glass,17);
+    face([[x0,y,z],[x1,y,z],[x1,y,z+h],[x0,y,z+h]],glass,24);
   };
   const bridge=(x0,x1,y,z,h)=>{
     for(const d of [-1,1]){
       const x=d<0?x0:x1,Y=d*y;
-      face([[x,-Y,z],[x,Y,z],[x,Y,z+h],[x,-Y,z+h]],glass,17);
+      face([[x,-Y,z],[x,Y,z],[x,Y,z+h],[x,-Y,z+h]],glass,24);
       side(x0,x1,Y,z,h);
       for(const w of [-.65,-.22,.22,.65])rod([x,Y*w,z],[x,Y*w,z+h],.005,white,4);
     }
   };
   const radar=(x,z)=>{
-    rod([x,0,z],[x,0,z+.20],.011,steel,6,.007);
-    rod([x,-.087,z+.11],[x,.087,z+.11],.012,white);
-    box(x-.012,x+.012,-.012,.012,z+.19,z+.21,47,13);
+    rod([x,0,z],[x,0,z+.242],.011,steel,6,.007,26);
+    // Both the antenna and its pivot float with the ship. Only the
+    // scanning bar turns. Its lower edge clears the funnel behind it.
+    const start=U.length;
+    box(x-.009,x+.009,-.092,.092,z+.169,z+.183,white,33,.002);
+    for(let i=start;i<U.length;i+=2)U[i]=Math.round(100*x);
+    box(x-.012,x+.012,-.012,.012,z+.232,z+.252,47,13);
+  };
+  // Follow the rise and narrowing of the packed hull at the bow.
+  const rail=(d,row)=>{
+    for(const [j,[x,y,z]] of row.entries()){
+      rod([x,d*y,z-.022],[x,d*y,z+.055],.004,steel,4,.004,26);
+      if(!j)continue;
+      const [a,b,c]=row[j-1];
+      rod([a,b*d,c+.055],[x,y*d,z+.055],.005,white,4,.005,26);
+    }
   };
   const stays=(x,z,y)=>{
     for(const d of [-1,1]){
@@ -49,8 +62,9 @@ export function shippingModels({make,decorate,box,tube,rod,face}){
   decorate("ferry",()=>{
     bridge(.117,.283,.143,.511,.048);
     bridge(-.363,.303,.173,.389,.053);
-    radar(.185,.58);
+    radar(.18,.58);
     for(const d of [-1,1]){
+      rail(d,[[.31,.221,.167],[.48,.221,.177],[.62,.19,.190],[.78,.086,.205]]);
       const y=d*.202;
       for(let j=0;j<9;j++){
         const x=-.587+.121*j;
@@ -67,11 +81,13 @@ export function shippingModels({make,decorate,box,tube,rod,face}){
     for(const d of [-1,1]){
       // Walkways, portholes, survival craft and bridge wing lights.
       const y=.224*d;
+      rail(d,[[-1.38,.19,.2],[-1.20,.222,.2],[-.94,.244,.2],[-.78,.25,.2]]);
+      rail(d,[[.76,.245,.216],[.98,.20,.227],[1.12,.154,.235],[1.31,.048,.25]]);
       rod([-1.18,y,.43],[-.94,y,.43],.015,steel);
       for(const z of [.33,.51])for(const x of [-1.15,-1.05,-.95])
         side(x-.028,x+.028,y,z,.035);
       tube(0,[-1.16,y,.395],.034,.034,.186,29,{n:7});
-      box(-.98,-.946,.24*d-.015,.24*d+.015,.68,.709,d===1?27:31);
+      box(-.98,-.946,.24*d-.015,.24*d+.015,.68,.709,d===1?27:31,d===1?31:23);
     }
     rod([1.13,0,.211],[1.13,0,.478],.012,steel,6,.007);
     rod([1.13,-.085,.414],[1.13,.085,.414],.009,white);
@@ -82,11 +98,11 @@ export function shippingModels({make,decorate,box,tube,rod,face}){
   // The trolley rolls between the two rails of the existing gantry.
   make("trolley",()=>{
     box(-.302,.302,-.058,.058,0,.052,safety);
-    box(-.213,-.12,-.05,.05,-.107,.001,glass,17);
+    box(-.213,-.12,-.05,.05,-.107,.001,glass,24);
     box(-.221,-.112,-.055,.055,-.126,-.103,white);
     for(const x of [-.284,.284])box(x-.02,x+.02,-.025,.025,-.027,0,47,13);
   });
-  make("hoistCable",()=>rod([0,0,0],[0,0,1],.005,iron,4));
+  make("hoistCable",()=>rod([0,0,0],[0,0,1],.005,iron,4,.005,26));
   make("liftBox",()=>{
     box(-.118,.118,-.068,.068,0,.11,0,9,.001);
     for(const d of [-1,1])for(let j=0;j<7;j++){

@@ -481,6 +481,7 @@ export function createPlay(o){
       win("visits");
     },
     visitstep(d){if(winId==="visits"&&dlg.open){tour.step(+d);refill()}},
+    visitview(v){if(winId==="visits"&&dlg.open){tour.view(+v);refill()}},
     visit(i){
       const stop=tour.stop(+i);
       if(!stop||winId!=="visits"||!dlg.open)return;
@@ -570,4 +571,4 @@ export function createPlay(o){
   const down=()=>{pressed=true},up=()=>{pressed=false};app.addEventListener("pointerdown",down,true);addEventListener("pointerup",up);addEventListener("pointercancel",up);
   return api;
 }
-/* made by a program from /assets/js/game/play.js, sha256 c458a99335cdc8a9 */
+/* made by a program from /assets/js/game/play.js, sha256 f9a086120eed6458 */

@@ -2,7 +2,8 @@
 // south-west quarter. Keep the whole stall, its queue and the trees on land.
 function layout(b,v){
   const narrow=!(b[4]&1),modern=v.age>=4;
-  return {narrow,modern,x:narrow?.61:modern?.33:-.08,y:-.39,s:narrow?.76:modern?.87:1};
+  // The counter, dressed awning and its visitors all scale together.
+  return {narrow,modern,x:narrow?.61:modern?.33:-.08,y:-.39,s:.46*(narrow?.76:modern?.87:1)};
 }
 function ground(tw,b){
   const a=tw.a/1000,c=Math.cos(a),s=Math.sin(a);
@@ -41,7 +42,7 @@ export function marketPeople(tw,b,v,small){
   const {x,y,s}=layout(b,v),at=ground(tw,b),people=[];
   function person(u,w,yaw,job){
     const p=at(x+s*u,y+s*w);
-    p[2]+=.047;
+    p[2]+=.032;
     people.push({at:[...p,tw.a/1000+yaw],job,scale:s});
   }
   person(-.19,.233,-1.47,"serve");
@@ -60,7 +61,7 @@ export function streetModels({make,decorate,box,rod,tube,round,face}){
   make("market",()=>{
     for(const x of [-.54,.54]){
       for(const y of [-.115,.384]){
-        box(x-.018,x+.018,y-.018,y+.018,0,.68,timber);
+        box(x-.018,x+.018,y-.018,y+.018,0,.68,timber,27);
         rod([x,y,.51],[x*.67,y,.67],.012,oak);
       }
       rod([x,-.21,.65],[x,.13,.785],.018,timber);
@@ -79,9 +80,9 @@ export function streetModels({make,decorate,box,rod,tube,round,face}){
       }
     }
     // Crates with planked fronts, separated piles of produce and a scale.
-    box(-.542,.542,-.101,.097,.012,.217,timber);
-    box(-.59,.59,-.119,.12,.207,.23,oak);
-    for(let j=0;j<4;j++)box(-.524,.524,-.111,-.098,.041+j*.041,.076+j*.041,j%2?20:21);
+    box(-.542,.542,-.101,.097,.012,.217,timber,27);
+    box(-.59,.59,-.119,.12,.207,.23,oak,27);
+    for(let j=0;j<4;j++)box(-.524,.524,-.111,-.098,.041+j*.041,.076+j*.041,j%2?20:21,27);
     for(const x of [-.48,0,.48])box(x-.015,x+.015,-.118,-.105,.015,.207,timber);
     for(const [x,col] of [[-.411,27],[-.16,28],[.09,37]]){
       box(x-.115,x+.115,-.09,.088,.23,.252,19);
@@ -112,7 +113,8 @@ export function streetModels({make,decorate,box,rod,tube,round,face}){
     for(const side of [-1,1]){
       const x=side*.355;
       box(x-.187,x+.187,y-.017,y+.008,.037,.223,cream);
-      box(x-.167,x+.167,y-.026,y-.009,.055,.209,25,13);
+      box(x-.167,x+.167,y-.026,y-.009,.055,.209,25,24);
+      box(x-.128,x+.128,y-.03,y-.023,.191,.2,47,13);
       box(x-.009,x+.009,y-.037,y-.022,.049,.218,iron);
       box(x-.187,x+.187,y-.046,y,.038,.058,35);
       for(let j=0;j<7;j++){
@@ -132,8 +134,9 @@ export function streetModels({make,decorate,box,rod,tube,round,face}){
     for(const x of [-.482,.182])rod([x,-.583,0],[x,-.583,.35],.014,23);
     for(const x of [-.11,.11]){
       box(x-.249,x-.051,-.562,-.545,.012,.301,32);
-      box(x-.235,x-.065,-.569,-.556,.038,.279,25,13);
+      box(x-.235,x-.065,-.569,-.556,.038,.279,25,24);
     }
+    box(-.263,-.057,-.576,-.561,.279,.298,47,13);
     for(let j=0;j<2;j++){
       const x=.22+j*.13;
       box(x-.054,x+.054,.12,.289,2.13,2.213,11);

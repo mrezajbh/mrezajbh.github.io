@@ -481,6 +481,7 @@ export function createPlay(o){
       win("visits");
     },
     visitstep(d){if(winId==="visits"&&dlg.open){tour.step(+d);refill()}},
+    visitview(v){if(winId==="visits"&&dlg.open){tour.view(+v);refill()}},
     visit(i){
       const stop=tour.stop(+i);
       if(!stop||winId!=="visits"||!dlg.open)return;

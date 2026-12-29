@@ -2,6 +2,7 @@
 // A program searched the places: open water in front of the whole quay, land behind it, the town close by. They are drawn for the game and are not the real harbours.
 import {shippingModels} from "./shipping.js";
 import {bodyOf} from "./transit.js";
+import {parkedBody} from "./coachwork.js";
 export const TILE=1.04;                                                  // side of one slab of the quay
 const WHITE=[1,1,1],STONE=[[.66,.60,.50],[.63,.61,.57],[.66,.67,.66]],WALLS=[[.79,.36,.26],[.95,.93,.88],[.85,.71,.45]],ROOFS=[[.71,.33,.24],[.36,.40,.44]];
 
@@ -10,13 +11,24 @@ export function docks(kit){
   const {make,box,round,tube,rod,quad,face}=kit;
   shippingModels(kit);
   const DARK=34,TIMBER=19,PLANK=20,SAFE=28,GREEN=31,STEEL=11,TANK=45;
-  const slab=()=>{box(-.52,.52,0,1.04,-.72,.030,53,0,0,95);quad([[-.52,.0,.034],[.52,.0,.034],[.52,1.04,.034],[-.52,1.04,.034]],[0,0],0,9,[250,250,250,250])};
+  const slab=()=>{box(-.52,.52,0,1.04,-.72,.030,53,28,0,95);quad([[-.52,.0,.034],[.52,.0,.034],[.52,1.04,.034],[-.52,1.04,.034]],[0,0],53,28,[250,250,250,250])};
   // a slab at the water: wall with tyres, bollards, the two rails of the cranes
   make("kai",()=>{
     slab();box(-.52,.52,-.016,.085,-.06,.052,8);box(-.52,.52,.092,.108,.034,.0375,SAFE,0,0,235);
     for(const y of[.170,.680]){box(-.52,.52,y-.028,y+.028,.034,.0365,10,0,0,230);box(-.52,.52,y-.009,y+.009,.036,.046,STEEL,0,0,235)}
-    for(const x of[-.36,-.02,.32]){tube(1,[x,-.062,-.15],.082,.082,.046,DARK,{n:9});tube(1,[x,-.066,-.15],.036,.036,.004,53,{n:7})}
-    for(const x of[-.26,.26]){rod([x,.035,.05],[x,.035,.105],.026,DARK,7);rod([x,.035,.105],[x,.035,.122],.038,DARK,7,.034)}
+    for(const x of[-.36,-.02,.32]){
+      tube(1,[x,-.062,-.15],.082,.082,.046,DARK,{n:14,k:25});
+      tube(1,[x,-.066,-.15],.036,.036,.004,53,{n:10,k:25});
+      for(const d of [-1,1])rod([x+d*.042,-.043,-.092],[x+d*.062,-.009,.038],.006,STEEL,4,.006,26);
+    }
+    // Rungs stay between the fenders and below the path of the spreader.
+    for(const x of [.105,.186])rod([x,-.041,-.54],[x,-.041,.051],.007,SAFE,5,.007,23);
+    for(let j=0;j<8;j++)rod([.105,-.041,.035-j*.077],[.186,-.041,.035-j*.077],.005,SAFE,5,.005,23);
+    for(const x of[-.26,.26]){
+      box(x-.043,x+.043,.002,.07,.052,.059,10,26);
+      tube(2,[x,.035,.059],.026,.026,.046,DARK,{n:10,k:26});
+      tube(2,[x,.035,.105],.038,.034,.017,DARK,{n:10,k:26});
+    }
     box(-.52,.52,.98,.988,.034,.0355,9,0,0,225)});
   make("apron",()=>{slab();box(-.004,.004,0,1.04,.034,.0352,9,0,0,225);box(-.52,.52,.516,.524,.034,.0352,9,0,0,225)});
   // coal between low walls of planks
@@ -108,7 +120,8 @@ export function harbour(tw,v,view,i,put,rand,small){
   slots.forEach((x,j)=>{const m=row[(j*2+(j*2>=n1&&n1%2===0?1:0))%n1];m==="ware"?at(m,x,y1,.92,0,WALLS[1],ROOFS[0]):at(m,x,y1,m.endsWith("tanks")?.72:m==="boxes"?.96:m==="windparts"?.72:.94,m==="boxes"&&R(j)<.5?Math.PI:0)});
   if(deep){const n2=Math.max(2,Math.floor(2*h/1.42));for(let j=0;j<n2;j++){const x=-h+(j+.5)*2*h/n2,m=n2-1-j<n2-1?store[n2-1-j]:0;if(m)at(m,x,2.52,.76);else at("ware",x,2.50,.96,0,WALLS[(j+i)%3],ROOFS[j%2])}}
   if(t>4)for(const x of two(K)?[-h+.12,0,h-.12]:[-h+.12,h-.12])at("floodlight",x,.90);
-  at(v.ride>1?bodyOf("lorry",t,v.k,R(9)):"cart",slots[0]+.62,deep?1.94:.98,v.ride>1?2.2:2.4,Math.PI*(R(8)<.5));
+  const parked=v.ride>1?bodyOf("lorry",t,v.k,R(9)):"cart";
+  at(small?parked:parkedBody(parked),slots[0]+.62,deep?1.94:.98,v.ride>1?2.2:2.4,Math.PI*(R(8)<.5));
 }
 // who works at the harbour: they stand near the ships and the goods, and one of them looks at the visitor from time to time
 export function dockers(tw,v,i,t,rand,small){
