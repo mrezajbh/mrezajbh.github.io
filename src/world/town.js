@@ -1,5 +1,6 @@
 // What stands where on the living map: turns the state of the game into a list of things (model, place, size, direction, colours).
 // The plans of the towns come with the packed map (layout of the game, not the real streets). The same state always gives the same picture.
+import {square} from "./streets.js";
 import {harbour} from "./port.js";
 import {burners} from "./plasma.js";
 import {districtLots,district} from "./districts.js";
@@ -49,10 +50,7 @@ export function compose(map,view,small){
       const wall=j=>WALL[ag][Math.floor(rand(sd,60+j)*WALL[ag].length)],roof=j=>ROOF[ag][Math.floor(rand(sd,80+j)*ROOF[ag].length)];
       if(zone===0){                                                          // the market place with the church
         const[x,y,z]=loc(b,.05,.72);put(kp+"c",age>1&&N>14?"church2":"church",x,y,z,.92,tw.a/1000,WHITE,WHITE,i);
-        const[x2,y2,z2]=loc(b,0,-.55);if(age<4)put(kp+"m","market",x2,y2,z2,1.05,tw.a/1000,WHITE,WHITE,i);else put(kp+"m","statue",x2,y2,z2,1.1,0,WHITE,WHITE,i);
-        for(let j=0;j<(small?3:6);j++){const[x3,y3,z3]=loc(b,-1.05+j*.42,-1.08);put(kp+"t"+j,"tree1",x3,y3,z3,.62,0,WHITE,WHITE,i,rand(sd,j))}
-        if(view.t>5){const[x5,y5,z5]=loc(b,-.88,.06);put(kp+"x","fir",x5,y5,z5,1,0,WHITE,WHITE,i,.5)}
-        if(view.t>4)for(let j=0,m=Math.abs(c)>.707;j<5;j++){const[x4,y4,z4]=m?loc(b,.98,-.98+j*.16):loc(b,-.98+j*.16,-.98);put(kp+"y"+j,j%2?"bikeb":"bike",x4,y4,z4,.56,tw.a/1000+(m?0:-Math.PI/2)+(rand(sd,j+91)-.5)*.3,BIKES[Math.floor(rand(sd,j+92)*BIKES.length)],WHITE,i,rand(sd,j))}
+        square(tw,b,v,view.t,i,kp,put,rand,small);
         continue}
       if(v.ride>3&&zone<4&&full&&k%3===1){const[x4,y4,z4]=loc(b,1.17,k%2?.58:-.58);put(kp+"ch","charger",x4,y4,z4,1.15,tw.a/1000,WHITE,WHITE,i)}      // posts at which cars are charged
       if(zone===5&&v.rail){const[x,y,z]=loc(b,0,.25);put(kp+"s","station",x,y,z,1,tw.a/1000,WHITE,WHITE,i);const[x2,y2,z2]=loc(b,-.75,-.75);put(kp+"h",age<2?"house1":age<4?"row3":"funkis",x2,y2,z2,.95,tw.a/1000,wall(1),roof(1),i,rand(sd,3));const[x3,y3,z3]=loc(b,.75,-.72);put(kp+"h2",age<2?"house2":age<5?"row2":"office",x3,y3,z3,.95,tw.a/1000,wall(2),roof(2),i,rand(sd,4));continue}

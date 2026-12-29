@@ -1,6 +1,7 @@
 // The street grid in the packed Denmark map has a pitch of 3.05 world units.
 // Keep every original block in place. Reserve extra dry lots only in towns
 // where the player has invested, so loading a study or replay costs nothing.
+import {streetModels} from "./streets.js";
 const PITCH=3.05, MAX_LOTS=12, TYPES=["homes","services","parks"];
 export function prepareTown(map,tw,terrain){
   if(tw.core)return;
@@ -105,7 +106,9 @@ export function district(tw,b,lot,i,v,put,rand,small){
 
 // These meshes share the existing world atlas, material shader, seasonal
 // lighting, instance buffers and shadow pass. Z is up and the front faces -Y.
-export function districtModels({make,decorate,box,face,rod,tube,round,hue}){
+export function districtModels(kit){
+  streetModels(kit);
+  const {make,decorate,box,face,rod,tube,round,hue}=kit;
   const brick=hue("#aa4831"),cream=hue("#ffecbd"),trim=hue("#f4e3bf");
   const copper=hue("#4f9788"),patina=hue("#2a635f"),slate=hue("#3a4855");
   const dark=hue("#25343b"),stone=hue("#b8aa97"),ochre=hue("#e5ad51");

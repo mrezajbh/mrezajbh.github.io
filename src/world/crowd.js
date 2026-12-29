@@ -3,7 +3,7 @@
 import {BufferAttribute,InterleavedBuffer,InterleavedBufferAttribute,BufferGeometry,InstancedBufferGeometry,InstancedBufferAttribute,DynamicDrawUsage,Vector4} from "three";
 import * as S from "./shaders.js";
 import {sculpt} from "./sculpt.js";
-export const STAND=0,WALK=1,WORK=2,CHEER=3,DIG=4,WAVE=5,RIDE=6,CYCLE=7;
+export {STAND,WALK,WORK,CHEER,DIG,WAVE,RIDE,CYCLE,SERVE} from "./folk.js";
 const FLOOR=-4.96,TALL=6.2;                                            // the figures stand on this height and are about so tall, in their own units
 // H: a figure file that actor.js has unpacked
 export function createCrowd(H,{mesh,own,small}){

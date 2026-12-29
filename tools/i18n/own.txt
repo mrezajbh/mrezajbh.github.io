@@ -35,3 +35,4 @@ assets/js/game/launch.js
 assets/js/game/campaign.js
 assets/js/game/campaign-view.js
 assets/js/game/dispatch.js
+assets/js/game/site-visit.js

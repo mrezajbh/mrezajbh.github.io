@@ -215,3 +215,39 @@
 /* The landscape camera reserves the same physical side for the tools
    and objectives in every language. Let the mission strip hug that rail. */
 #g-app.live.mis.lie:lang(ar) .lv-side{inset-inline-start:auto;width:fit-content}
+
+/* Site visits share the existing game dialog so that choosing a location
+   pauses the simulation. The camera button stays in the map controls. */
+#g-app.live .g-mapb .vs-launch{
+ position:relative;display:flex;align-items:center;justify-content:center;gap:7px;
+ width:auto;padding-inline:12px;background:#ffe1a0;color:#142d3c;
+ border-radius:10px;font-size:.885rem;font-weight:650
+}
+#g-app.live .vs-launch svg{width:21px;height:21px}
+.vs-launch b{font:700 .77rem/1.6 var(--sans);min-width:1.65em;border-radius:1em;background:#092839;color:#ffe1a0}
+#g-app.live:is(.pick,.wds) .g-mapb .vs-launch,#g-app.live .g-mapb .vs-launch[hidden],#g-app.live .vs-launch b[hidden]{display:none}
+#g-app.live .vs-launch:hover{background:#fff0c7}
+.vs-board{padding-block-end:14px;--vs-border:1px solid #90c5d557;--vs-mint:#9cf2d5}
+.vs-board p{font-size:.96rem;line-height:1.45;color:#d4e4eb;max-width:48ch}
+.vs-board h3{margin:21px 0 9px;color:var(--vs-mint);font-size:1rem}
+.vs-board .vs-nav{display:flex;align-items:center;justify-content:space-between;gap:5px;margin:18px 0 9px;padding-block:10px;border-block-start:var(--vs-border)}
+.vs-nav strong{margin-inline:auto;font-size:1.19rem}
+.vs-board button{display:flex;align-items:center;justify-content:space-between;gap:9px;border-radius:12px;min-height:48px;color:white;background:#19394c;border:var(--vs-border);font:600 .94rem/1.26 var(--sans);cursor:pointer;padding:12px;text-align:start}
+.vs-board .vs-arr{border-radius:50%;min-height:44px}
+.vs-board .vs-active{border-color:#f5cd738c;background:linear-gradient(112deg,#244957,#143141)}
+.vs-board .vs-active bdi{color:#ffe1a0}
+.vs-board small{display:block;color:#b8d5df;font-size:.84rem;margin-block-start:5px}
+.vs-board button:hover,.vs-board button:focus-visible{border-color:var(--vs-mint);background:#25566a}
+.vs-board svg{flex:none;width:18px;height:18px;color:var(--vs-mint)}
+.vs-nav button:first-child svg,:lang(ar) .vs-board svg{transform:scaleX(-1)}
+:lang(ar) .vs-nav button:first-child svg{transform:none}
+.vs-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,165px),1fr));gap:7px}
+@media(max-width:1099px),(max-height:479px){
+ #g-app.live .g-mapb .vs-launch{min-height:40px;width:40px;padding-inline:0}
+ #g-app.live .vs-launch span{display:none}
+ #g-app.live .vs-launch b{position:absolute;inset-block-start:-6px;inset-inline-start:-6px}
+}
+@media(max-width:759px) and (max-height:703px){
+ #g-app.live:not(.pick) .g-stage.live~.g-mapb{gap:0}
+ #g-app.live:not(.pick) .g-stage.live~.g-mapb>button{height:36px;min-height:36px}
+}

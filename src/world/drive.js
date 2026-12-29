@@ -2,12 +2,15 @@
 // and smoke, or motors without smoke. Everything keeps to the right, stays behind the one in front, waits at a crossing until it is free and lets people pass.
 // They are drawings of the game: no real makes, and no vehicle stands for a counted number.
 import {rand} from "./town.js";
+import {trafficModels,bodyOf} from "./transit.js";
 const PITCH=3.05,LANE=.145,CUT=.37,RUN=PITCH-2*CUT,clamp=(x,a,b)=>x<a?a:x>b?b:x;
 // how large a vehicle is drawn, its length in the street, its speed
 export const FLEET={cart:[2.5,1.12,.46],oldcar:[2.9,.62,1.02],car:[2.8,.64,1.08],lorry:[2.55,1.04,.98],bus:[2.7,1.12,.98],bike:[1,.36,.80],bikeb:[1,.36,.78],boxbike:[1,.50,.74]};
 
 // ---------- models. x is forward, z is up; the bicycles are drawn for a rider of the height 1
-export function vehicles({make,box,round,tube,rod,hue}){
+export function vehicles(kit){
+  const {make,box,round,tube,rod,hue}=kit;
+  trafficModels(kit);
   const DARK=34,BAY=46,GLASS=32,LAMP=47,STEEL=11,PLANK=3,RED=27,RUBBER=hue("#2b2d31"),CREAM=hue("#f3ead6"),WICKER=hue("#c79a5b"),GREEN=hue("#5fd08a");
   const wheel=(x,y,z,r,w,hub=STEEL)=>{tube(1,[x,y-w,z],r,r,2*w,RUBBER,{n:12});const o=y<0?-1:1;tube(1,[x,y+o*w-(o<0?.003:0),z],r*.58,r*.58,.003,hub,{n:8})};
   // an open wheel: a tyre with a few spokes
@@ -62,14 +65,16 @@ function place(v,s){
 const pal=l=>l.map(h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255));
 const PAINT={old:pal(["#2f3f55","#7a2f2a","#3f5a45","#6b5a45","#28292d","#8a7a55"]),petrol:pal(["#c9ced3","#33506f","#b23a2e","#e6dfcc","#5a86a5","#c98a2d","#4f7a5a"]),clean:pal(["#f2f4f3","#8fd0e8","#f6c95a","#9bdcb4","#f08a6a","#dfe6ea"]),bike:pal(["#c23b32","#2f6fa8","#2c2f34","#3f8a5a","#e0a53a","#e9e4d8"]),bus:pal(["#e3a52f"]),newbus:pal(["#4fb889"]),box:pal(["#d8543f","#3d7fb5","#e9b949"])};
 // the vehicles of a town: t = decade, ride = how its people travel (0 horses, 1 steam trains, 2 and 3 petrol cars, 4 electric cars and diesel lorries, 5 all electric)
-export function fleetOf(arcs,i,t,ride,small){
+export function fleetOf(arcs,i,t,ride,small,site){
   const V=[];if(arcs.length<4)return V;const cars=ride>1,share=cars?t<8?.24:t<11?.34:.46:t<4?.20:.34,n=Math.min(small?34:52,Math.max(2,Math.round(arcs.length*share)));
   for(let j=0;j<n;j++){
     const x=rand(i*61+j,71),y=rand(i*61+j,72);let k="cart";
     if(cars){const b=t<11?.34:t<16?.24:.36,l=.11,o=t<8?0:.07,h=t<9?.12:0;k=x<b?t>=14&&x<b*.34?"boxbike":y<.5?"bike":"bikeb":x<b+l?"lorry":x<b+l+o?"bus":x<b+l+o+h?"cart":t<11?"oldcar":"car"}else if(t>=4&&x<(t<5?.30:.62))k=y<.6?"bike":"bikeb";
     const clean=ride===5||ride===4&&k==="car",C=k==="oldcar"?PAINT.old:k==="car"?clean?PAINT.clean:PAINT.petrol:k.startsWith("bike")?PAINT.bike:k==="boxbike"?PAINT.box:k==="bus"?ride===5?PAINT.newbus:PAINT.bus:PAINT.petrol,a=arcs[Math.floor((j+.15+.7*rand(i*61+j,73))/n*arcs.length)%arcs.length],F=FLEET[k];
     if(a.on.some(v=>v.k!==undefined))continue;
-    const v={id:i*61+j,k,a,s:.3+1.2*y,f:F[2]*(.94+.12*rand(i*61+j,74)),now:0,way:9*y,turns:0,big:0,len:F[1],size:F[0],c:C[Math.floor(rand(i*61+j,75)*C.length)],smoke:cars&&!clean&&/car|lorry|bus/.test(k),wait:0,hold:0,free:0};choose(v);a.on.push(v);V.push(v);
+    const v={id:i*61+j,k,a,s:.3+1.2*y,f:F[2]*(.94+.12*rand(i*61+j,74)),now:0,way:9*y,turns:0,big:0,len:F[1],size:F[0],c:C[Math.floor(rand(i*61+j,75)*C.length)],smoke:cars&&!clean&&/car|lorry|bus/.test(k),wait:0,hold:0,free:0};
+    v.model=bodyOf(k,t,site?.k,rand(v.id,76));
+    choose(v);a.on.push(v);V.push(v);
   }
   for(const a of arcs)a.on.length=0;return V;
 }

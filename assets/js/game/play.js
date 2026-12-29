@@ -23,6 +23,7 @@ import {NEWS,war} from "./news.js";
 import {look,many} from "./look.js";
 import {pic,short} from "./dock.js";
 import * as CP from "./campaign-view.js";
+import {visits} from "./site-visit.js";
 import {planner,dispatch} from "./dispatch.js";
 import {createStreet} from "./street.js";
 import {createTroupe} from "./troupe.js";
@@ -169,7 +170,7 @@ export function createPlay(o){
       back(r){if(gone||over||L!==l)return;textAt=0;pads();if(r&&r.stars){setTimeout(()=>{if(!gone&&L===l)team.give(11,r.stars*THANKS)},calm()?0:500);tell(`${D.tok("heart")}<span><b>A week well run.</b> ${r.saved>.05?`You saved ${r.saved.toFixed(1)} million € against the autopilot. `:""}The light stayed on.</span>`,4600,"gold")}}}).then(r=>{if(r==="later"&&!gone&&L===l)came[id]=0});
   }
   const ROAD=(a,b)=>{const r=Math.min(L.S.r[a],L.S.r[b]);return r>=2?2:r};
-  function crews(){if(!stage.map?.crews)return;const Y=now();stage.map.crews(L.crews.map(c=>({id:c.id,a:c.from,b:c.state==="go"?c.to:c.at,f:c.state==="go"?Math.min(1,(Y-c.t0)/Math.max(1e-6,c.t1-c.t0)):1,state:c.state==="wait"?"idle":c.state,kind:c.state==="go"?ROAD(c.from,c.to):0,site:c.job&&c.job.p.k==="n"?dock.key(c.job.p)+c.job.a+".":""})))}
+  function crews(){if(!stage.map?.crews)return;const Y=now();stage.map.crews(L.crews.map(c=>({id:c.id,a:c.state==="work"?c.at:c.from,progress:c.state==="work"?Math.min(1,Math.max(0,(Y-c.t0)/Math.max(1e-6,c.t1-c.t0))):0,b:c.state==="go"?c.to:c.at,f:c.state==="go"?Math.min(1,(Y-c.t0)/Math.max(1e-6,c.t1-c.t0)):1,state:c.state==="wait"?"idle":c.state,kind:c.state==="go"?ROAD(c.from,c.to):0,site:c.job&&c.job.p.k==="n"?dock.key(c.job.p)+c.job.a+".":""})))}
   // gold for a landmark that the player reached first, silver when an adviser was there before
   const early=(w,k)=>{const r=rival[w],y=r.marks[k]??r.was?.marks?.[k];return y>0&&y<marks[k]-1e-9};
   function stones(){if(stage.map?.marks)stage.map.marks(Object.keys(spots).map(k=>({a:spots[k],k,first:!ROLES.some(w=>early(w,k))})))}
@@ -180,7 +181,10 @@ export function createPlay(o){
   // the towns and plants on the map are drawn again only when something that one can see has changed
   const seen=v=>JSON.stringify([v.t,v.links,v.store,v.areas.map(a=>[a.age,a.k,a.rail,a.cars,a.net,Math.round(a.light*4),Math.round(a.hearth*4),a.stack>0])]);
   function picture(force){
-    if(!stage.map)return;const D1=L.works.filter(x=>x.job.state==="done").length,k=[L.S.t,L.rev,D1,Math.floor(L.y/2.5)].join();if(k===cheap&&!force)return;cheap=k;const b=L.today(),x=L.orders.length?L.all:null,d=pieces(b)+Object.values(made).join()+seen(look(b,b.t-1,b.last))+(x?seen(look({...x,clock:b.clock},b.t-1,x.last)):"");if(d===deep&&!force)return;deep=d;stage.today(b,x,b.t-1,force?0:.9,[(k,a)=>base0[k*A+a]+(made[k*A+a]||0)||0,(k,a)=>base0[k*A+a]+(made[k*A+a]||0)+(ahead[k*A+a]||0)||0],mis?undefined:cities.town);
+    if(!stage.map)return;const D1=L.works.filter(x=>x.job.state==="done").length,k=[L.S.t,L.rev,D1,Math.floor(L.y/2.5)].join();if(k===cheap&&!force)return;cheap=k;const b=L.today(),x=L.orders.length?L.all:null,d=pieces(b)+Object.values(made).join()+seen(look(b,b.t-1,b.last))+(x?seen(look({...x,clock:b.clock},b.t-1,x.last)):"");if(d===deep&&!force)return;deep=d;stage.today(b,x,b.t-1,force?0:.9,[(k,a)=>base0[k*A+a]+(made[k*A+a]||0)||0,(k,a)=>base0[k*A+a]+(made[k*A+a]||0)+(ahead[k*A+a]||0)||0],mis?undefined:cities.town,mis?[]:ALL.flatMap(town=>{
+      const project=cities.town(town).project;
+      return project?[{town,kind:DISTRICTS[project.v].key,project}]:[];
+    }));
   }
   // ---------- the bars
   const fill=(e,x)=>{if(pressed&&e.childElementCount||e.dataset.h===x)return false;const f=e.contains(document.activeElement)?document.activeElement.dataset.f:null;html(e,x);if(f)e.querySelector(`[data-f="${f}"]`)?.focus({preventScroll:true});return true};
@@ -198,6 +202,8 @@ export function createPlay(o){
     for(const e of all.querySelectorAll("[data-o]")){const x=O.find(o=>o.id===+e.dataset.o);if(!x)continue;put(e.querySelector("[data-s]"),`${D.where(x)}: ${D.state(x,Y,true)}`);e.querySelector(".lv-p i").style.width=(100*D.part(x,Y)).toFixed(0)+"%"}
     if(dlg.open)for(const e of dlg.querySelectorAll("[data-o]")){const x=O.find(o=>o.id===+e.dataset.o);if(x){put(e.querySelector("[data-s]"),`${D.where(x)}: ${D.state(x,Y)}`);e.querySelector(".lv-p i").style.width=(100*D.part(x,Y)).toFixed(0)+"%"}}
     const bell=bells();
+    visitBtn.hidden=over||!stage.map?.locations;
+    if(!visitBtn.hidden){const n=L.crews.filter(c=>c.state==="work").length+(mis?0:ALL.filter(a=>cities.town(a).project).length),b=visitBtn.querySelector("b");b.hidden=!n;put(b,String(n))}
     button.hidden=!!mis||over;const badge=button.querySelector("b");badge.hidden=!bell.length;put(badge,String(bell.length));
     fill(alerts,(due>0&&dueAt===Infinity&&!dlg.open?D.act("gifts",`${F.face("engineer","glad")}<i class="lv-n1">${D.tok("laurel")}</i>`,"lv-a1 gift","The council still has a gift for you"):"")+lab1()+team.alerts(small()&&!lies()?3:2)+bell.slice(0,most1()).map(x=>D.act("town:"+x.a,`${F.face([x.a,L.S.t],"sad")}${need1(x.kind)}`,"lv-a1",`${AREA[x.a]}: not enough ${W.NEED[x.kind]}`)).join("")+(bell.length>most1()?`<span>+${bell.length-most1()}</span>`:""));
     if(sound.on)sound.near(street.at>=0&&street.deep&&running(),{night:stage.dark,work:L.works.some(x=>x.job.state==="work"&&x.job.a===street.at),ride:L.S.r[street.at],t:L.S.t,cold:icy(L.S)?L.y>7.6||L.y<2.4:L.y>7.4||L.y<.4});team.age(alerts,Y);const lib=L.library,can=L.choices().length,won=M.KEYS.filter(k=>marks[k]>0).length;fill(tools,`${D.act("library",`${D.tok("book")}<i class="lv-ring"></i><span>Library<small>${lib.i<0?can?"Choose what to learn":"Nothing new now":esc(W.TECHS[TECH[lib.i][0]])}</small></span>`,"lv-tb"+(lib.i<0&&can?" call":""),lib.i<0?can?"Library: choose what to learn":"Library":`Library: ${W.TECHS[TECH[lib.i][0]]}`)}${D.act("lab",`${D.tok("flask")}<span>Laboratory</span>`,"lv-tb"+(rung?" call":""),"The laboratory: experiments with your own hands")}${D.act("marks",`${D.tok("laurel")}<b>${won}</b><span>Landmarks</span>`,"lv-tb",`Landmarks: ${won} of 14`)}${D.act("aims",`${D.tok("plan")}<b>${ROLES.reduce((n,w)=>n+(met[w]?1:0),0)}</b><span>Aims</span>`,"lv-tb lv-t3",`Aims: ${ROLES.reduce((n,w)=>n+(met[w]?1:0),0)} of 3 stars as things stand`)}${team.tools()}`);tools.style.setProperty("--p",lib.i<0?0:lib.p.toFixed(3));team.ring(tools);
@@ -309,10 +315,12 @@ export function createPlay(o){
     piece:w=>{const p=B.parse(w.id);return pic(p)+" "+esc(short(p))+(w.gw?" · "+esc(sizeOf(p.v,w.gw,true)):"")}
   });
   const button=make("dp-anchor",desk.button).firstElementChild;
-  app.querySelector(".g-mapb").prepend(button);
-  const LOW={planner:()=>desk.show(L),cities:()=>portfolio(cities,L),life:()=>impact(L,"life",g.path),co2:()=>impact(L,"co2",g.path),heat:()=>impact(L,"heat",g.path),library:()=>D.library(L),marks:()=>D.landmarks({mine:marks,spots,others:Object.fromEntries(ROLES.map(w=>[w,rival[w].marks])),facts:M.facts(L.S,L.joined,L.stand(),L.all.last),year:now()}),rank:()=>D.ranking(rows(),over),ages:()=>D.ages(age),orders:()=>why("crews"),aims:()=>D.goals(goals2(L.S.deg+(L.all.deg-L.S.deg)*L.y/10)),gifts:()=>D.gifts(L,{age,first,team:team.list.map(x=>x.id),year:1850+10*L.S.t,room:!first&&TOWNS[age]>TOWNS[age-1]?TOWNS[age]:0}),crews:()=>why("crews"),money:()=>why("money"),power:()=>why("power"),brief:()=>mis.run?CP.panel(mis.run):QU.brief({...mis,row:GA.has(mis.x)?GA.row(L,mis):""}),finish:()=>mis.run?CP.panel(mis.run):QU.finish(mis,mis.more),paper:()=>GA.paper(L,mis),...team.WIN};
+  const tour=visits({lang:document.documentElement.lang,D,AREA,PLANT:W.PLANT,DISTRICTS,esc});
+  const visitBtn=make("vs-anchor",tour.button).firstElementChild;visitBtn.hidden=true;
+  app.querySelector(".g-mapb").prepend(visitBtn,button);
+  const LOW={visits:()=>tour.show(),planner:()=>desk.show(L),cities:()=>portfolio(cities,L),life:()=>impact(L,"life",g.path),co2:()=>impact(L,"co2",g.path),heat:()=>impact(L,"heat",g.path),library:()=>D.library(L),marks:()=>D.landmarks({mine:marks,spots,others:Object.fromEntries(ROLES.map(w=>[w,rival[w].marks])),facts:M.facts(L.S,L.joined,L.stand(),L.all.last),year:now()}),rank:()=>D.ranking(rows(),over),ages:()=>D.ages(age),orders:()=>why("crews"),aims:()=>D.goals(goals2(L.S.deg+(L.all.deg-L.S.deg)*L.y/10)),gifts:()=>D.gifts(L,{age,first,team:team.list.map(x=>x.id),year:1850+10*L.S.t,room:!first&&TOWNS[age]>TOWNS[age-1]?TOWNS[age]:0}),crews:()=>why("crews"),money:()=>why("money"),power:()=>why("power"),brief:()=>mis.run?CP.panel(mis.run):QU.brief({...mis,row:GA.has(mis.x)?GA.row(L,mis):""}),finish:()=>mis.run?CP.panel(mis.run):QU.finish(mis,mis.more),paper:()=>GA.paper(L,mis),...team.WIN};
   function why(k){const R=L.all.last,[need,cover]=share(R),purse=R.purse*L.own;return D.why[k](L,{money:L.money,flow:L.flow,purse,short:R.short,f:R.f,runs:Math.max(0,purse-10*L.flow),need,cover,list:L.orders.length?`<h3>Orders</h3>${D.orders(L.orders,99)}`:""})}
-  function win(k){winId=k;if(k==="moment"||k==="brief"&&!mis.begun)sound.play("moment");if(k==="finish"&&mis.stars)sound.play("star");o.show(LOW[k](),"lv"+(["library","marks","cities","life","co2","heat","planner"].includes(k)?" wide":k==="gifts"?" cnc":k==="moment"?" mom":["brief","finish","paper"].includes(k)?" mom qst":k==="album"?" alb":""));if(k==="moment")scene(true);if(k==="paper")GA.draw(dlg,L,mis);if(k==="power")o.chart("power",dlg.querySelector(".g-chs"));if(k==="rank")for(const e of dlg.querySelectorAll(".lv-ra .lv-p i"))e.style.transition="none"}
+  function win(k){winId=k;if(k==="moment"||k==="brief"&&!mis.begun)sound.play("moment");if(k==="finish"&&mis.stars)sound.play("star");o.show(LOW[k](),"lv"+(["library","marks","cities","life","co2","heat","planner","visits"].includes(k)?" wide":k==="gifts"?" cnc":k==="moment"?" mom":["brief","finish","paper"].includes(k)?" mom qst":k==="album"?" alb":""));if(k==="moment")scene(true);if(k==="paper")GA.draw(dlg,L,mis);if(k==="power")o.chart("power",dlg.querySelector(".g-chs"));if(k==="rank")for(const e of dlg.querySelectorAll(".lv-ra .lv-p i"))e.style.transition="none"}
   function refill(){                                                      // the open window after a choice in it: the same place, the same focus
     if(!dlg.open)return;const b=dlg.querySelector(".g-dc"),y=b.scrollTop,f=b.contains(document.activeElement)?document.activeElement.dataset.f:null;b.innerHTML=LOW[winId]();b.scrollTop=y;(b.querySelector(`[data-f="${f}"]`)||b.querySelector('[data-f="head"]'))?.focus({preventScroll:true});
   }
@@ -425,7 +433,7 @@ export function createPlay(o){
   }
   function buildDistrict(a,v){
     if(mis||!cities.start(L,a,v))return false;
-    did("district");sound.play("put");textAt=0;signs();
+    picture(true);did("district");sound.play("put");textAt=0;signs();
     if(!card.hidden)town(true);
     stage.pop(a,pic({k:"u",v}),"lv-up");
     say(DISTRICTS[v].name+" under construction in "+AREA[a]+".");
@@ -443,7 +451,7 @@ export function createPlay(o){
     cities:()=>{if(!mis)win("cities")},
     city:v=>openCity(+v),
     buildcity:(a,v)=>buildDistrict(+a,+v),
-    cancelcity(v){if(!cities.cancel(+v))return;town(true);signs();dock.fresh();persist()},
+    cancelcity(v){if(!cities.cancel(+v))return;picture(true);town(true);signs();dock.fresh();persist()},
     district(id,index){
       const a=+id,order=cities.town(a).order,k=order[+index];
       if(!k)return;
@@ -465,6 +473,20 @@ export function createPlay(o){
 
   const ACT={
     ...cityActions,
+    visits(){
+      if(over||!L||!stage.map?.locations)return;
+      if(dock.armed)dock.disarm();
+      crews();
+      tour.prepare(stage.map,L.joined,street.at>=0?street.at:street.here);
+      win("visits");
+    },
+    visitstep(d){if(winId==="visits"&&dlg.open){tour.step(+d);refill()}},
+    visit(i){
+      const stop=tour.stop(+i);
+      if(!stop||winId!=="visits"||!dlg.open)return;
+      shut1();if(!card.hidden)see(-1);
+      street.inspect(stop,small()&&!lies());
+    },
     assist(id){
       if(!mis?.run?.assist(id,L))return;
       shut1();sync();text();picture(true);dock.fresh();sound.play("put");
@@ -538,10 +560,10 @@ export function createPlay(o){
     signs:()=>L?signs():stage.below(null),pads,whole:()=>{if(!card.hidden)see(-1);rise()},get here(){return street.at},rise(p){if(p&&p.k==="who"){street.leave();stage.home()}else if(street.at>=0)rise()},
     key(e){
       if(dlg.open)return false;const k=e.key,f=document.activeElement;if(k===" "&&!(f&&f.matches(":focus-visible")&&f.closest(".g-app"))){e.preventDefault();if(L)ACT.pause();return true}
-      if(L&&!e.ctrlKey&&!e.metaKey&&!e.altKey){if("124".includes(k)&&k.length===1){ACT.speed(k);return true}if(k.toLowerCase()==="b"&&!mis){ACT.planner();return}if(k.toLowerCase()==="c"&&!mis){win("cities");return true}if(k==="l"||k==="L"){win("library");return true}if(k==="p"||k==="P"){ACT.pause();return true}}
+      if(L&&!e.ctrlKey&&!e.metaKey&&!e.altKey){if("124".includes(k)&&k.length===1){ACT.speed(k);return true}if(k.toLowerCase()==="v"&&stage.map?.locations){ACT.visits();return true}if(k.toLowerCase()==="b"&&!mis){ACT.planner();return}if(k.toLowerCase()==="c"&&!mis){win("cities");return true}if(k==="l"||k==="L"){win("library");return true}if(k==="p"||k==="P"){ACT.pause();return true}}
       if(k==="Escape"){if(dock.armed)dock.DO.unarm();else if(!card.hidden&&pick<0)see(-1);else if(street.at>=0)rise();return true}return false;
     },
-    stop(){button.remove();persist();window.removeEventListener("pagehide",persist);document.removeEventListener("visibilitychange",persist);g.city=null;gone=true;stage.season(-1);sound.quiet();room.disconnect();dlg.removeEventListener("close",closed);scene(false);dock.el.removeEventListener("click",flip,true);cancelAnimationFrame(raf);clearTimeout(till);clearTimeout(ceremony.t);if(worker&&worker!=="page")worker.terminate();stage.map?.crews?.(null);street.leave();troupe.hide();clearTimeout(falls);o.dark(lamp);stage.map?.realm?.(null);dock.hide();dock.tab="power";stage.below(null);stage.mark(-1);g.join=g.guest=g.walk=g.calls=null;team.end();all.remove();app.classList.remove("live","lie","opn","pick","paused","mis","coast-run","qsc");app.style.removeProperty("--lw");removeEventListener("pointerup",up);removeEventListener("pointercancel",up);app.removeEventListener("pointerdown",down,true)},
+    stop(){visitBtn.remove();button.remove();persist();window.removeEventListener("pagehide",persist);document.removeEventListener("visibilitychange",persist);g.city=null;gone=true;stage.season(-1);sound.quiet();room.disconnect();dlg.removeEventListener("close",closed);scene(false);dock.el.removeEventListener("click",flip,true);cancelAnimationFrame(raf);clearTimeout(till);clearTimeout(ceremony.t);if(worker&&worker!=="page")worker.terminate();stage.map?.crews?.(null);street.leave();troupe.hide();clearTimeout(falls);o.dark(lamp);stage.map?.realm?.(null);dock.hide();dock.tab="power";stage.below(null);stage.mark(-1);g.join=g.guest=g.walk=g.calls=null;team.end();all.remove();app.classList.remove("live","lie","opn","pick","paused","mis","coast-run","qsc");app.style.removeProperty("--lw");removeEventListener("pointerup",up);removeEventListener("pointercancel",up);app.removeEventListener("pointerdown",down,true)},
     open,paint:()=>repaint(true),get L(){return L},get over(){return over},get mission(){return mis?mis.x.id:""},rows,get paused(){return paused},set paused(x){paused=x}};
   const quick=p=>{const a=ALL.find(a=>L.land[a]&&helps(a,p,KINDS));return a===undefined?"":` ${D.gem(a)}`};
   const W2=(p,size)=>api.amount(p,size);api.amount=(p,size)=>sizeOf(p.v,B.dose(p.v,size),true);          // the size without "of heat" or "of straw a year" (fmt.js)

@@ -106,17 +106,23 @@ ${HEAD}
 uniform float uStill;
 in vec3 position;in vec2 aN;in float aC,aK,aS;in vec2 aU;in vec4 iP,iR,iA,iB;uniform mat4 uVP;uniform sampler2D uPal;uniform float uLight[14];
 out vec3 vP,vN,vC;out vec2 vU;out float vS;flat out float vK,vL,vH,vG,vM;out vec3 vQ;
+in float iBuild;
+out float vCut;
 float ease(float x){x=clamp(x,0.,1.);float s=1.-x;return 1.-s*s*s*(1.-2.2*x*1.0);}
 void main(){
  vec3 p=position*8.,n=octn(aN);float g=iR.w>0.&&uT>iR.w?1.-smoothstep(0.,.5,uT-iR.w):ease((uT-iR.z)*1.35);
  vG=iR.w<0.&&uT<iR.z?1.:0.;if(vG>.5)g=ease((uT+iR.w+2.)*1.8);      /* planned, not built yet */
  if(uStill>.5&&vG>.5)g=1.;      /* a stopped clock cannot animate a ghost in */
+ // Measure the lift in the original model before cartographic exaggeration.
+ // The planned rotors are at zero phase until commissioning.
+ vCut=vG>.5&&iBuild>0.?iP.z+p.z*iP.w-iBuild:-100.;
 #ifdef ROTOR
- #ifdef WHEEL
+ #if defined(WHEEL) || defined(COG)
  float w=uT*ROTOR+iA.w*40.;
  #else
  float w=(uT+uGo)*ROTOR+iA.w*40.;          /* uGo: how far the wind of the hour has turned them more or less than usual */
  #endif
+ if(vG>.5)w=0.;
  float c=cos(w),s=sin(w);
  #ifdef WHEEL
  p=vec3(p.x,p.y*c-p.z*s,p.y*s+p.z*c);n=vec3(n.x,n.y*c-n.z*s,n.y*s+n.z*c);
@@ -146,6 +152,7 @@ void main(){
 export const MODELF=`${HEAD}
 ${SURFACE}
 in vec3 vP,vN,vC,vQ;in vec2 vU;in float vS;flat in float vK,vL,vH,vG,vM;out vec4 o;
+in float vCut;
 float bar(float x,float w,float px){return smoothstep(w+px,w-px,abs(x));}
 void main(){
  vec3 N=normalize(vN),dQ=fwidth(vQ);if(!gl_FrontFacing)N=-N;vec3 V=normalize(uEye-vP),C=vC,E=vec3(0.);float gl=0.,ao=vS;int k=int(vK+.5);
@@ -239,7 +246,11 @@ void main(){
  c=veil(c,vP.xy,1.);
  /* Cyan blueprint with the original silhouette. Stripe frequency follows
     the model, with the drawing becoming a solid tint in the distance. */
- if(vG>.5){
+ if(vG>.5&&vCut>0.){
+  float band=abs(fract((vQ.z+.16*vQ.x)*5.)-.5);
+  if(band>.044&&abs(dot(N,V))>.16)discard;
+  c=mix(c,vec3(.18,.75,.91),.54);
+ }else if(vG>.5&&vCut<=-90.){
   float band=1.-smoothstep(.26,.39,abs(fract((vQ.z+.33*vQ.x)*4.)-.5));
   float hatch=mix(.54,band,1.-smoothstep(.03,.13,length(dQ)));
   float rimLight=pow(1.-clamp(dot(N,V),0.,1.),2.);
@@ -264,6 +275,7 @@ void main(){
  else if(act==5){if(l==1){arm=2.65;elb=.35+.40*sin(f*1.6);}lean=-.03;}
  else if(act==6){leg=1.42;knee=-1.35;arm=.72;elb=.5;hop=.20-(uK.y+4.96);}
  else if(act==7){leg=1.02+.34*s*d;knee=-(1.05+.36*c*d);arm=.90;elb=.38;lean=.10;hop=2.46-(uK.y+4.96);}
+ else if(act==8){float r=.5+.5*sin(f*.67+d);leg=.10*d;lean=.08+.21*r;arm=.28+.38*r;elb=1.04-.67*r;}
  if(l>0&&l<3){q.yz=fwd(q.yz,uJ.zw,elb*w2);n.yz=fwd(n.yz,vec2(0.),elb*w2);q.yz=fwd(q.yz,uJ.xy,arm*w1);n.yz=fwd(n.yz,vec2(0.),arm*w1);}
  else if(l>2){q.yz=fwd(q.yz,uK.zw,knee*w2);n.yz=fwd(n.yz,vec2(0.),knee*w2);q.yz=fwd(q.yz,uK.xy,leg*w1);n.yz=fwd(n.yz,vec2(0.),leg*w1);}
  q.yz=fwd(q.yz,uK.xy,lean*w0);n.yz=fwd(n.yz,vec2(0.),lean*w0);
@@ -305,6 +317,12 @@ void main(){
 }`;
 export const HEROF=FOLKF;
 export const DEPTHF=`precision highp float;out vec4 o;void main(){o=vec4(1.);}`;
+export const MODELDEPTHF=`precision highp float;
+flat in float vG;in float vCut;out vec4 o;
+void main(){
+ if(vG>.5&&(vCut>0.||vCut<=-90.))discard;
+ o=vec4(1.);
+}`;
 /* the ground: land cover of today, drawn as woods, fields with hedges, meadows and sand */
 export const LANDV=`${HEAD}
 in vec3 position;in vec2 aN;in float aS;uniform mat4 uVP;uniform vec3 uScale;out vec3 vP,vN;out float vS;

@@ -9,7 +9,10 @@ import {kit} from "./kit.js";
 import {figures,sizeOf,walkers,placeOf,anybody,HANDS} from "./folk.js";
 import {createCrowd,createHero,STAND,WALK,WORK,CHEER,DIG,WAVE,RIDE,CYCLE} from "./crowd.js";
 import {vehicles,lanesOf,fleetOf,drive} from "./drive.js";
-import {docks,shipOf,dockers} from "./port.js";
+import {bodyOf} from "./transit.js";
+import {industryModels,createIndustry} from "./industry.js";
+import {yards,assignCrews,yardModels,construction,buildHeight,locations} from "./buildings.js";
+import {docks,shipOf,dockers,quayActivity} from "./port.js";
 import {flames} from "./plasma.js";
 import {things,STATUE} from "./things.js";
 import {seasonOf,SUMMER} from "./season.js";
@@ -45,7 +48,7 @@ const SWELL=[[0,0,.95],[0,0,.95],[0,0,.95],[0,0,.95],[-1,0,.95],[2,2,.95],[-1,1.
 const CC=[[-150,150,9],[-95,-150,8],[60,150,8],[175,40,9],[70,-20,6.5],[-10,-155,8],[-170,20,8]];                    // the clouds: place and size
 
 export async function createWorld(canvas,o={}){
-  const small=!!o.small,[{H,A},mask,base,sea]=await Promise.all([readMap(),picture("mask"),picture("base"),picture("sea")]);{const I=A["m.I"],t=H.models.townhall.i[0]+54;I.fill(I[t],t,t+12);const k=kit(H,A);figures(k);things(k);vehicles(k);docks(k);flames(k);districtModels(k);k.done()}      // (four triangles of the town hall stood out of its roof: they are left out)
+  const small=!!o.small,[{H,A},mask,base,sea]=await Promise.all([readMap(),picture("mask"),picture("base"),picture("sea")]);{const I=A["m.I"],t=H.models.townhall.i[0]+54;I.fill(I[t],t,t+12);const k=kit(H,A);figures(k);things(k);vehicles(k);docks(k);flames(k);districtModels(k);industryModels(k);yardModels(k);k.done()}      // (four triangles of the town hall stood out of its roof: they are left out)
   const R=new WebGLRenderer({canvas,antialias:true,alpha:false,powerPreference:"high-performance",stencil:false});R.outputColorSpace=LinearSRGBColorSpace;R.autoClear=true;R.setClearColor(0x9fc4d6,1);R.info.autoReset=true;R.sortObjects=true;
   const gl=R.getContext(),map={...H.map,hub:{}};for(const k in H.models)if(H.models[k].hub)map.hub[k]=H.models[k].hub;map.ccs=[[-118,96],[-150,30],[-96,150]];
   const lamp0=new Float32Array(13),lampK=new Float32Array(13).fill(1),lampG=new Float32Array(13).fill(1);          // the light of each town, and the part of it that burns in this hour
@@ -71,7 +74,7 @@ export async function createWorld(canvas,o={}){
       for(let k=0;k+1<X.length;k+=2)for(let c=Math.max(0,Math.ceil((X[k]+190)/390*AW-.5));c<=Math.min(AW-1,Math.floor((X[k+1]+190)/390*AW-.5));c++)areaD[r*AW+c]=i+1}});areaT.needsUpdate=true}
   // ---------- land, coast, sea
   const n16=(a,c)=>new BufferAttribute(a,c,true),i8=(a,c)=>new BufferAttribute(a,c,true);
-  const depthM=(def,v,uni)=>new RawShaderMaterial({glslVersion:GLSL3,uniforms:{...U,uVP:DV,...uni},vertexShader:v,fragmentShader:S.DEPTHF,defines:def,side:DoubleSide,colorWrite:false}),DV={value:new Matrix4()};
+  const depthM=(def,v,uni)=>new RawShaderMaterial({glslVersion:GLSL3,uniforms:{...U,uVP:DV,...uni},vertexShader:v,fragmentShader:v===S.MODELV?S.MODELDEPTHF:S.DEPTHF,defines:def,side:DoubleSide,colorWrite:false}),DV={value:new Matrix4()};
   const above=new Scene(),shore=[];                          // shore: what changes when the sea rises (rise.js)
   for(const[n,q]of[["dk",0],["nb",1]]){
     const g=new BufferGeometry();g.setIndex(new BufferAttribute(A[n+".I"],1));g.setAttribute("position",n16(A[n+".P"],3));g.setAttribute("aN",i8(A[n+".N"],2));g.setAttribute("aS",n16(A[n+".S"],1));const def=q?{QUIET:1}:{};{const m=mesh(g,mat(S.LANDV,S.LANDF,{defines:def}),1);if(!q)shore.push(m)}mesh(g,mat(S.COASTV,S.COASTF,{depthTest:false,depthWrite:false,side:DoubleSide}),0,Mesh,above);if(!q)mesh(g,depthM({},S.LANDV),0,Mesh,cast);
@@ -89,16 +92,16 @@ export async function createWorld(canvas,o={}){
   {const g=new BufferGeometry(),r=2600;g.setAttribute("position",new BufferAttribute(new Float32Array([-r,-r,0,r,-r,0,r,r,0,-r,r,0]),3));g.setIndex([0,1,2,0,2,3]);water=mesh(g,mat(S.SEAV,S.SEAF,{uniforms:{...U,...mirror.uniforms}}),2);shore.push(water)}
   // ---------- models that stand on the map many times: one list for each kind
   const MP=n16(A["m.P"],3),MN=i8(A["m.N"],2),MC=new BufferAttribute(A["m.C"],1),MK=new BufferAttribute(A["m.K"],1),MS=n16(A["m.S"],1),MU=new BufferAttribute(A["m.U"],2),MI=A["m.I"];
-  const SPIN={sails:"0.75",blades:"1.15",vanes:"1.7",wheel:"0.9"},FL=new Set(["sailship","steamship","motorship","cargo","greenship","ferry","fishing"]),COLD=new Set(["snowman","fir"]),mats={};          // what is there only while snow lies
-  const matOf=(n,dyn)=>{const k=SPIN[n]?n:FL.has(n)?"float":COLD.has(n)?"cold":dyn?"moves":"solid";return mats[k]||(mats[k]=[k==="solid"?{}:k==="float"?{FLOATS:1}:k==="cold"?{WINTER:1,MOVES:1}:k==="moves"?{MOVES:1}:{ROTOR:SPIN[n],...(n==="wheel"?{WHEEL:1}:{})}].map(d=>[mat(S.MODELV,S.MODELF,{defines:d,side:DoubleSide}),depthM(d,S.MODELV)])[0])};
+  const SPIN={indWheel:"2.75",sails:"0.75",blades:"1.15",vanes:"1.7",wheel:"0.9"},FL=new Set(["sailship","steamship","motorship","cargo","greenship","ferry","fishing"]),COLD=new Set(["snowman","fir"]),mats={};          // what is there only while snow lies
+  const matOf=(n,dyn)=>{const k=SPIN[n]?n:FL.has(n)?"float":COLD.has(n)?"cold":dyn?"moves":"solid";return mats[k]||(mats[k]=[k==="solid"?{}:k==="float"?{FLOATS:1}:k==="cold"?{WINTER:1,MOVES:1}:k==="moves"?{MOVES:1}:{ROTOR:SPIN[n],...(n==="wheel"?{WHEEL:1}:n==="indWheel"?{COG:1}:{})}].map(d=>[mat(S.MODELV,S.MODELF,{defines:d,side:DoubleSide}),depthM(d,S.MODELV)])[0])};
   const lists={};
   function list(n,cap,dyn){
     const h=H.models[n],g=new InstancedBufferGeometry();g.setIndex(new BufferAttribute(MI.subarray(h.i[0],h.i[0]+h.i[1]),1));g.setAttribute("position",MP);g.setAttribute("aN",MN);g.setAttribute("aC",MC);g.setAttribute("aK",MK);g.setAttribute("aS",MS);g.setAttribute("aU",MU);
-    const at=(k,a,c,norm)=>{const b=new InstancedBufferAttribute(a,c,norm);b.setUsage(DynamicDrawUsage);g.setAttribute(k,b);return b},l={n,cap,g,P:at("iP",new Float32Array(cap*4),4),R:at("iR",new Float32Array(cap*4),4),A:at("iA",new Uint8Array(cap*4),4,true),B:at("iB",new Uint8Array(cap*4),4,true),c:0};
+    const at=(k,a,c,norm)=>{const b=new InstancedBufferAttribute(a,c,norm);b.setUsage(DynamicDrawUsage);g.setAttribute(k,b);return b},l={n,cap,g,cut:at("iBuild",new Float32Array(cap),1),P:at("iP",new Float32Array(cap*4),4),R:at("iR",new Float32Array(cap*4),4),A:at("iA",new Uint8Array(cap*4),4,true),B:at("iB",new Uint8Array(cap*4),4,true),c:0};
     const[m,d]=n==="cloud"?[mat(S.MODELV,S.CLOUDF,pm),null]:matOf(n,dyn);l.m=mesh(g,m,n==="cloud"?9:0);if(d&&!FL.has(n)&&!dyn)l.d=mesh(g,d,0,Mesh,cast);g.instanceCount=0;return lists[n]=l;
   }
   const BIG=new Set(["mill","sails","watermill","wheel","hydro","power1","coal","oilst","gasst","woodst","h2st","tower","towersea","blades","tower0","vanes","solar","battery","electro","efuel","ammonia","capture","dac","biogas","platform","sailship","steamship","motorship","cargo","greenship","ferry","fishing","tree1","tree2","pine","farm","nuclear","abroad","solheat","geo","soec","char","arc","pyro","split"]);
-  const push=(l,x,y,z,s,a,t0,t1,CA,CB,t,seed)=>{if(BIG.has(l.n))t+=32;const i=l.c++;l.P.array.set([x,y,z,s],i*4);l.R.array.set([Math.cos(a),Math.sin(a),t0,t1],i*4);l.A.array.set([CA[0]*255,CA[1]*255,CA[2]*255,seed*255],i*4);l.B.array.set([CB[0]*255,CB[1]*255,CB[2]*255,t],i*4)};
+  const push=(l,x,y,z,s,a,t0,t1,CA,CB,t,seed)=>{if(l.c>=l.cap)return;if(BIG.has(l.n))t+=32;const i=l.c++;l.P.array.set([x,y,z,s],i*4);l.R.array.set([Math.cos(a),Math.sin(a),t0,t1],i*4);l.A.array.set([CA[0]*255,CA[1]*255,CA[2]*255,seed*255],i*4);l.B.array.set([CB[0]*255,CB[1]*255,CB[2]*255,t],i*4)};
   const SHARED=["position","aN","aC","aK","aS","aU"],drop=l=>{scene.remove(l.m);l.d&&cast.remove(l.d);l.g.setIndex(null);for(const k of SHARED)l.g.deleteAttribute(k);l.g.dispose()};      // the points of the models are shared: only the list itself goes
   const flush=l=>{l.g.instanceCount=l.c;for(const k of["P","R","A","B"])l[k].needsUpdate=true;l.m.visible=l.c>0;if(l.d)l.d.visible=l.c>0};
   const quad=()=>{const g=new InstancedBufferGeometry();g.setAttribute("position",new BufferAttribute(new Float32Array([-1,-1,0,1,-1,0,1,1,0,-1,1,0]),3));g.setIndex([0,1,2,0,2,3]);return g};
@@ -147,7 +150,7 @@ export async function createWorld(canvas,o={}){
     const n=new Matrix4().set(e1.x/half,e1.y/half,e1.z/half,-c.dot(e1)/half, e2.x/hv,e2.y/hv,e2.z/hv,-c.dot(e2)/hv, -w.x/deep,-w.y/deep,-w.z/deep,c.dot(w)/deep, 0,0,0,1);DV.value.copy(n);
     M.copy(new Matrix4().set(.5,0,0,.5, 0,.5,0,.5, 0,0,.5,.5, 0,0,0,1).multiply(n));R.setRenderTarget(rt);R.clear();R.render(cast,cam);R.setRenderTarget(null);
   }
-  let near=null,farT=-9,dirty=2;shadow(rtN,0,0,40,60,U.uShN.value);
+  let near=null,farT=-9,dirty=2,liftTime=-1;shadow(rtN,0,0,40,60,U.uShN.value);
   function shadows(force){
     if(dirty>1||force){shadow(rtF,-17,18,212,330,U.uShF.value);U.uShP.value.w=212*2/nF*1.4;farT=U.uT.value}
     const want=cur.d<190?{x:cur.x,y:cur.y,h:clamp(cur.d*.44,13,62)}:null;
@@ -158,8 +161,16 @@ export async function createWorld(canvas,o={}){
   // ---------- the state: what stands, what comes, what goes
   const items=new Map(),plotI=new Map();let dying=[],src=[],glows=[],view=null,moving=[];
   // plan: what the state before did not have stands as a light copy until a state without plan is set. more: a second look whose plants stand as light copies beside those of v (the game by the clock). pace: for each area the part of the time after which its new things stand
-  let fixed=new Set();
-  function set(v,sec=0,plan=false,more=null){
+  let fixed=new Set(),sites3=[];
+  const industry=createIndustry({HANDS,STAND,WALK,WORK});
+  function set(v,sec=0,plan=false,more=null,projects=[]){
+    const districts=new Map();
+    for(const {town,kind,project} of projects){
+      const land=v.areas[town],lots=land.districts||[];
+      land.districts=[...lots,kind];
+      const no=land.districts.filter(k=>k===kind).length;
+      districts.set('district'+town+'.'+kind+no,{town,kind,project});
+    }
     v.areas.forEach((a,i)=>{
       if(!a.districts?.length||map.towns[i].core)return;
       prepareTown(map,map.towns[i],(x,y)=>{
@@ -169,7 +180,11 @@ export async function createWorld(canvas,o={}){
       });
     });
     const now=U.uT.value,c=compose(map,v,small),seen=new Set(),life=k=>{if(!sec)return-9;const r=rand(k.length*31+k.charCodeAt(k.length-1)*7+k.charCodeAt(1)*13+k.charCodeAt(k.length>>1)*17,5),m=v.pace&&PLANT.exec(k);return now+.1+(m&&m[1]!=="ccs"?v.pace[+m[2]]*(.15+.85*r):r)*sec};
-    for(const x of c.out){seen.add(x.key);const y=items.get(x.key);if(y&&y.m===x.m&&Math.hypot(y.x-x.x,y.y-x.y)<.02){y.s=x.s;y.a=x.a;y.A=x.A;y.B=x.B;if(!plan&&y.t1<0){y.t0=life(x.key);if(!sec)y.t1=0}continue}
+    for(const x of c.out){seen.add(x.key);const y=items.get(x.key);
+      if(districts.size&&/^(?:trim)?district/.test(x.key)&&[...districts.keys()].some(k=>x.key.startsWith(k)||x.key.startsWith("trim"+k))){
+        items.set(x.key,{...x,t0:1e9,t1:-2});continue;
+      }
+      if(y&&y.m===x.m&&Math.hypot(y.x-x.x,y.y-x.y)<.02){y.s=x.s;y.a=x.a;y.A=x.A;y.B=x.B;if(!plan&&y.t1<0){const built=y.cut&&y.cut.attr.array[y.cut.at]>0;y.t0=built?now-.75:life(x.key);if(built||!sec)y.t1=0}continue}
       if(plan&&PLANT.test(x.key)&&!fixed.has(x.key)){if(y){y.t1=.001;dying.push(y)}items.set(x.key,{...x,t0:1e9,t1:-(sec?now+2:2)});continue}
       const t0=life(x.key);if(y){y.t1=sec?t0:.001;dying.push(y)}items.set(x.key,{...x,t0,t1:0})}
     if(!plan)fixed=new Set(seen);
@@ -182,6 +197,7 @@ export async function createWorld(canvas,o={}){
     v.areas.forEach((a,i)=>{lamp0[i]=a.light;U.uLight.value[i]=a.light*lampK[i];const t=map.towns[i],n=a.districts?.length?blocksOf(t,a):Math.max(2,Math.round((t.core||t.b.length)*[.28,.42,.56,.70,.86,.95,1][a.age]));let r=0;for(let k=0;k<Math.min(n,t.b.length);k++)r=Math.max(r,Math.hypot(t.b[k][0]-t.c[0],t.b[k][1]-t.c[1])/100);U.uTown.value[i].z=r+1.5;U.uTown.value[i].w=clamp((a.age-1)/3,0,.8)});U.uLight.value[13]=.7;
     map.ways.forEach((w,i)=>{const a=v.areas[w.a],b=v.areas[w.b];U.uWay.value[i].set(a.rail&&b.rail?1:0,a.cars&&b.cars?2:1,0,1)});
     for(let i=0;i<32;i++){U.uLink.value[i]=v.links[i]?1:0;U.uFlow.value[i]=v.flows[i]||0}
+    sites3=yards(items,dims,districts);industry.set(items,v);
     rebuild();traffic();dirty=2;ask();
   }
   let until=0;
@@ -192,7 +208,7 @@ export async function createWorld(canvas,o={}){
     for(const n in by){let l=lists[n];const L=by[n],extra=n==="tree1"?lists.w0.L:n==="tree2"?lists.w1.L:n==="pine"?lists.w2.L:null,need=L.length+(extra?extra.length:0);
       if(!l||l.cap<need){if(l&&l.g)drop(l);l=list(n,Math.ceil(need*1.5)+8)}l.c=0;
       if(extra)for(const i of extra)push(l,TR[4*i]/100,TR[4*i+1]/100,TR[4*i+2]/100-.03,1.25+.75*rand(i,2),0,-9,0,WHITE,WHITE,13,rand(i,3));
-      for(const x of L){push(l,x.x,x.y,x.z,x.s,x.a,x.t0,x.t1,x.A,x.B,x.t,x.seed);until=Math.max(until,x.t0<1e8?x.t0+1.2:-x.t1,x.t1+.6)}flush(l)}
+      for(const x of L){if(x.t0>=1e8){x.cut={attr:l.cut,at:l.c};l.cut.array[l.c]=0;l.cut.needsUpdate=true}push(l,x.x,x.y,x.z,x.s,x.a,x.t0,x.t1,x.A,x.B,x.t,x.seed);until=Math.max(until,x.t0<1e8?x.t0+1.2:-x.t1,x.t1+.6)}flush(l)}
     for(const n in lists){const l=lists[n];if(l.g&&!by[n]&&n!=="cloud"&&!l.dyn){l.c=0;flush(l)}}
     let i=0;for(const p of plotI.values()){if(i>=PC)break;pP.array.set([p.x-(p.s*0),p.y,p.z,p.s],i*4);pR.array.set([Math.cos(p.a),Math.sin(p.a),p.t0,0],i*4);pA.array.set([p.age,p.zone,p.seed*255,p.t],i*4);i++}
     // the quarter is drawn around the middle of the block: its inner corner
@@ -214,7 +230,7 @@ export async function createWorld(canvas,o={}){
     ports.forEach((p,i)=>{const K=map.towns[map.port[i].t].kai;moving.push({m:t>3&&(i%3===1||t>11&&(i%3===0||K.L<6))?"ferry":shipOf(t,rand(i*7+t,5),view.green),p,s:p.len*rand(i,8)*rand(i,9),v:1.1,k:.95,back:1,sea:1,o:.4,quay:1,lie:K.a/1000});if(i%2===0)moving.push({m:t<8?"sailship":"fishing",p,s:p.len*rand(i,18),v:.7,k:t<8?.75:1.05,back:1,sea:1,o:-1,s0:6})});
     rails.forEach((p,i)=>{const w=map.ways[i],a=view.areas[w.a],b=view.areas[w.b];
       if(a.rail&&b.rail){const steam=a.rail===1||b.rail===1;const n=p.len>60?2:1;for(let j=0;j<n;j++)moving.push({m:steam?"loco":"etrain",p,s:p.len*(j+rand(i,4))/n,v:(j?-1:1)*(steam?2.1:3.4),k:1.35,back:1,train:steam?4:2,rail:1})}
-      const cars=a.cars&&b.cars,n=Math.round(p.len/(cars?7.5:17)*(small?.6:1));for(let j=0;j<n;j++){const d=rand(i,j+30)<.5?1:-1;moving.push({m:cars?(rand(i,j)<.25?"lorry":"car"):"cart",p,s:p.len*rand(i,j+7),v:d*(cars?2.2+rand(i,j+9):.42),k:cars?1.7:1.9,back:1,o:.78+(d>0?-.12:.12),c:CARS[Math.floor(rand(i,j+2)*8)],road:1})}
+      const cars=a.cars&&b.cars,n=Math.round(p.len/(cars?7.5:17)*(small?.6:1));for(let j=0;j<n;j++){const d=rand(i,j+30)<.5?1:-1;moving.push({m:cars?bodyOf(rand(i,j)<.25?"lorry":"car",view.t,a.k,rand(i,j+21)):"cart",p,s:p.len*rand(i,j+7),v:d*(cars?2.2+rand(i,j+9):.42),k:cars?1.7:1.9,back:1,o:.78+(d>0?-.12:.12),c:CARS[Math.floor(rand(i,j+2)*8)],road:1})}
     });
     const cnt={};for(const x of moving){cnt[x.m]=(cnt[x.m]||0)+(x.train&&x.m!=="etrain"?1:x.train||1);if(x.m==="loco")cnt.wagon=(cnt.wagon||0)+x.train-1}
     for(const n in cnt)if(!lists["$"+n]||lists["$"+n].cap<cnt[n]){const keep=lists[n],old=lists["$"+n];if(old)drop(old);const l=list(n,cnt[n]+24,true);l.dyn=true;lists["$"+n]=l;if(keep)lists[n]=keep;else delete lists[n]}
@@ -244,6 +260,36 @@ export async function createWorld(canvas,o={}){
     }
     wakeG.instanceCount=wakes;wakeM.visible=wakes>0;
     if(wakes)wakeP.needsUpdate=wakeT.needsUpdate=true;
+    if(cur.d<95)quayActivity(map,view,U.uT.value,cur,still,small,
+      (m,x,y,z,s,a,c,i)=>push(dyn(m,32),x,y,z,s,a,-9,0,c,WHITE,i,.5),rand);
+    // Keep progress driven by the crew clock even when the visual clock
+    // is still. Update just the buffers that contain a changing lift.
+    assignCrews(sites3,team);
+    for(const s of sites3){
+      const h=buildHeight(s);
+      for(const m of s.meshes)if(m.cut&&m.t0>=1e8){
+        const {attr,at}=m.cut;
+        if(Math.abs(attr.array[at]-h)>.001||(h===0&&attr.array[at]!==0)){
+          attr.array[at]=h;attr.needsUpdate=true;
+          if(still||U.uT.value-liftTime>.28){
+            liftTime=U.uT.value;
+            dirty=Math.max(dirty,U.uT.value-farT>1||still?2:1);
+          }
+        }
+      }
+    }
+    if(cur.d<150){
+      fetchCrowd();
+      const K=HANDS(view.t),emit=(name,...args)=>push(dyn(name,48),...args);
+      construction({sites:sites3,cur,T:U.uT.value,era:view.t,emit,small,still,
+        worker:(x,y,z,a,job,f)=>{
+          if(!crowd)return;
+          const i=job==="work"?0:job==="dig"?1:2;
+          crowd.add(K[i],x,y,z+.016,.46,a,[WORK,DIG,WALK][i],f);
+          blob(x,y,z+.02,.13);
+        }});
+      industry.draw({cur,T:U.uT.value,small,still,high:U.uQuality.value,crowd,blob,emit});
+    }
     people(dt);marksNow();crewsNow();heroesNow(dt);carry(dt);if(crowd)crowd.flush();for(const n in lists)if(lists[n].dyn)flush(lists[n]);blG.instanceCount=blobs;blS.needsUpdate=true;
   }
   const turn=(a,b,k)=>{let d=(b-a+Math.PI*3)%(Math.PI*2)-Math.PI;return a+d*Math.min(1,k)};
@@ -251,7 +297,7 @@ export async function createWorld(canvas,o={}){
   let folk=[],folkKey="",fleet=[],fleetKey="",calmK=1,works=[],crowd=null,crowdAsked=false;const joy=new Float32Array(13).fill(-9);
   const fetchCrowd=()=>{if(crowdAsked||!o.figure)return;crowdAsked=true;o.figure("folk").then(F=>{crowd=createCrowd(F,{mesh,own,small});ask()}).catch(()=>{})};
   const dyn=(n,cap)=>{const k="$"+n;if(lists[k])return lists[k];const keep=lists[n],l=list(n,cap,true);l.dyn=true;lists[k]=l;if(keep)lists[n]=keep;else delete lists[n];return l};
-  const manHigh=()=>clamp(.60*cur.d/40,.60,1.15);                  // how tall people are drawn: half as high as a house, larger when the map is farther away
+  const manHigh=()=>clamp(.60*cur.d/40,.50,1.15);                  // how tall people are drawn: half as high as a house, larger when the map is farther away
   // a crew: three builders of their time, h tall
   function trio(x,y,z,h,yaw,act,f,shade=1){if(!crowd)return;const K=HANDS(view?view.t:0),c=Math.cos(yaw),n=Math.sin(yaw),w=.46*h;for(let i=0;i<3;i++){const u=i?-.30*h:.18*h,v=i?(i===1?-w:w):0,X=x+u*c-v*n,Y=y+u*n+v*c;crowd.add(K[i],X,Y,z,h*(i===1?.96:1),yaw+(act===STAND?(i-1)*.18:0),act,f+i*1.9);if(shade)blob(X,Y,z,.24*h)}}
   function sites(){const o=[],has={};for(const[k,x]of items){if(!(x.t1<0)||x.m==="blades"||x.m==="vanes"||x.m==="sails"||x.m==="wheel")continue;const m=PLANT.exec(k);if(!m||m[1]==="wo"&&!k.endsWith(".0")||m[1]==="ccs"||m[1][0]==="o"&&m[1]!=="oilst")continue;const q=m[1]+m[2];if((has[q]=(has[q]||0)+1)>2)continue;o.push({x:x.x,y:x.y,z:x.z,a:+m[2],k,tree:m[1]==="wo"||m[1]==="wet",n:o.length})}return o}
@@ -278,15 +324,15 @@ export async function createWorld(canvas,o={}){
     const s=h*1.12;F.F.forEach((p,i)=>{const e=(still?1:clamp((T-F.t0-.12*i)/.5,0,1))*(1-out);if(e>0)push(dyn("dannebrog",10),p[0],p[1],p[2]-(1-e)*2.8*s,s,.22*Math.sin(T*1.7+i*1.3)+.10*Math.sin(T*4.1+i),-9,0,WHITE,WHITE,13,.5)});
   }
   // what drives in the streets (drive.js); it stays away while the town celebrates or mourns
-  const lane=n=>{const k="st$"+n;if(lists[k])return lists[k];const keep=lists[n],l=list(n,n==="puff"?140:60,true);l.dyn=true;lists[k]=l;if(keep)lists[n]=keep;else delete lists[n];return l};
+  const lane=n=>{const k="st$"+n;if(lists[k])return lists[k];const keep=lists[n],l=list(n,n==="puff"?208:60,true);l.dyn=true;lists[k]=l;if(keep)lists[n]=keep;else delete lists[n];return l};
   function wheels(dt,T,h,b){
     const away=feast&&feast.i===b&&!feast.t1;calmK=still?away?0:1:calmK+((away?0:1)-calmK)*(1-Math.exp(-dt*2.6));if(!fleet.length)return;
-    drive(fleet,dt,near3.filter(n=>n[5]===WALK),v=>!!asked&&asked.w===v.who&&T<asked.t1);const seen=(1-sm(78,116,cur.d))*calmK;if(seen<.02)return;
+    drive(fleet,still?0:dt,near3.filter(n=>n[5]===WALK),v=>!!asked&&asked.w===v.who&&T<asked.t1);const seen=(1-sm(78,116,cur.d))*calmK;if(seen<.02)return;
     for(const v of fleet){
       const[x,y,a]=v.p,z=v.z+.045,c=Math.cos(a),n=Math.sin(a),e=seen*(still?1:v.big),w=v.who||(v.who=Object.assign(anybody(view.t,v.id,view.areas[b].age),{stay:true,ride:v.k==='bikeb'?'bike':v.k}));let H=h*w.k*e;
       if(v.k.includes("bike")){const box=v.k==="boxbike",back=box?.165:.09;H=h*(.95+.10*(w.phase/9))*e;push(lane(v.k),x,y,z,H,a,-9,0,v.c,WHITE,b,.5);crowd.add(w.m,x-c*back*H,y-n*back*H,z,H,a,CYCLE,v.way*3.1/H,w.c,b);blob(x,y,z-.02,-.27*H);near3.push([w,x,y,z+.10,H,CYCLE]);
         if(box)crowd.add(v.id%2?"girl0":"boy3",x+c*.27*H,y+n*.27*H,z+.13*H,H*.60,a,RIDE,0,v.c,b);continue}
-      const s=v.size*e;push(lane(v.k),x,y,z,s,a,-9,0,v.c,WHITE,b,.5);for(const o of v.len>.8?[-.27,.27]:[0])blob(x+c*o*v.len,y+n*o*v.len,z-.02,-(v.len>.8?.30:.32)*e);
+      const s=v.size*e;push(lane(v.model||v.k),x,y,z,s,a,-9,0,v.c,WHITE,b,.5);for(const o of v.len>.8?[-.27,.27]:[0])blob(x+c*o*v.len,y+n*o*v.len,z-.02,-(v.len>.8?.30:.32)*e);
       if(v.k==="cart"){crowd.add(w.m,x-c*.062*s,y-n*.062*s,z+.093*s,H*.96,a,RIDE,0,w.c,b);near3.push([w,x-c*.062*s,y-n*.062*s,z+.06*s,H,RIDE])}
       if(v.smoke&&cur.d<72)for(let j=0;j<4;j++){const t=((still?.2:T*.8)+j/4+v.id*.37)%1,o=v.len*.5+.015+t*(.06+.20*v.now),g=(v.k==="lorry"||v.k==="bus"?.40:.56)+.26*t;push(lane("puff"),x-c*o+.02*Math.sin(t*9+v.id),y-n*o+.02*Math.cos(t*8+v.id),z+.05+.17*t,(.024+.040*t)*Math.min(1,(1-t)*2.4)*e,0,-9,0,[g,g*.985,g*.96],WHITE,b,.5)}
     }
@@ -294,9 +340,10 @@ export async function createWorld(canvas,o={}){
   function people(dt){
     near3.length=0;town3=-1;if(cur.d>150)return;fetchCrowd();if(!crowd)return;const T=U.uT.value;let b=-1,bd=1e9;map.towns.forEach((t,i)=>{const d=Math.hypot(cur.x-t.c[0]/100,cur.y-t.c[1]/100)/(t.R/100);if(d<bd){bd=d;b=i}});
     const v=view.areas[b],key=bd<2.2?[b,v.age,view.t,blocksOf(map.towns[b],v),v.k.coal?1:0,v.districts].join():"";if(key!==folkKey){folkKey=key;folk=key?[...walkers(map.towns[b],v,b,small,view.t,dry,dryWay),...dockers(map.towns[b],v,b,view.t,rand,small)]:[]}
-    {const n=key?blocksOf(map.towns[b],v):0,k=key?[b,n,view.t,v.ride||0].join():"";if(k!==fleetKey){fleetKey=k;fleet=k?fleetOf(lanesOf(map.towns[b],n,dry),b,view.t,v.ride||0,small):[]}}
-    const h=manHigh();if(folk.length){const glad=T<joy[b];town3=b;for(const w of folk){const q=heeds(w,T,placeOf(w,T));if(!q)continue;const H=h*w.k*clamp(q[4],.2,1);near3.push([w,q[0],q[1],q[2],H,q[6]]);crowd.add(w.m,q[0],q[1],q[2],H,q[3],glad?CHEER:q[6],glad?T*7+w.phase:q[6]===WALK?q[5]*9.6/h:T*(q[6]===WAVE?5:4)+w.phase,w.c,b);blob(q[0],q[1],q[2],.24*H)}}town3=b;wheels(dt,T,h,b);feastNow(T,h,b);
-    const busy=team&&team.filter(c=>c.site&&c.state==="work");let n=0;for(const s of works){if(n>8)break;const x=items.get(s.k);if(!x||x.t0<T||busy&&!busy.some(c=>s.k.startsWith(c.site)))continue;if(Math.hypot(s.x-cur.x,s.y-cur.y)>cur.d*.5)continue;n++;const g=rand(s.n,3)*6.28;if(!s.tree)push(dyn("crane",24),s.x+1.25*Math.cos(g),s.y+1.25*Math.sin(g),s.z,1.15,T*.22+g,-9,0,WHITE,WHITE,13,.5);
+    {const n=key?blocksOf(map.towns[b],v):0,k=key?[b,n,view.t,v.ride||0,!!v.k.ammonia,!!v.k.efuel,!!v.k.sea].join():"";if(k!==fleetKey){fleetKey=k;fleet=k?fleetOf(lanesOf(map.towns[b],n,dry),b,view.t,v.ride||0,small,v):[]}}
+    const h=manHigh();if(folk.length){const glad=T<joy[b];town3=b;for(const w of folk){const q=heeds(w,T,placeOf(w,T));if(!q)continue;const H=(w.job?Math.min(h,.53):h)*w.k*clamp(q[4],.2,1);near3.push([w,q[0],q[1],q[2],H,q[6]]);crowd.add(w.m,q[0],q[1],q[2],H,q[3],glad?CHEER:q[6],glad?T*7+w.phase:q[6]===WALK?q[5]*9.6/h:T*(q[6]===WAVE?5:4)+w.phase,w.c,b);blob(q[0],q[1],q[2],.24*H)}}town3=b;wheels(dt,T,h,b);feastNow(T,h,b);
+    if(team)return; // live crews use timed lifts, not planning figurines
+    let n=0;for(const s of works){if(n>8)break;const x=items.get(s.k);if(!x||x.t0<T)continue;if(Math.hypot(s.x-cur.x,s.y-cur.y)>cur.d*.5)continue;n++;const g=rand(s.n,3)*6.28;if(!s.tree)push(dyn("crane",24),s.x+1.25*Math.cos(g),s.y+1.25*Math.sin(g),s.z,1.15,T*.22+g,-9,0,WHITE,WHITE,13,.5);
       const K=HANDS(view.t);for(let j=0;j<5;j++){const a=g+.9+j*1.13+.10*Math.sin(T*.3+j*2.1),r=1.05+.28*rand(s.n*7+j,4),X=s.x+r*Math.cos(a),Y=s.y+r*Math.sin(a);crowd.add(K[(s.n+j)%3],X,Y,s.z+.02,h*1.05,a+Math.PI+.25*(rand(j,s.n)-.5),s.tree||j%3===2?DIG:WORK,T*(4.6+rand(j,5))+j*2.2);blob(X,Y,s.z+.02,.25*h)}}
   }
   // ---------- what a hand carries over the map: a model as large as a game piece, and a ring on the ground below it
@@ -351,8 +398,8 @@ export async function createWorld(canvas,o={}){
         let on=[q[0],q[1],(wet?.55:.8)*dims(m)[0]*k+(wet?0:q[2])];if(m==="loco"){const r=spot(leg.p,(leg.back?leg.p.len-s:s)-(leg.back?-1:1)*.66*k,0);push(dyn("wagon",80),r[0],r[1],r[2],k,yaw,-9,0,wag[c.id%2],WHITE,13,.5);on=[r[0],r[1],r[2]+.8*dims("wagon")[0]*k]}
         trio(on[0],on[1],on[2],(small?16:20)*u,-1.45,STAND,T*4+c.id,0);          // the builders ride on it
         continue}
-      if(c.state==="work"&&c.site&&cur.d<150&&works.some(s=>s.k.startsWith(c.site)))continue;      // seen from near, this crew stands at its building site
-      if(c.state==="work"&&!c.site&&cur.d<150){const l=spots(c.a),n=at[c.a+"w"]=(at[c.a+"w"]??0)+1,p=l[Math.min(l.length-1,n+1)];trio(p[0],p[1],p[2],manHigh()*1.05,2.2,WORK,T*4.8+c.id*2);continue}      // new stoves, motors, walls: work in the houses, seen in the streets
+      if(c.state==="work"&&c.site&&cur.d<150&&sites3.some(s=>s.job===c))continue;      // seen from near, this crew stands at its building site
+      if(c.state==="work"&&cur.d<150){const l=spots(c.a),n=at[c.a+"w"]=(at[c.a+"w"]??0)+1,p=l[Math.min(l.length-1,n+1)];trio(p[0],p[1],p[2],manHigh()*1.05,2.2,WORK,T*4.8+c.id*2);continue}      // new stoves, motors, walls: work in the houses, seen in the streets
       const t=map.towns[c.a],n=at[c.a]=(at[c.a]??-1)+1,w=sideOf(c.a)+Math.ceil(n/2)*.62*(n%2?-1:1),TW=U.uTown.value[c.a],MM=midOf(c.a),r=(TW.z-1.5)*MM[2]+.6+n*.4,x=MM[0]+r*Math.cos(w),y=MM[1]+r*Math.sin(w),z=high(x,y),u=tan*Math.hypot(cam.position.x-x,cam.position.y-y,cam.position.z);
       if(c.state==="work"){const h=dims("crane")[0],k=Math.max(1.3,(small?32:42)*u/h);blob(x,y,z,.34*k);push(dyn("crane",40),x,y,z,k,T*.45+c.id*2,-9,0,WHITE,WHITE,13,.5)}
       const k=Math.max(manHigh(),(c.state==="work"?small?27:34:small?22:28)*u),q=c.state==="work"?.8*k:0;trio(x+q,y-q*.4,z,k,-1.45+(c.state==="work"?.9:0),c.state==="work"?WORK:STAND,T*(c.state==="work"?4.8:4)+c.id*2);
@@ -417,7 +464,7 @@ export async function createWorld(canvas,o={}){
   let strayed=false;                                             // the visitor has moved the map since the last home or visit
   const home=now=>{strayed=false;Object.assign(goal,HOME());if(now){Object.assign(cur,goal)}sel=-1;selGoal=0;ask()};
   function visit(i,k=1,now=false,more){strayed=false;const t=map.towns[i],fw=Math.max(120,W-pad.l-pad.r),fh=Math.max(120,Ht-pad.t-pad.b),tan=Math.tan(cam.fov*Math.PI/360),r=Math.max(t.R/100,7)+4;const d=Math.max(2.15*r*Ht/(2*tan)/fw,2.0*r*.62*Ht/(2*tan)/fh)*k;Object.assign(goal,{x:t.c[0]/100,y:t.c[1]/100,d,az:0,el:elOf(d)-3},more);if(now)Object.assign(cur,goal);ask()}
-  function limit(){const h=HOME();goal.d=clamp(goal.d,16,h.d*1.12);const f=1-clamp(goal.d/h.d,0,1);goal.x=clamp(goal.x,lerp(h.x,-185,f**.6),lerp(h.x,185,f**.6));goal.y=clamp(goal.y,lerp(h.y,-165,f**.6),lerp(h.y,195,f**.6))}
+  function limit(){const h=HOME();goal.d=clamp(goal.d,8.5,h.d*1.12);const f=1-clamp(goal.d/h.d,0,1);goal.x=clamp(goal.x,lerp(h.x,-185,f**.6),lerp(h.x,185,f**.6));goal.y=clamp(goal.y,lerp(h.y,-165,f**.6),lerp(h.y,195,f**.6))}
   function place(){
     const a=cur.az*Math.PI/180,e=cur.el*Math.PI/180,x=cur.x-Math.sin(a)*Math.cos(e)*cur.d,y=cur.y-Math.cos(a)*Math.cos(e)*cur.d,z=Math.sin(e)*cur.d+1;cam.position.set(x,y,z);cam.up.set(0,0,1);cam.lookAt(cur.x,cur.y,1);cam.near=Math.max(.5,cur.d*.06);cam.far=cur.d*9+500;U.uNear.value=cam.near;cam.aspect=W/Ht;
     cam.setViewOffset(W,Ht,off[0],off[1],W,Ht);cam.updateProjectionMatrix();cam.updateMatrixWorld();cam.matrixWorldInverse.copy(cam.matrixWorld).invert();U.uVP.value.multiplyMatrices(cam.projectionMatrix,cam.matrixWorldInverse);U.uEye.value.copy(cam.position);U.uFog.value.set(cur.d*1.25+20,cur.d*4.2+260);
@@ -432,12 +479,12 @@ export async function createWorld(canvas,o={}){
     const p=rel(e);if(!ptr.has(e.pointerId)){if(e.pointerType==="mouse"&&o.onHover){const g=ground(...p);o.onHover(g?inArea(...g):-1,...p)}return}
     const q=ptr.get(e.pointerId);
     if(ptr.size===1){const dx=p[0]-q[0],dy=p[1]-q[1];moved+=Math.abs(dx)+Math.abs(dy);if(moved<5&&e.pointerType!=="mouse"){return}
-      if(e.buttons&2||e.shiftKey){goal.az=clamp(goal.az+dx*.25,-70,70);goal.el=clamp(goal.el+dy*.18,22,74);cur.az=goal.az;cur.el=goal.el}
+      if(e.buttons&2||e.shiftKey){goal.az+=dx*.25;goal.el=clamp(goal.el+dy*.18,22,74);cur.az=goal.az;cur.el=goal.el}
       else{const a=ground(...q),b=ground(...p);if(a&&b){goal.x+=a[0]-b[0];goal.y+=a[1]-b[1];limit();cur.x=goal.x;cur.y=goal.y}}
       ptr.set(e.pointerId,p)}
-    else if(ptr.size===2){const other=[...ptr].find(([k])=>k!==e.pointerId)[1],D=Math.hypot(p[0]-other[0],p[1]-other[1]),D0=Math.hypot(q[0]-other[0],q[1]-other[1])||1,an=Math.atan2(p[1]-other[1],p[0]-other[0]),a0=Math.atan2(q[1]-other[1],q[0]-other[0]);moved+=9;const c=[(p[0]+other[0])/2,(p[1]+other[1])/2],g=ground(...c);zoom(D0/D,g,true);let da=(an-a0)*180/Math.PI;if(da>180)da-=360;if(da<-180)da+=360;goal.az=clamp(goal.az+da*.8,-70,70);cur.az=goal.az;ptr.set(e.pointerId,p)}
+    else if(ptr.size===2){const other=[...ptr].find(([k])=>k!==e.pointerId)[1],D=Math.hypot(p[0]-other[0],p[1]-other[1]),D0=Math.hypot(q[0]-other[0],q[1]-other[1])||1,an=Math.atan2(p[1]-other[1],p[0]-other[0]),a0=Math.atan2(q[1]-other[1],q[0]-other[0]);moved+=9;const c=[(p[0]+other[0])/2,(p[1]+other[1])/2],g=ground(...c);zoom(D0/D,g,true);let da=(an-a0)*180/Math.PI;if(da>180)da-=360;if(da<-180)da+=360;goal.az+=da*.8;cur.az=goal.az;ptr.set(e.pointerId,p)}
     if(moved>=5)strayed=true;ask()};
-  function zoom(f,g,now){const d0=goal.d;goal.d*=f;limit();const k=1-goal.d/d0;if(g&&k>0){goal.x+=(g[0]-goal.x)*k;goal.y+=(g[1]-goal.y)*k}limit();if(Math.abs(goal.az)<71)goal.el=elOf(goal.d);if(now)Object.assign(cur,goal);strayed=true;ask()}
+  function zoom(f,g,now){const d0=goal.d;goal.d*=f;limit();const k=1-goal.d/d0;if(g&&k>0){goal.x+=(g[0]-goal.x)*k;goal.y+=(g[1]-goal.y)*k}limit();goal.el=elOf(goal.d);if(now)Object.assign(cur,goal);strayed=true;ask()}
   const up=e=>{if(!ptr.has(e.pointerId))return;const p=rel(e);ptr.delete(e.pointerId);canvas.classList.remove("drag");if(moved<6&&free&&o.onHero){const w=hit(...p);if(w){o.onHero(w);return}}if(moved<6&&free&&o.onFolk){const n=hitFolk(...p);if(n){o.onFolk(askFolk(n));return}}if(moved<6&&free&&o.onPick){const g=ground(...p);if(g){let best=-1,bd=1e9;map.towns.forEach((t,i)=>{const m=midOf(i),d=Math.hypot(g[0]-m[0],g[1]-m[1]-1)/(t.R/100);if(d<bd){bd=d;best=i}});o.onPick(bd<1.15?best:inArea(...g),...p)}}};
   const wheel=e=>{if(!free)return;e.preventDefault();zoom(Math.exp(clamp(e.deltaY,-120,120)*(e.ctrlKey?.006:.0016)),ground(...rel(e)))};
   canvas.addEventListener("pointerdown",down);canvas.addEventListener("pointermove",move);canvas.addEventListener("pointerup",up);canvas.addEventListener("pointercancel",e=>{ptr.delete(e.pointerId);canvas.classList.remove("drag")});canvas.addEventListener("pointerleave",()=>o.onHover&&o.onHover(-1));canvas.addEventListener("wheel",wheel,{passive:false});canvas.addEventListener("contextmenu",e=>free&&e.preventDefault());
@@ -461,7 +508,7 @@ export async function createWorld(canvas,o={}){
     U.uT.value+=dt;const T=U.uT.value,k=1-Math.exp(-dt*(paceTo?pace:4.2));
     if(still){Object.assign(cur,goal);night=nightGoal}
     const rise=paceTo?.42*Math.hypot(goal.x-cur.x,goal.y-cur.y):0;cur.d*=Math.exp(Math.log((goal.d+rise)/cur.d)*k);     // on the way to another town the camera rises
-    cur.x=lerp(cur.x,goal.x,k);cur.y=lerp(cur.y,goal.y,k);cur.az=lerp(cur.az,goal.az,k);cur.el=lerp(cur.el,rise>1?elOf(goal.d+rise):goal.el,k);{const f=still?1:k,x=(pad.r-pad.l)/2,y=(pad.b-pad.t)/2;off=[lerp(off[0],x,f),lerp(off[1],y,f)]}night=Math.abs(nightGoal-night)<.004?nightGoal:lerp(night,nightGoal,1-Math.exp(-dt*3));U.uSel.value=lerp(U.uSel.value,selGoal,still?1:1-Math.exp(-dt*7));U.uPaint.value=lerp(U.uPaint.value,paintGoal,still?1:1-Math.exp(-dt*11));if(U.uPaint.value<.004&&!paintGoal)U.uPaint.value=0;tide.step(dt,still);U.uReal.value=lerp(U.uReal.value,tide.on?0:realGoal,still?1:1-Math.exp(-dt*2.4));if(U.uReal.value<.004&&!realGoal)U.uReal.value=0;U.uOld.value=lerp(U.uOld.value,oldGoal,still?1:1-Math.exp(-dt*(realGoal&&!oldGoal?.7:2.4)));if(U.uOld.value<.004&&!oldGoal)U.uOld.value=0;U.uRealK.value=still?1:Math.min(1,U.uRealK.value+dt/1.7);sky();seasons(dt);gust=lerp(gust,gustGoal,1-Math.exp(-dt*3));U.uGo.value+=dt*(gust-1);for(let i=0;i<13;i++)if(lampK[i]!==lampG[i]){const g=lampG[i];lampK[i]=still||Math.abs(lampK[i]-g)<.01?g:lerp(lampK[i],g,1-Math.exp(-dt*9));U.uLight.value[i]=lamp0[i]*lampK[i]}
+    cur.x=lerp(cur.x,goal.x,k);cur.y=lerp(cur.y,goal.y,k);cur.az=goal.az+(1-k)*Math.atan2(Math.sin((cur.az-goal.az)*Math.PI/180),Math.cos((cur.az-goal.az)*Math.PI/180))*180/Math.PI;cur.el=lerp(cur.el,rise>1?elOf(goal.d+rise):goal.el,k);{const f=still?1:k,x=(pad.r-pad.l)/2,y=(pad.b-pad.t)/2;off=[lerp(off[0],x,f),lerp(off[1],y,f)]}night=Math.abs(nightGoal-night)<.004?nightGoal:lerp(night,nightGoal,1-Math.exp(-dt*3));U.uSel.value=lerp(U.uSel.value,selGoal,still?1:1-Math.exp(-dt*7));U.uPaint.value=lerp(U.uPaint.value,paintGoal,still?1:1-Math.exp(-dt*11));if(U.uPaint.value<.004&&!paintGoal)U.uPaint.value=0;tide.step(dt,still);U.uReal.value=lerp(U.uReal.value,tide.on?0:realGoal,still?1:1-Math.exp(-dt*2.4));if(U.uReal.value<.004&&!realGoal)U.uReal.value=0;U.uOld.value=lerp(U.uOld.value,oldGoal,still?1:1-Math.exp(-dt*(realGoal&&!oldGoal?.7:2.4)));if(U.uOld.value<.004&&!oldGoal)U.uOld.value=0;U.uRealK.value=still?1:Math.min(1,U.uRealK.value+dt/1.7);sky();seasons(dt);gust=lerp(gust,gustGoal,1-Math.exp(-dt*3));U.uGo.value+=dt*(gust-1);for(let i=0;i<13;i++)if(lampK[i]!==lampG[i]){const g=lampG[i];lampK[i]=still||Math.abs(lampK[i]-g)<.01?g:lerp(lampK[i],g,1-Math.exp(-dt*9));U.uLight.value[i]=lamp0[i]*lampK[i]}
     CC.forEach((c,i)=>{const x=((c[0]+T*.42*(1+.2*i%3)+230)%470)-230;cl.P.array[i*4]=x;U.uCloud.value[i].set(x,c[1],c[2]*1.05,U.uCl.value*(1-U.uMix.value*.6))});cl.P.needsUpdate=true;U.uFar.value=.95*sm(150,460,cur.d);U.uCl.value=sm(170,420,cur.d)*(view&&view.clouds===0?0:.93);cl.m.visible=U.uCl.value>.01;
     if(view)run(still?0:dt);place();
     if(T<until&&!still){if(!dirty&&((T*30|0)%4===0))dirty=1;if(T-farT>.35)dirty=2}else if(until&&T>=until){until=0;dirty=2;const b=dying.length;dying=[];if(b)rebuild()}
@@ -469,7 +516,12 @@ export async function createWorld(canvas,o={}){
   }
   function frame(t){
     raf=0;if(stopped||!alive)return;const dt=last?Math.min(.05,(t-last)/1000):.016;
-    if(last&&!still){const ms=t-last;if(ms>27)slow++;else if(ms<20)quick++;if(slow+quick>=50){const top=Math.min(devicePixelRatio||1,small?2:2);if(slow>24&&ratio>.8){ratio=Math.max(.8,ratio*.84);R.setPixelRatio(ratio);R.setSize(W,Ht,false)}else if(slow>24&&ms>90&&(frame.bad=(frame.bad||0)+1)>1){still=true;swing=null;o.onSlow&&o.onSlow()}else if(slow<3&&ratio<top&&!frame.max){ratio=Math.min(top,ratio*1.12);R.setPixelRatio(ratio);R.setSize(W,Ht,false);frame.n=(frame.n||0)+1;if(frame.n>4)frame.max=1}slow=quick=0}}
+    if(last&&!still){const ms=t-last;if(ms>27)slow++;else if(ms<20)quick++;if(slow+quick>=50){const top=Math.min(devicePixelRatio||1,small?2:2);if(slow>24&&ratio>.8){ratio=Math.max(.8,ratio*.84);R.setPixelRatio(ratio);R.setSize(W,Ht,false)}else if(slow>24&&ms>75){
+      // A crowded street should keep moving even when reflections or AO
+      // cannot keep up. Never change the visitor’s reduced-motion choice.
+      if(U.uQuality.value){U.uQuality.value=0;dirty=2}
+      else if(ratio>.65){ratio=.65;R.setPixelRatio(ratio);R.setSize(W,Ht,false)}
+    }else if(slow<3&&ratio<top&&!frame.max){ratio=Math.min(top,ratio*1.12);R.setPixelRatio(ratio);R.setSize(W,Ht,false);frame.n=(frame.n||0)+1;if(frame.n>4)frame.max=1}slow=quick=0}}
     last=t;draw(still?0:dt);if(!still)raf=requestAnimationFrame(frame);
   }
   function ask(){if(!raf&&alive&&!stopped&&!manual)raf=requestAnimationFrame(frame)}let manual=!!o.manual;
@@ -501,7 +553,8 @@ export async function createWorld(canvas,o={}){
     street(i,now=false,d=0,more){strayed=false;d=d||clamp(28*Ht/844,17,31);const p=spotOf(i,0);Object.assign(goal,{x:p[0],y:p[1]+1.4,d,az:0,el:elOf(d)+STEEP()},more);if(now)Object.assign(cur,goal);sel=-1;selGoal=0;ask()},spots,
     // a flight with its own speed; the camera to a place on the ground; the first thing whose key begins with these letters
     glide(k){pace=0;paceTo=k},look(x,y,d,more){strayed=false;Object.assign(goal,{x,y,d,az:0,el:elOf(d)},more);ask()},find(k){let b=null;for(const[n,x]of items)if(n.startsWith(k)&&x.m!=="blades"&&x.m!=="vanes"&&x.m!=="sails"&&x.m!=="wheel"&&(!b||x.t1<0)){b=x;if(x.t1<0)break}return b&&[b.x,b.y,b.z]},
-    realm,prepare:J=>{fieldOf(J)},crews(L){team=L;if(!L)ask()},
+    locations:()=>locations(map,items,sites3,team,spotOf),
+    realm,prepare:J=>{fieldOf(J)},crews(L){team=L;if(!L||still)ask()},
     // the landmarks that stand: [{a: town, k: key (marks.js), first: gold or silver}]
     marks(L){stones=L||[];ask()},frame(L,now){strayed=false;Object.assign(goal,frameOf(L));if(now)Object.assign(cur,goal);sel=-1;selGoal=0;ask()},
     // who was tapped in the street: the place above the head on the screen while the person listens; for scripts: the persons that can be seen

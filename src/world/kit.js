@@ -38,9 +38,11 @@ export function kit(H,A){
   const lean=w=>{const c=Math.cos(w),s=Math.sin(w),at=I[model-i0]-v0;let low=1e9;for(let i=at;i<P.length/3;i++){const x=P[3*i],z=P[3*i+2];P[3*i]=Math.round(x*c-z*s);P[3*i+2]=Math.round(x*s+z*c);low=Math.min(low,P[3*i+2]);
       let a=N[2*i]/127,b=N[2*i+1]/127,d=1-Math.abs(a)-Math.abs(b);if(d<0)[a,b]=[(1-Math.abs(b))*(a<0?-1:1),(1-Math.abs(a))*(b<0?-1:1)];const e=oct([a*c-d*s,b,a*s+d*c]);N[2*i]=e[0]*127;N[2*i+1]=e[1]*127}for(let i=at;i<P.length/3;i++)P[3*i+2]-=low};
   function done(){
-    if(v0+P.length/3>65535)throw new Error("too many corners: "+(v0+P.length/3));                       // the lists of corners count in 16 bits
+    // The packed map fits in 16 bits. Keep its file format and widen just
+    // the in-memory element array when street furniture exceeds that range.
+    const Index=v0+P.length/3>65535?Uint32Array:Uint16Array;
     const join=(n,T,x)=>{const o=new T(A[n].length+x.length);o.set(A[n]);o.set(x,A[n].length);A[n]=o};
-    join("m.P",Int16Array,P);join("m.N",Int8Array,N);join("m.C",Uint8Array,C);join("m.K",Uint8Array,K);join("m.S",Uint8Array,S);join("m.U",Int8Array,U);join("m.I",Uint16Array,I);
+    join("m.P",Int16Array,P);join("m.N",Int8Array,N);join("m.C",Uint8Array,C);join("m.K",Uint8Array,K);join("m.S",Uint8Array,S);join("m.U",Int8Array,U);join("m.I",Index,I);
   }
   return{P,N,C,K,S,U,I,v0,q,oct,quad,box,face,round,tube,rod,make,decorate,lean,hue,done};
 }

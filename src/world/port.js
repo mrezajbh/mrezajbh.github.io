@@ -1,10 +1,14 @@
 // The harbours of the living map: a straight quay for each town at the sea, what stands on it in each time, the wooden piers of 1850, the berths, and the people who work there.
 // A program searched the places: open water in front of the whole quay, land behind it, the town close by. They are drawn for the game and are not the real harbours.
+import {shippingModels} from "./shipping.js";
+import {bodyOf} from "./transit.js";
 export const TILE=1.04;                                                  // side of one slab of the quay
 const WHITE=[1,1,1],STONE=[[.66,.60,.50],[.63,.61,.57],[.66,.67,.66]],WALLS=[[.79,.36,.26],[.95,.93,.88],[.85,.71,.45]],ROOFS=[[.71,.33,.24],[.36,.40,.44]];
 
 // ---------- the models (kit.js); the front of a quay looks to -y, x runs along it
-export function docks({make,box,round,tube,rod,quad,face}){
+export function docks(kit){
+  const {make,box,round,tube,rod,quad,face}=kit;
+  shippingModels(kit);
   const DARK=34,TIMBER=19,PLANK=20,SAFE=28,GREEN=31,STEEL=11,TANK=45;
   const slab=()=>{box(-.52,.52,0,1.04,-.72,.030,53,0,0,95);quad([[-.52,.0,.034],[.52,.0,.034],[.52,1.04,.034],[-.52,1.04,.034]],[0,0],0,9,[250,250,250,250])};
   // a slab at the water: wall with tyres, bollards, the two rails of the cranes
@@ -52,6 +56,35 @@ export const berths=K=>two(K)?[K.w*half(K)/2,-K.w*half(K)/2]:[0];
 export const berthOf=K=>place(K,berths(K)[0],-FRONT);
 // which ship sails in which time: sails, steam, motor ships with their own derricks, and from the 1970s on containers; r = 0 to 1, green = share of fuel that is made from wind and sun
 export const shipOf=(t,r,green=0)=>t<3?"sailship":t<7||t<10&&r<.45?"steamship":t<12?"motorship":r<green?"greenship":"cargo";
+// Align a crane with the middle row of the ship that stays. The two
+// container ship meshes have different bay spacing and both can face either way.
+const craneX=(K,view,i,rand)=>{
+  const ship=shipOf(view.t,rand(i*997,3*view.t),view.green);
+  return berths(K)[1]+(rand(i*997,4)<.5?1:-1)*(ship==="greenship"?.22:-.18);
+};
+const ease=t=>t<=0?0:t>=1?1:t*t*(3-2*t);
+const freight=[[.79,.31,.19],[.24,.46,.70],[.26,.55,.42]];
+// The hoist first lifts clear of the bollards and quay wall, then traverses
+// the beam. A symmetric return stroke gives both ends a short dwell.
+export function quayActivity(map,view,T,cur,still,small,emit,rand){
+  if(view.t<12||cur.d>(small?65:95))return;
+  for(let i=0;i<map.towns.length;i++){
+    const K=map.towns[i].kai;
+    if(!K||!two(K)||view.areas[i].age<=2)continue;
+    if(Math.hypot(cur.x-K.p[0]/100,cur.y-K.p[1]/100)>cur.d+10)continue;
+    const x=craneX(K,view,i,rand),A=K.a/1000,ground=K.p[2]/100+.034;
+    const t=still?4:8-Math.abs(8-(T+i*3.71)%16);
+    const y=-FRONT+(.425+FRONT)*ease((t-2.5)/3);
+    const z=.4+(ground+.46-.4)*ease((t-.5)/2)-.46*ease((t-5.5)/2);
+    const [X,Y]=place(K,x,y),beam=ground+.85*1.2-.05;
+    emit("trolley",X,Y,beam,1,A,WHITE,i);
+    emit("liftBox",X,Y,z,1,A,freight[i%3],i);
+    for(const d of [-1,1]){
+      const [u,v]=place(K,x+d*.084,y);
+      emit("hoistCable",u,v,z+.14,beam-z-.14,A,WHITE,i);
+    }
+  }
+}
 // everything of the harbour of town i
 export function harbour(tw,v,view,i,put,rand,small){
   const K=tw.kai;if(!K)return;const t=view.t,A=K.a/1000,z=K.p[2]/100,h=half(K),R=j=>rand(i*997,j),B=berths(K);let q=0;
@@ -65,7 +98,9 @@ export function harbour(tw,v,view,i,put,rand,small){
   const paving=STONE[t<5?0:t<11?1:2],new_=t>11&&v.age>2;
   for(let c=0;c<K.L;c++)for(let r=0;r<K.D;r++)at(r?"apron":"kai",-h+(c+.5)*TILE,r*TILE,1,0,paving,WHITE,0);
   if(K.g){const[x0,y0,x1,y1]=K.g,d=Math.hypot(x1-x0,y1-y0)/100,n=Math.max(1,Math.ceil((d+.1)/.5)),a=Math.atan2(y1-y0,x1-x0)-Math.PI/2;for(let j=0;j<n;j++){const f=(j+.0)/n;put(`kai${i}.g${j}`,"apron",(x0+(x1-x0)*f)/100,(y0+(y1-y0)*f)/100,z-.004,.52,a,[.45,.46,.48],WHITE,i,.5)}}
-  for(const x of new_?(K.L>6?[-h*.62,0,h*.62]:two(K)?[-h/2,h/2]:[0]):two(K)?[-h*.62,0,h*.62]:[-h*.45,h*.45])at(new_?"crane2":"crane1",x,.425,new_?.85:1.05);
+  const positions=new_?(two(K)?[B[0],craneX(K,view,i,rand)]:[0]):two(K)?[-h*.62,0,h*.62]:[-h*.45,h*.45];
+  if(new_&&K.L>6)positions.push(0);
+  for(const x of positions)at(new_?"crane2":"crane1",x,.425,new_?.85:1.05);
   // the row behind the cranes, and the houses at the back; what lies there follows from the game
   const coal=v.k.coal||v.hearthd>.6||v.stackd>.7||v.net==="coal",oil=t>6&&(v.ride>1&&v.ride<5||v.k.oilst||v.stackd===.55),wind=v.k.sea&&v.k.sea.length&&t>12,fuel=view.green>0||v.k.efuel||v.k.ammonia,store=[fuel&&"greentanks",oil&&(t<12?"oiltanks":"tanks"),oil&&t>11&&K.D>2&&two(K)&&"tanks"].filter(x=>x),deep=K.D>2,y1=deep?1.36:1.48,n1=Math.max(2,Math.floor((2*h+.1)/1.25)),slots=[...Array(n1)].map((_,j)=>-h+(j+.5)*2*h/n1),row=[];
   if(coal)row.push("coalheap");if(wind&&K.L>3)row.push("windparts");if(coal&&!new_&&n1>4)row.push("coalheap");
@@ -73,12 +108,20 @@ export function harbour(tw,v,view,i,put,rand,small){
   slots.forEach((x,j)=>{const m=row[(j*2+(j*2>=n1&&n1%2===0?1:0))%n1];m==="ware"?at(m,x,y1,.92,0,WALLS[1],ROOFS[0]):at(m,x,y1,m.endsWith("tanks")?.72:m==="boxes"?.96:m==="windparts"?.72:.94,m==="boxes"&&R(j)<.5?Math.PI:0)});
   if(deep){const n2=Math.max(2,Math.floor(2*h/1.42));for(let j=0;j<n2;j++){const x=-h+(j+.5)*2*h/n2,m=n2-1-j<n2-1?store[n2-1-j]:0;if(m)at(m,x,2.52,.76);else at("ware",x,2.50,.96,0,WALLS[(j+i)%3],ROOFS[j%2])}}
   if(t>4)for(const x of two(K)?[-h+.12,0,h-.12]:[-h+.12,h-.12])at("floodlight",x,.90);
-  at(v.ride>1?"lorry":"cart",slots[0]+.62,deep?1.94:.98,v.ride>1?2.2:2.4,Math.PI*(R(8)<.5));
+  at(v.ride>1?bodyOf("lorry",t,v.k,R(9)):"cart",slots[0]+.62,deep?1.94:.98,v.ride>1?2.2:2.4,Math.PI*(R(8)<.5));
 }
 // who works at the harbour: they stand near the ships and the goods, and one of them looks at the visitor from time to time
 export function dockers(tw,v,i,t,rand,small){
   const K=tw.kai;if(!K)return[];const h=half(K),B=berths(K),out=[],z=K.p[2]/100+(v.age<1?.0:.04),who=t<5?["farmer","man0","crew0"]:t<10?["worker1","crew0","man1"]:t<14?["worker1","crew1","man2"]:["crew1","crew2","woman3"],C=[[.30,.42,.60],[.38,.50,.34],[.74,.57,.28],[.54,.38,.30]];
-  const S=v.age<1?B.map((x,j)=>[x+.05,(K.s[j]??100)/100+.28]):(two(K)?[[h*.33,.29],[-h*.31,.93],[h*.92,.95],[-h*.90,.30],[-h*.28,.27],[h*.30,1.97]]:[[h*.22,.28],[-h*.86,.30],[h*.84,.94],[-h*.16,.96]]).slice(0,small?4:6);
-  S.forEach(([x,y],j)=>{if(v.age>0&&K.D<3&&y>1.9)return;const[X,Y]=place(K,x,y);out.push({m:who[j%3],at:[X,Y,z,K.a/1000+(j%2?.6:-Math.PI/2)+rand(i*71+j,3)],phase:9*rand(i*71+j,4),c:C[(i+j)%4],k:.97+.1*rand(j,5)})});
+  // Face the timber piles or the nearest stack and keep out of the hoist lane.
+  const WORK=2,SERVE=8,stacks=K.D>2?.93:1.04; // figure actions in folk.js
+  const S=v.age<1?B.map((x,j)=>[x,(K.s[j]??100)/100-.08,WORK,0]):(two(K)?
+    [[h*.33,.29],[-h*.4,stacks,SERVE,Math.PI/2],[h*.92,.95],[-h*.90,.30],[-h*.28,.27],[h*.30,1.97]]:
+    [[h*.22,.28],[-h*.86,.30],[h*.84,.94],[-h*.50,stacks,SERVE,Math.PI/2]]).slice(0,small?4:6);
+  S.forEach(([x,y,act,yaw],j)=>{
+    if(v.age>0&&K.D<3&&y>1.9)return;
+    const [X,Y]=place(K,x,y),a=yaw??((j%2?.6:-Math.PI/2)+rand(i*71+j,3));
+    out.push({m:who[j%3],at:[X,Y,z,K.a/1000+a],act,phase:9*rand(i*71+j,4),c:C[(i+j)%4],k:.97+.1*rand(j,5)});
+  });
   return out;
 }

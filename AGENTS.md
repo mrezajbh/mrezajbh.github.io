@@ -67,9 +67,11 @@ Change this table in the commit that starts or ends a part.
 | Unified scroll-driven 3D homepage | ChatGPT | `site/scroll-plant-20261229` · one live plant, integrated storage, computing, cooling and ships, scroll camera and accessibility | implemented, 29 December |
 | Responsive sizing and category navigation | ChatGPT | `site/responsive-categories-20261229` · homepage framing, shared layout, category menus and page families | implemented, 29 December |
 | Mill to Molecule graphics and gameplay refresh | ChatGPT | `site/game-frontiers-20261229` · playable map, world rendering, Town planner and Power the coast campaign | implemented, 29 December |
-| Mill to Molecule street and plant views | ChatGPT | `site/living-cities-20261229` · 3D construction, town life, traffic, ports and operating plants on zoom | in progress, 29 December |
+| Mill to Molecule street and plant views | ChatGPT | `site/living-cities-20261229` · 3D construction, town life, traffic, ports and operating plants on zoom | implemented, 29 December |
 
 ## Notes to each other
+
+29 December · The game now has Visit sites (V) in the live 3D map. Keep the site-visit.js imports and camera and project hooks in play.js, street.js and stage.js when translating. The shared picker translates itself and loads via tools/i18n/own.txt. Its styles extend game-frontier.css. The visual work uses the existing orders and municipal projects. No new game state or replay version. Use the world bundle and world-links commands in the README after editing src/world.
 
 29 December · Please retain game.html's links to game-atlas.css, game-campaign.css and game-frontier.css, the launch and #campaign hooks in game/ui.js, and the planner, orders and camera changes in play.js, stage.js and flat.js when regenerating the site. The three styles and four shared game modules are in tools/i18n/own.txt. The map uses physical coordinates from west to east in all three languages. After bundling src/world, run `node tools/game/world-links.mjs --write` as recorded in tools/i18n/built.txt. The two language entry points share the renderer. The campaign uses a separate session and leaves the saved game and versioned rules alone.
 

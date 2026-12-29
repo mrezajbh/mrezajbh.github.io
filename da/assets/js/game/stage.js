@@ -28,7 +28,7 @@ export function createStage(root,o){
     }
   }
   // the place that the map shows: the whole country, one town ([town, how near, more]), or a list of towns ([null, list])
-  const point=i=>map.mark?map.mark(i):map.select(i),stay=now=>{!place?map.home(now):place[0]==="st"?map.street(place[1],now):place[0]==="at"?map.look(...place.slice(1)):place[0]===null?map.frame?map.frame(place[1],now):map.home(now):map.visit(place[0],place[1],now,place[2]);if(sel>=0)point(sel)};
+  const point=i=>map.mark?map.mark(i):map.select(i),stay=now=>{if(map.flat&&(place?.[0]==="at"||place?.[0]==="st"))place=null;!place?map.home(now):place[0]==="st"?map.street(place[1],now):place[0]==="at"?map.look(...place.slice(1)):place[0]===null?map.frame?map.frame(place[1],now):map.home(now):map.visit(place[0],place[1],now,place[2]);if(sel>=0)point(sel)};
   const room=()=>map.flat?{...pads,t:pads.t+22}:pads;                  // the still map ends at the island of Bornholm: room for the name above it
   function apply(first){
     if(!map)return;map.pad(room(),first);if(!map.flat){map.free(free);map.night(night,first);map.season(yr,first,cold)}else map.night(night);
@@ -57,7 +57,7 @@ export function createStage(root,o){
     show:(x,sec=.9)=>draw(x,o.calm()||lazy?0:sec),
     // the game by the clock: what stands today (b), and beside it as light copies what is ordered (x)
     // (more: how many models of a kind stand in a town at least, now and with what is ordered)
-    today(b,x,t,sec=.9,more=[],town){now={s:b,t,R:b.last,town,orders:x};shown=null;if(!map)return;if(map.flat)map.show(now);else map.set(look(b,t,b.last,more[0],town),o.calm()||lazy?0:sec,false,x&&look({...x,clock:b.clock},t,x.last,more[1],town))},
+    today(b,x,t,sec=.9,more=[],town,projects=[]){now={s:b,t,R:b.last,town,orders:x};shown=null;if(!map)return;if(map.flat)map.show(now);else map.set(look(b,t,b.last,more[0],town),o.calm()||lazy?0:sec,false,x&&look({...x,clock:b.clock},t,x.last,more[1],town),projects)},
     select(i){sel=i;if(map)map.select(i);tag.forEach((b,a)=>b.classList.toggle("on",a===i));if(i>=0){place=[i,1];map&&map.visit(i,1)}},
     // the towns of a list fill the free part of the map; mark: a town is chosen, and the map stays where it is; near: a town from nearby, which stays the chosen one
     frame(l,now=false){place=[null,l];if(map){stay(now)}},mark(i){sel=i;if(map)point(i);tag.forEach((b,a)=>b.classList.toggle("on",a===i))},near(i,k){place=[i,k];if(map)map.visit(i,k)},
@@ -65,7 +65,7 @@ export function createStage(root,o){
     visit(i,k=1.5){sel=-1;place=[i,k];tag.forEach(b=>b.classList.remove("on"));if(map){map.select(-1);map.visit(i,k)}},
     view(i,k,more){sel=-1;place=[i,k,more];if(map){map.select(-1);map.visit(i,k,false,more)}},
     // into the streets of a town, where its people and the persons of the game are (3D map only). slow: how fast the camera flies
-    lookAt(x,y,d){place=["at",x,y,d];if(map&&!map.flat)map.look(x,y,d)},
+    lookAt(x,y,d,more){place=["at",x,y,d,more];if(map&&!map.flat)map.look(x,y,d,more)},
     street(i,slow){sel=-1;place=["st",i];tag.forEach(b=>b.classList.remove("on"));if(map&&!map.flat){map.select(-1);map.street(i);if(slow)map.glide(slow)}},
     pad(p,soft){if(soft&&map&&map.strayed)return;wide=null;pads={...pads,...p};if(map){map.pad(room());if(!(map.strayed&&place&&(place[0]==="st"||place[0]==="at")))stay(false)}},
     // one picture of the whole country, w by h pixels, for the postcard; null where only the still map can be drawn. The view of the player comes back in the same moment
@@ -92,4 +92,4 @@ export function createStage(root,o){
     names(L){state=L;tag.forEach((b,i)=>{const x=L[i]||{};b.classList.toggle("stop",!!x.stop);b.classList.toggle("lv-far",!!x.out);b.setAttribute("aria-label",$Z($D(x.say)||$D(AREA[i])));b.title=$Z($D(x.say)||$D(AREA[i]));b.setAttribute("aria-pressed",i===sel)})},
     rise(L){if(o.calm())return;tag.forEach((b,i)=>{const d=L[i];if(!d)return;const e=document.createElement("span");e.className="g-up"+(d<0?" dn":"");e.textContent=$Z(`${(d>0?"+":"−")+(Math.abs(d))} år`);b.append($Z($D(e)));setTimeout(()=>e.remove(),2300)})}};
 }
-/* made by a program from /assets/js/game/stage.js, sha256 1efe2915c519edcc */
+/* made by a program from /assets/js/game/stage.js, sha256 904a869cf9ae60aa */

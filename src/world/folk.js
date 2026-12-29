@@ -2,7 +2,10 @@
 // sites, a ring and a flag. They are drawings of the game. How many people walk follows the size of the town; no figure stands for a counted number of people.
 import {rand,blocksOf} from "./town.js";
 import {districtLots,frontage} from "./districts.js";
-import {STAND,WALK,WAVE} from "./crowd.js";
+import {marketPeople} from "./streets.js";
+// Values of act in the instanced figure shader. Keep the simulation usable
+// without a renderer so the routes can be checked against the packed map.
+export const STAND=0,WALK=1,WORK=2,CHEER=3,DIG=4,WAVE=5,RIDE=6,CYCLE=7,SERVE=8;
 const clamp=(x,a,b)=>x<a?a:x>b?b:x;
 
 // ---------- things made of a few boxes (kit.js)
@@ -36,6 +39,17 @@ const WHO=[["man0","woman0","farmer","woman0","man0","girl0"],["man1","woman1","
 export const HANDS=t=>t<10?["crew0","crew0","crew0"]:["crew1","crew2","crew1"];           // the crews
 export function walkers(tw,v,i,small,t=0,dry=()=>true,dryWay=()=>true){
   const n=blocksOf(tw,v),T=net(tw,n,dryWay),home=T.B.filter(b=>b.z>0&&b.z<4||b.z===5),work=T.B.filter(b=>b.z===4||b.z===0||b.z===1),out=[],C=COLS[v.age<2?0:v.age<4?1:2],sites=[...tw.s.H.slice(0,v.age<3?7:3),...(v.k.coal||v.k.gasst||v.k.woodst||v.k.oilst||v.k.nuclear?tw.s.S.slice(0,1):[])].map(p=>[p[0]/100,p[1]/100,p[2]/100]);
+  for(let k=0;k<n;k++){
+    const b=tw.b[k];
+    if(b[3]!==0)continue;
+    for(const [j,p] of marketPeople(tw,b,v,small).entries()){
+      if(!dry(p.at[0],p.at[1]))continue;
+      const person=anybody(t,b[5]+j,v.age);
+      if(p.job==="serve")person.m=WHO[time(t)][j===0?2:1];
+      person.k=p.scale*(/girl|boy/.test(person.m)?.63:.90);
+      out.push({...person,at:p.at,job:p.job});
+    }
+  }
   const most=Math.round((small?46:80)*clamp(.35+n/22,.4,1.5));if(!home.length||!work.length)return out;
   for(let j=0;j<most;j++){
     const h=home[Math.floor(rand(i*97+j,11)*home.length)],a=h.q[Math.floor(rand(i*97+j,12)*4)],field=rand(i*97+j,13)<(v.age<2?.42:v.age<4?.18:.07)&&sites.length;let w=null,end=null;
@@ -88,9 +102,35 @@ export function walkers(tw,v,i,small,t=0,dry=()=>true,dryWay=()=>true){
 export const anybody=(t,j,age=0)=>{const m=WHO[time(t)][Math.floor(rand(j,40)*6)],C=COLS[age<2?0:age<4?1:2];return{m,c:C[Math.floor(rand(j,41)*C.length)],k:(/girl|boy/.test(m)?.68:.95)+.12*rand(j,42),phase:9*rand(j,43)}};
 // where a walker is at time T: home, on the way, at work, on the way back; null while it is inside. Gives the place, the direction, how much of it comes out of a door, the way so far, and what it does
 export function placeOf(w,T){
-  if(w.at)return[...w.at,1,0,Math.sin(T*.37+w.phase*3)>.72?WAVE:STAND];
+  if(w.job){
+    const [x,y,z,a]=w.at,serve=w.job==="serve",cycle=Math.sin(T*.82+w.phase);
+    // Both sides look between the goods and each other. The selling hand
+    // reaches across the table and customers only occasionally reach back.
+    return [x,y,z,a+.18*cycle,1,0,serve||cycle>.64?SERVE:STAND];
+  }
+  if(w.at){
+    const [x,y,z,a]=w.at,phase=w.phase||0;
+    // Cargo workers rest between jobs. Neighbours turn to watch the street
+    // and wave in short bursts instead of holding a hand up for five seconds.
+    const wave=Math.sin(T*.43+phase*3)>.941;
+    const act=w.act!==undefined?(Math.sin(T*.59+phase)>.84?STAND:w.act):wave?WAVE:STAND;
+    return [x,y,z,a+(act===STAND?.17:.06)*Math.sin(T*.72+phase),1,0,act];
+  }
   const walk=w.len/w.v,cycle=2*walk+2*w.rest;let t=(T+w.phase)%cycle,d,back=false;if(t<w.rest)return null;t-=w.rest;if(t<walk)d=t*w.v;else{t-=walk;if(t<w.rest)return null;t-=w.rest;d=w.len-t*w.v;back=true}
   const L=w.L;let a=0;while(a<L.length-2&&L[a+1]<d)a++;const p=w.p[a],q=w.p[a+1],l=L[a+1]-L[a]||1,f=clamp((d-L[a])/l,0,1);
-  const x=p[0]+(q[0]-p[0])*f,y=p[1]+(q[1]-p[1])*f,z=p[2]+(q[2]-p[2])*f+.05;
-  return[x,y,w.pavement?w.pavement(x,y,z):z,Math.atan2(q[1]-p[1],q[0]-p[0])+(back?Math.PI:0),Math.min(1,d*3,(w.len-d)*3),back?w.len-d:d,WALK];
+  let dx=q[0]-p[0],dy=q[1]-p[1],x=p[0]+dx*f,y=p[1]+dy*f;
+  const z=p[2]+(q[2]-p[2])*f+.05;
+  // Follow a short quadratic arc at a junction instead of snapping through
+  // a right angle. The tangent also steers the body as it leaves the kerb.
+  const j=f<.5?a:a+1;
+  if(j>0&&j<L.length-1){
+    const l0=L[j]-L[j-1],l1=L[j+1]-L[j],r=Math.min(.29,l0*.49,l1*.49);
+    if(Math.abs(d-L[j])<r){
+      const b=w.p[j],c=w.p[j-1],e=w.p[j+1],u=.5+.5*(d-L[j])/r,v=1-u;
+      const ax=(b[0]-c[0])/l0,ay=(b[1]-c[1])/l0,bx=(e[0]-b[0])/l1,by=(e[1]-b[1])/l1;
+      x=b[0]+r*(u*u*bx-v*v*ax);y=b[1]+r*(u*u*by-v*v*ay);
+      dx=v*ax+u*bx;dy=v*ay+u*by;
+    }
+  }
+  return[x,y,w.pavement?w.pavement(x,y,z):z,Math.atan2(dy,dx)+(back?Math.PI:0),Math.min(1,d*3,(w.len-d)*3),back?w.len-d:d,WALK];
 }
