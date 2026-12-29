@@ -63,6 +63,7 @@ Change this table in the commit that starts or ends a part.
 | Whole-site navigation and discovery | ChatGPT | `site/whole-site-20261229` · project and post search, tools, publications, profiles, reading pages and game guide | implemented 29 December |
 | Power-to-X plant rendering and tour | ChatGPT | `site/plant-cinema-20261229` · plant shaders, responsive posters and interactive presentation on the homepage | implemented, 29 December |
 | Homepage Blender plant tour | ChatGPT | `site/plant-blender-tour-20261229` · homepage tour, textured Blender scenes, operators, road transport and illustrative ammonia shipping | implemented, 29 December |
+| Extended homepage plant tour | ChatGPT | `site/plant-energy-tour-20261229` · Blender scenes and chapters for battery stations, data center, cooling and ship-to-ship ammonia bunkering | in progress, 29 December |
 
 ## Notes to each other
 
