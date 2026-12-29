@@ -7,6 +7,7 @@
 // Bundled by esbuild into assets/js/plant.js (see README).
 import * as THREE from "three";
 import {OrbitControls} from "three/addons/controls/OrbitControls.js";
+import {campus} from "./plant-campus.js";
 
 /* Stops that have a calculator in the process bench (src/bench): stop key -> bench unit. */
 const BENCH={dbd:"dbd",mw:"mw",pem:"pem",col:"cc",hx:"mw",farm:"dbd",power:"plant",fuel:"plant",site:"plant"};
@@ -289,6 +290,7 @@ void main(){vec2 uv=(vP.xy-uBox.xy)/(uBox.zw-uBox.xy);vec3 a=texture2D(uD,uv).rg
  vec3 V=normalize(cameraPosition-vP);float F=pow(1.-max(V.z,0.),5.);gl_FragColor=vec4(focus(C*L+studio(reflect(-V,N),.7)*F*.12,vS),1.);${FINISH}}`,
 sea:`${HEAD}${SHADE}${SKINS}uniform sampler2D uD,uN,uSea;uniform vec4 uBox;uniform float uNS;
 void main(){vec2 uv=(vP.xy-uBox.xy)/(uBox.zw-uBox.xy),q=vP.xy;vec3 a=texture2D(uD,uv).rgb,b=texture2D(uN,uv).rgb;float s=texture2D(uSea,uv).r,c=s*s*9.,px=length(fwidth(q));
+ if(q.y < -8.75){c=(-8.75-q.y)*1.8;a=vec3(.69,.78,.9);b=vec3(.136,.17,.225);}
  float sh=lit(vP,vec3(0.,0.,1.));vec3 L=mix(a*a,b*b*uNS,uMix)+uLc*uLd.z*sh;
  float n1=noise(q*1.3+vec2(uT*.20,-uT*.13)),n2=noise(q*9.7-vec2(uT*.4,uT*.3));vec2 g=vec2(0.),d=vec2(.88,.47);float wa=.115,wf=1.7;
  for(int i=0;i<10;i++){float k=fade(px,2.4/wf);if(k<.01)break;float h=dot(d,q)*wf+uT*1.15*sqrt(wf)+1.2*sin(dot(vec2(-d.y,d.x),q)*wf*.41+float(i)*2.1+n1*1.5),e=exp(sin(h)-1.)*cos(h);g+=d*e*wa*k;wa*=.985;wf*=1.50;d=mat2(.70,.71,-.71,.70)*d;}
@@ -345,6 +347,7 @@ function build({H,A},maps,renderer,small){
   uSun:{value:v3([-.7068,-.2296,.6691])},uMoon:{value:v3([.6958,.3700,.6157])},uLd:{value:v3([-.7068,-.2296,.6691])},uLc:{value:v3(DAY)},uD:{value:maps.day},uN:{value:maps.night},uSea:{value:maps.sea},uF:{value:maps.floor},uH:{value:1},uQ:{value:1},
   uSh:{value:null},uShM:{value:new THREE.Matrix4()},uShP:{value:new THREE.Matrix4()},uShT:{value:new THREE.Vector3()}};
  /* palette: colour, metal | roughness, coat, light (> 0) or pattern (< 0), metal */
+ const {extension,water}=campus(H);
  const n=H.pal.length,P=new Float32Array(n*8);let tint=-1;
  H.pal.forEach((d,i)=>{if(d.name==="tint")tint=i;const g=d.cls==="glow",gl=d.cls==="glass",c=gl?[d.name.startsWith("greenhouse")?.62:1,0,0]:d.col;P.set([...c,d.metal||0],i*4);P.set([gl?(d.name==="glasscab"?.45:0):(d.rough??1),d.coat||0,g?Math.max(d.s,.6):-(SKIN[d.name]||0),gl?0:d.metal||0],(n+i)*4)});
  const T=new THREE.DataTexture(P,n,2,THREE.RGBAFormat,THREE.FloatType);T.needsUpdate=true;U.uPal={value:T};
@@ -357,6 +360,16 @@ function build({H,A},maps,renderer,small){
  const floor=new THREE.Mesh(new THREE.PlaneGeometry(H.floor[2]-H.floor[0],H.floor[3]-H.floor[1]),new THREE.ShaderMaterial({uniforms:U,vertexShader:FLOORV,fragmentShader:FLOOR,transparent:true,depthWrite:false}));
  floor.position.set((H.floor[0]+H.floor[2])/2,(H.floor[1]+H.floor[3])/2,H.zb-.01);floor.renderOrder=-1;S.add(floor);
  cast.push(part("solid","solid",{BAKED:1,NRM:1}),part("flat","flat",{}));part("sea","sea",{});part("flow","flow",{FLOW:1});part("glass","glass",{NRM:1},pm,2);
+ // The extension shares the plant's palette, light, water and shadow map.
+ for(const a of [...extension,water]){
+  const q=new THREE.BufferGeometry();
+  for(const [name,array,k] of [["position",a.P,3],["aM",a.M,2],["aN",a.N,2],["aD",a.D,3],["aL",a.L,3]])
+   q.setAttribute(name,BA(array,k,name!=="aM"&&name!=="position"));
+  const m=new THREE.Mesh(q,a===water?mat(VERT,"sea",{}):mat(VERT,"solid",{BAKED:1,NRM:1}));
+  // Coordinates stored in the normalized vertex buffer expand in the shader.
+  q.computeBoundingSphere();q.boundingSphere.center.multiplyScalar(H.sc);q.boundingSphere.radius*=H.sc;S.add(m);
+  if(a!==water)cast.push(m);
+ }
  /* parts that stand on the site more than once: one mesh each, drawn as often as it stands there */
  const spin=H.spin.slice(0,8),cm=A["copy.M"].slice();spin.forEach(([i],k)=>{cm[i*3+2]=100+k});U.uSpin={value:spin.map(s=>new THREE.Vector4(s[1],s[2],0,0))};while(U.uSpin.value.length<8)U.uSpin.value.push(new THREE.Vector4());
  const pos=BA(A["part.P"],3,true),nor=BA(i8(A["part.N"]),2,true),am=BA(A["part.M"],1),ao=BA(A["part.O"],1,true),K16=new Uint16Array(A["copy.K"].buffer,A["copy.K"].byteOffset,A["copy.K"].length),def={COPY:1,NRM:1,PTINT:tint},mS=mat(VERT,"solid",def),mG=mat(VERT,"glass",def,pm),fine=[];
@@ -378,7 +391,7 @@ function build({H,A},maps,renderer,small){
  for(const c of cast){const m=new THREE.Mesh(c.geometry,c.material===mS?dB:dA);m.frustumCulled=false;SS.add(m)}
  let lit=-1;const shadow=()=>{const night=U.uMix.value>=.5?1:0;const m=U.uMix.value,k=night?Math.max(0,m*2-1):Math.max(0,1-2*m),s=k*k*(3-2*k),c=night?NIGHT:DAY;U.uLc.value.set(c[0]*s,c[1]*s,c[2]*s);if(lit===night)return;lit=night;
   const d=(night?U.uMoon:U.uSun).value;U.uLd.value.copy(d);const f=new THREE.Vector3().crossVectors(new THREE.Vector3(0,0,1),d).normalize(),g=new THREE.Vector3().crossVectors(d,f),b=[1e9,1e9,1e9,-1e9,-1e9,-1e9],q=new THREE.Vector3();
-  for(const x of [H.box[0],H.box[2]])for(const y of [H.box[1],H.box[3]])for(const [zz,m2] of [[H.zb,0],[.1,0]]){q.set(x,y,zz);[q.dot(f),q.dot(g),q.dot(d)].forEach((v,i)=>{b[i]=Math.min(b[i],v);b[i+3]=Math.max(b[i+3],v)})}
+  for(const x of [H.box[0],18.25])for(const y of [-15.25,H.box[3]])for(const zz of [H.zb,4.7]){q.set(x,y,zz);[q.dot(f),q.dot(g),q.dot(d)].forEach((v,i)=>{b[i]=Math.min(b[i],v);b[i+3]=Math.max(b[i+3],v)})}
   for(const h of hubs){if(!h.x&&!h.y)continue;q.set(h.x,h.y,h.z+.4);[q.dot(f),q.dot(g),q.dot(d)].forEach((v,i)=>{b[i]=Math.min(b[i],v-.3);b[i+3]=Math.max(b[i+3],v+.3)})}
   const w=Math.max(b[3]-b[0],b[4]-b[1])*1.01,cx=(b[0]+b[3])/2,cy=(b[1]+b[4])/2,n0=b[5]+.5,dz=b[5]-b[2]+1;                                       // light space: right, up, towards the light
   U.uShP.value.set(2*f.x/w,2*f.y/w,2*f.z/w,-2*cx/w, 2*g.x/w,2*g.y/w,2*g.z/w,-2*cy/w, -2*d.x/dz,-2*d.y/dz,-2*d.z/dz,2*n0/dz-1, 0,0,0,1);
@@ -430,7 +443,7 @@ export async function mountPlant(host){
   const e={t:new THREE.Vector3(...b.t),d:b.d,az:s.az+da,el:b.el};if(reduce.matches){Object.assign(at,{d:e.d,az:e.az,el:e.el});at.t.copy(e.t);place();hi=hiTo;fl=flTo;dirty=3;return}
   tw={s,e,t0:performance.now(),ms:k&&cur?1150:1250};dirty=3};
  const size=()=>{const r=stage.getBoundingClientRect();w=Math.max(1,r.width);h=Math.max(1,r.height);renderer.setPixelRatio(dpr);renderer.setSize(w,h,false);cam.aspect=w/h;
-  const k=FRAME/cam.aspect,z=innerWidth<=1000&&!stage.closest("dialog")?Math.min(1,k):Math.max(1,k);cam.fov=2*Math.atan(Math.tan(FOV*rad/2)*z)/rad;cam.updateProjectionMatrix();U.uH.value=h*dpr/(2*Math.tan(cam.fov*rad/2));dirty=3};   // like object-fit: contain (cover on narrow screens), so that poster and scene match
+  const k=FRAME/cam.aspect,z=innerWidth<=1000&&!stage.closest(".plant-story")?Math.min(1,k):Math.max(1,k);cam.fov=2*Math.atan(Math.tan(FOV*rad/2)*z)/rad;cam.updateProjectionMatrix();U.uH.value=h*dpr/(2*Math.tan(cam.fov*rad/2));dirty=3};
  /* number pins */
  const box=$("div","pins");box.setAttribute("aria-hidden","true");const pins=UNITS.filter(u=>u.k!=="site").map(u=>{const b=$("button","pin",String(UNITS.indexOf(u)+1));b.type="button";b.tabIndex=-1;b.append($("b","",u.n));b.onclick=()=>show(u.k===cur?null:u.k);box.append(b);return{b,k:u.k,p:new THREE.Vector3(...data.H.anch[u.k])}});
  /* a switch for the turning rotors, the waves and the flows, and a hint that goes after the first drag */
@@ -456,7 +469,10 @@ export async function mountPlant(host){
  const q=new THREE.Vector3();const place2=()=>{const top=innerWidth>1000?84:16;for(const p of pins){q.copy(p.p).project(cam);const x=(q.x*.5+.5)*w,y=(-q.y*.5+.5)*h,out=x<16||x>w-16||y<top||y>h-16;p.b.style.translate=`${x.toFixed(1)}px ${y.toFixed(1)}px`;p.b.classList.toggle("on",p.k===cur);p.b.style.visibility=out||p.k===cur?"hidden":""}};
  const draw=now=>{const dt=Math.min(.05,(now-last)/1000);last=now;let move=false;
   if(tw){const k=Math.min(1,(now-tw.t0)/tw.ms),e=ease(k);at.t.lerpVectors(tw.s.t,tw.e.t,e);at.d=Math.exp(Math.log(tw.s.d)*(1-e)+Math.log(tw.e.d)*e);at.az=tw.s.az+(tw.e.az-tw.s.az)*e;at.el=tw.s.el+(tw.e.el-tw.s.el)*e;place();if(k>=1){tw=null;probe=!soft;times=[]}move=true}
-  else if(ctl.update())move=true;
+  else if(ctl.enabled&&ctl.update())move=true;
+  // Keep the near plane in front of the camera when it descends to crew level.
+  const near=Math.min(4,at.d*.57);
+  if(cam.near!==near){cam.near=near;cam.updateProjectionMatrix()}
   const s=reduce.matches?1:Math.min(1,dt*4.2);if(Math.abs(hi-hiTo)>.002){hi+=(hiTo-hi)*s;move=true}else hi=hiTo;if(Math.abs(fl-flTo)>.002){fl+=(flTo-fl)*s;move=true}else fl=flTo;if(Math.abs(mix-mixTo)>.002){mix+=(mixTo-mix)*s;move=true}else mix=mixTo;
   // the turn towards the pointer: eased, applied to the camera for this picture only and taken back after it, so that the
   // controls and the flights never see it. It rests while a stop is open, the visitor drags or the camera flies, and it
@@ -468,7 +484,7 @@ export async function mountPlant(host){
    cam.position.set(Math.sin(az)*Math.cos(el),-Math.cos(az)*Math.cos(el),Math.sin(el)).multiplyScalar(d).add(t);cam.lookAt(t)}
   U.uHi.value=hi;U.uFl.value=fl;U.uMix.value=mix;const o=cam.position;U.uAz.value=(Math.atan2(o.x-t.x,-(o.y-t.y))+HOME.az*rad)/2;
   if(!reduce.matches&&!still){U.uT.value+=dt;W.turn(dt)}
-  W.shadow();W.near(at.d);clock(()=>renderer.render(W.scene,cam));place2();
+  W.shadow();W.near(at.d);clock(()=>renderer.render(W.scene,cam));if(!cam.userData.presenting)place2();
   if(turned){cam.position.copy(keep);cam.lookAt(t)}
   return move};
  /* The page must stay quick. Where the browser allows it the graphics unit times the pictures itself (after the start and after each
@@ -497,7 +513,7 @@ export async function mountPlant(host){
  // with the visitor's original pose and the website's light preference.
  return {show,cam,ctl,at,U,renderer,place,readCam,draw,size,VIEWS,HOME,
   present:(pose,night)=>{
-   cam.userData.presenting=night!=null;
+   cam.userData.presenting=pose!=null;
    mixTo=night==null?(isDark()?1:0):Number(night);
    if(pose){
     tw=null;fx=fy=fxTo=fyTo=0;hi=hiTo=fl=flTo=0;

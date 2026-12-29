@@ -40,6 +40,8 @@ def public_assets():
 
 
 def spec(path):
+    if path in ('/save/campus-day.png', '/save/campus-night.png'):
+        return path.split('/')[-1], None, (2000, 1400)
     match = SAVE.fullmatch(path)
     if not match:
         raise ValueError('Unexpected output name.')

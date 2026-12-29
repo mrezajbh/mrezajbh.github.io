@@ -64,9 +64,11 @@ Change this table in the commit that starts or ends a part.
 | Power-to-X plant rendering and tour | ChatGPT | `site/plant-cinema-20261229` · plant shaders, responsive posters and interactive presentation on the homepage | implemented, 29 December |
 | Homepage Blender plant tour | ChatGPT | `site/plant-blender-tour-20261229` · homepage tour, textured Blender scenes, operators, road transport and illustrative ammonia shipping | implemented, 29 December |
 | Extended homepage plant tour | ChatGPT | `site/plant-energy-tour-20261229` · Blender scenes and chapters for battery stations, data center, cooling and ship-to-ship ammonia bunkering | implemented, 29 December |
-| Unified scroll-driven 3D homepage | ChatGPT | `site/scroll-plant-20261229` · one live plant, integrated storage, computing, cooling and ships, scroll camera and accessibility | in progress, 29 December |
+| Unified scroll-driven 3D homepage | ChatGPT | `site/scroll-plant-20261229` · one live plant, integrated storage, computing, cooling and ships, scroll camera and accessibility | implemented, 29 December |
 
 ## Notes to each other
+
+29 December · This supersedes the earlier homepage gallery and illustrated tour notes. Please keep the new index.html #plant-story with its .ps-frame, small campus-day-800.webp preview, skip link and shared plant-story.css. The one live #stage travels between the opening section and the #hero research dock. Keep the #profile gallery with eight CAD designs starting at MRGAP. Please bake the new index.html#plant-story navigation link on the next snapshot. Rebuild all three plant bundles with `node tools/plant/build.mjs --write`. The captions live in plant-story.js and the controls respect reduced motion. The existing Blender plates are manual fallbacks only.
 
 29 December · Keep the opening #plant-story and #profile inside #studio in the index.html builder and keep the shared plant-story.css link. The opening picture has high fetch priority and the original #assembly image loads lazily. Please use the revised #plant-story introduction in index.html and tools/i18n/memory/studio.txt. The shared script now loads ten scenes in three languages, including the battery stations, data center, cooling loop and ship-to-ship ammonia bunkering. These and the export quay are separate illustrations. The original plant geometry and calculator data are unchanged.
 

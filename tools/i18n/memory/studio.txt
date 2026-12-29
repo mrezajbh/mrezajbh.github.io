@@ -38,6 +38,6 @@ en: Follow wind and solar power to battery stations, a liquid-cooled data center
 da: Følg strømmen fra vindmøller og solceller til batterianlæg, et væskekølet datacenter og et anlæg, der fremstiller ammoniak til skibe.
 ar: تتبّع مسار طاقة الرياح والشمس إلى محطات تخزين الكهرباء بالبطاريات ومركز بيانات يُبرَّد بالسوائل ومصنع ينتج الأمونيا للسفن.
 
-en: Explore in 3D
-da: Udforsk i 3D
-ar: استكشف بتقنية 3D
+en: Skip tour
+da: Spring turen over
+ar: تخطّ الجولة

@@ -1,21 +1,21 @@
-// Blender plates are independent of the WebGL renderer. Keep the first view and
-// the link to the original plant usable even without JavaScript or WebGL.
-// Independent illustrations lead back to the plant overview in the WebGL viewer.
+import {flight,progressAt} from './plant-tour.js';
+
+// Only the compact fallback uses the Blender plates. Every live stop shares #stage.
 const scenes=[
-  ['coast','story',0],['wind','wind',1],['solar','solar',2],
-  ['storage','batteries',0],['datacenter','datacenter',0],['cooling','cooling',0],
-  ['crew','operators',3],['road','transport',4],['port','shipping',0],['bunkering','bunkering',0]
+  ['coast','story'],['wind','wind'],['solar','solar'],
+  ['storage','batteries'],['datacenter','datacenter'],['cooling','cooling'],
+  ['crew','operators'],['road','transport'],['port','shipping'],['bunkering','bunkering']
 ];
 export const views=scenes.map(([name])=>name);
-export const poses=scenes.map(([,,pose])=>pose);
 export const bookmarks=scenes.map(([,slug])=>'#plant-'+slug);
 const ordinal=n=>String(n).padStart(2,'0');
 export const sceneCount=index=>ordinal(index+1)+' / '+ordinal(views.length);
 export const stories={
   en:{
-    model:'Plant in 3D',zoom:'Zoom in',fit:'Fit image',dismiss:'Close scenes',
-    play:'Play tour',pause:'Pause',resume:'Resume',again:'Replay',prev:'Previous scene',next:'Next scene',
-    expand:'View full image',close:'Close full image',jump:'Choose a scene',unavailable:'Could not load this view. Please try again.',
+    scroll:'Scroll to explore',again:'Start again',step:'Next stop',
+    manual:'Camera motion is off. Choose a stop.',loading:'Loading model',fallback:'Illustrated views',
+    dismiss:'Close scenes',prev:'Previous scene',next:'Next scene',
+    jump:'Choose a scene',
     shots:[
       ['Overview',null,null,'A coastal plant with offshore turbines, solar panels and a road along the processing area.'],
       ['Wind','Offshore wind','Power cables run from the wind turbines to a platform, then ashore to the plant.','Wind turbines and an offshore platform at sunrise.'],
@@ -30,9 +30,10 @@ export const stories={
     ]
   },
   da:{
-    model:'Anlæg i 3D',zoom:'Zoom ind',fit:'Vis hele billedet',dismiss:'Luk scenevalg',
-    play:'Start turen',pause:'Pause',resume:'Fortsæt',again:'Spil igen',prev:'Forrige scene',next:'Næste scene',
-    expand:'Vis hele billedet',close:'Luk billedet',jump:'Vælg en scene',unavailable:'Billedet kunne ikke indlæses. Prøv igen.',
+    scroll:'Rul for at udforske',again:'Start forfra',step:'Næste stop',
+    manual:'Kamerabevægelse er slået fra. Vælg et stop.',loading:'Indlæser model',fallback:'Illustrationer',
+    dismiss:'Luk scenevalg',prev:'Forrige scene',next:'Næste scene',
+    jump:'Vælg en scene',
     shots:[
       ['Overblik',null,null,'Et anlæg ved kysten med havvindmøller, solceller og en vej langs procesanlægget.'],
       ['Vind','Havvind','Kabler fører strømmen fra havvindmøllerne til en platform og derfra ind til anlægget på land.','Vindmøller og en platform på havet ved solopgang.'],
@@ -47,9 +48,10 @@ export const stories={
     ]
   },
   ar:{
-    model:'المحطة ثلاثية الأبعاد',zoom:'تكبير',fit:'إظهار الصورة كاملة',dismiss:'إغلاق قائمة المشاهد',
-    play:'ابدأ الجولة',pause:'إيقاف مؤقت',resume:'متابعة',again:'إعادة الجولة',prev:'المشهد السابق',next:'المشهد التالي',
-    expand:'عرض الصورة كاملة',close:'إغلاق الصورة',jump:'اختر مشهدًا',unavailable:'تعذّر تحميل الصورة. حاول مرة أخرى.',
+    scroll:'مرّر للاستكشاف',again:'ابدأ من جديد',step:'المحطة التالية',
+    manual:'حركة الكاميرا متوقفة. اختر مشهدًا.',loading:'جارٍ تحميل النموذج',fallback:'مشاهد توضيحية',
+    dismiss:'إغلاق قائمة المشاهد',prev:'المشهد السابق',next:'المشهد التالي',
+    jump:'اختر مشهدًا',
     shots:[
       ['المحطة',null,null,'محطة ساحلية بها توربينات رياح بحرية وألواح شمسية وطريق بجانب وحدات المعالجة.'],
       ['الرياح','رياح البحر','تنقل الكابلات الكهرباء من توربينات الرياح إلى منصة بحرية، ثم إلى المحطة على اليابسة.','توربينات الرياح والمنصة البحرية عند شروق الشمس.'],
@@ -76,10 +78,8 @@ export function neighboring(index,direction){
 
 const symbols={
   grid:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',
-  zoom:'M4 12h16M12 4v16',fit:'M4 12h16',
-  play:'M7 4L20 12 7 20Z',pause:'M7 5V19M17 5V19',prev:'M14 5L7 12l7 7',next:'M10 5l7 7-7 7',
-  expand:'M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5',close:'M5 5l14 14m0-14L5 19',
-  cube:'M12 2l9 5v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10'
+  down:'M12 3v18m-7-7 7 7 7-7',up:'M12 21V3m-7 7 7-7 7 7',
+  prev:'M14 5L7 12l7 7',next:'M10 5l7 7-7 7',close:'M5 5l14 14m0-14L5 19'
 };
 function icon(key){
   const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg'),path=document.createElementNS(ns,'path');
@@ -95,45 +95,41 @@ function btn(name,cls,key){
   return b;
 }
 
-export function plantStory(host){
+export function plantStory(host,research,load){
   if(!host||host.querySelector('.ps-strip'))return;
   const w=stories[document.documentElement.lang]||stories.en,rtl=document.documentElement.dir==='rtl';
-  const $=q=>host.querySelector(q),art=$('.ps-art'),foot=$('.ps-foot'),live=$('.ps-live');
+  const $=q=>host.querySelector(q),art=$('.ps-art'),foot=$('.ps-foot'),frame=$('.ps-frame'),poster=art.querySelector('img');
   const title=$('.ps-storyline h2'),body=$('.ps-storyline p'),first=[title.textContent,body.textContent];
-  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
-  const prev=()=>move(-1),next=()=>move(1);
-  function arrows(){
-    const a=btn(w.prev,'ps-round ps-direction','prev'),b=btn(w.next,'ps-round ps-direction','next');
-    a.onclick=prev;b.onclick=next;return [a,b];
-  }
-  const play=btn('','ps-play'),strip=make('div','ps-strip'),expand=btn(w.expand,'ps-round ps-expand','expand');
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)'),compact=matchMedia('(max-width: 1040px)');
+  const stage=research.querySelector('#stage'),home=document.createComment('research viewer');
+  const connection=navigator.connection,save=connection?.saveData;
   const status=make('span','ps-count');status.dir='ltr';
-  const bar=make('div','ps-bar'),meta=make('div','ps-meta');
-  const message=make('span','ps-error');message.setAttribute('role','status');
-  const tag=$('.ps-tag');
-  meta.append(status,tag,expand);foot.append(bar);host.querySelector('.ps-content').prepend(meta);
+  const meta=make('div','ps-meta'),hint=make('span','ps-hint',w.loading);
+  const primary=btn('','ps-go'),strip=make('div','ps-strip');
+  const bar=make('div','ps-bar'),meter=make('div','ps-meter');
+  const back=btn(w.prev,'ps-round ps-direction','prev'),forward=btn(w.next,'ps-round ps-direction','next');
+  const menu=make('dialog','ps-menu'),dismiss=btn(w.dismiss,'ps-round','close'),choose=btn('','ps-choose');
+  let active=-1,position=0,live,borrowed=false,loading=false,failed=!!save,tick=0;
+  const last=views.length-1;
+  meta.append(status,$('.ps-tag'),hint);$('.ps-main').prepend(meta);
+  $('.ps-actions').prepend(primary);foot.append(meter,bar);
   const links=w.shots.map(([name],i)=>{
     const b=btn('','ps-tab');
     b.append(make('span','ps-number',ordinal(i+1)),make('span','ps-name',name));
-    b.onclick=()=>{if(menu.open)menu.close();stop();show(i)};strip.append(b);return b;
+    b.onclick=()=>{if(menu.open)menu.close();select(i)};strip.append(b);return b;
   });
-  const [back,forward]=arrows();
-  strip.setAttribute('role','group');strip.setAttribute('aria-label',w.jump);
-  const liveTitle=live.textContent,liveText=make('span','',liveTitle);
-  const menu=make('dialog','ps-menu'),dismiss=btn(w.dismiss,'ps-round','close'),choose=btn('','ps-choose');
   menu.setAttribute('aria-label',w.jump);
   menu.append(make('strong','',w.jump),dismiss);host.append(menu);
   choose.setAttribute('aria-haspopup','dialog');choose.append(icon('grid'),make('span','',w.jump));
-  choose.onclick=()=>{stop();menu.showModal();links[active].focus()};
+  choose.onclick=()=>{menu.showModal();links[active].focus()};
   dismiss.onclick=()=>menu.close();
   menu.onclick=e=>{
     if(e.target!==menu)return;
     const r=menu.getBoundingClientRect();
     if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)menu.close();
   };
-  bar.append(strip,choose,back,forward);live.replaceChildren(icon('cube'),liveText);live.before(play);live.after(message);
-  // Use the very same buttons in the mobile picker, including their active state.
-  const compact=matchMedia('(max-width: 1040px)');
+  strip.setAttribute('role','group');strip.setAttribute('aria-label',w.jump);
+  bar.append(strip,choose,back,forward);
   function layout(){
     const picker=compact.matches&&typeof menu.showModal==='function';
     choose.hidden=!picker;
@@ -141,136 +137,116 @@ export function plantStory(host){
     else{if(menu.open)menu.close();bar.prepend(strip)}
   }
   compact.addEventListener('change',layout);layout();
-  const lightbox=make('dialog','ps-lightbox'),close=btn(w.close,'ps-round','close'),large=make('img');
-  const fullCaption=make('div','ps-alt'),fullBar=make('div','ps-fullbar'),[left,right]=arrows();
-  const pan=make('div','ps-pan'),zoom=btn(w.zoom,'ps-round ps-zoom','zoom');
-  pan.append(large);
-  lightbox.setAttribute('aria-label',w.expand);lightbox.append(pan,zoom,close,fullBar);
-  fullBar.append(left,fullCaption,right);document.body.append(lightbox);
-  expand.hidden=typeof lightbox.showModal!=='function';
-  let active=0,desired=0,rev=0,playing=false,timer,paused=false,swipe;
-  const duration=7500;
-  function label(){
-    const text=playing?w.pause:active===views.length-1?w.again:paused?w.resume:w.play;
-    play.replaceChildren(icon(playing?'pause':'play'),make('span','',text));
-    play.hidden=reduced.matches;
-    play.classList.toggle('ps-playing',playing);
-  }
-  function stop(){
-    clearTimeout(timer);
-    if(playing)paused=true;
-    playing=false;
-    strip.classList.remove('ps-running');label();
-  }
-  function clock(){
-    clearTimeout(timer);
-    strip.classList.remove('ps-running');
-    if(!playing)return;
-    if(active===views.length-1){stop();return}
-    strip.style.setProperty('--time',duration+'ms');
-    strip.classList.add('ps-running');
-    timer=setTimeout(()=>show(active+1),duration);
-  }
-  function magnify(on){
-    pan.classList.toggle('ps-detail',on);
-    zoom.title=on?w.fit:w.zoom;
-    zoom.setAttribute('aria-label',zoom.title);
-    zoom.replaceChildren(icon(on?'fit':'zoom'));
-    if(on){
-      pan.scrollLeft=(pan.scrollWidth-pan.clientWidth)*.62;
-      pan.scrollTop=(pan.scrollHeight-pan.clientHeight)*.5;
-    }
-  }
-  zoom.onclick=()=>magnify(!pan.classList.contains('ps-detail'));
-  function full(){
-    magnify(false);
-    large.alt=w.shots[active][3];large.src=sceneImage(active,2400);
-    fullCaption.textContent=tag.textContent+' · '+(w.shots[active][1]||first[0]);
-  }
-  function paint(){
-    const [,headline,desc,alt]=w.shots[active];
-    status.textContent=sceneCount(active);
+  const manual=()=>reduced.matches||failed;
+  function paint(i){
+    active=i;
+    const [,headline,desc,alt]=w.shots[i];
+    status.textContent=sceneCount(i);
     title.textContent=headline||first[0];body.textContent=desc||first[1];
-    art.lastElementChild.alt=alt;
-    links.forEach((b,j)=>b.setAttribute('aria-pressed',String(j===active)));
-    live.dataset.pose=String(poses[active]);
-    liveText.textContent=active && !poses[active]?w.model:liveTitle;
-    host.dataset.view=views[active];
-    if(lightbox.open)full();
-    label();
-  }
-  async function show(i){
-    const id=++rev;desired=i;
-    clearTimeout(timer);message.textContent='';
-    if(i===active){art.removeAttribute('aria-busy');clock();return}
-    const img=make('img');
-    img.alt='';img.sizes='100vw';
-    img.srcset=[960,1600,2400].map(width=>sceneImage(i,width)+' '+width+'w').join(', ');
-    img.src=sceneImage(i,960);
-    art.setAttribute('aria-busy','true');
-    try{await img.decode()}catch{
-      if(id!==rev)return;
-      img.removeAttribute('srcset');
-      try{await img.decode()}catch{
-        if(id===rev){stop();desired=active;art.removeAttribute('aria-busy');message.textContent=w.unavailable}
-        return;
-      }
+    links.forEach((b,j)=>b.setAttribute('aria-pressed',String(j===i)));
+    host.dataset.view=views[i];
+    primary.replaceChildren(make('span','',i===last?w.again:i||manual()?w.step:w.scroll),
+      icon(i===last?'up':manual()?'next':'down'));
+    if(failed){
+      poster.src=sceneImage(i,960);poster.alt=alt;
     }
-    if(id!==rev)return;
-    const old=art.lastElementChild;
-    old.alt='';art.append(img);active=i;
-    art.removeAttribute('aria-busy');paint();clock();
-    if(!location.hash||bookmarks.includes(location.hash)){
-      history.replaceState(history.state,'',bookmarks[active]);
-    }
-    if(!reduced.matches&&img.animate){
-      const blend=img.animate([{opacity:0},{opacity:1}],{duration:540,easing:'ease-out'});
-      blend.finished.then(()=>old.remove(),()=>old.remove());
-    }else old.remove();
   }
-  function move(direction){stop();show(neighboring(desired,direction))}
-  play.onclick=()=>{
-    if(playing){stop();return}
-    if(reduced.matches)return;
-    playing=true;label();
-    if(paused&&active!==views.length-1)clock();
-    else show(active===views.length-1?0:neighboring(active,1));
-    paused=false;
+  // One WebGL canvas. Leave the research text and controls where the lab expects
+  // them and hand its camera back as soon as the opening section is out of sight.
+  function claim(){
+    if(!live||borrowed)return;
+    stage.replaceWith(home);art.append(stage);borrowed=true;
+    live.size();live.present(flight(position));
+    live.draw?.(performance.now());
+    host.classList.add('ps-ready');
+  }
+  function release(){
+    if(!borrowed)return;
+    borrowed=false;home.replaceWith(stage);live.size();
+    const stop=research.querySelector('#dock [aria-pressed="true"]')?.dataset.k;
+    if(stop)live.show(stop);
+    else live.present(flight(0));
+    live.present(null);
+    host.classList.remove('ps-ready');
+  }
+  function update(p){
+    const changed=Math.abs(p-position)>.00001;
+    position=p;
+    const i=Math.round(p);
+    if(active!==i)paint(i);
+    meter.style.setProperty('--pos',(100*(p+1)/views.length)+'%');
+    if(borrowed&&changed)live.present(flight(p));
+  }
+  function distance(){
+    const top=parseFloat(getComputedStyle(frame).top)||0;
+    const start=host.getBoundingClientRect().top;
+    return {start,top,travel:host.offsetHeight-frame.offsetHeight};
+  }
+  function sync(){
+    tick=0;
+    const {start,top,travel}=distance();
+    if(start+host.offsetHeight<=top+1||start>innerHeight+50){release();return}
+    if(!manual())update(progressAt(start,top,travel));
+    if(!failed&&!loading){
+      loading=true;
+      load().then(api=>{
+        if(!api?.present){unavailable();return}
+        live=api;hint.textContent='';sync();
+      }).catch(unavailable);
+    }
+    claim();
+  }
+  function schedule(){if(!tick)tick=requestAnimationFrame(sync)}
+  function mode(){
+    host.classList.toggle('ps-track',!manual());
+    hint.textContent=failed?w.fallback:live?'':w.loading;
+    paint(active<0?0:active);
+  }
+  function unavailable(){
+    failed=true;
+    const inTour=host.getBoundingClientRect().bottom>0;
+    mode();
+    if(inTour&&host.getBoundingClientRect().top<0)host.scrollIntoView({behavior:'instant'});
+  }
+  function select(index,bookmark=true){
+    const i=Math.max(0,Math.min(index,last));
+    const {start,top,travel}=distance();
+    if(bookmark)history.replaceState(history.state,'',bookmarks[i]);
+    // Native scrolling keeps wheel, page keys, scrollbar and touch in sync.
+    const dest=scrollY+start-top+travel*i/last;
+    window.scrollTo({top:dest,behavior:'instant'});
+    if(borrowed&&position===i)live.present(flight(i));
+    update(i);schedule();
+  }
+  const jump=()=>{
+    const i=location.hash==='#plant-tour'?0:bookmarks.indexOf(location.hash);
+    if(i>=0)select(i,false);
   };
-  expand.onclick=()=>{stop();full();lightbox.showModal();close.focus({preventScroll:true})};
-  close.onclick=()=>lightbox.close();
-  lightbox.onclick=e=>{if(e.target===lightbox)lightbox.close()};
-  live.addEventListener('click',stop);
-  reduced.addEventListener('change',stop);
-  document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
-  if('IntersectionObserver' in window)new IntersectionObserver(([entry])=>{
-    if(!entry.isIntersecting)stop();
-  }).observe(host);
-  for(const area of [host,lightbox]){
-    area.addEventListener('keydown',e=>{
-      if(e.altKey||e.ctrlKey||e.metaKey||menu.open)return;
-      if(e.key==='ArrowRight'||e.key==='ArrowLeft'){
-        e.preventDefault();move((e.key==='ArrowRight')!==rtl?1:-1);
-      }
-    });
-    area.addEventListener('touchstart',e=>{
-      swipe=!menu.open&&e.touches.length===1&&!e.target.closest('.ps-detail')?e.touches[0]:null;
-    },{passive:true});
-    area.addEventListener('touchend',e=>{
-      if(!swipe)return;
-      const end=e.changedTouches[0],x=end.clientX-swipe.clientX,y=end.clientY-swipe.clientY;
-      if(Math.abs(x)>46&&Math.abs(x)>1.65*Math.abs(y))move((x<0)!==rtl?1:-1);
-      swipe=null;
-    },{passive:true});
-    area.addEventListener('touchcancel',()=>{swipe=null},{passive:true});
-  }
-  paint();
-  function jump(){
-    const index=bookmarks.indexOf(location.hash);
-    if(index===-1)return;
-    stop();show(index);
-    if(host.getBoundingClientRect().top<0)host.scrollIntoView({block:'start',behavior:'instant'});
-  }
+  primary.onclick=()=>select(active===last?0:active+1);
+  back.onclick=()=>select(neighboring(active,-1));
+  forward.onclick=()=>select(neighboring(active,1));
+  host.addEventListener('keydown',e=>{
+    if(e.altKey||e.ctrlKey||e.metaKey||menu.open)return;
+    if(e.key==='ArrowRight'||e.key==='ArrowLeft'){
+      e.preventDefault();select(neighboring(active,(e.key==='ArrowRight')!==rtl?1:-1));
+    }
+  });
+  // Skip the entire pinned range without animating through every chapter.
+  for(const a of host.querySelectorAll('a[href="#profile"]'))a.addEventListener('click',e=>{
+    if(e.metaKey||e.ctrlKey||e.altKey||e.shiftKey)return;
+    e.preventDefault();history.replaceState(history.state,'','#profile');
+    const profile=document.getElementById('profile');
+    profile.tabIndex=-1;profile.focus({preventScroll:true});
+    window.scrollTo({top:scrollY+profile.getBoundingClientRect().top-distance().top,behavior:'instant'});
+  });
+  reduced.addEventListener('change',()=>{
+    const wasHere=host.getBoundingClientRect().bottom>0;
+    mode();if(wasHere)select(active,false);
+  });
+  window.addEventListener('scroll',schedule,{passive:true});
+  window.addEventListener('resize',schedule,{passive:true});
   window.addEventListener('hashchange',jump);
-  jump();
+  stage.addEventListener('webglcontextlost',()=>host.classList.remove('ps-ready'),true);
+  stage.addEventListener('webglcontextrestored',()=>{if(borrowed)host.classList.add('ps-ready')},true);
+  mode();jump();sync();
 }

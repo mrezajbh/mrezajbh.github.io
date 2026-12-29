@@ -10,7 +10,7 @@ const end=source.indexOf('/* ---------- mount ---------- */');
 if(end<0||!source.slice(0,end).includes('function build('))throw new Error('Review changed src/plant.js');
 const page=readFileSync(new URL('./plate.js',import.meta.url),'utf8');
 const bundle=await build({
-  stdin:{contents:source.slice(0,end)+'\n'+page,resolveDir:resolve('tools/plant'),sourcefile:'plant-plate.js'},
+  stdin:{contents:source.slice(0,end)+'\n'+page,resolveDir:resolve('src'),sourcefile:'plant-plate.js'},
   bundle:true,format:'esm',platform:'browser',
   nodePaths:(process.env.NODE_PATH||'').split(delimiter).filter(Boolean),
   write:false,minify:true,legalComments:'inline',target:'es2022'

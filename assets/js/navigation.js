@@ -33,7 +33,7 @@ export function groupNavigation(nav, items, current, lang, closeMenu) {
   nav.replaceChildren(home,
     group(by.research[1],[by.research,by.projects,by.publications,['project-neutron-imaging-psi.html',experiments],['index.html#ask',ask]]),
     group(lab,[
-      ['index.html#hero',({da:'3D-anlæg',ar:'المحطة ثلاثية الأبعاد'})[lang]||'3D plant tour'],
+      ['index.html#plant-story',({da:'3D-anlæg',ar:'المحطة ثلاثية الأبعاد'})[lang]||'3D plant tour'],
       ['index.html#operations',({da:"Reaktoren i drift",ar:"تشغيل المفاعل"})[lang]||"Reactor operation"],
       ['index.html?unit=dbd#bench',run],['index.html?unit=plant#bench',plant],by.designs,by.tools
     ]),

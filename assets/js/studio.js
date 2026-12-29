@@ -1,10 +1,8 @@
 import {plantStory} from './plant-story.js';
 
-// The plant opens the gallery. The eight CAD plates stay in a template until
-// requested, so a first visit doesn't fetch every reactor too.
+// The profile gallery is CAD only. The plant has its own single scroll path.
 export function studio(doc=document){
   const $=q=>doc.querySelector(q);
-  plantStory($('#plant-story'));
   const stage=$('#assembly'), plates=$('#plates'), arrows=$('.studio-arrows');
   if(!stage||!plates||!arrows)return;
   const active=stage.querySelector('a');
@@ -155,10 +153,9 @@ export function watchPlant(host,importPlant,win=window){
     });
   });
   const connection=win.navigator.connection;
-  // The tour reuses the same scene and import promise as the twelve research stops.
-  if(host.querySelector('#stage') && doc.createElement){
-    import('./plant-tour.js').then(m=>m.installTour(host,start)).catch(e=>console.warn('Plant tour',e));
-  }
+  // Both the opening tour and research selections use this memoized loader.
+  const story=doc.querySelector?.('#plant-story');
+  if(story&&host.querySelector('#stage'))plantStory(story,host,start);
   const slow=/^(slow-2g|2g|3g)$/.test(connection?.effectiveType);
   if(win.matchMedia('(max-width: 760px), (prefers-reduced-motion: reduce)').matches||slow||connection?.saveData){
     // Data Saver keeps the text-only stops. On a slow connection visitors

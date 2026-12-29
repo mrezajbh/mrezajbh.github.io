@@ -6,7 +6,7 @@ import {studio,watchPlant} from '../assets/js/studio.js';
 
 const read=file=>readFileSync(new URL('../'+file,import.meta.url),'utf8');
 
-test('the studio opens on the wind and solar plant and defers all eight CAD assemblies',()=>{
+test('the profile opens on the first CAD assembly and defers the rest of the gallery',()=>{
   const models=DESIGNS.map(d=>d.id).sort();
   for(const lang of ['','ar/','da/']){
     const html=read(lang+'index.html');
@@ -14,13 +14,18 @@ test('the studio opens on the wind and solar plant and defers all eight CAD asse
     const art=html.match(/<div class="studio-art"[^>]*>([\s\S]*?)<\/div>/)[1];
     const plates=[...art.matchAll(/<a class="assembly" href="design-([a-z0-9-]+)\.html#viewer"><img ([^>]+)>/g)];
     assert.deepEqual(plates.map(m=>m[1]).sort(),models);
-    assert.match(art.split('<template')[0],/href="#hero"><img [^>]+plant\/day-800\.webp/);
-    assert.equal(art.split('<template')[1].match(/<img /g).length,models.length);
-    assert.ok(html.includes('<b>01</b> / 09'));
-    assert.equal(art.split('<template')[0].match(/<img /g).length,1);
-    assert.ok(art.split('<template')[0].includes('loading="lazy"'));
+    const [opening,deferred]=art.split('<template id="plates">');
+    assert.equal(plates[0][1],'mrgap-five-node');
+    assert.equal(opening.match(/<img /g).length,1);
+    assert.ok(opening.includes(plates[0][0])&&opening.includes('loading="lazy"'));
+    assert.equal(deferred.match(/<img /g).length,models.length-1);
+    assert.doesNotMatch(art,/href="#hero"|img\/plant\//);
+    const caption=html.match(/<div class="studio-caption"[^>]*>([\s\S]*?)<\/div>/)[1];
+    assert.ok(caption.includes('<b>01</b> / '+String(models.length).padStart(2,'0')));
+    assert.ok(caption.includes('href="design-'+plates[0][1]+'.html#viewer"'));
+    assert.ok(caption.includes('<span>'+plates[0][2].match(/alt="([^"]+)"/)[1]+'</span>'));
     assert.equal(html.match(/<img [^>]+fetchpriority="high"/g).length,1);
-    assert.match(html,/<img [^>]+plant\/story\/coast-960\.webp[^>]+fetchpriority="high"/);
+    assert.match(html,/<div class="ps-art"><img [^>]+plant\/campus-day-800\.webp[^>]+fetchpriority="high"/);
     for(const [,id,attrs] of plates){
       assert.ok(read(lang+'design-'+id+'.html').includes('id="viewer"'));
       assert.ok(attrs.includes(id+'-960.webp 960w'));
@@ -29,7 +34,7 @@ test('the studio opens on the wind and solar plant and defers all eight CAD asse
     }
     assert.ok(html.includes('assets/js/studio.js'));
     assert.ok(html.match(/<nav [^>]+id="nav"[^>]*>([\s\S]*?)<\/nav>/)[1].includes('href="index.html#hero"'));
-    assert.ok(html.includes('id="hero"')&&html.includes('id="bench"'));
+    assert.ok(html.includes('id="plant-story"')&&html.includes('id="hero"')&&html.includes('id="bench"'));
     assert.ok(html.indexOf('id="hero"')>html.indexOf('id="studio"'));
   }
 });
@@ -39,7 +44,9 @@ test('studio icons and drawer controls reference real destinations',()=>{
   for(const [,name] of read('index.html').matchAll(/<use href="assets\/img\/studio\/lucide.svg#([^"]+)"/g)){
     assert.ok(sprite.includes('id="'+name+'"'),name);
   }
-  assert.ok(read('assets/js/navigation.js').includes('index.html#hero'));
+  // Generated navigation retains the static research viewer destination. The
+  // enhanced link goes to the opening tour, before the profile section.
+  assert.ok(read('assets/js/navigation.js').includes('index.html#plant-story'));
 });
 
 test('failed renders keep the visible slide, link and direction of the next gallery step',async()=>{

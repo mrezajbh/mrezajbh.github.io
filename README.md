@@ -3,7 +3,7 @@
 Personal website of Mohammadreza Jahanbakhsh. Static site on GitHub Pages. Page text is rendered from `assets/js/data.js` and `assets/js/designs.js`, and the same text is also stored in the HTML for search engines (see below).
 
 ## Pages
-- `index.html`: home with the CAD gallery, selected projects, research search, profile, themes, model plant (live 3D, twelve stops), process bench (calculators for seven units), latest articles and posts, CAD line-up and contact
+- `index.html` opens with a ten-chapter 3D tour of the Power-to-X plant. The homepage also includes the profile and CAD gallery, selected projects, research search, twelve research stops in the same model, a process bench with seven calculators, latest articles and posts, the CAD line-up and contact details.
 - `about.html`, `research.html`, `projects.html`, `publications.html`, `contact.html`. The wall at the top of `research.html` shows one picture for each article, preprint and code release and rearranges them by year, theme or kind (`output()` in `assets/js/site.js`); papers stand in the year they are cited with, code in the year of its first commit.
 - `project-<project id>.html`: one page per project, filled from data (`project.html?id=<project id>` forwards to it)
 - `literature.html`: three interactive charts of published data (CO₂ plasma results, CO₂-to-methanol catalysts, a year of wind and solar power by the hour), key papers by topic, and open datasets. A visitor can add a result of their own to the first two charts
@@ -34,8 +34,8 @@ Models: `assets/models/<id>.glb`, converted from the original STEP assemblies wi
 "Taken apart": while a visitor scrolls, the page of a design shows the model coming apart, at the end with the names and sizes of its parts. The pictures are rendered from the same CAD (`assets/apart/<id>/`: 36 steps as `<step>-2000.avif`, `<step>-1200.avif` for phones, the two ends also 2880 pixels wide, `end.webp` for browsers without AVIF). `assets/js/apart-data.js` lists the designs that have them, with the places of the names. With reduced motion, without JavaScript, in print and in browsers without AVIF only the last picture is shown.
 
 ## Pictures
-### Homepage plant and CAD gallery
-The first slide in `#studio` is the Power-to-X plant. All eight CAD designs live in `template#plates`. The captions come from localized image descriptions. `assets/js/studio.js` loads each design on request and supports touch and keyboard navigation. The opening slide, the full-screen tour and the twelve stops under `#hero` share one WebGL canvas. Existing plant links still work. On small screens, with reduced motion or on connections reported as 2G or 3G the visitor starts the model explicitly. Data Saver keeps the text and static illustration. The calculator can select a stop before the 3D viewer has loaded.
+### Homepage CAD gallery
+Below the [plant tour](#power-to-x-plant-tour), `#profile` contains a gallery of eight CAD assemblies. The MRGAP plasmatron is the first image and link in `#assembly`. The other seven designs stay in `template#plates` until requested. `assets/js/studio.js` supports swipes, arrow keys and buttons. It updates the caption from the localized image description and changes the viewer link only after the new image decodes.
 
 Direct links to `#viewer` skip the scroll animation above the CAD viewer. In `src/apart.js`, the full frame sequence loads when the visitor scrolls back to it. Visits from the top of a design page still preload the frames as the section approaches.
 
@@ -79,7 +79,30 @@ Fonts, served from `assets/fonts/`: Archivo (text and headings) and STIX Two Tex
 
 ## Power-to-X plant tour
 
-The homepage opens with ten Blender Cycles illustrations in `#plant-story`. The coast, turbines, solar panels, operators and tanker truck use the original plant mesh. Separate scenes show battery storage, a liquid-cooled server hall, its rooftop dry coolers, the export berth and ship-to-ship ammonia bunkering. The people and vehicles are modelled figures. The tour progresses on request, supports touch and keyboard navigation and stays manual when reduced motion is enabled. Small screens have a scene picker and previous and next buttons. The full-image control opens the uncropped render.
+The homepage opens at `#plant-story`. Scrolling forward or back moves the camera through one WebGL model. The same geometry stays in place as the camera travels from the turbines to the server racks, up to the roof and out to the harbour. Drag to rotate the model. **Skip tour** moves directly to the profile and CAD gallery.
+
+Choose a chapter with the buttons or use the left and right arrow keys while the tour has focus. Small screens have a scene picker. Selecting a chapter updates the address so the view can be bookmarked. With reduced motion enabled, visitors select chapters manually. The older `#plant-tour` link still opens the overview.
+
+| Chapter | Homepage bookmark | Blender view |
+| --- | --- | --- |
+| Overview | `#plant-story` | `coast` |
+| Offshore wind | `#plant-wind` | `wind` |
+| Solar power | `#plant-solar` | `solar` |
+| Battery stations | `#plant-batteries` | `storage` |
+| Data center | `#plant-datacenter` | `datacenter` |
+| Rooftop cooling | `#plant-cooling` | `cooling` |
+| Operators | `#plant-operators` | `crew` |
+| Road transport | `#plant-transport` | `road` |
+| Ammonia shipping | `#plant-shipping` | `port` |
+| Ship-to-ship bunkering | `#plant-bunkering` | `bunkering` |
+
+`assets/js/plant-story.js` handles bookmarks, the chapter controls and the English, Danish and Arabic captions. The opening headline and description come from the localized homepage. The camera route and interpolation live in `assets/js/plant-tour.js`. Keep the route, bookmarks and captions in the same order. `assets/css/plant-story.css` controls the sticky frame and scroll distance.
+
+`watchPlant` in `assets/js/studio.js` loads the viewer once. The opening tour borrows `#stage` and returns it to `#hero` when the tour leaves the screen. The twelve research stops there include equipment details, references and links to the process bench. A calculator can request a stop before the viewer finishes loading.
+
+### Blender fallback illustrations
+
+When Data Saver is on or the 3D model cannot load, the chapter controls show individual Blender illustrations. The research stops remain available as text. Five images use the original plant mesh with modelled people and vehicles. Separate scenes show battery storage, the server hall, rooftop dry coolers, the export berth and bunkering.
 
 To reproduce the ten 3840 × 2160 images in a Git checkout, use Python 3.13 with `bpy==5.3.1`, NumPy and Pillow. Run these commands from the repository root.
 
@@ -90,30 +113,47 @@ python tools/plant/blender/render.py
 python tools/plant/blender/encode.py
 ```
 
-Only the first command needs a network connection. It verifies the CC0 skies and asphalt maps against the file sizes and digests in the script. Use `--check` to verify the cached files offline. The renderer defaults to OptiX. Set the environment variable `DEVICE=NONE` for CPU rendering or `BLEND=1` to save six packed Blender files. To rebuild just the new scenes, append `storage datacenter cooling bunkering` to the render and encode commands. The sources and output PNGs stay in `.git/studio/blender/`. The encoder writes three WebP widths per view under `assets/img/plant/story/`. Visitors receive only the selected size. All browser resources are served by this site.
+Only the first command needs a network connection. It verifies the CC0 skies and asphalt maps against the file sizes and digests in the script. Use `--check` to verify cached files offline. The Cycles renderer defaults to OptiX. Set `DEVICE=NONE` for CPU rendering or `BLEND=1` to save six packed Blender files during a full run. To rebuild individual views, append their Blender names from the table to both the render and encode commands.
 
-### Interactive model
+The downloaded maps and PNG masters stay in `.git/studio/blender/`. The encoder writes 960, 1600 and 2400 pixel WebPs under `assets/img/plant/story/` with a limit of 670,000 bytes per file. The illustrated tour requests the 960 pixel version for the selected chapter.
 
-The homepage scenes have direct links at `#plant-story`, `#plant-wind`, `#plant-solar`, `#plant-batteries`, `#plant-datacenter`, `#plant-cooling`, `#plant-operators`, `#plant-transport`, `#plant-shipping` and `#plant-bunkering`. The expanded image view has a zoom button for inspecting the details. The 3D link opens the original model at the corresponding view or the plant overview for the five separate scenes.
+### Transparent day and night posters
 
-The homepage link to `#plant-tour` opens five views of the original plant. Visitors can rotate the live model, switch between daylight and night, or inspect a still in HD. Each view links back to a stop in the twelve-part research walkthrough. The camera positions in `assets/js/plant-tour.js` also drive the local renderer.
+The research viewer uses transparent posters while the model loads. The local WebGL renderer uses the five camera positions in `chapters` in `assets/js/plant-tour.js` and renders each in daylight and at night. The ten scrolling views use the separate `route` array.
 
 To reproduce the pictures, install the Node dependencies listed under 3D code and a Python environment with Pillow including AVIF and WebP support. From the repository root, run `python tools/plant/server.py` and open [the local renderer](http://127.0.0.1:8248/render.html) in a browser with WebGL 2. Choose **Render all 10** to write the 4000 × 2800 PNG files to `.git/studio/plant-plates/`. For a quick preview, append `?width=800` to the address. Previews are saved separately.
 
 When the batch finishes, stop the server with Ctrl+C. Run `python tools/plant/encode.py` and review the files in `.git/studio/plant-plates/export/` before copying them into `assets/img/plant/`.
 
+The small opening preview uses the first position of the scrolling camera. In the [local campus renderer](http://127.0.0.1:8248/render.html?width=2000&campus=1), select **Render day**. Then run `python tools/plant/encode.py --campus --webp-quality 85` and copy `campus-day-800.webp` from the export directory into `assets/img/plant/`.
+
 ## 3D code
 - `src/cad.js`: the CAD viewer of the design pages (parts tree, explode, section, X-ray, notes, dimensions); loads the GLB files. While something moves it draws one quick picture per frame. At rest it draws the same view up to 64 times with shifted lights and averages the pictures, which gives soft shadows and smooth edges. The surfaces follow the part names (table `LOOK`): a part that is round about an axis carries the marks of the lathe, the others are milled along their length. Outer edges are rounded in the shading only, never in the model, and the floor mirrors the model softly. Where a section runs through material is counted along every line of sight, so the cut faces stay whole where two parts of the CAD overlap. Faces of two parts in one plane do not flicker through each other: the front of the view stands as far from the eye as the parts allow, the parts named in `lift` are drawn a hair nearer to the eye, and glass gives way to solid parts. Without a graphics unit the viewer takes fewer pictures.
 - `src/apart.js`: the "Taken apart" part of the design pages: shows the picture that belongs to the scroll position and draws the lines to the names.
-- `src/plant.js`: the model plant on the home page, with twelve stops: views, texts, number pins, the turning rotors, the sea and the moving flow lines. Day and night follow the light or dark look. The sun and the moon throw their shadows in the browser (one shadow map for everything that stands still; the shadows of the turning blades are worked out point by point), and the fine structure of the surfaces (grass, paving, solar cells, gratings, corrugated packing, brushed metal) is drawn by the shader and fades out before it gets finer than the screen. The viewer times its own pictures: on slow graphics it takes simpler shadows, then fewer pixels, and without a graphics unit the model stands still until the visitor presses play. Units 01 (DBD reactor) and 02 (three-pass microwave reactor) are my CAD, unit 09 has the dimensions of the catalyst bed and ring pellet of that CAD. Everything else is illustrative, not to scale and not a real plant layout. The texts come from `assets/js/data.js`, the design files, cited papers, reference data (links in each stop) and stoichiometry.
-- `assets/models/plant-2.bin`: the model plant, gzip-compressed: one merged mesh of the buildings and units, and 41 parts that stand on the site more than once (trees, valves, flange joints, solar tables and so on) with their places. The soft light (sky, lamps, light from neighbouring surfaces) is path-traced in Blender for day and for night and stored with it. `assets/img/plant/`: `ground-day.webp` and `ground-night.webp` (light of the ground), `shade.webp` (soft shade under the model), `shore.webp` (distance to the shore, for the waves), and `day` and `night` (AVIF in four widths, WebP in two), the pictures shown until the scene has loaded and where WebGL is not available.
+- `src/plant.js` loads the plant, mounts the viewer and defines the twelve research stops. The site theme controls day and night. Shaders draw the rotors, sea, flow lines, shadows and fine surface detail. The viewer measures frame times and can simplify shadows, reduce resolution or pause motion on slow devices. Units 01 and 02 use my DBD and microwave reactor CAD. Unit 09 uses the CAD dimensions for the catalyst bed and ring pellet. The remaining layout is an illustration with no common physical scale. The stop texts draw on `assets/js/data.js`, design files, cited papers, linked reference data and stoichiometry.
+- `assets/models/plant-2.bin` contains the original buildings, 41 reusable parts, their placements and day and night lighting baked in Blender. The ground lighting, soft shade, shore distance maps and transparent posters live in `assets/img/plant/`.
+- `src/plant-campus.js` adds the site extension, rooftop coolers and harbour water in the same coordinate system. It batches geometry from `src/plant-storage.js` for the battery stations, `src/plant-compute.js` for the server hall and `src/plant-harbor.js` for the export terminal and bunkering vessels. These modules share the plant's materials, lighting and shadow pass.
+- The two operators in `src/plant-crew.js` come from the posed Blender figures. With the Blender dependencies above, run `python -B tools/plant/blender/crew_web.py` before bundling if the poses change.
 
-After editing one of the sources, rebuild its bundle:
+### Build the three plant bundles
+
+Run the following from the repository root after changing any plant source or its translations. The first build checks all three languages in memory. Add `--write` to update `assets/js/plant.js`, `da/assets/js/plant.js` and `ar/assets/js/plant.js` together.
+
+```sh
+npm install --no-save --no-package-lock esbuild@0.28.2 three@0.187.0
+node tools/plant/build.mjs
+node tools/plant/build.mjs --write
+node --test tests/plant-*.test.mjs tests/studio.test.mjs
+```
+
+For an isolated installation, pass `--node-modules=PATH` to the build script with the directory containing both dependencies. The script translates stop data and controls from `tools/i18n/memory/` before bundling, keeps station keys and shared assets intact and stops if a required translation is missing. When introducing a new control, update the label list in `tools/plant/build.mjs` as well as the translation memory.
+
+### Other 3D bundles
+
+With the same dependencies installed, rebuild the affected source using its command below.
 
 ```
-npm i esbuild three@0.187.0
 npx esbuild src/cad.js --bundle --format=esm --minify --target=es2020 --outfile=assets/js/cad.js
-npx esbuild src/plant.js --bundle --format=esm --minify --target=es2020 --outfile=assets/js/plant.js
 npx esbuild src/apart.js --bundle --format=esm --minify --target=es2020 --outfile=assets/js/apart.js
 npx esbuild src/world/index.js --bundle --format=esm --minify --target=es2020 --define:DEBUG=false --outfile=assets/js/game/world.js
 ```

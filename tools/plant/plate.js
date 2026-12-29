@@ -4,8 +4,9 @@ const view=document.querySelector('#view'),dayButton=document.querySelector('#da
 const allButton=document.querySelector('#all');
 const query=new URLSearchParams(location.search);
 const width=Number(query.get('width')||4000),height=width*7/10;
-import {chapters} from '../../assets/js/plant-tour.js';
+import {chapters,route} from '../assets/js/plant-tour.js';
 const views=Object.fromEntries(chapters.map(([key,p])=>[key,[p.slice(0,3),...p.slice(3)]]));
+if(query.has('campus'))views.overview=[route[0].slice(0,3),...route[0].slice(3)];
 if(Object.hasOwn(views,query.get('view')))view.value=query.get('view');
 const dimensions=width+' × '+height;
 const mode=width===4000?'Full resolution':'Preview';
@@ -90,7 +91,8 @@ async function render(theme,prefix=''){
     file=>file?resolve(file):reject(Error('PNG encoding failed.')),'image/png'
   ));
   if(contextLost||gl.isContextLost())throw Error('The WebGL context was lost before saving. Reload to retry.');
-  const name=theme+(key==='overview'?'':'-'+key)+(width===4000?'':'-preview-'+width)+'.png';
+  const name=query.has('campus')&&key==='overview'&&width===2000?'campus-'+theme+'.png':
+    theme+(key==='overview'?'':'-'+key)+(width===4000?'':'-preview-'+width)+'.png';
   report(prefix+'Saving '+name+' on this computer…');
   const response=await fetch('/save/'+name,{method:'POST',body:blob});
   const result=await response.json();

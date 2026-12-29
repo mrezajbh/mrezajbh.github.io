@@ -33,9 +33,9 @@ def check(source, size):
         raise ValueError(f'Expected an RGBA image at {size[0]} × {size[1]}, got {source.mode} {source.size}.')
 
 
-def encode(master, outputs, avif_quality, webp_quality):
+def encode(master, outputs, avif_quality, webp_quality, dimensions=MASTER):
     with Image.open(HERE / master, formats=['PNG']) as source:
-        check(source, MASTER)
+        check(source, dimensions)
         # Pillow's RGBA Lanczos resize premultiplies alpha while resampling.
         for width in sorted({width for _, width in outputs}):
             size = width, width * 7 // 10
@@ -71,12 +71,18 @@ def main():
     group = parser.add_mutually_exclusive_group()
     group.add_argument('--overview-only', action='store_true')
     group.add_argument('--tour-only', action='store_true')
+    group.add_argument('--campus', action='store_true')
     parser.add_argument('--avif-quality', type=quality, default=81)
     parser.add_argument('--webp-quality', type=quality, default=90)
     args = parser.parse_args()
-    required = ['webp'] if args.tour_only else ['webp', 'avif']
+    required = ['webp'] if args.tour_only or args.campus else ['webp', 'avif']
     if not all(features.check(codec) for codec in required):
         parser.error('This Pillow build lacks a required encoder.')
+    if args.campus:
+        OUT.mkdir(exist_ok=True)
+        encode('campus-day.png', [('campus-day-800.webp', 800)], args.avif_quality,
+               args.webp_quality, (2000, 1400))
+        return
     jobs = list(plan(args.tour_only, args.overview_only))
     missing = [file for file, _ in jobs if not (HERE / file).is_file()]
     if missing:
