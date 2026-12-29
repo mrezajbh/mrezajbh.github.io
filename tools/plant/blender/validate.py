@@ -10,8 +10,12 @@ import bpy
 import numpy as np
 
 import crew
+import bunkering
+import cooling
+import datacenter
 import harbor
 import plant
+import storage
 import vehicles
 
 
@@ -80,6 +84,9 @@ def check_collection(group):
     assert group.name in bpy.context.scene.collection.children, group.name
     meshes, bounds = set(), []
     for obj in group.objects:
+        if obj.type == 'EMPTY':
+            assert obj.instance_type == 'COLLECTION' and obj.instance_collection.objects, obj.name
+            continue
         if obj.type == 'FONT':
             assert obj.data.body.strip() and obj.data.materials, obj.name
             continue
@@ -143,9 +150,34 @@ def check_harbor():
     print('Harbor OK. Ship and berth span the expected full-scale bounds.')
 
 
+def check_extensions():
+    for model, required in [
+        (storage, {'Battery rack doors', 'Transformer and inverter'}),
+        (datacenter, {'Compute trays', 'Distribution manifolds'}),
+        (cooling, {'Axial fan', 'Coolant branch', 'V-bank heat exchanger'}),
+        (bunkering, {'Feeder hull', 'Hull', 'Bunkering station', 'Hatch covers and cargo'}),
+    ]:
+        bpy.ops.wm.read_factory_settings(use_empty=True)
+        model.build()
+        groups = bpy.context.scene.collection.children
+        bounds = {g.name: check_collection(g) for g in groups}
+        names = {obj.name.split('.')[0] for g in groups for obj in g.objects}
+        assert required <= names, required - names
+        if model is storage:
+            assert sum(o.instance_type == 'COLLECTION' for o in groups['Storage compound'].objects) > 1
+        if model is datacenter:
+            assert any(o.type == 'LIGHT' for o in bpy.context.scene.objects)
+        if model is bunkering:
+            (lo, hi), (lo2, hi2) = bounds['Ammonia bunker vessel'], bounds['Container feeder']
+            assert lo[2] < 0 < hi[2] and lo2[2] < 0 < hi2[2]
+            assert hi[1] < lo2[1], 'The ship hulls must be alongside each other'
+        print(f'{model.__name__} OK.')
+
+
 if __name__ == '__main__':
     print('Blender', bpy.app.version_string)
     check_vehicles()
     check_workers()
     check_plant()
     check_harbor()
+    check_extensions()

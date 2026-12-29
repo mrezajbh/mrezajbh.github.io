@@ -1,6 +1,6 @@
-"""Resize the six 4K Blender renders to the story's three responsive WebPs.
+"""Resize the 4K Blender renders to the story's three responsive WebPs.
 
-Run with no arguments for all six views or list completed views, e.g.
+Run with no arguments for all views or list completed views, e.g.
 python -B tools/plant/blender/encode.py coast crew
 """
 import argparse
@@ -13,7 +13,8 @@ from PIL import Image, features
 ROOT = Path(__file__).resolve().parents[3]
 MASTERS = ROOT / '.git' / 'studio' / 'blender'
 OUT = ROOT / 'assets' / 'img' / 'plant' / 'story'
-VIEWS = ('coast', 'crew', 'road', 'solar', 'wind', 'port')
+VIEWS = ('coast', 'wind', 'solar', 'storage', 'datacenter', 'cooling',
+         'crew', 'road', 'port', 'bunkering')
 WIDTHS = (960, 1600, 2400)
 LIMIT = 670_000
 

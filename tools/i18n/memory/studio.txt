@@ -34,9 +34,9 @@ en: Power-to-X plant tour
 da: Rundvisning i Power-to-X-anlægget
 ar: جولة في محطة تحويل الكهرباء إلى منتجات
 
-en: Follow wind and solar power through a model plant, from the first cable to an ammonia carrier at the quay.
-da: Følg strømmen fra vindmøller og solceller gennem et modelanlæg, fra det første kabel til et ammoniakskib ved kajen.
-ar: تتبّع مسار طاقة الرياح والشمس عبر نموذج للمحطة، من أول كابل إلى ناقلة أمونيا عند الرصيف.
+en: Follow wind and solar power to battery stations, a liquid-cooled data center and a plant that makes ammonia for ships.
+da: Følg strømmen fra vindmøller og solceller til batterianlæg, et væskekølet datacenter og et anlæg, der fremstiller ammoniak til skibe.
+ar: تتبّع مسار طاقة الرياح والشمس إلى محطات تخزين الكهرباء بالبطاريات ومركز بيانات يُبرَّد بالسوائل ومصنع ينتج الأمونيا للسفن.
 
 en: Explore in 3D
 da: Udforsk i 3D

@@ -79,9 +79,9 @@ Fonts, served from `assets/fonts/`: Archivo (text and headings) and STIX Two Tex
 
 ## Power-to-X plant tour
 
-The homepage opens with six Blender Cycles illustrations in `#plant-story`. The coast, turbines, solar panels, operators and tanker truck use the original plant mesh. The port and ammonia carrier are a separate imagined scene. The people and vehicles are modelled figures. The tour progresses on request, supports touch and keyboard navigation and stays manual when reduced motion is enabled. The full-image control opens the uncropped render. The 3D link opens the original interactive model at a related view.
+The homepage opens with ten Blender Cycles illustrations in `#plant-story`. The coast, turbines, solar panels, operators and tanker truck use the original plant mesh. Separate scenes show battery storage, a liquid-cooled server hall, its rooftop dry coolers, the export berth and ship-to-ship ammonia bunkering. The people and vehicles are modelled figures. The tour progresses on request, supports touch and keyboard navigation and stays manual when reduced motion is enabled. Small screens have a scene picker and previous and next buttons. The full-image control opens the uncropped render.
 
-To reproduce the six 3840 × 2160 images in a Git checkout, use Python 3.13 with `bpy==5.3.1`, NumPy and Pillow. Run these commands from the repository root.
+To reproduce the ten 3840 × 2160 images in a Git checkout, use Python 3.13 with `bpy==5.3.1`, NumPy and Pillow. Run these commands from the repository root.
 
 ```sh
 python tools/plant/blender/resources.py
@@ -90,11 +90,11 @@ python tools/plant/blender/render.py
 python tools/plant/blender/encode.py
 ```
 
-Only the first command needs a network connection. It verifies the CC0 skies and asphalt maps against the file sizes and digests in the script. Use `--check` to verify the cached files offline. The renderer defaults to OptiX. Set the environment variable `DEVICE=NONE` for CPU rendering or `BLEND=1` to save packed Blender files for the two sets. The sources and output PNGs stay in `.git/studio/blender/`. The encoder writes three WebP widths per view under `assets/img/plant/story/`. Visitors receive only the selected size. All browser resources are served by this site.
+Only the first command needs a network connection. It verifies the CC0 skies and asphalt maps against the file sizes and digests in the script. Use `--check` to verify the cached files offline. The renderer defaults to OptiX. Set the environment variable `DEVICE=NONE` for CPU rendering or `BLEND=1` to save six packed Blender files. To rebuild just the new scenes, append `storage datacenter cooling bunkering` to the render and encode commands. The sources and output PNGs stay in `.git/studio/blender/`. The encoder writes three WebP widths per view under `assets/img/plant/story/`. Visitors receive only the selected size. All browser resources are served by this site.
 
 ### Interactive model
 
-The six homepage scenes have direct links at `#plant-story`, `#plant-wind`, `#plant-solar`, `#plant-operators`, `#plant-transport` and `#plant-shipping`. The expanded image view has a zoom button for inspecting the details. On the shipping scene, the 3D link takes visitors back to the plant overview.
+The homepage scenes have direct links at `#plant-story`, `#plant-wind`, `#plant-solar`, `#plant-batteries`, `#plant-datacenter`, `#plant-cooling`, `#plant-operators`, `#plant-transport`, `#plant-shipping` and `#plant-bunkering`. The expanded image view has a zoom button for inspecting the details. The 3D link opens the original model at the corresponding view or the plant overview for the five separate scenes.
 
 The homepage link to `#plant-tour` opens five views of the original plant. Visitors can rotate the live model, switch between daylight and night, or inspect a still in HD. Each view links back to a stop in the twelve-part research walkthrough. The camera positions in `assets/js/plant-tour.js` also drive the local renderer.
 

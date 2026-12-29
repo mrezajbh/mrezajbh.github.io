@@ -1,5 +1,6 @@
 """Render the homepage tour using the packed Power-to-X mesh and Blender Cycles."""
 import math
+from importlib import import_module
 import os
 from pathlib import Path
 import sys
@@ -25,6 +26,7 @@ VIEWS={
     'road':((5.19,-6.69,.485),(2.65,-7.72,.44),33,-.14,9,SUNRISE,-55),
     'port':((69,-86,24),(0,4,5),36,-.105,0,SUNRISE,30)
 }
+STANDALONE = ('storage', 'datacenter', 'cooling', 'bunkering')
 
 
 def scene():
@@ -172,11 +174,26 @@ def render(s,key,save_scene=False):
     bpy.ops.render.render(write_still=True)
 
 
-if __name__=='__main__':
-    args=sys.argv[1:] or list(VIEWS)
+def main(args):
+    unknown=set(args).difference(VIEWS,STANDALONE)
+    if unknown:
+        raise SystemExit('Unknown views: '+', '.join(sorted(unknown)))
+    save=os.getenv('BLEND')=='1'
     for use_port in (False,True):
-        keys=[key for key in args if (key=='port')==use_port]
+        keys=[key for key in args if key in VIEWS and (key=='port')==use_port]
         if not keys:continue
         s=scene()
         port() if use_port else site()
-        for key in keys:render(s,key,os.getenv('BLEND')=='1' and key in ('coast','port'))
+        for key in keys:render(s,key,save and key in ('coast','port'))
+    for key in STANDALONE:
+        if key not in args:continue
+        s=scene()
+        model=import_module(key)
+        VIEWS[key]=model.VIEW
+        model.build()
+        if key=='bunkering':ocean(0,3200,1)
+        render(s,key,save)
+
+
+if __name__=='__main__':
+    main(sys.argv[1:] or [*VIEWS,*STANDALONE])
