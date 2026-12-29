@@ -14,3 +14,14 @@ assets/js/plant-budget.js
 assets/js/operation.js
 assets/js/evidence.js
 assets/js/gas-balance.js
+assets/js/research-directory.js
+assets/css/research-directory.css
+assets/js/tool-directory.js
+assets/css/tool-directory.css
+assets/js/game-guide.js
+assets/css/game-guide.css
+assets/js/reading.js
+assets/js/search-scope.js
+assets/css/search-scope.css
+assets/js/citation-selection.js
+assets/css/citation-selection.css

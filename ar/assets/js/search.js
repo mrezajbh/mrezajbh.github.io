@@ -1,4 +1,6 @@
-import{$D,$P}from"./i18n.js";/* Search of this website.
+import{$D,$P}from"./i18n.js";import {scopeControls, scopedResults, catalogueTotals, editionRoot} from "../../../assets/js/search-scope.js";
+
+/* Search of this website.
    It runs in the browser: the index is one file of this site (assets/data/search.json, written by
    tools/search_index.py from the pages themselves) and is loaded when the search is first opened. What is typed
    stays in the browser. Opened by any element with the attribute data-search, by the key "/" and by Ctrl+K. */
@@ -147,10 +149,10 @@ export function quote(text, p, at, most = 4) {
 const KIND = {"Page": "صفحة", "Project": "مشروع", "CAD design": "تصميم CAD", "Post": "تدوينة", "Tool": "أداة", "Game": "اللعبة", "Papers": "أوراق أساسية"};
 const EXAMPLES = ["الميثانول", "محلّل كهربائي PEM", "القوس المنزلق", "التكلفة المستوية", "الأمونيا"];
 const ICON = '<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.7" cy="8.7" r="5.5"/><path d="m12.8 12.8 4.6 4.6"/></svg>';
-let dlg, box, list, note, index = null, failed = false, sheet = null, loading = null;
+let scope = "", dlg, box, list, note, index = null, failed = false, sheet = null, loading = null;
 
 const el = (tag, cls, text) => { const x = document.createElement(tag); if (cls) x.className = cls; if (text != null) x.textContent = $D(text); return x; };
-const home = () => new URL("../../..", import.meta.url);
+const home = () => editionRoot(import.meta.url);
 /** The small picture beside a result: the one that its page opens with. It says nothing that the text beside it does not say. */
 const picture = key => { const s = el("span", "sr-p"), p = document.createElement("picture"), a = document.createElement("source"), i = new Image(336, 252), f = new URL("../img/xs/" + key, new URL("../../../assets/js/search.js",import.meta.url)).href;
   a.type = "image/avif"; a.srcset = f + ".avif"; i.loading = "lazy"; i.decoding = "async"; i.alt = ""; p.append($D(a), $D(i)); i.src = f + ".webp"; s.append($D(p)); return s; };
@@ -213,16 +215,16 @@ function render() {
   if (!dlg) return;
   const query = box.value, q = words(query);
   list.textContent = "";
-  dlg.classList.toggle("has-q", q.length > 0);
+  dlg.classList.toggle("has-q", !!scope || q.length > 0);
   if (failed) { note.textContent = "تعذّر تحميل فهرس البحث. تحقق من الاتصال واكتب مرة أخرى."; return; }
   if (!index) { note.textContent = "جارٍ تحميل الفهرس …"; return; }
-  if (!q.length) {
-    const n = k => index.filter(e => e.kind === k).length, pages = index.filter(e => !/[?#]/.test(e.url)).length;
-    note.textContent = `${$D(pages)} صفحة، و${$D(n("الأوراق"))} موضوعًا مع أوراقه الأساسية، و${$D(n("أداة"))} أداة.`;
+  if (!q.length && !scope) {
+    const {pages, topics, tools} = catalogueTotals(index);
+    note.textContent = `${$D(pages)} صفحة، و${$D(topics)} موضوعًا مع أوراقه الأساسية، و${$D(tools)} أداة.`;
     return;
   }
   const typed = plain(query).split(" ").filter(Boolean), phrase = typed.length > 1 ? typed.join(" ") : "";
-  const {all, results} = find(index, query);
+  const {all, results} = scopedResults(index, scope, query, q.length, find);
   note.textContent = !results.length?"لم يُعثر على شيء. جرّب كلمة أخرى أو كلمات أقل.":(all?(results.length === 1?"نتيجة 1":`${$P(results.length,"نتيجة واحدة|نتيجتان|# نتائج|# نتيجة")}`):`لا توجد صفحة تضم كل هذه الكلمات. ${results.length === 1?"صفحة واحدة تضم":"هذه الصفحات تضم"} بعضها:`);
   list.append(...[...results.map(r => row(r, q, phrase))].map(v=>$D(v)));
   list.parentNode.scrollTop = 0;
@@ -239,6 +241,7 @@ function build() {
 <p class="sr-k" aria-hidden="true"><span><kbd>↑</kbd><kbd>↓</kbd> تنقّل</span><span><kbd>Enter</kbd> فتح</span><span><kbd>Esc</kbd> إغلاق</span><span class="sr-i">الصور: رسوم توضيحية وتصيير لنماذج CAD من تصميمي</span></p>`;
   box = dlg.querySelector(".sr-q"); list = dlg.querySelector(".sr-l"); note = dlg.querySelector(".sr-n");
   if (matchMedia("(max-width:480px)").matches) box.placeholder = "ابحث في هذا الموقع";   // the long line does not fit a phone
+  scopeControls(dlg, kind => { scope = kind; if (failed) load().then(render); render(); });
   const ex = dlg.querySelector(".sr-e div");
   for (const x of EXAMPLES) { const b = el("button", "sr-c", x); b.type = "button"; ex.append($D(b)); }
   ex.addEventListener("click", ev => { const b = ev.target.closest(".sr-c"); if (!b) return; box.value = b.textContent; render(); box.focus(); });
@@ -277,4 +280,4 @@ if (typeof document !== "undefined") {
     else if (ev.key === "/" && !typing && !ev.metaKey && !ev.ctrlKey) { ev.preventDefault(); open(); }
   });
 }
-/* made by a program from /assets/js/search.js, sha256 66d6d7cb0d787583 */
+/* made by a program from /assets/js/search.js, sha256 bc41989c75ec612f */

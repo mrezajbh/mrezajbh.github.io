@@ -1,3 +1,5 @@
+import {scopeControls, scopedResults, catalogueTotals, editionRoot} from "./search-scope.js";
+
 /* Search of this website.
    It runs in the browser: the index is one file of this site (assets/data/search.json, written by
    tools/search_index.py from the pages themselves) and is loaded when the search is first opened. What is typed
@@ -147,10 +149,10 @@ export function quote(text, p, at, most = 4) {
 const KIND = {"Page": "Page", "Project": "Project", "CAD design": "CAD design", "Post": "Post", "Tool": "Tool", "Game": "Game", "Papers": "Key papers"};
 const EXAMPLES = ["methanol", "PEM electrolyzer", "gliding arc", "levelized cost", "ammonia"];
 const ICON = '<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.7" cy="8.7" r="5.5"/><path d="m12.8 12.8 4.6 4.6"/></svg>';
-let dlg, box, list, note, index = null, failed = false, sheet = null, loading = null;
+let scope = "", dlg, box, list, note, index = null, failed = false, sheet = null, loading = null;
 
 const el = (tag, cls, text) => { const x = document.createElement(tag); if (cls) x.className = cls; if (text != null) x.textContent = text; return x; };
-const home = () => new URL("../../", import.meta.url);
+const home = () => editionRoot(import.meta.url);
 /** The small picture beside a result: the one that its page opens with. It says nothing that the text beside it does not say. */
 const picture = key => { const s = el("span", "sr-p"), p = document.createElement("picture"), a = document.createElement("source"), i = new Image(336, 252), f = new URL("../img/xs/" + key, import.meta.url).href;
   a.type = "image/avif"; a.srcset = f + ".avif"; i.loading = "lazy"; i.decoding = "async"; i.alt = ""; p.append(a, i); i.src = f + ".webp"; s.append(p); return s; };
@@ -213,16 +215,16 @@ function render() {
   if (!dlg) return;
   const query = box.value, q = words(query);
   list.textContent = "";
-  dlg.classList.toggle("has-q", q.length > 0);
+  dlg.classList.toggle("has-q", !!scope || q.length > 0);
   if (failed) { note.textContent = "The search index could not be loaded. Check the connection and type again."; return; }
   if (!index) { note.textContent = "Loading the index …"; return; }
-  if (!q.length) {
-    const n = k => index.filter(e => e.kind === k).length, pages = index.filter(e => !/[?#]/.test(e.url)).length;
-    note.textContent = `${pages} pages, ${n("Papers")} topics with their key papers and ${n("Tool")} tools.`;
+  if (!q.length && !scope) {
+    const {pages, topics, tools} = catalogueTotals(index);
+    note.textContent = `${pages} pages, ${topics} topics with their key papers and ${tools} tools.`;
     return;
   }
   const typed = plain(query).split(" ").filter(Boolean), phrase = typed.length > 1 ? typed.join(" ") : "";
-  const {all, results} = find(index, query);
+  const {all, results} = scopedResults(index, scope, query, q.length, find);
   note.textContent = !results.length ? "Nothing found. Try another word, or fewer words."
     : all ? (results.length === 1 ? "1 result" : `${results.length}${results.length === 40 ? " best" : ""} results`)
     : `No page holds all of these words. ${results.length === 1 ? "One holds" : "These hold"} some of them:`;
@@ -241,6 +243,7 @@ function build() {
 <p class="sr-k" aria-hidden="true"><span><kbd>↑</kbd><kbd>↓</kbd> move</span><span><kbd>Enter</kbd> open</span><span><kbd>Esc</kbd> close</span><span class="sr-i">Pictures: illustrations and renderings of my CAD models</span></p>`;
   box = dlg.querySelector(".sr-q"); list = dlg.querySelector(".sr-l"); note = dlg.querySelector(".sr-n");
   if (matchMedia("(max-width:480px)").matches) box.placeholder = "Search this website";   // the long line does not fit a phone
+  scopeControls(dlg, kind => { scope = kind; if (failed) load().then(render); render(); });
   const ex = dlg.querySelector(".sr-e div");
   for (const x of EXAMPLES) { const b = el("button", "sr-c", x); b.type = "button"; ex.append(b); }
   ex.addEventListener("click", ev => { const b = ev.target.closest(".sr-c"); if (!b) return; box.value = b.textContent; render(); box.focus(); });

@@ -508,7 +508,8 @@ body:has(.mj-detail[open]){overflow:hidden}
  .studio-count{letter-spacing:0}
 }
 @media(max-width:800px){
- body[data-page=home] .lng-h{inset-block:auto max(14px,env(safe-area-inset-bottom))}
+ body[data-page] .lng-h{inset-block:auto max(14px,env(safe-area-inset-bottom))}
+ body:has(.cs-tray:not([hidden])) .lng-h,body:has(main :is(input,textarea,select):focus) .lng-h{display:none}
 }
 @media(max-width:370px){
  .studio-copy .btns .btn{padding-inline:10px}
@@ -698,3 +699,66 @@ body:has(.mj-detail[open]){overflow:hidden}
 @media screen and (max-width:380px){
  .no-js #nav.grouped{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
+
+/* Direct paths from the cover to the records behind each total. */
+.mj-output{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.mj-output a{
+ display:grid;grid-template-columns:auto 1fr auto;align-items:center;
+ gap:clamp(8px,1vw,18px);padding:clamp(20px,2.1vw,36px) clamp(10px,1.35vw,22px);
+ color:var(--ink);border-block-end:1px solid var(--line);text-decoration:none
+}
+.mj-output strong{font:550 clamp(2.15rem,3.8vw,3.6rem)/1 var(--sans);letter-spacing:-.055em;font-variant-numeric:tabular-nums}
+.mj-output span{font-weight:550;font-size:clamp(.95rem,1.15vw,1.12rem);line-height:1.28}
+.mj-output span:last-child{font-size:1.26rem;color:var(--acc-t)}
+:dir(rtl) .mj-output span:last-child{transform:scaleX(-1)}
+.mj-output a:is(:hover,:focus-visible){color:var(--acc-t);background:var(--panel);border-color:currentColor}
+@media(max-width:1000px){.mj-output{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:570px){
+ .mj-output{column-gap:18px}
+ .mj-output a{grid-template-columns:1fr auto;align-content:start;padding-inline:0;gap:6px}
+ .mj-output span:nth-child(2){grid-column:1/-1;grid-row:2}
+ .nf .btns{display:grid;grid-template-columns:1fr 1fr}
+ .nf .btns [data-search]{grid-column:1/-1}
+ .nf .btns .btn{justify-content:center}
+}
+
+.mj-editor{grid-column:2;min-width:0;border-block:1px solid var(--line)}
+.mj-editor summary{padding-block:12px;cursor:pointer;font-weight:560}
+.mj-editor summary::marker{color:var(--acc-t)}
+.mj-editor textarea{
+ display:block;box-sizing:border-box;width:100%;margin-block-end:16px;resize:vertical;
+ min-height:10em;padding:16px;border:1px solid var(--line2);border-radius:8px;
+ color:var(--ink);background:var(--bg);font:inherit;font-size:1rem;line-height:1.55
+}
+.mj-editor textarea:focus-visible{outline:2px solid var(--acc-t);outline-offset:2px}
+#collaborate .mj-links{column-gap:1.5rem}
+#collaborate .mj-links>*{min-height:44px;display:inline-flex;align-items:center}
+#collaborate button:disabled{opacity:.55;cursor:default}
+@media(max-width:960px){.mj-editor{margin-block:16px 8px}}
+
+.mj-guide{grid-column:1/-1;min-width:0;align-self:stretch}
+.mj-guide details{border-block:1px solid var(--line)}
+.mj-guide:not(.mj-article) details{margin-block-start:8px}
+.mj-guide summary,.mj-guide a,.mj-up a{
+ cursor:pointer;color:var(--mute);font:550 .94rem/1.35 var(--sans);
+ text-decoration:none;overflow-wrap:anywhere;min-height:44px;padding-block:10px
+}
+.mj-guide summary{color:var(--ink);padding-block:15px;list-style-position:inside}
+.mj-guide summary::marker{color:var(--acc-t);font-size:.76em}
+.mj-guide details>div{display:flex;flex-wrap:wrap;column-gap:clamp(18px,2vw,34px);padding-block:4px}
+.mj-guide a:not([hidden]),.mj-up a{display:inline-flex;align-items:center;gap:9px}
+.mj-guide a[hidden]{display:none}
+.mj-guide a.mj-next,.mj-guide :is(a,summary):hover,.mj-up a:hover{color:var(--acc-t)}
+.mj-guide a:hover,.mj-up a:hover{text-decoration:underline;text-underline-offset:4px}
+[data-page=research] .mj-guide a::before{content:"";flex:none;width:.65em;height:.65em;background:var(--tone);border-radius:50%}
+.mj-article details{border-block-start:0}
+.mj-up{text-align:end;padding-block:8px 18px}
+@media(min-width:861px){
+ .mj-guide details[open] summary{float:inline-start;margin-inline-end:clamp(20px,2.4vw,36px);padding-block:16px}
+ .mj-guide details[open]>div{padding-inline:6px}
+}
+@media(max-width:860px){
+ .mj-guide details>div{display:grid;gap:0;padding:0 0 8px}
+ .mj-guide a:not([hidden]){border-block-start:1px solid var(--line)}
+}
+@media print{.mj-output,.mj-guide,.mj-up,.mj-editor,#collaborate{display:none!important}}

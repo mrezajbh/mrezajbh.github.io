@@ -233,6 +233,7 @@ function publicationTools(page,site,papers,tools,unitPage,benchOf,{plain}){
   downloadRis.title=w.risHint;
   const clear=button(w.clear,()=>{search.value=kind.value=topic.value='';filter();search.focus()});
   const fields=el('div','mj-fields'),bar=el('div','mj-filter-bar');
+  downloadBib.dataset.format='bib';downloadRis.dataset.format='ris';
   fields.append(search,kind,topic,clear);bar.append(status,share,downloadBib,downloadRis);
   filters.append(fields,bar);
   function filter(update=true){
@@ -274,26 +275,84 @@ function publicationTools(page,site,papers,tools,unitPage,benchOf,{plain}){
   dialog.addEventListener('click',ev=>{if(ev.target===dialog)dialog.close()});
   if(enabled&&location.hash.startsWith('#paper-'))filter(false);
   window.addEventListener('hashchange',followHash);followHash();
+  if(enabled)import('./citation-selection.js').then(m=>m.citationSelection(papers)).catch(err=>console.warn('Citation selection',err));
 }
-function collaboration(site){
+function outputLinks(site,lang){
+  const hero=$('#studio');
+  if(!hero||$('.mj-output'))return;
+  const labels=({
+    da:['Forskning','Projekter','Tidsskriftsartikler','Preprints','Kodeudgivelser'],
+    ar:['نتاج البحث','المشاريع','مقالات المجلات','مسودات بحثية','إصدارات برمجية']
+  })[lang]||['Research output','Projects','Journal articles','Preprints','Code releases'];
+  const nav=el('nav','wrap mj-output');
+  nav.setAttribute('aria-label',labels[0]);
+  const groups=[[site.projects,'projects.html'],[site.pubs,'publications.html#pubs'],
+    [site.pre,'publications.html#pre'],[site.code,'publications.html#code']];
+  groups.forEach(([items,url],i)=>{
+    const link=a('',url), arrow=el('span','','↗');
+    arrow.setAttribute('aria-hidden','true');
+    link.append(el('strong','',items.length.toLocaleString(lang)),el('span','',labels[i+1]),arrow);
+    nav.append(link);
+  });
+  hero.after(nav);
+}
+export function collaborationText(lang){
+  return ({
+    da:{
+      title:'Forsknings- og industrisamarbejde',open:'Redigér besked',copy:'Kopiér besked',send:'Kontakt mig på LinkedIn',
+      info:'Din kladde bliver på denne side. Kopiér den til LinkedIn, og undlad fortrolige oplysninger.',
+      topics:[
+        ['Forsøg','reaktorforsøg','Gasblanding, forskningsspørgsmål og målinger'],
+        ['Procesdesign','procesintegration','Systemgrænse, råvarer, produktkrav og driftsdata'],
+        ['Modelvalidering','modelvalidering','Modelversion, valideringsdata og den størrelse, vi skal sammenligne']
+      ],
+      draft:(topic,detail)=>`Hej Mohammadreza,\n\nJeg vil gerne drøfte et samarbejde om ${topic}.\n\nMin organisation og rolle\n\nProjektets mål\n\n${detail}\n\nForslag til samarbejde og tidsplan\n`
+    },
+    ar:{
+      title:'التعاون البحثي والصناعي',open:'تعديل الرسالة',copy:'نسخ الرسالة',send:'تواصل معي عبر LinkedIn',
+      info:'تبقى المسودة في هذه الصفحة. انسخها إلى LinkedIn وتجنّب مشاركة أي معلومات سرية.',
+      topics:[
+        ['البحث التجريبي','تجارب المفاعلات','خليط الغازات والسؤال البحثي والقياسات المتاحة'],
+        ['تصميم العمليات','تكامل العمليات','حدود العملية والمواد الأولية ومواصفات المنتج وبيانات التشغيل'],
+        ['التحقق من النماذج','التحقق من صحة النماذج','إصدار النموذج وبيانات التحقق والكمية المطلوب مقارنتها']
+      ],
+      draft:(topic,detail)=>`مرحبًا محمد رضا،\n\nأود مناقشة إمكانية التعاون في مجال ${topic}.\n\nجهة عملي ودوري فيها\n\nهدف المشروع\n\n${detail}\n\nالتعاون المقترح والجدول الزمني\n`
+    }
+  })[lang]||{
+    title:'Research and industry collaborations',open:'Edit message',copy:'Copy message',send:'Contact on LinkedIn',
+    info:'Your draft stays on this page. Copy it into LinkedIn and leave out confidential information.',
+    topics:[
+      ['Experimental research','reactor experiments','Gas mixture, research question and available measurements'],
+      ['Process design','process integration','Process boundary, feed, product targets and operating data'],
+      ['Model validation','model validation','Model version, validation data and quantity to compare']
+    ],
+    draft:(topic,detail)=>`Hello Mohammadreza,\n\nI would like to discuss a collaboration on ${topic}.\n\nMy organisation and role\n\nProject goal\n\n${detail}\n\nProposed work and timeline\n`
+  };
+}
+function collaboration(site,lang){
   const wrap=$('#links').parentElement, block=el('section','mj-collab');
   block.id='collaborate';
-  const choices=el('div','mj-actions'), hint=el('p'), actions=el('div','mj-links');
-  const data=[
-    ['Experimental research','reactor experiments','the gas mixture, research question and available measurements'],
-    ['Process design','process integration','the process boundary, feed and product targets, and available operating data'],
-    ['Model validation','model validation','the model version, validation dataset and quantity to compare']
-  ];
-  const who=site.profile.links.find(x=>x[0]==='LinkedIn');
-  function select(index){
-    const [,topic,more]=data[index];
-    [...choices.children].forEach((b,i)=>b.setAttribute('aria-pressed',String(i===index)));
-    hint.textContent='In your message, include '+more+'. Share only non-confidential information.';
-    const draft='Hello Mohammadreza, I would like to discuss a collaboration on '+topic+'.\n\nOrganisation and role: \nProject goal: \nTechnical context ('+more+'): \nWhat we would like to work on together: \nTimeline: ';
-    actions.replaceChildren(a('Contact on LinkedIn',who[2]),btnCopy('Copy enquiry template',draft,'mj-link'));
+  const w=collaborationText(lang),choices=el('div','mj-actions'), actions=el('div','mj-links');
+  const editor=el('details','mj-editor'), input=el('textarea'), hint=el('p','',w.info);
+  const drafts=w.topics.map(([,topic,detail])=>w.draft(topic,detail));
+  const who=site.profile.links.find(x=>x[2]?.includes('linkedin.com/in/'));
+  const copyButton=button(w.copy,()=>copy(input.value,copyButton,lang),'mj-link');
+  if(who)actions.append(a(w.send,who[2]));
+  actions.append(copyButton);
+  input.rows=12;input.autocomplete='off';input.setAttribute('aria-label',w.open);
+  editor.append(el('summary','',w.open),input);
+  let active=0;
+  function update(){
+    copyButton.disabled=!input.value.trim();
+    copyButton.textContent=w.copy;
   }
-  data.forEach(([label],i)=>choices.append(button(label,()=>select(i))));
-  block.append(heading('Research and industry collaborations',2),choices,hint,actions);select(0);wrap.prepend(block);
+  input.addEventListener('input',()=>{drafts[active]=input.value;update()});
+  function select(index){
+    [...choices.children].forEach((b,i)=>b.setAttribute('aria-pressed',String(i===index)));
+    active=index;input.value=drafts[index];update();
+  }
+  w.topics.forEach(([label],i)=>choices.append(button(label,()=>select(i))));
+  block.append(heading(w.title,2),choices,hint,editor,actions);select(0);wrap.prepend(block);
   if(location.hash==='#collaborate')block.scrollIntoView({behavior:'instant'});
 }
 function crossLinks(page,site,units){
@@ -317,15 +376,8 @@ function crossLinks(page,site,units){
 }
 export function enhance(page,site,matcher,tools,unitPage,benchOf){
   const lang=document.documentElement.lang;
-  if(page==='contact'){
-    if(lang==='en')return collaboration(site);
-    const label=lang==='da'?'Drøft et projekt (EN)':'ناقش مشروعًا (EN)';
-    const link=a(label,'../contact.html#collaborate','mj-btn');
-    link.id='collaborate';$('#links').before(link);
-    if(location.hash==='#collaborate')link.scrollIntoView({behavior:'instant'});
-    return;
-  }
-  if(page==='home')plantRoutes(lang);
+  if(page==='contact')return collaboration(site,lang);
+  if(page==='home'){outputLinks(site,lang);plantRoutes(lang)}
   if(['home','design'].includes(page)){
     import('./operation.js').then(m=>m.operation(page,lang)).catch(err=>console.warn('Operation view',err));
   }

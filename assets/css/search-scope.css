@@ -1,0 +1,28 @@
+.sr-scope {
+  display:flex;
+  flex:none;
+  overflow-x:auto;
+  gap:.25rem;
+  padding:6px 12px;
+  scrollbar-width:thin;
+  scroll-padding-inline:12px;
+  border-block-end:1px solid var(--s-line);
+  background:var(--s-bg2);
+}
+.sr-scope button {
+  flex:none;
+  padding-inline:12px;
+  min-block-size:42px;
+  border:0;
+  border-radius:9px;
+  color:var(--s-mute);
+  font:inherit;
+  font-weight:580;
+  font-size:14px;
+  background:transparent;
+  cursor:pointer;
+}
+.sr-scope button:hover { color:var(--s-ink); background:var(--s-line) }
+.sr-scope button[aria-pressed=true] { color:var(--s-bg); background:var(--s-ink) }
+.sr-scope button:focus-visible { outline:2px solid var(--s-acc); outline-offset:2px }
+@media(forced-colors:active) { .sr-scope button[aria-pressed=true] { border:2px solid Highlight } }

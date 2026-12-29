@@ -209,7 +209,19 @@ The newest post is shown large in the list. The page of a post opens with the pi
 
 To preview: `python3 tools/publish_posts.py --today 2027-01-31` publishes as if it were that date (do not commit the result).
 
+## Finding and sharing work
+
+The homepage links to the live counts of projects, journal articles, preprints and code releases in the site data. On long pages, the section menu reuses headings and existing anchors. On the Contact page, each research topic has its own editable message. Drafts stay in memory while the page is open.
+
+- Use the address bar to share a filtered directory. For example, `projects.html?theme=plasma&code=1&view=list` lists plasma projects with linked code, `posts.html?q=microwave` searches posts and `tools.html#find?q=plasma&type=calculator` narrows the tools. Related tools on a calculator page are loaded from the local directory when opened.
+- On Publications, select records individually or select all visible results, then change filters to add more. BibTeX and RIS contain the checked records. Clear the selection to export the current filter again. Copy list link shares the filter. Individual selections stay in the tab.
+- The game guide links to the existing game, reference pages and working paper. The world and strategy controls on `game-results/` filter the published table without changing saved games or the simulation.
+
+The corresponding modules load from `assets/js/navigation.js` and `assets/js/portfolio.js`. The standalone working paper loads `game-guide.js` directly. Shared styles and scripts for these features are listed in `tools/i18n/own.txt`.
+
 ## Search
+
+Choose a category to browse all entries in it, or type to rank the matches. `assets/js/search-scope.js` resolves each result relative to the language of the active search module. The index explicitly names any fallback to an English page.
 The magnifier in the header, the key `/` and Ctrl+K open a search of the whole site. It runs in the browser: nothing that is typed leaves it, and no service outside the site is used.
 
 - `tools/search_index.py` writes the index, `assets/data/search.json`, from the pages themselves: every page that `sitemap.xml` lists, with its title, its description and its text in sections. The index holds nothing that a page does not show. Each topic of the literature page (with its key papers) and each tool of the Tools page that lives on another page is an entry of its own. Pages that only list other pages (home, projects, posts, CAD lab, research, tools) are found by title, description and headings, and the resume by its title. Run it after the pages and their snapshots are written; `--check` fails when the index is out of date. The daily post job runs it too, so a new post is found from its first day. An entry also names the small picture that stands beside it (`p`, a file of `assets/img/xs/`): the one that its page opens with, for a topic the one of its theme.

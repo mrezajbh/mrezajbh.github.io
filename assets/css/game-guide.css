@@ -1,0 +1,103 @@
+/* Keep the guide in document flow. No layers above the map, menu or game dialogs. */
+.gg-links {
+  display:flex;
+  flex-wrap:wrap;
+  align-items:stretch;
+  border-block:1px solid var(--line);
+  gap:0 clamp(16px,2.2vw,34px);
+  font:570 15px/1.35 var(--sans);
+}
+.gg-links a {
+  display:flex;
+  align-items:center;
+  min-block-size:48px;
+  padding-block:8px;
+  text-decoration:none;
+  color:var(--mute);
+}
+.gg-links a[aria-current] {
+  color:var(--ink);
+  box-shadow:inset 0 -3px var(--acc);
+  font-weight:710;
+}
+.gg-links a:hover,.gg-starts a:hover strong {color:var(--acc-t)}
+.gg-links + .tl-up {display:none}
+.page-hd > .wrap > .gg-links {margin-block-end:clamp(22px,3vw,42px)}
+.gg-article {margin-block-start:26px}
+.gg-guide {margin-block-end:clamp(36px,4.6vw,64px)}
+.gg-guide:target,#gallery details {scroll-margin-block-start:16px}
+.g-hero .sm a.gg-anchor {color:white;text-underline-offset:3px;font-weight:700;white-space:nowrap}
+/* Let the landing menu grow on short laptops, especially with a saved game.
+   The full-screen map keeps its own fixed layout once play begins. */
+@media screen and (min-width:760px) {
+  html:not(.gm-play) .g-hold {height:auto}
+  .g-app:not(.play) {height:auto;min-block-size:calc(100svh - var(--hdr))}
+  .g-app:not(.play) .g-hero {position:relative;inset:auto;min-block-size:inherit;padding-block:clamp(22px,3vw,42px)}
+  .g-hero .g-go .btn {min-block-size:46px;min-height:46px;padding-inline:16px;font-size:15px}
+}
+.g-hero .sm {color:rgba(255,255,255,.92)}
+.g-hero .g-go .btn:not(.pri):not(:hover) {background:rgba(7,20,33,.66);border-color:rgba(255,255,255,.38)}
+.g-hero .g-go .btn.pri:not(:hover) {font-weight:720}
+.g-hero :is(button,summary,a):focus-visible {outline:3px solid white;outline-offset:3px}
+.gg-head,.gg-jump,.gg-runs {display:flex;align-items:center;gap:12px}
+.gg-head {justify-content:space-between;flex-wrap:wrap;margin-block-end:26px}
+.gg-head h2 {margin:0;font-size:clamp(30px,3.8vw,52px);letter-spacing:-.035em}
+.gg-head:lang(ar) h2,.gg-starts:lang(ar) strong {letter-spacing:normal}
+.gg-jump {min-inline-size:0;gap:8px}
+.gg-jump select {inline-size:min(100%,310px)}
+:is(.gg-jump,.gg-runs) :is(select,button) {
+  min-inline-size:0;
+  min-block-size:44px;
+  border:1px solid var(--line2);
+  border-radius:8px;
+  background-color:var(--panel);
+  padding-inline:12px;
+  color:var(--ink);
+  font:560 15px/1.3 var(--sans);
+  cursor:pointer;
+}
+:is(.gg-jump,.gg-runs) button {background:var(--ink);color:var(--bg);border-color:transparent;padding-inline:18px}
+:is(.gg-jump,.gg-runs) button:hover {background:var(--acc);color:var(--on-acc)}
+:is(.gg-links,.gg-guide,.gg-runs) :focus-visible {outline:3px solid var(--acc-t);outline-offset:3px}
+.gg-starts {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.2vw,32px)}
+.gg-starts a {display:block;text-decoration:none;color:var(--ink)}
+.gg-starts picture,.gg-starts img {display:block;inline-size:100%;block-size:auto;aspect-ratio:2}
+.gg-starts img {object-fit:cover;border-radius:var(--rs);background:var(--bg2)}
+.gg-starts strong {display:block;font:690 clamp(20px,1.8vw,26px)/1.2 var(--sans);margin-block:18px 7px;letter-spacing:-.025em}
+.gg-starts span {display:block;color:var(--mute);font:440 16px/1.48 var(--sans);max-inline-size:39ch}
+.gg-guide > small {display:block;color:var(--mute);font-size:13px;margin-block:18px}
+.gg-runs {
+  align-items:end;
+  flex-wrap:wrap;
+  gap:16px;
+  margin-block:24px 12px;
+  font:550 15px/1.4 var(--sans);
+}
+.gg-runs label {display:grid;gap:5px;flex:0 1 270px;min-inline-size:0}
+.gg-runs span {display:flex;align-items:center;min-block-size:44px;color:var(--mute);font-variant-numeric:tabular-nums}
+.gg-runs button:last-child {margin-inline-start:auto}
+@media(max-width:850px) {
+  .gg-links {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 8px;font-size:14px}
+  .gg-links a {justify-content:center;text-align:center;overflow-wrap:anywhere}
+  .gg-starts {grid-template-columns:1fr;gap:20px}
+  .gg-starts a {display:grid;grid-template-columns:32% minmax(0,1fr);column-gap:18px;align-content:center}
+  .gg-starts picture {grid-row:span 2;align-self:stretch;aspect-ratio:auto}
+  .gg-starts img {block-size:100%;aspect-ratio:1.55}
+  .gg-starts strong {align-self:end;margin-block:0 5px}
+  .gg-starts span {font-size:15px}
+}
+@media(max-width:560px) {
+  .gg-links {display:flex;gap:0 16px;justify-content:center}
+  .gg-links a {min-block-size:44px}
+  .gg-starts a {column-gap:12px}
+  .gg-starts strong {font-size:18px}
+  .gg-starts span {font-size:14px}
+  .gg-jump,.gg-jump select {inline-size:100%}
+  .gg-runs {gap:10px}
+  .gg-runs label {flex-basis:100%}
+  .gg-runs button {padding-inline:10px}
+}
+@media print {
+  .gg-guide,.gg-links,.gg-anchor,.gg-runs {display:none}
+  #all-runs tbody tr[hidden] {display:table-row!important}
+}
