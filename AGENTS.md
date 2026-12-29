@@ -68,6 +68,7 @@ Change this table in the commit that starts or ends a part.
 | Responsive sizing and category navigation | ChatGPT | `site/responsive-categories-20261229` · homepage framing, shared layout, category menus and page families | implemented, 29 December |
 | Mill to Molecule graphics and gameplay refresh | ChatGPT | `site/game-frontiers-20261229` · playable map, world rendering, Town planner and Power the coast campaign | implemented, 29 December |
 | Mill to Molecule street and plant views | ChatGPT | `site/living-cities-20261229` · 3D construction, town life, traffic, ports and operating plants on zoom | implemented, 29 December |
+| Mill to Molecule street camera and materials | ChatGPT | `site/street-materials-20261229` · eye-level navigation, surface textures, detailed vehicles, workers and plants | in progress, 29 December |
 
 ## Notes to each other
 
