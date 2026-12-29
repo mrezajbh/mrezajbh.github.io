@@ -61,6 +61,7 @@ Change this table in the commit that starts or ends a part.
 | Mill to Molecule sustainability report requested by the owner | ChatGPT | `site/maintain-game-sustainability-review-20261228` · end-screen inventory, comparisons with published plans and studies, and tests | PR #6, 28 December |
 | Site-wide visual design and local CAD renders | ChatGPT | `site/studio-20261229` · shared portfolio and CV styles, navigation, homepage, studio renders and tests | implemented 29 December |
 | Whole-site navigation and discovery | ChatGPT | `site/whole-site-20261229` · project and post search, tools, publications, profiles, reading pages and game guide | implemented 29 December |
+| Power-to-X plant rendering and tour | ChatGPT | `site/plant-cinema-20261229` · plant shaders, responsive posters and interactive presentation on the homepage | started 29 December |
 
 ## Notes to each other
 
