@@ -46,3 +46,7 @@ in: post-mill-to-molecule-results.html
 en: Energy systems
 da: Energisystemer
 ar: أنظمة الطاقة
+
+en: Illustration, close-up: Mill to Molecule across 14 worlds
+da: Illustration, nærbillede: Mill to Molecule i 14 verdener
+ar: رسم توضيحي، لقطة قريبة: لعبة Mill to Molecule في 14 عالمًا

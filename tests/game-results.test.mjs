@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
 import { createHash } from 'node:crypto';
+import { look, memory } from '../tools/i18n/pages.mjs';
 
 const base = new URL('../game-results/', import.meta.url);
 const read = path => readFileSync(new URL(path,base),'utf8');
@@ -57,6 +58,12 @@ test('the project post connects Posts to the working paper, files and game',()=>
   const [post]=posts;
   assert.equal(post.type,'project');
   assert.equal(post.date,'2026-12-28');
+  // The publisher builds this alt text only when the close-up image is available.
+  const translations=memory(), caption='Illustration, close-up: '+post.title;
+  for(const lang of ['da','ar']){
+    const alt=look(translations,lang,caption,'post-'+slug+'.html');
+    assert.ok(alt && alt!==caption && alt.includes(look(translations,lang,post.title)),lang+' close-up');
+  }
   const paper='https://mrezajbh.dk/game-results/';
   const links=new Set([...post.sources,...post.related].map(([,href])=>href));
   for(const href of [paper,paper+'paper.pdf',paper+'#data','game.html']){
