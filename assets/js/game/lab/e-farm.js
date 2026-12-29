@@ -32,7 +32,7 @@ export function near(Q,i,p){if(free(Q,i,p))return p;let b=null,m=1e9;const look=
   for(let r=15;r<=900&&m>r;r+=r<200?15:40)for(let k=0;k<40;k++){const a=2*PI*k/40;look(p[0]+r*Math.cos(a),p[1]+r*Math.sin(a))}
   if(b)for(let h=8;h>.5;h/=2)for(let k=0;k<12;k++){const a=2*PI*k/12;look(b[0]+h*Math.cos(a),b[1]+h*Math.sin(a))}return b||Q[i]}
 const S0=year(START).share,B0=year(BEST).share;export const LOST=[1-S0,1-B0];
-const NAMES=["north","north-east","east","south-east","south","south-west","west","north-west"],name=d=>NAMES[Math.round(d/45)%8],copy=Q=>Q.map(q=>q.slice());
+const NAMES=[/*t*/"north",/*t*/"north-east",/*t*/"east",/*t*/"south-east",/*t*/"south",/*t*/"south-west",/*t*/"west",/*t*/"north-west"],name=d=>NAMES[Math.round(d/45)%8],copy=Q=>Q.map(q=>q.slice());
 export const farm={
   id:"farm",year:2002,stars:[.5,.8,.95],best:1,act:"note",
   start:()=>({Q:copy(START),w:270,turn:true,pick:-1,a:0,pts:[],top:0,y:year(START),u:START.map(()=>9)}),
@@ -50,7 +50,7 @@ export const farm={
   hint(S){const x=S.share,by=S.y.by,n=by.length;let i=0,m=-1;for(let k=0;k<n;k++){const s=Math.round(k*360/n/30)%12,l=(1-by[k])*ROSE.f[s];if(l>m){m=l;i=k}}const d=i*360/n;
     if(!S.moved)return"Take a turbine and move it. Behind each one a wake of slow wind reaches over the sea. Keep the others out of it.";if(x>=.95)return"Hardly anybody places them better. Write it down!";if(x>=.8)return`Very good. The most is still lost when the wind comes from the ${name(d)}. Write it down, or go on.`;
     if(S.turn&&x<.3)return"Use the whole field. The farther apart they stand, the more the wind has recovered.";return`Look at the chart: the most is lost when the wind comes from the ${name(d)}. Who stands behind whom then?`},
-  chart:{x:[0,360],y:[.5,1.02],xt:[0,90,180,270,360],yt:[.5,.75,1],fx:v=>["north","east","south","west","north"][v/90],fy:v=>Math.round(100*v)+"%",xl:"Wind from",yl:"Yield against free turbines. Bars: how often this wind blows",label:"Yield of the farm for each direction of the wind, as a share of nine turbines that stand alone. The bars show how often the wind comes from there."},
+  chart:{x:[0,360],y:[.5,1.02],xt:[0,90,180,270,360],yt:[.5,.75,1],fx:v=>[/*t*/"north",/*t*/"east",/*t*/"south",/*t*/"west",/*t*/"north"][v/90],fy:v=>Math.round(100*v)+"%",xl:"Wind from",yl:"Yield against free turbines. Bars: how often this wind blows",label:"Yield of the farm for each direction of the wind, as a share of nine turbines that stand alone. The bars show how often the wind comes from there."},
   draw(p,S,end){const top=Math.max(...ROSE.f);for(let s=0;s<12;s++){const h=.5+.22*ROSE.f[s]/top,a=s*30;if(s)p.box("r"+s,a-13,a+13,.5,h,"la-ro");else{p.box("r0",0,13,.5,h,"la-ro");p.box("r12",347,360,.5,h,"la-ro")}}
     const L=by=>{const n=by.length;return[...by.map((v,i)=>[i*360/n,v]),[360,by[0]]]};if(end){p.o.b||=L(year(BEST).by);p.o.s||=L(year(START).by);p.line("start",p.o.s,"la-tr");p.line("best",p.o.b,"la-da")}p.line("y",L(S.y.by),"la-l");if(!end){p.line("cur",[[S.w,.5],[S.w,1.02]],"la-hr");const n=S.y.by.length;p.dot("now",S.w,S.y.by[Math.round(S.w/360*n)%n],5.5,"la-n")}}
 };

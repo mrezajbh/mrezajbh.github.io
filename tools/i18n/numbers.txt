@@ -6,3 +6,15 @@ in 1 period
 1 stage
 1 day
 1 period
+1 crew
+1 town
+1 cable
+1 landmark
+1 year
+and 1 more order
+1 landmark of 14
+1 crew of builders
+1 crew finishes the new things here in the ten years.
+2 crews finish the new things here in half of the ten years.
+1 step in time
+done in {0}, after 1 year

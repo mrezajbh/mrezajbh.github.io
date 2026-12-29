@@ -4,7 +4,7 @@ import * as B from "./pieces.js";
 import * as W from "./names.js";
 import * as H from "./how.js";
 import {ic} from "./icons.js";
-import {esc,amount,plus,mt,eur} from "./fmt.js";
+import {esc,plus,mt,eur,size as sizeOf,ofKind} from "./fmt.js";
 import {g,K,KINDS,ALL,AREA,copyP,effect} from "./state.js";
 import {minds,trio,after} from "./faces.js";
 import {LAND as GEMS} from "./land.js";
@@ -13,12 +13,12 @@ import {sound} from "./sound.js";
 const SHEET={h:0,w:9,r:16,i:22,f:27},CREW={crew:0,man:1,link:2,d:3};          // where the pictures of a kind begin in the sheets ways and crews
 export const pic=(p,cls="")=>p.k==="u"?`<i class="g-way ct-model ${cls}" style="--v:${p.v}" aria-hidden="true"></i>`:p.k==="who"?`<i class="lv-wf ${cls}">${face(p.v==="you"?"":p.v)}</i>`:p.k==="land"?`<i class="lv-gm ${cls}" style="--i:${p.v}" aria-hidden="true"></i>`:p.k==="join"?`<i class="lv-t flag ${cls}" aria-hidden="true"></i>`:p.k==="pio"?`<i class="g-pi ${cls}" aria-hidden="true">${pic(B.sign(p.v))}<i>${ic("research",14)}</i></i>`:p.k==="n"?`<i class="g-tok k-${KINDS[p.v]} ${cls}" style="--i:${p.v}" aria-hidden="true"></i>`:SHEET[p.k]!==undefined?`<i class="g-way ${cls}" style="--x:${(SHEET[p.k]+p.v)%8};--y:${SHEET[p.k]+p.v>>3}" aria-hidden="true"></i>`:`<i class="g-way crw ${cls}" style="--x:${CREW[p.k]+p.v}" aria-hidden="true"></i>`;
 const SHORT={h:["Wood stoves","Coal stoves","Oil burners","Gas boilers","Heat pumps","District heating, coal","District heating, wood","District heating, gas","District heating, pumps"],w:["Mills and wood","Steam engines","Motors, coal steam","Motors, oil steam","Motors, gas steam","Motors, wood steam","All electric"],r:["Horses","Steam trains","Petrol cars","Petrol cars, electric trains","Electric cars","Electric cars and lorries"],i:["As built","Insulation, step 1","Insulation, step 2","Insulation, step 3","Insulation, step 4"],f:["Farms as in their time","Half the animals","Clean slurry","Clean slurry, feed, fields","Clean, half the animals"],d:["Hold","Steady growth","Fast growth","Catch up"]};
-export const short=p=>p.k==="u"?B.nameOf(p):p.k==="who"?B.nameOf(p):p.k==="n"?W.PLANT[KINDS[p.v]][1]:p.k==="link"?"Cables":p.k==="crew"?"Builders":p.k==="join"?"Invite a town":p.k==="land"?GEMS[p.v].name:p.k==="pio"?B.nameOf(p).slice(9):SHORT[p.k][p.v];
+export const short=p=>p.k==="u"?B.nameOf(p):p.k==="who"?B.nameOf(p):p.k==="n"?W.PLANT[KINDS[p.v]][1]:p.k==="link"?"Cables":p.k==="crew"?"Builders":p.k==="join"?"Invite a town":p.k==="land"?GEMS[p.v].name:p.k==="pio"?B.techOf(p):SHORT[p.k][p.v];
 const LAND=/^(forest|wet)$/;
 const modelOf=p=>p.k==="u"?p.id:p.k==="n"?KINDS[p.v]:p.k;
-const lone=p=>p.k==="join"||p.k==="who"||p.k==="u",going=(p,a)=>`${p.v==="you"?"You go":`The ${p.v} goes`} to ${AREA[a]}`;               // pieces that go to one town and change no number at once
+const lone=p=>p.k==="join"||p.k==="who"||p.k==="u",GOES={you:x=>`You go to ${x}`,treasurer:x=>`The treasurer goes to ${x}`,engineer:x=>`The engineer goes to ${x}`,forester:x=>`The forester goes to ${x}`},going=(p,a)=>GOES[p.v](AREA[a]);               // pieces that go to one town and change no number at once
 // a piece in a sentence: "1 GW of wind turbines at sea"
-export const phrase=(p,a,size)=>{const n=p.k==="d"&&g.city?short(p):B.nameOf(p),low=n.replace(/^(?!Power-|CO)./,c=>c.toLowerCase());if(p.k==="n"){const s=B.say(p,a,size);return LAND.test(KINDS[p.v])?`${s} of ${low}`:/ of /.test(s)?`${low}, ${s}`:`${s} of ${low}`}return p.k==="d"||lone(p)?short(p):p.k==="crew"?p.src===undefined?"A crew of builders":"The builders of "+AREA[p.src]:n};
+export const phrase=(p,a,size)=>{const n=p.k==="d"&&g.city?short(p):B.nameOf(p),low=n.replace(/^(?!Power-|CO)./,c=>c.toLowerCase());if(p.k==="n"){const s=B.say(p,a,size);return LAND.test(KINDS[p.v])?`${s} of ${low}`:ofKind(p.v)?`${low}, ${s}`:`${s} of ${low}`}return p.k==="d"||lone(p)?short(p):p.k==="crew"?p.src===undefined?"A crew of builders":"The builders of "+AREA[p.src]:n};
 const moved=p=>p.home!==undefined,OFF=p=>p.shut?"Keep it open":"Take it off",cap=x=>x.replace(/^./,c=>c.toUpperCase());                       // a piece that is planned already is taken from its town
 // the key of the first thing that a kind puts on the 3D map (town.js)
 const KEY={wind:"wt",sea:"ot",sun:"pv",forest:"wo",windmill:"mill",watermill:"wm",turbine:"hy",biogas:"bio"};
@@ -30,8 +30,8 @@ export function createDock(o){                                          // o.liv
   const live=()=>o.live&&o.live(),EVERYWHERE=()=>live()?"All my towns":"All of Denmark",inside=(r,x,y,m=0)=>x>r.left-m&&x<r.right+m&&y>r.top-m&&y<r.bottom+m,at0=()=>g.at>=0?g.at:live()?.here??-1,close=()=>live()?.here>=0;       // close: the view is down in a town
   // ---------- the cards
   function line(p){
-    if(p.from)return`from ${p.from}`;if(live())return live().line(p,size);if(p.k==="n")return amount(p.v,B.dose(p.v,size)).replace(/ of (heat|straw|methane).*/,"");if(p.k==="link")return`${[...g.P.link].filter(Boolean).length} of ${g.P.link.length}`;if(p.k==="crew"){const n=B.idle().length;return n?`${n} idle`:"all at work"}
-    if(p.k==="pio")return g.P.pio===p.v?"chosen":"one a decade";const n=ALL.filter(a=>g.P[p.k][a]===p.v).length;return n===ALL.length?"in all towns":n?`in ${n} town${n>1?"s":""}`:"in no town";
+    if(p.from)return`from ${p.from}`;if(live())return live().line(p,size);if(p.k==="n")return sizeOf(p.v,B.dose(p.v,size));if(p.k==="link")return`${[...g.P.link].filter(Boolean).length} of ${g.P.link.length}`;if(p.k==="crew"){const n=B.idle().length;return n?`${n} idle`:"all at work"}
+    if(p.k==="pio")return g.P.pio===p.v?/*t*/"chosen":"one a decade";const n=ALL.filter(a=>g.P[p.k][a]===p.v).length;return n===ALL.length?"in all towns":n?`in ${n} town${n>1?"s":""}`:"in no town";
   }
   // cards that are no pieces: they do something at once
   const ACT={man:["foreman",pic({k:"man",v:0}),"Foreman","sends them"],tree:["tree",`<i class="g-sym">${ic("tree",30)}</i>`,"Technology tree","see all"]};
@@ -43,8 +43,8 @@ export function createDock(o){                                          // o.liv
     strip.innerHTML=L.map(p=>ACT[p.k]?`<button type="button" class="g-card act" data-do="${ACT[p.k][0]}" data-f="cd${p.k}"><span class="pc">${ACT[p.k][1]}</span><b>${ACT[p.k][2]}</b><span class="ln">${ACT[p.k][3]}</span></button>`:`<button type="button" class="g-card${p.from?" off":""}${p.k==="pio"&&g.P.pio===p.v?" have":""}" data-do="piece" data-v="${p.id}" data-f="cd${p.id}" aria-pressed="${!!armed&&armed.id===p.id}"${p.from?` data-from="${p.from}"`:""}><span class="pc">${pic(p)}</span><b>${esc(short(p))}</b><span class="ln">${line(p)}</span>${on&&!p.from?on.tag(p,size):""}</button>`).join("")||'<p class="g-hint">Nothing here yet in this decade.</p>';
     strip.scrollLeft=same?x:0;if(fo)el.querySelector(`[data-f="${fo}"]`)?.focus({preventScroll:true});fade();
   }
-  const fade=()=>{strip.classList.toggle("more",strip.scrollLeft+strip.clientWidth<strip.scrollWidth-4);strip.classList.toggle("less",strip.scrollLeft>4)};strip.addEventListener("scroll",fade,{passive:true});
-  strip.addEventListener("wheel",e=>{if(Math.abs(e.deltaY)>Math.abs(e.deltaX)&&strip.scrollWidth>strip.clientWidth){strip.scrollLeft+=e.deltaY;e.preventDefault()}},{passive:false});
+  const fade=()=>{const x=Math.abs(strip.scrollLeft);strip.classList.toggle("more",x+strip.clientWidth<strip.scrollWidth-4);strip.classList.toggle("less",x>4)};strip.addEventListener("scroll",fade,{passive:true});
+  strip.addEventListener("wheel",e=>{if(Math.abs(e.deltaY)>Math.abs(e.deltaX)&&strip.scrollWidth>strip.clientWidth){strip.scrollLeft+=getComputedStyle(strip).direction==="rtl"?-e.deltaY:e.deltaY;e.preventDefault()}},{passive:false});
   // ---------- the bubble: the town below the hand, how much, what it changes and why
   let ending=null;const clear=()=>{const f=ending;ending=null;f&&f()},gone=()=>{clear();clearTimeout(soft);bub.hidden=true;bub.className="g-bub";o.onWords&&o.onWords(false)};
   const weigh=(p,a)=>{const P=copyP(g.P);B.put(P,p,a,size);return{fx:effect(P),like:minds(P)}};
@@ -62,7 +62,7 @@ export function createDock(o){                                          // o.liv
       go=can?`<button type="button" class="g-b" data-do="everywhere" data-f="ev">${moved(p)?OFF(p):a<0?EVERYWHERE():p.k==="join"?"Invite "+esc(AREA[a]):p.k==="who"?"Go to "+esc(AREA[a]):"Put it in "+esc(AREA[a])}</button>`:"",does=!can||lone(p)?"":`<span class="fx">${x?x.fx:"…"}</span>${trio(x&&x.like)}`,
       way=moved(p)?p.shut||p.k==="link"?"":"or tap another town":p.k==="pio"?"or tap the map":can?a>=0&&close()&&B.canAll(p,size)?`<button type="button" class="g-lnk" data-do="everyone" data-f="evy">All my towns</button>`:near?"":"or tap a town":"Tap a town",
       ends=`${way?`<em>${way}</em>`:""}${book?`<button type="button" class="g-lnk" data-do="how" data-v="${book}" data-f="bkh">How it works</button>`:""}`;
-      bub.innerHTML=`<button type="button" class="g-bx" data-do="unarm" data-f="unarm" aria-label="${moved(p)?"Leave it where it is":"Put it back"}">${ic("close",18)}</button><b>${esc(cap(phrase(p,a,size)))}${moved(p)?`${p.shut?" closes":""} in ${AREA[p.home]}`:""}</b><span class="wy">${what(p)}</span>${can?"":a>=0?`<span class="wy no">${B.why(p,a)}</span>`:""}${can&&live()?live().terms(p,a,size):""}${near?`${does?`<span class="r r0">${does}</span>`:""}<span class="r">${go}${ends}</span>`:`${can?`<span class="r">${go}${does}</span>${live()?"":after(x&&x.like)}`:""}<span class="r2">${ends}</span>`}`;if(f)bub.querySelector(`[data-f="${f}"]`)?.focus({preventScroll:true})};
+      bub.innerHTML=`<button type="button" class="g-bx" data-do="unarm" data-f="unarm" aria-label="${moved(p)?"Leave it where it is":"Put it back"}">${ic("close",18)}</button><b>${esc(cap(phrase(p,a,size)))}${moved(p)?p.shut?` closes in ${AREA[p.home]}`:` in ${AREA[p.home]}`:""}</b><span class="wy">${what(p)}</span>${can?"":a>=0?`<span class="wy no">${B.why(p,a)}</span>`:""}${can&&live()?live().terms(p,a,size):""}${near?`${does?`<span class="r r0">${does}</span>`:""}<span class="r">${go}${ends}</span>`:`${can?`<span class="r">${go}${does}</span>${live()?"":after(x&&x.like)}`:""}<span class="r2">${ends}</span>`}`;if(f)bub.querySelector(`[data-f="${f}"]`)?.focus({preventScroll:true})};
     if(k||!can||lone(p)){put(k);return}put();think=setTimeout(()=>{const x=weigh(p,a);known.set(key,x);if(armed===p)put(x)},16);
   }
   function toast(p,a,text,was){                                      // what the last drop did, with a way back

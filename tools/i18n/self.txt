@@ -1,0 +1,13 @@
+# Scripts inside a translated program that speak their languages themselves.
+# The translation build changes none of their texts. A script of this list that imports a translated module gets a copy
+# in da/ and ar/ in which only the paths of its imports follow the place of the copy, so that it meets the same modules
+# as the rest of the program. A script of this list that imports none is loaded from /assets by every language.
+# A data file that a copied script names by a relative path ("../../data/x.json") is copied beside it when it has
+# no translated copy.
+# (tools/i18n/own.txt: scripts that are never copied. tools/i18n/built.txt: copies that their own tool builds.)
+assets/js/game/lifecycle-view.js
+assets/js/game/impact-view.js
+assets/js/game/scenario-view.js
+assets/js/game/lifecycle.js
+assets/js/game/power-lca.js
+assets/js/game/fuel-lca.js

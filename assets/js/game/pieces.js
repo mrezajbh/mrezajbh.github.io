@@ -10,6 +10,7 @@ import * as E from "./engine.js";
 import * as L from "./policy.js";
 import * as W from "./names.js";
 import {sig,pct,amount,nice,sum} from "./fmt.js";
+import {listing} from "./join.js";
 import {g,A,NK,K,ALL,AREA,KINDS,TECH,TI,REQ,may} from "./state.js";
 const {POT,CREW}=E,year=t=>1850+10*t,plant=n=>({id:"k"+K[n],k:"n",v:K[n],n}),way=(k,v)=>({id:k+v,k,v});
 export const TABS=[["homes","Homes"],["work","Work"],["travel","Travel"],["land","Land"],["power","Power"],["ptx","Power-to-X"],["plasma","Plasma"],["research","Research"],["people","People"]],TABKEYS=TABS.map(x=>x[0]);
@@ -21,7 +22,9 @@ const SHELF={homes:["solheat","geo"],land:["biogas","forest","wet","char"],ptx:[
 const POWER=[["windmill","watermill","coal","turbine","oilst","wind","gasst","woodst","abroad","sea","sun","nuclear","battery"],["coal","oilst","wind","gasst","woodst","turbine","abroad","nuclear","windmill","watermill","sea","sun","battery"],["wind","sea","sun","battery","abroad","nuclear","gasst","woodst","coal","oilst","turbine","windmill","watermill"]];
 export const LINK={id:"link",k:"link",v:0},CREWS={id:"crew",k:"crew",v:0},JOIN={id:"join",k:"join",v:0},WHO=v=>({id:"t"+v,k:"who",v});
 const NAMES={h:W.HEAT,w:W.WORK,r:W.TRAVEL,i:W.INSUL.map((x,i)=>i?"Insulation, "+x.toLowerCase():"As built"),f:W.FARM,d:W.GROW};
-export const nameOf=p=>p.k==="u"?g.city.types[p.v].name:p.k==="n"?W.PLANT[KINDS[p.v]][0]:p.k==="link"?"Cables between towns":p.k==="crew"?"Builders":p.k==="join"?"Invite a town":p.k==="who"?p.v==="you"?"You":p.v.replace(/^./,c=>c.toUpperCase()):p.k==="pio"?"Pioneer: "+W.TECHS[TECH[p.v][0]]:NAMES[p.k][p.v];
+const PERSON={treasurer:"Treasurer",engineer:"Engineer",forester:"Forester"};                        // the three as names, each a whole word for the translations
+export const nameOf=p=>p.k==="u"?g.city.types[p.v].name:p.k==="n"?W.PLANT[KINDS[p.v]][0]:p.k==="link"?"Cables between towns":p.k==="crew"?"Builders":p.k==="join"?"Invite a town":p.k==="who"?p.v==="you"?"You":PERSON[p.v]||p.v.replace(/^./,c=>c.toUpperCase()):p.k==="pio"?"Pioneer: "+W.TECHS[TECH[p.v][0]]:NAMES[p.k][p.v];
+export const techOf=p=>W.TECHS[TECH[p.v][0]];                                     // the technology of a pioneer piece, without the word "Pioneer" before it
 export const wants=p=>p.k==="n"?E.PNEED[p.v]:p.k==="link"?[TI.power]:["pio","crew","d","join","who","u"].includes(p.k)?[]:REQ[p.k][p.v];
 // the first decade in which everybody knows what a piece needs
 const common=p=>{const l=wants(p);return l.length?Math.max(...l.map(i=>TECH[i][2])):0};
@@ -95,8 +98,8 @@ const count1=x=>(+(x*1e6).toPrecision(2)).toLocaleString("en-US"),more=x=>{const
 export function why(p,a){
   if(p.k==="u")return g.city.reason(a,p.v)||g.city.types[p.v].does;if(p.k==="who")return g.walk(p.v,a);if(p.k==="join")return g.guest(a)||`${count1(E.PEOPLE[a][g.S.t])} people live here.`;if(!ours(a))return"This town has not joined yet.";
   if(p.home!==undefined){if(a===p.home)return p.shut?"It closes here.":"It stands here.";if(p.shut)return"It can only stay open where it stands.";if(p.k==="link")return"Cables join two towns. They can be taken off the plan."}
-  if(p.k==="crew"){const n=crews(a);return n>=CREW.length-1?"Three crews are the most a town can use.":!busy().includes(a)?"Nothing new is planned here.":`${n+1} crew${n?"s":""} finish${n?"":"es"} the new things here in ${n>1?"a third of the":n?"half of the":"the"} ten years.`}
-  if(p.k==="link"){const t=ties(a).filter(([l,i])=>!g.P.link[i]&&ours(l[0])&&ours(l[1]));return t.length?`To ${t.map(([l])=>AREA[l[0]===a?l[1]:l[0]]).join(", ")}: ${sum(t.map(([l])=>l[2]))} km.`:"All its cables are there."}
+  if(p.k==="crew"){const n=crews(a);return n>=CREW.length-1?"Three crews are the most a town can use.":!busy().includes(a)?"Nothing new is planned here.":["1 crew finishes the new things here in the ten years.","2 crews finish the new things here in half of the ten years.","3 crews finish the new things here in a third of the ten years."][n]}
+  if(p.k==="link"){const t=ties(a).filter(([l,i])=>!g.P.link[i]&&ours(l[0])&&ours(l[1]));return t.length?`To ${listing(t.map(([l])=>AREA[l[0]===a?l[1]:l[0]]))}: ${sum(t.map(([l])=>l[2]))} km.`:"All its cables are there."}
   if(p.k!=="n")return p.k==="i"&&p.v<=g.S.i[a]?"The homes here have it already.":p.k!=="pio"&&g.P[p.k][a]===p.v?"It is so here already.":"";
   const k=p.v,n=KINDS[k],x=G.areas[a],r=room(k,a),R=g.last.area[a];
   if(n==="sea"&&!(POT[a].sea>0))return"No open water here.";if(n==="geo"&&!x.geo)return"No warm rock is known below.";if((n==="solheat"||n==="geo")&&!heated(a))return"The homes here have no heat network.";

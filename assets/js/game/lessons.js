@@ -2,6 +2,7 @@
 // The numbers are in assets/data/game-lessons.json (computer players) and assets/data/game-players.json (visitors, written once a day).
 import {columns} from "./charts.js";
 import {hide,notes,show} from "./strips.js";
+import {listing} from "./join.js";
 const q=(s,e=document)=>e.querySelector(s),all=(s,e=document)=>[...e.querySelectorAll(s)],get=u=>fetch(u).then(r=>{if(!r.ok)throw new Error(u);return r.json()});
 const n=x=>x.toLocaleString("en-US"),f1=(x,k=1)=>x.toFixed(k).replace("-","−"),mt=x=>Math.abs(x)<.05?"0":f1(x);
 let lessons=null;const data=()=>lessons=lessons||get("assets/data/game-lessons.json");
@@ -26,7 +27,7 @@ get("assets/data/game-players.json").then(P=>{
   const last=P.warm.n.reduce((m,c,i)=>c?i:m,0),bins=P.warm.n.slice(0,Math.max(last+1,10));
   v.innerHTML=`<p>${n(P.games)} saved game${P.games>1?"s":""} until ${day} (${first}). Each one was played again from its text.</p>
 <div class="gl-two"><div><h3>Goals reached</h3><ul class="gl-g">${GOAL.map((g,i)=>`<li><span>${g}</span><b>${n(P.goals[i])} of ${n(P.games)}</b></li>`).join("")}<li><span>All four goals</span><b>${n(P.goals[4])} of ${n(P.games)}</b></li></ul></div>
-<div><h3>Warming at the end</h3><div class="gl-w" role="img" aria-label="Games by warming: ${bins.map((c,i)=>`${i*P.warm.step} to ${(i+1)*P.warm.step} °C ${c}`).join(", ")}">${bins.map((c,i)=>`<i style="height:${c?Math.max(3,100*c/top):0}%"></i>`).join("")}</div><div class="gl-wx" aria-hidden="true">${bins.map((_,i)=>`<span>${i%2?"":(i*P.warm.step).toFixed(1)}</span>`).join("")}</div><p class="note">°C, if the whole world lived so</p></div></div>
+<div><h3>Warming at the end</h3><div class="gl-w" role="img" aria-label="Games by warming: ${listing(bins.map((c,i)=>`${i*P.warm.step} to ${(i+1)*P.warm.step} °C ${c}`))}">${bins.map((c,i)=>`<i style="height:${c?Math.max(3,100*c/top):0}%"></i>`).join("")}</div><div class="gl-wx" aria-hidden="true">${bins.map((_,i)=>`<span>${i%2?"":(i*P.warm.step).toFixed(1)}</span>`).join("")}</div><p class="note">°C, if the whole world lived so</p></div></div>
 <h3>The greenest games</h3><ol class="gl-o">${P.best.slice(0,5).map(b=>`<li><b>${b.deg.toFixed(2)} °C</b><span>living standard ${f1(100*b.wel,1)}%, ${b.cities} of 13 towns, ${mt(b.net)} Mt of greenhouse gases a year in the 2040s, own choices from ${b.first}</span><a href="game.html#g=${b.g}">Open</a></li>`).join("")}</ol>`;
   for(const s of all(".gl-w i",v))s.addEventListener("pointerenter",e=>{const i=[...s.parentElement.children].indexOf(s),r=s.getBoundingClientRect();show(`<b>${n(P.warm.n[i])} game${P.warm.n[i]===1?"":"s"}</b><span>${i*P.warm.step} to ${(i+1)*P.warm.step} °C</span>`,r.left+r.width/2,r.top)}),s.addEventListener("pointerleave",hide);
   if(P.model||P.common)more(P,v);

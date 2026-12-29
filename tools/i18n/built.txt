@@ -1,0 +1,6 @@
+# Scripts whose Danish and Arabic copies are built by their own tool, which is named behind each path.
+# The translation build leaves those copies alone: it neither writes nor removes them.
+# The copy still ends with the line "made by a program from /<script>, sha256 …" of its English original,
+# so that tests/languages.test.mjs finds a copy that is older than its script.
+# (tools/i18n/own.txt: scripts that are never copied. tools/i18n/self.txt: scripts that are copied as they are.)
+assets/js/plant.js    tools/plant/build.mjs --write

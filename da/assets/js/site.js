@@ -64,7 +64,7 @@ let io;
 document.documentElement.classList.remove("no-js");
 
 /* ---------- header and footer ---------- */
-const NAV=[["index.html","Forside","home"],["research.html","Forskning","research"],["projects.html","Projekter","projects"],["tools.html","Værktøjer","tools"],["../game.html","Spil","game"],["publications.html","Publikationer","publications"],["literature.html","Litteratur","literature"],["designs.html","CAD-lab","designs"],["posts.html","Indlæg","posts"],["about.html","Om mig","about"],["contact.html","Kontakt","contact"],["cv.html","CV","cv"]];
+const NAV=[["index.html","Forside","home"],["research.html","Forskning","research"],["projects.html","Projekter","projects"],["tools.html","Værktøjer","tools"],["game.html","Spil","game"],["publications.html","Publikationer","publications"],["literature.html","Litteratur","literature"],["designs.html","CAD-lab","designs"],["posts.html","Indlæg","posts"],["about.html","Om mig","about"],["contact.html","Kontakt","contact"],["cv.html","CV","cv"]];
 const cur=page==="project"?"projects":page==="design"?"designs":page==="post"?"posts":page==="tool"?"tools":page;
 const hdr=$("#hdr"),root=document.documentElement;
 /* languages: the English page is the original, da/ and ar/ hold its Danish and Arabic versions. A page names its versions in its head

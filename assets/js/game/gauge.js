@@ -7,14 +7,15 @@ import {K} from "./policy.js";
 import {pic} from "./dock.js";
 import {ic} from "./icons.js";
 import {mt} from "./fmt.js";
+import {listing,signed} from "./join.js";
 import {Plot} from "./lab/plot.js";
-const pc=(v,d=0)=>(100*v).toFixed(d)+"%",cut=v=>Math.max(0,Math.min(1,v)),sign=v=>(v<0?"−":"+")+Math.abs(Math.round(100*v))+"%",link=([n,u])=>`<a href="${u}" target="_blank" rel="noopener">${n}</a>`,plant=k=>pic({k:"n",v:K[k]});
+const pc=(v,d=0)=>(100*v).toFixed(d)+"%",cut=v=>Math.max(0,Math.min(1,v)),sign=v=>signed(v<0?"−":"+",Math.abs(Math.round(100*v))+"%"),link=([n,u])=>`<a href="${u}" target="_blank" rel="noopener">${n}</a>`,plant=k=>pic({k:"n",v:K[k]});
 export const NAME={sun:"Solar cells",wind:"Wind turbines",battery:"Batteries",electro:"Electrolysers"},KEYS=Object.keys(NAME);
 // ---------- what the papers say
 // growth in a year as a part of all power (Cherp and others 2021): the fastest years of a country, the middle half of the countries, their mean, and the fastest of all; need: what half of the scenarios that keep the Earth below 1.5 °C ask of the whole world at least
 export const GROWTH={wind:{half:[.6,1.1],mean:.8,top:2.6,who:"Ireland",need:1.3},sun:{half:[.4,.9],mean:.6,top:1.8,who:"Chile",need:1.4}};
 // a Dane in 2020 and in 2050 in the CLEVER scenario: [key, icon, name, 2020, 2050, unit]
-export const HABIT=[["car","car","By car",7179,4073,"km"],["goods","truck","Goods on the road",2573,1678,"tonne-km"],["rail","train","By train",1137,2604,"km"],["fly","plane","Flights abroad",3313,1419,"km"],["tub","shower","Hot water",661,436,"kWh"],["home","plug","Machines at home",1271,754,"kWh"]];
+export const HABIT=[["car","car","By car",7179,4073,"km"],["goods","truck","Goods on the road",2573,1678,/*t*/"tonne-km"],["rail","train","By train",1137,2604,"km"],["fly","plane","Flights abroad",3313,1419,"km"],["tub","shower","Hot water",661,436,"kWh"],["home","plug","Machines at home",1271,754,"kWh"]];
 // °C in the 13 towns, their mean: [name, before industry, 2 °C warmer with the current, 2 °C warmer and the current has stopped] (van Westen and Baatsen 2025, own mean of their data)
 export const ICE=[["Summer",15.4,19.6,13.7],["Whole year",7.9,12.3,4.0],["Winter",1.2,6.0,-4.5]],DAYS={ice:[16.5,75],frost:[63,152],cold:[-16.3,-34.1]};
 // ---------- the state of the instruments
@@ -60,11 +61,11 @@ function table(L,v){
   const t=(head,rows)=>`<table><thead><tr>${head.map(h=>`<th scope="col">${h}</th>`).join("")}</tr></thead><tbody>${rows.map(r=>`<tr><th scope="row">${r[0]}</th>${r.slice(1).map(c=>`<td>${c}</td>`).join("")}</tr>`).join("")}</tbody></table>`,id=v.x.id;
   if(id==="learn")return t(["","Falls for each doubling","Doublings since 2019","Price, 2020 = 100%"],KEYS.map(k=>[NAME[k],pc(1-LEARN[k].left,1),twice(L,k).toFixed(1),pc(M.left(L,k))]));
   if(id==="limit")return t(["% of all power a year","Mean of the countries","Fastest","Your orders for these ten years"],["wind","sun"].map(k=>{const o=pace(L,k);return[NAME[k],GROWTH[k].mean,`${GROWTH[k].top} (${GROWTH[k].who})`,o?o.year.toFixed(1):"0"]}));
-  if(id==="enough")return t(["A Dane, each year","2020","Now","2050"],HABIT.map(([k,,n,a,b,u])=>[`${n}, ${u}`,num(a),num(Math.round(a*LESS[k][next(L.S)])),num(b)]));
+  if(id==="enough")return t(["A Dane, each year","2020","Now","2050"],HABIT.map(([k,,n,a,b,u])=>[listing([n,u]),num(a),num(Math.round(a*LESS[k][next(L.S)])),num(b)]));
   if(id==="amoc")return t(["°C, mean of the 13 towns","Before industry","2 °C warmer","2 °C warmer, no current"],ICE.map(r=>[r[0],...r.slice(1).map(deg)]));
-  return t(["","Allowed, Mt a year","Your Denmark"],v.x.steps.map(([y,p],i)=>[M.start(v.x)+y,mt(M.goal(v.x,i)),i<v.step?"in time":"open"]));
+  return t(["","Allowed, Mt a year","Your Denmark"],v.x.steps.map(([y,p],i)=>[M.start(v.x)+y,mt(M.goal(v.x,i)),i<v.step?"in time":/*t*/"open"]));
 }
-export const paper=(L,v)=>{const x=SAY[v.x.id];return`<div class="lv-mo lv-qw qg-w"><h2 tabindex="-1" data-f="head">${x.h}</h2><p class="qg-e">${x.law}</p><div class="qg-f" data-k="${v.x.id}"></div><details class="qg-t"><summary>The numbers of the chart</summary>${table(L,v)}</details><p>${x.p}</p><h3>What is a rule of this game</h3><p>${x.rule}</p><p class="sr">Sources: ${x.s.map(link).join(", ")}</p><div class="lv-qr"><button type="button" class="g-b lv-b1" data-do="lv" data-v="${v.end?"back":"shut1"}" data-f="lvshut1">${ic(v.end?"check":"play",18)}${v.end?"Back":"Go on"}</button></div></div>`};
+export const paper=(L,v)=>{const x=SAY[v.x.id];return`<div class="lv-mo lv-qw qg-w"><h2 tabindex="-1" data-f="head">${x.h}</h2><p class="qg-e">${x.law}</p><div class="qg-f" data-k="${v.x.id}"></div><details class="qg-t"><summary>The numbers of the chart</summary>${table(L,v)}</details><p>${x.p}</p><h3>What is a rule of this game</h3><p>${x.rule}</p><p class="sr">Sources: ${listing(x.s.map(link))}</p><div class="lv-qr"><button type="button" class="g-b lv-b1" data-do="lv" data-v="${v.end?"back":"shut1"}" data-f="lvshut1">${ic(v.end?"check":"play",18)}${v.end?"Back":"Go on"}</button></div></div>`};
 // how many times what the world had at the end of 2019 has doubled since then
 export const twice=(L,k)=>{const x=M.left(L,k);return Math.log2(x)/Math.log2(LEARN[k].left)};
 // real solar modules, end of 2019 to end of 2025: how many times as much as in 2019, price against 2019 (Our World in Data; constant dollars of 2025)

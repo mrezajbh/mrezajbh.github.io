@@ -42,3 +42,17 @@ path[d^="M3 8h10M9 4l4 4"]{transform:scaleX(-1);transform-origin:50% 50%}
 .b-tile .v small::before{content:"\a0"}
 /* the two maps keep west on the left: the words of the contact map stand over the North Sea, as in English */
 @media(min-width:861px){.mb .wrap{padding-right:calc(100% - var(--gut) - min(440px,34vw))}}
+/* the game. The map is the same map in every language, so the parts around it keep their side (the copy of game.css keeps their left and right).
+   The line of the decades and the technology tree are charts with an axis of years: they run from left to right; the words in them from the right */
+.g-time,.gt-w{direction:ltr}
+.gt-n b,.gt-b span,.gt-x b{direction:rtl}
+
+/* a reading of the laboratory is a number and its unit in two parts. A unit that was marked alone ("°C", "m/s") would be drawn before its number:
+   a mark before the number and one behind the unit keep both in one run from the left. A unit that goes on in Arabic words ("kg في الساعة") is drawn as before */
+.la-rd dd b::before,.la-rd dd span::after{content:"\200E"}
+
+/* the six meters of the game in real time on a phone: the treasury below one billion ("0.93 مليون €") is wider than the English "0.93 m €" and
+   left its meter by 2 to 4 px on each side. A slightly smaller value keeps it inside (measured at 390 and at 360 px).
+   The sheet of the game in real time is loaded after this one, so the rule names the page */
+@media(max-width:430px){html[dir="rtl"] .lv-m b{font-size:11px}}
+@media(max-width:370px){html[dir="rtl"] .lv-m b{font-size:10.5px}}

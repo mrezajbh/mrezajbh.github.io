@@ -3,7 +3,7 @@
 import {G} from "./data.js";
 import * as E from "./engine.js";
 import * as L from "./policy.js";
-import {OTHER} from "./other.js";
+import {OTHER,SUNDAYS} from "./other.js";
 const {A,N,TI,POT}=E,{K,ALL}=L,CITY=G.areas.map((a,i)=>a.city?i:-1).filter(i=>i>=0),inCity=a=>CITY.includes(a);
 // ---------- what the choices do to a plan
 const all=(P,k,v)=>P[k].fill(v),forestAll=POT.reduce((c,x)=>c+x.forest,0),bioAll=POT.reduce((c,x)=>c+x.biogas,0),PL=G.plant;
@@ -103,7 +103,7 @@ export const STORY=[
  opts:s=>[{n:"Burn coal instead",s:"Coal for the stations and the heating pipes. It is cheap, and it is black.",fix:{lock:"h fire",set:P=>{for(const a of ALL)P.h[a]=5}}},{n:"Need less",s:"The second step of insulation, and a tenth of the power from the wind.",fix:{...(known(s,"ins2")?{}:{pio:known(s,"ins1")?TI.ins2:TI.ins1}),lock:"i wind",set:(P,s,k,gw,n)=>{ins(s,P,k,2);up(s,gw,"wind",twh(n,"wind",.1,s.t))}}},{n:"Gas from our own sea",s:"The North Sea has gas. Pipes to homes and factories.",fix:{...(known(s,"gas")?{}:{pio:TI.gas}),lock:"h w",set:P=>{all(P,"h",3);all(P,"w",4)}}},{n:"Reactors, as in Sweden",s:"Two large ones. Power for half of the country, and warm water for the pipes.",fix:{lock:"nuclear",set:(P,s,k,gw)=>up(s,gw,"nuclear",1.8)}}],
  true:[["No driving on Sundays from 25 November 1973 to 19 February 1974.",U.sunday],["In 1973 more than 90% of the energy of Denmark was imported oil.",U.irena],["1975: the first reactor of Barsebäck starts with 600 MW on the Swedish side of the Sound, 20 km from Copenhagen.",U.barse]]},
 {pic:"ballot",at:11,thing:"A ballot paper",who:"Lone",role:"student",
- open:s=>gwOf(s,"nuclear")>1?"The reactors stand by the sea, white and without smoke. Half of my friends do not come to swim there any more.":most(s,"h")===5?"The chimneys of the stations are the tallest things in the country now.":most(s,"h")===3?"Under every road they dig for the gas pipes.":s.i.some(x=>x>1)?"Our house wears two sweaters now, and I wear one.":"Father has closed the filling station on Sundays, for old times' sake.",
+ open:s=>gwOf(s,"nuclear")>1?"The reactors stand by the sea, white and without smoke. Half of my friends do not come to swim there any more.":most(s,"h")===5?"The chimneys of the stations are the tallest things in the country now.":most(s,"h")===3?"Under every road they dig for the gas pipes.":s.i.some(x=>x>1)?"Our house wears two sweaters now, and I wear one.":SUNDAYS,
  text:s=>`I study, and I wear a yellow badge with a smiling sun on it. For ten years we have argued about the atom, at breakfast, in the bus and in bed. Now the parliament has voted, and ${gwOf(s,"nuclear")>.04?"Denmark plans no more reactors than it has":"Denmark plans without nuclear power"}. That was a no. A no is easy to write on a badge. Now somebody has to say yes to something.`,
  ask:"What do we say yes to?",
  opts:()=>[{n:"Gas in every home",s:"Half the CO₂ of coal, and still a fire.",fix:{lock:"h",set:P=>all(P,"h",3)}},{n:"Straw and wood for the pipes",s:"District heating with what grows in our fields.",fix:{lock:"h",set:P=>all(P,"h",6)}},{n:"A wind turbine for every village",s:"A fourth of the power from the wind on land.",fix:{lock:"wind",set:(P,s,k,gw,n)=>up(s,gw,"wind",twh(n,"wind",.25,s.t))}},{n:"To the atom, after all",s:"The parliament votes again. Two large reactors for power and warm water.",fix:{lock:"nuclear",set:(P,s,k,gw)=>up(s,gw,"nuclear",1.8)}}],

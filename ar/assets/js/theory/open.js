@@ -17,7 +17,7 @@ export function open(box,{own,best,load,from={},told=()=>{}}){
   async function pick(){
     for(const b of box.querySelectorAll("[data-who]"))b.setAttribute("aria-pressed",b.dataset.who===who);for(const b of box.querySelectorAll("[data-what]"))b.setAttribute("aria-pressed",b.dataset.what===what);
     const me=++job,text=who==="own"?own():who==="best"?await best():null;
-    if(who==="own"&&!text){L=null;bars.innerHTML="";line.innerHTML="";pile.innerHTML=`<div class="th-cd"><p class="sy">ليس لديك لعبة في هذا المتصفح بعد. العب بضعة عقود، ثم افتح أرقامك أنت هنا.</p><p class="so"><a href="../game.html">العب اللعبة</a></p></div>`;return}
+    if(who==="own"&&!text){L=null;bars.innerHTML="";line.innerHTML="";pile.innerHTML=`<div class="th-cd"><p class="sy">ليس لديك لعبة في هذا المتصفح بعد. العب بضعة عقود، ثم افتح أرقامك أنت هنا.</p><p class="so"><a href="game.html">العب اللعبة</a></p></div>`;return}
     const key=text||"real";if(!kept[key]){if(!L)pile.innerHTML=`<p class="th-wa">المحرك يلعب العقود من جديد …</p>`;const T=await load(),o=[];try{for(const c of T.decades(text)){o.push(c);await new Promise(r=>setTimeout(r));if(me!==job)return}}catch{pile.innerHTML=`<p class="th-wa">تعذّرت قراءة هذه اللعبة.</p>`;return}kept[key]=o}
     if(me!==job)return;L=kept[key];if(at===null||at>=L.length)at=Math.min(L.length-1,who==="real"?11:17);path=[];draw();
   }

@@ -1,7 +1,7 @@
 /* made from /assets/css/cities.css by a program: mirrored for Arabic */
 /* Live municipal controls. Use the same materials, portraits and icon sheets as the town card. */
-@media(min-width:1000px){.g-app.live:not(.pick):not(.lie) .g-cap{left:286px}}
-.g-way.ct-model{background:url(../../../assets/img/game/districts.webp) calc(100% - (var(--v)*50%)) center/300% 100% no-repeat}
+@media(min-width:1000px){.g-app.live:not(.pick):not(.lie) .g-cap{right:286px}}
+.g-way.ct-model{background:url(../../../assets/img/game/districts.webp) calc(var(--v)*50%) center/300% 100% no-repeat}
 .ct-local{margin:0 0 12px;border-bottom:1px solid var(--lv-line);padding:0 0 11px}
 .ct-h,.ct-jobbar,.ct-built,.ct-city,.ct-guide>div{display:flex;align-items:center;gap:8px}
 .ct-h{justify-content:space-between;font-size:13px;line-height:1.28}

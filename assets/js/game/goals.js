@@ -19,7 +19,9 @@ const apart=(a,b)=>{let x=mt(a),y=mt(b);for(let d=2;x===y&&d<4&&Math.abs(a-b)>1e
 // each goal in a few words, and where the state stands: [name of the goal, the goal, now]
 export function aims(s,path){
   const R=s.last,t=R.t,l=limit(t,path),[now,goal]=apart(R.co2.net,l),w=life(s);
-  return{treasurer:["Living standard","99% or more",pct(w,w>.995&&w<1.005||w>=.985&&w<.99?1:0)],engineer:["Towns on time","all 13",`${onTime(s)} of 13`],forester:["Gases a year",l>0?`below ${goal} Mt`:"nothing left",`${now} Mt`]};
+  // for the narrow bar of the aims the forester's goal comes a second time without its unit (brief), with a note when goal and state read the same (same)
+  const f=["Gases a year",l>0?`below ${goal} Mt`:"nothing left",`${now} Mt`];f.brief=l>0?`below ${goal}`:"nothing left";f.same=l>0&&goal===now;
+  return{treasurer:["Living standard","99% or more",pct(w,w>.995&&w<1.005||w>=.985&&w<.99?1:0)],engineer:["Towns on time","all 13",`${onTime(s)} of 13`],forester:f};
 }
 // what they think of a change, from their measures before and after it: 1 likes it, -1 does not, 0 does not mind. They look twenty years ahead (council.js), so with it comes
 // what the change does in the decade after this one: money and greenhouse gases, if that one goes on as before

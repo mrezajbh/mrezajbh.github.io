@@ -23,7 +23,8 @@ function frame(el,o){
 // a bar with a round end away from the zero line
 const bar=(x,w,a,b)=>{const r=Math.min(3,w/2,Math.abs(a-b)),d=b<a?1:-1;return`M${x},${a}V${b+d*r}Q${x},${b} ${x+r},${b}H${x+w-r}Q${x+w},${b} ${x+w},${b+d*r}V${a}Z`};
 // range = a common scale for charts side by side; mini = a small one without a table of its own
-export function columns(el,{x,you,real,unit,f,name=["Your Denmark","With the real choices"],range,mini}){
+const BOTH=["Dit Danmark","Med de virkelige valg"];
+export function columns(el,{x,you,real,unit,f,name=BOTH,range,mini}){
   const all=range||[0,...you,...real.filter(v=>v!==null)];
   frame(el,{x,mini,lo:Math.min(...all),hi:Math.max(...all),label:mini?"Søjler for hvert årti i spillet.":"Søjler for hvert årti i spillet og en linje ved værdien med Danmarks virkelige valg. Tabellen nedenfor indeholder værdierne.",key:mini?null:[[name[0],"c1"],[name[1],"re"]],
     head:["Årti",name[0],name[1]],rows:x.map((v,i)=>[`${$D(v)} til ${$D(v+9)}`,you[i]===undefined?"":f(you[i]),real[i]===null?"":f(real[i])]).filter(r=>r[1]||r[2]),
@@ -31,7 +32,8 @@ export function columns(el,{x,you,real,unit,f,name=["Your Denmark","With the rea
     tip:i=>you[i]===undefined&&real[i]===null?"":`<b>${$D(x[i])} til ${$D(x[i]+9)}</b>${you[i]===undefined?"":`<span><i class="c1"></i>${$D(name[0])}: ${$D(f(you[i]))}</span>`}${real[i]===null?"":`<span><i class="re"></i>${$D(name[1])}: ${$D(f(real[i]))}</span>`}<small>${$D(unit)}</small>`});
 }
 // names = [label, class]; a row can hold values below zero (what is taken out of the air), they hang under the line. real = the net of the real Denmark
-export function stack(el,{x,names,rows,unit,f,real,label="Stacked bars of the power of each decade by source. The table below holds the values.",none="No power station yet."}){
+const BARS="Stablede søjler med hvert årtis strøm efter kilde. Tabellen nedenfor indeholder værdierne.",NOBARS="Endnu intet kraftværk.";
+export function stack(el,{x,names,rows,unit,f,real,label=BARS,none=NOBARS}){
   const used=names.map((n,k)=>rows.some(r=>Math.abs(r[k])>1e-6)),sum=rows.map(r=>r.reduce((a,b)=>a+b,0)),up=rows.map(r=>r.reduce((a,b)=>a+Math.max(0,b),0)),R=(real||[]).filter(v=>v!==null);
   if(!used.some(Boolean)){el.insertAdjacentHTML("beforeend",$Z(`<p class="g-hint">${$D(none)}</p>`));return}
   const low=Math.min(0,...rows.map(r=>r.reduce((a,b)=>a+Math.min(0,b),0))),key=names.filter((_,k)=>used[k]);if(real)key.push(["Med de virkelige valg, alt i alt","re"]);
@@ -49,4 +51,4 @@ export function curves(el,{x,rows,unit,f,label}){
       for(const r of rows){const[i,v,a]=r.at;s.append(S("circle",{class:"ld "+r.cls,cx:X(n),cy:q.Y(r.v[n]),r:4.5}),S("text",{class:"lt",x:X(i),y:q.Y(v),"text-anchor":a},r.tag))}},
     tip:i=>`<b>${$D(x[i])} til ${$D(x[i]+9)}</b>${rows.filter(r=>own(r,i)).map(r=>`<span><i class="${r.cls}"></i>${$D(r.name)}: ${$D(f(r.v[i]))}</span>`).join("")}<small>${$D(unit)}</small>`});
 }
-/* made by a program from /assets/js/game/charts.js, sha256 42e26eb1373a3a09 */
+/* made by a program from /assets/js/game/charts.js, sha256 f9b9906d32f87c4b */

@@ -64,7 +64,7 @@ let io;
 document.documentElement.classList.remove("no-js");
 
 /* ---------- header and footer ---------- */
-const NAV=[["index.html","الرئيسية","home"],["research.html","الأبحاث","research"],["projects.html","المشاريع","projects"],["tools.html","الأدوات","tools"],["../game.html","اللعبة","game"],["publications.html","المنشورات","publications"],["literature.html","الأدبيات","literature"],["designs.html","مختبر CAD","designs"],["posts.html","التدوينات","posts"],["about.html","نبذة عني","about"],["contact.html","تواصل","contact"],["cv.html","السيرة الذاتية","cv"]];
+const NAV=[["index.html","الرئيسية","home"],["research.html","الأبحاث","research"],["projects.html","المشاريع","projects"],["tools.html","الأدوات","tools"],["game.html","اللعبة","game"],["publications.html","المنشورات","publications"],["literature.html","الأدبيات","literature"],["designs.html","مختبر CAD","designs"],["posts.html","التدوينات","posts"],["about.html","نبذة عني","about"],["contact.html","تواصل","contact"],["cv.html","السيرة الذاتية","cv"]];
 const cur=page==="project"?"projects":page==="design"?"designs":page==="post"?"posts":page==="tool"?"tools":page;
 const hdr=$("#hdr"),root=document.documentElement;
 /* languages: the English page is the original, da/ and ar/ hold its Danish and Arabic versions. A page names its versions in its head

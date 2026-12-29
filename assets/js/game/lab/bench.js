@@ -18,7 +18,7 @@ const PULL=[3.2,9,17],HEAVY=[1,2,4];                                            
 const BESTW=P.KINDS.map((_,k)=>P.wheelBest(k)),wheel={
   id:"wheel",year:1759,stars:[.5,.75,.97],best:BESTW[2].share,act:"note",
   start:()=>({k:0,load:.06,u:2.6,pts:[],top:0,trail:[],n:0}),
-  knobs:[{id:"k",kind:"pick",label:"Where the water meets the wheel",of:["below","in the middle","above"]},{id:"load",kind:"slide",label:"Weight on the brake",val:S=>`${f(S.load*PULL[S.k])} N`}],
+  knobs:[{id:"k",kind:"pick",label:"Where the water meets the wheel",of:[/*t*/"below","in the middle",/*t*/"above"]},{id:"load",kind:"slide",label:"Weight on the brake",val:S=>`${f(S.load*PULL[S.k])} N`}],
   step(S,dt){for(let i=0;i<4;i++){const w=P.wheel(S.k,S.u),b=S.load*PULL[S.k],h=dt/4;S.u=Math.max(0,S.u+(w.F-b)/HEAVY[S.k]*h);if(S.u<=0&&w.F<=b)S.u=0;S.brake=b;S.F=w.F}const w=P.wheel(S.k,S.u);S.v=w.v;S.take=w.take;S.P=w.F*S.u;S.share=S.P/w.all;S.calm=Math.abs(S.F-S.brake)<.05*Math.max(.4,S.brake)||S.u===0;
     S.trail.push([S.u,S.P]);if(S.trail.length>80)S.trail.shift()},
   turn(S,id){if(id==="k"){S.trail.length=0;S.pts=S.pts.map(p=>[p[0],p[1],p[2],0])}},
@@ -58,8 +58,8 @@ const BESTE=P.engineBest(),steam={
 // ---------- 3. Fifty beats a second: hold the frequency with one lever
 // three rounds of 14 seconds; H = how long the turning machines could feed the city from their swing alone. The changes are announced; when they come and how large they are is a choice of the game
 export const ROUNDS=[
-  {H:5,t:"Only heavy steam turbines",of:[[1.5,.10,"lamps on"],[5,-.12,"works close"],[8.5,.10,"supper"],[11.5,-.06,"lamps off"]]},
-  {H:3,t:"Turbines and water power",of:[[1.5,.08,"trams"],[4.6,-.10,"wind rises"],[7.4,.12,"half-time tea"],[10.6,-.08,"second half"]]},
+  {H:5,t:"Only heavy steam turbines",of:[[1.5,.10,"lamps on"],[5,-.12,"works close"],[8.5,.10,/*t*/"supper"],[11.5,-.06,"lamps off"]]},
+  {H:3,t:"Turbines and water power",of:[[1.5,.08,/*t*/"trams"],[4.6,-.10,"wind rises"],[7.4,.12,"half-time tea"],[10.6,-.08,"second half"]]},
   {H:1.5,t:"Mostly wind and sun, few heavy machines",of:[[1.5,.07,"cars charge"],[4.2,-.08,"sun comes out"],[6.6,.10,"a cloud"],[9.2,-.06,"wind rises"],[11.6,.06,"ovens on"]]}],LONG=14;
 const START=.7,loadAt=(r,t)=>{let x=START;for(const[a,d]of ROUNDS[r].of)x+=d*clamp((t-a)/.4,0,1);return x},grid={
   id:"grid",year:2003,stars:[1/3,2/3,1],best:1,act:"go",long:LONG,
@@ -113,7 +113,7 @@ export const WEEKBEST=P.weekBest();const SPEED=56/45,cells={
   },
   go(S){Object.assign(S,cells.start(),{n:Math.max(1,S.n),top:S.top,run:true});S.t=0},
   live:S=>S.run?S.t/56:S.top,share:S=>S.top,
-  reads:S=>[["Hydrogen",f((S.kg||0)/1000,1),"tonnes"],["Load of a stack",S.on.length?String(pc(Math.min(1,S.load))):"0","%",S.run&&(S.alarm>0||S.on.length>0&&S.load<.26)]],ring:"of the best possible",busy:"The week is running",dial:S=>S.run?`day ${Math.min(7,Math.floor(S.t/8)+1)}`:S.top?`${Math.round(100*S.top)}%`:"–",
+  reads:S=>[["Hydrogen",f((S.kg||0)/1000,1),/*t*/"tonnes"],["Load of a stack",S.on.length?String(pc(Math.min(1,S.load))):"0","%",S.run&&(S.alarm>0||S.on.length>0&&S.load<.26)]],ring:"of the best possible",busy:"The week is running",dial:S=>S.run?`day ${Math.min(7,Math.floor(S.t/8)+1)}`:S.top?`${Math.round(100*S.top)}%`:"–",
   hint(S){if(S.done&&!S.run)return S.top>=.97?"Hardly anybody could do better: you saw the wind coming.":S.top>=.93?"Very good! The rest lies in the calm hours: switch off just before they come, and on again early.":"A good week’s work. Look at the calm hours: there the alarm stopped you, or too few stacks were running.";
     if(!S.run)return"The wind of a real week is waiting. Each stack takes a tenth of the full wind, and none may fall below a fifth of its load. The line shows the forecast.";
     if(S.alarm>0)return"Alarm! Below a fifth of the load too much hydrogen gets into the oxygen. All stacks stop and must start cold.";const a=P.windAt(S.t+1.5)*10,n=S.on.length;if(n&&a/n<.24)return"The wind drops! Fewer stacks, quickly.";if(n&&S.load>1.02)return"More wind than your stacks can take. Switch more of them on.";if(!n)return P.windAt(S.t+.6)>.03?"There is wind again. Start some stacks.":"Calm. Nothing to do for a moment.";
@@ -128,7 +128,7 @@ export const HABER=(()=>{let T=[719,705,681],y=P.loop(T).y;for(let step=8;step>.
 const C0=273.15,haber={
   id:"haber",year:1913,stars:[.92,.97,.988],best:HABER.y,act:"note",
   start:()=>({T1:375,T2:375,T3:375,R:[375,375,375],o:P.loop([375,375,375].map(t=>t+C0)),pts:[],top:0,flow:0}),
-  knobs:[1,2,3].map(i=>({id:"T"+i,kind:"slide",min:330,max:500,step:1,label:["First","Second","Third"][i-1]+" bed",val:S=>`${Math.round(S["T"+i])} °C`})),
+  knobs:[1,2,3].map(i=>({id:"T"+i,kind:"slide",min:330,max:500,step:1,label:["First bed","Second bed","Third bed"][i-1],val:S=>`${Math.round(S["T"+i])} °C`})),
   step(S,dt){S.flow+=dt;const was=S.R.join();S.R=S.R.map((r,i)=>{const t=S["T"+(i+1)],n=toward(r,t,dt,.3);return Math.abs(n-t)<.15?t:n});if(S.R.join()!==was)S.o=P.loop(S.R.map(t=>t+C0));S.hot=S.o.hot-C0;S.ok=S.o.hot<=P.LOOP.tMax+.05;S.still=S.R.every((r,i)=>r===S["T"+(i+1)])},
   ready:S=>S.ok?S.still?"":"Wait until the beds have their temperature.":"Too hot: the catalyst would be ruined. Cooler, please.",
   note(S){S.pts.push([...S.R,S.o.y]);best(S,S.o.y/haber.best);S.last={T:S.R.slice(),y:S.o.y,z:S.o.z,hot:S.hot}},
@@ -136,11 +136,11 @@ const C0=273.15,haber={
   reads:S=>[["Hottest place",f(S.hot??0,0),"°C",!S.ok],["Ammonia",f(made(S.o.z),0),"kg an hour"]],ring:"ammonia at the end",
   hint(S){if(!S.ok)return"Too hot! Above 530 °C the catalyst is ruined. Let the bed start cooler.";const e=S.o.ends,q=e.map(([T,y])=>P.balance(T)-y),i=q.findIndex(x=>x>.022);
     if(S.top>=.988)return"The best there is, with this catalyst and this pressure.";const cold=[0,1,2].find(k=>S.o.lines[k][40][1]-S.o.lines[k][0][1]<[.045,.03,.02][k]);
-    if(S.o.y/haber.best>.985)return"Nearly there. Try each bed a few degrees up and down.";if(cold===0)return"In the first bed hardly anything happens: too cold, too slow. Let it start hotter.";if(i>=0)return`The ${["first","second","third"][i]} bed does not reach the line of balance: it is too slow. Let it start a little hotter.`;
+    if(S.o.y/haber.best>.985)return"Nearly there. Try each bed a few degrees up and down.";if(cold===0)return"In the first bed hardly anything happens: too cold, too slow. Let it start hotter.";if(i>=0)return["The first bed does not reach the line of balance: it is too slow. Let it start a little hotter.","The second bed does not reach the line of balance: it is too slow. Let it start a little hotter.","The third bed does not reach the line of balance: it is too slow. Let it start a little hotter."][i];
     return"Every bed runs up to the line of balance and stops there. Lower on the temperature scale that line lies higher: let the later beds start cooler than the first."},
   chart:{x:[320,550],y:[.02,.24],xt:[350,400,450,500,550],yt:[.05,.1,.15,.2],fy:v=>pc(v)+"%",xl:"Temperature of the gas, °C",yl:"Ammonia in the gas",label:"Share of ammonia over temperature: the gas climbs in each bed, is cooled, and climbs again. The curve is the balance that no catalyst can pass."},
   draw(p,S){const b=p.o.bal||=curve(t=>P.balance(t+C0),345,550,60).filter(q=>q[1]<.24),g=p.o.fast||=curve(z=>z,.0,.17,24).map(([z])=>[P.fastest(z)-C0,P.mix(z).nh3]).filter(q=>q[0]>320&&q[0]<550);
-    p.box("hot",530,550,.02,.24,"la-no");p.line("fast",g,"la-da");p.line("bal",b,"la-l2");p.word("balw",478,P.balance(478+C0),"balance","la-q",7,-4);p.word("fw",g[g.length-1][0],g[g.length-1][1],"fastest","la-q",-4,-4,"end");
+    p.box("hot",530,550,.02,.24,"la-no");p.line("fast",g,"la-da");p.line("bal",b,"la-l2");p.word("balw",478,P.balance(478+C0),/*t*/"balance","la-q",7,-4);p.word("fw",g[g.length-1][0],g[g.length-1][1],/*t*/"fastest","la-q",-4,-4,"end");
     const L=S.o.lines;let y=P.LOOP.feed.nh3;for(let i=0;i<3;i++){const l=L[i].map(q=>[q[0]-C0,q[1]]);p.line("k"+i,i?[[L[i-1][40][0]-C0,L[i-1][40][1]],[l[0][0],l[0][1]]]:[[320,y],[l[0][0],y]],"la-co");p.line("b"+i,l,"la-l")}for(let i=0;i<3;i++){const l=L[i];p.dot("h"+i,l[0][0]-C0,l[0][1],8,"la-hd");p.word("n"+i,l[0][0]-C0,l[0][1],String(i+1),"la-hn",0,4,"middle")}}
 };
 // kg of ammonia an hour from kmol made for each kmol of feed

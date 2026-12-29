@@ -7,17 +7,18 @@ import {WORLDS} from "./worlds.js";
 import {split,decodeTurn,encodeTurn,join} from "./code.js";
 import {columns} from "./charts.js";
 import {sig,mt,pct} from "./fmt.js";
+import {listing} from "./join.js";
 import {best} from "./worldpage.js";
 const {A,N,TECH}=E,year=t=>1850+10*t,MOST=4,low=s=>s.replace(/^(?!Power-|CO)./,c=>c.toLowerCase());
 const story=text=>{const x=split(text),gas=[],pio=[];let s=E.start(x.world);for(const t of x.turns){const P=decodeTurn(s,t,x.version);if(P.pio>=0)pio.push([s.t,P.pio]);s=E.step(s,P);gas.push(s.last.co2.net)}return{s,gas,pio,r:E.result(s),world:x.world}};
 const past=()=>{let s=E.start(0);const T=[];while(s.t<N){const P=L.history(s);T.push(encodeTurn(s,P,true));s=E.step(s,P)}return join(T)};
 // the way that most people live by, and what gives the power
 const main=(s,k)=>{const c={};for(let a=0;a<A;a++)c[s[k][a]]=(c[s[k][a]]||0)+E.PEOPLE[a][N-1];return+Object.entries(c).sort((x,y)=>y[1]-x[1])[0][0]};
-const power=R=>{const l=W.POWER.map(([k,n])=>[n,R.power[k]||0]),all=l.reduce((c,x)=>c+x[1],0)||1;return l.sort((x,y)=>y[1]-x[1]).slice(0,3).filter(x=>x[1]>.02*all).map(([n,x])=>`${low(n)} ${pct(x/all)}`).join(", ")};
+const power=R=>{const l=W.POWER.map(([k,n])=>[n,R.power[k]||0]),all=l.reduce((c,x)=>c+x[1],0)||1;return listing(l.sort((x,y)=>y[1]-x[1]).slice(0,3).filter(x=>x[1]>.02*all).map(([n,x])=>`${low(n)} ${pct(x/all)}`))};
 const total=(s,k)=>L.total(s,E.KINDS.indexOf(k),N-1);
 const ROWS=[["World",x=>WORLDS[x.world].name],["Warming if the whole world lived so",x=>`<strong>${x.r.deg.toFixed(2)} °C</strong>`],["Living standard, real Danes = 100%",x=>pct(x.r.wel,1)],["Greenhouse gases in the 2040s",x=>mt(x.r.net)+" Mt a year"],["Towns that live as today",x=>`${x.r.cities} of ${A}`],["Years of the stress test that hold",x=>x.holds===undefined?"not tested":`${x.holds} of 256`],
   ["Power in the 2040s",x=>power(x.s.last)],["Homes",x=>low(W.HEAT[main(x.s,"h")])],["Walls",x=>low(W.INSUL[main(x.s,"i")])],["Work",x=>low(W.WORK[main(x.s,"w")])],["Travel",x=>low(W.TRAVEL[main(x.s,"r")])],["Farms",x=>low(W.FARM[main(x.s,"f")])],
-  ["E-fuel and green ammonia",x=>sig((x.s.last.fuel.efuel||0)+(x.s.last.fuel.ammonia||0),2)+" TWh a year"],["CO₂ into the ground",x=>mt(Math.max(0,-x.s.last.co2.stored||0))+" Mt a year"],["New forest",x=>sig(total(x.s,"forest"),2)+" km²"],["Pioneers",x=>x.pio.length?x.pio.slice(0,5).map(([t,i])=>`${low(W.TECHS[TECH[i][0]])} (${year(t)}s)`).join(", ")+(x.pio.length>5?` and ${x.pio.length-5} more`:""):"none"]];
+  ["E-fuel and green ammonia",x=>sig((x.s.last.fuel.efuel||0)+(x.s.last.fuel.ammonia||0),2)+" TWh a year"],["CO₂ into the ground",x=>mt(Math.max(0,-x.s.last.co2.stored||0))+" Mt a year"],["New forest",x=>sig(total(x.s,"forest"),2)+" km²"],["Pioneers",x=>x.pio.length?listing(x.pio.slice(0,5).map(([t,i])=>`${low(W.TECHS[TECH[i][0]])} (${year(t)}s)`))+(x.pio.length>5?` and ${x.pio.length-5} more`:""):/*t*/"none"]];
 export async function board(el,now){
   const own=Store.mine(),list=own.map((x,i)=>({id:"g"+i,name:`Game ${own.length-i}`,g:x.g,deg:x.deg,holds:x.holds,at:x.at}));let refs=null;try{refs=await best()}catch(e){}
   if(refs)list.push({id:"best",name:"Best game of the computer players",g:refs[0].g,deg:refs[0].deg,holds:refs[0].holds});list.push({id:"real",name:"The real Denmark",g:null,deg:refs?refs[0].real:undefined,holds:refs?refs[0].realHolds:undefined});

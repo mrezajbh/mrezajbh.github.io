@@ -1891,7 +1891,7 @@ ol.b-src{margin:0;padding-right:20px;font-size:15px;color:var(--mute);max-width:
 /* a chart draws in from the left when it first comes into view (site.js marks its box with dw, then on, and takes both off afterwards).
    A mask and not a clip: a mask only hides, so a click or the pointer reaches every part of the chart from the first moment */
 @media screen and (prefers-reduced-motion:no-preference){
- .dw>svg,.dw .b-svg{-webkit-mask:linear-gradient(-90deg,#000 calc(100% - 48px),transparent) 100% 0/0 100% no-repeat;mask:linear-gradient(-90deg,#000 calc(100% - 48px),transparent) 100% 0/0 100% no-repeat}
+ .dw>svg,.dw .b-svg{-webkit-mask:linear-gradient(90deg,#000 calc(100% - 48px),transparent) 0 0/0 100% no-repeat;mask:linear-gradient(90deg,#000 calc(100% - 48px),transparent) 0 0/0 100% no-repeat}
  .dw.on>svg,.dw.on .b-svg{-webkit-mask-size:calc(100% + 48px) 100%;mask-size:calc(100% + 48px) 100%;transition:-webkit-mask-size 1.15s var(--e-soft),mask-size 1.15s var(--e-soft)}
 }
 

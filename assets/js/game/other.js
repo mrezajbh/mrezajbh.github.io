@@ -2,15 +2,17 @@
 import {WID} from "./worlds.js";
 // f(old text) gives the new text; a letter with a new question or new choices names them
 const with0=(a,b)=>x=>x.replace(a,b),first=a=>x=>a+" "+x;
+// the opening of letter 13 when nothing else has happened (story.js writes it; the worlds below ask for it by this name, not by its words)
+export const SUNDAYS="Father has closed the filling station on Sundays, for old times' sake.";
 export const OTHER={
  [WID.cheap]:{
   12:{text:()=>"My name is Lone and I am ten. On Sundays the whole country drives out to the sea, and in the evening it drives home again. Father has two more pumps now. Mother says that almost all our energy is oil from far away, and that one day somebody could close the tap. She says it at every dinner, and nobody has closed it yet. I am the only one in our street who rides a bicycle to school. I ring my bell so that the cars know that I am there.",
    open:()=>"At home it is warm, and nobody asks what it costs.",ask:"Oil is cheap. Do we change something all the same?"},
-  13:{open:(s,old)=>old.startsWith("Father has closed")?"Father has opened a second filling station, and he is planning a third.":old},
+  13:{open:(s,old)=>old===SUNDAYS?"Father has opened a second filling station, and he is planning a third.":old},
   15:{text:first("Oil is as cheap as it was when I was a child.")},
   17:{text:first("Oil is cheap, and people ask me what my bottle is good for.")}},
  [WID.dear]:{
-  13:{open:(s,old)=>old.startsWith("Father has closed")?"Father opens the filling station on three days a week. More is not worth his time.":old},
+  13:{open:(s,old)=>old===SUNDAYS?"Father opens the filling station on three days a week. More is not worth his time.":old},
   14:{text:first("Oil is still as dear as when I was ten, and we have stopped waiting for it to change.")},
   16:{text:with0("Six of ten hectares of Denmark are fields like mine.","Diesel is so dear that I count the metres I plough.")}},
  [WID.fast]:{

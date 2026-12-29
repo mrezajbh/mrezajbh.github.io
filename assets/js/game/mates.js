@@ -4,17 +4,19 @@ import {steps,apply} from "./agents.js";
 import {think,forget} from "./think.js";
 import {phrase} from "./dock.js";
 import {ic} from "./icons.js";
-import {esc,amount,plus,mt,eur,sum} from "./fmt.js";
+import {esc,amount,plus,mt,eur,sum,ofKind} from "./fmt.js";
+import {listing} from "./join.js";
 import * as E from "./engine.js";
 import {face,speaker,speak} from "./cast.js";
 import * as W from "./names.js";
 import {g,A,ALL,AREA,KINDS,copyP,halts} from "./state.js";
 export const NAME={treasurer:"Treasurer",engineer:"Engineer",forester:"Forester",foreman:"Foreman"};
-const rest=ms=>new Promise(r=>setTimeout(r,ms)),towns=l=>l.length===A?"in all towns":l.length>3?`in ${l.length} towns`:"in "+l.map(a=>AREA[a]).join(", ").replace(/, ([^,]*)$/," and $1");
+const rest=ms=>new Promise(r=>setTimeout(r,ms)),towns=l=>l.length===A?"in all towns":l.length>3?`in ${l.length} towns`:`in ${listing(l.map(a=>AREA[a]),"and")}`;
+const LOOKS={treasurer:"The treasurer looks at your map.",engineer:"The engineer looks at your map.",forester:"The forester looks at your map."};
 // a step of an agent in words
 export function told(x,t=g.S.t){
   const p=B.parse(x.id);if(p.k==="pio")return B.nameOf(p);if(p.k==="link")return`${x.links.length} cables between towns`;const n=B.nameOf(p),low=n.replace(/^(?!Power-|CO)./,c=>c.toLowerCase());
-  if(p.k!=="n")return`${n} ${towns(x.areas)}`;const gw=sum(x.areas.map((a,i)=>(x.shut?-x.shut[i]:x.n[i])*E.unitOf(p.v,a,t))),q=amount(p.v,gw);return`${x.shut?"Close ":""}${/ of /.test(q)?`${low}, ${q}`:`${q} of ${low}`} ${towns(x.areas)}`;
+  if(p.k!=="n")return`${n} ${towns(x.areas)}`;const gw=sum(x.areas.map((a,i)=>(x.shut?-x.shut[i]:x.n[i])*E.unitOf(p.v,a,t))),q=amount(p.v,gw),of=ofKind(p.v),w=towns(x.areas);return x.shut?of?`Close ${low}, ${q} ${w}`:`Close ${q} of ${low} ${w}`:of?`${low}, ${q} ${w}`:`${q} of ${low} ${w}`;
 }
 export function createMates(o){                                         // o: dock, stage, change, draw, say, calm, small, app, council (asks for the plans of the three), on (is the plan open?), panel
   const{dock,stage}=o;let n=0,skip=false,later=0;
@@ -27,7 +29,7 @@ export function createMates(o){                                         // o: do
   }
   // ---------- one move
   async function move(who){
-    if(!o.on()||o.busy())return;const my=++n;dock.disarm();if(o.small())o.lift("peek");talk(who,NAME[who],"looks at your map.","","",0,"think");o.say(`The ${NAME[who].toLowerCase()} looks at your map.`);
+    if(!o.on()||o.busy())return;const my=++n;dock.disarm();if(o.small())o.lift("peek");talk(who,NAME[who],"looks at your map.","","",0,"think");o.say(LOOKS[who]);
     const Q=await o.council(who);if(my!==n||!o.on())return;const x=await think("move",{s:g.S,P:g.P,Q,who});if(my!==n||!o.on())return;skip=false;
     if(!x){const all=B.count(g.P);talk(who,NAME[who],all?"I would change nothing more. Play the decade.":"I would leave everything as it is.","","",5000);o.say("No change.");return}
     o.busy(1);talk(who,NAME[who],esc(told(x))+(x.pio!==undefined&&B.parse(x.id).k!=="pio"?", with its pioneer":"")+".");const was=await carry(who,x,620,()=>{o.busy(0);o.change(P=>apply(P,x))});o.busy(0);
@@ -49,7 +51,7 @@ export function createMates(o){                                         // o: do
     const from=[],to=[];c.forEach((x,a)=>{for(let i=old[a];i<x;i++)to.push(a);for(let i=x;i<old[a];i++)from.push(a)});o.busy(1);
     for(const[i,a]of to.entries()){if(i>5||my!==n||o.calm()||stage.flat||auto&&auto.quick)break;const[x0,y0]=stage.town(from[i]);await dock.fly(B.CREWS,a,x0,y0,340);stage.letGo(a,"")}
     o.busy(0);if(my!==n||!o.on())return;const was=g.last;o.change(P=>{P.crew=c.slice();if(c.every(x=>x===1))delete P.crew});for(const a of new Set(to))stage.pop(a,`+${c[a]-old[a]} crew${c[a]-old[a]>1?"s":""}`);const fx=dock.change(was);
-    talk("foreman",NAME.foreman,`${to.length} crew${to.length>1?"s go":" goes"} to ${[...new Set(to)].map(a=>AREA[a]).join(", ").replace(/, ([^,]*)$/," and $1")}.`,fx,auto?"":`<button type="button" class="g-b" data-do="undo" data-f="fundo">${ic("undo",17)}Undo</button>`,auto?0:8000,"glad");o.say(`${to.length} crews sent. ${fx}`);
+    talk("foreman",NAME.foreman,`${to.length} crew${to.length>1?"s go":" goes"} to ${listing([...new Set(to)].map(a=>AREA[a]),"and")}.`,fx,auto?"":`<button type="button" class="g-b" data-do="undo" data-f="fundo">${ic("undo",17)}Undo</button>`,auto?0:8000,"glad");o.say(`${to.length} crews sent. ${fx}`);
   }
   // ---------- the mayors: asked again a moment after every change
   function wishes(){clearTimeout(later);later=setTimeout(async()=>{if(!o.on()||o.busy())return;const P=g.P,l=await think("wish",{s:g.S,P});if(g.P!==P||!o.on())return;g.wish=l.map(x=>{const p=B.parse(x.id),R=E.step(g.S,B.put(copyP(P),p,x.a)).last;return{...x,text:phrase(p,x.a,1),dc:R.co2.net-g.last.co2.net,dm:R.ask-g.last.ask}});o.heard()},700)}

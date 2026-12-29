@@ -2,6 +2,7 @@
 import * as P from "./physics.js";
 import {ROUNDS,WEEKBEST,HABER,made} from "./bench.js";
 import {MORE} from "./words2.js";
+import {listing} from "../join.js";
 const f=(x,n=1)=>x.toFixed(n),pc=(x,n=0)=>(100*x).toFixed(n),sub=(a,b)=>`<i>${a}</i><sub>${b}</sub>`;
 export const WORDS={...MORE,
 wheel:{
@@ -20,7 +21,7 @@ steam:{
   src:[["Steam: IAPWS-IF97, the formulation for industry","https://pypi.org/project/iapws/"],["Smil, efficiencies of engines from 1700 to 2000","https://visualizingenergy.org/maximum-efficiencies-of-engines-and-turbines-1700-2000"],["Lex, Dampmaskine","https://lex.dk/dampmaskine"]]},
 grid:{
   name:"Fifty beats a second",ask:"Keep the needle between 49 and 51 while the city lives its evening.",go:["Start round one","Start round two","Start round three"],again:"Once more",
-  law:()=>[`<span class="la-fr"><u>2<i>H</i></u><u><i>f</i><sub>0</sub></u></span> · <span class="la-fr"><u>d<i>f</i></u><u>d<i>t</i></u></span> = power made − power used`,`If a tenth of the power is missing, the needle falls by ${ROUNDS.map(r=>`${f(50*.1/(2*r.H))} Hz`).join(", ")} in the first second, in round one, two and three.`],
+  law:()=>[`<span class="la-fr"><u>2<i>H</i></u><u><i>f</i><sub>0</sub></u></span> · <span class="la-fr"><u>d<i>f</i></u><u>d<i>t</i></u></span> = power made − power used`,`If a tenth of the power is missing, the needle falls by ${listing(ROUNDS.map(r=>`${f(50*.1/(2*r.H))} Hz`))} in the first second, in round one, two and three.`],
   why:`The turning machines are a store: they feed the city from their swing until more steam arrives. Thermal power stations can do that for 4 to 5 seconds, water power for 2 to 4. Wind and sun alone have no such swing, so forecasts and fast batteries do the work.`,
   real:"On 23 September 2003, at 12:37, a fault in a substation in Horred in Sweden pulled the grid down. In eastern Denmark about 2.4 million people were without power, some of them for up to seven hours. In the European Union the swing of the machines fell by nearly 20% from 1996 to 2016.",
   mind:"One machine for one city. The steam follows your lever after a third of a second, faster than in a real power station. When the load changes, and by how much, is a choice of the game.",
@@ -42,7 +43,7 @@ cells:{
 haber:{
   name:"Bread from the air",ask:"Three beds of iron, three coolers. Bring as much ammonia out of the reactor as you can.",note:"Write it down",
   law:S=>{const l=S.last||{y:S.o.y,z:S.o.z};return[`N₂ + 3 H₂ ⇌ 2 NH₃ + heat`,`At the end <b>${pc(l.y,1)}%</b> of the gas is ammonia: ${f(made(l.z),0)} kg an hour from ${f(P.LOOP.beds.reduce((a,b)=>a+b)*1000,0)} litres of catalyst. The best possible here is ${pc(HABER.y,2)}%.`]},
-  why:"Heat makes the reaction fast, but it also pushes the balance back to nitrogen and hydrogen. So one starts hot, cools, and starts a little less hot each time. The computer found the best at "+HABER.T.map(t=>f(t-273.15,0)).join(", ")+" °C.",
+  why:"Heat makes the reaction fast, but it also pushes the balance back to nitrogen and hydrogen. So one starts hot, cools, and starts a little less hot each time. The computer found the best at "+listing(HABER.T.map(t=>f(t-273.15,0)))+" °C.",
   real:"Fritz Haber filed his patent on 13 October 1908. The first factory started in Oppau in September 1913 and could make up to 30 tonnes a day. In 2008 about 48% of all people were fed with the help of ammonia from such reactors.",
   mind:"A small reactor of 2018 from the literature, 200 bar, without losses of heat. With its own temperatures this program gives 114 kg an hour, the paper 120.",
   src:[["Cheema and Krewer 2018, RSC Advances 8, 34926 (reactor and its data)","https://pubs.rsc.org/en/content/articlehtml/2018/ra/c8ra06821f"],["Tyrański et al. 2023, Energies 16, 6680 (rate and balance)","https://doi.org/10.3390/en16186680"],["Erisman et al. 2008, Nature Geoscience 1, 636","https://doi.org/10.1038/ngeo325"],["History of the Haber process (Oppau)","https://en.wikipedia.org/wiki/History_of_the_Haber_process"]]}

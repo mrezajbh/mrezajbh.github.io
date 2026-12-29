@@ -3,6 +3,7 @@
 import {G} from "./data.js";
 import {STORMS,field,free} from "./storms.js";
 import {ic} from "./icons.js";
+import {listing} from "./join.js";
 const TOP=22,DMI=["DMI, December 2025","https://www.dmi.dk/fileadmin/NCKF/Rapporter/DMI_Pjece__Fremtidens_Havniveaustigninger_dec25.pdf"],IPCC=["IPCC 2021, chapter 9","https://www.ipcc.ch/report/ar6/wg1/chapter/chapter-9/"];
 const last=(d,a,b)=>({id:"d"+d,b:`+${d} °C`,t:"in 2,000 years",at:a,to:b,x:`If the Earth stays ${d} °C warmer, the oceans rise by ${a} to ${b} metres in 2,000 years.`,s:IPCC});
 export const MARKS=[
@@ -30,11 +31,11 @@ export function openSea(o){
   function raise(quick){const m=map();if(!m)return;const cells=storm&&storm.cells;m.rise.to(level,{at:storm?1:0,cells:cells||undefined,quick:quick||2.6}).catch(()=>o.say&&o.say("The picture of the sea did not arrive."))}
   function words(){
     const most=storm&&Math.max(...storm.at.map(x=>x[3]));
-    $("h2 b").textContent=storm?`${storm.y}`:level<.005?"The sea of today":high(level);$("h2 .w").textContent=storm?`storm flood, up to ${(most+level).toFixed(1)} m${level>=.05?` on a sea ${high(level)} higher`:""}`:level<.005?"":"higher";
+    $("h2 b").textContent=storm?`${storm.y}`:level<.005?"The sea of today":high(level);$("h2 .w").textContent=storm?`storm flood, up to ${(most+level).toFixed(1)} m${level>=.05?` on a sea ${high(level)} higher`:""}`:level<.005?"":/*t*/"higher";
     const m=MARKS.find(x=>x.id===mark);slide.value=toSlide(level);slide.setAttribute("aria-valuetext",`${high(level)} higher`);const i=$(".er-lv i");i.hidden=!m||m.to<=m.at;if(m){i.style.left=`calc(13px + (100% - 26px)*${toSlide(m.at)/100})`;i.style.width=`calc((100% - 26px)*${(toSlide(m.to)-toSlide(m.at))/100})`}
     if(T){const km=wet(T,level),all=T.area.reduce((a,b)=>a+b,0),W=T.area.map((k,a)=>[a,wet(T,level,a)/k]).sort((a,b)=>b[1]-a[1]);
-      $(".er-km").innerHTML=storm?`<b>${storm.day}:</b> ${storm.x}${level<.05?" What if the sea were higher already? Slide it up.":""}`:km<1?"Slide the sea up, or choose a mark.":`<b>${num(km)} km²</b> of Denmark lie under water, <b>${km/all<.095?(100*km/all).toFixed(1):Math.round(100*km/all)}%</b> of the land, most of it around ${W.slice(0,2).map(([a])=>G.areas[a].name).join(" and ")}.`}
-    $(".er-src").innerHTML=storm?`Measured heights, drawn between the places. Without dikes: this is the land that they protect. ${storm.s.map(A).join(", ")}`:`${m?`${m.x} ${A(m.s)}. `:""}Illustration: heights of today, no dikes, Denmark only.`;
+      $(".er-km").innerHTML=storm?`<b>${storm.day}:</b> ${storm.x}${level<.05?" What if the sea were higher already? Slide it up.":""}`:km<1?"Slide the sea up, or choose a mark.":`<b>${num(km)} km²</b> of Denmark lie under water, <b>${km/all<.095?(100*km/all).toFixed(1):Math.round(100*km/all)}%</b> of the land, most of it around ${listing(W.slice(0,2).map(([a])=>G.areas[a].name),"&")}.`}
+    $(".er-src").innerHTML=storm?`Measured heights, drawn between the places. Without dikes: this is the land that they protect. ${listing(storm.s.map(A))}`:`${m?`${m.x} ${A(m.s)}. `:""}Illustration: heights of today, no dikes, Denmark only.`;
     $(".er-pl").hidden=!storm||!["1872","2023"].includes(storm.id)||!o.play;
     for(const b of e.querySelectorAll(".er-mk button"))b.setAttribute("aria-pressed",b.dataset.s?!!storm&&b.dataset.s===storm.id:!storm&&b.dataset.m===mark);
     tags.innerHTML=storm?storm.at.map(([n,,,m])=>`<span><b>${(m+level).toFixed(1)} m</b>${n}</span>`).join(""):"";size=null;
@@ -58,5 +59,5 @@ export function openSea(o){
   // while the coast is defended (flood.js) this panel is out of sight
   function hide(x){if(gone)return;e.hidden=tags.hidden=x;if(x){cancelAnimationFrame(frame);return}o.pad(free(app,e));o.see(storm&&storm.see);words();raise(1.5);frame=requestAnimationFrame(follow);$("h2").focus({preventScroll:true})}
   const grow=new ResizeObserver(()=>e.hidden||o.pad(free(app,e)));grow.observe(e);words();table().then(t=>{T=t;if(!gone)words()},()=>{});frame=requestAnimationFrame(follow);
-  return{el:e,back,hide,pad:()=>o.pad(free(app,e)),first(){choose(e.querySelector(`[data-m="${own?own.id:"2100"}"]`));const b=e.querySelector(".er-mk [aria-pressed=true]"),k=$(".er-mk");if(b)k.scrollLeft=Math.max(0,b.offsetLeft-k.clientWidth/2+b.offsetWidth/2);$("h2").focus({preventScroll:true})},get storm(){return storm},get level(){return level}};
+  return{el:e,back,hide,pad:()=>o.pad(free(app,e)),first(){choose(e.querySelector(`[data-m="${own?own.id:"2100"}"]`));const b=e.querySelector(".er-mk [aria-pressed=true]"),k=$(".er-mk");if(b){const v=b.offsetLeft-k.clientWidth/2+b.offsetWidth/2;k.scrollLeft=getComputedStyle(k).direction==="rtl"?Math.min(0,v):Math.max(0,v)}$("h2").focus({preventScroll:true})},get storm(){return storm},get level(){return level}};
 }

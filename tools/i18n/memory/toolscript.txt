@@ -2230,7 +2230,7 @@ ar: السعة الحرارية مقسومة على معامل انتقال ال
 
 en: below 0.001
 da: under 0.001
-ar: أقل من 0.001
+ar: أقل من ‎⁨0.001⁩
 
 en: Temperature along the cut through row {0} in °C
 da: Temperatur langs snittet gennem række {0} i °C

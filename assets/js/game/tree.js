@@ -6,6 +6,7 @@ import * as W from "./names.js";
 import * as H from "./how.js";
 import {ic} from "./icons.js";
 import {esc} from "./fmt.js";
+import {listing} from "./join.js";
 import {pic,short} from "./dock.js";
 import {g,N,K,KINDS,TECH,TI,REQ} from "./state.js";
 const year=t=>1850+10*t;
@@ -33,16 +34,16 @@ function wire(a,b,cls){
   if(q.x-p.x<36){const x=Math.min(p.x,q.x)-9,y0=p.y+HIGH/2;return`<path class="${cls}" d="M${p.x} ${y0}H${x+r}Q${x} ${y0} ${x} ${y0+s*r}V${y1-s*r}Q${x} ${y1} ${x+r} ${y1}H${q.x}"/>`}
   const x=p.x+20,y0=down?p.y+HIGH:p.y;return Math.abs(y1-(p.y+HIGH/2))<4?`<path class="${cls}" d="M${p.x+p.w} ${y1}H${q.x}"/>`:`<path class="${cls}" d="M${x} ${y0}V${y1-s*r}Q${x} ${y1} ${x+r} ${y1}H${q.x}"/>`;
 }
-const SAY={mine:"your pioneer of this decade",known:"known",can:"pioneers can have it now",later:"not yet"};
+const SAY={mine:"your pioneer of this decade",known:/*t*/"known",can:"pioneers can have it now",later:"not yet"},TAKE="Take it to the map";
 const node=(i,k)=>{const p=L.at[i],[,a,b]=TECH[i],s=state(i,k);return`<button type="button" class="gt-n ${s}" style="left:${p.x}px;top:${p.y}px;width:${p.w}px;--e:${(b-a)*D}px" data-do="tech" data-v="${i}" data-f="tn${i}" tabindex="${i===sel?0:-1}" aria-pressed="${i===sel}" aria-label="${esc(name(i))}: ${SAY[s]}. For pioneers from the ${year(a)}s, for everyone from the ${year(b)}s">${pic(B.sign(i))}<b>${esc(name(i))}</b>${s==="known"||s==="mine"?ic("check",15):""}</button>`};
 const step=i=>`<button type="button" class="gt-c ${state(i)==="later"||state(i)==="can"?"no":""}" data-do="tech" data-v="${i}" data-f="tc${i}">${known()[i]?ic("check",14):""}${esc(name(i))}</button>`;
 // what stands below the tree: the technology that was chosen
 function detail(i){
   const[id,a,b]=TECH[i],s=state(i),t=now(),k=known(),miss=needs(i).filter(j=>!k[j]),O=opens(i),lead=leads(i),free=p=>k[i]&&plan()&&g.view==="map"&&B.known(p);
   const when=s==="mine"?`Your pioneer of the ${year(t)}s.`:s==="known"?t<b?`Your pioneers brought it. Everybody has it from the ${year(b)}s.`:`Everybody has it since the ${year(b)}s.${g.S.pio[i]?" Here pioneers brought it earlier.":""}`:s==="can"?`Pioneers can have it now, everybody from the ${year(b)}s.`:`Pioneers can have it from the ${year(a)}s, everybody from the ${year(b)}s.`;
-  return`<div class="gt-a"><h3>${esc(name(i))}</h3><p>${when}${miss.length&&s!=="known"&&s!=="later"?` It opens nothing before ${miss.map(j=>esc(name(j).replace(/^(?!CO)./,c=>c.toLowerCase()))).join(" and ")} ${miss.length>1?"are":"is"} there.`:""}</p><div class="r">${plan()&&(s==="can"||s==="mine")?`<button type="button" class="${s==="can"?"btn":"g-b"}" data-do="pioneer" data-v="${i}" data-f="tpio">${s==="can"?`Make it the pioneer of the ${year(t)}s`:"Take it back"}</button>`:""}<button type="button" class="g-b" data-do="how" data-v="${H.TEC[id]}" data-f="thow">How it works</button>${H.TRY[id]?`<button type="button" class="g-b" data-do="lab" data-v="${H.TRY[id]}" data-f="tlab">Do the experiment</button>`:""}</div></div>
+  return`<div class="gt-a"><h3>${esc(name(i))}</h3><p>${when}${miss.length&&s!=="known"&&s!=="later"?(l=>miss.length>1?` It opens nothing before ${l} are there.`:` It opens nothing before ${l} is there.`)(listing(miss.map(j=>esc(name(j).replace(/^(?!CO)./,c=>c.toLowerCase()))),"&")):""}</p><div class="r">${plan()&&(s==="can"||s==="mine")?`<button type="button" class="${s==="can"?"btn":"g-b"}" data-do="pioneer" data-v="${i}" data-f="tpio">${s==="can"?`Make it the pioneer of the ${year(t)}s`:"Take it back"}</button>`:""}<button type="button" class="g-b" data-do="how" data-v="${H.TEC[id]}" data-f="thow">How it works</button>${H.TRY[id]?`<button type="button" class="g-b" data-do="lab" data-v="${H.TRY[id]}" data-f="tlab">Do the experiment</button>`:""}</div></div>
 <div class="gt-l">${needs(i).length?`<p><span class="nd">Its pieces also need</span>${needs(i).map(step).join("")}</p>`:'<p><span class="nd">Its pieces also need</span><i>nothing else</i></p>'}${lead.length?`<p><span class="ld">Needed for</span>${lead.slice(0,lead.length>5?4:5).map(step).join("")}${lead.length>5?`<i>and ${lead.length-4} more</i>`:""}</p>`:""}</div>
-<div class="gt-o"><p>What it opens${O.length>4?`: ${O.length} pieces, among them`:""}</p><div>${O.slice(0,4).map(p=>`<${free(p)?`button type="button" data-do="fetch" data-v="${p.id}" data-f="tf${p.id}" title="Take it to the map"`:"span"} class="gt-p">${pic(p)}<b>${esc(short(p))}</b></${free(p)?"button":"span"}>`).join("")}</div></div>`;
+<div class="gt-o"><p>What it opens${O.length>4?`: ${O.length} pieces, among them`:""}</p><div>${O.slice(0,4).map(p=>`<${free(p)?`button type="button" data-do="fetch" data-v="${p.id}" data-f="tf${p.id}" title="${TAKE}"`:"span"} class="gt-p">${pic(p)}<b>${esc(short(p))}</b></${free(p)?"button":"span"}>`).join("")}</div></div>`;
 }
 export function tree(i=sel){
   const wide=innerWidth<760?innerWidth:Math.min(1320,innerWidth-24)-42;D=Math.max(52,Math.floor((wide-250)/17));L=layout(D,wide);const t=now(),k=known(),P=E.pioneers(g.S,t);sel=i>=0?i:plan()&&g.P.pio>=0?g.P.pio:P.length?P[0]:TI.power;

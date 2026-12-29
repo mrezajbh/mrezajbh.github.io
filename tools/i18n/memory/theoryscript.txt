@@ -239,7 +239,7 @@ da: to mol brint
 ar: مولان من الهيدروجين
 
 en: one mol of nitric oxide
-da: ét mol kvælstofmonoxid
+da: ét mol kvælstofmonooxid
 ar: مول واحد من أكسيد النيتريك
 
 en: Temperature in degrees Celsius
@@ -307,7 +307,7 @@ da: Varme hjælper kun lidt her. Kvælstof og ilt brænder ikke af sig selv.
 ar: الحرارة لا تساعد هنا إلا قليلًا. النيتروجين والأكسجين لا يحترقان من تلقاء نفسيهما.
 
 en: Even at the heat of an arc work is still needed, so only a small part of the air turns into nitric oxide.
-da: Selv ved en lysbues varme er der stadig brug for arbejde, så kun en lille del af luften bliver til kvælstofmonoxid.
+da: Selv ved en lysbues varme er der stadig brug for arbejde, så kun en lille del af luften bliver til kvælstofmonooxid.
 ar: حتى عند حرارة قوس كهربائي يبقى الشغل لازمًا، ولذلك لا يتحول إلا جزء صغير من الهواء إلى أكسيد النيتريك.
 
 en: Fire into work
@@ -479,7 +479,7 @@ da: Gibbs-energi for CO<1>2</1>: 257.2 kJ/mol divideret med 28.01 g/mol = {0} kW
 ar: طاقة Gibbs لـ CO<1>2</1>: 257.2 kJ/mol ÷ 28.01 g/mol = {0} kWh/kg من CO. والباقي يسخّن الغاز، أو يحترق CO عائدًا إلى CO<2>2</2>.
 
 en: Gibbs energy of nitric oxide: 87.6 kJ/mol ÷ 14.007 g/mol = {0} kWh for a kg of nitrogen. The arc heats all of the air, and only a few percent of it burn.
-da: Kvælstofmonoxids Gibbs-energi: 87.6 kJ/mol divideret med 14.007 g/mol = {0} kWh for et kg kvælstof. Lysbuen opvarmer al luften, og kun få procent af den brænder.
+da: Kvælstofmonooxids Gibbs-energi: 87.6 kJ/mol divideret med 14.007 g/mol = {0} kWh for et kg kvælstof. Lysbuen opvarmer al luften, og kun få procent af den brænder.
 ar: طاقة Gibbs لأكسيد النيتريك: 87.6 kJ/mol ÷ 14.007 g/mol = {0} kWh لكل kg من النيتروجين. القوس يسخّن الهواء كله، ولا يحترق منه إلا نسبة مئوية قليلة.
 
 en: the limit

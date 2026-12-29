@@ -50,7 +50,9 @@ export const ends=A=>A.runs.map((r,i)=>r.t[r.t.length-1]-base[i]);
 const RAMP=[[-1,[74,137,190]],[-.4,[139,187,217]],[0,[226,236,240]],[.5,[250,226,176]],[1,[249,190,107]],[1.5,[241,143,62]],[2,[223,92,45]],[3,[172,38,38]],[4,[116,16,36]],[6,[52,6,20]]];
 export function shade(t){const x=Math.max(-1,Math.min(6,t));let i=0;while(i<RAMP.length-2&&x>RAMP[i+1][0])i++;const[a,p]=RAMP[i],[b,r]=RAMP[i+1],k=(x-a)/(b-a);return p.map((v,j)=>Math.round(v+(r[j]-v)*k))}
 const deg=(x,d=1)=>(Math.abs(x)<.5/10**d?0:x).toFixed(d).replace("-","−"),num=(x,d=0)=>(Math.abs(x)<.5/10**d?0:x).toLocaleString("en-US",{maximumFractionDigits:d,minimumFractionDigits:d}).replace("-","−");
-const many=(k,n,all,no)=>k===n?`${all} ${n}`:k?`${k} of ${n}`:`${no} of ${n}`,NS="http://www.w3.org/2000/svg",el=(t,a={},...k)=>{const x=document.createElementNS(NS,t);for(const n in a)x.setAttribute(n,a[n]);x.append(...k);return x};
+// how many of the calculated Earths stay below a limit, as whole sentences
+const stays=(k,n)=>k===n?`All ${n} calculated Earths stay below 1.5 °C in 2100`:k?`${k} of ${n} calculated Earths stay below 1.5 °C in 2100`:`None of ${n} calculated Earths stay below 1.5 °C in 2100`,below2=(k,n)=>k===n?`, all ${n} below 2 °C`:k?`, ${k} of ${n} below 2 °C`:`, none of ${n} below 2 °C`;
+const NS="http://www.w3.org/2000/svg",el=(t,a={},...k)=>{const x=document.createElementNS(NS,t);for(const n in a)x.setAttribute(n,a[n]);x.append(...k);return x};
 const A=(u,t)=>`<a href="${u}" target="_blank" rel="noopener">${t}</a>`;
 // ---------- the window
 const SHOW={t:{n:"Warming",u:"°C",d:1,cap:"Warming of the Earth above 1850 to 1900, °C"},ppm:{n:"CO₂ in the air",u:"ppm",d:0,cap:"CO₂ in the air, parts of a million"},ch4:{n:"Methane in the air",u:"ppb",d:0,cap:"Methane in the air, parts of a billion"}};
@@ -118,9 +120,9 @@ export function begin(root,o){
   // ---------- what comes of it in 2100
   function fate(){
     const Z=ends(AF),n=S.length,t=q3.map((_,j)=>W.t[j][SPAN-1]),t50=W.t[1][TEN-1],cool=Z.filter(x=>x<1.5).length,two=Z.filter(x=>x<2).length,d=t[1]-t50;
-    $('[data-k="co2"]').textContent=`${num(a.co2,Math.abs(a.co2)<9.5?1:0)} billion t a year`;$('[data-k="rest"]').textContent=a.rest?`${Math.round(a.rest*100)}% of the 2040s`:"none";
+    $('[data-k="co2"]').textContent=`${num(a.co2,Math.abs(a.co2)<9.5?1:0)} billion t a year`;$('[data-k="rest"]').textContent=a.rest?`${Math.round(a.rest*100)}% of the 2040s`:/*t*/"none";
     slide.setAttribute("aria-valuetext",`${num(a.co2,1)} billion tonnes a year`);rest.setAttribute("aria-valuetext",`${Math.round(a.rest*100)} percent of the 2040s`);
-    $(".er-end").innerHTML=`<b>${deg(t[1])} °C in 2100</b><span>${d>.05?`${deg(d)} °C more than in 2050.`:d<-.05?`${deg(-d)} °C less than in 2050.`:"As warm as in 2050."} ${many(cool,n,"All","None")} calculated Earths stay below 1.5 °C in 2100${cool<n?`, ${many(two,n,"all","none")} below 2 °C`:""}.${mode==="stop"?" Methane fades from the air within some decades, so the Earth cools a little. The warming by CO₂ stays: the sea takes up heat and CO₂ at about the same pace.":mode==="back"?" Methane fades within some decades, and the CO₂ that is taken out cools the Earth slowly.":""}</span>`;
+    $(".er-end").innerHTML=`<b>${deg(t[1])} °C in 2100</b><span>${d>.05?`${deg(d)} °C more than in 2050.`:d<-.05?`${deg(-d)} °C less than in 2050.`:"As warm as in 2050."} ${stays(cool,n)}${cool<n?below2(two,n):""}.${mode==="stop"?" Methane fades from the air within some decades, so the Earth cools a little. The warming by CO₂ stays: the sea takes up heat and CO₂ at about the same pace.":mode==="back"?" Methane fades within some decades, and the CO₂ that is taken out cools the Earth slowly.":""}</span>`;
     root.querySelectorAll(".er-ch3 button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.er===mode));
     // the seven futures, with this Earth at its place among them
     const F=D.scen.map(x=>({n:FUTURE[x.id][0],w:FUTURE[x.id][1],v:x.end})).concat({me:1,n:cap(word()),w:mode==="on"?"goes on as in the 2040s":mode==="stop"?"stops at once in 2050":mode==="back"?"takes CO₂ back from 2050 on":"as you decide after 2050",v:t}).sort((x,y)=>x.v[1]-y.v[1]),hi=Math.max(5,Math.ceil(Math.max(...F.map(x=>x.v[2])))),lo=Math.min(0,Math.floor(Math.min(...F.map(x=>x.v[0])))),X=v=>100*(v-lo)/(hi-lo);

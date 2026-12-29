@@ -57,7 +57,7 @@ const count=x=>x>=1e6?`${Number((x/1e6).toPrecision(2))} million`:Number(x.toPre
 export const torchX={
   id:"torch",year:2021,stars:[.55,.85,.97],best:B,act:"note",
   start:()=>({p:4.4,r:4.6,m:0,pts:[],top:0,o:torch(4.4,4.6,0),T:3800,t:0}),
-  knobs:[{id:"p",kind:"slide",min:.8,max:6,step:.02,label:"Power of the torch",val:S=>`${f(S.p)} kW`},{id:"r",kind:"slide",min:4,max:7,step:.02,label:"Cooling of the gas",val:S=>`${count(10**S.r)} °C/s`},{id:"m",kind:"slide",min:0,max:1,step:.02,label:"Cold gas blown in",val:S=>S.m?`${f(FLOW*S.m)} L a minute`:"none"}],
+  knobs:[{id:"p",kind:"slide",min:.8,max:6,step:.02,label:"Power of the torch",val:S=>`${f(S.p)} kW`},{id:"r",kind:"slide",min:4,max:7,step:.02,label:"Cooling of the gas",val:S=>`${count(10**S.r)} °C/s`},{id:"m",kind:"slide",min:0,max:1,step:.02,label:"Cold gas blown in",val:S=>S.m?`${f(FLOW*S.m)} L a minute`:/*t*/"none"}],
   step(S,dt){S.t+=dt;const k=[S.p,S.r,S.m].join();if(k!==S.key){S.key=k;S.o=torch(S.p,S.r,S.m);S.fresh1=.5}S.T=toward(S.T,S.o.T,dt,.25);S.mix=toward(S.mix||0,S.m,dt,.2);S.cold=toward(S.cold||0,(S.r-4)/3,dt,.2)},
   ready:()=>"",
   note(S){S.pts.push([S.p,10**S.r,S.m,S.o.share,S.o.eff]);if(S.o.eff/B>=(S.top||0)){S.top=S.o.eff/B;S.last={...S.o,p:S.p,r:S.r,m:S.m}}S.last||={...S.o,p:S.p,r:S.r,m:S.m}},
@@ -68,6 +68,6 @@ export const torchX={
     if(o.T<2700)return"Too cool: most of the gas goes through unchanged. More power.";if(back>.25)return S.m<.3&&S.r<6?"Look at the line on the chart: on the way down the CO burns back to CO₂. Cool faster, or blow cold gas into it.":"The CO still burns back on its way down. Faster!";
     if(S.m<.6)return"Blow cold gas in as well. Loose oxygen atoms then meet fresh CO₂ and take one more CO out of it.";if(S.r<6.6)return"Good. Now cool as fast as you can.";return o.T>3300?"Nearly there. A little less power.":"Nearly there. Try a little more or less power."},
   chart:{x:[0,5200],y:[0,1.02],xt:[0,1000,2000,3000,4000,5000],yt:[0,.25,.5,.75,1],fx:v=>v.toLocaleString("en"),fy:v=>Math.round(100*v)+"%",xl:"Temperature of the gas, °C",yl:"Carbon that has become CO",label:"Share of the carbon that is carbon monoxide over the temperature of the gas. Dashed: the balance when the gas has time. Solid: the way of the gas through the torch.",pad:[20,12,30,40]},
-  draw(p,S){const c=q=>[q[0]-273.15,q[1]],o=S.o,up=CURVE.filter(q=>q[0]<o.T).map(c);p.line("bal",CURVE.map(c),"la-da");p.word("balw",4150,.94,"balance","la-q",0,-6,"middle");p.line("up",[...up,c([o.T,o.core])],"la-hot");
+  draw(p,S){const c=q=>[q[0]-273.15,q[1]],o=S.o,up=CURVE.filter(q=>q[0]<o.T).map(c);p.line("bal",CURVE.map(c),"la-da");p.word("balw",4150,.94,/*t*/"balance","la-q",0,-6,"middle");p.line("up",[...up,c([o.T,o.core])],"la-hot");
     if(S.m>0)p.line("mix",[c([o.T,o.core]),c([o.T1,o.first])],"la-co");else p.drop("mix");p.line("way",[...o.way.map(c),[27,o.share]],"la-l");p.dot("top",o.T-273.15,o.core,5,"la-pt");p.dot("now",27,o.share,5.5,"la-n")}
 };

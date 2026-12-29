@@ -15,8 +15,10 @@ export function createCoach(o){                                         // o: ap
   let at=0,shown=-1,wait=0,tick=0;try{at=+localStorage.getItem(KEY)||0}catch(e){at=END}
   const keep=n=>{at=n;try{localStorage.setItem(KEY,n)}catch(e){}},later=ms=>{let n=0;const go=()=>{if(at>=END)return;if(o.on())show();else if(++n<40)wait=setTimeout(go,1500)};clearTimeout(wait);wait=setTimeout(go,ms)};      // when something is under way he waits a little
   const off=()=>{clearInterval(tick);tick=0;ring.hidden=true};
+  // is the thing really to be seen, or does a box above it (the closed sheet of a phone) cut it away?
+  const uncut=(x,r)=>{let t=r.top,b=r.bottom;for(let p=x.parentElement;p&&p!==o.app;p=p.parentElement)if(getComputedStyle(p).overflowY!=="visible"){const c=p.getBoundingClientRect();t=Math.max(t,c.top);b=Math.min(b,c.bottom)}return b-t>=r.height*.6};
   function point(s){
-    const e=[...o.app.querySelectorAll(s)].find(x=>{const r=x.getBoundingClientRect();return r.width>4&&r.height>4&&r.top>=0&&r.bottom<=innerHeight+4&&getComputedStyle(x).visibility==="visible"});ring.hidden=!e;if(!e)return;
+    const e=[...o.app.querySelectorAll(s)].find(x=>{const r=x.getBoundingClientRect();return r.width>4&&r.height>4&&r.top>=0&&r.bottom<=innerHeight+4&&getComputedStyle(x).visibility==="visible"&&uncut(x,r)});ring.hidden=!e;if(!e)return;
     const r=e.getBoundingClientRect(),a=o.app.getBoundingClientRect(),m=e.matches(".g-cr")?6:4;ring.style.cssText=`left:${Math.round(r.left-a.left-m)}px;top:${Math.round(r.top-a.top-m)}px;width:${Math.round(r.width+2*m)}px;height:${Math.round(r.height+2*m)}px;border-radius:${e.matches(".g-cr")?40:14}px`;
   }
   function show(){

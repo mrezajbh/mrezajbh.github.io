@@ -44,7 +44,7 @@ test("languages: every translated page stands in the map of the site, with the d
 test("languages: every page and file that a translated page names is there", () => {
   const seen = new Set();
   for (const lang of langs) for (const p of of(lang)) {
-    const s = read(lang + "/" + p).replace(/<!--[\s\S]*?-->/g, "");
+    const s = read(lang + "/" + p).replace(/<!--[\s\S]*?-->/g, "").replace(/(<script\b[^>]*>)[\s\S]*?<\/script>/g, "$1");   // not the text of a script in the page: the game page writes its opening picture with one
     for (const m of s.matchAll(/ (?:href|src|srcset|poster|data-full)="([^"]+)"/g)) for (const one of / srcset=/.test(m[0]) ? m[1].split(/,\s+/).map(x => x.trim().split(" ")[0]) : [m[1]]) {
       const u = one.replace(/&amp;/g, "&").split(/[?#]/)[0]; if (!u || /^(?:[a-z]+:|\/\/)/i.test(u)) continue;
       const f = path.posix.normalize(lang + "/" + decodeURI(u)), g = f.endsWith("/") ? f + "index.html" : f; if (seen.has(g)) continue; seen.add(g);
@@ -119,6 +119,20 @@ test("languages: numbers are written as the readers write them", () => {
   assert.equal(isolate("عند (0, 0) و(±26, ±26) mm."), "عند (\u20680, 0\u2069) و\u2066(±26, ±26) mm\u2069.");
   assert.equal(isolate("وآخرون (2019)، الشكل"), "وآخرون (2019)، الشكل");
   assert.equal(isolate("الخطر (90%) ثم"), "الخطر (90%) ثم");
+  // what a script hangs behind a value is a clause of its own, and a text that a script hangs behind a formula begins with "= "
+  assert.equal(isolate("بعد ذلك: {0} °C{1}.<1></1>{2}"), "بعد ذلك: \u2068{0} °C\u2069{1}.<1></1>{2}");
+  assert.equal(isolate("حتى {0} m{1}"), "حتى \u2068{0} m\u2069{1}");
+  assert.equal(isolate(" = <1>{0} kWh</1> في أسبوعك"), " = \u2068<1>{0} kWh</1>\u2069 في أسبوعك");
+  // a tag that opens before a value and closes behind later words stays outside the piece; a name behind such a tag is no value
+  assert.equal(isolate("غازات الدفيئة: <1>{0} Mt في السنة</1>{1}."), "غازات الدفيئة: <1>\u2068{0} Mt\u2069 في السنة</1>{1}.");
+  assert.equal(isolate("الطاقة أخذت <1>{0}</1> من الدخل{1}."), "الطاقة أخذت <1>{0}</1> من الدخل{1}.");
+  assert.equal(isolate("المصدر: <1>Marlin et al. 2018</1>."), "المصدر: <1>Marlin et al. 2018</1>.");
+  // no mark stands inside a word that fits a number
+  assert.equal(isolate("في {0} {1#بلدة واحدة|بلدتين|# بلدات|# بلدة}"), "في {0} {1#بلدة واحدة|بلدتين|# بلدات|# بلدة}");
+  // a unit alone behind a middle dot is its own piece, else the degree sign is drawn behind the letter ("C°")
+  assert.equal(isolate("معدل الاحترار · °C في السنة"), "معدل الاحترار · \u2066°C\u2069 في السنة");
+  // a value with its unit behind a name in Latin letters, a year in brackets and a colon is one piece
+  assert.equal(isolate("تقييم IPCC (2021): 0.45 °C، والمرجَّح 0.27 إلى 0.63 °C"), "تقييم IPCC (2021): \u200f\u20680.45 °C\u2069، والمرجَّح 0.27 إلى \u20680.63 °C\u2069");
   // a value with its unit is the same in every language, but a decade is a text: "2020s" becomes "2020'erne" and "عقد 2020"
   assert.equal(same("30 s"), true); assert.equal(same("30s"), true); assert.equal(same("1.5 kWh/kg"), true);
   assert.equal(same("2020s"), false); assert.equal(same("1850s: 5%"), false);
@@ -142,4 +156,16 @@ test("languages: a formula or a reaction that a page sets as code reads as the c
     en.forEach((k, i) => { const t = M.get(p + "|" + k)?.[lang] ?? M.get(k)?.[lang]; if (t == null) return; n++; if (t !== k) words++; assert.equal(to[i], lang === "da" ? danish(t) : isolate(t), `${lang}/${p}: ${k}`); });
   }
   assert.ok(n > 60 && words > 30, "the pages of the calculators hold such lines");
+});
+
+test("languages: the literature list keeps the titles and the journals of its papers", async () => {
+  // A label of another page can be the name of a journal ("Energy"). A translation of that label in tools/i18n/memory must be bound to its page
+  // or script (a line "in: <file>" above "en:"), so that it does not turn the name of the journal in the list of papers.
+  const marks = s => String(s).replace(/[\u2066-\u2069\u200e\u200f]/g, ""), en = await import("../assets/js/library.js");
+  for (const lang of langs.filter(l => l !== "en" && fs.existsSync(at(l + "/assets/js/library.js")))) {
+    const copy = await import("../" + lang + "/assets/js/library.js"), wrong = [];
+    assert.equal(copy.PAPERS.length, en.PAPERS.length, lang + ": the same papers");
+    en.PAPERS.forEach((p, i) => { for (const k of [1, 3]) if (marks(copy.PAPERS[i][k]) !== p[k]) wrong.push(p[k] + " → " + copy.PAPERS[i][k]); });
+    assert.deepEqual(wrong.slice(0, 5), [], lang + ": titles and journals stay as their publishers write them");
+  }
 });

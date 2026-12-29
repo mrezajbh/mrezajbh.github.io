@@ -11,16 +11,21 @@ import {far} from "./live.js";
 import {short} from "./dock.js";
 import {ic} from "./icons.js";
 import {esc,eur,pct} from "./fmt.js";
+import {listing} from "./join.js";
 import {ALL,AREA,TECH} from "./state.js";
 const ALBUM="game1-album",PATH="assets/img/game/moments/",AVIF=typeof CSS!=="undefined"&&!!CSS.supports&&CSS.supports("background-image",'image-set(url("a.avif") type("image/avif"))');
-const sum=w=>w.reduce((a,b)=>a+b,0),NAME={you:"You",treasurer:"The treasurer",engineer:"The engineer",forester:"The forester"},who=id=>id==="you"?"":id,low=s=>s.replace(/^(?!Power-|CO|Konti|Viking)./,c=>c.toLowerCase());
+const sum=w=>w.reduce((a,b)=>a+b,0),NAME={you:"You",treasurer:"The treasurer",engineer:"The engineer",forester:"The forester"},who=id=>id==="you"?"":id,EN=typeof document==="undefined"||(document.documentElement.lang||"en").slice(0,2)==="en",low=s=>EN?s.replace(/^(?!Power-|CO|Konti|Viking)./,c=>c.toLowerCase()):s;   // a small first letter inside a sentence is an English rule, so only there
+// each of the four with its verb, and whole sentences about the three advisers, so that every language can write them in its own way
+const IS={you:"You are",treasurer:"The treasurer is",engineer:"The engineer is",forester:"The forester is"},GO={you:"You go",treasurer:"The treasurer goes",engineer:"The engineer goes",forester:"The forester goes"},
+  HERE={treasurer:"The treasurer is here: twice as much.",engineer:"The engineer is here: twice as much.",forester:"The forester is here: twice as much."},WITH={treasurer:"With the treasurer it would be twice as much.",engineer:"With the engineer it would be twice as much.",forester:"With the forester it would be twice as much."},
+  MET={treasurer:"I have met the treasurer. Now everything here goes faster.",engineer:"I have met the engineer. Now everything here goes faster.",forester:"I have met the forester. Now everything here goes faster."};
 const SKILL={you:"Where you stand, every work that begins takes one year less.",engineer:"Learns twice as much from a moment. Where the engineer stands, every work that begins takes one year less.",treasurer:"Brings twice the money from a moment. Where the treasurer stands, every work that begins takes one year less.",forester:"Makes twice as many friends in a moment. Where the forester stands, every work that begins takes one year less."};
 const SAY={engineer:"From a moment I learn twice as much. Work that begins where I stand takes one year less.",treasurer:"From a moment I bring twice the money. Work that begins where I stand takes one year less.",forester:"In a moment I make twice as many friends. Work that begins where I stand takes one year less."};     // the same in their own words
 const but=(v,t,cls="g-b")=>`<button type="button" class="${cls}" data-do="lv" data-v="${v}" data-f="lvb${v}">${t}</button>`;
 // the pictures of the moments: one large for the window and the sign, and one sheet of small ones for the album
 const file=(n,x)=>`${PATH}${n}.${x}`,back=n=>AVIF?`image-set(url(${file(n,"avif")}) type('image/avif'),url(${file(n,"webp")}) type('image/webp'))`:`url(${file(n,"webp")})`;
 const photo=m=>`<picture><source type="image/avif" srcset="${file(m.id,"avif")}"><img src="${file(m.id,"webp")}" width="960" height="480" alt="" decoding="async"></picture>`,thumb=(m,cls="")=>`<i class="lv-mp ${cls}" style="background-image:${back(m.id)}" aria-hidden="true"></i>`,tiny=m=>`<i class="lv-mz" style="--x:${m.i%7};--y:${Math.floor(m.i/7)}" aria-hidden="true"></i>`;
-const read=()=>{try{return new Set((localStorage.getItem(ALBUM)||"").split(",").filter(x=>BYID[x]))}catch(e){return new Set}},src=m=>m.s.map(([n,u])=>`<a href="${u}" target="_blank" rel="noopener">${esc(n)}</a>`).join(", ");
+const read=()=>{try{return new Set((localStorage.getItem(ALBUM)||"").split(",").filter(x=>BYID[x]))}catch(e){return new Set}},src=m=>listing(m.s.map(([n,u])=>`<a href="${u}" target="_blank" rel="noopener">${esc(n)}</a>`));
 
 // o: app, stage, street, troupe, dock, dlg, small, calm, say, tell, joy, fill(e, html), L(): the rules while they run, free(): a window may open by itself, win(name), shut(): the window goes,
 //    still(): no moments, fresh(): the bars are filled again at once, aim(who): what an adviser asks for, in words, see(-1): the card of a town goes, road(a, b), did(step)
@@ -47,13 +52,13 @@ export function createParty(o){
   function tick(Y){for(const x of T.tick(Y))arrive(x)}
   function arrive(x){
     o.fresh();dock.fresh();if(follow===x.id){follow="";if(!dlg.open&&!dock.busy&&!dock.armed&&street.deep&&!stage.map.strayed)street.enter(x.a)}
-    troupe.feel(x.id,"glad",2800);say(`${NAME[x.id]} ${x.id==="you"?"are":"is"} in ${AREA[x.a]}.`);
+    troupe.feel(x.id,"glad",2800);say(`${IS[x.id]} in ${AREA[x.a]}.`);
   }
   // why a person cannot go to a town, or nothing
-  const stay=(id,a)=>{const e=T.end(id);return e.a===a?e.y<0?`${NAME[id]} ${id==="you"?"are":"is"} there already.`:`${NAME[id]} ${id==="you"?"are":"is"} on the way there.`:""};
+  const stay=(id,a)=>{const e=T.end(id);return e.a===a?e.y<0?`${IS[id]} there already.`:`${IS[id]} on the way there.`:""};
   function send(id,a){
     const x=T.of(id);if(!x)return false;const from=x.b===undefined?x.a:x.b;if(!T.go(id,a,L().year))return false;follow=id;hush();
-    if(street.deep){street.leave();stage.frame([...new Set([from,a])])}troupe.feel(id,"glad",2000);o.fresh();o.did("call");say(`${NAME[id]} ${id==="you"?"go":"goes"} to ${AREA[a]}, there in ${year(T.end(id).y)}.`);return true;
+    if(street.deep){street.leave();stage.frame([...new Set([from,a])])}troupe.feel(id,"glad",2000);o.fresh();o.did("call");say(`${GO[id]} to ${AREA[a]}, there in ${year(T.end(id).y)}.`);return true;
   }
   function join(w){const x=T.join(w,T.of("you")?.b===undefined?T.of("you").a:T.of("you").b);if(!x)return false;troupe.show(T.list);o.fresh();return true}
   // the faces at the edge: a tap leads to the person, and the face can be dragged to a town
@@ -67,7 +72,7 @@ export function createParty(o){
     const x=T.of(id),Y=L().year;if(!x)return;o.see(-1);hush();dock.disarm();const go=x.b!==undefined,M=on(),mine=!go&&M.find(m=>m.a===x.a);if(mine){open(mine);return}
     if(go){follow=id;if(street.deep){street.leave();stage.frame([x.a,x.b])}}else if(street.deep&&street.at!==x.a)street.enter(x.a);troupe.feel(id,"glad",2600);
     const me=id==="you",call=M.filter(m=>!T.list.some(y=>T.end(y.id).a===m.a)).map(m=>[m,T.when(id,m.a,Y)]).filter(([m,y])=>y<m.y+OPEN).sort((p,q)=>p[1]-q[1])[0];
-    const text=go?`${me?"You are":"I am"} on the way to ${AREA[x.b]}, and there in ${year(x.t1)}.`:call?`${AREA[call[0].a]} calls: ${low(call[0].t)}. ${me?"You":"I"} can be there in ${year(call[1])}.`:me?`You are in ${AREA[x.a]}. Where do you want to go?`:`${o.aim(id)} Where shall I go?`;
+    const text=go?me?`You are on the way to ${AREA[x.b]}, and there in ${year(x.t1)}.`:`I am on the way to ${AREA[x.b]}, and there in ${year(x.t1)}.`:call?me?`${AREA[call[0].a]} calls: ${low(call[0].t)}. You can be there in ${year(call[1])}.`:`${AREA[call[0].a]} calls: ${low(call[0].t)}. I can be there in ${year(call[1])}.`:me?`You are in ${AREA[x.a]}. Where do you want to go?`:`${o.aim(id)} Where shall I go?`;
     dock.words(`${F.speaker(who(id),"glad")}<b>${me?"You":D.NAME[id]}</b><span class="am">${text}</span><span class="fx">${SAY[id]||SKILL[id]}</span><span class="r">${call?but(`send:${id}:${call[0].a}`,`Go to ${esc(AREA[call[0].a])}`,"g-b lv-b1"):""}${but("arm:"+id,call||go?"Another town":"Choose a town",call?"g-b":"g-b lv-b1")}${me?"":but("ask:"+id,"Your advice?","g-lnk")}</span>`,12000);
     if(!me)F.speak(app.querySelector(".g-bub .g-fg"),Math.min(2200,500+28*text.length));say(`${me?"You":D.NAME[id]}: ${text}`);
   }
@@ -101,8 +106,8 @@ export function createParty(o){
       const m=BYID[which],Y=L().year,H=T.here(m.a),open=on().includes(m),was=T.seen[m.id],end=m.y+OPEN-1;
       const head=`<div class="lv-mo"><div class="ph">${photo(m)}<i class="il">Illustration</i>${H.length&&open?`<div class="fs">${H.slice(0,3).map(x=>F.whole(who(x.id),m.people?"calm":"glad")).join("")}</div>`:""}</div><p class="wh"><b>${m.y}</b> ${esc(AREA[m.a])}${m.plan?", a plan of today":""}</p><h2 tabindex="-1" data-f="head">${m.t}</h2><p>${m.x} <span class="sr">${m.s.length>1?"Sources":"Source"}: ${src(m)}</span></p>`;
       if(was||!open)return`${head}<p class="st">${was?`In your album since ${was.y}.`:"This moment has passed."}</p></div>`;
-      if(H.length)return`${head}<div class="lv-mc">${["learn","money","hearts"].filter(w=>w!=="money"||m.deal!==false).map(w=>{const[t,n0,h]=WAY[w],n=T.twice(m,w),name=w==="hearts"&&m.people||n0;return D.act("take:"+w,`${D.tok(t)}<b>${name}</b><span>${gain(w,n)}</span><em class="${n>1?"on":""}">${F.face(h,n>1?"glad":"calm")}×2</em>`,n>1?"two":"",`${name}: ${gain(w,n)}.${n>1?` The ${h} is here: twice as much.`:` With the ${h} it would be twice as much.`}`)}).join("")}</div><p class="g-hint">What happened is real. The advisers, and what your visit brings, are rules of this game.</p></div>`;
-      const go=T.list.map(x=>{const y=T.when(x.id,m.a,Y),to=T.end(x.id).a===m.a,late=y>=m.y+OPEN;return D.act(`send:${x.id}:${m.a}`,`${F.face(who(x.id),to?"glad":late?"sad":"calm")}<span><b>${to?`${NAME[x.id]} ${x.id==="you"?"are":"is"} on the way`:`${NAME[x.id]} ${x.id==="you"?"go":"goes"}`}</b><small>${late?"Too late for this one":`There in ${year(y)}`}</small></span>`,"lv-do","",late||to?" disabled":"")}).join("");
+      if(H.length)return`${head}<div class="lv-mc">${["learn","money","hearts"].filter(w=>w!=="money"||m.deal!==false).map(w=>{const[t,n0,h]=WAY[w],n=T.twice(m,w),name=w==="hearts"&&m.people||n0;return D.act("take:"+w,`${D.tok(t)}<b>${name}</b><span>${gain(w,n)}</span><em class="${n>1?"on":""}">${F.face(h,n>1?"glad":"calm")}×2</em>`,n>1?"two":"",`${name}: ${gain(w,n)}. ${n>1?HERE[h]:WITH[h]}`)}).join("")}</div><p class="g-hint">What happened is real. The advisers, and what your visit brings, are rules of this game.</p></div>`;
+      const go=T.list.map(x=>{const y=T.when(x.id,m.a,Y),to=T.end(x.id).a===m.a,late=y>=m.y+OPEN;return D.act(`send:${x.id}:${m.a}`,`${F.face(who(x.id),to?"glad":late?"sad":"calm")}<span><b>${to?`${IS[x.id]} on the way`:GO[x.id]}</b><small>${late?"Too late for this one":`There in ${year(y)}`}</small></span>`,"lv-do","",late||to?" disabled":"")}).join("");
       return`${head}<h3>Who goes there?</h3><div class="lv-mg">${go}</div><p class="g-hint">The moment waits until ${end}. What happened is real, the visit is a part of this game.</p></div>`;
     },
     album(){
@@ -112,7 +117,7 @@ export function createParty(o){
     },
     hearts(){
       const n=need(L().crews.length),h=T.hearts,full=h>=n,W1=L().crews.filter(c=>c.state==="work").length;
-      return`<div class="lv-hw"><h2 tabindex="-1" data-f="head">${h} of ${n} hearts</h2><p>Every work that is finished makes people thankful. In the town in view their hearts come to you, elsewhere a heart waits at the name of the town: tap it. A first talk with the people of a town brings one too, and so does a visit in a moment.</p><p class="bar"><i class="lv-p"><i style="width:${Math.min(100,100*h/n).toFixed(0)}%"></i></i></p><p>With ${n} hearts the whole country lends a hand: everything that is in work is ready at once.</p>${sum(wait)?D.act("gather",`${D.tok("heart")}<span><b>Gather ${sum(wait)>1?`${sum(wait)} hearts`:"the heart"}</b><small>They wait at the names of the towns</small></span>`,"lv-do"):""}${D.act("hands",`${D.tok("heart")}<span><b>Helping hands</b><small>${full?W1?`${W1} ${W1>1?"works are":"work is"} ready at once`:"Nothing is in work now":`${n-h} more heart${n-h>1?"s":""}`}</small></span>`,"lv-do lv-yes","",full&&W1?"":" disabled")}<p class="g-hint">Hearts and helping hands are rules of this game. The more crews you have, the more hearts it takes.</p></div>`;
+      return`<div class="lv-hw"><h2 tabindex="-1" data-f="head">${h} of ${n} hearts</h2><p>Every work that is finished makes people thankful. In the town in view their hearts come to you, elsewhere a heart waits at the name of the town: tap it. A first talk with the people of a town brings one too, and so does a visit in a moment.</p><p class="bar"><i class="lv-p"><i style="width:${Math.min(100,100*h/n).toFixed(0)}%"></i></i></p><p>With ${n} hearts the whole country lends a hand: everything that is in work is ready at once.</p>${sum(wait)?D.act("gather",`${D.tok("heart")}<span><b>${sum(wait)>1?`Gather ${sum(wait)} hearts`:"Gather the heart"}</b><small>They wait at the names of the towns</small></span>`,"lv-do"):""}${D.act("hands",`${D.tok("heart")}<span><b>Helping hands</b><small>${full?W1?W1>1?`${W1} works are ready at once`:`${W1} work is ready at once`:"Nothing is in work now":`${n-h} more heart${n-h>1?"s":""}`}</small></span>`,"lv-do lv-yes","",full&&W1?"":" disabled")}<p class="g-hint">Hearts and helping hands are rules of this game. The more crews you have, the more hearts it takes.</p></div>`;
     }};
   // ---------- hearts
   const counter=()=>app.querySelector('.lv-tb[data-v="hearts"]');
@@ -132,7 +137,7 @@ export function createParty(o){
   function hands(){
     const l=L();if(!l)return;const n=need(l.crews.length),W1=l.crews.filter(c=>c.state==="work");if(T.hearts<n||!W1.length){o.win("hearts");return}
     const A1=[...new Set(W1.map(c=>c.at))];T.spend(n);if(dlg.open)o.shut();sound.play("hands");quiet=W1.length;l.rush();if(street.at<0||A1.some(a=>a!==street.at)){street.leave();o.whole()}A1.forEach((a,i)=>setTimeout(()=>{if(L())o.joy(a)},calm()?0:300+i*160));
-    tell(`${D.tok("heart","big")}<span><b>The whole country lends a hand.</b> ${W1.length} ${W1.length>1?"works are":"work is"} ready at once.</span>`,4600,"gold");o.fresh();o.did("heart");
+    tell(`${D.tok("heart","big")}<span><b>The whole country lends a hand.</b> ${W1.length>1?`${W1.length} works are ready at once`:`${W1.length} work is ready at once`}.</span>`,4600,"gold");o.fresh();o.did("heart");
   }
   const tools=()=>{const n=need(L().crews.length),h=T.hearts,k=Object.keys(T.seen).length;return`${D.act("hearts",`<i class="lv-ring"></i>${D.tok("heart")}<b>${h}</b><span>Hearts</span>`,"lv-tb lv-hc"+(h>=n&&L().crews.some(c=>c.state==="work")?" call":""),h>=n?"Helping hands: everything in work is ready at once":`Hearts: ${h} of ${n}`)}${D.act("album",`${D.tok("album")}<b>${k}</b><span>Album</span>`,"lv-tb",`Album: ${k} of ${MOMENTS.length} moments, and your team`)}`};
   const ring=box=>box.querySelector(".lv-hc")?.style.setProperty("--p",Math.min(1,T.hearts/need(L().crews.length)).toFixed(3));
@@ -148,7 +153,7 @@ export function createParty(o){
     if(J.some(j=>j.state==="wait"&&j.poor))out.push("The crew would like to begin, but the treasury is empty.");
     if(ours&&!lack)out.push(late>=5?`In other towns people live better. We live as Denmark did in ${year(c)}.`:late<1?`Life is good in ${AREA[a]}.`:"It gets better, year by year.");
     if(R.f<.97)out.push("Energy is too dear for us.");
-    const w=T.list.find(x=>x.id!=="you"&&x.a===a&&x.b===undefined);if(w)out.push(`I have met the ${w.id}. Now everything here goes faster.`);
+    const w=T.list.find(x=>x.id!=="you"&&x.a===a&&x.b===undefined);if(w)out.push(MET[w.id]);
     return out;
   }
   // who drives or cycles speaks first of that

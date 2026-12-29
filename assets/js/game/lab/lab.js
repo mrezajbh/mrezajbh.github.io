@@ -3,6 +3,11 @@
 import * as F from "../cast.js";
 import {star} from "../faces.js";
 import {ic} from "../icons.js";
+import {listing} from "../join.js";
+// read aloud for the picture of a machine that cannot be worked by hand
+const SEE="The machine of this experiment. Drag to look at it from another side.";
+// the machine of each experiment, loaded when its window opens
+const MACHINE={arc:()=>import("./m-arc.js"),cells:()=>import("./m-cells.js"),farm:()=>import("./m-farm.js"),grid:()=>import("./m-grid.js"),haber:()=>import("./m-haber.js"),pile:()=>import("./m-pile.js"),rotor:()=>import("./m-rotor.js"),silent:()=>import("./m-silent.js"),star:()=>import("./m-star.js"),steam:()=>import("./m-steam.js"),sun:()=>import("./m-sun.js"),torch:()=>import("./m-torch.js"),wheel:()=>import("./m-wheel.js")};
 import {sound} from "../sound.js";
 import {X,ORDER,starsOf} from "./bench.js";
 import {WORDS} from "./words.js";
@@ -22,7 +27,7 @@ export const ready=styles;
 // ---------- the shelf
 export function list(){
   const got=read(),n=tally(),first=ORDER.find(i=>!got[i]);
-  return`<div class="la-sh"><h2 tabindex="-1" data-f="head">The laboratory</h2><p>Ten real experiments. Your hands on the machine, the real equations behind it. Measure, find the best, and see what the great names of the past found.</p>
+  return`<div class="la-sh"><h2 tabindex="-1" data-f="head">The laboratory</h2><p>Thirteen real experiments. Your hands on the machine, the real equations behind it. Measure, find the best, and see what the great names of the past found.</p>
 <div class="la-tl">${F.whole("engineer",n?"glad":"calm")}<div><b>${n?`${n} of ${3*ORDER.length} stars`:"Come in, everything is set up!"}</b><span>${n>=3*ORDER.length?"Nothing left to teach you here.":"In the game by the clock, each new star brings your library ahead by a third of a technology."}</span><i class="g-mbr" style="--p:${(n/(3*ORDER.length)).toFixed(3)}"></i></div></div>
 <ol class="la-li">${ORDER.map(i=>`<li><button type="button" class="${got[i]?"got":i===first?"nx":""}" data-do="lab" data-v="${i}" data-f="lab${i}"><picture><source type="image/avif" srcset="${IMG}${i}.avif"><img src="${IMG}${i}.webp" width="640" height="400" alt="" decoding="async" loading="lazy"></picture><span class="yr">${X[i].year}</span><b>${WORDS[i].name}</b><span class="am">${WORDS[i].ask}</span>${row(got[i]||0)}</button></li>`).join("")}</ol>
 <p class="g-hint">The machines are illustrations, the numbers come from the equations and papers named beside each experiment. The stars, and what they bring in the game, are rules of this game. The stars stay in this browser.</p></div>`;
@@ -35,7 +40,7 @@ const RING=2*Math.PI*26;
 export function page(id,o={}){
   const x=X[id],w=WORDS[id],S=x.start(),n=ORDER.indexOf(id);x.step(S,.001);
   return`<div class="la-w" data-x="${id}"><header class="la-h"><button type="button" class="la-bk" data-do="lab" data-v="" aria-label="All thirteen experiments">${ic("research",20)}<span>${n+1}/${ORDER.length}</span></button><h2 tabindex="-1" data-f="head">${w.name}</h2>${row(read()[id]||0)}</header>
-<div class="la-s"><canvas class="la-c" ${x.take?`role="application" tabindex="0" aria-label="${x.take}"`:`role="img" aria-label="The machine of this experiment. Drag to look at it from another side."`}></canvas><div class="la-rd"><div class="la-ri"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="26"/><circle cx="32" cy="32" r="26" class="on" stroke-dasharray="0 ${RING}"/></svg><b></b></div><span class="la-rn">${x.ring}</span><dl></dl></div></div>
+<div class="la-s"><canvas class="la-c" ${x.take?`role="application" tabindex="0" aria-label="${x.take}"`:`role="img" aria-label="${SEE}"`}></canvas><div class="la-rd"><div class="la-ri"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="26"/><circle cx="32" cy="32" r="26" class="on" stroke-dasharray="0 ${RING}"/></svg><b></b></div><span class="la-rn">${x.ring}</span><dl></dl></div></div>
 <div class="la-t">${F.speaker("engineer","calm")}<p aria-live="polite">${w.ask}</p></div>
 <figure class="la-g"><canvas hidden></canvas></figure>
 <div class="la-k">${x.knobs.map(k=>knob(k,S)).join("")}</div>
@@ -43,9 +48,9 @@ export function page(id,o={}){
 <div class="la-f" hidden></div></div>`;
 }
 const cell=(h,r)=>`<table class="la-tb"><thead><tr>${h.map(x=>`<th scope="col">${x}</th>`).join("")}</tr></thead><tbody>${r.map(q=>`<tr>${q.map(x=>`<td>${x}</td>`).join("")}</tr>`).join("")}</tbody></table>`,n1=(x,n=1)=>x.toFixed(n).replace("-","−");
-const TABLE={wheel:S=>[["Water","Rim, m/s","Power, W"],S.pts.map(p=>[["from below","to the middle","from above"][p[2]],n1(p[0],2),n1(p[1],2)])],steam:S=>[["Pressure, bar","Valve open, %","Condenser","Work from heat, %"],S.pts.map(p=>[n1(p[0]),Math.round(100*p[1]),p[2]?"yes":"no",n1(100*p[3])])],rotor:S=>[["Tip over wind","Turn, °","Power, % of the wind"],S.pts.map(p=>[n1(p[0]),n1(p[1]),n1(100*p[2])])],haber:S=>[["Starts of the beds, °C","Ammonia, %"],S.pts.map(p=>[p.slice(0,3).map(t=>Math.round(t)).join(", "),n1(100*p[3],2)])],
+const TABLE={wheel:S=>[["Water","Rim, m/s","Power, W"],S.pts.map(p=>[["from below","to the middle","from above"][p[2]],n1(p[0],2),n1(p[1],2)])],steam:S=>[["Pressure, bar","Valve open, %","Condenser","Work from heat, %"],S.pts.map(p=>[n1(p[0]),Math.round(100*p[1]),p[2]?/*t*/"yes":/*t*/"no",n1(100*p[3])])],rotor:S=>[["Tip over wind","Turn, °","Power, % of the wind"],S.pts.map(p=>[n1(p[0]),n1(p[1]),n1(100*p[2])])],haber:S=>[["Starts of the beds, °C","Ammonia, %"],S.pts.map(p=>[listing(p.slice(0,3).map(t=>Math.round(t))),n1(100*p[3],2)])],
   farm:S=>[["Yield in a year, GWh","Lost in the wakes, %"],S.pts.map(p=>[n1(p[0]),n1(100*p[1])])],torch:S=>[["Power, kW","Cooling, °C a second","Cold gas, L a minute","CO₂ split, %","Power in the CO, %"],S.pts.map(p=>[n1(p[0]),Number(p[1].toPrecision(2)).toLocaleString("en"),n1(10*p[2]),n1(100*p[3]),n1(100*p[4])])],
-  sun:S=>[["Lower layer, eV","Upper layer, eV","Light to power, %"],S.pts.map(p=>[n1(p[0],2),p[1]?n1(p[1],2):"none",n1(100*p[2])])],pile:S=>[["Second","Power, W"],S.log.filter((p,i,a)=>!i||Math.floor(p[0]/5)>Math.floor(a[i-1][0]/5)||i===a.length-1).map(p=>[Math.round(p[0]),Math.round(p[1]).toLocaleString("en")])],
+  sun:S=>[["Lower layer, eV","Upper layer, eV","Light to power, %"],S.pts.map(p=>[n1(p[0],2),p[1]?n1(p[1],2):/*t*/"none",n1(100*p[2])])],pile:S=>[["Second","Power, W"],S.log.filter((p,i,a)=>!i||Math.floor(p[0]/5)>Math.floor(a[i-1][0]/5)||i===a.length-1).map(p=>[Math.round(p[0]),Math.round(p[1]).toLocaleString("en")])],
   arc:S=>[["Air through the flame, L a minute","Through the furnace, L a minute","Cooling, °C a second","In the flame, °C","NO, grams a minute"],S.pts.map(p=>[p[0].toLocaleString("en"),p[1].toLocaleString("en"),(+p[2].toPrecision(2)).toLocaleString("en"),(Math.round(p[3]/50)*50).toLocaleString("en"),Math.round(p[4])])],
   silent:S=>[["Voltage, kV","Gap, mm","Pressure, bar","Field, townsend","Ozone, grams an hour","Ozone, grams from a kWh"],S.pts.map(p=>[n1(p[0],2),n1(p[1],2),n1(p[2],2),Math.round(p[3]),Math.round(p[4]),Math.round(p[5])])]};
 const PRIZES=["","A first star","Two stars","Three stars"];
@@ -123,7 +128,7 @@ export function begin(w,id,o){
   if(calm())S.turn=false;x.step(S,.001);knobs();chart();text(performance.now(),true);hint="";words.textContent=T.ask;hintAt=performance.now()+(x.act==="go"?4200:3600);if(!calm()){const e=q(".la-t .g-fg");if(e)F.speak(e,1800)}
   // without 3D the picture of the shelf stands there
   const flat=()=>{w.classList.add("la-flat");if(x.take&&!plan)import("./plan.js").then(m=>{if(stop||!w.isConnected)return;plan=()=>m.paint(c,S,K);if(plan()){M=m;w.classList.add("la-on")}else flat()});else c.parentElement.style.backgroundImage=`url(${new URL(`${IMG}${id}.webp`,document.baseURI)})`};
-  if(o.plain())flat();else Promise.all([import("./rig.js"),import(`./m-${id}.js`)]).then(([R,m])=>{if(stop||!w.isConnected)return;const r=new R.Rig(c),k=new R.Kit();m.make(k);r.set(k);r.cam={...m.cam};r.box=m.box;rig=r;M=m;st=m.state();w.classList.add("la-on");if(calm())still()}).catch(e=>{console.warn(e);flat()});
+  if(o.plain())flat();else Promise.all([import("./rig.js"),Promise.resolve().then(MACHINE[id])]).then(([R,m])=>{if(stop||!w.isConnected)return;const r=new R.Rig(c),k=new R.Kit();m.make(k);r.set(k);r.cam={...m.cam};r.box=m.box;rig=r;M=m;st=m.state();w.classList.add("la-on");if(calm())still()}).catch(e=>{console.warn(e);flat()});
   go();const me={gone,S,get rig(){return rig},step(n,dt=1/60){for(let i=0;i<n;i++){x.step(S,dt);if(rig)M.run(rig,st,S,dt)}show(0);chart();text(performance.now(),true)},close,halt(){stop=true;cancelAnimationFrame(raf)}};if(globalThis.__labtest)globalThis.__lab=me;return me;
 }
 // the colours of the map in the wind tunnel: one hue, from dark to light

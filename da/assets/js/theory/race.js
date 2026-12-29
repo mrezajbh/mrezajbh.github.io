@@ -25,7 +25,7 @@ const SUM={
   dac:m=>`Mindste arbejde for sortering: R T ln(1/x) med x = ${$D(num(100*AIR,2))}% CO<sub>2</sub> giver 19,4 kJ/mol, eller ${$D(num(m.limit))} kWh for et ton.`,
   pyro:m=>`Methans Gibbs-energi: 50,5 kJ for 2 mol brint, eller ${$D(num(m.limit,1))} kWh/kg. Plasmaet opvarmer hele gassen, og den varme bruges ikke igen.`,
   split:m=>`Gibbs-energi for CO<sub>2</sub>: 257,2 kJ/mol divideret med 28,01 g/mol = ${$D(num(m.limit,2))} kWh/kg CO. Resten varmer gassen, eller CO brænder tilbage til CO<sub>2</sub>.`,
-  arc:m=>`Kvælstofmonoxids Gibbs-energi: 87,6 kJ/mol divideret med 14,⁠007 g/mol = ${$D(num(m.limit,1))} kWh for et kg kvælstof. Lysbuen opvarmer al luften, og kun få procent af den brænder.`};
+  arc:m=>`Kvælstofmonooxids Gibbs-energi: 87,6 kJ/mol divideret med 14,⁠007 g/mol = ${$D(num(m.limit,1))} kWh for et kg kvælstof. Lysbuen opvarmer al luften, og kun få procent af den brænder.`};
 
 // told(year, open machine): the page writes both into its address
 export function race(box,data,{year=2025,machine="",told=()=>{}}={}){

@@ -5,20 +5,21 @@ import {GROUPS,FUTURES,warm} from "./follow.js";
 import {split} from "./code.js";
 import * as W from "./names.js";
 import {sig,pct} from "./fmt.js";
+import {listing,signed} from "./join.js";
 const deg=(x,d=2)=>x.toFixed(d).replace("-","−")+" °C",fine=x=>Math.abs(x)<.0005?"0 °C":Math.abs(x)<.0995?sig(x,2)+" °C":deg(x);
 const tell=(who,g)=>Math.abs(g)<.0005?`${who} changes the warming of the Earth by less than 0.001 °C.`:g>0?`${who} takes ${fine(g)} off the warming of the Earth.`:`${who} adds ${fine(-g)} to the warming of the Earth.`;
 // ---------- who follows
 export function question(el,s,from,whose="your Denmark"){
   const none=warm(s,from,null),world=GROUPS[GROUPS.length-1],R=[{name:"Nobody",share:0,...none},...GROUPS.map(w=>({name:w.name,share:w.real[17]/world.real[17],...warm(s,from,w)}))],dk=R[1],all=R[R.length-1];
   const top=Math.max(4.5,Math.ceil(Math.max(...R.map(r=>r.late))*2)/2),low=Math.min(1,Math.floor(Math.min(...R.map(r=>r.late))*2)/2),at=x=>(100*(x-low)/(top-low)).toFixed(2)+"%",gone=r=>none.late-r.late;
-  const lines=FUTURES.map(f=>`<i style="left:${at(f.deg)}"></i>`).join(""),share=x=>x>=.995?"all":pct(x,x<.01?1:0);
+  const lines=FUTURES.map(f=>`<i style="left:${at(f.deg)}"></i>`).join(""),share=x=>x>=.995?"all of the gases":`${pct(x,x<.01?1:0)} of the gases`;
   el.innerHTML=`<h3>Can Denmark save itself?</h3>
 <p>${from?`Suppose others live like ${whose} from the ${1850+10*from}s on`:`Suppose others had lived like ${whose} since 1850`}. All the rest of the world does what it really did, and it keeps the gases of 2023. How warm is the Earth at the end of the century?</p>
-<table class="g-fol"><caption class="vh">Warming at the end of the century, by who follows</caption><thead><tr><th scope="col">Who follows<small>and gives off today</small></th><td aria-hidden="true"><div class="tr">${FUTURES.map(f=>f.deg>low+.75*(top-low)?`<span class="r" style="right:${(100*(top-f.deg)/(top-low)).toFixed(2)}%"><b>${f.deg.toFixed(1)}</b>${f.name}</span>`:`<span style="left:${at(f.deg)}"><b>${f.deg.toFixed(1)}</b>${f.name}</span>`).join("")}</div></td><th scope="col">Warming</th></tr></thead><tbody>${R.map((r,i)=>`<tr><th scope="row">${r.name}${i?`<small>${share(r.share)} of the gases</small>`:""}</th><td aria-hidden="true"><div class="tr">${lines}${gone(r)>.02?`<u style="left:${at(r.late)};width:${(100*gone(r)/(top-low)).toFixed(2)}%"></u>`:""}<b style="left:${at(r.late)}"${i?"":' class="no"'}></b></div></td><td><strong>${deg(r.late)}</strong>${i?`<small>${Math.abs(gone(r))<.0005?"":gone(r)>0?"−":"+"}${fine(Math.abs(gone(r)))}</small>`:""}</td></tr>`).join("")}</tbody></table>
-<p class="g-hint g-fn">The three lines are futures of the climate panel: ${FUTURES.map(f=>`${f.deg.toFixed(1)} ${f.name}`).join(", ")}.</p>
+<table class="g-fol"><caption class="vh">Warming at the end of the century, by who follows</caption><thead><tr><th scope="col">Who follows<small>and gives off today</small></th><td aria-hidden="true"><div class="tr">${FUTURES.map(f=>f.deg>low+.75*(top-low)?`<span class="r" style="right:${(100*(top-f.deg)/(top-low)).toFixed(2)}%"><b>${f.deg.toFixed(1)}</b>${f.name}</span>`:`<span style="left:${at(f.deg)}"><b>${f.deg.toFixed(1)}</b>${f.name}</span>`).join("")}</div></td><th scope="col">Warming</th></tr></thead><tbody>${R.map((r,i)=>`<tr><th scope="row">${r.name}${i?`<small>${share(r.share)}</small>`:""}</th><td aria-hidden="true"><div class="tr">${lines}${gone(r)>.02?`<u style="left:${at(r.late)};width:${(100*gone(r)/(top-low)).toFixed(2)}%"></u>`:""}<b style="left:${at(r.late)}"${i?"":' class="no"'}></b></div></td><td><strong>${deg(r.late)}</strong>${i?`<small>${signed(Math.abs(gone(r))<.0005?"":gone(r)>0?"−":"+",fine(Math.abs(gone(r))))}</small>`:""}</td></tr>`).join("")}</tbody></table>
+<p class="g-hint g-fn">The three lines are futures of the climate panel: ${listing(FUTURES.map(f=>`${f.deg.toFixed(1)} ${f.name}`))}.</p>
 <p class="g-say"><b>${tell("Alone, Denmark",gone(dk))} ${tell("Everyone together",gone(all))}</b> ${gone(all)>.0005?"Denmark cannot save itself alone. It can go first, and it can tell the others.":"With these choices nobody should follow."}</p>
 <details class="g-tab g-dmi"><summary>What the warming means for Denmark</summary><div><table><caption class="vh">Denmark at the end of the century in three futures</caption><thead><tr><th scope="col">Denmark in 2071 to 2100</th>${FUTURES.map(f=>`<th scope="col">${f.name}, ${deg(f.deg,1)}</th>`).join("")}</tr></thead><tbody>${[
-  ["Warmer than in 1981 to 2010",f=>"+"+deg(f.temp,1)],["Sea at the coast",f=>`+${f.sea[0]} to ${f.sea[1]} cm`],["Storm surges that came once in 20 years",f=>`${f.surge[0]} to ${f.surge[1]} times`],["Cloudbursts",f=>`+${f.burst}%`],["Rain in winter",f=>`+${sig(f.rain,3)}%`],["Days of heatwave a year (were 2)",f=>f.heat]].map(([n,f])=>`<tr><th scope="row">${n}</th>${FUTURES.map(x=>`<td>${f(x)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>
+  ["Warmer than in 1981 to 2010",f=>signed("+",deg(f.temp,1))],["Sea at the coast",f=>`+${f.sea[0]} to ${f.sea[1]} cm`],["Storm surges that came once in 20 years",f=>`${f.surge[0]} to ${f.surge[1]} times`],["Cloudbursts",f=>`+${f.burst}%`],["Rain in winter",f=>`+${sig(f.rain,3)}%`],["Days of heatwave a year (were 2)",f=>f.heat]].map(([n,f])=>`<tr><th scope="row">${n}</th>${FUTURES.map(x=>`<td>${f(x)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>
 <p>The futures are those of the climate panel (<a href="https://www.ipcc.ch/report/ar6/wg1/downloads/report/IPCC_AR6_WGI_SPM.pdf" rel="noopener" target="_blank">IPCC 2021</a>). What they mean for Denmark was computed by the <a href="https://download.dmi.dk/Research_Projects/klimaatlas/v2025a/kommune_reports/DMI_Klimaatlas_v2025a_Denmark-report.pdf" rel="noopener" target="_blank">Danish Meteorological Institute</a>.</p></details>`;
   return{none,rows:R};
 }
@@ -27,7 +28,7 @@ const STEPS=[.005,.01,.03,.1],cls=r=>{const x=1-r.low;let i=0;while(i<4&&x>=STEP
 const gray=i=>i^i>>1,mask=(row,col)=>gray(row)|gray(col)<<4,many=n=>`${n.toLocaleString("en-US")} of ${YEARS}`;
 const missing=r=>r.miss>5e-5?`power of ${sig(r.miss*365,2)} days is missing`:r.low<.995?`${pct(1-r.low,1)} of the ${W.NEED[r.what]} is missing`:"";
 const money=(r,z)=>{const d=r.cost-z.cost;return Math.abs(d)<.5?"":`${d>0?"+":"−"}${sig(Math.abs(d),2)} €`};
-const names=m=>m?EVENTS.filter((_,i)=>m>>i&1).map(e=>e.name.toLowerCase().replace(/^(co)/,"CO")).join(", "):"a normal year";
+const names=m=>m?listing(EVENTS.filter((_,i)=>m>>i&1).map(e=>e.name.toLowerCase().replace(/^(co)/,"CO"))):"a normal year";
 // Every year is computed away from the page. f(m,result) hears each one, end() the last; the answer stops it.
 function compute(text,f,end){
   let on=true;const stop=()=>{on=false;w&&w.terminate()};let w=null;
@@ -54,7 +55,7 @@ export function stress(el,text,o={}){
   function tip(m){
     at=m;if(m<0||!Y[m]){tt.hidden=true;cur.setAttribute("visibility","hidden");return}
     const r=Y[m],[a,b]=cells[m];cur.setAttribute("x",L+b*S);cur.setAttribute("y",T+a*S);cur.setAttribute("visibility","visible");
-    tt.innerHTML=`<b>${m?EVENTS.filter((_,i)=>m>>i&1).map(e=>e.name).join(", "):"A normal year"}</b><span><i class="t${cls(r)}"></i>${r.holds?"Every need is covered":missing(r)}</span>${m?`<small>${money(r,Y[0])||"0 €"} a year for each person</small>`:""}`;tt.hidden=false;
+    tt.innerHTML=`<b>${m?listing(EVENTS.filter((_,i)=>m>>i&1).map(e=>e.name)):"A normal year"}</b><span><i class="t${cls(r)}"></i>${r.holds?"Every need is covered":missing(r)}</span>${m?`<small>${money(r,Y[0])||"0 €"} a year for each person</small>`:""}`;tt.hidden=false;
     const box=svg.getBoundingClientRect(),k=box.width/wide,x=(L+b*S+S/2)*k,y=(T+a*S)*k;tt.style.left=Math.max(0,Math.min(box.width-tt.offsetWidth,x-tt.offsetWidth/2))+"px";tt.style.top=(y-tt.offsetHeight-8<0?y+S*k+8:y-tt.offsetHeight-8)+"px";
   }
   const over=e=>{const x=e.target.closest("rect[data-m]");tip(x?+x.dataset.m:-1)};svg.addEventListener("pointermove",over);svg.addEventListener("pointerdown",over);svg.addEventListener("pointerleave",()=>tip(-1));svg.addEventListener("blur",()=>tip(-1));
@@ -64,7 +65,7 @@ export function stress(el,text,o={}){
   const end=()=>{
     const ok=Y.filter(r=>r.holds).length;EVENTS.forEach((e,i)=>{const c=Y.filter((r,m)=>m>>i&1&&r.holds).length;rows[i].children[2].textContent=`${c} of ${YEARS/2}`});
     const hurts=EVENTS.map((e,i)=>[e,Y.filter((r,m)=>m>>i&1&&!r.holds).length-Y.filter((r,m)=>!(m>>i&1)&&!r.holds).length]).sort((a,b)=>b[1]-a[1]).filter(x=>x[1]>0).slice(0,2).map(x=>x[0].name.toLowerCase());
-    const p=el.querySelector(".g-sts");p.innerHTML=`<b>${many(ok)}</b><span>years hold: every town has the heat, light, work and travel it needs. ${ok===YEARS?"Nothing breaks this plan.":Y[0].holds?`What hurts it most: ${hurts.join(" and ")}.`:"Even in a normal year something is missing."}${o.beside?" "+o.beside:""}</span>`;el.dataset.done=ok;if(o.end)o.end(ok);
+    const p=el.querySelector(".g-sts");p.innerHTML=`<b>${many(ok)}</b><span>years hold: every town has the heat, light, work and travel it needs. ${ok===YEARS?"Nothing breaks this plan.":Y[0].holds?`What hurts it most: ${listing(hurts,"and")}.`:"Even in a normal year something is missing."}${o.beside?" "+o.beside:""}</span>`;el.dataset.done=ok;if(o.end)o.end(ok);
   };
   const old=KEPT.get(text);if(old){old.forEach((r,m)=>got(m,r));end();return()=>{}}
   return compute(text,got,()=>{KEPT.set(text,Y.slice());end()});

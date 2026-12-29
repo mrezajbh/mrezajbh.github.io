@@ -10,10 +10,11 @@ import {parse} from "./pieces.js";
 import {face} from "./cast.js";
 import {ic} from "./icons.js";
 import {amount, esc, eur, mt, pct, sig} from "./fmt.js";
+import {signed as withSign} from "./join.js";
 
 const sum = list => list.reduce((a,b) => a+b, 0);
 const decimals = (x, n) => (+x.toFixed(n)).toLocaleString("en-US", {maximumFractionDigits:n});
-const signed = (x, f) => (x > 0 ? "+" : x < 0 ? "−" : "") + f(Math.abs(x));
+const signed = (x, f) => withSign(x > 0 ? "+" : x < 0 ? "−" : "", f(Math.abs(x)));
 const change = (x, f) => Math.abs(x) < 1e-8 ? "No change" : signed(x, f);
 const gas = v => Math.abs(v) >= .1 ? mt(v) + " Mt" : sig(v*1e6, 2) + " t";
 const people = x => Math.round(x*1e6).toLocaleString("en-US");
@@ -22,9 +23,9 @@ const button = (cmd, cls, label, content, other="") =>
   `<button type="button" class="${cls}" data-do="lv" data-v="${cmd}" data-f="lv${cmd}" aria-label="${esc(label)}" ${other}>${content}</button>`;
 
 const pages = {
-  life: ["Living standard", "Treasurer", "What can people afford after paying for energy? The score compares income left since 1850 with the historical Danish benchmark."],
-  co2: ["Greenhouse gases", "Forester", "Denmark releases gases from fuels, farms and industry. Forests, storage and restored soils can lower the net total."],
-  heat: ["Global warming", "Forester", "How much would Earth warm if everyone emitted as much as a resident of your Denmark? The game measures the change since 1850."]
+  life: ["Living standard", "treasurer", "What can people afford after paying for energy? The score compares income left since 1850 with the historical Danish benchmark."],
+  co2: ["Greenhouse gases", "forester", "Denmark releases gases from fuels, farms and industry. Forests, storage and restored soils can lower the net total."],
+  heat: ["Global warming", "forester", "How much would Earth warm if everyone emitted as much as a resident of your Denmark? The game measures the change since 1850."]
 };
 
 // Orders that would replace another pending decision are not shortcuts.
@@ -226,7 +227,7 @@ function indicators(L,kind,path,{now,all}) {
     kind==="heat" ? signed(s.last.deg/10,v=>v.toFixed(4))+" °C" : mt(s.last.co2.net)+" Mt";
   const metric=kind==="life"?"Income after energy per person each year":kind==="heat"?"Change in global temperature each year":"Net CO₂e each year";
   return `<div class="ia-tabs">${items.map(([k,v,goal,ok])=>
-    button("why:"+k,"ia-tab",pages[k][0]+" "+v+", "+goal,
+    button("why:"+k,"ia-tab",`${pages[k][0]} ${/*v*/v}, ${goal}`,
       `${ic(k,23)}<span>${pages[k][0]}</span><b>${v}</b><small class="${ok?"ia-good":"ia-bad"}">${goal}</small>`,
       k===kind?'aria-current="true"':"")).join("")}</div>
     <div class="ia-rise"><span>${metric}</span><strong>${value(now)}</strong>${ic("next",18)}<strong>${value(all)}</strong>
@@ -237,7 +238,8 @@ function card(L,o,kind) {
   const {a,p,type,name,build,net,cost,heat,living}=o, town=esc(AREA[a]);
   const tip=o.shortage?"May exceed the energy budget":o.hit?"May slow town growth":build>L.money+1e-6?"Waits for funds":"";
   const value=kind==="life"?change(living,v=>sig(v,2)+" pts"):kind==="co2"?change(net,gas):change(heat,v=>sig(v,2)+" °C");
-  const delta=(value==="No change"?"in ":"")+(kind==="life"?"living standard":kind==="co2"?"CO₂e per year":"warming per year");
+  const same=Math.abs(kind==="life"?living:kind==="co2"?net:heat)<1e-8;                 // the same test as in change(), so that no shown text is compared
+  const delta=same?(kind==="life"?"in living standard":kind==="co2"?"in CO₂e per year":"in warming per year"):(kind==="life"?"living standard":kind==="co2"?"CO₂e per year":"warming per year");
   const good=kind==="life"?living>=0:kind==="co2"?net<=0:heat<=0;
   const effect=kind==="life" ? (Math.abs(net)<1e-8 ? "Emissions unchanged" : change(net,gas)+" CO₂e/year") :
     (Math.abs(cost)<1e-8 ? "Cost unchanged" : change(cost,v=>"€"+sig(v,2))+" per person/year");
@@ -268,7 +270,7 @@ export function impact(L,kind,path) {
   const city=cities[0], pop=sum(cities.map(a=>now.last.area[a].people));
   const label=kind==="life" ? "Points measure the change in the current living standard against the Danish benchmark." : "Cost changes include energy, equipment and construction.";
   return `<div class="impact">
-    <div class="ia-head">${face(who.toLowerCase(),"think","","fg-big")}
+    <div class="ia-head">${face(who,"think","","fg-big")}
     <div><h2 tabindex="-1" data-f="head">${title}</h2><p>${description}</p></div></div>
     ${indicators(L,kind,path,view)}
     <div class="ia-grid"><section>

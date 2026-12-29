@@ -11,13 +11,16 @@ const year=t=>1850+10*t,rest=ms=>new Promise(r=>setTimeout(r,ms)),looked=async()
 export function createPilot(o){                                         // o: panel, mates, own (the plan of an agent for this decade), play, land, next, draw, stopped, on (is the plan open?), calm, small, say
   const el=document.createElement("div");let n=0,quick=false;
   el.className="g-pil";el.setAttribute("role","group");el.setAttribute("aria-label","An agent plays");el.hidden=true;o.panel.append(el);
+  // whole sentences for each of the three, so that every language can word them in its own way
+  const PLAYS={treasurer:`<span>The </span>treasurer plays`,engineer:`<span>The </span>engineer plays`,forester:`<span>The </span>forester plays`},
+    ALONE={treasurer:"The treasurer plays on by itself. You can take over at any time.",engineer:"The engineer plays on by itself. You can take over at any time.",forester:"The forester plays on by itself. You can take over at any time."};
   function show(){
     const w=g.auto;el.hidden=!w;o.panel.parentNode.classList.toggle("auto",!!w);if(!w||el.dataset.w===w+quick)return;const f=el.contains(document.activeElement)?document.activeElement.dataset.f:null;el.dataset.w=w+quick;
-    el.innerHTML=`${face(w)}<b><span>The </span>${w} plays</b><button type="button" class="g-b sq" data-do="quick" data-f="quick" aria-pressed="${quick}" aria-label="Faster" title="Faster">${ic("fast",21)}</button><button type="button" class="btn" data-do="halt" data-f="halt">Take over</button>`;if(f)el.querySelector(`[data-f="${f}"]`)?.focus({preventScroll:true});
+    el.innerHTML=`${face(w)}<b>${PLAYS[w]}</b><button type="button" class="g-b sq" data-do="quick" data-f="quick" aria-pressed="${quick}" aria-label="Faster" title="Faster">${ic("fast",21)}</button><button type="button" class="btn" data-do="halt" data-f="halt">Take over</button>`;if(f)el.querySelector(`[data-f="${f}"]`)?.focus({preventScroll:true});
   }
   // from the page that is open: a plan of the player for this decade makes room, and "Undo" brings it back
   function go(who){
-    g.auto=who;show();o.say(`The ${who} plays on by itself. You can take over at any time.`);if(g.phase!=="plan"){o.next();return}
+    g.auto=who;show();o.say(ALONE[who]);if(g.phase!=="plan"){o.next();return}
     if(count(g.P))g.undo.push([copyP(g.P),g.helped]);g.P=E.plan(g.S);calc();o.draw(.3);turn();
   }
   async function turn(){                                                // the plan of a decade is open

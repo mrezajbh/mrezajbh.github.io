@@ -117,7 +117,7 @@ export function isolate(s) {
   // a label that ends with a Latin name and a colon ("معيار ccs-98: "): what follows it in the page would be drawn as the end of the Latin words. A mark after the colon sets it free
   return (out + s.slice(at)).replace(/([،؛])(?= ?(?:<\d+>)*[\dA-Za-zΑ-ω{\u2068])/g, "$1" + RLM).replace(/:((?:<\/\d+>)*\s*)$/, (m, e) => last === "l" ? ":" + RLM + e : m);
   function lead(run) {                                           // after Arabic words, a unit or a name that begins with a bracket or a sign is turned round by the browser: "(°C)" reads "(C°)", "[EpIm]Br" reads "Br[EpIm]". It becomes one piece from left to right
-    const g = last !== "l" && /^((?:[\s.,:;!?]|<\d+>)*)(?:([(\[])([^()\[\]<>]*)([)\]])([\p{L}\d]*)|(°[CFK])(?![\p{L}\d]))/u.exec(run); if (!g) return parts(run);
+    const g = last !== "l" && /^((?:[\s.,:;!?·]|<\d+>)*)(?:([(\[])([^()\[\]<>]*)([)\]])([\p{L}\d]*)|(°[CFK])(?![\p{L}\d]))/u.exec(run); if (!g) return parts(run);
     const piece = g[6] || ((g[2] === "(") === (g[4] === ")") && (g[5] || /^[^\p{L}\d\s]/u.test(g[3])) && /[A-Za-zΑ-ω]/.test(g[3] + g[5]) ? g[2] + g[3] + g[4] + g[5] : "");
     if (!piece) return parts(run);
     const rest = run.slice(g[0].length); return g[1] + LRI + piece + PDI + (rest ? parts(rest) : "");
@@ -136,10 +136,16 @@ export function isolate(s) {
       if (close > 0 && even(body)) return br[1] + LRI + body + PDI + tail;                                                           // "(±26, ±26) mm", "(2023) 842 EUR": one piece from left to right
     }
     let head = new RegExp(`^(?:\\s|\\((?=[^)]*$)|<\\d+>(?=\\s))*`).exec(x)[0], t = x.slice(head.length), rest = "";
-    const op = last && /^[−+–—×=\/-] /.exec(t); if (op) { head += op[0]; t = t.slice(2); }                       // a sign between two values, not the sign of a number
+    const op = (last ? /^[−+–—×=\/-] / : /^= /).exec(t); if (op) { head += op[0]; t = t.slice(2); }                       // a sign between two values, not the sign of a number (a text that a script hangs behind a formula begins with "= ")
     if (!new RegExp(`^(?:<\\d+>)*(?:${SIGN} ?)?[€$£]?(?:[\\d½¼¾]|\\{\\d+\\})`).test(t) || TAG.test(t) && /^(?:<\d+>)*$/.test(t)) return x;   // "€40" is one piece too: after Arabic words the browser would put the sign behind the number
+    // what a script puts in directly behind a unit, a closing tag or a full stop ("{0} °C{1}.", "{0} m{1}") is a clause of its own (" in this world"),
+    // not a part of the value: the piece ends before it, else the clause would be drawn on the wrong side of the value
+    const cl = /(?<=[\p{L}°%٪²³⁰-⁹₀-₉](?:<\/\d+>)*|<\/\d+>|[.,،])\{\d+\}/u.exec(t); if (cl && cl.index > 0) { rest = t.slice(cl.index); t = t.slice(0, cl.index); }
+    { const pf = /\{\d+#$/.exec(t); if (pf) { rest = pf[0] + rest; t = t.slice(0, -pf[0].length); } }   // the opening of a word that fits a number ("{1#one|two|…}") is not a value: no mark may stand inside it
     const open = () => (t.match(/<\d+>/g) || []).length - (t.match(/<\/\d+>/g) || []).length, more = c => (t.match(/\(/g) || []).length < (t.match(/\)/g) || []).length;
     for (let q; (q = /[\s.,:·…]$|\s[−+–—×=\/→←↑↓-]$/.exec(t)) || open() < 0 && (q = /<\/\d+>$/.exec(t)) || open() > 0 && (q = /<\d+>$/.exec(t)) || more() && (q = /\)$/.exec(t));) { rest = q[0] + rest; t = t.slice(0, -q[0].length); }
+    // a tag that opens before the value and closes behind later words ("<1>{0} Mt في السنة</1>") stays outside the piece: the value and its unit are still one piece
+    { const n = open(), lt = n > 0 && new RegExp(`^(?:<\\d+>){${n}}`).exec(t); if (lt && /^(?:<\d+>)*(?:[−+±≈~-] ?)?[€$£]?(?:[\d½¼¾]|\{\d+\})/.test(t.slice(lt[0].length))) { head += lt[0]; t = t.slice(lt[0].length); } }
     // a bracket that opens here and closes in a later part ("160 MW (Wind Energy, The Facts)"): the value before it is the piece, the remark stays outside
     if (last !== "l" && (open() > 0 || (t.match(/\(/g) || []).length > (t.match(/\)/g) || []).length)) { const i = t.lastIndexOf(" ("); if (i > 0) { rest = t.slice(i) + rest; t = t.slice(0, i); } }
     if (last === "l" || !t || open() || /^(?:\d[\d.,]*|[½¼¾]|\{\d+\})[%٪]?$/.test(t.replace(/<\/?\d+\/?>/g, ""))) return x;

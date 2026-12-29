@@ -7,6 +7,7 @@ import {NEWS} from "./news.js";
 import {ic} from "./icons.js";
 import {star} from "./faces.js";
 import {esc,mt,sig} from "./fmt.js";
+import {listing} from "./join.js";
 import {AREA} from "./state.js";
 import {held} from "./storms.js";
 import {WORLDS} from "./worlds.js";
@@ -15,9 +16,9 @@ export const read=()=>{try{const x=JSON.parse(localStorage.getItem(KEY)||"{}");r
 export const tally=()=>Object.values(read()).reduce((a,b)=>a+b,0);
 // the best result of a mission stays. Gives what the player is called before and after it
 export function keep(id,n){const x=read(),was=tally();if(n>(x[id]||0)){x[id]=n;try{localStorage.setItem(KEY,JSON.stringify(x))}catch(e){}}return{was:Q.rank(was),now:Q.rank(tally()),stars:tally()}}
-export const NOW=x=>x.who==="mayor"?[x.home,x.from]:x.who,giver=x=>x.who==="mayor"?`The mayor of ${AREA[x.home]}`:`The ${x.who}`;
-const many=(n,u)=>`${n} ${u}${n===1?"":"s"}`,photo=(id,lazy)=>`<picture><source type="image/avif" srcset="${PATH}${id}.avif"><img src="${PATH}${id}.webp" width="960" height="480" alt="" decoding="async"${lazy?' loading="lazy"':""}></picture>`;
-const but=(d,v,t,cls="g-b")=>`<button type="button" class="${cls}" data-do="${d}" data-v="${v}" data-f="${d}${v}">${t}</button>`,links=s=>s.map(([n,u])=>`<a href="${u}" target="_blank" rel="noopener">${esc(n)}</a>`).join(", ");
+export const NOW=x=>x.who==="mayor"?[x.home,x.from]:x.who,GIVER={treasurer:"The treasurer",engineer:"The engineer",forester:"The forester"},giver=x=>x.who==="mayor"?`The mayor of ${AREA[x.home]}`:GIVER[x.who];
+const photo=(id,lazy)=>`<picture><source type="image/avif" srcset="${PATH}${id}.avif"><img src="${PATH}${id}.webp" width="960" height="480" alt="" decoding="async"${lazy?' loading="lazy"':""}></picture>`;
+const but=(d,v,t,cls="g-b")=>`<button type="button" class="${cls}" data-do="${d}" data-v="${v}" data-f="${d}${v}">${t}</button>`,links=s=>listing(s.map(([n,u])=>`<a href="${u}" target="_blank" rel="noopener">${esc(n)}</a>`));
 const row=(n,cls="",of=3)=>`<span class="g-3s ${cls}" role="img" aria-label="${n} of ${of} stars">${[0,1,2].map(i=>star(i<n)).join("")}</span>`;
 export const span=x=>`${Q.start(x)} to ${Q.ends(x)}`;
 // two storm floods that really happened: the player defends the coast (flood.js)
@@ -36,7 +37,9 @@ export function list(now=""){
 // ---------- one mission while it runs. v: {x, m: how far it is, a: how far it will be with all that is ordered, years: that have passed, end: "" while it runs, "won" or "lost", stars}
 const big=x=>x>=100?Math.round(x).toLocaleString("en-US"):sig(x,x<10?2:3),amount=(x,v)=>x.u==="towns"||x.u==="prices"?String(v):x.u==="Mt"?mt(v):x.u.startsWith("%")?String(Math.floor(v+1e-6)):x.u==="km²"?String(Math.round(v)):big(v);
 // "3 of 5 towns", or for a number that must go down "124 TWh, aim 90"
-export const far=(x,m)=>x.less?`${amount(x,m.have)} ${x.u}, aim ${amount(x,m.need)}`:x.also&&m.have>=m.need-1e-9?x.also.u.startsWith("%")?`${(Math.floor(10*m.and)/10).toFixed(1)}${x.also.u}, aim ${x.also.goal}%`:`${m.and} of ${x.also.goal} ${x.also.u}`:`${amount(x,m.have)}${x.u.startsWith("%")?`% of ${Math.ceil(m.need)}%`:` of ${amount(x,m.need)} ${x.u}`}`;
+// The units "%power", "%fuel" and "joined" of missions.js are names for the program: their words stand here, each in a whole text
+const also=(u,v,g)=>u==="%power"?`${v}% of the power, aim ${g}%`:u==="%fuel"?`${v}% of the fuel, aim ${g}%`:`${v} of ${g} towns joined`;
+export const far=(x,m)=>x.less?`${amount(x,m.have)} ${x.u}, aim ${amount(x,m.need)}`:x.also&&m.have>=m.need-1e-9?also(x.also.u,x.also.u.startsWith("%")?(Math.floor(10*m.and)/10).toFixed(1):m.and,x.also.goal):x.u.startsWith("%")?`${amount(x,m.have)}% of ${Math.ceil(m.need)}%`:x.u==="towns"?`${amount(x,m.have)} of ${amount(x,m.need)} towns`:x.u==="prices"?`${amount(x,m.have)} of ${amount(x,m.need)} prices`:`${amount(x,m.have)} of ${amount(x,m.need)} ${x.u}`;
 const pc=f=>(100*Math.max(0,Math.min(1,f))).toFixed(0)+"%";
 // the strip: it is drawn once, then only its words and widths change (tell)
 export const strip=x=>D.act("brief",`${F.face(NOW(x),"calm")}<span class="tx"><b>${x.s}</b><i class="lv-qb"><i class="ah"></i><i class="on"></i></i><small><span data-q="far"></span><u data-q="ah"></u></small></span><span class="st">${[0,1,2].map(()=>star(true)).join("")}<small data-q="till"></small></span>`,"lv-qs",`Mission: ${x.aim}. Tap to read it again`);
@@ -59,7 +62,7 @@ const LOST=f=>f>=.75?"So close! Once more, and we have it.":f>=.35?"We are on th
 // the end. more: {was, now: what the player is called, stars: all together, saved: another game waits}
 export function finish(v,more){
   const{x,m,stars:n}=v,e=Q.event(x),own=[PLASMAS,QUESTIONS,MISSIONS].find(l=>l.includes(x)),rest=own===MISSIONS?[...PLASMAS,...QUESTIONS]:own===PLASMAS?[...MISSIONS,...QUESTIONS]:[...MISSIONS,...PLASMAS],next=[...own.slice(x.i+1),...own.slice(0,x.i),...rest].find(y=>y!==x&&!read()[y.id]),k=x.n&&NEWS[x.n[0]][x.n[1]],won=v.end==="won",up=won&&more.was!==more.now;
-  return`<div class="lv-mo lv-qw end">${head(x,won?"glad":"calm",`<b>${x.t}</b> <span>${x.steps?won?`${many(n,"step")} in time`:"the first step came too late":won?`done in ${Math.floor(Q.start(x)+v.years+1e-6)}, after ${many(Math.max(1,Math.ceil(v.years-1e-6)),"year")}`:`${x.years} years are over`}</span>`,row(n,"big"))}<h2 tabindex="-1" data-f="head">${won?["One star","Two stars","Three stars"][n-1]:"Not this time"}</h2>${said(x,won?x.steps&&n<x.steps.length?x.some:x.glad:LOST(m.f))}
+  return`<div class="lv-mo lv-qw end">${head(x,won?"glad":"calm",`<b>${x.t}</b> <span>${x.steps?won?n===1?"1 step in time":`${n} steps in time`:"the first step came too late":won?(k=>k===1?`done in ${Math.floor(Q.start(x)+v.years+1e-6)}, after 1 year`:`done in ${Math.floor(Q.start(x)+v.years+1e-6)}, after ${k} years`)(Math.max(1,Math.ceil(v.years-1e-6))):`${x.years} years are over`}</span>`,row(n,"big"))}<h2 tabindex="-1" data-f="head">${won?["One star","Two stars","Three stars"][n-1]:"Not this time"}</h2>${said(x,won?x.steps&&n<x.steps.length?x.some:x.glad:LOST(m.f))}
 ${won?"":`<p class="lv-qh">You reached ${far(x,m)}.${n?"":" Tip: "+x.help[0][0]}</p>`}${up?`<p class="lv-qu">${D.tok("laurel")}<span>Your new title: <b>${more.now}</b>. You have ${more.stars} of ${MOST} stars.</span></p>`:""}
 <div class="lv-qf"><h3>${x.world!==undefined?"What the research says":"What really happened"}</h3><p><b>${e.y}. ${e.t}.</b> ${e.x} <span class="sr">Source: ${links(e.s)}</span></p>${x.world!==undefined?`<p>${D.act("paper",`${ic("grow",18)}The chart and the law behind it`,"g-b lv-qp")}</p>`:""}${x.why?`<p><b>What this mission shows.</b> ${x.why[0]} <span class="sr">Source: ${links(x.why[1])}</span></p>`:""}${k?`<p>${esc(k[0])} <span class="sr"><a href="${k[1]}" target="_blank" rel="noopener">Source</a></span></p>`:""}</div>
 <div class="lv-qr">${won&&next?but("mission",next.id,`${ic("play",18)}Next: ${next.t}`,"g-b lv-b1"):""}${but("mission",x.id,won?n<3?"Again, for three stars":"Once more":`${ic("play",18)}Try again`,won&&next?"g-b":"g-b lv-b1")}${D.act("free","Play on from here","g-b")}${but("missions","","All missions","g-lnk")}</div>${more.saved?'<p class="g-hint">If you play on from here, this game takes the place of the one that you left.</p>':""}</div>`;

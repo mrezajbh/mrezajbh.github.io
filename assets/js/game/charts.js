@@ -23,7 +23,8 @@ function frame(el,o){
 // a bar with a round end away from the zero line
 const bar=(x,w,a,b)=>{const r=Math.min(3,w/2,Math.abs(a-b)),d=b<a?1:-1;return`M${x},${a}V${b+d*r}Q${x},${b} ${x+r},${b}H${x+w-r}Q${x+w},${b} ${x+w},${b+d*r}V${a}Z`};
 // range = a common scale for charts side by side; mini = a small one without a table of its own
-export function columns(el,{x,you,real,unit,f,name=["Your Denmark","With the real choices"],range,mini}){
+const BOTH=["Your Denmark","With the real choices"];
+export function columns(el,{x,you,real,unit,f,name=BOTH,range,mini}){
   const all=range||[0,...you,...real.filter(v=>v!==null)];
   frame(el,{x,mini,lo:Math.min(...all),hi:Math.max(...all),label:mini?"Bars for each decade of the game.":"Bars for each decade of the game, and a line at the value with the real choices of Denmark. The table below holds the values.",key:mini?null:[[name[0],"c1"],[name[1],"re"]],
     head:["Decade",name[0],name[1]],rows:x.map((v,i)=>[`${v} to ${v+9}`,you[i]===undefined?"":f(you[i]),real[i]===null?"":f(real[i])]).filter(r=>r[1]||r[2]),
@@ -31,7 +32,8 @@ export function columns(el,{x,you,real,unit,f,name=["Your Denmark","With the rea
     tip:i=>you[i]===undefined&&real[i]===null?"":`<b>${x[i]} to ${x[i]+9}</b>${you[i]===undefined?"":`<span><i class="c1"></i>${name[0]}: ${f(you[i])}</span>`}${real[i]===null?"":`<span><i class="re"></i>${name[1]}: ${f(real[i])}</span>`}<small>${unit}</small>`});
 }
 // names = [label, class]; a row can hold values below zero (what is taken out of the air), they hang under the line. real = the net of the real Denmark
-export function stack(el,{x,names,rows,unit,f,real,label="Stacked bars of the power of each decade by source. The table below holds the values.",none="No power station yet."}){
+const BARS="Stacked bars of the power of each decade by source. The table below holds the values.",NOBARS="No power station yet.";
+export function stack(el,{x,names,rows,unit,f,real,label=BARS,none=NOBARS}){
   const used=names.map((n,k)=>rows.some(r=>Math.abs(r[k])>1e-6)),sum=rows.map(r=>r.reduce((a,b)=>a+b,0)),up=rows.map(r=>r.reduce((a,b)=>a+Math.max(0,b),0)),R=(real||[]).filter(v=>v!==null);
   if(!used.some(Boolean)){el.insertAdjacentHTML("beforeend",`<p class="g-hint">${none}</p>`);return}
   const low=Math.min(0,...rows.map(r=>r.reduce((a,b)=>a+Math.min(0,b),0))),key=names.filter((_,k)=>used[k]);if(real)key.push(["With the real choices, all together","re"]);

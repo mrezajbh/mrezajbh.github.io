@@ -26,6 +26,7 @@ import {createLayers} from "./layers.js";
 import {think} from "./think.js";
 import {columns,stack,curves} from "./charts.js";
 import {sig,mt,pct,dec,sum,amount} from "./fmt.js";
+import {listing} from "./join.js";
 import {ic} from "./icons.js";
 import {entry,bench} from "./how.js";
 import {g,N,A,K,ALL,AREA,TI,copyP,open,scope,calc,past,halts,REAL,bill} from "./state.js";
@@ -139,7 +140,7 @@ async function live(x){
   clock=P.createPlay({app,stage,dock,small,calm,dlg,shut,show,dark:x=>{stage.night(x);nightButton()},say:x=>say(x),sound:()=>DO.sound(),lab:v=>lab(v),flood:(id,x)=>flood(id,x),control:(w,x)=>control(w,x),amount,medals,medal:k=>V.won1(k),why:v=>DO.why(v),chart:(k,el)=>k==="power"&&g.power.length&&powerChart(el),finish:()=>{halt1();finish()},saved:()=>!!Store.load(),council:who=>{if(asked!==g.S.t)council([g.opt]);return own(who).then(x=>x.plan)},
     save:l=>Store.keep(g.S.t<N&&(g.turns.length||l.save.checkpoint)?{g:text(),m:"live",o:"",l}:null)});clock.open(x);
 }
-const wipe=o=>{halt1();clearTimeout(g.timer);quiet();Object.assign(g,{S:E.start(o.world||0),P:null,R:null,last:null,turns:[],said:[],power:[],gas:[],stars:[],facts:[],won:{},fresh:[],was:null,early1:false,race:null,wish:[],at:-1,tab:"homes",watch:0,sent:false,shown:false,script:null,opt:-1,who:"",mine:null,adv:{},auto:"",hand:{},...o});asked=-1;V.rest();M.calmDown();pilot.show()};
+const wipe=o=>{dock.disarm();halt1();clearTimeout(g.timer);quiet();Object.assign(g,{S:E.start(o.world||0),P:null,R:null,last:null,turns:[],said:[],power:[],gas:[],stars:[],facts:[],won:{},fresh:[],was:null,early1:false,race:null,wish:[],at:-1,tab:"homes",watch:0,sent:false,shown:false,script:null,opt:-1,who:"",mine:null,adv:{},auto:"",hand:{},...o});asked=-1;V.rest();M.calmDown();pilot.show()};
 g.read=(s,x)=>C.decodeTurn(s,x);
 function begin(to,mode,world=0,auto=""){wipe({mode,world,auto});enter();while(g.S.t<to)step(L.history(g.S),true);next()}
 function next(){
@@ -243,7 +244,7 @@ async function beside(el){
   const w=g.S.world;try{[F,Z,J]=await Promise.all([import("./shares.js"),import("./strips.js"),lessons()]);if(w){const B=(await(await import("./worldpage.js")).best())[w];J={...J,late:null,full:{best:{g:B.g,strip:B.strip}}}}}catch(e){return}
   if(g.phase!=="end"||text()!==C.join(T,w)||!el.isConnected||el.querySelector(".g-cmp"))return;
   const top=(late&&J.late||J.full).best,same=top.g===C.join(T,w),a=F.decades(s=>C.decodeTurn(s,T[s.t]),w),b=same?J.real.strip:top.strip,A1=n0<0?"The real Denmark":g.shown?"This game":"Your Denmark",B1=same?"The real Denmark":w?"Best game here":`Best game from ${late&&J.late?2020:1850}`,D=same?[]:Z.ahead(a,b,Math.max(0,n0)).slice(0,4);
-  const f=document.createElement("figure");f.className="g-ch g-cmp";f.innerHTML=`<figcaption>Choice by choice beside ${same?"the real Denmark":"the best game of the computer players"}</figcaption>${D.length?`<p>The best game was earlier here: ${D.map(x=>`${x.name.replace(/^(?!Power|CO)./,c=>c.toLowerCase())} ${x.there?`in the ${x.there}s`:`before ${year(n0)}`} (${n0<0?"Denmark":g.shown?"this game":"you"}: ${x.here?`${x.here}s`:"never"})`).join(", ")}. Counted is the decade in which a choice reaches half of its scale.</p>`:""}${Z.table(a,b,A1,B1)}<p>Share of the need, or of the power made. <a href="game-lessons.html">What the games teach</a></p>`;
+  const f=document.createElement("figure");f.className="g-ch g-cmp";f.innerHTML=`<figcaption>Choice by choice beside ${same?"the real Denmark":"the best game of the computer players"}</figcaption>${D.length?`<p>The best game was earlier here: ${listing(D.map(x=>`${x.name.replace(/^(?!Power|CO)./,c=>c.toLowerCase())} ${x.there?`in the ${x.there}s`:`before ${year(n0)}`} (${n0<0?"Denmark":g.shown?"this game":/*t*/"you"}: ${x.here?`${x.here}s`:/*t*/"never"})`))}. Counted is the decade in which a choice reaches half of its scale.</p>`:""}${Z.table(a,b,A1,B1)}<p>Share of the need, or of the power made. <a href="game-lessons.html">What the games teach</a></p>`;
   el.append(f);Z.notes(f);
 }
 let lessonsOf=null;const lessons=()=>lessonsOf=lessonsOf||fetch("assets/data/game-lessons.json").then(r=>{if(!r.ok)throw new Error(r.status);return r.json()});
@@ -347,7 +348,7 @@ const DO={
   view:v=>{g.view=v;try{v==="list"?localStorage.setItem("game1-view","list"):localStorage.removeItem("game1-view")}catch(e){}dock.hide();toPlan()},sheet:()=>lift(sheet==="peek"?"half":"peek"),
   drop:(v,b)=>change(P=>B.takeBack(P,v,g.at,b.dataset.s==="1")),
   detail:()=>{if(!g.P){const x=g.opt>=0?options(g.S)[g.opt].fix:null;if(g.mine)takePlan(g.mine);else if(x)takePlan(make(g.S,keep(g.S),x).plan);else fresh()}g.own=g.who==="own";toPlan();first()},
-  ask:()=>{g.at=-1;stage.home();g.mine=g.own?copyP(g.P):null;g.who=g.own?"own":g.who;if(!g.own&&!g.who)g.P=g.R=g.last=null;if(asked!==g.S.t){g.opt=-1;council([-1])}toCouncil()},
+  ask:()=>{dock.disarm();g.at=-1;stage.home();g.mine=g.own?copyP(g.P):null;g.who=g.own?"own":g.who;if(!g.own&&!g.who)g.P=g.R=g.last=null;if(asked!==g.S.t){g.opt=-1;council([-1])}toCouncil()},
   play,skip:()=>land(),next:()=>next(),over:()=>{g.watch=0;clearTimeout(g.timer);g.said=g.turns.map(()=>-1);save();next()},
   back:()=>{const T=g.turns.slice(0,-1),o=g.said.slice(0,-1),m=g.mode,world=g.S.world;let s=E.start(world);const pw=[],gs=[],st=g.stars.slice(0,-1);T.forEach(x=>{s=E.step(s,C.decodeTurn(s,x));pw.push(s.last.power);gs.push(s.last.co2)});wipe({mode:m,world,turns:T,said:o,power:pw,gas:gs,stars:st,S:s});save();race();next()},
   area:v=>touch(+v),scope:v=>pick(+v),
@@ -392,15 +393,16 @@ function teaser(){
 }
 // ---------- before the game: the buttons know a game that was left, and on large screens the best game of the computer players passes over the map
 function hero(){
-  q(".g-eng").open=false;  const k=Store.load(),n=k&&k.g?C.split(k.g).turns.length:0,b=q('.g-hero [data-do="resume"]');const liveYear=k?.m==="live"&&k.l?.year;b.hidden=!(liveYear||n);if(liveYear||n)b.textContent=`Go on in ${liveYear||("the "+year(n)+"s")}${C.split(k.g).world?`: ${WORLDS[C.split(k.g).world].name}`:""}`;q('.g-hero [data-do="live"]').classList.toggle("pri",!n);yous();for(const[k,d,name]of[["game1-missions","missions","Missions"],["game1-lab","lab","Laboratory"]]){let n=0;try{for(const x of Object.values(JSON.parse(localStorage.getItem(k)||"{}")))n+=+x||0}catch(e){}const b=q(`.g-hero [data-do="${d}"]`);if(b)b.innerHTML=n?`${name} <em>${n} ★<span class="vh">${n===1?"star":"stars"}</span></em>`:name}const m=V.owned(),e=q(".g-hero .g-myl");if(e){e.hidden=!m;e.textContent=`Your medals: ${m} of ${Medal.KEYS.length}`}teaser();showBest();
+  q(".g-eng").open=false;  const k=Store.load(),n=k&&k.g?C.split(k.g).turns.length:0,b=q('.g-hero [data-do="resume"]');const liveYear=k?.m==="live"&&k.l?.year;b.hidden=!(liveYear||n);if(liveYear||n)b.textContent=`Go on in ${liveYear||("the "+year(n)+"s")}${C.split(k.g).world?`: ${WORLDS[C.split(k.g).world].name}`:""}`;q('.g-hero [data-do="live"]').classList.toggle("pri",!n);yous();for(const[k,d,name]of[["game1-missions","missions","Missions"],["game1-lab","lab","Laboratory"]]){let n=0;try{for(const x of Object.values(JSON.parse(localStorage.getItem(k)||"{}")))n+=+x||0}catch(e){}const b=q(`.g-hero [data-do="${d}"]`);if(b)b.innerHTML=n?`${name} <em>${n} ★<span class="vh">${n===1?/*t*/"star":/*t*/"stars"}</span></em>`:name}const m=V.owned(),e=q(".g-hero .g-myl");if(e){e.hidden=!m;e.textContent=`Your medals: ${m} of ${Medal.KEYS.length}`}teaser();showBest();
 }
 const rest=ms=>new Promise(r=>setTimeout(r,ms)),idle=()=>new Promise(r=>"requestIdleCallback"in window?requestIdleCallback(r,{timeout:4000}):setTimeout(r,1500));
 async function showBest(){
   const my=++film;if(small()||calm()||plain()||navigator.connection?.saveData)return;await rest(900);await idle();if(my!==film||!can3d())return;
   const S=[];try{const J=await lessons();let s=E.start();const B=C.split(J.full.best.g);for(const x of B.turns){s=E.step(s,C.decodeTurn(s,x,B.version));S.push(s);await rest(8)}}catch(e){return}
-  if(my!==film)return;stage.show({s:S[19],t:19,R:S[19].last},0);stage.view(10,1.25,{el:23,az:14});await stage.live();if(stage.flat)return;pads();const cap=q(".g-cap");cap.dataset.y="2040s";await rest(5200);if(my!==film)return;stage.home();
-  for(const t of[0,2,4,6,8,10,12,14,16,17,18,19]){while(document.hidden||away){await rest(600);if(my!==film)return}if(my!==film)return;stage.show({s:S[t],t,R:S[t].last},1.7);cap.dataset.y=`${year(t)}s`;await rest(t===19?5200:2900)}
+  if(my!==film)return;stage.show({s:S[19],t:19,R:S[19].last},0);stage.view(10,1.25,{el:23,az:14});await stage.live();if(stage.flat)return;pads();const cap=q(".g-cap");cap.dataset.y=decadeOf(2040);await rest(5200);if(my!==film)return;stage.home();
+  for(const t of[0,2,4,6,8,10,12,14,16,17,18,19]){while(document.hidden||away){await rest(600);if(my!==film)return}if(my!==film)return;stage.show({s:S[t],t,R:S[t].last},1.7);cap.dataset.y=decadeOf(year(t));await rest(t===19?5200:2900)}
 }
+const decadeOf=y=>`${y}s`;   // the caption's decade, as a text of its own
 let away=false;new IntersectionObserver(e=>{away=!e[0].isIntersecting;if(!inside)stage.stop(away)}).observe(app);
 
 // ---------- the chart beside "What the games teach": the gases of the best games and of the real Denmark, drawn when it comes near

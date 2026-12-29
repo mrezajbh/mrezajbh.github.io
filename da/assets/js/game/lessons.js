@@ -2,6 +2,7 @@ import{$D,$P,$Z}from"../i18n.js";// The page "What the games teach": notes on ho
 // The numbers are in assets/data/game-lessons.json (computer players) and assets/data/game-players.json (visitors, written once a day).
 import {columns} from "./charts.js";
 import {hide,notes,show} from "./strips.js";
+import {listing} from "./join.js";
 const q=(s,e=document)=>e.querySelector(s),all=(s,e=document)=>[...e.querySelectorAll(s)],get=u=>fetch(u).then(r=>{if(!r.ok)throw new Error(u);return r.json()});
 const n=x=>x.toLocaleString("en-US"),f1=(x,k=1)=>x.toFixed(k).replace("-","−"),mt=x=>Math.abs(x)<.05?"0":f1(x);
 let lessons=null;const data=()=>lessons=lessons||get("../assets/data/game-lessons.json");
@@ -26,8 +27,8 @@ get("../assets/data/game-players.json").then(P=>{
   const last=P.warm.n.reduce((m,c,i)=>c?i:m,0),bins=P.warm.n.slice(0,Math.max(last+1,10));
   v.innerHTML=$Z(`<p>${$P(n(P.games),"# gemt spil|# gemte spil")} indtil ${$D(day)} (${$D(first)}). Hvert af dem blev spillet igen ud fra sin tekst.</p>
 <div class="gl-two"><div><h3>Nåede mål</h3><ul class="gl-g">${GOAL.map((g,i)=>`<li><span>${$D(g)}</span><b>${$D(n(P.goals[i]))} af ${$D(n(P.games))}</b></li>`).join("")}<li><span>Alle fire mål</span><b>${$D(n(P.goals[4]))} af ${$D(n(P.games))}</b></li></ul></div>
-<div><h3>Opvarmning til sidst</h3><div class="gl-w" role="img" aria-label="Spil efter opvarmning: ${bins.map((c,i)=>`${$D(i*P.warm.step)} til ${$D((i+1)*P.warm.step)} °C ${$D(c)}`).join(", ")}">${bins.map((c,i)=>`<i style="height:${c?Math.max(3,100*c/top):0}%"></i>`).join("")}</div><div class="gl-wx" aria-hidden="true">${bins.map((_,i)=>`<span>${i%2?"":$D((i*P.warm.step).toFixed(1))}</span>`).join("")}</div><p class="note">°C, hvis hele verden levede sådan</p></div></div>
-<h3>De grønneste spil</h3><ol class="gl-o">${P.best.slice(0,5).map(b=>`<li><b>${$D(b.deg.toFixed(2))} °C</b><span>levestandard ${$D(f1(100*b.wel,1))}%, ${$D(b.cities)} af 13 byer, ${$D(mt(b.net))} Mt drivhusgasser om året i 2040'erne, egne valg fra ${$D(b.first)}</span><a href="../game.html#g=${b.g}">Åbn</a></li>`).join("")}</ol>`);
+<div><h3>Opvarmning til sidst</h3><div class="gl-w" role="img" aria-label="Spil efter opvarmning: ${$D(listing(bins.map((c,i)=>`${$D(i*P.warm.step)} til ${$D((i+1)*P.warm.step)} °C ${$D(c)}`)))}">${bins.map((c,i)=>`<i style="height:${c?Math.max(3,100*c/top):0}%"></i>`).join("")}</div><div class="gl-wx" aria-hidden="true">${bins.map((_,i)=>`<span>${i%2?"":$D((i*P.warm.step).toFixed(1))}</span>`).join("")}</div><p class="note">°C, hvis hele verden levede sådan</p></div></div>
+<h3>De grønneste spil</h3><ol class="gl-o">${P.best.slice(0,5).map(b=>`<li><b>${$D(b.deg.toFixed(2))} °C</b><span>levestandard ${$D(f1(100*b.wel,1))}%, ${$D(b.cities)} af 13 byer, ${$D(mt(b.net))} Mt drivhusgasser om året i 2040'erne, egne valg fra ${$D(b.first)}</span><a href="game.html#g=${b.g}">Åbn</a></li>`).join("")}</ol>`);
   for(const s of all(".gl-w i",v))s.addEventListener("pointerenter",e=>{const i=[...s.parentElement.children].indexOf(s),r=s.getBoundingClientRect();show(`<b>${$D(n(P.warm.n[i]))} spil</b><span>${$D(i*P.warm.step)} til ${$D((i+1)*P.warm.step)} °C</span>`,r.left+r.width/2,r.top)}),s.addEventListener("pointerleave",hide);
   if(P.model||P.common)more(P,v);
 }).catch(()=>{});
@@ -37,4 +38,4 @@ function more(P,v){
   if(P.common)v.insertAdjacentHTML("beforeend",$Z(`<h3>Hvad den grønneste fjerdedel gør anderledes</h3><div class="lc-tw"><table class="lc-t"><thead><tr><th scope="col">Valg</th><th scope="col">Tid</th><th scope="col">Grønneste fjerdedel</th><th scope="col">Alle, der klarede sig godt</th></tr></thead><tbody>${P.common.map(c=>`<tr><th scope="row">${$D(c.name)}</th><td>${$D(c.era)}</td><td>${$D(val(c.top,c.unit))}</td><td>${$D(val(c.all,c.unit))}</td></tr>`).join("")}</tbody></table></div>`));
   if(P.model)v.insertAdjacentHTML("beforeend",$Z(`<h3>Hvad modellen lærte af dem</h3><p>Den forklarer ${$D(Math.round(100*P.model.r2))}% af forskellene i opvarmning, i ${$D(n(P.model.test))} spil, som den ikke havde set.</p><div class="lc-tw"><table class="gl-h"><thead><tr><th scope="col">Valg</th>${P.model.eras.map(e=>`<th scope="col">${$D(e)}</th>`).join("")}</tr></thead><tbody>${P.model.fields.map((f,i)=>`<tr><th scope="row">${$D(f)}</th>${P.model.worth[i].map(x=>x===null?"<td class=\"n\">endnu ikke kendt</td>":`<td>${$D((100*Math.max(0,x)).toFixed(1))}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`));
 }
-/* made by a program from /assets/js/game/lessons.js, sha256 9759ba9b5e2fe4ed */
+/* made by a program from /assets/js/game/lessons.js, sha256 8d5762ed79857a4e */

@@ -8,7 +8,7 @@ const {A,N}=E,SITE="mrezajbh.dk/game.html",SANS='"Archivo",system-ui,sans-serif'
 // what the card says. Everything comes from the played game, the same numbers as on the end page
 export function words({s,real,from,mine=true,tally=null}){
   const r=E.result(s),w=s.world;
-  return{title:`${mine?"My Denmark":"Denmark"}, 2050`,from:from>0?`The real Denmark until ${1849+10*from}, then ${mine?"my":"other"} choices`:`${mine?"My choices":"Played"} from 1850 on`,world:w?`World: ${WORLDS[w].name}`:"",
+  return{mine:!!mine,title:`${mine?"My Denmark":"Denmark"}, 2050`,from:from>0?mine?`The real Denmark until ${1849+10*from}, then my choices`:`The real Denmark until ${1849+10*from}, then other choices`:`${mine?"My choices":"Played"} from 1850 on`,world:w?`World: ${WORLDS[w].name}`:"",
     deg:`${r.deg.toFixed(2)} °C`,sub:`of warming if the whole world had lived like this Denmark. With the choices of the real Denmark${w?" in this world":""}: ${real.toFixed(2)} °C.`,stars:tally&&tally.of?`${tally.n} of ${tally.of} stars from the three advisers`:"",
     goals:[[r.marks[0],`${r.cities} of ${A} towns reach the life of today`],[r.marks[1],`Living standard: ${pct(r.wel,1)} of the real Danes`],[r.marks[2],`Greenhouse gases in the 2040s: ${mt(r.net)} Mt a year`],[r.marks[3],"Less than 1.5 °C of warming"]]};
 }
@@ -62,7 +62,7 @@ export function paint(o){
   c.font=`600 18px ${SANS}`;c.textAlign="right";
   const name=(text,k,L)=>{const w=c.measureText(text).width,[a,b]=q.free(w+32,16,L);c.fillStyle=C.ink;c.fillText(text,a,b);c.strokeStyle=k;c.lineWidth=4.5;c.lineCap="round";c.beginPath();c.moveTo(a-w-30,b-6);c.lineTo(a-w-10,b-6);c.stroke()},k=o.real.indexOf(Math.max(...o.real)),b=o.you[q.T],X=q.X,Y=q.Y;
   name(`the real Denmark ${mt(o.real[k])}`,C.real,[[X(k)-16,Y(o.real[k])+5],[X(k)-40,Y(o.real[k])+5],[X(k)-70,Y(o.real[k])+5],[X(k)-100,Y(o.real[k])+8]]);
-  name(`${t.title.startsWith("My")?"my":"this"} Denmark ${mt(b)}`,C.you,[[X(q.T),Y(b)-16],[X(q.T),Y(b)+26],[X(q.T-2)-14,Y(0)-10],[X(q.T-3)-14,Y(0)-10],[X(q.T-4)-14,Y(0)-10],[X(q.T-6)-14,Y(0)-10]]);c.textAlign="left";
+  name(t.mine?`my Denmark ${mt(b)}`:`this Denmark ${mt(b)}`,C.you,[[X(q.T),Y(b)-16],[X(q.T),Y(b)+26],[X(q.T-2)-14,Y(0)-10],[X(q.T-3)-14,Y(0)-10],[X(q.T-4)-14,Y(0)-10],[X(q.T-6)-14,Y(0)-10]]);c.textAlign="left";
   // where to play, and the credits
   y=py+ph+58;c.fillStyle=C.ink;c.font=`600 23px ${SANS}`;c.fillText("Play it yourself:",rx,y);const a=c.measureText("Play it yourself: ").width;c.fillStyle=C.link;c.font=`700 23px ${SANS}`;c.fillText(SITE,rx+a+3,y,rw-a);
   c.strokeStyle=C.line;c.lineWidth=1.5;c.beginPath();c.moveTo(x0,H-86);c.lineTo(W-48,H-86);c.stroke();c.fillStyle=C.soft;c.font=`430 15px ${SANS}`;wrap(c,"Illustration from the strategy game Mill to Molecule. Its rules are simpler than the world, and its numbers are no forecast."+(o.glass?"":" Map: land cover © ESA WorldCover project 2021, contains modified Copernicus Sentinel data processed by the ESA WorldCover consortium, CC BY 4.0; heights SRTM and GMTED2010 (U.S. Geological Survey), EU-DEM (produced using Copernicus data and information funded by the European Union), ETOPO1 (NOAA); borders DAGI. Drawn with light and shade, heights 20 times too high, towns and plants added."),W-96).slice(0,4).forEach((z,i)=>c.fillText(z,x0,H-60+i*19));

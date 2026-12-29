@@ -15,10 +15,10 @@ const MUS="https://www.marmus.dk/images/pdf/download/Da%20vandene%20steg.pdf",KD
 // at: [place, the area of the game that it lies in, where its picture stands beside it: to the right and down, in parts of its size]. bank: how high it is protected at the beginning, in metres. from: the same for single places. w: what the clock and the wind say from a part of the storm on:
 // [part, clock, words, the wind comes from (degrees: 45 = northeast), its force on the picture 0 to 1]
 export const PLAYS={
-  "1872":{crews:3,sec:38,rate:1.8,bank:1,from:{"Rødby":8*FOOT},at:[["Kolding",6,-1,-.3],["Sønderborg",7,-.5,1],["Marstal",8,-.1,1],["Korsør",9,0,-1],["Rødby",10,-.3,1],["Gedser",10,.3,1],["Køge",11,.9,-.4]],
+  "1872":{crews:3,sec:38,rate:1.8,bank:1,from:[["Rødby",8*FOOT]],at:[["Kolding",6,-1,-.3],["Sønderborg",7,-.5,1],["Marstal",8,-.1,1],["Korsør",9,0,-1],["Rødby",10,-.3,1],["Gedser",10,.3,1],["Køge",11,.9,-.4]],
     w:[[0,"11 November 1872","For days a west wind has pushed water into the Baltic Sea. Now it is almost still.",270,.15],[.1,"12 November","The wind turns to the northeast and becomes a storm. All that water comes back.",45,.7],[.34,"12 November, night","The Belts are too narrow. The water piles up in front of them.",45,.85],[.56,"13 November, morning","Hurricane: 120 km an hour or more, straight from the northeast.",45,1],[.8,"13 November, afternoon","The water stands at its highest.",45,1],[.93,"13 November, night","The highest point has passed. The water falls.",45,.5]],
     start:"Rødby has a dike of 8 feet, the other places have a bank of one metre.",s:[["Marstal Maritime Museum",MUS],["Lex","https://lex.dk/stormfloden_den_13._november_1872"],["Videnskab.dk","https://videnskab.dk/forskerzonen/naturvidenskab/stormfloden-i-1872-kan-hjaelpe-os-med-at-forstaa-hvilken-fremtid-klimaforandringerne"]]},
-  "2023":{crews:2,sec:32,rate:.42,bank:1.7,from:{"Aabenraa":1.78,"Haderslev":1.81,"Sønderborg":1.84,"Rødvig":1.54},at:[["Haderslev",7,.4,-1],["Aabenraa",7,-1,0],["Sønderborg",7,.5,1],["Rødvig",10,.6,1]],
+  "2023":{crews:2,sec:32,rate:.42,bank:1.7,from:[["Aabenraa",1.78],["Haderslev",1.81],["Sønderborg",1.84],["Rødvig",1.54]],at:[["Haderslev",7,.4,-1],["Aabenraa",7,-1,0],["Sønderborg",7,.5,1],["Rødvig",10,.6,1]],
     w:[[0,"19 October 2023","For days a west wind has pushed water into the Baltic Sea. Now the wind turns to the east. The forecast: a flood that comes once in 100 years.",90,.2],[.1,"20 October","The wind from the east grows and brings the water back.",90,.55],[.4,"20 October, evening","A storm from the east drives the water against the coasts of Denmark and Germany.",90,1],[.66,"The night to 21 October","Shortly after midnight a tube full of water, 1.2 km long, bursts in Aabenraa. It was laid out to hold back the sea.",90,1],[.93,"21 October, morning","The highest point has passed. The water falls.",90,.4]],
     start:"Every place is safe against a flood that comes once in 20 years.",s:[["Lex","https://lex.dk/stormfloden_den_20._oktober_2023"],["DMI in Kvant","https://tidsskrift.dk/KVANT/article/download/168530/209386/377018"],["SMHI","https://www.smhi.se/kunskapsbanken/oceanografi/hogvattenhandelser-i-sverige/stormflod-under-babet-oktober-2023"],["Aabenraa Kommune","https://aabenraa.dk/om-kommunen/english/information-about-the-flooding-in-aabenraa/information-about-the-flooding-in-aabenraa/update-after-the-storm-surge-in-aabenraa-kommune"],["Ingeniøren","https://ing.dk/artikel/bitter-erkendelse-i-beredskaber-bristede-watertubes-gav-falsk-tryghed"],KDI]}
 };
@@ -27,7 +27,7 @@ export const swell=u=>ease((u-.1)/.74)*(1-.45*ease((u-.93)/.07));         // the
 export const starsOf=(held,of)=>held===of?3:held>=of-1?2:held>=of/2?1:0;
 // The storm on the sea of its day (sea = 0) or on a higher one. send(i): a crew goes to a place
 export function createFlood(id,{sea=0}={}){
-  const p=PLAYS[id],storm=STORMS.find(s=>s.id===id),P=p.at.map(([n,a,sx,sy])=>{const g=storm.at.find(x=>x[0]===n),d=p.from[n]??p.bank;return{n,area:a,side:[sx,sy],x:g[1],y:g[2],real:g[3],top:g[3]+sea,start:d,dike:d,earth:earth(d),water:sea,lost:0}});
+  const p=PLAYS[id],storm=STORMS.find(s=>s.id===id),P=p.at.map(([n,a,sx,sy])=>{const g=storm.at.find(x=>x[0]===n),d=(p.from.find(x=>x[0]===n)||[])[1]??p.bank;return{n,area:a,side:[sx,sy],x:g[1],y:g[2],real:g[3],top:g[3]+sea,start:d,dike:d,earth:earth(d),water:sea,lost:0}});
   const C=Array.from({length:p.crews},(_,i)=>({i,at:-1,from:-1,till:0}));let u=0,moved=0,over=false;
   return{id,p,storm,sea,P,C,get u(){return u},get over(){return over},get moved(){return moved},get held(){return P.filter(x=>!x.lost).length},get stars(){return starsOf(P.filter(x=>!x.lost).length,P.length)},
     // the earth that this storm asks for: for a metre of coast at every place
@@ -51,9 +51,10 @@ export function waters(id,w=64,h=62,[x0,y0,x1,y1]=[-190,-172,200,205]){
 
 // ---------- the play on the map
 import {star} from "./faces.js";
+import {listing} from "./join.js";
 import {ic} from "./icons.js";
 import {sound} from "./sound.js";
-const el=h=>{const d=document.createElement("div");d.innerHTML=h;return d.firstElementChild},A=([n,u])=>`<a href="${u}" target="_blank" rel="noopener">${n}</a>`,links=l=>l.map(A).join(", "),many=(n,x)=>`${n} ${x}${n===1?"":"s"}`,m3=x=>Math.round(x).toLocaleString("en-US");
+const el=h=>{const d=document.createElement("div");d.innerHTML=h;return d.firstElementChild},A=([n,u])=>`<a href="${u}" target="_blank" rel="noopener">${n}</a>`,links=l=>listing(l.map(A)),crews=n=>n===1?"1 crew":`${n} crews`,m3=x=>Math.round(x).toLocaleString("en-US");
 const left=x=>x>=.995?`${x.toFixed(1)} m`:`${Math.max(1,Math.round(100*x))} cm`,stars=n=>`<span class="g-3s df-st" role="img" aria-label="${n} of 3 stars">${[0,1,2].map(i=>star(i<n)).join("")}</span>`;
 const VW=76,VH=46,BASE=42;
 // o: {app, stage, calm, id, sea: metres above the sea of the day, own: {m, words: whose Earth} the sea of the player's Earth or null, ask: words above the first button, pad, see, won(result): html on what it brings, back(result or null), home: words of the last button, say}
@@ -73,8 +74,8 @@ export function openFlood(o){
       k.d.setAttribute("d",`M${(31-b).toFixed(1)} ${BASE}L28.800 ${yd.toFixed(1)}H33.200L${(31+b).toFixed(1)} ${BASE}z`);
       const e1=x.lost?VW:Math.max(0,at(Math.min(x.water,x.dike)));k.w.setAttribute("d",yw>=BASE-.05?"M0 0":x.lost?`M0 ${yw.toFixed(1)}H${VW}V${BASE+4}H0z`:`M0 ${yw.toFixed(1)}H${e1.toFixed(1)}L${(31-b).toFixed(1)} ${BASE}H0z`);k.s.setAttribute("d",yw>=BASE-.05?"M0 0":`M0 ${yw.toFixed(1)}H${e1.toFixed(1)}`);
       const r=x.dike-x.water,lim=F.p.bank>1.5?.1:.35,busy=F.at(k.i),near=!x.lost&&F.u>.1&&F.u<.86&&r<lim;k.el.classList.toggle("lost",!!x.lost);k.el.classList.toggle("near",near);k.el.classList.toggle("at",busy>0);
-      const txt=x.lost?"flooded":phase==="end"&&F.over?"held":`${left(r)} left`;if(txt!==k.txt){k.txt=txt;k.t.textContent=txt}if(busy!==k.n){k.n=busy;k.c.innerHTML=ic("crew",15).repeat(busy)}
-      const lab=`${x.n}: ${x.lost?"flooded":`the water stands ${left(r)} below the top of the dike`}${busy?`, ${many(busy,"crew")} at work`:""}${phase==="run"&&!x.lost?". Send a crew":""}`;if(sayAt===0)k.el.setAttribute("aria-label",lab)}
+      const txt=x.lost?/*t*/"flooded":phase==="end"&&F.over?/*t*/"held":`${left(r)} left`;if(txt!==k.txt){k.txt=txt;k.t.textContent=txt}if(busy!==k.n){k.n=busy;k.c.innerHTML=ic("crew",15).repeat(busy)}
+      const lab=`${x.n}: ${x.lost?/*t*/"flooded":`the water stands ${left(r)} below the top of the dike`}${busy?`, ${crews(busy)} at work`:""}${phase==="run"&&!x.lost?". Send a crew":""}`;if(sayAt===0)k.el.setAttribute("aria-label",lab)}
     sayAt=(sayAt+1)%30;
   }
   // where the pictures of the places stand: above their place on the map, moved apart where they would cover each other. Without the living map they stand in rows
@@ -103,7 +104,7 @@ export function openFlood(o){
   function ask(){
     phase="ask";windAt=-1;app.classList.remove("df-run");naked=false;F=createFlood(o.id,{sea});open=F.P.map(()=>0);fill=fill||null;build();
     e.innerHTML=`<div class="er-ph"><h2 tabindex="-1"><b>Defend the coast</b></h2><button type="button" class="er-bk" data-g="back">${o.pass||o.home||"Back"}</button></div>${o.ask||""}
-<p class="er-km"><b>${F.storm.day}.</b> The water is coming, up to ${Math.max(...F.P.map(x=>x.top)).toFixed(1)} metres. You have <b>${many(F.C.length,"crew")}</b>. Tap a place: a crew goes there and raises its dike until another place calls louder. ${F.p.start}</p>
+<p class="er-km"><b>${F.storm.day}.</b> The water is coming, up to ${Math.max(...F.P.map(x=>x.top)).toFixed(1)} metres. You have <b>${crews(F.C.length)}</b>. Tap a place: a crew goes there and raises its dike until another place calls louder. ${F.p.start}</p>
 <div class="df-o" role="group" aria-label="How high the sea stands before the storm">${chips().map(([c,m,t,s])=>`<button type="button" data-m="${m}" class="${c}" aria-pressed="${Math.abs(m-sea)<.001}"><b>${t}</b>${s?`<small>${s}</small>`:""}</button>`).join("")}</div>
 <div class="df-b"><button type="button" class="g-b df-go" data-g="go">${ic("play",18)}Start</button><p class="er-src">A dike twice as high takes four times the earth: ${PER.toFixed(0)} m³ for each metre of coast at ${UP} m, as on Lolland after 1872 (${A(LOLLAND.s)}). The heights are measured, the crews are a rule of the game.</p></div>`;
     wind();draw();paint();
@@ -118,9 +119,9 @@ export function openFlood(o){
     phase="end";windAt=-1;app.classList.remove("df-run");const n=F.stars,h=F.held,N=F.P.length,lost=F.P.filter(x=>x.lost);hold(o.id,n);result={id:o.id,sea,held:h,of:N,stars:n,lost:[...new Set(lost.map(x=>x.area))],kept:[...new Set(F.P.map(x=>x.area))].filter(a=>!lost.some(x=>x.area===a))};
     const more=createFlood(o.id,{sea:sea||.47}),base=createFlood(o.id),ratio=more.need/base.need,times=x=>x<1.95?`${Math.round(100*(x-1))}% more earth`:`${x.toFixed(1)} times as much earth`,back=o.won?o.won(result):"";
     e.innerHTML=`<div class="er-ph"><h2 tabindex="-1"><b>${h===N?"The coast is safe":h?`${h} of ${N} places held`:"The sea was stronger"}</b></h2>${stars(n)}</div>${back?`<p class="df-br">${back}</p>`:""}
-<div class="df-sc"><p>${h===N?`Your crews moved ${m3(F.moved)} m³ of earth for each metre of coast.`:`${lost.map(x=>x.n).join(", ").replace(/, ([^,]*)$/," and $1")} ${lost.length===1?"lies":"lie"} under water.`} On a sea ${Math.round(100*more.sea)} cm higher the same storm asks for <b>${times(ratio)}</b>${sea?", with the same hands":""}.</p>
+<div class="df-sc"><p>${h===N?`Your crews moved ${m3(F.moved)} m³ of earth for each metre of coast.`:lost.length===1?`${lost[0].n} lies under water.`:`${listing(lost.map(x=>x.n),"and")} lie under water.`} On a sea ${Math.round(100*more.sea)} cm higher the same storm asks for <b>${times(ratio)}</b>${sea?", with the same hands":""}.</p>
 <p><b>What really happened.</b> ${F.storm.x} <span>${links([...F.p.s,...F.storm.s].filter((x,i,l)=>l.findIndex(y=>y[1]===x[1])===i))}</span></p>
-<p><b>At the end of this century</b> a flood that comes once in 20 years in the Femern Belt today comes ${LATER.sea.map(x=>x[2]).join(", ").replace(/, ([^,]*)$/," or $1")} times in 20 years: with low, middle or very high emissions. <span>${A(LATER.s)}</span></p></div>
+<p><b>At the end of this century</b> a flood that comes once in 20 years in the Femern Belt today comes ${listing(LATER.sea.map(x=>x[2]),"or")} times in 20 years: with low, middle or very high emissions. <span>${A(LATER.s)}</span></p></div>
 <div class="df-b end"><button type="button" class="g-b df-go" data-g="${o.won?"back":"again"}">${o.won?o.home||"Back to your game":ic("undo",18)+"Once more"}</button>${sea?"":`<button type="button" class="g-b" data-g="later">On the sea of 2100</button>`}${map()?`<button type="button" class="g-b" data-g="naked" aria-pressed="false">Without dikes</button>`:""}<button type="button" class="g-b" data-g="${o.won?"again":"back"}">${o.won?"Once more":o.home||"Back"}</button></div>`;
     wind();draw();paint();sound.play(n?"star":"no");q("h2").focus({preventScroll:true});o.say&&o.say(`${h} of ${N} places held. ${n} of 3 stars.`);
   }
