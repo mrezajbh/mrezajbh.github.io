@@ -13236,3 +13236,23 @@ in: hud.js
 en: {0} How much the advisers plan is a rule of this game.
 da: {0} Hvor meget rådgiverne planlægger, er en regel i dette spil.
 ar: {0} مقدار تخطيط المستشارين قاعدة من قواعد هذه اللعبة.
+
+in: denmarks.js
+en: See their Denmarks
+da: Se deres Danmark
+ar: شاهد دنمارك كلٍّ منهم
+
+in: denmarks.js
+en: {0} in {1}
+da: {0} i {1}
+ar: {0} في {1}
+
+in: denmarks.js
+en: Back to the ranking
+da: Tilbage til ranglisten
+ar: عودة إلى الترتيب
+
+in: denmarks.js
+en: Each adviser plays a Denmark of its own, with the same start and the same rules as yours. Both columns show the year {0}.
+da: Hver rådgiver spiller sit eget Danmark, med den samme start og de samme regler som dit. Begge kolonner viser året {0}.
+ar: كل مستشار يلعب دنمارك خاصة به، بالبداية نفسها والقواعد نفسها كما في دنماركك. العمودان كلاهما يعرضان سنة {0}.

@@ -23,8 +23,15 @@ export function aims(s,path){
   const f=["Gasser om året",l>0?`under ${$D(goal)} Mt`:"intet tilbage",`${$D(now)} Mt`];f.brief=l>0?`under ${$D(goal)}`:"intet tilbage";f.same=l>0&&goal===now;
   return{treasurer:["Levestandard","99% eller mere",pct(w,w>.995&&w<1.005||w>=.985&&w<.99?1:0)],engineer:["Byer til tiden","alle 13",`${$D(onTime(s))} af 13`],forester:f};
 }
+// the forester's goal beside two Denmarks at the same turn (denmarks.js): [the goal, the first state, the second state], all three with the same number of digits,
+// as many as it takes to tell each state from the goal
+export function beside(a,b,path){
+  const l=limit(a.last.t,path),v=[a.last.co2.net,b.last.co2.net,l],near=x=>x[0]===x[2]&&Math.abs(v[0]-l)>1e-9||x[1]===x[2]&&Math.abs(v[1]-l)>1e-9;let x=v.map(mt);
+  for(let d=2;d<4&&near(x);d++)x=v.map(n=>n.toFixed(d));
+  return[l>0?`under ${$D(x[2])} Mt`:"intet tilbage",`${$D(x[0])} Mt`,`${$D(x[1])} Mt`];
+}
 // what they think of a change, from their measures before and after it: 1 likes it, -1 does not, 0 does not mind. They look twenty years ahead (council.js), so with it comes
 // what the change does in the decade after this one: money and greenhouse gases, if that one goes on as before
 const FELT=.005;
 export function likes(was,now){const o={};for(const w of ROLES){const d=was[w]-now[w];o[w]=d>FELT?1:d<-FELT?-1:0}o.ask=now.then?now.then[0]-was.then[0]:0;o.net=now.then?now.then[1]-was.then[1]:0;return o}
-/* made by a program from /assets/js/game/goals.js, sha256 82a2b6ca43c713c6 */
+/* made by a program from /assets/js/game/goals.js, sha256 0663ef4f83d9ccdf */

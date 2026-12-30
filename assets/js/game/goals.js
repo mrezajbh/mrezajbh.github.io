@@ -23,6 +23,13 @@ export function aims(s,path){
   const f=["Gases a year",l>0?`below ${goal} Mt`:"nothing left",`${now} Mt`];f.brief=l>0?`below ${goal}`:"nothing left";f.same=l>0&&goal===now;
   return{treasurer:["Living standard","99% or more",pct(w,w>.995&&w<1.005||w>=.985&&w<.99?1:0)],engineer:["Towns on time","all 13",`${onTime(s)} of 13`],forester:f};
 }
+// the forester's goal beside two Denmarks at the same turn (denmarks.js): [the goal, the first state, the second state], all three with the same number of digits,
+// as many as it takes to tell each state from the goal
+export function beside(a,b,path){
+  const l=limit(a.last.t,path),v=[a.last.co2.net,b.last.co2.net,l],near=x=>x[0]===x[2]&&Math.abs(v[0]-l)>1e-9||x[1]===x[2]&&Math.abs(v[1]-l)>1e-9;let x=v.map(mt);
+  for(let d=2;d<4&&near(x);d++)x=v.map(n=>n.toFixed(d));
+  return[l>0?`below ${x[2]} Mt`:"nothing left",`${x[0]} Mt`,`${x[1]} Mt`];
+}
 // what they think of a change, from their measures before and after it: 1 likes it, -1 does not, 0 does not mind. They look twenty years ahead (council.js), so with it comes
 // what the change does in the decade after this one: money and greenhouse gases, if that one goes on as before
 const FELT=.005;

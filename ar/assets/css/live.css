@@ -103,6 +103,22 @@ button.lv-stb:hover{border-color:var(--brass)}
 .lv-stb b{font-weight:640}
 p.lv-stb{cursor:default}
 .lv-stb+.lv-ra{margin-top:12px}
+.lv-dk{display:flex;align-items:center;gap:10px;margin:12px 0;font:500 14px/1.3 var(--sans);color:var(--mute)}
+.lv-dk+.lv-ra{margin-top:0}
+.lv-dn{margin-top:16px}
+.lv-dn h3{margin:0 0 8px}
+.lv-dk span{margin-left:auto}
+.lv-dk button{width:48px;height:48px;padding:0;display:grid;place-items:center;overflow:hidden;border:1px solid var(--line2);border-radius:50%;background:rgba(255,255,255,.04);cursor:pointer}
+.lv-dk button:hover{border-color:var(--brass)}
+.lv-dk button[aria-pressed=true]{border-color:var(--brass);background:rgba(232,189,94,.14)}
+.lv-dk button[disabled]{opacity:.4;cursor:default}
+.lv-dk button[disabled]:hover{border-color:var(--line2)}
+.lv-dt{width:100%;margin:16px 0 8px;border-collapse:collapse;font:500 14px/1.35 var(--sans);color:var(--ink)}
+.lv-dt th,.lv-dt td{padding:8px 6px;border-top:1px solid var(--line);text-align:right;vertical-align:top}
+.lv-dt thead th,.lv-dt thead td{border-top:0;color:var(--mute);font-weight:600}
+.lv-dt tbody th{font-weight:500}
+.lv-dt small{display:block;font-size:12.5px;color:var(--mute)}
+.lv-dt tbody td{white-space:nowrap;font-variant-numeric:tabular-nums}
 /* the window of a moment, the album and the hearts */
 .live .g-dlg.d-lv.mom{width:min(660px,100vw - 24px)}.live .g-dlg.d-lv.mom::backdrop{background:linear-gradient(-180deg,rgba(7,20,33,.12),rgba(7,20,33,.5))}.lv-mo h2{margin:2px 0 6px}.lv-mo p{margin:0 0 10px}.lv-mo .ph{position:relative;margin:-24px -24px 14px;aspect-ratio:2/1;background:#2b4250;overflow:hidden}.lv-mo .ph img{display:block;width:100%;height:100%;object-fit:cover}.lv-mo .ph::after{content:"";position:absolute;inset:0;box-shadow:inset 0 -34px 34px -20px #1b2e39;pointer-events:none}.lv-mo .il{position:absolute;right:10px;top:10px;padding:2px 9px;border-radius:9px;background:rgba(12,22,29,.62);color:#f6eedd;font:560 12px/1.5 var(--sans);font-style:normal}.lv-mo .fs{position:absolute;z-index:1;left:12px;bottom:-8px;display:flex;flex-direction:row-reverse}.lv-mo .fs .g-act{--w:118px;margin-right:-34px;filter:drop-shadow(0 5px 8px rgba(3,9,14,.45))}.lv-mo .wh{margin:0;font-size:14px;color:var(--mute)}.lv-mo .wh b{margin-left:3px;color:var(--brass);font:720 17px/1.2 var(--sans);font-variant-numeric:tabular-nums}.d-lv .sr{white-space:normal;font-size:13px;color:var(--mute)}
 .lv-mc{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0 12px}.lv-mc button{position:relative;display:grid;justify-items:center;align-content:start;gap:3px;padding:12px 10px 48px;border:1px solid var(--line2);border-radius:15px;background:linear-gradient(-180deg,#33505f,#213742);color:var(--ink);text-align:center;cursor:pointer;transition:transform .15s,border-color .15s}.lv-mc button:hover{border-color:var(--brass);transform:translateY(-2px)}.lv-mc .two{border-color:#e8bd5e;box-shadow:0 0 0 2px rgba(232,189,94,.35)}.lv-mc .lv-t{--t:46px}.lv-mc b{font:680 16px/1.2 var(--sans);letter-spacing:-.01em}.lv-mc span{font-size:13px;line-height:1.35;color:var(--ink2)}.lv-mc em{position:absolute;right:50%;bottom:8px;display:flex;align-items:center;gap:5px;transform:translateX(50%);font:660 12.5px/1 var(--sans);font-style:normal;color:var(--mute);opacity:.62}.lv-mc em .g-face{--d:25px}.lv-mc em.on{color:var(--brass);opacity:1}.lv-mo h3{margin:14px 0 0;font:640 16px/1.25 var(--sans)}.lv-mg{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:0 9px;margin:0 0 12px}.lv-mg .g-face{--d:42px;flex:none;background:#d9ecf2}.lv-mg .lv-do:disabled{opacity:.55;cursor:default}
@@ -219,4 +235,4 @@ p.lv-stb{cursor:default}
  .live .g-dlg.d-lv.mom.qst:has(.qg-w){width:100vw}.qg-w h2{font-size:22px}.lv-mo.qg-w p{font-size:15px}.lv-mo.qg-w .qg-e{font-size:15px;padding:9px 11px}}
 .lie .lv-qg{padding:2px 5px 4px}.lie .qg-c{min-height:28px;padding:1px 2px 2px}.lie .qg-c small{display:none}.lie .qg-r{gap:1px 3px}.lie .qg-r.n4{grid-template-columns:repeat(4,1fr)}.lie .qg-r.n6{grid-template-columns:repeat(6,1fr)}.lie .qg-c b{font-size:12px}.lie .qg-c>svg{width:16px;height:16px}
 .lie .qg-r.n6 .qg-c{grid-template-columns:15px minmax(0,1fr);gap:0 2px;padding:2px 0}.lie .qg-r.n6 .qg-c>svg{width:15px;height:15px}.lie .qg-r.n6 b{font-size:12px;letter-spacing:-.03em}
-/* made by a program from /assets/css/live.css, sha256 3374b157dd5e0cbe */
+/* made by a program from /assets/css/live.css, sha256 d721a741c178dba0 */

@@ -9,6 +9,7 @@ import * as B from "./pieces.js";
 import * as W from "./names.js";
 import * as F from "./cast.js";
 import * as D from "./hud.js";
+import * as RV from "./denmarks.js";
 import * as M from "./marks.js";
 import * as C from "./code.js";
 import {createLive,near,far,joinedAt,TOWNS} from "./live.js";
@@ -242,6 +243,8 @@ export function createPlay(o){
   }
   // how strong the advisers play can be chosen before the first town and in the first ten years: their games then begin again
   const canSet=()=>!mis&&!over&&(!L||L.S.t===m.from);
+  // the Denmark of an adviser can be seen (denmarks.js) once it has played the ten years that the player has just ended. mineT: [the game, the turn, the player's towns at that turn]
+  let denW="",mineT=[-1,-1,0];const played=w=>ROLES.includes(w)&&!!L&&L.S.t>m.from&&rival[w].log.length>=L.S.t-m.from;
   function strength(v){
     if(!canSet()||![0,1,2].includes(v)||v===(m.level??2))return;m.level=v;keep(LEVEL,v);
     if(L){m.id=(m.id+1)%1e9;here.splice(1);for(const w of ROLES)rival[w]={log:[],marks:{},told:{},on:false,was:null};ask();save()}else if(pick>=0)choose(pick);
@@ -294,7 +297,7 @@ export function createPlay(o){
     }
   }
   function turn(d){
-    const t=d.S.t-1,c=check(d.S,g.path);g.turns.push(d.text);g.said.push(-1);log(d.S);g.S=d.S;if(mis){dock.fresh();return}o.medals();if(ROLES.some(w=>c[w]))sound.play("star",900);reach(d.S.last);
+    const t=d.S.t-1,c=check(d.S,g.path);mineT=[m.id,d.S.t,L.count];g.turns.push(d.text);g.said.push(-1);log(d.S);g.S=d.S;if(mis){dock.fresh();return}o.medals();if(ROLES.some(w=>c[w]))sound.play("star",900);reach(d.S.last);
     tell(`<span class="st"><b>Advisers’ stars</b>${ROLES.map(w=>`<i class="${c[w]?"on":""}">${F.face(w,c[w]?"glad":"sad")}${star(c[w])}</i>`).join("")}</span>`,3600,"stars");for(const k of g.fresh)tell(o.medal(k),3800,"gold");
     if(d.end){over=true;stage.season(-1);save();last1();return}const w=war(d.S.t);if(w)tell(`${D.tok("cloud")}<span>${esc(w)}</span>`,5600);
     if(offer||thinks)dock.gone();news=-1;cities.renew(L);queueMicrotask(persist);ask();dock.fresh();
@@ -326,7 +329,7 @@ export function createPlay(o){
   const tour=visits({lang:document.documentElement.lang,D,AREA,PLANT:W.PLANT,DISTRICTS,esc});
   const visitBtn=make("vs-anchor",tour.button).firstElementChild;visitBtn.hidden=true;
   app.querySelector(".g-mapb").prepend(visitBtn,button);
-  const LOW={visits:()=>tour.show(),planner:()=>desk.show(L),cities:()=>portfolio(cities,L),life:()=>impact(L,"life",g.path),co2:()=>impact(L,"co2",g.path),heat:()=>impact(L,"heat",g.path),library:()=>D.library(L),marks:()=>D.landmarks({mine:marks,spots,others:Object.fromEntries(ROLES.map(w=>[w,rival[w].marks])),facts:M.facts(L.S,L.joined,L.stand(),L.all.last),year:now()}),rank:()=>D.ranking(rows(),over,m.level??2),strength:()=>D.strength(m.level??2,canSet()),ages:()=>D.ages(age),orders:()=>why("crews"),aims:()=>D.goals(goals2(L.S.deg+(L.all.deg-L.S.deg)*L.y/10)),gifts:()=>D.gifts(L,{age,first,team:team.list.map(x=>x.id),year:1850+10*L.S.t,room:!first&&TOWNS[age]>TOWNS[age-1]?TOWNS[age]:0}),crews:()=>why("crews"),money:()=>why("money"),power:()=>why("power"),brief:()=>mis.run?CP.panel(mis.run):QU.brief({...mis,row:GA.has(mis.x)?GA.row(L,mis):""}),finish:()=>mis.run?CP.panel(mis.run):QU.finish(mis,mis.more),paper:()=>GA.paper(L,mis),...team.WIN};
+  const LOW={visits:()=>tour.show(),planner:()=>desk.show(L),cities:()=>portfolio(cities,L),life:()=>impact(L,"life",g.path),co2:()=>impact(L,"co2",g.path),heat:()=>impact(L,"heat",g.path),library:()=>D.library(L),marks:()=>D.landmarks({mine:marks,spots,others:Object.fromEntries(ROLES.map(w=>[w,rival[w].marks])),facts:M.facts(L.S,L.joined,L.stand(),L.all.last),year:now()}),rank:()=>D.ranking(rows(),over,m.level??2,over||mis?"":RV.doors(played)),denmark:()=>played(denW)?RV.view({w:denW,year:1850+10*L.S.t,...RV.replay(m,rival[denW].log,L.S.t-m.from),mine:L.S,path:g.path,towns:mineT[0]===m.id&&mineT[1]===L.S.t?[rival[denW].log[L.S.t-m.from-1].towns,mineT[2]]:null,ready:played}):D.ranking(rows(),over,m.level??2,RV.doors(played)),strength:()=>D.strength(m.level??2,canSet()),ages:()=>D.ages(age),orders:()=>why("crews"),aims:()=>D.goals(goals2(L.S.deg+(L.all.deg-L.S.deg)*L.y/10)),gifts:()=>D.gifts(L,{age,first,team:team.list.map(x=>x.id),year:1850+10*L.S.t,room:!first&&TOWNS[age]>TOWNS[age-1]?TOWNS[age]:0}),crews:()=>why("crews"),money:()=>why("money"),power:()=>why("power"),brief:()=>mis.run?CP.panel(mis.run):QU.brief({...mis,row:GA.has(mis.x)?GA.row(L,mis):""}),finish:()=>mis.run?CP.panel(mis.run):QU.finish(mis,mis.more),paper:()=>GA.paper(L,mis),...team.WIN};
   function why(k){const R=L.all.last,[need,cover]=share(R),purse=R.purse*L.own;return D.why[k](L,{money:L.money,flow:L.flow,purse,short:R.short,f:R.f,runs:Math.max(0,purse-10*L.flow),need,cover,list:L.orders.length?`<h3>Orders</h3>${D.orders(L.orders,99)}`:""})}
   function win(k){winId=k;if(k==="moment"||k==="brief"&&!mis.begun)sound.play("moment");if(k==="finish"&&mis.stars)sound.play("star");o.show(LOW[k](),"lv"+(["library","marks","cities","life","co2","heat","planner","visits"].includes(k)?" wide":k==="gifts"?" cnc":k==="moment"?" mom":["brief","finish","paper"].includes(k)?" mom qst":k==="album"?" alb":""));if(k==="moment")scene(true);if(k==="paper")GA.draw(dlg,L,mis);if(k==="power")o.chart("power",dlg.querySelector(".g-chs"));if(k==="rank")for(const e of dlg.querySelectorAll(".lv-ra .lv-p i"))e.style.transition="none"}
   function refill(){                                                      // the open window after a choice in it: the same place, the same focus
@@ -522,7 +525,7 @@ export function createPlay(o){
     },
     brief:()=>win(mis.end?"finish":"brief"),paper:()=>win("paper"),back:()=>win("finish"),start1:()=>shut1(),shut1:()=>shut1(),free:()=>free(),
     pause(){if(mis?.run&&(mis.end||mis.run.choice)){win(mis.end?"finish":"brief");return}if(mis&&mis.end){free();return}if(mis)mis.wait=false;paused=!paused;textAt=0;text();say(paused?"The clock stands still.":"The clock runs.");did("clock")},speed(v){speed=+v;keep(SPEED,v);if(!(mis&&(mis.wait||mis.end||mis.run?.choice)))paused=false;text();say(`${v} times.`);did("clock")},faster(){if(paused){if(mis){ACT.pause();return}paused=false;text();return}ACT.speed({1:2,2:4,4:1}[speed])},
-    ages:()=>win("ages"),rank:()=>win("rank"),strength:()=>win("strength"),level:v=>strength(+v),library(){win("library")},marks(){win("marks");did("marks")},aims(){win("aims");did("aims")},gifts:()=>win("gifts"),ask(w){did("aims");propose(w)},order:()=>accept(),other(){const y=offer;if(y)propose(y.who,[...y.not,y.x.id])},undo:()=>api.undo(),later:()=>dock.gone(),orders:()=>win("orders"),
+    ages:()=>win("ages"),rank:()=>win("rank"),strength:()=>win("strength"),level:v=>strength(+v),denmark(w){if(!mis&&!over&&played(w)){denW=w;win("denmark")}},library(){win("library")},marks(){win("marks");did("marks")},aims(){win("aims");did("aims")},gifts:()=>win("gifts"),ask(w){did("aims");propose(w)},order:()=>accept(),other(){const y=offer;if(y)propose(y.who,[...y.not,y.x.id])},undo:()=>api.undo(),later:()=>dock.gone(),orders:()=>win("orders"),
     why(k){["money","crews","power","life","co2","heat"].includes(k)&&L.S.t<N?win(k):o.why(k)},
     raise(v){L.raise(+v);text();if(dlg.open)refill()},cancel(v){const x=L.orders.find(y=>y.id===+v);L.cancel(+v);sync();text();picture(true);if(dlg.open)refill();if(x)say("Off the list.")},
     town(v){see(+v);if(street.at<0&&!small()&&stage.map&&!stage.map.flat&&g.at>=0&&!stage.town(+v)[2])whole();did("lack")},go(v){if(!card.hidden)see(-1);street.enter(+v)},step(v){street.step(+v)},rise(){if(!card.hidden)see(-1);rise()},shut(){see(-1)},
