@@ -1,0 +1,77 @@
+{
+ "about": "Test games of the mode One Denmark, written by tools/game/one-balance.mjs. A row of a game: the character that won (nobody when the CO2 account was empty), the year in which the account was empty (0: never), the points of the four seats.",
+ "version": 1,
+ "four": {
+  "games": 1000,
+  "wins": {
+   "you": 0.165,
+   "engineer": 0.17,
+   "treasurer": 0.214,
+   "forester": 0.256
+  },
+  "lost": 0.195
+ },
+ "careful": [
+  {
+   "level": 0,
+   "games": 300,
+   "wins": 0.7333333333333333,
+   "lost": 0.21
+  },
+  {
+   "level": 1,
+   "games": 300,
+   "wins": 0.39666666666666667,
+   "lost": 0.15333333333333332
+  },
+  {
+   "level": 2,
+   "games": 300,
+   "wins": 0.23333333333333334,
+   "lost": 0.17666666666666667
+  }
+ ],
+ "first": {
+  "four": [
+   ["you", 0, 16, 8, 13, 11],
+   ["you", 0, 13, 8, 13, 14],
+   ["forester", 0, 13, 21, 12, 2],
+   ["forester", 0, 19, 0, 14, 15],
+   ["forester", 0, 13, 13, 7, 15],
+   ["forester", 0, 14, 9, 15, 10],
+   ["treasurer", 0, 14, 12, 10, 12],
+   ["you", 0, 8, 16, 9, 15],
+   ["treasurer", 0, 12, 4, 20, 12],
+   ["treasurer", 0, 15, 18, 14, 1],
+   ["engineer", 0, 9, 10, 10, 19],
+   ["forester", 0, 14, 11, 10, 13],
+   ["treasurer", 0, 5, 12, 21, 10],
+   ["engineer", 0, 17, 15, 10, 6],
+   ["you", 0, 13, 8, 14, 13],
+   ["forester", 0, 19, 13, 7, 9]
+  ],
+  "careful": [
+   [
+    ["you", 0, 19, 12, 9, 8],
+    ["you", 0, 15, 10, 11, 12],
+    ["you", 0, 17, 9, 14, 8],
+    ["you", 0, 22, 14, 10, 2],
+    ["", 2034, 11, 6, 7, 8]
+   ],
+   [
+    ["you", 0, 19, 10, 8, 11],
+    ["you", 0, 21, 10, 11, 6],
+    ["forester", 0, 6, 12, 14, 16],
+    ["you", 0, 17, 3, 16, 12],
+    ["treasurer", 0, 16, 2, 10, 20]
+   ],
+   [
+    ["forester", 0, 12, 12, 20, 4],
+    ["you", 0, 17, 17, 5, 9],
+    ["you", 0, 15, 11, 12, 10],
+    ["engineer", 0, 3, 14, 12, 19],
+    ["forester", 0, 7, 19, 6, 16]
+   ]
+  ]
+ }
+}

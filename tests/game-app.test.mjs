@@ -15,7 +15,7 @@ test("game app: each language has a manifest that a browser can install", () => 
     assert.ok(fs.existsSync(path.join(root, home, m.start_url)), "the start page exists");
     // the scope is a beginning of addresses: the pages of the game open inside the app, the rest of the site in the browser
     const scope = path.posix.join("/", home, m.scope);
-    for (const page of [m.start_url, "game-book.html", "game-desk.html", "game-theory.html", "game-lessons.html"]) assert.ok(("/" + home + page).startsWith(scope), page + " is inside the app");
+    for (const page of [m.start_url, "game-one.html", "game-book.html", "game-desk.html", "game-theory.html", "game-lessons.html"]) assert.ok(("/" + home + page).startsWith(scope), page + " is inside the app");
     for (const page of ["index.html", "cv.html", "tools.html"]) assert.ok(!("/" + home + page).startsWith(scope), page + " is outside the app");
     const sizes = m.icons.map(i => i.sizes + " " + i.purpose);
     for (const need of ["192x192 any", "512x512 any", "512x512 maskable"]) assert.ok(sizes.includes(need), "an icon " + need);
@@ -55,7 +55,11 @@ test("game app: the list of each language holds the whole game, and every listed
     assert.ok(Object.keys(list.avif).length > 100, "the pictures of the game");
     assert.deepEqual(Object.keys(list.avif).map(f => f.replace(/\.avif$/, ".webp")).sort(), Object.keys(list.webp).sort(), "the two picture lists name the same pictures");
     assert.ok(!names.some(f => /game-players\.json$|search\.json$|game-files\.json$/.test(f)), "the list itself and files that a scheduled job rewrites stay out, else every run of the job would make the list old");
-    assert.ok(!names.some(f => /\.html$/.test(f) && f !== "game.html"), "no other page");
+    assert.deepEqual(names.filter(f => /\.html$/.test(f)).sort(), ["game-one.html", "game.html"], "the two pages of the game and no other page");
+    // One Denmark: its scripts, its style sheets, its sounds and its pictures
+    for (const need of ["assets/js/game/one/main.js", "assets/js/game/one/board.js", "assets/js/game/one/rules.js", "assets/css/game-one.css", "assets/css/game-one-scenes.css", "assets/audio/game-one/notes.mp3", "assets/audio/game-one/fx.mp3"]) assert.ok(has(need), lang + ": " + need);
+    for (const need of ["homes", "places", "matter", "signs", "week", "crowns"]) assert.ok(`assets/img/one/${need}.avif` in list.avif, lang + ": view " + need);
+    for (const need of ["board", "board-s", "pieces", "pieces-n", "cards", "winter", "lights", "s-title", "s-won", "s-lost"]) assert.ok((home ? "../" : "") + `assets/img/game/one/${need}.avif` in list.avif, lang + ": picture " + need);
     assert.ok(!names.some(f => /\/img\/game\/(?:app\/|home-)/.test(f)), "not the icons of the app and not the pictures of the home page");
   }
 });
@@ -64,6 +68,7 @@ test("game app: the service worker answers from the device only without a connec
   const sw = read("game-sw.js");
   assert.ok(sw.indexOf("await fetch(q)") > 0 && sw.indexOf("await fetch(q)") < sw.indexOf("await kept("), "the network is asked first");
   assert.match(sw, /q\.method !== "GET" \|\| new URL\(q\.url\)\.origin !== self\.location\.origin \|\| q\.headers\.has\("x-game-set"\)\) return;/, "other sites, requests that send data and the requests for the set are not touched");
+  assert.match(sw, /await kept\(twin\(q\.url\)\)/, "a picture that is kept in one format answers for the other format");
   assert.ok(!/^\s*await /m.test(sw) && !/^\s*import\b/m.test(sw), "a classic script without imports");
   for (const lang of ["en", "da", "ar"]) assert.match(sw, new RegExp("\\b" + lang + ": \\[\""), "the page without a connection has its words in " + lang);
   for (const home of Object.values(HOMES)) {

@@ -1,0 +1,113 @@
+Sound files of the mode "One Denmark"
+====================================
+
+Both files were put together for this game from single recordings: cut, brought to one loudness, set to one channel at 32 kHz, given a soft end or a loop, saved as MP3.
+The music itself is written by the game while it runs (assets/js/game/one/sound.js). No known tune is used.
+
+
+1. notes.mp3: 49 recorded notes for the music and for the effects that are played by instruments
+
+   Pack:     VSCO 2: Community Edition (VS Chamber Orchestra), version 1.1.0
+   Makers:   Versilian Studios, Sam Gossner; Ivy Audio, Simon Dalzell (recorded by both; the upright piano was sampled by Simon Dalzell)
+   Licence:  CC0 1.0 Universal (public domain)
+   Text:     https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/LICENSE  (opened 30 December 2026)
+   Home:     https://github.com/sgossner/VSCO-2-CE  and  http://vis.versilstudios.net/vsco-community.html
+   The makers ask for a credit and a link to the home of the pack; the licence does not demand it.
+
+   Files used:
+   Strings/Cello Section/susvib/
+      susvib_C1_v1_1.wav  (cello_1)
+      susvib_G1_v1_1.wav  (cello_2)
+      susvib_D2_v1_1.wav  (cello_3)
+      susvib_A2_v1_1.wav  (cello_4)
+      susvib_E3_v1_1.wav  (cello_5)
+   Strings/Cello Section/spic/
+      spic_C1_v1_RR1.wav  (spic_1)
+      spic_G1_v1_RR1.wav  (spic_2)
+      spic_D2_v1_RR1.wav  (spic_3)
+      spic_A2_v1_RR1.wav  (spic_4)
+   Strings/Viola Section/susvib/
+      ViolaEns_susvib_E2_v1_1.wav  (viola_1)
+      ViolaEns_susvib_B2_v1_1.wav  (viola_2)
+      ViolaEns_susvib_F3_v1_1.wav  (viola_3)
+   Strings/Violin Section/susVib/
+      VlnEns_susVib_D3_v1.wav  (violin_1)
+      VlnEns_susVib_A3_v1.wav  (violin_2)
+      VlnEns_susVib_E4_v1.wav  (violin_3)
+      VlnEns_susVib_B4_v1.wav  (violin_4)
+   Strings/Harp/
+      KSHarp_D2_mf.wav  (harp_1)
+      KSHarp_A2_mf.wav  (harp_2)
+      KSHarp_E3_mf.wav  (harp_3)
+      KSHarp_B3_mf.wav  (harp_4)
+      KSHarp_F4_mf.wav  (harp_5)
+      KSHarp_C5_mf.wav  (harp_6)
+      KSHarp_G5_mf.wav  (harp_7)
+   Woodwinds/Flute/susvib/
+      LDFlute_susvib_A3_v1_1.wav  (flute_1)
+      LDFlute_susvib_E4_v1_1.wav  (flute_2)
+      LDFlute_susvib_A4_v1_1.wav  (flute_3)
+   Woodwinds/Clarinet/susLong/
+      DCClar_susLong_D3_v1_rr1_sum.wav  (clarinet_1)
+      DCClar_susLong_A#3_v1_rr1_sum.wav  (clarinet_2)
+      DCClar_susLong_D4_v1_rr1_sum.wav  (clarinet_3)
+   Brass/F Horn/sus/
+      MOHorn_sus_F2_v1_1.wav  (horn_1)
+      MOHorn_sus_C3_v1_1.wav  (horn_2)
+   Strings/Cello Section/pizzT/
+      pizzT_C1_v2_RR1.wav  (pizz_1)
+      pizzT_G1_v2_RR1.wav  (pizz_2)
+      pizzT_D2_v2_RR1.wav  (pizz_3)
+      pizzT_A2_v2_RR1.wav  (pizz_4)
+   Percussion/Marimba/
+      Marimba_hit_Outrigger_G2_loud_01.wav  (marimba_1)
+      Marimba_hit_Outrigger_F3_loud_01.wav  (marimba_2)
+      Marimba_hit_Outrigger_C4_loud_01.wav  (marimba_3)
+      Marimba_hit_Outrigger_G4_loud_01.wav  (marimba_4)
+   Percussion/Glock/
+      glock_medium_G4.wav  (glock_1)
+      glock_medium_C5.wav  (glock_2)
+      glock_medium_G5.wav  (glock_3)
+   Percussion/Timpani/
+      Timpani2_Hit_v1_rr1_Sum.wav  (timpani_1)
+      Timpani4_Hit_v1_rr1_Sum.wav  (timpani_2)
+   Keys/Upright Piano/
+      Player_dyn1_rr1_014.wav  (piano_1)
+      Player_dyn1_rr1_018.wav  (piano_2)
+      Player_dyn1_rr1_022.wav  (piano_3)
+      Player_dyn1_rr1_026.wav  (piano_4)
+      Player_dyn1_rr1_030.wav  (piano_5)
+
+
+2. fx.mp3: 18 recorded noises for the effects
+
+   Packs:    four sound packs by Kenney (www.kenney.nl)
+   Maker:    Kenney Vleugels, Kenney.nl
+   Licence:  Creative Commons Zero, CC0 (http://creativecommons.org/publicdomain/zero/1.0/)
+   The licence texts were opened on 30 December 2026 in a copy of the packs on GitHub (state of July 2020), because kenney.nl could not be reached from the building machine:
+
+   Interface Sounds (1.0): https://raw.githubusercontent.com/ETdoFresh/kenney.nl/master/kenney_interfacesounds/License.txt
+      select_002.ogg  (click)
+      click_005.ogg  (tick)
+      click_002.ogg  (tock)
+      back_001.ogg  (back)
+      drop_002.ogg  (drop)
+      switch_002.ogg  (flip)
+      switch_007.ogg  (off)
+
+   Impact Sounds (1.0): https://raw.githubusercontent.com/ETdoFresh/kenney.nl/master/kenney_impactsounds/License.txt
+      impactMining_000.ogg  (dig)
+      impactPlank_medium_000.ogg  (plank)
+      impactPlank_medium_003.ogg  (plank2)
+      impactWood_medium_000.ogg  (knock)
+
+   Casino Audio: https://raw.githubusercontent.com/ETdoFresh/kenney.nl/master/kenney_casinoaudio/License.txt
+      cardPlace1.ogg  (place)
+      chipLay1.ogg  (chip)
+
+   RPG Audio: https://raw.githubusercontent.com/ETdoFresh/kenney.nl/master/kenney_rpgaudio/License.txt
+      bookOpen.ogg  (open)
+      bookClose.ogg  (close)
+      handleCoins2.ogg  (coins)
+      bookPlace1.ogg  (book)
+      metalLatch.ogg  (latch)

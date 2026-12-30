@@ -1,0 +1,136 @@
+in: one/end-view.js
+en: Play
+da: Spil
+ar: العب
+
+in: one/end-view.js
+en: Steady
+da: Solide
+ar: ثابتون
+
+in: one/end-view.js
+en: Fuel
+da: Brændsel
+ar: الوقود
+
+in: one/sheets.js
+en: Fuel
+da: Brændsel
+ar: الوقود
+
+in: one/week-view.js
+en: Fuel
+da: Brændsel
+ar: الوقود
+
+in: one/end-view.js
+en: Power
+da: Strøm
+ar: الكهرباء
+
+in: one/sheets.js
+en: Power
+da: Strøm
+ar: الكهرباء
+
+in: one/hud.js
+en: Power
+da: Strøm
+ar: الكهرباء
+
+in: one/scenes.js
+en: Power
+da: Strøm
+ar: الكهرباء
+
+in: one/week-view.js
+en: Power
+da: Strøm
+ar: الكهرباء
+
+in: one/end-view.js
+en: homes
+da: husstande
+ar: المنازل
+
+in: one/hud.js
+en: homes
+da: husstande
+ar: المنازل
+
+in: one/sheets.js
+en: Homes
+da: Husstande
+ar: المنازل
+
+in: one/end-view.js
+en: Homes
+da: Husstande
+ar: المنازل
+
+in: one/hud.js
+en: Homes
+da: Husstande
+ar: المنازل
+
+in: one/end-view.js
+en: field
+da: mark
+ar: حقل
+
+in: one/end-view.js
+en: fields
+da: marker
+ar: حقول
+
+in: one/end-view.js
+en: river
+da: å
+ar: نهر
+
+in: one/end-view.js
+en: sea
+da: hav
+ar: بحر
+
+in: one/end-view.js
+en: role="group" aria-label="The 13 regions"
+da: role="group" aria-label="De 13 områder"
+ar: role="group" aria-label="المناطق الـ 13"
+
+in: one/end-view.js
+en: point
+da: point
+ar: نقطة
+
+in: one/end-view.js
+en: points
+da: point
+ar: نقاط
+
+in: one/week-view.js
+en: {0}, {1}
+da: {0}, {1}
+ar: {0}، {1}
+
+in: one/sheets.js
+en: {0}, {1}
+da: {0}, {1}
+ar: {0}، {1}
+
+in: one/week-view.js
+en: {0}, {1} MW
+da: {0}, {1} MW
+ar: {0}، ⁨{1} MW⁩
+
+en: {0} wins
+da: {0} vinder
+ar: الفائز: {0}
+
+en: {0} bn
+da: {0} mia.
+ar: {0} مليار
+
+en: dark
+da: mørkt
+ar: مظلمة

@@ -12,4 +12,31 @@
 .g-hero div.g-app-i::before{content:"";width:8px;height:8px;border-radius:50%;background:#9cf2d5;flex:none}
 .g-hero div.g-app-i[data-state="saving"]::before{background:#ffe1a0}
 .g-hero div.g-app-i[data-state="failed"]::before{background:#ffb4a1}
-/* made by a program from /assets/css/game-app.css, sha256 cdc479daa1b728ea */
+
+/* One Denmark: its card on the start screen (first in the row of buttons) and its section below the game (gamepages: onepage.py).
+   While the card stands there it is the one bright entry; the other ways to play are quiet buttons. */
+#g-app .g-go>.g-one{position:relative;isolation:isolate;overflow:hidden;flex:1 0 100%;display:flex;align-items:flex-end;min-height:168px;box-sizing:border-box;padding:16px 18px;border-radius:16px;border:1px solid #ffd98a;background:#0a2233;box-shadow:0 0 0 1px #ffb94b40,0 14px 34px #01101c8f;color:#fff;text-decoration:none;pointer-events:auto;-webkit-tap-highlight-color:transparent}
+.g-one picture{position:absolute;inset-block:0;inset-inline:26% -9%;z-index:-1}
+.g-one img{width:100%;height:100%;object-fit:cover;object-position:50% 58%;display:block;transition:scale .4s ease}
+.g-one::before{content:"";position:absolute;inset:0;background:linear-gradient(-90deg,#071d2c 0,#071d2c 27%,#071d2cb8 46%,#071d2c1f 76%),linear-gradient(0deg,#071d2ca6,#071d2c00 60%)}
+.g-one:lang(ar)::before{background:linear-gradient(-270deg,#071d2c 0,#071d2c 27%,#071d2cb8 46%,#071d2c1f 76%),linear-gradient(0deg,#071d2ca6,#071d2c00 60%)}
+.g-one>span{position:relative;display:grid;gap:4px;max-width:min(66%,330px)}
+.g-one small{color:#ffd27a;font:700 .72rem/1.35 var(--sans);letter-spacing:.08em;text-transform:uppercase}
+.g-one strong{font:700 clamp(1.7rem,2.6vw,2.2rem)/1.04 var(--sans);letter-spacing:-.03em;text-wrap:balance}
+.g-one span span{font:450 .95rem/1.36 var(--sans);color:#f0f6f8;text-shadow:0 1px 6px #04202a;text-wrap:pretty}
+.g-one>i{position:absolute;inset-inline-end:16px;inset-block-end:16px;display:grid;place-items:center;width:54px;height:54px;border-radius:50%;color:#172126;background:linear-gradient(-150deg,#ffdb8d,#ffb94b);box-shadow:inset 0 -3px #be6d2933,0 6px 18px #01132166}
+.g-one>i svg{width:26px;height:26px}
+.g-one:lang(ar)>i svg{transform:scaleX(-1)}
+.g-one:lang(ar) :is(small,strong,span){letter-spacing:normal}
+.g-one:lang(ar) strong{line-height:1.25}
+.g-hero .g-go>.g-one:focus-visible{outline:3px solid #fff;outline-offset:3px}
+#g-app .g-go:has(>.g-one)>button.pri[data-do=live]{color:#fff;background:#112b3dd9;border:1px solid #a1cbe664;box-shadow:none}
+@media(hover:hover){.g-one:hover{border-color:#fff}.g-one:hover img{scale:1.03}}
+@media(prefers-reduced-motion:reduce){.g-one img{transition:none}.g-one:hover img{scale:none}}
+@media(max-width:759px){#g-app .g-go>.g-one{min-height:150px;padding:13px 16px}.g-one>i{width:50px;height:50px;inset-inline-end:13px;inset-block-end:13px}}
+.tl-more .g-one-s .g-one-go{margin:18px 0 26px}
+.tl-more .g-one-s>.sm{font-size:14px;color:var(--mute)}
+.g-one-w{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px clamp(28px,4vw,64px);margin-top:22px}
+.g-one-w h3{margin:0 0 6px;font-size:18px;line-height:1.3}
+@media(max-width:920px){.g-one-w{grid-template-columns:minmax(0,1fr)}}
+/* made by a program from /assets/css/game-app.css, sha256 aee9d2fedcbe3538 */

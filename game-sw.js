@@ -12,6 +12,8 @@ const sets = async () => (await caches.keys()).filter(n => n.startsWith(CORE));
 const inCore = async u => { if (!core) { const s = new Set(); for (const n of await sets()) for (const q of await (await caches.open(n)).keys()) s.add(q.url); core = s; } return core.has(u); };
 // what the device keeps for a request: the sets first, then the rest
 const kept = async (q, how) => { for (const n of [...await sets(), SEEN]) { const hit = await (await caches.open(n)).match(q, how); if (hit) return hit; } };
+// a picture that exists in two formats is kept in one of them: that one answers for the other
+const twin = u => u.replace(/\.(avif|webp)$/, (m, x) => x === "avif" ? ".webp" : ".avif");
 
 // the answer to a page of the game that is not kept, when there is no connection
 const WORDS = {
@@ -39,7 +41,7 @@ self.addEventListener("fetch", e => {
       if (r.status === 200 && r.type === "basic" && !(await inCore(q.url))) { const copy = r.clone(); e.waitUntil(caches.open(SEEN).then(c => c.put(q, copy)).catch(() => {})); }
       return r;
     } catch (err) {
-      const hit = await kept(q, {ignoreSearch: q.mode === "navigate"}) || await kept(q, {ignoreSearch: true});
+      const hit = await kept(q, {ignoreSearch: q.mode === "navigate"}) || await kept(q, {ignoreSearch: true}) || await kept(twin(q.url));
       if (hit) return hit;
       if (q.mode === "navigate") return away(q.url);
       throw err;

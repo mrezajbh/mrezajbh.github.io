@@ -32,7 +32,7 @@ export function launch(app){
   const grid=modes.querySelector('.gf-grid');
   const missions=go.querySelector('[data-do=missions]');
   for(const item of Array.from(go.children)){
-    if(item===saved||item===primary||item===missions)continue;
+    if(item===saved||item===primary||item===missions||item.matches('.g-one'))continue; // .g-one: the card of the game One Denmark stays on the start screen
     if(icons[item.dataset.do]){
       const slot=make('div','gf-option');
       slot.innerHTML=svg(item.dataset.do);

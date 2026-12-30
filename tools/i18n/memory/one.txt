@@ -1,0 +1,4535 @@
+en: New strategy game
+da: Nyt strategispil
+ar: لعبة استراتيجية جديدة
+
+en: Four companies, one country, one CO2 account. Beat three rivals before it runs out.
+da: Fire selskaber, ét land, én CO2-konto. Slå tre rivaler, før den løber tør.
+ar: أربع شركات، وبلد واحد، ورصيد CO2 واحد. تغلّب على ثلاثة منافسين قبل أن ينفد الرصيد.
+
+en: One Denmark, a strategy game for four companies
+da: Ét Danmark, et strategispil for fire selskaber
+ar: دنمارك واحدة، لعبة استراتيجية لأربع شركات
+
+en: Lead one of four energy companies from the mills of 1850 to 2050. Three computer rivals build on the same map as you: a place that one company takes is gone for the others, and a home that you win is lost for somebody else. All four share one CO2 account.
+da: Led et af fire energiselskaber fra møllerne i 1850 til 2050. Tre computerstyrede rivaler bygger på det samme kort som du: En plads, som ét selskab tager, er væk for de andre, og en husstand, som du vinder, er tabt for en anden. Alle fire deler én CO2-konto.
+ar: قُد واحدة من أربع شركات طاقة من طواحين عام 1850 حتى عام 2050. وعلى الخريطة نفسها يبني معك ثلاثة منافسين يديرهم الحاسوب: الموقع الذي تأخذه شركة يضيع على غيرها، والمنزل الذي تكسبه يخسره سواك. والشركات الأربع كلها تتقاسم رصيد CO2 واحدًا.
+
+en: Play One Denmark
+da: Spil Ét Danmark
+ar: العب دنمارك واحدة
+
+en: Win the homes
+da: Vind husstandene
+ar: اكسب المنازل
+
+en: Every year some homes think again. They look at the price, a station in their region, trust, dark evenings and, from 1985 on, clean air. The colour of a region shows which company leads there.
+da: Hvert år overvejer nogle husstande deres valg igen. De ser på prisen, et værk i deres område, tillid, mørke aftener og fra 1985 også ren luft. Farven på et område viser, hvilket selskab der fører dér.
+ar: في كل سنة تعيد بعض المنازل التفكير. تنظر إلى السعر، وإلى وجود محطة في منطقتها، وإلى الثقة والأمسيات المظلمة، ومن 1985 فصاعدًا إلى الهواء النظيف. ولون المنطقة يبيّن أي شركة تتصدّر فيها.
+
+en: Take the good places
+da: Tag de gode pladser
+ar: خذ المواقع الجيدة
+
+en: Every region has only a few places: for large stations, on fields, at rivers, at sea and for cables. Old stations of a rival can be replaced. Lines join the regions, and power flows from a cheap region to a dear one.
+da: Hvert område har kun få pladser: til store værker, på marker, ved åer, på havet og til kabler. En rivals gamle værker kan erstattes. Ledninger forbinder områderne, og strømmen løber fra et billigt område til et dyrt.
+ar: في كل منطقة مواقع قليلة فقط: للمحطات الكبيرة، وفي الحقول، وعند الأنهار، وفي البحر، وللكابلات. ويمكن استبدال المحطات القديمة لأي منافس. والخطوط تصل بين المناطق، فتتدفق الكهرباء من منطقة رخيصة إلى منطقة غالية.
+
+en: Decide every ten years
+da: Træf et valg hvert tiende år
+ar: قرّر كل عشر سنوات
+
+en: Five times three inventions lie on the table, and the smallest company chooses first. Four times a place goes to the highest secret bid. Six laws need a majority, and your homes are your votes.
+da: Fem gange ligger der tre opfindelser på bordet, og det mindste selskab vælger først. Fire gange går en plads til det højeste hemmelige bud. Seks love kræver et flertal, og dine husstande er dine stemmer.
+ar: خمس مرات توضع ثلاثة اختراعات على الطاولة، وأصغر شركة تختار أولًا. وأربع مرات يذهب موقع إلى أعلى عرض سري. وستة قوانين تحتاج إلى أغلبية، ومنازلك هي أصواتك.
+
+en: Read the signs
+da: Læs varslerne
+ar: اقرأ الإشارات
+
+en: Wars, oil crises, storms and a blackout show themselves one or two years before. You choose how to prepare and what you pay for it. The crises until 2025 come from real history, the later ones are invented.
+da: Krige, oliekriser, storme og en strømafbrydelse varsles et eller to år i forvejen. Du vælger, hvordan du vil forberede dig, og hvad du betaler for det. Kriserne frem til 2025 er hentet fra den virkelige historie, de senere er opdigtede.
+ar: الحروب وأزمات النفط والعواصف وانقطاع الكهرباء تظهر إشاراتها قبل سنة أو سنتين. أنت تختار كيف تستعد وكم تدفع مقابل ذلك. الأزمات حتى 2025 من التاريخ الحقيقي، وما بعدها مختلَق.
+
+en: Come through the hardest week
+da: Kom gennem den hårdeste uge
+ar: اجتز أصعب أسبوع
+
+en: At the end of each age your stations face the wind, the sun and the power use of a hard week of 2025, and the largest stations fail for a day. A company without spare power leaves homes in the dark.
+da: I slutningen af hver tidsalder skal dine værker klare vinden, solen og strømforbruget fra en hård uge i 2025, og de største værker svigter i et døgn. Et selskab uden strøm til overs efterlader husstande i mørke.
+ar: في نهاية كل عصر تواجه محطاتك الرياح والشمس واستهلاك الكهرباء في أسبوع صعب من 2025، وتتعطل أكبر المحطات ليوم واحد. والشركة التي ليس لديها فائض كهرباء تترك منازل في الظلام.
+
+en: Win crowns, save the account
+da: Vind kongekroner, red kontoen
+ar: اكسب التيجان وأنقذ الرصيد
+
+en: The largest, the safest, the cheapest and the cleanest company get a crown each, and late crowns count most. But all four fill the same CO2 account. When it is empty, everybody loses.
+da: Det største, det sikreste, det billigste og det reneste selskab får hver en kongekrone, og de sene kongekroner tæller mest. Men alle fire trækker på den samme CO2-konto. Når den er tom, taber alle.
+ar: تاج للشركة الأكبر، وتاج للأكثر أمانًا، وتاج للأرخص، وتاج للأنظف، والتيجان المتأخرة هي الأعلى قيمة. لكن الشركات الأربع كلها تسحب من رصيد CO2 نفسه. وإذا نفد خسر الجميع.
+
+en: Pictures from the game. The board and the scenes are illustrations.
+da: Billeder fra spillet. Brættet og scenerne er illustrationer.
+ar: صور من اللعبة. اللوحة والمشاهد رسوم توضيحية.
+
+en: How long it takes
+da: Så lang tid tager det
+ar: كم تستغرق اللعبة
+
+en: The clock runs between your decisions and stands still for each of them. At normal speed the 200 years take about 7 minutes of clock, and a decision takes as long as you like. The game keeps your place, and a code takes it to another device.
+da: Uret går mellem dine beslutninger og står stille ved hver af dem. Ved normal hastighed tager de 200 år cirka 7 minutter på uret, og til en beslutning kan du bruge så lang tid, du vil. Spillet husker, hvor du er nået til, og en kode flytter det til en anden enhed.
+ar: الساعة تسير بين قراراتك وتتوقف عند كل قرار. بالسرعة العادية تستغرق السنوات الـ 200 نحو 7 دقائق من سير الساعة، ولك أن تأخذ في كل قرار ما تشاء من الوقت. اللعبة تحفظ مكانك، وتستطيع نقلها برمز إلى جهاز آخر.
+
+en: What is real and what is a rule
+da: Hvad der er virkeligt, og hvad der er en regel
+ar: ما هو حقيقي وما هو قاعدة
+
+en: The people, the need for power, the costs, the fuel prices and the weather come from the <1>sources</1> of this page. The places, the companies, trust, crowns and the CO2 account are rules of the game. Each of its 41 short stories from energy history names its own source.
+da: Befolkning, strømbehov, omkostninger, brændselspriser og vejr kommer fra <1>kilderne</1> på denne side. Pladserne, selskaberne, tilliden, kongekronerne og CO2-kontoen er regler i spillet. Hver af spillets 41 korte fortællinger fra energihistorien nævner sin egen kilde.
+ar: أرقام السكان والحاجة إلى الكهرباء والتكاليف وأسعار الوقود والطقس مأخوذة من <1>مصادر</1> هذه الصفحة. أما المواقع والشركات والثقة والتيجان ورصيد CO2 فقواعد من اللعبة. وفي اللعبة 41 قصة قصيرة من تاريخ الطاقة، وكل قصة تذكر مصدرها.
+
+en: Tested for fairness
+da: Testet for lige chancer
+ar: اختبار تكافؤ الفرص
+
+en: In 1,000 test games the computer led all four companies. Each of the four characters won 17% to 26% of them, and in 20% the CO2 account ran empty and nobody won. A careful computer player won 73% of 300 games against calm rivals, 40% against steady ones and 23% against strong ones.
+da: I 1,000 testspil ledede computeren alle fire selskaber. Hver af de fire figurer vandt 17% til 26% af spillene, og i 20% løb CO2-kontoen tør, og ingen vandt. En omhyggelig spiller, styret af computeren, vandt 73% af 300 spil mod rolige rivaler, 40% mod solide og 23% mod stærke.
+ar: في 1,000 لعبة تجريبية قاد الحاسوب الشركات الأربع كلها. فازت كل شخصية من الأربع في 17% إلى 26% منها، وفي 20% نفد رصيد CO2 ولم يفز أحد. وفاز لاعب حاسوبي متأنٍّ في 73% من 300 لعبة أمام منافسين هادئين، وفي 40% أمام منافسين ثابتين، وفي 23% أمام منافسين أقوياء.
+
+en: Made with the tools of specialists
+da: Lavet med fagfolks værktøjer
+ar: صُنعت بأدوات المتخصصين
+
+en: <1>Blender</1>: the board, the miniatures of stations and towns and the 24 scenes are 3D models, made and rendered for this game.
+da: <1>Blender</1>: Brættet, miniaturerne af værker og byer og de 24 scener er 3D-modeller, lavet og renderet til dette spil.
+ar: <1>Blender</1>: اللوحة ومجسّمات المحطات والبلدات والمشاهد الـ 24 نماذج 3D صُنعت ورُسمت لهذه اللعبة.
+
+en: <1>HiGHS</1>, a solver for linear optimisation (Q. Huangfu and J. A. J. Hall, <2>Mathematical Programming Computation 10</2> (2018) 119–142), is the referee of the power market. In 200 test markets the game and the solver find the same cheapest bill, to within 0.01%.
+da: <1>HiGHS</1>, en løser til lineær optimering (Q. Huangfu og J. A. J. Hall, <2>Mathematical Programming Computation 10</2> (2018) 119–142), er dommeren på elmarkedet. På 200 testmarkeder finder spillet og løseren den samme billigste regning, med højst 0.01% forskel.
+ar: <1>HiGHS</1>، حلّال للتحسين الخطي (Q. Huangfu and J. A. J. Hall, <2>Mathematical Programming Computation 10</2> (2018) 119–142)، هو الحَكَم في سوق الكهرباء. في 200 سوق تجريبية تصل اللعبة والحلّال إلى الفاتورة الأرخص نفسها، بفارق لا يزيد على 0.01%.
+
+en: <1>pyribs</1>, a library that searches for many different good solutions (B. Tjanaka et al., <2>GECCO 2023</2>, 220–229), looked for a way of playing that always wins. It tried 3,840 ways in 11,520 games against strong rivals and found none: the best four won 32% to 38% of 200 new games each.
+da: <1>pyribs</1>, et programbibliotek, der søger efter mange forskellige gode løsninger (B. Tjanaka m.fl., <2>GECCO 2023</2>, 220–229), ledte efter en spillemåde, der altid vinder. Det prøvede 3,840 spillemåder i 11,520 spil mod stærke rivaler og fandt ingen: De fire bedste vandt hver 32% til 38% af 200 nye spil.
+ar: <1>pyribs</1>، مكتبة برمجية تبحث عن حلول جيدة كثيرة ومختلفة (B. Tjanaka et al., <2>GECCO 2023</2>, 220–229)، بحثت عن طريقة لعب تفوز دائمًا. جرّبت 3,840 طريقة في 11,520 لعبة أمام منافسين أقوياء ولم تجد طريقة كهذه: أفضل أربع طرق فازت كل منها في 32% إلى 38% من 200 لعبة جديدة.
+
+en: <1>axe-core</1> checks the screens for people who play with the keyboard or a screen reader.
+da: <1>axe-core</1> tjekker skærmbillederne for dem, der spiller med tastatur eller skærmlæser.
+ar: <1>axe-core</1> يفحص الشاشات لمن يلعبون بلوحة المفاتيح أو بقارئ شاشة.
+
+en: <1>VSCO 2 Community Edition</1>: recorded notes of a chamber orchestra. The game makes its music from them while you play. The clicks and knocks are by <2>Kenney</2>. Both are in the public domain (CC0).
+da: <1>VSCO 2 Community Edition</1>: indspillede toner fra et kammerorkester. Spillet laver sin musik af dem, mens du spiller. Klikkene og bankelydene er fra <2>Kenney</2>. Begge dele er i public domain (CC0).
+ar: <1>VSCO 2 Community Edition</1>: نغمات مسجّلة لأوركسترا حجرة. منها تصنع اللعبة موسيقاها وأنت تلعب. أصوات النقر والطَّرْق من <2>Kenney</2>. وكلاهما ملك عام (CC0).
+
+en: The board of the game in 1984: most of Jutland has the yellow of the treasurer, the islands have the orange of the player. Small towns, stations and lines stand on the map
+da: Spillets bræt i 1984: Det meste af Jylland har kassererens gule farve, øerne har spillerens orange. Små byer, værker og ledninger står på kortet
+ar: لوحة اللعبة في 1984: معظم يوتلاند بأصفر أمينة الخزانة، والجزر ببرتقالي اللاعب. وعلى الخريطة بلدات صغيرة ومحطات وخطوط
+
+en: The card of a region beside the board, with its homes, its places and the stations that stand on them
+da: Kortet om et område ved siden af brættet med områdets husstande, dets pladser og de værker, der står på dem
+ar: بطاقة منطقة بجانب اللوحة، فيها منازلها ومواقعها والمحطات القائمة عليها
+
+en: The vote of 1900 on one grid for all: a lamp between four figures, two sides and the votes of each company
+da: Afstemningen i 1900 om ét elnet til alle: en lampe mellem fire figurer, to sider og hvert selskabs stemmer
+ar: تصويت 1900 على شبكة واحدة للجميع: مصباح بين أربع شخصيات، وجانبان، وأصوات كل شركة
+
+en: The sign of the oil crisis in 1972: a cyclist and a horse cart on an empty motorway, and three ways to prepare
+da: Varslet i 1972 om oliekrisen: en cyklist og en hestevogn på en tom motorvej og tre måder at forberede sig på
+ar: إشارة أزمة النفط في 1972: راكب دراجة وعربة يجرّها حصان على طريق سريع خالٍ، وثلاث طرق للاستعداد
+
+en: The hardest week of 1970: the need of the player’s homes against the power of the stations, and the stations that will fail
+da: Den hårdeste uge i 1970: behovet hos spillerens husstande holdt op mod strømmen fra værkerne, og de værker, der vil svigte
+ar: أصعب أسبوع في 1970: حاجة منازل اللاعب مقابل كهرباء المحطات، والمحطات التي ستتعطل
+
+en: The crowns of an age: the four companies side by side, with their points
+da: En tidsalders kongekroner: de fire selskaber side om side med deres point
+ar: تيجان أحد العصور: الشركات الأربع جنبًا إلى جنب، مع نقاطها
+
+en: One Denmark: a strategy game of power, homes and climate · Mohammadreza Jahanbakhsh
+da: Ét Danmark: et strategispil om strøm, husstande og klima · Mohammadreza Jahanbakhsh
+ar: دنمارك واحدة: لعبة استراتيجية عن الكهرباء والمنازل والمناخ · Mohammadreza Jahanbakhsh
+
+en: This game needs JavaScript. Please switch it on in your browser and load the page again.
+da: Dette spil kræver JavaScript. Slå det til i din browser, og indlæs siden igen.
+ar: هذه اللعبة تحتاج إلى JavaScript. من فضلك شغّله في متصفحك وحمّل الصفحة من جديد.
+
+en: Free strategy game: four energy companies share one Denmark from 1850 to 2050. Build stations and lines, win homes, vote on laws, come through the hardest week and keep the common CO2 account from running out.
+da: Gratis strategispil: Fire energiselskaber deler ét Danmark fra 1850 til 2050. Byg værker og ledninger, vind husstande, stem om love, kom gennem den hårdeste uge, og sørg for, at den fælles CO2-konto ikke løber tør.
+ar: لعبة استراتيجية مجانية: أربع شركات طاقة تتقاسم دنمارك واحدة من 1850 إلى 2050. ابنِ المحطات والخطوط، واكسب المنازل، وصوّت على القوانين، واجتز أصعب أسبوع، ولا تدع رصيد CO2 المشترك ينفد.
+
+en: A round table with a miniature Denmark in the sea, wind turbines and lit towns, and four groups of playing pieces around it
+da: Et rundt bord med et Danmark i miniature i havet, vindmøller og oplyste byer og med fire grupper af spillebrikker omkring
+ar: طاولة مستديرة عليها دنمارك مصغّرة في البحر، وتوربينات رياح وبلدات مضاءة، وحولها أربع مجموعات من قطع اللعب
+
+en: Cheap and quick to build. Works only when the wind blows.
+da: Billig og hurtig at bygge. Virker kun, når det blæser.
+ar: رخيصة وسريعة البناء. لا تعمل إلا حين تهبّ الرياح.
+
+en: Watermill
+da: Vandmølle
+ar: طاحونة ماء
+
+en: Steadier than the wind, but only where a river falls.
+da: Mere stabil end vinden, men kun hvor en å har fald.
+ar: أكثر انتظامًا من الرياح، لكنها لا تعمل إلا حيث ينحدر نهر.
+
+en: Runs at any hour, as long as there is coal.
+da: Kører døgnet rundt, så længe der er kul.
+ar: يعمل في أي ساعة، ما دام هناك فحم.
+
+en: Much power from one place, and the most CO2 of all.
+da: Meget strøm fra én plads og mest CO2 af alle.
+ar: كهرباء كثيرة من موقع واحد، وأكبر كمية من CO2 على الإطلاق.
+
+en: No fuel and no smoke, but few rivers are strong enough.
+da: Hverken brændsel eller røg, men kun få åer er stærke nok.
+ar: بلا وقود وبلا دخان، لكن الأنهار القوية بما يكفي قليلة.
+
+en: Early wind turbine
+da: Tidlig vindmølle
+ar: توربين رياح مبكر
+
+en: Small and quick to build. Power for the villages.
+da: Lille og hurtig at bygge. Strøm til landsbyerne.
+ar: صغير وسريع البناء. كهرباء للقرى.
+
+en: Quick to build. Its fuel gets dear in a crisis.
+da: Hurtigt at bygge. Brændslet bliver dyrt i en krise.
+ar: سريعة البناء. وقودها يغلو في الأزمات.
+
+en: Very large, and no CO2 while it runs. It needs much trust.
+da: Meget stort og uden CO2, mens det kører. Det kræver stor tillid.
+ar: كبيرة جدًّا، ولا تُطلق CO2 أثناء عملها. تحتاج إلى ثقة كبيرة.
+
+en: About half the CO2 of coal, and quick to build.
+da: Omkring halvt så meget CO2 som kul, og hurtigt at bygge.
+ar: نحو نصف ما يُطلقه الفحم من CO2، وسريعة البناء.
+
+en: No fuel. Strong near the coast, silent in calm weeks.
+da: Intet brændsel. Stærk ved kysten, tavs i vindstille uger.
+ar: بلا وقود. قوية قرب الساحل، صامتة في الأسابيع الساكنة.
+
+en: Sells power and heat in every weather.
+da: Sælger strøm og varme i al slags vejr.
+ar: كهرباء وحرارة للبيع في كل طقس.
+
+en: Stronger wind than on land, but few places.
+da: Stærkere vind end på land, men få pladser.
+ar: رياح أقوى منها على اليابسة، لكن المواقع قليلة.
+
+en: Solar park
+da: Solcellepark
+ar: مزرعة شمسية
+
+en: Cheap power in summer, very little in winter.
+da: Billig strøm om sommeren, meget lidt om vinteren.
+ar: كهرباء رخيصة في الصيف، وقليلة جدًّا في الشتاء.
+
+en: Buys and sells power with the neighbours.
+da: Køber strøm af nabolandene og sælger til dem.
+ar: يشتري الكهرباء من الجيران ويبيعها لهم.
+
+en: Stores power in cheap hours for the dear ones.
+da: Gemmer strøm fra de billige timer til de dyre.
+ar: تخزّن الكهرباء في الساعات الرخيصة للساعات الغالية.
+
+en: Green fuel works
+da: Værk til grønt brændstof
+ar: مصنع وقود أخضر
+
+en: Turns spare wind and sun into fuel for ships and planes.
+da: Laver overskydende vind og sol om til brændstof til skibe og fly.
+ar: يحوّل فائض الرياح والشمس إلى وقود للسفن والطائرات.
+
+en: Better boilers
+da: Bedre kedler
+ar: غلايات أفضل
+
+en: New stations get 8% more power from the same fuel.
+da: Nye værker får 8% mere strøm ud af det samme brændsel.
+ar: من الوقود نفسه تنتج المحطات الجديدة كهرباء أكثر بـ 8%.
+
+en: The coal unit that opened near Aalborg in 1998 turned 47% of the energy in its coal into power. No other coal unit in the world did better at that time.
+da: Den kulfyrede kraftværksblok, der åbnede ved Aalborg i 1998, omsatte 47% af energien i sit kul til strøm. Ingen anden kulfyret blok i verden gjorde det bedre på det tidspunkt.
+ar: وحدة الفحم التي افتُتحت قرب ألبورغ في 1998 حوّلت 47% من طاقة فحمها إلى كهرباء. ولم تتفوّق عليها أي وحدة فحم أخرى في العالم في ذلك الوقت.
+
+en: IEA 2007, coal and gas stations
+da: IEA 2007, kul- og gaskraftværker
+ar: IEA 2007، محطات الفحم والغاز
+
+en: Lex, Nordjyllandsværket
+da: =
+ar: =
+
+en: You can build at one more place at a time.
+da: Du kan bygge ét sted mere ad gangen.
+ar: تستطيع أن تبني في موقع إضافي في الوقت نفسه.
+
+en: In the decades before the Second World War hundreds of power stations were built all over Denmark. In 1941 more than 500 companies supplied electricity.
+da: I årtierne før Anden Verdenskrig blev der bygget hundredvis af elværker over hele Danmark. I 1941 leverede mere end 500 selskaber elektricitet.
+ar: في العقود التي سبقت الحرب العالمية الثانية بُنيت مئات من محطات الكهرباء في كل أنحاء الدنمارك. وفي 1941 كان عدد الشركات التي تزوّد الناس بالكهرباء أكثر من 500.
+
+en: Lex, elforsyning
+da: =
+ar: =
+
+en: Open books
+da: Åbne regnskaber
+ar: دفاتر مفتوحة
+
+en: 15 trust at once, and your trust stays higher.
+da: 15 tillid med det samme, og din tillid ligger højere fremover.
+ar: 15 نقطة ثقة فورًا، وتبقى الثقة بك أعلى.
+
+en: In 1976 a Danish law said that power companies may cover their costs but make no profit on their customers.
+da: I 1976 slog en dansk lov fast, at elselskaberne må få dækket deres omkostninger, men ikke tjene penge på kunderne.
+ar: في 1976 نصّ قانون دنماركي على أنه يجوز لشركات الكهرباء أن تغطي تكاليفها، لكن لا يجوز لها أن تربح من زبائنها.
+
+en: Lex, the power sector until 1996
+da: Lex, elsektoren frem til 1996
+ar: Lex، قطاع الكهرباء حتى 1996
+
+en: Sails and blades
+da: Sejl og vinger
+ar: أشرعة وشفرات
+
+en: Wind stations cost you 15% less.
+da: Vindværker koster dig 15% mindre.
+ar: محطات الرياح تكلّفك أقل بـ 15%.
+
+en: In the Second World War one Danish company built more than 50 wind turbines for electricity, each of 60 to 70 kW.
+da: Under Anden Verdenskrig byggede ét dansk selskab mere end 50 vindmøller til elektricitet, hver på 60 til 70 kW.
+ar: في الحرب العالمية الثانية بنت شركة دنماركية واحدة أكثر من 50 توربين رياح لإنتاج الكهرباء، قدرة كل منها من 60 إلى 70 kW.
+
+en: Lex, vindmølle
+da: =
+ar: =
+
+en: Good care
+da: God pleje
+ar: عناية جيدة
+
+en: Your stations stay young 40% longer.
+da: Dine værker holder sig unge 40% længere.
+ar: محطاتك تبقى فتيّة مدة أطول بـ 40%.
+
+en: The Danish wind turbine Tvindkraft opened in 1978. It got new blades in 1993, and in 2019 it was the oldest one in the world that still ran.
+da: Den danske vindmølle Tvindkraft åbnede i 1978. Den fik nye vinger i 1993, og i 2019 var den verdens ældste vindmølle, der stadig kørte.
+ar: افتُتح توربين الرياح الدنماركي تفيندكرافت في 1978. حصل على شفرات جديدة في 1993، وكان في 2019 أقدم توربين رياح في العالم ما زال يعمل.
+
+en: Power Technology 2019
+da: =
+ar: =
+
+en: Ingeniøren 2000
+da: =
+ar: =
+
+en: Meters in homes
+da: Elmålere i hjemmene
+ar: عدّادات في المنازل
+
+en: Your homes need 6% less on the hardest evening.
+da: Dine husstande har brug for 6% mindre strøm på den hårdeste aften.
+ar: منازلك تحتاج إلى كهرباء أقل بـ 6% في أصعب مساء.
+
+en: The first meters for electricity were patented from 1879 on. In 1889 a works in Budapest made one that counts kilowatt hours of alternating current.
+da: De første elmålere blev patenteret fra 1879 og frem. I 1889 lavede en fabrik i Budapest en måler, der tæller vekselstrøm i kilowatt-timer.
+ar: أولى براءات الاختراع لعدّادات الكهرباء سُجّلت من 1879 فصاعدًا. وفي 1889 أنتج مصنع في بودابست عدّادًا يحسب الكيلوواط ساعة للتيار المتناوب.
+
+en: VDE, history of the meter
+da: VDE, elmålerens historie
+ar: VDE، تاريخ العدّاد
+
+en: Fuel stations sell heat too. Homes near them like you more.
+da: Værker med brændsel sælger også varme. Husstande i nærheden kan bedre lide dig.
+ar: المحطات العاملة بالوقود تبيع الحرارة أيضًا. والمنازل القريبة منها تحبّك أكثر.
+
+en: In 1903 the first Danish station for both power and heat opened. It burned waste and warmed a hospital nearby.
+da: I 1903 åbnede det første danske værk til både strøm og varme. Det brændte affald og opvarmede et hospital i nærheden.
+ar: في 1903 افتُتحت أول محطة دنماركية للكهرباء والحرارة معًا. كانت تحرق النفايات وتدفّئ مستشفى قريبًا.
+
+en: UNEP Copenhagen Climate Centre
+da: =
+ar: =
+
+en: Slim masts
+da: Slanke master
+ar: أبراج نحيلة
+
+en: Your lines are 40% cheaper and cost no trust.
+da: Dine ledninger er 40% billigere og koster ingen tillid.
+ar: خطوطك أرخص بـ 40% ولا تكلّفك أي ثقة.
+
+en: In 1907 the station at Skovshoved, north of Copenhagen, was the first in the country to make alternating current of high voltage.
+da: I 1907 blev elværket i Skovshoved, nord for København, det første i landet, der lavede vekselstrøm med høj spænding.
+ar: في 1907 كانت محطة سكوفسهوفد، شمال كوبنهاغن، أول محطة في البلاد تنتج تيارًا متناوبًا عالي الجهد.
+
+en: Long contracts
+da: Lange kontrakter
+ar: عقود طويلة
+
+en: Your coal, oil and gas cost 10% less.
+da: Kul, olie og gas koster dig 10% mindre.
+ar: الفحم والنفط والغاز تكلّفك أقل بـ 10%.
+
+en: In a treaty of 1933 Denmark promised to buy at least 80% of its imported coal from Britain. In return Danish bacon kept its place on the British market.
+da: I en traktat fra 1933 lovede Danmark at købe mindst 80% af sit importerede kul i Storbritannien. Til gengæld beholdt dansk bacon sin plads på det britiske marked.
+ar: في معاهدة عام 1933 تعهّدت الدنمارك بأن تشتري من بريطانيا ما لا يقل عن 80% من الفحم الذي تستورده. وفي المقابل احتفظ لحم الخنزير المقدّد الدنماركي بمكانه في السوق البريطانية.
+
+en: Hokitika Guardian, {d1}
+da: Hokitika Guardian, {d1}
+ar: Hokitika Guardian، {d1}
+
+en: Ready-made parts
+da: Færdige byggedele
+ar: أجزاء جاهزة
+
+en: Stations that take 2 years or more are ready a year earlier.
+da: Værker, der tager 2 år eller mere at bygge, er klar et år tidligere.
+ar: المحطات التي تستغرق سنتين أو أكثر تجهز قبل موعدها بسنة.
+
+en: The foundations of the wind park Middelgrunden, off Copenhagen, were cast in an old dry dock. In autumn 2000 they went to sea with the lower part of each tower already in place.
+da: Fundamenterne til vindmølleparken Middelgrunden ud for København blev støbt i en gammel tørdok. I efteråret 2000 blev de sejlet ud på havet med den nederste del af hvert tårn allerede på plads.
+ar: صُبّت أساسات مزرعة الرياح ميدلغروندن، قبالة كوبنهاغن، في حوض جاف قديم. وفي خريف 2000 خرجت إلى البحر والجزء السفلي من كل برج مركّب عليها مسبقًا.
+
+en: Middelgrunden, how it was built
+da: Middelgrunden, sådan blev den bygget
+ar: ميدلغروندن، كيف بُنيت
+
+en: Wind guilds
+da: Vindmøllelaug
+ar: تعاونيات الرياح
+
+en: Wind and sun are 30% cheaper for you and cost no trust.
+da: Vind og sol er 30% billigere for dig og koster ingen tillid.
+ar: الرياح والشمس أرخص لك بـ 30% ولا تكلّفانك أي ثقة.
+
+en: In the middle of the 1980s more than 120,000 people owned shares in local wind power. Owners had to live within 9 km of the turbine.
+da: I midten af 1980'erne ejede mere end 120,000 mennesker andele i lokal vindkraft. Ejerne skulle bo højst 9 km fra møllen.
+ar: في منتصف ثمانينيات القرن العشرين كان أكثر من 120,000 شخص يملكون حصصًا في طاقة الرياح المحلية. وكان على المالك أن يسكن على بعد لا يزيد على 9 km من التوربين.
+
+en: Before 1900 only you can build it. Always 20% cheaper.
+da: Før 1900 kan kun du bygge den. Altid 20% billigere.
+ar: قبل 1900 لا يستطيع أحد غيرك أن يبنيه. وهو أرخص لك بـ 20% دائمًا.
+
+en: The largest water power station of Denmark opened in 1921 at the village of Tange. It makes about 11 million kWh a year.
+da: Danmarks største vandkraftværk åbnede i 1921 ved landsbyen Tange. Det producerer omkring 11 millioner kWh om året.
+ar: افتُتحت أكبر محطة كهرومائية في الدنمارك عام 1921 عند قرية تانغه. وهي تنتج نحو 11 مليون kWh في السنة.
+
+en: Lex, Gudenaacentralen
+da: =
+ar: =
+
+en: From 1890 to 1910 only you can build it. Always 20% cheaper.
+da: Fra 1890 til 1910 kan kun du bygge den. Altid 20% billigere.
+ar: من 1890 إلى 1910 لا يستطيع أحد غيرك أن يبنيه. وهو أرخص لك بـ 20% دائمًا.
+
+en: In 1891 the state paid for a test windmill at the school of Askov. About ten years later small wind power stations were made for farms that no town network reached.
+da: I 1891 betalte staten for en forsøgsmølle ved højskolen i Askov. Omkring ti år senere blev der bygget små vindkraftværker til gårde, som byernes elnet ikke nåede ud til.
+ar: في 1891 دفعت الدولة ثمن طاحونة هواء تجريبية في مدرسة أسكوف. وبعد نحو عشر سنوات صُنعت محطات رياح صغيرة لمزارع لم تصل إليها أي شبكة من شبكات البلدات.
+
+en: From 1920 to 1950 only you can build it. Always 20% cheaper.
+da: Fra 1920 til 1950 kan kun du bygge det. Altid 20% billigere.
+ar: من 1920 إلى 1950 لا يستطيع أحد غيرك أن يبنيها. وهي أرخص لك بـ 20% دائمًا.
+
+en: In 1932 the largest stationary diesel engine in the world started in a power station in Copenhagen. It was kept to start the grid after a blackout, and in 2003 it ran again.
+da: I 1932 startede verdens største stationære dieselmotor på et kraftværk i København. Den blev beholdt for at kunne starte elnettet efter en strømafbrydelse, og i 2003 kørte den igen.
+ar: في 1932 بدأ أكبر محرك ديزل ثابت في العالم عمله في محطة كهرباء في كوبنهاغن. واحتُفظ به لتشغيل الشبكة بعد انقطاع الكهرباء، وفي 2003 عمل من جديد.
+
+en: Lex, H.C. Ørsted Værket
+da: =
+ar: =
+
+en: From 1960 to 1970 only you can build it. Always 20% cheaper.
+da: Fra 1960 til 1970 kan kun du bygge det. Altid 20% billigere.
+ar: من 1960 إلى 1970 لا يستطيع أحد غيرك أن يبنيه. وهو أرخص لك بـ 20% دائمًا.
+
+en: Cables with direct current have joined Jutland to Sweden since 1965 and to Norway since 1976.
+da: Kabler med jævnstrøm har forbundet Jylland med Sverige siden 1965 og med Norge siden 1976.
+ar: كابلات بالتيار المستمر تربط يوتلاند بالسويد منذ 1965 وبالنرويج منذ 1976.
+
+en: Before 1990 only you can build it. Always 20% cheaper.
+da: Før 1990 kan kun du bygge det. Altid 20% billigere.
+ar: قبل 1990 لا يستطيع أحد غيرك أن يبني محطة كهذه. وهي أرخص لك بـ 20% دائمًا.
+
+en: In 1993 an agreement asked the power stations to burn 1.2 million tonnes of straw and 0.2 million tonnes of wood chips a year by 2000.
+da: I 1993 krævede en aftale, at kraftværkerne senest i 2000 skulle brænde 1.2 millioner ton halm og 0.2 millioner ton træflis om året.
+ar: في 1993 طلب اتفاق من محطات الكهرباء أن تحرق بحلول عام 2000 ما مقداره 1.2 مليون طن من القش و0.2 مليون طن من رقائق الخشب في السنة.
+
+en: From 1990 to 2000 only you can build it. Always 20% cheaper.
+da: Fra 1990 til 2000 kan kun du bygge det. Altid 20% billigere.
+ar: من 1990 إلى 2000 لا يستطيع أحد غيرك أن يبنيها. وهي أرخص لك بـ 20% دائمًا.
+
+en: The first wind park at sea in the world started in 1991 near Lolland: 11 turbines of 0.45 MW, 1.5 to 3 km from the shore.
+da: Verdens første vindmøllepark på havet startede i 1991 ved Lolland: 11 møller på 0.45 MW, 1.5 til 3 km fra kysten.
+ar: بدأت أول مزرعة رياح بحرية في العالم عام 1991 قرب لولاند: 11 توربينًا قدرة كل منها 0.45 MW، على بعد 1.5 إلى 3 km من الشاطئ.
+
+en: Ørsted 2017
+da: =
+ar: =
+
+en: Take the money
+da: Tag pengene
+ar: خذ المال
+
+en: No invention, but money at once.
+da: Ingen opfindelse, men penge med det samme.
+ar: لا اختراع، لكن المال لك فورًا.
+
+en: Shall all companies pay for the lines?
+da: Skal alle selskaber betale for ledningerne?
+ar: هل تدفع كل الشركات ثمن الخطوط؟
+
+en: All homes pay for all lines, and the builders get their cost back.
+da: Alle husstande betaler for alle ledninger, og de, der har bygget dem, får deres udgifter dækket.
+ar: كل المنازل تدفع ثمن كل الخطوط، ومَن يبنيها يستردّ ما أنفقه.
+
+en: Whoever builds a line pays for it alone.
+da: Den, der bygger en ledning, betaler den alene.
+ar: مَن يبني خطًّا يدفع ثمنه وحده.
+
+en: In 1921 an engineer proposed one grid for most of the country, run by a state company. The towns wanted to keep their own stations, and parliament did not force them.
+da: I 1921 foreslog en ingeniør ét elnet for det meste af landet, drevet af et statsligt selskab. Byerne ville beholde deres egne værker, og Folketinget tvang dem ikke.
+ar: في 1921 اقترح مهندس شبكة كهرباء واحدة لمعظم البلاد، تديرها شركة حكومية. أرادت البلدات أن تحتفظ بمحطاتها الخاصة، ولم يُجبرها البرلمان.
+
+en: van der Vleuten 1999, Centaurus
+da: =
+ar: =
+
+en: The vote of 1900 is a rule of this game. The first Danish electricity act came in 1907.
+da: Afstemningen i 1900 er en regel i dette spil. Danmarks første lov om elektricitet kom i 1907.
+ar: تصويت 1900 قاعدة من قواعد هذه اللعبة. أول قانون دنماركي للكهرباء صدر في 1907.
+
+en: Shared reserves
+da: Fælles reserver
+ar: احتياطيات مشتركة
+
+en: Shall all reserves belong to all?
+da: Skal alle reserver tilhøre alle?
+ar: هل تكون كل الاحتياطيات ملكًا للجميع؟
+
+en: Hired power costs half, and all share a shortage.
+da: Lejet strøm koster det halve, og strømmangel deles af alle.
+ar: الكهرباء المستأجرة بنصف السعر، والجميع يتقاسمون النقص.
+
+en: Every company looks after its own homes.
+da: Hvert selskab tager sig af sine egne husstande.
+ar: كل شركة تعتني بمنازلها فقط.
+
+en: When no more diesel oil came in the Second World War, most larger steam stations west of the Great Belt were joined in one grid within three years.
+da: Da der under Anden Verdenskrig ikke længere kom dieselolie, blev de fleste større dampkraftværker vest for Storebælt forbundet i ét elnet inden for tre år.
+ar: حين انقطع وقود الديزل في الحرب العالمية الثانية، رُبطت معظم المحطات البخارية الكبيرة غرب مضيق الحزام الكبير في شبكة واحدة خلال ثلاث سنوات.
+
+en: The vote of 1940 is a rule of this game.
+da: Afstemningen i 1940 er en regel i dette spil.
+ar: تصويت 1940 قاعدة من قواعد هذه اللعبة.
+
+en: The atom
+da: Atomkraft
+ar: الذرّة
+
+en: Shall nuclear stations be allowed?
+da: Skal kernekraftværker være tilladt?
+ar: هل يُسمح بالمحطات النووية؟
+
+en: Every company may build them from 1970 on.
+da: Alle selskaber må bygge dem fra 1970.
+ar: يجوز لكل شركة أن تبنيها من 1970 فصاعدًا.
+
+en: Nobody may build any.
+da: Ingen må bygge dem.
+ar: لا يجوز لأحد أن يبني أيًّا منها.
+
+en: In {d1} about 50,000 people marched against nuclear power. In 1985 parliament decided to plan the country's energy without it.
+da: I {d1} gik omkring 50,000 mennesker i protestmarch mod atomkraft. I 1985 besluttede Folketinget at planlægge landets energi uden atomkraft.
+ar: في {d1} سار نحو 50,000 شخص احتجاجًا على الطاقة النووية. وفي 1985 قرر البرلمان أن يخطط لطاقة البلاد من دونها.
+
+en: Lex, kernekraftsdebatten
+da: =
+ar: =
+
+en: In real Denmark parliament decided, in 1985. In the game the four companies vote in 1960.
+da: I det virkelige Danmark afgjorde Folketinget sagen i 1985. I spillet stemmer de fire selskaber i 1960.
+ar: في الدنمارك الحقيقية كان القرار للبرلمان في 1985. وفي اللعبة تصوّت الشركات الأربع في 1960.
+
+en: A price on CO2
+da: En pris på CO2
+ar: تسعير CO2
+
+en: Shall CO2 cost money?
+da: Skal CO2 koste penge?
+ar: هل يكون لـ CO2 ثمن؟
+
+en: A tonne costs 40 €, or 80 € if the companies want it strongly.
+da: Et ton koster 40 €, eller 80 €, hvis selskaberne går stærkt ind for det.
+ar: الطن يكلّف 40 €، أو 80 € إذا أرادت الشركات ذلك بقوة.
+
+en: CO2 stays free.
+da: CO2 forbliver gratis.
+ar: يبقى CO2 بلا ثمن.
+
+en: In {d1} parliament decided on a tax on CO2. Homes paid 100 kroner for a tonne, and firms got half of it back.
+da: I {d1} vedtog Folketinget en afgift på CO2. Husstande betalte 100 kroner for et ton, og virksomheder fik halvdelen tilbage.
+ar: في {d1} أقرّ البرلمان ضريبة على CO2. دفعت المنازل 100 كرونة عن الطن، واستردّت الشركات نصف ذلك.
+
+en: Folketing, law L 97 of 1991
+da: Folketinget, lov L 97 fra 1991
+ar: البرلمان الدنماركي، القانون L 97 لعام 1991
+
+en: Danish Environmental Protection Agency 1995
+da: Miljøstyrelsen 1995
+ar: وكالة حماية البيئة الدنماركية 1995
+
+en: Keio University 2017
+da: =
+ar: جامعة Keio 2017
+
+en: The vote of 1990 and the prices of 40 and 80 € are rules of this game.
+da: Afstemningen i 1990 og priserne på 40 og 80 € er regler i dette spil.
+ar: تصويت 1990 والسعران 40 و80 € من قواعد هذه اللعبة.
+
+en: The end of coal
+da: Slut med kul
+ar: نهاية الفحم
+
+en: Shall coal stop in ten years?
+da: Skal det være slut med kul om ti år?
+ar: هل يتوقف الفحم خلال عشر سنوات؟
+
+en: No new coal stations, and the last ones close in 2030.
+da: Ingen nye kulkraftværker, og de sidste lukker i 2030.
+ar: لا محطات فحم جديدة، وآخر المحطات تُغلق في 2030.
+
+en: Coal stations may go on.
+da: Kulkraftværkerne må fortsætte.
+ar: يجوز لمحطات الفحم أن تستمر.
+
+en: The last coal power station of Denmark, Nordjyllandsværket, is to close at the end of 2028.
+da: Danmarks sidste kulkraftværk, Nordjyllandsværket, skal lukke i slutningen af 2028.
+ar: آخر محطة كهرباء بالفحم في الدنمارك، Nordjyllandsværket، من المقرر أن تُغلق في نهاية 2028.
+
+en: Danish energy ministry 2025
+da: Det danske energiministerium 2025
+ar: وزارة الطاقة الدنماركية 2025
+
+en: IEA, coal phase-out in Denmark
+da: IEA, udfasning af kul i Danmark
+ar: IEA، التخلّي عن الفحم في الدنمارك
+
+en: The vote of 2020 with its end in 2030 is a rule of this game.
+da: Afstemningen i 2020 med stop for kul i 2030 er en regel i dette spil.
+ar: تصويت 2020 مع نهاية الفحم في 2030 قاعدة من قواعد هذه اللعبة.
+
+en: Green fuel for ships
+da: Grønt brændstof til skibe
+ar: وقود أخضر للسفن
+
+en: Must ships and planes buy green fuel?
+da: Skal skibe og fly købe grønt brændstof?
+ar: هل يجب على السفن والطائرات أن تشتري وقودًا أخضر؟
+
+en: Green fuel sells for about six times the price of oil.
+da: Grønt brændstof sælges til omkring seks gange olieprisen.
+ar: يُباع الوقود الأخضر بنحو ستة أضعاف سعر النفط.
+
+en: Ships and planes burn oil as before.
+da: Skibe og fly brænder olie som hidtil.
+ar: السفن والطائرات تحرق النفط كما في السابق.
+
+en: Since 2025 an EU rule asks for cleaner fuel in ships: 2% less greenhouse gas for each unit of energy at first, 80% less from 2050.
+da: Siden 2025 har en EU-regel krævet renere brændstof i skibe: først 2% mindre drivhusgas pr. energienhed, og 80% mindre fra 2050.
+ar: منذ 2025 تطلب قاعدة من الاتحاد الأوروبي وقودًا أنظف في السفن: غاز دفيئة أقل بـ 2% لكل وحدة طاقة في البداية، ومن 2050 فصاعدًا أقل بـ 80%.
+
+en: European Commission, FuelEU Maritime
+da: Europa-Kommissionen, FuelEU Maritime
+ar: المفوضية الأوروبية، FuelEU Maritime
+
+en: The law of 2030 is a rule of this game. Its price is the price of oil plus the penalty of the EU rule.
+da: Loven fra 2030 er en regel i dette spil. Dens pris er olieprisen plus bøden i EU-reglen.
+ar: قانون 2030 قاعدة من قواعد هذه اللعبة. والسعر فيه هو سعر النفط مضافًا إليه غرامة قاعدة الاتحاد الأوروبي.
+
+en: The gasworks quay
+da: Gasværkskajen
+ar: رصيف مصنع الغاز
+
+en: A place in Copenhagen with a large steam engine.
+da: En plads i København med en stor dampmaskine.
+ar: موقع في كوبنهاغن مع محرك بخاري كبير.
+
+en: After long debates Copenhagen built a gasworks of its own. It opened in 1857, and by 1870 there were 38 gasworks in Denmark.
+da: Efter lange debatter byggede København sit eget gasværk. Det åbnede i 1857, og i 1870 var der 38 gasværker i Danmark.
+ar: بعد نقاشات طويلة بنت كوبنهاغن مصنع غاز خاصًّا بها. افتُتح في 1857، وبحلول 1870 كان في الدنمارك 38 مصنع غاز.
+
+en: Lex, gasværk
+da: =
+ar: =
+
+en: The auction is a rule of this game. The real gasworks belonged to the city.
+da: Auktionen er en regel i dette spil. Det virkelige gasværk tilhørte byen.
+ar: المزاد قاعدة من قواعد هذه اللعبة. أما مصنع الغاز الحقيقي فكان ملكًا للمدينة.
+
+en: The cable to Sweden
+da: Kablet til Sverige
+ar: الكابل إلى السويد
+
+en: A cable under the Øresund, with its landing near Copenhagen.
+da: Et kabel under Øresund, som går i land ved København.
+ar: كابل تحت مضيق أوريسند، يصل إلى البر قرب كوبنهاغن.
+
+en: In 1915 a sea cable of 25 kV joined Helsingør and Helsingborg. Cheap but seasonal Swedish water power was swapped for Danish coal power.
+da: I 1915 forbandt et søkabel på 25 kV Helsingør og Helsingborg. Billig, men sæsonbestemt svensk vandkraft blev byttet for dansk kulkraft.
+ar: في 1915 ربط كابل بحري جهده 25 kV هلسنغور بمدينة Helsingborg. وجرت مبادلة الكهرباء المائية السويدية، الرخيصة لكن الموسمية، بكهرباء الفحم الدنماركية.
+
+en: Metropol, journal on Copenhagen
+da: Metropol, tidsskrift om København
+ar: Metropol، مجلة عن كوبنهاغن
+
+en: Vattenfall, history
+da: Vattenfall, historie
+ar: Vattenfall، تاريخ الشركة
+
+en: The real cable came in 1915. The auction of 1920 is a rule of this game.
+da: Det virkelige kabel kom i 1915. Auktionen i 1920 er en regel i dette spil.
+ar: الكابل الحقيقي جاء في 1915. ومزاد 1920 قاعدة من قواعد هذه اللعبة.
+
+en: The reef off Esbjerg
+da: Revet ud for Esbjerg
+ar: الشعاب قبالة إسبيرغ
+
+en: A place at sea with a large wind park.
+da: En plads på havet med en stor vindmøllepark.
+ar: موقع في البحر مع مزرعة رياح كبيرة.
+
+en: Horns Rev 1, with 80 turbines 14 to 20 km off the west coast, was the first large wind park at sea in the world. The minister had ordered such parks in 1998.
+da: Horns Rev 1, med 80 møller 14 til 20 km ud for vestkysten, var verdens første store vindmøllepark på havet. Ministeren havde i 1998 givet pålæg om at bygge sådanne parker.
+ar: كانت هورنس ريف 1، بـ 80 توربينًا على بعد 14 إلى 20 km من الساحل الغربي، أول مزرعة رياح بحرية كبيرة في العالم. وكان الوزير قد أمر ببناء مزارع كهذه في 1998.
+
+en: Vattenfall 2023
+da: =
+ar: =
+
+en: Danish Energy Agency 2001
+da: Energistyrelsen 2001
+ar: وكالة الطاقة الدنماركية 2001
+
+en: The real park was ordered by the state and not sold. The auction is a rule of this game.
+da: Den virkelige park blev bygget efter pålæg fra staten og ikke solgt. Auktionen er en regel i dette spil.
+ar: المزرعة الحقيقية بُنيت بأمر من الدولة ولم تُبَع. والمزاد قاعدة من قواعد هذه اللعبة.
+
+en: A place off Bornholm with the largest wind park of all.
+da: En plads ud for Bornholm med den største vindmøllepark af alle.
+ar: موقع قبالة بورنهولم مع أكبر مزرعة رياح على الإطلاق.
+
+en: Denmark and Germany plan 3 GW of wind at sea near Bornholm and a new power link. Germany pays 70% of the support for the wind parks, Denmark 30%.
+da: Danmark og Tyskland planlægger 3 GW vind til havs ved Bornholm og en ny elforbindelse. Tyskland betaler 70% af støtten til vindmølleparkerne, Danmark 30%.
+ar: تخطط الدنمارك وألمانيا لرياح بحرية بقدرة 3 GW قرب بورنهولم ولوصلة كهرباء جديدة. تدفع ألمانيا 70% من دعم مزارع الرياح، والدنمارك 30%.
+
+en: Danish energy ministry 2026
+da: Det danske energiministerium 2026
+ar: وزارة الطاقة الدنماركية 2026
+
+en: The auction of 2040 is a rule of this game.
+da: Auktionen i 2040 er en regel i dette spil.
+ar: مزاد 2040 قاعدة من قواعد هذه اللعبة.
+
+en: War in Europe
+da: Krig i Europa
+ar: حرب في أوروبا
+
+en: Ships with coal may stop coming.
+da: Måske kommer der snart ingen skibe med kul.
+ar: قد تتوقف سفن الفحم عن المجيء.
+
+en: Coal costs twice as much, and too little of it comes.
+da: Kul koster dobbelt så meget, og der kommer for lidt af det.
+ar: الفحم يكلّف الضعف، ولا يصل منه ما يكفي.
+
+en: Fill the coal yard
+da: Fyld kullageret
+ar: ملء مخزن الفحم
+
+en: The crisis hits you half as hard.
+da: Krisen rammer dig halvt så hårdt.
+ar: تصيبك الأزمة بنصف قوتها.
+
+en: Burn peat
+da: Fyr med tørv
+ar: حرق الخُثّ
+
+en: Half as hard too, for half the money. You lose 4 trust.
+da: Også halvt så hårdt, for de halve penge. Du mister 4 tillid.
+ar: تصيبك الأزمة بنصف قوتها أيضًا، وتدفع نصف المال. تخسر 4 نقاط ثقة.
+
+en: Wait and see
+da: Vent og se
+ar: الانتظار والترقّب
+
+en: It costs nothing now.
+da: Det koster ikke noget nu.
+ar: لا يكلّف شيئًا الآن.
+
+en: In 1917 only 1.5 million tonnes of coal came to Denmark, less than half of 1913. People dug 1.3 million tonnes of peat instead.
+da: I 1917 kom der kun 1.5 millioner ton kul til Danmark, mindre end halvt så meget som i 1913. I stedet gravede folk 1.3 millioner ton tørv.
+ar: في 1917 لم يصل إلى الدنمارك إلا 1.5 مليون طن من الفحم، أي أقل من نصف ما وصل في 1913. واستخرج الناس بدلًا منه 1.3 مليون طن من الخُثّ.
+
+en: Statistics Denmark, energy 1900 to 1958
+da: Danmarks Statistik, energi 1900 til 1958
+ar: Statistics Denmark، الطاقة من 1900 إلى 1958
+
+en: War again
+da: Krig igen
+ar: الحرب من جديد
+
+en: Coal and oil may stop coming.
+da: Måske kommer der snart hverken kul eller olie.
+ar: قد يتوقف وصول الفحم والنفط.
+
+en: Coal and oil cost about twice as much, and too little comes.
+da: Kul og olie koster omkring dobbelt så meget, og der kommer for lidt.
+ar: الفحم والنفط يكلّفان نحو الضعف، ولا يصل منهما ما يكفي.
+
+en: In 1945 only 1.1 million tonnes of coal came to Denmark, about a quarter of 1939. The peat bogs gave 5.8 million tonnes in 1944.
+da: I 1945 kom der kun 1.1 millioner ton kul til Danmark, omkring en fjerdedel af mængden i 1939. Tørvemoserne gav 5.8 millioner ton i 1944.
+ar: في 1945 لم يصل إلى الدنمارك إلا 1.1 مليون طن من الفحم، أي نحو ربع ما وصل في 1939. وأعطت مستنقعات الخُثّ 5.8 مليون طن في 1944.
+
+en: The oil crisis
+da: Oliekrisen
+ar: أزمة النفط
+
+en: The oil countries talk of a higher price.
+da: Olielandene taler om en højere pris.
+ar: دول النفط تتحدث عن سعر أعلى.
+
+en: Oil costs almost twice as much.
+da: Olie koster næsten dobbelt så meget.
+ar: النفط يكلّف الضعف تقريبًا.
+
+en: Burn two fuels
+da: Fyr med to slags brændsel
+ar: حرق نوعين من الوقود
+
+en: Ask homes to save
+da: Bed husstandene om at spare
+ar: دعوة المنازل إلى التوفير
+
+en: Your homes need 5% less. You lose 5 trust.
+da: Dine husstande har brug for 5% mindre strøm. Du mister 5 tillid.
+ar: منازلك تحتاج إلى كهرباء أقل بـ 5%. تخسر 5 نقاط ثقة.
+
+en: Before 1973 oil was up to 80% of the fuel in Danish power stations. Then its price rose fourfold, and on some Sundays cars had to stand still.
+da: Før 1973 var op til 80% af brændslet i danske kraftværker olie. Så blev olieprisen firedoblet, og nogle søndage skulle bilerne stå stille.
+ar: قبل 1973 كان النفط يشكّل ما يصل إلى 80% من وقود محطات الكهرباء الدنماركية. ثم ارتفع سعره إلى أربعة أضعاف، وفي بعض أيام الأحد كان على السيارات أن تبقى واقفة.
+
+en: Lex, oliekrise
+da: =
+ar: =
+
+en: In 1973 the price of oil rose fourfold. In the game it almost doubles, on top of the usual price of these years.
+da: I 1973 blev olieprisen firedoblet. I spillet bliver den næsten fordoblet, oven i den sædvanlige pris for disse år.
+ar: في 1973 ارتفع سعر النفط إلى أربعة أضعاف. وفي اللعبة يتضاعف تقريبًا، فوق السعر المعتاد لهذه السنوات.
+
+en: There is unrest in a large oil country.
+da: Der er uro i et stort olieland.
+ar: هناك اضطرابات في بلد نفطي كبير.
+
+en: Oil and gas are dear again.
+da: Olie og gas er dyre igen.
+ar: النفط والغاز غاليان من جديد.
+
+en: After the revolution in Iran the price of oil more than doubled. In 1983 Denmark used a third less oil than in 1979.
+da: Efter revolutionen i Iran blev olieprisen mere end fordoblet. I 1983 brugte Danmark en tredjedel mindre olie end i 1979.
+ar: بعد الثورة في إيران ارتفع سعر النفط إلى أكثر من الضعف. وفي 1983 استهلكت الدنمارك نفطًا أقل بالثلث مما استهلكته في 1979.
+
+en: Our World in Data, energy
+da: Our World in Data, energi
+ar: Our World in Data، الطاقة
+
+en: A dry year in Norway
+da: Et tørt år i Norge
+ar: سنة جافة في النرويج
+
+en: What happens if rain and snow stay away in Norway?
+da: Hvad sker der, hvis regn og sne udebliver i Norge?
+ar: ماذا يحدث إذا غاب المطر والثلج عن النرويج؟
+
+en: Power from abroad costs more than twice as much.
+da: Strøm fra udlandet koster mere end dobbelt så meget.
+ar: الكهرباء من الخارج تكلّف أكثر من الضعف.
+
+en: Sell at a high price
+da: Sælg til høj pris
+ar: البيع بسعر عالٍ
+
+en: Money at once, but you lose 4 trust.
+da: Penge med det samme, men du mister 4 tillid.
+ar: مال فوري، لكنك تخسر 4 نقاط ثقة.
+
+en: Keep prices calm
+da: Hold priserne i ro
+ar: إبقاء الأسعار هادئة
+
+en: You win 6 trust.
+da: Du vinder 6 tillid.
+ar: تكسب 6 نقاط ثقة.
+
+en: In 1996 the water power of Norway and Sweden fell by 34 TWh. Denmark burned more coal and sold 15 TWh, more than a quarter of the power it made.
+da: I 1996 faldt vandkraften i Norge og Sverige med 34 TWh. Danmark brændte mere kul og solgte 15 TWh, mere end en fjerdedel af den strøm, landet producerede.
+ar: في 1996 انخفضت الطاقة المائية في النرويج والسويد بمقدار 34 TWh. أحرقت الدنمارك فحمًا أكثر وباعت 15 TWh، أي أكثر من ربع الكهرباء التي أنتجتها.
+
+en: The great storm
+da: Den store storm
+ar: العاصفة الكبرى
+
+en: Many lines hang on old poles. What if a storm comes?
+da: Mange ledninger hænger på gamle master. Hvad nu, hvis der kommer en storm?
+ar: خطوط كثيرة معلّقة على أعمدة قديمة. ماذا لو جاءت عاصفة؟
+
+en: Lines lie on the ground, and homes are dark.
+da: Ledninger ligger på jorden, og husstande sidder i mørke.
+ar: الخطوط ملقاة على الأرض، والمنازل في الظلام.
+
+en: Bury your lines
+da: Grav dine ledninger ned
+ar: دفن الخطوط
+
+en: The storm does not hit your lines or your homes.
+da: Stormen rammer hverken dine ledninger eller dine husstande.
+ar: العاصفة لا تصيب خطوطك ولا منازلك.
+
+en: On {d1} a storm blew down power lines, and large parts of Denmark had no power, some for up to a week. Later many lines went under the ground.
+da: Den {d1} blæste en storm elledninger ned, og store dele af Danmark var uden strøm, nogle i op til en uge. Senere blev mange ledninger gravet ned i jorden.
+ar: في {d1} أسقطت عاصفة خطوط كهرباء، وبقيت أجزاء كبيرة من الدنمارك بلا كهرباء، بعضها لمدة وصلت إلى أسبوع. وبعد ذلك مُدّت خطوط كثيرة تحت الأرض.
+
+en: Advances in Geosciences 2021
+da: =
+ar: =
+
+en: The great blackout
+da: Den store strømafbrydelse
+ar: انقطاع الكهرباء الكبير
+
+en: What happens if two large faults come within minutes?
+da: Hvad sker der, hvis to store fejl kommer med få minutters mellemrum?
+ar: ماذا يحدث إذا وقع عطلان كبيران خلال دقائق؟
+
+en: Stations in the east of the country give 28% less for the hardest evening.
+da: Værker i den østlige del af landet giver 28% mindre på den hårdeste aften.
+ar: المحطات في شرق البلاد تعطي أقل بـ 28% في أصعب مساء.
+
+en: Buy starting engines
+da: Køb motorer til nødstart
+ar: شراء محركات بدء التشغيل
+
+en: On {d1} two large faults came within five minutes, and eastern Denmark and southern Sweden went dark. There were enough stations, but no time to make the grid safe.
+da: Den {d1} kom to store fejl inden for fem minutter, og der blev mørkt i Østdanmark og Sydsverige. Der var værker nok, men ikke tid til at sikre elnettet.
+ar: في {d1} وقع عطلان كبيران خلال خمس دقائق، فغرق شرق الدنمارك وجنوب السويد في الظلام. كانت المحطات كافية، لكن لم يكن هناك وقت لتأمين الشبكة.
+
+en: Ingeniøren 2004
+da: =
+ar: =
+
+en: How much the stations lose is a rule of this game.
+da: Hvor meget værkerne mister, er en regel i dette spil.
+ar: مقدار ما تخسره المحطات قاعدة من قواعد هذه اللعبة.
+
+en: The gas crisis
+da: Gaskrisen
+ar: أزمة الغاز
+
+en: What happens if less gas comes to Europe?
+da: Hvad sker der, hvis der kommer mindre gas til Europa?
+ar: ماذا يحدث إذا وصل إلى أوروبا غاز أقل؟
+
+en: Gas costs more than twice as much. Coal and power from abroad follow.
+da: Gas koster mere end dobbelt så meget. Kul og strøm fra udlandet følger med op.
+ar: الغاز يكلّف أكثر من الضعف. ويتبعه الفحم والكهرباء من الخارج.
+
+en: Sign a long contract
+da: Indgå en lang kontrakt
+ar: توقيع عقد طويل
+
+en: In the second half of 2022 power on the exchange cost 60% more than in the first. The Energy Agency names dear gas and less water power in the north.
+da: I andet halvår af 2022 kostede strøm på elbørsen 60% mere end i første halvår. Energistyrelsen peger på dyr gas og mindre vandkraft i Norden.
+ar: في النصف الثاني من 2022 كانت الكهرباء في البورصة أغلى بـ 60% منها في النصف الأول. وتذكر وكالة الطاقة من الأسباب غلاء الغاز وقلّة الطاقة المائية في الشمال.
+
+en: Danish Energy Agency 2022
+da: Energistyrelsen 2022
+ar: وكالة الطاقة الدنماركية 2022
+
+en: Attack by computer
+da: Cyberangreb
+ar: هجوم إلكتروني
+
+en: Computers run the stations now. Who guards them?
+da: Nu styrer computere værkerne. Hvem passer på computerne?
+ar: الحواسيب تدير المحطات الآن. فمن يحرسها؟
+
+en: Every station is 7% less reliable.
+da: Hvert værk er 7% mindre pålideligt.
+ar: كل محطة أقل موثوقية بـ 7%.
+
+en: Guard the computers
+da: Beskyt computerne
+ar: حماية الحواسيب
+
+en: The attack hits you half as hard.
+da: Angrebet rammer dig halvt så hårdt.
+ar: يصيبك الهجوم بنصف قوته.
+
+en: In {d1} hackers broke into 22 Danish energy companies within a few days. People at home noticed nothing.
+da: I {d1} brød hackere ind hos 22 danske energiselskaber på få dage. Folk derhjemme mærkede ingenting.
+ar: في {d1} اخترق قراصنة إلكترونيون 22 شركة طاقة دنماركية خلال أيام قليلة. ولم يلاحظ الناس في منازلهم شيئًا.
+
+en: The Record 2023
+da: =
+ar: =
+
+en: Two calm winters
+da: To vindstille vintre
+ar: شتاءان ساكنان
+
+en: Invented for this game: people expect winters without wind.
+da: Opdigtet til dette spil: Folk venter vintre uden vind.
+ar: مختلَقة لهذه اللعبة: الناس يتوقعون فصول شتاء بلا رياح.
+
+en: On the hardest evening wind gives less than half.
+da: På den hårdeste aften giver vinden under det halve.
+ar: في أصعب مساء تعطي الرياح أقل من النصف.
+
+en: Fill the stores
+da: Fyld lagrene
+ar: ملء المخازن
+
+en: The calm hits you half as hard.
+da: Den manglende vind rammer dig halvt så hårdt.
+ar: يصيبك سكون الرياح بنصف قوته.
+
+en: Copernicus, low winds of 2021
+da: Copernicus, svag vind i 2021
+ar: Copernicus، رياح 2021 الضعيفة
+
+en: This crisis is invented. But weak years are real: in 2021 the mean wind in Denmark was 6% below the average.
+da: Denne krise er opdigtet. Men år med svag vind er virkelige: I 2021 var middelvinden i Danmark 6% under normalen.
+ar: هذه الأزمة مختلَقة. لكن السنوات الضعيفة حقيقية: في 2021 كان متوسط الرياح في الدنمارك أقل من المعدل المعتاد بـ 6%.
+
+en: Three hot summers
+da: Tre hede somre
+ar: ثلاثة أصياف حارّة
+
+en: Invented for this game: people expect great heat.
+da: Opdigtet til dette spil: Folk venter stærk varme.
+ar: مختلَقة لهذه اللعبة: الناس يتوقعون حرًّا شديدًا.
+
+en: Power from abroad costs twice as much, and gas gets dearer.
+da: Strøm fra udlandet koster dobbelt så meget, og gas bliver dyrere.
+ar: الكهرباء من الخارج تكلّف الضعف، والغاز يزداد غلاءً.
+
+en: Your homes need 6% less. You lose 3 trust.
+da: Dine husstande har brug for 6% mindre strøm. Du mister 3 tillid.
+ar: منازلك تحتاج إلى كهرباء أقل بـ 6%. تخسر 3 نقاط ثقة.
+
+en: EDF, summer of 2022
+da: EDF, sommeren 2022
+ar: EDF، صيف 2022
+
+en: This crisis is invented. In the hot summer of 2022 French nuclear stations lost less than 0.2% of their yearly power to heat and low rivers.
+da: Denne krise er opdigtet. I den hede sommer 2022 mistede franske kernekraftværker mindre end 0.2% af deres årlige strømproduktion på grund af varme og lav vandstand i floderne.
+ar: هذه الأزمة مختلَقة. في صيف 2022 الحارّ خسرت المحطات النووية الفرنسية أقل من 0.2% من كهربائها السنوية بسبب الحرّ وانخفاض مياه الأنهار.
+
+en: Largest
+da: Størst
+ar: الأكبر
+
+en: The most homes at the end of the age.
+da: Flest husstande ved tidsalderens slutning.
+ar: أكبر عدد من المنازل في نهاية العصر.
+
+en: Safest
+da: Sikrest
+ar: الأكثر أمانًا
+
+en: The fewest dark homes in the age and in the hardest week.
+da: Færrest husstande i mørke i tidsalderen og i den hårdeste uge.
+ar: أقل عدد من المنازل في الظلام خلال العصر وفي أصعب أسبوع.
+
+en: Cheapest
+da: Billigst
+ar: الأرخص
+
+en: The lowest own price, measured against the council's price.
+da: Den laveste egen pris i forhold til rådets pris.
+ar: أدنى سعر تضعه شركة، مقارنةً بسعر المجلس.
+
+en: Cleanest
+da: Renest
+ar: الأنظف
+
+en: The least CO2 for each MWh in the age.
+da: Mindst CO2 for hver MWh i tidsalderen.
+ar: أقل CO2 لكل MWh خلال العصر.
+
+en: Mills and engines
+da: Møller og maskiner
+ar: طواحين ومحركات
+
+en: Wind, water and more and more coal.
+da: Vind, vand og mere og mere kul.
+ar: رياح وماء، وفحم أكثر فأكثر.
+
+en: In 1850 Denmark took about as much energy from firewood as from coal, and only a little from wind and water. By 1890 it used four times as much coal.
+da: I 1850 fik Danmark omtrent lige så meget energi fra brænde som fra kul og kun lidt fra vind og vand. I 1890 brugte landet fire gange så meget kul.
+ar: في 1850 أخذت الدنمارك من الحطب طاقة بقدر ما أخذت من الفحم تقريبًا، وقليلًا فقط من الرياح والماء. وبحلول 1890 صار استهلاكها من الفحم أربعة أضعاف ما كان عليه.
+
+en: University of Southern Denmark 2014
+da: Syddansk Universitet 2014
+ar: جامعة جنوب الدنمارك 2014
+
+en: The first light
+da: Det første lys
+ar: النور الأول
+
+en: Homes ask for electricity.
+da: Husstandene vil have elektricitet.
+ar: المنازل تطلب الكهرباء.
+
+en: The first public power stations of Denmark opened in 1891 in Køge and Odense. The first one in Copenhagen followed in 1892.
+da: Danmarks første offentlige elværker åbnede i 1891 i Køge og Odense. Det første i København fulgte i 1892.
+ar: أولى محطات الكهرباء العامة في الدنمارك افتُتحت في 1891 في كوغه وأودنسه. وتلتها أول محطة في كوبنهاغن في 1892.
+
+en: Coal, oil and wires
+da: Kul, olie og ledninger
+ar: فحم ونفط وأسلاك
+
+en: Every home wants more power.
+da: Alle husstande vil have mere strøm.
+ar: كل منزل يريد كهرباء أكثر.
+
+en: In 1941 nearly every home in the towns had electricity, and three of four in the country. From 1940 to 1970 more than 400 power stations became fewer than 20.
+da: I 1941 havde næsten alle husstande i byerne elektricitet, og på landet tre ud af fire. Fra 1940 til 1970 blev mere end 400 elværker til færre end 20.
+ar: في 1941 كانت الكهرباء قد وصلت إلى كل منازل البلدات تقريبًا، وإلى ثلاثة من كل أربعة منازل في الريف. ومن 1940 إلى 1970 انخفض عدد محطات الكهرباء من أكثر من 400 إلى أقل من 20.
+
+en: Crises and new winds
+da: Kriser og nye vinde
+ar: أزمات ورياح جديدة
+
+en: Fuel gets dear, and wind gets good.
+da: Brændslet bliver dyrt, og vindmøllerne bliver gode.
+ar: الوقود يغلو، وطاقة الرياح تتحسّن.
+
+en: In 1990 coal gave 91% of the power made in Denmark, and wind 2%. Twenty years later wind gave 20%.
+da: I 1990 gav kul 91% af den strøm, der blev produceret i Danmark, og vind 2%. Tyve år senere gav vind 20%.
+ar: في 1990 أعطى الفحم 91% من الكهرباء المنتَجة في الدنمارك، وأعطت الرياح 2%. وبعد عشرين سنة أعطت الرياح 20%.
+
+en: The last account
+da: Det sidste regnskab
+ar: الرصيد الأخير
+
+en: What is left of the CO2 account decides.
+da: Det, der er tilbage på CO2-kontoen, afgør det hele.
+ar: ما بقي من رصيد CO2 هو الذي يحسم.
+
+en: In 2025 wind gave 58% of the power made in Denmark. The climate law asks for 70% less greenhouse gas in 2030 than in 1990.
+da: I 2025 gav vind 58% af den strøm, der blev produceret i Danmark. Klimaloven kræver 70% mindre drivhusgas i 2030 end i 1990.
+ar: في 2025 أعطت الرياح 58% من الكهرباء المنتَجة في الدنمارك. وقانون المناخ يطلب في 2030 غاز دفيئة أقل بـ 70% مما كان في 1990.
+
+en: Retsinformation, bill on the climate law
+da: Retsinformation, lovforslag om klimaloven
+ar: Retsinformation، مشروع قانون المناخ
+
+en: Safe power, large stations, long lines.
+da: Sikker strøm, store værker, lange ledninger.
+ar: كهرباء آمنة، ومحطات كبيرة، وخطوط طويلة.
+
+en: The lowest price and the most homes.
+da: Den laveste pris og flest husstande.
+ar: أدنى سعر وأكبر عدد من المنازل.
+
+en: Clean air, wind, water and wood.
+da: Ren luft, vind, vand og træ.
+ar: هواء نظيف، ورياح وماء وخشب.
+
+en: It cannot be built in this year.
+da: Det kan ikke bygges i år.
+ar: غير متاح للبناء في هذه السنة.
+
+en: There is no place for it here.
+da: Her er ingen plads til det.
+ar: لا يوجد موقع لهذا النوع هنا.
+
+en: This place is taken.
+da: Pladsen er optaget.
+ar: هذا الموقع مشغول.
+
+en: None of your stations or lines reaches this place.
+da: Ingen af dine værker eller ledninger når ud til denne plads.
+ar: لا تصل أي من محطاتك أو خطوطك إلى هذا الموقع.
+
+en: All your crews are busy.
+da: Alle dine hold har travlt.
+ar: كل فِرقك مشغولة.
+
+en: You cannot pay for it today.
+da: Det har du ikke råd til i dag.
+ar: لا تستطيع دفع الثمن اليوم.
+
+en: The neighbours do not trust you enough.
+da: Naboerne har ikke tillid nok til dig.
+ar: الجيران لا يثقون بك بما يكفي.
+
+en: You run enough campaigns already.
+da: Du har allerede kampagner nok i gang.
+ar: لديك ما يكفي من الحملات الآن.
+
+en: Your old station stood in my way.
+da: Dit gamle værk stod i vejen for mig.
+ar: محطتك القديمة كانت تقف في طريقي.
+
+en: I measured the place. A new station fits it better.
+da: Jeg har målt pladsen op. Et nyt værk passer bedre.
+ar: قِستُ الموقع. محطة جديدة تناسبه أكثر.
+
+en: Old parts fail. I put in new ones.
+da: Gamle dele svigter. Jeg sætter nye i.
+ar: القطع القديمة تتعطّل. أنا أركّب قطعًا جديدة.
+
+en: Good plans win.
+da: Gode planer vinder.
+ar: الخطط الجيدة تفوز.
+
+en: My stations run, and the homes know it.
+da: Mine værker kører, og det ved husstandene.
+ar: محطاتي تعمل، والمنازل تعرف ذلك.
+
+en: First place is a result, not a surprise.
+da: Førstepladsen er et resultat, ikke en overraskelse.
+ar: المركز الأول نتيجة، لا مفاجأة.
+
+en: I count again. Then I build.
+da: Jeg regner efter en gang til. Så bygger jeg.
+ar: أحسب من جديد. ثم أبني.
+
+en: I am behind, but my stations will last.
+da: Jeg er bagud, men mine værker holder.
+ar: أنا متأخر، لكن محطاتي ستدوم.
+
+en: Good work needs time. I have a plan.
+da: Godt arbejde tager tid. Jeg har en plan.
+ar: العمل الجيد يحتاج إلى وقت. ولديّ خطة.
+
+en: The council has no engineer.
+da: Der sidder ingen ingeniør i rådet.
+ar: ليس في المجلس مهندس واحد.
+
+en: I respect the vote. I do not share it.
+da: Jeg respekterer afstemningen. Enig er jeg ikke.
+ar: أحترم التصويت. لكنه ليس رأيي.
+
+en: My numbers were right. The votes were not.
+da: Mine tal var rigtige. Det var stemmerne ikke.
+ar: أرقامي كانت صحيحة. الأصوات لم تكن كذلك.
+
+en: The council has read my drawings.
+da: Rådet har læst mine tegninger.
+ar: لقد قرأ المجلس مخططاتي.
+
+en: The numbers were clear, and now the law is too.
+da: Tallene var klare, og nu er loven det også.
+ar: الأرقام كانت واضحة، والآن صار القانون واضحًا أيضًا.
+
+en: A good law holds like a good bolt.
+da: En god lov holder som en god bolt.
+ar: القانون الجيد كالبرغي الجيد: يثبت.
+
+en: I drew this crown on paper first.
+da: Den kongekrone tegnede jeg først på papir.
+ar: رسمتُ هذا التاج على الورق أولًا.
+
+en: Exact work earns a crown.
+da: Præcist arbejde er en kongekrone værd.
+ar: العمل الدقيق يكسب تاجًا.
+
+en: I knew the numbers. Now you know them too.
+da: Jeg kendte tallene. Nu kender du dem også.
+ar: كنتُ أعرف الأرقام. الآن تعرفها أنت أيضًا.
+
+en: The sums were right. The bank was not.
+da: Beregningerne var rigtige. Det var banken ikke.
+ar: الحسابات كانت صحيحة. البنك لم يكن كذلك.
+
+en: I built too much too soon. I learn from it.
+da: Jeg byggede for meget, for tidligt. Det lærer jeg af.
+ar: بنيتُ أكثر من اللازم وأبكر من اللازم. وأتعلّم من ذلك.
+
+en: My debts grew faster than my stations.
+da: Min gæld voksede hurtigere end mine værker.
+ar: ديوني نمت أسرع من محطاتي.
+
+en: I plan the next line.
+da: Jeg planlægger den næste ledning.
+ar: أخطّط للخط القادم.
+
+en: All machines run. I listen to them.
+da: Alle maskiner kører. Jeg lytter til dem.
+ar: كل الآلات تعمل. وأنا أصغي إليها.
+
+en: I check every bolt before the winter.
+da: Jeg efterser hver eneste bolt inden vinteren.
+ar: أفحص كل برغي قبل الشتاء.
+
+en: I have drawn a station next to you.
+da: Jeg har tegnet et værk ved siden af dig.
+ar: رسمتُ محطة بجوارك.
+
+en: The place next to you fits my plan.
+da: Pladsen ved siden af dig passer ind i min plan.
+ar: الموقع الذي بجوارك يناسب خطتي.
+
+en: Look at the board. My next station stands near you.
+da: Se på brættet. Mit næste værk står tæt på dig.
+ar: انظر إلى اللوحة. محطتي القادمة قريبة منك.
+
+en: Homes sat in the dark. That must not happen again.
+da: Husstande sad i mørke. Det må ikke ske igen.
+ar: بقيت منازل في الظلام. يجب ألا يتكرر ذلك.
+
+en: One reserve was missing. I will build two.
+da: Der manglede én reserve. Jeg bygger to.
+ar: كان ينقصني احتياطي واحد. سأبني اثنين.
+
+en: I know the cause of the dark evening. I will mend it.
+da: Jeg ved, hvorfor det blev mørkt den aften. Det bliver ordnet.
+ar: أعرف سبب ذلك المساء المظلم. وسأصلحه.
+
+en: The account is almost empty. We must build clean.
+da: Kontoen er næsten tom. Vi er nødt til at bygge rent.
+ar: الرصيد يكاد ينفد. علينا أن نبني محطات نظيفة.
+
+en: I did the sums: the CO2 account is running out.
+da: Jeg har regnet på det: CO2-kontoen er ved at løbe tør.
+ar: أجريتُ الحسابات: رصيد CO2 ينفد.
+
+en: Coal was a good machine. Its time is over.
+da: Kullet var en god maskine. Nu er dets tid forbi.
+ar: كان الفحم آلة جيدة. لكن زمنه انتهى.
+
+en: A bargain. Thank you.
+da: Et røverkøb. Mange tak.
+ar: صفقة رابحة. شكرًا لك.
+
+en: I paid you a fifth. That is fair, I think.
+da: Jeg har betalt dig en femtedel. Det er vel rimeligt.
+ar: دفعتُ لك الخُمس. هذا عادل، على ما أظن.
+
+en: Nothing personal. The place was too good.
+da: Det er ikke noget personligt. Pladsen var bare for god.
+ar: المسألة ليست شخصية. كان الموقع أفضل من أن أتركه.
+
+en: Homes follow the price.
+da: Husstandene følger prisen.
+ar: المنازل تتبع السعر.
+
+en: I am first, and I still count every coin.
+da: Jeg ligger forrest, og jeg vender stadig hver eneste mønt.
+ar: أنا الأولى، وما زلتُ أعدّ كل قرش.
+
+en: A low price and many homes. It is that simple.
+da: En lav pris og mange husstande. Så enkelt er det.
+ar: سعر منخفض ومنازل كثيرة. الأمر بهذه البساطة.
+
+en: I can wait. Can you pay?
+da: Jeg kan vente. Kan du betale?
+ar: أنا أستطيع الانتظار. فهل تستطيع الدفع؟
+
+en: You lead. May I ask what it cost you?
+da: Du fører. Må jeg spørge, hvad det har kostet dig?
+ar: أنت في الصدارة. هل لي أن أسأل كم كلّفك ذلك؟
+
+en: A quiet year is also a saving.
+da: Et stille år er også en besparelse.
+ar: السنة الهادئة توفير أيضًا.
+
+en: That law will cost us all.
+da: Den lov bliver dyr for os alle.
+ar: هذا القانون سيكلّفنا جميعًا.
+
+en: I lost the vote. Please send me the bill.
+da: Jeg tabte afstemningen. Send mig bare regningen.
+ar: خسرتُ التصويت. أرسل إليّ الفاتورة من فضلك.
+
+en: The council decides. I only pay.
+da: Rådet bestemmer. Jeg betaler bare.
+ar: المجلس يقرر. وأنا أدفع، لا أكثر.
+
+en: A sensible vote. I thank the council.
+da: En fornuftig afstemning. Jeg takker rådet.
+ar: تصويت حكيم. أشكر المجلس.
+
+en: This law is good for my books.
+da: Den lov pynter på mit regnskab.
+ar: هذا القانون مفيد لدفاتري.
+
+en: The vote is mine. I will not boast.
+da: Afstemningen er min. Jeg skal ikke prale.
+ar: كسبتُ التصويت. ولن أتباهى.
+
+en: Thank you. I will keep it in the safe.
+da: Tak. Jeg lægger den i pengeskabet.
+ar: شكرًا لك. سأحفظه في الخزنة.
+
+en: A crown pays no interest, but I like it.
+da: En kongekrone giver ingen renter, men jeg kan godt lide den.
+ar: التاج لا يدرّ فائدة، لكنه يعجبني.
+
+en: I did not expect this. I had only planned it.
+da: Det havde jeg ikke ventet. Jeg havde kun planlagt det.
+ar: لم أتوقع هذا. خططتُ له فحسب.
+
+en: Money comes back. I do too.
+da: Penge kommer igen. Det gør jeg også.
+ar: المال يعود. وأنا أيضًا.
+
+en: I owed too much. It will not happen twice.
+da: Jeg skyldte for meget. Det sker ikke to gange.
+ar: كانت ديوني أكثر مما ينبغي. لن يحدث ذلك مرتين.
+
+en: My books are empty. I open new ones.
+da: Mine regnskabsbøger er tomme. Jeg åbner nogle nye.
+ar: دفاتري فارغة. سأفتح دفاتر جديدة.
+
+en: I am counting.
+da: Jeg er ved at tælle.
+ar: أنا أحسب الآن.
+
+en: Another year, another balance.
+da: Et nyt år, et nyt regnskab.
+ar: سنة أخرى، وميزانية أخرى.
+
+en: I saved a little today. Tomorrow again.
+da: Jeg sparede lidt i dag. I morgen igen.
+ar: وفّرتُ قليلًا اليوم. وغدًا من جديد.
+
+en: There is a cheap place next to you. I took note.
+da: Der er en billig plads ved siden af dig. Det har jeg noteret.
+ar: هناك موقع رخيص بجوارك. لقد سجّلتُه عندي.
+
+en: I plan to be your neighbour. A polite one.
+da: Jeg har tænkt mig at blive din nabo. En høflig en.
+ar: أنوي أن أصير جارتك. جارة مهذّبة.
+
+en: Your homes may like my price. We will see.
+da: Dine husstande kan måske lide min pris. Nu får vi se.
+ar: قد يعجب سعري منازلك. سنرى.
+
+en: Dark homes pay no bills. I must build.
+da: Husstande i mørke betaler ingen regninger. Jeg må bygge.
+ar: المنازل في الظلام لا تدفع الفواتير. يجب أن أبني.
+
+en: I saved in the wrong place. I regret it.
+da: Jeg sparede det forkerte sted. Det fortryder jeg.
+ar: وفّرتُ في المكان الخطأ. وأنا نادمة على ذلك.
+
+en: That evening was dear for all of us.
+da: Den aften blev dyr for os alle.
+ar: ذلك المساء كلّفنا جميعًا غاليًا.
+
+en: The CO2 account is almost empty. I do not like that.
+da: CO2-kontoen er næsten tom. Det bryder jeg mig ikke om.
+ar: رصيد CO2 يكاد ينفد. هذا لا يعجبني.
+
+en: This is the one debt that nobody can pay back.
+da: Det er den eneste gæld, som ingen kan betale tilbage.
+ar: هذا هو الدَّين الوحيد الذي لا يستطيع أحد سداده.
+
+en: Clean power is the cheaper way now.
+da: Nu er ren strøm den billigste vej.
+ar: الكهرباء النظيفة هي الطريق الأرخص الآن.
+
+en: Old trees fall, and new ones grow.
+da: Gamle træer falder, og nye gror frem.
+ar: أشجار قديمة تسقط، وأشجار جديدة تنمو.
+
+en: Thank you for the place. I will take care of it.
+da: Tak for pladsen. Jeg skal nok passe på den.
+ar: شكرًا على الموقع. سأعتني به.
+
+en: Your old station may rest now.
+da: Nu må dit gamle værk godt hvile.
+ar: محطتك القديمة تستطيع أن ترتاح الآن.
+
+en: The air is better already.
+da: Luften er allerede bedre.
+ar: ها قد صار الهواء أفضل.
+
+en: The wind carries us all, and me a little further.
+da: Vinden bærer os alle, og mig lidt længere.
+ar: الرياح تحملنا جميعًا، وتحملني أبعد قليلًا.
+
+en: I lead, but there is room for you.
+da: Jeg går forrest, men der er plads til dig.
+ar: أنا في المقدمة، لكن هناك متّسعًا لك.
+
+en: Trees grow slowly, too.
+da: Træer vokser også langsomt.
+ar: الأشجار أيضًا تنمو ببطء.
+
+en: I am behind, but I am not in a hurry.
+da: Jeg er bagud, men jeg har ikke travlt.
+ar: أنا متأخر، لكنني لستُ في عجلة.
+
+en: Slow roots hold best.
+da: Langsomme rødder holder bedst.
+ar: الجذور البطيئة هي الأمتن.
+
+en: We will all pay for that.
+da: Det kommer vi alle til at betale for.
+ar: سندفع جميعًا ثمن ذلك.
+
+en: The vote is lost. The forest is not.
+da: Afstemningen er tabt. Det er skoven ikke.
+ar: ضاع التصويت. أما الغابة فلم تضع.
+
+en: I will ask again when the wind turns.
+da: Jeg spørger igen, når vinden vender.
+ar: سأسأل من جديد حين تغيّر الرياح اتجاهها.
+
+en: A good day for the air.
+da: En god dag for luften.
+ar: يوم جيد للهواء.
+
+en: The towns have listened. Thank you all.
+da: Byerne har lyttet. Tak til jer alle.
+ar: لقد أصغت البلدات. شكرًا لكم جميعًا.
+
+en: Good laws grow like trees: slowly, then strong.
+da: Gode love vokser som træer: langsomt, og så bliver de stærke.
+ar: القوانين الجيدة تنمو كالأشجار: ببطء، ثم بقوة.
+
+en: Breathe in.
+da: Træk vejret ind.
+ar: خذ نفسًا عميقًا.
+
+en: This crown belongs to the wind as well.
+da: Den kongekrone tilhører også vinden.
+ar: هذا التاج للرياح أيضًا.
+
+en: Thank you. I share it with my homes.
+da: Tak. Jeg deler den med mine husstande.
+ar: شكرًا لك. أتقاسمه مع منازلي.
+
+en: Even a forest burns once.
+da: Selv en skov brænder engang.
+ar: حتى الغابة تحترق مرة.
+
+en: After a fire the first green comes soon.
+da: Efter en brand kommer det første grønne snart frem.
+ar: بعد الحريق تأتي الخضرة الأولى سريعًا.
+
+en: I begin again with one small tree.
+da: Jeg begynder forfra med ét lille træ.
+ar: أبدأ من جديد بشجرة صغيرة واحدة.
+
+en: The wind is good today.
+da: Vinden er god i dag.
+ar: الرياح طيبة اليوم.
+
+en: I walk through the fields and listen.
+da: Jeg går gennem markerne og lytter.
+ar: أمشي بين الحقول وأصغي.
+
+en: The river runs, and so do we.
+da: Åen løber, og det gør vi også.
+ar: النهر يجري، ونحن أيضًا.
+
+en: I would like to build next to you.
+da: Jeg vil gerne bygge ved siden af dig.
+ar: أودّ أن أبني بجوارك.
+
+en: There is a quiet place near you. I will use it well.
+da: Der er en stille plads tæt på dig. Jeg skal nok bruge den godt.
+ar: هناك موقع هادئ قربك. سأُحسن استخدامه.
+
+en: Soon we are neighbours. I look forward to it.
+da: Snart er vi naboer. Det glæder jeg mig til.
+ar: قريبًا نصير جارين. وأنا أتطلّع إلى ذلك.
+
+en: My homes had only candles. I am sorry for that.
+da: Mine husstande havde kun stearinlys. Det er jeg ked af.
+ar: لم يكن في منازلي إلا الشموع. أنا آسف لذلك.
+
+en: A dark evening is long. I will build more.
+da: En mørk aften er lang. Jeg bygger mere.
+ar: المساء المظلم طويل. سأبني المزيد.
+
+en: We were short of power. My homes forgive slowly.
+da: Vi manglede strøm. Mine husstande tilgiver langsomt.
+ar: نقصتنا الكهرباء. ومنازلي تسامح ببطء.
+
+en: The account belongs to all of us. Let us save it.
+da: Kontoen tilhører os alle. Lad os redde den.
+ar: الرصيد لنا جميعًا. فلننقذه.
+
+en: Every tonne stays in the air. Please build clean.
+da: Hvert ton bliver i luften. Vær rar at bygge rent.
+ar: كل طن يبقى في الهواء. أرجوك، ابنِ محطات نظيفة.
+
+en: We share one sky. It is time to be careful.
+da: Vi deler den samme himmel. Det er på tide at passe på.
+ar: سماؤنا واحدة. حان وقت الحذر.
+
+en: The goal
+da: Målet
+ar: الهدف
+
+en: Four companies serve the homes of Denmark from 1850 to 2050, first with work and light from wind, water and steam, later with electricity. At the end of each age four crowns are given. In 2050 the most points win. With equal points the company with more homes wins.
+da: Fire selskaber forsyner Danmarks husstande fra 1850 til 2050, først med drivkraft og lys fra vind, vand og damp, senere med elektricitet. Ved slutningen af hver tidsalder uddeles fire kongekroner. I 2050 vinder den, der har flest point. Ved lige mange point vinder selskabet med flest husstande.
+ar: أربع شركات تخدم منازل الدنمارك من 1850 إلى 2050، أولًا بالقوة المحرّكة والضوء من الرياح والماء والبخار، ولاحقًا بالكهرباء. في نهاية كل عصر تُمنح أربعة تيجان. وفي 2050 تفوز الشركة صاحبة أكثر النقاط. وعند تساوي النقاط تفوز الشركة التي لديها منازل أكثر.
+
+en: How homes choose
+da: Sådan vælger husstandene
+ar: كيف تختار المنازل
+
+en: Each year 7 of 100 homes think again. They look at the price, a station in their region, trust, dark evenings and, from 1985 on, clean air. Free homes join a company that has power to spare, up to 12 of 100 a year.
+da: Hvert år overvejer 7 af 100 husstande deres valg igen. De ser på prisen, et værk i deres område, tillid, mørke aftener og fra 1985 også ren luft. Frie husstande slutter sig til et selskab, der har strøm til overs, op til 12 af 100 om året.
+ar: كل سنة يفكّر 7 من كل 100 منزل من جديد في اختيار الشركة. تنظر المنازل إلى السعر، ووجود محطة في منطقتها، والثقة، والأمسيات المظلمة، ومن 1985 فصاعدًا إلى الهواء النظيف أيضًا. أما المنازل الحرة فتنضم إلى شركة لديها كهرباء فائضة، وينضم منها ما يصل إلى 12 من كل 100 في السنة.
+
+en: What counts for homes
+da: Det tæller for husstandene
+ar: ما يهمّ المنازل
+
+en: One step of price counts like 20 points of trust. A station in their region counts a little more than that, and a campaign like two steps. A campaign works for 5 years in one region, and you can run 2 at a time.
+da: Ét pristrin tæller som 20 point tillid. Et værk i deres område tæller lidt mere end det, og en kampagne tæller som to pristrin. En kampagne virker i 5 år i ét område, og du kan have 2 i gang ad gangen.
+ar: درجة سعر واحدة تزن مثل 20 نقطة ثقة. ومحطة في منطقة المنازل تزن أكثر من ذلك بقليل، والحملة تزن مثل درجتي سعر. تعمل الحملة 5 سنوات في منطقة واحدة، وتستطيع أن تدير حملتين في الوقت نفسه.
+
+en: The council sets a price that follows the costs of the whole country. Your own price can stand 10% or 20% below or above it. A higher price brings money, but it costs homes and a little trust each year.
+da: Rådet fastsætter en pris, der følger hele landets omkostninger. Din egen pris kan ligge 10% eller 20% under eller over den. En højere pris giver penge, men den koster husstande og lidt tillid hvert år.
+ar: يحدد المجلس سعرًا يتبع تكاليف البلاد كلها. ويمكن أن يكون سعرك أدنى منه أو أعلى منه بـ 10% أو 20%. السعر الأعلى يجلب المال، لكنه يكلّفك منازل وقليلًا من الثقة كل سنة.
+
+en: The hardest evening
+da: Den hårdeste aften
+ar: أصعب مساء
+
+en: Once a year you must have enough power for the hardest evening, and 10% more, because a station can fail. If you have too little, you hire power from rivals who can spare some: the scarcer, the dearer. If nobody can, homes go dark, trust falls and homes leave.
+da: Én gang om året skal du have strøm nok til den hårdeste aften og 10% mere, fordi et værk kan svigte. Har du for lidt, lejer du strøm af rivaler, der har noget til overs: jo knappere, jo dyrere. Kan ingen undvære strøm, sidder husstande i mørke, tilliden falder, og husstande forlader dig.
+ar: مرة في السنة يجب أن تكون لديك كهرباء تكفي لأصعب مساء، وفوقها 10%، لأن محطة قد تتعطّل. إذا كان لديك أقل من ذلك، تستأجر كهرباء من منافسين لديهم فائض: كلما قلّ الفائض، زاد السعر. وإذا لم يكن لدى أحد فائض، تبقى منازل في الظلام، وتنخفض الثقة، وترحل منازل.
+
+en: Places
+da: Pladser
+ar: المواقع
+
+en: Every region has only a few places: for large stations, on fields, at rivers, at sea and for cables. A place belongs to the company that builds there first. You can build where you have a station, next door, or where lines lead.
+da: Hvert område har kun få pladser: til store værker, på marker, ved åer, på havet og til kabler. En plads tilhører det selskab, der bygger der først. Du kan bygge dér, hvor du har et værk, i naboområderne og dér, hvor ledninger fører hen.
+ar: في كل منطقة مواقع قليلة فقط: للمحطات الكبيرة، وفي الحقول، وعند الأنهار، وفي البحر، وللكابلات. الموقع للشركة التي تبني فيه أولًا. تستطيع أن تبني حيث لديك محطة، أو في منطقة مجاورة، أو حيث تصل الخطوط.
+
+en: Old stations
+da: Gamle værker
+ar: المحطات القديمة
+
+en: A station stays young for 20 to 40 years. After that its upkeep doubles, and every company may replace it. The builder then pays a fifth more, and the old owner gets this money. Nobody can take the last 3 stations of a company.
+da: Et værk holder sig ungt i 20 til 40 år. Derefter fordobles dets vedligehold, og alle selskaber må erstatte det. Den, der bygger det nye værk, betaler så en femtedel ekstra, og de penge får den gamle ejer. Ingen kan tage de sidste 3 værker fra et selskab.
+ar: تبقى المحطة فتيّة من 20 إلى 40 سنة. بعد ذلك تتضاعف تكلفة صيانتها، ويجوز لكل شركة أن تبني محطة جديدة مكانها. عندئذ يدفع مَن يبني زيادة قدرها خُمس الثمن، ويحصل المالك القديم على هذه الزيادة. ولا يستطيع أحد أن يأخذ آخر 3 محطات لأي شركة.
+
+en: Crews and orders
+da: Hold og ordrer
+ar: الفِرق والأوامر
+
+en: You can build at 2 places at a time, from 1930 on at 3 and from 2010 on at 4. If money or a crew is missing, up to 3 orders wait in line. They start by themselves.
+da: Du kan bygge 2 steder ad gangen, 3 fra 1930 og 4 fra 2010. Mangler du penge eller et hold, venter op til 3 ordrer i kø. De starter af sig selv.
+ar: تستطيع أن تبني في موقعين في الوقت نفسه، ومن 1930 فصاعدًا في 3 مواقع، ومن 2010 فصاعدًا في 4 مواقع. إذا نقص المال أو لم يتوفر فريق، يبقى ما يصل إلى 3 أوامر في الانتظار. وهي تبدأ من تلقاء نفسها.
+
+en: Money and debt
+da: Penge og gæld
+ar: المال والدَّين
+
+en: You may owe one year of bills. The bank asks 4% interest for a small debt and up to 11% for a large one. At two years of bills your company is broke: it loses half of its stations and half of its homes and starts again without debt. Of the profit above a fifth of your bills the state takes half.
+da: Du må skylde op til ét års udgifter. Banken tager 4% i rente for en lille gæld og op til 11% for en stor. Skylder du to års udgifter, er dit selskab konkurs: Det mister halvdelen af sine værker og halvdelen af sine husstande og begynder igen uden gæld. Er dit overskud større end en femtedel af årets udgifter, tager staten halvdelen af det, der ligger over.
+ar: يجوز أن يصل دَينك إلى نفقات سنة واحدة. يطلب البنك فائدة 4% على الدَّين الصغير، وحتى 11% على الدَّين الكبير. وإذا بلغ الدَّين نفقات سنتين، تصير شركتك مفلسة: تخسر نصف محطاتها ونصف منازلها وتبدأ من جديد بلا دَين. وما زاد من الربح على خُمس نفقاتك تأخذ الدولة نصفه.
+
+en: Idle money
+da: Ledige penge
+ar: المال الراكد
+
+en: Money should build. Of all money above one year of bills your owners take half each year.
+da: Penge er til at bygge for. Af alle penge ud over ét års udgifter tager dine ejere halvdelen hvert år.
+ar: المال للبناء. وما زاد من المال على نفقات سنة واحدة يأخذ المالكون نصفه كل سنة.
+
+en: Help for the small
+da: Hjælp til de små
+ar: مساعدة الشركات الصغيرة
+
+en: The council wants four companies. After 1870 a company with less than a tenth of all homes and of the power pays only half for a new station and borrows at 4%. It may already replace a station of another company that has passed half of its life.
+da: Rådet vil have fire selskaber. Efter 1870 betaler et selskab med mindre end en tiendedel af alle husstande og af strømmen kun det halve for et nyt værk og låner til 4%. Det må også erstatte et andet selskabs værk, allerede når værket har passeret halvdelen af sin levetid.
+ar: المجلس يريد أربع شركات. بعد 1870، الشركة التي لديها أقل من عُشر كل المنازل وأقل من عُشر الكهرباء تدفع نصف الثمن فقط لمحطة جديدة، وتقترض بفائدة 4%. ويجوز لها أن تبني مكان محطة لشركة أخرى ما إن تتجاوز تلك المحطة نصف عمرها.
+
+en: Lines
+da: Ledninger
+ar: الخطوط
+
+en: Lines join regions, so that their stations can help each other. They cross land from 1905, narrow water from 1915 and wide water from 1960. A line takes 3 years and 3 trust and carries 60% of the need of the smaller region. It earns when power flows from a cheap region to a dear one.
+da: Ledninger forbinder områder, så deres værker kan hjælpe hinanden. De går over land fra 1905, over smalle farvande fra 1915 og over brede fra 1960. En ledning tager 3 år at bygge, koster 3 tillid og kan dække 60% af det mindste områdes behov. Den tjener penge, når strøm løber fra et billigt område til et dyrt.
+ar: الخطوط تربط المناطق، فتستطيع محطاتها أن يساعد بعضها بعضًا. تعبر اليابسة ابتداءً من 1905، والمياه الضيقة ابتداءً من 1915، والمياه الواسعة ابتداءً من 1960. يحتاج الخط إلى 3 سنوات و3 نقاط ثقة، وينقل 60% من حاجة المنطقة الأصغر. ويربح حين تجري الكهرباء من منطقة رخيصة إلى منطقة غالية.
+
+en: Trust
+da: Tillid
+ar: الثقة
+
+en: Trust runs from 0 to 100. It grows while your homes have light and your price is low. You need trust for some stations, and building them uses it up: nuclear 20, coal 6 and oil 3 from 1985, wind on land 3 from 1990, wind at sea 1 from 2000, sun 2 from 2015.
+da: Tillid går fra 0 til 100. Den vokser, så længe dine husstande har lys, og din pris er lav. Nogle værker kræver tillid, og det koster tillid at bygge dem: kernekraft 20, kul 6 og olie 3 fra 1985, vind på land 3 fra 1990, vind til havs 1 fra 2000, sol 2 fra 2015.
+ar: تتراوح الثقة بين 0 و100. تنمو ما دامت منازلك مضاءة وسعرك منخفضًا. تحتاج إلى الثقة لبعض المحطات، وبناؤها يستهلك منها: النووية 20، والفحم 6 والنفط 3 ابتداءً من 1985، والرياح البرية 3 ابتداءً من 1990، والرياح البحرية 1 ابتداءً من 2000، والشمس 2 ابتداءً من 2015.
+
+en: Laws
+da: Love
+ar: القوانين
+
+en: The council votes in 1900, 1940, 1960, 1990, 2020 and 2030. Every hundredth of all homes is a vote for its company. Homes without a company vote as the towns think. A speech in the towns costs 10 trust and moves 6 votes. A rival who is not sure may sell you a vote.
+da: Rådet stemmer i 1900, 1940, 1960, 1990, 2020 og 2030. Hver hundrededel af alle husstande er én stemme til deres selskab. Husstande uden selskab stemmer, som byerne mener. En tale i byerne koster 10 tillid og flytter 6 stemmer. En rival, der er i tvivl, vil måske sælge dig sin stemme.
+ar: يصوّت المجلس في 1900 و1940 و1960 و1990 و2020 و2030. كل واحد في المئة من المنازل كلها يساوي صوتًا لشركته. والمنازل بلا شركة تصوّت بحسب رأي البلدات. الخطاب في البلدات يكلّف 10 نقاط ثقة ويحرّك 6 أصوات. والمنافس المتردّد قد يبيعك صوته.
+
+en: Auctions
+da: Auktioner
+ar: المزادات
+
+en: In 1870, 1920, 2000 and 2040 one place is sold together with its station. Every company makes one secret bid. The highest bid wins and must be paid. The lowest bid is about a third of the usual price. The station is ready after 2 or 3 years.
+da: I 1870, 1920, 2000 og 2040 sælges én plads sammen med det værk, der hører til. Hvert selskab giver ét hemmeligt bud. Det højeste bud vinder og skal betales. Det laveste tilladte bud er omkring en tredjedel af den sædvanlige pris. Værket er klar efter 2 eller 3 år.
+ar: في 1870 و1920 و2000 و2040 يُباع موقع واحد مع محطته. تقدّم كل شركة عرضًا سرّيًّا واحدًا. أعلى عرض يفوز، ويجب دفعه. وأدنى عرض مقبول نحو ثلث السعر المعتاد. تجهز المحطة بعد سنتين أو 3 سنوات.
+
+en: Inventions
+da: Opfindelser
+ar: الاختراعات
+
+en: In 1860, 1880, 1910, 1950 and 1980 three inventions lie on the table. The smallest company chooses first, and each card goes to one company only. A new kind of station is yours alone for some years and stays 20% cheaper for you. You may take money instead.
+da: I 1860, 1880, 1910, 1950 og 1980 ligger der tre opfindelser på bordet. Det mindste selskab vælger først, og hvert kort går kun til ét selskab. En ny slags værk har du for dig selv i nogle år, og den bliver ved med at være 20% billigere for dig. Du kan også tage penge i stedet.
+ar: في 1860 و1880 و1910 و1950 و1980 تُوضع ثلاثة اختراعات على الطاولة. أصغر شركة تختار أولًا، وكل بطاقة تذهب إلى شركة واحدة فقط. النوع الجديد من المحطات يكون لك وحدك بضع سنوات، ويبقى أرخص لك بـ 20%. وتستطيع أن تأخذ المال بدلًا من ذلك.
+
+en: Crises
+da: Kriser
+ar: الأزمات
+
+en: A sign warns you one or two years before a crisis. You choose how to prepare and pay a part of your yearly bills for it. The crises until 2025 come from real history, the later ones are invented. Some of them do not come in every game.
+da: Et varsel advarer dig et eller to år før en krise. Du vælger, hvordan du vil forberede dig, og betaler et beløb, der svarer til en del af årets udgifter. Kriserne indtil 2025 kommer fra den virkelige historie, de senere er opdigtede. Ikke alle kriser kommer i hvert spil.
+ar: تحذّرك إشارة قبل الأزمة بسنة أو سنتين. تختار كيف تستعد، وتدفع لذلك جزءًا من نفقات السنة. الأزمات حتى 2025 مأخوذة من التاريخ الحقيقي، والأزمات اللاحقة مختلَقة. وبعضها لا يأتي في كل لعبة.
+
+en: The hardest week
+da: Den hårdeste uge
+ar: أصعب أسبوع
+
+en: At the end of each age comes a week with the real wind, sun and use of a hard week in 2025. For one day the largest stations with fuel or cable stand still: one in 1930, two in 1970, three in 2010 and four in 2050. In 1890 the largest one runs at half. You may hire a reserve of up to 30% before. If all your homes keep their light, you win 6 trust.
+da: Ved slutningen af hver tidsalder kommer en uge med den virkelige vind, den virkelige sol og det virkelige forbrug fra en hård uge i 2025. I ét døgn står de største værker med brændsel eller kabel stille: ét i 1930, to i 1970, tre i 2010 og fire i 2050. I 1890 kører det største på halv kraft. Før ugen kan du leje en reserve på op til 30%. Beholder alle dine husstande lyset, vinder du 6 tillid.
+ar: في نهاية كل عصر يأتي أسبوع تكون فيه الرياح والشمس والاستهلاك كما كانت حقًّا في أسبوع صعب من 2025. وتتوقف أكبر المحطات العاملة بالوقود أو بكابل يومًا واحدًا: محطة في 1930، ومحطتان في 1970، وثلاث في 2010، وأربع في 2050. وفي 1890 تعمل أكبر محطة بنصف قدرتها. تستطيع قبل ذلك أن تستأجر احتياطيًّا يصل إلى 30%. وإذا بقيت كل منازلك مضاءة، تكسب 6 نقاط ثقة.
+
+en: Crowns
+da: Kongekroner
+ar: التيجان
+
+en: Crowns go to the largest, the safest, the cheapest and the cleanest company. A crown is worth 1 point in 1890, 2 points in 1930 and 1970, 3 points in 2010 and 4 points in 2050. You need 5 of 100 homes to win one. Nobody wins the same crown twice in a row.
+da: Kongekronerne går til det største, det sikreste, det billigste og det reneste selskab. En kongekrone er 1 point værd i 1890, 2 point i 1930 og 1970, 3 point i 2010 og 4 point i 2050. Du skal have mindst 5 af 100 husstande for at vinde en. Ingen vinder den samme kongekrone to gange i træk.
+ar: التيجان أربعة: للشركة الأكبر، وللأكثر أمانًا، وللأرخص، وللأنظف. يساوي التاج نقطة واحدة في 1890، ونقطتين في 1930 و1970، و3 نقاط في 2010، و4 نقاط في 2050. تحتاج إلى 5 من كل 100 منزل لتكسب تاجًا. ولا أحد يكسب التاج نفسه مرتين متتاليتين.
+
+en: The CO2 account
+da: CO2-kontoen
+ar: رصيد CO2
+
+en: All four companies share one account of CO2: 1,100 million tonnes with calm rivals, 1,000 with steady and 900 with strong ones. When it is empty, all four lose. Clean stations, laws and green fuel slow it down.
+da: Alle fire selskaber deler én CO2-konto: 1,100 mio. ton med rolige rivaler, 1,000 med solide og 900 med stærke. Når den er tom, taber alle fire. Rene værker, love og grønt brændstof får den til at holde længere.
+ar: تتشارك الشركات الأربع رصيدًا واحدًا من CO2. يبلغ الرصيد 1,100 مليون طن مع منافسين هادئين، و1,000 مع منافسين ثابتين، و900 مع منافسين أقوياء. حين ينفد، تخسر الشركات الأربع كلها. المحطات النظيفة والقوانين والوقود الأخضر تُبطئ نفاده.
+
+en: What is real
+da: Hvad der er virkeligt
+ar: ما هو حقيقي
+
+en: The people, the need for power, the costs, the fuel prices and the weather come from sources, which the site of the game lists. The places, the companies, the trust, the crowns and the CO2 account are rules of this game.
+da: Befolkningen, behovet for strøm, omkostningerne, brændselspriserne og vejret kommer fra kilder, som står på spillets side. Pladserne, selskaberne, tilliden, kongekronerne og CO2-kontoen er regler i dette spil.
+ar: أرقام السكان والحاجة إلى الكهرباء والتكاليف وأسعار الوقود والطقس مأخوذة من مصادر يذكرها الموقع الإلكتروني للعبة. أما المواقع والشركات والثقة والتيجان ورصيد CO2 فهي من قواعد هذه اللعبة.
+
+en: Homes come where you have a station. Build where many homes are still free.
+da: Husstande kommer til dér, hvor du har et værk. Byg dér, hvor der stadig er mange frie husstande.
+ar: تأتي المنازل حيث لديك محطة. ابنِ حيث ما زالت منازل كثيرة حرة.
+
+en: For the safest crown keep all homes lit, and borrow little in the hardest week.
+da: Vil du have kongekronen Sikrest, så sørg for, at alle husstande har lys, og lån kun lidt strøm i den hårdeste uge.
+ar: لتاج الأكثر أمانًا أبقِ كل المنازل مضاءة، ولا تقترض إلا القليل من الكهرباء في أصعب أسبوع.
+
+en: The cheapest crown counts your price of the whole age, not only of its last year.
+da: Kongekronen Billigst ser på din pris i hele tidsalderen, ikke kun i det sidste år.
+ar: تاج الأرخص يحسب سعرك في العصر كله، لا في سنته الأخيرة فقط.
+
+en: The cleanest crown also counts power that you buy. Build clean stations of your own.
+da: Kongekronen Renest tæller også den strøm, du køber. Byg dine egne rene værker.
+ar: تاج الأنظف يحسب أيضًا الكهرباء التي تشتريها. ابنِ محطات نظيفة خاصة بك.
+
+en: Replace old stations in time. Their upkeep doubles, and rivals may take the place.
+da: Udskift gamle værker i tide. Deres vedligehold fordobles, og rivaler kan tage pladsen.
+ar: جدّد المحطات القديمة في الوقت المناسب. تكلفة صيانتها تتضاعف، وقد يأخذ المنافسون الموقع.
+
+en: Rivals can replace your old stations, but never your last three.
+da: Rivaler kan erstatte dine gamle værker, men aldrig dine sidste tre.
+ar: يستطيع المنافسون أن يبنوا مكان محطاتك القديمة، لكن ليس أبدًا مكان آخر ثلاث محطات لديك.
+
+en: Wind and sun give little on the hardest evening. Add fuel, a cable or a battery.
+da: Vind og sol giver kun lidt på den hårdeste aften. Suppler med brændsel, et kabel eller et batteri.
+ar: الرياح والشمس تعطيان القليل في أصعب مساء. أضف محطة تعمل بالوقود أو كابلًا أو بطارية.
+
+en: In the hardest week the largest stations with fuel or cable fail. Is one of them yours?
+da: I den hårdeste uge svigter de største værker med brændsel eller kabel. Er et af dem dit?
+ar: في أصعب أسبوع تتعطّل أكبر المحطات العاملة بالوقود أو بكابل. هل إحداها لك؟
+
+en: The smallest company chooses its invention first. That can bring you back.
+da: Det mindste selskab vælger sin opfindelse først. Det kan bringe dig tilbage i spillet.
+ar: أصغر شركة تختار اختراعها أولًا. قد يعيدك ذلك إلى المنافسة.
+
+en: Clean air counts for homes from 1985 on, and more each year until 2015.
+da: Ren luft tæller for husstandene fra 1985 og mere for hvert år frem til 2015.
+ar: الهواء النظيف يهمّ المنازل من 1985 فصاعدًا، ويهمّها أكثر كل سنة حتى 2015.
+
+en: Green fuel works need spare wind and sun. Build those first.
+da: Værker til grønt brændstof kræver vind og sol til overs. Byg vind og sol først.
+ar: مصانع الوقود الأخضر تحتاج إلى فائض من الرياح والشمس. ابنِ محطات الرياح والشمس أولًا.
+
+en: From 1985 on, closing a coal, oil or gas station brings you 3 trust.
+da: Fra 1985 giver det dig 3 tillid at lukke et kul-, olie- eller gaskraftværk.
+ar: من 1985 فصاعدًا يُكسبك إغلاق محطة فحم أو نفط أو غاز 3 نقاط ثقة.
+
+en: Nobody wins the same crown twice in a row. Choose your next one early.
+da: Ingen vinder den samme kongekrone to gange i træk. Vælg din næste i god tid.
+ar: لا أحد يكسب التاج نفسه مرتين متتاليتين. اختر تاجك القادم مبكرًا.
+
+en: Under Goals you see which crown each rival works for.
+da: Under Mål ser du, hvilken kongekrone hver rival går efter.
+ar: في قسم الأهداف ترى التاج الذي يسعى إليه كل منافس.
+
+en: Money that lies idle goes to your owners. Build with it.
+da: Ledige penge går til dine ejere. Brug pengene til at bygge.
+ar: المال الراكد يذهب إلى المالكين. ابنِ به.
+
+en: The account is empty
+da: Kontoen er tom
+ar: نفد الرصيد
+
+en: Together the four companies have used up the common CO2 account. Nobody wins this time. In the next game clean stations and laws can come earlier.
+da: Sammen har de fire selskaber brugt den fælles CO2-konto op. Ingen vinder denne gang. I det næste spil kan rene værker og love komme tidligere.
+ar: استهلكت الشركات الأربع معًا رصيد CO2 المشترك. لا أحد يفوز هذه المرة. في اللعبة القادمة يمكن أن تأتي المحطات النظيفة والقوانين أبكر.
+
+en: You lit up Denmark
+da: Du tændte lyset i Danmark
+ar: أضأتَ الدنمارك
+
+en: After two hundred years no company stands before you, and the common CO2 account held.
+da: Efter to hundrede år ligger intet selskab foran dig, og den fælles CO2-konto holdt.
+ar: بعد مئتي سنة لا تتقدّم عليك أي شركة، وقد صمد رصيد CO2 المشترك.
+
+en: A strong company
+da: Et stærkt selskab
+ar: شركة قوية
+
+en: Only one company stands before you. You kept your place among four for two hundred years.
+da: Kun ét selskab ligger foran dig. Du holdt din plads blandt fire i to hundrede år.
+ar: شركة واحدة فقط تتقدّم عليك. حافظتَ على مكانك بين أربع شركات مئتي سنة.
+
+en: Still in the race
+da: Stadig med i kapløbet
+ar: ما زلتَ في السباق
+
+en: Two companies stand before you. The charts show which years made the difference.
+da: To selskaber ligger foran dig. Diagrammerne viser, hvilke år der gjorde forskellen.
+ar: شركتان تتقدّمان عليك. المخططات تُظهر أي السنوات صنعت الفرق.
+
+en: The light still burns
+da: Lyset brænder stadig
+ar: ما زال النور مضاءً
+
+en: Three companies stand before you this time. The charts show which years were hard.
+da: Tre selskaber ligger foran dig denne gang. Diagrammerne viser, hvilke år der var hårde.
+ar: ثلاث شركات تتقدّم عليك هذه المرة. المخططات تُظهر أي السنوات كانت صعبة.
+
+en: Your homes need more power. Tap your region.
+da: Dine husstande har brug for mere strøm. Tryk på dit område.
+ar: منازلك تحتاج إلى كهرباء أكثر. انقر على منطقتك.
+
+en: Choose a station. You see its price and what it changes.
+da: Vælg et værk. Så ser du prisen, og hvad det ændrer.
+ar: اختر محطة. سترى سعرها وما تغيّره.
+
+en: Start the clock. One step is one year.
+da: Start uret. Hvert skridt er et år.
+ar: شغّل الساعة. كل خطوة سنة واحدة.
+
+en: A dashed sign shows what a rival plans to build.
+da: Et stiplet mærke viser, hvad en rival planlægger at bygge.
+ar: العلامة ذات الخط المتقطّع تُظهر ما يخطّط منافس لبنائه.
+
+en: Homes like a low price. Change yours under Price.
+da: Husstande kan lide en lav pris. Skift din egen under Pris.
+ar: المنازل تحب السعر المنخفض. غيّر سعرك في قسم السعر.
+
+en: The first four crowns are given in 1890.
+da: De første fire kongekroner uddeles i 1890.
+ar: تُمنح التيجان الأربعة الأولى في 1890.
+
+en: You lack power for the hardest evening. This station would help you.
+da: Du mangler strøm til den hårdeste aften. Dette værk ville hjælpe dig.
+ar: تنقصك الكهرباء في أصعب مساء. هذه المحطة ستساعدك.
+
+en: You have just enough power. This station would make you safe.
+da: Du har lige strøm nok. Dette værk ville give dig sikkerhed.
+ar: كهرباؤك تكفي بالكاد. هذه المحطة ستجعلك في أمان.
+
+en: You have enough power. This station would earn by selling.
+da: Du har strøm nok. Dette værk ville tjene penge på salg.
+ar: لديك ما يكفي من الكهرباء. هذه المحطة ستكسب من البيع.
+
+en: Everybody bids once, in secret. The highest bid pays what it says and gets the place with the station.
+da: Alle byder én gang, i hemmelighed. Den højestbydende betaler sit bud og får pladsen med værket.
+ar: كل شركة تقدّم عرضًا واحدًا، سرًّا. وصاحب أعلى عرض يدفع قيمة عرضه وينال الموقع مع المحطة.
+
+en: Worth about <1>{0}</1> to you.
+da: Cirka <1>{0}</1> værd for dig.
+ar: قيمة الموقع لك نحو <1>{0}</1>.
+
+en: the usual price
+da: normal pris
+ar: السعر المعتاد
+
+en: ready to run
+da: klar til drift
+ar: بدء التشغيل
+
+en: lowest bid {0}
+da: laveste bud {0}
+ar: أدنى عرض {0}
+
+en: Your bid
+da: Dit bud
+ar: عرضك
+
+en: Bid more
+da: Byd mere
+ar: ارفع العرض
+
+en: Bid less
+da: Byd mindre
+ar: اخفض العرض
+
+en: worth it
+da: værdien
+ar: قيمته لك
+
+en: all you can pay {0}
+da: du kan højst betale {0}
+ar: أقصى ما تدفعه {0}
+
+en: The lowest bid is {0}, and you can pay {1} at most. You can only watch this time.
+da: Det laveste bud er {0}, og du kan højst betale {1}. Denne gang kan du kun se på.
+ar: أدنى عرض هو {0}، وأقصى ما تستطيع دفعه {1}. هذه المرة لا يمكنك إلا المشاهدة.
+
+en: Do not bid
+da: Byd ikke
+ar: امتنع عن العرض
+
+en: Watch the others
+da: Se de andre byde
+ar: شاهد الآخرين
+
+en: Seal {0}
+da: Byd {0}
+ar: اختم العرض {0}
+
+en: {0} million €
+da: {0} mio. €
+ar: {0} مليون €
+
+en: The bids are sealed.
+da: Buddene er forseglet.
+ar: العروض مختومة.
+
+en: The four bids
+da: De fire bud
+ar: العروض الأربعة
+
+en: no bid
+da: intet bud
+ar: بلا عرض
+
+en: Nobody bids. The place stays empty.
+da: Ingen byder. Pladsen forbliver tom.
+ar: لا أحد يقدّم عرضًا. يبقى الموقع خاليًا.
+
+en: It is yours for <1>{0}</1>.
+da: Den er din for <1>{0}</1>.
+ar: الموقع لك مقابل <1>{0}</1>.
+
+en: You paid {0} more than the next bid. The station runs from {1}.
+da: Du betalte {0} mere end det næsthøjeste bud. Værket kører fra {1}.
+ar: دفعتَ أكثر من العرض التالي بـ {0}. تعمل المحطة ابتداءً من {1}.
+
+en: Nobody else wanted it. The station runs from {0}.
+da: Ingen andre ville have den. Værket kører fra {0}.
+ar: لم يرغب فيه أحد غيرك. تعمل المحطة ابتداءً من {0}.
+
+en: {0} gets it for <1>{1}</1>.
+da: {0} får den for <1>{1}</1>.
+ar: الموقع من نصيب {0} مقابل <1>{1}</1>.
+
+en: You were {0} short.{1}
+da: Du manglede {0}.{1}
+ar: كان ينقصك {0}.{1}
+
+en: It cost more than it was worth to you.
+da: Den kostede mere, end den var værd for dig.
+ar: وقد كلّف أكثر من قيمته لك.
+
+en: You win the auction.
+da: Du vinder auktionen.
+ar: فزتَ بالمزاد.
+
+en: The auction is over.
+da: Auktionen er slut.
+ar: انتهى المزاد.
+
+en: Sure of yes
+da: Et sikkert ja
+ar: نعم بالتأكيد
+
+en: Leans to yes
+da: Hælder til ja
+ar: أقرب إلى نعم
+
+en: Sure of no
+da: Et sikkert nej
+ar: لا بالتأكيد
+
+en: Leans to no
+da: Hælder til nej
+ar: أقرب إلى لا
+
+en: Speak in the towns once more
+da: Hold tale i byerne en gang til
+ar: تحدّث في البلدات مرة أخرى
+
+en: Speak less
+da: Hold færre taler
+ar: تحدّث أقل
+
+en: {0}No
+da: {0}Nej
+ar: {0}لا
+
+en: {0}Yes
+da: {0}Ja
+ar: {0}نعم
+
+en: Your vote
+da: Din stemme
+ar: صوتك
+
+en: {0}{1} a year for you
+da: {0}{1} om året for dig
+ar: {0}{1} في السنة لك
+
+en: Choose yes or no
+da: Vælg ja eller nej
+ar: اختر نعم أو لا
+
+en: Your <1>{0} votes</1> decide.
+da: <1>{0#Din ene stemme|Dine # stemmer}</1> afgør det.
+ar: القرار بيدك: <1>{0#صوت واحد|صوتان|# أصوات|# صوتًا}</1>.
+
+en: Yes wins without you.
+da: Ja vinder uden dig.
+ar: «نعم» تفوز من دونك.
+
+en: No wins without you.
+da: Nej vinder uden dig.
+ar: «لا» تفوز من دونك.
+
+en: So far the law <1>passes</1>.
+da: Lige nu bliver loven <1>vedtaget</1>.
+ar: حتى الآن <1>يمرّ</1> القانون.
+
+en: So far the law <1>fails</1>.
+da: Lige nu bliver loven <1>forkastet</1>.
+ar: حتى الآن <1>يسقط</1> القانون.
+
+en: {0} no{1}
+da: {0} nej{1}
+ar: {0} لا{1}
+
+en: {0}{1} yes
+da: {0}{1} ja
+ar: {0}{1} نعم
+
+en: Will vote yes for you
+da: Stemmer ja for din skyld
+ar: الصوت لك: نعم
+
+en: Will vote no for you
+da: Stemmer nej for din skyld
+ar: الصوت لك: لا
+
+en: with you
+da: med dig
+ar: معك
+
+en: not for sale
+da: ikke til salg
+ar: ليس للبيع
+
+en: million € for the vote of {0}
+da: mio. € for stemmen fra {0}
+ar: مليون € مقابل صوت {0}
+
+en: Asked
+da: Spurgt
+ar: طُلب
+
+en: Ask
+da: Spørg
+ar: اطلب
+
+en: {0} trust moves {1} votes
+da: {0} tillid flytter {1} stemmer
+ar: {0#نقطة ثقة|نقطتا ثقة|# نقاط ثقة|# نقطة ثقة} تحوّل {1#صوتًا واحدًا|صوتين|# أصوات|# صوتًا}
+
+en: Homes without a company
+da: Husstande uden selskab
+ar: منازل بلا شركة
+
+en: Speak: 10 trust for 6 votes
+da: Hold tale: 10 tillid for 6 stemmer
+ar: تحدّث: 10 نقاط ثقة مقابل 6 أصوات
+
+en: Vote yes
+da: Stem ja
+ar: صوّت: نعم
+
+en: Vote no
+da: Stem nej
+ar: صوّت: لا
+
+en: for {0} million € and {1} trust
+da: for {0} mio. € og {1} tillid
+ar: مقابل {0} مليون € و{1#نقطة ثقة|نقطتي ثقة|# نقاط ثقة|# نقطة ثقة}
+
+en: for {0} million €
+da: for {0} mio. €
+ar: مقابل {0} مليون €
+
+en: for {0} trust
+da: for {0} tillid
+ar: مقابل {0#نقطة ثقة|نقطتي ثقة|# نقاط ثقة|# نقطة ثقة}
+
+en: {0} yes, {1} no
+da: {0} ja, {1} nej
+ar: {0} نعم، {1} لا
+
+en: Yes
+da: Ja
+ar: نعم
+
+en: No
+da: Nej
+ar: لا
+
+en: Your words in the towns decided it.
+da: Dine ord i byerne afgjorde sagen.
+ar: كلماتك في البلدات حسمت الأمر.
+
+en: {0} voted with you, and that decided it.
+da: {0} stemte med dig, og det afgjorde sagen.
+ar: شركة {0} صوّتت معك، وهذا حسم الأمر.
+
+en: Your {0} votes decided it.
+da: {0#Din ene stemme|Dine # stemmer} afgjorde sagen.
+ar: {0#صوتك الواحد حسم|صوتاك حسما|أصواتك الـ # حسمت|أصواتك الـ # حسمت} الأمر.
+
+en: {0} decided it with {1} votes.
+da: {0} afgjorde sagen med {1## stemme|# stemmer}.
+ar: شركة {0} حسمت الأمر بـ {1#صوت واحد|صوتين|# أصوات|# صوتًا}.
+
+en: You voted with the majority.
+da: Du stemte med flertallet.
+ar: كان صوتك مع الأغلبية.
+
+en: Your votes were not enough.
+da: Dine stemmer var ikke nok.
+ar: لم تكفِ أصواتك.
+
+en: Each tonne of CO2 costs <1>{0} €</1> from now on.
+da: Hvert ton CO2 koster <1>{0} €</1> fra nu af.
+ar: كل طن من CO2 يكلّف <1>{0} €</1> من الآن فصاعدًا.
+
+en: Your coal station closes in <1>{0}</1>.
+da: Dit kulkraftværk lukker i <1>{0}</1>.
+ar: محطة الفحم لديك تُغلق في <1>{0}</1>.
+
+en: Your {0} coal stations close in <1>{1}</1>.
+da: Dine {0} kulkraftværker lukker i <1>{1}</1>.
+ar: {0#محطة الفحم لديك تُغلق|محطتا الفحم لديك تُغلقان|محطات الفحم الـ # لديك تُغلق|محطات الفحم الـ # لديك تُغلق} في <1>{1}</1>.
+
+en: The last coal station closes in <1>{0}</1>. You have none.
+da: Det sidste kulkraftværk lukker i <1>{0}</1>. Du har ingen.
+ar: آخر محطة فحم تُغلق في <1>{0}</1>. وليس لديك أي منها.
+
+en: The law passes, {0} to {1}
+da: Loven er vedtaget, {0} mod {1}
+ar: القانون يمرّ، {0} مقابل {1}
+
+en: The law fails, {0} to {1}
+da: Loven er forkastet, {0} mod {1}
+ar: القانون يسقط، {0} مقابل {1}
+
+en: Four energy companies share one country from 1850 to 2050. Win the most crowns before the CO2 account is empty.
+da: Fire energiselskaber deler ét land fra 1850 til 2050. Vind flest kongekroner, før CO2-kontoen er tom.
+ar: أربع شركات طاقة تتقاسم بلدًا واحدًا من 1850 إلى 2050. اكسب أكثر التيجان قبل أن ينفد رصيد CO2.
+
+en: Go on in {0}
+da: Fortsæt i {0}
+ar: تابِع من {0}
+
+en: Choose region
+da: Vælg område
+ar: اختر منطقة
+
+en: New game
+da: Nyt spil
+ar: لعبة جديدة
+
+en: Calm
+da: Rolige
+ar: هادئون
+
+en: They often misjudge, and the CO2 account is larger.
+da: De tager ofte fejl, og CO2-kontoen er større.
+ar: كثيرًا ما يخطئون التقدير، ورصيد CO2 أكبر.
+
+en: They plan well.
+da: De planlægger godt.
+ar: يخططون جيدًا.
+
+en: Strong
+da: Stærke
+ar: أقوياء
+
+en: They make few mistakes, and the CO2 account is smaller.
+da: De laver få fejl, og CO2-kontoen er mindre.
+ar: أخطاؤهم قليلة، ورصيد CO2 أصغر.
+
+en: More people than anywhere else in 1850.
+da: Flere mennesker end noget andet sted i 1850.
+ar: كان سكانها في 1850 أكثر من أي مكان آخر.
+
+en: Much wind, but it grows slowly.
+da: Meget vind, men området vokser langsomt.
+ar: رياح كثيرة، لكن المنطقة تنمو ببطء.
+
+en: A river turns a watermill day and night.
+da: En å driver en vandmølle dag og nat.
+ar: نهر يدير طاحونة ماء ليلًا ونهارًا.
+
+en: A river, and five neighbours to grow into.
+da: En å og fem naboområder, du kan brede dig til.
+ar: نهر، وخمس مناطق مجاورة تتوسع فيها.
+
+en: It grows fast and has room for nearly everything.
+da: Vokser hurtigt og har plads til næsten alt.
+ar: تنمو بسرعة، وفيها متسع لكل شيء تقريبًا.
+
+en: Much wind, and later a cable abroad.
+da: Meget vind og senere et kabel til udlandet.
+ar: رياح كثيرة، ولاحقًا كابل إلى الخارج.
+
+en: At the border. Later a cable abroad.
+da: Ved grænsen. Senere et kabel til udlandet.
+ar: عند الحدود. ولاحقًا كابل إلى الخارج.
+
+en: In the middle of the country. A good place to learn.
+da: Midt i landet. Et godt sted at øve sig.
+ar: في وسط البلاد. مكان جيد للتعلّم.
+
+en: Small, but it grows, and Copenhagen is near.
+da: Lille, men i vækst, og København er tæt på.
+ar: صغيرة لكنها تنمو، وكوبنهاغن قريبة.
+
+en: Two fields for windmills, and later a cable abroad.
+da: To marker til vejrmøller og senere et kabel til udlandet.
+ar: حقلان لطواحين الهواء، ولاحقًا كابل إلى الخارج.
+
+en: The town that grows most. Everybody wants it.
+da: Byen, der vokser mest. Alle vil have den.
+ar: المدينة التي تنمو أكثر من غيرها. الكل يريدها.
+
+en: An island with few homes, far from the others.
+da: En ø med få husstande, langt fra de andre områder.
+ar: جزيرة قليلة المنازل، بعيدة عن غيرها.
+
+en: {0} people, and {1} times as many in 2050.
+da: {0} indbyggere, og {1} gange så mange i 2050.
+ar: {0} نسمة، ويتضاعف العدد {1} مرة حتى 2050.
+
+en: Room for
+da: Plads til
+ar: فيها متسع لـ
+
+en: large station
+da: stort værk
+ar: محطة كبيرة
+
+en: large stations
+da: store værker
+ar: محطات كبيرة
+
+en: How strong are the others?
+da: Hvor stærke er de andre?
+ar: ما مدى قوة الآخرين؟
+
+en: {0} begins in {1} instead.
+da: {0} begynder i stedet i {1}.
+ar: شركة {0} تبدأ في {1} بدلًا من ذلك.
+
+en: Tap the region where you want to begin.
+da: Tryk på det område, hvor du vil begynde.
+ar: انقر على المنطقة التي تريد أن تبدأ فيها.
+
+en: Power from the market
+da: Strøm fra markedet
+ar: كهرباء من السوق
+
+en: Hired power
+da: Lejet strøm
+ar: كهرباء مستأجرة
+
+en: Care for the stations
+da: Vedligehold af værkerne
+ar: العناية بالمحطات
+
+en: Interest
+da: Renter
+ar: الفوائد
+
+en: Your company is broke
+da: Dit selskab er gået konkurs
+ar: شركتك مفلسة
+
+en: You owed more than two years of bills.
+da: Du skyldte mere end to års udgifter.
+ar: زاد دَينك على نفقات سنتين.
+
+en: A small company pays half for a new station.
+da: Et lille selskab betaler det halve for et nyt værk.
+ar: الشركة الصغيرة تدفع نصف ثمن المحطة الجديدة.
+
+en: One price step up brings money. Your homes will grumble a little.
+da: Ét pristrin op giver penge. Dine husstande vil brokke sig lidt.
+ar: رفع السعر درجة واحدة يجلب المال. ستتذمر منازلك قليلًا.
+
+en: Give one order at a time until your money is above zero.
+da: Giv én ordre ad gangen, indtil dine penge er over nul.
+ar: أعطِ أمرًا واحدًا في كل مرة إلى أن يصبح مالُك فوق الصفر.
+
+en: What helps now
+da: Det hjælper nu
+ar: ما يفيد الآن
+
+en: You begin again without debt.
+da: Du begynder igen uden gæld.
+ar: تبدأ من جديد بلا دَين.
+
+en: Half of your homes left.
+da: Halvdelen af dine husstande forlod dig.
+ar: غادرك نصف منازلك.
+
+en: The council sold one of your stations, and half of your homes left.
+da: Rådet solgte et af dine værker, og halvdelen af dine husstande forlod dig.
+ar: باع المجلس إحدى محطاتك، وغادرك نصف منازلك.
+
+en: The council sold {0} of your stations, and half of your homes left.
+da: Rådet solgte {0} af dine værker, og halvdelen af dine husstande forlod dig.
+ar: باع المجلس {0#محطة واحدة|محطتين|# محطات|# محطة} من محطاتك، وغادرك نصف منازلك.
+
+en: What cost you most last year
+da: Det kostede dig mest sidste år
+ar: أكثر ما كلّفك في السنة الماضية
+
+en: Begin again
+da: Begynd igen
+ar: ابدأ من جديد
+
+en: Most of it went up between {0} and {1}: {2} million tonnes.
+da: Det meste blev udledt mellem {0} og {1}: {2} mio. ton.
+ar: معظم CO2 انبعث بين {0} و{1}: {2} مليون طن.
+
+en: The council never put a price on CO2.
+da: Rådet satte aldrig en pris på CO2.
+ar: لم يضع المجلس سعرًا على CO2 قط.
+
+en: The price on CO2 came too late or was too low.
+da: Prisen på CO2 kom for sent eller var for lav.
+ar: سعر CO2 جاء متأخرًا أو كان أقل مما يلزم.
+
+en: The council voted to go on with coal.
+da: Rådet stemte for at fortsætte med kul.
+ar: صوّت المجلس لصالح الاستمرار في الفحم.
+
+en: One coal station was still running at the end.
+da: Ét kulkraftværk kørte stadig til sidst.
+ar: محطة فحم واحدة كانت لا تزال تعمل في النهاية.
+
+en: {0} coal stations were still running at the end.
+da: {0} kulkraftværker kørte stadig til sidst.
+ar: {0#محطة فحم واحدة كانت لا تزال تعمل|محطتا فحم كانتا لا تزالان تعملان|# محطات فحم كانت لا تزال تعمل|# محطة فحم كانت لا تزال تعمل} في النهاية.
+
+en: {0} led until the last week. It gave you {1} points.
+da: {0} førte indtil den sidste uge. Den gav dig {1} point.
+ar: شركة {0} تصدّرت حتى الأسبوع الأخير، الذي أعطاك {1#نقطة واحدة|نقطتين|# نقاط|# نقطة}.
+
+en: You led until the last week. It gave {0} points to somebody else.
+da: Du førte indtil den sidste uge. Den gav {0} point til en anden.
+ar: كنت المتصدّر حتى الأسبوع الأخير، الذي أعطى غيرك {0#نقطة واحدة|نقطتين|# نقاط|# نقطة}.
+
+en: {0} was behind until the last week, which gave {1} points.
+da: {0} var bagud indtil den sidste uge, som gav {1} point.
+ar: شركة {0} كانت متأخرة حتى الأسبوع الأخير، الذي أعطاها {1#نقطة واحدة|نقطتين|# نقاط|# نقطة}.
+
+en: You were the largest {0} times.
+da: Du var størst {0} gange.
+ar: كنت الأكبر {0#مرة واحدة|مرتين|# مرات|# مرة}.
+
+en: You were the safest {0} times.
+da: Du var sikrest {0} gange.
+ar: كنت الأكثر أمانًا {0#مرة واحدة|مرتين|# مرات|# مرة}.
+
+en: You were the cheapest {0} times.
+da: Du var billigst {0} gange.
+ar: كنت الأرخص {0#مرة واحدة|مرتين|# مرات|# مرة}.
+
+en: You were the cleanest {0} times.
+da: Du var renest {0} gange.
+ar: كنت الأنظف {0#مرة واحدة|مرتين|# مرات|# مرة}.
+
+en: {0} was the largest {1} times.
+da: {0} var størst {1} gange.
+ar: شركة {0} كانت الأكبر {1#مرة واحدة|مرتين|# مرات|# مرة}.
+
+en: {0} was the safest {1} times.
+da: {0} var sikrest {1} gange.
+ar: شركة {0} كانت الأكثر أمانًا {1#مرة واحدة|مرتين|# مرات|# مرة}.
+
+en: {0} was the cheapest {1} times.
+da: {0} var billigst {1} gange.
+ar: شركة {0} كانت الأرخص {1#مرة واحدة|مرتين|# مرات|# مرة}.
+
+en: {0} was the cleanest {1} times.
+da: {0} var renest {1} gange.
+ar: شركة {0} كانت الأنظف {1#مرة واحدة|مرتين|# مرات|# مرة}.
+
+en: You were never the largest company.
+da: Du var aldrig det største selskab.
+ar: لم تكن شركتك الأكبر قط.
+
+en: You never won the crown for the safest power.
+da: Du vandt aldrig kongekronen for den sikreste strøm.
+ar: لم تكسب قط تاج الكهرباء الأكثر أمانًا.
+
+en: You never won the crown for the lowest price.
+da: Du vandt aldrig kongekronen for den laveste pris.
+ar: لم تكسب قط تاج السعر الأدنى.
+
+en: You never won the crown for the cleanest air.
+da: Du vandt aldrig kongekronen for den reneste luft.
+ar: لم تكسب قط تاج الهواء الأنظف.
+
+en: In {0} you served {1}% of all homes, at the end {2}%.
+da: I {0} forsynede du {1}% af alle husstande, til sidst {2}%.
+ar: في {0} كنت تخدم {1}% من كل المنازل، وفي النهاية {2}%.
+
+en: At the end you serve {0}% of all homes, as many as ever.
+da: Til sidst forsyner du {0}% af alle husstande, så mange som i dine bedste år.
+ar: في النهاية تخدم {0}% من كل المنازل، كما في أفضل سنواتك.
+
+en: The law of {0} against coal saved the CO2 account.
+da: Loven fra {0} mod kul reddede CO2-kontoen.
+ar: قانون سنة {0} ضد الفحم أنقذ رصيد CO2.
+
+en: {0} million tonnes are left in the CO2 account.
+da: Der er {0} mio. ton tilbage på CO2-kontoen.
+ar: بقي {0} مليون طن في رصيد CO2.
+
+en: The CO2 account is empty
+da: CO2-kontoen er tom
+ar: نفد رصيد CO2
+
+en: You win
+da: Du vinder
+ar: أنت الفائز
+
+en: In {0} all four companies lose.
+da: I {0} taber alle fire selskaber.
+ar: في {0} تخسر الشركات الأربع كلها.
+
+en: 200 years, and nobody did it better.
+da: 200 år, og ingen gjorde det bedre.
+ar: 200 سنة، ولم يفعلها أحد أفضل منك.
+
+en: You are the fourth of four.
+da: Du er nummer fire af fire.
+ar: أنت الرابع من أربعة.
+
+en: You are the third of four.
+da: Du er nummer tre af fire.
+ar: أنت الثالث من أربعة.
+
+en: You are the second of four.
+da: Du er nummer to af fire.
+ar: أنت الثاني من أربعة.
+
+en: no crown
+da: ingen kongekrone
+ar: بلا تاج
+
+en: Look at the board
+da: Se på brættet
+ar: انظر إلى اللوحة
+
+en: What decided the game
+da: Det afgjorde spillet
+ar: ما حسم اللعبة
+
+en: The numbers as a table
+da: Tallene som tabel
+ar: الأرقام في جدول
+
+en: The CO2 account <1>limit {0} million tonnes</1>
+da: CO2-kontoen <1>grænse {0} mio. ton</1>
+ar: رصيد CO2 <1>الحد {0} مليون طن</1>
+
+en: 200 years of homes
+da: Husstandene gennem 200 år
+ar: المنازل خلال 200 سنة
+
+en: {0}: you {1}% of all homes, CO2 so far {2} million tonnes
+da: {0}: du {1}% af alle husstande, CO2 indtil nu {2} mio. ton
+ar: {0}: لك {1}% من كل المنازل، وCO2 حتى الآن {2} مليون طن
+
+en: Other region
+da: Andet område
+ar: منطقة أخرى
+
+en: The 13 regions
+da: De 13 områder
+ar: المناطق الـ 13
+
+en: Inventions in {0} years
+da: Opfindelser om {0} år
+ar: اختراعات بعد {0#سنة|سنتين|# سنوات|# سنة}
+
+en: Inventions next year
+da: Opfindelser næste år
+ar: اختراعات في السنة القادمة
+
+en: An auction in {0} years
+da: Auktion om {0} år
+ar: مزاد بعد {0#سنة|سنتين|# سنوات|# سنة}
+
+en: An auction next year
+da: Auktion næste år
+ar: مزاد في السنة القادمة
+
+en: A law in {0} years
+da: Om {0} år: en lov
+ar: قانون بعد {0#سنة|سنتين|# سنوات|# سنة}
+
+en: A law next year
+da: Næste år: en lov
+ar: قانون في السنة القادمة
+
+en: Hardest week in {0} years
+da: Hårdeste uge om {0} år
+ar: أصعب أسبوع بعد {0#سنة|سنتين|# سنوات|# سنة}
+
+en: Hardest week next year
+da: Hårdeste uge næste år
+ar: أصعب أسبوع في السنة القادمة
+
+en: Inventions in {0}
+da: Opfindelser i {0}
+ar: اختراعات في {0}
+
+en: Auction in {0}
+da: Auktion i {0}
+ar: مزاد في {0}
+
+en: A law in {0}
+da: En lov i {0}
+ar: قانون في {0}
+
+en: Crowns in {0}
+da: Kongekroner i {0}
+ar: تيجان في {0}
+
+en: trust
+da: tillid
+ar: ثقة
+
+en: Goals. The year is
+da: Mål. Året er
+ar: الأهداف. نحن في سنة
+
+en: The race of the four companies
+da: Kapløbet mellem de fire selskaber
+ar: سباق الشركات الأربع
+
+en: The board
+da: Brættet
+ar: اللوحة
+
+en: Goals
+da: Mål
+ar: الأهداف
+
+en: Companies
+da: Selskaber
+ar: الشركات
+
+en: Build
+da: Byg
+ar: ابنِ
+
+en: Your building crews
+da: Dine byggehold
+ar: فِرق البناء لديك
+
+en: Money in million euros, and the change this year
+da: Penge i millioner euro og ændringen i år
+ar: المال بملايين اليورو، والتغيّر هذه السنة
+
+en: short
+da: mangler
+ar: نقص
+
+en: Power on the hardest evening
+da: Strøm på den hårdeste aften
+ar: الكهرباء في أصعب مساء
+
+en: spare
+da: til overs
+ar: فائض
+
+en: You, place {0}, points
+da: Du, nummer {0}, point
+ar: أنت، المركز {0}، النقاط
+
+en: {0}, place {1}, points
+da: {0}, nummer {1}, point
+ar: {0}، المركز {1}، النقاط
+
+en: The common CO2 account: {0} of {1} million tonnes are used
+da: Den fælles CO2-konto: {0} af {1} mio. ton er brugt
+ar: رصيد CO2 المشترك: استُهلك {0} من أصل {1} مليون طن
+
+en: CO2 account: full
+da: CO2-konto: fuld
+ar: رصيد CO2: كامل
+
+en: CO2 account: {0} used
+da: CO2-konto: {0} brugt
+ar: رصيد CO2: استُهلك {0}
+
+en: A free crew: build something
+da: Et ledigt hold: Byg noget
+ar: فريق متاح: ابنِ شيئًا
+
+en: Power line, ready in
+da: Elledning, klar i
+ar: خط كهرباء، يكتمل البناء في
+
+en: {0} in {1}, ready in
+da: {0} i {1}, klar i
+ar: {0} في {1}، يكتمل البناء في
+
+en: A power line in line
+da: En elledning i kø
+ar: خط كهرباء في الانتظار
+
+en: {0} in line
+da: {0} i kø
+ar: {0} في الانتظار
+
+en: Show the result
+da: Vis resultatet
+ar: أظهر النتيجة
+
+en: Stop the years
+da: Stop årene
+ar: أوقف السنوات
+
+en: Let the years run
+da: Lad årene gå
+ar: دع السنوات تسير
+
+en: Speed
+da: Hastighed
+ar: السرعة
+
+en: This browser does not keep your game. Copy the save code.
+da: Denne browser gemmer ikke dit spil. Kopiér spilkoden.
+ar: هذا المتصفح لا يحفظ لعبتك. انسخ رمز الحفظ.
+
+en: The game of {0} is loaded.
+da: Spillet fra {0} er indlæst.
+ar: حُمّلت لعبة سنة {0}.
+
+en: You are back in {0}.
+da: Du er tilbage i {0}.
+ar: عدتَ إلى سنة {0}.
+
+en: It is in line and starts by itself.
+da: Det er i kø og starter af sig selv.
+ar: الأمر في الانتظار، ويبدأ من تلقاء نفسه.
+
+en: The station is closed.
+da: Værket er lukket.
+ar: أُغلقت المحطة.
+
+en: Your campaign in {0} begins.
+da: Din kampagne i {0} begynder.
+ar: تبدأ حملتك في {0}.
+
+en: The line will be ready in {0}.
+da: Ledningen er klar i {0}.
+ar: سيكون الخط جاهزًا في {0}.
+
+en: {0}: ready in {1}.
+da: {0}: klar i {1}.
+ar: {0}: يكتمل البناء في {1}.
+
+en: Take back
+da: Fortryd
+ar: تراجَع
+
+en: Taken back.
+da: Det er fortrudt.
+ar: أُلغي الأمر.
+
+en: Your new line carries power.
+da: Din nye ledning fører strøm.
+ar: خطك الجديد ينقل الكهرباء.
+
+en: {0} in {1} is ready.
+da: {0} i {1} er i drift nu.
+ar: {0} في {1}: قيد التشغيل الآن.
+
+en: {0} replaces your old station in {1}.
+da: {0} erstatter dit gamle værk i {1}.
+ar: شركة {0} تستبدل محطتك القديمة في {1}.
+
+en: Work on your line begins.
+da: Arbejdet på din ledning begynder.
+ar: يبدأ العمل على خطك.
+
+en: Work begins: {0}, {1}.
+da: Arbejdet begynder: {0}, {1}.
+ar: يبدأ العمل: {0}، {1}.
+
+en: Your waiting line is no longer possible.
+da: Din ledning i køen kan ikke længere bygges.
+ar: خطك المنتظر لم يعد ممكنًا.
+
+en: {0}, {1}: no longer possible.
+da: {0}, {1}: ikke længere muligt.
+ar: {0}، {1}: لم يعد ذلك ممكنًا.
+
+en: The last coal stations close.
+da: De sidste kulkraftværker lukker.
+ar: آخر محطات الفحم تُغلق.
+
+en: {0} is broke and starts again.
+da: {0} er gået konkurs og begynder igen.
+ar: شركة {0} أفلست وتبدأ من جديد.
+
+en: The council gives you money to begin again.
+da: Rådet giver dig penge til at begynde igen.
+ar: المجلس يعطيك مالًا لتبدأ من جديد.
+
+en: You lead in {0} now.
+da: Du fører nu i {0}.
+ar: أنت المتصدّر في {0} الآن.
+
+en: {0} leads in {1} now.
+da: {0} fører nu i {1}.
+ar: شركة {0} تتصدّر في {1} الآن.
+
+en: {0} builds in {1}.
+da: {0} bygger i {1}.
+ar: شركة {0} تبني في {1}.
+
+en: The game is over. Tap for the result.
+da: Spillet er slut. Tryk for at se resultatet.
+ar: انتهت اللعبة. انقر لترى النتيجة.
+
+en: Homes in {0} lack power. Help is on its way.
+da: Husstande i {0} mangler strøm. Hjælpen er på vej.
+ar: المنازل في {0} تنقصها الكهرباء. المساعدة في الطريق.
+
+en: Homes in {0} lack power. Build there.
+da: Husstande i {0} mangler strøm. Byg dér.
+ar: المنازل في {0} تنقصها الكهرباء. ابنِ هناك.
+
+en: You owe nearly all you may.
+da: Du skylder næsten så meget, som du må.
+ar: دَينك يقترب من الحد المسموح.
+
+en: At today's pace the CO2 account is empty in {0}.
+da: Med det nuværende tempo er CO2-kontoen tom i {0}.
+ar: بوتيرة اليوم ينفد رصيد CO2 في {0}.
+
+en: Idle money goes to your owners. Build with it.
+da: Ledige penge går til dine ejere. Byg i stedet.
+ar: المال الراكد يذهب إلى المالكين. ابنِ به.
+
+en: Next year: the hardest week.
+da: Næste år: den hårdeste uge.
+ar: السنة القادمة: أصعب أسبوع.
+
+en: Next year: a vote on a law.
+da: Næste år: afstemning om en lov.
+ar: السنة القادمة: تصويت على قانون.
+
+en: Next year: an auction.
+da: Næste år: en auktion.
+ar: السنة القادمة: مزاد.
+
+en: Next year: three inventions.
+da: Næste år: tre opfindelser.
+ar: السنة القادمة: ثلاثة اختراعات.
+
+en: A good next step: {0}, {1}.
+da: Et godt næste skridt: {0}, {1}.
+ar: خطوة تالية جيدة: {0}، {1}.
+
+en: A crew is free. Tap to build.
+da: Et hold er ledigt. Tryk for at bygge.
+ar: لديك فريق متاح. انقر لتبني.
+
+en: The clock stands. Tap play.
+da: Uret står stille. Tryk på start.
+ar: الساعة متوقفة. انقر على زر التشغيل.
+
+en: {0}. Nobody leads. Free homes {1}.
+da: {0}. Ingen fører. Frie husstande {1}.
+ar: {0}. لا أحد يتصدّر. المنازل الحرة {1}.
+
+en: {0}. You lead with {1}.
+da: {0}. Du fører med {1}.
+ar: {0}. أنت المتصدّر بنسبة {1}.
+
+en: {0}. {1} leads with {2}. You have {3}.
+da: {0}. {1} fører med {2}. Du har {3}.
+ar: {0}. شركة {1} تتصدّر بنسبة {2}. ولديك {3}.
+
+en: stand-in for the scenes
+da: =
+ar: بديل عن المشاهد
+
+en: <1>Your trust</1>{0}<2>{1}</2> trust
+da: <1>Tillid til dig</1>{0}<2>{1}</2> tillid
+ar: <1>الثقة بك</1>{0}<2>{1}</2> ثقة
+
+en: <1>Your money</1>{0}<2>{1}</2> million €
+da: <1>Dine penge</1>{0}<2>{1}</2> mio. €
+ar: <1>مالُك</1>{0}<2>{1}</2> مليون €
+
+en: None of your stations burns coal. This crisis hits the others.
+da: Ingen af dine værker fyrer med kul. Denne krise rammer de andre.
+ar: لا محطة لديك تحرق الفحم. هذه الأزمة تصيب الآخرين.
+
+en: Coal gives <1>{0}</1> of your reliable power.
+da: Kul giver <1>{0}</1> af din sikre strøm.
+ar: الفحم يعطي <1>{0}</1> من كهربائك الموثوقة.
+
+en: None of your stations burns coal or oil. This crisis hits the others.
+da: Ingen af dine værker fyrer med kul eller olie. Denne krise rammer de andre.
+ar: لا محطة لديك تحرق الفحم أو النفط. هذه الأزمة تصيب الآخرين.
+
+en: Coal and oil give <1>{0}</1> of your reliable power.
+da: Kul og olie giver <1>{0}</1> af din sikre strøm.
+ar: الفحم والنفط يعطيان <1>{0}</1> من كهربائك الموثوقة.
+
+en: None of your stations burns oil. This crisis hits the others.
+da: Ingen af dine værker fyrer med olie. Denne krise rammer de andre.
+ar: لا محطة لديك تحرق النفط. هذه الأزمة تصيب الآخرين.
+
+en: Oil gives <1>{0}</1> of your reliable power.
+da: Olie giver <1>{0}</1> af din sikre strøm.
+ar: النفط يعطي <1>{0}</1> من كهربائك الموثوقة.
+
+en: None of your stations burns oil or gas. This crisis hits the others.
+da: Ingen af dine værker fyrer med olie eller gas. Denne krise rammer de andre.
+ar: لا محطة لديك تحرق النفط أو الغاز. هذه الأزمة تصيب الآخرين.
+
+en: Oil and gas give <1>{0}</1> of your reliable power.
+da: Olie og gas giver <1>{0}</1> af din sikre strøm.
+ar: النفط والغاز يعطيان <1>{0}</1> من كهربائك الموثوقة.
+
+en: You need no gas, no coal and no cable. This crisis hits the others.
+da: Du behøver hverken gas, kul eller kabler. Denne krise rammer de andre.
+ar: لا تحتاج إلى غاز ولا فحم ولا كابل. هذه الأزمة تصيب الآخرين.
+
+en: Gas, coal and cables give <1>{0}</1> of your reliable power.
+da: Gas, kul og kabler giver <1>{0}</1> af din sikre strøm.
+ar: الغاز والفحم والكابلات تعطي <1>{0}</1> من كهربائك الموثوقة.
+
+en: You have no wind station. This crisis hits the others.
+da: Du har intet vindværk. Denne krise rammer de andre.
+ar: ليست لديك محطة رياح. هذه الأزمة تصيب الآخرين.
+
+en: Wind gives <1>{0}</1> of your reliable power.
+da: Vind giver <1>{0}</1> af din sikre strøm.
+ar: الرياح تعطي <1>{0}</1> من كهربائك الموثوقة.
+
+en: You need no gas and no cable. This crisis hits the others.
+da: Du behøver hverken gas eller kabler. Denne krise rammer de andre.
+ar: لا تحتاج إلى غاز ولا كابل. هذه الأزمة تصيب الآخرين.
+
+en: Gas and cables give <1>{0}</1> of your reliable power.
+da: Gas og kabler giver <1>{0}</1> af din sikre strøm.
+ar: الغاز والكابلات تعطي <1>{0}</1> من كهربائك الموثوقة.
+
+en: None of your stations stands in the east. This crisis hits the others.
+da: Ingen af dine værker står i øst. Denne krise rammer de andre.
+ar: لا محطة لديك في الشرق. هذه الأزمة تصيب الآخرين.
+
+en: Stations in the east give <1>{0}</1> of your reliable power.
+da: Værker i øst giver <1>{0}</1> af din sikre strøm.
+ar: المحطات في الشرق تعطي <1>{0}</1> من كهربائك الموثوقة.
+
+en: You own <1>{0}</1> of the cables abroad. Their power gets dear.
+da: Du ejer <1>{0}</1> af kablerne til udlandet. Deres strøm bliver dyr.
+ar: تملك <1>{0#كابلًا واحدًا|كابلين|# كابلات|# كابلًا}</1> إلى الخارج. والكهرباء من الخارج تصبح غالية.
+
+en: You own no cable abroad. This crisis hits the others.
+da: Du ejer intet kabel til udlandet. Denne krise rammer de andre.
+ar: لا تملك أي كابل إلى الخارج. هذه الأزمة تصيب الآخرين.
+
+en: You own <1>one line</1> on poles. The storm may tear it down.
+da: Du ejer <1>én ledning</1> på master. Stormen kan rive den ned.
+ar: تملك <1>خطًّا واحدًا</1> على أعمدة. قد تُسقطه العاصفة.
+
+en: You own <1>{0} lines</1> on poles. The storm may tear them down.
+da: Du ejer <1>{0} ledninger</1> på master. Stormen kan rive dem ned.
+ar: تملك <1>{0#خطًّا واحدًا|خطين|# خطوط|# خطًّا}</1> على أعمدة. قد تُسقط العاصفة هذه الخطوط.
+
+en: You own no line, but your homes hang on the lines of others.
+da: Du ejer ingen ledning, men dine husstande er afhængige af de andres ledninger.
+ar: لا تملك أي خط، لكن منازلك معلّقة بخطوط الآخرين.
+
+en: All your <1>{0}</1> stations hang on computers.
+da: Alle dine <1>{0}</1> værker er afhængige af computere.
+ar: محطاتك كلها (<1>{0}</1>) تعتمد على الحواسيب.
+
+en: You have <1>{0}</1> more power than the hardest evening needs today.
+da: Du har <1>{0}</1> mere strøm, end den hårdeste aften kræver i dag.
+ar: كهرباؤك اليوم تزيد <1>{0}</1> على حاجة أصعب مساء.
+
+en: You lack <1>{0}</1> of the power for the hardest evening today.
+da: I dag mangler du <1>{0}</1> af strømmen til den hårdeste aften.
+ar: تنقصك اليوم <1>{0}</1> من كهرباء أصعب مساء.
+
+en: It may come in <1>{0}</1>.
+da: Den kan komme i <1>{0}</1>.
+ar: قد تأتي في <1>{0}</1>.
+
+en: It may last from <1>{0} to {1}</1>.
+da: Den kan vare fra <1>{0} til {1}</1>.
+ar: قد تدوم من <1>{0} إلى {1}</1>.
+
+en: Too dear for you today.
+da: For dyrt for dig i dag.
+ar: أغلى مما تستطيع دفعه اليوم.
+
+en: {0} trust
+da: {0} tillid
+ar: {0} ثقة
+
+en: How do you prepare?
+da: Hvordan forbereder du dig?
+ar: كيف تستعد؟
+
+en: Choose a way
+da: Vælg en mulighed
+ar: اختر طريقة
+
+en: Do it for {0}
+da: Gør det for {0}
+ar: افعلها مقابل {0}
+
+en: What the four of you do
+da: Det gør I fire
+ar: ما تفعله الشركات الأربع
+
+en: Your lines are safe. The storm can come.
+da: Dine ledninger er sikre. Stormen kan bare komme.
+ar: خطوطك في أمان. لتأتِ العاصفة.
+
+en: You are ready. If it comes, it hits you half as hard.
+da: Du er klar. Kommer krisen, rammer den dig halvt så hårdt.
+ar: أنت مستعد. إن جاءت أصابتك بنصف قوتها.
+
+en: Your homes will save power when it comes.
+da: Dine husstande sparer på strømmen, når krisen kommer.
+ar: ستوفّر منازلك الكهرباء حين تأتي.
+
+en: Your prices stay calm. People remember that.
+da: Dine priser forbliver rolige. Det husker folk.
+ar: أسعارك تبقى هادئة. والناس يتذكرون ذلك.
+
+en: You will sell at the high price.
+da: Du sælger til den høje pris.
+ar: ستبيع بالسعر المرتفع.
+
+en: You wait, and you can afford to: it hits the others.
+da: Du venter, og det har du råd til: Krisen rammer de andre.
+ar: تنتظر، ولك أن تنتظر: فهي تصيب الآخرين.
+
+en: You wait. If it comes, it hits you with full force.
+da: Du venter. Kommer krisen, rammer den dig med fuld kraft.
+ar: تنتظر. إن جاءت أصابتك بكامل قوتها.
+
+en: None of the others prepares.
+da: Ingen af de andre forbereder sig.
+ar: لا أحد من الآخرين يستعد.
+
+en: All three others prepare.
+da: Alle de tre andre forbereder sig.
+ar: الآخرون الثلاثة كلهم يستعدون.
+
+en: Only one of the others prepares.
+da: Kun én af de andre forbereder sig.
+ar: واحد فقط من الآخرين يستعد.
+
+en: Two of the others prepare.
+da: To af de andre forbereder sig.
+ar: اثنان من الآخرين يستعدان.
+
+en: You get <1>{0} million €</1> at once.
+da: Du får <1>{0} mio. €</1> med det samme.
+ar: تنال <1>{0} مليون €</1> فورًا.
+
+en: You have no place for it today. Build a neighbour first.
+da: Du har ingen plads til det i dag. Byg først i et naboområde.
+ar: ليس لديك اليوم موقع مناسب. ابنِ أولًا في منطقة مجاورة.
+
+en: You could build it in <1>one region</1> today, for {0}.
+da: Du kunne bygge det i <1>ét område</1> i dag, for {0}.
+ar: يمكنك البناء اليوم في <1>منطقة واحدة</1>، مقابل {0}.
+
+en: You could build it in <1>{0} regions</1> today, from {1}.
+da: Du kunne bygge det i <1>{0} områder</1> i dag, til en pris fra {1}.
+ar: يمكنك البناء اليوم في <1>{0#منطقة واحدة|منطقتين|# مناطق|# منطقة}</1>، بسعر يبدأ من {1}.
+
+en: <1>{0} of your {1}</1> stations burn fuel. Their followers will burn less.
+da: <1>{0} af dine {1}</1> værker bruger brændsel. Deres afløsere vil bruge mindre.
+ar: <1>{0} من أصل {1}</1> من محطاتك تحرق الوقود. وما يحل محلها سيحرق أقل.
+
+en: None of your stations burns fuel today.
+da: Ingen af dine værker bruger brændsel i dag.
+ar: لا محطة لديك تحرق الوقود اليوم.
+
+en: You could build at <1>{0} places</1> at a time, not at {1}.
+da: Du kunne bygge <1>{0} steder</1> ad gangen, ikke {1}.
+ar: يمكنك البناء في <1>{0#موقع واحد|موقعين|# مواقع|# موقعًا}</1> في الوقت نفسه، لا في {1}.
+
+en: Your trust goes from {0} to <1>{1}</1>.
+da: Tilliden til dig går fra {0} til <1>{1}</1>.
+ar: الثقة بك ترتفع من {0} إلى <1>{1}</1>.
+
+en: <1>{0} of your {1}</1> stations are old or get old in ten years.
+da: <1>{0} af dine {1}</1> værker er gamle eller bliver det inden for ti år.
+ar: <1>{0} من أصل {1}</1> من محطاتك قديمة أو تصبح قديمة خلال عشر سنوات.
+
+en: None of your stations gets old in the next ten years.
+da: Ingen af dine værker bliver gamle i de næste ti år.
+ar: لا محطة لديك تصبح قديمة في السنوات العشر القادمة.
+
+en: Your power for the hardest evening goes from {0} to <1>{1}</1> of the need.
+da: Din strøm til den hårdeste aften går fra {0} til <1>{1}</1> af behovet.
+ar: كهرباؤك في أصعب مساء ترتفع من {0} إلى <1>{1}</1> من الحاجة.
+
+en: Your stations of today would earn <1>{0} more a year</1>.
+da: De værker, du har i dag, ville tjene <1>{0} mere om året</1>.
+ar: محطاتك الحالية ستكسب <1>{0} أكثر في السنة</1>.
+
+en: None of your stations of today can sell heat. New ones could.
+da: Ingen af de værker, du har i dag, kan sælge varme. Det kunne nye værker.
+ar: لا محطة من محطاتك الحالية تستطيع بيع الحرارة. المحطات الجديدة تستطيع.
+
+en: Your stations of today would save <1>{0} a year</1>.
+da: De værker, du har i dag, ville spare <1>{0} om året</1>.
+ar: محطاتك الحالية ستوفّر <1>{0} في السنة</1>.
+
+en: The next line would cost you <1>{0}</1> and not {1}.
+da: Den næste ledning ville koste dig <1>{0}</1> i stedet for {1}.
+ar: الخط التالي سيكلّفك <1>{0}</1> بدلًا من {1}.
+
+en: You have no line to build today.
+da: Du har ingen ledning at bygge i dag.
+ar: ليس لديك خط تبنيه اليوم.
+
+en: Your homes get their power a year earlier each time.
+da: Dine husstande får strømmen et år tidligere hver gang.
+ar: منازلك تنال كهرباءها أبكر بسنة في كل مرة.
+
+en: {0}: <1>{1}</1> for one station, and not {2}.
+da: {0}: <1>{1}</1> for ét værk i stedet for {2}.
+ar: {0}: <1>{1}</1> للمحطة الواحدة، بدلًا من {2}.
+
+en: It helps with every wind station that you build.
+da: Det hjælper, hver gang du bygger et vindværk.
+ar: يفيدك في كل محطة رياح تبنيها.
+
+en: Three new ideas
+da: Tre nye ideer
+ar: ثلاث أفكار جديدة
+
+en: The smallest company chooses first.
+da: Det mindste selskab vælger først.
+ar: أصغر شركة تختار أولًا.
+
+en: The three inventions
+da: De tre opfindelser
+ar: الاختراعات الثلاثة
+
+en: Others go first. Then it is your turn.
+da: Andre vælger først. Så er det din tur.
+ar: الآخرون يبدؤون. ثم يأتي دورك.
+
+en: You take <1>{0}</1>.
+da: Du tager <1>{0}</1>.
+ar: اختيارك: <1>{0}</1>.
+
+en: {0} takes the money.
+da: {0} tager pengene.
+ar: شركة {0} تأخذ المال.
+
+en: {0} takes <1>{1}</1>.
+da: {0} tager <1>{1}</1>.
+ar: اختيار {0}: <1>{1}</1>.
+
+en: You are the smallest. You choose first.
+da: Du er den mindste. Du vælger først.
+ar: شركتك هي الأصغر. أنت تختار أولًا.
+
+en: <1>Your turn.</1> Tap a card to see what it means for you.
+da: <1>Din tur.</1> Tryk på et kort for at se, hvad det betyder for dig.
+ar: <1>جاء دورك.</1> انقر على بطاقة لترى ما تعنيه لك.
+
+en: <1>Your turn.</1> One idea is left.
+da: <1>Din tur.</1> Der er én idé tilbage.
+ar: <1>جاء دورك.</1> بقيت فكرة واحدة.
+
+en: <1>The three ideas are gone.</1> The money is yours.
+da: <1>De tre ideer er væk.</1> Pengene er dine.
+ar: <1>أُخذت الأفكار الثلاث.</1> المال لك.
+
+en: Choose a card
+da: Vælg et kort
+ar: اختر بطاقة
+
+en: Take {0}
+da: Tag {0}
+ar: خذ: {0}
+
+en: You have <1>{0} million €</1> more.
+da: Du har <1>{0} mio. €</1> mere.
+ar: لديك <1>{0} مليون €</1> إضافية.
+
+en: From now on you have <1>{0}</1>. {1}
+da: Fra nu af har du <1>{0}</1>. {1}
+ar: من الآن فصاعدًا لديك <1>{0}</1>. {1}
+
+en: In place of your station of {0}
+da: I stedet for dit værk fra {0}
+ar: مكان محطتك من سنة {0}
+
+en: {0} loses an old station here
+da: {0} mister et gammelt værk her
+ar: شركة {0} تخسر هنا محطة قديمة
+
+en: Strong wind here, {0}% above the mean
+da: Stærk vind her, {0}% over gennemsnittet
+ar: رياح قوية هنا، {0}% فوق المتوسط
+
+en: Weak wind here, {0}% below the mean
+da: Svag vind her, {0}% under gennemsnittet
+ar: رياح ضعيفة هنا، {0}% تحت المتوسط
+
+en: As much wind as in most places
+da: Lige så meget vind som de fleste steder
+ar: رياح كما في معظم الأماكن
+
+en: Only a brook: very little power
+da: Kun en bæk: meget lidt strøm
+ar: مجرد جدول ماء: كهرباء قليلة جدًّا
+
+en: A small river: {0} of a full station
+da: En lille å: {0} af fuld størrelse
+ar: نهر صغير: {0} من محطة كاملة
+
+en: You have no station that can reach these homes.
+da: Du har intet værk, der kan nå disse husstande.
+ar: ليست لديك محطة تصل إلى هذه المنازل.
+
+en: Build here, next door or a line to win homes here.
+da: Byg her eller i et naboområde, eller træk en ledning, så du kan vinde husstande her.
+ar: ابنِ هنا أو في منطقة مجاورة أو مُدّ خطًّا، لتكسب منازل هنا.
+
+en: Your homes here sit in the dark on hard evenings.
+da: Dine husstande her sidder i mørke på hårde aftener.
+ar: منازلك هنا تبقى في الظلام في الأمسيات الصعبة.
+
+en: You have no power to spare for new homes here.
+da: Du har ingen strøm til overs til nye husstande her.
+ar: لا فائض كهرباء لديك لمنازل جديدة هنا.
+
+en: All homes here are yours.
+da: Alle husstande her er dine.
+ar: كل المنازل هنا لك.
+
+en: Free homes join you slowly: you have little power to spare.
+da: Frie husstande kommer langsomt til dig: Du har kun lidt strøm til overs.
+ar: المنازل الحرة تنضم إليك ببطء: فائض الكهرباء لديك قليل.
+
+en: Nobody else serves this region. Homes join you.
+da: Ingen andre forsyner dette område. Husstandene kommer til dig.
+ar: لا أحد غيرك يخدم هذه المنطقة. المنازل تنضم إليك.
+
+en: Your share here stays about the same.
+da: Din andel her forbliver omtrent den samme.
+ar: حصتك هنا تبقى كما هي تقريبًا.
+
+en: Homes come to you here. You are cheaper.
+da: Her kommer husstande til dig. Du er billigere.
+ar: المنازل هنا تأتي إليك. سعرك أقل.
+
+en: Homes come to you here. Your station is close to them.
+da: Her kommer husstande til dig. Dit værk ligger tæt på dem.
+ar: المنازل هنا تأتي إليك. محطتك قريبة منها.
+
+en: Homes come to you here. They trust you more.
+da: Her kommer husstande til dig. De har større tillid til dig.
+ar: المنازل هنا تأتي إليك. ثقتها بك أكبر.
+
+en: Homes come to you here. Your lights stay on.
+da: Her kommer husstande til dig. Hos dig går lyset ikke ud.
+ar: المنازل هنا تأتي إليك. أضواؤك لا تنطفئ.
+
+en: Homes come to you here. Your power is cleaner.
+da: Her kommer husstande til dig. Din strøm er renere.
+ar: المنازل هنا تأتي إليك. كهرباؤك أنظف.
+
+en: Homes come to you here. Your campaign works.
+da: Her kommer husstande til dig. Din kampagne virker.
+ar: المنازل هنا تأتي إليك. حملتك تنجح.
+
+en: You lose homes here. You have too little power to spare.
+da: Du mister husstande her. Du har for lidt strøm til overs.
+ar: تخسر منازل هنا. فائض الكهرباء لديك قليل جدًّا.
+
+en: You lose some homes here. The others work hard for them.
+da: Du mister nogle husstande her. De andre kæmper hårdt for dem.
+ar: تخسر بعض المنازل هنا. الآخرون يجتهدون لكسبها.
+
+en: You lose homes here. {0} is cheaper.
+da: Du mister husstande her. {0} er billigere.
+ar: تخسر منازل هنا. سعر شركة {0} أقل.
+
+en: You lose homes here. {0} has a station here, you do not.
+da: Du mister husstande her. {0} har et værk her, det har du ikke.
+ar: تخسر منازل هنا. لدى شركة {0} محطة هنا، وليس لديك.
+
+en: You lose homes here. {0} has more trust.
+da: Du mister husstande her. {0} nyder større tillid.
+ar: تخسر منازل هنا. لدى شركة {0} ثقة أكبر.
+
+en: You lose homes here. They remember dark evenings.
+da: Du mister husstande her. De husker mørke aftener.
+ar: تخسر منازل هنا. إنها تتذكر الأمسيات المظلمة.
+
+en: You lose homes here. {0} has cleaner power.
+da: Du mister husstande her. {0} har renere strøm.
+ar: تخسر منازل هنا. لدى شركة {0} كهرباء أنظف.
+
+en: You lose homes here. {0} runs a campaign.
+da: Du mister husstande her. {0} fører kampagne.
+ar: تخسر منازل هنا. شركة {0} تدير حملة.
+
+en: Prices in million €
+da: Priser i mio. €
+ar: الأسعار بملايين €
+
+en: All crews are busy. It can wait in line.
+da: Alle hold har travlt. Det kan vente i kø.
+ar: كل الفِرق مشغولة. يمكن أن ينتظر الأمر.
+
+en: Too dear today. It can wait in line.
+da: For dyrt i dag. Det kan vente i kø.
+ar: أغلى مما لديك اليوم. يمكن أن ينتظر الأمر.
+
+en: Power line to {0}
+da: Elledning til {0}
+ar: خط كهرباء إلى {0}
+
+en: The two are joined already
+da: De to er allerede forbundet
+ar: المنطقتان متصلتان أصلًا
+
+en: Reaches the homes over there
+da: Når ud til husstandene derovre
+ar: يصل إلى المنازل هناك
+
+en: Campaign
+da: Kampagne
+ar: حملة
+
+en: Nearly all homes here are yours already
+da: Næsten alle husstande her er allerede dine
+ar: كل المنازل هنا تقريبًا لك أصلًا
+
+en: More homes choose you for {0} years
+da: Flere husstande vælger dig i {0} år
+ar: منازل أكثر تختارك مدة {0#سنة|سنتين|# سنوات|# سنة}
+
+en: you {0}
+da: du {0}
+ar: أنت {0}
+
+en: free {0}
+da: frie {0}
+ar: حرة {0}
+
+en: Who serves the homes:
+da: Hvem forsyner husstandene:
+ar: من يخدم المنازل:
+
+en: {0} free
+da: {0} frie
+ar: {0} حرة
+
+en: Stations here
+da: Værker her
+ar: المحطات هنا
+
+en: old
+da: gammelt
+ar: قديمة
+
+en: {0} people. Prices in million €
+da: {0} indbyggere. Priser i mio. €
+ar: {0} نسمة. الأسعار بملايين €
+
+en: Nothing can be built here today.
+da: Her kan intet bygges i dag.
+ar: لا يمكن بناء شيء هنا اليوم.
+
+en: {0} more are not possible here today
+da: {0} andre kan ikke bygges her i dag
+ar: {0#خيار آخر غير ممكن|خياران آخران غير ممكنين|# خيارات أخرى غير ممكنة|# خيارًا آخر غير ممكن} هنا اليوم
+
+en: {0} million t
+da: {0} mio. t
+ar: {0} مليون طن
+
+en: of all homes in {0}
+da: af alle husstande i {0}
+ar: من كل المنازل في {0}
+
+en: of the homes here are yours
+da: af husstandene her er dine
+ar: من المنازل هنا لك
+
+en: profit a year in {0}
+da: årligt overskud i {0}
+ar: الربح السنوي في {0}
+
+en: hardest evening
+da: hårdeste aften
+ar: أصعب مساء
+
+en: CO2 a year
+da: CO2 om året
+ar: CO2 في السنة
+
+en: In {0}
+da: I {0}
+ar: في {0}
+
+en: For {0} years more homes of this region choose you.
+da: I {0} år vælger flere husstande i dette område dig.
+ar: مدة {0#سنة|سنتين|# سنوات|# سنة} يختارك عدد أكبر من منازل هذه المنطقة.
+
+en: You have no power to spare. New homes would sit in the dark.
+da: Du har ingen strøm til overs. Nye husstande ville sidde i mørke.
+ar: لا فائض كهرباء لديك. المنازل الجديدة ستبقى في الظلام.
+
+en: Power line
+da: Elledning
+ar: خط كهرباء
+
+en: {0} to {1}, {2} years to build
+da: {0} til {1}, byggetid {2} år
+ar: من {0} إلى {1}، مدة البناء {2#سنة|سنتان|# سنوات|# سنة}
+
+en: In {0}, one year to build
+da: I {0}, byggetid ét år
+ar: في {0}، مدة البناء سنة واحدة
+
+en: In {0}, {1} years to build
+da: I {0}, byggetid {1} år
+ar: في {0}، مدة البناء {1#سنة|سنتان|# سنوات|# سنة}
+
+en: A look ahead to {0}, if the others do nothing new.
+da: Et kig frem til {0}, hvis de andre ikke gør noget nyt.
+ar: نظرة إلى سنة {0}، إن لم يفعل الآخرون شيئًا جديدًا.
+
+en: It replaces your own station of {0}.
+da: Det erstatter dit eget værk fra {0}.
+ar: هذا البناء يحل محل محطتك من سنة {0}.
+
+en: {0} loses the old station of {1} and gets {2}.
+da: {0} mister det gamle værk fra {1} og får {2}.
+ar: شركة {0} تخسر محطتها القديمة من سنة {1} وتنال {2}.
+
+en: The neighbours do not like it: it costs {0} trust.
+da: Naboerne bryder sig ikke om det: Det koster {0} tillid.
+ar: الجيران لا يحبون ذلك: يكلّفك {0#نقطة ثقة|نقطتي ثقة|# نقاط ثقة|# نقطة ثقة}.
+
+en: You are small, so the council pays half (a rule of the game).
+da: Du er lille, så rådet betaler halvdelen (en regel i spillet).
+ar: شركتك صغيرة، لذلك يدفع المجلس النصف (قاعدة من قواعد اللعبة).
+
+en: Homes on both sides can choose you, and power flows to where it is dear.
+da: Husstande på begge sider kan vælge dig, og strømmen løber derhen, hvor den er dyr.
+ar: المنازل على الجانبين تستطيع أن تختارك، والكهرباء تتدفق إلى حيث هي غالية.
+
+en: All crews are busy. In line it starts by itself.
+da: Alle hold har travlt. I køen starter det af sig selv.
+ar: كل الفِرق مشغولة. ضع الأمر في الانتظار، فيبدأ من تلقاء نفسه.
+
+en: More than you can pay today. In line it starts by itself.
+da: Mere, end du kan betale i dag. I køen starter det af sig selv.
+ar: أكثر مما تستطيع دفعه اليوم. ضع الأمر في الانتظار، فيبدأ من تلقاء نفسه.
+
+en: Start it for {0} million €
+da: Start den for {0} mio. €
+ar: ابدأها مقابل {0} مليون €
+
+en: Build for {0} million €
+da: Byg for {0} mio. €
+ar: ابنِ مقابل {0} مليون €
+
+en: It is in line already
+da: Det er allerede i kø
+ar: الأمر في الانتظار أصلًا
+
+en: The line is full
+da: Køen er fuld
+ar: قائمة الانتظار ممتلئة
+
+en: Put it in line
+da: Sæt det i kø
+ar: ضعه في الانتظار
+
+en: year it was built
+da: byggeår
+ar: سنة البناء
+
+en: people have light on the hardest evening
+da: mennesker har lys på den hårdeste aften
+ar: من الناس لديهم ضوء في أصعب مساء
+
+en: profit a year if you close it
+da: overskud om året, hvis du lukker det
+ar: الربح السنوي إن أغلقتها
+
+en: anybody may replace it
+da: alle må erstatte det
+ar: يجوز لأي شركة استبدالها
+
+en: year it gets old
+da: året, det bliver gammelt
+ar: تصبح قديمة
+
+en: A new station is being built in its place.
+da: Et nyt værk er ved at blive bygget på dets plads.
+ar: تُبنى محطة جديدة مكانها الآن.
+
+en: It is old: its upkeep is double, and anybody may replace it.
+da: Det er gammelt: Vedligeholdet koster det dobbelte, og alle må erstatte det.
+ar: إنها قديمة: صيانتها تكلّف الضعف، ويجوز لأي شركة استبدالها.
+
+en: It is old, but nobody may take the last {0} stations of a company.
+da: Det er gammelt, men ingen må tage de sidste {0} værker fra et selskab.
+ar: إنها قديمة، لكن لا يجوز لأحد أن يأخذ آخر {0#محطة|محطتين|# محطات|# محطة} لأي شركة.
+
+en: It is old: build something new in its place.
+da: Det er gammelt: Byg noget nyt på dets plads.
+ar: إنها قديمة: ابنِ شيئًا جديدًا مكانها.
+
+en: It will be old in {0}. Then anybody may replace it.
+da: Det bliver gammelt i {0}. Så må alle erstatte det.
+ar: ستصبح قديمة في {0}. وعندها يجوز لأي شركة استبدالها.
+
+en: Without it you have {0} of your need on the hardest evening.
+da: Uden det dækker du {0} af dit behov på den hårdeste aften.
+ar: من دونها لديك {0} من حاجتك في أصعب مساء.
+
+en: Yours, in {0}
+da: Dit værk i {0}
+ar: لك، في {0}
+
+en: {0}, in {1}
+da: {0}, i {1}
+ar: {0}، في {1}
+
+en: Close this station
+da: Luk dette værk
+ar: أغلق هذه المحطة
+
+en: Choose what, then where. Prices in million €.
+da: Vælg først hvad, så hvor. Priser i mio. €.
+ar: اختر ماذا تبني، ثم أين. الأسعار بملايين €.
+
+en: No free place that you can reach.
+da: Ingen fri plads, som du kan nå.
+ar: لا يوجد موقع خالٍ تصل إليه.
+
+en: Joins two regions: power and homes on both sides
+da: Forbinder to områder: strøm og husstande på begge sider
+ar: يصل بين منطقتين: كهرباء ومنازل على الجانبين
+
+en: First from 1905
+da: Først fra 1905
+ar: ابتداءً من 1905
+
+en: No line starts at one of your stations
+da: Ingen ledning starter ved et af dine værker
+ar: لا خط يبدأ عند إحدى محطاتك
+
+en: First from {0}, if a law allows it
+da: Først fra {0}, hvis en lov tillader det
+ar: ابتداءً من {0}، إن سمح قانون بذلك
+
+en: First from {0}
+da: Først fra {0}
+ar: ابتداءً من {0}
+
+en: take over
+da: overtag
+ar: استحواذ
+
+en: renew yours
+da: forny dit
+ar: جدّد محطتك
+
+en: swap yours
+da: udskift dit
+ar: بدّل محطتك
+
+en: strong wind
+da: stærk vind
+ar: رياح قوية
+
+en: weak wind
+da: svag vind
+ar: رياح ضعيفة
+
+en: fair wind
+da: jævn vind
+ar: رياح متوسطة
+
+en: small river
+da: lille å
+ar: نهر صغير
+
+en: good river
+da: god å
+ar: نهر جيد
+
+en: free place
+da: fri plads
+ar: موقع خالٍ
+
+en: Your station there is still good.
+da: Dit værk dér er stadig godt.
+ar: محطتك هناك ما زالت جيدة.
+
+en: Tap a region
+da: Tryk på et område
+ar: انقر على منطقة
+
+en: No line can start here today.
+da: Ingen ledning kan starte her i dag.
+ar: لا يمكن أن يبدأ خط من هنا اليوم.
+
+en: Choose a line
+da: Vælg en ledning
+ar: اختر خطًّا
+
+en: · joined
+da: · forbundet
+ar: · متصلتان
+
+en: In line
+da: I kø
+ar: في الانتظار
+
+en: The first one starts as soon as money and a crew are there.
+da: Den første starter, så snart der er penge og et hold.
+ar: يبدأ الأول حالما يتوفر المال وفريق.
+
+en: Take it out of the line
+da: Tag det ud af køen
+ar: أخرجه من الانتظار
+
+en: Waits for a crew. Costs {0}.
+da: Venter på et hold. Koster {0}.
+ar: ينتظر فريقًا. التكلفة {0}.
+
+en: Waits for money: {0} million €
+da: Venter på penge: {0} mio. €
+ar: ينتظر المال: {0} مليون €
+
+en: Next in line. Costs {0}.
+da: Næste i køen. Koster {0}.
+ar: التالي في الانتظار. التكلفة {0}.
+
+en: Your price
+da: Din pris
+ar: سعرك
+
+en: Against the price that the council finds fair
+da: I forhold til den pris, som rådet finder rimelig
+ar: مقارنةً بالسعر الذي يراه المجلس عادلًا
+
+en: Homes of the country in {0} against today's price
+da: Landets husstande i {0} i forhold til dagens pris
+ar: منازل البلاد في {0} مقارنةً بسعر اليوم
+
+en: Profit a year in {0} against today's price, in million €
+da: Årligt overskud i {0} i forhold til dagens pris, i mio. €
+ar: الربح السنوي في {0} مقارنةً بسعر اليوم، بملايين €
+
+en: fair
+da: rimelig
+ar: عادل
+
+en: No rival reaches your homes yet. A low price wins nothing now.
+da: Ingen rival når dine husstande endnu. En lav pris vinder intet nu.
+ar: لا منافس يصل إلى منازلك بعد. السعر المنخفض لا يكسب شيئًا الآن.
+
+en: You have little power to spare. A low price wins few homes now.
+da: Du har kun lidt strøm til overs. En lav pris vinder få husstande nu.
+ar: فائض الكهرباء لديك قليل. السعر المنخفض يكسب منازل قليلة الآن.
+
+en: Low prices win homes and trust.
+da: Lave priser vinder husstande og tillid.
+ar: الأسعار المنخفضة تكسب المنازل والثقة.
+
+en: High prices bring money and cost homes and trust.
+da: Høje priser giver penge og koster husstande og tillid.
+ar: الأسعار المرتفعة تجلب المال وتكلّفك منازل وثقة.
+
+en: One step is {0}. Low prices win homes, high prices bring money.
+da: Ét trin er {0}. Lave priser vinder husstande, høje priser giver penge.
+ar: الدرجة الواحدة {0}. الأسعار المنخفضة تكسب المنازل، والمرتفعة تجلب المال.
+
+en: Saves for a line from {0} to {1}
+da: Sparer op til en ledning fra {0} til {1}
+ar: ادخار لخط من {0} إلى {1}
+
+en: Saves for: {0}, {1}
+da: Sparer op til: {0}, {1}
+ar: ادخار من أجل: {0}، {1}
+
+en: Builds a line from {0} to {1}
+da: Bygger en ledning fra {0} til {1}
+ar: بناء خط من {0} إلى {1}
+
+en: Builds: {0}, {1}
+da: Bygger: {0}, {1}
+ar: قيد البناء: {0}، {1}
+
+en: Waits and saves money
+da: Venter og sparer op
+ar: انتظار وادخار للمال
+
+en: Market
+da: Marked
+ar: السوق
+
+en: Race
+da: Kapløb
+ar: السباق
+
+en: Points
+da: Point
+ar: النقاط
+
+en: Dark
+da: Mørke
+ar: الظلام
+
+en: Works for these crowns:
+da: Går efter disse kongekroner:
+ar: التيجان المستهدفة:
+
+en: Crowns give points. Most points in 2050 win.
+da: Kongekroner giver point. Flest point i 2050 vinder.
+ar: التيجان تعطي نقاطًا. وصاحب أكثر النقاط في 2050 يفوز.
+
+en: All stations of the country, the cheapest first
+da: Alle landets værker, de billigste først
+ar: كل محطات البلاد، الأرخص أولًا
+
+en: Dark: homes without light in this age.
+da: Mørke: husstande uden lys i denne tidsalder.
+ar: الظلام: منازل بلا ضوء في هذا العصر.
+
+en: Power: part of the need that is covered on the hardest evening.
+da: Strøm: den del af behovet, der er dækket på den hårdeste aften.
+ar: الكهرباء: الجزء المغطّى من الحاجة في أصعب مساء.
+
+en: CO2: tonnes for each MWh.
+da: CO2: ton pr. MWh.
+ar: CO2: عدد الأطنان لكل MWh.
+
+en: The market opens after the first year.
+da: Markedet åbner efter det første år.
+ar: تفتح السوق بعد السنة الأولى.
+
+en: Stations from cheap to dear, and the need of the country
+da: Værker fra billige til dyre og landets behov
+ar: المحطات من الرخيصة إلى الغالية، وحاجة البلاد
+
+en: Cold, no wind
+da: Koldt, ingen vind
+ar: بارد، بلا رياح
+
+en: Cold, some wind
+da: Koldt, lidt vind
+ar: بارد، رياح قليلة
+
+en: Cold, windy
+da: Koldt, blæsende
+ar: بارد، رياح كثيرة
+
+en: Sunny
+da: Solrigt
+ar: مشمس
+
+en: Warm, windy
+da: Varmt, blæsende
+ar: دافئ، رياح كثيرة
+
+en: Warm, calm
+da: Varmt, vindstille
+ar: دافئ وساكن
+
+en: Wide blocks give much power. Pale blocks rest in this weather. Lines can carry only a part, so the price differs between regions.
+da: Brede blokke giver meget strøm. Blege blokke hviler i dette vejr. Ledninger kan kun føre en del, så prisen er forskellig fra område til område.
+ar: الكتل العريضة تعطي كهرباء كثيرة. والكتل الباهتة تستريح في هذا الطقس. ولا تنقل الخطوط إلا جزءًا، لذلك يختلف السعر بين المناطق.
+
+en: The cheapest stations run first. The last one that is needed (dashed line) makes the price for all.
+da: De billigste værker kører først. Det sidste, der er brug for (stiplet linje), sætter prisen for alle.
+ar: أرخص المحطات تعمل أولًا. وآخر محطة مطلوبة (الخط المتقطع) تحدد السعر للجميع.
+
+en: The weather
+da: Vejret
+ar: الطقس
+
+en: the country needs
+da: landets behov
+ar: حاجة البلاد
+
+en: a MWh from the last station that runs
+da: pr. MWh fra det sidste værk, der kører
+ar: لكل MWh من آخر محطة تعمل
+
+en: No station is left: homes stay dark
+da: Ingen værker tilbage: Husstande sidder i mørke
+ar: لم تبقَ محطة: منازل تبقى في الظلام
+
+en: nobody yet
+da: ingen endnu
+ar: لا أحد بعد
+
+en: You won it last time, so somebody else wins it now.
+da: Du vandt den sidst, så nu vinder en anden den.
+ar: كسبته في المرة الماضية، لذلك يكسبه غيرك الآن.
+
+en: You lead.
+da: Du fører.
+ar: أنت المتصدّر.
+
+en: Last winner
+da: Seneste vinder
+ar: الفائز السابق
+
+en: Wanted by
+da: Ønskes af
+ar: يسعى إليه
+
+en: You have {0}: {1} fewer homes.
+da: Du har {0}: {1} færre husstande.
+ar: لديك {0} من المنازل، أي أقل بـ {1}.
+
+en: You have {0} of all homes.
+da: Du har {0} af alle husstande.
+ar: لديك {0} من كل المنازل.
+
+en: All your homes have light.
+da: Alle dine husstande har lys.
+ar: كل منازلك مضاءة.
+
+en: {0} of your homes sit in the dark.
+da: {0} af dine husstande sidder i mørke.
+ar: {0} من منازلك في الظلام.
+
+en: Your homes pay the fair price.
+da: Dine husstande betaler den rimelige pris.
+ar: منازلك تدفع السعر العادل.
+
+en: Your homes pay {0}% against the fair price.
+da: Dine husstande betaler {0}% i forhold til den rimelige pris.
+ar: منازلك تدفع {0}% مقارنةً بالسعر العادل.
+
+en: You emit {0} tonnes of CO2 for each MWh.
+da: Du udleder {0} ton CO2 pr. MWh.
+ar: تُطلق {0} طن من CO2 لكل MWh.
+
+en: You serve {0} of all homes. You need {1} to win a crown.
+da: Du forsyner {0} af alle husstande. Du skal have {1} for at vinde en kongekrone.
+ar: تخدم {0} من كل المنازل. تحتاج إلى {1} لتكسب تاجًا.
+
+en: The smallest company chooses first
+da: Det mindste selskab vælger først
+ar: أصغر شركة تختار أولًا
+
+en: Three inventions
+da: Tre opfindelser
+ar: ثلاثة اختراعات
+
+en: The highest bid gets the place
+da: Det højeste bud får pladsen
+ar: أعلى عرض ينال الموقع
+
+en: An auction
+da: En auktion
+ar: مزاد
+
+en: Four companies and the towns vote
+da: Fire selskaber og byerne stemmer
+ar: أربع شركات والبلدات تصوّت
+
+en: A law
+da: En lov
+ar: قانون
+
+en: Then the crowns are given
+da: Så uddeles kongekronerne
+ar: ثم تُمنح التيجان
+
+en: Four crowns in {0}, in {1} years
+da: Fire kongekroner i {0}, om {1} år
+ar: أربعة تيجان في {0}، بعد {1#سنة|سنتين|# سنوات|# سنة}
+
+en: Four crowns in {0}
+da: Fire kongekroner i {0}
+ar: أربعة تيجان في {0}
+
+en: What comes next
+da: Det venter forude
+ar: ما يأتي بعد ذلك
+
+en: The common CO2 account
+da: Den fælles CO2-konto
+ar: رصيد CO2 المشترك
+
+en: Each crown gives {0} points this time. Nobody wins the same crown twice in a row.
+da: Hver kongekrone giver {0} point denne gang. Ingen vinder den samme kongekrone to gange i træk.
+ar: كل تاج يعطي {0#نقطة واحدة|نقطتين|# نقاط|# نقطة} هذه المرة. ولا أحد يكسب التاج نفسه مرتين متتاليتين.
+
+en: Each crown gives 1 point this time. Later ones give more. Most points in 2050 win.
+da: Hver kongekrone giver 1 point denne gang. Senere giver de mere. Flest point i 2050 vinder.
+ar: كل تاج يعطي نقطة واحدة هذه المرة. والتيجان اللاحقة تعطي أكثر. وصاحب أكثر النقاط في 2050 يفوز.
+
+en: {0} of {1} million tonnes are used. One account for all four companies.
+da: {0} af {1} mio. ton er brugt. Én konto til alle fire selskaber.
+ar: استُهلك {0} من أصل {1} مليون طن. رصيد واحد للشركات الأربع كلها.
+
+en: CO2 of all four companies since 1850
+da: CO2 fra alle fire selskaber siden 1850
+ar: CO2 من الشركات الأربع كلها منذ 1850
+
+en: Nobody emits CO2 today.
+da: Ingen udleder CO2 i dag.
+ar: لا أحد يُطلق CO2 اليوم.
+
+en: At today's pace it is empty in {0}. Then all four lose.
+da: Med det nuværende tempo er den tom i {0}. Så taber alle fire.
+ar: بوتيرة اليوم ينفد في {0}. وعندها تخسر الشركات الأربع كلها.
+
+en: At today's pace it lasts until after 2050.
+da: Med det nuværende tempo rækker den til efter 2050.
+ar: بوتيرة اليوم يكفي إلى ما بعد 2050.
+
+en: The books open after the first year.
+da: Regnskabet åbner efter det første år.
+ar: تُفتح الدفاتر بعد السنة الأولى.
+
+en: Homes pay you
+da: Husstande betaler dig
+ar: ما تدفعه لك المنازل
+
+en: Power you sell
+da: Strøm, du sælger
+ar: كهرباء تبيعها
+
+en: Power you buy
+da: Strøm, du køber
+ar: كهرباء تشتريها
+
+en: Trade over lines
+da: Handel over ledninger
+ar: التجارة عبر الخطوط
+
+en: Green fuel
+da: Grønt brændstof
+ar: وقود أخضر
+
+en: Upkeep of stations
+da: Vedligehold af værker
+ar: صيانة المحطات
+
+en: Hired reserve
+da: Lejet reserve
+ar: احتياطي مستأجر
+
+en: Offices and wages
+da: Kontorer og løn
+ar: المكاتب والأجور
+
+en: Tax on profit
+da: Skat af overskud
+ar: ضريبة الأرباح
+
+en: In million €. You have {0} and may owe up to {1}. The bank asks {2} interest today, and more for a larger debt. Who owes two years of bills is broke.
+da: I mio. €. Du har {0} og må skylde op til {1}. Banken tager {2} i rente i dag og mere for en større gæld. Den, der skylder to års udgifter, går konkurs.
+ar: بملايين €. لديك {0}، ويمكن أن يصل دَينك إلى {1}. يطلب البنك اليوم فائدة {2}، وأكثر على دَين أكبر. ومن بلغ دَينه نفقات سنتين أفلس.
+
+en: Profit this year
+da: Overskud i år
+ar: ربح هذه السنة
+
+en: Your owners take idle money
+da: Dine ejere tager ledige penge
+ar: المالكون يأخذون المال الراكد
+
+en: You serve no homes yet. Build a station, then homes nearby can choose you.
+da: Du forsyner ingen husstande endnu. Byg et værk, så kan husstande i nærheden vælge dig.
+ar: لا تخدم أي منزل بعد. ابنِ محطة، فتستطيع المنازل القريبة أن تختارك.
+
+en: Stations with fuel, water and cables count almost fully, wind a little, sun not at all. Only regions joined by lines can help each other. Who has too little hires from the others, if they have some.
+da: Værker med brændsel, vand og kabler tæller næsten fuldt med, vind lidt, sol slet ikke. Kun områder, der er forbundet med ledninger, kan hjælpe hinanden. Den, der har for lidt, lejer af de andre, hvis de har noget.
+ar: المحطات العاملة بالوقود أو الماء، والكابلات، تُحسب كاملة تقريبًا، والرياح قليلًا، والشمس لا تُحسب. ولا تساعد المناطق بعضها بعضًا إلا إذا وصلت بينها خطوط. ومن ينقصه شيء يستأجر من الآخرين، إن كان لديهم.
+
+en: Need
+da: Behov
+ar: الحاجة
+
+en: Your stations
+da: Dine værker
+ar: محطاتك
+
+en: On the hardest winter evening you lack {0} of the power that your homes need.
+da: På den hårdeste vinteraften mangler du {0} af den strøm, dine husstande har brug for.
+ar: في أصعب مساء شتوي تنقصك {0} من الكهرباء التي تحتاجها منازلك.
+
+en: On the hardest winter evening you have {0} more power than your homes need.
+da: På den hårdeste vinteraften har du {0} mere strøm, end dine husstande har brug for.
+ar: في أصعب مساء شتوي تزيد كهرباؤك {0} على حاجة منازلك.
+
+en: Dark homes: {0}.
+da: Husstande i mørke: {0}.
+ar: منازل في الظلام: {0}.
+
+en: Trust draws homes, is needed for sites that neighbours dislike, and moves votes.
+da: Tillid tiltrækker husstande, er nødvendig på pladser, som naboerne ikke bryder sig om, og flytter stemmer.
+ar: الثقة تجذب المنازل، وتلزم للمواقع التي لا يحبها الجيران، وتحوّل الأصوات.
+
+en: A new power line
+da: En ny elledning
+ar: خط كهرباء جديد
+
+en: Every step of a low price, each year
+da: Hvert trin ned i pris, hvert år
+ar: كل درجة تخفض بها السعر، في كل سنة
+
+en: Every tenth of your homes in the dark, each year
+da: Hver tiendedel af dine husstande i mørke, hvert år
+ar: كل عُشر من منازلك في الظلام، في كل سنة
+
+en: Every year without dark evenings
+da: Hvert år uden mørke aftener
+ar: كل سنة بلا أمسيات مظلمة
+
+en: People do not trust you. Homes leave, and many building sites are closed to you.
+da: Folk har ikke tillid til dig. Husstande forlader dig, og mange byggepladser er lukket for dig.
+ar: الناس لا يثقون بك. المنازل تغادر، ومواقع بناء كثيرة مغلقة أمامك.
+
+en: People are careful with you. Bright evenings and low prices help.
+da: Folk er på vagt over for dig. Lyse aftener og lave priser hjælper.
+ar: الناس حذرون منك. الأمسيات المضيئة والأسعار المنخفضة تساعد.
+
+en: People trust you. Homes like that.
+da: Folk har tillid til dig. Det kan husstandene lide.
+ar: الناس يثقون بك. والمنازل تحب ذلك.
+
+en: People trust you very much. Homes come to you for it.
+da: Folk har meget stor tillid til dig. Derfor kommer husstandene til dig.
+ar: الناس يثقون بك كثيرًا. ولهذا تأتي إليك المنازل.
+
+en: Your books
+da: Dit regnskab
+ar: دفاترك
+
+en: As things stand in {0}
+da: Sådan står det til i {0}
+ar: كما هي الحال في {0}
+
+en: Louder
+da: Højere
+ar: أعلى
+
+en: Quieter
+da: Lavere
+ar: أخفض
+
+en: The clock stands while this is open.
+da: Uret står stille, mens menuen er åben.
+ar: الساعة متوقفة ما دامت القائمة مفتوحة.
+
+en: Pictures are illustrations. Numbers about people, need, prices and weather have their sources on <1>the page of the game</1>. Music: recorded notes of free sound libraries, see <2>credits</2>.
+da: Billederne er illustrationer. Tal om befolkning, behov, priser og vejr har deres kilder på <1>spillets side</1>. Musik: indspillede toner fra frie lydbiblioteker, se <2>krediteringer</2>.
+ar: الصور رسوم توضيحية. مصادر أرقام السكان والحاجة والأسعار والطقس في <1>صفحة اللعبة</1>. الموسيقى: نغمات مسجّلة من مكتبات صوتية حرة، انظر <2>قائمة المصادر</2>.
+
+en: Mill to Molecule: real time, turns, laboratory
+da: Mill to Molecule: realtid, tur for tur, laboratorium
+ar: Mill to Molecule: الزمن الحقيقي، الأدوار، المختبر
+
+en: Other ways to play
+da: Andre måder at spille på
+ar: طرق أخرى للعب
+
+en: This one is put aside
+da: Dette bliver lagt til side
+ar: اللعبة الحالية تُحفظ جانبًا
+
+en: Take the game to another phone
+da: Tag spillet med til en anden telefon
+ar: انقل اللعبة إلى هاتف آخر
+
+en: Save code
+da: Spilkode
+ar: رمز الحفظ
+
+en: The game in seven steps
+da: Spillet i syv trin
+ar: اللعبة في سبع خطوات
+
+en: How to play
+da: Sådan spiller du
+ar: كيف تلعب
+
+en: Large
+da: Stor
+ar: كبير
+
+en: Normal
+da: Normal
+ar: عادي
+
+en: Text size
+da: Tekststørrelse
+ar: حجم النص
+
+en: Music and effects
+da: Musik og effekter
+ar: الموسيقى والمؤثرات
+
+en: Music
+da: Musik
+ar: الموسيقى
+
+en: Effects
+da: Effekter
+ar: المؤثرات
+
+en: With the numbers of the game
+da: Med spillets tal
+ar: مع أرقام اللعبة
+
+en: All rules
+da: Alle regler
+ar: كل القواعد
+
+en: Go on in {0}. The two change places.
+da: Fortsæt i {0}. De to spil bytter plads.
+ar: تابِع من {0}. اللعبتان تتبادلان المكان.
+
+en: The game before
+da: Det forrige spil
+ar: اللعبة السابقة
+
+en: Homes choose the company with the better price, a station nearby, trust and bright evenings.
+da: Husstande vælger det selskab, der har den bedste pris, et værk i nærheden, tillid og lyse aftener.
+ar: المنازل تختار الشركة ذات السعر الأفضل والمحطة القريبة والثقة والأمسيات المضيئة.
+
+en: Win homes
+da: Vind husstande
+ar: اكسب منازل
+
+en: Tap a region, tap a card, look at what it changes, confirm. Places are scarce: who comes first has them.
+da: Tryk på et område, tryk på et kort, se, hvad det ændrer, og bekræft. Der er få pladser: Den, der kommer først, får dem.
+ar: انقر على منطقة، ثم على بطاقة، وانظر ماذا تغيّر، ثم أكّد. المواقع نادرة: من يسبق يأخذها.
+
+en: Have enough power for the hardest winter evening, or homes sit in the dark and leave.
+da: Hav strøm nok til den hårdeste vinteraften, ellers sidder husstande i mørke og forlader dig.
+ar: وفّر كهرباء تكفي أصعب مساء شتوي، وإلا بقيت منازل في الظلام وغادرتك.
+
+en: Keep the lights on
+da: Hold lyset tændt
+ar: أبقِ الأضواء مضاءة
+
+en: Anybody may replace a station that is too old. Renew yours, take theirs.
+da: Alle må erstatte et værk, der er for gammelt. Forny dine egne, tag deres.
+ar: يجوز لأي شركة استبدال محطة تجاوزت عمرها. جدّد محطاتك، وخذ محطاتهم.
+
+en: Mind old stations
+da: Hold øje med gamle værker
+ar: انتبه إلى المحطات القديمة
+
+en: From 1905 lines carry your power to homes in other regions.
+da: Fra 1905 fører ledninger din strøm til husstande i andre områder.
+ar: من 1905 تنقل الخطوط كهرباءك إلى منازل في مناطق أخرى.
+
+en: Draw lines
+da: Træk ledninger
+ar: مُدّ خطوطًا
+
+en: An invention, an auction, a law or the hardest week with the crowns.
+da: En opfindelse, en auktion, en lov eller den hårdeste uge med kongekronerne.
+ar: اختراع أو مزاد أو قانون أو أصعب أسبوع مع التيجان.
+
+en: Every ten years
+da: Hvert tiende år
+ar: كل عشر سنوات
+
+en: If the common CO2 account runs out, all four lose.
+da: Hvis den fælles CO2-konto løber tør, taber alle fire.
+ar: إذا نفد رصيد CO2 المشترك خسرت الشركات الأربع كلها.
+
+en: One sky for all
+da: Én himmel for alle
+ar: سماء واحدة للجميع
+
+en: Four companies, one Denmark, 1850 to 2050
+da: Fire selskaber, ét Danmark, 1850 til 2050
+ar: أربع شركات، دنمارك واحدة، من 1850 إلى 2050
+
+en: What follows are rules of this game, no facts.
+da: Det følgende er regler i dette spil, ikke fakta.
+ar: ما يلي قواعد هذه اللعبة، لا حقائق.
+
+en: Copy it, or paste one from another phone.
+da: Kopiér den, eller indsæt en fra en anden telefon.
+ar: انسخه، أو الصق رمزًا من هاتف آخر.
+
+en: Load this code
+da: Indlæs koden
+ar: حمّل هذا الرمز
+
+en: Copy
+da: Kopiér
+ar: انسخ
+
+en: The code is copied.
+da: Koden er kopieret.
+ar: نُسخ الرمز.
+
+en: This is no code of this game. Nothing has changed.
+da: Det er ikke en kode til dette spil. Intet er ændret.
+ar: هذا ليس رمزًا لهذه اللعبة. لم يتغير شيء.
+
+en: The game of {0} is put aside. The menu brings it back, until you begin another new game.
+da: Spillet fra {0} bliver lagt til side. Du kan hente det igen i menuen, indtil du begynder endnu et nyt spil.
+ar: لعبة سنة {0} تُحفظ جانبًا. تعيدها القائمة، إلى أن تبدأ لعبة جديدة أخرى.
+
+en: Start anew
+da: Start forfra
+ar: ابدأ من جديد
+
+en: Go on playing
+da: Spil videre
+ar: تابِع اللعب
+
+en: Free homes wait in {0}. Tap it on the board.
+da: Frie husstande venter i {0}. Tryk på området på brættet.
+ar: منازل حرة تنتظر في {0}. انقر على المنطقة في اللوحة.
+
+en: The golden frames above show what changes.
+da: De gyldne rammer foroven viser, hvad der ændrer sig.
+ar: الأطر الذهبية في الأعلى تبيّن ما يتغير.
+
+en: You know the basics. Good luck.
+da: Du kan det grundlæggende. Held og lykke.
+ar: صرت تعرف الأساسيات. حظًّا موفقًا.
+
+en: You know the basics. Would you like music?
+da: Du kan det grundlæggende. Vil du have musik?
+ar: صرت تعرف الأساسيات. هل تريد موسيقى؟
+
+en: The real weather of {0}
+da: Det virkelige vejr i dagene {0}
+ar: الطقس الحقيقي في {0}
+
+en: Let the week begin
+da: Lad ugen begynde
+ar: ليبدأ الأسبوع
+
+en: free
+da: gratis
+ar: مجانًا
+
+en: Rule of the game: if you lack power, you borrow it from the others and pay for it. If nobody has any, your homes go dark.
+da: Regel i spillet: Hvis du mangler strøm, låner du den af de andre og betaler for den. Hvis ingen har noget, går lyset ud hos dine husstande.
+ar: قاعدة من قواعد اللعبة: إذا نقصتك الكهرباء اقترضتها من الآخرين ودفعت ثمنها. وإن لم يكن لدى أحد منها شيء، غرقت منازلك في الظلام.
+
+en: Rent a reserve for this week? <1>in million €</1>
+da: Vil du leje en reserve til denne uge? <1>i mio. €</1>
+ar: هل تستأجر احتياطيًّا لهذا الأسبوع؟ <1>بملايين €</1>
+
+en: Missing
+da: Mangler
+ar: النقص
+
+en: Your power
+da: Din strøm
+ar: كهرباؤك
+
+en: Your need
+da: Dit behov
+ar: حاجتك
+
+en: If it fails
+da: Hvis det svigter
+ar: إن تعطلت
+
+en: The two largest stations always fail for a day:
+da: De to største værker svigter altid i et døgn:
+ar: أكبر محطتين تتعطلان دائمًا ليوم واحد:
+
+en: The three largest stations always fail for a day:
+da: De tre største værker svigter altid i et døgn:
+ar: أكبر ثلاث محطات تتعطل دائمًا ليوم واحد:
+
+en: The four largest stations always fail for a day:
+da: De fire største værker svigter altid i et døgn:
+ar: أكبر أربع محطات تتعطل دائمًا ليوم واحد:
+
+en: The largest engine always runs at half for a day:
+da: Den største maskine kører altid på halv kraft i et døgn:
+ar: أكبر محرك يعمل دائمًا بنصف قوته ليوم واحد:
+
+en: The largest station always fails for a day:
+da: Det største værk svigter altid i et døgn:
+ar: أكبر محطة تتعطل دائمًا ليوم واحد:
+
+en: yours
+da: dit værk
+ar: لك
+
+en: Your homes may be dark for up to <1>{0} minutes</1> each, most of all in {1}, where no line leads.
+da: Dine husstande kan sidde i mørke i op til <1>{0} minutter</1> hver, mest i {1}, som ingen ledning når.
+ar: قد يبقى كل منزل من منازلك في الظلام مدة تصل إلى <1>{0#دقيقة واحدة|دقيقتين|# دقائق|# دقيقة}</1>، وخاصة في {1}، حيث لا يمر أي خط.
+
+en: Your homes may be dark for up to <1>{0} minutes</1> each, most of all in {1}.
+da: Dine husstande kan sidde i mørke i op til <1>{0} minutter</1> hver, mest i {1}.
+ar: قد يبقى كل منزل من منازلك في الظلام مدة تصل إلى <1>{0#دقيقة واحدة|دقيقتين|# دقائق|# دقيقة}</1>، وخاصة في {1}.
+
+en: Your homes may be dark for up to <1>{0} hours</1> each, most of all in {1}, where no line leads.
+da: Dine husstande kan sidde i mørke i op til <1>{0} timer</1> hver, mest i {1}, som ingen ledning når.
+ar: قد يبقى كل منزل من منازلك في الظلام مدة تصل إلى <1>{0} ساعة</1>، وخاصة في {1}، حيث لا يمر أي خط.
+
+en: Your homes may be dark for up to <1>{0} hours</1> each, most of all in {1}.
+da: Dine husstande kan sidde i mørke i op til <1>{0} timer</1> hver, mest i {1}.
+ar: قد يبقى كل منزل من منازلك في الظلام مدة تصل إلى <1>{0} ساعة</1>، وخاصة في {1}.
+
+en: Your lights stay on, but in the worst hours you borrow <1>{0}</1> of your power.
+da: Lyset forbliver tændt hos dig, men i de værste timer låner du <1>{0}</1> af din strøm.
+ar: أضواؤك لا تنطفئ، لكنك تقترض <1>{0}</1> من كهربائك في أسوأ الساعات.
+
+en: Your lights stay on, whatever fails.
+da: Lyset forbliver tændt hos dig, uanset hvad der svigter.
+ar: أضواؤك لا تنطفئ، مهما تعطّل.
+
+en: ok
+da: ok
+ar: بخير
+
+en: Seven cold days begin.
+da: Syv kolde dage begynder.
+ar: تبدأ سبعة أيام باردة.
+
+en: All four companies have homes in the dark.
+da: Alle fire selskaber har husstande i mørke.
+ar: لدى الشركات الأربع كلها منازل في الظلام.
+
+en: Some of <1>your homes</1> are dark.
+da: Nogle af <1>dine husstande</1> er i mørke.
+ar: بعض <1>منازلك</1> في الظلام.
+
+en: {0} has homes in the dark.
+da: {0} har husstande i mørke.
+ar: لدى شركة {0} منازل في الظلام.
+
+en: The stations run again.
+da: Værkerne kører igen.
+ar: المحطات تعمل من جديد.
+
+en: The station runs again.
+da: Værket kører igen.
+ar: المحطة تعمل من جديد.
+
+en: You borrow power from the others.
+da: Du låner strøm af de andre.
+ar: تقترض كهرباء من الآخرين.
+
+en: All lights are on.
+da: Lyset er tændt overalt.
+ar: كل الأضواء مضاءة.
+
+en: Your station in <1>{0}</1> runs at half: {1}.
+da: Dit værk i <1>{0}</1> kører på halv kraft: {1}.
+ar: محطتك في <1>{0}</1> تعمل بنصف قوتها: {1}.
+
+en: {0} has trouble in <1>{1}</1>. The largest engine runs at half: {2}.
+da: {0} har problemer i <1>{1}</1>. Den største maskine kører på halv kraft: {2}.
+ar: لدى شركة {0} مشكلة في <1>{1}</1>. أكبر محرك يعمل بنصف قوته: {2}.
+
+en: Your station in <1>{0}</1> stops: {1}.
+da: Dit værk i <1>{0}</1> stopper: {1}.
+ar: محطتك في <1>{0}</1> تتوقف: {1}.
+
+en: {0} loses a station in <1>{1}</1>: {2}.
+da: {0} mister et værk i <1>{1}</1>: {2}.
+ar: شركة {0} تفقد محطة في <1>{1}</1>: {2}.
+
+en: Two large stations stop at once.
+da: To store værker stopper på én gang.
+ar: محطتان كبيرتان تتوقفان معًا.
+
+en: Three large stations stop at once.
+da: Tre store værker stopper på én gang.
+ar: ثلاث محطات كبيرة تتوقف معًا.
+
+en: Four large stations stop at once.
+da: Fire store værker stopper på én gang.
+ar: أربع محطات كبيرة تتوقف معًا.
+
+en: None of them is yours.
+da: Ingen af dem er dine.
+ar: لا شيء منها لك.
+
+en: One is yours: {0}, {1}.
+da: Ét er dit: {0}, {1}.
+ar: واحدة منها لك: {0}، {1}.
+
+en: Two of them are yours.
+da: To af dem er dine.
+ar: اثنتان منها لك.
+
+en: Most of them are yours.
+da: De fleste af dem er dine.
+ar: معظمها لك.
+
+en: Each of your homes was dark for <1>{0} minutes</1>.
+da: Hver af dine husstande var i mørke i <1>{0## minut|# minutter}</1>.
+ar: بقي كل منزل من منازلك في الظلام <1>{0#دقيقة واحدة|دقيقتين|# دقائق|# دقيقة}</1>.
+
+en: Each of your homes was dark for <1>{0} hours</1>.
+da: Hver af dine husstande var i mørke i <1>{0} timer</1>.
+ar: بقي كل منزل من منازلك في الظلام <1>{0} ساعة</1>.
+
+en: You borrowed power from the others in the worst hours.
+da: Du lånte strøm af de andre i de værste timer.
+ar: اقترضتَ كهرباء من الآخرين في أسوأ الساعات.
+
+en: No home of yours was dark.
+da: Ingen af dine husstande var i mørke.
+ar: لم يبقَ أي منزل لك في الظلام.
+
+en: You had enough power of your own in every hour.
+da: Du havde selv strøm nok i hver eneste time.
+ar: كانت كهرباؤك تكفيك في كل ساعة.
+
+en: Your station in {0} failed, and nobody could lend you enough.
+da: Dit værk i {0} svigtede, og ingen kunne låne dig nok.
+ar: تعطلت محطتك في {0}، ولم يستطع أحد أن يقرضك ما يكفي.
+
+en: Most of them live in {0}, and no line leads there.
+da: De fleste af dem bor i {0}, som ingen ledning når.
+ar: معظمها في {0}، ولا يمر أي خط هناك.
+
+en: You had too little power, and nobody could lend you enough.
+da: Du havde for lidt strøm, og ingen kunne låne dig nok.
+ar: كانت كهرباؤك قليلة، ولم يستطع أحد أن يقرضك ما يكفي.
+
+en: No home was dark
+da: Ingen husstand var i mørke
+ar: لا منزل في الظلام
+
+en: {0} minutes in the dark
+da: {0## minut|# minutter} i mørke
+ar: {0#دقيقة واحدة|دقيقتان|# دقائق|# دقيقة} في الظلام
+
+en: {0} hours in the dark
+da: {0} timer i mørke
+ar: {0} ساعة في الظلام
+
+en: The week is over
+da: Ugen er slut
+ar: انتهى الأسبوع
+
+en: The whole country kept its lights on.
+da: Hele landet holdt lyset tændt.
+ar: أبقت البلاد كلها أضواءها مضاءة.
+
+en: your reserve
+da: din reserve
+ar: احتياطيك
+
+en: for power you lent
+da: for strøm, du lånte ud
+ar: مقابل كهرباء أقرضتها
+
+en: for borrowed power
+da: for lånt strøm
+ar: مقابل كهرباء اقترضتها
+
+en: On to the crowns
+da: Videre til kongekronerne
+ar: إلى التيجان
+
+en: part of all homes
+da: andel af alle husstande
+ar: حصة من كل المنازل
+
+en: homes in the dark
+da: husstande i mørke
+ar: منازل في الظلام
+
+en: against the council's price
+da: i forhold til rådets pris
+ar: مقارنةً بسعر المجلس
+
+en: kg of CO2 for each MWh
+da: kg CO2 pr. MWh
+ar: kg من CO2 لكل MWh
+
+en: Four crowns, {0} points each
+da: Fire kongekroner, {0} point for hver
+ar: أربعة تيجان، لكل منها {0#نقطة واحدة|نقطتان|# نقاط|# نقطة}
+
+en: Four crowns, one point each
+da: Fire kongekroner, ét point for hver
+ar: أربعة تيجان، لكل منها نقطة واحدة
+
+en: too small
+da: for lille
+ar: صغيرة جدًّا
+
+en: last winner
+da: vandt sidst
+ar: الفائز السابق
+
+en: Nobody wins it.
+da: Ingen vinder den.
+ar: لا أحد يكسبه.
+
+en: Nobody can win it this time.
+da: Ingen kan vinde den denne gang.
+ar: لا أحد يستطيع كسبه هذه المرة.
+
+en: No crown for you this time.
+da: Ingen kongekrone til dig denne gang.
+ar: لا تاج لك هذه المرة.
+
+en: You win one crown: <1>{0}</1>.
+da: Du vinder én kongekrone: <1>{0}</1>.
+ar: تكسب تاجًا واحدًا: <1>{0}</1>.
+
+en: You win two crowns: <1>{0}</1> and <2>{1}</2>.
+da: Du vinder to kongekroner: <1>{0}</1> og <2>{1}</2>.
+ar: تكسب تاجين: <1>{0}</1> و<2>{1}</2>.
+
+en: You win three of the four crowns.
+da: Du vinder tre af de fire kongekroner.
+ar: تكسب ثلاثة من التيجان الأربعة.
+
+en: All four crowns are yours.
+da: Alle fire kongekroner er dine.
+ar: التيجان الأربعة كلها لك.
+
+en: You lead by one point.
+da: Du fører med ét point.
+ar: تتصدّر بفارق نقطة واحدة.
+
+en: You lead by {0} points.
+da: Du fører med {0} point.
+ar: تتصدّر بفارق {0#نقطة واحدة|نقطتين|# نقاط|# نقطة}.
+
+en: You share the lead with {0} points. More homes decide.
+da: Du deler føringen med {0} point. Flest husstande afgør det.
+ar: تتقاسم الصدارة ولديك {0#نقطة واحدة|نقطتان|# نقاط|# نقطة}. العدد الأكبر من المنازل يحسم.
+
+en: {0} leads with {1} points. You have {2}.
+da: {0} fører med {1} point. Du har {2}.
+ar: شركة {0} تتصدّر ولديها {1#نقطة واحدة|نقطتان|# نقاط|# نقطة}. ولديك {2}.
+
+en: The new order
+da: Den nye stilling
+ar: الترتيب الجديد
+
+en: On to the next age
+da: Videre til næste tidsalder
+ar: إلى العصر التالي
+
+en: See the end
+da: Se slutningen
+ar: شاهد النهاية
+
+en: building sites at a time
+da: byggepladser ad gangen
+ar: مواقع بناء في الوقت نفسه
+
+en: New in this age
+da: Nyt i denne tidsalder
+ar: جديد في هذا العصر
+
+en: from {0}
+da: fra {0}
+ar: من {0}
+
+en: point for each crown
+da: point for hver kongekrone
+ar: نقطة لكل تاج
+
+en: points for each crown
+da: point for hver kongekrone
+ar: نقاط لكل تاج
