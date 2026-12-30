@@ -7,6 +7,9 @@ const{KIND,NC,NR,RULE,clamp,sum}=R;
 
 // ---------- which matter in which year
 export const AGENDA={1860:"draft",1870:"lot",1880:"draft",1890:"week",1900:"law",1910:"draft",1920:"lot",1930:"week",1940:"law",1950:"draft",1960:"law",1970:"week",1980:"draft",1990:"law",2000:"lot",2010:"week",2020:"law",2030:"law",2040:"lot",2050:"week"};
+// level 2 ("Molecules"): no inventions, but the contests for a reaction and the tender of 2023
+export const AGENDA2={1891:"race",1900:"law",1905:"race",1913:"race",1920:"lot",1930:"week",1940:"law",1950:"race",1960:"law",1970:"week",1990:"law",2000:"lot",2007:"race",2010:"week",2012:"race",2020:"law",2023:"tender",2030:"law",2035:"race",2040:"lot",2050:"week"};
+export const agenda=S=>S.mol?AGENDA2:AGENDA;
 const LAWS={1900:"grid",1940:"pool",1960:"atom",1990:"co2",2020:"coal",2030:"green"},LOTS={1870:"harbour",1920:"sweden",2000:"bank",2040:"island"};
 
 // ---------- inventions: a kind of station that others cannot build yet, or a lasting advantage
@@ -45,7 +48,7 @@ export const LAW={
 // what a company thinks of a law, from -1 (never) to 1 (at any price)
 export function opinion(S,c,id){const o=S.co[c],a=S.last.acc,s=o.style,mine=S.plants.filter(p=>p.c===c),air=a.map(x=>x.air),avg=sum(air)/NC+1e-9,low=clamp((avg-air[c])/avg,-1,1),care=styleOf(S,c).care??.7,fear=clamp((S.used/R.limit(S)-.4)*2.2,0,.8)*care-(care?0:.5),lines=S.lines.filter(l=>l.c===c).length,all=S.lines.length||1,dirty=sum(mine.filter(p=>p.k==="co").map(p=>p.mw))/(sum(mine.map(p=>p.mw*(KIND[p.k].firm||.3)))+1e-9);
   const cov=a.map(x=>x.cover),t=(s==="forester"?1:0),e=(s==="engineer"?1:0),m=(s==="treasurer"?1:0);
-  return clamp({grid:.25*e+.1*t+.05+(S.lines.length?(lines/all-.25)*1.4:(.25-R.homesOf(S,c))*2),pool:.15*t+.1*e-.08+(sum(cov)/NC-cov[c])*1.4,atom:.8*e-.05*m-.95*t+(e+m+t?0:.7*(((S.seed*31+c*17)%11)/5-1)),co2:.45*t-.25*m-.17+low*.6+fear,coal:.6*t-.3*m-.3-dirty*1.5+fear*1.2,green:.35*t+.1*e-.45*m+(mine.some(p=>p.k==="fx")?.4:-.4)+(S.last.wasted>1?.15:0)+fear*.4}[id]||0,-1,1)}
+  return clamp({grid:.25*e+.1*t+.05+(S.lines.length?(lines/all-.25)*1.4:(.25-R.homesOf(S,c))*2),pool:.15*t+.1*e-.08+(sum(cov)/NC-cov[c])*1.4,atom:.8*e-.05*m-.95*t+(e+m+t?0:.7*(((S.seed*31+c*17)%11)/5-1)),co2:.45*t-.25*m-.17+low*.6+fear,coal:.6*t-.3*m-.3-dirty*1.5+fear*1.2,green:.35*t+.1*e-.45*m+(mine.some(p=>p.k==="fx"||p.k==="me"||p.k==="pl")?.4:-.4)+(S.last.wasted>1?.15:0)+fear*.4}[id]||0,-1,1)}
 export const SELLS=.55;                                               // who feels more strongly than this does not sell the vote
 // the vote: a company has as many votes as homes in a hundred; the homes without a company vote as the towns think
 export function ballot(S,id=LAWS[S.y]){const v=[0,1,2,3].map(c=>Math.round(100*R.homesOf(S,c))),town=100-sum(v),lean=clamp({grid:.05,pool:-.25,atom:-.45,co2:-.65+R.clamp((S.used/R.limit(S)-.5)*2,0,.6),coal:-.25,green:-.4}[id]+(R.random(S)-.5)*.6,-1,1);
@@ -57,7 +60,7 @@ export function count(B,sides,talk=0){let yes=0,no=0;sides.forEach((s,c)=>{if(s)
 export function pass(S,B,yes){const L=LAW[B.id];let o=yes?1:0;if(B.id==="co2"&&yes)o=sum(B.think.map((t,c)=>t*B.votes[c]))/sum(B.votes)>.2?2:1;L.do(S,o);S.done[B.id]=[S.y,o];return o}
 
 // ---------- the matter of this year, or null
-export function matter(S){const w=AGENDA[S.y];if(!w||!S.last)return null;return w==="draft"?draft(S):w==="lot"?lot(S):w==="law"?ballot(S):{type:"week",y:S.y}}
+export function matter(S){const w=agenda(S)[S.y];if(!w||!S.last)return null;if(S.mol)return R.HOOK.matter(S,w,()=>w==="lot"?lot(S):w==="law"?ballot(S):{type:"week",y:S.y});return w==="draft"?draft(S):w==="lot"?lot(S):w==="law"?ballot(S):{type:"week",y:S.y}}
 
 // ---------- signs of a crisis. sign: year of the warning, at: first year, to: year after the last; does: what it changes; ways: what a company can do (cost, gain: part of its yearly bills)
 export const SIGNS={

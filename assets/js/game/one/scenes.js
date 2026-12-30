@@ -12,8 +12,17 @@ import {lot,law} from "./council-view.js";
 import {week} from "./week-view.js";
 import {start as begin,broke as fallen,end as finish} from "./end-view.js";
 
-export async function scene(m,ctx){const f={sign,draft,lot,law,week}[m.type];if(!f)return;const x=ctx.sound;x&&x.scene&&x.scene(m.type==="week"?"week":"council");try{await f(m,ctx)}finally{x&&x.scene&&x.scene("play")}}
-export const start=ctx=>begin(ctx),broke=ctx=>fallen(ctx),end=(ctx,how)=>finish(ctx,how);
+// level 2 (S.mol): the contest for a reaction, the tender, and what a rival claims before a matter. These modules are fetched only when a game of level 2 needs them
+const MORE={race:async(m,ctx)=>{const{raceScene}=await import("./race-view.js");await raceScene(m,ctx);if(!ctx.S.done["m"+m.y]){G.answerRace(ctx.S,m,0);save(ctx)}},tender:async(m,ctx)=>(await import("./claim-view.js")).tender(m,ctx)};
+// the pages of level 2 are fetched together with the first scene, so that a later one never waits for the network
+let fetched=false;const fetchAll=()=>{if(fetched)return;fetched=true;const no=()=>{fetched=false};import("./race-view.js").catch(no);import("./claim-view.js").catch(no);import("./week-mol.js").catch(no);import("./book-view.js").catch(no);import("./end-mol.js").catch(no)};
+export const warm=()=>fetchAll();
+export async function scene(m,ctx){if(ctx.S.mol)fetchAll();const f={sign,draft,lot,law,week,...MORE}[m.type];if(!f)return;const x=ctx.sound;x&&x.scene&&x.scene(m.type==="week"?"week":m.type==="race"?"race":"council");
+  try{if(m.claim&&!m.calls)try{await(await import("./claim-view.js")).claimStep(m,ctx)}catch(e){console.warn("claim",e)}
+    await f(m,ctx)}finally{x&&x.scene&&x.scene("play")}}
+// the first screen stands in start-view.js; while that is missing, the one of level 1 stands in
+export const start=async ctx=>{let f=begin;try{const v=await import("./start-view.js");if(v.start)f=v.start}catch(e){console.warn("start",String(e).slice(0,120))}return f(ctx)};
+export const broke=ctx=>fallen(ctx),end=(ctx,how)=>finish(ctx,how);
 
 // ---------- pictures: never a broken one. The place of a picture is a quiet light until it is there, and stays so if it does not come
 const doc=document,CAST="assets/img/game/cast/",ONE="assets/img/game/one/s-",WIDE=()=>matchMedia("(min-width:760px)").matches;
@@ -61,7 +70,7 @@ export function stage(ctx,{id,title,sub="",pic=null,body="",foot="",size="full",
     set(b,f,{keep=false}={}){if(b!==undefined){st.body.innerHTML=b;if(!keep)st.body.scrollTop=e.scrollTop=0;if(!still()&&!st.fast)st.body.animate([{opacity:0},{opacity:1}],180)}if(f!==undefined){let z=st.foot;if(!z&&f){z=el('<footer class="o1-sf"></footer>');st.body.after(z)}if(z){z.innerHTML=f;z.hidden=!f}}care(e)},
     // waits for one of the buttons that carry data-to; the main one gets the focus
     press(focus=true){for(const b of [e,st.body])if(b.scrollHeight>b.clientHeight+2&&/auto|scroll/.test(getComputedStyle(b).overflowY)&&!b.querySelector(".o1-sb button,.o1-sb a,.o1-sb input,.o1-sb summary"))b.tabIndex=0;else b.removeAttribute("tabindex");      // a list that scrolls can be reached with the keys
-      if(focus&&keys){const b=q("[data-to].main:not(.alt)")||q("[data-to]");b&&b.focus({preventScroll:true})}return new Promise(ok=>{const f=v=>{const b=v.target.closest("[data-to]");if(!b||b.disabled||!e.contains(b))return;e.removeEventListener("click",f);snd("tap");ok(b.dataset.to)};e.addEventListener("click",f)})},
+      if(focus&&keys){const b=q("[data-to].main:not(.alt)")||q("[data-to]");b&&b.focus({preventScroll:true})}const t0=performance.now();return new Promise(ok=>{const f=v=>{const b=v.target.closest("[data-to]");if(!b||b.disabled||!e.contains(b)||v.detail&&performance.now()-t0<400)return;e.removeEventListener("click",f);snd("tap");ok(b.dataset.to)};e.addEventListener("click",f)})},
     // how many px of the board lie under the sheet (0 where the sheet stands beside it)
     cover(h=e.offsetHeight){const b=root.querySelector(".o1-board");if(!b||e.getBoundingClientRect().width<innerWidth*.8)return 0;return Math.max(0,Math.round(b.getBoundingClientRect().bottom-(innerHeight-h)))},
     // what of the board stays free: above the sheet on a phone, beside it on a wide screen and on a phone that lies on its side
@@ -104,12 +113,12 @@ function timeline(S,x){                                           // now, the ye
   const n=x.to-S.y+1,l=[];for(let i=0;i<n;i++){const y=S.y+i;l.push(`<i class="${i===0?"now":y>=x.at&&y<x.to?"bad":""}"></i>`)}
   return`<div class="o1-s-tl" aria-hidden="true">${l.join("")}</div>`}
 export async function sign(m,ctx){
-  const S=ctx.S,x=C.SIGNS[m.id],w=T.SIGNS[m.id],[hard,sentence]=risk(S,m.id),last=x.ways.length-1;
+  const S=ctx.S,x=C.SIGNS[m.id],w=T.SIGNS[m.id],[hard,sentence]=risk(S,m.id),last=x.ways.length-1,mol=S.mol?await import("./cards-mol.js").then(c=>c.SIGNS2[m.id]).catch(()=>null):null;      // mol: what this crisis does to the goods of level 2
   // what each way does to the player's money and trust: tried out on a copy, so that the card can never tell anything else than the rules
   const tryOut=x.ways.map((_,i)=>{const t=R.copy(S);C.choose(t,m.id,[i,last,last,last]);return{money:t.co[0].money-S.co[0].money,trust:t.co[0].trust-S.co[0].trust}}),room=spare(S);
   const card=(v,i)=>{const t=tryOut[i],k=w.ways[v.id],dear=t.money<0&&-t.money>room;return`<button type="button" class="o1-card o1-s-way" data-v="${i}" aria-pressed="false"${dear?' aria-disabled="true"':""}><span class="o1-pic">${ic(ICON[v.id]||"check",28)}</span><b>${k.name}</b><small>${dear?"Too dear for you today.":k.line}</small><span class="o1-val">${Math.abs(t.money)>1e-6?coin(t.money,t.money>0?"o1-up":"",true):""}${Math.abs(t.trust)>.01?`<small class="${t.trust>0?"o1-up":"o1-down"}">${plus(Math.round(t.trust))} trust</small>`:""}</span></button>`};
   const st=stage(ctx,{id:"sign",title:w.name,sub:w.sign,pic:m.id,cls:x.dream?"dream":"",
-    body:`<div class="o1-s-block"><div class="o1-s-hit"><b>${w.strike}</b>${span(x)}</div>${timeline(S,x)}<div class="o1-s-risk ${hard>.5?"bad":hard>.2?"warn":"good"}"><i aria-hidden="true">${ic(hard>.02?"warn":"shield",20)}</i>${sentence}</div></div><h3 class="o1-s-h">How do you prepare?</h3><div class="o1-list" role="group">${x.ways.map(card).join("")}</div>${story(w)}`,
+    body:`<div class="o1-s-block"><div class="o1-s-hit"><b>${w.strike}</b>${span(x)}</div>${timeline(S,x)}<div class="o1-s-risk ${hard>.5?"bad":hard>.2?"warn":"good"}"><i aria-hidden="true">${ic(hard>.02?"warn":"shield",20)}</i>${sentence}</div>${mol?`<div class="o1-s-risk o1-s-gd"><i class="o1-l-g" style="--x:0%;--y:0%" aria-hidden="true"></i><p>${mol.strike}</p></div>`:""}</div><h3 class="o1-s-h">How do you prepare?</h3><div class="o1-list" role="group">${x.ways.map(card).join("")}</div>${mol?story(mol):""}${story(w)}`,
     foot:go("Choose a way","go","wait")});
   st.snd("crisis");const b=st.q(".main");b.disabled=true;let pick=-1;
   choice(st,".o1-s-way",v=>{pick=+v;b.disabled=false;const id=x.ways[pick].id,t=tryOut[pick];b.innerHTML=id==="wait"?"Wait and see":t.money<-1e-6?`<span>Do it for ${num(-t.money)}</span>`:"Do it"});
@@ -157,7 +166,7 @@ export async function draft(m,ctx){
   const lands=async(c,k,o)=>{const d=of(k),x=cardOf(k),was=st.q(`.o1-s-turn[data-c="${c}"]`);turn(c);await st.wait(c?620:60);const e=el(`<span class="o1-s-own">${emblem(S.co[c],k==="money"?22:44)}</span>`);
     if(k==="money"){let r=d.querySelector(".o1-s-owns");if(!r){r=el('<span class="o1-s-owns"></span>');d.append(r)}r.append(e)}else{d.classList.add("gone");d.dataset.c=S.co[c].style;d.disabled=true;d.querySelector(".o1-s-dc-b").innerHTML=`${emblem(S.co[c],40)}<b>${brief(S,c)}</b><small>${x.name}</small>`}
     if(!still()&&!st.fast){const a=was.getBoundingClientRect(),z=e.getBoundingClientRect();if(k==="money")e.animate([{transform:`translate(${a.left-z.left}px,${a.top-z.top}px)`},{transform:"none"}],{duration:380,easing:"cubic-bezier(.2,.8,.2,1)"})}
-    was.classList.add("did");st.snd(k==="money"?"coin":"flip",{pan:(c-1.5)/2});if(k!=="money")st.snd("order");
+    was.classList.add("did");st.snd(k==="money"?"coin":"order",{pan:(c-1.5)/2});
     const y=x.name;say.innerHTML=c===0?`<p>You take <b>${y}</b>.</p>`:k==="money"?`<p>${name(S,c)} takes the money.</p>`:`<p>${name(S,c)} takes <b>${y}</b>.</p>`;if(o!==false)await st.wait(780)};
   G.draftStep(t,n,0);for(const c of m.order){if(c===0)break;await st.wait(350);await lands(c,n.took[c])}
   st.calm();turn(0);const left=cards.filter(k=>!Object.values(n.took||{}).includes(k));

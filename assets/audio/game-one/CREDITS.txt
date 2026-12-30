@@ -1,7 +1,7 @@
 Sound files of the mode "One Denmark"
 ====================================
 
-Both files were put together for this game from single recordings: cut, brought to one loudness, set to one channel at 32 kHz, given a soft end or a loop, saved as MP3.
+The files were put together for this game from single recordings: cut, brought to one loudness, set to one channel at 32 kHz, given a soft end or a loop, saved as MP3.
 The music itself is written by the game while it runs (assets/js/game/one/sound.js). No known tune is used.
 
 
@@ -111,3 +111,33 @@ The music itself is written by the game while it runs (assets/js/game/one/sound.
       handleCoins2.ogg  (coins)
       bookPlace1.ogg  (book)
       metalLatch.ogg  (latch)
+
+
+3. mol.mp3: six notes and six noises for level 2 ("Molecules"): the contests for a reaction, the works and the goods
+
+   Put together on 30 December 2026 from the two sources above and from noises that a small program computed for this game. One channel, 32 kHz, 64,000 bits a second, 20 seconds.
+   The licence texts were opened again on 30 December 2026 at the addresses above: all CC0.
+
+   Made from VSCO 2: Community Edition (Versilian Studios, Sam Gossner; Ivy Audio, Simon Dalzell), CC0 1.0 Universal:
+   Percussion/Glock/
+      glock_medium_G4.wav  (glass_1, tink_1)
+      glock_medium_C5.wav  (glass_2, tink_2)
+      glock_medium_G5.wav  (glass_3)
+      glock_medium_C6.wav  (tink_3)
+      glass: the first tone of the bell is held for ever, with weak steps above it, so that it sounds like rubbed glass
+      tink:  the bell with less of its metal, a shorter end, and the click of glass at its start
+
+   Made from two sound packs by Kenney (www.kenney.nl), Creative Commons Zero, CC0:
+   Impact Sounds (1.0)
+      impactGlass_light_004.ogg  (tink_1)
+      impactGlass_light_003.ogg  (tink_2)
+      impactGlass_light_001.ogg  (tink_3)
+      impactPunch_heavy_000.ogg, impactPlate_heavy_002.ogg, impactGlass_light_000.ogg to impactGlass_light_004.ogg  (burst)
+      impactSoft_heavy_000.ogg  (steam)
+   RPG Audio
+      metalPot1.ogg  (burst)
+
+   Computed for this game, no recording:
+      bubbles (bubbles), gas that flows (flow), an electric flame (crackle), one bubble (pop), the hiss in the break of a vessel (burst), the puffs of a machine (steam)
+
+   The part of the music for the contests is written by the game while it runs, like the rest. No known tune is used.

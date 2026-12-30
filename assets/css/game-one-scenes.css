@@ -104,6 +104,7 @@
 .o1-s-now{display:flex;align-items:center;gap:6px}.o1-s-clock{min-width:66px}.o1-s-clock:lang(en){min-width:82px}.o1-s-now .o1-s-skip{padding-inline:14px}.o1-s-clock b{display:block;font-size:15px;line-height:1.1}.o1-s-clock small{font-size:22px;font-weight:700;line-height:1.1}
 .o1-s-lamps{display:flex;flex:1;justify-content:space-around;gap:2px}.o1-s-lamps li{position:relative;display:grid;justify-items:center;gap:2px;min-width:36px;padding:3px 4px;border-radius:10px;transition:background-color .2s}.o1-s-lamps small{font-size:13px;line-height:1.1;white-space:nowrap;color:var(--o1-good);font-weight:600}.o1-s-lamps .short small{color:var(--o1-warn)}.o1-s-lamps .dark{background:#6b2018}.o1-s-lamps .dark small{color:#fff}.o1-s-lamps .dark .o1-em{opacity:.45}
 .o1 button.o1-s-skip{min-height:44px;padding:4px 14px;font-size:15px;flex:none}.o1 .o1-sf button.o1-s-skip{min-height:52px}
+@media(max-width:420px){.o1 .o1-s-now button.o1-s-skip{width:min-content;min-width:58px;padding-inline:10px;white-space:normal;line-height:1.1}}
 .o1-s-tell{min-height:2.6em;font-size:15px;line-height:1.3;font-weight:600}
 .sc-week.alarm{box-shadow:0 -14px 40px rgb(0 0 0/.45),inset 0 3px 0 var(--o1-bad)}
 /* four crowns */

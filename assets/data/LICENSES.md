@@ -146,6 +146,22 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 - Source: made for this website by a search program that plays the strategy game; the numbers of the plants come from the papers named in `assets/js/game/plasma.js` and on `game.html#sources` (single values, no data file of others)
 - Licence: free to use with a link to this website
 
+## Numbers behind the works of One Denmark, level 2
+
+- Files: `assets/data/one-denmark-molecules.csv`, and the same numbers in `NUM` of `assets/js/game/one/mol.js`
+- Shown in: `game-one.html` (level 2) and `game.html#molecules`
+- Source: each row names its source, the place in the source and the address. The nitrogen used in Denmark from 1961 on is "Nitrogen fertilizer use – UN FAO", Food and Agriculture Organization of the United Nations, with major processing by Our World in Data, https://ourworldindata.org/grapher/fertilizer-use-nutrient
+- Licence: the file holds single values and short series of one value a year. The licences of the sources stay in force
+- Changes: units changed and prices brought to one year, as the column "how" says for each row marked "counted"
+
+## Maps of the seven reactors of One Denmark, level 2
+
+- File: `assets/js/game/one/react-data.js`, written by `tools/game/one-reactions.mjs` with the models in `assets/js/game/one/reactors.js`
+- Shown in: `game-one.html` (level 2) and `game.html#molecules`
+- Source: results of my own calculations with published equations; each constant names its source in `reactors.js`, and the papers stand in the table on `game.html#molecules`
+- Two flames: coefficients for the heat of the gases by B. J. McBride, S. Gordon and M. A. Reno, NASA TM-4513, October 1993, https://ntrs.nasa.gov/citations/19940013151, and reactions of GRI-Mech 3.0, both as they come with Cantera 3.2.0 (https://pypi.org/project/cantera/), BSD 3-clause licence
+- Licence: the maps are free to use with a link to this website
+
 ## Hours of 2025 in the control room of the strategy game
 
 - File: `assets/data/game-hours.json`, read by `assets/js/game/week.js`

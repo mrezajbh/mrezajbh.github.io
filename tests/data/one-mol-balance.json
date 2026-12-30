@@ -1,0 +1,131 @@
+{
+ "about": "Test games of level 2 of the mode One Denmark, written by tools/game/one-mol-balance.mjs. four: the computer plays all seats; careful, careless and others: a kind of person sits in seat 0. bread: part of the games in which fertiliser is still made in Denmark in 2050. A row of a game: the character that won (nobody when the CO2 account was empty), the year in which the account was empty (0: never), the points of the four seats.",
+ "games": 200,
+ "person": 100,
+ "data": "f4691e6d7719",
+ "four": [
+  {
+   "level": 0,
+   "wins": {
+    "you": 0.235,
+    "engineer": 0.155,
+    "treasurer": 0.2,
+    "forester": 0.315
+   },
+   "lost": 0.095,
+   "bread": 0.973
+  },
+  {
+   "level": 1,
+   "wins": {
+    "you": 0.255,
+    "engineer": 0.235,
+    "treasurer": 0.16,
+    "forester": 0.26
+   },
+   "lost": 0.09,
+   "bread": 0.973
+  },
+  {
+   "level": 2,
+   "wins": {
+    "you": 0.26,
+    "engineer": 0.28,
+    "treasurer": 0.175,
+    "forester": 0.225
+   },
+   "lost": 0.06,
+   "bread": 0.963
+  }
+ ],
+ "careful": [
+  {
+   "level": 0,
+   "wins": 0.69,
+   "lost": 0.09
+  },
+  {
+   "level": 1,
+   "wins": 0.575,
+   "lost": 0.075
+  },
+  {
+   "level": 2,
+   "wins": 0.4,
+   "lost": 0.14
+  }
+ ],
+ "careless": [
+  {
+   "level": 0,
+   "wins": 0.3,
+   "lost": 0.19
+  },
+  {
+   "level": 1,
+   "wins": 0.14,
+   "lost": 0.12
+  },
+  {
+   "level": 2,
+   "wins": 0.11,
+   "lost": 0.16
+  }
+ ],
+ "others": {
+  "knows": {
+   "level": 1,
+   "wins": 0.62,
+   "lost": 0.1
+  },
+  "nowork": {
+   "level": 1,
+   "wins": 0.22,
+   "lost": 0.05
+  },
+  "onlywork": {
+   "level": 1,
+   "wins": 0.04,
+   "lost": 0.05
+  }
+ },
+ "first": {
+  "four": [
+   [
+    ["engineer", 0, 5, 15, 13, 0],
+    ["treasurer", 0, 7, 15, 5, 6],
+    ["engineer", 0, 11, 6, 4, 12],
+    ["you", 0, 11, 16, 4, 2]
+   ],
+   [
+    ["treasurer", 0, 0, 4, 17, 12],
+    ["treasurer", 0, 8, 13, 8, 4],
+    ["you", 0, 4, 11, 12, 6],
+    ["forester", 0, 15, 10, 6, 2]
+   ],
+   [
+    ["you", 0, 11, 10, 9, 3],
+    ["", 2039, 3, 9, 2, 7],
+    ["you", 0, 9, 10, 12, 2],
+    ["engineer", 0, 9, 6, 11, 7]
+   ]
+  ],
+  "careful": [
+   [
+    ["you", 0, 15, 14, 4, 0],
+    ["you", 0, 13, 11, 3, 6],
+    ["engineer", 0, 10, 12, 5, 6]
+   ],
+   [
+    ["engineer", 0, 13, 5, 0, 13],
+    ["forester", 0, 2, 12, 8, 11],
+    ["", 2025, 0, 9, 9, 3]
+   ],
+   [
+    ["engineer", 0, 12, 4, 4, 13],
+    ["forester", 0, 4, 16, 4, 9],
+    ["", 2035, 3, 6, 12, 0]
+   ]
+  ]
+ }
+}

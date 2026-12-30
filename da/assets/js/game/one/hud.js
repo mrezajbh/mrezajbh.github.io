@@ -1,12 +1,16 @@
-import{$D,$P,$Z}from"../../i18n.js";// One Denmark: what always stays on the screen: top bar, race of the four companies, CO2 account, message line, dock.
+import{$D,$P,$Z}from"../../i18n.js";// One Denmark: what always stays on the screen: top bar, race of the four companies, CO2 account, message line, dock; in level 2 also the strip of the three crowns and the tab of the laboratory.
 // hud(P) builds it once; draw() brings it up to date and touches only what has changed. P is the play object of main.js.
 import * as R from "./rules.js";
 import * as C from "./council.js";
 import * as G from "./game.js";
-import {emblem,ic,num,plus,pct,el,still} from "./kit.js";
+import * as M from "./mol.js";
+import {emblem,ic,num,plus,pct,el,still,good} from "./kit.js";
 import {CO,KINDS,SAY} from "./cards.js";
+import * as T2 from "./cards-mol.js";
 
 export const town=r=>R.NAMES[r];
+// name and line of a kind of either level
+export const kind=k=>KINDS[k]||T2.KINDS2[k]||{name:k,line:""};
 // million euros in the smallest space; thousands of millions from ten thousand on
 // in a page that reads from right to left a sign needs a mark, or it is drawn behind its number
 export const lr=()=>document.documentElement.dir==="rtl"?"\u200e":"";
@@ -18,11 +22,16 @@ export const share=x=>x>0&&x<.01?"<1%":pct(x);
 // who leads a region: the largest share, from an eighth of the homes on; -1: nobody
 export const leader=(S,r)=>{let b=-1;for(let c=0;c<R.NC;c++)if(S.h[c][r]>=.125&&(b<0||S.h[c][r]>S.h[b][r]))b=c;return b};
 // the next special matter: {y, type, n (years from now)}
-export const matters=(S,n=9)=>Object.keys(C.AGENDA).map(Number).filter(y=>y>S.y||y===S.y&&!S.done["m"+y]).slice(0,n).map(y=>({y,type:C.AGENDA[y],n:y-S.y}));
-export const MARK={draft:"research",lot:"gavel",law:"bill",week:"crown"};
+export const matters=(S,n=9)=>{const A=C.agenda(S);return Object.keys(A).map(Number).filter(y=>y>S.y||y===S.y&&!S.done["m"+y]).slice(0,n).map(y=>({y,type:A[y],n:y-S.y}))};
+export const MARK={draft:"research",lot:"gavel",law:"bill",week:"crown",race:"flask",tender:"drop"};
 const LONG={draft:n=>n>1?`<small>Opfindelser om ${$D(n)} år</small>`:`<small>Opfindelser næste år</small>`,lot:n=>n>1?`<small>Auktion om ${$D(n)} år</small>`:`<small>Auktion næste år</small>`,
-  law:n=>n>1?`<small>Om ${$D(n)} år: en lov</small>`:`<small>Næste år: en lov</small>`,week:n=>n>1?`<small>Hårdeste uge om ${$D(n)} år</small>`:`<small>Hårdeste uge næste år</small>`};
-const SHORT={draft:y=>`<small>Opfindelser i ${$D(y)}</small>`,lot:y=>`<small>Auktion i ${$D(y)}</small>`,law:y=>`<small>En lov i ${$D(y)}</small>`,week:y=>`<small>Kongekroner i ${$D(y)}</small>`};
+  law:n=>n>1?`<small>Om ${$D(n)} år: en lov</small>`:`<small>Næste år: en lov</small>`,week:n=>n>1?`<small>Hårdeste uge om ${$D(n)} år</small>`:`<small>Hårdeste uge næste år</small>`,
+  race:n=>n>1?`<small>Dyst om ${$D(n)} år</small>`:`<small>Dyst næste år</small>`,tender:n=>n>1?`<small>Brændstofstøtte om ${$D(n)} år</small>`:`<small>Brændstofstøtte næste år</small>`};
+const SHORT={draft:y=>`<small>Opfindelser i ${$D(y)}</small>`,lot:y=>`<small>Auktion i ${$D(y)}</small>`,law:y=>`<small>En lov i ${$D(y)}</small>`,week:y=>`<small>Kongekroner i ${$D(y)}</small>`,race:y=>`<small>Dyst i ${$D(y)}</small>`,tender:y=>`<small>Støtte i ${$D(y)}</small>`};
+// level 2: the three crowns. lead: nobody yet, the player, somebody else (n: who, p: how far the player is on the way to that)
+const CROWNS={energy:{none:`<span class="vh">Energi: Ingen fører endnu.</span>`,me:`<span class="vh">Energi: Du fører.</span>`,other:(n,p)=>`<span class="vh">Energi: ${$D(n)} fører. Du har ${$D(p)} af det.</span>`,near:n=>`<span class="vh">Energi: ${$D(n)} fører. Du er lige bagefter.</span>`,name:`<em aria-hidden="true">Energi</em>`},
+  tech:{none:`<span class="vh">Teknologi: Ingen fører endnu.</span>`,me:`<span class="vh">Teknologi: Du fører.</span>`,other:(n,p)=>`<span class="vh">Teknologi: ${$D(n)} fører. Du har ${$D(p)} af det.</span>`,near:n=>`<span class="vh">Teknologi: ${$D(n)} fører. Du er lige bagefter.</span>`,name:`<em aria-hidden="true">Teknologi</em>`},
+  goods:{none:`<span class="vh">Velstand: Ingen fører endnu.</span>`,me:`<span class="vh">Velstand: Du fører.</span>`,other:(n,p)=>`<span class="vh">Velstand: ${$D(n)} fører. Du har ${$D(p)} af det.</span>`,near:n=>`<span class="vh">Velstand: ${$D(n)} fører. Du er lige bagefter.</span>`,name:`<em aria-hidden="true">Velstand</em>`}};
 const put=(e,html)=>{if(e.__h!==html){e.__h=html;e.innerHTML=$Z($D(html))}},attr=(e,k,v)=>{if(e.getAttribute(k)!==v)e.setAttribute(k,v)};
 const RING='<svg class="o1-ring" viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="27.500" pathLength="1"/></svg>';
 
@@ -38,32 +47,43 @@ export function hud(P){
   const over=el(`<div class="o1-over"><button type="button" class="o1-acc" data-to="co2"></button></div>`);
   const line=el(`<div class="o1-line" hidden><button type="button" class="o1-msg"></button><button type="button" class="o1-act" hidden></button></div>`),live=el(`<p class="vh" aria-live="polite"></p>`),talk=el(`<button type="button" class="o1-talk" data-to="race" hidden></button>`);
   const dock=el(`<footer class="o1-dock"><div class="o1-crews" role="group" aria-label="Dine byggehold"></div><button type="button" class="o1-speed"></button><button type="button" class="o1-run">${$D(RING)}<span></span></button>
-    <nav class="o1-tabs" aria-label="Ordrer"><button type="button" data-to="build">${$D(ic("crew",24))}<span>Byg</span></button><button type="button" data-to="price">${$D(ic("tag",24))}<span>Pris</span></button><button type="button" data-to="race">${$D(ic("race",24))}<span>Selskaber</span></button><button type="button" data-to="goals">${$D(ic("crown",24))}<span>Mål</span></button></nav></footer>`);
-  root.replaceChildren($Z($D(top)),$Z($D(race)),$Z($D(board)),$Z($D(over)),$Z($D(dock)));over.append($Z($D(line)),$Z($D(live)),$Z($D(talk)));
+    <nav class="o1-tabs" aria-label="Ordrer"><button type="button" data-to="build">${$D(ic("crew",24))}<span>Byg</span></button><button type="button" data-to="price">${$D(ic("tag",24))}<span>Pris</span></button><button type="button" data-to="lab" hidden>${$D(ic("flask",24))}<span>Lab</span></button><button type="button" data-to="race">${$D(ic("race",24))}<span>Selskaber</span></button><button type="button" data-to="goals">${$D(ic("crown",24))}<span>Mål</span></button></nav></footer>`);
+  const three=el(`<div class="o1-three" role="group" aria-label="De tre kongekroner" hidden></div>`),lab=dock.querySelector('[data-to="lab"]');
+  root.replaceChildren($Z($D(top)),$Z($D(race)),$Z($D(board)),$Z($D(over)),$Z($D(dock)));over.prepend($Z($D(three)));over.append($Z($D(line)),$Z($D(live)),$Z($D(talk)));
   const [year,cm,cp,ct]=[".o1-year",".o1-cm",".o1-cp",".o1-ct"].map(q=>top.querySelector(q)),crews=dock.querySelector(".o1-crews"),run=dock.querySelector(".o1-run"),speed=dock.querySelector(".o1-speed"),ring=run.querySelector("circle"),acc=over.querySelector(".o1-acc");
 
   // ---------- numbers. after: {money, cover, trust} while an order is being looked at
+  // money and trust alone: after the hardest week they change before the crowns are given
+  function purse(after){
+    const S=P.S,o=S.co[P.me],a=P.now&&P.now.acc[P.me],mo=after&&after.money!==undefined?after.money:o.money,tr=after&&after.trust!==undefined?after.trust:o.trust,diff=after&&after.money!==undefined?after.money-o.money:a?a.profit:0;
+    put(cm,`<span class="vh">Penge i millioner euro og ændringen i år</span><b>${$D(ic("money",16))}${$D(cash(mo))}</b><small class="${diff<0?"o1-down":""}">${$D(cashPlus(diff))}</small>`);cm.classList.toggle("bad",mo<-.75*R.credit(S,P.me));cm.classList.toggle("next",!!after&&after.money!==undefined);if(S.mol){const n=cash(mo).length;cm.classList.toggle("long",n>4);cm.classList.toggle("wide",n>5)}
+    put(ct,`<b>${$D(ic("hand",16))}${$D(Math.round(tr))}</b><small>tillid</small>`);ct.classList.toggle("bad",tr<20);ct.classList.toggle("next",!!after&&after.trust!==undefined&&Math.round(after.trust)!==Math.round(o.trust))}
   function draw(after){
-    const S=P.S,o=S.co[P.me],a=P.now&&P.now.acc[P.me],m=matters(S,1)[0];
+    const S=P.S,a=P.now&&P.now.acc[P.me],m=matters(S,1)[0];
     const Y=[...year.children].slice(1);put(Y[0],String(S.y));
     if(m){put(Y[1],LONG[m.type](m.n));put(Y[2],SHORT[m.type](m.y));put(Y[3],`${$D(ic(MARK[m.type],15))}<small>${$D(m.y)}</small>`)}else for(const i of[1,2,3])put(Y[i],"");
-    const mo=after&&after.money!==undefined?after.money:o.money,co=after&&after.cover!==undefined?after.cover:a?a.cover:2,tr=after&&after.trust!==undefined?after.trust:o.trust,none=!a||a.need<=0;
-    const diff=after&&after.money!==undefined?after.money-o.money:a?a.profit:0;
-    put(cm,`<span class="vh">Penge i millioner euro og ændringen i år</span><b>${$D(ic("money",16))}${$D(cash(mo))}</b><small class="${diff<0?"o1-down":""}">${$D(cashPlus(diff))}</small>`);cm.classList.toggle("bad",mo<-.75*R.credit(S,P.me));cm.classList.toggle("next",!!after&&after.money!==undefined);
+    purse(after);const co=after&&after.cover!==undefined?after.cover:a?a.cover:2,none=!a||a.need<=0;
     const off=Math.round(100*(co-1)),low=!none&&co<.995;
     put(cp,none&&!after?`<span class="vh">Strøm</span><b>${$D(ic("power",16))}0</b><small>husstande</small>`:low?`<span class="vh">Strøm på den hårdeste aften</span><b>${$D(ic("power",16))}${$D(Math.max(1,-off))}%</b><small>mangler</small>`:`<span class="vh">Strøm på den hårdeste aften</span><b>${$D(ic("power",16))}${off>=300?"300":$D(Math.max(0,off))}%</b><small>til overs</small>`);cp.classList.toggle("bad",low);cp.classList.toggle("long",off>=100);cp.classList.toggle("next",!!after&&after.cover!==undefined);
-    put(ct,`<b>${$D(ic("hand",16))}${$D(Math.round(tr))}</b><small>tillid</small>`);ct.classList.toggle("bad",tr<20);ct.classList.toggle("next",!!after&&after.trust!==undefined&&Math.round(after.trust)!==Math.round(o.trust));
     G.table(S).forEach((t,i)=>{const b=chips[t.c],q=S.co[t.c],h=share(t.homes);b.style.setProperty("--i",i);b.classList.toggle("me",t.c===P.me);b.classList.toggle("lead",i===0);
       put(b,`<span class="o1-re">${$D(emblem(q,24))}</span><em>${$D(CO[q.style].short)}</em><span>${t.c===P.me?`<span class="vh">Du, nummer ${$D(i+1)}, point</span>`:`<span class="vh">${$D(CO[q.style].name)}, nummer ${$D(i+1)}, point</span>`}<b>${$D(ic("crown",15))}${$D(t.points)}</b><span class="vh">husstande</span><small>${$D(h)}</small></span>`);});
     const u=S.used/R.limit(S);co2.firstChild.style.width=Math.min(100,100*u)+"%";co2.dataset.lv=acc.dataset.lv=u>=.85?"bad":u>=.6?"warn":"";put(co2.lastChild,`<span>Den fælles CO2-konto: ${$D(Math.round(S.used))} af ${$D(num(R.limit(S)))} mio. ton er brugt</span>`);
     put(acc,S.used<.5?`<span>CO2-konto: fuld</span>`:`<span>CO2-konto: ${$D(pct(u))} brugt</span>`);
+    const two=!!S.mol;attr(root,"data-level",two?"2":"1");if(three.hidden===two)three.hidden=lab.hidden=!two;if(two){crowns();dot()}
     slots();mode()}
+  // ---------- level 2: the race for each of the three crowns. At the end of a track stands who would get the crown today; the bar is how far the player is. A small sign on the crown: who has it, and cannot win it next time
+  let cells=null;function crowns(){const S=P.S,me=P.me,a=M.standing(S);if(!cells)cells=["energy","tech","goods"].map(k=>{const e=el(`<button type="button" data-to="goals" data-k="${k}"></button>`);three.append($Z($D(e)));return[k,e]});for(const[k,e]of cells){const n=a.next[k],h=a.held[k],w=CROWNS[k],v=a[me][k],top=n>=0?a[n][k]:0,p=n<0||top<=0?0:Math.min(1,v/top);
+      // while the player leads, the next one behind is shown on the track
+      let b=-1;if(n===me)for(let c=0;c<R.NC;c++)if(c!==me&&a[c][k]>0&&(b<0||a[c][k]>a[b][k]))b=c;const q=b>=0?Math.min(1,a[b][k]/top):0;
+      attr(e,"class",`o1-t3c${n===me?" me":n<0?" none":""}${h===me?" mine":""}`);put(e,`${$D(good(k,30))}${h>=0?`<i class="o1-has">${$D(emblem(S.co[h],11))}</i>`:""}<span class="o1-tk">${$D(w.name)}<span class="o1-bar"><i style="width:${n<0?0:Math.max(4,Math.round(100*p))}%"></i>${b>=0?`<u style="inset-inline-start:min(${Math.round(100*q)}%,100% - 7px)">${$D(emblem(S.co[b],12))}</u>`:""}</span></span>${n<0?`<i class="o1-end"></i>`:`<i class="o1-end">${$D(emblem(S.co[n],17))}</i>`}${n<0?$D(w.none):(n===me?$D(w.me):(p>=.995?$D(w.near(CO[S.co[n].style].name)):$D(w.other(CO[S.co[n].style].name,pct(p)))))}`)}}
+  // a dot at the laboratory: something new stands in the lab book (its file is fetched when a game of level 2 is drawn for the first time)
+  let news=null,asked=false;const dot=()=>{if(!asked){asked=true;import("./book-view.js").then(m=>{news=m.fresh;P.S&&P.S.mol&&dot()},()=>{})}let on=false;try{on=!!(news&&news(P.S))}catch{}lab.classList.toggle("dot",on);const v=lab.querySelector(".vh");if(on&&!v)lab.append(el(`<span class="vh">Noget nyt</span>`));else if(!on&&v)v.remove()},read=()=>{setTimeout(dot,500)};
   // ---------- crews and orders in line
   function slots(){const S=P.S,o=S.co[P.me],w=S.works.filter(x=>x.c===P.me),n=Math.max(R.crews(S.y,o),w.length),l=[];
     for(let i=0;i<n;i++){const x=w[i];if(!x){l.push(`<button type="button" class="o1-slot free" data-to="build" aria-label="Et ledigt hold: Byg noget">${$D(ic("plus",22))}</button>`);continue}
-      const p=Math.min(1,(S.y-x.y0)/Math.max(1,x.ready-x.y0)),name=x.what==="line"?`<span class="vh">Elledning, klar i</span>`:`<span class="vh">${$D(KINDS[x.k].name)} i ${$D(town(x.r))}, klar i</span>`;
+      const p=Math.min(1,(S.y-x.y0)/Math.max(1,x.ready-x.y0)),name=x.what==="line"?`<span class="vh">Elledning, klar i</span>`:`<span class="vh">${$D(kind(x.k).name)} i ${$D(town(x.r))}, klar i</span>`;
       l.push(`<button type="button" class="o1-slot" data-r="${x.r}" style="--p:${p.toFixed(3)}">${$D(RING)}${$D(name)}${$D(ic(x.what==="line"?"mast":x.k,24))}<small>${$D(x.ready)}</small></button>`)}
-    o.queue.forEach((q,i)=>l.push(`<button type="button" class="o1-slot wait" data-q="${i}">${q.l!==undefined?`<span class="vh">En elledning i kø</span>`:`<span class="vh">${$D(KINDS[q.k].name)} i kø</span>`}${$D(ic(q.l!==undefined?"mast":q.k,22))}<small>${$D(i+1)}</small></button>`));
+    o.queue.forEach((q,i)=>l.push(`<button type="button" class="o1-slot wait" data-q="${i}">${q.l!==undefined?`<span class="vh">En elledning i kø</span>`:`<span class="vh">${$D(kind(q.k).name)} i kø</span>`}${$D(ic(q.l!==undefined?"mast":q.k,22))}<small>${$D(i+1)}</small></button>`));
     put(crews,l.join(""))}
   function mode(){root.classList.toggle("done",!!P.done);run.classList.toggle("on",P.run);put(run.querySelector("span"),ic(P.done?"flag":P.run?"pause":"play",28)+(P.done?`<span class="vh">Vis resultatet</span>`:P.run?`<span class="vh">Stop årene</span>`:`<span class="vh">Lad årene gå</span>`));attr(run,"aria-pressed",String(P.run));put(speed,`<span class="vh">Hastighed</span><b>${$D(P.speed)}x</b>`)}
   const turn=x=>{ring.style.strokeDashoffset=String(1-x)};turn(0);
@@ -76,18 +96,20 @@ export function hud(P){
     line.classList.remove("in");void line.offsetWidth;line.classList.add("in");
     if(m.act&&m.ms)gone=setTimeout(()=>{if(now===m){m.act=null;b.hidden=true}},m.ms);
     timer=setTimeout(next,m.act?m.ms||HOLD:HOLD)}
-  function next(){if(wait.length)show(wait.shift());else if(now&&now.p<=0)idle()}
+  // level 2: what waited for more than two years is no news any more
+  const old=()=>{if(P.S&&P.S.mol)wait=wait.filter(m=>m.id==="teach"||m.y===undefined||P.S.y-m.y<3)};
+  function next(){old();if(wait.length)show(wait.shift());else if(now&&now.p<=0)idle()}
   const young=()=>now&&!now.idle&&performance.now()-t0<(now.act?now.ms||HOLD:HOLD);
-  function say(m){m.p??=1;if(m.id)wait=wait.filter(x=>x.id!==m.id);if(!young()||m.p>now.p||m.id&&m.id===now.id)return show(m);wait.push(m);wait.sort((a,b)=>b.p-a.p);wait.length=Math.min(wait.length,3)}
+  function say(m){m.p??=1;m.y=P.S&&P.S.y;if(m.id)wait=wait.filter(x=>x.id!==m.id);if(!young()||m.p>now.p||m.id&&m.id===now.id)return show(m);wait.push(m);wait.sort((a,b)=>b.p-a.p);wait.length=Math.min(wait.length,3)}
   // nothing new: what the company needs most, or nothing at all
   function idle(){if(young())return;const a=P.advice&&P.advice();if(a){a.idle=1;a.p=0;if(now&&now.idle&&now.html===a.html)return;show(a)}else show(null)}
-  const clear=()=>{wait=[];show(null)},forget=id=>{wait=wait.filter(m=>m.id!==id);if(now&&now.id===id){now=null;wait.length?show(wait.shift()):idle()}};
-  line.querySelector(".o1-msg").addEventListener("click",()=>{if(!now)return;if(now.r!==undefined)P.go("region",now.r);else if(now.go)P.go(now.go)});
+  const clear=()=>{wait=[];show(null)},forget=id=>{wait=wait.filter(m=>m.id!==id);old();if(now&&now.id===id){now=null;wait.length?show(wait.shift()):idle()}};
+  line.querySelector(".o1-msg").addEventListener("click",()=>{if(!now)return;if(now.r!==undefined)P.go("region",now.r);else if(now.go)P.go(now.go,now.x)});
   line.querySelector(".o1-act").addEventListener("click",()=>{const m=now;if(m&&m.act){const f=m.act.fn;m.act=null;show(null);f()}});
 
   // ---------- a rival says something: the face, the words and a small arrow to its place in the race. k: the moment (cards.js, SAY)
   let hush=0;
-  function speak(c,k){const S=P.S,q=S.co[c],l=SAY[q.style]?.[k];if(!l||!l.length||P.busy)return false;const t=l[(S.seed+S.y+c)%l.length],chip=chips[c].getBoundingClientRect(),b=over.getBoundingClientRect();clearTimeout(hush);
+  function speak(c,k){const S=P.S,q=S.co[c],l=SAY[q.style]?.[k]||T2.SAY2?.[q.style]?.[k];if(!l||!l.length||P.busy)return false;const t=l[(S.seed+S.y+c)%l.length],chip=chips[c].getBoundingClientRect(),b=over.getBoundingClientRect();clearTimeout(hush);
     talk.innerHTML=$Z(`<img src="../assets/img/game/cast/who-${q.style}.webp" alt="" width="58" height="66"><span><b>${$D(CO[q.style].name)}</b><q>${$D(t)}</q></span>`);talk.style.setProperty("--c",`var(--o1-${q.style})`);talk.hidden=false;const w=talk.offsetWidth,x=chip.left+chip.width/2-b.left,s=Math.max(8,Math.min(b.width-w-8,x-w/2));talk.style.left=s+"px";talk.style.setProperty("--x",Math.max(18,Math.min(w-18,x-s))+"px");
     talk.classList.remove("in");void talk.offsetWidth;talk.classList.add("in");live.textContent=$Z($D(talk.textContent));hush=setTimeout(()=>{talk.hidden=true},Math.max(3600,1600+55*t.length));return true}
   const silence=()=>{clearTimeout(hush);talk.hidden=true};
@@ -98,9 +120,9 @@ export function hud(P){
   function float(text,good){if(still())return;const b=cm.getBoundingClientRect(),e=el(`<span class="o1-float ${good?"o1-up":"o1-down"}" aria-hidden="true">${$D(text)}</span>`);root.append($Z($D(e)));e.style.left=b.left+"px";e.style.top=b.bottom+"px";e.style.minWidth=b.width+"px";e.animate([{transform:"translateY(-10px)",opacity:0},{transform:"none",opacity:1,offset:.2},{transform:"translateY(4px)",opacity:1,offset:.75},{transform:"translateY(10px)",opacity:0}],{duration:1100,easing:"ease-out"}).finished.catch(()=>{}).then(()=>e.remove())}
 
   // ---------- taps
-  root.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||b.closest(".o1-sheet"))return;
+  root.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||!b.isConnected||b.closest(".o1-sheet"))return;      // (a button that its sheet has redrawn meanwhile stands nowhere)
     if(b===run)return P.toggle();if(b===speed)return P.faster();
     if(b.dataset.r!==undefined)return P.go("region",+b.dataset.r);if(b.dataset.q!==undefined)return P.go("line",+b.dataset.q);
-    if(b.dataset.to)P.go(b.dataset.to,b.dataset.co!==undefined?+b.dataset.co:undefined)});
-  return{root,top,race,board,over,dock,run,line,draw,slots,mode,turn,say,clear,forget,idle,fly,float,speak,silence,get now(){return now}}}
-/* made by a program from /assets/js/game/one/hud.js, sha256 c66165160b1adef5 */
+    if(b.dataset.to)P.go(b.dataset.to,b.dataset.co!==undefined?+b.dataset.co:b.dataset.k)});
+  return{root,top,race,board,over,dock,run,line,three,read,draw,purse,slots,mode,turn,say,clear,forget,idle,fly,float,speak,silence,get now(){return now}}}
+/* made by a program from /assets/js/game/one/hud.js, sha256 f7b64af3853bddfe */

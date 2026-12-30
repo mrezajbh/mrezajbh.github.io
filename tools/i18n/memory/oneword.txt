@@ -134,3 +134,157 @@ ar: {0} مليار
 en: dark
 da: mørkt
 ar: مظلمة
+
+in: one/race-words.js
+en: hydrogen
+da: brint
+ar: هيدروجين
+
+in: one/race-words.js
+en: oxygen
+da: ilt
+ar: أكسجين
+
+in: one/race-words.js
+en: nitrogen
+da: kvælstof
+ar: نيتروجين
+
+in: one/race-words.js
+en: carbon
+da: kulstof
+ar: كربون
+
+in: one/race-words.js
+en: water
+da: vand
+ar: ماء
+
+in: one/race-words.js
+en: ammonia
+da: ammoniak
+ar: أمونيا
+
+in: one/race-words.js
+en: methane
+da: methan
+ar: ميثان
+
+in: one/race-words.js
+en: methanol
+da: methanol
+ar: ميثانول
+
+in: one/race-words.js
+en: Current
+da: Strømstyrke
+ar: شدة التيار
+
+in: one/race-words.js
+en: Power from hydrogen
+da: El fra brint
+ar: الكهرباء من الهيدروجين
+
+in: one/cards-mol.js
+en: Power from hydrogen
+da: El fra brint
+ar: الكهرباء من الهيدروجين
+
+in: one/cards-mol.js
+en: Energy
+da: Energi
+ar: الطاقة
+
+in: one/hud.js
+en: Energy
+da: Energi
+ar: الطاقة
+
+in: one/works-view.js
+en: Power
+da: Strøm
+ar: الكهرباء
+
+in: one/works-view.js
+en: {0} hours
+da: {0} timer
+ar: {0#ساعة واحدة|ساعتان|# ساعات|# ساعة}
+
+in: one/works-view.js
+en: It is old: its upkeep is double, and anybody may replace it.
+da: Den er gammel: Vedligeholdet koster det dobbelte, og alle må erstatte den.
+ar: إنه قديم: صيانته تكلّف الضعف، ويجوز لأي شركة استبداله.
+
+in: one/works-view.js
+en: It is old, but nobody may take the last {0} stations of a company.
+da: Den er gammel, men ingen må tage de sidste {0} værker fra et selskab.
+ar: إنه قديم، لكن لا يجوز لأحد أن يأخذ آخر {0#محطة|محطتين|# محطات|# محطة} لأي شركة.
+
+in: one/works-view.js
+en: It is old: build something new in its place.
+da: Den er gammel: Byg noget nyt på dens plads.
+ar: إنه قديم: ابنِ شيئًا جديدًا مكانه.
+
+in: one/works-view.js
+en: It will be old in {0}. Then anybody may replace it.
+da: Den bliver gammel i {0}. Så må alle erstatte den.
+ar: سيصبح قديمًا في {0}. وعندها يجوز لأي شركة استبداله.
+
+in: one/works-view.js
+en: It will not be old before the game ends.
+da: Den bliver ikke gammel, før spillet slutter.
+ar: لن يصبح قديمًا قبل نهاية اللعبة.
+
+in: one/works-view.js
+en: You are small, so you can replace it before it is old (a rule of the game).
+da: Du er lille, så du må erstatte den, før den er gammel (en regel i spillet).
+ar: شركتك صغيرة، لذلك تستطيع أن تستبدله قبل أن يصبح قديمًا (قاعدة من قواعد اللعبة).
+
+in: one/start-view.js
+en: role="group" aria-label="The 13 regions"
+da: role="group" aria-label="De 13 områder"
+ar: role="group" aria-label="المناطق الـ 13"
+
+in: one/start-view.js
+en: New
+da: Nyt
+ar: جديد
+
+in: one/start-view.js
+en: field
+da: mark
+ar: حقل
+
+in: one/end-mol.js
+en: you
+da: dig
+ar: أنت
+
+in: one/start-view.js
+en: fields
+da: marker
+ar: حقول
+
+in: one/start-view.js
+en: river
+da: å
+ar: نهر
+
+in: one/start-view.js
+en: sea
+da: hav
+ar: بحر
+
+in: one/sheets.js
+en: free
+da: ledig
+ar: خالٍ
+
+en: ammonia
+da: ammoniak
+ar: أمونيا
+
+in: one/race-words.js
+en: {0} and {1}
+da: {0} og {1}
+ar: {0} و{1}

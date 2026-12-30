@@ -1,0 +1,125 @@
+/* One Denmark, level 2: works, hydrogen store, goods and crowns in the sheets (o1-w-). Stands on the tokens and parts of game-one.css. Drawn by works-view.js and sheets.js. */
+:root{--w-power:#2fa3d8;--w-raw:#c4792a;--w-keep:#8c9a2f;--w-works:#7a86e6;--w-fee:#d4619a;--w-deep:#0a1c2b;--w-edge:rgb(255 255 255/.09)}
+
+/* ---------- pictures: a sheet of large works, one of goods and crowns, one of molecules in the same scale */
+.o1-kp.o1-w-pic{background-image:url(../img/game/one/workcards.webp);flex:none}
+.o1-w-good{display:block;flex:none;background:url(../img/game/one/goods.webp) no-repeat;filter:drop-shadow(0 3px 5px rgb(0 0 0/.35))}
+.o1-w-m{display:block;flex:none;background:url(../img/game/one/mol-big.webp) no-repeat}
+.o1-w-c{display:block;flex:none;border-radius:50%;background:radial-gradient(circle at 34% 28%,#d3dae0 0 6%,#98a5b0 24%,#5c6974 64%,#2a343d);margin:1px}
+
+/* ---------- the way through a works: what goes in, the reaction, what comes out */
+.o1-w-flow{display:grid;gap:7px;padding:9px 8px 11px;border-radius:16px;background:linear-gradient(#0d2a3e,var(--w-deep));box-shadow:inset 0 0 0 1px var(--w-edge)}
+.o1-w-flow>p{font-size:13px;line-height:1.3;color:#cfdde8;text-align:center;text-wrap:balance}
+.o1-w-eq{--si:14px;--ar:26px;display:grid;grid-template-columns:minmax(0,1fr) var(--si) minmax(0,1fr) var(--ar) minmax(0,1fr) var(--ar) minmax(0,1fr);direction:ltr;align-items:start}
+.o1-w-flow.two .o1-w-eq{grid-template-columns:minmax(0,1fr) var(--si) minmax(0,1fr) var(--ar) minmax(0,1fr) var(--si) minmax(0,1fr)}
+.o1-w-sp{display:grid;justify-items:center;gap:1px;text-align:center;line-height:1.15;min-width:0}
+.o1-w-sp>b{font-size:15px;font-weight:700;white-space:nowrap}.o1-w-sp>small{font-size:13px;line-height:1.15;color:var(--o1-soft)}.o1-w-sp>em{font-style:normal;font-size:13px;font-weight:700;line-height:1.25;color:var(--o1-gold);white-space:nowrap}
+.o1-w-ms{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;align-content:center;gap:1px 2px;min-height:40px;max-width:66px}.o1-w-ms[data-n="3"]{max-width:46px}
+.o1-w-si{display:grid;place-items:center;height:40px;font-size:17px;font-weight:700;color:var(--o1-soft)}.o1-w-si.ar{color:var(--o1-gold)}
+.o1-w-bolt{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:radial-gradient(circle at 36% 30%,#8fd8fb,var(--w-power) 48%,#12618a);color:#fff}.o1-w-bolt svg{stroke-width:2.2}
+/* hydrogen (or carbon monoxide) goes on into the second reaction: from the third place of the first line to the second place of the second line */
+.o1-w-link{--w:calc((100% - 54px)/4);direction:ltr;display:block;position:relative;height:15px;margin:-1px calc(1.5*var(--w) + 14px) -4px;color:var(--o1-gold)}
+.o1-w-link::before{content:"";position:absolute;inset:0 0 7px;border:solid rgb(255 207 90/.8);border-width:0 2px 2px 0;border-radius:0 0 5px 0}
+.o1-w-link svg{position:absolute;left:-6px;bottom:-1px}
+
+/* ---------- one bar: what a tonne or a MWh costs, against its price */
+.o1-w-cost{padding:10px 12px;border-radius:14px;background:var(--o1-card)}.o1-w-cost h3,.o1-w-when h3{font-size:15px;font-weight:650;line-height:1.25}
+.o1-w-bar{position:relative;margin-top:24px}.o1-w-bar>div{display:flex;gap:2px;height:22px}.o1-w-bar i{height:100%;border-radius:2px}.o1-w-bar i:last-child{border-start-end-radius:5px;border-end-end-radius:5px}
+.o1-w-bar>s{position:absolute;top:-5px;bottom:-5px;width:0;border-inline-start:2px dashed #fff}
+.o1-w-bar>span{position:absolute;top:-23px;inset-inline-start:var(--at);padding-inline-start:0;font-size:13px;line-height:1.2;white-space:nowrap}.o1-w-bar>span.end{transform:translateX(-100%)}.o1-w-bar>span b{font-weight:600}
+.o1-w-key{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:9px;font-size:13px;line-height:1.3}.o1-w-key li{display:flex;align-items:center;gap:6px;color:var(--o1-soft)}.o1-w-key b{color:var(--o1-text);font-weight:650}
+.o1-w-not{margin-top:6px;font-size:13px;line-height:1.3;color:var(--o1-soft)}
+.o1-w-key i,.o1-w-lg i{flex:none;width:11px;height:11px;border-radius:3px}
+i.raw{background:var(--w-raw)}i.power{background:var(--w-power)}i.keep{background:var(--w-keep)}i.fee{background:var(--w-fee)}i.works{background:var(--w-works)}
+i.own{background:#aab7c2}i.smoke{background:repeating-linear-gradient(135deg,#aab7c2 0 2px,#4d6172 2px 5px)}i.saved{background:var(--o1-good)}
+
+/* ---------- when it runs: six moments of the year */
+.o1-w-when{padding:10px 12px 11px;border-radius:14px;background:var(--o1-card)}
+.o1-w-when ol{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin-top:9px}.o1-w-when li{display:grid;justify-items:center;gap:3px;text-align:center}
+.o1-w-when li>i{display:flex;align-items:flex-end;width:24px;height:46px;border-radius:5px;background:rgb(255 255 255/.09);overflow:hidden}.o1-w-when u{display:block;width:100%;background:var(--o1-good);border-radius:4px 4px 0 0}
+.o1-w-when small{font-size:13px;line-height:1.15;color:var(--o1-soft);word-spacing:100vw;min-height:30px}.o1-w-when li>b{font-size:13px;font-weight:650;line-height:1.2;white-space:nowrap;color:var(--o1-soft)}.o1-w-when li.on>b{color:var(--o1-text)}
+.o1 .o1-w-when .o1-rule{margin-top:7px}
+
+/* ---------- recipes */
+.o1-w-h{font-size:15px;font-weight:650;margin-top:4px}.o1-w-rec{display:grid;gap:6px}.o1-w-rec button{display:grid;grid-template-columns:22px minmax(0,1fr) 46px 18px;align-items:center;gap:9px;width:100%;min-height:48px;padding:8px 10px 8px 12px;border-radius:12px;text-align:start}.o1 .o1-w-rec button{background:var(--o1-card)}.o1-w-rec button>svg:last-child{color:var(--o1-soft)}
+.o1-w-rec b{display:block;font-size:15px;line-height:1.2}.o1-w-rec small{display:block;font-size:13px;line-height:1.25;color:var(--o1-soft)}.o1-w-q{height:8px;border-radius:4px;background:rgb(255 255 255/.13);overflow:hidden}.o1-w-q u{display:block;height:100%;border-radius:4px;background:var(--o1-gold)}
+
+/* ---------- three sources of hydrogen: columns that can be chosen, one scale through all three */
+.o1-w-src{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 8px}.o1-w-src>h3{grid-column:1/-1;font-size:15px;font-weight:650;margin-bottom:7px}
+.o1 button.o1-w-pick{grid-row:2;border-radius:14px;background:var(--o1-card);box-shadow:inset 0 0 0 1px var(--w-edge);transition:background-color var(--o1-fast)}
+.o1 button.o1-w-pick[aria-pressed=true]{background:var(--o1-card2);box-shadow:inset 0 0 0 2.5px var(--o1-gold)}.o1 button.o1-w-pick[aria-disabled=true]{opacity:1;background:rgb(255 255 255/.035)}
+.o1-w-g{grid-row:2;grid-column:1/-1;position:relative;z-index:1;pointer-events:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 8px;padding:9px 0 10px}
+.o1-w-g .hd{display:grid;justify-items:center;align-content:start;gap:1px;text-align:center}.o1-w-g .hd>b{font-size:13.5px;line-height:1.15;white-space:nowrap;letter-spacing:-.012em}.o1-w-g .hd small{font-size:13px;line-height:1.15;font-weight:600;white-space:nowrap}.o1-w-g .hd svg{color:var(--o1-gold);margin:3px 0 0}.o1-w-g .hd .o1-w-ms{min-height:24px;max-width:none;flex-wrap:nowrap;gap:1px}.o1-w-g .hd.no .o1-w-ms,.o1-w-g .hd.no svg{opacity:.4}.o1-w-g .hd.no{color:var(--o1-soft)}
+.o1-w-g .ch{grid-column:1/-1;position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:8px;height:80px;margin-top:18px;border-bottom:1px solid rgb(255 255 255/.28)}
+.o1-w-g .ch>div{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:2px;height:100%;min-width:0}.o1-w-g .ch>div>i{width:24px;flex:none;border-radius:1px}.o1-w-g .ch>div>b+i{border-radius:4px 4px 1px 1px}.o1-w-g .ch>div>b{position:relative;z-index:1;padding:0 3px;border-radius:5px;background:rgb(18 45 68/.7);font-size:15px;font-weight:700;line-height:1.15}.o1-w-g .ch>div.still i{opacity:.45}.o1-w-g .ch>div.cut{position:relative}.o1-w-g .ch>div.cut::after{content:"";position:absolute;top:9px;width:34px;height:4px;rotate:-14deg;background:#1c4566}
+.o1-w-g .ch>div.no>span{position:relative;z-index:1;padding:0 3px;border-radius:5px;background:rgb(13 36 54/.8)}.o1-w-g .ch>div.no{justify-content:center;gap:4px;padding:0 6px;text-align:center;font-size:13px;line-height:1.25;color:var(--o1-soft)}
+.o1-w-g .ch>s{position:absolute;inset-inline:0;height:0;border-top:1.5px dashed #fff;opacity:.85}.o1-w-g .ch>s.low{border-top-color:#ffb199}
+.o1-w-g .ch>em{position:absolute;width:calc((100% - 16px)/3);margin-bottom:3px;text-align:center;font-style:normal;font-size:13px;line-height:1.2;font-weight:600;white-space:nowrap}.o1-w-g .ch>em span{display:inline-block;padding:0 2px;border-radius:5px;background:rgb(18 45 68/.86);letter-spacing:-.03em}.o1-w-g .ch>em.low{color:#ffc9b8}
+.o1-w-g .air{display:grid;gap:3px;padding:8px 10px 0;text-align:center}.o1-w-g .air>span{display:flex;gap:2px;height:8px;border-radius:3px;overflow:hidden}.o1-w-g .air b{font-size:13px;line-height:1.2;font-weight:600}
+.o1-w-g .pr{text-align:center;padding-top:4px;white-space:nowrap}.o1-w-g .pr b{font-size:17px;line-height:1.2}.o1-w-g .pr small{font-size:13px;color:var(--o1-soft)}
+.o1-w-lg{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:3px 12px;margin-top:7px!important;font-size:13px;line-height:1.3;color:var(--o1-soft)}.o1-w-lg+.o1-w-lg{margin-top:2px!important}.o1-w-lg .k{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+
+/* ---------- the hydrogen store: there and back */
+.o1-w-trip{padding:10px 12px 11px;border-radius:16px;background:linear-gradient(#0d2a3e,var(--w-deep));box-shadow:inset 0 0 0 1px var(--w-edge)}.o1-w-trip>p{font-size:13px;line-height:1.35;color:#cfdde8;text-align:center;text-wrap:balance}
+.o1-w-tr3{display:grid;grid-template-columns:1fr 1fr 1fr;max-width:440px;margin:9px auto 0;line-height:1.15;direction:ltr}.o1-w-tr3>div:nth-child(2){text-align:center}.o1-w-tr3>div:nth-child(3){text-align:right}.o1-w-tr3 b{display:block;font-size:17px}.o1-w-tr3 small{font-size:13px;color:var(--o1-soft)}
+.o1-w-trip>svg{display:block;width:100%;max-width:440px;height:auto;margin:5px auto 0}.o1-w-eq2{display:grid;grid-template-columns:1fr 1fr;max-width:440px;margin-inline:auto;direction:ltr}.o1-w-eq2>div{display:flex;align-items:center;justify-content:center;gap:5px}.o1-w-eq2 .o1-w-ms{min-height:26px;flex-wrap:nowrap;max-width:none;gap:1px}.o1-w-eq2 .o1-w-si{height:26px}
+
+/* ---------- the yard in the sheet of a region */
+.o1-w-yard{display:grid;gap:7px}.o1-w-yard>h3{display:flex;align-items:center;gap:7px;font-size:15px;font-weight:650}.o1-w-yard>h3>svg{color:var(--o1-gold)}.o1-w-yard>h3>small{margin-inline-start:auto;font-size:13px;font-weight:500;color:var(--o1-soft)}
+.o1-card.o1-w-own{grid-template-columns:84px minmax(0,1fr) auto}.o1-card.o1-w-own>.o1-pic,.o1-card.o1-w-kind>.o1-pic{width:84px;height:70px;grid-row:1/4}.o1-card.o1-w-own>.o1-val{grid-row:1/4;color:var(--o1-soft)}.o1-card.o1-w-own>b{display:flex;align-items:center;gap:7px}
+.o1-w-offers{display:flex;gap:8px;overflow-x:auto;margin-inline:-16px;padding:1px 16px 3px;scrollbar-width:none;scroll-snap-type:x proximity;scroll-padding-inline:16px}.o1-w-offers::-webkit-scrollbar{display:none}
+.o1-w-offer{flex:0 0 252px;scroll-snap-align:start;display:grid;grid-template-columns:78px minmax(0,1fr);grid-template-rows:auto 1fr auto;gap:1px 9px;align-items:start;min-height:80px;padding:7px 11px 7px 7px;border-radius:var(--o1-r);transition:transform var(--o1-fast)}.o1 button.o1-w-offer{background:var(--o1-card);box-shadow:inset 0 0 0 1px rgb(255 255 255/.06)}.o1-w-offer:active{transform:scale(.965)}.o1-w-offer:only-child{flex:1 1 auto}.o1-w-offer>.o1-kp{grid-row:1/4;align-self:center}
+.o1-w-offer>b{font-size:15px;line-height:1.2}.o1-w-offer>small{font-size:13px;line-height:1.25;color:var(--o1-soft)}.o1-w-offer>span:last-child{display:flex;align-items:center;gap:4px;font-weight:700;font-size:15px;line-height:1.25}.o1-w-offer>span:last-child svg{color:var(--o1-gold)}
+
+/* ---------- the works in the build sheet */
+.o1-w-shop{margin:20px 0 8px}.o1-w-shop h3{font-size:17px;font-weight:700}.o1-w-shop p{font-size:13px;line-height:1.3;color:var(--o1-soft);margin-top:1px}.o1-card.o1-w-kind{grid-template-columns:84px minmax(0,1fr) auto;padding-block:7px}.o1-card.o1-w-kind>small{grid-column:2}.o1-card.o1-w-kind>small+small{color:#dbe7f0}.o1-card.o1-w-kind>.o1-val{grid-row:1/4}.o1-w-kind.soon{background:rgb(255 255 255/.04)}.o1-w-kind.soon .o1-pic{filter:grayscale(.75) brightness(.72)}.o1-card.o1-w-kind.soon>small.o1-gold{color:var(--o1-gold)}
+
+/* a button that cannot be pressed says why, so its words stay easy to read */
+.o1 button.o1-w-no:disabled{opacity:1;background:var(--o1-card2);color:#d6e4ef;line-height:1.2}
+
+/* ---------- what is real: a closed part with the true story and its pages */
+.o1-w-real{border-radius:14px;background:rgb(255 255 255/.045)}.o1-w-real>summary{gap:9px;padding-inline:12px 16px;border-radius:14px;font-size:15px;font-weight:650;color:var(--o1-text)}.o1-w-real>summary>svg{flex:none;color:var(--o1-gold)}
+.o1-w-real>div{display:grid;gap:9px;padding:0 12px 12px}.o1-w-real p{font-size:15px;line-height:1.4;color:#d6e4ef}.o1-w-real ul{display:flex;flex-wrap:wrap;gap:8px}.o1-w-real ul+p{margin-top:5px}
+.o1-w-real a{display:flex;align-items:center;min-height:44px;padding:7px 13px;border-radius:12px;background:rgb(255 255 255/.07);font-size:15px;font-weight:600;line-height:1.2;text-underline-offset:.2em}.o1-w-gd>.o1-w-real{margin-top:10px}
+
+/* ---------- goods: need, price, makers, patents */
+.o1-w-gs{display:grid;gap:12px}.o1-w-gd{padding:11px 12px 12px;border-radius:16px;background:var(--o1-card)}.o1-w-gd>header{display:flex;align-items:center;gap:11px}.o1-w-gd h3{font-size:17px;line-height:1.15;font-weight:700}.o1-w-gd header small{display:block;font-size:13px;line-height:1.25;color:var(--o1-soft)}.o1-w-gd.soon{background:rgb(255 255 255/.04)}.o1-w-gd.soon .o1-w-good{filter:grayscale(.8) brightness(.75)}
+.o1-w-need{margin:10px 0 8px}.o1-w-gd>p{font-size:15px;line-height:1.35}
+.o1-w-wp{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-top:9px}.o1-w-wp>div>b{display:block;font-size:20px;line-height:1.15;font-weight:750}.o1-w-wp>div>b~b{margin-top:5px}.o1-w-wp small{display:block;font-size:13px;line-height:1.2;color:var(--o1-soft)}
+.o1-w-sp-l{width:150px;flex:none}.o1-w-sp-l svg{width:150px;height:52px}.o1-w-sp-l figcaption{display:flex;justify-content:space-between;font-size:13px;line-height:1.2;color:var(--o1-soft);direction:ltr}
+.o1-w-gd h4{margin:12px 0 5px;font-size:13px;font-weight:600;color:var(--o1-soft)}
+.o1-w-mk{position:relative;display:grid;gap:2px}.o1-w-mk button,.o1-w-wl{display:grid;grid-template-columns:18px 114px minmax(0,1fr) 64px;align-items:center;gap:8px;width:100%;min-height:44px;padding:3px 0;border-radius:10px}.o1-w-mk .nm b{display:block;font-size:14px;line-height:1.2;font-weight:600;white-space:nowrap}.o1-w-mk .nm small,.o1-w-mk .st small{font-size:13px;line-height:1.15;color:var(--o1-soft)}.o1-w-mk .me .nm b{color:#ffb28f}
+.o1-w-mk .ba{position:relative;height:16px;border-radius:4px;background:rgb(255 255 255/.06)}.o1-w-mk .ba i{display:block;height:100%;border-radius:0 4px 4px 0}.o1-w-mk .ba::after{content:"";position:absolute;top:-15px;bottom:-15px;inset-inline-start:var(--at);border-inline-start:1.5px dashed rgb(255 255 255/.8)}.o1-w-mk .v{text-align:end;font-size:15px;white-space:nowrap}.o1-w-mk .st{grid-column:3/-1}.o1-w-mk .st small{color:var(--o1-bad)}
+.o1-w-gd>p.o1-w-wl{min-height:0;margin:2px 0 -1px;padding:0;font-size:13px;line-height:1.2}.o1-w-wl span{grid-column:3;position:relative;height:16px}.o1-w-wl small{position:absolute;inset-inline-end:calc(100% - var(--at) - 9px);bottom:1px;font-size:13px;font-weight:600;white-space:nowrap;color:#fff}
+.o1-w-ab{display:flex;align-items:center;justify-content:flex-end;gap:6px;margin:-4px 0 7px!important;font-size:13px!important;color:var(--o1-soft)}.o1-w-ab i{width:12px;height:12px;border-radius:3px;background:repeating-linear-gradient(135deg,rgb(255 255 255/.24) 0 2px,rgb(255 255 255/.06) 2px 5px)}
+.o1-w-pt{display:grid;gap:9px;margin:10px 0 0}.o1-w-pt li{display:flex;align-items:center;gap:10px}.o1-w-pt b{display:block;font-size:15px;line-height:1.2}.o1-w-pt small{font-size:13px;color:var(--o1-soft)}.o1-w-pt+p{margin-top:9px}
+
+/* ---------- goals: three crowns, four companies on one scale each */
+.o1-w-goals{display:grid;gap:8px;margin-top:10px}.o1-w-goal{display:grid;grid-template-columns:68px minmax(0,1fr);gap:4px 12px;padding:10px 12px;border-radius:16px;background:var(--o1-card);box-shadow:inset 0 0 0 1px rgb(255 255 255/.06)}.o1-w-goal.on{background:var(--o1-card2);box-shadow:inset 0 0 0 2px var(--o1-gold)}
+.o1-w-goal>div>b{display:block;font-size:17px;line-height:1.2}.o1-w-goal>div{align-self:center}.o1-w-goal>div>small{display:block;font-size:13px;line-height:1.3;color:var(--o1-soft)}
+.o1-w-goal>ol{grid-column:1/-1;display:grid;gap:4px;margin-top:3px}.o1-w-goal ol li{display:grid;grid-template-columns:16px minmax(0,1fr) 44px;align-items:center;gap:9px;font-size:13px;line-height:1.2}.o1-w-goal ol i{display:block;height:10px;border-radius:3px;background:rgb(255 255 255/.07)}.o1-w-goal ol u{display:block;height:100%;min-width:2px;border-radius:0 4px 4px 0}.o1-w-goal ol b{font-size:15px;text-align:end}.o1-w-goal ol li.out{grid-template-columns:16px minmax(0,1fr) auto 44px}.o1-w-goal ol li.out>small{font-size:13px;order:3;grid-column:3;grid-row:1;color:var(--o1-soft)}.o1-w-goal ol li.out>b{grid-column:4}.o1-w-goal ol li.out u{opacity:.45}
+.o1-w-goal>p{grid-column:1/-1;font-size:13px;line-height:1.35}.o1-w-goal>.o1-mini{display:flex;align-items:center;gap:6px;color:var(--o1-soft)}
+.o1-w-air{margin-top:8px}.o1-w-air .o1-w-lb{padding:0;background:none}.o1-w-air>div{display:flex;gap:2px;height:14px;margin-top:6px}.o1-w-air>div i{border-radius:2px}
+/* large text: the columns keep their width, so the names and the molecules in them stay a little smaller */
+.o1-big .o1-w-g .hd>b{font-size:12px}.o1-big .o1-w-g .hd .o1-w-ms{zoom:.92}.o1-big .o1-w-g .ch>em{font-size:12px}
+.o1-w .o1-note.two{flex-wrap:wrap;row-gap:1px}.o1-w .o1-note.two>span{flex:1 1 70%}.o1-w .o1-note.two>small{flex:1 0 100%;padding-inline-start:30px;font-size:13px;line-height:1.3;color:#d9e4ed}
+/* from right to left the sign for "go on" points the other way */
+[dir=rtl] .o1-w-rec button>svg:last-child,[dir=rtl] .o1-w-own>svg:last-child{scale:-1 1}
+.o1-w-gd>p+p{margin-top:5px}
+.o1-w-then{margin-top:6px}
+
+/* ---------- a sheet that opens shows the way of the molecules once: from left to right, then the columns grow */
+@media (prefers-reduced-motion:no-preference){
+.o1-w.new .o1-w-eq>*{animation:o1-w-come .32s cubic-bezier(.2,.8,.3,1) both;animation-delay:calc(.12s + var(--n,0)*.06s)}
+.o1-w.new .o1-w-eq>:nth-child(2){--n:1}.o1-w.new .o1-w-eq>:nth-child(3){--n:2}.o1-w.new .o1-w-eq>:nth-child(4){--n:3}.o1-w.new .o1-w-eq>:nth-child(5){--n:4}.o1-w.new .o1-w-eq>:nth-child(6){--n:5}.o1-w.new .o1-w-eq>:nth-child(7){--n:6}
+.o1-w.new .o1-w-link{animation:o1-w-come .3s .45s both}.o1-w.new .o1-w-link~.o1-w-eq>*{animation-delay:calc(.55s + var(--n,0)*.05s)}
+.o1-w.new .o1-w-g .ch>div:not(.no){animation:o1-w-up .5s cubic-bezier(.2,.8,.3,1) .3s both}
+.o1-w.new .o1-w-when li i u{transform-origin:50% 100%;animation:o1-w-grow .4s cubic-bezier(.2,.8,.3,1) .3s both}
+.o1-w.new .o1-w-bar>div{animation:o1-w-along .5s cubic-bezier(.2,.8,.3,1) .3s both}.o1-w.new .o1-w-trip>svg{animation:o1-w-along .8s cubic-bezier(.3,.7,.3,1) .15s both}
+}
+@keyframes o1-w-come{from{opacity:0;translate:-9px 0}}@keyframes o1-w-grow{from{transform:scaleY(0)}}
+@keyframes o1-w-up{from{clip-path:inset(100% -20px 0 -20px)}to{clip-path:inset(-26px -20px 0 -20px)}}@keyframes o1-w-along{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 -2px 0 -2px)}}
+/* the narrowest phones: names and molecules stand a little closer */
+@media (max-width:375px){.o1-w-g .hd>b{font-size:13px;letter-spacing:-.035em}.o1-w-g .ch>em span{padding:0 1px;letter-spacing:-.045em}.o1-w-flow .o1-w-ms{zoom:.92}.o1-w-flow .o1-w-eq{--si:12px;--ar:24px}}
+/* the pictures of works and molecules are fetched as soon as level 2 runs, so that the first sheet does not wait for them */
+#o1[data-level="2"]::after{content:"";position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;background:url(../img/game/one/workcards.webp),url(../img/game/one/mol-big.webp)}

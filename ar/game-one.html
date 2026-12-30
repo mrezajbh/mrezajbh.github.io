@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0d2234">
 <title>دنمارك واحدة: لعبة استراتيجية عن الكهرباء والمنازل والمناخ · Mohammadreza Jahanbakhsh</title>
-<meta name="description" content="لعبة استراتيجية مجانية: أربع شركات طاقة تتقاسم دنمارك واحدة من 1850 إلى 2050. ابنِ المحطات والخطوط، واكسب المنازل، وصوّت على القوانين، واجتز أصعب أسبوع، ولا تدع رصيد CO2 المشترك ينفد.">
+<meta name="description" content="لعبة استراتيجية مجانية: أربع شركات طاقة تتقاسم دنمارك واحدة من 1850 إلى 2050. ابنِ المحطات، واكسب المنازل، وصوّت على القوانين، ولا تدع رصيد CO2 المشترك ينفد. وفي المستوى 2 تحدّد سبعة تفاعلات كيميائية من يفوز.">
 <link rel="canonical" href="https://mrezajbh.dk/ar/game-one.html">
 <meta property="og:url" content="https://mrezajbh.dk/ar/game-one.html">
 <link rel="alternate" hreflang="en" href="https://mrezajbh.dk/game-one.html">
@@ -14,7 +14,7 @@
 <link rel="alternate" hreflang="x-default" href="https://mrezajbh.dk/game-one.html">
 <meta property="og:site_name" content="Mohammadreza Jahanbakhsh">
 <meta property="og:title" content="دنمارك واحدة: لعبة استراتيجية عن الكهرباء والمنازل والمناخ · Mohammadreza Jahanbakhsh">
-<meta property="og:description" content="لعبة استراتيجية مجانية: أربع شركات طاقة تتقاسم دنمارك واحدة من 1850 إلى 2050. ابنِ المحطات والخطوط، واكسب المنازل، وصوّت على القوانين، واجتز أصعب أسبوع، ولا تدع رصيد CO2 المشترك ينفد.">
+<meta property="og:description" content="لعبة استراتيجية مجانية: أربع شركات طاقة تتقاسم دنمارك واحدة من 1850 إلى 2050. ابنِ المحطات، واكسب المنازل، وصوّت على القوانين، ولا تدع رصيد CO2 المشترك ينفد. وفي المستوى 2 تحدّد سبعة تفاعلات كيميائية من يفوز.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ar">
 <meta property="og:image" content="https://mrezajbh.dk/assets/img/og/game-one.jpg">
@@ -34,6 +34,10 @@
 <link rel="preload" href="../assets/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/game-one.css">
 <link rel="stylesheet" href="assets/css/game-one-scenes.css">
+<link rel="stylesheet" href="assets/css/game-one-mol.css">
+<link rel="stylesheet" href="assets/css/game-one-works.css">
+<link rel="stylesheet" href="assets/css/game-one-lab.css">
+<link rel="stylesheet" href="assets/css/game-one-frame2.css">
 <link rel="stylesheet" href="assets/css/ar.css">
 <script src="assets/js/rtl.js"></script>
 <link rel="modulepreload" href="assets/js/game/one/rules.js">
@@ -56,6 +60,13 @@
 <link rel="modulepreload" href="assets/js/game/one/week-view.js">
 <link rel="modulepreload" href="assets/js/game/one/end-view.js">
 <link rel="modulepreload" href="assets/js/game/one/charts.js">
+<link rel="modulepreload" href="assets/js/game/one/start-view.js">
+<link rel="modulepreload" href="assets/js/game/one/mol.js">
+<link rel="modulepreload" href="../assets/js/game/one/mol-start.js">
+<link rel="modulepreload" href="assets/js/game/one/race.js">
+<link rel="modulepreload" href="assets/js/game/one/react-data.js">
+<link rel="modulepreload" href="assets/js/game/one/claim-data.js">
+<link rel="modulepreload" href="assets/js/game/one/cards-mol.js">
 <link rel="modulepreload" href="assets/js/game/one/board.js">
 <link rel="modulepreload" href="assets/js/game/data.js">
 <link rel="modulepreload" href="assets/js/game/engine.js">
@@ -66,7 +77,7 @@
  "@id": "https://mrezajbh.dk/ar/game-one.html",
  "url": "https://mrezajbh.dk/ar/game-one.html",
  "name": "دنمارك واحدة",
- "description": "لعبة استراتيجية مجانية: أربع شركات طاقة تتقاسم دنمارك واحدة من 1850 إلى 2050. ابنِ المحطات والخطوط، واكسب المنازل، وصوّت على القوانين، واجتز أصعب أسبوع، ولا تدع رصيد CO2 المشترك ينفد.",
+ "description": "لعبة استراتيجية مجانية: أربع شركات طاقة تتقاسم دنمارك واحدة من 1850 إلى 2050. ابنِ المحطات، واكسب المنازل، وصوّت على القوانين، ولا تدع رصيد CO2 المشترك ينفد. وفي المستوى 2 تحدّد سبعة تفاعلات كيميائية من يفوز.",
  "isPartOf": {
   "@type": "WebSite",
   "@id": "https://mrezajbh.dk/#website",
@@ -106,7 +117,7 @@
  "@id": "https://mrezajbh.dk/ar/game-one.html#game",
  "name": "دنمارك واحدة",
  "url": "https://mrezajbh.dk/ar/game-one.html",
- "description": "لعبة استراتيجية مجانية: أربع شركات طاقة تتقاسم دنمارك واحدة من 1850 إلى 2050. ابنِ المحطات والخطوط، واكسب المنازل، وصوّت على القوانين، واجتز أصعب أسبوع، ولا تدع رصيد CO2 المشترك ينفد.",
+ "description": "لعبة استراتيجية مجانية: أربع شركات طاقة تتقاسم دنمارك واحدة من 1850 إلى 2050. ابنِ المحطات، واكسب المنازل، وصوّت على القوانين، ولا تدع رصيد CO2 المشترك ينفد. وفي المستوى 2 تحدّد سبعة تفاعلات كيميائية من يفوز.",
  "inLanguage": "ar",
  "genre": "استراتيجية",
  "playMode": "https://schema.org/SinglePlayer",

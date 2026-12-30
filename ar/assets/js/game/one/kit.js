@@ -42,8 +42,24 @@ const D={
   leaf:'<path d="M4 13.500C4 7 9.300 3.500 20 4c.5 10.700-3 16-9.500 16C6.500 20 4 17.500 4 13.500zM3 21.500C6 15 10 11.500 14.500 9.500"/>',
   bill:'<path d="M5 3.500h14v17l-2.300-1.500-2.300 1.500-2.400-1.500-2.400 1.500L7.300 19 5 20.500zM8.500 8h7M8.500 11.500h7M8.500 15h4"/>',
   sun1:'<circle cx="12" cy="12" r="4"/><path d="M12 2.500v2.500M12 19v2.500M2.500 12H5M19 12h2.500M5.300 5.300 7 7M17 17l1.700 1.700M18.700 5.300 17 7M7 17l-1.700 1.700"/>',
-  wind1:'<path d="M3 9h11a3 3 0 1 0-2.800-4M3 13h15.500a3 3 0 1 1-2.800 4M3 17h7a2.300 2.300 0 1 1-2.200 3"/>'};
+  wind1:'<path d="M3 9h11a3 3 0 1 0-2.800-4M3 13h15.500a3 3 0 1 1-2.800 4M3 17h7a2.300 2.300 0 1 1-2.200 3"/>',
+  // level 2: the laboratory, the goods, the seal of a patent, and the five works
+  back:'<path d="M14.800 5.200 8 12l6.800 6.800"/>',
+  flask:'<path d="M9.300 2.800h5.400M10.300 2.800v6.500L4.600 18.600a1.800 1.800 0 0 0 1.500 2.700h11.800a1.800 1.800 0 0 0 1.500-2.700L13.700 9.300V2.800M7.400 14.400h9.200"/><circle cx="10.400" cy="17.700" r=".8"/><circle cx="14" cy="17" r=".5"/>',
+  wheat:'<path d="M12 21.700V9.200M12 9.200c-2-1.400-2.400-3.600 0-7 2.400 3.400 2 5.600 0 7zM12 13.800c-2.800.2-4.700-1.200-5.200-4.100 2.900-.1 4.900 1.200 5.200 4.100zM12 13.800c2.800.2 4.700-1.200 5.200-4.100-2.900-.1-4.900 1.200-5.200 4.100zM12 18.600c-2.800.2-4.700-1.200-5.200-4.100 2.900-.1 4.900 1.200 5.200 4.100zM12 18.600c2.800.2 4.700-1.200 5.200-4.100-2.900-.1-4.900 1.200-5.200 4.100z"/>',
+  drop:'<path d="M12 2.700c3.700 4.600 6 7.700 6 11.200a6 6 0 0 1-12 0c0-3.500 2.300-6.600 6-11.200z"/><path d="M12 19.900v-4.700M12 16.700c.3-2.200 1.400-3.500 3.400-4M12 15.200c-.3-1.600-1.200-2.600-2.700-3"/>',
+  book:'<path d="M7 2.800h11.300a1 1 0 0 1 1 1v17.400H7a2.300 2.300 0 0 1-2.300-2.300V5.100A2.300 2.300 0 0 1 7 2.800zM4.700 18.900A2.300 2.300 0 0 1 7 16.600h12.300"/><path d="M10.700 5.900h2.900M11.200 5.900v2.200l-1.900 3.200a.8.800 0 0 0 .7 1.200h4.300a.8.800 0 0 0 .7-1.200l-1.900-3.200V5.900"/>',
+  seal:'<circle cx="12" cy="9.200" r="6.500"/><path d="M8.200 14.700 6.600 21.500l3.300-1.600 2.100 1.900 2.100-1.900 3.300 1.600-1.600-6.800M8.900 8h6l-1.900-1.800M15.100 10.500h-6l1.900 1.800"/>',
+  ar:'<path d="M2.500 20.500h19M3.500 20.500V11l4.700-3.300L13 11v9.500M13 13.500h7.500v7M15.300 13.500V4.200h2.900v9.300"/><path d="M8.800 11.200 6.700 14.600h3l-2.100 3.400"/>',
+  am:'<path d="M2.500 20.500h19M7 20.500V5.300a2.300 2.300 0 0 1 4.600 0v15.200M7 9h4.600M7 13h4.600M7 17h4.600M11.600 6.800h4.200a2.200 2.200 0 0 1 2.200 2.200v3.300"/><path d="M14.900 20.500v-5.300a3.100 2.900 0 0 1 6.200 0v5.300"/>',
+  hy:'<rect x="2.800" y="12" width="18.400" height="5.600" rx="2.800"/><rect x="5.300" y="5" width="13.400" height="5.600" rx="2.800"/><path d="M6.500 17.600v2.900M17.500 17.600v2.900M3.500 20.500h17M8.300 5v5.600M6.300 12v5.600"/>',
+  me:'<path d="M2.500 20.500h19M4.300 20.500V5.600a1.900 1.900 0 0 1 3.800 0v14.900M8.100 8.500h2.800M10.900 20.500V9.700a1.700 1.700 0 0 1 3.400 0v10.800M4.300 11h3.800M4.300 15h3.800"/><path d="M16.300 20.500v-6.700c0-.9 1.100-1.500 2.500-1.500s2.500.6 2.500 1.500v6.700M16.300 16.200h5"/>',
+  pl:'<rect x="2.500" y="7.500" width="19" height="9" rx="3"/><path d="M5.300 12c1.700-2.900 3.300 2.900 5 0s3.300 2.900 5 0 2.300-1.800 3.400-.4M7 4.500v3M12 4.500v3M17 4.500v3M7 16.500v3M12 16.500v3M17 16.500v3"/>'};
 export const ic=(name,size=22,cls="")=>D[name]?`<svg class="o1-ic ${cls}" viewBox="0 0 24 24" width="${size}" height="${size}" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${$D(D[name])}</svg>`:old(name==="hm"?"homes":name,size);   // "hm": the houses; the word itself is a label with a translation
+
+// level 2: the pictures of goods, crowns, seal and lab book (goods.avif, order as in GOODS of works-pics.js), w px wide
+const GOOD=["bread","fuel","power","energy","tech","goods","patent","book"];
+export const good=(k,w=30,cls="")=>{const i=GOOD.indexOf(k);return`<span class="o1-gd ${cls}" style="--w:${w}px;--x:${i%4};--y:${i>>2}" aria-hidden="true"></span>`};
 
 // ---------- small helpers
 export const el=html=>{const t=document.createElement("template");t.innerHTML=$D(html.trim());return t.content.firstElementChild};
@@ -82,4 +98,4 @@ addEventListener("keydown",e=>{if(e.key==="Escape"&&now&&!now.lock){e.preventDef
 function drag(e){const hd=e.querySelector(".o1-sh");let y0=null,d=0;hd.addEventListener("pointerdown",v=>{if(v.target.closest("button"))return;y0=v.clientY;d=0;hd.setPointerCapture(v.pointerId);e.style.transition="none"});
   hd.addEventListener("pointermove",v=>{if(y0===null)return;d=Math.max(0,v.clientY-y0);e.style.transform=`translateY(${d}px)`});
   const up=()=>{if(y0===null)return;y0=null;e.style.transition="";e.style.transform="";if(d>70)sheet.close()};hd.addEventListener("pointerup",up);hd.addEventListener("pointercancel",up)}
-/* made by a program from /assets/js/game/one/kit.js, sha256 45a58d4c00dc3925 */
+/* made by a program from /assets/js/game/one/kit.js, sha256 1558e4b9df8e9e76 */

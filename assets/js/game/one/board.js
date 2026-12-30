@@ -1,10 +1,11 @@
 // One Denmark: the moving board (WebGL2, no library). It is a picture of the state and never changes it.
 // Four draw calls for a picture (a fifth one for snow that falls): 1 land and sea with the colours of the companies, 2 the lines, 3 rings of homes and bases, 4 all pieces, towns, rotors, smoke and signs (one sorted batch).
+// Level 2 (a game with S.mol) adds works, fields and ships with green fuel from an atlas of its own, fetched only then; they lie in the same batch, so there are no more draw calls.
 // What it shares with the plain drawing (places, camera, fingers, buttons, effects) stands in flat.js. Without WebGL2 flat.js takes over.
 import * as R from "./rules.js";
 import {W,H,REGION,INSET} from "./map.js";
 import {WHO,FREE} from "./kit.js";
-import {board as flat,frame,seating,beside,leader,flows,curve,along,townAge,townSize,FL,UP,RING,BASE} from "./flat.js";
+import {board as flat,frame,seating,beside,leader,flows,curve,along,townAge,townSize,isWork,look,running,source,harvest,ports,yards,FL,UP,RING,BASE} from "./flat.js";
 
 const NR=R.NR,up=import.meta.url.replace(/\/(?:(?:da|ar)\/)?assets\/js\/game\/one\/[^/]*$/,"/"),DIR=up+"assets/img/game/one/",STYLES=["you","engineer","treasurer","forester"];
 const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255),clamp=(x,a,b)=>Math.max(a,Math.min(b,x)),ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
@@ -16,6 +17,8 @@ precision highp float;uniform vec4 uCam;uniform vec2 uSize;uniform float uT;vec4
 `,F=`#version 300 es
 precision highp float;uniform vec4 uCam;uniform float uT,uNight,uCold,uPx;uniform vec3 uCol[5];out vec4 o;
 `;
+// how a works runs just now, 0 to 1. h: part of the year that it ran (2: a store of hydrogen, it also works in the hardest week); the wind of level 2 swells and falls in 20 seconds, and works that need cheap power wake with it, from west to east (ph)
+const DUTY="uniform float uRun;float duty(float h,float ph){if(h>1.5)return 1.;float c=fract(uT*.05-ph);c=min(c,1.-c);return uRun*(h>.98?1.:h<.02?0.:1.-smoothstep(h*.5-.025,h*.5+.025,c));}\n";
 const LAND=[V+`out vec2 vP,vS;void main(){vec2 q=vec2(gl_VertexID==1?3.:-1.,gl_VertexID==2?3.:-1.);gl_Position=vec4(q,0.,1.);vec2 s=vec2(q.x*.5+.5,.5-q.y*.5);vS=s;vP=(s*uSize-uCam.xy)/uCam.z;}`,F+`
 in vec2 vP,vS;uniform sampler2D tLand,tWinter,tLights,tId,tEdge,tNoise;uniform vec3 uSea;uniform vec2 uMask;uniform vec4 uK[14],uF[14],uM[14];uniform float uAge,uDim;uniform vec2 uRim;uniform vec4 uBox;
 // the patterns: 1 you plain, 2 engineer slanted lines, 3 treasurer square dots, 4 forester level lines
@@ -61,9 +64,9 @@ in vec4 vA,vC,vX;uniform vec2 uW;uniform float uAa;void main(){float x=abs(vA.w)
   if(vX.x!=0.&&vC.w<1.5){float f=mod(vX.x*u-uT*150.+vX.z*430.,430.),h=430.-f,t=exp(-h/30.)*step(0.,h)+exp(-f/7.);float g=t*exp(-x*x/(k*k*2.6)),w=t*exp(-x*x/(k*k*.8+.3));c+=vec3(1.,.86,.52)*g*.85+vec3(1.)*w*.6;a=max(a,min(1.,w));}
   o=vec4(c,a)*al;}`];
 // bases and rings: p place, s radius and kind (0 base, 1 ring of homes, 2 building site, 4 base of what is looked at), c colour, h shares added up, x: progress, me, gray, region, t: birth, death
-const DISC=[V+`in vec2 q;in vec2 p,s;in vec4 c,h,x;in vec2 t;uniform vec2 uGrow;out vec2 vQ;out vec2 vS;out vec4 vC,vH,vX;out float vAl;void main(){float g=s.y==1.?uGrow.y:uGrow.x,b=clamp((uT-t.x)/.55,0.,1.),e1=b-1.,z=b<1.?1.+(2.2*e1+1.2)*e1*e1:1.;vAl=b<1.?min(1.,b*3.):1.;if(t.y>0.){float d=clamp((uT-t.y)/.45,0.,1.);vAl*=1.-d;z*=1.-.4*d;}
+const DISC=[V+DUTY+`in vec2 q;in vec2 p,s;in vec4 c,h,x;in vec2 t;uniform vec2 uGrow;out vec2 vQ;out vec2 vS;out vec4 vC,vH,vX;out float vAl,vOn;void main(){vOn=s.y<.5&&x.y>-.5?duty(x.y,x.x):-1.;float g=s.y==1.?uGrow.y:uGrow.x,b=clamp((uT-t.x)/.55,0.,1.),e1=b-1.,z=b<1.?1.+(2.2*e1+1.2)*e1*e1:1.;vAl=b<1.?min(1.,b*3.):1.;if(t.y>0.){float d=clamp((uT-t.y)/.45,0.,1.);vAl*=1.-d;z*=1.-.4*d;}
   vec2 e=(q*2.-1.)*(s.x*1.36+14.);vQ=e;vS=s;vC=c;vH=h;vX=x;gl_Position=put(uCam.xy+uCam.z*(p+e*g*max(0.,z)));}`,F+`
-in vec2 vQ;in vec2 vS;in vec4 vC,vH,vX;in float vAl;uniform vec2 uGrow;uniform vec4 uWho;
+in vec2 vQ;in vec2 vS;in vec4 vC,vH,vX;in float vAl,vOn;uniform vec2 uGrow;uniform vec4 uWho;
 float el(vec2 p,float r){return length(vec2(p.x,p.y/${FL}))-r;}
 void lay(inout vec4 a,vec3 c,float k){a=vec4(mix(a.rgb,c,k),a.a+(1.-a.a)*k);}
 void main(){float px=uPx/(abs(vS.y-1.)<.5?uGrow.y:uGrow.x),r=vS.x,ty=vS.y;vec2 q=vQ;vec4 a=vec4(0.);float dk=mix(1.,.55,uNight);
@@ -79,6 +82,7 @@ void main(){float px=uPx/(abs(vS.y-1.)<.5?uGrow.y:uGrow.x),r=vS.x,ty=vS.y;vec2 q
     col*=lt*mix(1.,.8,uNight);if(me)col=mix(col,vec3(1.),.10+.25*pow(max(0.,nz*.8+li*t*.5),12.));lay(a,col,band);
     if(any>.001)lay(a,vec3(.03,.075,.12),band*(1.-smoothstep(1.6,1.6+px*1.2,se)));
   }else{float dead=vX.z,al=1.;vec3 col=mix(vC.rgb,vec3(.40,.39,.36),dead*.52);
+    if(vOn>-.5){col*=.60+.40*vOn;float g=1.-smoothstep(r-6.,r+42.,rho);a.rgb=mix(a.rgb,vec3(1.,.86,.50),g*g*vOn*(.62+.12*sin(uT*1.7+vX.w*2.1)));a.a=max(a.a,g*g*vOn*.8);}
     {
       if(ty>3.5){float g=1.-smoothstep(0.,22.,abs(rho-r-9.));a.rgb=mix(a.rgb,vec3(1.),g*.8);a.a=max(a.a,g*(.5+.4*sin(uT*3.6)));}
       for(int i=2;i>0;i--)lay(a,col*.40,1.-smoothstep(-px,px,el(q-vec2(0.,6.5*float(i)),r)));
@@ -89,15 +93,19 @@ void main(){float px=uPx/(abs(vS.y-1.)<.5?uGrow.y:uGrow.x),r=vS.x,ty=vS.y;vec2 q
     a.rgb*=dk;}
   o=vec4(a.rgb*a.a,a.a)*vAl*vC.a;}`];
 // pieces: p place, b offset from the place, z size, w anchor, u part of the picture, k: kind of movement (0 none, 1 rotor, 2 smoke, 3 pulse), phase, speed, region; m: alpha, gray, sheet, when (0 always, 1 only close); t: birth, death
-const PIECE=[V+`in vec2 q;in vec2 p,b,z,w;in vec4 u,k,m;in vec2 t;uniform vec2 uGrow,uNear;uniform float uSpin,uWind;out vec2 vU;out vec4 vM;out float vR;out float vAl;void main(){
+const PIECE=[V+DUTY+`in vec2 q;in vec2 p,b,z,w;in vec4 u,k,m;in vec2 t;uniform vec2 uGrow,uNear;uniform float uSpin,uWind;out vec2 vU;out vec4 vM;out float vR,vG;out float vAl;void main(){vG=k.x==4.?duty(k.z,k.y):1.;
   float g=uGrow.x,f=clamp((uT-t.x)/.55,0.,1.),e1=f-1.,s=f<1.?1.+(2.7*e1+1.7)*e1*e1:1.;vAl=m.x*(m.w>.5?m.w>1.5?uNear.y:uNear.x:1.);if(f<=0.)s=0.;if(t.y>0.){float d=clamp((uT-t.y)/.45,0.,1.);vAl*=1.-d;s*=1.-.55*d;}
   vec2 c=(q-w)*z,o2=b;
   if(k.x==1.){float a=k.y+uSpin*k.z;c=(q-.5)*z;c=vec2(c.x*cos(a)-c.y*sin(a),(c.x*sin(a)+c.y*cos(a))*${UP});}
   if(k.x==2.){float h=fract(uT*k.z+k.y),j=sin(k.y*61.+floor(uT*k.z+k.y)*2.4);c=(q-.5)*z*(.34+1.2*sqrt(h));o2+=vec2((22.+86.*uWind)*h*(.45+h)+9.*j*h,-(104.-26.*uWind)*h);vAl*=smoothstep(0.,.06,h)*(1.-h)*(1.-.35*h);}
   if(k.x==3.)vAl*=.66+.24*sin(uT*3.6);
+  if(k.x==5.){s=1.;vAl=m.x*mix(k.y,k.z,smoothstep(0.,2.2,uT-t.x));}
   gl_Position=put(uCam.xy+uCam.z*(p+(o2+c)*g*s));vU=u.xy+q*u.zw;vM=m;vR=k.w;}`,F+`
-in vec2 vU;in vec4 vM;in float vR;in float vAl;uniform sampler2D tPiece,tLit,tSign;uniform float uOn[14];
-void main(){if(vAl<.004)discard;vec4 c=vM.z<.5?texture(tPiece,vU,-.55):texture(tSign,vU,-.35);if(vM.z<.5){float g=dot(c.rgb,vec3(.3,.59,.11));c.rgb=mix(c.rgb,vec3(g)*vec3(.95,.88,.76),vM.y*.66);c.rgb*=1.-.24*vM.y;
+in vec2 vU;in vec4 vM;in float vR,vG;in float vAl;uniform sampler2D tPiece,tLit,tSign,tWork,tGlow;uniform float uOn[14];
+void main(){if(vAl<.004)discard;
+  if(vM.z>2.5){vec4 c=texture(tWork,vU,-.55);float g=dot(c.rgb,vec3(.3,.59,.11));vec3 l=texture(tGlow,vU,-.4).rgb*c.a*vG;c.rgb=mix(c.rgb,vec3(g)*vec3(.95,.88,.76),vM.y*.66)*(1.-.24*vM.y);c.rgb=mix(mix(c.rgb,vec3(g),.5)*vec3(.55,.60,.70),c.rgb,vG);      // a works that stands still is dark, one that runs has light in its windows also by day
+    c.rgb=c.rgb*mix(vec3(1.),vec3(.23,.30,.52),uNight)+l*mix(.27+.09*sin(uT*1.7+vR*2.1),1.16*uOn[int(vR+.5)],uNight);o=c*vAl;return;}
+  vec4 c=vM.z<.5?texture(tPiece,vU,-.55):texture(tSign,vU,-.35);if(vM.z<.5){float g=dot(c.rgb,vec3(.3,.59,.11));c.rgb=mix(c.rgb,vec3(g)*vec3(.95,.88,.76),vM.y*.66);c.rgb*=1.-.24*vM.y;
     vec3 k=c.rgb*mix(vec3(1.),vec3(.23,.30,.52),uNight);if(uNight>0.){k+=uNight*uOn[int(vR+.5)]*c.a*texture(tLit,vU,-.4).rgb*1.16;}c.rgb=k;}
   else if(vM.z>1.5)c.rgb*=mix(vec3(1.),vec3(.40,.38,.37),vM.y)*mix(vec3(1.),vec3(.34,.40,.56),uNight);
   o=c*vAl;}`];
@@ -144,25 +152,30 @@ async function signs(){const c=paper(384,288),g=c.getContext("2d"),s=STYLES.map(
 const SIGN={badge:s=>[(s-1)*96,0,96,96],coin:s=>[(s-1)*96,96,96,96],puff:()=>[0,192,96,96]};
 
 // the sheet of pieces: names -> part of the picture, size in units, anchor. pieces.js belongs to the picture; until both are there the older pictures of the game stand in
+const part=(P,x,y,[a,b,c,d],ax,ay)=>({u:[(x+a)/P.W,(y+b)/P.H,(c-a)/P.W,(d-b)/P.H],z:[(c-a)/P.S,(d-b)/P.S],w:[(ax-a)/(c-a),(ay-b)/(d-b)],px:[ax,ay]});      // only the part of a tile that is not empty is drawn (half of the pixels)
 async function sheet(){
-  try{const[m,img,lit]=await Promise.all([import("./pieces.js"),pic("pieces"),pic("pieces-n")]);if(!img)throw new Error("no picture");const P=m.P,S=P.S,tile=(x,y,w,h,ax,ay)=>({u:[x/P.W,y/P.H,w/P.W,h/P.H],z:[w/S,h/S],w:[ax/w,ay/h],px:[ax,ay]}),at={};
-    for(const[n,[a,b]]of Object.entries(P.at))at[n]=tile(a*P.TW,b*P.TH,P.TW,P.TH,P.AX,P.AY);const b=P.big;if(b)for(const[n,[x,y]]of Object.entries(b.at))at[n]=tile(x,y,b.TW,b.TH,b.AX,b.AY);
+  try{const[m,img,lit]=await Promise.all([import("./pieces.js"),pic("pieces"),pic("pieces-n")]);if(!img)throw new Error("no picture");const P=m.P,S=P.S,B=P.box||{},at={},whole={},tile=(n,x,y,w,h,ax,ay)=>{whole[n]=part(P,x,y,[0,0,w,h],ax,ay);at[n]=B[n]?part(P,x,y,B[n],ax,ay):whole[n]};      // level 1 keeps the whole tiles: its picture stays the same to the last pixel
+    for(const[n,[a,b]]of Object.entries(P.at))tile(n,a*P.TW,b*P.TH,P.TW,P.TH,P.AX,P.AY);const b=P.big;if(b)for(const[n,[x,y]]of Object.entries(b.at))tile(n,x,y,b.TW,b.TH,b.AX,b.AY);
     const turn={};if(P.rot)for(const[k,o]of Object.entries(P.rotor||{})){const a=P.rot.at[o.tile];if(a)turn[k]={hubs:o.hubs,d:o.d*P.rot.RW/P.rot.D,u:[a[0]/P.W,a[1]/P.H,P.rot.RW/P.W,P.rot.RH/P.H]}}
-    return{img,lit,at,rotor:turn,smoke:P.smoke||{},S}}catch(e){}
+    return{img,lit,at,whole,rotor:turn,smoke:P.smoke||{},S}}catch(e){}
   const old=n=>fetch(up+"assets/img/game/"+n+".webp").then(r=>r.blob()).then(decode),[a,b]=await Promise.all([old("plants2"),old("towns")]),c=paper(2100,1460),g=c.getContext("2d"),at={};g.drawImage(a,0,0);g.drawImage(b,0,1202);const t=(x,y,w,h,z,ax,ay)=>({u:[x/2100,y/1460,w/2100,h/1460],z:[z,z*h/w],w:[ax,ay]});
   Object.entries({ww:0,wm:1,tu:2,st:3,co:3,oi:4,ga:5,wo:6,wl:7,la:7,se:8,su:9,ba:11,fx:13,nu:19,ca:20,site1:24}).forEach(([n,i])=>{at[n]=t(i%5*232,(i/5|0)*200,232,200,225,.5,.62)});for(let i=0;i<5;i++)at["town"+i+"a"]=at["town"+i+"b"]=t([0,1,3,4,6][i]*300,1202,300,258,262,.47,.62);
   return{img:c,lit:null,at,rotor:{},smoke:{st:[[150,20]],co:[[150,20]]},S:1,old:true}}
 
+// the sheet of level 2, fetched when the first game with S.mol comes: the same shape, sheet number 3
+async function works(){const[m,img,lit]=await Promise.all([import("./works-pics.js"),pic("works"),pic("works-n")]);if(!img)return null;const P=m.P,S=P.S,at={};
+  for(const[n,[a,b]]of Object.entries(P.at))at[n]={...part(P,a*P.TW,b*P.TH,(P.box||{})[n]||[0,0,P.TW,P.TH],P.AX,P.AY),s:3,S,smoke:P.smoke[n]||[]};return{img,lit,at}}
+
 // ---------- the board
-const SPOTS=REGION.flatMap(q=>["p","f","w","s","l"].flatMap(t=>q[t]||[])),LIFT=38,SPAN=125;      // how high the wires hang over the ground, as it appears on the board
+const YARDS=REGION.flatMap(q=>q.c||[]),SPOTS=REGION.flatMap(q=>["p","f","w","s","l"].flatMap(t=>q[t]||[])),LIFT=38,SPAN=125;      // how high the wires hang over the ground, as it appears on the board
 const SHIPS=[[[2500,-60],[2440,820],[2330,1400],[2230,1790]],[[330,540],[250,1130],[232,1690],[150,2170]],[[3890,2730],[3440,2960],[3130,3220],[2960,3420]]];
 export async function board(host,opt={}){
   const{me=0,still=false,ratio=0}=opt;let cv=paper(2,2),gl=null;const ask=()=>{try{return cv.getContext("webgl2",{alpha:false,antialias:false,depth:false,stencil:false,preserveDrawingBuffer:!!opt.keep})}catch(e){return null}};gl=ask();if(!gl)return flat(host,opt);
-  let dead=false,lost=false,raf=0,dirty=true,S=null,Z=null,flow=[],X=null,dpr=1,scale=1,G=null,mem=0,calls=0,cost=0,slow=0,asleep=false,lastT=0,drawn=0,seen=0,start=performance.now(),spin=0,ghosted=null,marked=null;
-  const seat=seating(),clock=()=>still?0:(performance.now()-start)/1000,A=frame(host,opt,()=>wake());A.root.prepend(cv);
+  let dead=false,lost=false,raf=0,dirty=true,S=null,Z=null,flow=[],X=null,dpr=1,scale=1,G=null,crops=null,tCrop=-9,gusty=false,mem=0,calls=0,cost=0,slow=0,asleep=false,lastT=0,drawn=0,seen=0,start=performance.now(),spin=0,ghosted=null,marked=null;
+  const seat=seating(),crop=harvest(),clock=()=>still?0:(performance.now()-start)/1000,A=frame(host,opt,()=>wake());A.root.prepend(cv);
   // what glides from one value to the next: night, snow, wind, light, focus and marks of the regions
-  const to={night:0,cold:0,wind:.5,dim:0,on:Array(NR).fill(1),mark:Array(NR).fill(0),focus:Array(NR).fill(0)},cur=structuredClone(to);let calm=true;
-  const glide=dt=>{let go=false;const f=(a,k,b,tau)=>{const d=b-a[k];if(Math.abs(d)<.003||still){a[k]=b;if(d&&still)go=true;return}a[k]+=d*(1-Math.exp(-dt/tau));go=true};f(cur,"night",to.night,170);f(cur,"cold",to.cold,420);f(cur,"wind",to.wind,700);f(cur,"dim",to.dim,120);for(let r=0;r<NR;r++){f(cur.on,r,to.on[r],150+r*22);f(cur.mark,r,to.mark[r],110);f(cur.focus,r,to.focus[r],110)}return go};
+  const to={night:0,cold:0,wind:.5,dim:0,run:1,on:Array(NR).fill(1),mark:Array(NR).fill(0),focus:Array(NR).fill(0)},cur=structuredClone(to);let calm=true;
+  const glide=dt=>{let go=false;const f=(a,k,b,tau)=>{const d=b-a[k];if(Math.abs(d)<.003||still){a[k]=b;if(d&&still)go=true;return}a[k]+=d*(1-Math.exp(-dt/tau));go=true};f(cur,"night",to.night,170);f(cur,"cold",to.cold,420);f(cur,"wind",to.wind,700);f(cur,"dim",to.dim,120);f(cur,"run",to.run,420);for(let r=0;r<NR;r++){f(cur.on,r,to.on[r],150+r*22);f(cur.mark,r,to.mark[r],110);f(cur.focus,r,to.focus[r],110)}return go};
   // shares of homes and leaders: shown now, wanted, and when the change began
   let shares=null,share0=null,share1=null,lead=[],tShare=-9;const born=new Map();let gone=[],scene=new Map();
 
@@ -178,25 +191,28 @@ export async function board(host,opt={}){
     G.wires=batch(G.wire,[["p",2],["n",2],["a",4],["c",4],["x",4]]);G.discs=batch(G.disc,[["p",2],["s",2],["c",4],["h",4],["x",4],["t",2]],true);G.pieces=batch(G.piece,[["p",2],["b",2],["z",2],["w",2],["u",4],["k",4],["m",4],["t",2]],true);
     const m=regions(),n=noise();texture(3,MW,MH,{fmt:"R8",data:m.id,near:true});texture(4,MW,MH,{fmt:"R8",data:m.edge});texture(5,n.n,n.n,{fmt:"RG8",data:n.o,rep:true});const k=sketch();texture(0,k.width,k.height,{src:k});G.sea=rgb("#0c3145");G.mask=[-.06,.06];
     texture(1,1,1,{data:new Uint8Array([235,240,243,255])});texture(2,1,1,{fmt:"R8",data:new Uint8Array([0])});texture(6,1,1,{data:new Uint8Array(4)});texture(7,1,1,{fmt:"R8",data:new Uint8Array(1)});texture(8,1,1,{data:new Uint8Array(4)});
-    for(const[p,l]of[[G.land,{tLand:0,tWinter:1,tLights:2,tId:3,tEdge:4,tNoise:5}],[G.piece,{tPiece:6,tLit:7,tSign:8}]]){gl.useProgram(p.p);for(const[n,i]of Object.entries(l))gl.uniform1i(p.u[n],i)}
+    for(const[p,l]of[[G.land,{tLand:0,tWinter:1,tLights:2,tId:3,tEdge:4,tNoise:5}],[G.piece,{tPiece:6,tLit:7,tSign:8,tWork:6,tGlow:7}]]){gl.useProgram(p.p);for(const[n,i]of Object.entries(l))gl.uniform1i(p.u[n],i)}
     gl.disable(gl.DEPTH_TEST);gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA)}
   const drop=i=>{if(i&&i.close)i.close()};
   // the colour of the open sea is read from the corners of the picture, so that the picture and the water around it are one
   const corner=i=>{const c=paper(8,8),g=c.getContext("2d",{willReadFrequently:true});g.drawImage(i,0,0,i.width*.012,i.height*.012,0,0,8,8);const d=g.getImageData(2,2,1,1).data;return[d[0]/255,d[1]/255,d[2]/255]};
-  async function load(){const mine=G,ok=()=>!dead&&!lost&&G===mine;let full=false;
+  function more(){if(!G||G.asked)return;const mine=G;G.asked=true;works().then(p=>{if(!p){mine.asked=false;return}if(dead||lost||G!==mine){drop(p.img);drop(p.lit);return}texture(9,p.img.width,p.img.height,{src:p.img,mips:4});gl.useProgram(G.piece.p);gl.uniform1i(G.piece.u.tWork,9);
+    if(p.lit){texture(10,p.lit.width,p.lit.height,{fmt:"RGB565",src:p.lit,mips:3});gl.uniform1i(G.piece.u.tGlow,10)}drop(p.img);drop(p.lit);G.more=p.at;dirty=true;calm=false;wake()}).catch(()=>{mine.asked=false})}
+  async function load(){if(S&&S.mol)more();const mine=G,ok=()=>!dead&&!lost&&G===mine;let full=false;
     const land=(i,big)=>{if(!i||!ok()||full&&!big){drop(i);return}full=full||big;G.sea=corner(i);texture(0,i.width,i.height,{src:i,mips:2});drop(i);wake()};
     const small=pic("board-s").then(i=>land(i,false)),pieces=sheet().then(p=>{if(!ok())return;G.sheet=p;texture(6,p.img.width,p.img.height,{src:p.img,mips:4});if(p.lit)texture(7,p.lit.width,p.lit.height,{fmt:"RGB565",src:p.lit,mips:3});drop(p.img);drop(p.lit);p.img=p.lit=null;build();wake()}).catch(()=>{}),sig=signs().then(c=>{if(ok()){texture(8,c.width,c.height,{src:c,mips:3});wake()}});
     const rest=Promise.all([small,pieces]).then(()=>pic("board")).then(i=>land(i,true)).then(()=>pic("lights")).then(i=>{if(i&&ok()){texture(2,i.width,i.height,{fmt:"R8",src:i});G.lights=true;wake()}drop(i)}).then(()=>pic("winter")).then(i=>{if(i&&ok()){texture(1,i.width,i.height,{src:i});wake()}drop(i)});rest.catch(()=>{});
     await Promise.all([small,pieces,sig])}
 
   // --- what stands on the board, as numbers for the card
-  const style=c=>ofStyle(S.co[c].style),col=c=>COL[style(c)],sprite=(L,name,p,{b=[0,0],s=1,al=1,gray=0,r=-1,t=[-9,0],k=0,ph=0,sp=0,when=0}={})=>{const q=G.sheet&&G.sheet.at[name];if(q)L.push(p[0],p[1],b[0],b[1],q.z[0]*s,q.z[1]*s,q.w[0],q.w[1],...q.u,k,ph,sp,r+1,al,gray,0,when,...t);return q};
+  const style=c=>ofStyle(S.co[c].style),col=c=>COL[style(c)],tile=n=>G.sheet&&((!S.mol&&G.sheet.whole||G.sheet.at)[n]||G.more&&G.more[n]),sprite=(L,name,p,{b=[0,0],s=1,al=1,gray=0,r=-1,t=[-9,0],k=0,ph=0,sp=0,when=0}={})=>{const q=tile(name);if(q)L.push(p[0],p[1],b[0],b[1],q.z[0]*s,q.z[1]*s,q.w[0],q.w[1],...q.u,k,ph,sp,r+1,al,gray,q.s||0,when,...t);return q};
   const sign=(L,cell,p,z,{b=[0,0],al=1,t=[-9,0],when=0,k=0,ph=0,sp=0,sheet=1}={})=>L.push(p[0],p[1],b[0],b[1],z,z,.5,.5,cell[0]/384,cell[1]/288,cell[2]/384,cell[3]/288,k,ph,sp,0,al,0,sheet,when,...t);
-  function piece(L,o,extra={}){const{k,at,r,gray=0,t=[-9,0],al=1,id=1}=o,q=sprite(L,k,at,{gray,r,t,al,k:extra.k||0});if(!q||!q.px)return q&&smoke(L,o);const ro=G.sheet.rotor[k],z=G.sheet.S;
+  function piece(L,o,extra={}){const{k,at,r,gray=0,t=[-9,0],al=1,id=1}=o,q=sprite(L,look(k,o.src),at,{gray,r,t,al,k:extra.k||(o.on===undefined?0:4),ph:gustOf(at),sp:o.on});if(!q||!q.px)return q&&smoke(L,o);const ro=G.sheet.rotor[k],z=G.sheet.S;
     if(ro){ro.hubs.forEach(([x,y],i)=>{L.push(at[0],at[1],(x-q.px[0])/z,(y-q.px[1])/z,ro.d,ro.d,.5,.5,...ro.u,1,id*1.7+i*2.1,(k==="wm"?.8:k==="la"?1.5:1.1)*(1+.07*((id+i)%5)),r+1,al,gray,0,0,...t)})}smoke(L,o)}
-  function smoke(L,{k,at,r,id=1,t=[-9,0],al=1}){if(al===1&&R.KIND[k]&&R.KIND[k].fuel)puffs(L,k,at,{r,id,t})}
+  const gustOf=at=>.07*at[0]/W;
+  function smoke(L,{k,at,r,id=1,t=[-9,0],al=1,src,on}){if(al===1&&R.KIND[k]&&(R.KIND[k].fuel||isWork(k)&&on>0))puffs(L,look(k,src),at,{r,id,t})}
   // puffs from the tops of the chimneys of a picture; what is burnt decides how dark they are
-  function puffs(L,k,at,{r=-1,id=1,t=[-9,0],s=1}){const l=G.sheet.smoke[k],q=G.sheet.at[k];if(!l||!q)return;const z=G.sheet.S/s,ax=q.px?q.px[0]:116,ay=q.px?q.px[1]:124,[thick,soot]={st:[1,.86],co:[1,.72],oi:[.85,.5],ga:[.6,.05],wo:[.75,.12]}[k]||[.8,.6];
+  function puffs(L,k,at,{r=-1,id=1,t=[-9,0],s=1}){const q=tile(k),l=q&&(q.smoke||G.sheet.smoke[k]);if(!l||!q)return;const z=(q.S||G.sheet.S)/s,ax=q.px?q.px[0]:116,ay=q.px?q.px[1]:124,[thick,soot]={st:[1,.86],co:[1,.72],oi:[.85,.5],ga:[.6,.05],wo:[.75,.12],am:[.9,.74],"am-g":[.5,.05]}[k]||[.8,.6];
     l.forEach(([x,y],j)=>{const n=still?2:6;for(let i=0;i<n;i++)L.push(at[0],at[1],(x-ax)/z,(y-ay)/z,56*s,56*s,.5,.5,SIGN.puff()[0]/384,192/288,.25,96/288,2,(i+.37*j+.21*(id%7))/n+(still?.3:0),.145,r+1,thick,soot,2,0,...t)})}
   function build(){if(!S||!G||!G.discs)return;const now=clock(),D=G.discs.a=[],P=[],w=G.wires.a=[],y=S.y,disc=(p,r,ty,c,{h=[0,0,0,0],x=[0,-1,0,0],al=1,t=[-9,0]}={})=>D.push(p[0],p[1],r,ty,c[0],c[1],c[2],al,...h,...x,...t);
     gone=gone.filter(o=>now-o.t[1]<.6);const age=townAge(y),items=[];
@@ -204,13 +220,15 @@ export async function board(host,opt={}){
       const n=R.people(r,y),big=n>.3?"b":"a",s=big==="b"?.82+.10*clamp((n-.3)/.7,0,1):.84+.30*clamp(n/.3,0,1),name=[`town${age}${big}`,`town${age}`,`town${age}a`].find(n=>G.sheet&&G.sheet.at[n]);if(name)items.push([q.at[1],L=>{sprite(L,name,[q.at[0],q.at[1]+4],{r,s:G.sheet.old?.9*townSize(r,y):s});puffs(L,name,[q.at[0],q.at[1]+4],{r,s,id:r})}])});
     // stations: base first (all bases lie under all pieces), then the piece, sorted from north to south
     const list=[...scene.values(),...gone];for(const o of list){const c=col(o.c),b={gray:0};
-      if(o.what==="plant"){disc(o.at,BASE,o.site?2:0,o.site?COL[style(o.site.c)]:c,{x:[o.site?o.site.done:0,-1,o.gray,o.r],t:o.t});if(o.site)disc(o.at,BASE-1,0,c,{x:[0,-1,o.gray,o.r],t:o.t});
+      if(o.what==="plant"){const on=[gustOf(o.at),o.on===undefined?-1:o.on];disc(o.at,BASE,o.site?2:0,o.site?COL[style(o.site.c)]:c,{x:o.site?[o.site.done,-1,o.gray,o.r]:[...on,o.gray,o.r],t:o.t});if(o.site)disc(o.at,BASE-1,0,c,{x:[...on,o.gray,o.r],t:o.t});
         items.push([o.at[1],L=>{piece(L,o);if(o.site){sprite(L,"site1",o.at,{b:[44,30],s:.6,r:o.r,t:o.site.t});sign(L,SIGN.badge(style(o.site.c)),o.at,52,{b:[66,58],when:1,t:o.site.t})}else sign(L,SIGN.badge(style(o.c)),o.at,52,{b:[64,54],when:1,t:o.t})}])}
       else if(o.what==="site"){disc(o.at,BASE,2,c,{x:[o.done,-1,0,o.r],t:o.t});items.push([o.at[1],L=>{const n=G.sheet&&G.sheet.at.site2&&o.done>.5?"site2":"site1";sprite(L,n,o.at,{r:o.r,t:o.t});sign(L,SIGN.badge(style(o.c)),o.at,52,{b:[64,54],when:1,t:o.t})}])}}
     // wishes of the rivals and waiting orders of the player: dashed coins
     S.co.forEach((o,c)=>{for(const[i,q]of[...(c!==me&&o.plan?[o.plan]:[]),...(c===me?o.queue||[]:[])].entries()){const line=q.l!==undefined&&q.k===undefined,a=line?along(q.l,.5):Z.want({c,...q}),p=line?a:beside(a,c,i);items.push([Math.max(p[1],a[1])+3,L=>sign(L,SIGN.coin(style(c)),p,92)]);if(line)strip(w,q.l,c,2,{al:.45})}});
-    if(ghosted&&ghosted.k!==undefined){const o=ghosted,a=Z.want(o);disc(a,BASE*1.04,4,col(o.c),{al:.92});items.push([a[1]+1,L=>piece(L,{k:o.k,at:a,r:o.r,al:.95,id:3},{k:3})])}
-    SHIPS.forEach((_,i)=>items.push([99999,L=>{G.ship=G.ship||[];const n=i===2&&S.plants.some(p=>p.k==="fx")&&G.sheet&&G.sheet.at.ship2?"ship2":"ship1",a=L.length;G.ship[i]=sprite(L,n,[-900,-900])?a:-1;if(G.ship[i]>=0&&!still)puffs(L,n,[-900,-900],{id:i,s:.8});G.fleet=G.fleet||[];G.fleet[i]=(L.length-a)/22}]));
+    if(ghosted&&ghosted.k!==undefined){const o=ghosted,a=Z.want(o);disc(a,BASE*1.04,4,col(o.c),{al:.92});items.push([a[1]+1,L=>piece(L,{k:o.k,src:source(S,o),at:a,r:o.r,al:.95,id:3},{k:3})])}
+    if(crops)for(const f of crops)items.push([f.at[1]-60,L=>{const q={s:.56,r:f.r};if(f.was<1||f.gold<1)sprite(L,"field0",f.at,q);sprite(L,"field1",f.at,{...q,k:5,ph:.2+.8*f.was,sp:.2+.8*f.gold,t:[tCrop,0]})}]);
+    G.fleet=[];const sail=(q,i,n,out)=>items.push([99999,L=>{const a=L.length;if(!sprite(L,n,[-900,-900]))return;if(!out&&!still)puffs(L,n,[-900,-900],{id:i,s:.8});let W=0;const g=q.slice(1).map((a,j)=>{const d=Math.hypot(a[0]-q[j][0],a[1]-q[j][1]);W+=d;return d});G.fleet.push({o:a,n:(L.length-a)/22,q,i,out,g,L:W})}]);
+    const green=S.mol?ports(S):[];SHIPS.forEach((q,i)=>green.some(o=>o.sea===i)||sail(q,i,i===2&&S.plants.some(p=>p.k==="fx")&&G.sheet&&G.sheet.at.ship2?"ship2":"ship1",false));green.forEach((o,i)=>sail(o.way,i,"ship3",true));      // where green fuel leaves, its ships take the place of the old steamer
     for(const l of S.lines)for(const q of masts(l.l))items.push([q[1]-2,L=>{const T=G.sheet&&G.sheet.at.mast,t=[born.get("l"+l.l)??-9,0];if(T)sprite(L,"mast",q,{when:2,t,s:.5});else L.push(q[0],q[1],0,0,46,46,.5,.96,...[96/384,192/288,96/384,96/288],0,0,0,0,1,0,2,2,...t)}]);
     items.sort((a,b)=>a[0]-b[0]);for(const i of items)i[1](P);G.pieces.a=P;G.keep=P.slice();
     S.lines.forEach((l,i)=>strip(w,l.l,l.c,0,{t:born.get("l"+l.l)??-9}));S.works.filter(q=>q.what==="line").forEach(q=>strip(w,q.l,q.c,2,{t:born.get("w"+q.l)??-9}));S.lines.forEach((l,i)=>strip(w,l.l,l.c,1,{dir:flow[i],t:born.get("l"+l.l)??-9,P}));
@@ -218,7 +236,7 @@ export async function board(host,opt={}){
     fill(G.wires);G.ring=new Float32Array(D.slice(0,NR*G.discs.st));fill(G.discs);fill(G.pieces)}
   function rings(){if(!G.ring)return;const st=G.discs.st;for(let r=0;r<NR;r++){let a=0;for(let c=0;c<4;c++){a+=shares[c][r];G.ring[r*st+8+c]=c===3&&a>.996?1:Math.min(1,a)}}gl.bindBuffer(gl.ARRAY_BUFFER,G.discs.buf);gl.bufferSubData(gl.ARRAY_BUFFER,0,G.ring)}
   // places of the masts of a line: on land, clear of the rings and of the building places
-  const poles=[],shapes=[],masts=l=>poles[l]=poles[l]||mast(l),mast=l=>{const P=curve(l),len=P[P.length-1][2],n=Math.max(2,Math.round(len/SPAN)),o=[];for(let j=1;j<n;j++){const q=along(l,j/n),far=j/n*len;if(far>RING+34&&len-far>RING+34&&regions().at(q[0],q[1])>0&&!SPOTS.some(a=>Math.hypot(a[0]-q[0],a[1]-q[1])<102))o.push(q)}return o};
+  const poles=[],shapes=[],masts=l=>poles[l]=poles[l]||mast(l),mast=l=>{const P=curve(l),len=P[P.length-1][2],n=Math.max(2,Math.round(len/SPAN)),o=[];for(let j=1;j<n;j++){const q=along(l,j/n),far=j/n*len;if(far>RING+34&&len-far>RING+34&&regions().at(q[0],q[1])>0&&!SPOTS.some(a=>Math.hypot(a[0]-q[0],a[1]-q[1])<102)&&!(crops&&YARDS.some(a=>Math.hypot(a[0]-q[0],a[1]-q[1])<102)))o.push(q)}return o};
   // one line as a strip of triangles; masts stand on land every 90 units and the wire hangs between them
   function strip(w,l,c,state,{dir=0,t=-9,al=1,white=false}={}){const P=curve(l),len=P[P.length-1][2],k=white?[1,1,1]:col(c),a=shapes[l]=shapes[l]||shape(l,len),N=a.length-1;
     const v=(q,s)=>w.push(q[0],q[1],q[2],q[3],q[4],len,q[5],s,k[0],k[1],k[2],state,dir,t,(l*.37)%1,al);for(let i=0;i<N;i++){v(a[i],-1);v(a[i],1);v(a[i+1],-1);v(a[i+1],-1);v(a[i],1);v(a[i+1],1)}}
@@ -228,10 +246,10 @@ export async function board(host,opt={}){
     return a}
 
   // --- one picture
-  function draw(t){const now=clock(),dt=Math.min(80,t-(lastT||t));lastT=t;const p0=performance.now();let go=glide(dt);spin+=dt/1000*(.35+3.1*cur.wind)*(still?0:1);
+  function draw(t){const now=clock(),dt=Math.min(80,t-(lastT||t));lastT=t;const p0=performance.now();let go=glide(dt);spin+=dt/1000*(.35+3.1*cur.wind)*(still?0:1)*(gusty?1+.55*cur.run*Math.cos(6.2832*(now*.05-.035)):1);
     // rings and colours on their way
     const f=still?1:clamp((now-tShare)/.95,0,1);if(shares&&share0){const e=ease(f);for(let c=0;c<4;c++)for(let r=0;r<NR;r++)shares[c][r]=share0[c][r]+(share1[c][r]-share0[c][r])*e;if(f>=1)share0=null;else go=true;if(!dirty)rings()}
-    if(gone.length){go=true;if(now-gone[0].t[1]>=.6)dirty=true}if(dirty){dirty=false;build()}for(const[,b]of born)if(now-b<1){go=true;break}
+    if(crops&&now-tCrop<2.3)go=true;if(gone.length){go=true;if(now-gone[0].t[1]>=.6)dirty=true}if(dirty){dirty=false;build()}for(const[,b]of born)if(now-b<1){go=true;break}
     const w=Math.max(1,Math.round(A.w*dpr*scale)),h=Math.max(1,Math.round(A.h*dpr*scale));if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}gl.viewport(0,0,w,h);
     const k=A.k,px=1/(k*dpr*scale),near=clamp((k-.125)/.035,0,1),grow=[1+.22*clamp((.17-k)/.06,0,1),1+.12*clamp((.17-k)/.06,0,1)],set=(p,o)=>{gl.useProgram(p.p);const u=p.u;gl.uniform4f(u.uCam,A.ox,A.oy,k,0);gl.uniform2f(u.uSize,A.w,A.h);gl.uniform1f(u.uT,now);if(u.uNight)gl.uniform1f(u.uNight,cur.night);if(u.uCold)gl.uniform1f(u.uCold,cur.cold);if(u.uPx)gl.uniform1f(u.uPx,px);if(u.uCol)gl.uniform3fv(u.uCol,COL.flat());for(const[n,v]of Object.entries(o)){const l=u[n];if(l===undefined)continue;if(v.length===undefined)gl.uniform1f(l,v);else if(v.length===2)gl.uniform2fv(l,v);else if(v.length===3)gl.uniform3fv(l,v);else gl.uniform4fv(l,v)}};calls=0;
     for(const[i,[x]]of Object.entries(G.tex)){gl.activeTexture(gl.TEXTURE0+ +i);gl.bindTexture(gl.TEXTURE_2D,x)}
@@ -240,13 +258,13 @@ export async function board(host,opt={}){
     gl.disable(gl.BLEND);gl.bindVertexArray(G.none);set(G.land,{uSea:G.sea,uMask:G.mask,uK:K,uF:Q,uM:M,uAge:S?clamp(.16+(S.y-1850)/170,.16,1.1):.3,uDim:cur.dim,uRim:[Math.max(...cur.focus),Math.max(0,...cur.focus,...cur.mark)],uBox:[INSET.x+INSET.w/2,INSET.y+INSET.h/2,INSET.w/2,INSET.h/2]});gl.drawArrays(gl.TRIANGLES,0,3);calls++;gl.enable(gl.BLEND);
     if(S){const core=clamp(.8+(k-.1)*1.7,.8,1.3),hw=core*3.2+3.4;
       if(G.wires.n){set(G.wire,{uW:[hw,core],uMast:clamp((k-.12)/.08,0,1),uAa:1/(dpr*scale)});gl.bindVertexArray(G.wires.vao);gl.drawArrays(gl.TRIANGLES,0,G.wires.n);calls++}
-      if(G.discs.n){const who=[0,1,2,3].map(style);set(G.disc,{uGrow:[grow[0]*(1.03+.05*clamp((.17-k)/.06,0,1)),grow[1]],uWho:who});gl.bindVertexArray(G.discs.vao);gl.drawArraysInstanced(gl.TRIANGLE_STRIP,0,4,G.discs.n);calls++}
-      if(G.pieces.n&&G.sheet){ships(now);const on=new Float32Array(14).fill(1);for(let r=0;r<NR;r++)on[r+1]=cur.on[r];set(G.piece,{uGrow:grow,uNear:[near,clamp((k-.12)/.05,0,1)],uSpin:spin,uWind:cur.wind});gl.uniform1fv(G.piece.u.uOn,on);gl.bindVertexArray(G.pieces.vao);gl.drawArraysInstanced(gl.TRIANGLE_STRIP,0,4,G.pieces.n);calls++}}
+      if(G.discs.n){const who=[0,1,2,3].map(style);set(G.disc,{uRun:cur.run,uGrow:[grow[0]*(1.03+.05*clamp((.17-k)/.06,0,1)),grow[1]],uWho:who});gl.bindVertexArray(G.discs.vao);gl.drawArraysInstanced(gl.TRIANGLE_STRIP,0,4,G.discs.n);calls++}
+      if(G.pieces.n&&G.sheet){ships(now);const on=new Float32Array(14).fill(1);for(let r=0;r<NR;r++)on[r+1]=cur.on[r];set(G.piece,{uRun:cur.run,uGrow:grow,uNear:[near,clamp((k-.12)/.05,0,1)],uSpin:spin,uWind:cur.wind});gl.uniform1fv(G.piece.u.uOn,on);gl.bindVertexArray(G.pieces.vao);gl.drawArraysInstanced(gl.TRIANGLE_STRIP,0,4,G.pieces.n);calls++}}
     if(cur.cold>.05&&!still){gl.bindVertexArray(G.none);set(G.snow,{uWind:cur.wind});gl.drawArrays(gl.TRIANGLES,0,3);calls++}
     gl.bindVertexArray(null);cost=performance.now()-p0;drawn++;calm=!go&&!A.moving;return go}
-  // ships go to and fro on three routes
-  function ships(now){if(!G.ship||!G.keep)return;SHIPS.forEach((q,i)=>{const o=G.ship[i];if(o===undefined||o<0)return;let L=0;const g=q.slice(1).map((a,j)=>{const d=Math.hypot(a[0]-q[j][0],a[1]-q[j][1]);L+=d;return d}),T=L/26,u=((still?.35:now/T+.37*i)%2+2)%2,back=u>1;let d=(back?2-u:u)*L,j=0;while(j<g.length-1&&d>g[j]){d-=g[j];j++}const f=d/g[j],a=q[j],b=q[j+1],x=a[0]+(b[0]-a[0])*f,y=a[1]+(b[1]-a[1])*f,left=(b[0]<a[0])!==back,K=G.keep,W0=K[o+10];
-      const e=Math.min(1,Math.min(u%1,1-u%1)*14),v=new Float32Array([x,y,0,0,K[o+4],K[o+5],K[o+6],K[o+7],K[o+8]+(left?W0:0),K[o+9],left?-W0:W0,K[o+11],0,0,0,0,e]);gl.bindBuffer(gl.ARRAY_BUFFER,G.pieces.buf);gl.bufferSubData(gl.ARRAY_BUFFER,4*o,v);for(let m=1;m<G.fleet[i];m++)gl.bufferSubData(gl.ARRAY_BUFFER,4*(o+22*m),new Float32Array([x,y,(left?-1:1)*K[o+22*m+2]]))})}
+  // ships go to and fro on three routes; those with green fuel go out from their harbour, and a little later the next one
+  function ships(now){if(!G.fleet||!G.keep)return;for(const{o,n,q,i,out,g,L}of G.fleet){const T=L/26,u=out?((still?.35:now/T+.37*i+.12)%1.15):((still?.35:now/T+.37*i)%2+2)%2,back=!out&&u>1;let d=Math.min(1,back?2-u:u)*L,j=0;while(j<g.length-1&&d>g[j]){d-=g[j];j++}const f=d/g[j],a=q[j],b=q[j+1],x=a[0]+(b[0]-a[0])*f,y=a[1]+(b[1]-a[1])*f,left=(b[0]<a[0])!==back,K=G.keep,W0=K[o+10];
+      const e=out?Math.max(0,Math.min(1,Math.min(u*L/70,(1-u)*18))):Math.min(1,Math.min(u%1,1-u%1)*14),v=new Float32Array([x,y,0,0,K[o+4],K[o+5],left?1-K[o+6]:K[o+6],K[o+7],K[o+8]+(left?W0:0),K[o+9],left?-W0:W0,K[o+11],0,0,0,0,e]);gl.bindBuffer(gl.ARRAY_BUFFER,G.pieces.buf);gl.bufferSubData(gl.ARRAY_BUFFER,4*o,v);for(let m=1;m<n;m++)gl.bufferSubData(gl.ARRAY_BUFFER,4*(o+22*m),new Float32Array([x,y,(left?-1:1)*K[o+22*m+2]]))}}
   function loop(t){raf=0;if(dead||lost||document.hidden)return;const quick=!calm||A.moving||dirty;if(!quick&&t-seen<(asleep?96:31.5)){raf=requestAnimationFrame(loop);return}
     const gap=t-seen;seen=t;if(drawn%8===0)asleep=!!A.root.closest("[inert]");let go=false;try{go=draw(t)}catch(e){if(!gl.isContextLost()){console.error(e);return}}
     // a slow device (less than 24 pictures a second while the camera moves; a phone that saves power shows 30): fewer pixels rather than a jerky camera
@@ -266,10 +284,11 @@ export async function board(host,opt={}){
   A.resized();await Promise.race([load().catch(()=>{}),new Promise(ok=>setTimeout(ok,2600))]);
 
   const B={
-    set(T,{quiet=false}={}){const first=!S,now=clock(),jump=quiet||first||still||document.hidden;if(S&&S.y!==T.y){to.cold=0;to.wind=.5}S=T;Z=seat.set(S);flow=flows(S);A.names();
+    set(T,{quiet=false}={}){const first=!S,now=clock(),jump=quiet||first||still||document.hidden;if(S&&S.y!==T.y){to.cold=0;to.wind=.5}S=T;Z=seat.set(S);A.on=yards(S,Z);flow=flows(S);A.names();
+      if(S.mol){more();if(!crops)poles.length=0;const u=clamp((now-tCrop)/2.2,0,1);crops=crop(S,Z,jump?1:u*u*(3-2*u));tCrop=jump?-9:now;gusty=Z.plants.some(({p})=>{const x=isWork(p.k)?running(S,p):0;return x>.02&&x<.98})}else if(crops){crops=null;gusty=false;poles.length=0}
       // stations, building sites: who is new gets a birth, who is gone fades out
       const next=new Map(),b0=(key,late=0)=>{const b=born.has(key)?born.get(key):jump?-9:now+late;born.set(key,b);return b};
-      for(const{p,at}of Z.plants){const key="p"+p.id;if(!jump&&p.c===me&&!born.has(key))setTimeout(()=>dead||A.fx("ready",{at,c:me,S}),160);next.set(key,{what:"plant",id:p.id,k:p.k,c:p.c,r:p.r,at,gray:R.aged(S,p)?1:0,t:[b0(key),0]})}
+      for(const{p,at}of Z.plants){const key="p"+p.id;if(!jump&&p.c===me&&!born.has(key))setTimeout(()=>dead||A.fx("ready",{at,c:me,S}),160);const o={what:"plant",id:p.id,k:p.k,c:p.c,r:p.r,at,gray:R.aged(S,p)?1:0,t:[b0(key),0]};if(isWork(p.k)){const x=running(S,p),old=scene.get(key);o.src=p.src;o.on=p.k==="hy"?2*x:still?+(x>.15):x;if(!jump&&old&&old.src!==p.src){born.set(key,now);o.t=[now,0]}}next.set(key,o)}
       for(const{key:q,w,at,old}of Z.works){const key="s"+q,done=clamp((S.y-w.y0)/Math.max(1,w.ready-w.y0),.05,1),t=[b0(key),0],o=old&&next.get("p"+w.over);if(o)o.site={c:w.c,done,t};else next.set(key,{what:"site",k:w.k,c:w.c,r:w.r,at,done,t})}
       if(!jump)for(const[k,o]of scene)if(!next.has(k))gone.push({...o,site:null,t:[o.t[0],now]});scene=next;for(const l of S.lines)b0("l"+l.l);for(const w of S.works)if(w.what==="line")b0("w"+w.l);
       for(const k of[...born.keys()]){const live=next.has(k)||k[0]==="s"&&Z.works.some(w=>"s"+w.key===k)||k[0]==="l"&&S.lines.some(l=>"l"+l.l===k)||k[0]==="w"&&S.works.some(w=>w.what==="line"&&"w"+w.l===k);if(!live)born.delete(k)}
@@ -280,10 +299,10 @@ export async function board(host,opt={}){
     go(r,o){A.go(r,o);aim();calm=false;wake()},
     mark(m){marked=m;A.mark(m);const on=m&&m.regions?m.regions.filter(q=>!q.off).map(q=>q.r):[];to.mark=REGION.map((_,r)=>!m||!m.regions?0:on.includes(r)?1:-1);to.dim=m?1:0;dirty=true;calm=false;wake()},
     ghost(o){ghosted=o;dirty=true;calm=false;wake()},
-    night(x,{dark}={}){to.night=clamp(x,0,1);to.on=REGION.map((_,r)=>1-clamp(dark&&dark[r]||0,0,1));calm=false;wake()},
+    night(x,{dark}={}){to.night=clamp(x,0,1);to.run=dark?0:1;to.on=REGION.map((_,r)=>1-clamp(dark&&dark[r]||0,0,1));calm=false;wake()},
     weather({wind,cold}={}){if(wind!==undefined)to.wind=clamp(wind,0,1);if(cold!==undefined)to.cold=clamp(cold,0,1);calm=false;wake()},
     fx(n,o={}){A.fx(n,{...o,S})},xy:r=>A.xy(r),get busy(){return !calm||A.busy()},
     stop(){dead=true;cancelAnimationFrame(raf);clearTimeout(wait);document.removeEventListener("visibilitychange",page);A.stop();const x=gl&&gl.getExtension("WEBGL_lose_context");if(x)x.loseContext()},
     // numbers for tests
-    get info(){return{calls,ms:cost,frames:drawn,mb:mem/1048576,ratio:dpr*scale,pieces:G.pieces.n,discs:G.discs.n,wires:G.wires.n/6,old:!!(G.sheet&&G.sheet.old)}},get gl(){return gl},draw:()=>{draw(performance.now())}};
+    get info(){return{calls,ms:cost,frames:drawn,mb:mem/1048576,ratio:dpr*scale,pieces:G.pieces.n,discs:G.discs.n,wires:G.wires.n/6,more:!!G.more,golden:crops?crops.reduce((a,f)=>a+f.gold,0):0,ships:(G.fleet||[]).map(f=>f.out?"out":"to and fro").join(),old:!!(G.sheet&&G.sheet.old)}},get gl(){return gl},draw:()=>{draw(performance.now())}};
   return B}
