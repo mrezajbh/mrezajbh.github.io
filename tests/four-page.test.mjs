@@ -40,3 +40,22 @@ test("the start page has one card for the main game, and every older way to play
 test("the pictures of the main game's section are there for every language", () => {
   for (const l of LANGS) { const h = read(l + "game.html"), p = own(h, /(?:srcset|src)="([^"]*\/img\/four\/[^"]+)"/g); assert.equal(p.length, 18); for (const x of p) assert.ok(there(l, x), l + x); }
 });
+
+// the commands of the buttons stand in three tables that are joined in main.js: a name that stands in two of them would switch one button off without any error
+test("every button of the main game has a command, and no command hides another", () => {
+  const names = s => { const o = []; let i = s.indexOf("const DO={"), d = 1, q = "", w = ""; assert.ok(i >= 0);
+    for (i += 10; d && i < s.length; i++) { const c = s[i];
+      if (q) { if (c === "\\") i++; else if (c === q) q = ""; continue; }
+      if (c === '"' || c === "'" || c === "`") { q = c; continue; }
+      if ("{([".includes(c)) { if (d === 1 && w.trim()) { o.push(w.trim()); w = ""; } d++; continue; }
+      if ("})]".includes(c)) { d--; continue; }
+      if (d === 1) w = c === "," ? "" : w + c; }
+    return o.filter(x => /^\w+$/.test(x)); };
+  for (const l of LANGS) {
+    const D = l + "assets/js/game/four/", S = Object.fromEntries(fs.readdirSync(ROOT + D).filter(f => f.endsWith(".js")).map(f => [f, read(D + f)])), T = ["shelf.js", "weekroom.js", "main.js"].map(f => names(S[f])), all = T.flat();
+    assert.ok(T[0].includes("send") && T[1].includes("wkgo") && T[2].includes("onward") && all.length > 40, l + all.length);
+    assert.deepEqual(all.filter((x, i) => all.indexOf(x) !== i), [], l + "a command that stands twice");
+    const inputs = new Set([...S["main.js"].matchAll(/\bk==="(\w+)"/g)].map(m => m[1])), used = new Set(Object.values(S).flatMap(s => [...s.matchAll(/data-do="(\w+)"/g), ...s.matchAll(/\bact:\["(\w+)"/g)].map(m => m[1])));
+    for (const x of used) assert.ok(all.includes(x) || inputs.has(x), l + "no command for the button " + x);
+  }
+});

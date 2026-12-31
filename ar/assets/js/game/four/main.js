@@ -152,7 +152,7 @@ const DO={...shelf.DO,...room.DO,
   idle(){shelf.disarm();shelf.show("ideas")},hire(){sheets.go("queue")},hire2(){if(X.L.hire(0)){sound.play("coin");sheets.again();hud.draw()}},
   job(v){const j=job(v);if(j){choose(j.a);hud.tell(`${listing([Y.nameOf(j.p),town(j.a)])}: ${j.state==="go"?"الفريق في الطريق":`المتبقي: ${$D(yrs(Math.max(.1,(j.t1||X.L.year)-X.L.year)))}`}.`,{who:0,a:j.a})}},
   drop(v){const j=job(v);if(j&&X.L.drop(j)){sound.play("tap");V.stale();if(sheets.open)sheets.again();else hud.next();hud.draw();shelf.draw(true)}else if(!sheets.open)hud.tell("فات الأوان: الفريق بدأ العمل.",{who:0})},
-  trial(){trial()},send(){send()},onward(){onward()},patent(v){if(X.L.prize(0,v)){sound.play(v==="sell"?"coin":v==="share"?"heart":"learn");onward();hud.tell(Y.PATENT[v][0],{who:0,big:1})}},
+  trial(){trial()},chem(){send()},onward(){onward()},patent(v){if(X.L.prize(0,v)){sound.play(v==="sell"?"coin":v==="share"?"heart":"learn");onward();hud.tell(Y.PATENT[v][0],{who:0,big:1})}},
   end(){sheets.go("end")},moment(v){sheets.shut();sheets.go("moment",+v)},visit(v){const[k,w]=v.split(".");if(X.L.visit(0,+k,w)){sound.play(w==="learn"?"learn":w==="money"?"coin":"heart");V.stale();X.L.flag();sheets.shut();hud.draw();hud.tell(`<b>${$D(MOMENTS[k].t)}</b> ${w==="learn"?"تتقدّم مكتبتك بمقدار ثلث تقنية.":(w==="money"?"صفقة جيدة!":"الناس يتذكّرونك.")}`,{pic:shot(+k)})}},lab(v){lab.open(v||"")},outlab(){lab.shut()},news(v){if(v!==undefined){choose(+v)}hud.next()},price(v){const p=X.L.co[0];X.L.price(0,p.price+ +v);X.L.flag();V.stale();sheets.again();hud.draw();sound.play("coin")},
   step(v){sheets.go("council",v)},vote(v){X.L.vote(+v);sound.play("knock");sheets.go("council","law")},plan(v){if(X.L.pick(v))sound.play("star")},
   play(){set(KEY,null);begin()},resume(){begin(X.game||X.saved())},fresh(){sheets.fresh(true)},figure(){F.choose((F.mine()+1)%F.YOURS);sheets.again();sound.play("tap")},again(){const e=X.ended;keep();X.run=false;sheets.shut();if(e)sheets.fresh(true);else sheets.fresh(false)},
@@ -163,4 +163,4 @@ addEventListener("keydown",()=>{X.keys=true},true);addEventListener("pointerdown
 addEventListener("keydown",e=>{if(!X.L||X.pre||sheets.open||e.ctrlKey||e.metaKey||e.altKey)return;if(e.key==="Escape"){if(shelf.armed)shelf.disarm();else if(X.sel>=0)choose(-1)}else if(e.key===" "&&!/^(BUTTON|INPUT|A)$/.test(document.activeElement?.tagName||"")){DO.speed(0);e.preventDefault()}else if(/^[123]$/.test(e.key))DO.speed(SP[+e.key])});
 app.classList.toggle("nt",dark());requestAnimationFrame(frame);X.go=begin;window.m4=X;X.begin=(s)=>{sheets.shut();X.pre="";make(s,8,1);X.pre="x";X.game=s;begin(s)};
 stage.live().then(()=>{app.classList.add("ready");sheets.go("start")});
-/* made by a program from /assets/js/game/four/main.js, sha256 90466d8552016f2b */
+/* made by a program from /assets/js/game/four/main.js, sha256 17eca8043e03a0f1 */
