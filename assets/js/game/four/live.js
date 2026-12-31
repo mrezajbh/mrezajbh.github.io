@@ -28,11 +28,11 @@ const HEAT={coal:t=>1/G.plant.coal.cb[t],oilst:t=>1/G.plant.coal.cb[t],gasst:t=>
 const ROW=MOMENTS.map((m,i)=>i).sort((a,b)=>MOMENTS[a].y-MOMENTS[b].y||a-b);      // the moments of history in the order of their years
 const CHEM=i=>({i,open:null,hint:0,log:{},best:[{},{},{},{}],won:{},pat:[]});      // the contests for a reaction (contest.js): the next one, the one that is open, how much help the player gets, what happened, the best result of each company, who has won, who sells a recipe
 export function createFour(o={}){
-  const CT=o.contest||null,WK=o.week||null,on=o.on||(()=>{}),era=o.era||(()=>0);let Z,memo=null,body=null,seen=-9,stale=false;                  // body: what the engine says about the year; memo: with the books of the companies
+  const CT=o.contest||null,WK=o.week||null,FL=o.flood||null,on=o.on||(()=>{}),era=o.era||(()=>0);let Z,memo=null,body=null,seen=-9,stale=false;                  // body: what the engine says about the year; memo: with the books of the companies
   // ---------- the state: plain values and typed arrays, so that it can be saved
   function fresh(){
     const homes=o.homes||[8,11,4,0],level=o.level??1;let s=o.S||E.start(0);
-    Z={v:1,seed:o.seed||1,rnd:((o.seed||1)*48271+11)%2147483647||1,level,from:s.t,y:0,id:0,S:s,base:null,run:[],lead:new Array(A).fill(-1),has:new Array(A).fill(-1),dist:ALL.map(()=>[0,0,0]),made:CO.map(()=>new Array(A).fill(0)),marks:{},mom:{i:0,open:[],got:[]},chem:CHEM(0),week:{i:0,open:null,log:{}},lim:RULE.limit[level],F:0,law:{grid:0,pool:0,atom:0,tax:0,coal:0,green:0},deal:null,wait:null,lines:{},
+    Z={v:1,seed:o.seed||1,rnd:((o.seed||1)*48271+11)%2147483647||1,level,from:s.t,y:0,id:0,S:s,base:null,run:[],lead:new Array(A).fill(-1),has:new Array(A).fill(-1),dist:ALL.map(()=>[0,0,0]),made:CO.map(()=>new Array(A).fill(0)),marks:{},mom:{i:0,open:[],got:[]},chem:CHEM(0),week:{i:0,open:null,log:{}},flood:{i:0,open:null,log:{}},lim:RULE.limit[level],F:0,law:{grid:0,pool:0,atom:0,tax:0,coal:0,green:0},deal:null,wait:null,lines:{},
       own:CO.map(()=>new Float32Array(NK*A*N)),share:CO.map(()=>new Float64Array(A)),mods:[],year:0,books:null,peakdeg:0,over:0,
       co:CO.map(c=>({c,who:WHO[c],home:homes[c],money:0,trust:50,price:0,on:new Array(A).fill(0),crews:[],orders:[],lib:{i:-1,p:0},knows:[],mem:new Array(A).fill(0),woo:[],plan:[],deal:null,points:0,crowns:[],stat:{built:0,earned:0},acc:null}))};
     if(s.last)Z.F=(s.last.ask-s.last.cost.build)/s.last.purse*E.LAW;else Z.F=E.BILL[0];
@@ -225,9 +225,14 @@ export function createFour(o={}){
     j.cost=m.cost;if(m.gw){j.gw=m.gw;j.n=m.n}q.money-=j.cost;w.state="work";w.at=j.a;w.t0=T0;j.years=m.years;w.t1=T0+j.years;j.state="work";j.t0=T0;j.t1=w.t1;j.crew=w.id;
     if(["n","link",...SETS].includes(j.p.k))Z.run.push({job:j,tick:Math.min(TICKS,Math.round((w.t1-start())*TICKS/10))});if(j.p.k==="woo")q.woo.push([j.a,w.t1+RULE.woo[1]]);on("begin",{j,w});
   }
+  // an office opens: some homes sign up at once, and a town that nobody led has a leader
+  function seat(c,a){
+    const q=Z.co[c];q.on[a]=1;staff(q);const f=free(a),x=Math.min(.12,f*.5);Z.share[c][a]+=x;if(x<.05){const y=.05-x;for(const d of CO)if(d!==c){const s=Z.share[d][a]*y;Z.share[d][a]-=s;Z.share[c][a]+=s}}
+    if(Z.lead[a]<0&&Z.share[c][a]>=.1){Z.lead[a]=c;const n=now().n;for(const z of["h","w","r","i","f"])Z.base[z][a]=n[z][a];on("lead",{a,c,was:-1})}flag();
+  }
   function finish(w){
     const j=w.job,q=Z.co[j.c],k=j.p.k;w.job=null;w.state="idle";j.state="done";j.o.done++;if(j.b!==undefined)w.at=j.b;
-    if(k==="join"){q.on[j.a]=1;staff(q);const f=free(j.a),x=Math.min(.12,f*.5);Z.share[j.c][j.a]+=x;if(x<.05){const y=.05-x;for(const c of CO)if(c!==j.c){const s=Z.share[c][j.a]*y;Z.share[c][j.a]-=s;Z.share[j.c][j.a]+=s}}if(Z.lead[j.a]<0&&Z.share[j.c][j.a]>=.1){Z.lead[j.a]=j.c;const n=now().n;for(const z of["h","w","r","i","f"])Z.base[z][j.a]=n[z][j.a];on("lead",{a:j.a,c:j.c,was:-1})}flag()}
+    if(k==="join")seat(j.c,j.a);
     else if(k==="land"){if(Z.has[j.a]<0)Z.has[j.a]=j.c}else if(k==="dist"){Z.dist[j.a][j.p.v]++;Z.made[j.c][j.a]+=j.p.v===2?1.5:1;q.trust=Math.min(100,q.trust+1)}else if(k==="link"){Z.lines[j.i]=j.c;soft()}else if(k!=="woo")soft();
     if(k==="n")q.stat.built+=j.gw;on("done",{j,w});if(j.o.jobs.every(x=>x.state==="done"))on("order",{o:j.o});tidy(q);
   }
@@ -240,7 +245,7 @@ export function createFour(o={}){
   function lift(c,x){const l=Z.co[c].lib;if(l.i<0){l.more=Math.min(.95,(l.more||0)+x);return}l.p+=x;if(l.p>=1){const r=l.p-1;learnt(Z.co[c]);Z.co[c].lib.more=Math.min(.95,r)}}
   // ---------- moments: what really happened near a town in that year (moments.js). Whoever has an office there and comes first learns from it, does business, or is with the people. That is a rule of this game
   function moments(T0){
-    const z=Z.mom,R=RULE.moment;while(z.i<ROW.length&&MOMENTS[ROW[z.i]].y+.3<=T0){const k=ROW[z.i++],m=MOMENTS[k];if(m.y<T0-2)continue;const x={k,a:m.a,till:T0+R.years,at:CO.map(c=>(c||o.auto)&&Z.co[c].on[m.a]?T0+R.wait[c?Z.level:1]*(.6+.9*rnd()):0)};z.open.push(x);on("moment",{k,a:m.a})}
+    const z=Z.mom,R=RULE.moment;while(z.i<ROW.length&&MOMENTS[ROW[z.i]].y+.3<=T0){const k=ROW[z.i++],m=MOMENTS[k];if(m.y<T0-2||FL&&m.id==="flood")continue;const x={k,a:m.a,till:T0+R.years,at:CO.map(c=>(c||o.auto)&&Z.co[c].on[m.a]?T0+R.wait[c?Z.level:1]*(.6+.9*rnd()):0)};z.open.push(x);on("moment",{k,a:m.a})}
     for(const x of z.open.slice()){let b=-1;for(const c of CO)if(x.at[c]&&x.at[c]<=T0&&(b<0||x.at[c]<x.at[b]))b=c;if(b>=0)visit(b,x.k,MOMENTS[x.k].deal===false&&b===2?"hearts":["hearts","learn","money","hearts"][b]);else if(T0>=x.till){z.open.splice(z.open.indexOf(x),1);on("gone",{k:x.k,a:x.a})}}
   }
   function visit(c,k,way){
@@ -269,6 +274,12 @@ export function createFour(o={}){
   function weeks(T0){const z=Z.week;if(!WK||z.open||z.i>=WK.YEARS.length||WK.YEARS[z.i]-.9>T0)return;const y=WK.YEARS[z.i++];if(T0>=y)return;z.open={y};flag();on("week",{y});if(o.auto)survive(WK.whole(api,y,SKILL()))}
   // S: a week of week.js in which all steps are done
   function survive(S){const z=Z.week;if(!z.open||S.i<WK.STEPS)return null;const x=WK.settle(api,S);z.log[x.y]=x;z.open=null;flag();on("weekend",x);return x}
+  // ---------- the storm floods (flood.js): on their day the clock stops until the storm is over. Without flood.js the one of 1872 is a moment of history like the others
+  function storms(T0){const z=Z.flood;if(!FL||z.open||z.i>=FL.DAYS.length||FL.DAYS[z.i][1]>T0)return;const[id,y]=FL.DAYS[z.i++];if(y<T0-2)return;z.open={id,y:Math.floor(y)};flag();on("flood",{id});if(o.auto)calmed(FL.whole(api,id,SKILL()))}
+  // F: a storm of flood.js that is over
+  function calmed(F){const z=Z.flood;if(!z.open||!F.over)return null;const x=FL.settle(api,F);x.y=z.open.y;z.log[x.id]=x;z.open=null;flag();on("calm",x);return x}
+  // what is in work in these towns waits for x years. Answers how many works of each company
+  function halt(H,x){const n=[0,0,0,0];for(const p of Z.co)for(const w of p.crews)if(w.state==="work"&&H.includes(w.at)){w.t1+=x;n[p.c]++;const r=Z.run.find(r=>r.job===w.job);if(r&&r.tick<TICKS)r.tick=Math.min(TICKS,r.tick+Math.round(x*TICKS/10))}return n}
   // ---------- ten years are over
   function turn(){
     const t=T(),cr=AGES.includes(start()+10)?C.crowns(api):null;                           // the end of an age: the council looks at the last year of it
@@ -291,16 +302,16 @@ export function createFour(o={}){
   function pick(k){const w=Z.wait;if(!w||!w.voted||C.next(Z)!==0||!C.take(Z,0,k))return false;on("deal",{c:0,k});deal();return true}
   // ---------- the clock: d years go by
   function tick(d){
-    while(d>1e-9&&T()<N&&!Z.wait&&!Z.chem.open&&!Z.week.open){
-      const e=Math.min(d,.05,10-Z.y,Math.floor(Z.y+1e-9)+1-Z.y);d-=e;Z.y+=e;const T0=Y();moments(T0);contests(T0);weeks(T0);
+    while(d>1e-9&&T()<N&&!Z.wait&&!Z.chem.open&&!Z.week.open&&!Z.flood.open){
+      const e=Math.min(d,.05,10-Z.y,Math.floor(Z.y+1e-9)+1-Z.y);d-=e;Z.y+=e;const T0=Y();moments(T0);contests(T0);weeks(T0);storms(T0);
       for(const p of Z.co){if(p.lib.i>=0){p.lib.p+=e/learn(p.c);if(p.lib.p>=1)learnt(p)}let more=false;for(const w of p.crews){if(w.state==="go"&&T0>=w.t1-1e-9)begin(w);else if(w.state==="work"&&T0>=w.t1-1e-9){if(w.job.booked){const j=w.job;w.job=null;w.state="idle";j.state="done";on("done",{j,w});j.o.done++;tidy(p)}else finish(w);more=true}}if(more||p.orders.length&&p.crews.some(w=>w.state==="idle"))send(p.c)}
       if(Math.abs(Z.y-Math.round(Z.y))<1e-9){Z.y=Math.round(Z.y);annual();if(o.minds)for(const c of CO)o.minds(api,c)}
       if(Z.y>=10-1e-9)turn();
     }
   }
-  if(o.save){Z=thaw(o.save);if(!Z.mom){Z.mom={i:ROW.findIndex(k=>MOMENTS[k].y>=Y()),open:[],got:[]};if(Z.mom.i<0)Z.mom.i=ROW.length}if(!Z.chem){const n=CT?CT.YEARS.findIndex(y=>y+.5>=Y()):0;Z.chem=CHEM(n<0?99:n)}if(!Z.week)Z.week={i:(WK?WK.YEARS:[]).filter(y=>y-.9<Y()).length,open:null,log:{}};if(!Z.lim)Z.lim=[3,2.9,2.8][Z.level];flag()}else fresh();      // a game of the first edition of these rules keeps its limit
+  if(o.save){Z=thaw(o.save);if(!Z.mom){Z.mom={i:ROW.findIndex(k=>MOMENTS[k].y>=Y()),open:[],got:[]};if(Z.mom.i<0)Z.mom.i=ROW.length}if(!Z.chem){const n=CT?CT.YEARS.findIndex(y=>y+.5>=Y()):0;Z.chem=CHEM(n<0?99:n)}if(!Z.week)Z.week={i:(WK?WK.YEARS:[]).filter(y=>y-.9<Y()).length,open:null,log:{}};if(!Z.flood)Z.flood={i:(FL?FL.DAYS:[]).filter(d=>d[1]<Y()).length,open:null,log:{}};if(!Z.lim)Z.lim=[3,2.9,2.8][Z.level];flag()}else fresh();      // a game of the first edition of these rules keeps its limit
   // save(): the running game counts its year again too, so that both go on alike
-  const api={tick,save(){flag();return freeze(Z)},hire,hirePrice,extra:c=>extra(Z.co[c]),vote:ballot,pick,get wait(){return Z.wait},crewsOf,may,order,drop,study,choices,learn,lift,visit,settle,prize,survive,skill:SKILL,likes,free,leads,count,credit,helped,now,know:c=>know(Z.co[c]),sizeOf,room,intro,took,wires,send,rnd,cancel:(c,id)=>{const od=Z.co[c].orders.find(x=>x.id===id);if(od)for(const j of od.jobs.slice())drop(j)},
+  const api={tick,save(){flag();return freeze(Z)},hire,hirePrice,extra:c=>extra(Z.co[c]),vote:ballot,pick,get wait(){return Z.wait},crewsOf,may,order,drop,study,choices,learn,lift,visit,settle,prize,survive,calmed,halt,seat,skill:SKILL,likes,free,leads,count,credit,helped,now,know:c=>know(Z.co[c]),sizeOf,room,intro,took,wires,send,rnd,cancel:(c,id)=>{const od=Z.co[c].orders.find(x=>x.id===id);if(od)for(const j of od.jobs.slice())drop(j)},
     get Z(){return Z},get S(){return Z.S},get year(){return Y()},get t(){return T()},get co(){return Z.co},get lead(){return Z.lead},get share(){return Z.share},get deg(){return Z.deg||Z.S.deg},people,near,flag,price:(c,v)=>{Z.co[c].price=clamp(v,-RULE.steps,RULE.steps)}};
   return api;
 }

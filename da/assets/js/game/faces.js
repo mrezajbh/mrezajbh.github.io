@@ -3,7 +3,8 @@ import {check,aims,likes,count,ROLES} from "./goals.js";
 import {rates} from "./council.js";
 import {face,turn} from "./cast.js";
 import {count as pieces} from "./pieces.js";
-import {ic} from "./icons.js";
+import {ic,star} from "./icons.js";
+export {star};
 import {plus,eur,mt} from "./fmt.js";
 import {g} from "./state.js";
 const LOOK=2800;let seen=null,now=null,was=null,wasOf=null,like=null,till=0,wait=0;
@@ -23,8 +24,6 @@ export function react(before){const o=likes(before,base());like=o;till=performan
 export const liked=w=>like&&performance.now()<till?like[w]:0;
 export const calmDown=()=>{like=null;clearTimeout(wait)};
 // ---------- small parts of the page
-const STAR='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.600l2.900 5.900 6.500.950-4.700 4.600 1.100 6.450L12 17.450l-5.800 3.050 1.100-6.450-4.700-4.600 6.500-.950z"/></svg>';
-export const star=on=>`<i class="g-star${on?" on":""}">${$D(STAR)}</i>`;
 export const thumb=x=>x?`<i class="g-fe ${x>0?"yes":"no"}">${$D(ic(x>0?"like":"hate",14))}</i>`:"";
 // what a move does in the ten years after these: many things cost now and help later
 export const after=l=>{const o=l?[Math.abs(l.ask)>=.05?plus(l.ask,eur):"",Math.abs(l.net)>=.0005?`${$D(plus(l.net,mt))} Mt om året`:""].filter(Boolean):[];return o.length?`<span class="g-aft">I de næste ti år: ${o.join(" · ")}</span>`:""};
@@ -34,4 +33,4 @@ export const trio=l=>`<span class="g-tri">${ROLES.map(w=>`<i class="g-tr">${$D(f
 export const three=c=>`<span class="g-3s" role="img" aria-label="${$D(count(c))} af 3 stjerner">${ROLES.map(w=>star(c[w])).join("")}</span>`;
 // the stars of the player: decades that an agent or the real Denmark has played do not count, unless one only looks on
 export function tally(){const all=g.watch||g.shown;let n=0,of=0;g.stars.forEach((c,t)=>{if(all||g.turns[t]?.[0]!=="~"){n+=count(c);of+=3}});return{n,of}}
-/* made by a program from /assets/js/game/faces.js, sha256 59a30c52a0982022 */
+/* made by a program from /assets/js/game/faces.js, sha256 b1abd77c433e7cac */

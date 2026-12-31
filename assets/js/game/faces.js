@@ -3,7 +3,8 @@ import {check,aims,likes,count,ROLES} from "./goals.js";
 import {rates} from "./council.js";
 import {face,turn} from "./cast.js";
 import {count as pieces} from "./pieces.js";
-import {ic} from "./icons.js";
+import {ic,star} from "./icons.js";
+export {star};
 import {plus,eur,mt} from "./fmt.js";
 import {g} from "./state.js";
 const LOOK=2800;let seen=null,now=null,was=null,wasOf=null,like=null,till=0,wait=0;
@@ -23,8 +24,6 @@ export function react(before){const o=likes(before,base());like=o;till=performan
 export const liked=w=>like&&performance.now()<till?like[w]:0;
 export const calmDown=()=>{like=null;clearTimeout(wait)};
 // ---------- small parts of the page
-const STAR='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.600l2.900 5.900 6.500.950-4.700 4.600 1.100 6.450L12 17.450l-5.800 3.050 1.100-6.450-4.700-4.600 6.500-.950z"/></svg>';
-export const star=on=>`<i class="g-star${on?" on":""}">${STAR}</i>`;
 export const thumb=x=>x?`<i class="g-fe ${x>0?"yes":"no"}">${ic(x>0?"like":"hate",14)}</i>`:"";
 // what a move does in the ten years after these: many things cost now and help later
 export const after=l=>{const o=l?[Math.abs(l.ask)>=.05?plus(l.ask,eur):"",Math.abs(l.net)>=.0005?plus(l.net,mt)+" Mt a year":""].filter(Boolean):[];return o.length?`<span class="g-aft">In the next ten years: ${o.join(" · ")}</span>`:""};

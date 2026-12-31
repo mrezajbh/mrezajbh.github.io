@@ -196,7 +196,7 @@ body.m4p{margin:0;background:#12405c;overscroll-behavior:none}
 .m4-ch .gr{stroke:rgba(255,255,255,.14)}.m4-ch text{fill:var(--ink2);font:500 11px var(--sans)}.m4-ch .sc{font-size:10px;opacity:.8}.m4-ch polyline{fill:none;stroke:var(--c);stroke-width:2;stroke-linejoin:round}.m4-ch g svg{color:var(--c)}
 .m4-dlg .big{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}.m4-dlg .big b{font:680 27px/1.1 var(--sans)}.m4-dlg .big span{color:var(--ink2)}
 .m4-dlg .pr{display:flex;align-items:center;justify-content:space-between;background:var(--panel2);border-radius:12px;max-width:320px;margin-bottom:8px}
-.m4-dlg .ac td{text-align:right;white-space:nowrap}.m4-dlg .ac th{font-size:14.5px}.m4-dlg tfoot :is(th,td){font-weight:680;border:0}
+.m4-dlg .ac td{text-align:right;white-space:nowrap}.m4-dlg .ac td.up{color:var(--up)}.m4-dlg .ac+p{margin-top:12px}.m4-dlg .ac th{font-size:14.5px}.m4-dlg tfoot :is(th,td){font-weight:680;border:0}
 .m4-dlg .mkt th small{display:block}
 .m4-dlg .od li{display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--line);padding:4px 0;font-size:14px;line-height:1.3;min-height:48px}.m4-dlg .od li>span{flex:1}.m4-dlg .od b{display:block;font-weight:620}.m4-dlg .od .g-tok{--w:44px;width:44px}.m4-dlg .od .g-way{width:44px;height:38px}
 .m4-dlg .sw{display:flex;gap:11px;align-items:center;min-height:44px}.m4-dlg .sw input{width:22px;height:22px;accent-color:var(--acc);flex:none}
@@ -240,10 +240,10 @@ body.m4p{margin:0;background:#12405c;overscroll-behavior:none}
 .m4 .g-flat .ar path[data-co="3"]:not(.can,.not,.over){fill:color-mix(in srgb,var(--c3) 46%,transparent);stroke:var(--c3);stroke-opacity:1}
 .m4 .ga-traffic [data-co="0"]{stroke:var(--c0)}.m4 .ga-traffic [data-co="1"]{stroke:var(--c1)}.m4 .ga-traffic [data-co="2"]{stroke:var(--c2)}.m4 .ga-traffic [data-co="3"]{stroke:var(--c3)}
 /* ---------- a contest for a reaction: the results of the four, and the molecules in the account */
-.m4-dlg .rs4{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:4px 0 8px}.m4-dlg .rs4 li{display:grid;justify-items:center;gap:3px;padding:8px 4px 7px;border-radius:12px;background:var(--panel2);border:1.5px solid transparent}
-.m4-dlg .rs4 .g-face{--d:42px}.m4-dlg .rs4 b{font:680 20px/1 var(--sans);font-variant-numeric:tabular-nums}.m4-dlg .rs4 span{font-size:13px;color:var(--ink2);overflow-wrap:anywhere;text-align:center;line-height:1.15}.m4-dlg .rs4 .hb{justify-self:start;margin:1px 5px 2px;width:calc((100% - 10px)*var(--w) + 2px)}
-.m4-dlg .rs4 .win{border-color:var(--brass);background:rgba(232,189,94,.2)}.m4-dlg .rs4 .win b{color:var(--brass)}
-@media(max-width:345px){.m4-dlg .rs4{gap:4px}.m4-dlg .rs4 li{padding:8px 2px 7px}.m4-dlg .rs4 span{font-size:12px}}
+:is(.m4-dlg,.df-pn) .rs4{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:4px 0 8px}:is(.m4-dlg,.df-pn) .rs4 li{display:grid;justify-items:center;gap:3px;padding:8px 4px 7px;border-radius:12px;background:var(--panel2);border:1.5px solid transparent}
+:is(.m4-dlg,.df-pn) .rs4 .g-face{--d:42px}:is(.m4-dlg,.df-pn) .rs4 b{font:680 20px/1 var(--sans);font-variant-numeric:tabular-nums}:is(.m4-dlg,.df-pn) .rs4 span{font-size:13px;color:var(--ink2);overflow-wrap:anywhere;text-align:center;line-height:1.15}:is(.m4-dlg,.df-pn) .rs4 .hb{justify-self:start;margin:1px 5px 2px;width:calc((100% - 10px)*var(--w) + 2px)}
+:is(.m4-dlg,.df-pn) .rs4 .win{border-color:var(--brass);background:rgba(232,189,94,.2)}:is(.m4-dlg,.df-pn) .rs4 .win b{color:var(--brass)}
+@media(max-width:345px){:is(.m4-dlg,.df-pn) .rs4{gap:4px}:is(.m4-dlg,.df-pn) .rs4 li{padding:8px 2px 7px}:is(.m4-dlg,.df-pn) .rs4 span{font-size:12px}}
 .m4-dlg.s-contest p b{color:var(--ink)}
 .m4-dlg .mol thead th:not(:first-child),.m4-dlg .mol td{text-align:right}
 /* ---------- the hardest week: the windows before and after it, and the panel over the living map (weekroom.js) */
@@ -288,7 +288,15 @@ body.m4p{margin:0;background:#12405c;overscroll-behavior:none}
 .wk-o b{font:660 15px/1.2 var(--sans)}.wk-o small{font-size:12.5px;line-height:1.25;color:var(--ink2)}.wk-o em{font-style:normal;color:var(--up)}.wk-o i{position:absolute;right:9px;bottom:8px;padding:1px 6px;border-radius:8px;background:rgba(255,255,255,.13);font:640 12px/1.4 var(--sans)}
 .m4 .wk-o [aria-pressed=true]{border-color:var(--brass)}.m4 .wk-o [disabled]{opacity:.5;cursor:default}
 .m4 .g-up.m4-pop.wk-off{background:#b3341f;color:#fff}
-.m4-dlg .wk-e b{white-space:nowrap}
-@media(max-width:345px){.m4-dlg .wk-e b{font-size:15.5px}.m4-dlg .wk-x{grid-template-columns:1fr}.m4-dlg .wk-r{gap:5px}.m4-dlg .wk-r small{font-size:11.5px}.m4 .wk-o button{padding:7px 8px}.wk-o b{font-size:14px}}
+:is(.m4-dlg,.df-pn) .wk-e b{white-space:nowrap}
+@media(max-width:345px){:is(.m4-dlg,.df-pn) .wk-e b{font-size:15.5px}.m4-dlg .wk-x{grid-template-columns:1fr}.m4-dlg .wk-r{gap:5px}.m4-dlg .wk-r small{font-size:11.5px}.m4 .wk-o button{padding:7px 8px}.wk-o b{font-size:14px}}
 @media(min-width:760px){.m4-week{left:22px;right:auto;bottom:22px;width:480px;border-width:1px;border-radius:18px;padding-bottom:14px}}
 @media(max-height:480px) and (orientation:landscape){.m4-week{left:auto;right:0;width:400px;max-height:100dvh;overflow-y:auto;border-radius:18px 0 0 0}}
+/* a storm flood (flood.js and storm.js; the scene itself has its styles in earth.css): the crews of the four companies in their colours, and what the storm leaves behind */
+.m4 :is(.df-c svg,.df-fx,.df-cr i){background:var(--c0);color:#1b2730}.m4 .df-cr .off{background:rgba(255,255,255,.16);color:var(--ink2)}.m4 .df-c .df-cw{display:contents}.m4 .df-c .df-cw svg,.m4 .df-fx:is(.c1,.c2,.c3){background:var(--c)}
+.m4 .df-k{padding:0 0 6px;border:2px solid rgba(255,255,255,.6);background:#10212c}.m4 .df-k small{white-space:nowrap}@media(max-width:760px){.m4:is(:lang(da),:lang(ar)) .df-k small{font-size:11.5px;letter-spacing:-.01em}}.m4 .df-k.near{border-color:#ffb03a;background:#3d2b0f}.m4 .df-k.lost{border-color:#e9573f;background:#3a1712}
+.m4.df .g-names{opacity:0;pointer-events:none}.m4 .df-b .g-b:not(.df-go){padding:0 14px;border:1.5px solid rgba(255,255,255,.42)}.m4 .df-sp{margin-top:16px}
+.m4 .df-tg{position:absolute;left:5px;top:5px;display:grid;place-items:center;width:19px;height:19px;border-radius:50%;background:#10212c}.m4 .df-hm{position:absolute;inset:auto 0 0 0;height:5px;border-top:1px solid #10212c;background-color:#10212c}
+.m4 .df-pn{max-height:calc(100% - 10px);overflow-y:auto;overscroll-behavior:contain}.m4 .df-pn .df-sc{max-height:none;overflow:visible}.m4 .df-pn{--pb:calc(12px + env(safe-area-inset-bottom))}@media(max-width:760px){.m4 .df-pn{--pb:calc(9px + env(safe-area-inset-bottom))}}@media(min-width:1000px) and (min-height:521px){.m4 .df-pn.df-end{left:auto;right:14px;top:14px;width:430px;max-height:none;transform:none}}.m4 .df-b.end{position:sticky;bottom:calc(-1*var(--pb));z-index:1;margin:0 -2px calc(-1*var(--pb));padding:9px 2px var(--pb);background:linear-gradient(transparent,#12222d 9px)}
+.df-pn .rs4{padding:0;list-style:none;margin:8px 0 9px}.df-pn h3{margin:10px 0 4px;font:660 15px/1.25 var(--sans);color:var(--brass)}.df-pn>p{margin:0 0 7px;font-size:14.5px;line-height:1.36;color:var(--ink2)}.df-pn>p b{color:var(--ink)}
+.df-pn .ac{width:100%;margin:0 0 8px;border-collapse:collapse;font-variant-numeric:tabular-nums}.df-pn .ac :is(th,td){padding:6px 0;border-top:1px solid var(--line);font-weight:500;font-size:14.5px;text-align:left}.df-pn .ac td{text-align:right;white-space:nowrap}.df-pn .ac td.dn{color:var(--dn)}.df-pn .ac td.up{color:var(--up)}

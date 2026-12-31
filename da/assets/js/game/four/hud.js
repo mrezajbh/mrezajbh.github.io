@@ -8,6 +8,8 @@ import {MOMENTS} from "../moments.js";
 import * as Y from "./say.js";
 // each company has a colour and a shape, the same as in One Denmark: nobody has to tell the four apart by colour alone
 const SHAPE=['<circle cx="12" cy="12" r="9"/>','<path d="M12 3.4 21.2 19.6H2.8z" stroke-width="2.4" stroke-linejoin="round" stroke="currentColor"/>','<rect x="3.8" y="3.8" width="16.4" height="16.4" rx="2.6"/>','<path d="M3.7 13.4C3.7 6.8 9 3.2 20.3 3.700 20.9 15 17.2 20.3 10.6 20.300c-1.5 0-2.9-.4-4-1.2L3.8 21.9 2.1 20.2l2.8-2.8c-.8-1.1-1.2-2.5-1.2-4z"/>'];
+// the homes of a town as a strip in the colours of the companies; grey are those without one
+export const strip=S=>{let w=0;const l=S.map((x,c)=>{const u=w;w+=x*100;return x>.005?`var(--c${c}) ${u.toFixed(0)}% ${w.toFixed(0)}%`:""}).filter(Boolean);return l.length?`linear-gradient(90deg,${l.join(",")},rgba(255,255,255,.2) ${w.toFixed(0)}%)`:"none"};
 export const token=(c,s=14)=>`<svg class="m4-tk c${c}" viewBox="0 0 24 24" width="${s}" height="${s}" fill="currentColor" aria-hidden="true">${$D(SHAPE[c])}</svg>`;
 // the small picture of a moment of history (moments.js)
 export const shot=k=>`<span class="m4-mz"><i class="lv-mz" style="--x:${k%7};--y:${Math.floor(k/7)}" aria-hidden="true"></i></span>`;
@@ -47,4 +49,4 @@ export function createHud(X){
   }
   return{top,news,crews,draw,tell,next,hush(){queue=[];showing=null;clearTimeout(timer);news.classList.remove("on");news.innerHTML=""},fresh(){was={}},get height(){return top.getBoundingClientRect().bottom}};
 }
-/* made by a program from /assets/js/game/four/hud.js, sha256 d1eaa538c727f531 */
+/* made by a program from /assets/js/game/four/hud.js, sha256 de4dd7ee95d8aff1 */

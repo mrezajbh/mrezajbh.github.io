@@ -14,7 +14,7 @@ import {mind} from "./minds.js";
 import {far} from "../live.js";
 import * as V from "./advice.js";
 import * as Y from "./say.js";
-import {createHud,token,pic,deg,shot} from "./hud.js";
+import {createHud,token,pic,deg,shot,strip} from "./hud.js";
 import {createShelf,yrs} from "./shelf.js";
 import {createSheets} from "./sheets.js";
 import {createLab} from "./labroom.js";
@@ -22,6 +22,8 @@ import * as CT from "./contest.js";
 import {createScene} from "./scene.js";
 import * as WK from "./week.js";
 import {createRoom} from "./weekroom.js";
+import * as FL from "./flood.js";
+import {createStorm} from "./storm.js";
 import {MOMENTS} from "../moments.js";
 const {A,N,KINDS,NK,TI}=E,ALL=[...Array(A).keys()],CO=[0,1,2,3],SEC=6,KEY="game-four",app=document.getElementById("m4"),root=document.documentElement;
 const calm=()=>matchMedia("(prefers-reduced-motion:reduce)").matches,small=()=>innerWidth<760,get=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set=(k,v)=>{try{v===null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}};
@@ -33,25 +35,25 @@ app.innerHTML=`<div class="g-stage"><div class="g-flat"></div><canvas class="g-c
 const X={app,small,calm,L:null,run:false,speed:1,sel:-1,auto:false,log:[],hist:[],sound,up:import.meta.url.replace(/\/(?:(?:da|ar)\/)?assets\/js\/game\/four\/[^/]*$/,"/"),first:null};
 let shelf,hud,sheets,seen="",works="",minds=[],atCrew=0,atHud=0,atMap=0,atTag=0,last=0,busy=0,tags=[],lesson=null,told=new Set(get("game-four-told")||[]);
 const stage=X.stage=createStage(app.querySelector(".g-stage"),{calm,night:dark(),flat,onPick:(i,x,y)=>pick(i),onHover:i=>shelf&&shelf.hover(i),onHero(){},onFolk(){},onLive(){app.classList.add("ready");X.pads();if(X.L){world(true);walk();marks()}}});
-hud=X.hud=createHud(X);shelf=X.shelf=createShelf(X);shelf.el.prepend(hud.crews);sheets=X.sheets=createSheets(X);const lab=X.lab=createLab(X),scene=X.scene=createScene(X),room=X.week=createRoom(X);
-const say=t=>{app.querySelector("#m4-say").textContent=t.replace(/<[^>]*>/g,"")};
+hud=X.hud=createHud(X);shelf=X.shelf=createShelf(X);shelf.el.prepend(hud.crews);sheets=X.sheets=createSheets(X);const lab=X.lab=createLab(X),scene=X.scene=createScene(X),room=X.week=createRoom(X),storm=X.storm=createStorm(X);
+const say=X.say=t=>{app.querySelector("#m4-say").textContent=t.replace(/<[^>]*>/g,"")};
 // the free part of the map between the bar and the shelf
-let padAt="";X.pads=()=>{const r=hud.height,d=shelf.el.getBoundingClientRect(),b=shelf.bub.hidden||!small()?0:150,e=X.week?.open_?X.week.el:null,q=X.pre&&sheets?sheets.dlg.getBoundingClientRect():e?{top:innerHeight-e.offsetHeight,right:e.offsetLeft+e.offsetWidth}:null,p=q?small()?{l:0,r:0,t:6,b:Math.round(innerHeight-q.top)}:{l:Math.round(q.right),r:0,t:10,b:10}:{l:0,r:0,t:Math.round(r+4),b:Math.round(innerHeight-d.top+b+4)},k=Object.values(p).join();if(k===padAt)return;padAt=k;app.style.setProperty("--dock",`${Math.round(innerHeight-d.top)}px`);stage.pad(p)};
+let padAt="";X.pads=()=>{if(X.storm?.open_)return;const r=hud.height,d=shelf.el.getBoundingClientRect(),b=shelf.bub.hidden||!small()?0:150,e=X.week?.open_?X.week.el:null,q=X.pre&&sheets?sheets.dlg.getBoundingClientRect():e?{top:innerHeight-e.offsetHeight,right:e.offsetLeft+e.offsetWidth}:null,p=q?small()?{l:0,r:0,t:6,b:Math.round(innerHeight-q.top)}:{l:Math.round(q.right),r:0,t:10,b:10}:{l:0,r:0,t:Math.round(r+4),b:Math.round(innerHeight-d.top+b+4)},k=Object.values(p).join();if(k===padAt)return;padAt=k;app.style.setProperty("--dock",`${Math.round(innerHeight-d.top)}px`);stage.pad(p)};
 addEventListener("resize",()=>{padAt="";X.pads();hud.fresh();shelf.draw(true)});
 // ---------- one game
 const strong=a=>[11,4,8,0].filter(x=>x!==a);let seed0=Math.floor(Math.random()*2147480000)+1;
 // a new game, or a saved one; it does not run yet
 function make(save,home,level){
   const s=save?save.g:null,seed=s?s.Z?.seed||1:seed0,rest=strong(home).slice(0,3),z=seed%6,order=[[0,1,2],[0,2,1],[1,0,2],[1,2,0],[2,0,1],[2,1,0]][z];minds=[];X.L=null;
-  X.L=createFour({...(s?{save:s}:{seed,level,homes:[home,...order.map(i=>rest[i])]}),contest:CT,week:WK,era,on,minds:(api,c)=>{if(c)minds.push(c);else if(X.auto&&X.L.co[0].crews.some(w=>w.state==="idle"))minds.push(0)}});
-  X.log=save?save.log||[]:[];X.hist=save?save.hist||[]:[];X.auto=!!(save&&save.auto);X.sel=-1;X.ended=false;X.game=save;minds=[];room.stop();busy=0;seen=works="";V.stale();lab.start(save&&save.lab);
+  X.L=createFour({...(s?{save:s}:{seed,level,homes:[home,...order.map(i=>rest[i])]}),contest:CT,week:WK,flood:FL,era,on,minds:(api,c)=>{if(c)minds.push(c);else if(X.auto&&X.L.co[0].crews.some(w=>w.state==="idle"))minds.push(0)}});
+  X.log=save?save.log||[]:[];X.hist=save?save.hist||[]:[];X.auto=!!(save&&save.auto);X.sel=-1;X.ended=false;X.game=save;minds=[];room.stop();storm.stop();busy=0;seen=works="";V.stale();lab.start(save&&save.lab);
 }
 // behind the first page: the map of the game that would begin, or of the saved one
 X.preview=(save,home,level)=>{const k=save?"s"+save.y:home+"."+level;app.classList.remove("on","over");app.classList.add("pre");X.run=false;if(X.pre!==k){X.pre=k;make(save,home,level);world(true);walk();names();marks()}stage.free(true);requestAnimationFrame(()=>{padAt="";X.pads();stage.home()})};
 function begin(save){
   if(!X.pre||(save||null)!==(X.game||null))make(save,sheets.home,sheets.level);X.pre="";seed0=Math.floor(Math.random()*2147480000)+1;
   hud.hush();hud.fresh();stage.free(true);app.classList.remove("over","pre");app.classList.add("on");sheets.shut();
-  if(!save){note(0,`You begin in ${Y.AREA[X.L.co[0].home]}.`);mark1()}hud.draw();shelf.show("ideas");world(true);names();marks();padAt="";X.pads();stage.home();X.run=!X.L.wait;if(X.L.wait)council();else if(X.L.Z.chem.open){X.run=false;X.run0=true;contest()}else if(X.L.Z.week.open){X.run=false;X.run0=true;week()}else if(X.keys)shelf.first();if(!save)teach("start");
+  if(!save){note(0,`You begin in ${Y.AREA[X.L.co[0].home]}.`);mark1()}hud.draw();shelf.show("ideas");world(true);names();marks();padAt="";X.pads();stage.home();X.run=!X.L.wait;if(X.L.wait)council();else if(X.L.Z.chem.open){X.run=false;X.run0=true;contest()}else if(X.L.Z.week.open){X.run=false;X.run0=true;week()}else if(X.L.Z.flood.open){X.run=false;X.run0=true;flood()}else if(X.keys)shelf.first();if(!save)teach("start");
 }
 const note=(c,t)=>{X.log.push([X.L?Math.floor(X.L.year):1850,c,t]);if(X.log.length>240)X.log.splice(0,60)};
 const mark1=()=>{const L=X.L,B=L.now();X.hist.push({y:Math.round(L.year),homes:CO.map(c=>+B.acc[c].homes.toFixed(4)),points:L.co.map(p=>p.points),deg:+L.deg.toFixed(3)})};
@@ -80,6 +82,8 @@ function on(e,d){
   else if(e==="result"){const w=d.x.win,t=d.x.tie>=0?Y.SHARED:w<0?Y.NOBODY:Y.WINS[w];note(w,`${Y.CONTEST[d.id]}: ${t}.`)}
   else if(e==="prize"){note(d.c,Y.PATENT[d.way][d.c])}
   else if(e==="week"){X.run0=X.run;X.run=false;busy=6}
+  else if(e==="flood"){X.run0=X.run;X.run=false;busy=7}
+  else if(e==="calm")note(-1,`The storm flood of ${d.y}. ${d.held} of ${d.of} places held.`)
   else if(e==="weekend"){const n=CO.filter(c=>d.dark[c]>=RULE.week.lit);note(-1,n.length?`The hardest week of ${d.y-1}. In the dark: ${listing(n.map(c=>Y.BRIEF[WHO[c]]),"and")}.`:`The hardest week of ${d.y-1}. No home was dark.`)}
   else if(e==="crowns"){for(const k in d.won)note(d.won[k],`${d.year}: ${Y.CROWN[k][0]}`)}
   else if(e==="council"){X.run0=X.run;X.run=false;busy=2}
@@ -98,6 +102,8 @@ const week=()=>{const o=X.L.Z.week.open;if(!o)return;sound.play("age");sheets.go
 // four years before: time enough for a crew to build something
 const soon=y=>{const t=`In ${y} the hardest week comes. Your account shows what would happen today.`;note(-1,t);hud.tell(`<b>In ${y} the hardest week comes.</b> Your account shows what would happen today.`,{pic:`<span class="tk">${ic("power",20)}</span>`,act:["books",""],big:1});say(t)};
 X.over=r=>{keep();sound.play(r.dark[0]<RULE.week.lit?"gold":"horn");sheets.go("weekend",r.y)};
+// a storm flood: the crews of all four companies on the living map (storm.js). Who leaves it to the team sees only what it left behind
+async function flood(){const L=X.L;if(!L.Z.flood.open)return;hud.hush();const r=await storm.play();if(!r||X.L!==L)return;padAt="";X.pads();stage.home();if(r.hand)onward();else{sound.play("horn");sheets.go("calm",r.x)}}
 function onward(){sheets.shut();V.stale();X.L.flag();X.run=X.run0!==false;hud.fresh();shelf.draw(true);names();keep();X.awake();const e=document.activeElement;if(!e||e===document.body)(app.querySelector(".m4-ck [aria-pressed=true]")||app.querySelector(".m4-ck button"))?.focus({preventScroll:true})}
 function pop(a,c,p){if(stage.pop)stage.pop(a,`${token(c,15)}${pic(p)}`,"m4-pop")}
 // ---------- the map: what stands, what is being built, whose land it is, and the crews on their way
@@ -120,15 +126,15 @@ function names(){
   const L=X.L;if(!L)return;const B=L.now();
   stage.below(ALL.map(a=>{const s=V.lacks(L,a,B),g=B.P[B.gridOf[a]],dark=g&&L.share[0][a]>.02&&g.dark[0]>.02;return`${dark?`<span class="m4-al">${ic("power",12)}</span>`:""}${s&&L.lead[a]===0?`<span class="m4-al lk">${ic(s==="heat"?"heat":s==="travel"?"car":"grow",12)}</span>`:""}`}));
   stage.names(ALL.map(a=>({out:!L.co[0].on[a],say:`${Y.AREA[a]}: ${L.lead[a]<0?"nobody leads":Y.LEADS[L.lead[a]]}. ${pct(L.share[0][a])} of the homes are yours.`})));
-  [...stage.names0.children].forEach((b,a)=>{const l=L.lead[a],c=`m4-l${l}`;if(tags[a]!==c){if(tags[a])b.classList.remove(tags[a]);b.classList.add(c);tags[a]=c;const n=b.firstChild,h=(l>=0?token(l,11):"")+esc(Y.SHORT[a]);n.innerHTML=h}let w=0;const strip=CO.map(c=>{const u=w,x=L.share[c][a]*100;w+=x;return x>.5?`var(--c${c}) ${u.toFixed(0)}% ${w.toFixed(0)}%`:""}).filter(Boolean);b.firstChild.style.setProperty("--s",strip.length?`linear-gradient(90deg,${strip.join(",")},rgba(255,255,255,.2) ${w.toFixed(0)}%)`:"none");b.classList.toggle("m4-sel",a===X.sel)});
+  [...stage.names0.children].forEach((b,a)=>{const l=L.lead[a],c=`m4-l${l}`;if(tags[a]!==c){if(tags[a])b.classList.remove(tags[a]);b.classList.add(c);tags[a]=c;const n=b.firstChild,h=(l>=0?token(l,11):"")+esc(Y.SHORT[a]);n.innerHTML=h}b.firstChild.style.setProperty("--s",strip(CO.map(c=>L.share[c][a])));b.classList.toggle("m4-sel",a===X.sel)});
 }
 // ---------- the clock
 function frame(now){
   requestAnimationFrame(frame);const dt=Math.min(.12,(now-last)/1000);last=now;const L=X.L;if(!L||document.hidden)return;
   if(minds.length&&!L.wait){const c=minds.shift();mind(L,c,c?L.Z.level:0,c?undefined:"you");if(!c)V.stale()}
   else if(X.run&&!sheets.open&&!L.wait&&!X.ended){L.tick(dt/SEC*X.speed*(shelf.busy?.25:1))}
-  if(busy){const b=busy;busy=0;if(b===1)keep();else if(b===2&&L.wait&&!X.ended){names();world();council()}else if(b===3){V.stale();sheets.shut();X.run=X.run0!==false;hud.fresh();shelf.draw(true);names();keep();teach("crowns")}else if(b===4)over();else if(b===5&&!X.ended)contest();else if(b===6&&!X.ended)week()}
-  if(now-atCrew>60){atCrew=now;walk()}if(now-atHud>240){atHud=now;hud.draw()}if(now-atMap>650){atMap=now;world()}if(now-atTag>1500&&!room.open_){atTag=now;names();if(!shelf.busy)shelf.draw();else shelf.refresh();lessons()}
+  if(busy){const b=busy;busy=0;if(b===1)keep();else if(b===2&&L.wait&&!X.ended){names();world();council()}else if(b===3){V.stale();sheets.shut();X.run=X.run0!==false;hud.fresh();shelf.draw(true);names();keep();teach("crowns")}else if(b===4)over();else if(b===5&&!X.ended)contest();else if(b===6&&!X.ended)week();else if(b===7&&!X.ended)flood()}
+  if(now-atCrew>60){atCrew=now;walk()}if(now-atHud>240){atHud=now;hud.draw()}if(now-atMap>650){atMap=now;world()}if(now-atTag>1500&&!room.open_&&!storm.open_){atTag=now;names();if(!shelf.busy)shelf.draw();else shelf.refresh();lessons()}
 }
 function over(){X.ended=true;X.run=false;app.classList.add("over");hud.hush();world(true);set(KEY,null);const lost=X.L.Z.over,won=!lost&&X.L.co.every(p=>p.points<=X.L.co[0].points);sound.play(won?"hands":"horn");mark1();sheets.go("end")}
 X.keep=keep;X.awake=()=>{last=performance.now();hud.draw();shelf.draw(true)};

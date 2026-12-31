@@ -28,7 +28,7 @@ export function createStage(root,o){
     }
   }
   // the place that the map shows: the whole country, one town ([town, how near, more]), or a list of towns ([null, list])
-  const point=i=>map.mark?map.mark(i):map.select(i),stay=now=>{if(map.flat&&(place?.[0]==="at"||place?.[0]==="st"))place=null;!place?map.home(now):place[0]==="st"?map.street(place[1],now):place[0]==="at"?map.look(...place.slice(1)):place[0]===null?map.frame?map.frame(place[1],now):map.home(now):map.visit(place[0],place[1],now,place[2]);if(sel>=0)point(sel)};
+  const point=i=>map.mark?map.mark(i):map.select(i),stay=now=>{if(map.flat&&(place?.[0]==="at"||place?.[0]==="st"))place=null;!place?map.home(now):place[0]==="st"?map.street(place[1],now):place[0]==="at"?map.look(...place.slice(1)):place[0]===null?map.frame?map.frame(map.flat?place[1].filter(Number.isInteger):place[1],now):map.home(now):map.visit(place[0],place[1],now,place[2]);if(sel>=0)point(sel)};
   const room=()=>map.flat?{...pads,t:pads.t+22}:pads;                  // the still map ends at the island of Bornholm: room for the name above it
   function apply(first){
     if(!map)return;map.pad(room(),first);if(!map.flat){map.free(free);map.night(night,first);map.season(yr,first,cold)}else map.night(night);
@@ -92,4 +92,4 @@ export function createStage(root,o){
     names(L){state=L;tag.forEach((b,i)=>{const x=L[i]||{};b.classList.toggle("stop",!!x.stop);b.classList.toggle("lv-far",!!x.out);b.setAttribute("aria-label",$D(x.say)||$D(AREA[i]));b.title=$D(x.say)||$D(AREA[i]);b.setAttribute("aria-pressed",i===sel)})},
     rise(L){if(o.calm())return;tag.forEach((b,i)=>{const d=L[i];if(!d)return;const e=document.createElement("span");e.className="g-up"+(d<0?" dn":"");e.textContent=`${$P(((d>0?"+":"−")+(Math.abs(d))),"# سنة|# سنة|# سنوات|# سنة")}`;b.append($D(e));setTimeout(()=>e.remove(),2300)})}};
 }
-/* made by a program from /assets/js/game/stage.js, sha256 904a869cf9ae60aa */
+/* made by a program from /assets/js/game/stage.js, sha256 c9e67b480d3ae84b */

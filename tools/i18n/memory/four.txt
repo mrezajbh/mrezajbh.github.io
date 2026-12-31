@@ -494,10 +494,6 @@ en: Your library is open. Learn something before all others do: until then only 
 da: Dit bibliotek er åbent. Lær noget, før alle de andre gør det: Indtil da må kun du bygge det.
 ar: مكتبتك مفتوحة. تعلّم شيئًا قبل كل الآخرين: حتى ذلك الحين لا يجوز لأحد غيرك أن يبنيه.
 
-en: The others build on the same map. Whoever is first gets the place, the treasure or the town.
-da: De andre bygger på det samme kort. Den, der er først, får pladsen, skatten eller byen.
-ar: الآخرون يبنون على الخريطة نفسها. من يصل أولًا يحصل على المكان أو الكنز أو البلدة.
-
 en: The council meets every ten years. In 1890 it gives four crowns: most homes, safest power, lowest bills and cleanest air.
 da: Rådet mødes hvert tiende år. I 1890 giver det fire kongekroner: flest husstande, sikrest strøm, laveste regninger og reneste luft.
 ar: المجلس يجتمع كل عشر سنوات. في 1890 يمنح أربعة تيجان: أكثر المنازل، والكهرباء الأكثر أمانًا، وأقل الفواتير، وأنقى هواء.
@@ -1398,10 +1394,6 @@ en: Win crowns and landmarks
 da: Vind kongekroner og vartegn
 ar: اكسب التيجان والمعالم
 
-en: 47 moments from real history call the companies to a town. Whoever comes first learns from them, does business or wins homes.
-da: 47 øjeblikke fra den virkelige historie kalder selskaberne til en by. Den, der kommer først, lærer af dem, gør forretning eller vinder husstande.
-ar: 47 لحظة من التاريخ الحقيقي تدعو الشركات إلى بلدة. من يصل أولًا يتعلّم منها أو يعقد صفقة أو يكسب منازل.
-
 en: Learn in the laboratory
 da: Lær i laboratoriet
 ar: تعلّم في المختبر
@@ -1418,10 +1410,6 @@ en: Win alone, lose together
 da: Vind alene, tab sammen
 ar: اربح وحدك، واخسروا معًا
 
-en: The thermometer shows how much warmer the Earth would be if the whole world had lived like this Denmark. At 3.0 °C with calm rivals, 2.9 °C with steady ones and 2.8 °C with strong ones the game ends, and nobody wins.
-da: Termometeret viser, hvor meget varmere Jorden ville være, hvis hele verden havde levet som dette Danmark. Ved 3.0 °C med rolige rivaler, 2.9 °C med solide og 2.8 °C med stærke er spillet slut, og ingen vinder.
-ar: ميزان الحرارة يُظهر كم كانت الأرض ستصبح أدفأ لو عاش العالم كله مثل هذه الدنمارك. عند 3.0 °C مع منافسين هادئين، و2.9 °C مع منافسين ثابتين، و2.8 °C مع منافسين أقوياء تنتهي اللعبة ولا يفوز أحد.
-
 en: Classic games
 da: Klassiske spil
 ar: الألعاب الكلاسيكية
@@ -1437,22 +1425,6 @@ ar: الخريطة الحية للدنمارك مع البلدات والطرق 
 en: A piece from the shelf hangs above a town, and a bubble beside it says what it costs and what it would change
 da: En brik fra hylden hænger over en by, og en boble ved siden af siger, hvad den koster, og hvad den ville ændre
 ar: قطعة من الرف معلّقة فوق بلدة، وفقاعة بجانبها تقول كم تكلّف وماذا ستغيّر
-
-en: The council votes on a law. Below it stands what each of the three rivals thinks of it
-da: Rådet stemmer om en lov. Nedenunder står, hvad hver af de tre rivaler mener om den
-ar: المجلس يصوّت على قانون. وتحته ما يراه كل منافس من المنافسين الثلاثة فيه
-
-en: The end of an age: four crowns, the companies that won them, and the table of the race
-da: Slutningen af en tidsalder: fire kongekroner, selskaberne, der vandt dem, og stillingen i kapløbet
-ar: نهاية عصر: أربعة تيجان، والشركات التي فازت بها، وجدول السباق
-
-en: A window with the picture of a moment of history and three ways to use it
-da: Et vindue med billedet af et øjeblik i historien og tre måder at bruge det på
-ar: نافذة فيها صورة لحظة من التاريخ وثلاث طرق لاستغلالها
-
-en: An experiment of the laboratory, with levers and a machine that runs
-da: Et forsøg i laboratoriet med håndtag og en maskine, der kører
-ar: تجربة في المختبر بأذرع وآلة تعمل
 
 en: Play Mill to Molecule: four companies on one Denmark · Mohammadreza Jahanbakhsh
 da: Spil Mill to Molecule: fire selskaber i ét Danmark · Mohammadreza Jahanbakhsh
@@ -1477,10 +1449,6 @@ ar: صوّت المجلس على قانون. وتحت النتيجة يقول ك
 en: The end of an age: four crowns, the companies that won them, and what a rival says
 da: Slutningen af en tidsalder: fire kongekroner, selskaberne, der vandt dem, og hvad en rival siger
 ar: نهاية عصر: أربعة تيجان، والشركات التي فازت بها، وما يقوله أحد المنافسين
-
-en: A moment of history in the game: the first cooperative dairy of 1882, with its picture and its story
-da: Et øjeblik i historien i spillet: det første andelsmejeri fra 1882 med billede og historie
-ar: لحظة من التاريخ في اللعبة: أول مصنع ألبان تعاوني عام 1882، بصورتها وقصتها
 
 en: An experiment of the laboratory: a water wheel turns, and the engineer says what to try
 da: Et forsøg i laboratoriet: Et vandhjul drejer, og ingeniøren siger, hvad man kan prøve
@@ -1778,9 +1746,9 @@ en: Wind and sun often give more power than Denmark needs. Electrolysers make hy
 da: Vind og sol giver ofte mere strøm, end Danmark har brug for. Elektrolysører laver brint af den, og anlæg gør brinten til gødning og brændstof. En boble siger, hvad et nyt anlæg ville mangle, og kontoen siger, hvor meget strøm der stadig bliver smidt væk.
 ar: كثيرًا ما تعطي الرياح والشمس كهرباء أكثر مما تحتاج إليه الدنمارك. تصنع منها المحلّلات الكهربائية الهيدروجين، وتحوّل المنشآت الهيدروجين إلى سماد ووقود. تقول فقاعة ما الذي سينقص منشأة جديدة، ويقول الحساب كم من الكهرباء ما زال يُهدر.
 
-en: In 600 test games the computer led all four companies. The four characters won 18% to 29% of them, and 10% ended too warm. A careful computer player won 68% of 100 games against calm rivals, 40% against steady ones and 14% against strong ones, a careless one 1%, 0% and 0%.
-da: I 600 testspil ledede computeren alle fire selskaber. De fire figurer vandt 18% til 29% af dem, og 10% endte for varmt. En omhyggelig spiller, styret af computeren, vandt 68% af 100 spil mod rolige rivaler, 40% mod solide og 14% mod stærke, en skødesløs 1%, 0% og 0%.
-ar: في 600 لعبة تجريبية قاد الحاسوب الشركات الأربع كلها. فازت الشخصيات الأربع في 18% إلى 29% منها، وانتهت 10% منها بعالم أدفأ من اللازم. وفاز لاعب حاسوبي متأنٍّ في 68% من 100 لعبة أمام منافسين هادئين، وفي 40% أمام منافسين ثابتين، وفي 14% أمام منافسين أقوياء، وفاز لاعب مهمل في 1% و0% و0%.
+en: In 600 test games the computer led all four companies. The four characters won 20% to 25% of them, and 9% ended too warm. A careful computer player won 71% of 100 games against calm rivals, 48% against steady ones and 15% against strong ones, and a careless one won no game.
+da: I 600 testspil ledede computeren alle fire selskaber. De fire figurer vandt 20% til 25% af dem, og 9% endte for varmt. En omhyggelig spiller, styret af computeren, vandt 71% af 100 spil mod rolige rivaler, 48% mod solide og 15% mod stærke, og en skødesløs vandt ikke et eneste spil.
+ar: في 600 لعبة تجريبية قاد الحاسوب الشركات الأربع كلها. فازت الشخصيات الأربع في 20% إلى 25% منها، وانتهت 9% منها بعالم أدفأ من اللازم. وفاز لاعب حاسوبي متأنٍّ في 71% من 100 لعبة أمام منافسين هادئين، وفي 48% أمام منافسين ثابتين، وفي 15% أمام منافسين أقوياء، ولم يفز لاعب مهمل بأي لعبة.
 
 en: A contest for a reaction: the reactor is a map of what it gives, with the trials of the four companies on it
 da: En dyst om en reaktion: Reaktoren er et kort over, hvad den giver, med de fire selskabers forsøg på
@@ -2022,10 +1990,110 @@ en: Four times, a year before an age ends, a real week of 2025 comes over all st
 da: Fire gange, et år før en tidsalder slutter, kommer en virkelig uge fra 2025 over alle værker med sin vind, sin sol og sit strømforbrug. De største værker svigter i et døgn, og ingen ved hvornår. Lej en reserve, før ugen begynder, og giv dine ordrer, mens den er i gang. Husstande, der sidder i mørke, ser sig om efter et andet selskab.
 ar: أربع مرات، قبل نهاية العصر بسنة، يمرّ أسبوع حقيقي من سنة 2025 على كل المحطات، برياحه وشمسه واستهلاكه للكهرباء. تتعطل أكبر المحطات ليوم واحد، ولا أحد يعرف متى. استأجر احتياطيًّا قبل أن يبدأ الأسبوع، وأصدر أوامرك أثناء سيره. والمنازل التي تبقى في الظلام تبحث عن شركة أخرى.
 
-en: At normal speed the 200 years take 20 minutes of clock. You can stop the clock or make it faster at any time, and it stands still for the council, the contests, the hardest weeks and every window. The game keeps your place in this browser.
-da: Ved normal hastighed tager de 200 år 20 minutter på uret. Du kan når som helst standse uret eller få det til at gå hurtigere, og det står stille under rådet, dysterne og de hårdeste uger og ved hvert vindue. Spillet husker i denne browser, hvor du er nået til.
-ar: بالسرعة العادية تستغرق السنوات الـ 200 مدة 20 دقيقة من سير الساعة. تستطيع إيقاف الساعة أو تسريعها في أي وقت، وهي تتوقف أثناء المجلس والمسابقات وأصعب الأسابيع وعند كل نافذة. واللعبة تحفظ مكانك في هذا المتصفح.
+en: “I have measured the dikes. Not one of them is high enough for this water.”
+da: “Jeg har målt digerne. Ikke ét af dem er højt nok til dette vand.”
+ar: “لقد قست السدود. ليس بينها سدّ واحد يكفي ارتفاعه لهذا الماء.”
 
-en: The people, their need for energy, the costs, the fuel prices, the weather and the gases come from the <1>sources</1> of this page, and the same equations count them as in the older modes. The seven reactors are the models of One Denmark, with <2>their papers</2>. The companies, the choice of the homes, the stations that fail, the crowns, the landmarks, the patents and the plans are rules of the game.
-da: Menneskene, deres behov for energi, omkostningerne, brændselspriserne, vejret og gasserne kommer fra <1>kilderne</1> på denne side, og de samme ligninger regner dem ud som i de ældre spil. De syv reaktorer er modellerne fra Ét Danmark med <2>deres artikler</2>. Selskaberne, husstandenes valg, hvilke værker der svigter, kongekronerne, vartegnene, patenterne og planerne er spilleregler.
-ar: السكان وحاجتهم إلى الطاقة والتكاليف وأسعار الوقود والطقس والغازات تأتي من <1>مصادر</1> هذه الصفحة، وتحسبها المعادلات نفسها كما في الألعاب الأقدم. والمفاعلات السبعة هي نماذج لعبة دنمارك واحدة، مع <2>أوراقها البحثية</2>. أما الشركات واختيار المنازل والمحطات التي تتعطل والتيجان والمعالم وبراءات الاختراع والخطط فهي قواعد من قواعد اللعبة.
+en: “A broken dike costs more than a whole one. My crew is on its way.”
+da: “Et brudt dige koster mere end et helt. Mit hold er på vej.”
+ar: “السدّ المكسور يكلّف أكثر من السدّ السليم. فريقي في الطريق.”
+
+en: “The sea does not ask whose town it is. My crew is on its way.”
+da: “Havet spørger ikke, hvis by det er. Mit hold er på vej.”
+ar: “البحر لا يسأل لمن البلدة. فريقي في الطريق.”
+
+en: {0}Where a dike holds, homes move to the companies that carried its earth, and whoever carried the most gets an office there. Where one breaks, homes leave the company that leads the town, and all work there stops for half a year.
+da: {0}Hvor et dige holder, flytter husstande over til de selskaber, der bar jorden til det, og den, der bar mest, får et kontor der. Hvor et dige brister, forlader husstande det selskab, der fører i byen, og alt arbejde der ligger stille i et halvt år.
+ar: {0}حيث يصمد سدّ، تنتقل منازل إلى الشركات التي حملت ترابه، ومن حمل أكثر من غيره يحصل على مكتب هناك. وحيث ينكسر سدّ، تترك منازل الشركة التي تتصدّر البلدة، ويتوقف كل عمل هناك نصف سنة.
+
+en: All three rivals send a crew each.
+da: Alle tre rivaler sender et hold hver.
+ar: كل من المنافسين الثلاثة يرسل فريقًا.
+
+en: {0} and {1} send a crew each.
+da: {0} og {1} sender et hold hver.
+ar: {0} و{1} يرسل كل منهما فريقًا.
+
+en: {0} sends a crew too.
+da: {0} sender også et hold.
+ar: يأتي أيضًا فريق من {0}.
+
+en: Your new office in {0}, homes
+da: Dit nye kontor i {0}, husstande
+ar: مكتبك الجديد في {0}، المنازل
+
+en: Homes in {0}
+da: Husstande i {0}
+ar: المنازل في {0}
+
+en: Your crews that must wait
+da: Dine hold, der må vente
+ar: فِرقك التي عليها أن تنتظر
+
+en: What it brings you
+da: Hvad det giver dig
+ar: ما يجلبه لك
+
+en: Earth moved for each metre of coast
+da: Flyttet jord pr. meter kyst
+ar: التراب المنقول لكل متر من الساحل
+
+en: No homes come to you, and none leave you.
+da: Ingen husstande kommer til dig, og ingen forlader dig.
+ar: لا تأتي إليك منازل، ولا تتركك منازل.
+
+en: {0}Work in {1} waits for half a year.
+da: {0}Arbejdet i {1} venter et halvt år.
+ar: {0}العمل في {1} ينتظر نصف سنة.
+
+en: The sea broke through at {0}.
+da: Havet brød igennem ved {0}.
+ar: اخترق البحر السدود عند {0}.
+
+en: , a crew of the engineer
+da: , et hold fra ingeniøren
+ar: ، وفريق من المهندس
+
+en: , a crew of the treasurer
+da: , et hold fra kassereren
+ar: ، وفريق من أمينة الخزانة
+
+en: , a crew of the forester
+da: , et hold fra skovfogeden
+ar: ، وفريق من الحراجي
+
+en: The storm has passed
+da: Stormen er ovre
+ar: مرّت العاصفة
+
+en: No place held. The sea was stronger.
+da: Intet sted holdt stand. Havet var stærkere.
+ar: لم يصمد أي مكان. كان البحر أقوى.
+
+en: On {d1} and {d2} a storm drives the Baltic Sea against the coast, and the clock stops. You send your crews from dike to dike, and rivals send one each. Where a dike holds, homes move to the companies that carried its earth, and whoever carried the most gets an office there. Where one breaks, homes leave the company that leads the town, and all work there stops for half a year.
+da: Den {d1} og den {d2} driver en storm Østersøen mod kysten, og uret standser. Du sender dine hold fra dige til dige, og rivaler sender et hver. Hvor et dige holder, flytter husstande over til de selskaber, der bar jorden til det, og den, der bar mest, får et kontor der. Hvor et dige brister, forlader husstande det selskab, der fører i byen, og alt arbejde der ligger stille i et halvt år.
+ar: في {d1} و{d2} تدفع عاصفة بحر البلطيق نحو الساحل، فتتوقف الساعة. ترسل فِرقك من سدّ إلى سدّ، ويرسل كل منافس فريقًا واحدًا. حيث يصمد سدّ، تنتقل منازل إلى الشركات التي حملت ترابه، ومن حمل أكثر من غيره يحصل على مكتب هناك. وحيث ينكسر سدّ، تترك منازل الشركة التي تتصدّر البلدة، ويتوقف كل عمل هناك نصف سنة.
+
+en: The storm flood of {0}. {1} of {2} places held.
+da: Stormfloden i {0}. {1} af {2} steder holdt stand.
+ar: فيضان عاصفة سنة {0}. {1} من {2} أماكن صمدت.
+
+en: The storm flood of 1872 on the living map: seven places with their dikes, crews of three companies at work, and two places under water
+da: Stormfloden i 1872 på det levende kort: syv steder med deres diger, hold fra tre selskaber i arbejde og to steder under vand
+ar: فيضان عاصفة سنة 1872 على الخريطة الحيّة: سبعة أماكن بسدودها، وفِرق من ثلاث شركات تعمل، ومكانان تحت الماء
+
+en: 46 moments from real history call the companies to a town. Whoever comes first learns from them, does business or wins homes. In the storm floods of 1872 and 2023 the clock stops, and you send your crews from dike to dike. Homes move to the companies that carried the earth of a dike that holds.
+da: 46 øjeblikke fra den virkelige historie kalder selskaberne til en by. Den, der kommer først, lærer af dem, gør forretning eller vinder husstande. Under stormfloderne i 1872 og 2023 standser uret, og du sender dine hold fra dige til dige. Husstande flytter over til de selskaber, der bar jorden til et dige, som holder.
+ar: 46 لحظة من التاريخ الحقيقي تدعو الشركات إلى بلدة. من يصل أولًا يتعلّم منها أو يعقد صفقة أو يكسب منازل. وفي فيضانَي العاصفة سنتي 1872 و2023 تتوقف الساعة، وترسل فِرقك من سدّ إلى سدّ. وتنتقل منازل إلى الشركات التي حملت تراب سدّ صمد.
+
+en: At normal speed the 200 years take 20 minutes of clock. You can stop the clock or make it faster at any time, and it stands still for the council, the contests, the hardest weeks, the storm floods and every window. The game keeps your place in this browser.
+da: Ved normal hastighed tager de 200 år 20 minutter på uret. Du kan når som helst standse uret eller få det til at gå hurtigere, og det står stille under rådet, dysterne, de hårdeste uger og stormfloderne og ved hvert vindue. Spillet husker i denne browser, hvor du er nået til.
+ar: بالسرعة العادية تستغرق السنوات الـ 200 مدة 20 دقيقة من سير الساعة. تستطيع إيقاف الساعة أو تسريعها في أي وقت، وهي تتوقف أثناء المجلس والمسابقات وأصعب الأسابيع وفيضانات العواصف وعند كل نافذة. واللعبة تحفظ مكانك في هذا المتصفح.
+
+en: The people, their need for energy, the costs, the fuel prices, the weather and the gases come from the <1>sources</1> of this page, and the same equations count them as in the older modes. The seven reactors are the models of One Denmark, with <2>their papers</2>, and the storm floods rise as high as they were <3>measured</3>. The companies, the choice of the homes, the stations that fail, the crowns, the landmarks, the patents and the plans are rules of the game.
+da: Menneskene, deres behov for energi, omkostningerne, brændselspriserne, vejret og gasserne kommer fra <1>kilderne</1> på denne side, og de samme ligninger regner dem ud som i de ældre spil. De syv reaktorer er modellerne fra Ét Danmark med <2>deres artikler</2>, og stormfloderne stiger så højt, som de blev <3>målt</3>. Selskaberne, husstandenes valg, hvilke værker der svigter, kongekronerne, vartegnene, patenterne og planerne er spilleregler.
+ar: السكان وحاجتهم إلى الطاقة والتكاليف وأسعار الوقود والطقس والغازات تأتي من <1>مصادر</1> هذه الصفحة، وتحسبها المعادلات نفسها كما في الألعاب الأقدم. والمفاعلات السبعة هي نماذج لعبة دنمارك واحدة، مع <2>أوراقها البحثية</2>، وفيضانات العواصف ترتفع إلى الارتفاع الذي <3>قيس</3> لها. أما الشركات واختيار المنازل والمحطات التي تتعطل والتيجان والمعالم وبراءات الاختراع والخطط فهي قواعد من قواعد اللعبة.
+
+en: The thermometer shows how much warmer the Earth would be if the whole world had lived like this Denmark. At 2.9 °C with calm rivals, 2.8 °C with steady ones and 2.7 °C with strong ones the game ends, and nobody wins.
+da: Termometeret viser, hvor meget varmere Jorden ville være, hvis hele verden havde levet som dette Danmark. Ved 2.9 °C med rolige rivaler, 2.8 °C med solide og 2.7 °C med stærke er spillet slut, og ingen vinder.
+ar: ميزان الحرارة يُظهر كم كانت الأرض ستصبح أدفأ لو عاش العالم كله مثل هذه الدنمارك. عند 2.9 °C مع منافسين هادئين، و2.8 °C مع منافسين ثابتين، و2.7 °C مع منافسين أقوياء تنتهي اللعبة ولا يفوز أحد.
