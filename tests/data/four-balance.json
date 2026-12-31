@@ -1,0 +1,74 @@
+{
+ "about": "Test games of the main game, written by tools/game/four-balance.mjs. A row of a game: the character that won (nobody when it became too warm), the year in which it became too warm (0: never), the points of the four companies.",
+ "version": 1,
+ "four": {
+  "games": 600,
+  "wins": {
+   "you": 0.1817,
+   "engineer": 0.2533,
+   "treasurer": 0.27,
+   "forester": 0.2033
+  },
+  "lost": 0.0917,
+  "broke": 0.54,
+  "deg": [2.65, 2.83, 2.91]
+ },
+ "careful": [
+  {
+   "level": 0,
+   "games": 100,
+   "wins": 0.57,
+   "lost": 0.01
+  },
+  {
+   "level": 1,
+   "games": 100,
+   "wins": 0.33,
+   "lost": 0.06
+  },
+  {
+   "level": 2,
+   "games": 100,
+   "wins": 0.15,
+   "lost": 0.17
+  }
+ ],
+ "careless": [
+  {
+   "level": 0,
+   "games": 100,
+   "wins": 0.01,
+   "lost": 0.01
+  },
+  {
+   "level": 1,
+   "games": 100,
+   "wins": 0,
+   "lost": 0.24
+  },
+  {
+   "level": 2,
+   "games": 100,
+   "wins": 0,
+   "lost": 0.27
+  }
+ ],
+ "first": {
+  "four": [
+   ["treasurer", 0, 12, 16, 35, 20],
+   ["forester", 0, 21, 17, 18, 27],
+   ["you", 0, 27, 25, 21, 8],
+   ["forester", 0, 14, 15, 21, 29],
+   ["treasurer", 0, 23, 23, 29, 4],
+   ["", 2045, 27, 21, 18, 13],
+   ["treasurer", 0, 25, 14, 26, 14],
+   ["engineer", 0, 21, 36, 8, 18]
+  ],
+  "careful": [
+   ["forester", 0, 18, 22, 17, 26],
+   ["engineer", 0, 7, 37, 19, 18],
+   ["engineer", 0, 15, 31, 19, 14],
+   ["engineer", 0, 17, 32, 20, 12]
+  ]
+ }
+}

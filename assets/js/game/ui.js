@@ -388,7 +388,7 @@ const moving=()=>!calm()&&!plain()&&!navigator.connection?.saveData;if(moving())
 const yous=()=>{for(const e of Q(".g-yous")){const f=focused(e);e.innerHTML=V.figures();refocus(e,f)}};
 // a mission with plasma or a question of science on the first page: the first one that has no star yet, then the first one that has less than three
 function teaser(){
-  const e=q(".g-nq");if(!e)return;let S={};try{S=JSON.parse(localStorage.getItem("game1-missions")||"{}")||{}}catch(x){}
+  const e=q(".g-nq[data-q]");if(!e)return;let S={};try{S=JSON.parse(localStorage.getItem("game1-missions")||"{}")||{}}catch(x){}
   const L=JSON.parse(e.dataset.q),i=Math.max(0,[1,3].map(n=>L.findIndex(([id])=>!(S[id]>=n))).find(n=>n>=0)??0),[id,name,pic,kind]=L[i];
   if(id!==e.dataset.v){const p=`assets/img/game/moments/${pic}-s`;e.dataset.v=id;e.querySelector("source").srcset=p+".avif";e.querySelector("img").src=p+".webp";e.querySelector("b").textContent=name;e.querySelector("small").textContent=kind}
 }

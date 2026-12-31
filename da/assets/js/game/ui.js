@@ -388,7 +388,7 @@ const moving=()=>!calm()&&!plain()&&!navigator.connection?.saveData;if(moving())
 const yous=()=>{for(const e of Q(".g-yous")){const f=focused(e);e.innerHTML=$Z($D(V.figures()));refocus(e,f)}};
 // a mission with plasma or a question of science on the first page: the first one that has no star yet, then the first one that has less than three
 function teaser(){
-  const e=q(".g-nq");if(!e)return;let S={};try{S=JSON.parse(localStorage.getItem("game1-missions")||"{}")||{}}catch(x){}
+  const e=q(".g-nq[data-q]");if(!e)return;let S={};try{S=JSON.parse(localStorage.getItem("game1-missions")||"{}")||{}}catch(x){}
   const L=JSON.parse(e.dataset.q),i=Math.max(0,[1,3].map(n=>L.findIndex(([id])=>!(S[id]>=n))).find(n=>n>=0)??0),[id,name,pic,kind]=L[i];
   if(id!==e.dataset.v){const p=`../assets/img/game/moments/${pic}-s`;e.dataset.v=id;e.querySelector("source").srcset=p+".avif";e.querySelector("img").src=p+".webp";e.querySelector("b").textContent=$Z($D(name));e.querySelector("small").textContent=$Z($D(kind))}
 }
@@ -420,4 +420,4 @@ const toWorld=()=>{const x=/^#world-([a-z]+)$/.exec(location.hash),w=x?WORLDS.fi
 // a link to a mission opens it: game.html#mission-rails
 const toLab=()=>{const x=/^#lab(?:-([a-z]+))?$/.exec(location.hash);if(x&&!inside)lab(x[1]||"");else if(location.hash==="#earth"&&!inside)earth();else{const y=/^#flood-(1872|2023)$/.exec(location.hash);if(y&&!inside)flood(y[1]);const z=/^#control(?:-(hard|wild))?$/.exec(location.hash);if(z&&!inside)control(z[1])}};addEventListener("hashchange",toLab);toLab();
 const toMission=()=>{if(!inside&&location.hash==="#campaign"){DO.campaign();return}const x=/^#mission-([a-z]+)$/.exec(location.hash);if(x&&!inside)import("./missions.js").then(m=>{if(m.BY[x[1]]&&!inside)DO.mission(x[1])}).catch(()=>{})};addEventListener("hashchange",toMission);toMission();
-/* made by a program from /assets/js/game/ui.js, sha256 471e8c238348df4b */
+/* made by a program from /assets/js/game/ui.js, sha256 1ac1f4c2601ced03 */

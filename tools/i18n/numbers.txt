@@ -32,3 +32,9 @@ Ammonia from water and power is an old trade. Works did it in the 1920s.
 You can explain {0} of the 6 ideas.
 Hot enough to be fast, with as much pressure as the steel can take. Oppau got only about 6%: this map counts with a catalyst of the 1960s.
 The Danish firm Topsøe was a pioneer of ammonia works in the 1950s. In 1953 it sold 30% of the catalysts for them, not counting the Soviet Union and China.
+1 point
+The first company to reach one gets 2 points.
+1 more town
+Four companies share one Denmark from 1850 to 2050. In 1890, 1930, 1970, 2010 and 2050 the council gives four crowns. Landmarks give 2 points to the first company that reaches them. The most points win in 2050.
+{0}: {1}, 2 points.
+<1>{0}</1> {1}, 2 points

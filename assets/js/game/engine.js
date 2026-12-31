@@ -76,6 +76,8 @@ const frost=c=>COLD.ice=COLD.ice||parts(Float64Array.from(WARM,(v,b)=>(v+(WINTER
 const LONG={},stretch=n=>{if(LONG[n]!==undefined)return LONG[n];let s=0,m=0,at=0;for(let b=0;b<H;b++){s+=WARM[b];if(b>=n)s-=WARM[b-n];if(b>=n-1&&s>m){m=s;at=b-n+1}}return LONG[n]=at};
 let WM=WARM;                // the heat need that the power balance reads: of 2025, or of a hard winter
 
+// For the four companies (four/ways.js): what the step below uses to turn a need into fuel and into the size of a boiler
+export const rail=c=>at(RAIL,c),SIZE={peak:PEAK,wpeak:WPEAK,steam:STEAM},soak=x=>steadyPart(x);
 // Prices at the neighbours in 2025, euros per MWh; before the power exchange (rule): the mean of their water power, which costs nothing to run, and half the fuel of a Danish coal station
 const PN=["north","south"].map(n=>{const x=G.series[n],s=atob(x.b64),o=new Float64Array(H);for(let i=0;i<H;i++)o[i]=x.lo+s.charCodeAt(i)*(x.hi-x.lo)/255;return o}),EXCHANGE=15;
 
@@ -185,10 +187,10 @@ function fired(q){
 // (0 to TICKS, in steps of two months; LATER = no time given, the crews of the town count). It works for the rest of the decade.
 export const CREW=[0,1/2,3/4,5/6],TICKS=60,LATER=255,SETS=["h","w","r","i","f"],times=()=>new Uint8Array((NK+SETS.length)*A).fill(LATER);
 const both=(o,n,f,now)=>o===n||now?[[n,1]]:[[o,1-f],[n,f]],trips=(o,n,f)=>both(o,n,f,o===0||(o===1&&n===2));
-// bad: a year in which something goes wrong (trials.js). Without it the step is the plain one.
+// bad: a year in which something goes wrong (trials.js). Without it the step is the plain one. P.peek: a function that is told what each grid has and needs (four/market.js); it changes no number.
 export function step(S,P,bad){
   enter(S.world||0);const ice=G.chill&&S.t>=G.chill.t0?frost(G.chill):null,hard=bad&&bad.heat?cold(bad.heat,ice):ice,colder=(bad&&bad.heat||1)*(ice?G.chill.x:1),waste=x=>steadyPart(x,hard?hard.T:GX),wd=bad&&bad.wind||1,dry=bad&&bad.dry||1,nk=bad&&bad.nuclear||1,over=bad&&bad.over;WM=hard?hard.W:WARM;
-  const s=copy(S),t=s.t,g=G,pl=g.plant,dv=g.dev,y0=YEAR(t),know=knows(s,t,P.pio),ok=L=>L.every(i=>know[i]);
+  const peek=bad&&bad.peek||P.peek||null,s=copy(S),t=s.t,g=G,pl=g.plant,dv=g.dev,y0=YEAR(t),know=knows(s,t,P.pio),ok=L=>L.every(i=>know[i]);
   if(P.pio>=0&&know[P.pio]&&t<TECH[P.pio][2])s.pio[P.pio]=1;
   const R={t,h:s.h,w:s.w,r:s.r,i:s.i,farm:s.f,cost:{},co2:{},area:[],grid:[]},people=PEOPLE.map(p=>p[t]),crew=Float64Array.from({length:A},(_,a)=>CREW[P.crew?P.crew[a]:1]);
   // Who burns the coal, the oil and the gas? Only counted when somebody asks (bad.use, for the page game-theory.html): note(name) books what was added since the last call. It changes no number.
@@ -203,7 +205,7 @@ export function step(S,P,bad){
     const go=s.d[a]===3?Math.min(20,Math.max(10,y0+10-from[a])):10*s.d[a];to[a]=Math.max(from[a],Math.min(from[a]+go,y0+10+AHEAD,LAST));mid[a]=(from[a]+to[a])/2;
     const i=income(from[a])*people[a]*10;purse+=LAW*i;const second=(to[a]-from[a])/10-1;if(second>0)grow+=second*invest(from[a])*i;
   }
-  const have=purse;let fixed=grow;                                  // Rule: what is not spent stays with the people, nothing is saved or borrowed
+  const have=P.paid?1/0:purse;let fixed=grow;                       // Rule: what is not spent stays with the people, nothing is saved or borrowed. P.paid: companies build with money of their own and the towns pay their bills (four/live.js)
   // building, in the order of the list, as far as the money reaches
   let spent=0;const fast=quick(S);
   for(let k=0;k<NK;k++)for(let a=0;a<A;a++){
@@ -305,7 +307,7 @@ export function step(S,P,bad){
       he=(E1*he+O1*so/(1+pl.soec.steam[t]*(1-r)/dv.eboil.eff))/(E1+O1);
     }
     const green=sum(K.wind)+sum(K.sea)+sum(K.sun)+sum(K.turbine),W=sum(K.turbine)*pl.turbine.flh/8760;
-    const mix=bad&&bad.peek?[]:null;let ewi=0,ese=0,esu=0;V.fill(W+N1);const dark=bad&&bad.dark,d0=dark?stretch(dark.days*8):0,d1=dark?d0+dark.days*8:0,inD=[0,0,0];
+    const mix=peek?[]:null;let ewi=0,ese=0,esu=0;V.fill(W+N1);const dark=bad&&bad.dark,d0=dark?stretch(dark.days*8):0,d1=dark?d0+dark.days*8:0,inD=[0,0,0];
     if(green>0)for(const[k,n]of[[K.wind,"wind"],[K.sea,"sea"],[K.sun,"sun"]])for(let e=0;e<2;e++)for(let b=0;b<=t;b++){
       let c=0;for(const a of L){if(g.areas[a].east!==e)continue;const x=runs(k,a,b);if(x)c+=x*(n==="wind"?g.areas[a].wind:n==="sea"?g.areas[a].seaf:1)}
       if(!c)continue;const flh=n==="sun"?pl.sun.flh[b]:pl[n].flh[b]*wd,f=shape(n,n==="sun"?0:e,flh);if(mix)mix.push({n,e,gw:c,flh});let q=0;for(let i=0;i<H;i++){const v=c*f[i];V[i]+=v;q+=v}q*=.003;if(k===K.wind)ewi+=q;else if(k===K.sea)ese+=q;else esu+=q;
@@ -346,7 +348,7 @@ export function step(S,P,bad){
       for(let b=0;b<H;b++){lv+=EE[b]*gas1*.003*k+hp/H*k-useC-HH[b]*ph/pl.h2st.eff*.003;if(lv<lo)lo=lv;if(lv>hi)hi=lv}
       cav+=(hi-lo)*1000*g.cavern[t]*.1;
     }
-    if(mix)bad.peek({L,q:{...q},mix,water:W,nuclear:N1,he,X,B:{...B}});       // for the control room (week.js): what this grid has and needs
+    if(mix)peek({L,q:{...q},mix,water:W,nuclear:N1,he,X,B:{...B}});       // for the control room (week.js) and the market (four/market.js): what this grid has and needs
     list.push({L,B,fu,am});nh3+=am;fuelF+=fu;coT+=co;coF+=fc;h2P+=hp;
     for(const a of L){arcN+=C[K.arc*A+a]*pl.arc.flh/pl.arc.kwh[t]*got;pyroG+=C[K.pyro*A+a]*pl.pyro.flh/1000*fed*got}
     const D=(q.base+q.flat+q.warm)*8.76,made=D-B.u;let f1=0;       // the need after the waste heat has done its part

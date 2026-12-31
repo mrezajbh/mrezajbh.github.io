@@ -15,7 +15,7 @@ test("game app: each language has a manifest that a browser can install", () => 
     assert.ok(fs.existsSync(path.join(root, home, m.start_url)), "the start page exists");
     // the scope is a beginning of addresses: the pages of the game open inside the app, the rest of the site in the browser
     const scope = path.posix.join("/", home, m.scope);
-    for (const page of [m.start_url, "game-one.html", "game-book.html", "game-desk.html", "game-theory.html", "game-lessons.html"]) assert.ok(("/" + home + page).startsWith(scope), page + " is inside the app");
+    for (const page of [m.start_url, "game-play.html", "game-one.html", "game-book.html", "game-desk.html", "game-theory.html", "game-lessons.html"]) assert.ok(("/" + home + page).startsWith(scope), page + " is inside the app");
     for (const page of ["index.html", "cv.html", "tools.html"]) assert.ok(!("/" + home + page).startsWith(scope), page + " is outside the app");
     const sizes = m.icons.map(i => i.sizes + " " + i.purpose);
     for (const need of ["192x192 any", "512x512 any", "512x512 maskable"]) assert.ok(sizes.includes(need), "an icon " + need);
@@ -55,7 +55,11 @@ test("game app: the list of each language holds the whole game, and every listed
     assert.ok(Object.keys(list.avif).length > 100, "the pictures of the game");
     assert.deepEqual(Object.keys(list.avif).map(f => f.replace(/\.avif$/, ".webp")).sort(), Object.keys(list.webp).sort(), "the two picture lists name the same pictures");
     assert.ok(!names.some(f => /game-players\.json$|search\.json$|game-files\.json$/.test(f)), "the list itself and files that a scheduled job rewrites stay out, else every run of the job would make the list old");
-    assert.deepEqual(names.filter(f => /\.html$/.test(f)).sort(), ["game-one.html", "game.html"], "the two pages of the game and no other page");
+    assert.deepEqual(names.filter(f => /\.html$/.test(f)).sort(), ["game-one.html", "game-play.html", "game.html"], "the three pages of the game and no other page");
+    // the main game: its scripts, its style sheet and its pictures
+    for (const need of ["assets/js/game/four/main.js", "assets/js/game/four/live.js", "assets/js/game/four/rules.js", "assets/js/game/moments.js", "assets/css/four.css"]) assert.ok(has(need), lang + ": " + need);
+    for (const need of ["lead", "pull", "council", "crowns", "moment", "lab"]) assert.ok(`assets/img/four/${need}.avif` in list.avif, lang + ": view " + need);
+    assert.ok((home ? "../" : "") + "assets/img/game/four/title.avif" in list.avif, lang + ": the card of the main game");
     // One Denmark: its scripts, its style sheets, its sounds and its pictures
     for (const need of ["assets/js/game/one/main.js", "assets/js/game/one/board.js", "assets/js/game/one/rules.js", "assets/css/game-one.css", "assets/css/game-one-scenes.css", "assets/audio/game-one/notes.mp3", "assets/audio/game-one/fx.mp3"]) assert.ok(has(need), lang + ": " + need);
     for (const need of ["homes", "places", "matter", "signs", "week", "crowns"]) assert.ok(`assets/img/one/${need}.avif` in list.avif, lang + ": view " + need);

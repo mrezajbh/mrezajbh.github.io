@@ -1,0 +1,101 @@
+// Four companies on one Denmark: how the computer companies think. Once a year each of them looks at the same books as the player, weighs what a crew could do next, and sends its idle crews to what is worth most
+// for the money and the time. They know no more than the page shows. What each character likes is a rule of the game.
+import * as E from "../engine.js";
+import {G} from "../data.js";
+import {LAND} from "../land.js";
+import {far} from "../live.js";
+import {RULE,NC,NEED} from "../../../../../assets/js/game/four/rules.js";
+import {ways} from "./ways.js";
+import * as M from "./market.js";
+import * as C from "./council.js";
+const {A,NK,N,KINDS,TECH,TI}=E,{K,clamp,sum}=M,ALL=[...Array(A).keys()],at=(x,t)=>Array.isArray(x)?x[t]:x;
+// taste: weight of a kind of station; way: weight of what a change of ways saves; town: offices; woo: campaigns; dist: districts; green: how much a tonne of carbon dioxide counts (euros) before anybody worries; bold: part of the credit that is used; price: the usual step of the price; learn: what the library learns first
+export const STYLE={
+  engineer:{taste:{nuclear:1.2,coal:1,gasst:1,sea:1.05,wind:.9,electro:1.2,efuel:1.2,ammonia:1.2,sun:.8},station:1.05,way:1,town:.95,woo:.9,dist:.9,green:12,bold:.9,price:.1,learn:["power","nuclear","steam","oil","gas","electro","efuel","battery","ccs","cable","ammonia","sea","rail","wind"]},
+  treasurer:{taste:{coal:1.15,oilst:1.15,gasst:1.15,nuclear:.8,sun:.9},station:.95,way:1.2,town:1.15,woo:1.15,dist:.9,green:4,bold:.7,price:-.2,learn:["coal","rail","steam","net","oil","power","cars","gas","hp","ins1","sun","sea"]},
+  forester:{taste:{wind:1.25,sea:1.2,sun:1.25,woodst:1.1,turbine:1.3,watermill:1.2,coal:.95,oilst:.9,gasst:.95,nuclear:.85,forest:1.4,wet:1.4,biogas:1.3,ammonia:1.1,efuel:1.1,electro:1.1},station:1,way:1.1,town:1.15,woo:1.15,dist:1.1,green:14,strict:28,bold:.7,price:0,learn:["wind","net","sea","rail","hp","power","ins1","ins2","sun","etrain","ecar","biogas","ins3","acid"]},
+  you:{taste:{},station:1,way:1,town:1,woo:1,dist:1,green:15,bold:.8,price:0,learn:["power","coal","rail","steam","net","oil","wind","sea","cars","hp","nuclear","efuel","ccs","ecar","ins2","battery"]}};
+// how much each character wants a landmark (council.js): more or less than its worth for the race
+export const GOAL={engineer:{light:1.2,grid:.7,power:1.1,fuel:1.3,store:1.2,sea:.8,wind:.4,forest:.1,warm:.4,walls:.4,rail:.7,cars:.6,town:.6},
+  treasurer:{rail:1.6,town:1.5,cars:1.8,walls:1.4,power:1.5,grid:1.3,wind:.8,sea:.8,forest:.3,warm:.9,fuel:.9,store:1.2},
+  forester:{forest:2.2,warm:1.6,walls:1.5,wind:1.8,sea:1.6,store:.8,cars:1.2},
+  you:{light:1.2,rail:1.4,town:1.3,cars:1.3,grid:1.2,power:1.3,warm:1.3,walls:1.2,wind:1.2,sea:1.2,fuel:1.2,store:1.2}};
+export const MIND={noise:[.52,.43,.16],orders:[2,2,4],rest:[.2,.14,.04],worry:[170,180,220],sober:1};             // calm, steady, strong: how far they misjudge, how many orders they give in a year, how often they let a year go by, and how much the warming counts for them (euros for a tonne of carbon dioxide just before the limit)
+const FARM=[[0,0],[2.1,800],[1,170],[1.6,165],[3.1,700]];                                    // farms: million tonnes a year less for the whole country, and euros a tonne (measured with engine.js, 2010 to 2040)
+const worry=(L,st)=>{const x=clamp((L.deg-RULE.fear[0])/RULE.fear[1],0,1);return st.green*clamp((L.year-1930)/40,.1,1.5)+x*x*MIND.worry[L.Z.level]};        // euros for a tonne of carbon dioxide
+// how much the need for power grows until a station that is begun today has run for some years
+const ahead=(L,k)=>{const t=L.t,a=t?NEED[t-1]:NEED[0]*.8,b=NEED[t],c=NEED[Math.min(NEED.length-1,t+1)],y=L.Z.y,x=y+(k===K.nuclear?9:6),f=z=>z<=5?b*Math.pow(b/Math.max(a,b*.3),(z-5)/10):b*Math.pow(c/b,Math.min(1.5,(z-5)/10));return clamp(f(x)/f(y),1,2.2)};
+// what a kind of station in a town would bring in a year, million euros, as things are now
+export function worth(L,c,k,a,gw,B=L.now()){
+  const t=L.t,n=KINDS[k],g=B.P[B.gridOf[a]],p=G.plant[n];
+  if(n==="windmill"||n==="watermill"){const q=B.town[a].r.need;let cap=0;for(let x=0;x<5;x++)cap+=B.C[x][K.windmill*A+a]+B.C[x][K.watermill*A+a]*3;const room=Math.max(0,q.work*1.12-cap*1),e=gw*at(p.flh,t)/1000,use=e*clamp(room/e,0,1)+e*.45*clamp(1-room/e,0,1)*(q.mill>0?Math.min(1,q.mill/Math.max(1e-9,cap)):1);return{gain:(B.town[a].r.need.work>0&&B.n.w[a]===0||q.mill>0?use*B.mill:0)-E.upkeep(k,t,gw,a,L.S)}}
+  if(!M.FIRM[k])return{gain:0};
+  const site=k===K.wind||k===K.sea?M.site(k,a):1,name={turbine:"water",coal:"coal",oilst:"oil",gasst:"gas",woodst:"wood",h2st:"h2",nuclear:"nuclear",wind:"wind",sea:"sea",sun:"sun",abroad:"imp",battery:""}[n],firm=gw*M.firm(k,a,t),eff=p.eff?at(p.eff,t):1,run=k===K.abroad?(g?g.imp:60):M.runs(k,t,eff,L.Z.law.tax);
+  if(k===K.abroad){if(!g)return{gain:0};const buy=G.abroad.buy[t]*g.need,more=Math.max(0,Math.min(gw*8.76*.6,buy*1.1-(g.e.imp||0)-g.next[k]*4)),f=Math.min(.5*gw,Math.max(0,1.3*buy/8.76-g.ab*g.fa)),s=clamp(1.1*g.peak*ahead(L,k)/Math.max(1e-9,g.firm+g.coming+f),0,1.3);return{gain:more*Math.max(0,g.mean*1.05-(g.imp||g.mean*.7))+f*M.fixed(M.STD(t),t)*s*s-E.upkeep(k,t,gw,a,L.S),e:more,firm:f}}
+  if(n==="battery")return{gain:(g?gw*4*330/1000*.6*Math.max(0,g.mean-g.at("sun")*.5):0)+(g?firm*g.cap:0)-E.upkeep(k,t,gw,a,L.S)};
+  const std=M.STD(t),fix=M.fixed(std,t);
+  if(!g||g.need<1e-9){                                                                        // no wires here yet: light, and whoever wants to work with motors
+    const q=B.town[a].r.need,e=Math.min(gw*(M.fuelOf(k)?5:at(p.flh,t)/1000*site),(q.light*1.3+Math.max(0,q.work-q.mill)*.5)/(1-G.grid.lost));return{gain:e*(B.cost0-run)*1.05+0*fix-E.upkeep(k,t,gw,a,L.S)}}
+  const x=M.outlook(g,k,gw,{t,eff:B.eff,tax:L.Z.law.tax,grow:ahead(L,k),east:G.areas[a].east,sitef:site,firmof:M.firm(k,a,t)});
+  return{gain:x.gain-E.upkeep(k,t,gw,a,L.S),e:x.e,firm,alarm:firm*M.fixed(M.STD(t),t)*4*Math.max(0,x.spare-1),co2:M.fuelOf(k)?x.e/eff*(G.co2[M.fuelOf(k)]||0):-x.e*.45};
+}
+// the crowns that a company goes for: looked at again every five years, by its character and by how near it is
+export const HEART={engineer:{homes:.2,safe:.3,cheap:0,clean:0},treasurer:{homes:.2,safe:0,cheap:.3,clean:0},forester:{homes:.4,safe:0,cheap:0,clean:.45},you:{homes:.2,safe:.3,cheap:.1,clean:.1}};
+export function aims(L,c,who=L.co[c].who){
+  const q=L.co[c],y=L.year;if(q.aim&&y<q.aim.y+5)return q.aim;const B=L.now(),X=L.co.map(p=>{const x=B.acc[p.c];return{homes:x.homes,safe:x.need>0?Math.min(1.6,x.sure/x.need):0,cheap:-x.bill,clean:-x.air}}),v={};
+  for(const k of C.CROWNS){const o=Math.max(...X.filter((_,i)=>i!==c).map(x=>x[k])),m=Math.max(1e-9,X.reduce((s,x)=>s+Math.abs(x[k]),0)/NC);v[k]=clamp((X[c][k]-o)/m,-1,.5)+HEART[who][k]}
+  const s=[...C.CROWNS].sort((a,b)=>v[b]-v[a]),w={homes:.9,safe:.6,cheap:.6,clean:.6};w[s[0]]=1.6;w[s[1]]=1.3;return q.aim={y,w,top:s.slice(0,2)}
+}
+// all that a company could order now, the best first: {p, a, v: worth for the money and the time, cost}
+export function options(L,c,st=STYLE[L.co[c].who],B=L.now(),keen=1){
+  const o=[],t=L.t,q=L.co[c],Z=L.Z,aim=aims(L,c).w,eur=worry(L,st)+(aim.clean-.6)*(st.strict??40)*clamp((L.year-1880)/80,.1,1),know=L.know(c),fee=B.fee,H=14,goal=GOAL[q.who]||{},far1=C.MARKS.filter(k=>!Z.marks[k[0]]).map(k=>[k[0],k[1](L,c,B),k[2]]),size=B.acc[c].size,
+    add=(p,a,gain,m,w=1)=>{const pa={...p,a};for(const[k,x,f]of far1){const d=f(pa,L,c,B,m);if(d>0)gain+=keen*(goal[k]??1)*.16*size*Math.min(1,d/Math.max(d,1-x))*(x+d>=.99?1.3:1)}if(!(gain>0))return;const crew=.12*sum(fee)/NC;o.push({p,a,cost:m.cost,years:m.years,ok:m.ok,gain,v:w*gain/(m.cost/H*1.1+m.years*crew*.35+.02*crew)})};
+  // offices
+  for(const a of ALL)if(!q.on[a]){const m=L.may(c,{k:"join"},a);if(!m.ok&&m.why!=="money")continue;const f=L.free(a),n=L.co.filter(x=>x.on[a]).length,later=E.PEOPLE[a][Math.min(N-1,t+4)]/E.PEOPLE[a][t];add({k:"join"},a,(f*.6/(1+n)+(1-f)*.16-RULE.office)*fee[a]*later+(L.lead[a]<0?.3*fee[a]:.06*fee[a]),m,st.town*1.6*aim.homes)}
+  for(const a of ALL)if(q.on[a]){
+    if(Z.has[a]<0){const m=L.may(c,{k:"land",v:a},a);if(m.ok)add({k:"land",v:a},a,.035*sum(fee)/NC*(1+(t<6?.5:0)),m)}
+    const mine=L.share[c][a],m=L.may(c,{k:"woo"},a);if(m.ok||m.why==="money"){const open=1-mine,near=L.lead[a]===c?0:L.lead[a]>=0?1-clamp((L.share[L.lead[a]][a]-mine)*3,0,1):.5,def=L.lead[a]===c&&L.co.some(x=>x.c!==c&&L.share[x.c][a]>mine-.1)?.8:0;add({k:"woo"},a,(open*.16+.12*near+.12*def)*fee[a]*(.6+.4*Math.min(1,mine*4)),m,st.woo*aim.homes)}
+    if(L.lead[a]!==c)continue;
+    for(let v=0;v<3;v++){const m=L.may(c,{k:"dist",v},a);if(m.ok||m.why==="money")add({k:"dist",v},a,(.10+(v===2?.03:0)+(v===1&&t<14?.03:0))*fee[a],m,st.dist*aim.homes)}
+    // ways of living: what the town saves, what it lacks, and what goes up the chimney
+    const w=ways(B.n,B.R,a,B.pi[a],B.st),r=B.town[a].r,stop=r.asked>r.from+.01&&r.to<r.asked-.05?r.stop:"",g=B.P[B.gridOf[a]];
+    const cur={h:w.h[B.n.h[a]],w:w.w[B.n.w[a]],r:w.r[B.n.r[a]]},ELF={h:[0,0,0,0,1,0,0,0,1],w:[0,0,1,1,1,1,1],r:[0,0,0,1,1,1]},grow=fee[a]*(.5+L.share[c][a]);
+    for(const k of["h","w","r"])for(let v=0;v<w[k].length;v++){if(v===B.n[k][a]||k==="r"&&v<B.n.r[a]||v===0)continue;const m=L.may(c,{k,v},a);if(!m.ok&&m.why!=="money")continue;const x=w[k][v],y=cur[k];if(ELF[k][v]&&!g&&t<5)continue;
+      const miss=k==="w"&&B.n.w[a]===0?Math.max(0,r.need.work-r.need.mill)/Math.max(1e-9,r.need.work):k==="r"&&B.n.r[a]===0&&r.need.travel>1e-6?1:0,heal=(stop==="heat"&&k==="h"||stop==="boil"&&k==="w"||stop==="work"&&k==="w"&&B.n.w[a]<2||stop==="travel"&&k==="r")?1:0;
+      const dc=y.co2-x.co2-(x.el-y.el)*.4*clamp(1-(L.year-1990)/50,0,1);let save=(y.eur-x.eur)*(miss>0?0:1);add({k,v},a,Math.max(0,RULE.part*save+.2*aim.cheap*Math.max(0,save))+dc*eur+grow*(miss*.6+heal*1.2)*clamp(r.asked-r.from,0,10)/10-(save<0&&!heal&&!miss?-save*RULE.part*.6:0),m,st.way)}
+    for(let v=B.n.i[a]+1;v<=Math.min(4,B.n.i[a]+1);v++){const m=L.may(c,{k:"i",v},a);if(m.ok||m.why==="money"){const part=1-G.ins[v]/G.ins[v-1],y=cur.h;add({k:"i",v},a,RULE.part*y.eur*part+y.co2*part*eur+(stop==="heat"?grow:0),m,st.way)}}
+    for(let v=2;v<=4;v++){if(v===B.n.f[a])continue;const m=L.may(c,{k:"f",v},a);if(m.ok||m.why==="money")add({k:"f",v},a,(FARM[v][0]-FARM[B.n.f[a]][0])*G.areas[a].farm*Math.max(0,eur-.35*FARM[v][1]),m)}
+  }
+  // stations and works
+  for(let k=0;k<NK;k++){const n=KINDS[k];if(k===K.windmill&&L.year>1905||k===K.watermill&&L.year>1905||!E.PNEED[k].every(i=>know[i]))continue;
+    for(const a of ALL){if(!q.on[a])continue;const m=L.may(c,{k:"n",v:k},a);if(!m.ok&&m.why!=="money")continue;const x=M.FIRM[k]||k<2?worth(L,c,k,a,m.gw,B):null;let gain=x?x.gain-(x.co2||0)*eur:0;
+      if(x){const acc=B.acc[c],lack=acc.need>0?clamp((acc.need-acc.sure)/acc.need,0,1):0;if(x.firm)gain+=lack*x.firm*M.fixed(M.STD(t),t)*.45+(x.alarm||0)+(aim.safe-.6)*x.firm*M.fixed(M.STD(t),t)*(acc.need>0&&acc.sure<1.6*acc.need?.5:0);const st1=B.C[c][k*A+a]>0;let any=false;for(let j=0;j<NK&&!any;j++)if(M.FIRM[j]||j<2)any=B.C[c][j*A+a]>0;if(!any&&!st1)gain+=.05*fee[a]}
+      else if(n==="biogas")gain=m.gw*8.76*(G.price.gas[t]+eur*G.co2.gas)-E.upkeep(k,t,m.gw,a,L.S)-m.gw*8.76*at(G.plant.biogas.vom,t);
+      else if(n==="efuel"||n==="ammonia"||n==="electro"){const cur=sum(ALL.map(x=>B.C.reduce((s,C)=>s+C[k*A+x],0))),el=sum(ALL.map(x=>B.C.reduce((s,C)=>s+C[K.electro*A+x]+C[K.soec*A+x],0))),mk=sum(ALL.map(x=>B.C.reduce((s,C)=>s+C[K.efuel*A+x]+C[K.ammonia*A+x],0))),cu=sum(B.R.grid.map(x=>x.cur+x.exp)),val=G.price.oil[t]+eur*G.co2.oil;
+        const e=n==="electro"?Math.min(m.gw*4,Math.max(0,cu*.7))*at(G.plant.electro.eff,t)/1.25*(mk>0?1:.4):Math.min(m.gw*8.76,Math.max(0,(B.R.grid.reduce((s,x)=>s+x.h2,0)/1.25-mk*8.76*.6)))+(el>0&&mk<.01?m.gw*2:0);gain=.5*e*val-E.upkeep(k,t,m.gw,a,L.S)*.5}
+      else if(n==="forest")gain=m.gw*5.4e-4*eur;else if(n==="wet")gain=m.gw*.0027*eur-E.upkeep(k,t,m.gw,a,L.S);
+      else if(n==="capture")gain=Math.min(m.gw*8.76e-3,.9*B.R.area[a].stack)*eur-E.upkeep(k,t,m.gw,a,L.S)-Math.min(m.gw*8.76e-3,.9*B.R.area[a].stack)*G.store[t];
+      else continue;
+      add({k:"n",v:k},a,gain,m,(st.taste[n]||1)*(x?st.station:1))}}
+  // cables: a cheaper market, and safety
+  if(know[TI.power])for(let i=0;i<G.links.length;i++){const[x,y]=G.links[i];if(B.gridOf[x]>=0&&B.gridOf[x]===B.gridOf[y])continue;const m=L.may(c,{k:"link",i},x);if(!m.ok&&m.why!=="money")continue;const g1=B.P[B.gridOf[x]],g2=B.P[B.gridOf[y]],d=g1&&g2?Math.abs(g1.mean+g1.cap*.2-g2.mean-g2.cap*.2):60,e=Math.min(B.town[x].el,B.town[y].el),dark=(g1?g1.missing:.5)+(g2?g2.missing:.5);add({k:"link",i},x,e*d*.12+dark*(fee[x]+fee[y])*.25+.012*(fee[x]+fee[y])*(L.year>1915?1:.3),m)}
+  return o.sort((p,q)=>q.v-p.v);
+}
+// what the library learns next: what the character likes, and of the rest what is known soonest by nobody else
+export function lesson(L,c,st=STYLE[L.co[c].who]){
+  const l=L.choices(c),t=L.t;if(!l.length)return-1;const left=i=>(TECH[i][2]-t)*10-L.Z.y,need=L.learn(c);let b=-1,v=0;for(const i of l){const rest=left(i)-need;if(rest<4)continue;const rank=st.learn.indexOf(TECH[i][0]),x=(rank<0?1:3-1.5*rank/st.learn.length)*Math.min(rest,25)*(["char","split","pyro","arc","soec","dac","wet","acid","feed","geo","solheat"].includes(TECH[i][0])?.35:1);if(x>v){v=x;b=i}}return b;
+}
+export function mind(L,c,level=L.Z.level,who=L.co[c].who){
+  const q=L.co[c],st=STYLE[who],y=L.year,B=L.now(),x=B.acc[c],Z=L.Z;if(L.t>=N)return;
+  if(q.lib.i<0){const i=lesson(L,c,st);if(i>=0)L.study(c,i)}
+  if((Math.round(y)+c)%3===0){let want=st.price<0&&L.rnd()<-st.price?-1:st.price>0&&L.rnd()<st.price?1:0;const rich=q.money/Math.max(1e-9,x.size);if(rich>1.2)want--;if(rich<-.6)want++;if(q.trust<30)want++;if(x.homes<.16)want--;if(x.homes>.36)want++;if(q.aim&&(q.aim.top.includes("cheap")||q.aim.top.includes("homes"))&&L.rnd()<.5)want--;if(rich<-.5)want=Math.max(1,want);want=clamp(want,-2,2);L.price(c,q.price+Math.sign(want-q.price))}
+  if(level<2&&L.rnd()<MIND.rest[level])return;
+  const idle=q.crews.filter(w=>w.state==="idle").length-q.orders.reduce((n,o)=>n+o.jobs.filter(j=>j.state==="wait").length,0);
+  if(idle<=0){if(q.money>1.35*q.size&&!L.extra(c)&&L.year<2046)L.hire(c);return}
+  const O=options(L,c,st,B),no=MIND.noise[level];for(const o of O)o.v*=1-no+2*no*L.rnd();O.sort((p,r)=>r.v-p.v);let n=Math.min(idle,MIND.orders[level]);
+  const lim=-L.credit(c)*st.bold*(x.gain<0?MIND.sober:1),taken=new Set;let purse=q.money-q.orders.reduce((n,o)=>n+o.jobs.reduce((k,j)=>k+(j.state==="wait"||j.state==="go"?j.cost:0),0),0);q.plan=[];      // purse: the money after everything that is ordered already is paid
+  for(const o of O){if(n<=0)break;if(o.v<.55)break;const key=o.p.k+(o.p.k==="n"?"":o.a);if(taken.has(key))continue;const m=L.may(c,o.p,o.a);if(!m.ok&&m.why!=="money")continue;
+    if(purse-m.cost<lim){if(o.v>1.4&&!q.plan.length&&m.cost<purse-lim+2.5*Math.max(0,x.gain)){q.plan=[{p:o.p,a:o.a,cost:m.cost}];if(m.cost>.4*x.size)break}continue}
+    if(L.order(c,[{p:o.p,a:o.a}])){taken.add(key);n--;purse-=m.cost}}
+}
+/* made by a program from /assets/js/game/four/minds.js, sha256 39897d905a8ab96f */

@@ -15,6 +15,14 @@ const PAVEMENT=.023;
 export function figures({box,quad,make}){
   make("crane",()=>{box(-.10,.10,-.10,.10,0,.08,8);box(-.045,.045,-.045,.045,.08,2.1,28);box(-.07,.07,-.07,.07,2.1,2.28,11);box(-1.35,.55,-.03,.03,2.28,2.35,28);box(.36,.56,-.07,.07,2.12,2.28,9);box(-.03,.03,-.03,.03,2.35,2.62,28);box(-1.0,-.985,-.008,.008,1.35,2.28,10);box(-1.06,-.92,-.05,.05,1.25,1.36,53)});
   make("ring",()=>{const n=28,r0=.80,r1=1;for(let i=0;i<n;i++){const a=i/n*6.28319,b=(i+1)/n*6.28319,c=Math.cos,s=Math.sin;quad([[r0*c(a),r0*s(a),0],[r1*c(a),r1*s(a),0],[r1*c(b),r1*s(b),0],[r0*c(b),r0*s(b),0]],[0,0],29,0,[255,255,255,255])}});
+  // the tokens of the four companies of the main game: a disc, a triangle, a square and a leaf of painted wood. Kind 9 takes the colour of the company
+  const token=(n,L)=>make(n,()=>{const q=L.length,H1=.13,at=(i,k,z)=>[L[i%q][0]*k,L[i%q][1]*k,z];
+    for(let i=0;i<q;i++){const a=at(i,1.10,0),b=at(i+1,1.10,0),l=Math.hypot(b[0]-a[0],b[1]-a[1])||1,x=(b[1]-a[1])/l,y=(a[0]-b[0])/l,t=Math.abs(x)+Math.abs(y);quad([a,b,at(i+1,1.10,H1),at(i,1.10,H1)],[x/t,y/t],34,0,[120,120,200,200]);quad([at(i,1.10,H1),at(i+1,1.10,H1),at(i+1,1,H1+.02),at(i,1,H1+.02)],[0,0],34,0,[235,235,235,235]);quad([[0,0,H1+.02],at(i,1,H1+.02),at(i+1,1,H1+.02),[0,0,H1+.02]],[0,0],0,9,[255,235,235,255])}});
+  const arc=(x,y,r,a,b,n)=>Array.from({length:n},(_,i)=>{const w=a+(b-a)*i/(n-1);return[x+r*Math.cos(w),y+r*Math.sin(w)]}),PI=Math.PI;
+  token("co0",arc(0,0,1,0,2*PI*23/24,24));
+  token("co1",[0,1,2].flatMap(i=>{const w=PI/2+i*2*PI/3;return arc(.98*Math.cos(w),.98*Math.sin(w)-.08,.24,w-PI/3,w+PI/3,6)}));
+  token("co2",[0,1,2,3].flatMap(i=>{const w=PI/4+i*PI/2;return arc(.92*Math.cos(w),.92*Math.sin(w),.24,w-PI/4,w+PI/4,5)}));
+  token("co3",[[.96,.96],...arc(0,0,.96,PI/2,2*PI,19)]);
   // the flag of Denmark on a white pole
   make("dannebrog",()=>{box(-.022,.022,-.022,.022,0,2.62,0);box(-.04,.04,-.04,.04,2.62,2.70,50);const x0=.03,z0=1.86,w=.94,h=.71,a=.30,b=.12;for(const[p,q,r,s]of[[0,a,0,(h-b)/2],[0,a,(h+b)/2,h],[a+b,w,0,(h-b)/2],[a+b,w,(h+b)/2,h]])box(x0+p,x0+q,-.012,.012,z0+r,z0+s,27,0,0,235);box(x0+a,x0+a+b,-.014,.014,z0,z0+h,0,0,0,240);box(x0,x0+w,-.013,.013,z0+(h-b)/2,z0+(h+b)/2,0,0,0,240)});
 }

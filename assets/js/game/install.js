@@ -3,6 +3,7 @@
 // When the game runs as an installed app, it registers the service worker (game-sw.js) for the pages of the game and keeps the files of the
 // game on the device (the list is game-files.json, written by tools/game/app.mjs), so that the game also runs without a connection.
 // Nothing is sent anywhere, and the players' database is not touched. A visitor who only opens the page in a browser gets no service worker.
+import "./door.js";
 const doc=document,lang=doc.documentElement.lang||"en",page=new URL(location.pathname,location.href),up=lang==="en"?"":"../";
 const asApp=()=>["standalone","fullscreen","minimal-ui"].some(m=>matchMedia(`(display-mode: ${m})`).matches)||navigator.standalone===true;
 const apple=/iPhone|iPad|iPod/.test(navigator.userAgent)||navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1;

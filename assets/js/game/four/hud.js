@@ -1,0 +1,49 @@
+// The main game: what stands above the map all the time. Year, clock, money, the race of the four, the warming, the player's crews, and short news.
+import {ic} from "../icons.js";
+import {face} from "../cast.js";
+import {eur as eur0,size,sig,plus,esc,pct} from "../fmt.js";
+import {KINDS} from "../engine.js";
+import {WHO,RULE,AGES} from "./rules.js";
+import {MOMENTS} from "../moments.js";
+import * as Y from "./say.js";
+// each company has a colour and a shape, the same as in One Denmark: nobody has to tell the four apart by colour alone
+const SHAPE=['<circle cx="12" cy="12" r="9"/>','<path d="M12 3.4 21.2 19.6H2.8z" stroke-width="2.4" stroke-linejoin="round" stroke="currentColor"/>','<rect x="3.8" y="3.8" width="16.4" height="16.4" rx="2.6"/>','<path d="M3.7 13.4C3.7 6.8 9 3.2 20.3 3.700 20.9 15 17.2 20.3 10.6 20.300c-1.5 0-2.9-.4-4-1.2L3.8 21.9 2.1 20.2l2.8-2.8c-.8-1.1-1.2-2.5-1.2-4z"/>'];
+export const token=(c,s=14)=>`<svg class="m4-tk c${c}" viewBox="0 0 24 24" width="${s}" height="${s}" fill="currentColor" aria-hidden="true">${SHAPE[c]}</svg>`;
+// the small picture of a moment of history (moments.js)
+export const shot=k=>`<span class="m4-mz"><i class="lv-mz" style="--x:${k%7};--y:${Math.floor(k/7)}" aria-hidden="true"></i></span>`;
+const SHEET={h:0,w:9,r:16,i:22,f:27};
+// the picture of a piece
+export const pic=(p,cls="")=>p.k==="n"?`<i class="g-tok k-${KINDS[p.v]} ${cls}" aria-hidden="true"></i>`:p.k==="land"?`<i class="lv-gm ${cls}" style="--i:${p.v}" aria-hidden="true"></i>`:p.k==="join"?`<i class="lv-t flag ${cls}" aria-hidden="true"></i>`:p.k==="woo"?`<i class="lv-t heart ${cls}" aria-hidden="true"></i>`:p.k==="dist"?`<i class="g-way ct-model ${cls}" style="--v:${p.v}" aria-hidden="true"></i>`:p.k==="link"?`<i class="g-way crw ${cls}" style="--x:2" aria-hidden="true"></i>`:`<i class="g-way ${cls}" style="--x:${(SHEET[p.k]+p.v)%8};--y:${SHEET[p.k]+p.v>>3}" aria-hidden="true"></i>`;
+// a number and its unit stay on one line
+const nb=s=>s.replace(/ /g,"\u00a0");export const eur=m=>nb(eur0(m)),sized=(k,g)=>nb(size(k,g)),deg=x=>nb(`${(x<.05?0:x).toFixed(x>.05&&x<1?2:1)} °C`);
+export function createHud(X){
+  const top=document.createElement("header"),news=document.createElement("div"),crews=document.createElement("div");top.className="m4-top";news.className="m4-news";news.setAttribute("role","status");crews.className="m4-crews";crews.setAttribute("role","group");crews.setAttribute("aria-label","Your crews");
+  top.innerHTML=`<div class="m4-bar"><button type="button" class="m4-ib" data-do="menu" data-f="menu" aria-label="Menu">${ic("menu",22)}</button><div class="m4-yr"><b></b><i></i></div><div class="m4-ck" role="group" aria-label="Clock"></div><button type="button" class="m4-mo" data-do="books" data-f="books"></button></div><button type="button" class="m4-race" data-do="race" data-f="race"></button>`;
+  X.app.append(top,news);const q=s=>top.querySelector(s);let was={},queue=[],showing=null,timer=0;
+  const put=(s,h)=>{if(was[s]!==h){was[s]=h;q(s).innerHTML=h}};
+  function draw(){
+    const L=X.L;if(!L)return;const p=L.co[0],x=p.acc||L.now().acc[0],y=Math.floor(L.year+1e-6),gain=p.acc?p.acc.gain:x.gain,lim=RULE.limit[L.Z.level],d=L.deg;
+    if(was.y!==y){was.y=y;q(".m4-yr b").textContent=y}q(".m4-yr i").style.setProperty("--p",((L.year%10)/10).toFixed(3));
+    put(".m4-ck",[[0,"pause","Stop the clock"],[1,"1","As fast as usual"],[2,"2","Twice as fast"],[4,"3","Four times as fast"]].map(([v,n,t])=>`<button type="button" data-do="speed" data-v="${v}" data-f="sp${v}" aria-label="${t}" aria-pressed="${v===(X.run?X.speed:0)}">${v?`<span class="g-ar">${"▸".repeat(+n)}</span>`:'<span class="g-ps"></span>'}</button>`).join(""));
+    const cr=L.credit(0),low=p.money<0;put(".m4-mo",`<b class="${low?"lo":""}">${eur(p.money)}</b><span class="${gain<0?"lo":""}">${plus(gain,eur)} a year</span>`);
+    const T=L.co.map(z=>[z.c,z.points,L.now().acc[z.c].homes]),lead=Math.max(...T.map(z=>z[1]));
+    put(".m4-race",`<span class="vh">The race: points, homes and warming</span>${T.map(([c,n,h])=>`<span class="ch c${c}${n===lead&&n>0?" first":""}">${token(c,16)}<b>${n}</b><i style="--h:${h.toFixed(3)}"></i></span>`).join("")}<span class="th${d>lim-.35?" hot":d>lim-.9?" warm":""}" style="--w:${Math.min(1,d/lim).toFixed(3)}">${ic("heat",16)}<b>${deg(d)}</b></span>`);
+    drawCrews();
+  }
+  // the crews of the player: what each one does, and how far it is
+  function drawCrews(){
+    const L=X.L,p=L.co[0],now=L.year,wait=p.orders.reduce((n,o)=>n+o.jobs.filter(j=>j.state==="wait").length,0),h=p.crews.map(w=>{const j=w.job,f=w.state==="idle"?0:Math.min(1,Math.max(0,(now-w.t0)/Math.max(1e-6,w.t1-w.t0)));
+      return w.state==="idle"?`<button type="button" class="cr idle" data-do="idle" data-f="cr${w.id}" aria-label="A crew is waiting in ${esc(Y.AREA[w.at])}">${ic("crew",22)}</button>`:`<button type="button" class="cr ${w.state}" data-do="job" data-v="${j.id}" data-f="cr${w.id}" style="--p:${f.toFixed(2)}" aria-label="${w.state==="go"?`On the way to ${esc(Y.AREA[j.a])}: ${esc(Y.nameOf(j.p))}`:`At work in ${esc(Y.AREA[j.a])}: ${esc(Y.nameOf(j.p))}`}">${pic(j.p)}</button>`}).join("")+(wait?`<button type="button" class="cr q" data-do="queue" data-f="queue" aria-label="${wait} orders wait">+${wait}</button>`:"")+L.Z.mom.open.filter(x=>p.on[x.a]).map(x=>`<button type="button" class="cr mom" data-do="moment" data-v="${x.k}" data-f="mo${x.k}" style="--p:${Math.max(0,(x.till-now)/RULE.moment.years).toFixed(2)}" aria-label="${esc(`${Y.SHORT[x.a]}: ${MOMENTS[x.k].t}`)}">${shot(x.k)}</button>`).join("")+`<button type="button" class="cr h" data-do="hire" data-f="hire" aria-label="Hire an extra crew">${ic("plus",18)}</button>`;
+    const shape=h.replace(/--p:[\d.]+/g,"");if(was.c!==shape){was.c=shape;const f=crews.contains(document.activeElement)?document.activeElement.dataset.f:null;crews.innerHTML=h;if(f)crews.querySelector(`[data-f="${f}"]`)?.focus({preventScroll:true})}
+    else{const B=crews.children;for(const x of L.Z.mom.open){const b=crews.querySelector(`[data-f="mo${x.k}"]`);if(b)b.style.setProperty("--p",Math.max(0,(x.till-now)/RULE.moment.years).toFixed(2))}p.crews.forEach((w,i)=>{if(w.state!=="idle"&&B[i])B[i].style.setProperty("--p",Math.min(1,Math.max(0,(now-w.t0)/Math.max(1e-6,w.t1-w.t0))).toFixed(2))})}
+  }
+  // short news below the bar, one after the other. o: {who: a company, a: a town to fly to, big: stays longer}
+  function tell(html,o={}){
+    if(queue.length>3)queue=queue.filter(x=>x.o.big);queue.push({html,o});if(!showing)next();
+  }
+  function next(){
+    clearTimeout(timer);showing=queue.shift();if(!showing){news.classList.remove("on");timer=setTimeout(()=>{if(!showing)news.innerHTML=""},300);return}const{html,o}=showing,c=o.who;
+    news.innerHTML=`<button type="button" class="m4-ns${c!==undefined?` c${c}`:""}" data-do="${o.act?o.act[0]:"news"}"${o.act?` data-v="${o.act[1]}"`:o.a>=0?` data-v="${o.a}"`:""} data-f="news">${o.pic||(c>0?face(WHO[c],o.mood||"calm"):c===0?face("you",o.mood||"glad"):"")}<span>${html}</span></button>${o.undo?`<button type="button" class="m4-un" data-do="drop" data-v="${o.undo}" data-f="undo">Undo</button>`:""}`;news.classList.add("on");timer=setTimeout(next,(o.big?6200:3600)+Math.min(2600,html.length*14));
+  }
+  return{top,news,crews,draw,tell,next,hush(){queue=[];showing=null;clearTimeout(timer);news.classList.remove("on");news.innerHTML=""},fresh(){was={}},get height(){return top.getBoundingClientRect().bottom}};
+}

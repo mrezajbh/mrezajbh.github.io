@@ -24,6 +24,7 @@ import {createRise} from "./rise.js";
 import {createOcclusion} from "./occlusion.js";
 import {createReflections} from "./reflections.js";
 import {PLANT,wakeOf,writeSites} from "./effects.js";
+const FOUR=[[255,106,43],[115,150,242],[255,228,92],[134,232,204]];      // the colours of the four companies of the main game: you, engineer, treasurer, forester (assets/js/game/four)
 const asset=p=>new URL("../../"+p,import.meta.url).href;
 const lerp=(a,b,t)=>a+(b-a)*t,clamp=(x,a,b)=>x<a?a:x>b?b:x,sm=(a,b,x)=>{const t=clamp((x-a)/(b-a),0,1);return t*t*(3-2*t)};
 
@@ -96,7 +97,7 @@ export async function createWorld(canvas,o={}){
   U.uTile={value:bake(S.TILEF,1024)};U.uWave={value:bake(S.WAVEF,512)};U.uCrown={value:bake(S.CROWNF,512)};U.uCoast={value:null};U.uHigh={value:null};
   const SW=512,SH=Math.round(512*377/390),selD=new Uint8Array(SW*SH),selT=new DataTexture(selD,SW,SH,RedFormat,UnsignedByteType);selT.minFilter=selT.magFilter=LinearFilter;selT.unpackAlignment=1;selT.needsUpdate=true;U.uSelT={value:selT};
   const AW=1024,AH=990,areaD=new Uint8Array(AW*AH),areaT=new DataTexture(areaD,AW,AH,RedFormat,UnsignedByteType);areaT.minFilter=areaT.magFilter=NearestFilter;areaT.unpackAlignment=1;U.uAreaT={value:areaT};let areaOn=false;
-  const realmD=new Uint8Array(RW*RH*2),realmT=new DataTexture(realmD,RW,RH,RGFormat,UnsignedByteType);realmT.minFilter=realmT.magFilter=LinearFilter;realmT.unpackAlignment=1;realmT.needsUpdate=true;U.uRealT={value:realmT};U.uRealG={value:0};U.uOldT={value:new DataTexture(new Uint8Array(4),1,1)};U.uOldT.value.needsUpdate=true;
+  const realmD=new Uint8Array(RW*RH*2),realmT=new DataTexture(realmD,RW,RH,RGFormat,UnsignedByteType);realmT.minFilter=realmT.magFilter=LinearFilter;realmT.unpackAlignment=1;realmT.needsUpdate=true;U.uRealT={value:realmT};U.uRealG={value:0};U.uOldT={value:new DataTexture(new Uint8Array(4),1,1)};const fourD=new Uint8Array(RW*RH*8),fourT=new DataTexture(fourD,RW,RH*2,RGBAFormat,UnsignedByteType);fourT.minFilter=fourT.magFilter=LinearFilter;fourT.needsUpdate=true;U.uFourT={value:fourT};U.uFour={value:0};U.uFourK={value:1};U.uFourC={value:FOUR.map(c=>new Vector3(...c.map(x=>Math.pow(x/255,2.2)*1.25)))};U.uOldT.value.needsUpdate=true;
   function areaMap(){                                               // which area each point of the map belongs to; drawn once, when it is first needed
     if(areaOn)return;areaOn=true;map.areas.forEach((L,i)=>{for(const p of L)for(let r=0;r<AH;r++){const y=205-(r+.5)/AH*377,X=[];for(let a=0,n=p.length/2,b=n-1;a<n;b=a++){const y0=p[2*b+1]/10,y1=p[2*a+1]/10;if((y0>y)!==(y1>y))X.push((p[2*b]+(p[2*a]-p[2*b])*(y-y0)/(y1-y0))/10)}X.sort((a,b)=>a-b);
       for(let k=0;k+1<X.length;k+=2)for(let c=Math.max(0,Math.ceil((X[k]+190)/390*AW-.5));c<=Math.min(AW-1,Math.floor((X[k+1]+190)/390*AW-.5));c++)areaD[r*AW+c]=i+1}});areaT.needsUpdate=true}
@@ -405,6 +406,13 @@ export async function createWorld(canvas,o={}){
     for(let i=0;i<f.length;i++){realmD[2*i]=first?f[i]:realmD[2*i+1];realmD[2*i+1]=f[i]}realmT.needsUpdate=true;U.uRealK.value=first?1:0;realGoal=1;oldGoal=J.every?.(x=>x)?0:1;if(now){U.uReal.value=1;U.uOld.value=oldGoal}
     inks=inks||picture("old").then(im=>{const t=tex(im,RedFormat,true);U.uOldT.value.dispose();U.uOldT.value=t;ask()},()=>{});ask();                        // the drawings on the old map come when they are needed
   }
+  // the main game: four companies on one land. lead[a]: the company that leads town a (0 to 3) or -1; only the land of those that change is worked out again. Where nobody leads lies the old map
+  let fourKey="",fourGoal=0;const fourK=["","","",""],fourF=[];
+  function four(lead,now){
+    if(!lead){fourGoal=0;fourKey="";if(now)U.uFour.value=0;realm(null,now);ask();return}const k=Array.from(lead).join();if(k===fourKey)return;const first=!fourKey||now;fourKey=k;areaMap();field=field||createRealm(areaD,AW,AH,A["nb.P"],A["nb.I"]);const n=RW*RH*4;if(!first)fourD.copyWithin(0,n);
+    for(let c=0;c<4;c++){const J=Array.from(lead,x=>x===c),j=plan13(J);if(fourK[c]!==j){fourK[c]=j;fourF[c]=field(J)}const f=fourF[c];for(let i=0,o=n+c;i<f.length;i++,o+=4)fourD[o]=f[i]}
+    if(first)fourD.copyWithin(0,n);fourT.needsUpdate=true;U.uFourK.value=first?1:0;fourGoal=1;realm(Array.from(lead,x=>x>=0),now);realGoal=0;if(now){U.uFour.value=1;U.uReal.value=0}ask();
+  }
   const midOf=i=>{const t=map.towns[i].c,w=SWELL[i],f=U.uFar.value;return[t[0]/100+w[0]*f,t[1]/100+w[1]*f,1+w[2]*f]};     // the middle of a town as it is drawn, and how much larger
   const TALL={},dims=m=>TALL[m]=TALL[m]||sizeOf(H,A,m);
   // where the crews of a town stand: on its own land, outside its houses, seen from afar and from near
@@ -420,20 +428,23 @@ export async function createWorld(canvas,o={}){
       blob(x,y,z,.78*k);push(dyn("plinth",16),x,y,z,k,0,-9,0,WHITE,WHITE,13,.5);for(const[m,X=0,Y=0,Z=0]of L){const px=x+(X*c-Y*e)*f*k,py=y+(X*e+Y*c)*f*k,pz=z+(.31+Z*f)*k,g=f*k/(BIG.has(m)?1+U.uFar.value:1);push(dyn(m,60),px,py,pz,g,a,-9,0,METAL[s.first?0:1],WHITE,77,.5);
         if(line>0)for(const u of[-1,1])for(const v of[-1,1]){const o=line*tan*d,D=.22*k,at=i=>o*(u*E[i]+v*E[4+i])-D*E[8+i];push(dyn(m,60),px+at(0),py+at(1),pz+at(2),g,a,-9,0,RIM,WHITE,205,.5)}}}
   }
+  const token=(c,x,y,z,k)=>push(dyn("co"+c,40),x,y,z,k,0,-9,0,FOUR[c].map(v=>v/255),WHITE,13,.5);
   function crewsNow(){
     if(!team)return;fetchCrowd();const T=U.uT.value,at={},tan=2*Math.tan(cam.fov*Math.PI/360)/Ht;
     for(const c of team){
       if(c.state==="go"&&c.a!==c.b){
         const R=(routes=routes||createRoutes(map,path))(c.a,c.b);let s=clamp(c.f,0,1)*R.len,leg=R.L[R.L.length-1];for(const l of R.L){if(s<=l.p.len){leg=l;break}s-=l.p.len}
         const q=spot(leg.p,leg.back?leg.p.len-s:s,0),wet=leg.sea||q[4],m=wet?view.t<3?"sailship":"steamship":c.kind===2?"lorry":c.kind===1?"loco":"cart",u=tan*Math.hypot(cam.position.x-q[0],cam.position.y-q[1],cam.position.z),k=Math.max(wet?1:c.kind===1?1.35:1.8,(wet?small?26:32:c.kind===1?small?17:22:small?25:32)*u/(2*dims(m)[1]));
+        if(c.co>=0)token(c.co,q[0],q[1],wet?.04:q[2]+.03,dims(m)[1]*k*(wet?.95:1.05));
         if(!wet)blob(q[0],q[1],q[2],dims(m)[1]*k*.95);const yaw=c.yaw=turn(c.yaw??q[3]+(leg.back?Math.PI:0),q[3]+(leg.back?Math.PI:0),.14);push(dyn(m,40),q[0],q[1],wet?0:q[2],k,yaw,-9,0,m==="lorry"?CARS[6]:WHITE,WHITE,13,.5);
         let on=[q[0],q[1],(wet?.55:.8)*dims(m)[0]*k+(wet?0:q[2])];if(m==="loco"){const r=spot(leg.p,(leg.back?leg.p.len-s:s)-(leg.back?-1:1)*.66*k,0);push(dyn("wagon",80),r[0],r[1],r[2],k,yaw,-9,0,wag[c.id%2],WHITE,13,.5);on=[r[0],r[1],r[2]+.8*dims("wagon")[0]*k]}
         trio(on[0],on[1],on[2],(small?16:20)*u,-1.45,STAND,T*4+c.id,0);          // the builders ride on it
         continue}
       if(c.state==="work"&&c.site&&cur.d<150&&sites3.some(s=>s.job===c))continue;      // seen from near, this crew stands at its building site
       if(c.state==="work"&&cur.d<150){const l=spots(c.a),n=at[c.a+"w"]=(at[c.a+"w"]??0)+1,p=l[Math.min(l.length-1,n+1)];trio(p[0],p[1],p[2],manHigh()*1.05,2.2,WORK,T*4.8+c.id*2);continue}      // new stoves, motors, walls: work in the houses, seen in the streets
-      const t=map.towns[c.a],n=at[c.a]=(at[c.a]??-1)+1,w=sideOf(c.a)+Math.ceil(n/2)*.62*(n%2?-1:1),TW=U.uTown.value[c.a],MM=midOf(c.a),r=(TW.z-1.5)*MM[2]+.6+n*.4,x=MM[0]+r*Math.cos(w),y=MM[1]+r*Math.sin(w),z=high(x,y),u=tan*Math.hypot(cam.position.x-x,cam.position.y-y,cam.position.z);
-      if(c.state==="work"){const h=dims("crane")[0],k=Math.max(1.3,(small?32:42)*u/h);blob(x,y,z,.34*k);push(dyn("crane",40),x,y,z,k,T*.45+c.id*2,-9,0,WHITE,WHITE,13,.5)}
+      const t=map.towns[c.a],n=at[c.a]=(at[c.a]??-1)+1,w=sideOf(c.a)+Math.ceil(n/2)*(c.co>=0?.8:.62)*(n%2?-1:1),lone=c.co>0&&cur.d>=150,TW=U.uTown.value[c.a],MM=midOf(c.a),r=(TW.z-1.5)*MM[2]+.6+n*.4,x=MM[0]+r*Math.cos(w),y=MM[1]+r*Math.sin(w),z=high(x,y),u=tan*Math.hypot(cam.position.x-x,cam.position.y-y,cam.position.z);
+      if(c.state==="work"){const h=dims("crane")[0],k=Math.max(1.3,(lone?small?23:31:small?32:42)*u/h);blob(x,y,z,.34*k);push(dyn("crane",40),x,y,z,k,T*.45+c.id*2,-9,0,WHITE,WHITE,13,.5)}
+      if(c.co>=0)token(c.co,x+(c.state==="work"?.25:0),y-(c.state==="work"?.15:0),z+.02,(lone?small?9:13:c.state==="work"?small?13:18:small?11:15)*u);if(lone)continue;      // from afar the crews of the others are a crane on their token
       const k=Math.max(manHigh(),(c.state==="work"?small?27:34:small?22:28)*u*sm(4,23,cur.d)),q=c.state==="work"?.8*k:0;trio(x+q,y-q*.4,z,k,-1.45+(c.state==="work"?.9:0),c.state==="work"?WORK:STAND,T*(c.state==="work"?4.8:4)+c.id*2);
     }
   }
@@ -558,7 +569,7 @@ export async function createWorld(canvas,o={}){
     U.uT.value+=dt;const T=U.uT.value,k=1-Math.exp(-dt*(paceTo?pace:4.2));
     if(still){Object.assign(cur,goal);night=nightGoal}
     const rise=paceTo?.42*Math.hypot(goal.x-cur.x,goal.y-cur.y):0;cur.d*=Math.exp(Math.log((goal.d+rise)/cur.d)*k);     // on the way to another town the camera rises
-    cur.x=lerp(cur.x,goal.x,k);cur.y=lerp(cur.y,goal.y,k);cur.az=goal.az+(1-k)*Math.atan2(Math.sin((cur.az-goal.az)*Math.PI/180),Math.cos((cur.az-goal.az)*Math.PI/180))*180/Math.PI;cur.el=lerp(cur.el,rise>1?elOf(goal.d+rise):goal.el,k);{const f=still?1:k,x=(pad.r-pad.l)/2,y=(pad.b-pad.t)/2;off=[lerp(off[0],x,f),lerp(off[1],y,f)]}night=Math.abs(nightGoal-night)<.004?nightGoal:lerp(night,nightGoal,1-Math.exp(-dt*3));U.uSel.value=lerp(U.uSel.value,selGoal,still?1:1-Math.exp(-dt*7));U.uPaint.value=lerp(U.uPaint.value,paintGoal,still?1:1-Math.exp(-dt*11));if(U.uPaint.value<.004&&!paintGoal)U.uPaint.value=0;tide.step(dt,still);U.uReal.value=lerp(U.uReal.value,tide.on?0:realGoal,still?1:1-Math.exp(-dt*2.4));if(U.uReal.value<.004&&!realGoal)U.uReal.value=0;U.uOld.value=lerp(U.uOld.value,oldGoal,still?1:1-Math.exp(-dt*(realGoal&&!oldGoal?.7:2.4)));if(U.uOld.value<.004&&!oldGoal)U.uOld.value=0;U.uRealK.value=still?1:Math.min(1,U.uRealK.value+dt/1.7);sky();seasons(dt);gust=lerp(gust,gustGoal,1-Math.exp(-dt*3));U.uGo.value+=dt*(gust-1);for(let i=0;i<13;i++)if(lampK[i]!==lampG[i]){const g=lampG[i];lampK[i]=still||Math.abs(lampK[i]-g)<.01?g:lerp(lampK[i],g,1-Math.exp(-dt*9));U.uLight.value[i]=lamp0[i]*lampK[i]}
+    cur.x=lerp(cur.x,goal.x,k);cur.y=lerp(cur.y,goal.y,k);cur.az=goal.az+(1-k)*Math.atan2(Math.sin((cur.az-goal.az)*Math.PI/180),Math.cos((cur.az-goal.az)*Math.PI/180))*180/Math.PI;cur.el=lerp(cur.el,rise>1?elOf(goal.d+rise):goal.el,k);{const f=still?1:k,x=(pad.r-pad.l)/2,y=(pad.b-pad.t)/2;off=[lerp(off[0],x,f),lerp(off[1],y,f)]}night=Math.abs(nightGoal-night)<.004?nightGoal:lerp(night,nightGoal,1-Math.exp(-dt*3));U.uSel.value=lerp(U.uSel.value,selGoal,still?1:1-Math.exp(-dt*7));U.uPaint.value=lerp(U.uPaint.value,paintGoal,still?1:1-Math.exp(-dt*11));if(U.uPaint.value<.004&&!paintGoal)U.uPaint.value=0;tide.step(dt,still);U.uReal.value=lerp(U.uReal.value,tide.on?0:realGoal,still?1:1-Math.exp(-dt*2.4));if(U.uReal.value<.004&&!realGoal)U.uReal.value=0;U.uOld.value=lerp(U.uOld.value,oldGoal,still?1:1-Math.exp(-dt*(realGoal&&!oldGoal?.7:2.4)));if(U.uOld.value<.004&&!oldGoal)U.uOld.value=0;U.uRealK.value=still?1:Math.min(1,U.uRealK.value+dt/1.7);U.uFourK.value=still?1:Math.min(1,U.uFourK.value+dt/1.7);U.uFour.value=lerp(U.uFour.value,tide.on?0:fourGoal,still?1:1-Math.exp(-dt*2.4));if(U.uFour.value<.004&&!fourGoal)U.uFour.value=0;sky();seasons(dt);gust=lerp(gust,gustGoal,1-Math.exp(-dt*3));U.uGo.value+=dt*(gust-1);for(let i=0;i<13;i++)if(lampK[i]!==lampG[i]){const g=lampG[i];lampK[i]=still||Math.abs(lampK[i]-g)<.01?g:lerp(lampK[i],g,1-Math.exp(-dt*9));U.uLight.value[i]=lamp0[i]*lampK[i]}
     CC.forEach((c,i)=>{const x=((c[0]+T*.42*(1+.2*i%3)+230)%470)-230;cl.P.array[i*4]=x;U.uCloud.value[i].set(x,c[1],c[2]*1.05,U.uCl.value*(1-U.uMix.value*.6))});cl.P.needsUpdate=true;U.uFar.value=.95*sm(150,460,cur.d);U.uCl.value=sm(170,420,cur.d)*(view&&view.clouds===0?0:.93);cl.m.visible=U.uCl.value>.01;
     place();if(view)run(still?0:dt);
     if(T<until&&!still){if(!dirty&&((T*30|0)%4===0))dirty=1;if(T-farT>.35)dirty=2}else if(until&&T>=until){until=0;dirty=2;const b=dying.length;dying=[];if(b)rebuild()}
@@ -608,7 +619,7 @@ export async function createWorld(canvas,o={}){
       const t=map.towns[s.town],p=items.get(s.key);
       return s.kind==="streets"?streetLens(t,blocksOf(t,view.areas[s.town])):siteLens(t,s,p,SITES[p?.m]);
     },
-    realm,prepare:J=>{fieldOf(J)},crews(L){team=L;if(!L||still)ask()},
+    realm,four,prepare:J=>{fieldOf(J)},crews(L){team=L;if(!L||still)ask()},
     // the landmarks that stand: [{a: town, k: key (marks.js), first: gold or silver}]
     marks(L){stones=L||[];ask()},frame(L,now){strayed=false;Object.assign(goal,frameOf(L));if(now)Object.assign(cur,goal);sel=-1;selGoal=0;ask()},
     // who was tapped in the street: the place above the head on the screen while the person listens; for scripts: the persons that can be seen

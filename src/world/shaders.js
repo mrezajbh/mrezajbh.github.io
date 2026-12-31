@@ -92,6 +92,25 @@ vec3 rim(vec3 c,vec2 p,float px){
  c=mix(c,vec3(.017,.041,.046)*day,max(key*.82,inset*.44)*strength);
  return mix(c,gold,line*strength);
 }
+/* four companies on one land (the main game): one channel each = distance to its border, above zero inside. The upper half of the picture is the land before the last change, the lower half after it. What a company
+   keeps stays, what it wins grows out of its border, what it loses draws back */
+uniform sampler2D uFourT;uniform float uFour,uFourK;uniform vec3 uFourC[4];
+vec4 four(vec2 p){
+ vec2 u=vec2((p.x+190.)/390.,(205.-p.y)/377.);if(min(u.x,u.y)<0.||max(u.x,u.y)>1.)return vec4(-14.);u.y=clamp(u.y,.002,.998)*.5;
+ vec4 b=(texture(uFourT,u+vec2(0.,.5))-.5)*28.;if(uFourK>=1.)return b;vec4 a=(texture(uFourT,u)-.5)*28.;
+ return max(min(a,b),max(a-uFourK*18.,b-(1.-uFourK)*18.));
+}
+/* the land of a company as on a school map: a band of its colour inside the border, a breath of it over the rest, and a bright line with a dark one between two neighbours. sea: 1 on water */
+vec3 rim4(vec3 c,vec2 p,float px,float sea){
+ if(uFour<=0.)return c;vec4 s=four(p);float m=max(max(s.x,s.y),max(s.z,s.w)),w=max(.20,px*1.15),day=mix(1.,.62,uMix);if(m<-2.6*w)return c;
+ vec3 C=(m==s.x?uFourC[0]:m==s.y?uFourC[1]:m==s.z?uFourC[2]:uFourC[3])*day;
+ float far=smoothstep(.03,.30,px),e=max(m,0.),wide=mix(1.1,3.4,far),band=exp(-e*e/(wide*wide))*mix(.42,.74,far)*mix(1.,.60,sea),veil4=mix(.0,.17,far)*(1.-sea);
+ float lum=dot(c,vec3(.3,.55,.15));
+ c=mix(c,C*(lum*1.35+.05),max(band,veil4)*uFour);
+ float line=1.-smoothstep(.55,1.15,abs(m-.95*w)/w),key=1.-smoothstep(.5,1.3,abs(m+.35*w)/w);
+ c=mix(c,vec3(.012,.026,.034)*day,key*.80*uFour);
+ return mix(c,C*1.10,line*uFour);
+}
 /* seen from afar a town is drawn larger, and a little further from the sea: its things move away from its middle, first in step with the houses, then less and less. gives the place, and the size of the houses */
 #ifdef TOWNS
 uniform float uFar;uniform vec4 uTown[13],uBox;uniform vec3 uSwell[13];uniform sampler2D uHigh;
@@ -299,7 +318,7 @@ void main(){
    vec3 refl=surroundings(vP,reflect(-V,gl>.1?normalize(vN):N),rough);
    c=mix(c,refl*mix(.65,1.,ao),resolved*(strength+.39*fres)*(1.-uMix*.68));
  }
- c=veil(c,vP.xy,1.);
+ c=veil(c,vP.xy,k==9&&uFour>0.?.10:1.);      /* the token of a company keeps its colour on the old map */
  /* Cyan blueprint with the original silhouette. Stripe frequency follows
     the model, with the drawing becoming a solid tint in the distance. */
  if(vG>.5&&vCut>0.){
@@ -439,7 +458,7 @@ void main(){
  }
  vec3 L=mix(uGndC,uSkyC,N.z*.5+.5)*1.12+uSunC*(.16+.84*max(dot(N,uSun),0.)*mix(.35,1.,sh))+vec3(1.,.66,.36)*uMix*(.16+.45*vL)*(.6+.4*N.z);
  float r=pow(1.-clamp(dot(N,V),0.,1.),3.);vec3 c=albedo*L+scatter+uSkyC*r*.087*(1.-uMix*.5)+uSunC*pow(max(dot(normalize(uSun+V),N),0.),mix(10.,140.,g))*(.018+.27*g)*sh;
- c=veil(c,vP.xy,1.);o=vec4(out3(haze(c,vP)),1.);
+ c=veil(c,vP.xy,1.-.62*uFour);o=vec4(out3(haze(c,vP)),1.);
 }`;
 export const HEROF=FOLKF;
 export const DEPTHF=`precision highp float;out vec4 o;void main(){o=vec4(1.);}`;
@@ -593,7 +612,7 @@ void main(){
   c=mix(c,q,uPaint);}
 #endif
  #ifndef QUIET
- c=rim(c,vP.xy,px);
+ c=rim4(rim(c,vP.xy,px),vP.xy,px,0.);
  #endif
  c=haze(c,vP);
 #ifdef QUIET
@@ -685,7 +704,7 @@ void main(){
   a=chart(a,q,px,d,day,nn);
   a=mix(a,INK*day,max(ln*nr*.51,drawn(q,px)*.88));c=mix(c,a,om);}
  c=mix(c,om>.5?INK*mix(1.,.45,uMix):vec3(1.)*mix(.95,.35,uMix),smoothstep(w,w*.6,abs(e))*.85);
- c=rim(c,q,px);
+ c=rim4(rim(c,q,px),q,px,1.);
  o=vec4(out3(haze(c,vP)),1.);
 }`;
 /* Kelvin-like bow waves and a trail of bubbles. The strip starts beside

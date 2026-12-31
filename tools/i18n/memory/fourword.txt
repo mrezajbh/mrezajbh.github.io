@@ -1,0 +1,174 @@
+in: four/shelf.js
+en: Fair
+da: Rimelig
+ar: مقبولة
+
+in: four/shelf.js
+en: Good
+da: God
+ar: جيدة
+
+in: four/shelf.js
+en: Strong
+da: Stærk
+ar: قوية
+
+in: four/shelf.js
+en: Pieces
+da: Brikker
+ar: القطع
+
+in: four/say.js
+en: Steady
+da: Solide
+ar: ثابتون
+
+in: four/say.js
+en: Park
+da: Park
+ar: حديقة
+
+in: four/say.js
+en: Ideas
+da: Idéer
+ar: أفكار
+
+in: four/say.js
+en: Power
+da: Strøm
+ar: الكهرباء
+
+in: four/say.js
+en: Town
+da: By
+ar: البلدة
+
+in: four/say.js
+en: Works
+da: Anlæg
+ar: المنشآت
+
+in: four/say.js
+en: you
+da: du
+ar: أنت
+
+in: four/hud.js
+en: Clock
+da: Ur
+ar: الساعة
+
+in: game.html
+en: Play
+da: Spil
+ar: العب
+
+in: game-play.html
+en: Play
+da: Spil
+ar: العب
+
+in: four/sheets.js
+en: Homes
+da: Hus­stande
+ar: المنازل
+
+in: four/sheets.js
+en: Crowns
+da: Konge­kroner
+ar: التيجان
+
+in: four/sheets.js
+en: Power
+da: Strøm
+ar: الكهرباء
+
+in: four/sheets.js
+en: Fuel
+da: Brændsel
+ar: الوقود
+
+in: four/sheets.js
+en: Play
+da: Spil
+ar: العب
+
+in: four/sheets.js
+en: nobody
+da: ingen
+ar: لا أحد
+
+in: four/sheets.js
+en: yes
+da: ja
+ar: نعم
+
+in: four/sheets.js
+en: no
+da: nej
+ar: لا
+
+in: four/sheets.js
+en: free
+da: gratis
+ar: مجانًا
+
+in: four/sheets.js
+en: Offices
+da: Kontorer
+ar: المكاتب
+
+in: four/sheets.js
+en: Tax
+da: Skat
+ar: الضريبة
+
+in: four/sheets.js
+en: This year
+da: I år
+ar: هذه السنة
+
+in: four/sheets.js
+en: Higher
+da: Højere
+ar: أعلى
+
+in: four/sheets.js
+en: Lower
+da: Lavere
+ar: أقل
+
+in: four/sheets.js
+en: Grid
+da: Elnet
+ar: الشبكة
+
+in: four/sheets.js
+en: Night
+da: Nat
+ar: الليل
+
+in: four/sheets.js
+en: Day
+da: Dag
+ar: النهار
+
+in: four/sheets.js
+en: Crews
+da: Hold
+ar: الفِرق
+
+in: four/sheets.js
+en: Moments
+da: Øjeblikke
+ar: اللحظات
+
+in: four/sheets.js
+en: Council
+da: Rådet
+ar: المجلس
+
+in: four/sheets.js
+en: {0} points
+da: {0} point
+ar: {0#نقطة واحدة|نقطتان|# نقاط|# نقطة}

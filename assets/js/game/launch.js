@@ -1,8 +1,8 @@
 // The existing controls and their data attributes remain the game's entry points.
 const words={
-  en:['Denmark','Power the coast','Branching campaign','More ways to play','Choose a game mode','Close','Build a coastal grid, then put its electricity to work.'],
-  da:['Danmark','Giv kysten strøm','Kampagne med flere veje','Flere måder at spille på','Vælg en spiltype','Luk','Byg et elnet langs kysten, og vælg, hvad strømmen skal bruges til.'],
-  ar:['الدنمارك','أمدّ الساحل بالكهرباء','حملة بمسارات متعددة','طرق أخرى للعب','اختر نمط اللعب','إغلاق','أنشئ شبكة على الساحل، ثم اختر كيف تستخدم الكهرباء.']
+  en:['Denmark','Power the coast','Branching campaign','Classic games','Classic games','Close','Build a coastal grid, then put its electricity to work.'],
+  da:['Danmark','Giv kysten strøm','Kampagne med flere veje','Klassiske spil','Klassiske spil','Luk','Byg et elnet langs kysten, og vælg, hvad strømmen skal bruges til.'],
+  ar:['الدنمارك','أمدّ الساحل بالكهرباء','حملة بمسارات متعددة','الألعاب الكلاسيكية','الألعاب الكلاسيكية','إغلاق','أنشئ شبكة على الساحل، ثم اختر كيف تستخدم الكهرباء.']
 };
 const icons={
   play:'M8 5v14l12-7Z',go:'M4 12h16m-6-6 6 6-6 6',
@@ -11,6 +11,7 @@ const icons={
   control:'M2 12h5l3-9 4 18 3-9h5',lab:'M9 3h6m-5 0v7L4 19q-1 2 2 2h12q3 0 2-2l-6-9V3M7 15h10',
   earth:'M12 2a10 10 0 1 1 0 20 10 10 0 1 1 0-20M2 12h20M12 2q-9 10 0 20 9-10 0-20Z',
   story:'M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14',
+  missions:'M6 22V3h12l-2.500 4L18 11H6',
   worlds:'m2 8 10-5 10 5-10 5ZM2 12l10 5 10-5M2 16l10 5 10-5',
   close:'m6 6 12 12M6 18 18 6'
 };
@@ -30,21 +31,27 @@ export function launch(app){
   modes.setAttribute('aria-labelledby','gf-title');
   modes.innerHTML=`<header><h2 id="gf-title">${title}</h2><button type="button" aria-label="${close}">${svg('close')}</button></header><div class="gf-grid"></div>`;
   const grid=modes.querySelector('.gf-grid');
-  const missions=go.querySelector('[data-do=missions]');
   for(const item of Array.from(go.children)){
-    if(item===saved||item===primary||item===missions||item.matches('.g-one'))continue; // .g-one: the card of the game One Denmark stays on the start screen
-    if(icons[item.dataset.do]){
+    if(item===saved||item.matches('.g-one'))continue; // .g-one: the card of the main game (game-play.html) stays on the start screen, and so does an older game that was left
+    const icon=item===primary?'play':item.dataset.do;
+    if(icons[icon]){
       const slot=make('div','gf-option');
-      slot.innerHTML=svg(item.dataset.do);
+      slot.innerHTML=svg(icon);
       slot.append(item);grid.append(slot);
     }else grid.append(item);
   }
   const route=make('button','gf-coast');
   route.type='button';route.dataset.do='campaign';
   route.innerHTML=`<span><small>${kind} <bdi>2020 – 2035</bdi></small><strong>${name}</strong><span>${blurb}</span></span>${svg('go')}`;
-  primary.insertAdjacentHTML('afterbegin',svg('play'));
-  go.append(browse,route,modes);
+  // the campaign comes right after One Denmark, before the smaller modes
+  const first=grid.querySelector('.g-od');first?first.after(route):grid.prepend(route);
+  // the older game by the clock stands with the small modes, below the mission card, so that they fill two columns
+  const real=primary&&primary.closest('.gf-option'),quest=grid.querySelector('.g-nq[data-q]');if(real&&quest)quest.after(real);
+  go.append(browse,modes);
   browse.onclick=()=>{modes.showModal();modes.scrollTop=0};
+  // game.html#classic opens the list, from the menu of the main game too
+  const classic=()=>{if(location.hash!=='#classic')return;history.replaceState(null,'',location.pathname+location.search);if(!modes.open)browse.onclick()};
+  addEventListener('hashchange',classic);classic();
   modes.addEventListener('click',e=>{
     if(e.target.closest('[data-do],header button')||e.target===modes)modes.close();
   });

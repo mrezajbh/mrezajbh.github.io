@@ -6,7 +6,7 @@
 // Run it with --write after every change of a script, style sheet, data file or picture of the game, and after the translation build.
 //
 // A list (game-files.json) names every file with a short checksum of its content:
-//   "files"  the two pages (game.html and game-one.html), their style sheets and fonts, every script under assets/js/game (for Danish and Arabic: the copies of that language and
+//   "files"  the three pages (game.html, game-play.html and game-one.html), their style sheets and fonts, every script under assets/js/game (for Danish and Arabic: the copies of that language and
 //            what they load from the shared folder), the scripts that the pages load beside them, the data and sound files that the scripts name,
 //            the small pictures that the style sheets name, and the pictures of assets/img/game that exist in one format only
 //   "avif", "webp"  the pictures of the game that exist in both formats; a device keeps one of the two
@@ -26,15 +26,15 @@ const NAME = "Mill to Molecule";
 // The service worker keeps them when the device first loads them.
 const SKIP = [/(^|\/)game-files\.json$/, /(^|\/)game-players\.json$/, /(^|\/)search\.json$/, /\.map$/, /(^|\/)favicon[-.\w]*\.(?:ico|png|svg)$/];
 const SMALL = 150000;   // a picture outside assets/img/game that a style sheet names is listed only below this size, in bytes
-const PICTURES = "assets/img/game", VIEWS = "assets/img/one";      // VIEWS: the pictures of One Denmark in the text of game.html; the Danish and the Arabic page have their own
+const PICTURES = "assets/img/game", VIEWS = ["assets/img/one", "assets/img/four"];      // VIEWS: the pictures of One Denmark and of the main game in the text of game.html; the Danish and the Arabic page have their own
 // not pictures of the game: the icons of the app (the device takes them from the manifest) and the pictures of the game on the home page
 const NOT_GAME = [/^assets\/img\/game\/app\//, /^assets\/img\/game\/home-/];
 
 const walk = d => fs.existsSync(path.join(root, d)) ? fs.readdirSync(path.join(root, d), {withFileTypes: true}).flatMap(e => e.isDirectory() ? walk(d + "/" + e.name) : [d + "/" + e.name]) : [];
 const join = (from, to) => path.posix.normalize(path.posix.join(path.posix.dirname(from), to));
 
-// the pages of the game that work without a connection: Mill to Molecule and One Denmark
-const PAGES = ["game.html", "game-one.html"];
+// the pages of the game that work without a connection: the start screen with the classic games, the main game and One Denmark
+const PAGES = ["game.html", "game-play.html", "game-one.html"];
 
 /** The files of the game in one language, as paths from the root of the site. */
 function files(lang) {
@@ -76,7 +76,7 @@ function files(lang) {
   drain();
   // the pictures of the game: the scripts build most of their addresses from names, so the whole folder is taken
   for (const f of walk(PICTURES)) if (!NOT_GAME.some(r => r.test(f))) add(f);
-  for (const f of walk(home + VIEWS)) add(f);
+  for (const v of VIEWS) for (const f of walk(home + v)) add(f);
   return [...seen].sort();
 }
 
@@ -106,7 +106,7 @@ function outputs() {
     const all = files(lang), set = new Set(all), list = {version: "", bytes: 0, files: {}, avif: {}, webp: {}}, h = crypto.createHash("sha256");
     for (const f of all) {
       const sum = (f.endsWith("game.webmanifest") ? sha(out[f]) : sha(read(f))).slice(0, 10), name = L.home ? (f.startsWith(L.home) ? f.slice(L.home.length) : "../" + f) : f;
-      const twin = (f.startsWith(PICTURES + "/") || f.startsWith(L.home + VIEWS + "/")) && /\.(avif|webp)$/.test(f) && set.has(f.replace(/\.(avif|webp)$/, (m, e) => e === "avif" ? ".webp" : ".avif"));
+      const twin = (f.startsWith(PICTURES + "/") || VIEWS.some(v => f.startsWith(L.home + v + "/"))) && /\.(avif|webp)$/.test(f) && set.has(f.replace(/\.(avif|webp)$/, (m, e) => e === "avif" ? ".webp" : ".avif"));
       const part = twin ? f.slice(-4) : "files";
       list[part][name] = sum; h.update(part + " " + name + " " + sum + "\n");
       if (part !== "webp") list.bytes += f.endsWith("game.webmanifest") ? Buffer.byteLength(out[f]) : fs.statSync(path.join(root, f)).size;
