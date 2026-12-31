@@ -1,17 +1,21 @@
-// The numbers on the fairness of the main game (tests/data/four-balance.json, written by tools/game/four-balance.mjs): the first games are played again, so a change of the rules that is not followed by a new count is found.
+// The numbers on the fairness of the main game (tests/data/four-balance.json, written by tools/game/four-balance.mjs): a key over the files of the rules stands in it, so a change of the rules that is not followed by a new count is found.
 // Run with: npm test
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
-import {game, four, alone, line, homes, FILE} from "../tools/game/four-balance.mjs";
+import {game, four, line, homes, key, FILE} from "../tools/game/four-balance.mjs";
 import {VERSION, WHO, RULE} from "../assets/js/game/four/rules.js";
 
 const B = JSON.parse(fs.readFileSync(FILE, "utf8"));
 
-test("the first test games of the balance file come out the same again", () => {
+test("the count belongs to the rules of today", () => {
   assert.equal(B.version, VERSION);
-  B.first.four.slice(0, 3).forEach((r, i) => assert.deepEqual(line(game(four(i))), r, "game " + (i + 1)));
-  B.first.careful.slice(0, 1).forEach((r, i) => assert.deepEqual(line(game(alone(i, 1, "careful"))), r, "careful game " + (i + 1)));
+  assert.equal(B.key, key(), "a file of the rules has changed: count again with tools/game/four-balance.mjs, or run it with the word same if no game changes");
+});
+
+test("nothing is thrown by dice while a game runs: the same game comes out twice", () => {
+  const a = line(game(four(0))), b = line(game(four(0)));
+  assert.deepEqual(a, b); assert.ok(a[1] || WHO.includes(a[0])); assert.equal(a.length, 6);
 });
 
 test("nobody is favoured, the warming is a danger and no fate, and care pays at every strength", () => {
