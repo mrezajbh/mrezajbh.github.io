@@ -1,14 +1,11 @@
 import{$D,$P,$Z}from"../../i18n.js";// One Denmark: the drawings of the scenes, as text for an SVG (no page needed). One scale each, thin marks, colours of the companies only together with their emblem.
 import {WHO,ic,num} from "./kit.js";
-const f=x=>Math.round(x*10)/10,lang=()=>globalThis.document?.documentElement.lang||"en";
+import {dates,weekday} from "../../../../../assets/js/game/one/days.js";
+export {dates,weekday};
+const f=x=>Math.round(x*10)/10;
 export const emblemAt=(style,x,y,s=16)=>`<svg x="${f(x-s/2)}" y="${f(y-s/2)}" width="${s}" height="${s}" viewBox="0 0 24 24" style="color:${WHO[style].color}" fill="currentColor">${$D(WHO[style].shape)}</svg>`;
 
 // ---------- the week: need against power, 56 steps of three hours
-// Arabic with the digits 0 to 9, like all of the site
-const locale=()=>({en:"en-GB",ar:"ar-u-nu-latn"})[lang()]||lang();
-const day=(d,o)=>new Intl.DateTimeFormat(locale(),{timeZone:"UTC",...o}).format(new Date(Date.UTC(2025,0,1+d)));
-export const dates=w=>{const d=Math.floor(w/8),x=new Intl.DateTimeFormat(locale(),{timeZone:"UTC",day:"numeric",month:"long",year:"numeric"}),a=new Date(Date.UTC(2025,0,1+d)),b=new Date(Date.UTC(2025,0,7+d));return x.formatRange?x.formatRange(a,b):x.format(a)};
-export const weekday=(w,i,long)=>day(Math.floor((w+i)/8),{weekday:long?"long":"short"});
 // need, have: 56 numbers; low: the same power without the station that may fail; id: for the part that is uncovered while the week runs
 // hyd (level 2): the same power without the hydrogen stores; what lies between is theirs
 export function weekChart({w=358,h=170,at=0,need,have,extra=0,low=null,hit=null,run=false,hyd=null}){
@@ -28,4 +25,4 @@ export function account(hist,limit,{w=358,h=110}={}){
   const R=34,W=w-R,B=18,H=h-B,max=Math.max(limit*1.06,hist[hist.length-1][5]*1.04),X=y=>f((y-hist[0][0])/(hist[hist.length-1][0]-hist[0][0]||1)*W),Y=v=>f(H-v/max*(H-4)),n=hist.length-1,line=hist.map((r,i)=>`${i?"L":"M"}${X(r[0])} ${Y(r[5])}`).join("");
   return`<svg class="o1-s-ac" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" aria-hidden="true"><path d="${line}L${X(hist[n][0])} ${H}L0 ${H}Z" class="co"/><path d="${line}" class="cl"/><line x1="0" x2="${W}" y1="${Y(limit)}" y2="${Y(limit)}" class="li"/><line x1="0" x2="${W}" y1="${H}" y2="${H}" class="ax"/><circle cx="${X(hist[n][0])}" cy="${Y(hist[n][5])}" r="5" class="ed"/><g class="tx">${$D(ticks(hist,X,h))}</g><line class="cu" x1="${W}" x2="${W}" y1="0" y2="${H}"/></svg>`}
 export const xOf=(hist,y,w)=>f((y-hist[0][0])/(hist[hist.length-1][0]-hist[0][0]||1)*(w-34));
-/* made by a program from /assets/js/game/one/charts.js, sha256 8e6892a3693b6d36 */
+/* made by a program from /assets/js/game/one/charts.js, sha256 b57935d480598246 */

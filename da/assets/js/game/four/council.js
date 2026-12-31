@@ -40,7 +40,7 @@ export function vote(L,b,say){const n=OPTS[b.id],W=new Array(n).fill(0);say.forE
 // ---------- crowns at the end of an age: most homes, least dark, cheapest, cleanest. Only companies with at least a twentieth of the homes can have the last three
 export const CROWNS=["homes","safe","cheap","clean"];
 export function crowns(L){
-  const Z=L.Z,B=L.now(),i=AGES.indexOf(Math.round(L.year)),n=RULE.crowns[Math.max(0,i)],X=Z.co.map(p=>{const x=B.acc[p.c],a=p.age||{dark:0,bill:0,air:0,n:1};return{homes:x.homes,safe:(x.need>0?Math.min(1.6,x.sure/x.need):0)-20*a.dark/a.n,cheap:-a.bill/a.n,clean:-a.air/a.n,in:x.homes>=.05}});
+  const Z=L.Z,B=L.now(),i=AGES.indexOf(Math.round(L.year)),n=RULE.crowns[Math.max(0,i)],W=Z.week&&Z.week.log[Math.round(L.year)],X=Z.co.map(p=>{const x=B.acc[p.c],a=p.age||{dark:0,bill:0,air:0,n:1};return{homes:x.homes,safe:(x.need>0?Math.min(1.6,x.sure/x.need):0)-20*a.dark/a.n-(W?RULE.safe[0]*W.dark[p.c]+RULE.safe[1]*W.short[p.c]:0),cheap:-a.bill/a.n,clean:-a.air/a.n,in:x.homes>=.05}});
   const won={};for(const k of CROWNS){let b=-1;for(const c of CO)if((k==="homes"||X[c].in)&&(b<0||X[c][k]>X[b][k]+1e-12))b=c;if(k==="safe"&&!X.some(x=>x.safe>0))b=-1;if(b>=0){won[k]=b;Z.co[b].points+=n;Z.co[b].crowns.push([AGES[i],k])}}
   for(const p of Z.co)p.age={dark:0,bill:0,air:0,n:0};return{year:AGES[i],n,won,X};
 }
@@ -70,4 +70,4 @@ export const MARKS=[
   ["clean",(L,c,B)=>L.year>1900&&B.acc[c].co2<.02*B.acc[c].out?B.acc[c].out/2:0,()=>0]];
 // who has reached one this year: the first gets it; two in the same year share the honour, and both get the points
 export function marks(L,B=L.now()){const Z=L.Z,o=[];for(const[k,f]of MARKS)if(!Z.marks[k]){const w=CO.filter(c=>f(L,c,B)>=1-1e-9);if(w.length){Z.marks[k]={y:L.year,c:w};for(const c of w)Z.co[c].points+=RULE.mark;o.push([k,w])}}return o}
-/* made by a program from /assets/js/game/four/council.js, sha256 bc8d9b022a7e700e */
+/* made by a program from /assets/js/game/four/council.js, sha256 446bb5dd63097e27 */

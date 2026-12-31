@@ -38,5 +38,5 @@ test("the start page has one card for the main game, and every older way to play
 });
 
 test("the pictures of the main game's section are there for every language", () => {
-  for (const l of LANGS) { const h = read(l + "game.html"), p = own(h, /(?:srcset|src)="([^"]*\/img\/four\/[^"]+)"/g); assert.equal(p.length, 16); for (const x of p) assert.ok(there(l, x), l + x); }
+  for (const l of LANGS) { const h = read(l + "game.html"), p = own(h, /(?:srcset|src)="([^"]*\/img\/four\/[^"]+)"/g); assert.equal(p.length, 18); for (const x of p) assert.ok(there(l, x), l + x); }
 });

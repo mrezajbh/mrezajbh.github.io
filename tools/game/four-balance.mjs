@@ -5,15 +5,16 @@
 //   node tools/game/four-balance.mjs join p1.json p2.json p3.json p4.json      puts the parts together
 // Every game has a seed, so each of them can be played again: tests/four-balance.test.mjs does that with the first ones. After a change of the rules count VERSION in rules.js one up and run this file again.
 import {Worker, isMainThread, parentPort} from "node:worker_threads"; import fs from "node:fs"; import os from "node:os"; import {fileURLToPath} from "node:url";
-import {createFour} from "../../assets/js/game/four/live.js"; import {mind} from "../../assets/js/game/four/minds.js"; import {VERSION, WHO} from "../../assets/js/game/four/rules.js"; import {era} from "../../assets/js/game/state.js"; import * as contest from "../../assets/js/game/four/contest.js";
+import {createFour} from "../../assets/js/game/four/live.js"; import {mind} from "../../assets/js/game/four/minds.js"; import {VERSION, WHO} from "../../assets/js/game/four/rules.js"; import {era} from "../../assets/js/game/state.js"; import * as contest from "../../assets/js/game/four/contest.js"; import * as week from "../../assets/js/game/four/week.js";
 
 export const FILE = fileURLToPath(new URL("../../tests/data/four-balance.json", import.meta.url));
 const dice = s => { s = (s * 48271 + 7) % 2147483647 || 1; return () => (s = s * 16807 % 2147483647) / 2147483647; };
 /** Where the four companies begin: the player in any town but the island of Bornholm, the three rivals in the large towns that are left, as the page does it. */
 export const homes = seed => { const rnd = dice(seed * 7919), mine = Math.floor(rnd() * 12), rest = [11, 4, 8, 0].filter(a => a !== mine).slice(0, 3), l = [mine]; while (rest.length) l.push(rest.splice(Math.floor(rnd() * rest.length), 1)[0]); return l; };
-/** One game to the end. how: "four": the computer leads all four companies with the same strength; "careful": it leads the company of the player as well as it can; "careless": it leads that company badly and only every second year. */
+/** One game to the end. how: "four": the computer leads all four companies with the same strength; "careful": it leads the company of the player as well as it can; "careless": it leads that company badly and only every second year, and does nothing in the hardest weeks. */
+const idle = {...week, whole: (L, y, level) => week.whole(L, y, level, {reserve: 0, orders: []})};
 export function game({seed, level = 1, how = "four"}) {
-  const L = createFour({seed, level, homes: homes(seed), era, auto: true, contest, skill: [how === "careful" ? 2 : how === "careless" ? 0 : level, level, level, level], minds: (api, c) => { if (c || how === "four") mind(api, c); else if (how === "careful") mind(api, 0, 2, "you"); else if (api.rnd() < .5) mind(api, 0, 0, "you"); }});
+  const L = createFour({seed, level, homes: homes(seed), era, auto: true, contest, week: how === "careless" ? idle : week, skill: [how === "careful" ? 2 : how === "careless" ? 0 : level, level, level, level], minds: (api, c) => { if (c || how === "four") mind(api, c); else if (how === "careful") mind(api, 0, 2, "you"); else if (api.rnd() < .5) mind(api, 0, 0, "you"); }});
   while (L.t < 20) L.tick(10);
   const p = L.co.map(x => x.points), h = L.co.map(x => x.acc.homes), lost = L.Z.over ? Math.floor(L.Z.over) : 0, t = [0, 1, 2, 3].sort((a, b) => p[b] - p[a] || h[b] - h[a]);
   return {seed, win: lost ? "" : WHO[t[0]], lost, points: p, deg: +L.S.deg.toFixed(2), broke: L.co.map(x => x.broke || 0)};

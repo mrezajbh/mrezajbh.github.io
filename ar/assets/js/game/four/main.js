@@ -20,6 +20,8 @@ import {createSheets} from "./sheets.js";
 import {createLab} from "./labroom.js";
 import * as CT from "./contest.js";
 import {createScene} from "./scene.js";
+import * as WK from "./week.js";
+import {createRoom} from "./weekroom.js";
 import {MOMENTS} from "../moments.js";
 const {A,N,KINDS,NK,TI}=E,ALL=[...Array(A).keys()],CO=[0,1,2,3],SEC=6,KEY="game-four",app=document.getElementById("m4"),root=document.documentElement;
 const calm=()=>matchMedia("(prefers-reduced-motion:reduce)").matches,small=()=>innerWidth<760,get=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set=(k,v)=>{try{v===null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}};
@@ -31,25 +33,25 @@ app.innerHTML=`<div class="g-stage"><div class="g-flat"></div><canvas class="g-c
 const X={app,small,calm,L:null,run:false,speed:1,sel:-1,auto:false,log:[],hist:[],sound,up:import.meta.url.replace(/\/(?:(?:da|ar)\/)?assets\/js\/game\/four\/[^/]*$/,"/"),first:null};
 let shelf,hud,sheets,seen="",works="",minds=[],atCrew=0,atHud=0,atMap=0,atTag=0,last=0,busy=0,tags=[],lesson=null,told=new Set(get("game-four-told")||[]);
 const stage=X.stage=createStage(app.querySelector(".g-stage"),{calm,night:dark(),flat,onPick:(i,x,y)=>pick(i),onHover:i=>shelf&&shelf.hover(i),onHero(){},onFolk(){},onLive(){app.classList.add("ready");X.pads();if(X.L){world(true);walk();marks()}}});
-hud=X.hud=createHud(X);shelf=X.shelf=createShelf(X);shelf.el.prepend($D(hud.crews));sheets=X.sheets=createSheets(X);const lab=X.lab=createLab(X),scene=X.scene=createScene(X);
+hud=X.hud=createHud(X);shelf=X.shelf=createShelf(X);shelf.el.prepend($D(hud.crews));sheets=X.sheets=createSheets(X);const lab=X.lab=createLab(X),scene=X.scene=createScene(X),room=X.week=createRoom(X);
 const say=t=>{app.querySelector("#m4-say").textContent=$D(t.replace(/<[^>]*>/g,""))};
 // the free part of the map between the bar and the shelf
-let padAt="";X.pads=()=>{const r=hud.height,d=shelf.el.getBoundingClientRect(),b=shelf.bub.hidden||!small()?0:150,q=X.pre&&sheets?sheets.dlg.getBoundingClientRect():null,p=q?small()?{l:0,r:0,t:6,b:Math.round(innerHeight-q.top)}:{l:Math.round(q.right),r:0,t:10,b:10}:{l:0,r:0,t:Math.round(r+4),b:Math.round(innerHeight-d.top+b+4)},k=Object.values(p).join();if(k===padAt)return;padAt=k;app.style.setProperty("--dock",`${Math.round(innerHeight-d.top)}px`);stage.pad(p)};
+let padAt="";X.pads=()=>{const r=hud.height,d=shelf.el.getBoundingClientRect(),b=shelf.bub.hidden||!small()?0:150,e=X.week?.open_?X.week.el:null,q=X.pre&&sheets?sheets.dlg.getBoundingClientRect():e?{top:innerHeight-e.offsetHeight,right:e.offsetLeft+e.offsetWidth}:null,p=q?small()?{l:0,r:0,t:6,b:Math.round(innerHeight-q.top)}:{l:Math.round(q.right),r:0,t:10,b:10}:{l:0,r:0,t:Math.round(r+4),b:Math.round(innerHeight-d.top+b+4)},k=Object.values(p).join();if(k===padAt)return;padAt=k;app.style.setProperty("--dock",`${Math.round(innerHeight-d.top)}px`);stage.pad(p)};
 addEventListener("resize",()=>{padAt="";X.pads();hud.fresh();shelf.draw(true)});
 // ---------- one game
 const strong=a=>[11,4,8,0].filter(x=>x!==a);let seed0=Math.floor(Math.random()*2147480000)+1;
 // a new game, or a saved one; it does not run yet
 function make(save,home,level){
   const s=save?save.g:null,seed=s?s.Z?.seed||1:seed0,rest=strong(home).slice(0,3),z=seed%6,order=[[0,1,2],[0,2,1],[1,0,2],[1,2,0],[2,0,1],[2,1,0]][z];minds=[];X.L=null;
-  X.L=createFour({...(s?{save:s}:{seed,level,homes:[home,...order.map(i=>rest[i])]}),contest:CT,era,on,minds:(api,c)=>{if(c)minds.push(c);else if(X.auto&&X.L.co[0].crews.some(w=>w.state==="idle"))minds.push(0)}});
-  X.log=save?save.log||[]:[];X.hist=save?save.hist||[]:[];X.auto=!!(save&&save.auto);X.sel=-1;X.ended=false;X.game=save;minds=[];busy=0;seen=works="";V.stale();lab.start(save&&save.lab);
+  X.L=createFour({...(s?{save:s}:{seed,level,homes:[home,...order.map(i=>rest[i])]}),contest:CT,week:WK,era,on,minds:(api,c)=>{if(c)minds.push(c);else if(X.auto&&X.L.co[0].crews.some(w=>w.state==="idle"))minds.push(0)}});
+  X.log=save?save.log||[]:[];X.hist=save?save.hist||[]:[];X.auto=!!(save&&save.auto);X.sel=-1;X.ended=false;X.game=save;minds=[];room.stop();busy=0;seen=works="";V.stale();lab.start(save&&save.lab);
 }
 // behind the first page: the map of the game that would begin, or of the saved one
 X.preview=(save,home,level)=>{const k=save?"s"+save.y:home+"."+level;app.classList.remove("on","over");app.classList.add("pre");X.run=false;if(X.pre!==k){X.pre=k;make(save,home,level);world(true);walk();names();marks()}stage.free(true);requestAnimationFrame(()=>{padAt="";X.pads();stage.home()})};
 function begin(save){
   if(!X.pre||(save||null)!==(X.game||null))make(save,sheets.home,sheets.level);X.pre="";seed0=Math.floor(Math.random()*2147480000)+1;
   hud.hush();hud.fresh();stage.free(true);app.classList.remove("over","pre");app.classList.add("on");sheets.shut();
-  if(!save){note(0,`تبدأ في ${$D(Y.AREA[X.L.co[0].home])}.`);mark1()}hud.draw();shelf.show("ideas");world(true);names();marks();padAt="";X.pads();stage.home();X.run=!X.L.wait;if(X.L.wait)council();else if(X.L.Z.chem.open){X.run=false;X.run0=true;contest()}else if(X.keys)shelf.first();if(!save)teach("start");
+  if(!save){note(0,`تبدأ في ${$D(Y.AREA[X.L.co[0].home])}.`);mark1()}hud.draw();shelf.show("ideas");world(true);names();marks();padAt="";X.pads();stage.home();X.run=!X.L.wait;if(X.L.wait)council();else if(X.L.Z.chem.open){X.run=false;X.run0=true;contest()}else if(X.L.Z.week.open){X.run=false;X.run0=true;week()}else if(X.keys)shelf.first();if(!save)teach("start");
 }
 const note=(c,t)=>{X.log.push([X.L?Math.floor(X.L.year):1850,c,t]);if(X.log.length>240)X.log.splice(0,60)};
 const mark1=()=>{const L=X.L,B=L.now();X.hist.push({y:Math.round(L.year),homes:CO.map(c=>+B.acc[c].homes.toFixed(4)),points:L.co.map(p=>p.points),deg:+L.deg.toFixed(3)})};
@@ -59,7 +61,7 @@ document.addEventListener("visibilitychange",()=>{if(document.hidden)keep()});ad
 // ---------- what happens in the game
 const name=c=>Y.NAME[WHO[c]],town=a=>Y.AREA[a];
 function on(e,d){
-  const L=X.L;if(e==="year"){if(d.y%2===0&&L)mark1();if(d.y%5===0)busy=1;V.stale();return}if(!L)return;
+  const L=X.L;if(e==="year"){if(d.y%2===0&&L)mark1();if(d.y%5===0)busy=1;V.stale();const w=L&&WK.YEARS.indexOf(d.y+5);if(w>=0)soon(d.y+4);return}if(!L)return;
   if(e==="lead"){
     names();if(d.c===0){sound.play("star");const t=`أنت تتصدّر ${$D(town(d.a))} الآن.`;note(0,t);hud.tell(t,{who:0,a:d.a,big:1});say(t);teach("town")}
     else if(d.was===0){sound.play("no");const t=d.c<0?`لم تعد تتصدّر ${$D(town(d.a))}.`:d.c===1?`المهندس يتصدّر ${$D(town(d.a))} الآن، لا أنت.`:d.c===2?`أمينة الخزانة تتصدّر ${$D(town(d.a))} الآن، لا أنت.`:`الحراجي يتصدّر ${$D(town(d.a))} الآن، لا أنت.`;note(d.c,t);hud.tell(t,{who:d.c,a:d.a,big:1,mood:"glad"});say(t)}
@@ -68,15 +70,17 @@ function on(e,d){
   else if(e==="common"){if(d.c===0)hud.tell(`الجميع يعرف هذا الآن: ${$D(Y.techOf(d.i))}. مكتبتك متفرّغة من جديد.`,{who:0})}
   else if(e==="begin"){const j=d.j;if(j.c===0){sound.play("knock")}else if(["n","land","link"].includes(j.p.k))pop(j.a,j.c,j.p)}
   else if(e==="done"){const j=d.j;if(j.c===0){sound.play("done");pop(j.a,0,j.p);const t=j.p.k==="join"?`مكتبك في ${$D(town(j.a))} مفتوح.`:j.p.k==="land"?`كنز ${$D(town(j.a))} لك: ${$D(Y.nameOf(j.p))}.`:`جاهز في ${$D(town(j.a))}: ${$D(Y.nameOf(j.p))}.`;note(0,t);say(t);if(j.p.k==="land"||j.p.k==="join")hud.tell(t,{who:0,a:j.a});if(L.co[0].crews.filter(w=>w.state==="idle").length)teach("sent")}else if(j.p.k==="land"){const t=j.c===1?`كنز ${$D(town(j.a))} لدى المهندس: ${$D(Y.nameOf(j.p))}.`:j.c===2?`كنز ${$D(town(j.a))} لدى أمينة الخزانة: ${$D(Y.nameOf(j.p))}.`:`كنز ${$D(town(j.a))} لدى الحراجي: ${$D(Y.nameOf(j.p))}.`;note(j.c,t);if(L.co[0].on[j.a])hud.tell(t,{who:j.c,a:j.a,mood:"glad"})}else if(j.p.k==="join"){const t=j.c===1?`المهندس يفتح مكتبًا في ${$D(town(j.a))}.`:j.c===2?`أمينة الخزانة تفتح مكتبًا في ${$D(town(j.a))}.`:`الحراجي يفتح مكتبًا في ${$D(town(j.a))}.`;note(j.c,t);if(L.lead[j.a]===0)hud.tell(`${t} ${Y.quote(j.c,"plan",L.year)}`,{who:j.c,a:j.a,mood:"glad"})}}
-  else if(e==="late"){if(d.j.c===0){sound.play("no");const t=`${town(d.j.a)}, ${Y.nameOf(d.j.p)}: ${Y.WHY[d.why]||""}`;note(0,t);hud.tell(t,{who:0,a:d.j.a})}}
+  else if(e==="late"){if(d.j.c===0){sound.play("no");const t=`${listing([town(d.j.a),Y.nameOf(d.j.p)])}: ${Y.WHY[d.why]||""}`;note(0,t);hud.tell(t,{who:0,a:d.j.a})}}
   else if(e==="mark"){const c=d.c[0],mine=d.c.includes(0),m=Y.MARK[d.k][0],t=`${$D(m)}: ${$D(listing(d.c.map(name),"and"))}، نقطتان.`;note(mine?0:c,t);hud.tell(`⁨<b>${$D(m)}</b> ${$D(listing(d.c.map(name),"and"))}⁩، نقطتان`,{who:mine?0:c,big:1,mood:"glad"});if(mine)sound.play("gold");say(t);marks()}
   else if(e==="moment"){const m=MOMENTS[d.k],mine=L.co[0].on[d.a];hud.tell(`<b>${$D(m.y)}: ${$D(m.t)}</b> ${$D(town(d.a))}`,{pic:shot(d.k),act:["moment",d.k],big:mine});if(mine)sound.play("moment")}
-  else if(e==="visit"){const m=MOMENTS[d.k];if(d.c&&L.co[0].on[d.a]){const t=d.c===1?"المهندس كان هناك أولًا.":d.c===2?"أمينة الخزانة كانت هناك أولًا.":"الحراجي كان هناك أولًا.";note(d.c,`${m.t}: ${t}`);hud.tell(`<b>${$D(m.t)}</b> ${$D(t)}`,{who:d.c,mood:"glad"})}else if(!d.c)note(0,`${m.t}, ${town(d.a)}.`)}
+  else if(e==="visit"){const m=MOMENTS[d.k];if(d.c&&L.co[0].on[d.a]){const t=d.c===1?"المهندس كان هناك أولًا.":d.c===2?"أمينة الخزانة كانت هناك أولًا.":"الحراجي كان هناك أولًا.";note(d.c,`${m.t}: ${t}`);hud.tell(`<b>${$D(m.t)}</b> ${$D(t)}`,{who:d.c,mood:"glad"})}else if(!d.c)note(0,`${listing([m.t,town(d.a)])}.`)}
   else if(e==="broke"){const t=d.c===0?"لقد أفلست. باع المجلس نصف محطاتك، وتبدأ من جديد بلا ديون.":d.c===1?"المهندس أفلس ويبدأ من جديد.":d.c===2?"أمينة الخزانة أفلست وتبدأ من جديد.":"الحراجي أفلس ويبدأ من جديد.";note(d.c,t);hud.tell(d.c?`${t} ${Y.quote(d.c,"broke",L.year)}`:t,{who:d.c,big:1,mood:"sad"});if(!d.c)sound.play("no")}
   else if(e==="hire"){if(d.c===0)hud.tell(`فريق إضافي يعمل لديك ${$P(RULE.extra[0],"سنة واحدة|سنتين|# سنوات|# سنة")}.`,{who:0})}
   else if(e==="contest"){X.run0=X.run;X.run=false;busy=5}
   else if(e==="result"){const w=d.x.win,t=d.x.tie>=0?Y.SHARED:w<0?Y.NOBODY:Y.WINS[w];note(w,`${Y.CONTEST[d.id]}: ${t}.`)}
   else if(e==="prize"){note(d.c,Y.PATENT[d.way][d.c])}
+  else if(e==="week"){X.run0=X.run;X.run=false;busy=6}
+  else if(e==="weekend"){const n=CO.filter(c=>d.dark[c]>=RULE.week.lit);note(-1,n.length?`أصعب أسبوع في ${$D(d.y-1)}. في الظلام: ${$D(listing(n.map(c=>Y.BRIEF[WHO[c]]),"and"))}.`:`أصعب أسبوع في ${$D(d.y-1)}. لم يبقَ أي منزل في الظلام.`)}
   else if(e==="crowns"){for(const k in d.won)note(d.won[k],`${d.year}: ${Y.CROWN[k][0]}`)}
   else if(e==="council"){X.run0=X.run;X.run=false;busy=2}
   else if(e==="law"){V.stale()}
@@ -89,6 +93,11 @@ const council=()=>{const w=X.L.wait;if(!w)return;sound.play(w.crowns?"age":"call
 const contest=()=>{const z=X.L.Z.chem.open;if(!z)return;X.hand=false;sound.play("call");if(z.done){sheets.go("patent",z.id);return}scene.tell().then(()=>{if(X.L.Z.chem.open===z)sheets.go("contest",z.id)}).catch(send)};
 function send(){const L=X.L,z=L.Z.chem.open;if(!z||z.done)return;const k=L.skill(),id=z.id;L.settle(CT.finish(L,z.m||CT.begin(L,id,k),k),true);keep();sound.play(L.Z.chem.won[id].c.includes(0)?"gold":"horn");X.hand=false;sheets.go("patent",id)}
 async function trial(){const L=X.L,z=L.Z.chem.open;if(!z||z.done)return;sheets.shut();const r=await scene.play();if(X.L!==L)return;if(L.Z.chem.open===z&&!z.done){send();return}X.hand=!!r;if(L.Z.chem.open)sheets.go("patent",z.id);else onward()}
+// the hardest week: the clock stops, first a window, then the week above the map (weekroom.js), then a window with what it left behind
+const week=()=>{const o=X.L.Z.week.open;if(!o)return;sound.play("age");sheets.go("week",o.y)};
+// four years before: time enough for a crew to build something
+const soon=y=>{const t=`في ${$D(y)} يأتي أصعب أسبوع. حسابك يبيّن ما الذي كان سيحدث لو جاء اليوم.`;note(-1,t);hud.tell(`<b>في ${$D(y)} يأتي أصعب أسبوع.</b> حسابك يبيّن ما الذي كان سيحدث لو جاء اليوم.`,{pic:`<span class="tk">${$D(ic("power",20))}</span>`,act:["books",""],big:1});say(t)};
+X.over=r=>{keep();sound.play(r.dark[0]<RULE.week.lit?"gold":"horn");sheets.go("weekend",r.y)};
 function onward(){sheets.shut();V.stale();X.L.flag();X.run=X.run0!==false;hud.fresh();shelf.draw(true);names();keep();X.awake();const e=document.activeElement;if(!e||e===document.body)(app.querySelector(".m4-ck [aria-pressed=true]")||app.querySelector(".m4-ck button"))?.focus({preventScroll:true})}
 function pop(a,c,p){if(stage.pop)stage.pop(a,`${token(c,15)}${pic(p)}`,"m4-pop")}
 // ---------- the map: what stands, what is being built, whose land it is, and the crews on their way
@@ -118,8 +127,8 @@ function frame(now){
   requestAnimationFrame(frame);const dt=Math.min(.12,(now-last)/1000);last=now;const L=X.L;if(!L||document.hidden)return;
   if(minds.length&&!L.wait){const c=minds.shift();mind(L,c,c?L.Z.level:0,c?undefined:"you");if(!c)V.stale()}
   else if(X.run&&!sheets.open&&!L.wait&&!X.ended){L.tick(dt/SEC*X.speed*(shelf.busy?.25:1))}
-  if(busy){const b=busy;busy=0;if(b===1)keep();else if(b===2&&L.wait&&!X.ended){names();world();council()}else if(b===3){V.stale();sheets.shut();X.run=X.run0!==false;hud.fresh();shelf.draw(true);names();keep();teach("crowns")}else if(b===4)over();else if(b===5&&!X.ended)contest()}
-  if(now-atCrew>60){atCrew=now;walk()}if(now-atHud>240){atHud=now;hud.draw()}if(now-atMap>650){atMap=now;world()}if(now-atTag>1500){atTag=now;names();if(!shelf.busy)shelf.draw();else shelf.refresh();lessons()}
+  if(busy){const b=busy;busy=0;if(b===1)keep();else if(b===2&&L.wait&&!X.ended){names();world();council()}else if(b===3){V.stale();sheets.shut();X.run=X.run0!==false;hud.fresh();shelf.draw(true);names();keep();teach("crowns")}else if(b===4)over();else if(b===5&&!X.ended)contest();else if(b===6&&!X.ended)week()}
+  if(now-atCrew>60){atCrew=now;walk()}if(now-atHud>240){atHud=now;hud.draw()}if(now-atMap>650){atMap=now;world()}if(now-atTag>1500&&!room.open_){atTag=now;names();if(!shelf.busy)shelf.draw();else shelf.refresh();lessons()}
 }
 function over(){X.ended=true;X.run=false;app.classList.add("over");hud.hush();world(true);set(KEY,null);const lost=X.L.Z.over,won=!lost&&X.L.co.every(p=>p.points<=X.L.co[0].points);sound.play(won?"hands":"horn");mark1();sheets.go("end")}
 X.keep=keep;X.awake=()=>{last=performance.now();hud.draw();shelf.draw(true)};
@@ -131,11 +140,11 @@ X.done=(p,a,o,w)=>{const t=w?`فريق يذهب إلى ${$D(town(a))}: ${$D(Y.na
 function pick(i){if(!X.L)return;if(X.pre){if(i>=0&&!X.game){sheets.pickHome(i);sound.play("tap")}return}if(shelf.tap(i))return;if(i<0){choose(-1);return}choose(i===X.sel?-1:i)}
 function choose(a){X.sel=a;if(a>=0){stage.mark(a);sound.play("tap")}else stage.mark(-1);[...stage.names0.children].forEach((b,i)=>b.classList.toggle("m4-sel",i===a));shelf.draw(true)}
 const SP=[0,1,2,4],job=id=>{for(const o of X.L.co[0].orders)for(const j of o.jobs)if(j.id===+id)return j;return null};
-const DO={...shelf.DO,
+const DO={...shelf.DO,...room.DO,
   area(v){pick(+v)},unsel(){choose(-1)},town(v){sheets.go("town",+v)},race(){sheets.shut();sheets.go("race")},books(){sheets.shut();sheets.go("books")},queue(){sheets.shut();sheets.go("queue")},menu(){sheets.go("menu")},log(){sheets.shut();sheets.go("log")},rules(){sheets.shut();sheets.go("rules")},shut(){if(lab.open_)lab.shut();else sheets.shut()},
   speed(v){if(X.L.wait){council();return}v=+v;if(!v)X.run=!X.run;else{X.run=true;X.speed=v}hud.draw();sound.play("tap")},
   idle(){shelf.disarm();shelf.show("ideas")},hire(){sheets.go("queue")},hire2(){if(X.L.hire(0)){sound.play("coin");sheets.again();hud.draw()}},
-  job(v){const j=job(v);if(j){choose(j.a);hud.tell(`${Y.nameOf(j.p)}, ${town(j.a)}: ${j.state==="go"?"الفريق في الطريق":`المتبقي: ${$D(yrs(Math.max(.1,(j.t1||X.L.year)-X.L.year)))}`}.`,{who:0,a:j.a})}},
+  job(v){const j=job(v);if(j){choose(j.a);hud.tell(`${listing([Y.nameOf(j.p),town(j.a)])}: ${j.state==="go"?"الفريق في الطريق":`المتبقي: ${$D(yrs(Math.max(.1,(j.t1||X.L.year)-X.L.year)))}`}.`,{who:0,a:j.a})}},
   drop(v){const j=job(v);if(j&&X.L.drop(j)){sound.play("tap");V.stale();if(sheets.open)sheets.again();else hud.next();hud.draw();shelf.draw(true)}else if(!sheets.open)hud.tell("فات الأوان: الفريق بدأ العمل.",{who:0})},
   trial(){trial()},send(){send()},onward(){onward()},patent(v){if(X.L.prize(0,v)){sound.play(v==="sell"?"coin":v==="share"?"heart":"learn");onward();hud.tell(Y.PATENT[v][0],{who:0,big:1})}},
   end(){sheets.go("end")},moment(v){sheets.shut();sheets.go("moment",+v)},visit(v){const[k,w]=v.split(".");if(X.L.visit(0,+k,w)){sound.play(w==="learn"?"learn":w==="money"?"coin":"heart");V.stale();X.L.flag();sheets.shut();hud.draw();hud.tell(`<b>${$D(MOMENTS[k].t)}</b> ${w==="learn"?"تتقدّم مكتبتك بمقدار ثلث تقنية.":(w==="money"?"صفقة جيدة!":"الناس يتذكّرونك.")}`,{pic:shot(+k)})}},lab(v){lab.open(v||"")},outlab(){lab.shut()},news(v){if(v!==undefined){choose(+v)}hud.next()},price(v){const p=X.L.co[0];X.L.price(0,p.price+ +v);X.L.flag();V.stale();sheets.again();hud.draw();sound.play("coin")},
@@ -148,4 +157,4 @@ addEventListener("keydown",()=>{X.keys=true},true);addEventListener("pointerdown
 addEventListener("keydown",e=>{if(!X.L||X.pre||sheets.open||e.ctrlKey||e.metaKey||e.altKey)return;if(e.key==="Escape"){if(shelf.armed)shelf.disarm();else if(X.sel>=0)choose(-1)}else if(e.key===" "&&!/^(BUTTON|INPUT|A)$/.test(document.activeElement?.tagName||"")){DO.speed(0);e.preventDefault()}else if(/^[123]$/.test(e.key))DO.speed(SP[+e.key])});
 app.classList.toggle("nt",dark());requestAnimationFrame(frame);X.go=begin;window.m4=X;X.begin=(s)=>{sheets.shut();X.pre="";make(s,8,1);X.pre="x";X.game=s;begin(s)};
 stage.live().then(()=>{app.classList.add("ready");sheets.go("start")});
-/* made by a program from /assets/js/game/four/main.js, sha256 5dea3cb9ed6633b8 */
+/* made by a program from /assets/js/game/four/main.js, sha256 b81fe4e4dd436c1d */

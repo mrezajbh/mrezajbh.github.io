@@ -1,14 +1,11 @@
 // One Denmark: the drawings of the scenes, as text for an SVG (no page needed). One scale each, thin marks, colours of the companies only together with their emblem.
 import {WHO,ic,num} from "./kit.js";
-const f=x=>Math.round(x*10)/10,lang=()=>globalThis.document?.documentElement.lang||"en";
+import {dates,weekday} from "./days.js";
+export {dates,weekday};
+const f=x=>Math.round(x*10)/10;
 export const emblemAt=(style,x,y,s=16)=>`<svg x="${f(x-s/2)}" y="${f(y-s/2)}" width="${s}" height="${s}" viewBox="0 0 24 24" style="color:${WHO[style].color}" fill="currentColor">${WHO[style].shape}</svg>`;
 
 // ---------- the week: need against power, 56 steps of three hours
-// Arabic with the digits 0 to 9, like all of the site
-const locale=()=>({en:"en-GB",ar:"ar-u-nu-latn"})[lang()]||lang();
-const day=(d,o)=>new Intl.DateTimeFormat(locale(),{timeZone:"UTC",...o}).format(new Date(Date.UTC(2025,0,1+d)));
-export const dates=w=>{const d=Math.floor(w/8),x=new Intl.DateTimeFormat(locale(),{timeZone:"UTC",day:"numeric",month:"long",year:"numeric"}),a=new Date(Date.UTC(2025,0,1+d)),b=new Date(Date.UTC(2025,0,7+d));return x.formatRange?x.formatRange(a,b):x.format(a)};
-export const weekday=(w,i,long)=>day(Math.floor((w+i)/8),{weekday:long?"long":"short"});
 // need, have: 56 numbers; low: the same power without the station that may fail; id: for the part that is uncovered while the week runs
 // hyd (level 2): the same power without the hydrogen stores; what lies between is theirs
 export function weekChart({w=358,h=170,at=0,need,have,extra=0,low=null,hit=null,run=false,hyd=null}){

@@ -186,10 +186,6 @@ en: Safest power
 da: Sikrest strøm
 ar: الكهرباء الأكثر أمانًا
 
-en: The most stations for the darkest evening, measured by what your homes need.
-da: Flest værker til den mørkeste aften, målt på, hvad dine husstande har brug for.
-ar: أكثر المحطات لأحلك مساء، قياسًا إلى ما تحتاج إليه منازلك.
-
 en: Lowest bills
 da: Laveste regninger
 ar: أقل الفواتير
@@ -1418,10 +1414,6 @@ en: Pictures from the game. The map and the scenes are illustrations.
 da: Billeder fra spillet. Kortet og scenerne er illustrationer.
 ar: صور من اللعبة. الخريطة والمشاهد رسوم توضيحية.
 
-en: At normal speed the 200 years take 20 minutes of clock. You can stop the clock or make it faster at any time, and it stands still for the council and for every window. The game keeps your place in this browser.
-da: Ved normal hastighed tager de 200 år 20 minutter på uret. Du kan når som helst standse uret eller få det til at gå hurtigere, og det står stille under rådet og ved hvert vindue. Spillet husker i denne browser, hvor du er nået til.
-ar: بالسرعة العادية تستغرق السنوات الـ 200 مدة 20 دقيقة من سير الساعة. تستطيع إيقاف الساعة أو تسريعها في أي وقت، وهي تتوقف أثناء المجلس وعند كل نافذة. واللعبة تحفظ مكانك في هذا المتصفح.
-
 en: Win alone, lose together
 da: Vind alene, tab sammen
 ar: اربح وحدك، واخسروا معًا
@@ -1786,13 +1778,9 @@ en: Wind and sun often give more power than Denmark needs. Electrolysers make hy
 da: Vind og sol giver ofte mere strøm, end Danmark har brug for. Elektrolysører laver brint af den, og anlæg gør brinten til gødning og brændstof. En boble siger, hvad et nyt anlæg ville mangle, og kontoen siger, hvor meget strøm der stadig bliver smidt væk.
 ar: كثيرًا ما تعطي الرياح والشمس كهرباء أكثر مما تحتاج إليه الدنمارك. تصنع منها المحلّلات الكهربائية الهيدروجين، وتحوّل المنشآت الهيدروجين إلى سماد ووقود. تقول فقاعة ما الذي سينقص منشأة جديدة، ويقول الحساب كم من الكهرباء ما زال يُهدر.
 
-en: The people, their need for energy, the costs, the fuel prices, the weather and the gases come from the <1>sources</1> of this page, and the same equations count them as in the older modes. The seven reactors are the models of One Denmark, with <2>their papers</2>. The companies, the choice of the homes, the crowns, the landmarks, the patents and the plans are rules of the game.
-da: Menneskene, deres behov for energi, omkostningerne, brændselspriserne, vejret og gasserne kommer fra <1>kilderne</1> på denne side, og de samme ligninger regner dem ud som i de ældre spil. De syv reaktorer er modellerne fra Ét Danmark med <2>deres artikler</2>. Selskaberne, husstandenes valg, kongekronerne, vartegnene, patenterne og planerne er spilleregler.
-ar: السكان وحاجتهم إلى الطاقة والتكاليف وأسعار الوقود والطقس والغازات تأتي من <1>مصادر</1> هذه الصفحة، وتحسبها المعادلات نفسها كما في الألعاب الأقدم. والمفاعلات السبعة هي نماذج لعبة دنمارك واحدة، مع <2>أوراقها البحثية</2>. أما الشركات واختيار المنازل والتيجان والمعالم وبراءات الاختراع والخطط فهي قواعد من قواعد اللعبة.
-
-en: In 600 test games the computer led all four companies. The four characters won 17% to 31% of them, and 13% ended too warm. A careful computer player won 73% of 100 games against calm rivals, 41% against steady ones and 15% against strong ones, a careless one 0%, 1% and 0%.
-da: I 600 testspil ledede computeren alle fire selskaber. De fire figurer vandt 17% til 31% af dem, og 13% endte for varmt. En omhyggelig spiller, styret af computeren, vandt 73% af 100 spil mod rolige rivaler, 41% mod solide og 15% mod stærke, en skødesløs 0%, 1% og 0%.
-ar: في 600 لعبة تجريبية قاد الحاسوب الشركات الأربع كلها. فازت الشخصيات الأربع في 17% إلى 31% منها، وانتهت 13% منها بعالم أدفأ من اللازم. وفاز لاعب حاسوبي متأنٍّ في 73% من 100 لعبة أمام منافسين هادئين، وفي 41% أمام منافسين ثابتين، وفي 15% أمام منافسين أقوياء، وفاز لاعب مهمل في 0% و1% و0%.
+en: In 600 test games the computer led all four companies. The four characters won 18% to 29% of them, and 10% ended too warm. A careful computer player won 68% of 100 games against calm rivals, 40% against steady ones and 14% against strong ones, a careless one 1%, 0% and 0%.
+da: I 600 testspil ledede computeren alle fire selskaber. De fire figurer vandt 18% til 29% af dem, og 10% endte for varmt. En omhyggelig spiller, styret af computeren, vandt 68% af 100 spil mod rolige rivaler, 40% mod solide og 14% mod stærke, en skødesløs 1%, 0% og 0%.
+ar: في 600 لعبة تجريبية قاد الحاسوب الشركات الأربع كلها. فازت الشخصيات الأربع في 18% إلى 29% منها، وانتهت 10% منها بعالم أدفأ من اللازم. وفاز لاعب حاسوبي متأنٍّ في 68% من 100 لعبة أمام منافسين هادئين، وفي 40% أمام منافسين ثابتين، وفي 14% أمام منافسين أقوياء، وفاز لاعب مهمل في 1% و0% و0%.
 
 en: A contest for a reaction: the reactor is a map of what it gives, with the trials of the four companies on it
 da: En dyst om en reaktion: Reaktoren er et kort over, hvad den giver, med de fire selskabers forsøg på
@@ -1809,3 +1797,235 @@ ar: محلّل كهربائي فوق نيكوبينغ فالستر، وفقاع�
 en: 1 point for each of the two.
 da: 1 point til hver af de to.
 ar: نقطة واحدة لكل منهما.
+
+en: If you lack power, you borrow it from the others in your grid and pay for it. If nobody has any to spare, homes go dark, and some of them leave you. Dark homes also count against you when the council gives the crown for the safest power.
+da: Mangler du strøm, låner du den af de andre i dit net og betaler for den. Har ingen noget til overs, bliver husstande mørke, og nogle af dem forlader dig. Mørke husstande tæller også imod dig, når rådet giver kronen for den sikreste strøm.
+ar: إذا نقصتك الكهرباء، فإنك تقترضها من الآخرين في شبكتك وتدفع ثمنها. وإذا لم يكن لدى أحد فائض، بقيت منازل في الظلام وغادرك بعضها. والمنازل المظلمة تُحسب عليك أيضًا حين يمنح المجلس تاج الكهرباء الأكثر أمانًا.
+
+en: Rent a reserve for this week?
+da: Vil du leje en reserve til denne uge?
+ar: هل تستأجر احتياطيًّا لهذا الأسبوع؟
+
+en: Before the council meets, a real week comes over all stations: the wind, the sun and the use of power of {0}.
+da: Før rådet mødes, kommer en virkelig uge over alle værker: vinden, solen og strømforbruget fra {0}.
+ar: قبل أن يجتمع المجلس يمرّ أسبوع حقيقي على كل المحطات: الرياح والشمس واستهلاك الكهرباء في {0}.
+
+en: Your two largest stations will fail for a day, and nobody knows when: <1>{0}</1>, and <2>{1}</2>.
+da: Dine to største værker svigter i et døgn, og ingen ved hvornår: <1>{0}</1>, og <2>{1}</2>.
+ar: ستتعطل أكبر محطتين لديك ليوم واحد، ولا أحد يعرف متى: <1>{0}</1>، و<2>{1}</2>.
+
+en: Your largest station will fail for a day, and nobody knows when: <1>{0}</1>.
+da: Dit største værk svigter i et døgn, og ingen ved hvornår: <1>{0}</1>.
+ar: ستتعطل أكبر محطة لديك ليوم واحد، ولا أحد يعرف متى: <1>{0}</1>.
+
+en: You have no station that could fail. You live on the wind, the sun and what the others lend you.
+da: Du har intet værk, der kan svigte. Du lever af vinden, solen og det, de andre låner dig.
+ar: ليس لديك محطة يمكن أن تتعطل. تعيش على الرياح والشمس وما يقرضك إياه الآخرون.
+
+en: It gets this bad only if the large stations of all companies fail in the same hours and nobody else rents a reserve.
+da: Så slemt bliver det kun, hvis alle selskabers store værker svigter i de samme timer, og ingen andre lejer en reserve.
+ar: لا يبلغ الأمر هذا السوء إلا إذا تعطلت المحطات الكبيرة لكل الشركات في الساعات نفسها ولم يستأجر أحد غيرك احتياطيًّا.
+
+en: What will fail for the others
+da: Det svigter hos de andre
+ar: ما سيتعطل لدى الآخرين
+
+en: More stations, a second large one, cables to other towns and batteries help.
+da: Flere værker, et stort nummer to, kabler til andre byer og batterier hjælper.
+ar: تفيد زيادة المحطات، ومحطة كبيرة ثانية، والكابلات إلى بلدات أخرى، والبطاريات.
+
+en: {0} If the week came today:
+da: {0} Hvis ugen kom i dag:
+ar: {0} لو جاء الأسبوع اليوم:
+
+en: The hardest week comes in {0}
+da: Den hårdeste uge kommer i {0}
+ar: أصعب أسبوع يأتي في {0}
+
+en: Your two largest stations will fail for a day: <1>{0}</1>, and <2>{1}</2>.
+da: Dine to største værker svigter i et døgn: <1>{0}</1>, og <2>{1}</2>.
+ar: ستتعطل أكبر محطتين لديك ليوم واحد: <1>{0}</1>، و<2>{1}</2>.
+
+en: Your largest station will fail for a day: <1>{0}</1>.
+da: Dit største værk svigter i et døgn: <1>{0}</1>.
+ar: ستتعطل أكبر محطة لديك ليوم واحد: <1>{0}</1>.
+
+en: You have no station that could fail.
+da: Du har intet værk, der kan svigte.
+ar: ليس لديك محطة يمكن أن تتعطل.
+
+en: The week begins.
+da: Ugen begynder.
+ar: يبدأ الأسبوع.
+
+en: Your batteries are empty.
+da: Dine batterier er tomme.
+ar: بطارياتك فارغة.
+
+en: Your homes save a tenth of their power for a day.
+da: Dine husstande sparer en tiendedel af deres strøm i et døgn.
+ar: توفّر منازلك عُشر كهربائها ليوم واحد.
+
+en: Your stations with a fire run above their rated power for a day.
+da: Dine værker med ild kører over deres mærkeeffekt i et døgn.
+ar: تعمل محطاتك التي تحرق الوقود فوق قدرتها الاسمية ليوم واحد.
+
+en: Nobody in your grid has any power to spare.
+da: Ingen i dit net har strøm til overs.
+ar: لا فائض كهرباء لدى أحد في شبكتك.
+
+en: The engineer loses a station in <1>{0}</1>: {1}.
+da: Ingeniøren mister et værk i <1>{0}</1>: {1}.
+ar: يفقد المهندس محطة في <1>{0}</1>: {1}.
+
+en: The treasurer loses a station in <1>{0}</1>: {1}.
+da: Kassereren mister et værk i <1>{0}</1>: {1}.
+ar: تفقد أمينة الخزانة محطة في <1>{0}</1>: {1}.
+
+en: The forester loses a station in <1>{0}</1>: {1}.
+da: Skovfogeden mister et værk i <1>{0}</1>: {1}.
+ar: يفقد الحراجي محطة في <1>{0}</1>: {1}.
+
+en: Some of your homes are dark.
+da: Nogle af dine husstande er mørke.
+ar: بعض منازلك في الظلام.
+
+en: The engineer has homes in the dark.
+da: Ingeniøren har husstande i mørke.
+ar: لدى المهندس منازل في الظلام.
+
+en: The treasurer has homes in the dark.
+da: Kassereren har husstande i mørke.
+ar: لدى أمينة الخزانة منازل في الظلام.
+
+en: The forester has homes in the dark.
+da: Skovfogeden har husstande i mørke.
+ar: لدى الحراجي منازل في الظلام.
+
+en: Hardly any wind today: your turbines give {0} of what they could.
+da: Næsten ingen vind i dag: Dine vindmøller giver {0} af, hvad de kunne.
+ar: لا تكاد تهبّ رياح اليوم: توربيناتك تعطي {0} مما تستطيع.
+
+en: A windy day: your turbines give {0} of what they could.
+da: En blæsende dag: Dine vindmøller giver {0} af, hvad de kunne.
+ar: يوم عاصف بالرياح: توربيناتك تعطي {0} مما تستطيع.
+
+en: Overload the stations
+da: Overbelast værkerne
+ar: تحميل زائد للمحطات
+
+en: Next day
+da: Næste dag
+ar: اليوم التالي
+
+en: With two more stations as large as those that failed, your lights would have stayed on.
+da: Med to værker mere, lige så store som dem, der svigtede, var lyset forblevet tændt hos dig.
+ar: بمحطتين إضافيتين بحجم اللتين تعطلتا كانت أضواؤك ستبقى مضاءة.
+
+en: With a second station as large as the one that failed, your lights would have stayed on.
+da: Med endnu et værk, lige så stort som det, der svigtede, var lyset forblevet tændt hos dig.
+ar: بمحطة ثانية بحجم المحطة التي تعطلت كانت أضواؤك ستبقى مضاءة.
+
+en: A reserve of {0} for {1} would have been enough.
+da: En reserve på {0} til {1} havde været nok.
+ar: كان احتياطي بنسبة {0} مقابل {1} سيكفي.
+
+en: Neither a reserve nor one more station would have been enough. Your homes need much more power than your stations give.
+da: Hverken en reserve eller et værk mere havde været nok. Dine husstande har brug for meget mere strøm, end dine værker giver.
+ar: لم يكن احتياطي ولا محطة إضافية ليكفيا. منازلك تحتاج إلى كهرباء أكثر بكثير مما تعطيه محطاتك.
+
+en: Your reserve was worth it. Without it each of your homes would have been dark for {0} minutes.
+da: Din reserve var pengene værd. Uden den havde hver af dine husstande været i mørke i {0} minutter.
+ar: كان احتياطيك يستحق ثمنه. فلولاه لبقي كل منزل من منازلك في الظلام {0#دقيقة واحدة|دقيقتين|# دقائق|# دقيقة}.
+
+en: Your reserve was worth it. Without it each of your homes would have been dark for {0} hours.
+da: Din reserve var pengene værd. Uden den havde hver af dine husstande været i mørke i {0} timer.
+ar: كان احتياطيك يستحق ثمنه. فلولاه لبقي كل منزل من منازلك في الظلام {0} ساعة.
+
+en: Without the reserve your lights would have stayed on too.
+da: Lyset var også forblevet tændt hos dig uden reserven.
+ar: كانت أضواؤك ستبقى مضاءة حتى من دون الاحتياطي.
+
+en: Without your orders some of your homes would have been dark.
+da: Uden dine ordrer havde nogle af dine husstande været i mørke.
+ar: لولا أوامرك لبقيت بعض منازلك في الظلام.
+
+en: For your company
+da: For dit selskab
+ar: لشركتك
+
+en: How long each home was dark
+da: Så længe var hver husstand i mørke
+ar: كم بقي كل منزل في الظلام
+
+en: Your reserve
+da: Din reserve
+ar: احتياطيك
+
+en: Power that you lent
+da: Strøm, du lånte ud
+ar: كهرباء أقرضتَها
+
+en: Power that you borrowed
+da: Strøm, du lånte
+ar: كهرباء اقترضتَها
+
+en: Overloaded stations
+da: Overbelastede værker
+ar: محطات حُمّلت فوق طاقتها
+
+en: Trust of your homes
+da: Dine husstandes tillid
+ar: ثقة منازلك
+
+en: Your part of all homes
+da: Din del af alle husstande
+ar: حصتك من كل المنازل
+
+en: The hardest week of {0}. In the dark: {1}.
+da: Den hårdeste uge i {0}. I mørke: {1}.
+ar: أصعب أسبوع في {0}. في الظلام: {1}.
+
+en: The hardest week of {0}. No home was dark.
+da: Den hårdeste uge i {0}. Ingen husstand var i mørke.
+ar: أصعب أسبوع في {0}. لم يبقَ أي منزل في الظلام.
+
+en: In {0} the hardest week comes. Your account shows what would happen today.
+da: I {0} kommer den hårdeste uge. Din konto viser, hvad der ville ske i dag.
+ar: في {0} يأتي أصعب أسبوع. حسابك يبيّن ما الذي كان سيحدث لو جاء اليوم.
+
+en: <1>In {0} the hardest week comes.</1> Your account shows what would happen today.
+da: <1>I {0} kommer den hårdeste uge.</1> Din konto viser, hvad der ville ske i dag.
+ar: <1>في {0} يأتي أصعب أسبوع.</1> حسابك يبيّن ما الذي كان سيحدث لو جاء اليوم.
+
+en: {0}: The hardest week
+da: {0}: Den hårdeste uge
+ar: {0}: أصعب أسبوع
+
+en: In the winters of 1929, 1969, 2009 and 2049 a real week of 2025 comes over the stations, hour by hour, and the largest station of each company fails for a day. In 2049 it is the two largest. You can rent a reserve before it, and give two kinds of orders while it runs. Homes that sit in the dark lose their trust in you, and some of them leave.
+da: I vintrene 1929, 1969, 2009 og 2049 kommer en virkelig uge fra 2025 over værkerne, time for time, og hvert selskabs største værk svigter i et døgn. I 2049 er det de to største. Du kan leje en reserve før ugen og give to slags ordrer, mens den løber. Husstande, der sidder i mørke, mister tilliden til dig, og nogle af dem forlader dig.
+ar: في شتاءات 1929 و1969 و2009 و2049 يمرّ أسبوع حقيقي من 2025 على المحطات، ساعة بعد ساعة، وتتعطل أكبر محطة لكل شركة ليوم واحد. وفي 2049 تتعطل أكبر محطتين. يمكنك أن تستأجر احتياطيًّا قبله، وأن تعطي نوعين من الأوامر أثناءه. والمنازل التي تبقى في الظلام تفقد ثقتها بك، ويغادرك بعضها.
+
+en: The most stations for the darkest evening, measured by what your homes need. Dark homes in the hardest week count against it.
+da: Flest værker til den mørkeste aften, målt på, hvad dine husstande har brug for. Mørke husstande i den hårdeste uge tæller imod.
+ar: أكثر المحطات لأحلك مساء، قياسًا إلى ما تحتاج إليه منازلك. والمنازل المظلمة في أصعب أسبوع تُحسب ضدك.
+
+en: The hardest week on the living map: a chart shows the need and the power of the player, and two companies have homes in the dark
+da: Den hårdeste uge på det levende kort: En kurve viser spillerens behov og strøm, og to selskaber har husstande i mørke
+ar: أصعب أسبوع على الخريطة الحيّة: رسم بياني يبيّن حاجة اللاعب وكهرباءه، وشركتان لديهما منازل في الظلام
+
+en: Get through the hardest weeks
+da: Kom igennem de hårdeste uger
+ar: اجتز أصعب الأسابيع
+
+en: Four times, a year before an age ends, a real week of 2025 comes over all stations, with its wind, its sun and its use of power. The largest stations fail for a day, and nobody knows when. Rent a reserve before it begins, and give your orders while it runs. Homes that sit in the dark look for another company.
+da: Fire gange, et år før en tidsalder slutter, kommer en virkelig uge fra 2025 over alle værker med sin vind, sin sol og sit strømforbrug. De største værker svigter i et døgn, og ingen ved hvornår. Lej en reserve, før ugen begynder, og giv dine ordrer, mens den er i gang. Husstande, der sidder i mørke, ser sig om efter et andet selskab.
+ar: أربع مرات، قبل نهاية العصر بسنة، يمرّ أسبوع حقيقي من سنة 2025 على كل المحطات، برياحه وشمسه واستهلاكه للكهرباء. تتعطل أكبر المحطات ليوم واحد، ولا أحد يعرف متى. استأجر احتياطيًّا قبل أن يبدأ الأسبوع، وأصدر أوامرك أثناء سيره. والمنازل التي تبقى في الظلام تبحث عن شركة أخرى.
+
+en: At normal speed the 200 years take 20 minutes of clock. You can stop the clock or make it faster at any time, and it stands still for the council, the contests, the hardest weeks and every window. The game keeps your place in this browser.
+da: Ved normal hastighed tager de 200 år 20 minutter på uret. Du kan når som helst standse uret eller få det til at gå hurtigere, og det står stille under rådet, dysterne og de hårdeste uger og ved hvert vindue. Spillet husker i denne browser, hvor du er nået til.
+ar: بالسرعة العادية تستغرق السنوات الـ 200 مدة 20 دقيقة من سير الساعة. تستطيع إيقاف الساعة أو تسريعها في أي وقت، وهي تتوقف أثناء المجلس والمسابقات وأصعب الأسابيع وعند كل نافذة. واللعبة تحفظ مكانك في هذا المتصفح.
+
+en: The people, their need for energy, the costs, the fuel prices, the weather and the gases come from the <1>sources</1> of this page, and the same equations count them as in the older modes. The seven reactors are the models of One Denmark, with <2>their papers</2>. The companies, the choice of the homes, the stations that fail, the crowns, the landmarks, the patents and the plans are rules of the game.
+da: Menneskene, deres behov for energi, omkostningerne, brændselspriserne, vejret og gasserne kommer fra <1>kilderne</1> på denne side, og de samme ligninger regner dem ud som i de ældre spil. De syv reaktorer er modellerne fra Ét Danmark med <2>deres artikler</2>. Selskaberne, husstandenes valg, hvilke værker der svigter, kongekronerne, vartegnene, patenterne og planerne er spilleregler.
+ar: السكان وحاجتهم إلى الطاقة والتكاليف وأسعار الوقود والطقس والغازات تأتي من <1>مصادر</1> هذه الصفحة، وتحسبها المعادلات نفسها كما في الألعاب الأقدم. والمفاعلات السبعة هي نماذج لعبة دنمارك واحدة، مع <2>أوراقها البحثية</2>. أما الشركات واختيار المنازل والمحطات التي تتعطل والتيجان والمعالم وبراءات الاختراع والخطط فهي قواعد من قواعد اللعبة.

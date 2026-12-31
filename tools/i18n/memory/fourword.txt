@@ -93,6 +93,11 @@ en: Clock
 da: Ur
 ar: الساعة
 
+in: four/weekroom.js
+en: Ask homes to save
+da: Bed om at spare
+ar: دعوة إلى التوفير
+
 in: game.html
 en: Play
 da: Spil

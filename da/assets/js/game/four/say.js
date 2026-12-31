@@ -26,7 +26,7 @@ export const WHY={end:"Spillet er slut.",here:"Du har et kontor her.",far:"Ingen
 export const techOf=i=>W.TECHS[TECH[i][0]];
 export const know=i=>`Først skal nogen kende dette: ${$D(W.TECHS[TECH[i][0]])}.`;
 // the four crowns, and what they count
-export const CROWN={homes:["Flest husstande","Den største del af alle Danmarks husstande."],safe:["Sikrest strøm","Flest værker til den mørkeste aften, målt på, hvad dine husstande har brug for."],cheap:["Laveste regninger","Dine husstande betaler den mindste del af deres indkomst."],clean:["Reneste luft","Dine husstande og værker udleder mindst CO₂ pr. person."]};
+export const CROWN={homes:["Flest husstande","Den største del af alle Danmarks husstande."],safe:["Sikrest strøm","Flest værker til den mørkeste aften, målt på, hvad dine husstande har brug for. Mørke husstande i den hårdeste uge tæller imod."],cheap:["Laveste regninger","Dine husstande betaler den mindste del af deres indkomst."],clean:["Reneste luft","Dine husstande og værker udleder mindst CO₂ pr. person."]};
 // the landmarks: name, and what it takes
 export const MARK={rail:["Jernbanerne","Vær førende i 3 byer med tog."],light:["Det første lys","Byg det første kraftværk."],town:["Fem byer","Vær førende i 5 byer på én gang."],grid:["Elnettet","Hav 4 kabler mellem byer."],power:["En milliard kilowatttimer","Lav 1 TWh strøm på ét år."],warm:["Varme uden røg","Vær førende i 3 byer med varmepumper eller fjernvarme."],walls:["Tykke vægge","Vær førende i 3 byer med det andet trin af isolering."],wind:["De nye vindmøller","Hav 500 MW vindmøller på land efter 1950."],sea:["Ud på havet","Byg de første vindmøller på havet."],cars:["Stille gader","Vær førende i 3 byer med elbiler."],fuel:["Molekyler","Lav brændstof eller ammoniak af brint."],ships:["Brændstof til skibe","Lav 2 TWh brændstof og gødning af brint på ét år."],life:["Et rent liv","Dine husstande udleder under et halvt ton CO₂ per person, efter 1990."],store:["Tilbage i jorden","Lagr 1 million ton CO₂ på ét år."],forest:["Den nye skov","Plant skov på 516 km²."],clean:["Ren strøm","Lav 2 TWh på ét år næsten uden CO₂."]};
 // which golden figure of the living map (STATUE in src/world/things.js) stands for a landmark, where it is not the one with the same name
@@ -58,4 +58,4 @@ export const TEACH={
   crowns:"Rådet mødes hvert tiende år. I 1890 giver det fire kongekroner: flest husstande, sikrest strøm, laveste regninger og reneste luft.",
   spare:"I timer med megen vind smider Danmark nu strøm væk. Elektrolysører gør den til brint, og anlæg laver gødning og brændstof af brinten. Se på hylden med anlæg.",
   hot:"Termometeret viser, hvor varm verden ville blive, hvis alle levede som dette Danmark. Ved grænsen taber alle fire selskaber sammen."};
-/* made by a program from /assets/js/game/four/say.js, sha256 911e1d2ffb4b8003 */
+/* made by a program from /assets/js/game/four/say.js, sha256 3b7dc54d766b3681 */
