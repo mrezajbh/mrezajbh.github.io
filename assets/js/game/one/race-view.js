@@ -1,6 +1,6 @@
 // One Denmark, level 2: the contest for a reaction on the screen: the equation, the bet, the trials on the map, the uncovering. The rules stand in race.js, the counted numbers in react-data.js, the words in race-words.js, the living reactor in vessel.js.
 //   raceScene(m,ctx) → {win,tie,best,score,booked}: plays the whole contest. Everything that has happened stands in m (rounds, trials, bet, m.more: -1 the equation is still open, 0 no trial more, 1 one trial more to come, 2 it is used), so a page that was closed goes on where it was.
-//   The result is booked with ctx.answer(m) or G.answerRace(S,m,0) and saved before it is shown.
+//   The result is booked with ctx.answer(m) or G.answerRace(S,m,0) and saved before it is shown. ctx.words: what the winner gets in another game (four/scene.js): {stake,me,other,both}.
 //   chart(id,log,{S,small,view}) → the lit map of one reaction with the best place, real works, published results and the trials of log (S.mol.log[id] or null); view "can": what nature allows, in place of how good each place is.
 //   scale(id,log) → the best result of log beside published results: one sentence, a strip with one axis in the unit of the contest, a list with links; null where nothing is published (gas).
 // Help goes away (m.hint): 3 both facts with their meaning, cause and next step after a trial, how to read the bars · 2 the facts as numbers, a bet, the cause · 1 a bet, the cause on a tap, in methanol the player counts the molecules · 0 only the bars, the causes at the end. After gas one question more: would pressure have helped?
@@ -44,7 +44,7 @@ const flag='<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><
 const star='<svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M12 1.800l3 6.600 7.200.8-5.400 4.900 1.500 7.100L12 17.600l-6.300 3.600 1.500-7.100L1.800 9.200l7.200-.8z" fill="#ffcf5a" stroke="#081a2a" stroke-width="1.800" stroke-linejoin="round"/></svg>';
 
 export async function raceScene(m,ctx){
-  const S=ctx.S,id=m.id,w=RACE[id],snd=(n,o)=>{const s=ctx.sound;try{s&&(s.play?s.play(n,o):s.fx&&s.fx(n,o))}catch{}};
+  const S=ctx.S,id=m.id,w=ctx.words?{...RACE[id],prize:ctx.words}:RACE[id],snd=(n,o)=>{const s=ctx.sound;try{s&&(s.play?s.play(n,o):s.fx&&s.fx(n,o))}catch{}};
   const years=ctx.years??(S.mol?(await import("./mol.js")).RULE2.patent:0);      // how long a patent lasts is a rule of level 2; its module is loaded already when S.mol is there
   const st=stage(ctx,{id:"race",title:w.title,sub:w.when,pic:"r-"+id,body:"",foot:go(X.start)});st.snd=(n,o)=>snd(n,o);st.years=years;
   if(m.more===undefined||m.more<0)await equation(m,ctx,st,w,snd);

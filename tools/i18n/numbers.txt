@@ -38,3 +38,10 @@ The first company to reach one gets 2 points.
 Four companies share one Denmark from 1850 to 2050. In 1890, 1930, 1970, 2010 and 2050 the council gives four crowns. Landmarks give 2 points to the first company that reaches them. The most points win in 2050.
 {0}: {1}, 2 points.
 <1>{0}</1> {1}, 2 points
+The winner gets 1 point and the patent, and decides: keep it, sell licences, or give it to everybody.
+1 point for you, and you decide about the patent.
+1 point for each of you, and each decides about the patent.
+1 point for the winner.
+1 point for each of the two.
+Whoever gets the most out of the reactor wins 1 point and the patent.
+Seven times a reaction makes history, and the clock stops. All four companies get the same reactor and four trials: you choose the heat, the pressure or the current yourself, or you send your chemists. The best result wins 1 point and the patent, and your own best result is the recipe of your works.

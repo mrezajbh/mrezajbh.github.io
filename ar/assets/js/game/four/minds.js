@@ -8,19 +8,21 @@ import {RULE,NC,NEED} from "../../../../../assets/js/game/four/rules.js";
 import {ways} from "./ways.js";
 import * as M from "./market.js";
 import * as C from "./council.js";
+import * as CH from "./chem.js";
 const {A,NK,N,KINDS,TECH,TI}=E,{K,clamp,sum}=M,ALL=[...Array(A).keys()],at=(x,t)=>Array.isArray(x)?x[t]:x;
 // taste: weight of a kind of station; way: weight of what a change of ways saves; town: offices; woo: campaigns; dist: districts; green: how much a tonne of carbon dioxide counts (euros) before anybody worries; bold: part of the credit that is used; price: the usual step of the price; learn: what the library learns first
 export const STYLE={
-  engineer:{taste:{nuclear:1.2,coal:1,gasst:1,sea:1.05,wind:.9,electro:1.2,efuel:1.2,ammonia:1.2,sun:.8},station:1.05,way:1,town:.95,woo:.9,dist:.9,green:12,bold:.9,price:.1,learn:["power","nuclear","steam","oil","gas","electro","efuel","battery","ccs","cable","ammonia","sea","rail","wind"]},
+  engineer:{taste:{nuclear:1.2,coal:1,gasst:1,sea:1.05,wind:.9,electro:1.2,efuel:1.2,ammonia:1.2,sun:.8},station:1,way:1,town:.95,woo:.9,dist:.9,green:12,bold:.75,price:.1,learn:["steam","coal","power","nuclear","oil","gas","electro","efuel","battery","ccs","cable","ammonia","sea","rail","wind"]},
   treasurer:{taste:{coal:1.15,oilst:1.15,gasst:1.15,nuclear:.8,sun:.9},station:.95,way:1.2,town:1.15,woo:1.15,dist:.9,green:4,bold:.7,price:-.2,learn:["coal","rail","steam","net","oil","power","cars","gas","hp","ins1","sun","sea"]},
-  forester:{taste:{wind:1.25,sea:1.2,sun:1.25,woodst:1.1,turbine:1.3,watermill:1.2,coal:.95,oilst:.9,gasst:.95,nuclear:.85,forest:1.4,wet:1.4,biogas:1.3,ammonia:1.1,efuel:1.1,electro:1.1},station:1,way:1.1,town:1.15,woo:1.15,dist:1.1,green:14,strict:28,bold:.7,price:0,learn:["wind","net","sea","rail","hp","power","ins1","ins2","sun","etrain","ecar","biogas","ins3","acid"]},
+  forester:{taste:{wind:1.25,sea:1.2,sun:1.25,woodst:1.1,turbine:1.3,watermill:1.2,coal:.95,oilst:.9,gasst:.95,nuclear:.85,forest:1.4,wet:1.4,biogas:1.3,ammonia:1.1,efuel:1.1,electro:1.1},station:1,way:1.1,town:1.15,woo:1.15,dist:1.1,green:14,strict:20,bold:.7,price:0,learn:["wind","net","sea","rail","hp","power","ins1","ins2","sun","etrain","ecar","biogas","ins3","acid"]},
   you:{taste:{},station:1,way:1,town:1,woo:1,dist:1,green:15,bold:.8,price:0,learn:["power","coal","rail","steam","net","oil","wind","sea","cars","hp","nuclear","efuel","ccs","ecar","ins2","battery"]}};
 // how much each character wants a landmark (council.js): more or less than its worth for the race
-export const GOAL={engineer:{light:1.2,grid:.7,power:1.1,fuel:1.3,store:1.2,sea:.8,wind:.4,forest:.1,warm:.4,walls:.4,rail:.7,cars:.6,town:.6},
+export const GOAL={engineer:{light:1.2,grid:.7,power:1.1,fuel:1.3,ships:1.3,store:1.2,sea:.8,wind:.4,forest:.1,warm:.4,walls:.4,rail:.7,cars:.6,town:.6},
   treasurer:{rail:1.6,town:1.5,cars:1.8,walls:1.4,power:1.5,grid:1.3,wind:.8,sea:.8,forest:.3,warm:.9,fuel:.9,store:1.2},
-  forester:{forest:2.2,warm:1.6,walls:1.5,wind:1.8,sea:1.6,store:.8,cars:1.2},
-  you:{light:1.2,rail:1.4,town:1.3,cars:1.3,grid:1.2,power:1.3,warm:1.3,walls:1.2,wind:1.2,sea:1.2,fuel:1.2,store:1.2}};
+  forester:{forest:2.2,ships:1.1,warm:1.6,walls:1.5,wind:1.8,sea:1.6,store:.8,cars:1.2},
+  you:{light:1.2,rail:1.4,town:1.3,cars:1.3,grid:1.2,power:1.3,warm:1.3,walls:1.2,wind:1.2,sea:1.2,fuel:1.2,ships:1.2,store:1.2}};
 export const MIND={noise:[.52,.43,.16],orders:[2,2,4],rest:[.2,.14,.04],worry:[170,180,220],sober:1};             // calm, steady, strong: how far they misjudge, how many orders they give in a year, how often they let a year go by, and how much the warming counts for them (euros for a tonne of carbon dioxide just before the limit)
+const NMWH=CH.NH3/CH.NPART;                                                                   // TWh of ammonia for a million tonnes of nitrogen
 const FARM=[[0,0],[2.1,800],[1,170],[1.6,165],[3.1,700]];                                    // farms: million tonnes a year less for the whole country, and euros a tonne (measured with engine.js, 2010 to 2040)
 const worry=(L,st)=>{const x=clamp((L.deg-RULE.fear[0])/RULE.fear[1],0,1);return st.green*clamp((L.year-1930)/40,.1,1.5)+x*x*MIND.worry[L.Z.level]};        // euros for a tonne of carbon dioxide
 // how much the need for power grows until a station that is begun today has run for some years
@@ -37,7 +39,38 @@ export function worth(L,c,k,a,gw,B=L.now()){
   if(!g||g.need<1e-9){                                                                        // no wires here yet: light, and whoever wants to work with motors
     const q=B.town[a].r.need,e=Math.min(gw*(M.fuelOf(k)?5:at(p.flh,t)/1000*site),(q.light*1.3+Math.max(0,q.work-q.mill)*.5)/(1-G.grid.lost));return{gain:e*(B.cost0-run)*1.05+0*fix-E.upkeep(k,t,gw,a,L.S)}}
   const x=M.outlook(g,k,gw,{t,eff:B.eff,tax:L.Z.law.tax,grow:ahead(L,k),east:G.areas[a].east,sitef:site,firmof:M.firm(k,a,t)});
-  return{gain:x.gain-E.upkeep(k,t,gw,a,L.S),e:x.e,firm,alarm:firm*M.fixed(M.STD(t),t)*4*Math.max(0,x.spare-1),co2:M.fuelOf(k)?x.e/eff*(G.co2[M.fuelOf(k)]||0):-x.e*.45};
+  return{gain:x.gain-E.upkeep(k,t,gw,a,L.S),e:x.e,firm,alarm:firm*M.fixed(M.STD(t),t)*4*Math.max(0,x.spare-1),co2:M.fuelOf(k)?x.e/eff*(G.co2[M.fuelOf(k)]||0):-x.fos*.45};
+}
+// how much carbon dioxide new works can still catch in a year, million tonnes: from the chimneys of a town what the works that stand or are being built there leave; from the air as much as there is room for under the ground
+export function catches(L,k,a,gw,B=L.now()){
+  const x=gw*8.76e-3,run=B.mole.soon,by=j=>sum(L.Z.run.map(r=>r.job.state==="work"&&r.job.p.k==="n"&&r.job.p.v===k&&(j<0||r.job.a===j)?r.job.gw:0)),has=j=>B.C.reduce((s,C)=>s+(j<0?sum(C.subarray(k*A,k*A+A)):C[k*A+j]),0);
+  if(k===K.capture)return Math.max(0,Math.min(x,at(G.plant.capture.rate,L.t)*(B.R.area[a].stack||0)-(has(a)+by(a))*8.76e-3));
+  return Math.max(0,Math.min(x,E.REMOVE*B.R.pop-(has(-1)+by(-1))*8.76e-3));
+}
+// what works for hydrogen, fertiliser, fuel or carbon dioxide would bring a company in a year. Two looks: once with what stands and is being built, by the same sums as the books; and once as it would be if somebody built what is
+// still missing beside it (works for the hydrogen, or hydrogen for the works). The companies count a part of the difference between the two (RULE.mole.trust): that is a rule of the game
+export function make(L,c,k,a,gw,B=L.now()){
+  const t=L.t,Z=L.Z,g=B.P[B.gridOf[a]],m=B.mole,n=KINDS[k],pl=G.plant,law=Z.law,up=E.upkeep(k,t,gw,a,L.S),y=Math.min(2050,L.year+4);if(!g||g.need<1e-9)return{gain:-up,e:0};
+  const grow=ahead(L,k),mine=(q,d)=>m.has(q,d)+(m.soon[q]?m.soon[q][d]:0),all=q=>sum([0,1,2,3,4].map(d=>mine(q,d))),hyd=CH.HY.includes(k),looks=B.looks||(B.looks=new Map),el=B.P.map(p=>{const key="s"+p.L[0]+"|"+grow.toFixed(2);let r=looks.get(key);if(!r)looks.set(key,r=M.soak(p,1e6,t,grow));return r}),s=hyd?M.soak(g,gw,t,grow):{e:0,pay:0};
+  // hydrogen of today's and coming electrolysers, less what hydrogen stations burn
+  const eAll=sum(CH.HY.map(q=>all(q))),eff=eAll>0?sum(CH.HY.map(q=>all(q)*CH.hydro(q,t)))/eAll:CH.hydro(K.electro,t),burnt=sum(B.P.map(p=>(p.raw.B.h||0)/at(pl.h2st.eff,t))),h0=Math.max(0,sum(el.map(x=>x.had))*eff-burnt),h1=h0+s.e*(hyd?CH.hydro(k,t):0),co2=sum(m.co2)+sum([K.biogas].map(q=>(m.soon[q]?sum(m.soon[q]):0)*8.76*pl.biogas.co2))+(m.soon[K.capture]?sum(m.soon[K.capture]):0)*8.76e-3*.5+(m.soon[K.dac]?sum(m.soon[K.dac]):0)*8.76e-3;
+  const mk={am:all(K.ammonia),ef:all(K.efuel)},add1=n==="biogas"?gw*8.76*pl.biogas.co2:n==="capture"?catches(L,k,a,gw,B):n==="dac"?gw*8.76e-3:0,need={N0:m.N0,nA:m.nA,S0:m.S0};
+  const get=(h2,am,ef,cd,more)=>{const x=CH.chain({h2,am,ef,co2:cd}),v=CH.sales({...x,...need},law,t,y),o=CH.divide(v,(q,d)=>mine(q,d)+(more&&d===c&&q===k?gw:0),m.co2.map((z,d)=>z+(more&&d===c?add1:0)),t,m.recipe)[c];return{sum:o.h2+o.works+o.co2,x,v}};
+  const was=get(h0,mk.am,mk.ef,co2),now1=get(h1,mk.am+(n==="ammonia"?gw:0),mk.ef+(n==="efuel"?gw:0),co2+add1,true),now=now1.sum-was.sum;
+  // if the others follow: hydrogen from most of the power that is left over, works for all of it
+  const e1=sum(el.map(x=>x.had+x.e)),pot=Math.max(h1,.65*e1*eff),inN=Math.max(0,m.N0-m.nA)/CH.fieldOf(1),v1=CH.sales({am:Math.min(inN+E.SHIPS*m.S0,pot/pl.ammonia.h2),fu:Math.max(0,pot-(inN+E.SHIPS*m.S0)*pl.ammonia.h2)/pl.efuel.h2,...need},law,t,y),P1=RULE.mole.part,mean=v1.makes>1e-9?(v1.am+v1.fu)/v1.makes:v1.oil;let then=0,co=0;
+  if(hyd){const f=s.e*CH.hydro(k,t)/1.25;then=P1[0]*f*mean*m.recipe(k,c);co=P1[0]*f}
+  else if(n==="ammonia"){const x=CH.chain({h2:pot,am:mk.am+gw,ef:0,co2:0}).am,lim=Math.min(x,inN+E.SHIPS*m.S0),v=CH.sales({am:lim,fu:0,...need},law,t,y);then=(P1[1]+P1[2])*v.am*gw/(mk.am+gw)*m.recipe(k,c);co=.4*lim*gw/(mk.am+gw)}
+  else if(n==="efuel"){const h=Math.max(0,pot-Math.min(mk.am*8.76,inN+E.SHIPS*m.S0)*pl.ammonia.h2),x=Math.min((mk.ef+gw)*8.76,h/pl.efuel.h2),v=CH.sales({am:0,fu:x,...need},law,t,y);then=P1[1]*v.fu*gw/(mk.ef+gw)*m.recipe(k,c);co=.3*x*gw/(mk.ef+gw)}
+  else if(add1){const f=Math.min(add1/pl.efuel.co2,Math.max(0,pot/pl.efuel.h2-inN));then=P1[2]*f*(f<m.S0?v1.green:v1.oil);co=.1*f}
+  let gain=now+(c?RULE.mole.trust[Z.level]:RULE.mole.trust[1])*Math.max(0,then-now)-s.e*s.pay-gw*CH.steady(k,t)*8.76*g.mean-up;
+  if(n==="biogas")gain+=gw*8.76*(G.price.gas[t]+law.tax*G.co2.gas-at(pl.biogas.vom,t));if(n==="capture"||n==="dac")gain+=Math.min(catches(L,k,a,gw,B),Math.max(0,add1-Math.max(0,now1.x.fu*pl.efuel.co2-co2)))*(law.tax-G.store[t]);
+  // an electrolyser near a town with a heat network sells its warmth
+  if(n==="electro"&&B.n.h[a]>=5){const q=B.town[a].r,d=q.need.useful/(1-(G.areas[a].city?G.net.city:G.net.area).loss)*(1-(q.waste||0)),f=B.n.h[a]===6?G.price.wood[t]/G.dev.nstraw.eff:B.n.h[a]===7?G.price.gas[t]/G.dev.ngas.eff:G.price.coal[t]/G.dev.solid.eff;gain+=.5*Math.min(d,s.e*at(pl.electro.heat,t))*f}
+  // for the page (advice.js): what it brings with what stands now (first) and when nothing is missing (later), and what it lacks today
+  const more=Math.max(0,then-now),first=gain-(c?RULE.mole.trust[Z.level]:RULE.mole.trust[1])*more,x1=now1.x,capA=(mk.am+(n==="ammonia"?gw:0))*8.76,capF=(mk.ef+(n==="efuel"?gw:0))*8.76;
+  const lack=n==="ammonia"?x1.am<.9*capA?"h2":now1.v.shipA>now1.v.field*1e-3*NMWH?"field":"":n==="efuel"?x1.fu<.9*capF?(h1-x1.am*pl.ammonia.h2)/pl.efuel.h2<x1.fu*1.02+1e-6?"h2":"co2":"":hyd?s.e<.08*gw*8.76?"power":x1.am+x1.fu<=(was.x.am+was.x.fu)*1.005+1e-6?"works":"":add1&&mk.ef<=0?"fuel":"";
+  return{gain,first,later:first+more,lack,e:s.e,now,then,co2:-Math.max(co*G.co2.oil,0),h2:h1,spare:e1};
 }
 // the crowns that a company goes for: looked at again every five years, by its character and by how near it is
 export const HEART={engineer:{homes:.2,safe:.3,cheap:0,clean:0},treasurer:{homes:.2,safe:0,cheap:.3,clean:0},forester:{homes:.4,safe:0,cheap:0,clean:.45},you:{homes:.2,safe:.3,cheap:.1,clean:.1}};
@@ -70,11 +103,10 @@ export function options(L,c,st=STYLE[L.co[c].who],B=L.now(),keen=1){
   for(let k=0;k<NK;k++){const n=KINDS[k];if(k===K.windmill&&L.year>1905||k===K.watermill&&L.year>1905||!E.PNEED[k].every(i=>know[i]))continue;
     for(const a of ALL){if(!q.on[a])continue;const m=L.may(c,{k:"n",v:k},a);if(!m.ok&&m.why!=="money")continue;const x=M.FIRM[k]||k<2?worth(L,c,k,a,m.gw,B):null;let gain=x?x.gain-(x.co2||0)*eur:0;
       if(x){const acc=B.acc[c],lack=acc.need>0?clamp((acc.need-acc.sure)/acc.need,0,1):0;if(x.firm)gain+=lack*x.firm*M.fixed(M.STD(t),t)*.45+(x.alarm||0)+(aim.safe-.6)*x.firm*M.fixed(M.STD(t),t)*(acc.need>0&&acc.sure<1.6*acc.need?.5:0);const st1=B.C[c][k*A+a]>0;let any=false;for(let j=0;j<NK&&!any;j++)if(M.FIRM[j]||j<2)any=B.C[c][j*A+a]>0;if(!any&&!st1)gain+=.05*fee[a]}
-      else if(n==="biogas")gain=m.gw*8.76*(G.price.gas[t]+eur*G.co2.gas)-E.upkeep(k,t,m.gw,a,L.S)-m.gw*8.76*at(G.plant.biogas.vom,t);
-      else if(n==="efuel"||n==="ammonia"||n==="electro"){const cur=sum(ALL.map(x=>B.C.reduce((s,C)=>s+C[k*A+x],0))),el=sum(ALL.map(x=>B.C.reduce((s,C)=>s+C[K.electro*A+x]+C[K.soec*A+x],0))),mk=sum(ALL.map(x=>B.C.reduce((s,C)=>s+C[K.efuel*A+x]+C[K.ammonia*A+x],0))),cu=sum(B.R.grid.map(x=>x.cur+x.exp)),val=G.price.oil[t]+eur*G.co2.oil;
-        const e=n==="electro"?Math.min(m.gw*4,Math.max(0,cu*.7))*at(G.plant.electro.eff,t)/1.25*(mk>0?1:.4):Math.min(m.gw*8.76,Math.max(0,(B.R.grid.reduce((s,x)=>s+x.h2,0)/1.25-mk*8.76*.6)))+(el>0&&mk<.01?m.gw*2:0);gain=.5*e*val-E.upkeep(k,t,m.gw,a,L.S)*.5}
+      else if(["electro","soec","split","ammonia","efuel","biogas","dac"].includes(n)){const w=make(L,c,k,a,m.gw,B);gain=w.gain-(w.co2||0)*eur+(n==="biogas"?m.gw*8.76*eur*G.co2.gas:0)+(n==="dac"?catches(L,k,a,m.gw,B)*eur:0)}
+      else if(n==="arc")gain=m.gw*at(G.plant.arc.flh,t)/at(G.plant.arc.kwh,t)*B.mole.n-m.gw*CH.steady(k,t)*8.76*(B.P[B.gridOf[a]]?B.P[B.gridOf[a]].mean:B.cost0)-E.upkeep(k,t,m.gw,a,L.S);
       else if(n==="forest")gain=m.gw*5.4e-4*eur;else if(n==="wet")gain=m.gw*.0027*eur-E.upkeep(k,t,m.gw,a,L.S);
-      else if(n==="capture")gain=Math.min(m.gw*8.76e-3,.9*B.R.area[a].stack)*eur-E.upkeep(k,t,m.gw,a,L.S)-Math.min(m.gw*8.76e-3,.9*B.R.area[a].stack)*G.store[t];
+      else if(n==="capture"){const x=catches(L,k,a,m.gw,B),w=make(L,c,k,a,m.gw,B);gain=w.gain+x*eur}
       else continue;
       add({k:"n",v:k},a,gain,m,(st.taste[n]||1)*(x?st.station:1))}}
   // cables: a cheaper market, and safety
@@ -98,4 +130,4 @@ export function mind(L,c,level=L.Z.level,who=L.co[c].who){
     if(purse-m.cost<lim){if(o.v>1.4&&!q.plan.length&&m.cost<purse-lim+2.5*Math.max(0,x.gain)){q.plan=[{p:o.p,a:o.a,cost:m.cost}];if(m.cost>.4*x.size)break}continue}
     if(L.order(c,[{p:o.p,a:o.a}])){taken.add(key);n--;purse-=m.cost}}
 }
-/* made by a program from /assets/js/game/four/minds.js, sha256 39897d905a8ab96f */
+/* made by a program from /assets/js/game/four/minds.js, sha256 a8849f990f2ea511 */

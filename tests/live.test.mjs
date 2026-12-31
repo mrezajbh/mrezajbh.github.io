@@ -5,6 +5,7 @@ import * as E from "../assets/js/game/engine.js";
 import * as H from "../assets/js/game/policy.js";
 import * as C from "../assets/js/game/code.js";
 import * as M from "../assets/js/game/marks.js";
+import {STONE} from "../assets/js/game/four/say.js";
 import * as B from "../assets/js/game/pieces.js";
 import * as V from "../assets/js/game/live.js";
 import {start, past} from "../assets/js/game/begin.js";
@@ -144,7 +145,9 @@ test("landmarks: what the real Denmark reached, who gets the points, and what st
 test("every landmark has its figure, and the figures spread over the towns of the player", () => {
   const bin = gunzipSync(readFileSync(new URL("../assets/models/denmark-2.bin", import.meta.url))), H = JSON.parse(bin.subarray(4, 4 + bin.readUInt32LE(0)).toString()), have = new Set(Object.keys(H.models)), none = () => {};
   things({make: n => have.add(n), box: none, round: none, tube: none, rod: none, face: none, lean: none, hue: () => 0}); assert.ok(have.has("plinth"));
-  assert.deepEqual(Object.keys(STATUE).sort(), M.KEYS.slice().sort()); for (const k in STATUE) for (const [n] of STATUE[k]) assert.ok(have.has(n), `${k}: ${n}`);
+  // a figure stands for a landmark of this game, or for one of the main game (assets/js/game/four)
+  assert.ok(M.KEYS.every(k => STATUE[k])); const main = Object.values(STONE); for (const k of Object.keys(STATUE)) assert.ok(M.KEYS.includes(k) || main.includes(k), k);
+  for (const k in STATUE) for (const [n] of STATUE[k]) assert.ok(have.has(n), `${k}: ${n}`);
   for (const home of ALL) {
     const joined = new Uint8Array(A), J = V.joinedAt(home), spots = {}; for (const a of J) joined[a] = 1;
     const at = M.KEYS.slice(0, 4).map(k => spots[k] = M.spot(spots, joined, home)); assert.equal(at[0], home); assert.deepEqual(at.slice(0, 3).sort(), J.slice().sort()); assert.equal(at[3], home);

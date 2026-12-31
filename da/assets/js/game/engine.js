@@ -42,7 +42,7 @@ const TCRE=.45e-6;          // degrees per million tonnes of CO2 (IPCC AR6 WGI, 
 export const GWP={ch4:28,n2o:265};const WN=273,MF=27.2,MW=29.8,MG=1.13,MS=.25,MH=5;
 const N_CO2=17/14*2.4e-3;   // Mt of CO2 per thousand tonnes of nitrogen made abroad from natural gas (IEA, 2.4 t per t of ammonia)
 export const REMOVE=5000/9439.6;     // Mt a year per million people: the world can take 5 Gt a year out through plants with capture and 5 Gt from the air by 2050 (Fuss et al. 2018), shared equally
-const SHIPS=.15;            // part of "ships, planes and machines" that ships and fishing boats use (Energistatistik 2024)
+export const SHIPS=.15;            // part of "ships, planes and machines" that ships and fishing boats use (Energistatistik 2024)
 const STEAM=.905,PEAK=2.728/8.76,WPEAK=1.414/8.76; // boilers of today; GW per TWh of heat and of work at the highest step
 export const POT=G.areas.map(a=>({watermill:G.watermax*a.river,windmill:1e9,turbine:G.turbmax*a.river,wind:16.5*a.km2/43038,sea:a.sea/1000,sun:a.km2*.01/13.75,biogas:G.biomax*a.farm/8.76,forest:Math.max(0,.25*a.km2-.151*43038*a.tree/8630),abroad:0,geo:a.geo?undefined:0,char:G.straw[N-1]*a.farm/(G.plant.char.flh/1000),wet:740*a.farm}));
 G.abroad.area.forEach((x,a)=>{if(x)POT[a].abroad=x[0]});
@@ -328,7 +328,7 @@ export function step(S,P,bad){
       }else B=balance(q);
       // hydrogen: power station first, then ammonia, then fuel. Rule: electrolysers and the plants that split CO2 share the surplus by their size; the steady plasma plants run as far as the power reaches (got)
       got=Math.max(0,1-B.u/(8.76*(q.base+q.flat+q.warm)));hp=Y1*pl.pyro.flh/1000*fed*got*pl.pyro.h2;
-      const made=B.ez*(1-zs)*he+hp,want=B.eh/pl.h2st.eff,phi=want>0?Math.min(1,made/want):0;
+      const made=B.ez*(1-zs)*he+hp,want=B.eh/pl.h2st.eff,give=P.works?Math.max(0,made-(sum(K.ammonia)*pl.ammonia.h2+sum(K.efuel)*pl.efuel.h2)*8.76):made,phi=want>0?Math.min(1,give/want):0;      // P.works (four/live.js): there the works come first, and the stations burn what they leave
       B.h=B.eh*phi;if(q.h2){B.eg=B.g2*phi+B.eg*(1-phi);B.eo=B.o2*phi+B.eo*(1-phi);B.ec=B.c2*phi+B.ec*(1-phi);B.u=B.u2*phi+B.u*(1-phi)}
       B.left=made-B.h/pl.h2st.eff;B.made=made;
       // heat of the stations and electrolysers, taken by the town networks of the same area
@@ -470,4 +470,4 @@ export function result(s){
   const marks=[cities===A,wel>=.99,net<=0,s.deg<1.5];
   return{cities,wel,net,deg:s.deg,share:s.paid/s.earned,marks,stars:marks.filter(Boolean).length};
 }
-/* made by a program from /assets/js/game/engine.js, sha256 db23fc1ccf7b5ead */
+/* made by a program from /assets/js/game/engine.js, sha256 4a689feb087122dc */

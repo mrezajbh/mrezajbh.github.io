@@ -46,7 +46,7 @@ export const GOOD={engineer:{arc:2,plasma:2,ammonia:1},treasurer:{ammonia:2,gas:
 export const SKILL=[{know:.35,blur:14,slip:.45},{know:.7,blur:7,slip:.16},{know:.95,blur:3,slip:0}];           // calm, steady, strong: how often it reads the reason rightly, how far it misjudges (points), how often a trial goes just anywhere near by
 export const RIVALS={at:null,equal:false};       // for the tool that looks for BEGIN, and for games in which the computer plays all four seats: there company 0 is as good as the others
 export function rival(S,m,c){
-  const r=RX[m.id],nx=r.x.at.length,ny=r.y.at.length,o=S.co[c],k=SKILL[c||RIVALS.equal?S.level??2:0],st=RIVALS.at||BEGIN[m.id]&&BEGIN[m.id][o.style]||[.5,.5],dare=(DARE[o.style]??.3)+((GOOD[o.style]||{})[m.id]===2?.2:0),rnd=()=>random(S),mine=m.trials[c],all=m.trials.flat().filter(x=>x.round<m.round);
+  const r=RX[m.id],nx=r.x.at.length,ny=r.y.at.length,o=S.co[c],k=SKILL[S.skill?S.skill[c]:c||RIVALS.equal?S.level??2:0],st=RIVALS.at||BEGIN[m.id]&&BEGIN[m.id][o.style]||[.5,.5],dare=(DARE[o.style]??.3)+((GOOD[o.style]||{})[m.id]===2?.2:0),rnd=()=>random(S),mine=m.trials[c],all=m.trials.flat().filter(x=>x.round<m.round);
   const cell=(u,v)=>[Math.max(0,Math.min(nx-1,Math.round(u))),Math.max(0,Math.min(ny-1,Math.round(v)))];
   const safe=([i,j])=>{let q=risky(m.id,i,j);const l=r.limit;if(l){const v=x=>l.axis==="x"?x[0]:x[1],w=v([i,j]);for(const t of all){const z=v([t.i,t.j]);if(t.burst&&(l.dir>0?w>=z:w<=z))return 1;if(!t.burst&&(l.dir>0?w<=z:w>=z))q=0}}return q};       // what the trials of all have shown about the vessel
   if(!mine.length){let p=cell(st[0]*(nx-1)+(rnd()-.5)*3,st[1]*(ny-1)+(rnd()-.5)*2),n=0;while(safe(p)>dare&&n++<20)p=r.limit.axis==="x"?cell(p[0]-r.limit.dir,p[1]):cell(p[0],p[1]-r.limit.dir);return p}
@@ -57,4 +57,4 @@ export function rival(S,m,c){
     let a=0,n=0;for(const t of good){const h=1/((t.i-i)**2+(t.j-j)**2);a+=h*t.score;n+=h}                             // near a good trial it is probably good too
     const v=a/n+wise*9*((di*w[0]+dj*w[1])/(d||1))-6*q*(b.score/100)-1.2*Math.max(0,d-R)+k.blur*(rnd()-.5);if(!top||v>top.v)top={v,i,j}}
   return top?[top.i,top.j]:[b.i,b.j]}
-/* made by a program from /assets/js/game/one/race.js, sha256 f170a218372b9cdd */
+/* made by a program from /assets/js/game/one/race.js, sha256 f945db73f8a451ca */

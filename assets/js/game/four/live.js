@@ -15,6 +15,7 @@ import {RULE,SIZE,LEAST,NEED,YEARS,NC,WHO,AGES} from "./rules.js";
 import {ways,stoves} from "./ways.js";
 import * as M from "./market.js";
 import * as C from "./council.js";
+import * as CH from "./chem.js";
 import {MOMENTS} from "../moments.js";
 import {freeze,thaw} from "./save.js";
 const DEAL=C.DEAL,has=(p,k)=>p.deal===k;
@@ -22,15 +23,16 @@ const {A,NK,N,KINDS,TECH,TI,SETS,TICKS}=E,{K,clamp,sum}=M,ALL=[...Array(A).keys(
 const KM=[250,500,800],at=(x,t)=>Array.isArray(x)?x[t]:x,life=(k,b)=>at(G.plant[KINDS[k]].life,b);
 export const alive=(k,b,t)=>{const y=t-b-life(k,b);return y<0?1:y===0?.5:0};                    // as in the step of the engine: plants leave one after the other in their last ten years
 export const income=c=>E.income(c);
-const OIL=t=>G.price.oil[t],HEAT={coal:t=>1/G.plant.coal.cb[t],oilst:t=>1/G.plant.coal.cb[t],gasst:t=>1/G.plant.gasst.cb[t],woodst:t=>G.plant.woodst.hp[t],h2st:()=>1/G.plant.h2st.cb};
+const HEAT={coal:t=>1/G.plant.coal.cb[t],oilst:t=>1/G.plant.coal.cb[t],gasst:t=>1/G.plant.gasst.cb[t],woodst:t=>G.plant.woodst.hp[t],h2st:()=>1/G.plant.h2st.cb,electro:t=>at(G.plant.electro.heat,t)};
 
 const ROW=MOMENTS.map((m,i)=>i).sort((a,b)=>MOMENTS[a].y-MOMENTS[b].y||a-b);      // the moments of history in the order of their years
+const CHEM=i=>({i,open:null,hint:0,log:{},best:[{},{},{},{}],won:{},pat:[]});      // the contests for a reaction (contest.js): the next one, the one that is open, how much help the player gets, what happened, the best result of each company, who has won, who sells a recipe
 export function createFour(o={}){
-  const on=o.on||(()=>{}),era=o.era||(()=>0);let Z,memo=null,body=null,seen=-9,stale=false;                  // body: what the engine says about the year; memo: with the books of the companies
+  const CT=o.contest||null,on=o.on||(()=>{}),era=o.era||(()=>0);let Z,memo=null,body=null,seen=-9,stale=false;                  // body: what the engine says about the year; memo: with the books of the companies
   // ---------- the state: plain values and typed arrays, so that it can be saved
   function fresh(){
     const homes=o.homes||[8,11,4,0],level=o.level??1;let s=o.S||E.start(0);
-    Z={v:1,seed:o.seed||1,rnd:((o.seed||1)*48271+11)%2147483647||1,level,from:s.t,y:0,id:0,S:s,base:null,run:[],lead:new Array(A).fill(-1),has:new Array(A).fill(-1),dist:ALL.map(()=>[0,0,0]),made:CO.map(()=>new Array(A).fill(0)),marks:{},mom:{i:0,open:[],got:[]},F:0,law:{grid:0,pool:0,atom:0,tax:0,coal:0,green:0},deal:null,wait:null,lines:{},
+    Z={v:1,seed:o.seed||1,rnd:((o.seed||1)*48271+11)%2147483647||1,level,from:s.t,y:0,id:0,S:s,base:null,run:[],lead:new Array(A).fill(-1),has:new Array(A).fill(-1),dist:ALL.map(()=>[0,0,0]),made:CO.map(()=>new Array(A).fill(0)),marks:{},mom:{i:0,open:[],got:[]},chem:CHEM(0),lim:RULE.limit[level],F:0,law:{grid:0,pool:0,atom:0,tax:0,coal:0,green:0},deal:null,wait:null,lines:{},
       own:CO.map(()=>new Float32Array(NK*A*N)),share:CO.map(()=>new Float64Array(A)),mods:[],year:0,books:null,peakdeg:0,over:0,
       co:CO.map(c=>({c,who:WHO[c],home:homes[c],money:0,trust:50,price:0,on:new Array(A).fill(0),crews:[],orders:[],lib:{i:-1,p:0},knows:[],mem:new Array(A).fill(0),woo:[],plan:[],deal:null,points:0,crowns:[],stat:{built:0,earned:0},acc:null}))};
     if(s.last)Z.F=(s.last.ask-s.last.cost.build)/s.last.purse*E.LAW;else Z.F=E.BILL[0];
@@ -48,7 +50,7 @@ export function createFour(o={}){
   const flag=()=>{memo=body=null},soft=()=>{memo=null;stale=true};                       // soft: something was finished; the engine counts again when a third of a year has passed since the last time
   // ---------- the plan of these ten years: what towns without a leader do as in reality, and what the crews have made
   function open(){
-    const s=Z.S,b=E.plan(s);b.at=E.times();b.paid=1;Z.run=[];
+    const s=Z.S,b=E.plan(s);b.at=E.times();b.paid=1;b.works=1;Z.run=[];
     if(ALL.some(a=>Z.lead[a]<0)){const R=H.history(s);for(const a of ALL)if(Z.lead[a]<0){for(const k of["h","w","r","i","f","d"])b[k][a]=R[k][a];for(let k=0;k<NK;k++)b.n[k*A+a]=Math.max(0,R.n[k*A+a])}}
     if(Z.law.coal&&start()>=Z.law.coal)for(const a of ALL){b.n[K.coal*A+a]=0;for(let j=0;j<N;j++){const q=(K.coal*A+a)*N+j;if(s.built[q]){s.built[q]=0;for(const c of CO)Z.own[c][q]=0}}}
     if(Z.law.atom!==1)for(const a of ALL)b.n[K.nuclear*A+a]=0;
@@ -78,9 +80,11 @@ export function createFour(o={}){
   const fin=(c,k,a)=>{let x=0;for(const r of Z.run)if(r.job.c===c&&r.job.state==="done"&&r.job.p.k==="n"&&r.job.p.v===k&&r.job.a===a)x+=r.job.gw;return x};
   function books(n,R,grids,clock){
     const t=T(),{C,F}=stock(n),st=stoves(n,R),tax=Z.law.tax,tot=k=>CO.reduce((c,x)=>c+sum(C[x].subarray(k*A,k*A+A)),0)+sum(C[4].subarray(k*A,k*A+A)),effAll=KINDS.map((_,k)=>{const g=tot(k);return g>0?sum(F.map(f=>f[k]))/g:0});
+    // molecules: what fertiliser and fuel of this year are worth, and with it what electrolysers can pay for power that is left over
+    const need0=CH.needs(R),mole=CH.sales({am:R.fuel.ammonia,fu:R.fuel.efuel,...need0,nA:R.plasma.nUsed||0},Z.law,t,Y()),ezs=sum(R.grid.map(x=>x.ez||0));mole.burn=sum(grids.map(g=>g.B.h||0))*RULE.mole.burn*M.gasCost(t,tax);const hy=RULE.mole.pay*CH.worthOf(mole,ezs),hz=RULE.mole.pay*CH.nextOf(mole,t);
     const cost0=M.runs(K[M.STD(t)],t,at(G.plant[M.STD(t)].eff,t),tax)+M.fixed(M.STD(t),t)/5,pi=new Float64Array(A).fill(cost0),gridOf=new Int8Array(A).fill(-1),P=[];
-    grids.forEach((g,i)=>{let f=0,ab=0;const nd=(g.q.base+g.q.warm+g.q.flat)*8.76;for(const a of g.L){gridOf[a]=i;for(let k=0;k<NK;k++)for(let c=0;c<5;c++)if(C[c][k*A+a]){if(k===K.abroad)ab+=C[c][k*A+a];else f+=C[c][k*A+a]*M.firm(k,a,t)}}const fa=ab>0?Math.min(.5,1.3*G.abroad.buy[t]*nd/8.76/ab):.5,h2=sum(g.L.map(a=>C.reduce((c,x)=>c+x[K.h2st*A+a],0))),fh=g.B.eh>1e-9?.9*Math.min(1,g.B.h/g.B.eh):g.B.made>0?.9:0;f+=ab*fa+h2*(fh-.9);const x=M.prices(g,t,effAll,tax,f);x.firm=f;x.fa=fa;x.ab=ab;x.fh=fh;x.L=g.L;P.push(x);for(const a of g.L)pi[a]=x.mean+x.cap*1.1*x.peak/Math.max(1e-9,x.need)});
-    for(const g of P){g.coming=0;g.next=new Float64Array(NK)}for(const x of Z.run)if(x.job.state==="work"&&x.job.p.k==="n"){const j=x.job,g=P[gridOf[j.a]];if(g){g.next[j.p.v]+=j.gw;g.coming+=j.gw*(j.p.v===K.abroad?0:M.firm(j.p.v,j.a,t))}}
+    grids.forEach((g,i)=>{let f=0,ab=0;const nd=(g.q.base+g.q.warm+g.q.flat)*8.76;for(const a of g.L){gridOf[a]=i;for(let k=0;k<NK;k++)for(let c=0;c<5;c++)if(C[c][k*A+a]){if(k===K.abroad)ab+=C[c][k*A+a];else f+=C[c][k*A+a]*M.firm(k,a,t)}}const fa=ab>0?Math.min(.5,1.3*G.abroad.buy[t]*nd/8.76/ab):.5,h2=sum(g.L.map(a=>C.reduce((c,x)=>c+x[K.h2st*A+a],0))),fh=g.B.eh>1e-9?.9*Math.min(1,g.B.h/g.B.eh):g.B.made>0?.9:0;f+=ab*fa+h2*(fh-.9);const x=M.prices(g,t,effAll,tax,f,hy);x.hz=g.q.elz>0?Math.max(hy,hz):hz*.5;x.firm=f;x.fa=fa;x.ab=ab;x.fh=fh;x.used=Math.min(g.B.made||0,sum(g.L.map(a=>C.reduce((c,y)=>c+y[K.ammonia*A+a]*G.plant.ammonia.h2+y[K.efuel*A+a]*G.plant.efuel.h2,0)))*8.76);x.L=g.L;P.push(x);for(const a of g.L)pi[a]=x.mean+x.cap*1.1*x.peak/Math.max(1e-9,x.need)});
+    for(const g of P){g.coming=0;g.next=new Float64Array(NK)}for(const x of Z.run)if(x.job.state==="work"&&x.job.p.k==="n"){const j=x.job,g=P[gridOf[j.a]];if(g){g.next[j.p.v]+=j.gw;g.coming+=j.gw*(j.p.v===K.abroad?0:M.firm(j.p.v,j.a,t))}}const soon={};for(const x of Z.run)if(x.job.state==="work"&&x.job.p.k==="n"){const j=x.job;(soon[j.p.v]=soon[j.p.v]||[0,0,0,0,0])[j.c]+=j.gw}
     // what the towns pay
     const W=ALL.map(a=>ways(n,R,a,pi[a],st)),town=ALL.map(a=>{const q=R.area[a].need,w=W[a],h=w.h[n.h[a]],k=w.w[n.w[a]],r=w.r[n.r[a]],light=q.light/(1-G.grid.lost),miss=n.w[a]===0?Math.max(0,q.work-q.mill):0,walk=n.r[a]===0?q.travel:0;
       return{a,el:h.el+k.el+r.el+light,eur:[h.eur,k.eur,r.eur],need:[q.heat,q.boil+q.work,q.travel],lack:[0,miss,walk],co2:h.co2+k.co2+r.co2,light:light*(pi[a]),inc:R.area[a].people*E.income(clock[a]),r:R.area[a],people:R.area[a].people}});
@@ -89,7 +93,7 @@ export function createFour(o={}){
     const incAll=sum(town.map(x=>x.inc)),F1=(R.ask-R.cost.build-(R.cost.grow||0))/10/incAll,fee=town.map(x=>RULE.fee*Z.F*x.inc+RULE.watt*x.el*pi[x.a]);
     // mills: their work is paid as much as a new windmill or, when it is cheaper, a steam engine would cost
     const mill=Math.min(M.fixed("windmill",t)/(at(G.plant.windmill.flh,t)/1000),G.price.coal[t]/G.dev.steam.eff[t]+at(G.dev.steam.cap,t)*(1/25+.02)/3);
-    const acc=CO.map(()=>({fee:0,save:0,power:0,firm:0,mills:0,heat:0,goods:0,toll:0,keep:0,fuel:0,hire:0,office:0,interest:0,tax:0,owners:0,co2:0,need:0,sure:0,out:0,homes:0}));
+    const acc=CO.map(()=>({fee:0,save:0,power:0,firm:0,mills:0,heat:0,goods:0,toll:0,keep:0,fuel:0,feed:0,licence:0,hire:0,office:0,interest:0,tax:0,owners:0,co2:0,need:0,sure:0,out:0,homes:0}));
     for(const a of ALL){const l=Z.lead[a];if(l>=0)acc[l].save+=RULE.part*Math.max(-RULE.floor*fee[a],town[a].saves);for(const c of CO){if(Z.share[c][a]>0)acc[c].fee+=Z.share[c][a]*fee[a]*(1+RULE.step*Z.co[c].price);if(Z.co[c].on[a]&&!helped(c))acc[c].office-=RULE.office*fee[a]}
       const m=town[a].r.need.mill;if(m>0){let all=0;const g=CO.map(c=>C[c][K.watermill*A+a]*G.plant.watermill.flh+C[c][K.windmill*A+a]*G.plant.windmill.flh);all=sum(g)+C[4][K.watermill*A+a]*G.plant.watermill.flh+C[4][K.windmill*A+a]*G.plant.windmill.flh;if(all>0)for(const c of CO)acc[c].mills+=m*g[c]/all*mill}}
     // the stations of each grid
@@ -97,28 +101,33 @@ export function createFour(o={}){
     P.forEach(g=>{const need=CO.map(c=>sum(g.L.map(a=>Z.share[c][a]*town[a].el))),sure=new Float64Array(5);
       for(let k=0;k<NK;k++){const n1=NAME[KINDS[k]];if(!n1)continue;const w=(c,a)=>C[c][k*A+a]*(k===K.wind||k===K.sea?M.site(k,a):1);let all=0;for(let c=0;c<5;c++)for(const a of g.L)all+=w(c,a);if(!(all>0))continue;const e=g.e[n1]||0,p=g.at(n1);
         for(let c=0;c<5;c++){let mine=0,f=0;for(const a of g.L){mine+=w(c,a);f+=C[c][k*A+a]*(k===K.abroad?g.fa:k===K.h2st?g.fh:M.firm(k,a,t))}if(!mine)continue;sure[c]+=f;if(c===4)continue;const x=acc[c],q=e*mine/all;
-          if(k===K.abroad){x.power+=(q*p-g.imp*q)+((g.e.exp||0)*mine/all*g.exp*.6)}else{x.power+=q*p;x.out+=q;const ef=F[c][k]>0?F[c][k]/Math.max(1e-12,sum(C[c].subarray(k*A,k*A+A))):1;x.fuel-=q*M.runs(k,t,ef,tax)*(has(Z.co[c],"fuel")&&M.fuelOf(k)?DEAL.fuel:1);const fu=M.fuelOf(k);if(fu)x.co2+=q/ef*(G.co2[fu]||0)}
+          if(k===K.abroad){x.power+=(q*p-g.imp*q)+((g.e.exp||0)*mine/all*g.exp*.6)}else{x.power+=q*p*(k===K.h2st?recipe(k,c):1);x.out+=q;const ef=F[c][k]>0?F[c][k]/Math.max(1e-12,sum(C[c].subarray(k*A,k*A+A))):1;x.fuel-=q*(k===K.h2st?RULE.mole.burn*g.cost.h2:M.runs(k,t,ef,tax)*(has(Z.co[c],"fuel")&&M.fuelOf(k)?DEAL.fuel:1));const fu=M.fuelOf(k);if(fu)x.co2+=q/ef*(G.co2[fu]||0)}
           x.firm+=f*g.cap}}
       const hard=g.need>0?1.1*g.peak/g.need:0,want=need.map(x=>x*hard),short=want.map((x,c)=>Math.max(0,x-sure[c])),more=want.map((x,c)=>Math.max(0,sure[c]-x)),sh=sum(short),sp=sum(more),v=Math.min(sh,sp),pr=M.fixed(M.STD(t),t)*RULE.hire*(Z.law.pool?.5:1);
       if(v>0)for(const c of CO)acc[c].hire+=(more[c]/sp-short[c]/sh)*v*pr;
       const miss=Math.max(0,g.L.length?R.grid.find(x=>x.L[0]===g.L[0])?.miss||0:0),part=g.need>0&&g.firm>1e-9?miss/g.need:0,used=clamp((Y()-1890)/30,0,1);g.dark=CO.map(c=>need[c]>1e-12&&part>1e-4?Math.min(1,part*(sh>0&&!Z.law.pool?.25+.75*(short[c]/sh)*sum(need)/need[c]:1))*(has(Z.co[c],"guard")?DEAL.guard:1)*used:0);g.missing=part;
       for(const c of CO){acc[c].need+=want[c];acc[c].sure+=sure[c]}g.wants=want;g.sures=sure});
     // goods and heat
-    const fuel=R.fuel.efuel+R.fuel.ammonia,val=(OIL(t)+tax*G.co2.oil+Z.law.green)*fuel,h2=[K.electro,K.soec,K.split],mk=[K.efuel,K.ammonia],shareOf=(L,c)=>{let m=0,a0=0;for(const k of L){m+=sum(C[c].subarray(k*A,k*A+A));a0+=tot(k)}return a0>0?m/a0:0};
-    if(fuel>0)for(const c of CO){acc[c].goods+=val*(.45*shareOf(h2,c)+.55*shareOf(mk,c))}
-    const stored=-(R.co2.stored||0),gasP=G.price.gas[t]+tax*G.co2.gas,arcs=tot(K.arc);
-    for(const c of CO){const x=acc[c];x.goods+=R.fuel.bio*gasP*shareOf([K.biogas],c);if(stored>0)x.goods+=stored*Math.max(tax,0)*shareOf([K.capture,K.dac],c);if(arcs>0)x.goods+=(R.plasma.nUsed||0)*17/14*2.4/.0571/3.6*G.price.gas[t]/1000*shareOf([K.arc],c)}
+    const shareOf=(L,c)=>{let m=0,a0=0;for(const k of L){m+=sum(C[c].subarray(k*A,k*A+A));a0+=tot(k)}return a0>0?m/a0:0},ALLOF=C.map(x=>{const o=new Float64Array(NK);for(let k=0;k<NK;k++){let s=0;for(let i=k*A;i<k*A+A;i++)s+=x[i];o[k]=s}return o}),hasC=(k,c)=>ALLOF[c][k],co2=CH.carbon((k,c,a)=>C[c][k*A+a],R,t),got=CH.divide(mole,hasC,co2,t,recipe);
+    for(const c of CO){const g=got[c];acc[c].goods+=g.h2+g.works+g.co2+g.arc}
+    // the power for it: electrolysers pay for what they take, works that run day and night pay the price of their town
+    for(const g of P){const at1=(c,k)=>sum(g.L.map(a=>C[c][k*A+a])),e=g.raw.B.ez||0;if(e>0){const w=[0,1,2,3,4].map(c=>sum(CH.HY.map(k=>at1(c,k)))),all=sum(w);if(all>0)for(const c of CO)acc[c].feed-=e*w[c]/all*g.ezp}for(const k of CH.STEADY)for(const c of CO){const x=at1(c,k);if(x)acc[c].feed-=x*CH.steady(k,t)*8.76*g.mean}}
+    const stored=-(R.co2.stored||0),gasP=G.price.gas[t]+tax*G.co2.gas;
+    for(const c of CO){const x=acc[c];x.goods+=R.fuel.bio*gasP*shareOf([K.biogas],c);if(stored>0)x.goods+=stored*Math.max(tax,0)*shareOf([K.capture,K.dac],c)}
     for(const g of P)for(const a of g.L){if(n.h[a]<5||!town[a].r.waste)continue;const d=town[a].r.need.useful/(1-(G.areas[a].city?G.net.city:G.net.area).loss)*town[a].r.waste,f=n.h[a]===6?G.price.wood[t]/G.dev.nstraw.eff:n.h[a]===7?gasP/G.dev.ngas.eff:G.price.coal[t]/G.dev.solid.eff;let all=0;const mine=CO.map(()=>0);
       for(const n1 in HEAT){const k=K[n1];for(let c=0;c<5;c++){const y=C[c][k*A+a]*HEAT[n1](t);all+=y;if(c<4)mine[c]+=y}}for(const k of[K.solheat,K.geo,K.nuclear])for(let c=0;c<5;c++){const y=C[c][k*A+a]*2;all+=y;if(c<4)mine[c]+=y}if(all>0)for(const c of CO)acc[c].heat+=.5*d*f*mine[c]/all}
     // upkeep, cables, interest, tax
     for(const c of CO){const x=acc[c],p=Z.co[c];for(let k=0;k<NK;k++)for(const a of ALL){const g=C[c][k*A+a];if(g)x.keep-=E.upkeep(k,t,g,a,Z.S)}
       for(const l of Object.keys(Z.lines))if(Z.lines[l]===c)x.toll+=(Z.law.grid?RULE.toll*.3:RULE.toll)*wire(+l,town);if(has(p,"trade")){x.power*=DEAL.trade;x.firm*=DEAL.trade}
-      x.gross=x.fee+x.save+x.power+x.firm+x.mills+x.heat+x.goods+x.toll;x.size=Math.max(x.fee+Math.max(0,x.power+x.firm+x.mills+x.heat+x.goods+x.fuel),.02*sum(fee));
-      if(p.money<0&&!has(p,"loan"))x.interest=p.money*(RULE.rate+RULE.deep*clamp(-p.money/(RULE.debt*(p.size||x.size)),0,1));let gain=x.gross+x.keep+x.fuel+x.hire+x.office+x.interest;x.tax=-RULE.tax*Math.max(0,gain-RULE.taxfree*x.size);x.gain=gain+x.tax;const pop=sum(town.map(y=>y.people));x.homes=sum(ALL.map(a=>Z.share[c][a]*town[a].people))/pop}
+      x.gross=x.fee+x.save+x.power+x.firm+x.mills+x.heat+x.goods+x.toll;x.size=Math.max(x.fee+Math.max(0,x.power+x.firm+x.mills+x.heat+x.goods+x.fuel+x.feed),.02*sum(fee));
+      for(const s of Z.chem.pat)if(s.till>Y()){if(s.c===c)for(const d of CO){if(d!==c)x.licence+=RULE.race.sell[1]*(Z.co[d].size||0)}else x.licence-=RULE.race.sell[1]*(p.size||0)}
+      if(p.money<0&&!has(p,"loan"))x.interest=p.money*(RULE.rate+RULE.deep*clamp(-p.money/(RULE.debt*(p.size||x.size)),0,1));let gain=x.gross+x.keep+x.fuel+x.feed+x.licence+x.hire+x.office+x.interest;x.tax=-RULE.tax*Math.max(0,gain-RULE.taxfree*x.size);x.gain=gain+x.tax;const pop=sum(town.map(y=>y.people));x.homes=sum(ALL.map(a=>Z.share[c][a]*town[a].people))/pop}
     const inten=sum(P.map(g=>["coal","oil","gas"].reduce((c,f)=>c+(g.e[f]||0)/(effAll[K[f==="coal"?"coal":f+"st"]]||1)*G.co2[f],0)))/Math.max(1e-9,sum(P.map(g=>g.need)));
     for(const c of CO){const x=acc[c],el=sum(ALL.map(a=>Z.share[c][a]*town[a].el)),pop=x.homes*sum(town.map(y=>y.people));x.air=pop>0?(sum(ALL.map(a=>Z.share[c][a]*town[a].co2))+x.co2+Math.max(0,el-x.out)*inten)/pop:0;x.bill=pop>0?sum(ALL.map(a=>Z.share[c][a]*(town[a].pays+town[a].light)))/Math.max(1e-9,sum(ALL.map(a=>Z.share[c][a]*town[a].inc))):0}
-    return{n,R,C,F,P,W,town,clock,pi,gridOf,ref,F1,fee,acc,st,eff:effAll,mill,cost0};
+    return{n,R,C,F,P,W,town,clock,pi,gridOf,ref,F1,fee,acc,st,eff:effAll,mill,cost0,mole:{...mole,...need0,nA:R.plasma.nUsed||0,ez:ezs,hy,co2,got,soon,has:hasC,recipe}};
   }
+  // how good the recipe of a company is for a kind of works
+  const recipe=(k,c)=>{const id=CH.RECIPE[KINDS[k]],z=Z.chem;if(!id||!z.log[id]||c>3)return 1;const R=RULE.race.recipe;return R[0]+R[1]*Math.max(z.best[c][id]||0,...z.pat.filter(p=>p.id===id&&p.till>Y()).map(p=>z.best[p.c][id]||0))/100};
   // what a cable costs in a year (engine.js), and what it costs to lay
   const wires=(l,town)=>{const[x,y,km,wet]=G.links[l],g=G.grid,gw=Math.max(.002,Math.min(town[x].el,town[y].el)/8.76*1.5);return[gw,g.over*(km-wet)/1000,wet?g.sea*wet/1000+g.conv:0]},wire=(l,town)=>{const[gw,a,b]=wires(l,town);return gw*(a*.04+b*.05)};
   // ---------- a year is over: the books, the homes, the trust
@@ -129,7 +138,7 @@ export function createFour(o={}){
     const dark=CO.map(()=>new Float64Array(A));for(const g of B.P)for(const a of g.L)for(const c of CO)dark[c][a]=g.dark[c];
     move(B,dark);for(const p of Z.co){const x=p.acc;let d=0,n=0;for(const a of ALL){const w=Z.share[p.c][a]*B.town[a].el;d+=w*dark[p.c][a];n+=w}x.dark=n>0?d/n:0;p.age=p.age||{dark:0,bill:0,air:0,n:0,pay:0};p.age.dark+=x.dark;p.age.air+=x.air;p.age.bill+=x.bill+(1+RULE.step*p.price)*RULE.fee*Z.F;p.age.n++;
       p.trust=clamp(p.trust+(x.dark<.003?.3:-25*x.dark)-.3*p.price+(50-p.trust)*.02,0,100)}
-    const deg=Z.S.deg+(B.n.deg-Z.S.deg)*Z.y/10;Z.deg=deg;flag();if(!Z.over&&deg>=RULE.limit[Z.level]){Z.over=y;on("hot",{y})}
+    const deg=Z.S.deg+(B.n.deg-Z.S.deg)*Z.y/10;Z.deg=deg;flag();if(!Z.over&&deg>=Z.lim){Z.over=y;on("hot",{y})}
     for(const[k,c]of C.marks(api,B))on("mark",{k,c});
     on("year",{y});
   }
@@ -238,6 +247,24 @@ export function createFour(o={}){
     const z=Z.mom,x=z.open.find(x=>x.k===k),p=Z.co[c],R=RULE.moment;if(!x||!p.on[x.a])return false;z.open.splice(z.open.indexOf(x),1);z.got.push([k,c]);p.trust=Math.min(100,p.trust+R.trust);
     if(way==="learn")lift(c,R.learn);else if(way==="money")p.money+=R.money*(p.size||p.money*.3);else p.woo.push([x.a,Y()+R.hearts[0],R.hearts[1]]);on("visit",{k,c,way,a:x.a});return true;
   }
+  // ---------- the contests for a reaction: the clock stops until the player has made the trials, or has sent the chemists. Without contest.js there are none
+  const SKILL=()=>o.skill||[o.auto?Z.level:0,Z.level,Z.level,Z.level];
+  function contests(T0){const z=Z.chem;if(!CT||z.open||z.i>=CT.YEARS.length||CT.YEARS[z.i]+.5>T0)return;const y=CT.YEARS[z.i++];if(y<T0-2)return;z.open={id:CT.IDS[y],y,m:null};flag();on("contest",{id:z.open.id});if(o.auto)settle(CT.finish(api,CT.begin(api,z.open.id,SKILL()),SKILL()))}
+  // m: a contest of race.js in which all trials are made. easy: the player sent the chemists
+  function settle(m,easy=false){
+    const z=Z.chem,R=RULE.race;if(!z.open||z.open.done)return null;const id=z.open.id,x=CT.result(m),two=[x.win,x.tie].filter(c=>c>=0);x.burst=m.trials.map(l=>l.filter(t=>t.burst).length);
+    for(const p of Z.co){const c=p.c,s=x.score[c];z.best[c][id]=Math.max(z.best[c][id]||0,Math.round(s*10)/10);lift(c,R.learn*s/100);p.money-=x.burst[c]*R.burst[0]*(p.size||0);p.trust=Math.max(0,p.trust-x.burst[c]*R.burst[1])}
+    for(const c of two){Z.co[c].points+=R.point;(Z.co[c].won=Z.co[c].won||[]).push([z.open.y,id])}
+    if(!o.auto){if(m.bet&&m.bet.me&&m.bet.me===m.bet.right)lift(0,R.bet);const f=m.trials[0][0];z.hint=clamp(z.hint+(x.score[0]<60||easy?1:0)-(f&&!f.burst&&f.score>75&&!easy?1:0),-3,3)}
+    z.log[id]={y:z.open.y,at:m.at,start:m.start,trials:m.trials.map(l=>l.map(t=>[t.i,t.j,t.score,t.burst,t.round])),win:x.win,tie:x.tie,score:x.score.map(s=>Math.round(s*10)/10),bet:m.bet};z.won[id]={c:two,way:{}};z.open.done=1;z.open.ask=two.includes(0)&&!o.auto;flag();on("result",{id,x});
+    for(const c of two)if(c||o.auto)prize(c,CT.wish(api,c));if(!z.open.ask)z.open=null;return x;
+  }
+  // the winner decides what happens with the recipe
+  function prize(c,way){
+    const z=Z.chem,R=RULE.race,q=z.open;if(!q||!q.done||!CT.WAYS.includes(way)||!z.won[q.id].c.includes(c)||z.won[q.id].way[c])return false;const p=Z.co[c],id=q.id;z.won[id].way[c]=way;
+    if(way==="keep")lift(c,R.keep);else if(way==="sell")z.pat.push({id,c,till:Y()+R.sell[0]});else{for(const b of z.best)b[id]=Math.max(b[id]||0,z.best[c][id]||0);p.trust=Math.min(100,p.trust+R.share[0]);for(const a of ALL)if(p.on[a])p.woo.push([a,Y()+R.share[1],R.share[2]])}
+    if(c===0&&!o.auto)z.open=null;flag();on("prize",{id,c,way});return true;
+  }
   // ---------- ten years are over
   function turn(){
     const t=T(),cr=AGES.includes(start()+10)?C.crowns(api):null;                           // the end of an age: the council looks at the last year of it
@@ -260,15 +287,16 @@ export function createFour(o={}){
   function pick(k){const w=Z.wait;if(!w||!w.voted||C.next(Z)!==0||!C.take(Z,0,k))return false;on("deal",{c:0,k});deal();return true}
   // ---------- the clock: d years go by
   function tick(d){
-    while(d>1e-9&&T()<N&&!Z.wait){
-      const e=Math.min(d,.05,10-Z.y,Math.floor(Z.y+1e-9)+1-Z.y);d-=e;Z.y+=e;const T0=Y();moments(T0);
+    while(d>1e-9&&T()<N&&!Z.wait&&!Z.chem.open){
+      const e=Math.min(d,.05,10-Z.y,Math.floor(Z.y+1e-9)+1-Z.y);d-=e;Z.y+=e;const T0=Y();moments(T0);contests(T0);
       for(const p of Z.co){if(p.lib.i>=0){p.lib.p+=e/learn(p.c);if(p.lib.p>=1)learnt(p)}let more=false;for(const w of p.crews){if(w.state==="go"&&T0>=w.t1-1e-9)begin(w);else if(w.state==="work"&&T0>=w.t1-1e-9){if(w.job.booked){const j=w.job;w.job=null;w.state="idle";j.state="done";on("done",{j,w});j.o.done++;tidy(p)}else finish(w);more=true}}if(more||p.orders.length&&p.crews.some(w=>w.state==="idle"))send(p.c)}
-      if(Math.abs(Z.y-Math.round(Z.y))<1e-9){Z.y=Math.round(Z.y);annual();if(o.minds)for(const c of CO)if(c||o.auto)o.minds(api,c)}
+      if(Math.abs(Z.y-Math.round(Z.y))<1e-9){Z.y=Math.round(Z.y);annual();if(o.minds)for(const c of CO)o.minds(api,c)}
       if(Z.y>=10-1e-9)turn();
     }
   }
-  if(o.save){Z=thaw(o.save);if(!Z.mom){Z.mom={i:ROW.findIndex(k=>MOMENTS[k].y>=Y()),open:[],got:[]};if(Z.mom.i<0)Z.mom.i=ROW.length}flag()}else fresh();
-  const api={tick,save:()=>freeze(Z),hire,hirePrice,extra:c=>extra(Z.co[c]),vote:ballot,pick,get wait(){return Z.wait},crewsOf,may,order,drop,study,choices,learn,lift,visit,likes,free,leads,count,credit,helped,now,know:c=>know(Z.co[c]),sizeOf,room,intro,took,wires,send,rnd,cancel:(c,id)=>{const od=Z.co[c].orders.find(x=>x.id===id);if(od)for(const j of od.jobs.slice())drop(j)},
+  if(o.save){Z=thaw(o.save);if(!Z.mom){Z.mom={i:ROW.findIndex(k=>MOMENTS[k].y>=Y()),open:[],got:[]};if(Z.mom.i<0)Z.mom.i=ROW.length}if(!Z.chem){const n=CT?CT.YEARS.findIndex(y=>y+.5>=Y()):0;Z.chem=CHEM(n<0?99:n)}if(!Z.lim)Z.lim=[3,2.9,2.8][Z.level];flag()}else fresh();      // a game of the first edition of these rules keeps its limit
+  // save(): the running game counts its year again too, so that both go on alike
+  const api={tick,save(){flag();return freeze(Z)},hire,hirePrice,extra:c=>extra(Z.co[c]),vote:ballot,pick,get wait(){return Z.wait},crewsOf,may,order,drop,study,choices,learn,lift,visit,settle,prize,skill:SKILL,likes,free,leads,count,credit,helped,now,know:c=>know(Z.co[c]),sizeOf,room,intro,took,wires,send,rnd,cancel:(c,id)=>{const od=Z.co[c].orders.find(x=>x.id===id);if(od)for(const j of od.jobs.slice())drop(j)},
     get Z(){return Z},get S(){return Z.S},get year(){return Y()},get t(){return T()},get co(){return Z.co},get lead(){return Z.lead},get share(){return Z.share},get deg(){return Z.deg||Z.S.deg},people,near,flag,price:(c,v)=>{Z.co[c].price=clamp(v,-RULE.steps,RULE.steps)}};
   return api;
 }

@@ -5,8 +5,9 @@ import {G} from "../data.js";
 import {RULE} from "../../../../../assets/js/game/four/rules.js";
 import {ways} from "./ways.js";
 import * as M from "./market.js";
-import {options,worth,STYLE} from "./minds.js";
-const {A,KINDS}=E,{K,clamp,sum}=M,ALL=[...Array(A).keys()],FARM=[[0,0],[2.1,800],[1,170],[1.6,165],[3.1,700]];
+import * as CH from "./chem.js";
+import {options,worth,make,catches,STYLE} from "./minds.js";
+const {A,KINDS}=E,{K,clamp,sum}=M,ALL=[...Array(A).keys()],MADE=[...CH.HY,K.ammonia,K.efuel,K.biogas,K.capture,K.dac],FARM=[[0,0],[2.1,800],[1,170],[1.6,165],[3.1,700]];
 export const keyOf=p=>p.k+(p.v??"")+(p.i===undefined?"":"."+p.i);
 let last=null;
 // every option of a company now, with its worth; counted again when a year has passed or something has changed
@@ -29,7 +30,9 @@ export function ideas(L,n=4,c=0,only=-1){
 export function weigh(L,p,a,c=0){
   const B=L.now(),m=L.may(c,p,a),q=L.co[c],x=B.acc[c],o=[],t=L.t,n=L.co.filter(z=>z.on[a]).length;
   if(p.k==="n"){const k=p.v,gw=m.gw||L.sizeOf(k,a);if(M.FIRM[k]||k<2){const w=worth(L,c,k,a,gw,B);if(w.gain!==undefined)o.push(["gain",w.gain]);if(w.firm&&x.need>1e-9)o.push(["cover",x.sure/x.need,(x.sure+w.firm)/x.need]);if(w.co2&&Math.abs(w.co2)>5e-4)o.push(["co2",w.co2])}
-    else if(KINDS[k]==="forest")o.push(["co2",-gw*5.4e-4]);else if(KINDS[k]==="wet")o.push(["co2",-gw*.0027]);else if(KINDS[k]==="biogas")o.push(["co2",-gw*8.76*G.co2.gas]);else if(KINDS[k]==="capture")o.push(["co2",-Math.min(gw*8.76e-3,.9*B.R.area[a].stack)])}
+    else if(MADE.includes(k)){const w=make(L,c,k,a,gw,B),less=KINDS[k]==="biogas"?gw*8.76*G.co2.gas:KINDS[k]==="capture"||KINDS[k]==="dac"?catches(L,k,a,gw,B):-(w.co2||0);
+      if(w.later>w.first+.25*Math.abs(w.first)+.3)o.push(["later",w.first,w.later]);else o.push(["gain",w.first??w.gain]);if(w.lack)o.push(["lack",w.lack]);if(less>5e-4)o.push(["co2",-less])}
+    else if(KINDS[k]==="forest")o.push(["co2",-gw*5.4e-4]);else if(KINDS[k]==="wet")o.push(["co2",-gw*.0027])}
   else if(p.k==="join"){o.push(["free",L.free(a)],["others",n],["rent",-RULE.office*B.fee[a]*(L.helped(c)?0:1)])}
   else if(p.k==="woo"||p.k==="dist"){const l=L.lead[a],mine=L.share[c][a];o.push(["share",mine]);if(l!==c&&l>=0)o.push(["leader",L.share[l][a],l]);if(L.free(a)>.05)o.push(["free",L.free(a)])}
   else if(p.k==="link"){const[u,v]=G.links[p.i],g=B.P[B.gridOf[u]],h=B.P[B.gridOf[v]],[gw,s1,s2]=L.wires(p.i,B.town);o.push(["toll",RULE.toll*gw*(s1*.04+s2*.05)*(L.Z.law.grid?.3:1)]);if(g&&h)o.push(["prices",g.mean,h.mean,u,v])}
@@ -41,4 +44,10 @@ export function weigh(L,p,a,c=0){
 }
 // what the people of a town miss most
 export function lacks(L,a,B=L.now()){const r=B.town[a].r;return r.asked>r.from+.01&&r.to<r.asked-.05?r.stop:""}
-/* made by a program from /assets/js/game/four/advice.js, sha256 5a1645f016c4117a */
+// what the country makes of the power that nobody else needs, what is missing for more, and what a company gets of it. TWh a year, million tonnes of carbon dioxide, thousand tonnes of nitrogen, euros for a tonne of nitrogen and a MWh of fuel
+export function molecules(L,B=L.now(),c=0){
+  const p=G.plant,m=B.mole,S=B.P.map(g=>g.raw.B),made=sum(S.map(b=>b.made||0)),cur=sum(S.map(b=>b.cur||0)),{ammonia:am,efuel:fu}=B.R.fuel,used=am*p.ammonia.h2+fu*p.efuel.h2+sum(S.map(b=>b.h||0)),cap=k=>8.76*sum([0,1,2,3,4].map(d=>m.has(k,d))),ca=cap(K.ammonia),ce=cap(K.efuel),el=sum(CH.HY.map(cap)),co2=sum(m.co2);
+  const lack=el+ca+ce<1e-6?cur>.2?"start":"":ca*p.ammonia.h2+ce*p.efuel.h2>made*1.03+.01&&used>.9*made?"h2":ce>fu*1.05+.01&&co2<fu*p.efuel.co2*1.05+.001?"co2":made>used*1.1+.02?"works":cur>.5?"more":"";
+  return{cur,made,am,fu,co2:Math.min(co2,fu*p.efuel.co2),nA:m.nA||0,lack,got:m.got[c],n:m.n*1000,green:m.green,oil:m.oil,any:el+ca+ce>1e-6||cur>.2||m.nA>0};
+}
+/* made by a program from /assets/js/game/four/advice.js, sha256 545a398d3995c3f1 */

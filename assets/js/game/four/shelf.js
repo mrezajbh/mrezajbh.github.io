@@ -17,6 +17,8 @@ export function lines(X,p,a){
   const {m,o}=V.weigh(X.L,p,a),s=[];
   for(const[k,v,w,u,z]of o){
     if(k==="gain")s.push([v>=0?"up":"dn","money",v>=0?`Earns about ${eur(v)} a year`:`Costs about ${eur(-v)} a year`]);
+    else if(k==="later")s.push([w>=0?"up":"dn","money",v>=0?`Earns about ${eur(v)} a year now, and up to ${eur(w)} when nothing is missing`:w>=0?`Costs about ${eur(-v)} a year now, and brings up to ${eur(w)} when nothing is missing`:`Costs about ${eur(-v)} a year now, and still ${eur(-w)} when nothing is missing`]);
+    else if(k==="lack")s.push(["dn","ptx",Y.LACKS[v]]);
     else if(k==="cover"){const f=x=>pct(Math.min(9.99,x));s.push([v<1?"up":"","bolt",`Your stations carry ${f(w)} of your homes' darkest evening, now ${f(v)}`])}
     else if(k==="co2")s.push([v>0?"dn":"up","co2",v>0?`${sig(v,2)} million tonnes more CO₂ a year`:`${sig(-v,2)} million tonnes less CO₂ a year`]);
     else if(k==="free")s.push(["","homes",`${pct(v)} of the homes here have no company yet`]);

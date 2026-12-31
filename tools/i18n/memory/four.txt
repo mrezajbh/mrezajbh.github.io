@@ -1402,10 +1402,6 @@ en: Win crowns and landmarks
 da: Vind kongekroner og vartegn
 ar: اكسب التيجان والمعالم
 
-en: At the end of each of the five ages the council gives four crowns: most homes, safest power, lowest bills, cleanest air. Fourteen landmarks belong to whoever is there first, from the railways to fuel from hydrogen.
-da: Ved slutningen af hver af de fem tidsaldre giver rådet fire kongekroner: flest husstande, sikrest strøm, laveste regninger, reneste luft. Fjorten vartegn tilhører den, der kommer først, fra jernbanerne til brændstof af brint.
-ar: في نهاية كل عصر من العصور الخمسة يمنح المجلس أربعة تيجان: أكثر المنازل، والكهرباء الأكثر أمانًا، وأقل الفواتير، وأنقى هواء. وأربعة عشر مَعلمًا تكون لمن يصل أولًا، من السكك الحديدية إلى الوقود من الهيدروجين.
-
 en: 47 moments from real history call the companies to a town. Whoever comes first learns from them, does business or wins homes.
 da: 47 øjeblikke fra den virkelige historie kalder selskaberne til en by. Den, der kommer først, lærer af dem, gør forretning eller vinder husstande.
 ar: 47 لحظة من التاريخ الحقيقي تدعو الشركات إلى بلدة. من يصل أولًا يتعلّم منها أو يعقد صفقة أو يكسب منازل.
@@ -1425,10 +1421,6 @@ ar: صور من اللعبة. الخريطة والمشاهد رسوم توضي�
 en: At normal speed the 200 years take 20 minutes of clock. You can stop the clock or make it faster at any time, and it stands still for the council and for every window. The game keeps your place in this browser.
 da: Ved normal hastighed tager de 200 år 20 minutter på uret. Du kan når som helst standse uret eller få det til at gå hurtigere, og det står stille under rådet og ved hvert vindue. Spillet husker i denne browser, hvor du er nået til.
 ar: بالسرعة العادية تستغرق السنوات الـ 200 مدة 20 دقيقة من سير الساعة. تستطيع إيقاف الساعة أو تسريعها في أي وقت، وهي تتوقف أثناء المجلس وعند كل نافذة. واللعبة تحفظ مكانك في هذا المتصفح.
-
-en: The people, their need for energy, the costs, the fuel prices, the weather and the gases come from the <1>sources</1> of this page, and the same equations count them as in the older modes. The companies, the choice of the homes, the crowns, the landmarks and the plans are rules of the game.
-da: Menneskene, deres behov for energi, omkostningerne, brændselspriserne, vejret og gasserne kommer fra <1>kilderne</1> på denne side, og de samme ligninger regner dem ud som i de ældre spil. Selskaberne, husstandenes valg, kongekronerne, vartegnene og planerne er spilleregler.
-ar: السكان وحاجتهم إلى الطاقة والتكاليف وأسعار الوقود والطقس والغازات تأتي من <1>مصادر</1> هذه الصفحة، وتحسبها المعادلات نفسها كما في الألعاب الأقدم. أما الشركات واختيار المنازل والتيجان والمعالم والخطط فهي قواعد من قواعد اللعبة.
 
 en: Win alone, lose together
 da: Vind alene, tab sammen
@@ -1502,6 +1494,318 @@ en: An experiment of the laboratory: a water wheel turns, and the engineer says 
 da: Et forsøg i laboratoriet: Et vandhjul drejer, og ingeniøren siger, hvad man kan prøve
 ar: تجربة في المختبر: عجلة ماء تدور، والمهندس يقول ما الذي يمكن تجربته
 
-en: In 600 test games the computer led all four companies. The four characters won 18% to 27% of them, and 9% ended too warm. A careful computer player won 57% of 100 games against calm rivals, 33% against steady ones and 15% against strong ones, a careless one 1%, 0% and 0%.
-da: I 600 testspil ledede computeren alle fire selskaber. De fire figurer vandt 18% til 27% af dem, og 9% endte for varmt. En omhyggelig spiller, styret af computeren, vandt 57% af 100 spil mod rolige rivaler, 33% mod solide og 15% mod stærke, en skødesløs 1%, 0% og 0%.
-ar: في 600 لعبة تجريبية قاد الحاسوب الشركات الأربع كلها. فازت الشخصيات الأربع في 18% إلى 27% منها، وانتهت 9% منها بعالم أدفأ من اللازم. وفاز لاعب حاسوبي متأنٍّ في 57% من 100 لعبة أمام منافسين هادئين، وفي 33% أمام منافسين ثابتين، وفي 15% أمام منافسين أقوياء، وفاز لاعب مهمل في 1% و0% و0%.
+en: Fuel for ships
+da: Brændstof til skibe
+ar: وقود للسفن
+
+en: Make 2 TWh of fuel and fertiliser from hydrogen in one year.
+da: Lav 2 TWh brændstof og gødning af brint på ét år.
+ar: اصنع 2 TWh من الوقود والسماد من الهيدروجين في سنة واحدة.
+
+en: A clean life
+da: Et rent liv
+ar: حياة نظيفة
+
+en: Your homes cause less than half a tonne of CO₂ for each person, after 1990.
+da: Dine husstande udleder under et halvt ton CO₂ per person, efter 1990.
+ar: تتسبب منازلك في أقل من نصف طن من CO₂ لكل شخص، بعد 1990.
+
+en: The engineer wins the patent
+da: Ingeniøren vinder patentet
+ar: المهندس يفوز ببراءة الاختراع
+
+en: The treasurer wins the patent
+da: Kassereren vinder patentet
+ar: أمينة الخزانة تفوز ببراءة الاختراع
+
+en: The forester wins the patent
+da: Skovfogeden vinder patentet
+ar: الحراجي يفوز ببراءة الاختراع
+
+en: Two companies share the patent
+da: To selskaber deler patentet
+ar: شركتان تتقاسمان براءة الاختراع
+
+en: Nobody wins the patent
+da: Ingen vinder patentet
+ar: لا أحد يفوز ببراءة الاختراع
+
+en: You keep the patent. Your library is ahead by a whole technology.
+da: Du beholder patentet. Dit bibliotek er en hel teknologi længere fremme.
+ar: تحتفظ ببراءة الاختراع. تتقدّم مكتبتك بمقدار تقنية كاملة.
+
+en: The engineer keeps the patent and learns from it.
+da: Ingeniøren beholder patentet og lærer af det.
+ar: المهندس يحتفظ ببراءة الاختراع ويتعلّم منها.
+
+en: The treasurer keeps the patent and learns from it.
+da: Kassereren beholder patentet og lærer af det.
+ar: أمينة الخزانة تحتفظ ببراءة الاختراع وتتعلّم منها.
+
+en: The forester keeps the patent and learns from it.
+da: Skovfogeden beholder patentet og lærer af det.
+ar: الحراجي يحتفظ ببراءة الاختراع ويتعلّم منها.
+
+en: You sell licences for 15 years.
+da: Du sælger licenser i 15 år.
+ar: تبيع التراخيص مدة 15 سنة.
+
+en: The engineer sells licences for 15 years. Your works may use the recipe, and you pay for it.
+da: Ingeniøren sælger licenser i 15 år. Dine anlæg må bruge opskriften, og du betaler for den.
+ar: المهندس يبيع التراخيص مدة 15 سنة. يجوز لمنشآتك أن تستخدم الوصفة، وأنت تدفع مقابلها.
+
+en: The treasurer sells licences for 15 years. Your works may use the recipe, and you pay for it.
+da: Kassereren sælger licenser i 15 år. Dine anlæg må bruge opskriften, og du betaler for den.
+ar: أمينة الخزانة تبيع التراخيص مدة 15 سنة. يجوز لمنشآتك أن تستخدم الوصفة، وأنت تدفع مقابلها.
+
+en: The forester sells licences for 15 years. Your works may use the recipe, and you pay for it.
+da: Skovfogeden sælger licenser i 15 år. Dine anlæg må bruge opskriften, og du betaler for den.
+ar: الحراجي يبيع التراخيص مدة 15 سنة. يجوز لمنشآتك أن تستخدم الوصفة، وأنت تدفع مقابلها.
+
+en: You give the patent to everybody.
+da: Du giver patentet til alle.
+ar: تمنح براءة الاختراع للجميع.
+
+en: The engineer gives the patent to everybody. Your works use the recipe too.
+da: Ingeniøren giver patentet til alle. Dine anlæg bruger også opskriften.
+ar: المهندس يمنح براءة الاختراع للجميع. ومنشآتك تستخدم الوصفة أيضًا.
+
+en: The treasurer gives the patent to everybody. Your works use the recipe too.
+da: Kassereren giver patentet til alle. Dine anlæg bruger også opskriften.
+ar: أمينة الخزانة تمنح براءة الاختراع للجميع. ومنشآتك تستخدم الوصفة أيضًا.
+
+en: The forester gives the patent to everybody. Your works use the recipe too.
+da: Skovfogeden giver patentet til alle. Dine anlæg bruger også opskriften.
+ar: الحراجي يمنح براءة الاختراع للجميع. ومنشآتك تستخدم الوصفة أيضًا.
+
+en: The winner gets 1 point and the patent, and decides: keep it, sell licences, or give it to everybody.
+da: Vinderen får 1 point og patentet og bestemmer: behold det, sælg licenser, eller giv det til alle.
+ar: يحصل الفائز على نقطة واحدة وعلى براءة الاختراع، ويقرّر: أن يحتفظ بها، أو يبيع التراخيص، أو يمنحها للجميع.
+
+en: 1 point for you, and you decide about the patent.
+da: 1 point til dig, og du bestemmer over patentet.
+ar: نقطة واحدة لك، وأنت تقرّر ما يحدث ببراءة الاختراع.
+
+en: 1 point for each of you, and each decides about the patent.
+da: 1 point til hver af jer, og hver bestemmer over patentet.
+ar: نقطة واحدة لكل منكما، وكل منكما يقرّر ما يحدث ببراءة الاختراع.
+
+en: 1 point for the winner.
+da: 1 point til vinderen.
+ar: نقطة واحدة للفائز.
+
+en: It would wait for hydrogen. Electrolysers make it.
+da: Det ville vente på brint. Elektrolysører laver den.
+ar: ستنتظر الهيدروجين. المحلّلات الكهربائية تصنعه.
+
+en: It would wait for CO₂. Biogas plants and capture bring it.
+da: Det ville vente på CO₂. Biogasanlæg og fangst leverer det.
+ar: ستنتظر CO₂. محطات الغاز الحيوي والاحتجاز توفّره.
+
+en: There is hardly any spare power for it yet.
+da: Der er næsten ingen strøm til overs til det endnu.
+ar: لا تكاد توجد كهرباء فائضة لها بعد.
+
+en: Nobody uses its hydrogen yet. Works for fertiliser or fuel are missing.
+da: Ingen bruger dets brint endnu. Der mangler anlæg til gødning eller brændstof.
+ar: لا أحد يستخدم هيدروجينها بعد. تنقص منشآت للسماد أو الوقود.
+
+en: The fields have enough fertiliser. The rest goes to ships.
+da: Markerne har gødning nok. Resten går til skibe.
+ar: لدى الحقول ما يكفي من السماد. والباقي يذهب إلى السفن.
+
+en: No works makes fuel yet, so nobody buys the CO₂.
+da: Intet anlæg laver brændstof endnu, så ingen køber CO₂.
+ar: لا توجد منشأة تصنع الوقود بعد، ولذلك لا أحد يشتري CO₂.
+
+en: The works wait for hydrogen. More electrolysers could make it.
+da: Anlæggene venter på brint. Flere elektrolysører kunne lave den.
+ar: المنشآت تنتظر الهيدروجين. يمكن لمزيد من المحلّلات الكهربائية أن يصنعه.
+
+en: The fuel works wait for CO₂. Biogas plants and capture could bring it.
+da: Brændstofanlæggene venter på CO₂. Biogasanlæg og fangst kunne levere det.
+ar: منشآت الوقود تنتظر CO₂. يمكن لمحطات الغاز الحيوي والاحتجاز أن توفّره.
+
+en: Hydrogen is left over. More works for fertiliser or fuel could use it.
+da: Der er brint til overs. Flere anlæg til gødning eller brændstof kunne bruge den.
+ar: يبقى هيدروجين فائض. يمكن لمزيد من منشآت السماد أو الوقود أن يستخدمه.
+
+en: Power is still thrown away. More electrolysers could use it.
+da: Der bliver stadig smidt strøm væk. Flere elektrolysører kunne bruge den.
+ar: ما زالت كهرباء تُهدر. يمكن لمزيد من المحلّلات الكهربائية أن يستخدمها.
+
+en: Nobody uses this power yet. Electrolysers and works could.
+da: Ingen bruger denne strøm endnu. Det kunne elektrolysører og anlæg gøre.
+ar: لا أحد يستخدم هذه الكهرباء بعد. المحلّلات الكهربائية والمنشآت تستطيع ذلك.
+
+en: In windy hours Denmark now throws power away. Electrolysers turn it into hydrogen, and works make fertiliser and fuel of the hydrogen. Look at the shelf of works.
+da: I timer med megen vind smider Danmark nu strøm væk. Elektrolysører gør den til brint, og anlæg laver gødning og brændstof af brinten. Se på hylden med anlæg.
+ar: في الساعات الكثيرة الرياح تُهدر الدنمارك الآن كهرباء. المحلّلات الكهربائية تحوّلها إلى هيدروجين، والمنشآت تصنع من الهيدروجين سمادًا ووقودًا. انظر إلى رف المنشآت.
+
+en: Your recipe: {0} of 100
+da: Din opskrift: {0} af 100
+ar: وصفتك: {0} من 100
+
+en: You have no recipe
+da: Du har ingen opskrift
+ar: ليست لديك وصفة
+
+en: Whoever gets the most out of the reactor wins 1 point and the patent.
+da: Den, der får mest ud af reaktoren, vinder 1 point og patentet.
+ar: مَن يُخرج من المفاعل أكثر من غيره يفوز بنقطة واحدة وببراءة الاختراع.
+
+en: Seven contests
+da: Syv dyster
+ar: سبع مسابقات
+
+en: Hydrogen, fertiliser, fuel, gas and stored CO₂
+da: Brint, gødning, brændstof, gas og lagret CO₂
+ar: الهيدروجين والسماد والوقود والغاز وCO₂ المخزَّن
+
+en: Power for your electrolysers and works
+da: Strøm til dine elektrolysører og anlæg
+ar: كهرباء لمحلّلاتك الكهربائية ومنشآتك
+
+en: A tonne of nitrogen is worth {0} €, a MWh of fuel for ships and planes {1} €, and other fuel {2} €.
+da: Et ton kvælstof er {0} € værd, en MWh brændstof til skibe og fly {1} € og andet brændstof {2} €.
+ar: قيمة طن من النيتروجين {0} €، وقيمة MWh من وقود السفن والطائرات {1} €، ومن أي وقود آخر {2} €.
+
+en: Power thrown away
+da: Strøm smidt væk
+ar: كهرباء مهدورة
+
+en: Fuel from hydrogen
+da: Brændstof af brint
+ar: وقود من الهيدروجين
+
+en: Your works
+da: Dine anlæg
+ar: منشآتك
+
+en: CO₂ in the fuel
+da: CO₂ i brændstoffet
+ar: CO₂ في الوقود
+
+en: Nitrogen from the electric arc
+da: Kvælstof fra den elektriske lysbue
+ar: نيتروجين من القوس الكهربائي
+
+en: {0} thousand t
+da: {0} tusind t
+ar: {0} ألف طن
+
+en: Send my chemists
+da: Send mine kemikere
+ar: أرسل كيميائييّ
+
+en: What is at stake
+da: Det er på spil
+ar: ما الذي على المحك
+
+en: Your best result is also the recipe of your own works: {0}.
+da: Dit bedste resultat er også opskriften for dine egne anlæg: {0}.
+ar: أفضل نتيجة لك هي أيضًا وصفة منشآتك: {0}.
+
+en: No works of this game uses this recipe. The point, the patent and what your library learns are at stake.
+da: Intet anlæg i dette spil bruger denne opskrift. Pointet, patentet og det, dit bibliotek lærer, er på spil.
+ar: لا توجد في هذه اللعبة منشأة تستخدم هذه الوصفة. على المحك النقطة وبراءة الاختراع وما تتعلّمه مكتبتك.
+
+en: Go on with the trials
+da: Fortsæt forsøgene
+ar: تابِع التجارب
+
+en: Try it myself
+da: Prøv det selv
+ar: أجرّب بنفسي
+
+en: Keep it for yourself
+da: Behold det selv
+ar: احتفظ بها لنفسك
+
+en: Sell licences
+da: Sælg licenser
+ar: بِع التراخيص
+
+en: For {0} years the others pay you about {1} a year, and their works may use your recipe.
+da: I {0} år betaler de andre dig omkring {1} om året, og deres anlæg må bruge din opskrift.
+ar: مدة {0#سنة واحدة|سنتين|# سنوات|# سنة} يدفع لك الآخرون نحو {1} في السنة، ويجوز لمنشآتهم أن تستخدم وصفتك.
+
+en: Give it to everybody
+da: Giv det til alle
+ar: امنحها للجميع
+
+en: The works of all four use your recipe. You win trust, and for {0} years more homes sign up with you in all your towns.
+da: Alle fires anlæg bruger din opskrift. Du vinder tillid, og i {0} år vælger flere husstande dig i alle dine byer.
+ar: تستخدم منشآت الشركات الأربع وصفتك. تكسب الثقة، وطوال {0#سنة واحدة|سنتين|# سنوات|# سنة} تختارك منازل أكثر في كل بلداتك.
+
+en: 100 is the most that this reactor can give.
+da: 100 er det meste, denne reaktor kan give.
+ar: 100 هو أقصى ما يمكن أن يعطيه هذا المفاعل.
+
+en: What do you do with the patent?
+da: Hvad gør du med patentet?
+ar: ماذا تفعل ببراءة الاختراع؟
+
+en: Seven times a reaction makes history, and the clock stops. All four companies get the same reactor and four trials: you choose the heat, the pressure or the current yourself, or you send your chemists. The best result wins 1 point and the patent, and your own best result is the recipe of your works.
+da: Syv gange skriver en reaktion historie, og uret standser. Alle fire selskaber får den samme reaktor og fire forsøg: Du vælger selv varmen, trykket eller strømmen, eller du sender dine kemikere. Det bedste resultat vinder 1 point og patentet, og dit eget bedste resultat er opskriften for dine anlæg.
+ar: سبع مرات يصنع تفاعل تاريخًا، وتتوقف الساعة. تحصل الشركات الأربع على المفاعل نفسه وعلى أربع تجارب: تختار أنت الحرارة أو الضغط أو التيار، أو ترسل كيميائييك. أفضل نتيجة تفوز بنقطة واحدة وببراءة الاختراع، وأفضل نتيجة لك أنت هي وصفة منشآتك.
+
+en: Wind and sun often give more power than Denmark needs. Electrolysers make hydrogen of it, works make fertiliser and fuel of the hydrogen, and fuel needs CO₂ too. The money is shared among those who make the hydrogen, run the works and bring the CO₂.
+da: Vind og sol giver ofte mere strøm, end Danmark har brug for. Elektrolysører laver brint af den, anlæg laver gødning og brændstof af brinten, og brændstof kræver også CO₂. Pengene deles mellem dem, der laver brinten, driver anlæggene og leverer CO₂.
+ar: كثيرًا ما تعطي الرياح والشمس كهرباء أكثر مما تحتاج إليه الدنمارك. تصنع منها المحلّلات الكهربائية الهيدروجين، وتصنع المنشآت من الهيدروجين السماد والوقود، ويحتاج الوقود إلى CO₂ أيضًا. ويُقسَم المال بين مَن يصنع الهيدروجين ومَن يشغّل المنشآت ومَن يوفّر CO₂.
+
+en: Earns about {0} a year now, and up to {1} when nothing is missing
+da: Tjener nu omkring {0} om året og op til {1}, når intet mangler
+ar: ربح نحو {0} في السنة الآن، وحتى {1} حين لا ينقص شيء
+
+en: Costs about {0} a year now, and brings up to {1} when nothing is missing
+da: Koster nu omkring {0} om året og giver op til {1}, når intet mangler
+ar: تكلفة نحو {0} في السنة الآن، وربح حتى {1} حين لا ينقص شيء
+
+en: Costs about {0} a year now, and still {1} when nothing is missing
+da: Koster nu omkring {0} om året og stadig {1}, når intet mangler
+ar: تكلفة نحو {0} في السنة الآن، و{1} حتى حين لا ينقص شيء
+
+en: At the end of each of the five ages the council gives four crowns: most homes, safest power, lowest bills, cleanest air. Sixteen landmarks belong to whoever is there first, from the railways to fuel from hydrogen.
+da: Ved slutningen af hver af de fem tidsaldre giver rådet fire kongekroner: flest husstande, sikrest strøm, laveste regninger, reneste luft. Seksten vartegn tilhører den, der kommer først, fra jernbanerne til brændstof af brint.
+ar: في نهاية كل عصر من العصور الخمسة يمنح المجلس أربعة تيجان: أكثر المنازل، والكهرباء الأكثر أمانًا، وأقل الفواتير، وأنقى هواء. وستة عشر مَعلمًا تكون لمن يصل أولًا، من السكك الحديدية إلى الوقود من الهيدروجين.
+
+en: Win the contests for seven reactions
+da: Vind dysterne om syv reaktioner
+ar: فُز بمسابقات التفاعلات السبعة
+
+en: Seven times a reaction makes history and the clock stops. All four companies get the same reactor and four trials. At first a sentence says what held the reaction back, later you find it yourself. The best result wins a point and the patent. The winner keeps it, sells licences or gives it to everybody.
+da: Syv gange skriver en reaktion historie, og uret standser. Alle fire selskaber får den samme reaktor og fire forsøg. Til at begynde med siger en sætning, hvad der holdt reaktionen tilbage, senere finder du selv ud af det. Det bedste resultat vinder et point og patentet. Vinderen beholder det, sælger licenser eller giver det til alle.
+ar: سبع مرات يصنع تفاعل تاريخًا وتتوقف الساعة. تحصل الشركات الأربع على المفاعل نفسه وعلى أربع تجارب. في البداية تقول لك جملة ما الذي أعاق التفاعل، وفي ما بعد تكتشفه بنفسك. أفضل نتيجة تفوز بنقطة وببراءة الاختراع. ويحتفظ الفائز بها أو يبيع التراخيص أو يمنحها للجميع.
+
+en: Make molecules of spare power
+da: Lav molekyler af strøm til overs
+ar: اصنع جزيئات من الكهرباء الفائضة
+
+en: Wind and sun often give more power than Denmark needs. Electrolysers make hydrogen of it, and works turn the hydrogen into fertiliser and fuel. A bubble says what a new works would lack, and the account says how much power is still thrown away.
+da: Vind og sol giver ofte mere strøm, end Danmark har brug for. Elektrolysører laver brint af den, og anlæg gør brinten til gødning og brændstof. En boble siger, hvad et nyt anlæg ville mangle, og kontoen siger, hvor meget strøm der stadig bliver smidt væk.
+ar: كثيرًا ما تعطي الرياح والشمس كهرباء أكثر مما تحتاج إليه الدنمارك. تصنع منها المحلّلات الكهربائية الهيدروجين، وتحوّل المنشآت الهيدروجين إلى سماد ووقود. تقول فقاعة ما الذي سينقص منشأة جديدة، ويقول الحساب كم من الكهرباء ما زال يُهدر.
+
+en: The people, their need for energy, the costs, the fuel prices, the weather and the gases come from the <1>sources</1> of this page, and the same equations count them as in the older modes. The seven reactors are the models of One Denmark, with <2>their papers</2>. The companies, the choice of the homes, the crowns, the landmarks, the patents and the plans are rules of the game.
+da: Menneskene, deres behov for energi, omkostningerne, brændselspriserne, vejret og gasserne kommer fra <1>kilderne</1> på denne side, og de samme ligninger regner dem ud som i de ældre spil. De syv reaktorer er modellerne fra Ét Danmark med <2>deres artikler</2>. Selskaberne, husstandenes valg, kongekronerne, vartegnene, patenterne og planerne er spilleregler.
+ar: السكان وحاجتهم إلى الطاقة والتكاليف وأسعار الوقود والطقس والغازات تأتي من <1>مصادر</1> هذه الصفحة، وتحسبها المعادلات نفسها كما في الألعاب الأقدم. والمفاعلات السبعة هي نماذج لعبة دنمارك واحدة، مع <2>أوراقها البحثية</2>. أما الشركات واختيار المنازل والتيجان والمعالم وبراءات الاختراع والخطط فهي قواعد من قواعد اللعبة.
+
+en: In 600 test games the computer led all four companies. The four characters won 17% to 31% of them, and 13% ended too warm. A careful computer player won 73% of 100 games against calm rivals, 41% against steady ones and 15% against strong ones, a careless one 0%, 1% and 0%.
+da: I 600 testspil ledede computeren alle fire selskaber. De fire figurer vandt 17% til 31% af dem, og 13% endte for varmt. En omhyggelig spiller, styret af computeren, vandt 73% af 100 spil mod rolige rivaler, 41% mod solide og 15% mod stærke, en skødesløs 0%, 1% og 0%.
+ar: في 600 لعبة تجريبية قاد الحاسوب الشركات الأربع كلها. فازت الشخصيات الأربع في 17% إلى 31% منها، وانتهت 13% منها بعالم أدفأ من اللازم. وفاز لاعب حاسوبي متأنٍّ في 73% من 100 لعبة أمام منافسين هادئين، وفي 41% أمام منافسين ثابتين، وفي 15% أمام منافسين أقوياء، وفاز لاعب مهمل في 0% و1% و0%.
+
+en: A contest for a reaction: the reactor is a map of what it gives, with the trials of the four companies on it
+da: En dyst om en reaktion: Reaktoren er et kort over, hvad den giver, med de fire selskabers forsøg på
+ar: مسابقة على تفاعل: المفاعل خريطة لما يعطيه، وعليها تجارب الشركات الأربع
+
+en: With equal results the two that were there first win.
+da: Ved lige gode resultater vinder de to, der nåede dem først.
+ar: عند تساوي النتائج تفوز الشركتان اللتان وصلتا إليها أولًا.
+
+en: An electrolyser above Nykøbing Falster, and a bubble that says what it would earn and how much less CO2 there would be each year
+da: En elektrolysør over Nykøbing Falster og en boble, der siger, hvad den ville tjene, og hvor meget mindre CO2 der ville være om året
+ar: محلّل كهربائي فوق نيكوبينغ فالستر، وفقاعة تقول كم سيربح وكم سينقص CO2 كل سنة
+
+en: 1 point for each of the two.
+da: 1 point til hver af de to.
+ar: نقطة واحدة لكل منهما.

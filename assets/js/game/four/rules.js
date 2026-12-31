@@ -1,6 +1,6 @@
 // Four companies on one Denmark: the rules of the game by the clock with real rivals. The energy, the ways to live, the prices of building and the gases are those of engine.js; whatever stands in RULE is a rule
 // of this game and no number from a source. Money in million euros of 2025.
-export const VERSION=1;        // after a change of a rule: count one up, and run tools/game/four-balance.mjs
+export const VERSION=2;        // after a change of a rule: count one up, and run tools/game/four-balance.mjs
 export const NC=4,WHO=["you","engineer","treasurer","forester"],AGES=[1890,1930,1970,2010,2050];
 export const RULE={
   fee:.08,             // a home pays this on top of what its energy costs: that is what a company lives on
@@ -35,10 +35,12 @@ export const RULE={
   towns:[3,5,7,9,11,13,13], // offices that a company can have in each age (state.js, era)
   crowns:[1,2,2,3,4],  // points for a crown at the end of each age
   moment:{years:3,wait:[2.6,1.7,1.1],learn:1/3,money:.12,hearts:[4,.75],trust:2}, // a moment of history: how long its town waits, when the calm, steady and strong rivals come, and what it brings: a part of a technology, a part of a year's income, or more homes for some years; and always trust
+  mole:{part:[.6,.3,.1],pay:.5,burn:.7,trust:[.6,.75,.9]}, // molecules: what fertiliser and fuel bring goes to those who make hydrogen, to the works, and to those who deliver the carbon dioxide (ammonia needs none: there the works get that part too); electrolysers pay at most this part of what their hydrogen brings for the power; hydrogen stations pay for their hydrogen this part of what they save in gas; how far calm, steady and strong companies trust that somebody builds what is still missing beside their works
+  race:{point:1,learn:.4,bet:.1,recipe:[.7,.4],burst:[.02,1],keep:1,sell:[15,.012],share:[6,4,.5]}, // a contest for a reaction: points for the best trial; how far the library comes ahead with a result of 100, and for the right answer before the first trial; what works bring with a result of 0, and how much more with 100; what a burst vessel costs (part of a year's income, trust). The winner keeps the recipe (library ahead by so many technologies), sells it (years, part of the income that each other company pays a year), or gives it to everybody (trust, and years and strength of the thanks in its towns)
   star:1/3,            // each star of the laboratory brings the library ahead by this part of a technology
   mark:2,              // points for a landmark: only the first company gets it
-  limit:[3,2.9,2.8],   // degrees of warming, if the whole world lived like this Denmark, at which all four have lost: with calm, steady and strong rivals
-  fear:[1.45,1.2],      // so many degrees before that limit the companies begin to worry, and after this many more they think of little else
+  limit:[2.9,2.8,2.7], // degrees of warming, if the whole world lived like this Denmark, at which all four have lost: with calm, steady and strong rivals
+  fear:[1.35,1.2],      // at so many degrees of warming the companies begin to worry, and when it is so much warmer still they think of little else
 };
 // what one crew builds in one go: a part of the power that the country needs at its darkest hour (stations), or of the power of a year (wind and sun). The need is that of the real Denmark, ten years ahead
 export const SIZE={coal:.055,oilst:.055,gasst:.055,woodst:.045,h2st:.04,wind:.045,sea:.055,sun:.035,abroad:.08,battery:.04,electro:.04,soec:.03,efuel:.025,ammonia:.025,split:.02};

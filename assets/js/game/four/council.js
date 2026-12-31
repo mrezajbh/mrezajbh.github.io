@@ -48,6 +48,9 @@ export function crowns(L){
 const led=(L,c,f)=>L.leads(c).filter(f).length,gw=(B,c,...k)=>sum(k.map(n=>sum(B.C[c].subarray(K[n]*A,K[n]*A+A))));
 // each one: key, how far a company is (1 and more: reached), and how much further one order brings it
 const own=(L,c)=>Object.values(L.Z.lines).filter(x=>x===c).length,is=(p,k,...v)=>p.k===k&&(!v.length||v.includes(p.v)),st=(p,...n)=>p.k==="n"&&n.includes(KINDS[p.v]),elec=[K.coal,K.oilst,K.gasst,K.woodst,K.turbine,K.wind,K.nuclear,K.sea,K.sun];
+// what the works of a company make in a year, TWh of fertiliser and fuel; and whether there is any power left over in the country from which hydrogen could be made
+export const makes=(B,c)=>["ammonia","efuel"].reduce((s,n)=>{const all=sum(CO.concat(4).map(d=>B.mole.has(K[n],d)));return s+(all>0?B.R.fuel[n]*B.mole.has(K[n],c)/all:0)},0);
+const left=B=>sum(B.R.grid.map(g=>g.cur+g.exp+g.ez))>.2,SHIPS=2,LIFE=.5;      // landmarks of the last ages: TWh of fuel in a year; tonnes of carbon dioxide a year for each person whose home the company has
 export const MARKS=[
   ["rail",(L,c,B)=>led(L,c,a=>B.n.r[a]>=1&&B.n.r[a]<4)/3,(p,L,c,B)=>is(p,"r",1,2,3)&&B.n.r[p.a]===0?1/3:0],
   ["light",(L,c,B)=>gw(B,c,"coal","oilst","gasst","woodst","turbine","wind")>0?1:0,p=>st(p,"coal","oilst","gasst","woodst","turbine","wind")?1:0],
@@ -59,9 +62,11 @@ export const MARKS=[
   ["wind",(L,c,B)=>L.year<1950?0:gw(B,c,"wind")*2,(p,L,c,B,x)=>L.year>1950&&st(p,"wind")?x.gw*2:0],
   ["sea",(L,c,B)=>gw(B,c,"sea")>0?1:0,p=>st(p,"sea")?1:0],
   ["cars",(L,c,B)=>led(L,c,a=>B.n.r[a]>=4)/3,(p,L,c,B)=>p.k==="r"&&p.v>=4&&B.n.r[p.a]<4?1/3:0],
-  ["fuel",(L,c,B)=>gw(B,c,"efuel","ammonia")>0&&B.R.fuel.efuel+B.R.fuel.ammonia>1e-6?1:(gw(B,c,"efuel","ammonia")>0?.5:0)+(gw(B,c,"electro","soec")>0?.4:0),(p,L,c,B)=>st(p,"efuel","ammonia")&&!gw(B,c,"efuel","ammonia")?.5:st(p,"electro")&&!gw(B,c,"electro")?.4:0],
+  ["fuel",(L,c,B)=>makes(B,c)>1e-3?1:left(B)?(gw(B,c,"efuel","ammonia")>0?.5:0)+(gw(B,c,"electro","soec","split")>0?.4:0):0,(p,L,c,B)=>!left(B)?0:st(p,"efuel","ammonia")&&!gw(B,c,"efuel","ammonia")?.5:st(p,"electro","soec","split")&&!gw(B,c,"electro","soec","split")?.4:0],
   ["store",(L,c,B)=>gw(B,c,"capture","dac")>0?-(B.R.co2.stored||0)*gw(B,c,"capture","dac")/Math.max(1e-9,sum(CO.map(x=>gw(B,x,"capture","dac")))):0,(p,L,c,B,x)=>st(p,"capture")?x.gw*8.76e-3*.6:0],
   ["forest",(L,c,B)=>gw(B,c,"forest")/(.012*43038),(p,L,c,B,x)=>st(p,"forest")?x.gw/(.012*43038):0],
+  ["ships",(L,c,B)=>makes(B,c)/SHIPS,(p,L,c,B,x)=>left(B)&&st(p,"efuel","ammonia")?x.gw*8.76*.5/SHIPS:0],
+  ["life",(L,c,B)=>L.year>1990&&B.acc[c].homes>.05?LIFE/Math.max(LIFE,B.acc[c].air):0,()=>0],
   ["clean",(L,c,B)=>L.year>1900&&B.acc[c].co2<.02*B.acc[c].out?B.acc[c].out/2:0,()=>0]];
 // who has reached one this year: the first gets it; two in the same year share the honour, and both get the points
 export function marks(L,B=L.now()){const Z=L.Z,o=[];for(const[k,f]of MARKS)if(!Z.marks[k]){const w=CO.filter(c=>f(L,c,B)>=1-1e-9);if(w.length){Z.marks[k]={y:L.year,c:w};for(const c of w)Z.co[c].points+=RULE.mark;o.push([k,w])}}return o}

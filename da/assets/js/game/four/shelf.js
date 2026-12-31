@@ -17,6 +17,8 @@ export function lines(X,p,a){
   const {m,o}=V.weigh(X.L,p,a),s=[];
   for(const[k,v,w,u,z]of o){
     if(k==="gain")s.push([v>=0?"up":"dn","money",v>=0?`Tjener omkring ${$D(eur(v))} om året`:`Koster omkring ${$D(eur(-v))} om året`]);
+    else if(k==="later")s.push([w>=0?"up":"dn","money",v>=0?`Tjener nu omkring ${$D(eur(v))} om året og op til ${$D(eur(w))}, når intet mangler`:w>=0?`Koster nu omkring ${$D(eur(-v))} om året og giver op til ${$D(eur(w))}, når intet mangler`:`Koster nu omkring ${$D(eur(-v))} om året og stadig ${$D(eur(-w))}, når intet mangler`]);
+    else if(k==="lack")s.push(["dn","ptx",Y.LACKS[v]]);
     else if(k==="cover"){const f=x=>pct(Math.min(9.99,x));s.push([v<1?"up":"","bolt",`Dine værker dækker ${$D(f(w))} af dine husstandes mørkeste aften, nu ${$D(f(v))}`])}
     else if(k==="co2")s.push([v>0?"dn":"up","co2",v>0?`${$D(sig(v,2))} mio. ton mere CO₂ om året`:`${$D(sig(-v,2))} mio. ton mindre CO₂ om året`]);
     else if(k==="free")s.push(["","homes",`${$D(pct(v))} af husstandene her har intet selskab endnu`]);
@@ -117,4 +119,4 @@ export function createShelf(X){
     learn(v){const L=X.L,i=+v;if(L.co[0].lib.i===i)return;L.study(0,i);sound.play("learn");if(armed)disarm();X.hud.tell(`Dit bibliotek lærer nu dette: ${$D(Y.techOf(i))}.`);draw(true)}};
   return{el,bub,DO,draw,arm,disarm,first,tap,hover,send,show(t){tab=t;open=true;draw(true)},get armed(){return armed},get busy(){return!!armed||!!(d&&d.on)},get tab(){return tab},get open(){return open},refresh(){if(armed){paint();bubble(armed,at,false)}},get ideas(){return I}};
 }
-/* made by a program from /assets/js/game/four/shelf.js, sha256 38f2eb407e31a160 */
+/* made by a program from /assets/js/game/four/shelf.js, sha256 25ba9c1908230590 */

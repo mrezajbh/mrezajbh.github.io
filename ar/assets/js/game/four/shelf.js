@@ -17,6 +17,8 @@ export function lines(X,p,a){
   const {m,o}=V.weigh(X.L,p,a),s=[];
   for(const[k,v,w,u,z]of o){
     if(k==="gain")s.push([v>=0?"up":"dn","money",v>=0?`ربح نحو ${$D(eur(v))} في السنة`:`تكلفة نحو ${$D(eur(-v))} في السنة`]);
+    else if(k==="later")s.push([w>=0?"up":"dn","money",v>=0?`ربح نحو ${$D(eur(v))} في السنة الآن، وحتى ${$D(eur(w))} حين لا ينقص شيء`:w>=0?`تكلفة نحو ${$D(eur(-v))} في السنة الآن، وربح حتى ${$D(eur(w))} حين لا ينقص شيء`:`تكلفة نحو ${$D(eur(-v))} في السنة الآن، و${$D(eur(-w))} حتى حين لا ينقص شيء`]);
+    else if(k==="lack")s.push(["dn","ptx",Y.LACKS[v]]);
     else if(k==="cover"){const f=x=>pct(Math.min(9.99,x));s.push([v<1?"up":"","bolt",`محطاتك تغطّي ${$D(f(w))} من أحلك مساء لمنازلك، والآن ${$D(f(v))}`])}
     else if(k==="co2")s.push([v>0?"dn":"up","co2",v>0?`CO₂ أكثر بـ ${$D(sig(v,2))} مليون طن في السنة`:`CO₂ أقل بـ ${$D(sig(-v,2))} مليون طن في السنة`]);
     else if(k==="free")s.push(["","homes",`${$D(pct(v))} من المنازل هنا بلا شركة بعد`]);
@@ -117,4 +119,4 @@ export function createShelf(X){
     learn(v){const L=X.L,i=+v;if(L.co[0].lib.i===i)return;L.study(0,i);sound.play("learn");if(armed)disarm();X.hud.tell(`مكتبتك تتعلّم هذا الآن: ${$D(Y.techOf(i))}.`);draw(true)}};
   return{el,bub,DO,draw,arm,disarm,first,tap,hover,send,show(t){tab=t;open=true;draw(true)},get armed(){return armed},get busy(){return!!armed||!!(d&&d.on)},get tab(){return tab},get open(){return open},refresh(){if(armed){paint();bubble(armed,at,false)}},get ideas(){return I}};
 }
-/* made by a program from /assets/js/game/four/shelf.js, sha256 38f2eb407e31a160 */
+/* made by a program from /assets/js/game/four/shelf.js, sha256 25ba9c1908230590 */

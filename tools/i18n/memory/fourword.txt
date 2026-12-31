@@ -53,6 +53,41 @@ en: you
 da: du
 ar: أنت
 
+in: four/sheets.js
+en: Licences
+da: Licenser
+ar: التراخيص
+
+in: four/sheets.js
+en: Contests
+da: Dyster
+ar: المسابقات
+
+in: four/sheets.js
+en: For you
+da: For dig
+ar: لك
+
+in: four/sheets.js
+en: Hydrogen
+da: Brint
+ar: الهيدروجين
+
+in: four/sheets.js
+en: Ammonia
+da: Ammoniak
+ar: الأمونيا
+
+in: four/sheets.js
+en: Denmark
+da: Danmark
+ar: الدنمارك
+
+in: four/say.js
+en: Ammonia
+da: Ammoniak
+ar: الأمونيا
+
 in: four/hud.js
 en: Clock
 da: Ur

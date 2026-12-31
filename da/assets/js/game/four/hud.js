@@ -22,7 +22,7 @@ export function createHud(X){
   X.app.append($Z($D(top)),$Z($D(news)));const q=s=>top.querySelector(s);let was={},queue=[],showing=null,timer=0;
   const put=(s,h)=>{if(was[s]!==h){was[s]=h;q(s).innerHTML=$Z($D(h))}};
   function draw(){
-    const L=X.L;if(!L)return;const p=L.co[0],x=p.acc||L.now().acc[0],y=Math.floor(L.year+1e-6),gain=p.acc?p.acc.gain:x.gain,lim=RULE.limit[L.Z.level],d=L.deg;
+    const L=X.L;if(!L)return;const p=L.co[0],x=p.acc||L.now().acc[0],y=Math.floor(L.year+1e-6),gain=p.acc?p.acc.gain:x.gain,lim=L.Z.lim,d=L.deg;
     if(was.y!==y){was.y=y;q(".m4-yr b").textContent=$Z($D(y))}q(".m4-yr i").style.setProperty("--p",((L.year%10)/10).toFixed(3));
     put(".m4-ck",[[0,"pause","Stop uret"],[1,"1","Normal fart"],[2,"2","Dobbelt så hurtigt"],[4,"3","Fire gange så hurtigt"]].map(([v,n,t])=>`<button type="button" data-do="speed" data-v="${v}" data-f="sp${v}" aria-label="${t}" aria-pressed="${v===(X.run?X.speed:0)}">${v?`<span class="g-ar">${"▸".repeat(+n)}</span>`:'<span class="g-ps"></span>'}</button>`).join(""));
     const cr=L.credit(0),low=p.money<0;put(".m4-mo",`<b class="${low?"lo":""}">${$D(eur(p.money))}</b><span class="${gain<0?"lo":""}">${$D(plus(gain,eur))} om året</span>`);
@@ -47,4 +47,4 @@ export function createHud(X){
   }
   return{top,news,crews,draw,tell,next,hush(){queue=[];showing=null;clearTimeout(timer);news.classList.remove("on");news.innerHTML=""},fresh(){was={}},get height(){return top.getBoundingClientRect().bottom}};
 }
-/* made by a program from /assets/js/game/four/hud.js, sha256 53036dc6c5a3eae0 */
+/* made by a program from /assets/js/game/four/hud.js, sha256 d1eaa538c727f531 */
