@@ -5,8 +5,18 @@
  <link rel="self" type="application/atom+xml" href="https://mrezajbh.dk/feed.xml"/>
  <link rel="alternate" type="text/html" href="https://mrezajbh.dk/posts.html"/>
  <id>https://mrezajbh.dk/posts.html</id>
- <updated>2026-12-30T00:00:00Z</updated>
+ <updated>2026-12-31T00:00:00Z</updated>
  <author><name>Mohammadreza Jahanbakhsh</name><uri>https://mrezajbh.dk/</uri></author>
+ <entry>
+  <title>Hydrogen, power and liquid CO2 from one methane partial oxidation plant</title>
+  <link rel="alternate" type="text/html" href="https://mrezajbh.dk/post-methane-partial-oxidation-hydrogen-power-liquid-co2.html"/>
+  <id>https://mrezajbh.dk/post-methane-partial-oxidation-hydrogen-power-liquid-co2.html</id>
+  <published>2026-12-31T00:00:00Z</published>
+  <updated>2026-12-31T00:00:00Z</updated>
+  <category term="Journal article"/>
+  <summary>Our paper in the International Journal of Hydrogen Energy gives a thermodynamic and economic assessment of an integrated methane partial oxidation plant with zero direct emission that co-produces hydrogen, power and liquid CO2.</summary>
+  <content type="html">&lt;p&gt;The paper is “Co-production of hydrogen, power, and liquid carbon dioxide in an integrated methane partial oxidation plant with zero-direct-emission: Thermodynamic and economic assessment” by M. Piroozmand, M. Jahanbakhsh and A. Hafizi, International Journal of Hydrogen Energy 205, 153267 (2026).&lt;/p&gt;&lt;p&gt;The code, IPOM_IJHE, holds the equipment cost and plant-wide economic analysis.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Fuel input: 25 MW&lt;/li&gt;&lt;li&gt;1,164 kW net power&lt;/li&gt;&lt;li&gt;487.5 kg/h H2&lt;/li&gt;&lt;li&gt;4,851 kg/h liquid CO2&lt;/li&gt;&lt;li&gt;66.03% thermal and 64.58% exergy efficiency&lt;/li&gt;&lt;li&gt;8.54-year payback&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;Sources: &lt;a href=&quot;https://doi.org/10.1016/j.ijhydene.2025.153267&quot;&gt;Piroozmand, Jahanbakhsh and Hafizi (2026). International Journal of Hydrogen Energy 205, 153267&lt;/a&gt;; &lt;a href=&quot;https://github.com/mrezajbh/IPOM_IJHE&quot;&gt;Code: IPOM_IJHE&lt;/a&gt;&lt;/p&gt;</content>
+ </entry>
  <entry>
   <title>An open PEM water electrolyzer model with adaptive mesh refinement</title>
   <link rel="alternate" type="text/html" href="https://mrezajbh.dk/post-pem-water-electrolyzer-model.html"/>
