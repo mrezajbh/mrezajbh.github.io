@@ -1,5 +1,5 @@
 import{$D,$P}from"../../i18n.js";// The main game: the shelf at the lower edge. The foreman's ideas and all pieces lie on it as cards. A card is pulled onto a town, or tapped and then a town is tapped. A bubble says what the piece would change there.
-import {ic} from "../icons.js";
+import {ic,star} from "../icons.js";
 import {sig,esc,pct} from "../fmt.js";
 import {G} from "../data.js";
 import * as E from "../engine.js";
@@ -7,6 +7,7 @@ import {sound} from "../../../../../assets/js/game/sound.js";
 import * as M from "./market.js";
 import * as V from "./advice.js";
 import * as Y from "./say.js";
+import * as GM from "./games.js";
 import {pic,token,eur,sized} from "./hud.js";
 const {A,KINDS,TECH,TI}=E,ALL=[...Array(A).keys()],K=M.K;
 const POWER=["windmill","watermill","turbine","coal","oilst","gasst","woodst","wind","sea","sun","nuclear","h2st"],WORKS=["abroad","battery","biogas","electro","efuel","ammonia","capture","forest","wet","soec","dac","solheat","geo","char","arc","pyro","split"];
@@ -36,7 +37,7 @@ export function lines(X,p,a){
 export function createShelf(X){
   const el=document.createElement("section"),bub=document.createElement("div"),ghost=document.createElement("div"),{app,stage,small,calm}=X;
   el.className="m4-dock";el.setAttribute("aria-label","القطع");bub.className="m4-bub";bub.hidden=true;bub.setAttribute("role","group");bub.setAttribute("aria-label","القطعة");ghost.className="m4-gh";ghost.setAttribute("aria-hidden","true");
-  el.innerHTML="<div class=\"m4-here\" hidden></div><div class=\"m4-tabs\" role=\"tablist\" aria-label=\"أنواع القطع\"></div><div class=\"m4-cards\" role=\"tabpanel\" id=\"m4-cards\"></div><div class=\"m4-fin\"><button type=\"button\" class=\"m4-b\" data-do=\"end\">النتيجة</button><button type=\"button\" class=\"m4-b alt\" data-do=\"again\">العب من جديد</button></div>";app.append($D(el),$D(bub),$D(ghost));
+  el.innerHTML="<div class=\"m4-here\" hidden></div><div class=\"m4-tabs\" role=\"tablist\" aria-label=\"أنواع القطع\"></div><div class=\"m4-cards\" role=\"tabpanel\" id=\"m4-cards\"></div><div class=\"m4-tm\"><span>طاقمك يقود شركتك.</span><button type=\"button\" class=\"m4-b\" data-do=\"lead\" data-f=\"lead\">قُدها بنفسك</button></div><div class=\"m4-fin\"><button type=\"button\" class=\"m4-b\" data-do=\"end\">النتيجة</button><button type=\"button\" class=\"m4-b alt\" data-do=\"again\">العب من جديد</button></div>";app.append($D(el),$D(bub),$D(ghost));
   const here=el.querySelector(".m4-here"),tabs=el.querySelector(".m4-tabs"),strip=el.querySelector(".m4-cards");let tab="ideas",open=true,armed=null,at=-1,shown="",d=null,held=false,I=[];
   // ---------- what lies on a shelf now: pieces that the company knows, and those that everybody will know next
   function pieces(t){
@@ -55,7 +56,7 @@ export function createShelf(X){
   const name2=p=>p.k==="link"?`${Y.SHORT[G.links[p.i][0]]} – ${Y.SHORT[G.links[p.i][1]]}`:Y.nameOf(p);
   function card(p){const poor=/ln no/.test(line(p)),L=X.L,n=p.lock===undefined&&X.sel<0&&townOf(p)<0?where(p).length:0;return`<button type="button" class="m4-card${p.lock!==undefined?" lock":""}${poor?" poor":""}" data-do="piece" data-v="${V.keyOf(p)}" data-f="p${V.keyOf(p)}" aria-pressed="${same(armed,p)}"><span class="pict">${$D(pic(p))}${p.lock!==undefined?`<i class="lk">${$D(ic("research",13))}</i>`:""}</span><b>${$D(esc(name2(p)))}</b>${$D(line(p))}</button>`}
   const WORD=["مقبولة","جيدة","قوية"];
-  function idea(o,i){return`<button type="button" class="m4-card idea" data-do="idea" data-v="${i}" data-f="id${i}" aria-pressed="${!!armed&&same(armed,o.p)&&at===o.a}"><span class="pict">${$D(pic(o.p))}</span><b>${$D(esc(name2(o.p)))}</b><span class="tw">${o.p.k==="link"?"":$D(esc(Y.SHORT[o.a]))}</span><span class="ln">${o.m.cost<.05?"free":$D(eur(o.m.cost))}<i class="wd w${o.mark}">${$D(WORD[o.mark])}</i></span></button>`}
+  function idea(o,i){return`<button type="button" class="m4-card idea" data-do="idea" data-v="${i}" data-f="id${i}" aria-pressed="${!!armed&&same(armed,o.p)&&at===o.a}"><span class="pict">${$D(pic(o.p))}${o.star?`<i class="sr">${$D(star(1))}<span class="vh">يقرّب هدفًا من أهداف هذا العصر</span></i>`:""}</span><b>${$D(esc(name2(o.p)))}</b><span class="tw">${o.p.k==="link"?"":$D(esc(Y.SHORT[o.a]))}</span><span class="ln">${o.m.cost<.05?"free":$D(eur(o.m.cost))}<i class="wd w${o.mark}">${$D(WORD[o.mark])}</i></span></button>`}
   function library(){
     const L=X.L,l=L.co[0].lib,C=L.choices(0),need=L.learn(0);
     const x=X.lab.now(),room=`<button type="button" class="m4-card book lab${x?" new":""}" data-do="lab" data-v="${x?x[0]:""}" data-f="lab"><span class="pict"><i class="lv-t flask"></i></span><b>المختبر</b><span class="ln">${x?"جاهز لك":"13 تجربة"}</span></button>`;
@@ -65,7 +66,7 @@ export function createShelf(X){
   // ---------- draw
   function draw(force){
     if(!X.L||d&&d.on)return;const L=X.L;if(X.sel>=0)drawHere();else if(!here.hidden){here.hidden=true;here.innerHTML=""}
-    let cards="";if(open){if(tab==="ideas"){I=V.ideas(L,small()?5:7,0,X.sel);cards=I.map(idea).join("")||`<p class="m4-em">${X.sel>=0?"ليس لدى رئيس العمّال فكرة لهذه البلدة الآن.":"ليس لدى رئيس العمّال فكرة الآن. ادّخر بعض المال، أو انظر إلى الرفوف الأخرى."}</p>`}else if(tab==="lib")cards=library();else cards=pieces(tab).map(card).join("")||"<p class=\"m4-em\">لا شيء هنا في هذه السنوات.</p>"}
+    let cards="";if(open){if(tab==="ideas"){I=V.ideas(L,small()?5:7,0,X.sel);const g=L.Z.game?GM.open(L,L.now()):[];for(const o of I)o.star=g.some(x=>x[2]({...o.p,a:o.a},L,0,L.now(),o.m)>0);cards=I.map(idea).join("")||`<p class="m4-em">${X.sel>=0?"ليس لدى رئيس العمّال فكرة لهذه البلدة الآن.":"ليس لدى رئيس العمّال فكرة الآن. ادّخر بعض المال، أو انظر إلى الرفوف الأخرى."}</p>`}else if(tab==="lib")cards=library();else cards=pieces(tab).map(card).join("")||"<p class=\"m4-em\">لا شيء هنا في هذه السنوات.</p>"}
     const idle=L.co[0].lib.i<0&&L.choices(0).length>0||!!X.lab.now(),html=tab+open+X.sel+cards+idle;if(html===shown&&!force)return;const x=strip.scrollLeft,keep=shown.startsWith(tab),f=el.contains(document.activeElement)?document.activeElement.dataset.f:null;shown=html;
     tabs.innerHTML=$D(Y.SHELF.map(([k,n])=>`<button type="button" role="tab" aria-controls="m4-cards" aria-selected="${open&&k===tab}" data-do="tab" data-v="${k}" data-f="tb${k}"${k==="lib"&&idle?' class="dot"':""}>${$D(ic({ideas:"crew",power:"power",homes:"homes",town:"town",works:"ptx",lib:"research"}[k],20))}<span>${$D(n)}</span></button>`).join(""));
     strip.innerHTML=$D(cards);strip.hidden=!open;strip.scrollLeft=keep?x:0;if(f)el.querySelector(`[data-f="${f}"]`)?.focus({preventScroll:true});X.pads();
@@ -80,7 +81,7 @@ export function createShelf(X){
   function bubble(p,a,hand){
     const L=X.L;if(!p){bub.hidden=true;app.classList.remove("m4-w");return}const lock=p.lock!==undefined,m=a>=0?lines(X,p,a):null,ok=m&&(m.m.ok||m.m.why==="money"),two=p.k==="link",head=a>=0&&!two?`${name2(p)}: ${Y.AREA[a]}`:name2(p),wait=L.co[0].crews.every(w=>w.state!=="idle");
     const how=ok?[m.m.cost<.05?"لا يكلّف شيئًا":eur(m.m.cost),yrs(m.m.years),m.m.gw?sized(p.v,m.m.gw):""].filter(Boolean).join(" · "):"";
-    const body=`<span class="hd">${$D(pic(p))}<b>${$D(esc(head))}</b>${hand?"":`<button type="button" class="m4-ib" data-do="unarm" data-f="unarm" aria-label="أعِده">${$D(ic("close",18))}</button>`}</span>${ok||two&&hand?"":`<span class="ds">${$D(esc(Y.does(p)))}</span>`}${lock?`<span class="no">يعرفه الجميع ابتداءً من ${$D(1850+10*TECH[p.lock][2])}. تستطيع مكتبتك أن تتعلّمه أبكر، وحتى ذلك الحين لا يجوز لأحد غيرك أن يبنيه.</span>`:""}${ok?`<span class="fxs">${m.s.map(([c,i,t])=>`<span class="${c}">${/^c\d$/.test(i)?$D(token(+i[1],14)):$D(ic(i==="bolt"?"power":i,15))}${$D(t)}</span>`).join("")}</span>${hand?`<span class="am">${$D(how)}</span>`:""}`:(m&&!lock?`<span class="no">${m.m.why==="know"?$D(Y.know(m.m.i)):$D(Y.WHY[m.m.why])}</span>`:"")}`;
+    const body=`<span class="hd">${$D(pic(p))}<b>${$D(esc(head))}</b>${hand?"":`<button type="button" class="m4-ib" data-do="unarm" data-f="unarm" aria-label="أعِده">${$D(ic("close",18))}</button>`}</span>${ok||two&&hand?"":`<span class="ds">${$D(esc(Y.does(p)))}</span>`}${Y.shut(p)?`<span class="no">${$D(Y.CLOSED)}</span>`:""}${lock?`<span class="no">يعرفه الجميع ابتداءً من ${$D(1850+10*TECH[p.lock][2])}. تستطيع مكتبتك أن تتعلّمه أبكر، وحتى ذلك الحين لا يجوز لأحد غيرك أن يبنيه.</span>`:""}${ok?`<span class="fxs">${m.s.map(([c,i,t])=>`<span class="${c}">${/^c\d$/.test(i)?$D(token(+i[1],14)):$D(ic(i==="bolt"?"power":i,15))}${$D(t)}</span>`).join("")}</span>${hand?`<span class="am">${$D(how)}</span>`:""}`:(m&&!lock?`<span class="no">${m.m.why==="know"?$D(Y.know(m.m.i)):$D(Y.WHY[m.m.why])}</span>`:"")}`;
     const act=hand?"":lock?L.choices(0).includes(p.lock)?`<span class="r"><button type="button" class="m4-b" data-do="learn" data-v="${p.lock}" data-f="go">تعلّمه الآن</button></span>`:"":ok?`<span class="r"><button type="button" class="m4-b" data-do="send" data-f="go">${wait?"ضعه في قائمة الانتظار":(m.m.ok?"أرسل فريقًا":"اطلبه وادّخر")}</button><span class="am">${$D(how)}</span></span>`:`<span class="r"><em>${where(p).length?"انقر على بلدة مضيئة":"لا بلدة تستطيع الحصول عليه الآن"}</em></span>`;
     const h=body+act;if(bub.dataset.h!==h){bub.dataset.h=h;const f=bub.contains(document.activeElement)?document.activeElement.dataset.f:null;bub.innerHTML=$D(h);if(f)bub.querySelector(`[data-f="${f}"]`)?.focus({preventScroll:true})}bub.className="m4-bub"+(hand?" hand":"");bub.hidden=false;app.classList.add("m4-w");if(!hand)X.pads();
   }
@@ -119,4 +120,4 @@ export function createShelf(X){
     learn(v){const L=X.L,i=+v;if(L.co[0].lib.i===i)return;L.study(0,i);sound.play("learn");if(armed)disarm();X.hud.tell(`مكتبتك تتعلّم هذا الآن: ${$D(Y.techOf(i))}.`);draw(true)}};
   return{el,bub,DO,draw,arm,disarm,first,tap,hover,send,show(t){tab=t;open=true;draw(true)},get armed(){return armed},get busy(){return!!armed||!!(d&&d.on)},get tab(){return tab},get open(){return open},refresh(){if(armed){paint();bubble(armed,at,false)}},get ideas(){return I}};
 }
-/* made by a program from /assets/js/game/four/shelf.js, sha256 25ba9c1908230590 */
+/* made by a program from /assets/js/game/four/shelf.js, sha256 7feb9e1ead65dfd7 */

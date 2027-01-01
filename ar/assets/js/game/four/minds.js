@@ -9,6 +9,7 @@ import {ways} from "./ways.js";
 import * as M from "./market.js";
 import * as C from "./council.js";
 import * as CH from "./chem.js";
+import * as GM from "./games.js";
 const {A,NK,N,KINDS,TECH,TI}=E,{K,clamp,sum}=M,ALL=[...Array(A).keys()],at=(x,t)=>Array.isArray(x)?x[t]:x;
 // taste: weight of a kind of station; way: weight of what a change of ways saves; town: offices; woo: campaigns; dist: districts; green: how much a tonne of carbon dioxide counts (euros) before anybody worries; bold: part of the credit that is used; price: the usual step of the price; learn: what the library learns first
 export const STYLE={
@@ -64,7 +65,7 @@ export function make(L,c,k,a,gw,B=L.now()){
   else if(n==="efuel"){const h=Math.max(0,pot-Math.min(mk.am*8.76,inN+E.SHIPS*m.S0)*pl.ammonia.h2),x=Math.min((mk.ef+gw)*8.76,h/pl.efuel.h2),v=CH.sales({am:0,fu:x,...need},law,t,y);then=P1[1]*v.fu*gw/(mk.ef+gw)*m.recipe(k,c);co=.3*x*gw/(mk.ef+gw)}
   else if(add1){const f=Math.min(add1/pl.efuel.co2,Math.max(0,pot/pl.efuel.h2-inN));then=P1[2]*f*(f<m.S0?v1.green:v1.oil);co=.1*f}
   let gain=now+(c?RULE.mole.trust[Z.level]:RULE.mole.trust[1])*Math.max(0,then-now)-s.e*s.pay-gw*CH.steady(k,t)*8.76*g.mean-up;
-  if(n==="biogas")gain+=gw*8.76*(G.price.gas[t]+law.tax*G.co2.gas-at(pl.biogas.vom,t));if(n==="capture"||n==="dac")gain+=Math.min(catches(L,k,a,gw,B),Math.max(0,add1-Math.max(0,now1.x.fu*pl.efuel.co2-co2)))*(law.tax-G.store[t]);
+  if(n==="biogas")gain+=gw*8.76*(G.price.gas[t]+law.tax*G.co2.gas-at(pl.biogas.vom,t));if((n==="capture"||n==="dac")&&!G.nostore)gain+=Math.min(catches(L,k,a,gw,B),Math.max(0,add1-Math.max(0,now1.x.fu*pl.efuel.co2-co2)))*(law.tax-G.store[t]);
   // an electrolyser near a town with a heat network sells its warmth
   if(n==="electro"&&B.n.h[a]>=5){const q=B.town[a].r,d=q.need.useful/(1-(G.areas[a].city?G.net.city:G.net.area).loss)*(1-(q.waste||0)),f=B.n.h[a]===6?G.price.wood[t]/G.dev.nstraw.eff:B.n.h[a]===7?G.price.gas[t]/G.dev.ngas.eff:G.price.coal[t]/G.dev.solid.eff;gain+=.5*Math.min(d,s.e*at(pl.electro.heat,t))*f}
   // for the page (advice.js): what it brings with what stands now (first) and when nothing is missing (later), and what it lacks today
@@ -81,7 +82,7 @@ export function aims(L,c,who=L.co[c].who){
 }
 // all that a company could order now, the best first: {p, a, v: worth for the money and the time, cost}
 export function options(L,c,st=STYLE[L.co[c].who],B=L.now(),keen=1){
-  const o=[],t=L.t,q=L.co[c],Z=L.Z,aim=aims(L,c).w,eur=worry(L,st)+(aim.clean-.6)*(st.strict??40)*clamp((L.year-1880)/80,.1,1),know=L.know(c),fee=B.fee,H=14,goal=GOAL[q.who]||{},far1=C.MARKS.filter(k=>!Z.marks[k[0]]).map(k=>[k[0],k[1](L,c,B),k[2]]),size=B.acc[c].size,
+  const o=[],t=L.t,q=L.co[c],Z=L.Z,aim=aims(L,c).w,eur=worry(L,st)+(aim.clean-.6)*(st.strict??40)*clamp((L.year-1880)/80,.1,1),know=L.know(c),fee=B.fee,H=14,goal=GOAL[q.who]||{},far1=C.stones().filter(k=>!Z.marks[k[0]]).map(k=>[k[0],k[1](L,c,B),k[2]]).concat(c===0&&L.aim&&Z.game&&Z.game.on?GM.open(L,B):[]),size=B.acc[c].size,
     add=(p,a,gain,m,w=1)=>{const pa={...p,a};for(const[k,x,f]of far1){const d=f(pa,L,c,B,m);if(d>0)gain+=keen*(goal[k]??1)*.16*size*Math.min(1,d/Math.max(d,1-x))*(x+d>=.99?1.3:1)}if(!(gain>0))return;const crew=.12*sum(fee)/NC;o.push({p,a,cost:m.cost,years:m.years,ok:m.ok,gain,v:w*gain/(m.cost/H*1.1+m.years*crew*.35+.02*crew)})};
   // offices
   for(const a of ALL)if(!q.on[a]){const m=L.may(c,{k:"join"},a);if(!m.ok&&m.why!=="money")continue;const f=L.free(a),n=L.co.filter(x=>x.on[a]).length,later=E.PEOPLE[a][Math.min(N-1,t+4)]/E.PEOPLE[a][t];add({k:"join"},a,(f*.6/(1+n)+(1-f)*.16-RULE.office)*fee[a]*later+(L.lead[a]<0?.3*fee[a]:.06*fee[a]),m,st.town*1.6*aim.homes)}
@@ -103,10 +104,10 @@ export function options(L,c,st=STYLE[L.co[c].who],B=L.now(),keen=1){
   for(let k=0;k<NK;k++){const n=KINDS[k];if(k===K.windmill&&L.year>1905||k===K.watermill&&L.year>1905||!E.PNEED[k].every(i=>know[i]))continue;
     for(const a of ALL){if(!q.on[a])continue;const m=L.may(c,{k:"n",v:k},a);if(!m.ok&&m.why!=="money")continue;const x=M.FIRM[k]||k<2?worth(L,c,k,a,m.gw,B):null;let gain=x?x.gain-(x.co2||0)*eur:0;
       if(x){const acc=B.acc[c],lack=acc.need>0?clamp((acc.need-acc.sure)/acc.need,0,1):0;if(x.firm)gain+=lack*x.firm*M.fixed(M.STD(t),t)*.45+(x.alarm||0)+(aim.safe-.6)*x.firm*M.fixed(M.STD(t),t)*(acc.need>0&&acc.sure<1.6*acc.need?.5:0);const st1=B.C[c][k*A+a]>0;let any=false;for(let j=0;j<NK&&!any;j++)if(M.FIRM[j]||j<2)any=B.C[c][j*A+a]>0;if(!any&&!st1)gain+=.05*fee[a]}
-      else if(["electro","soec","split","ammonia","efuel","biogas","dac"].includes(n)){const w=make(L,c,k,a,m.gw,B);gain=w.gain-(w.co2||0)*eur+(n==="biogas"?m.gw*8.76*eur*G.co2.gas:0)+(n==="dac"?catches(L,k,a,m.gw,B)*eur:0)}
+      else if(["electro","soec","split","ammonia","efuel","biogas","dac"].includes(n)){const w=make(L,c,k,a,m.gw,B);gain=w.gain-(w.co2||0)*eur+(n==="biogas"?m.gw*8.76*eur*G.co2.gas:0)+(n==="dac"&&!G.nostore?catches(L,k,a,m.gw,B)*eur:0)}
       else if(n==="arc")gain=m.gw*at(G.plant.arc.flh,t)/at(G.plant.arc.kwh,t)*B.mole.n-m.gw*CH.steady(k,t)*8.76*(B.P[B.gridOf[a]]?B.P[B.gridOf[a]].mean:B.cost0)-E.upkeep(k,t,m.gw,a,L.S);
       else if(n==="forest")gain=m.gw*5.4e-4*eur;else if(n==="wet")gain=m.gw*.0027*eur-E.upkeep(k,t,m.gw,a,L.S);
-      else if(n==="capture"){const x=catches(L,k,a,m.gw,B),w=make(L,c,k,a,m.gw,B);gain=w.gain+x*eur}
+      else if(n==="capture"){const x=catches(L,k,a,m.gw,B),w=make(L,c,k,a,m.gw,B);gain=w.gain+(G.nostore?0:x*eur)}
       else continue;
       add({k:"n",v:k},a,gain,m,(st.taste[n]||1)*(x?st.station:1))}}
   // cables: a cheaper market, and safety
@@ -130,4 +131,4 @@ export function mind(L,c,level=L.Z.level,who=L.co[c].who){
     if(purse-m.cost<lim){if(o.v>1.4&&!q.plan.length&&m.cost<purse-lim+2.5*Math.max(0,x.gain)){q.plan=[{p:o.p,a:o.a,cost:m.cost}];if(m.cost>.4*x.size)break}continue}
     if(L.order(c,[{p:o.p,a:o.a}])){taken.add(key);n--;purse-=m.cost}}
 }
-/* made by a program from /assets/js/game/four/minds.js, sha256 a8849f990f2ea511 */
+/* made by a program from /assets/js/game/four/minds.js, sha256 3eb1e6a2377f8715 */

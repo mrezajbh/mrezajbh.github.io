@@ -1746,10 +1746,6 @@ en: Wind and sun often give more power than Denmark needs. Electrolysers make hy
 da: Vind og sol giver ofte mere strøm, end Danmark har brug for. Elektrolysører laver brint af den, og anlæg gør brinten til gødning og brændstof. En boble siger, hvad et nyt anlæg ville mangle, og kontoen siger, hvor meget strøm der stadig bliver smidt væk.
 ar: كثيرًا ما تعطي الرياح والشمس كهرباء أكثر مما تحتاج إليه الدنمارك. تصنع منها المحلّلات الكهربائية الهيدروجين، وتحوّل المنشآت الهيدروجين إلى سماد ووقود. تقول فقاعة ما الذي سينقص منشأة جديدة، ويقول الحساب كم من الكهرباء ما زال يُهدر.
 
-en: In 600 test games the computer led all four companies. The four characters won 20% to 25% of them, and 9% ended too warm. A careful computer player won 71% of 100 games against calm rivals, 48% against steady ones and 15% against strong ones, and a careless one won no game.
-da: I 600 testspil ledede computeren alle fire selskaber. De fire figurer vandt 20% til 25% af dem, og 9% endte for varmt. En omhyggelig spiller, styret af computeren, vandt 71% af 100 spil mod rolige rivaler, 48% mod solide og 15% mod stærke, og en skødesløs vandt ikke et eneste spil.
-ar: في 600 لعبة تجريبية قاد الحاسوب الشركات الأربع كلها. فازت الشخصيات الأربع في 20% إلى 25% منها، وانتهت 9% منها بعالم أدفأ من اللازم. وفاز لاعب حاسوبي متأنٍّ في 71% من 100 لعبة أمام منافسين هادئين، وفي 48% أمام منافسين ثابتين، وفي 15% أمام منافسين أقوياء، ولم يفز لاعب مهمل بأي لعبة.
-
 en: A contest for a reaction: the reactor is a map of what it gives, with the trials of the four companies on it
 da: En dyst om en reaktion: Reaktoren er et kort over, hvad den giver, med de fire selskabers forsøg på
 ar: مسابقة على تفاعل: المفاعل خريطة لما يعطيه، وعليها تجارب الشركات الأربع
@@ -2086,10 +2082,6 @@ en: 46 moments from real history call the companies to a town. Whoever comes fir
 da: 46 øjeblikke fra den virkelige historie kalder selskaberne til en by. Den, der kommer først, lærer af dem, gør forretning eller vinder husstande. Under stormfloderne i 1872 og 2023 standser uret, og du sender dine hold fra dige til dige. Husstande flytter over til de selskaber, der bar jorden til et dige, som holder.
 ar: 46 لحظة من التاريخ الحقيقي تدعو الشركات إلى بلدة. من يصل أولًا يتعلّم منها أو يعقد صفقة أو يكسب منازل. وفي فيضانَي العاصفة سنتي 1872 و2023 تتوقف الساعة، وترسل فِرقك من سدّ إلى سدّ. وتنتقل منازل إلى الشركات التي حملت تراب سدّ صمد.
 
-en: At normal speed the 200 years take 20 minutes of clock. You can stop the clock or make it faster at any time, and it stands still for the council, the contests, the hardest weeks, the storm floods and every window. The game keeps your place in this browser.
-da: Ved normal hastighed tager de 200 år 20 minutter på uret. Du kan når som helst standse uret eller få det til at gå hurtigere, og det står stille under rådet, dysterne, de hårdeste uger og stormfloderne og ved hvert vindue. Spillet husker i denne browser, hvor du er nået til.
-ar: بالسرعة العادية تستغرق السنوات الـ 200 مدة 20 دقيقة من سير الساعة. تستطيع إيقاف الساعة أو تسريعها في أي وقت، وهي تتوقف أثناء المجلس والمسابقات وأصعب الأسابيع وفيضانات العواصف وعند كل نافذة. واللعبة تحفظ مكانك في هذا المتصفح.
-
 en: The people, their need for energy, the costs, the fuel prices, the weather and the gases come from the <1>sources</1> of this page, and the same equations count them as in the older modes. The seven reactors are the models of One Denmark, with <2>their papers</2>, and the storm floods rise as high as they were <3>measured</3>. The companies, the choice of the homes, the stations that fail, the crowns, the landmarks, the patents and the plans are rules of the game.
 da: Menneskene, deres behov for energi, omkostningerne, brændselspriserne, vejret og gasserne kommer fra <1>kilderne</1> på denne side, og de samme ligninger regner dem ud som i de ældre spil. De syv reaktorer er modellerne fra Ét Danmark med <2>deres artikler</2>, og stormfloderne stiger så højt, som de blev <3>målt</3>. Selskaberne, husstandenes valg, hvilke værker der svigter, kongekronerne, vartegnene, patenterne og planerne er spilleregler.
 ar: السكان وحاجتهم إلى الطاقة والتكاليف وأسعار الوقود والطقس والغازات تأتي من <1>مصادر</1> هذه الصفحة، وتحسبها المعادلات نفسها كما في الألعاب الأقدم. والمفاعلات السبعة هي نماذج لعبة دنمارك واحدة، مع <2>أوراقها البحثية</2>، وفيضانات العواصف ترتفع إلى الارتفاع الذي <3>قيس</3> لها. أما الشركات واختيار المنازل والمحطات التي تتعطل والتيجان والمعالم وبراءات الاختراع والخطط فهي قواعد من قواعد اللعبة.
@@ -2097,3 +2089,307 @@ ar: السكان وحاجتهم إلى الطاقة والتكاليف وأسع�
 en: The thermometer shows how much warmer the Earth would be if the whole world had lived like this Denmark. At 2.9 °C with calm rivals, 2.8 °C with steady ones and 2.7 °C with strong ones the game ends, and nobody wins.
 da: Termometeret viser, hvor meget varmere Jorden ville være, hvis hele verden havde levet som dette Danmark. Ved 2.9 °C med rolige rivaler, 2.8 °C med solide og 2.7 °C med stærke er spillet slut, og ingen vinder.
 ar: ميزان الحرارة يُظهر كم كانت الأرض ستصبح أدفأ لو عاش العالم كله مثل هذه الدنمارك. عند 2.9 °C مع منافسين هادئين، و2.8 °C مع منافسين ثابتين، و2.7 °C مع منافسين أقوياء تنتهي اللعبة ولا يفوز أحد.
+
+en: You lead your company from {0} on.
+da: Du leder dit selskab fra {0}.
+ar: تقود شركتك ابتداءً من {0}.
+
+en: The computer plays the years before for all four companies.
+da: Computeren spiller årene før for alle fire selskaber.
+ar: الحاسوب يلعب السنوات السابقة عن الشركات الأربع كلها.
+
+en: Your team leads your company now.
+da: Dit team leder nu dit selskab.
+ar: طاقمك يقود شركتك الآن.
+
+en: The clock waits now whenever one of your crews is free.
+da: Uret venter nu, hver gang et af dine hold er ledigt.
+ar: الساعة تنتظر الآن كلما تفرّغ أحد فِرقك.
+
+en: The clock runs on now.
+da: Uret går nu videre.
+ar: الساعة تواصل سيرها الآن.
+
+en: Your team led the company in this game, so it gives no stars.
+da: Dit team ledte selskabet i dette spil, så det giver ingen stjerner.
+ar: طاقمك قاد الشركة في هذه اللعبة، لذلك لا تعطي نجومًا.
+
+en: You are in front now.
+da: Du ligger forrest nu.
+ar: أنت في المقدّمة الآن.
+
+en: The clock runs on.
+da: Uret går videre.
+ar: الساعة تواصل سيرها.
+
+en: The clock waits until every crew has an order.
+da: Uret venter, til hvert hold har en ordre.
+ar: الساعة تنتظر حتى يكون لكل فريق أمر.
+
+en: The foreman sends the crew by himself. He errs sometimes.
+da: Formanden sender selv holdet af sted. Nogle gange tager formanden fejl.
+ar: رئيس العمّال يرسل الفريق بنفسه. وهو يخطئ أحيانًا.
+
+en: The world
+da: Verdenen
+ar: العالم
+
+en: Short games and worlds
+da: Korte spil og verdener
+ar: ألعاب قصيرة وعوالم
+
+en: The whole game
+da: Hele spillet
+ar: اللعبة كاملة
+
+en: All five ages, 20 minutes on the clock.
+da: Alle fem tidsaldre, 20 minutter på uret.
+ar: العصور الخمسة كلها، 20 دقيقة على الساعة.
+
+en: The computer plays the years before for all four companies. Then you have 40 years, 4 minutes on the clock.
+da: Computeren spiller årene før for alle fire selskaber. Derefter har du 40 år, 4 minutter på uret.
+ar: الحاسوب يلعب السنوات السابقة عن الشركات الأربع كلها. ثم لك 40 سنة، أي 4 دقائق على الساعة.
+
+en: 40 years, 4 minutes on the clock.
+da: 40 år, 4 minutter på uret.
+ar: 40 سنة، أي 4 دقائق على الساعة.
+
+en: All four companies lose when the thermometer reaches {0} °C.
+da: Alle fire selskaber taber, når termometeret når {0} °C.
+ar: تخسر الشركات الأربع كلها حين يبلغ ميزان الحرارة {0} °C.
+
+en: Three stars until {0}
+da: Tre stjerner indtil {0}
+ar: ثلاث نجوم حتى {0}
+
+en: {0}, and {1} of all homes are yours. {2}
+da: {0}, og {1} af alle husstande er dine. {2}
+ar: {0}، و{1} من كل المنازل لك. {2}
+
+en: You lead 1 town
+da: Du fører i 1 by
+ar: تتصدّر بلدة واحدة
+
+en: You lead {0} towns
+da: Du fører i {0} byer
+ar: تتصدّر {0#بلدة واحدة|بلدتين|# بلدات|# بلدة}
+
+en: No company has more.
+da: Intet selskab har flere.
+ar: لا شركة لديها أكثر.
+
+en: One company has more.
+da: Ét selskab har flere.
+ar: شركة واحدة لديها أكثر.
+
+en: Two companies have more.
+da: To selskaber har flere.
+ar: شركتان لديهما أكثر.
+
+en: Three companies have more.
+da: Tre selskaber har flere.
+ar: ثلاث شركات لديها أكثر.
+
+en: You begin with one town, {0}, and two crews.
+da: Du begynder med én by, {0}, og to hold.
+ar: تبدأ ببلدة واحدة، {0}، وبفريقين.
+
+en: Your game stands in {0}.{1}{2}
+da: Dit spil er nået til {0}.{1}{2}
+ar: لعبتك وصلت إلى {0}.{1}{2}
+
+en: The clock waits for crews
+da: Uret venter på hold
+ar: الساعة تنتظر الفِرق
+
+en: The clock runs on
+da: Uret går videre
+ar: الساعة تواصل سيرها
+
+en: Lead it yourself
+da: Led det selv
+ar: قُدها بنفسك
+
+en: Let my team play
+da: Lad mit team spille
+ar: دع طاقمي يلعب
+
+en: If your team plays in it, this short game gives no stars.
+da: Hvis dit team spiller i det, giver dette korte spil ingen stjerner.
+ar: إذا لعب طاقمك فيها، فلن تعطي هذه اللعبة القصيرة نجومًا.
+
+en: A crew does one thing at a time. Every third office brings one more crew. While a crew waits, it earns nothing. You choose what happens then: the clock runs on, it waits for you, or the foreman sends the crew.
+da: Et hold gør én ting ad gangen. Hvert tredje kontor giver et hold mere. Mens et hold venter, tjener det ingenting. Du vælger, hvad der så sker: uret går videre, det venter på dig, eller formanden sender holdet af sted.
+ar: الفريق يفعل شيئًا واحدًا في كل مرة. كل ثالث مكتب يجلب فريقًا إضافيًا. والفريق الذي ينتظر لا يكسب شيئًا. وأنت تختار ما يحدث عندئذ: تواصل الساعة سيرها، أو تنتظرك، أو يرسل رئيس العمّال الفريق.
+
+en: Short games
+da: Korte spil
+ar: ألعاب قصيرة
+
+en: Each of the five ages is also a game of its own: 40 years, 4 minutes on the clock. The computer plays the years before it for all four companies, and nobody has points yet when you begin. Three stars wait: one for the first place, and one for each of two goals. Afterwards you can go on to 2050.
+da: Hver af de fem tidsaldre er også et spil for sig: 40 år, 4 minutter på uret. Computeren spiller årene før den for alle fire selskaber, og ingen har point endnu, når du begynder. Tre stjerner venter: én for førstepladsen og én for hvert af to mål. Bagefter kan du gå videre til 2050.
+ar: كل عصر من العصور الخمسة لعبة قائمة بذاتها أيضًا: 40 سنة، أي 4 دقائق على الساعة. الحاسوب يلعب السنوات التي قبله عن الشركات الأربع كلها، ولا يملك أحد نقاطًا بعد حين تبدأ. ثلاث نجوم تنتظر: واحدة للمركز الأول، وواحدة لكل هدف من هدفين. وبعد ذلك يمكنك أن تتابع حتى 2050.
+
+en: Worlds
+da: Verdener
+ar: عوالم
+
+en: A world changes one thing about Denmark: a price, a speed, its neighbours or its climate. You choose it before you begin. The window says what it changes, and names the paper where the numbers come from one. Each world has its own limit for the warming, so that it is a danger everywhere.
+da: En verden ændrer én ting ved Danmark: en pris, en hastighed, dets naboer eller dets klima. Du vælger den, før du begynder. Vinduet siger, hvad den ændrer, og nævner artiklen, når tallene kommer fra en. Hver verden har sin egen grænse for opvarmningen, så den er en fare overalt.
+ar: العالم الواحد يغيّر شيئًا واحدًا في الدنمارك: سعرًا، أو سرعة، أو جيرانها، أو مناخها. تختاره قبل أن تبدأ. تقول النافذة ما الذي يغيّره، وتذكر الورقة العلمية حين تأتي الأرقام من ورقة. ولكل عالم حدّه الخاص للاحترار، ليبقى الاحترار خطرًا في كل مكان.
+
+en: At any moment you can let your team play: then the computer leads your company, also in contests, storms and votes. You can take over again whenever you like. A short game gives no stars when your team has played in it.
+da: Du kan når som helst lade dit team spille: så leder computeren dit selskab, også i dyster, storme og afstemninger. Du kan overtage det igen, når du vil. Et kort spil giver ingen stjerner, når dit team har spillet i det.
+ar: يمكنك في أي لحظة أن تدع طاقمك يلعب: عندئذ يقود الحاسوب شركتك، في المسابقات والعواصف والتصويتات أيضًا. ويمكنك أن تتولّى القيادة من جديد متى شئت. ولا تعطي اللعبة القصيرة نجومًا إذا لعب طاقمك فيها.
+
+en: In these 40 years no company did more for Denmark.
+da: I disse 40 år gjorde intet selskab mere for Danmark.
+ar: طوال هذه السنوات الـ 40 لم تفعل أي شركة أكثر من أجل الدنمارك.
+
+en: No company did more for Denmark.
+da: Intet selskab gjorde mere for Danmark.
+ar: لم تفعل أي شركة أكثر من أجل الدنمارك.
+
+en: Another short game
+da: Et kort spil mere
+ar: لعبة قصيرة أخرى
+
+en: Go on to 2050
+da: Videre til 2050
+ar: تابع حتى 2050
+
+en: In this world wind and sun may not grow faster. A permit comes later.
+da: I denne verden må vind og sol ikke vokse hurtigere. En tilladelse kommer senere.
+ar: في هذا العالم لا يجوز أن تنمو الرياح والشمس أسرع. يأتي الترخيص لاحقًا.
+
+en: In this world the ground stays closed. The CO₂ can only become fuel.
+da: I denne verden forbliver jorden lukket. CO₂ kan kun blive til brændstof.
+ar: في هذا العالم يبقى باطن الأرض مغلقًا. ولا يمكن أن يصير CO₂ إلا وقودًا.
+
+en: First place
+da: Førsteplads
+ar: المركز الأول
+
+en: You have the most points when the age ends.
+da: Du har flest point, når tidsalderen slutter.
+ar: لديك أكثر النقاط حين ينتهي العصر.
+
+en: Trains run in 4 towns that you lead.
+da: Der kører tog i 4 byer, som du fører i.
+ar: القطارات تسير في 4 بلدات تتصدّرها.
+
+en: Five treasures
+da: Fem skatte
+ar: خمسة كنوز
+
+en: You have 5 of the 13 treasures.
+da: Du har 5 af de 13 skatte.
+ar: لديك 5 من الكنوز الـ 13.
+
+en: You own 5 cables between towns.
+da: Du ejer 5 kabler mellem byer.
+ar: تملك 5 كابلات بين البلدات.
+
+en: You have wind turbines at 3 towns.
+da: Du har vindmøller ved 3 byer.
+ar: لديك توربينات رياح عند 3 بلدات.
+
+en: The lamps stay on
+da: Lamperne bliver ved med at lyse
+ar: تبقى المصابيح مضاءة
+
+en: None of your homes is dark in the hardest week of 1969.
+da: Ingen af dine husstande er i mørke i den hårdeste uge i 1969.
+ar: لا يكون أي من منازلك في الظلام في أصعب أسبوع من 1969.
+
+en: 2 towns that you lead heat and work without coal, oil and gas.
+da: 2 byer, som du fører i, varmer og arbejder uden kul, olie og gas.
+ar: بلدتان تتصدّرهما تتدفّآن وتعملان من دون فحم ونفط وغاز.
+
+en: Half of your power comes from the wind.
+da: Halvdelen af din strøm kommer fra vinden.
+ar: نصف كهربائك يأتي من الرياح.
+
+en: Warm walls
+da: Varme vægge
+ar: جدران دافئة
+
+en: 4 towns that you lead have the second step of insulation.
+da: 4 byer, som du fører i, har det andet trin af isolering.
+ar: 4 بلدات تتصدّرها بلغ العزل فيها الخطوة الثانية.
+
+en: You make 3 TWh of fuel and fertiliser from hydrogen in one year.
+da: Du laver 3 TWh brændstof og gødning af brint på ét år.
+ar: تصنع 3 TWh من الوقود والسماد من الهيدروجين في سنة واحدة.
+
+en: Clean homes
+da: Rene hjem
+ar: منازل نظيفة
+
+en: Your homes cause less than 100 kg of CO₂ a year for each person.
+da: Dine husstande udleder under 100 kg CO₂ om året per person.
+ar: تتسبب منازلك في أقل من 100 kg من CO₂ في السنة لكل شخص.
+
+en: The week comes in the last winter of the age.
+da: Ugen kommer i tidsalderens sidste vinter.
+ar: يأتي الأسبوع في آخر شتاء من العصر.
+
+en: Today: {0}
+da: I dag: {0}
+ar: اليوم: {0}
+
+en: Today: {0} TWh
+da: I dag: {0} TWh
+ar: اليوم: {0} TWh
+
+en: Today: {0} kg
+da: I dag: {0} kg
+ar: اليوم: {0} kg
+
+en: Today: {0} of {1}
+da: I dag: {0} af {1}
+ar: اليوم: {0} من {1}
+
+en: Two rings at the right end of your crews show the two goals of this age. Tap one to read what it takes.
+da: To ringe i højre ende af dine hold viser de to mål i denne tidsalder. Tryk på en af dem for at læse, hvad der skal til.
+ar: حلقتان في آخر صف فِرقك تُظهران هدفَي هذا العصر. اضغط على إحداهما لتقرأ ما يلزم.
+
+en: Too fast for you? Tap here, and the clock waits whenever one of your crews is free.
+da: Går det for hurtigt? Tryk her, så venter uret, hver gang et af dine hold er ledigt.
+ar: أهي أسرع مما تريد؟ اضغط هنا، فتنتظر الساعة كلما تفرّغ أحد فِرقك.
+
+en: Your team leads your company.
+da: Dit team leder dit selskab.
+ar: طاقمك يقود شركتك.
+
+en: Brings a goal of this age nearer
+da: Bringer et af tidsalderens mål nærmere
+ar: يقرّب هدفًا من أهداف هذا العصر
+
+en: You have this star.
+da: Du har denne stjerne.
+ar: لديك هذه النجمة.
+
+en: A short game of 4 minutes
+da: Et kort spil på 4 minutter
+ar: لعبة قصيرة من 4 دقائق
+
+en: At normal speed the 200 years take 20 minutes of clock. You can stop the clock or make it faster at any time, and it stands still for the council, the contests, the hardest weeks, the storm floods and every window. If you like, it also waits whenever one of your crews is free, or your team plays for you until you take over again. The game keeps your place in this browser.
+da: Ved normal hastighed tager de 200 år 20 minutter på uret. Du kan når som helst standse uret eller få det til at gå hurtigere, og det står stille under rådet, dysterne, de hårdeste uger og stormfloderne og ved hvert vindue. Hvis du vil, venter det også, hver gang et af dine hold er ledigt, eller dit team spiller for dig, indtil du overtager igen. Spillet husker i denne browser, hvor du er nået til.
+ar: بالسرعة العادية تستغرق السنوات الـ 200 مدة 20 دقيقة من سير الساعة. تستطيع إيقاف الساعة أو تسريعها في أي وقت، وهي تتوقف أثناء المجلس والمسابقات وأصعب الأسابيع وفيضانات العواصف وعند كل نافذة. وإذا أردت، فهي تنتظر أيضًا كلما تفرّغ أحد فِرقك، أو يلعب طاقمك عنك إلى أن تتولّى القيادة من جديد. واللعبة تحفظ مكانك في هذا المتصفح.
+
+en: Five short games
+da: Fem korte spil
+ar: خمس ألعاب قصيرة
+
+en: Each of the five ages is also a game of its own: forty years, 4 minutes of clock. The computer plays the years before it for all four companies, and you see them fly by on the map. Then you lead, and three stars wait: one for the first place, and one for each of two goals, such as half of your power from the wind.
+da: Hver af de fem tidsaldre er også et spil for sig: fyrre år, 4 minutter på uret. Computeren spiller årene før den for alle fire selskaber, og du ser dem flyve forbi på kortet. Så leder du, og tre stjerner venter: én for førstepladsen og én for hvert af to mål, for eksempel halvdelen af din strøm fra vinden.
+ar: كل عصر من العصور الخمسة لعبة قائمة بذاتها أيضًا: أربعون سنة، أي 4 دقائق من سير الساعة. الحاسوب يلعب السنوات التي قبله عن الشركات الأربع كلها، وتراها تمرّ سريعًا على الخريطة. ثم تقود أنت، وثلاث نجوم تنتظر: واحدة للمركز الأول، وواحدة لكل هدف من هدفين، مثل أن يأتي نصف كهربائك من الرياح.
+
+en: You can play in the real Denmark or in one of thirteen others. Fuel stays cheap there, or the inventors are slow, or no cable leads abroad, or the warm current of the Atlantic stops. Each world has its own limit for the warming, so that it is a danger everywhere.
+da: Du kan spille i det virkelige Danmark eller i et af tretten andre. Dér forbliver brændsel billigt, eller opfinderne er langsomme, eller intet kabel fører til udlandet, eller Atlanterhavets varme strøm går i stå. Hver verden har sin egen grænse for opvarmningen, så den er en fare overalt.
+ar: يمكنك أن تلعب في الدنمارك الحقيقية أو في واحدة من ثلاث عشرة أخرى. هناك يبقى الوقود رخيصًا، أو يكون المخترعون بطيئين، أو لا يصل أي كابل إلى الخارج، أو يتوقف تيار الأطلسي الدافئ. ولكل عالم حدّه الخاص للاحترار، ليبقى الاحترار خطرًا في كل مكان.
+
+en: In 600 test games the computer led all four companies. The four characters won 20% to 25% of them, and 9% ended too warm. A careful computer player won 71% of 100 games against calm rivals, 48% against steady ones and 15% against strong ones, and a careless one won no game. In the five short games a careful computer player came first in 15% to 47% of the games against steady rivals, and a careless one in 0% to 10%.
+da: I 600 testspil ledede computeren alle fire selskaber. De fire figurer vandt 20% til 25% af dem, og 9% endte for varmt. En omhyggelig spiller, styret af computeren, vandt 71% af 100 spil mod rolige rivaler, 48% mod solide og 15% mod stærke, og en skødesløs vandt ikke et eneste spil. I de fem korte spil kom en omhyggelig spiller, styret af computeren, på førstepladsen i 15% til 47% af spillene mod solide rivaler og en skødesløs i 0% til 10%.
+ar: في 600 لعبة تجريبية قاد الحاسوب الشركات الأربع كلها. فازت الشخصيات الأربع في 20% إلى 25% منها، وانتهت 9% منها بعالم أدفأ من اللازم. وفاز لاعب حاسوبي متأنٍّ في 71% من 100 لعبة أمام منافسين هادئين، وفي 48% أمام منافسين ثابتين، وفي 15% أمام منافسين أقوياء، ولم يفز لاعب مهمل بأي لعبة. وفي الألعاب القصيرة الخمس جاء لاعب حاسوبي متأنٍّ في المركز الأول في 15% إلى 47% من الألعاب أمام منافسين ثابتين، ولاعب مهمل في 0% إلى 10% منها.

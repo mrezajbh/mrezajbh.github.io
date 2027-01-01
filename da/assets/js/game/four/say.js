@@ -4,6 +4,7 @@ import * as W from "../names.js";
 import {LAND} from "../land.js";
 import {KINDS,TECH} from "../engine.js";
 import {SAY} from "../one/cards.js";
+import {sig,pct} from "../fmt.js";
 import {WHO as ID} from "../../../../../assets/js/game/four/rules.js";
 export const AREA=G.areas.map(a=>a.name),SHORT=AREA.map(n=>n.replace("Nykøbing Falster","Nykøbing F."));
 export const WHO={you:"Du",engineer:"Ingeniøren",treasurer:"Kassereren",forester:"Skovfogeden"},NAME={you:"du",engineer:"ingeniøren",treasurer:"kassereren",forester:"skovfogeden"},BRIEF={you:"Du",engineer:"Ingeniør",treasurer:"Kasserer",forester:"Skovfoged"},LEADS=["du fører","ingeniøren fører","kassereren fører","skovfogeden fører"];
@@ -22,7 +23,9 @@ export const does=p=>p.k==="n"?W.PLANT[KINDS[p.v]][2]:p.k==="join"?"Kun hvor du 
 // the shelves: key, name, and what lies there
 export const SHELF=[["ideas","Idéer"],["power","Strøm"],["homes","Boliger"],["town","By"],["works","Anlæg"],["lib","Bibliotek"]];
 // why something cannot be ordered
-export const WHY={end:"Spillet er slut.",here:"Du har et kontor her.",far:"Ingen af dine kontorer ligger ved siden af denne by.",room:"Du kan ikke drive flere kontorer i denne tidsalder.",coming:"Et hold er allerede i gang med det.",office:"Åbn først et kontor i denne by.",taken:"Et andet selskab var hurtigere.",lead:"Det bestemmer kun det selskab, der fører i denne by.",full:"Der er ikke plads til mere af det her.",law:"Loven forbyder det.",place:"Det kan ikke stå her.",same:"Byen lever allerede sådan.",money:"Du kan ikke betale for det endnu."};
+export const WHY={end:"Spillet er slut.",here:"Du har et kontor her.",far:"Ingen af dine kontorer ligger ved siden af denne by.",room:"Du kan ikke drive flere kontorer i denne tidsalder.",coming:"Et hold er allerede i gang med det.",office:"Åbn først et kontor i denne by.",taken:"Et andet selskab var hurtigere.",lead:"Det bestemmer kun det selskab, der fører i denne by.",full:"Der er ikke plads til mere af det her.",law:"Loven forbyder det.",place:"Det kan ikke stå her.",same:"Byen lever allerede sådan.",money:"Du kan ikke betale for det endnu.",pace:"I denne verden må vind og sol ikke vokse hurtigere. En tilladelse kommer senere."};
+// where the ground stays closed (one of the worlds), a line below what capture does
+export const CLOSED="I denne verden forbliver jorden lukket. CO₂ kan kun blive til brændstof.",shut=p=>G.nostore&&p.k==="n"&&["capture","dac"].includes(KINDS[p.v]);
 export const techOf=i=>W.TECHS[TECH[i][0]];
 export const know=i=>`Først skal nogen kende dette: ${$D(W.TECHS[TECH[i][0]])}.`;
 // the four crowns, and what they count
@@ -48,6 +51,15 @@ export const PLAN={fast:["Hurtige hold","Dine hold bruger en femtedel mindre tid
 export const LAW={grid:["Alle husstande betaler for alle kabler: Et kabel koster den, der bygger det, 60% mindre, men giver en mindre afgift.","Den, der bygger et kabel, betaler det alene."],pool:["Lejet strøm koster det halve, og alle deler strømmanglen.","Hvert selskab tager sig af sine egne husstande."],atom:["Hvert selskab må bygge atomkraftværker.","Ingen må bygge atomkraftværker."],co2:["CO₂ forbliver gratis.","Et ton CO₂ koster 40 €.","Et ton CO₂ koster 80 €."],coal:["Ingen nye kulkraftværker, og de sidste lukker om ti år.","Kulkraftværkerne må fortsætte."],green:["Brændstof af brint sælges til omkring seks gange olieprisen.","Skibe og fly brænder olie som hidtil."]};
 // what homes like or do not like about a company: key, words when it helps, words when it hurts
 export const LIKE={price:["Lav pris","Høj pris"],near:["Værk i byen","Intet værk her"],made:["Boliger, skoler og parker",""],trust:["Tillid","Lille tillid"],dark:["","Mørke aftener"],clean:["Ren luft","Snavset luft"],woo:["Kampagne",""],deal:["Folkets pris",""],small:["Hjælp til de små",""],lag:["Byen klarer sig godt","Byen sakker bagud"]};
+// the short games (games.js): the first place, and the two goals of each age: name, and what it takes. STAND: how far it is
+export const STAR={first:["Førsteplads","Du har flest point, når tidsalderen slutter."],
+  rails:["De første tog","Der kører tog i 4 byer, som du fører i."],chests:["Fem skatte","Du har 5 af de 13 skatte."],
+  grid:["Ét elnet til alle","Du ejer 5 kabler mellem byer."],askov:["Lys fra vinden","Du har vindmøller ved 3 byer."],
+  lamps:["Lamperne bliver ved med at lyse","Ingen af dine husstande er i mørke i den hårdeste uge i 1969."],war:["Når der ikke kommer kul","2 byer, som du fører i, varmer og arbejder uden kul, olie og gas."],
+  half:["Halvdelen fra vinden","Halvdelen af din strøm kommer fra vinden."],walls:["Varme vægge","4 byer, som du fører i, har det andet trin af isolering."],
+  ships:["Brændstof til skibene","Du laver 3 TWh brændstof og gødning af brint på ét år."],clean:["Rene hjem","Dine husstande udleder under 100 kg CO₂ om året per person."]};
+// how far a goal is, in words. v: today, n: what it takes
+export const stand=(k,v,n)=>k==="lamps"?"Ugen kommer i tidsalderens sidste vinter.":k==="half"?`I dag: ${$D(pct(v))}`:k==="ships"?`I dag: ${$D(sig(v,2))} TWh`:k==="clean"?v>0?`I dag: ${$D(sig(100/v,2))} kg`:"":`I dag: ${$D(Math.floor(v+1e-9))} af ${$D(n)}`;
 // the first steps, said by the foreman
 export const TEACH={
   start:"Du fører i én by, og dine to hold venter. Tag en af mine idéer nedenfor, eller træk en brik hen på en by.",
@@ -57,5 +69,7 @@ export const TEACH={
   rival:"De andre bygger på det samme kort. En byggeplads, en skat eller et vartegn tilhører den, der kommer først. En by kan vindes over.",
   crowns:"Rådet mødes hvert tiende år. I 1890 giver det fire kongekroner: flest husstande, sikrest strøm, laveste regninger og reneste luft.",
   spare:"I timer med megen vind smider Danmark nu strøm væk. Elektrolysører gør den til brint, og anlæg laver gødning og brændstof af brinten. Se på hylden med anlæg.",
+  star:"To ringe i højre ende af dine hold viser de to mål i denne tidsalder. Tryk på en af dem for at læse, hvad der skal til.",
+  hold:"Går det for hurtigt? Tryk her, så venter uret, hver gang et af dine hold er ledigt.",
   hot:"Termometeret viser, hvor varm verden ville blive, hvis alle levede som dette Danmark. Ved grænsen taber alle fire selskaber sammen."};
-/* made by a program from /assets/js/game/four/say.js, sha256 3b7dc54d766b3681 */
+/* made by a program from /assets/js/game/four/say.js, sha256 20adb56a35d2d32c */

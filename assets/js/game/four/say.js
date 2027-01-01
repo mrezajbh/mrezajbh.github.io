@@ -4,6 +4,7 @@ import * as W from "../names.js";
 import {LAND} from "../land.js";
 import {KINDS,TECH} from "../engine.js";
 import {SAY} from "../one/cards.js";
+import {sig,pct} from "../fmt.js";
 import {WHO as ID} from "./rules.js";
 export const AREA=G.areas.map(a=>a.name),SHORT=AREA.map(n=>n.replace("Nykøbing Falster","Nykøbing F."));
 export const WHO={you:"You",engineer:"The engineer",treasurer:"The treasurer",forester:"The forester"},NAME={you:"you",engineer:"the engineer",treasurer:"the treasurer",forester:"the forester"},BRIEF={you:"You",engineer:"Engineer",treasurer:"Treasurer",forester:"Forester"},LEADS=["you lead","the engineer leads","the treasurer leads","the forester leads"];
@@ -22,7 +23,9 @@ export const does=p=>p.k==="n"?W.PLANT[KINDS[p.v]][2]:p.k==="join"?"Only where y
 // the shelves: key, name, and what lies there
 export const SHELF=[["ideas","Ideas"],["power","Power"],["homes","Homes"],["town","Town"],["works","Works"],["lib","Library"]];
 // why something cannot be ordered
-export const WHY={end:"The game is over.",here:"You have an office here.",far:"None of your offices is beside this town.",room:"You cannot run more offices in this age.",coming:"A crew is on it already.",office:"First open an office in this town.",taken:"Another company was faster.",lead:"Only the company that leads this town decides that.",full:"There is no more room for it here.",law:"The law forbids it.",place:"It cannot stand here.",same:"The town lives like this already.",money:"You cannot pay for it yet."};
+export const WHY={end:"The game is over.",here:"You have an office here.",far:"None of your offices is beside this town.",room:"You cannot run more offices in this age.",coming:"A crew is on it already.",office:"First open an office in this town.",taken:"Another company was faster.",lead:"Only the company that leads this town decides that.",full:"There is no more room for it here.",law:"The law forbids it.",place:"It cannot stand here.",same:"The town lives like this already.",money:"You cannot pay for it yet.",pace:"In this world wind and sun may not grow faster. A permit comes later."};
+// where the ground stays closed (one of the worlds), a line below what capture does
+export const CLOSED="In this world the ground stays closed. The CO₂ can only become fuel.",shut=p=>G.nostore&&p.k==="n"&&["capture","dac"].includes(KINDS[p.v]);
 export const techOf=i=>W.TECHS[TECH[i][0]];
 export const know=i=>`First somebody must know this: ${W.TECHS[TECH[i][0]]}.`;
 // the four crowns, and what they count
@@ -48,6 +51,15 @@ export const PLAN={fast:["Fast crews","Your crews need a fifth less time."],crew
 export const LAW={grid:["All homes pay for all cables: a cable costs its builder 60% less, but earns a smaller toll.","Whoever builds a cable pays for it alone."],pool:["Hired power costs half as much, and all share a shortage.","Every company looks after its own homes."],atom:["Every company may build nuclear stations.","Nobody may build nuclear stations."],co2:["CO₂ stays free.","A tonne of CO₂ costs 40 €.","A tonne of CO₂ costs 80 €."],coal:["No new coal stations, and the last ones close in ten years.","Coal stations may go on."],green:["Fuel from hydrogen sells for about six times the price of oil.","Ships and planes burn oil as before."]};
 // what homes like or do not like about a company: key, words when it helps, words when it hurts
 export const LIKE={price:["Low price","High price"],near:["Station in the town","No station here"],made:["Housing, schools and parks",""],trust:["Trust","Little trust"],dark:["","Dark evenings"],clean:["Clean air","Dirty air"],woo:["Campaign",""],deal:["The people's price",""],small:["Help for the small",""],lag:["The town does well","The town falls behind"]};
+// the short games (games.js): the first place, and the two goals of each age: name, and what it takes. STAND: how far it is
+export const STAR={first:["First place","You have the most points when the age ends."],
+  rails:["The first trains","Trains run in 4 towns that you lead."],chests:["Five treasures","You have 5 of the 13 treasures."],
+  grid:["One grid for all","You own 5 cables between towns."],askov:["Light from the wind","You have wind turbines at 3 towns."],
+  lamps:["The lamps stay on","None of your homes is dark in the hardest week of 1969."],war:["When no coal comes","2 towns that you lead heat and work without coal, oil and gas."],
+  half:["Half from the wind","Half of your power comes from the wind."],walls:["Warm walls","4 towns that you lead have the second step of insulation."],
+  ships:["Fuel for the ships","You make 3 TWh of fuel and fertiliser from hydrogen in one year."],clean:["Clean homes","Your homes cause less than 100 kg of CO₂ a year for each person."]};
+// how far a goal is, in words. v: today, n: what it takes
+export const stand=(k,v,n)=>k==="lamps"?"The week comes in the last winter of the age.":k==="half"?`Today: ${pct(v)}`:k==="ships"?`Today: ${sig(v,2)} TWh`:k==="clean"?v>0?`Today: ${sig(100/v,2)} kg`:"":`Today: ${Math.floor(v+1e-9)} of ${n}`;
 // the first steps, said by the foreman
 export const TEACH={
   start:"You lead one town, and your two crews are waiting. Take one of my ideas below, or pull a piece onto a town.",
@@ -57,4 +69,6 @@ export const TEACH={
   rival:"The others build on the same map. A building site, a treasure or a landmark belongs to whoever is first. A town can be won over.",
   crowns:"The council meets every ten years. In 1890 it gives four crowns: most homes, safest power, lowest bills and cleanest air.",
   spare:"In windy hours Denmark now throws power away. Electrolysers turn it into hydrogen, and works make fertiliser and fuel of the hydrogen. Look at the shelf of works.",
+  star:"Two rings at the right end of your crews show the two goals of this age. Tap one to read what it takes.",
+  hold:"Too fast for you? Tap here, and the clock waits whenever one of your crews is free.",
   hot:"The thermometer shows how warm the world would get if everybody lived like this Denmark. At the limit all four companies lose together."};

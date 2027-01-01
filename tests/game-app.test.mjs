@@ -57,7 +57,7 @@ test("game app: the list of each language holds the whole game, and every listed
     assert.ok(!names.some(f => /game-players\.json$|search\.json$|game-files\.json$/.test(f)), "the list itself and files that a scheduled job rewrites stay out, else every run of the job would make the list old");
     assert.deepEqual(names.filter(f => /\.html$/.test(f)).sort(), ["game-one.html", "game-play.html", "game.html"], "the three pages of the game and no other page");
     // the main game: its scripts, its style sheet and its pictures
-    for (const need of ["assets/js/game/four/main.js", "assets/js/game/four/live.js", "assets/js/game/four/rules.js", "assets/js/game/moments.js", "assets/js/game/four/storm.js", "assets/js/game/flood.js", "assets/css/four.css", "assets/css/earth.css"]) assert.ok(has(need), lang + ": " + need);
+    for (const need of ["assets/js/game/four/main.js", "assets/js/game/four/live.js", "assets/js/game/four/rules.js", "assets/js/game/moments.js", "assets/js/game/four/storm.js", "assets/js/game/four/games.js", "assets/js/game/worlds.js", "assets/js/game/flood.js", "assets/css/four.css", "assets/css/earth.css"]) assert.ok(has(need), lang + ": " + need);
     for (const need of ["lead", "pull", "council", "crowns", "contest", "mole", "week", "flood", "lab"]) assert.ok(`assets/img/four/${need}.avif` in list.avif, lang + ": view " + need);
     assert.ok((home ? "../" : "") + "assets/img/game/four/title.avif" in list.avif, lang + ": the card of the main game");
     // One Denmark: its scripts, its style sheets, its sounds and its pictures

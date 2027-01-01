@@ -212,7 +212,7 @@ body.m4p{margin:0;background:#12405c;overscroll-behavior:none}
 .m4-dlg .vt{display:flex;gap:2px;margin:6px 0 12px}.m4-dlg .vt i{font-style:normal;flex:0 0 auto;width:calc(var(--w)*100%);min-width:0;overflow:hidden;white-space:nowrap;padding:7px 0;text-align:center;background:#38505c;font-size:13px;border-radius:4px}.m4-dlg .vt .on{background:var(--brass);color:#201602}.m4-dlg .vt b{display:block}
 .m4-dlg .pl{display:grid;gap:8px}.m4 .m4-dlg .pl button{display:grid;width:100%;text-align:right;gap:2px;padding:10px 14px;border-radius:12px;background:var(--panel2);border:1.5px solid rgba(232,189,94,.55);min-height:56px;position:relative}
 .m4-dlg .pl b{font:660 16px/1.2 var(--sans)}.m4-dlg .pl span{color:var(--ink2);line-height:1.32}.m4 .m4-dlg .pl .off{opacity:.62;border-color:var(--c);cursor:default}.m4-dlg .pl em{position:absolute;left:12px;top:9px;font-style:normal;font-size:13px}
-.m4-dlg .mn{display:grid;gap:3px;padding-top:4px}.m4 .m4-dlg .mn :is(button,a){display:flex;align-items:center;gap:13px;width:100%;min-height:48px;padding:0 10px;border-radius:12px;box-sizing:border-box;color:var(--ink);text-decoration:none;text-align:right;font-size:16px}.m4 .m4-dlg .mn :is(button,a):hover{background:rgba(255,255,255,.07)}
+.m4-dlg .mn{display:grid;gap:3px;padding-top:4px}.m4 .m4-dlg .mn :is(button,a){display:flex;align-items:center;gap:13px;width:100%;min-height:46px;padding:0 10px;border-radius:12px;box-sizing:border-box;color:var(--ink);text-decoration:none;text-align:right;font-size:16px}.m4 .m4-dlg .mn :is(button,a):hover{background:rgba(255,255,255,.07)}
 .m4-dlg .lg li{display:grid;grid-template-columns:42px auto 1fr;gap:8px;padding:6px 0;border-bottom:1px solid var(--line);line-height:1.35}.m4-dlg .lg li>span{grid-column:3}
 /* ---------- wide windows */
 @media (min-width:760px){
@@ -301,4 +301,24 @@ body.m4p{margin:0;background:#12405c;overscroll-behavior:none}
 .m4 .df-pn{max-height:calc(100% - 10px);overflow-y:auto;overscroll-behavior:contain}.m4 .df-pn .df-sc{max-height:none;overflow:visible}.m4 .df-pn{--pb:calc(12px + env(safe-area-inset-bottom))}@media(max-width:760px){.m4 .df-pn{--pb:calc(9px + env(safe-area-inset-bottom))}}@media(min-width:1000px) and (min-height:521px){.m4 .df-pn.df-end{left:auto;right:14px;top:14px;width:430px;max-height:none;transform:none}}.m4 .df-b.end{position:sticky;bottom:calc(-1*var(--pb));z-index:1;margin:0 -2px calc(-1*var(--pb));padding:9px 2px var(--pb);background:linear-gradient(transparent,#12222d 9px)}
 .df-pn .rs4{padding:0;list-style:none;margin:8px 0 9px}.df-pn h3{margin:10px 0 4px;font:660 15px/1.25 var(--sans);color:var(--brass)}.df-pn>p{margin:0 0 7px;font-size:14.5px;line-height:1.36;color:var(--ink2)}.df-pn>p b{color:var(--ink)}
 .df-pn .ac{width:100%;margin:0 0 8px;border-collapse:collapse;font-variant-numeric:tabular-nums}.df-pn .ac :is(th,td){padding:6px 0;border-top:1px solid var(--line);font-weight:500;font-size:14.5px;text-align:right}.df-pn .ac td{text-align:left;white-space:nowrap}.df-pn .ac td.dn{color:var(--dn)}.df-pn .ac td.up{color:var(--up)}
-/* made by a program from /assets/css/four.css, sha256 e362c86772dacb41 */
+/* ---------- short games: stars, the ages, the film of the years before, and the team that plays */
+.m4 .g-star{display:inline-grid;width:1.15em;height:1.15em;color:rgba(255,255,255,.28);vertical-align:-.2em}.m4 .g-star svg{width:100%;height:100%;fill:currentColor}.m4 .g-star.on{color:var(--brass)}
+.m4-dlg .ag{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:6px 0 12px}
+.m4 .m4-dlg .ag button{display:grid;grid-template-columns:42px 1fr;gap:9px;align-items:center;width:100%;height:100%;min-height:74px;padding:7px 8px;text-align:right;border-radius:13px;background:var(--panel2);border:1.5px solid rgba(255,255,255,.1);font-size:13px;line-height:1.25;color:var(--ink2)}
+.m4 .m4-dlg .ag [aria-pressed=true]{border-color:var(--brass);background:rgba(232,189,94,.16);color:var(--ink);box-shadow:0 0 0 1px var(--brass)}
+.m4-dlg .ag .lv-em{width:42px}.m4-dlg .ag b{display:block;white-space:nowrap;font:660 14.5px/1.2 var(--sans);color:var(--ink);font-variant-numeric:tabular-nums}.m4-dlg .ag .ss{display:block;margin-top:2px;font-size:14px}
+@media(max-width:380px){.m4 .m4-dlg .ag button{grid-template-columns:34px 1fr;gap:7px;padding:7px 7px 7px 5px}.m4-dlg .ag .lv-em{width:34px}.m4-dlg .ag b{font-size:14px;letter-spacing:-.01em}}
+.m4-dlg .opt.one{grid-template-columns:1fr;margin-bottom:8px}
+.m4-dlg .ring .g-star{width:22px;height:22px;vertical-align:0}.m4-dlg .mk em{display:block;font-style:normal;color:var(--brass)}
+.m4-dlg.s-end footer .m4-b:first-child:not(:nth-last-child(-n+2)){flex:1 1 100%}
+.m4-dlg .mk.st{margin:4px 0 12px;padding:8px 10px;border-radius:12px;background:rgba(232,189,94,.1)}
+.m4-dlg .sw+.sw{margin-top:4px}
+.m4-ch .fr{stroke:var(--brass);stroke-width:1;stroke-dasharray:3 3}
+.m4 .gs{display:flex;flex:none;gap:4px;margin:-3px auto -3px 0;padding:3px;border-radius:28px;background:rgba(19,34,43,.86);box-shadow:0 0 0 1px rgba(232,189,94,.5);position:sticky;left:0}.m4 .cr.gl::before{background:conic-gradient(var(--brass) calc(var(--p,0)*360deg),rgba(255,255,255,.22) 0)}.m4 .cr.gl .g-star{position:absolute;left:-3px;bottom:-4px;width:20px;height:20px;filter:drop-shadow(0 0 2px #000) drop-shadow(0 0 1px #000)}
+.m4-card .sr{position:absolute;left:-9px;top:0;font-style:normal;font-size:15px;filter:drop-shadow(0 0 2px #000)}
+.m4-ns .tk.go{font-size:20px}
+.m4-film{position:absolute;right:0;left:0;top:0;bottom:0;display:grid;justify-items:center;align-content:end;gap:6px;padding:0 16px calc(34px + var(--sab));text-align:center;pointer-events:none;background:linear-gradient(transparent 55%,rgba(9,30,44,.86));z-index:6}
+.m4-film b{font:700 64px/1 var(--sans);font-variant-numeric:tabular-nums;text-shadow:0 2px 16px #04202a}.m4-film i{width:220px;height:6px;border-radius:3px;background:linear-gradient(90deg,var(--brass) calc(var(--p,0)*100%),rgba(255,255,255,.22) 0)}.m4-film span{max-width:300px;text-shadow:0 1px 8px #04202a}
+.m4.film .g-names{visibility:visible}
+.m4-tm{display:none;align-items:center;gap:12px;padding:12px}.m4-tm span{flex:1;font-weight:600}.m4.team .m4-tm{display:flex}.m4.team :is(.m4-tabs,.m4-cards,.m4-here,.cr.h){display:none}
+/* made by a program from /assets/css/four.css, sha256 dc664701c61a8379 */

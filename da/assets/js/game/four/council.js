@@ -68,6 +68,8 @@ export const MARKS=[
   ["ships",(L,c,B)=>makes(B,c)/SHIPS,(p,L,c,B,x)=>left(B)&&st(p,"efuel","ammonia")?x.gw*8.76*.5/SHIPS:0],
   ["life",(L,c,B)=>L.year>1990&&B.acc[c].homes>.05?LIFE/Math.max(LIFE,B.acc[c].air):0,()=>0],
   ["clean",(L,c,B)=>L.year>1900&&B.acc[c].co2<.02*B.acc[c].out?B.acc[c].out/2:0,()=>0]];
+// the landmarks that can be reached in this world: none for storing where the ground stays closed
+export const stones=()=>G.nostore?MARKS.filter(k=>k[0]!=="store"):MARKS;
 // who has reached one this year: the first gets it; two in the same year share the honour, and both get the points
 export function marks(L,B=L.now()){const Z=L.Z,o=[];for(const[k,f]of MARKS)if(!Z.marks[k]){const w=CO.filter(c=>f(L,c,B)>=1-1e-9);if(w.length){Z.marks[k]={y:L.year,c:w};for(const c of w)Z.co[c].points+=RULE.mark;o.push([k,w])}}return o}
-/* made by a program from /assets/js/game/four/council.js, sha256 446bb5dd63097e27 */
+/* made by a program from /assets/js/game/four/council.js, sha256 c35f9c5f887b8893 */

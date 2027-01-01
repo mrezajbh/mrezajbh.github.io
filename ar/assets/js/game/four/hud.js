@@ -1,11 +1,12 @@
 import{$D,$P}from"../../i18n.js";// The main game: what stands above the map all the time. Year, clock, money, the race of the four, the warming, the player's crews, and short news.
-import {ic} from "../icons.js";
+import {ic,star} from "../icons.js";
 import {face} from "../cast.js";
 import {eur as eur0,size,sig,plus,esc,pct} from "../fmt.js";
 import {KINDS} from "../engine.js";
 import {WHO,RULE,AGES} from "../../../../../assets/js/game/four/rules.js";
 import {MOMENTS} from "../moments.js";
 import * as Y from "./say.js";
+import * as GM from "./games.js";
 // each company has a colour and a shape, the same as in One Denmark: nobody has to tell the four apart by colour alone
 const SHAPE=['<circle cx="12" cy="12" r="9"/>','<path d="M12 3.4 21.2 19.6H2.8z" stroke-width="2.4" stroke-linejoin="round" stroke="currentColor"/>','<rect x="3.8" y="3.8" width="16.4" height="16.4" rx="2.6"/>','<path d="M3.7 13.4C3.7 6.8 9 3.2 20.3 3.700 20.9 15 17.2 20.3 10.6 20.300c-1.5 0-2.9-.4-4-1.2L3.8 21.9 2.1 20.2l2.8-2.8c-.8-1.1-1.2-2.5-1.2-4z"/>'];
 // the homes of a town as a strip in the colours of the companies; grey are those without one
@@ -16,6 +17,8 @@ export const shot=k=>`<span class="m4-mz"><i class="lv-mz" style="--x:${k%7};--y
 const SHEET={h:0,w:9,r:16,i:22,f:27};
 // the picture of a piece
 export const pic=(p,cls="")=>p.k==="n"?`<i class="g-tok k-${KINDS[p.v]} ${cls}" aria-hidden="true"></i>`:p.k==="land"?`<i class="lv-gm ${cls}" style="--i:${p.v}" aria-hidden="true"></i>`:p.k==="join"?`<i class="lv-t flag ${cls}" aria-hidden="true"></i>`:p.k==="woo"?`<i class="lv-t heart ${cls}" aria-hidden="true"></i>`:p.k==="dist"?`<i class="g-way ct-model ${cls}" style="--v:${p.v}" aria-hidden="true"></i>`:p.k==="link"?`<i class="g-way crw ${cls}" style="--x:2" aria-hidden="true"></i>`:`<i class="g-way ${cls}" style="--x:${(SHEET[p.k]+p.v)%8};--y:${SHEET[p.k]+p.v>>3}" aria-hidden="true"></i>`;
+// the picture of a goal of a short game
+export const FACE={rails:{k:"r",v:1},chests:{k:"land",v:4},grid:{k:"link"},askov:{k:"n",v:KINDS.indexOf("wind")},lamps:{k:"n",v:KINDS.indexOf("coal")},war:{k:"h",v:6},half:{k:"n",v:KINDS.indexOf("sea")},walls:{k:"i",v:2},ships:{k:"n",v:KINDS.indexOf("efuel")},clean:{k:"h",v:4}};
 // a number and its unit stay on one line
 const nb=s=>s.replace(/ /g,"\u00a0");export const eur=m=>nb(eur0(m)),sized=(k,g)=>nb(size(k,g)),deg=x=>nb(`⁦${$D((x<.05?0:x).toFixed(x>.05&&x<1?2:1))} °C⁩`);
 export function createHud(X){
@@ -32,12 +35,14 @@ export function createHud(X){
     put(".m4-race",`<span class="vh">السباق: النقاط والمنازل والاحترار</span>${T.map(([c,n,h])=>`<span class="ch c${c}${n===lead&&n>0?" first":""}">${$D(token(c,16))}<b>${$D(n)}</b><i style="--h:${h.toFixed(3)}"></i></span>`).join("")}<span class="th${d>lim-.35?" hot":d>lim-.9?" warm":""}" style="--w:${Math.min(1,d/lim).toFixed(3)}">${$D(ic("heat",16))}<b>${$D(deg(d))}</b></span>`);
     drawCrews();
   }
+  // the two goals of a short game (games.js), as rings at the end of the row of crews
+  const goals=()=>{const L=X.L;return L.Z.game&&L.Z.game.on?`<span class="gs">${GM.far(L).map(([k,v,n,y])=>`<button type="button" class="cr gl${y?" got":""}" data-do="race" data-f="go-${k}" style="--p:${y?1:Math.max(0,Math.min(.98,v/n)).toFixed(2)}" aria-label="${esc(`${Y.STAR[k][0]}. ${y?"لديك هذه النجمة.":Y.stand(k,v,n)}`)}">${$D(pic(FACE[k]))}${y?$D(star(1)):""}</button>`).join("")}</span>`:""};
   // the crews of the player: what each one does, and how far it is
   function drawCrews(){
     const L=X.L,p=L.co[0],now=L.year,wait=p.orders.reduce((n,o)=>n+o.jobs.filter(j=>j.state==="wait").length,0),h=`${(p.crews.map(w=>{const j=w.job,f=w.state==="idle"?0:Math.min(1,Math.max(0,(now-w.t0)/Math.max(1e-6,w.t1-w.t0)));
-      return w.state==="idle"?`<button type="button" class="cr idle" data-do="idle" data-f="cr${w.id}" aria-label="فريق ينتظر في ${$D(esc(Y.AREA[w.at]))}">${$D(ic("crew",22))}</button>`:`<button type="button" class="cr ${w.state}" data-do="job" data-v="${j.id}" data-f="cr${w.id}" style="--p:${f.toFixed(2)}" aria-label="${w.state==="go"?`في الطريق إلى ${$D(esc(Y.AREA[j.a]))}: ${$D(esc(Y.nameOf(j.p)))}`:`يعمل في ${$D(esc(Y.AREA[j.a]))}: ${$D(esc(Y.nameOf(j.p)))}`}">${$D(pic(j.p))}</button>`}).join(""))+(wait?`<button type="button" class="cr q" data-do="queue" data-f="queue" aria-label="${$P(wait,"طلب واحد ينتظر|طلبان ينتظران|# طلبات تنتظر|# طلبًا ينتظر")}">+${$D(wait)}</button>`:"")+(L.Z.mom.open.filter(x=>p.on[x.a]).map(x=>`<button type="button" class="cr mom" data-do="moment" data-v="${x.k}" data-f="mo${x.k}" style="--p:${Math.max(0,(x.till-now)/RULE.moment.years).toFixed(2)}" aria-label="${esc(`${Y.SHORT[x.a]}: ${MOMENTS[x.k].t}`)}">${$D(shot(x.k))}</button>`).join(""))}<button type="button" class="cr h" data-do="hire" data-f="hire" aria-label="استأجر فريقًا إضافيًا">${$D(ic("plus",18))}</button>`;
-    const shape=h.replace(/--p:[\d.]+/g,"");if(was.c!==shape){was.c=shape;const f=crews.contains(document.activeElement)?document.activeElement.dataset.f:null;crews.innerHTML=$D(h);if(f)crews.querySelector(`[data-f="${f}"]`)?.focus({preventScroll:true})}
-    else{const B=crews.children;for(const x of L.Z.mom.open){const b=crews.querySelector(`[data-f="mo${x.k}"]`);if(b)b.style.setProperty("--p",Math.max(0,(x.till-now)/RULE.moment.years).toFixed(2))}p.crews.forEach((w,i)=>{if(w.state!=="idle"&&B[i])B[i].style.setProperty("--p",Math.min(1,Math.max(0,(now-w.t0)/Math.max(1e-6,w.t1-w.t0))).toFixed(2))})}
+      return w.state==="idle"?`<button type="button" class="cr idle" data-do="idle" data-f="cr${w.id}" aria-label="فريق ينتظر في ${$D(esc(Y.AREA[w.at]))}">${$D(ic("crew",22))}</button>`:`<button type="button" class="cr ${w.state}" data-do="job" data-v="${j.id}" data-f="cr${w.id}" style="--p:${f.toFixed(2)}" aria-label="${w.state==="go"?`في الطريق إلى ${$D(esc(Y.AREA[j.a]))}: ${$D(esc(Y.nameOf(j.p)))}`:`يعمل في ${$D(esc(Y.AREA[j.a]))}: ${$D(esc(Y.nameOf(j.p)))}`}">${$D(pic(j.p))}</button>`}).join(""))+(wait?`<button type="button" class="cr q" data-do="queue" data-f="queue" aria-label="${$P(wait,"طلب واحد ينتظر|طلبان ينتظران|# طلبات تنتظر|# طلبًا ينتظر")}">+${$D(wait)}</button>`:"")+(L.Z.mom.open.filter(x=>p.on[x.a]).map(x=>`<button type="button" class="cr mom" data-do="moment" data-v="${x.k}" data-f="mo${x.k}" style="--p:${Math.max(0,(x.till-now)/RULE.moment.years).toFixed(2)}" aria-label="${esc(`${Y.SHORT[x.a]}: ${MOMENTS[x.k].t}`)}">${$D(shot(x.k))}</button>`).join(""))}<button type="button" class="cr h" data-do="hire" data-f="hire" aria-label="استأجر فريقًا إضافيًا">${$D(ic("plus",18))}</button>${$D(goals())}`;
+    const shape=h.replace(/--p:[\d.]+/g,"").replace(/(data-f="go-[^>]*)aria-label="[^"]*"/g,"$1");if(was.c!==shape){was.c=shape;const f=crews.contains(document.activeElement)?document.activeElement.dataset.f:null;crews.innerHTML=$D(h);if(f)crews.querySelector(`[data-f="${f}"]`)?.focus({preventScroll:true})}
+    else{const B=crews.children;for(const x of L.Z.mom.open){const b=crews.querySelector(`[data-f="mo${x.k}"]`);if(b)b.style.setProperty("--p",Math.max(0,(x.till-now)/RULE.moment.years).toFixed(2))}for(const[k,v,n,y]of L.Z.game?GM.far(L):[]){const b=crews.querySelector(`[data-f="go-${k}"]`);if(b)b.style.setProperty("--p",y?1:Math.max(0,Math.min(.98,v/n)).toFixed(2))}p.crews.forEach((w,i)=>{if(w.state!=="idle"&&B[i])B[i].style.setProperty("--p",Math.min(1,Math.max(0,(now-w.t0)/Math.max(1e-6,w.t1-w.t0))).toFixed(2))})}
   }
   // short news below the bar, one after the other. o: {who: a company, a: a town to fly to, big: stays longer}
   function tell(html,o={}){
@@ -49,4 +54,4 @@ export function createHud(X){
   }
   return{top,news,crews,draw,tell,next,hush(){queue=[];showing=null;clearTimeout(timer);news.classList.remove("on");news.innerHTML=""},fresh(){was={}},get height(){return top.getBoundingClientRect().bottom}};
 }
-/* made by a program from /assets/js/game/four/hud.js, sha256 de4dd7ee95d8aff1 */
+/* made by a program from /assets/js/game/four/hud.js, sha256 db3a264220b14ded */
