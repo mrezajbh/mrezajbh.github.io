@@ -31,7 +31,7 @@ export function createHud(X){
   X.app.append(top,news,said);const q=s=>top.querySelector(s);let was={},queue=[],showing=null,timer=0,gone=0,since=0;
   const put=(s,h)=>{if(was[s]!==h){was[s]=h;q(s).innerHTML=h}};
   function draw(){
-    const L=X.L;if(!L)return;const p=L.co[0],x=p.acc||L.now().acc[0],y=Math.floor(L.year+1e-6),gain=p.acc?p.acc.gain:x.gain,lim=L.Z.lim,d=L.deg;
+    const L=X.L;if(!L)return;const p=L.co[0],x=p.acc||L.now().acc[0],y=Math.floor(L.year+1e-6),gain=p.acc?p.acc.gain+(p.acc.owners||0):x.gain,lim=L.Z.lim,d=L.deg;
     if(was.y!==y){was.y=y;q(".m4-yr b").textContent=y}q(".m4-yr i").style.setProperty("--p",((L.year%10)/10).toFixed(3));
     put(".m4-ck",[[0,"pause","Stop the clock"],[1,"1","As fast as usual"],[2,"2","Twice as fast"],[4,"3","Four times as fast"]].map(([v,n,t])=>`<button type="button" data-do="speed" data-v="${v}" data-f="sp${v}" aria-label="${t}" aria-pressed="${v===(X.run?X.speed:0)}">${v?`<span class="g-ar">${"▸".repeat(+n)}</span>`:'<span class="g-ps"></span>'}</button>`).join(""));
     const cr=L.credit(0),low=p.money<0;put(".m4-mo",`<b class="${low?"lo":""}">${eur(p.money)}</b><span class="${gain<0?"lo":""}">${plus(gain,eur)} a year</span>`);

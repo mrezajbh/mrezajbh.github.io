@@ -3849,3 +3849,35 @@ ar: CO₂ الذي تضيفه كل هذه المنشآت
 en: Counted against the same year without any works for hydrogen, ammonia and fuel. What they make replaces oil and bought fertiliser. But where coal or gas has to make the power for them, that adds CO₂.
 da: Regnet mod det samme år helt uden anlæg til brint, ammoniak og brændstof. Det, de laver, erstatter olie og købt gødning. Men hvor kul eller gas må lave strømmen til dem, giver det mere CO₂.
 ar: محسوبًا مقابل السنة نفسها من دون أي منشأة للهيدروجين والأمونيا والوقود. ما تصنعه يحلّ محلّ النفط والسماد المشترى. لكن حيث يكون على الفحم أو الغاز أن يصنع الكهرباء لها، يزيد ذلك CO₂.
+
+en: This browser cannot save the game now. It goes on, but it is lost when you close the page.
+da: Denne browser kan ikke gemme spillet nu. Det fortsætter, men det går tabt, når du lukker siden.
+ar: لا يستطيع هذا المتصفّح حفظ اللعبة الآن. اللعبة مستمرة، لكنها تضيع حين تُغلق الصفحة.
+
+en: This game goes on in another window. Load this page again to go on from there.
+da: Dette spil fortsætter i et andet vindue. Indlæs siden igen for at fortsætte derfra.
+ar: هذه اللعبة مستمرة في نافذة أخرى. أعِد تحميل هذه الصفحة لتُتابع من هناك.
+
+en: Money that lies idle melts away: each year your owners take {0} of what you have above {1} years of income. Spend it on crews, offices and stations.
+da: Penge, der bare ligger, smelter væk: Hvert år tager dine ejere {0} af det, du har ud over {1} års indtægt. Brug dem på hold, kontorer og værker.
+ar: المال الراكد يذوب: في كل سنة يأخذ مالكو شركتك {0} مما يزيد عندك على دخل {1#سنة واحدة|سنتين|# سنوات|# سنة}. أنفِقه على الفرق والمكاتب والمحطات.
+
+en: The works wait for hydrogen, and hardly any power is left over for it. More wind and sun would bring it.
+da: Anlæggene venter på brint, og der er næsten ingen strøm til overs til den. Mere vind og sol ville give den.
+ar: المنشآت تنتظر الهيدروجين، ولا يكاد يفيض له شيء من الكهرباء. ومزيد من الرياح والشمس يأتي بها.
+
+en: Back to your game of {0}
+da: Tilbage til dit spil fra {0}
+ar: العودة إلى لعبتك في سنة {0}
+
+en: See the result
+da: Se resultatet
+ar: شاهِد النتيجة
+
+en: Your last game is over. Its result is still here.
+da: Dit sidste spil er slut. Resultatet er her stadig.
+ar: انتهت لعبتك الأخيرة. ونتيجتها ما زالت هنا.
+
+en: Your owners take of the money that lies idle
+da: Dine ejere tager af de penge, der bare ligger
+ar: يأخذ مالكو شركتك من المال الراكد

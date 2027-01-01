@@ -5,7 +5,7 @@ import {LAND} from "../land.js";
 import {KINDS,TECH} from "../engine.js";
 import {SAY} from "../one/cards.js";
 import {sig,pct} from "../fmt.js";
-import {WHO as ID} from "./rules.js";
+import {WHO as ID,RULE} from "./rules.js";
 export const AREA=G.areas.map(a=>a.name),SHORT=AREA.map(n=>n.replace("Nykøbing Falster","Nykøbing F."));
 export const WHO={you:"You",engineer:"The engineer",treasurer:"The treasurer",forester:"The forester"},NAME={you:"you",engineer:"the engineer",treasurer:"the treasurer",forester:"the forester"},BRIEF={you:"You",engineer:"Engineer",treasurer:"Treasurer",forester:"Forester"},LEADS=["you lead","the engineer leads","the treasurer leads","the forester leads"];
 // what a town lacks, so that it cannot grow as fast as it wants
@@ -88,7 +88,7 @@ export const STAKE="The winner gets 1 point and the patent, and decides: keep it
 export const GET=["1 point for you, and you decide about the patent.","1 point for each of you, and each decides about the patent.","1 point for the winner.","1 point for each of the two."];
 // what works for molecules lack, so that they cannot run as they could
 export const LACKS={h2:"It would wait for hydrogen. Electrolysers make it.",co2:"It would wait for CO₂. Biogas plants and capture bring it.",power:"There is hardly any spare power for it yet.",works:"Nobody uses its hydrogen yet. Works for fertiliser or fuel are missing.",field:"The fields have enough fertiliser. The rest goes to ships.",fuel:"No works makes fuel yet, so nobody buys the CO₂."};
-export const MISS={h2:"The works wait for hydrogen. More electrolysers could make it.",co2:"The fuel works wait for CO₂. Biogas plants and capture could bring it.",works:"Hydrogen is left over. More works for fertiliser or fuel could use it.",more:"Power is still thrown away. More electrolysers could use it.",start:"Nobody uses this power yet. Electrolysers and works could."};
+export const MISS={h2:"The works wait for hydrogen. More electrolysers could make it.",power:"The works wait for hydrogen, and hardly any power is left over for it. More wind and sun would bring it.",co2:"The fuel works wait for CO₂. Biogas plants and capture could bring it.",works:"Hydrogen is left over. More works for fertiliser or fuel could use it.",more:"Power is still thrown away. More electrolysers could use it.",start:"Nobody uses this power yet. Electrolysers and works could."};
 // the plans of the council: name, and what it does for ten years
 export const PLAN={fast:["Fast crews","Your crews need a fifth less time."],crew:["One more crew","You have one more crew."],cheap:["Better parts","New stations cost you 15% less."],fuel:["Long contracts","Your fuel costs 20% less."],loan:["An open bank","You may owe twice as much, and you pay no interest."],price:["The people's price","Homes like you more, as if your price were a step lower."],school:["A school for engineers","Your library learns in two thirds of the time."],warm:["Help for homes","New ways to heat, work and travel cost you half."],town:["Open doors","Offices and campaigns cost you 60% less, and offices open twice as fast."],loyal:["Loyal homes","Only half as many of your homes think again."],build:["City planners","Housing, schools and parks cost you half and take half the time."],trade:["Good traders","Your stations earn 8% more."],guard:["Night watch","Your homes sit in the dark only half as long."]};
 // the laws: what yes and no mean in this game
@@ -117,4 +117,5 @@ export const TEACH={
   star:"Two rings at the right end of your crews show the two goals of this age. Tap one to read what it takes.",
   street:"Tap a town, and then the walking figure beside its name. Down in the streets people tell you which company they have, and why.",
   hold:"Too fast for you? Tap here, and the clock waits whenever one of your crews is free.",
+  owners:`Money that lies idle melts away: each year your owners take ${pct(RULE.owners)} of what you have above ${RULE.purse} years of income. Spend it on crews, offices and stations.`,
   hot:"The thermometer shows how warm the world would get if everybody lived like this Denmark. At the limit all four companies lose together."};

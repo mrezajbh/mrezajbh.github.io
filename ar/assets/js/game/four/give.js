@@ -17,15 +17,16 @@ export function createGive(X){
   const box=s=>s==="done"?"<p class=\"ok\">حُفظت. شكرًا: لعبتك الآن جزء من البيانات المفتوحة. تُقرأ خلال يوم.</p>":`<p><b>أعطِ هذه اللعبة للبحث.</b> تُحفظ اختياراتك فقط، من دون اسم. تُدرَّب نماذج على الألعاب لمعرفة أي الاستراتيجيات تنجح.</p><p class="nt"><a href="game.html#data">ما الذي يُحفظ، وأين</a></p><p><button type="button" class="m4-b" data-gv="send" data-f="send"${s==="busy"?" disabled":""}>${s==="busy"?"جارٍ الحفظ":(s==="no"?"حاول من جديد":"احفظ لعبتي")}</button></p>`;
   async function press(el,L){
     state.set(L,"busy");el.innerHTML=$D(box("busy"));
-    try{await send(text,MARK);state.set(L,"done");X.say("حُفظت.")}catch(e){state.set(L,"no");X.say("تعذّر حفظ اللعبة. حاول من جديد لاحقًا.")}
+    try{await send(text,MARK);state.set(L,"done")}catch(e){state.set(L,"no")}
+    if(state.get(L)==="done"){X.given=true;if(X.keep)X.keep();X.say("حُفظت.")}else X.say("تعذّر حفظ اللعبة. حاول من جديد لاحقًا.");
     if(el.isConnected)el.innerHTML=$D(box(state.get(L)));
   }
   /** Draws the box into the window at the end of a game. */
   function show(el){
     const L=X.L;if(!el||!L)return;const k=kind(L);if(!k)return;
     if(k==="team"){el.innerHTML="<p>قاد طاقمك شركتك في معظم هذه اللعبة، ولذلك لا تُحتسب ضمن ألعاب اللاعبين. قُد واحدة بنفسك، فتستطيع أن تساعد البحث.</p>";return}
-    text=write(L,X.hist);el.innerHTML=$D(box(state.get(L)));el.onclick=e=>{if(e.target.closest("[data-gv]")&&state.get(L)!=="busy")press(el,L)};
+    if(X.given&&!state.has(L))state.set(L,"done");text=write(L,X.hist);el.innerHTML=$D(box(state.get(L)));el.onclick=e=>{if(e.target.closest("[data-gv]")&&state.get(L)!=="busy")press(el,L)};
   }
   return{show};
 }
-/* made by a program from /assets/js/game/four/give.js, sha256 a4de721b800ad56c */
+/* made by a program from /assets/js/game/four/give.js, sha256 d8fb54b5cee1ae9c */

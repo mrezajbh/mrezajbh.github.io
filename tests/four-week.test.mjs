@@ -89,5 +89,5 @@ test("the drawing of the week has a place for every step, and night where the su
 
 test("the page knows every window and every order of the week", () => {
   const read = f => fs.readFileSync(ROOT + "assets/js/game/four/" + f, "utf8"), room = read("weekroom.js"), main = read("main.js"), sheets = read("sheets.js"), css = fs.readFileSync(ROOT + "assets/css/four.css", "utf8");
-  for (const d of [...new Set([...room.matchAll(/data-do="(wk\w+)"/g)].map(m => m[1]))]) assert.match(room, new RegExp(`${d}\\(`), d); for (const o of WK.ORDERS) assert.match(room, new RegExp(`${o}:"`)); assert.match(main, /week:WK/); assert.match(main, /busy=6/); assert.match(sheets, /LOCK=\[[^\]]*"week","weekend"/); for (const k of ["wk-h", "wk-c", "wk-p", "wk-l", "wk-o", "wk-g", "wk-r", "wk-s"]) assert.ok(css.includes("." + k), k);
+  for (const d of [...new Set([...room.matchAll(/data-do="(wk\w+)"/g)].map(m => m[1]))]) assert.match(room, new RegExp(`${d}\\(`), d); for (const o of WK.ORDERS) assert.match(room, new RegExp(`${o}:"`)); assert.match(main, /week:WK/); assert.match(main, /call\(6\)/); assert.match(sheets, /LOCK=\[[^\]]*"week","weekend"/); for (const k of ["wk-h", "wk-c", "wk-p", "wk-l", "wk-o", "wk-g", "wk-r", "wk-s"]) assert.ok(css.includes("." + k), k);
 });

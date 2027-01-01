@@ -79,9 +79,16 @@ export function wins(L,a,c=0,n=left(L,YEARS)){
   }
   return{stay,till:y+n,turn:t0,who:t0?base[t0-y-1].lead:-1,L:out.sort((u,v)=>v.m.ok-u.m.ok||v.to-u.to)};
 }
+// how many hours of this year one more electrolyser would run, in the best of the towns where the company has an office: the engine counts the year with it and without it. 0: it cannot be built
+const hour=new WeakMap;export function hours(L,c=0,B=L.now()){
+  if(hour.has(B))return hour.get(B);const k=K.electro,ez=R=>sum(R.grid.map(g=>g.ez||0));let h=0;
+  for(const a of B.P.map(g=>g.L.filter(a=>L.co[c].on[a]).sort((x,y)=>B.town[y].el-B.town[x].el)[0]))if(a!==undefined&&E.unitOf(k,a,L.t)>0){const u=E.unitOf(k,a,L.t),n=Math.max(1,Math.round(L.sizeOf(k,a)/u)),[x,y]=L.tried({p:{k:"n",v:k},a,n});h=Math.max(h,1000*(ez(y)-ez(x))/(n*u))}
+  hour.set(B,h);return h;
+}
+const FULL=1500;                                                                             // below so many hours a year it is power that is missing and not one more electrolyser
 // what the country makes of the power that nobody else needs, what is missing for more, and what a company gets of it. TWh a year, million tonnes of carbon dioxide, thousand tonnes of nitrogen, euros for a tonne of nitrogen and a MWh of fuel
 export function molecules(L,B=L.now(),c=0){
   const p=G.plant,m=B.mole,S=B.P.map(g=>g.raw.B),made=sum(S.map(b=>b.made||0)),cur=sum(S.map(b=>b.cur||0)),{ammonia:am,efuel:fu}=B.R.fuel,used=am*p.ammonia.h2+fu*p.efuel.h2+sum(S.map(b=>b.h||0)),cap=k=>8.76*sum([0,1,2,3,4].map(d=>m.has(k,d))),ca=cap(K.ammonia),ce=cap(K.efuel),el=sum(CH.HY.map(cap)),co2=sum(m.co2);
-  const lack=el+ca+ce<1e-6?cur>.2?"start":"":ca*p.ammonia.h2+ce*p.efuel.h2>made*1.03+.01&&used>.9*made?"h2":ce>fu*1.05+.01&&co2<fu*p.efuel.co2*1.05+.001?"co2":made>used*1.1+.02?"works":cur>.5?"more":"";
+  const lack=el+ca+ce<1e-6?cur>.2?"start":"":ca*p.ammonia.h2+ce*p.efuel.h2>made*1.03+.01&&used>.9*made?(hours(L,c,B)<FULL?"power":"h2"):ce>fu*1.05+.01&&co2<fu*p.efuel.co2*1.05+.001?"co2":made>used*1.1+.02?"works":cur>.5?"more":"";
   return{cur,made,am,fu,co2:Math.min(co2,fu*p.efuel.co2),nA:m.nA||0,lack,got:m.got[c],n:m.n*1000,green:m.green,oil:m.oil,any:el+ca+ce>1e-6||cur>.2||m.nA>0};
 }

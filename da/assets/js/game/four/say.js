@@ -5,7 +5,7 @@ import {LAND} from "../land.js";
 import {KINDS,TECH} from "../engine.js";
 import {SAY} from "../one/cards.js";
 import {sig,pct} from "../fmt.js";
-import {WHO as ID} from "../../../../../assets/js/game/four/rules.js";
+import {WHO as ID,RULE} from "../../../../../assets/js/game/four/rules.js";
 export const AREA=G.areas.map(a=>a.name),SHORT=AREA.map(n=>n.replace("Nykøbing Falster","Nykøbing F."));
 export const WHO={you:"Du",engineer:"Ingeniøren",treasurer:"Kassereren",forester:"Skovfogeden"},NAME={you:"du",engineer:"ingeniøren",treasurer:"kassereren",forester:"skovfogeden"},BRIEF={you:"Du",engineer:"Ingeniør",treasurer:"Kasserer",forester:"Skovfoged"},LEADS=["du fører","ingeniøren fører","kassereren fører","skovfogeden fører"];
 // what a town lacks, so that it cannot grow as fast as it wants
@@ -88,7 +88,7 @@ export const STAKE="Vinderen får 1 point og patentet og bestemmer: behold det, 
 export const GET=["1 point til dig, og du bestemmer over patentet.","1 point til hver af jer, og hver bestemmer over patentet.","1 point til vinderen.","1 point til hver af de to."];
 // what works for molecules lack, so that they cannot run as they could
 export const LACKS={h2:"Det ville vente på brint. Elektrolysører laver den.",co2:"Det ville vente på CO₂. Biogasanlæg og fangst leverer det.",power:"Der er næsten ingen strøm til overs til det endnu.",works:"Ingen bruger dets brint endnu. Der mangler anlæg til gødning eller brændstof.",field:"Markerne har gødning nok. Resten går til skibe.",fuel:"Intet anlæg laver brændstof endnu, så ingen køber CO₂."};
-export const MISS={h2:"Anlæggene venter på brint. Flere elektrolysører kunne lave den.",co2:"Brændstofanlæggene venter på CO₂. Biogasanlæg og fangst kunne levere det.",works:"Der er brint til overs. Flere anlæg til gødning eller brændstof kunne bruge den.",more:"Der bliver stadig smidt strøm væk. Flere elektrolysører kunne bruge den.",start:"Ingen bruger denne strøm endnu. Det kunne elektrolysører og anlæg gøre."};
+export const MISS={h2:"Anlæggene venter på brint. Flere elektrolysører kunne lave den.",power:"Anlæggene venter på brint, og der er næsten ingen strøm til overs til den. Mere vind og sol ville give den.",co2:"Brændstofanlæggene venter på CO₂. Biogasanlæg og fangst kunne levere det.",works:"Der er brint til overs. Flere anlæg til gødning eller brændstof kunne bruge den.",more:"Der bliver stadig smidt strøm væk. Flere elektrolysører kunne bruge den.",start:"Ingen bruger denne strøm endnu. Det kunne elektrolysører og anlæg gøre."};
 // the plans of the council: name, and what it does for ten years
 export const PLAN={fast:["Hurtige hold","Dine hold bruger en femtedel mindre tid."],crew:["Et hold mere","Du har ét hold mere."],cheap:["Bedre dele","Nye værker koster dig 15% mindre."],fuel:["Lange kontrakter","Dit brændsel koster 20% mindre."],loan:["En åben bank","Du må skylde dobbelt så meget, og du betaler ingen renter."],price:["Folkets pris","Husstandene kan bedre lide dig, som om din pris var et trin lavere."],school:["En skole for ingeniører","Dit bibliotek lærer på to tredjedele af tiden."],warm:["Hjælp til husstandene","Nye måder at varme, arbejde og rejse på koster dig det halve."],town:["Åbne døre","Kontorer og kampagner koster dig 60% mindre, og kontorer åbner dobbelt så hurtigt."],loyal:["Trofaste husstande","Kun halvt så mange af dine husstande tænker sig om igen."],build:["Byplanlæggere","Boliger, skoler og parker koster dig det halve og tager den halve tid."],trade:["Dygtige handelsfolk","Dine værker tjener 8% mere."],guard:["Nattevagt","Dine husstande sidder kun halvt så længe i mørke."]};
 // the laws: what yes and no mean in this game
@@ -117,5 +117,6 @@ export const TEACH={
   star:"To ringe i højre ende af dine hold viser de to mål i denne tidsalder. Tryk på en af dem for at læse, hvad der skal til.",
   street:"Tryk på en by og så på den gående figur ved siden af dens navn. Nede i gaderne fortæller folk dig, hvilket selskab de har, og hvorfor.",
   hold:"Går det for hurtigt? Tryk her, så venter uret, hver gang et af dine hold er ledigt.",
+  owners:`Penge, der bare ligger, smelter væk: Hvert år tager dine ejere ${$D(pct(RULE.owners))} af det, du har ud over ${$D(RULE.purse)} års indtægt. Brug dem på hold, kontorer og værker.`,
   hot:"Termometeret viser, hvor varm verden ville blive, hvis alle levede som dette Danmark. Ved grænsen taber alle fire selskaber sammen."};
-/* made by a program from /assets/js/game/four/say.js, sha256 3be7de912dc755bc */
+/* made by a program from /assets/js/game/four/say.js, sha256 fa1a981c40baf7ec */

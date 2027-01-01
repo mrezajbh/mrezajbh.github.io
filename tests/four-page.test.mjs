@@ -71,7 +71,7 @@ test("whoever plays for the first time sees the map and the crews before the fir
   const main = read("assets/js/game/four/main.js"), hud = read("assets/js/game/four/hud.js");
   assert.match(main, /X\.novice=!save&&!g&&!L\.self&&!L\.wait&&Z\.chest\.open>=0&&!told\.has\("sent"\)/, "only a whole new game of somebody who has never sent a crew");
   assert.match(main, /else if\(X\.novice\)\{X\.run0=true;teach\("start",true\)/, "then the foreman speaks first, and no letter opens"); assert.match(main, /const letter=\(\)=>\{X\.novice=false/, "the letter ends the first steps, whoever opens it");
-  assert.match(main, /speed\(v\)\{if\(X\.L\.Z\.chest\.open>=0&&!X\.L\.wait\)\{letter\(\);return\}/, "who sets the clock going gets the letter"); assert.match(hud, /if\(!showing\|\|showing\.o\.stay\)next\(\)/, "a message that stays gives way to the next one");
+  assert.match(main, /speed\(v\)\{const q=open4\(\);if\(q\)\{q\(\);return\}/, "who sets the clock going gets the letter, and every other question that the game waits for"); assert.match(main, /Z\.chest\.open>=0\?letter:/); assert.match(hud, /if\(!showing\|\|showing\.o\.stay\)next\(\)/, "a message that stays gives way to the next one");
 });
 
 test("the answer to what the player has just done does not wait behind the news, and covers none of them", async t => {
