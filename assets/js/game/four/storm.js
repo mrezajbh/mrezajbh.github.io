@@ -44,5 +44,5 @@ export function createStorm(X){
   }
   // the player's team does it, as well as calm rivals would
   function team(){const L=X.L,z=L.Z.flood.open;if(!z)return null;const x=L.calmed(FL.whole(L,z.id,L.skill()));X.keep();return x}
-  return{play,after,get open_(){return busy},get room(){return room},stop(){room?.back()}};
+  return{play,after,dress,get open_(){return busy},get room(){return room},stop(){room?.back()}};
 }

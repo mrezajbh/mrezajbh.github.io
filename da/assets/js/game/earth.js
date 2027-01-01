@@ -58,9 +58,10 @@ const A=(u,t)=>`<a href="${u}" target="_blank" rel="noopener">${$D(t)}</a>`;
 const SHOW={t:{n:"Opvarmning",u:"°C",d:1,cap:"Jordens opvarmning over 1850 til 1900, °C"},ppm:{n:"CO₂ i luften",u:"ppm",d:0,cap:"CO₂ i luften, dele pr. million"},ch4:{n:"Methan i luften",u:"ppb",d:0,cap:"Methan i luften, dele pr. milliard"}};
 // who: "you" (a game in this browser), "it" (a game that is looked at), "real" (nobody plays: the real choices of Denmark)
 const WHO={you:["Dit Danmarks Jord","Hvad nu hvis alle på Jorden havde levet som dine danskere?","Din Jord"],it:["Dette Danmarks Jord","Hvad nu hvis alle på Jorden havde levet som danskerne i dette spil?","Denne Jord"],real:["Danskernes Jord","Hvad nu hvis alle på Jorden havde levet som de virkelige danskere og fortsatte som i dag?","Denne Jord"]};
-// text: the game whose Earth is shown ("" = the real Danes); sea: the map can show the sea
-export const page=(who,text,sea)=>{const done=who==="real"||!text?0:split(text).turns.filter(Boolean).length;return`<div class="er">
-<h2 tabindex="-1" data-f="head">${$D(WHO[who][0])}</h2><p class="er-q">${$D(WHO[who][1])}${done<E.N&&who!=="real"?(done?` Årene efter ${$D(START+10*done)} fortsætter som ${$D(START+10*done-10)}'erne.`:" Du har endnu ikke afsluttet ti år: indtil da lever de som de virkelige danskere i 1850'erne."):""}</p>
+// text: the game whose Earth is shown ("" = the real Danes); sea: the map can show the sea. x is for the main game (four/warming.js): {head: false when the window has a heading of its own, rest: a sentence about the years to come, rule: what
+// the shorter rule decides there, coast: false when no storm is played from here}
+export const page=(who,text,sea,x={})=>{const done=who==="real"||!text?0:split(text).turns.filter(Boolean).length;return`<div class="er">
+${x.head===false?"":`<h2 tabindex="-1" data-f="head">${$D(WHO[who][0])}</h2>`}<p class="er-q">${$D(WHO[who][1])}${x.rest!==undefined?$D(x.rest):(done<E.N&&who!=="real"?(done?` Årene efter ${$D(START+10*done)} fortsætter som ${$D(START+10*done-10)}'erne.`:" Du har endnu ikke afsluttet ti år: indtil da lever de som de virkelige danskere i 1850'erne."):"")}</p>
 <div class="er-sc"><canvas class="er-st" width="${SPAN}" height="1" aria-hidden="true"></canvas><i class="er-dk"></i><canvas class="er-gl" role="img" aria-label="Jorden. Lyset omkring den har dens opvarmnings farve."></canvas><b class="er-yr" aria-hidden="true"></b></div>
 <label class="er-ti"><span class="vh">År</span><input type="range" min="${START}" max="${LAST}" value="${LAST}" data-f="year"></label>
 <ul class="er-rd" aria-live="off"><li><small>Varmere med</small><b data-k="t"></b><i data-k="tr"></i></li><li><small>CO₂ i luften</small><b data-k="p"></b><i data-k="pr"></i></li><li><small>Den virkelige Jord</small><b data-k="r"></b><i data-k="rr"></i></li></ul>
@@ -69,12 +70,12 @@ export const page=(who,text,sea)=>{const done=who==="real"||!text?0:split(text).
 <p class="er-end" role="status"></p></section>
 <figure class="er-fg"><div class="er-tb" role="group" aria-label="Hvad diagrammet viser">${Object.keys(SHOW).map(k=>`<button type="button" data-er="show" data-v="${k}" aria-pressed="${k==="t"}">${$D(SHOW[k].n)}</button>`).join("")}</div><figcaption></figcaption><ul class="er-key"><li><i class="a"></i>${$D(WHO[who][2])}, midten af 500 beregnede Jorde</li><li><i class="b"></i>90 af 100 beregnede Jorde</li><li class="er-m"><i class="c"></i>Den virkelige Jord, målt</li></ul><div class="er-cv"></div></figure>
 <section class="er-fu"><h3>Ved siden af forskernes syv fremtider</h3><p>Syv fortællinger om, hvordan den virkelige verden kan fortsætte, skrevet til den næste runde af de store klimamodeller. Bjælken rummer 90 af 100 beregnede Jorde i år 2100, prikken er midten, den tynde linje 1,5 °C.</p><ol></ol></section>
-<section class="er-se"><h3>Og havet?</h3><p class="er-s0"></p>${sea?"<div class=\"er-sb\"><button type=\"button\" class=\"btn pri\" data-er=\"sea\">Lad havet stige på landkortet</button><button type=\"button\" class=\"btn\" data-er=\"coast\">Forsvar kysten ved dette hav</button></div>":""}</section>
+<section class="er-se"><h3>Og havet?</h3><p class="er-s0"></p>${sea?`<div class="er-sb"><button type="button" class="btn pri" data-er="sea">Lad havet stige på landkortet</button>${x.coast===false?"":"<button type=\"button\" class=\"btn\" data-er=\"coast\">Forsvar kysten ved dette hav</button>"}</div>`:""}</section>
 <div class="er-mo"><details><summary>Sådan beregnes det</summary><div>
 <p>Spillet tæller gasserne fra hver person i dit Danmark, årti for årti. Her ganges de med verdens mennesker (1,3 milliarder i 1850'erne, 9,4 milliarder i 2040'erne) og sættes ind i FaIR, en af klimavidenskabens enkle klimamodeller. Indtil 1849 er udledningerne dem fra den virkelige verden.</p>
 <p class="er-eq"><span>CO₂ ligger i fire puljer. Hver tømmes i sin egen tid τ, som faktoren α gør længere, jo mere CO₂ landjorden og havet har optaget, og jo varmere det er:</span><i>dR<sub>i</sub>/dt = a<sub>i</sub>E − R<sub>i</sub>/(α τ<sub>i</sub>)</i><span>Gasserne holder varmen F tilbage. Jorden har tre lag, hvoraf vi mærker det øverste:</span><i>C<sub>1</sub> dT<sub>1</sub>/dt = F − κ<sub>1</sub>T<sub>1</sub> − κ<sub>2</sub>(T<sub>1</sub> − T<sub>2</sub>)</i></p>
 <p>Ingen kender parametrene præcist. Derfor kører hvert spil 500 gange, med 500 sæt af parametre, der alle stemmer med det, der er målt. Det giver spændet.</p>
-<p>Tallet i spillets bjælke er en kortere regel: 0,45 °C for hver 1.⁠000 milliarder ton CO₂, IPCC's bedste skøn. Den er hurtig nok til at tælle, mens du spiller, og den forbliver stjernernes og medaljernes tal.</p></div></details>
+<p>${$D(x.rule)||"Tallet i spillets bjælke er en kortere regel: 0,45 °C for hver 1.⁠000 milliarder ton CO₂, IPCC's bedste skøn. Den er hurtig nok til at tælle, mens du spiller, og den forbliver stjernernes og medaljernes tal."}</p></div></details>
 <details><summary>Hvad der er udeladt</summary><div><p>Sod og svovl i luften og andre ting, som mennesker ændrer, køler den virkelige Jord med omkring 0,3 °C i dag (Forster m.fl., 2026); spillet tæller dem ikke med, heller ikke solen og vulkaner. Hvor længe methan lever i luften, afhænger også af udstødningsgasser: her som i den virkelige verden, og efter 2025 som i 2025. Modellen har ingen iskapper, der tipper, og ingen havstrømme, der stopper. Efter 2050 kommer ændringen på én gang, hvilket ingen virkelig verden kunne klare.</p></div></details>
 <details><summary>Tabel</summary><div class="er-tw"></div></details>
 <details><summary>Kilder</summary><div><ul>
@@ -84,9 +85,9 @@ export const page=(who,text,sea)=>{const done=who==="real"||!text?0:split(text).
 <li>Når CO₂ stopper, stopper opvarmningen: ${$D(A("https://doi.org/10.5194/bg-17-2987-2020","MacDougall m.fl. 2020"))}</li>
 <li>Havet i 2100: ${$D(A(RISE.s[1],RISE.s[0]))}, for den gennemsnitlige opvarmning fra 2081 til 2100; mellem tabellens opvarmningsniveauer en ret linje. Havet om 2.⁠000 år: ${$D(A("https://www.ipcc.ch/report/ar6/wg1/chapter/chapter-9/","IPCC 2021, kapitel 9"))}</li>
 <li>Billede af Jorden: Blue Marble, ${$D(A("https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/","NASA Earth Observatory"))}. Dets skyer er tegnet</li></ul></div></details></div></div>`;}
-// o: {text, who, calm, sea}
+// o: {text, who, calm, sea, folk: the gases of each person in each decade, when the game is not a text (the main game)}
 export function begin(root,o){
-  const $=s=>root.querySelector(s),L=folk(o.text),P=past(L),B0=bands(P),wasCo2=P.last.co2;
+  const $=s=>root.querySelector(s),L=o.folk||folk(o.text),P=past(L),B0=bands(P),wasCo2=P.last.co2;
   let a={co2:wasCo2,rest:1},W=null,AF=null,tide=0,at=LAST,show="t",mode="on",busy=0,dead=false;
   const slide=$('[data-er="co2"]'),rest=$('[data-er="rest"]'),time=$(".er-ti input"),st=$(".er-st").getContext("2d"),glc=$(".er-gl");
   slide.min=Math.min(-30,Math.floor(wasCo2/10)*10);slide.max=Math.max(40,Math.ceil(wasCo2/10)*10);
@@ -143,4 +144,4 @@ export function begin(root,o){
   if(!o.calm()){const t0=performance.now();let own=true;const stop=()=>{own=false};root.addEventListener("pointerdown",stop,{once:true});root.addEventListener("keydown",stop,{once:true});year(START);const run=t=>{if(!own||dead)return;const k=Math.max(0,Math.min(1,(t-t0-350)/3600));year(START+Math.round(k*(LAST-START)));if(k<1)requestAnimationFrame(run)};requestAnimationFrame(run)}else year(LAST);
   return{gone(){dead=true;ro.disconnect();g&&g.gone();root.removeEventListener("input",input);root.removeEventListener("click",click)},get W(){return W},year,choose};
 }
-/* made by a program from /assets/js/game/earth.js, sha256 84645934ec87b7d1 */
+/* made by a program from /assets/js/game/earth.js, sha256 956717cd05ae99ca */

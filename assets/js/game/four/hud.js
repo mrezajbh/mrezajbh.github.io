@@ -21,9 +21,13 @@ export const pic=(p,cls="")=>p.k==="n"?`<i class="g-tok k-${KINDS[p.v]} ${cls}" 
 export const FACE={rails:{k:"r",v:1},chests:{k:"land",v:4},grid:{k:"link"},askov:{k:"n",v:KINDS.indexOf("wind")},lamps:{k:"n",v:KINDS.indexOf("coal")},war:{k:"h",v:6},half:{k:"n",v:KINDS.indexOf("sea")},walls:{k:"i",v:2},ships:{k:"n",v:KINDS.indexOf("efuel")},clean:{k:"h",v:4}};
 // a number and its unit stay on one line
 const nb=s=>s.replace(/ /g,"\u00a0");export const eur=m=>nb(eur0(m)),sized=(k,g)=>nb(size(k,g)),deg=x=>nb(`${(x<.05?0:x).toFixed(x>.05&&x<1?2:1)} °C`);
+// the gases of ten years for each person: tonnes of CO2, kilograms of methane and of nitrous oxide, tonnes of fluorinated gases counted as CO2 (for the Earth of this Denmark, warming.js)
+export const per=R=>{const x=R.gases,p=R.pop;return{co2:x.co2/p,ch4:x.ch4/p,n2o:x.n2o/p,f:x.fgas/p}};
+// the year in which the warming reaches the limit when everything goes on as today; 0 when it does not until 2050
+export const pace=L=>{const r=L.now().n.deg-L.S.deg,y=L.t<20&&r>1e-5?L.year+10*(L.Z.lim-L.deg)/r:9999;return y<=2050?Math.max(Math.ceil(L.year),Math.ceil(y-1e-6)):0};
 export function createHud(X){
   const top=document.createElement("header"),news=document.createElement("div"),crews=document.createElement("div");top.className="m4-top";news.className="m4-news";news.setAttribute("role","status");crews.className="m4-crews";crews.setAttribute("role","group");crews.setAttribute("aria-label","Your crews");
-  top.innerHTML=`<div class="m4-bar"><button type="button" class="m4-ib" data-do="menu" data-f="menu" aria-label="Menu">${ic("menu",22)}</button><div class="m4-yr"><b></b><i></i></div><div class="m4-ck" role="group" aria-label="Clock"></div><button type="button" class="m4-mo" data-do="books" data-f="books"></button></div><button type="button" class="m4-race" data-do="race" data-f="race"></button>`;
+  top.innerHTML=`<div class="m4-bar"><button type="button" class="m4-ib" data-do="menu" data-f="menu" aria-label="Menu">${ic("menu",22)}</button><div class="m4-yr"><b></b><i></i></div><div class="m4-ck" role="group" aria-label="Clock"></div><button type="button" class="m4-mo" data-do="books" data-f="books"></button></div><div class="m4-rw"><button type="button" class="m4-race" data-do="race" data-f="race"></button><button type="button" class="m4-th" data-do="warm" data-f="warm"></button></div>`;
   X.app.append(top,news);const q=s=>top.querySelector(s);let was={},queue=[],showing=null,timer=0;
   const put=(s,h)=>{if(was[s]!==h){was[s]=h;q(s).innerHTML=h}};
   function draw(){
@@ -32,7 +36,9 @@ export function createHud(X){
     put(".m4-ck",[[0,"pause","Stop the clock"],[1,"1","As fast as usual"],[2,"2","Twice as fast"],[4,"3","Four times as fast"]].map(([v,n,t])=>`<button type="button" data-do="speed" data-v="${v}" data-f="sp${v}" aria-label="${t}" aria-pressed="${v===(X.run?X.speed:0)}">${v?`<span class="g-ar">${"▸".repeat(+n)}</span>`:'<span class="g-ps"></span>'}</button>`).join(""));
     const cr=L.credit(0),low=p.money<0;put(".m4-mo",`<b class="${low?"lo":""}">${eur(p.money)}</b><span class="${gain<0?"lo":""}">${plus(gain,eur)} a year</span>`);
     const T=L.co.map(z=>[z.c,z.points,L.now().acc[z.c].homes]),lead=Math.max(...T.map(z=>z[1]));
-    put(".m4-race",`<span class="vh">The race: points, homes and warming</span>${T.map(([c,n,h])=>`<span class="ch c${c}${n===lead&&n>0?" first":""}">${token(c,16)}<b>${n}</b><i style="--h:${h.toFixed(3)}"></i></span>`).join("")}<span class="th${d>lim-.35?" hot":d>lim-.9?" warm":""}" style="--w:${Math.min(1,d/lim).toFixed(3)}">${ic("heat",16)}<b>${deg(d)}</b></span>`);
+    put(".m4-race",`<span class="vh">The race: points and homes</span>${T.map(([c,n,h])=>`<span class="ch c${c}${n===lead&&n>0?" first":""}">${token(c,16)}<b>${n}</b><i style="--h:${h.toFixed(3)}"></i></span>`).join("")}`);
+    // the thermometer: how warm it is, and the year of the limit when it lies ahead. It calls when that is near
+    const at=pace(L),th=q(".m4-th"),cl=`m4-th${at&&at-L.year<=15?" hot":at||d>lim-.9?" warm":""}`;if(th.className!==cl)th.className=cl;th.style.setProperty("--w",Math.min(1,d/lim).toFixed(3));put(".m4-th",`${ic("heat",16)}<span><span class="vh">Warming</span> <b>${deg(d)}</b>${at?`<i>limit in ${at}</i>`:""}</span>`);
     drawCrews();
   }
   // the two goals of a short game (games.js), as rings at the end of the row of crews

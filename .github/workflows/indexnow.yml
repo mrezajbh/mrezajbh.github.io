@@ -11,7 +11,7 @@ on:
         required: false
         default: ""
       pages:
-        description: "Or send only these pages: file names separated by spaces, for example: projects.html project-plasma-co2-methanol.html"
+        description: "Or send only these pages: file names separated by spaces, with da/ or ar/ before a translated page, for example: projects.html da/projects.html project-plasma-co2-methanol.html"
         required: false
         default: ""
 
@@ -50,10 +50,10 @@ jobs:
           pages = re.findall(r"<loc>(https://mrezajbh\.dk/[^<]*)</loc><lastmod>(\d{4}-\d{2}-\d{2})</lastmod>", sitemap)
           only = (os.environ.get("PAGES") or "").split()
           if only:
-              bad = [n for n in only if not re.fullmatch(r"[a-z0-9][a-z0-9.-]*\.html", n)]
+              bad = [n for n in only if not re.fullmatch(r"(?:(?:da|ar)/)?[a-z0-9][a-z0-9.-]*\.html", n)]
               if bad:
                   sys.exit("Not a page name: " + ", ".join(bad))
-              want = {"https://mrezajbh.dk/" + ("" if n == "index.html" else n) for n in only}
+              want = {"https://mrezajbh.dk/" + re.sub(r"(?:^|(?<=/))index\.html$", "", n) for n in only}
               missing = sorted(want - {u for u, _ in pages})
               if missing:
                   sys.exit("Not in sitemap.xml: " + ", ".join(missing))

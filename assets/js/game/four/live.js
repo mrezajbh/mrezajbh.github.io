@@ -32,7 +32,7 @@ const ROW=MOMENTS.map((m,i)=>i).sort((a,b)=>MOMENTS[a].y-MOMENTS[b].y||a-b);    
 const MACH=i=>({i,open:null,log:{},plans:[{},{},{},{}],won:{},pat:[]});            // the contests at a machine (machine.js): the next one, the one that is open, what happened, how many plans each company has left, who has won, who sells a patent
 const CHEM=i=>({i,open:null,hint:0,log:{},best:[{},{},{},{}],won:{},pat:[]});      // the contests for a reaction (contest.js): the next one, the one that is open, how much help the player gets, what happened, the best result of each company, who has won, who sells a recipe
 export function createFour(o={}){
-  const CT=o.contest||null,MC=o.machine||null,WK=o.week||null,FL=o.flood||null,on=o.on||(()=>{}),era=o.era||(()=>0);let Z,memo=null,body=null,seen=-9,stale=false;                  // body: what the engine says about the year; memo: with the books of the companies
+  const CT=o.contest||null,MC=o.machine||null,WK=o.week||null,FL=o.flood||null,on=o.on||(()=>{}),era=o.era||(()=>0);let Z,memo=null,body=null,was=null,seen=-9,stale=false;                  // body: what the engine says about the year; memo: with the books of the companies
   // ---------- the state: plain values and typed arrays, so that it can be saved
   function fresh(){
     const homes=o.homes||[8,11,4,0],level=o.level??1;let s=o.S||E.start(o.world||0);
@@ -54,7 +54,7 @@ export function createFour(o={}){
   function hire(c){const p=Z.co[c],m=hirePrice(c);if(T()>=N||extra(p)>=RULE.extra[2]||m>p.money+credit(c))return false;p.money-=m;p.extra=(p.extra||[]).filter(u=>u>Y());p.extra.push(Y()+RULE.extra[0]);staff(p);send(c);on("hire",{c});return true}
   const staff=p=>{while(p.crews.length<crewsOf(p.c)){p.crews.push({id:p.crews.reduce((m,w)=>Math.max(m,w.id+1),0),at:p.home,job:null,from:p.home,to:p.home,t0:0,t1:0,state:"idle"})}while(p.crews.length>crewsOf(p.c)){const i=p.crews.findIndex(w=>w.state==="idle");if(i<0)break;p.crews.splice(i,1)}};
   const know=(p,t=T())=>TECH.map((x,i)=>t>=x[2]||p.knows.includes(i)?1:0),all=(p,L,k=know(p))=>L.every(i=>k[i]);
-  const flag=()=>{memo=body=null},soft=()=>{memo=null;stale=true};                       // soft: something was finished; the engine counts again when a third of a year has passed since the last time
+  const flag=()=>{memo=body=was=null},soft=()=>{memo=was=null;stale=true};                       // soft: something was finished; the engine counts again when a third of a year has passed since the last time
   // ---------- the plan of these ten years: what towns without a leader do as in reality, and what the crews have made
   function open(){
     const s=Z.S,b=E.plan(s);b.at=E.times();b.paid=1;b.works=1;Z.run=[];
@@ -71,13 +71,15 @@ export function createFour(o={}){
   const copyP=P=>({...P,h:P.h.slice(),w:P.w.slice(),r:P.r.slice(),i:P.i.slice(),d:P.d.slice(),f:P.f.slice(),link:P.link.slice(),n:P.n.slice(),at:P.at.slice()});
   // the plan of these ten years with what stands or is being built
   function planned(){const Q=copyP(Z.base);for(const x of Z.run)put(Q,x.job,x.tick);return Q}
-  // ---------- the year as it is with what stands today
+  // ---------- the year as it is with what stands today. The engine counts with the mean of ten years; here the clock of every town is moved so that its middle is this very year
+  function still(){const Q=copyP(Z.base),s=Z.S,y=Math.min(9.5,Math.floor(Z.y+1e-9)+.5),go=ALL.map(a=>Q.d[a]===3?Math.min(20,Math.max(10,start()+10-s.clock[a])):10);for(const x of Z.run)if(x.job.state==="done")put(Q,x.job,0);return{Q,s:{...s,clock:s.clock.map((c,a)=>clamp(c+(y-5)*go[a]/10,1850,E.LAST))},y,go}}
   function now(){
-    if(memo&&!(stale&&Y()-seen>.33))return memo;if(stale&&Y()-seen>.33)body=null;if(!body){stale=false;seen=Y();const Q=copyP(Z.base),s=Z.S,y=Math.min(9.5,Math.floor(Z.y+1e-9)+.5),go=ALL.map(a=>Q.d[a]===3?Math.min(20,Math.max(10,start()+10-s.clock[a])):10);for(const x of Z.run)if(x.job.state==="done")put(Q,x.job,0);
-      // the engine counts with the mean of ten years; here the clock of every town is moved so that its middle is this very year
-      const grid={},clock=s.clock.map((c,a)=>clamp(c+(y-5)*go[a]/10,1850,E.LAST));Q.peek=x=>grid[x.L[0]]=x;const n=E.step({...s,clock},Q);body=[n,n.last,Object.values(grid),s.clock.map((c,a)=>Math.min(E.LAST,c+y*go[a]/10))]}
+    if(memo&&!(stale&&Y()-seen>.33))return memo;if(stale&&Y()-seen>.33)body=null;if(!body){stale=false;seen=Y();const{Q,s,y,go}=still(),grid={};Q.peek=x=>grid[x.L[0]]=x;const n=E.step(s,Q);body=[n,n.last,Object.values(grid),Z.S.clock.map((c,a)=>Math.min(E.LAST,c+y*go[a]/10))]}
     return memo=books(...body);
   }
+  // for the page: what the engine says of this very year, and of the same year if one more order were done. Nothing of the game changes by it. j: {p, a, n: how many stations}
+  const year1=j=>{const{Q,s}=still();if(j)put(Q,{...j,i:j.p.i},0);return E.step(s,Q).last};
+  function tried(j){was=was||year1();return[was,year1(j)]}
   // GW of a kind in a town that belong to a company today (4: to nobody): of the decades before, and what was finished in this one
   function stock(n){
     const t=T(),C=Array.from({length:5},()=>new Float64Array(NK*A)),F=Array.from({length:5},()=>new Float64Array(NK));           // F: GW times efficiency, by kind
@@ -362,7 +364,7 @@ export function createFour(o={}){
   }
   if(o.save){Z=thaw(o.save);if(!Z.mom){Z.mom={i:ROW.findIndex(k=>MOMENTS[k].y>=Y()),open:[],got:[]};if(Z.mom.i<0)Z.mom.i=ROW.length}if(!Z.chem){const n=CT?CT.YEARS.findIndex(y=>y+.5>=Y()):0;Z.chem=CHEM(n<0?99:n)}if(!Z.mach){const n=MC?MC.YEARS.findIndex(y=>y+MC.OPEN/2>=Y()):0;Z.mach=MACH(n<0?99:n)}if(!Z.week)Z.week={i:(WK?WK.YEARS:[]).filter(y=>y-.9<Y()).length,open:null,log:{}};if(!Z.flood)Z.flood={i:(FL?FL.DAYS:[]).filter(d=>d[1]<Y()).length,open:null,log:{}};if(!Z.chest)Z.chest=CX.chest();if(!Z.lim)Z.lim=[3,2.9,2.8][Z.level];flag()}else fresh();      // a game of the first edition of these rules keeps its limit
   // save(): the running game counts its year again too, so that both go on alike
-  const api={tick,beyond,hand,word,craft,patent,rivals,runs,plans,deft,aim:o.aim!==false,get early(){return!!(Z.game&&!Z.game.on)},get self(){return!!Z.self},save(){flag();return freeze(Z)},hire,hirePrice,extra:c=>extra(Z.co[c]),vote:ballot,pick,get wait(){return Z.wait},crewsOf,may,order,drop,study,choices,learn,lift,visit,settle,prize,survive,calmed,halt,seat,skill:SKILL,likes,free,leads,count,credit,helped,now,know:c=>know(Z.co[c]),sizeOf,room,intro,took,wires,send,rnd,cancel:(c,id)=>{const od=Z.co[c].orders.find(x=>x.id===id);if(od)for(const j of od.jobs.slice())drop(j)},
+  const api={tick,beyond,hand,word,craft,patent,rivals,runs,plans,deft,aim:o.aim!==false,get early(){return!!(Z.game&&!Z.game.on)},get self(){return!!Z.self},save(){flag();return freeze(Z)},hire,hirePrice,extra:c=>extra(Z.co[c]),vote:ballot,pick,get wait(){return Z.wait},crewsOf,may,order,drop,study,choices,learn,lift,visit,settle,prize,survive,calmed,halt,seat,skill:SKILL,likes,free,leads,count,credit,helped,now,tried,know:c=>know(Z.co[c]),sizeOf,room,intro,took,wires,send,rnd,cancel:(c,id)=>{const od=Z.co[c].orders.find(x=>x.id===id);if(od)for(const j of od.jobs.slice())drop(j)},
     get Z(){return Z},get S(){return Z.S},get year(){return Y()},get t(){return T()},get co(){return Z.co},get lead(){return Z.lead},get share(){return Z.share},get deg(){return Z.deg||Z.S.deg},people,near,flag,price:(c,v)=>{Z.co[c].price=clamp(v,-RULE.steps,RULE.steps)}};
   if(!o.save)letter();
   return api;

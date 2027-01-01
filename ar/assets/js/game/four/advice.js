@@ -26,8 +26,13 @@ export function ideas(L,n=4,c=0,only=-1){
     if(out.length>=n)break;const k=o.p.k+(o.p.k==="n"?o.p.v:o.p.k==="dist"||o.p.k==="woo"?"":o.p.k==="join"?"":o.p.v??"");if(only>=0?o.a!==only:false)continue;if(got.has(k)||(town[o.a]||0)>=2)continue;const m=L.may(c,o.p,o.a);if(!m.ok)continue;got.add(k);town[o.a]=(town[o.a]||0)+1;out.push({...o,m,mark:o.eye>1.5?2:o.eye>.85?1:0})}
   return out;
 }
-// what a choice changes: a list of [what, value, more]
-export function weigh(L,p,a,c=0){
+// how many million tonnes of carbon dioxide a year more or less the whole country has with this order, other gases counted as carbon dioxide: the engine counts this very year with it and without it. An electrolyser on a grid of coal shows here what it is.
+// New trees are the one exception: the engine lets them grow from the next decade on, so for them stands what they will take up
+const told=new WeakMap;export function gas(L,p,a,m){
+  if(p.k==="n"&&KINDS[p.v]==="forest")return-m.gw*5.4e-4;const B=L.now(),k=keyOf(p)+"@"+a+"."+(m.n||0);let t=told.get(B);if(!t)told.set(B,t={});if(t[k]===undefined){const[x,y]=L.tried({p,a,n:m.n||0});t[k]=y.co2.net-x.co2.net}return t[k];
+}
+// what a choice changes: a list of [what, value, more]. rough: the gases are only estimated, for a first look at hundreds of orders (warming.js)
+export function weigh(L,p,a,c=0,rough=false){
   const B=L.now(),m=L.may(c,p,a),q=L.co[c],x=B.acc[c],o=[],t=L.t,n=L.co.filter(z=>z.on[a]).length;
   if(p.k==="n"){const k=p.v,gw=m.gw||L.sizeOf(k,a);if(M.FIRM[k]||k<2){const w=worth(L,c,k,a,gw,B);if(w.gain!==undefined)o.push(["gain",w.gain]);if(w.firm&&x.need>1e-9)o.push(["cover",x.sure/x.need,(x.sure+w.firm)/x.need]);if(w.co2&&Math.abs(w.co2)>5e-4)o.push(["co2",w.co2])}
     else if(MADE.includes(k)){const w=make(L,c,k,a,gw,B),less=KINDS[k]==="biogas"?gw*8.76*G.co2.gas:KINDS[k]==="capture"||KINDS[k]==="dac"?catches(L,k,a,gw,B):-(w.co2||0);
@@ -40,6 +45,7 @@ export function weigh(L,p,a,c=0){
     const r=B.town[a].r,stop=r.asked>r.from+.01&&r.to<r.asked-.05?r.stop:"",heal=(stop==="heat"&&p.k!=="w"&&p.k!=="r"||stop==="boil"&&p.k==="w"||stop==="work"&&p.k==="w"&&B.n.w[a]<2||stop==="travel"&&p.k==="r");
     const first=p.k==="w"&&B.n.w[a]===0||p.k==="r"&&B.n.r[a]===0;if(!first)o.push(["save",save,RULE.part*save]);if(Math.abs(dc)>5e-4)o.push(["co2",-dc]);if(heal)o.push(["heal",r.asked-r.from])}
   else if(p.k==="f")o.push(["co2",-(FARM[p.v][0]-FARM[B.n.f[a]][0])*G.areas[a].farm]);
+  if(!rough&&(m.ok||m.why==="money")&&["n","h","w","r","i","f"].includes(p.k)){const d=gas(L,p,a,m),i=o.findIndex(x=>x[0]==="co2"),w=["co2",d];if(Math.abs(d)<=5e-4){if(i>=0)o.splice(i,1)}else if(i>=0)o[i]=w;else{const j=o.findIndex(x=>x[0]==="heal"||x[0]==="lack");o.splice(j<0?o.length:j,0,w)}}
   return{m,o};
 }
 // what the people of a town miss most
@@ -50,4 +56,4 @@ export function molecules(L,B=L.now(),c=0){
   const lack=el+ca+ce<1e-6?cur>.2?"start":"":ca*p.ammonia.h2+ce*p.efuel.h2>made*1.03+.01&&used>.9*made?"h2":ce>fu*1.05+.01&&co2<fu*p.efuel.co2*1.05+.001?"co2":made>used*1.1+.02?"works":cur>.5?"more":"";
   return{cur,made,am,fu,co2:Math.min(co2,fu*p.efuel.co2),nA:m.nA||0,lack,got:m.got[c],n:m.n*1000,green:m.green,oil:m.oil,any:el+ca+ce>1e-6||cur>.2||m.nA>0};
 }
-/* made by a program from /assets/js/game/four/advice.js, sha256 545a398d3995c3f1 */
+/* made by a program from /assets/js/game/four/advice.js, sha256 a7b0996bd3c0ef33 */

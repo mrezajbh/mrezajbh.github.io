@@ -58,9 +58,10 @@ const A=(u,t)=>`<a href="${u}" target="_blank" rel="noopener">${t}</a>`;
 const SHOW={t:{n:"Warming",u:"°C",d:1,cap:"Warming of the Earth above 1850 to 1900, °C"},ppm:{n:"CO₂ in the air",u:"ppm",d:0,cap:"CO₂ in the air, parts of a million"},ch4:{n:"Methane in the air",u:"ppb",d:0,cap:"Methane in the air, parts of a billion"}};
 // who: "you" (a game in this browser), "it" (a game that is looked at), "real" (nobody plays: the real choices of Denmark)
 const WHO={you:["The Earth of your Denmark","What if everybody on Earth had lived like your Danes?","Your Earth"],it:["The Earth of this Denmark","What if everybody on Earth had lived like the Danes of this game?","This Earth"],real:["The Earth of the Danes","What if everybody on Earth had lived like the real Danes, and went on like today?","This Earth"]};
-// text: the game whose Earth is shown ("" = the real Danes); sea: the map can show the sea
-export const page=(who,text,sea)=>{const done=who==="real"||!text?0:split(text).turns.filter(Boolean).length;return`<div class="er">
-<h2 tabindex="-1" data-f="head">${WHO[who][0]}</h2><p class="er-q">${WHO[who][1]}${done<E.N&&who!=="real"?done?` The years after ${START+10*done} go on like the ${START+10*done-10}s.`:" You have not finished ten years yet: until then they live like the real Danes of the 1850s.":""}</p>
+// text: the game whose Earth is shown ("" = the real Danes); sea: the map can show the sea. x is for the main game (four/warming.js): {head: false when the window has a heading of its own, rest: a sentence about the years to come, rule: what
+// the shorter rule decides there, coast: false when no storm is played from here}
+export const page=(who,text,sea,x={})=>{const done=who==="real"||!text?0:split(text).turns.filter(Boolean).length;return`<div class="er">
+${x.head===false?"":`<h2 tabindex="-1" data-f="head">${WHO[who][0]}</h2>`}<p class="er-q">${WHO[who][1]}${x.rest!==undefined?x.rest:done<E.N&&who!=="real"?done?` The years after ${START+10*done} go on like the ${START+10*done-10}s.`:" You have not finished ten years yet: until then they live like the real Danes of the 1850s.":""}</p>
 <div class="er-sc"><canvas class="er-st" width="${SPAN}" height="1" aria-hidden="true"></canvas><i class="er-dk"></i><canvas class="er-gl" role="img" aria-label="The Earth. The light around it has the colour of its warming."></canvas><b class="er-yr" aria-hidden="true"></b></div>
 <label class="er-ti"><span class="vh">Year</span><input type="range" min="${START}" max="${LAST}" value="${LAST}" data-f="year"></label>
 <ul class="er-rd" aria-live="off"><li><small>Warmer by</small><b data-k="t"></b><i data-k="tr"></i></li><li><small>CO₂ in the air</small><b data-k="p"></b><i data-k="pr"></i></li><li><small>The real Earth</small><b data-k="r"></b><i data-k="rr"></i></li></ul>
@@ -69,12 +70,12 @@ export const page=(who,text,sea)=>{const done=who==="real"||!text?0:split(text).
 <p class="er-end" role="status"></p></section>
 <figure class="er-fg"><div class="er-tb" role="group" aria-label="What the chart shows">${Object.keys(SHOW).map(k=>`<button type="button" data-er="show" data-v="${k}" aria-pressed="${k==="t"}">${SHOW[k].n}</button>`).join("")}</div><figcaption></figcaption><ul class="er-key"><li><i class="a"></i>${WHO[who][2]}, middle of 500 calculated Earths</li><li><i class="b"></i>90 of 100 calculated Earths</li><li class="er-m"><i class="c"></i>The real Earth, measured</li></ul><div class="er-cv"></div></figure>
 <section class="er-fu"><h3>Beside the seven futures of the scientists</h3><p>Seven stories of how the real world may go on, written for the next round of the large climate models. The bar holds 90 of 100 calculated Earths in the year 2100, the dot is the middle, the thin line 1.5 °C.</p><ol></ol></section>
-<section class="er-se"><h3>And the sea?</h3><p class="er-s0"></p>${sea?'<div class="er-sb"><button type="button" class="btn pri" data-er="sea">Let the sea rise on the map</button><button type="button" class="btn" data-er="coast">Defend the coast on this sea</button></div>':""}</section>
+<section class="er-se"><h3>And the sea?</h3><p class="er-s0"></p>${sea?`<div class="er-sb"><button type="button" class="btn pri" data-er="sea">Let the sea rise on the map</button>${x.coast===false?"":'<button type="button" class="btn" data-er="coast">Defend the coast on this sea</button>'}</div>`:""}</section>
 <div class="er-mo"><details><summary>How it is computed</summary><div>
 <p>The game counts the gases of each person in your Denmark, decade by decade. Here they are multiplied by the people of the world (1.3 billion in the 1850s, 9.4 billion in the 2040s) and put into FaIR, one of the simple climate models of climate science. Until 1849 the emissions are those of the real world.</p>
 <p class="er-eq"><span>CO₂ lies in four pools. Each empties in its own time τ, which the factor α makes longer the more CO₂ the land and the sea have taken up and the warmer it is:</span><i>dR<sub>i</sub>/dt = a<sub>i</sub>E − R<sub>i</sub>/(α τ<sub>i</sub>)</i><span>The gases hold back heat F. The Earth has three layers, the top one of which we feel:</span><i>C<sub>1</sub> dT<sub>1</sub>/dt = F − κ<sub>1</sub>T<sub>1</sub> − κ<sub>2</sub>(T<sub>1</sub> − T<sub>2</sub>)</i></p>
 <p>Nobody knows the parameters exactly. So each game runs 500 times, with 500 sets of parameters that all agree with what was measured. That gives the range.</p>
-<p>The number in the bar of the game is a shorter rule: 0.45 °C for each 1,000 billion tonnes of CO₂, the best estimate of the IPCC. It is quick enough to count while you play, and it stays the number of the stars and medals.</p></div></details>
+<p>${x.rule||"The number in the bar of the game is a shorter rule: 0.45 °C for each 1,000 billion tonnes of CO₂, the best estimate of the IPCC. It is quick enough to count while you play, and it stays the number of the stars and medals."}</p></div></details>
 <details><summary>What is left out</summary><div><p>Soot and sulphur in the air, and other things that people change, cool the real Earth by about 0.3 °C today (Forster and others, 2026); the game does not count them, nor the sun and volcanoes. How long methane lives in the air also depends on exhaust gases: here as in the real world, and after 2025 as in 2025. The model has no ice sheets that tip over and no ocean currents that stop. After 2050 the change comes at once, which no real world could do.</p></div></details>
 <details><summary>Table</summary><div class="er-tw"></div></details>
 <details><summary>Sources</summary><div><ul>
@@ -84,9 +85,9 @@ export const page=(who,text,sea)=>{const done=who==="real"||!text?0:split(text).
 <li>When CO₂ stops, the warming stops: ${A("https://doi.org/10.5194/bg-17-2987-2020","MacDougall et al. 2020")}</li>
 <li>The sea in 2100: ${A(RISE.s[1],RISE.s[0])}, for the mean warming of 2081 to 2100; between the warming levels of the table a straight line. The sea in 2,000 years: ${A("https://www.ipcc.ch/report/ar6/wg1/chapter/chapter-9/","IPCC 2021, chapter 9")}</li>
 <li>Picture of the Earth: Blue Marble, ${A("https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/","NASA Earth Observatory")}. Its clouds are drawn</li></ul></div></details></div></div>`;}
-// o: {text, who, calm, sea}
+// o: {text, who, calm, sea, folk: the gases of each person in each decade, when the game is not a text (the main game)}
 export function begin(root,o){
-  const $=s=>root.querySelector(s),L=folk(o.text),P=past(L),B0=bands(P),wasCo2=P.last.co2;
+  const $=s=>root.querySelector(s),L=o.folk||folk(o.text),P=past(L),B0=bands(P),wasCo2=P.last.co2;
   let a={co2:wasCo2,rest:1},W=null,AF=null,tide=0,at=LAST,show="t",mode="on",busy=0,dead=false;
   const slide=$('[data-er="co2"]'),rest=$('[data-er="rest"]'),time=$(".er-ti input"),st=$(".er-st").getContext("2d"),glc=$(".er-gl");
   slide.min=Math.min(-30,Math.floor(wasCo2/10)*10);slide.max=Math.max(40,Math.ceil(wasCo2/10)*10);

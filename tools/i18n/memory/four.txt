@@ -518,10 +518,6 @@ en: Four times as fast
 da: Fire gange så hurtigt
 ar: أربعة أضعاف السرعة
 
-en: The race: points, homes and warming
-da: Kapløbet: point, husstande og opvarmning
-ar: السباق: النقاط والمنازل والاحترار
-
 en: Hire an extra crew
 da: Lej et ekstra hold
 ar: استأجر فريقًا إضافيًا
@@ -2774,9 +2770,9 @@ en: At normal speed the 200 years take 20 minutes of clock. You can stop the clo
 da: Ved normal hastighed tager de 200 år 20 minutter på uret. Du kan når som helst standse uret eller få det til at gå hurtigere, og det står stille under rådet, brevene, dysterne, de hårdeste uger og stormfloderne og ved hvert vindue. Hvis du vil, venter det også, hver gang et af dine hold er ledigt, eller dit team spiller for dig, indtil du overtager igen. Spillet husker i denne browser, hvor du er nået til.
 ar: بالسرعة العادية تستغرق السنوات الـ 200 مدة 20 دقيقة من سير الساعة. تستطيع إيقاف الساعة أو تسريعها في أي وقت، وهي تتوقف أثناء المجلس والرسائل والمسابقات وأصعب الأسابيع وفيضانات العواصف وعند كل نافذة. وإذا أردت، فهي تنتظر أيضًا كلما تفرّغ أحد فِرقك، أو يلعب طاقمك عنك إلى أن تتولّى القيادة من جديد. واللعبة تحفظ مكانك في هذا المتصفح.
 
-en: At the end of each of the five ages the council gives five crowns: most homes, safest power, lowest bills, cleanest air and most kept words. Sixteen landmarks belong to whoever is there first, from the railways to fuel from hydrogen. But the thermometer shows how much warmer the Earth would be if the whole world had lived like this Denmark. At 2.9 °C with calm rivals, 2.8 °C with steady ones and 2.7 °C with strong ones the game ends, and nobody wins.
-da: Ved slutningen af hver af de fem tidsaldre giver rådet fem kongekroner: flest husstande, sikrest strøm, laveste regninger, reneste luft og flest holdte løfter. Seksten vartegn tilhører den, der kommer først, fra jernbanerne til brændstof af brint. Men termometeret viser, hvor meget varmere Jorden ville være, hvis hele verden havde levet som dette Danmark. Ved 2.9 °C med rolige rivaler, 2.8 °C med solide og 2.7 °C med stærke er spillet slut, og ingen vinder.
-ar: في نهاية كل عصر من العصور الخمسة يمنح المجلس خمسة تيجان: أكثر المنازل، والكهرباء الأكثر أمانًا، وأقل الفواتير، وأنقى هواء، والأوفى بالوعود. وستة عشر مَعلمًا تكون لمن يصل أولًا، من السكك الحديدية إلى الوقود من الهيدروجين. لكن ميزان الحرارة يُظهر كم كانت الأرض ستصبح أدفأ لو عاش العالم كله مثل هذه الدنمارك. عند 2.9 °C مع منافسين هادئين، و2.8 °C مع منافسين ثابتين، و2.7 °C مع منافسين أقوياء تنتهي اللعبة ولا يفوز أحد.
+en: At the end of each of the five ages the council gives five crowns: most homes, safest power, lowest bills, cleanest air and most kept words. Sixteen landmarks belong to whoever is there first, from the railways to fuel from hydrogen. But the thermometer shows how much warmer the Earth would be if the whole world had lived like this Denmark. At 2.9 °C with calm rivals, 2.8 °C with steady ones and 2.7 °C with strong ones the game ends, and nobody wins. Tap it, and you see in which year that would be at the pace of today, the real Denmark as a line beside yours, and the orders that save the most CO₂ for their money.
+da: Ved slutningen af hver af de fem tidsaldre giver rådet fem kongekroner: flest husstande, sikrest strøm, laveste regninger, reneste luft og flest holdte løfter. Seksten vartegn tilhører den, der kommer først, fra jernbanerne til brændstof af brint. Men termometeret viser, hvor meget varmere Jorden ville være, hvis hele verden havde levet som dette Danmark. Ved 2.9 °C med rolige rivaler, 2.8 °C med solide og 2.7 °C med stærke er spillet slut, og ingen vinder. Tryk på det, og du ser, i hvilket år det ville være i dagens tempo, det virkelige Danmark som en linje ved siden af din, og de ordrer, der sparer mest CO₂ for pengene.
+ar: في نهاية كل عصر من العصور الخمسة يمنح المجلس خمسة تيجان: أكثر المنازل، والكهرباء الأكثر أمانًا، وأقل الفواتير، وأنقى هواء، والأوفى بالوعود. وستة عشر مَعلمًا تكون لمن يصل أولًا، من السكك الحديدية إلى الوقود من الهيدروجين. لكن ميزان الحرارة يُظهر كم كانت الأرض ستصبح أدفأ لو عاش العالم كله مثل هذه الدنمارك. عند 2.9 °C مع منافسين هادئين، و2.8 °C مع منافسين ثابتين، و2.7 °C مع منافسين أقوياء تنتهي اللعبة ولا يفوز أحد. انقر عليه فترى في أي سنة يكون ذلك بوتيرة اليوم، والدنمارك الحقيقية خطًّا بجانب خطك، والأوامر التي توفّر أكبر قدر من CO₂ مقابل المال.
 
 en: In 600 test games the computer led all four companies. The four characters won 20% to 27% of them, and 7% ended too warm. A careful computer player won 89% of 100 games against calm rivals, 65% against steady ones and 16% against strong ones, and a careless one won no game. In the five short games a careful computer player came first in 22% to 48% of the games against steady rivals, and a careless one in 0% to 8%.
 da: I 600 testspil ledede computeren alle fire selskaber. De fire figurer vandt 20% til 27% af dem, og 7% endte for varmt. En omhyggelig spiller, styret af computeren, vandt 89% af 100 spil mod rolige rivaler, 65% mod solide og 16% mod stærke, og en skødesløs vandt ikke et eneste spil. I de fem korte spil kom en omhyggelig spiller, styret af computeren, på førstepladsen i 22% til 48% af spillene mod solide rivaler og en skødesløs i 0% til 8%.
@@ -3033,3 +3029,123 @@ ar: كيف يعمل كل شيء
 en: Your library learns this now: {0}. <1>How it works</1>
 da: Dit bibliotek lærer nu dette: {0}. <1>Sådan virker det</1>
 ar: مكتبتك تتعلّم هذا الآن: {0}. <1>كيف يعمل</1>
+
+en: The warming since 1850. The table below holds the values.
+da: Opvarmningen siden 1850. Tabellen nedenfor indeholder værdierne.
+ar: الاحترار منذ 1850. القيم في الجدول أدناه.
+
+en: After the 2020s its dotted line goes on as today.
+da: Efter 2020'erne fortsætter dets prikkede linje som i dag.
+ar: بعد عقد 2020 يستمر خطها المنقّط كما اليوم.
+
+en: The limit
+da: Grænsen
+ar: الحد
+
+en: The choices of the real Denmark
+da: Det virkelige Danmarks valg
+ar: خيارات الدنمارك الحقيقية
+
+en: the real one {0}
+da: det virkelige {0}
+ar: الحقيقية {0}
+
+en: If the whole world had lived like the real Denmark, it would have crossed this limit in {0}.
+da: Hvis hele verden havde levet som det virkelige Danmark, var den gået over denne grænse i {0}.
+ar: لو عاش العالم كله مثل الدنمارك الحقيقية، لتجاوز هذا الحد في {0}.
+
+en: If the whole world lived like the real Denmark, it would stay below this limit until 2050.
+da: Hvis hele verden levede som det virkelige Danmark, ville den holde sig under denne grænse indtil 2050.
+ar: لو عاش العالم كله مثل الدنمارك الحقيقية، لبقي دون هذا الحد حتى 2050.
+
+en: With the choices of the real Denmark it would be {0}.
+da: Med det virkelige Danmarks valg ville det være {0}.
+ar: ومع خيارات الدنمارك الحقيقية يكون {0}.
+
+en: Everything else
+da: Alt andet
+ar: كل ما عدا ذلك
+
+en: If the Earth stays {0} °C warmer, the oceans rise by <1>{1} to {2} metres</1> in 2,000 years <2><3>IPCC 2021, chapter 9</3></2>
+da: Hvis Jorden forbliver {0} °C varmere, stiger havene med <1>{1} til {2} meter</1> på 2,000 år <2><3>IPCC 2021, kapitel 9</3></2>
+ar: إذا بقيت الأرض أدفأ بـ {0} °C، ترتفع المحيطات بمقدار <1>{1} إلى {2} أمتار</1> في 2,000 سنة <2><3>IPCC 2021، الفصل 9</3></2>
+
+en: At the pace of today that is in <1>{0}</1>.
+da: I dagens tempo er det i <1>{0}</1>.
+ar: وبوتيرة اليوم يكون ذلك في <1>{0}</1>.
+
+en: At the pace of today it stays below that until 2050.
+da: I dagens tempo holder den sig under det indtil 2050.
+ar: وبوتيرة اليوم يبقى دون ذلك حتى 2050.
+
+en: At the pace of today it gets no warmer.
+da: I dagens tempo bliver den ikke varmere.
+ar: وبوتيرة اليوم لا يزداد دفئًا.
+
+en: What the limit means
+da: Hvad grænsen betyder
+ar: ماذا يعني الحد
+
+en: In million tonnes of CO₂ a year, other gases counted as CO₂. For each person {0} tonnes.
+da: I millioner ton CO₂ om året, andre gasser regnet som CO₂. Pr. person {0} ton.
+ar: بملايين أطنان CO₂ في السنة، والغازات الأخرى محسوبة كـ CO₂. لكل شخص {0} طن.
+
+en: Where today's greenhouse gases come from
+da: Hvor dagens drivhusgasser kommer fra
+ar: من أين تأتي غازات الدفيئة اليوم
+
+en: warmer, if the whole world lived like this Denmark. At {0} °C all four companies lose. {1}
+da: varmere, hvis hele verden levede som dette Danmark. Ved {0} °C taber alle fire selskaber. {1}
+ar: أدفأ، لو عاش العالم كله مثل هذه الدنمارك. عند {0} °C تخسر الشركات الأربع كلها. {1}
+
+en: In million tonnes of CO₂ a year, as things stand today. Tap one, and it goes into your hand.
+da: I millioner ton CO₂ om året, som det ser ud i dag. Tryk på en, så får du den i hånden.
+ar: بملايين أطنان CO₂ في السنة، بحسب وضع اليوم. انقر على أحدها، فيصير في يدك.
+
+en: What saves the most CO₂ for its money
+da: Hvad der sparer mest CO₂ for pengene
+ar: ما يوفّر أكبر قدر من CO₂ مقابل المال
+
+en: This game began before the page kept the gases of each decade, so its Earth cannot be shown. A new game can show it.
+da: Dette spil begyndte, før siden gemte gasserne for hvert årti, så dets Jord kan ikke vises. Et nyt spil kan vise den.
+ar: بدأت هذه اللعبة قبل أن تحفظ الصفحة غازات كل عقد، لذلك لا يمكن عرض كرتها الأرضية. لعبة جديدة يمكنها عرضها.
+
+en: With the choices of the real Denmark it would be {0} warmer in {1}. {2}
+da: Med det virkelige Danmarks valg ville den være {0} varmere i {1}. {2}
+ar: ومع خيارات الدنمارك الحقيقية لكان أدفأ بـ {0} في {1}. {2}
+
+en: The years after {0} go on like today.
+da: Årene efter {0} fortsætter som i dag.
+ar: السنوات بعد {0} تستمر كما اليوم.
+
+en: The thermometer of the game follows a shorter rule: 0.45 °C for each 1,000 billion tonnes of CO₂, the best estimate of the IPCC. It is quick enough to count while you play, and it decides when the limit is reached.
+da: Spillets termometer følger en kortere regel: 0.45 °C for hver 1,000 milliarder ton CO₂, IPCC's bedste skøn. Den er hurtig nok til at tælle, mens du spiller, og den afgør, hvornår grænsen er nået.
+ar: ميزان الحرارة في اللعبة يتبع قاعدة أقصر: 0.45 °C لكل 1,000 مليار طن من CO₂، وهو أفضل تقدير لدى IPCC. وهي سريعة بما يكفي للحساب وأنت تلعب، وهي التي تقرّر متى يُبلَغ الحد.
+
+en: The race: points and homes
+da: Kapløbet: point og husstande
+ar: السباق: النقاط والمنازل
+
+en: limit in {0}
+da: grænse i {0}
+ar: الحد في {0}
+
+en: The page did not arrive. Please try again.
+da: Siden kom ikke frem. Prøv igen.
+ar: الصفحة لم تصل. حاول من جديد.
+
+en: What saves the most CO₂?
+da: Hvad sparer mest CO₂?
+ar: ما الذي يوفّر أكبر قدر من CO₂؟
+
+en: The thermometer shows how much warmer the world would be if everybody lived like this Denmark. At the limit the game is over, and all four have lost. Tap the thermometer to see when that would be at the pace of today, and what saves the most CO₂.
+da: Termometeret viser, hvor meget varmere verden ville være, hvis alle levede som dette Danmark. Ved grænsen er spillet slut, og alle fire har tabt. Tryk på termometeret for at se, hvornår det ville være i dagens tempo, og hvad der sparer mest CO₂.
+ar: ميزان الحرارة يُظهر كم كان العالم سيصبح أدفأ لو عاش الجميع مثل هذه الدنمارك. عند الحد تنتهي اللعبة، ويخسر الأربعة جميعًا. انقر على ميزان الحرارة لترى متى يكون ذلك بوتيرة اليوم، وما الذي يوفّر أكبر قدر من CO₂.
+
+en: At the pace of today the warming reaches the limit in {0}.
+da: I dagens tempo når opvarmningen grænsen i {0}.
+ar: بوتيرة اليوم يبلغ الاحترار الحد في {0}.
+
+en: <1>{0}</1> Here you see what saves the most CO₂.
+da: <1>{0}</1> Her ser du, hvad der sparer mest CO₂.
+ar: <1>{0}</1> هنا ترى ما يوفّر أكبر قدر من CO₂.

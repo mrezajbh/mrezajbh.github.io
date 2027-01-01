@@ -1,7 +1,7 @@
 {
  "about": "Test games of the main game, written by tools/game/four-games.mjs. ages: the five short games; goals: how often the player's company reached the first and the second goal; stars: how often it got all three. worlds: whole games in the worlds other than the real one, whose numbers stand in four-balance.json. first: some games (what was played, and the row: winner, year in which it became too warm, points, stars).",
  "version": 6,
- "key": "de0578838079",
+ "key": "454af9ea85e0",
  "node": "v22.23.5",
  "ages": [
   {

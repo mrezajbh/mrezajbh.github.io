@@ -58,9 +58,10 @@ const A=(u,t)=>`<a href="${u}" target="_blank" rel="noopener">${$D(t)}</a>`;
 const SHOW={t:{n:"الاحترار",u:"⁦°C⁩",d:1,cap:"احترار الأرض فوق 1850 إلى 1900، ⁦°C⁩"},ppm:{n:"CO₂ في الهواء",u:"ppm",d:0,cap:"CO₂ في الهواء، أجزاء من المليون"},ch4:{n:"الميثان في الهواء",u:"ppb",d:0,cap:"الميثان في الهواء، أجزاء من المليار"}};
 // who: "you" (a game in this browser), "it" (a game that is looked at), "real" (nobody plays: the real choices of Denmark)
 const WHO={you:["الكرة الأرضية لدنماركك","ماذا لو عاش كل من على الأرض مثل دنماركييك؟","كرتك الأرضية"],it:["الكرة الأرضية لهذه الدنمارك","ماذا لو عاش كل من على الأرض مثل دنماركيي هذه اللعبة؟","هذه الأرض"],real:["الكرة الأرضية للدنماركيين","ماذا لو عاش كل من على الأرض مثل الدنماركيين الحقيقيين، وواصلوا كما اليوم؟","هذه الأرض"]};
-// text: the game whose Earth is shown ("" = the real Danes); sea: the map can show the sea
-export const page=(who,text,sea)=>{const done=who==="real"||!text?0:split(text).turns.filter(Boolean).length;return`<div class="er">
-<h2 tabindex="-1" data-f="head">${$D(WHO[who][0])}</h2><p class="er-q">${$D(WHO[who][1])}${done<E.N&&who!=="real"?(done?` السنوات بعد ${$D(START+10*done)} تستمر مثل عقد ${$D(START+10*done-10)}.`:" لم تُنهِ عشر سنوات بعد: وحتى ذلك الحين يعيشون مثل الدنماركيين الحقيقيين في عقد 1850."):""}</p>
+// text: the game whose Earth is shown ("" = the real Danes); sea: the map can show the sea. x is for the main game (four/warming.js): {head: false when the window has a heading of its own, rest: a sentence about the years to come, rule: what
+// the shorter rule decides there, coast: false when no storm is played from here}
+export const page=(who,text,sea,x={})=>{const done=who==="real"||!text?0:split(text).turns.filter(Boolean).length;return`<div class="er">
+${x.head===false?"":`<h2 tabindex="-1" data-f="head">${$D(WHO[who][0])}</h2>`}<p class="er-q">${$D(WHO[who][1])}${x.rest!==undefined?$D(x.rest):(done<E.N&&who!=="real"?(done?` السنوات بعد ${$D(START+10*done)} تستمر مثل عقد ${$D(START+10*done-10)}.`:" لم تُنهِ عشر سنوات بعد: وحتى ذلك الحين يعيشون مثل الدنماركيين الحقيقيين في عقد 1850."):"")}</p>
 <div class="er-sc"><canvas class="er-st" width="${SPAN}" height="1" aria-hidden="true"></canvas><i class="er-dk"></i><canvas class="er-gl" role="img" aria-label="الأرض. الضوء حولها له لون احترارها."></canvas><b class="er-yr" aria-hidden="true"></b></div>
 <label class="er-ti"><span class="vh">السنة</span><input type="range" min="${START}" max="${LAST}" value="${LAST}" data-f="year"></label>
 <ul class="er-rd" aria-live="off"><li><small>أدفأ بمقدار</small><b data-k="t"></b><i data-k="tr"></i></li><li><small>CO₂ في الهواء</small><b data-k="p"></b><i data-k="pr"></i></li><li><small>الأرض الحقيقية</small><b data-k="r"></b><i data-k="rr"></i></li></ul>
@@ -69,12 +70,12 @@ export const page=(who,text,sea)=>{const done=who==="real"||!text?0:split(text).
 <p class="er-end" role="status"></p></section>
 <figure class="er-fg"><div class="er-tb" role="group" aria-label="ما يُظهره الرسم البياني">${Object.keys(SHOW).map(k=>`<button type="button" data-er="show" data-v="${k}" aria-pressed="${k==="t"}">${$D(SHOW[k].n)}</button>`).join("")}</div><figcaption></figcaption><ul class="er-key"><li><i class="a"></i>${$D(WHO[who][2])}، وسط 500 أرض محسوبة</li><li><i class="b"></i>90 من 100 أرض محسوبة</li><li class="er-m"><i class="c"></i>الأرض الحقيقية، مقيسة</li></ul><div class="er-cv"></div></figure>
 <section class="er-fu"><h3>بجانب المستقبلات السبعة للعلماء</h3><p>سبع حكايات عن كيف قد يمضي العالم الحقيقي، كُتبت للجولة التالية من النماذج المناخية الكبيرة. الشريط يضم 90 من 100 أرض محسوبة في سنة 2100، والنقطة هي الوسط، والخط الرفيع ⁨1.5 °C⁩.</p><ol></ol></section>
-<section class="er-se"><h3>والبحر؟</h3><p class="er-s0"></p>${sea?"<div class=\"er-sb\"><button type=\"button\" class=\"btn pri\" data-er=\"sea\">دع البحر يرتفع على الخريطة</button><button type=\"button\" class=\"btn\" data-er=\"coast\">دافع عن الساحل على هذا البحر</button></div>":""}</section>
+<section class="er-se"><h3>والبحر؟</h3><p class="er-s0"></p>${sea?`<div class="er-sb"><button type="button" class="btn pri" data-er="sea">دع البحر يرتفع على الخريطة</button>${x.coast===false?"":"<button type=\"button\" class=\"btn\" data-er=\"coast\">دافع عن الساحل على هذا البحر</button>"}</div>`:""}</section>
 <div class="er-mo"><details><summary>كيف يُحسب ذلك</summary><div>
 <p>اللعبة تحسب غازات كل شخص في دنماركك، عقدًا بعد عقد. وهنا تُضرب في عدد سكان العالم (1.3 مليار في عقد 1850، و9.4 مليار في عقد 2040) وتوضع في FaIR، أحد النماذج المناخية البسيطة لعلم المناخ. وحتى 1849 تكون الانبعاثات انبعاثات العالم الحقيقي.</p>
 <p class="er-eq"><span>CO₂ موجود في أربعة صناديق. كل منها يفرغ في زمنه الخاص τ، الذي يجعله المعامل α أطول كلما زاد ما امتصته اليابسة والبحر من CO₂ وكلما كان الجو أدفأ:</span><i>⁦dR<sub>i</sub>/dt = a<sub>i</sub>E − R<sub>i</sub>/(α τ<sub>i</sub>)⁩</i><span>الغازات تحبس الحرارة F. للأرض ثلاث طبقات، نشعر بالعليا منها:</span><i>⁦C<sub>1</sub> dT<sub>1</sub>/dt = F − κ<sub>1</sub>T<sub>1</sub> − κ<sub>2</sub>(T<sub>1</sub> − T<sub>2</sub>)⁩</i></p>
 <p>لا أحد يعرف المعاملات بدقة. ولذلك تجري كل لعبة 500 مرة، مع 500 مجموعة من المعاملات تتفق كلها مع ما قيس. وهذا يعطي النطاق.</p>
-<p>الرقم في شريط اللعبة قاعدة أقصر: ⁨0.45 °C⁩ لكل 1,000 مليار طن من CO₂، وهو أفضل تقدير لدى IPCC. وهي سريعة بما يكفي للحساب وأنت تلعب، وتبقى رقم النجوم والميداليات.</p></div></details>
+<p>${$D(x.rule)||"الرقم في شريط اللعبة قاعدة أقصر: ⁨0.45 °C⁩ لكل 1,000 مليار طن من CO₂، وهو أفضل تقدير لدى IPCC. وهي سريعة بما يكفي للحساب وأنت تلعب، وتبقى رقم النجوم والميداليات."}</p></div></details>
 <details><summary>ما تُرك</summary><div><p>السخام والكبريت في الهواء، وأشياء أخرى يغيّرها الناس، تبرّد الأرض الحقيقية بنحو ⁨0.3 °C⁩ اليوم (Forster وآخرون،‏ 2026)؛ اللعبة لا تحسبها، ولا الشمس والبراكين. ومدة بقاء الميثان في الهواء تعتمد أيضًا على غازات العادم: هنا كما في العالم الحقيقي، وبعد 2025 كما في 2025. النموذج ليس فيه صفائح جليدية تنقلب ولا تيارات محيطية تتوقف. وبعد 2050 يأتي التغيير دفعة واحدة، وهذا ما لا يستطيعه أي عالم حقيقي.</p></div></details>
 <details><summary>جدول</summary><div class="er-tw"></div></details>
 <details><summary>المصادر</summary><div><ul>
@@ -84,9 +85,9 @@ export const page=(who,text,sea)=>{const done=who==="real"||!text?0:split(text).
 <li>حين يتوقف CO₂ يتوقف الاحترار: ${$D(A("https://doi.org/10.5194/bg-17-2987-2020","⁦MacDougall et al. 2020⁩"))}</li>
 <li>البحر في 2100: ${$D(A(RISE.s[1],RISE.s[0]))}، لمتوسط الاحترار من 2081 إلى 2100؛ وبين مستويات الاحترار في الجدول خط مستقيم. البحر بعد 2,000 سنة: ${$D(A("https://www.ipcc.ch/report/ar6/wg1/chapter/chapter-9/","IPCC 2021، الفصل 9"))}</li>
 <li>صورة الأرض: Blue Marble،‏ ${$D(A("https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/","NASA Earth Observatory"))}. غيومها مرسومة</li></ul></div></details></div></div>`;}
-// o: {text, who, calm, sea}
+// o: {text, who, calm, sea, folk: the gases of each person in each decade, when the game is not a text (the main game)}
 export function begin(root,o){
-  const $=s=>root.querySelector(s),L=folk(o.text),P=past(L),B0=bands(P),wasCo2=P.last.co2;
+  const $=s=>root.querySelector(s),L=o.folk||folk(o.text),P=past(L),B0=bands(P),wasCo2=P.last.co2;
   let a={co2:wasCo2,rest:1},W=null,AF=null,tide=0,at=LAST,show="t",mode="on",busy=0,dead=false;
   const slide=$('[data-er="co2"]'),rest=$('[data-er="rest"]'),time=$(".er-ti input"),st=$(".er-st").getContext("2d"),glc=$(".er-gl");
   slide.min=Math.min(-30,Math.floor(wasCo2/10)*10);slide.max=Math.max(40,Math.ceil(wasCo2/10)*10);
@@ -143,4 +144,4 @@ export function begin(root,o){
   if(!o.calm()){const t0=performance.now();let own=true;const stop=()=>{own=false};root.addEventListener("pointerdown",stop,{once:true});root.addEventListener("keydown",stop,{once:true});year(START);const run=t=>{if(!own||dead)return;const k=Math.max(0,Math.min(1,(t-t0-350)/3600));year(START+Math.round(k*(LAST-START)));if(k<1)requestAnimationFrame(run)};requestAnimationFrame(run)}else year(LAST);
   return{gone(){dead=true;ro.disconnect();g&&g.gone();root.removeEventListener("input",input);root.removeEventListener("click",click)},get W(){return W},year,choose};
 }
-/* made by a program from /assets/js/game/earth.js, sha256 84645934ec87b7d1 */
+/* made by a program from /assets/js/game/earth.js, sha256 956717cd05ae99ca */
