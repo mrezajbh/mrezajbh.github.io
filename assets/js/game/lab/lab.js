@@ -54,7 +54,7 @@ const TABLE={wheel:S=>[["Water","Rim, m/s","Power, W"],S.pts.map(p=>[["from belo
   arc:S=>[["Air through the flame, L a minute","Through the furnace, L a minute","Cooling, °C a second","In the flame, °C","NO, grams a minute"],S.pts.map(p=>[p[0].toLocaleString("en"),p[1].toLocaleString("en"),(+p[2].toPrecision(2)).toLocaleString("en"),(Math.round(p[3]/50)*50).toLocaleString("en"),Math.round(p[4])])],
   silent:S=>[["Voltage, kV","Gap, mm","Pressure, bar","Field, townsend","Ozone, grams an hour","Ozone, grams from a kWh"],S.pts.map(p=>[n1(p[0],2),n1(p[1],2),n1(p[2],2),Math.round(p[3]),Math.round(p[4]),Math.round(p[5])])]};
 const PRIZES=["","A first star","Two stars","Three stars"];
-// w: the window (.la-w). o: calm() and plain() say what the visitor wants to see moving, act: the living figures, won(id, stars): how many of the stars are new in the game; brings(n): what n new stars bring there (a text), go(id), back: name of the way out
+// w: the window (.la-w). o: calm() and plain() say what the visitor wants to see moving, act: the living figures, won(id, stars): how many of the stars are new in the game; brings(n): what n new stars bring there (a text), go(id), back: name of the way out; race: a contest, in which the window does not go on to the end by itself
 export function begin(w,id,o){
   const x=X[id],T=WORDS[id],S=x.start(),q=s=>w.querySelector(s),fig=q(".la-g"),c=q(".la-c"),map=q(".la-g>canvas"),plot=new Plot(fig,x.chart),end=q(".la-f"),out=q(".la-rd dl"),ring=q(".la-ri .on"),pct=q(".la-ri b"),words=q(".la-t p");
   let rig=null,M=null,st=null,raf=0,last=0,textAt=0,hintAt=0,hint="",stars=0,over=false,K=Math.min(devicePixelRatio||1,2.5),slow=0,seen=0,turned=0,stop=false,plot2=null,auto=0,plan=null;
@@ -95,9 +95,9 @@ export function begin(w,id,o){
   function gone(){if(stop)return;stop=true;cancelAnimationFrame(raf);clearTimeout(auto);rig&&rig.gone();rig=null;o.end&&o.end()}
   // ---------- measured: stars, the next step
   function count(){const n=starsOf(id,S.top||0),was=keep(id,n);if(n>stars){for(let i=0;i<n;i++)q(".la-h .g-3s").children[i].classList.add("on");if(n>was||stars||n)w.classList.remove("la-pop"),void w.offsetWidth,w.classList.add("la-pop");sound.play("star");S.fresh=(S.fresh||0)+(o.won?o.won(id,n):0);stars=n;glad(2200);q(".la-h .g-3s").setAttribute("aria-label",`${Math.max(n,was)} of 3 stars`)}return n}
-  function finish(){const n=count();q('[data-la="end"]').hidden=!(S.top>0||x.id!=="cells"&&S.done);if(x.id==="cells"||x.id==="pile"&&S.done>0||x.id==="star"&&n===3&&S.done>0||x.id==="grid"&&S.won.every(Boolean)){clearTimeout(auto);auto=setTimeout(()=>{if(!stop&&!S.run)close()},x.id==="cells"?1600:1900)}if(x.id==="grid"&&S.done>0&&S.won[S.r]&&S.r<2)S.ready=true;if(S.dark||S.done<0)sound.play("no");return n}
+  function finish(){const n=count();q('[data-la="end"]').hidden=!(S.top>0||x.id!=="cells"&&S.done);if(!o.race&&(x.id==="cells"||x.id==="pile"&&S.done>0||x.id==="star"&&n===3&&S.done>0||x.id==="grid"&&S.won.every(Boolean))){clearTimeout(auto);auto=setTimeout(()=>{if(!stop&&!S.run)close()},x.id==="cells"?1600:1900)}if(x.id==="grid"&&S.done>0&&S.won[S.r]&&S.r<2)S.ready=true;if(S.dark||S.done<0)sound.play("no");return n}
   function note(){const r=x.ready(S);if(r){tell(r,1600);sound.play("no");return}x.note(S);sound.play("put");const n=count(),was=hint;chart();text(performance.now(),true);q('[data-la="end"]').hidden=false;if(calm())still();
-    if(!over&&(n===3||x.shots&&!S.left)){clearTimeout(auto);auto=setTimeout(()=>{if(!stop&&!over)close()},1700)}else if(n&&n>(S.toldN||0)){S.toldN=n;tell(`${PRIZES[n]}! ${x.hint(S)}`,2600)}else if(was===hint)hintAt=0}
+    if(!o.race&&!over&&(n===3||x.shots&&!S.left)){clearTimeout(auto);auto=setTimeout(()=>{if(!stop&&!over)close()},1700)}else if(n&&n>(S.toldN||0)){S.toldN=n;tell(`${PRIZES[n]}! ${x.hint(S)}`,2600)}else if(was===hint)hintAt=0}
   // ---------- the end: what it means, what really happened
   function close(){
     clearTimeout(auto);over=true;const n=starsOf(id,S.top||0),i=ORDER.indexOf(id),next=ORDER[(i+1)%ORDER.length],tb=TABLE[id]?.(S),b=read()[id]||0;w.classList.add("la-over");

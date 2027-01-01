@@ -15,6 +15,8 @@ const open=()=>book=book||(async()=>{
   if(!r.ok)throw new Error(r.status);
   return new DOMParser().parseFromString(await r.text(),"text/html");
 })().catch(e=>{book=null;throw e});
+// the book as a document, for a window that is built otherwise (four/explain.js)
+export const page=open;
 // the entry as HTML; without a name the list of all entries. Links open beside the game, so that a plan is not lost.
 export async function entry(id){
   const d=await open(),a=id&&d.getElementById(id);

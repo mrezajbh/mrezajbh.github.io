@@ -27,7 +27,7 @@ grid:{
   mind:"Én maskine til én by. Dampen følger dit håndtag efter en tredjedel af et sekund, hurtigere end i et virkeligt kraftværk. Hvornår lasten ændrer sig, og hvor meget, er et valg i spillet.",
   src:[["Fernández-Guillamón m.fl. 2019, Renewable and Sustainable Energy Reviews 115, 109369","https://arxiv.org/pdf/2004.02951"],["ENTSO-E 2014, automatisk lastafkobling","https://eepublicdownloads.entsoe.eu/clean-documents/Network%20codes%20documents/NC%20ER/141215_Technical_background_for_LFDD.pdf"],["Elkraft System, rapport om strømafbrydelsen 23. september 2003","https://ens.dk/media/483/download"]]},
 rotor:{
-  name:"Vindtunnelen",ask:"Find den form og hastighed, der fanger mest af vinden. Du har tolv målinger.",note:"Måling",
+  name:"Vindtunnelen",ask:"Find den form og hastighed, der fanger mest af vinden. Du har tolv målinger.",note:"Mål",
   law:S=>{const c=S.last?S.last.c:0,A=.5*1.225*Math.PI/4*284**2*1000/1e6;return[`<i>P</i> = ½ <i>ρ</i> <i>A</i> <i>v</i>³ · ${$D(sub("C","P"))}, og din bedste ${$D(sub("C","P"))} er <b>${$D(f(c,3))}</b>`,`En rotor på 284 m i en vind på 10 m/s: ${$D(f(A))} MW × ${$D(f(c,3))} = ${$D(f(A*c))} MW. Mere end 16/27 = 0,⁠593 er ikke muligt for nogen rotor (Betz).`]},
   why:"En langsom rotor lader vinden slippe igennem, en hurtig står i vejen for den som en mur. Imellem ligger en bakke, og dens top flytter sig med vingernes drejning.",
   real:"Poul la Cour målte dette i Askov fra 1896 til 1900, i to vindtunneler. Han tegnede effekten over hastigheden og vinklen, og billedet blev kaldt muslingediagrammet. Hans ideelle mølle havde fire vinger, med vingespidsen ved 2,4 gange vindens hastighed.",

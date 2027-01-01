@@ -698,10 +698,6 @@ en: No town can have it now
 da: Ingen by kan få det nu
 ar: لا بلدة تستطيع الحصول عليه الآن
 
-en: Your library learns this now: {0}.
-da: Dit bibliotek lærer nu dette: {0}.
-ar: مكتبتك تتعلّم هذا الآن: {0}.
-
 en: as usual
 da: som normalt
 ar: كالمعتاد
@@ -1366,14 +1362,6 @@ en: Every ten years the clock stops. Each company takes a plan that nobody else 
 da: Hvert tiende år står uret stille. Hvert selskab tager en plan, som ingen andre så kan få, og seks gange stemmer alle fire om en lov. Dine husstande er dine stemmer.
 ar: كل عشر سنوات تتوقف الساعة. تأخذ كل شركة خطة لا يستطيع غيرها الحصول عليها، وست مرات تصوّت الشركات الأربع على قانون. منازلك هي أصواتك.
 
-en: Learn in the laboratory
-da: Lær i laboratoriet
-ar: تعلّم في المختبر
-
-en: Thirteen experiments run on real equations, from the water wheel to plasma. Each star brings your library ahead of your rivals.
-da: Tretten forsøg kører på virkelige ligninger, fra vandhjulet til plasma. Hver stjerne bringer dit bibliotek foran rivalerne.
-ar: ثلاث عشرة تجربة تعمل بمعادلات حقيقية، من عجلة الماء إلى البلازما. كل نجمة تدفع مكتبتك أمام منافسيك.
-
 en: Pictures from the game. The map and the scenes are illustrations.
 da: Billeder fra spillet. Kortet og scenerne er illustrationer.
 ar: صور من اللعبة. الخريطة والمشاهد رسوم توضيحية.
@@ -1417,10 +1405,6 @@ ar: الآخرون يبنون على الخريطة نفسها. موقع الب�
 en: The council has voted on a law. Below the result each of the three rivals says something
 da: Rådet har stemt om en lov. Under resultatet siger hver af de tre rivaler noget
 ar: صوّت المجلس على قانون. وتحت النتيجة يقول كل منافس من المنافسين الثلاثة شيئًا
-
-en: An experiment of the laboratory: a water wheel turns, and the engineer says what to try
-da: Et forsøg i laboratoriet: Et vandhjul drejer, og ingeniøren siger, hvad man kan prøve
-ar: تجربة في المختبر: عجلة ماء تدور، والمهندس يقول ما الذي يمكن تجربته
 
 en: Fuel for ships
 da: Brændstof til skibe
@@ -2790,14 +2774,262 @@ en: At normal speed the 200 years take 20 minutes of clock. You can stop the clo
 da: Ved normal hastighed tager de 200 år 20 minutter på uret. Du kan når som helst standse uret eller få det til at gå hurtigere, og det står stille under rådet, brevene, dysterne, de hårdeste uger og stormfloderne og ved hvert vindue. Hvis du vil, venter det også, hver gang et af dine hold er ledigt, eller dit team spiller for dig, indtil du overtager igen. Spillet husker i denne browser, hvor du er nået til.
 ar: بالسرعة العادية تستغرق السنوات الـ 200 مدة 20 دقيقة من سير الساعة. تستطيع إيقاف الساعة أو تسريعها في أي وقت، وهي تتوقف أثناء المجلس والرسائل والمسابقات وأصعب الأسابيع وفيضانات العواصف وعند كل نافذة. وإذا أردت، فهي تنتظر أيضًا كلما تفرّغ أحد فِرقك، أو يلعب طاقمك عنك إلى أن تتولّى القيادة من جديد. واللعبة تحفظ مكانك في هذا المتصفح.
 
-en: The people, their need for energy, the costs, the fuel prices, the weather and the gases come from the <1>sources</1> of this page, and the same equations count them as in the older modes. The seven reactors are the models of One Denmark, with <2>their papers</2>, and the storm floods rise as high as they were <3>measured</3>. The companies, the choice of the homes, the stations that fail, the crowns, the landmarks, the patents, the promises and the plans are rules of the game.
-da: Menneskene, deres behov for energi, omkostningerne, brændselspriserne, vejret og gasserne kommer fra <1>kilderne</1> på denne side, og de samme ligninger regner dem ud som i de ældre spil. De syv reaktorer er modellerne fra Ét Danmark med <2>deres artikler</2>, og stormfloderne stiger så højt, som de blev <3>målt</3>. Selskaberne, husstandenes valg, hvilke værker der svigter, kongekronerne, vartegnene, patenterne, løfterne og planerne er spilleregler.
-ar: السكان وحاجتهم إلى الطاقة والتكاليف وأسعار الوقود والطقس والغازات تأتي من <1>مصادر</1> هذه الصفحة، وتحسبها المعادلات نفسها كما في الألعاب الأقدم. والمفاعلات السبعة هي نماذج لعبة دنمارك واحدة، مع <2>أوراقها البحثية</2>، وفيضانات العواصف ترتفع إلى الارتفاع الذي <3>قيس</3> لها. أما الشركات واختيار المنازل والمحطات التي تتعطل والتيجان والمعالم وبراءات الاختراع والوعود والخطط فهي قواعد من قواعد اللعبة.
-
 en: At the end of each of the five ages the council gives five crowns: most homes, safest power, lowest bills, cleanest air and most kept words. Sixteen landmarks belong to whoever is there first, from the railways to fuel from hydrogen. But the thermometer shows how much warmer the Earth would be if the whole world had lived like this Denmark. At 2.9 °C with calm rivals, 2.8 °C with steady ones and 2.7 °C with strong ones the game ends, and nobody wins.
 da: Ved slutningen af hver af de fem tidsaldre giver rådet fem kongekroner: flest husstande, sikrest strøm, laveste regninger, reneste luft og flest holdte løfter. Seksten vartegn tilhører den, der kommer først, fra jernbanerne til brændstof af brint. Men termometeret viser, hvor meget varmere Jorden ville være, hvis hele verden havde levet som dette Danmark. Ved 2.9 °C med rolige rivaler, 2.8 °C med solide og 2.7 °C med stærke er spillet slut, og ingen vinder.
 ar: في نهاية كل عصر من العصور الخمسة يمنح المجلس خمسة تيجان: أكثر المنازل، والكهرباء الأكثر أمانًا، وأقل الفواتير، وأنقى هواء، والأوفى بالوعود. وستة عشر مَعلمًا تكون لمن يصل أولًا، من السكك الحديدية إلى الوقود من الهيدروجين. لكن ميزان الحرارة يُظهر كم كانت الأرض ستصبح أدفأ لو عاش العالم كله مثل هذه الدنمارك. عند 2.9 °C مع منافسين هادئين، و2.8 °C مع منافسين ثابتين، و2.7 °C مع منافسين أقوياء تنتهي اللعبة ولا يفوز أحد.
 
-en: In 600 test games the computer led all four companies. The four characters won 19% to 30% of them, and 5% ended too warm. A careful computer player won 62% of 100 games against calm rivals, 42% against steady ones and 12% against strong ones, and a careless one won no game. In the five short games a careful computer player came first in 17% to 37% of the games against steady rivals, and a careless one in 2% to 5%.
-da: I 600 testspil ledede computeren alle fire selskaber. De fire figurer vandt 19% til 30% af dem, og 5% endte for varmt. En omhyggelig spiller, styret af computeren, vandt 62% af 100 spil mod rolige rivaler, 42% mod solide og 12% mod stærke, og en skødesløs vandt ikke et eneste spil. I de fem korte spil kom en omhyggelig spiller, styret af computeren, på førstepladsen i 17% til 37% af spillene mod solide rivaler og en skødesløs i 2% til 5%.
-ar: في 600 لعبة تجريبية قاد الحاسوب الشركات الأربع كلها. فازت الشخصيات الأربع في 19% إلى 30% منها، وانتهت 5% منها بعالم أدفأ من اللازم. وفاز لاعب حاسوبي متأنٍّ في 62% من 100 لعبة أمام منافسين هادئين، وفي 42% أمام منافسين ثابتين، وفي 12% أمام منافسين أقوياء، ولم يفز لاعب مهمل بأي لعبة. وفي الألعاب القصيرة الخمس جاء لاعب حاسوبي متأنٍّ في المركز الأول في 17% إلى 37% من الألعاب أمام منافسين ثابتين، ولاعب مهمل في 2% إلى 5% منها.
+en: In 600 test games the computer led all four companies. The four characters won 20% to 27% of them, and 7% ended too warm. A careful computer player won 89% of 100 games against calm rivals, 65% against steady ones and 16% against strong ones, and a careless one won no game. In the five short games a careful computer player came first in 22% to 48% of the games against steady rivals, and a careless one in 0% to 8%.
+da: I 600 testspil ledede computeren alle fire selskaber. De fire figurer vandt 20% til 27% af dem, og 7% endte for varmt. En omhyggelig spiller, styret af computeren, vandt 89% af 100 spil mod rolige rivaler, 65% mod solide og 16% mod stærke, og en skødesløs vandt ikke et eneste spil. I de fem korte spil kom en omhyggelig spiller, styret af computeren, på førstepladsen i 22% til 48% af spillene mod solide rivaler og en skødesløs i 0% til 8%.
+ar: في 600 لعبة تجريبية قاد الحاسوب الشركات الأربع كلها. فازت الشخصيات الأربع في 20% إلى 27% منها، وانتهت 7% منها بعالم أدفأ من اللازم. وفاز لاعب حاسوبي متأنٍّ في 89% من 100 لعبة أمام منافسين هادئين، وفي 65% أمام منافسين ثابتين، وفي 16% أمام منافسين أقوياء، ولم يفز لاعب مهمل بأي لعبة. وفي الألعاب القصيرة الخمس جاء لاعب حاسوبي متأنٍّ في المركز الأول في 22% إلى 48% من الألعاب أمام منافسين ثابتين، ولاعب مهمل في 0% إلى 8% منها.
+
+en: {0}: the contest is open until {1}.
+da: {0}: Dysten er åben indtil {1}.
+ar: {0}: المسابقة مفتوحة حتى {1}.
+
+en: The contest is open until {0}. Then your engineers go there alone. They work as well as calm rivals.
+da: Dysten er åben indtil {0}. Derefter går dine ingeniører derhen alene. De arbejder lige så godt som rolige rivaler.
+ar: المسابقة مفتوحة حتى {0}. بعد ذلك يذهب مهندسوك إليها وحدهم. وهم يعملون بمستوى المنافسين الهادئين.
+
+en: Above the machine you see how near each company is to the best possible result. {0}
+da: Over maskinen ser du, hvor tæt hvert selskab er på det bedst mulige resultat. {0}
+ar: فوق الآلة ترى مدى اقتراب كل شركة من أفضل نتيجة ممكنة. {0}
+
+en: Without a clock: the results of the others stand at once.
+da: Uden ur: De andres resultater står der med det samme.
+ar: بلا ساعة: نتائج الآخرين ظاهرة من البداية.
+
+en: Against the clock: {0} seconds from your first move on, and you see what the others reach.
+da: Mod uret: {0} sekunder fra dit første træk, og du ser, hvad de andre når.
+ar: ضد الساعة: {0#ثانية واحدة|ثانيتان|# ثوانٍ|# ثانية} منذ أول حركة لك، وترى ما يبلغه الآخرون.
+
+en: At the machine
+da: Ved maskinen
+ar: عند الآلة
+
+en: Stations of this kind: {0}.
+da: Værker af denne slags: {0}.
+ar: محطات من هذا النوع: {0}.
+
+en: And each star of your own is a blueprint: with it one station of this kind costs you {0} less. So three stars help with three stations.
+da: Og hver af dine egne stjerner er en tegning: Med den koster ét værk af denne slags dig {0} mindre. Tre stjerner hjælper altså med tre værker.
+ar: وكل نجمة من نجومك مخطّط: به تكلّفك محطة واحدة من هذا النوع أقل بنسبة {0}. إذن تساعدك ثلاث نجوم في ثلاث محطات.
+
+en: You already run such a station, so you have {0} seconds more.
+da: Du driver allerede sådan et værk, så du har {0} sekunder mere.
+ar: أنت تشغّل محطة كهذه بالفعل، لذلك لديك {0#ثانية إضافية واحدة|ثانيتان إضافيتان|# ثوانٍ إضافية|# ثانية إضافية}.
+
+en: Whoever already runs such a station has {0} seconds more.
+da: Den, der allerede driver sådan et værk, har {0} sekunder mere.
+ar: مَن يشغّل محطة كهذه بالفعل لديه {0#ثانية إضافية واحدة|ثانيتان إضافيتان|# ثوانٍ إضافية|# ثانية إضافية}.
+
+en: Send my engineers
+da: Send mine ingeniører
+ar: أرسل مهندسيّ
+
+en: Go to the machine
+da: Gå til maskinen
+ar: اذهب إلى الآلة
+
+en: 30 seconds are left.
+da: Der er 30 sekunder tilbage.
+ar: بقيت 30 ثانية.
+
+en: 10 seconds are left.
+da: Der er 10 sekunder tilbage.
+ar: بقيت 10 ثوانٍ.
+
+en: Decide about the patent
+da: Bestem over patentet
+ar: قرّر بشأن براءة الاختراع
+
+en: Your blueprints save twice as much: with each of them a station costs {0} less.
+da: Dine tegninger sparer dobbelt så meget: Med hver af dem koster et værk {0} mindre.
+ar: مخطّطاتك توفّر الضعف: مع كل منها تكلّف المحطة أقل بنسبة {0}.
+
+en: Without a star you have no blueprint, so this brings you nothing.
+da: Uden en stjerne har du ingen tegning, så det giver dig intet.
+ar: من دون نجمة ليس لديك مخطّط، فلا يجلب لك هذا شيئًا.
+
+en: For {0} years the others pay you about {1} a year, and they get as many blueprints as you.
+da: I {0} år betaler de andre dig omkring {1} om året, og de får lige så mange tegninger som du.
+ar: مدة {0#سنة واحدة|سنتين|# سنوات|# سنة} يدفع لك الآخرون نحو {1} في السنة، ويحصلون على عدد المخطّطات نفسه الذي لديك.
+
+en: The others get as many blueprints as you. You win trust, and for {0} years more homes sign up with you in all your towns.
+da: De andre får lige så mange tegninger som du. Du vinder tillid, og i {0} år vælger flere husstande dig i alle dine byer.
+ar: يحصل الآخرون على عدد المخطّطات نفسه الذي لديك. تكسب الثقة، وطوال {0#سنة واحدة|سنتين|# سنوات|# سنة} تختارك منازل أكثر في كل بلداتك.
+
+en: 100% is the best possible result.
+da: 100% er det bedst mulige resultat.
+ar: 100% هي أفضل نتيجة ممكنة.
+
+en: See the machine
+da: Se maskinen
+ar: شاهد الآلة
+
+en: {0}: {1}. Your result: {2}{3}
+da: {0}: {1}. Dit resultat: {2}{3}
+ar: {0}: {1}. نتيجتك: {2}{3}
+
+en: Blueprints left: {0}
+da: Tegninger tilbage: {0}
+ar: المخطّطات الباقية: {0}
+
+en: The contest is open until {0}
+da: Dysten er åben indtil {0}
+ar: المسابقة مفتوحة حتى {0}
+
+en: There was no contest
+da: Der var ingen dyst
+ar: لم تكن هناك مسابقة
+
+en: The contest opens in {0}
+da: Dysten åbner i {0}
+ar: تُفتح المسابقة عام {0}
+
+en: Steam is my trade. I know every valve of this engine.
+da: Damp er mit fag. Jeg kender hver ventil på denne maskine.
+ar: البخار مهنتي. أعرف كل صمام في هذا المحرك.
+
+en: I grew up among windmills. Nobody reads the wind as I do.
+da: Jeg voksede op blandt vejrmøller. Ingen læser vinden, som jeg gør.
+ar: نشأت بين طواحين الهواء. لا أحد يقرأ الريح كما أقرؤها.
+
+en: One rod and a steady hand. I have waited for this all my life.
+da: Én stav og en rolig hånd. Det har jeg ventet på hele mit liv.
+ar: قضيب واحد ويد ثابتة. انتظرت هذا طوال حياتي.
+
+en: I count every ray of light twice. You will see.
+da: Jeg tæller hver lysstråle to gange. Du skal få at se.
+ar: أعدّ كل شعاع ضوء مرتين. سترى.
+
+en: The sea and I are old friends. I know where the wind is free.
+da: Havet og jeg er gamle venner. Jeg ved, hvor vinden er fri.
+ar: أنا والبحر صديقان قديمان. أعرف أين تكون الريح طليقة.
+
+en: Cheap hours and dear hours: that is my kind of sum.
+da: Billige timer og dyre timer: Det er et regnestykke efter mit hoved.
+ar: ساعات رخيصة وساعات غالية: هذا حساب على ذوقي.
+
+en: You keep the patent, and your blueprints save twice as much.
+da: Du beholder patentet, og dine tegninger sparer dobbelt så meget.
+ar: تحتفظ ببراءة الاختراع، ومخطّطاتك توفّر الضعف.
+
+en: The engineer keeps the patent. Their blueprints save twice as much as yours.
+da: Ingeniøren beholder patentet. Ingeniørens tegninger sparer dobbelt så meget som dine.
+ar: المهندس يحتفظ ببراءة الاختراع. مخطّطاته توفّر ضعف ما توفّره مخطّطاتك.
+
+en: The treasurer keeps the patent. Their blueprints save twice as much as yours.
+da: Kassereren beholder patentet. Kassererens tegninger sparer dobbelt så meget som dine.
+ar: أمينة الخزانة تحتفظ ببراءة الاختراع. مخطّطاتها توفّر ضعف ما توفّره مخطّطاتك.
+
+en: The forester keeps the patent. Their blueprints save twice as much as yours.
+da: Skovfogeden beholder patentet. Skovfogedens tegninger sparer dobbelt så meget som dine.
+ar: الحراجي يحتفظ ببراءة الاختراع. مخطّطاته توفّر ضعف ما توفّره مخطّطاتك.
+
+en: The engineer sells licences for 15 years. You pay for them, and you get as many blueprints as they have.
+da: Ingeniøren sælger licenser i 15 år. Du betaler for dem, og du får lige så mange tegninger som ingeniøren.
+ar: المهندس يبيع التراخيص مدة 15 سنة. تدفع ثمنها، وتحصل على عدد المخطّطات نفسه الذي لديه.
+
+en: The treasurer sells licences for 15 years. You pay for them, and you get as many blueprints as they have.
+da: Kassereren sælger licenser i 15 år. Du betaler for dem, og du får lige så mange tegninger som kassereren.
+ar: أمينة الخزانة تبيع التراخيص مدة 15 سنة. تدفع ثمنها، وتحصل على عدد المخطّطات نفسه الذي لديها.
+
+en: The forester sells licences for 15 years. You pay for them, and you get as many blueprints as they have.
+da: Skovfogeden sælger licenser i 15 år. Du betaler for dem, og du får lige så mange tegninger som skovfogeden.
+ar: الحراجي يبيع التراخيص مدة 15 سنة. تدفع ثمنها، وتحصل على عدد المخطّطات نفسه الذي لديه.
+
+en: The engineer gives the patent to everybody. You get as many blueprints as they have.
+da: Ingeniøren giver patentet til alle. Du får lige så mange tegninger som ingeniøren.
+ar: المهندس يمنح براءة الاختراع للجميع. تحصل على عدد المخطّطات نفسه الذي لديه.
+
+en: The treasurer gives the patent to everybody. You get as many blueprints as they have.
+da: Kassereren giver patentet til alle. Du får lige så mange tegninger som kassereren.
+ar: أمينة الخزانة تمنح براءة الاختراع للجميع. تحصل على عدد المخطّطات نفسه الذي لديها.
+
+en: The forester gives the patent to everybody. You get as many blueprints as they have.
+da: Skovfogeden giver patentet til alle. Du får lige så mange tegninger som skovfogeden.
+ar: الحراجي يمنح براءة الاختراع للجميع. تحصل على عدد المخطّطات نفسه الذي لديه.
+
+en: You have three blueprints: your next three stations of this kind cost {0} less.
+da: Du har tre tegninger: Dine næste tre værker af denne slags koster {0} mindre.
+ar: لديك ثلاثة مخطّطات: محطاتك الثلاث التالية من هذا النوع تكلّف أقل بنسبة {0}.
+
+en: You have two blueprints: your next two stations of this kind cost {0} less.
+da: Du har to tegninger: Dine næste to værker af denne slags koster {0} mindre.
+ar: لديك مخطّطان: محطتاك التاليتان من هذا النوع تكلّفان أقل بنسبة {0}.
+
+en: You have one blueprint: your next station of this kind costs {0} less.
+da: Du har én tegning: Dit næste værk af denne slags koster {0} mindre.
+ar: لديك مخطّط واحد: محطتك التالية من هذا النوع تكلّف أقل بنسبة {0}.
+
+en: You have no blueprint. Each star would have been one.
+da: Du har ingen tegning. Hver stjerne ville have været en.
+ar: ليس لديك مخطّط. كل نجمة كانت ستصبح مخطّطًا.
+
+en: <1>One year is left at the machine.</1> {0}. Then your engineers go there alone.
+da: <1>Der er et år tilbage ved maskinen.</1> {0}. Derefter går dine ingeniører derhen alene.
+ar: <1>بقيت سنة واحدة عند الآلة.</1> {0}. بعد ذلك يذهب مهندسوك إليها وحدهم.
+
+en: {0}: a contest until {1}.
+da: {0}: en dyst indtil {1}.
+ar: {0}: مسابقة حتى {1}.
+
+en: <1>{0}</1> Whoever gets the most out of the machine wins the patent.
+da: <1>{0}</1> Den, der får mest ud af maskinen, vinder patentet.
+ar: <1>{0}</1> مَن يُخرج من الآلة أكثر من غيره يفوز ببراءة الاختراع.
+
+en: Your engineers were at the machine.
+da: Dine ingeniører var ved maskinen.
+ar: كان مهندسوك عند الآلة.
+
+en: Whoever works best at the machine wins 1 point and the patent. Each star of your own makes one station of its kind cheaper.
+da: Den, der arbejder bedst ved maskinen, vinder 1 point og patentet. Hver af dine egne stjerner gør ét værk af dens slags billigere.
+ar: مَن يعمل عند الآلة أفضل من غيره يفوز بنقطة واحدة وببراءة الاختراع. وكل نجمة من نجومك تجعل محطة واحدة من نوعها أرخص.
+
+en: Six machines
+da: Seks maskiner
+ar: ست آلات
+
+en: Machines
+da: Maskiner
+ar: الآلات
+
+en: Six times a machine of the laboratory stands ready for eight years: the steam engine, the wind tunnel, the first reactor, the solar cell, the wind farm at sea and the electrolysers. You work at it yourself, against the clock or without one, or you send your engineers. The best result wins 1 point and the patent. Each star of your own is a blueprint that makes one station of this kind 30% cheaper.
+da: Seks gange står en maskine i laboratoriet klar i otte år: dampmaskinen, vindtunnelen, den første reaktor, solcellen, vindmølleparken på havet og elektrolysørerne. Du arbejder selv ved den, mod uret eller uden, eller du sender dine ingeniører. Det bedste resultat vinder 1 point og patentet. Hver af dine egne stjerner er en tegning, der gør ét værk af denne slags 30% billigere.
+ar: ست مرات تقف آلة من آلات المختبر جاهزة مدة ثماني سنوات: المحرك البخاري، ونفق الرياح، والمفاعل الأول، والخلية الشمسية، ومزرعة الرياح في البحر، والمحلّلات الكهربائية. تعمل عندها بنفسك، ضد الساعة أو بلا ساعة، أو ترسل مهندسيك. أفضل نتيجة تفوز بنقطة واحدة وببراءة الاختراع. وكل نجمة من نجومك مخطّط يجعل محطة واحدة من هذا النوع أرخص بنسبة 30%.
+
+en: A blueprint from the machine makes it {0} cheaper. Blueprints left: {1}
+da: En tegning fra maskinen gør det {0} billigere. Tegninger tilbage: {1}
+ar: مخطّط من الآلة يجعلها أرخص بنسبة {0}. المخطّطات الباقية: {1}
+
+en: Hand in
+da: Aflevér
+ar: سلّم
+
+en: The people, their need for energy, the costs, the fuel prices, the weather and the gases come from the <1>sources</1> of this page, and the same equations count them as in the older modes. The seven reactors are the models of One Denmark, with <2>their papers</2>, the six machines run on the <3>equations of the laboratory</3>, and the storm floods rise as high as they were <4>measured</4>. The companies, the choice of the homes, the stations that fail, the crowns, the landmarks, the years of the machines, the patents, the promises and the plans are rules of the game.
+da: Menneskene, deres behov for energi, omkostningerne, brændselspriserne, vejret og gasserne kommer fra <1>kilderne</1> på denne side, og de samme ligninger regner dem ud som i de ældre spil. De syv reaktorer er modellerne fra Ét Danmark med <2>deres artikler</2>, de seks maskiner kører på <3>laboratoriets ligninger</3>, og stormfloderne stiger så højt, som de blev <4>målt</4>. Selskaberne, husstandenes valg, hvilke værker der svigter, kongekronerne, vartegnene, maskinernes år, patenterne, løfterne og planerne er spilleregler.
+ar: السكان وحاجتهم إلى الطاقة والتكاليف وأسعار الوقود والطقس والغازات تأتي من <1>مصادر</1> هذه الصفحة، وتحسبها المعادلات نفسها كما في الألعاب الأقدم. والمفاعلات السبعة هي نماذج لعبة دنمارك واحدة، مع <2>أوراقها البحثية</2>، والآلات الست تعمل بـ<3>معادلات المختبر</3>، وفيضانات العواصف ترتفع إلى الارتفاع الذي <4>قيس</4> لها. أما الشركات واختيار المنازل والمحطات التي تتعطل والتيجان والمعالم وسنوات الآلات وبراءات الاختراع والوعود والخطط فهي قواعد من قواعد اللعبة.
+
+en: A contest at a machine: a small wind turbine in a wind tunnel, and above it the clock and what the four companies have reached so far
+da: En dyst ved en maskine: en lille vindmølle i en vindtunnel, og over den uret og det, de fire selskaber har nået indtil nu
+ar: مسابقة عند آلة: توربين رياح صغير في نفق رياح، وفوقه الساعة وما بلغته الشركات الأربع حتى الآن
+
+en: Compete at six machines
+da: Dyst ved seks maskiner
+ar: تنافس عند ست آلات
+
+en: All thirteen experiments of the laboratory run on real equations, and six of them are contests. From the steam engine to the electrolysers, each machine stands ready for eight years, and you work at it yourself or send your engineers. The best of the four results wins a point and the patent. Each star of your own makes one station of its kind 30% cheaper and brings your library ahead.
+da: Alle tretten forsøg i laboratoriet kører på virkelige ligninger, og seks af dem er dyster. Fra dampmaskinen til elektrolysørerne står hver maskine klar i otte år, og du arbejder selv ved den eller sender dine ingeniører. Det bedste af de fire resultater vinder et point og patentet. Hver af dine egne stjerner gør ét værk af dens slags 30% billigere og bringer dit bibliotek foran.
+ar: كل تجارب المختبر الثلاث عشرة تعمل بمعادلات حقيقية، وست منها مسابقات. من المحرك البخاري إلى المحلّلات الكهربائية تقف كل آلة جاهزة مدة ثماني سنوات، وتعمل عندها بنفسك أو ترسل مهندسيك. أفضل النتائج الأربع تفوز بنقطة وببراءة الاختراع. وكل نجمة من نجومك تجعل محطة واحدة من نوعها أرخص بنسبة 30% وتدفع مكتبتك إلى الأمام.
+
+en: {0}How it works
+da: {0}Sådan virker det
+ar: {0}كيف يعمل
+
+en: How it all works
+da: Sådan virker alt
+ar: كيف يعمل كل شيء
+
+en: Your library learns this now: {0}. <1>How it works</1>
+da: Dit bibliotek lærer nu dette: {0}. <1>Sådan virker det</1>
+ar: مكتبتك تتعلّم هذا الآن: {0}. <1>كيف يعمل</1>

@@ -8,6 +8,7 @@ import * as M from "./market.js";
 import * as V from "./advice.js";
 import * as Y from "./say.js";
 import * as GM from "./games.js";
+import {sign,techOf} from "./explain.js";
 import {pic,token,eur,sized} from "./hud.js";
 const {A,KINDS,TECH,TI}=E,ALL=[...Array(A).keys()],K=M.K;
 const POWER=["windmill","watermill","turbine","coal","oilst","gasst","woodst","wind","sea","sun","nuclear","h2st"],WORKS=["abroad","battery","biogas","electro","efuel","ammonia","capture","forest","wet","soec","dac","solheat","geo","char","arc","pyro","split"];
@@ -16,6 +17,7 @@ export const twh=x=>Math.abs(x)>=.9995?`${$D(sig(x,2))} TWh`:`${$D(sig(x*1000,2)
 // one line for each thing that a choice changes
 export function lines(X,p,a){
   const {m,o}=V.weigh(X.L,p,a),s=[];
+  const d=p.k==="n"?X.L.plans(p.v,0):0;if(d)s.push(["up","research",`En tegning fra maskinen gør det ${$D(pct(1-X.L.deft(p.v,0)))} billigere. Tegninger tilbage: ${$D(d)}`]);
   for(const[k,v,w,u,z]of o){
     if(k==="gain")s.push([v>=0?"up":"dn","money",v>=0?`Tjener omkring ${$D(eur(v))} om året`:`Koster omkring ${$D(eur(-v))} om året`]);
     else if(k==="later")s.push([w>=0?"up":"dn","money",v>=0?`Tjener nu omkring ${$D(eur(v))} om året og op til ${$D(eur(w))}, når intet mangler`:w>=0?`Koster nu omkring ${$D(eur(-v))} om året og giver op til ${$D(eur(w))}, når intet mangler`:`Koster nu omkring ${$D(eur(-v))} om året og stadig ${$D(eur(-w))}, når intet mangler`]);
@@ -54,13 +56,14 @@ export function createShelf(X){
     if(!M1.length)return`<span class="ln no">${X.sel>=0?"ikke her":"ingen steder nu"}</span>`;const c=Math.min(...M1.map(m=>m.cost)),ok=M1.some(m=>m.ok);return`<span class="ln${ok?"":" no"}">${c<.05?"free":$D(eur(c))}</span>`;
   }
   const name2=p=>p.k==="link"?`${Y.SHORT[G.links[p.i][0]]} – ${Y.SHORT[G.links[p.i][1]]}`:Y.nameOf(p);
-  function card(p){const poor=/ln no/.test(line(p)),L=X.L,n=p.lock===undefined&&X.sel<0&&townOf(p)<0?where(p).length:0;return`<button type="button" class="m4-card${p.lock!==undefined?" lock":""}${poor?" poor":""}" data-do="piece" data-v="${V.keyOf(p)}" data-f="p${V.keyOf(p)}" aria-pressed="${same(armed,p)}"><span class="pict">${$D(pic(p))}${p.lock!==undefined?`<i class="lk">${$D(ic("research",13))}</i>`:(X.letters.keeps(p)?$D(X.letters.mark()):"")}</span><b>${$D(esc(name2(p)))}</b>${$D(line(p))}</button>`}
+  function card(p){const poor=/ln no/.test(line(p)),L=X.L,n=p.lock===undefined&&X.sel<0&&townOf(p)<0?where(p).length:0;return`<button type="button" class="m4-card${p.lock!==undefined?" lock":""}${poor?" poor":""}" data-do="piece" data-v="${V.keyOf(p)}" data-f="p${V.keyOf(p)}" aria-pressed="${same(armed,p)}"><span class="pict">${$D(pic(p))}${p.lock!==undefined?`<i class="lk">${$D(ic("research",13))}</i>`:(X.letters.keeps(p)?$D(X.letters.mark()):"")}${$D(X.shop.tag(p))}</span><b>${$D(esc(name2(p)))}</b>${$D(line(p))}</button>`}
   const WORD=["Rimelig","God","Stærk"];
-  function idea(o,i){return`<button type="button" class="m4-card idea" data-do="idea" data-v="${i}" data-f="id${i}" aria-pressed="${!!armed&&same(armed,o.p)&&at===o.a}"><span class="pict">${$D(pic(o.p))}${o.star?`<i class="sr">${$D(star(1))}<span class="vh">Bringer et af tidsalderens mål nærmere</span></i>`:(X.letters.keeps(o.p)?$D(X.letters.mark()):"")}</span><b>${$D(esc(name2(o.p)))}</b><span class="tw">${o.p.k==="link"?"":$D(esc(Y.SHORT[o.a]))}</span><span class="ln">${o.m.cost<.05?"free":$D(eur(o.m.cost))}<i class="wd w${o.mark}">${$D(WORD[o.mark])}</i></span></button>`}
+  function idea(o,i){return`<button type="button" class="m4-card idea" data-do="idea" data-v="${i}" data-f="id${i}" aria-pressed="${!!armed&&same(armed,o.p)&&at===o.a}"><span class="pict">${$D(pic(o.p))}${o.star?`<i class="sr">${$D(star(1))}<span class="vh">Bringer et af tidsalderens mål nærmere</span></i>`:(X.letters.keeps(o.p)?$D(X.letters.mark()):"")}${$D(X.shop.tag(o.p))}</span><b>${$D(esc(name2(o.p)))}</b><span class="tw">${o.p.k==="link"?"":$D(esc(Y.SHORT[o.a]))}</span><span class="ln">${o.m.cost<.05?"free":$D(eur(o.m.cost))}<i class="wd w${o.mark}">${$D(WORD[o.mark])}</i></span></button>`}
   function library(){
     const L=X.L,l=L.co[0].lib,C=L.choices(0),need=L.learn(0);
     const x=X.lab.now(),room=`<button type="button" class="m4-card book lab${x?" new":""}" data-do="lab" data-v="${x?x[0]:""}" data-f="lab"><span class="pict"><i class="lv-t flask"></i></span><b>Laboratorium</b><span class="ln">${x?"klar til dig":"13 eksperimenter"}</span></button>`;
-    return room+C.map(i=>({i,left:(TECH[i][2]-L.t)*10-L.Z.y,on:l.i===i})).filter(x=>x.on||x.left>need*.6).sort((a,b)=>b.on-a.on||a.left-b.left).map(x=>`<button type="button" class="m4-card book${x.on?" on":""}" data-do="learn" data-v="${x.i}" data-f="lb${x.i}" aria-pressed="${x.on}"${x.on?` style="--p:${L.co[0].lib.p.toFixed(2)}"`:""}><span class="pict"><i class="lv-t book"></i></span><b>${$D(esc(TECHS(x.i)))}</b><span class="ln">${x.on?`klar om ${$D(yrs(Math.max(.1,(1-l.p)*need)))}`:`for alle i ${$D(1850+10*TECH[x.i][2])}`}</span></button>`).join("");
+    const book=`<button type="button" class="m4-card book" data-do="how" data-v="" data-f="hb"><span class="pict"><i class="lv-t book"></i><i class="lk">${$D(ic("info",15))}</i></span><b>Teknologibog</b><span class="ln">Sådan virker alt</span></button>`;
+    return room+book+C.map(i=>({i,left:(TECH[i][2]-L.t)*10-L.Z.y,on:l.i===i})).filter(x=>x.on||x.left>need*.6).sort((a,b)=>b.on-a.on||a.left-b.left).map(x=>`<button type="button" class="m4-card book${x.on?" on":""}" data-do="learn" data-v="${x.i}" data-f="lb${x.i}" aria-pressed="${x.on}"${x.on?` style="--p:${L.co[0].lib.p.toFixed(2)}"`:""}><span class="pict"><i class="lv-t book"></i></span><b>${$D(esc(TECHS(x.i)))}</b><span class="ln">${x.on?`klar om ${$D(yrs(Math.max(.1,(1-l.p)*need)))}`:`for alle i ${$D(1850+10*TECH[x.i][2])}`}</span></button>`).join("");
   }
   const TECHS=i=>Y.techOf(i);
   // ---------- draw
@@ -81,14 +84,15 @@ export function createShelf(X){
   function bubble(p,a,hand){
     const L=X.L;if(!p){bub.hidden=true;app.classList.remove("m4-w");return}const lock=p.lock!==undefined,m=a>=0?lines(X,p,a):null,ok=m&&(m.m.ok||m.m.why==="money"),two=p.k==="link",head=a>=0&&!two?`${name2(p)}: ${Y.AREA[a]}`:name2(p),wait=L.co[0].crews.every(w=>w.state!=="idle");
     const how=ok?[m.m.cost<.05?"Koster ingenting":eur(m.m.cost),yrs(m.m.years),m.m.gw?sized(p.v,m.m.gw):""].filter(Boolean).join(" · "):"";
-    const body=`<span class="hd">${$D(pic(p))}<b>${$D(esc(head))}</b>${hand?"":`<button type="button" class="m4-ib" data-do="unarm" data-f="unarm" aria-label="Læg det tilbage">${$D(ic("close",18))}</button>`}</span>${ok||two&&hand?"":`<span class="ds">${$D(esc(Y.does(p)))}</span>`}${Y.shut(p)?`<span class="no">${$D(Y.CLOSED)}</span>`:""}${lock?`<span class="no">Alle kender det fra ${$D(1850+10*TECH[p.lock][2])}. Dit bibliotek kan lære det tidligere, og indtil da må kun du bygge det.</span>`:""}${ok?`<span class="fxs">${m.s.map(([c,i,t])=>`<span class="${c}">${/^c\d$/.test(i)?$D(token(+i[1],14)):$D(ic(i==="bolt"?"power":i,15))}${$D(t)}</span>`).join("")}</span>${hand?`<span class="am">${$D(how)}</span>`:""}`:(m&&!lock?`<span class="no">${m.m.why==="know"?$D(Y.know(m.m.i)):$D(Y.WHY[m.m.why])}</span>`:"")}`;
+    const body=`<span class="hd">${$D(pic(p))}<b>${$D(esc(head))}</b>${hand?"":`${$D(sign(p))}<button type="button" class="m4-ib" data-do="unarm" data-f="unarm" aria-label="Læg det tilbage">${$D(ic("close",18))}</button>`}</span>${ok||two&&hand?"":`<span class="ds">${$D(esc(Y.does(p)))}</span>`}${Y.shut(p)?`<span class="no">${$D(Y.CLOSED)}</span>`:""}${lock?`<span class="no">Alle kender det fra ${$D(1850+10*TECH[p.lock][2])}. Dit bibliotek kan lære det tidligere, og indtil da må kun du bygge det.</span>`:""}${ok?`<span class="fxs">${m.s.map(([c,i,t])=>`<span class="${c}">${/^c\d$/.test(i)?$D(token(+i[1],14)):$D(ic(i==="bolt"?"power":i,15))}${$D(t)}</span>`).join("")}</span>${hand?`<span class="am">${$D(how)}</span>`:""}`:(m&&!lock?`<span class="no">${m.m.why==="know"?$D(Y.know(m.m.i)):$D(Y.WHY[m.m.why])}</span>`:"")}`;
     const act=hand?"":lock?L.choices(0).includes(p.lock)?`<span class="r"><button type="button" class="m4-b" data-do="learn" data-v="${p.lock}" data-f="go">Lær det nu</button></span>`:"":ok?`<span class="r"><button type="button" class="m4-b" data-do="send" data-f="go">${wait?"Sæt det i kø":(m.m.ok?"Send et hold":"Bestil det, og spar op")}</button><span class="am">${$D(how)}</span></span>`:`<span class="r"><em>${where(p).length?"Tryk på en lys by":"Ingen by kan få det nu"}</em></span>`;
     const h=body+act;if(bub.dataset.h!==h){bub.dataset.h=h;const f=bub.contains(document.activeElement)?document.activeElement.dataset.f:null;bub.innerHTML=$Z($D(h));if(f)bub.querySelector(`[data-f="${f}"]`)?.focus({preventScroll:true})}bub.className="m4-bub"+(hand?" hand":"");bub.hidden=false;app.classList.add("m4-w");if(!hand)X.pads();
   }
   function arm(p,a=-1){sound.play("pick");if(same(armed,p)&&a===at){disarm();return}armed=p;at=a>=0?a:townOf(p)>=0?townOf(p):X.sel;app.classList.add("arm");paint();bubble(p,at,false);stage.hover(at);draw(true);if(at>=0&&stage.mark)stage.mark(at)}
-  function disarm(){if(!armed&&bub.hidden)return;const f=X.keys&&bub.contains(document.activeElement);armed=null;at=-1;app.classList.remove("arm");stage.paint(null);stage.hover(-1);if(held){stage.letGo(-1);held=false}bubble(null);stage.mark&&stage.mark(X.sel);draw(true);X.pads();if(f)first()}
+  function disarm(){if(!armed&&bub.hidden)return;const f=X.keys&&bub.contains(document.activeElement),p=armed;armed=null;at=-1;app.classList.remove("arm");stage.paint(null);stage.hover(-1);if(held){stage.letGo(-1);held=false}bubble(null);stage.mark&&stage.mark(X.sel);draw(true);X.pads();if(f)first(p)}
   // with the keyboard the focus goes on to the first piece of the shelf, never back to the top of the page
-  function first(){(el.querySelector(".m4-card")||el.querySelector(".m4-tabs button"))?.focus({preventScroll:true})}
+  // the keyboard goes back to the card of the piece that was in the hand, or to the first one
+  function first(p){const q=s=>el.querySelector(s),i=p&&tab==="ideas"?I.findIndex(o=>same(o.p,p)):-1;(i>=0&&q(`[data-f="id${i}"]`)||p&&q(`[data-f="p${V.keyOf(p)}"]`)||q(".m4-card")||q(".m4-tabs button"))?.focus({preventScroll:true})}
   const paint=()=>stage.paint(armed&&armed.lock===undefined&&townOf(armed)<0?V.levels(X.L,armed):null);
   // the order itself
   function send(p,a){
@@ -108,7 +112,7 @@ export function createShelf(X){
   }
   let click=0;
   const parse=v=>{const all=[...pieces("power"),...pieces("works"),...pieces("homes"),...pieces("town")];return all.find(p=>V.keyOf(p)===v)};
-  strip.addEventListener("pointerdown",e=>{const b=e.target.closest(".m4-card");if(!b||b.dataset.do==="learn"||b.dataset.do==="lab")return;const o=b.dataset.do==="idea"?I[+b.dataset.v]:null,p=o?o.p:parse(b.dataset.v);if(p)start(p,e,b,o?o.a:-1)});
+  strip.addEventListener("pointerdown",e=>{const b=e.target.closest(".m4-card");if(!b||["learn","lab","how"].includes(b.dataset.do))return;const o=b.dataset.do==="idea"?I[+b.dataset.v]:null,p=o?o.p:parse(b.dataset.v);if(p)start(p,e,b,o?o.a:-1)});
   strip.addEventListener("wheel",e=>{if(Math.abs(e.deltaY)>Math.abs(e.deltaX)&&strip.scrollWidth>strip.clientWidth){strip.scrollLeft+=getComputedStyle(strip).direction==="rtl"?-e.deltaY:e.deltaY;e.preventDefault()}},{passive:false});
   // the map below the mouse while a piece is chosen
   function hover(i){if(!armed||d||townOf(armed)>=0||armed.lock!==undefined)return;stage.hover(i)}
@@ -117,7 +121,7 @@ export function createShelf(X){
     piece(v){if(performance.now()-click<250)return;const p=parse(v);if(p)arm(p)},
     idea(v){if(performance.now()-click<250)return;const o=I[+v];if(o)arm(o.p,o.a)},
     unarm(){disarm()},send(){const p=armed,a=at;if(!p)return;if(send(p,a))disarm()},
-    learn(v){const L=X.L,i=+v;if(L.co[0].lib.i===i)return;L.study(0,i);sound.play("learn");if(armed)disarm();X.hud.tell(`Dit bibliotek lærer nu dette: ${$D(Y.techOf(i))}.`);draw(true)}};
+    learn(v){const L=X.L,i=+v;if(L.co[0].lib.i===i)return;L.study(0,i);sound.play("learn");if(armed)disarm();X.hud.tell(`Dit bibliotek lærer nu dette: ${$D(Y.techOf(i))}. <u>Sådan virker det</u>`,{act:["how",techOf(i)],big:1});draw(true)}};
   return{el,bub,DO,draw,arm,disarm,first,tap,hover,send,show(t){tab=t;open=true;draw(true)},get armed(){return armed},get busy(){return!!armed||!!(d&&d.on)},get tab(){return tab},get open(){return open},refresh(){if(armed){paint();bubble(armed,at,false)}},get ideas(){return I}};
 }
-/* made by a program from /assets/js/game/four/shelf.js, sha256 af8b3e1870076570 */
+/* made by a program from /assets/js/game/four/shelf.js, sha256 682672bdfdfdfd9d */

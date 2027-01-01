@@ -13256,3 +13256,13 @@ in: denmarks.js
 en: Each adviser plays a Denmark of its own, with the same start and the same rules as yours. Both columns show the year {0}.
 da: Hver rådgiver spiller sit eget Danmark, med den samme start og de samme regler som dit. Begge kolonner viser året {0}.
 ar: كل مستشار يلعب دنمارك خاصة به، بالبداية نفسها والقواعد نفسها كما في دنماركك. العمودان كلاهما يعرضان سنة {0}.
+
+in: words.js
+en: Measure
+da: Mål
+ar: قِس
+
+in: words2.js
+en: Measure
+da: Mål
+ar: قِس

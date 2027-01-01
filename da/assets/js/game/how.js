@@ -15,6 +15,8 @@ const open=()=>book=book||(async()=>{
   if(!r.ok)throw new Error(r.status);
   return new DOMParser().parseFromString(await r.text(),"text/html");
 })().catch(e=>{book=null;throw e});
+// the book as a document, for a window that is built otherwise (four/explain.js)
+export const page=open;
 // the entry as HTML; without a name the list of all entries. Links open beside the game, so that a plan is not lost.
 export async function entry(id){
   const d=await open(),a=id&&d.getElementById(id);
@@ -34,4 +36,4 @@ export async function bench(id){
       el.querySelector("[data-exp]").addEventListener("desk:solved",()=>{const now=D.solved();el.querySelector(".dk-all b").textContent=$Z($D(D.ORDER.filter(x=>now[x]).length));el.querySelector(`.dk-all [data-v="${k}"]`).classList.add("on")});
     }};
 }
-/* made by a program from /assets/js/game/how.js, sha256 b07df18457fbf452 */
+/* made by a program from /assets/js/game/how.js, sha256 0e3c1e216e411468 */

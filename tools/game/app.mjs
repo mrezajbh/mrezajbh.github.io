@@ -6,7 +6,7 @@
 // Run it with --write after every change of a script, style sheet, data file or picture of the game, and after the translation build.
 //
 // A list (game-files.json) names every file with a short checksum of its content:
-//   "files"  the three pages (game.html, game-play.html and game-one.html), their style sheets and fonts, every script under assets/js/game (for Danish and Arabic: the copies of that language and
+//   "files"  the three pages (game.html, game-play.html and game-one.html) and the technology book (game-book.html), their style sheets and fonts, every script under assets/js/game (for Danish and Arabic: the copies of that language and
 //            what they load from the shared folder), the scripts that the pages load beside them, the data and sound files that the scripts name,
 //            the small pictures that the style sheets name, and the pictures of assets/img/game that exist in one format only
 //   "avif", "webp"  the pictures of the game that exist in both formats; a device keeps one of the two
@@ -35,12 +35,14 @@ const join = (from, to) => path.posix.normalize(path.posix.join(path.posix.dirna
 
 // the pages of the game that work without a connection: the start screen with the classic games, the main game and One Denmark
 const PAGES = ["game.html", "game-play.html", "game-one.html"];
+// the page that the game reads and shows in a window of its own: the technology book (how.js). Only the page itself is listed, its style sheet is named by how.js
+const READ = ["game-book.html"];
 
 /** The files of the game in one language, as paths from the root of the site. */
 function files(lang) {
   const home = LANGS[lang].home, page = home + "game.html", seen = new Set(), todo = [];
   const add = f => { if (!f || f.startsWith("../") || seen.has(f) || SKIP.some(r => r.test(f)) || !has(f)) return; seen.add(f); if (/\.(m?js|css)$/.test(f)) todo.push(f); };
-  for (const p of PAGES) add(home + p); add(home + "game.webmanifest");
+  for (const p of [...PAGES, ...READ]) add(home + p); add(home + "game.webmanifest");
   for (const p of PAGES) for (const m of String(read(home + p)).split("</head>")[0].matchAll(/\b(?:href|src)="([^"#?:]+\.(?:css|m?js|woff2|png|svg|ico|json))"/g)) if (!NOT_GAME.some(r => r.test(join(page, m[1])))) add(join(page, m[1]));
   for (const f of walk((home + "assets/js/game").replace(/\/$/, ""))) if (/\.m?js$/.test(f)) add(f);
   const drain = () => {

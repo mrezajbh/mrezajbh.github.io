@@ -155,7 +155,9 @@ def versions(name):
 
 
 def switch_to(markup, name):
-    """A header taken from another page: its links to other languages lead to the versions of this page."""
+    """A header taken from posts.html: its links to other languages lead to the versions of this page, and its menu marks Posts
+    as the place where this page belongs, not as the page itself (the same mark as assets/js/navigation.js sets)."""
+    markup = markup.replace('<a href="posts.html" aria-current="page">', '<a href="posts.html" aria-current="location">')
     return re.sub(r'(<a href="(?:\.\./)?(?:(?:da|ar)/)?)[\w-]+\.html(" hreflang=")', lambda m: m[1] + name + m[2], markup)
 
 
