@@ -1,6 +1,6 @@
 // Four companies on one Denmark: the rules of the game by the clock with real rivals. The energy, the ways to live, the prices of building and the gases are those of engine.js; whatever stands in RULE is a rule
 // of this game and no number from a source. Money in million euros of 2025.
-export const VERSION=6;        // after a change of a rule: count one up, and run tools/game/four-balance.mjs
+export const VERSION=7;        // after a change of a rule: count one up, and run tools/game/four-balance.mjs
 export const NC=4,WHO=["you","engineer","treasurer","forester"],AGES=[1890,1930,1970,2010,2050];
 export const RULE={
   fee:.08,             // a home pays this on top of what its energy costs: that is what a company lives on
@@ -44,7 +44,7 @@ export const RULE={
   chest:{trust:4,wish:.8,sure:1.8,time:7,too:.75,dare:.45}, // the letters of the chest: the trust that a kept word brings and a broken one costs, how much more an order counts for a computer company that brings its word nearer, how many times it wants to have the money for it, how many of the ten years its crews may need for it, how much less it likes a word for each company that has given the same one, and below which hope it promises nothing
   star:1/3,            // each star of the laboratory brings the library ahead by this part of a technology
   mark:2,              // points for a landmark: only the first company gets it
-  limit:[2.9,2.8,2.7], // degrees of warming, if the whole world lived like this Denmark, at which all four have lost: with calm, steady and strong rivals
+  limit:[2.85,2.75,2.65], // degrees of warming, if the whole world lived like this Denmark, at which all four have lost: with calm, steady and strong rivals
   fear:[1.35,1.2],      // at so many degrees of warming the companies begin to worry, and when it is so much warmer still they think of little else
 };
 // what one crew builds in one go: a part of the power that the country needs at its darkest hour (stations), or of the power of a year (wind and sun). The need is that of the real Denmark, ten years ahead

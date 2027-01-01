@@ -11,7 +11,7 @@ import {WORLDS} from "../../assets/js/game/worlds.js";
 import {PROJECT} from "../../assets/js/game/store.js";
 import {ERAS,FIELDS,FULL,OUT,record} from "./features.mjs";
 import * as S from "./lessons.mjs";
-const FILE=new URL("../../assets/data/game-players.json",import.meta.url),MOST=6000,FIRST=[2026,12],TEST=999;   // version 999: tests of the database, skipped
+const FILE=new URL("../../assets/data/game-players.json",import.meta.url),MOST=6000,FIRST=[2026,12];export const TEST=999;   // version 999: tests of the database, skipped; versions above 100 belong to the main game (four-players.mjs)
 // games for the table of what the greenest have in common, and games that did well for a model: with fewer the numbers would only be chance
 export const ENOUGH={common:40,model:400};
 
@@ -25,13 +25,14 @@ async function page(from,to,after){
     if(n===3)throw new Error("database: "+r.status);await new Promise(f=>setTimeout(f,4000*(n+1)));
   }
 }
-export async function read(now=new Date()){
+/** mine: which versions are asked for; without it those of the classic game. */
+export async function read(now=new Date(),mine=v=>v<100){
   const L=[];let[y,m]=[now.getUTCFullYear(),now.getUTCMonth()+1];
   for(;(y>FIRST[0]||(y===FIRST[0]&&m>=FIRST[1]))&&L.length<MOST;m===1?(y--,m=12):m--){
     const from=Date.UTC(y,m-1,1),to=Date.UTC(y,m,1)+(now<Date.UTC(y,m,1)?864e5:0);let after="";
     for(;;){const l=await page(from,to,after);L.push(...l);if(l.length<300)break;after=l[l.length-1].id}
   }
-  return L.filter(x=>x.v!==TEST);
+  return L.filter(x=>mine(x.v));
 }
 
 // ---------- playing again: a text that breaks a rule, a double and a game without an own choice do not count, nor does a game that an agent played for the most part once the player had begun

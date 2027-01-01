@@ -2174,10 +2174,6 @@ en: A world changes one thing about Denmark: a price, a speed, its neighbours or
 da: En verden ændrer én ting ved Danmark: en pris, en hastighed, dets naboer eller dets klima. Du vælger den, før du begynder. Vinduet siger, hvad den ændrer, og nævner artiklen, når tallene kommer fra en. Hver verden har sin egen grænse for opvarmningen, så den er en fare overalt.
 ar: العالم الواحد يغيّر شيئًا واحدًا في الدنمارك: سعرًا، أو سرعة، أو جيرانها، أو مناخها. تختاره قبل أن تبدأ. تقول النافذة ما الذي يغيّره، وتذكر الورقة العلمية حين تأتي الأرقام من ورقة. ولكل عالم حدّه الخاص للاحترار، ليبقى الاحترار خطرًا في كل مكان.
 
-en: At any moment you can let your team play: then the computer leads your company, also in contests, storms and votes. You can take over again whenever you like. A short game gives no stars when your team has played in it.
-da: Du kan når som helst lade dit team spille: så leder computeren dit selskab, også i dyster, storme og afstemninger. Du kan overtage det igen, når du vil. Et kort spil giver ingen stjerner, når dit team har spillet i det.
-ar: يمكنك في أي لحظة أن تدع طاقمك يلعب: عندئذ يقود الحاسوب شركتك، في المسابقات والعواصف والتصويتات أيضًا. ويمكنك أن تتولّى القيادة من جديد متى شئت. ولا تعطي اللعبة القصيرة نجومًا إذا لعب طاقمك فيها.
-
 en: In these 40 years no company did more for Denmark.
 da: I disse 40 år gjorde intet selskab mere for Danmark.
 ar: طوال هذه السنوات الـ 40 لم تفعل أي شركة أكثر من أجل الدنمارك.
@@ -2630,17 +2626,17 @@ en: Build {0} solar fields.
 da: Byg {0} solcelleparker.
 ar: ابنِ {0#حقلًا شمسيًا واحدًا|حقلين شمسيين|# حقول شمسية|# حقلًا شمسيًا}.
 
-en: Build {0} e-fuel plants.
-da: Byg {0} anlæg til e-brændstof.
-ar: ابنِ {0#منشأة واحدة|منشأتين|# منشآت|# منشأة} للوقود الإلكتروني.
+en: Build {0} electrolysers or e-fuel plants.
+da: Byg {0} elektrolysører eller anlæg til e-brændstof.
+ar: ابنِ {0#محلّلًا كهربائيًا واحدًا أو منشأة واحدة|محلّلين كهربائيين أو منشأتين|# محلّلات كهربائية أو منشآت|# محلّلًا كهربائيًا أو منشأة} للوقود الإلكتروني.
 
 en: Bread from the wind
 da: Brød fra vinden
 ar: خبز من الرياح
 
-en: Build {0} ammonia plants.
-da: Byg {0} ammoniakanlæg.
-ar: ابنِ {0#منشأة أمونيا واحدة|منشأتي أمونيا|# منشآت أمونيا|# منشأة أمونيا}.
+en: Build {0} electrolysers or ammonia plants.
+da: Byg {0} elektrolysører eller ammoniakanlæg.
+ar: ابنِ {0#محلّلًا كهربائيًا واحدًا أو منشأة أمونيا واحدة|محلّلين كهربائيين أو منشأتي أمونيا|# محلّلات كهربائية أو منشآت أمونيا|# محلّلًا كهربائيًا أو منشأة أمونيا}.
 
 en: Quiet streets
 da: Stille gader
@@ -2770,13 +2766,13 @@ en: At normal speed the 200 years take 20 minutes of clock. You can stop the clo
 da: Ved normal hastighed tager de 200 år 20 minutter på uret. Du kan når som helst standse uret eller få det til at gå hurtigere, og det står stille under rådet, brevene, dysterne, de hårdeste uger og stormfloderne og ved hvert vindue. Hvis du vil, venter det også, hver gang et af dine hold er ledigt, eller dit team spiller for dig, indtil du overtager igen. Spillet husker i denne browser, hvor du er nået til.
 ar: بالسرعة العادية تستغرق السنوات الـ 200 مدة 20 دقيقة من سير الساعة. تستطيع إيقاف الساعة أو تسريعها في أي وقت، وهي تتوقف أثناء المجلس والرسائل والمسابقات وأصعب الأسابيع وفيضانات العواصف وعند كل نافذة. وإذا أردت، فهي تنتظر أيضًا كلما تفرّغ أحد فِرقك، أو يلعب طاقمك عنك إلى أن تتولّى القيادة من جديد. واللعبة تحفظ مكانك في هذا المتصفح.
 
-en: At the end of each of the five ages the council gives five crowns: most homes, safest power, lowest bills, cleanest air and most kept words. Sixteen landmarks belong to whoever is there first, from the railways to fuel from hydrogen. But the thermometer shows how much warmer the Earth would be if the whole world had lived like this Denmark. At 2.9 °C with calm rivals, 2.8 °C with steady ones and 2.7 °C with strong ones the game ends, and nobody wins. Tap it, and you see in which year that would be at the pace of today, the real Denmark as a line beside yours, and the orders that save the most CO₂ for their money.
-da: Ved slutningen af hver af de fem tidsaldre giver rådet fem kongekroner: flest husstande, sikrest strøm, laveste regninger, reneste luft og flest holdte løfter. Seksten vartegn tilhører den, der kommer først, fra jernbanerne til brændstof af brint. Men termometeret viser, hvor meget varmere Jorden ville være, hvis hele verden havde levet som dette Danmark. Ved 2.9 °C med rolige rivaler, 2.8 °C med solide og 2.7 °C med stærke er spillet slut, og ingen vinder. Tryk på det, og du ser, i hvilket år det ville være i dagens tempo, det virkelige Danmark som en linje ved siden af din, og de ordrer, der sparer mest CO₂ for pengene.
-ar: في نهاية كل عصر من العصور الخمسة يمنح المجلس خمسة تيجان: أكثر المنازل، والكهرباء الأكثر أمانًا، وأقل الفواتير، وأنقى هواء، والأوفى بالوعود. وستة عشر مَعلمًا تكون لمن يصل أولًا، من السكك الحديدية إلى الوقود من الهيدروجين. لكن ميزان الحرارة يُظهر كم كانت الأرض ستصبح أدفأ لو عاش العالم كله مثل هذه الدنمارك. عند 2.9 °C مع منافسين هادئين، و2.8 °C مع منافسين ثابتين، و2.7 °C مع منافسين أقوياء تنتهي اللعبة ولا يفوز أحد. انقر عليه فترى في أي سنة يكون ذلك بوتيرة اليوم، والدنمارك الحقيقية خطًّا بجانب خطك، والأوامر التي توفّر أكبر قدر من CO₂ مقابل المال.
+en: At the end of each of the five ages the council gives five crowns: most homes, safest power, lowest bills, cleanest air and most kept words. Sixteen landmarks belong to whoever is there first, from the railways to fuel from hydrogen. But the thermometer shows how much warmer the Earth would be if the whole world had lived like this Denmark. At 2.85 °C with calm rivals, 2.75 °C with steady ones and 2.65 °C with strong ones the game ends, and nobody wins. Tap it, and you see in which year that would be at the pace of today, the real Denmark as a line beside yours, and the orders that save the most CO₂ for their money.
+da: Ved slutningen af hver af de fem tidsaldre giver rådet fem kongekroner: flest husstande, sikrest strøm, laveste regninger, reneste luft og flest holdte løfter. Seksten vartegn tilhører den, der kommer først, fra jernbanerne til brændstof af brint. Men termometeret viser, hvor meget varmere Jorden ville være, hvis hele verden havde levet som dette Danmark. Ved 2.85 °C med rolige rivaler, 2.75 °C med solide og 2.65 °C med stærke er spillet slut, og ingen vinder. Tryk på det, og du ser, i hvilket år det ville være i dagens tempo, det virkelige Danmark som en linje ved siden af din, og de ordrer, der sparer mest CO₂ for pengene.
+ar: في نهاية كل عصر من العصور الخمسة يمنح المجلس خمسة تيجان: أكثر المنازل، والكهرباء الأكثر أمانًا، وأقل الفواتير، وأنقى هواء، والأوفى بالوعود. وستة عشر مَعلمًا تكون لمن يصل أولًا، من السكك الحديدية إلى الوقود من الهيدروجين. لكن ميزان الحرارة يُظهر كم كانت الأرض ستصبح أدفأ لو عاش العالم كله مثل هذه الدنمارك. عند 2.85 °C مع منافسين هادئين، و2.75 °C مع منافسين ثابتين، و2.65 °C مع منافسين أقوياء تنتهي اللعبة ولا يفوز أحد. انقر عليه فترى في أي سنة يكون ذلك بوتيرة اليوم، والدنمارك الحقيقية خطًّا بجانب خطك، والأوامر التي توفّر أكبر قدر من CO₂ مقابل المال.
 
-en: In 600 test games the computer led all four companies. The four characters won 20% to 27% of them, and 7% ended too warm. A careful computer player won 89% of 100 games against calm rivals, 65% against steady ones and 16% against strong ones, and a careless one won no game. In the five short games a careful computer player came first in 22% to 48% of the games against steady rivals, and a careless one in 0% to 8%.
-da: I 600 testspil ledede computeren alle fire selskaber. De fire figurer vandt 20% til 27% af dem, og 7% endte for varmt. En omhyggelig spiller, styret af computeren, vandt 89% af 100 spil mod rolige rivaler, 65% mod solide og 16% mod stærke, og en skødesløs vandt ikke et eneste spil. I de fem korte spil kom en omhyggelig spiller, styret af computeren, på førstepladsen i 22% til 48% af spillene mod solide rivaler og en skødesløs i 0% til 8%.
-ar: في 600 لعبة تجريبية قاد الحاسوب الشركات الأربع كلها. فازت الشخصيات الأربع في 20% إلى 27% منها، وانتهت 7% منها بعالم أدفأ من اللازم. وفاز لاعب حاسوبي متأنٍّ في 89% من 100 لعبة أمام منافسين هادئين، وفي 65% أمام منافسين ثابتين، وفي 16% أمام منافسين أقوياء، ولم يفز لاعب مهمل بأي لعبة. وفي الألعاب القصيرة الخمس جاء لاعب حاسوبي متأنٍّ في المركز الأول في 22% إلى 48% من الألعاب أمام منافسين ثابتين، ولاعب مهمل في 0% إلى 8% منها.
+en: In 600 test games the computer led all four companies. The four characters won 20% to 27% of them, and 6% ended too warm. A careful computer player won 93% of 100 games against calm rivals, 65% against steady ones and 11% against strong ones, and a careless one won no game. In the five short games a careful computer player came first in 30% to 58% of the games against steady rivals, and a careless one in 2% to 5%.
+da: I 600 testspil ledede computeren alle fire selskaber. De fire figurer vandt 20% til 27% af dem, og 6% endte for varmt. En omhyggelig spiller, styret af computeren, vandt 93% af 100 spil mod rolige rivaler, 65% mod solide og 11% mod stærke, og en skødesløs vandt ikke et eneste spil. I de fem korte spil kom en omhyggelig spiller, styret af computeren, på førstepladsen i 30% til 58% af spillene mod solide rivaler og en skødesløs i 2% til 5%.
+ar: في 600 لعبة تجريبية قاد الحاسوب الشركات الأربع كلها. فازت الشخصيات الأربع في 20% إلى 27% منها، وانتهت 6% منها بعالم أدفأ من اللازم. وفاز لاعب حاسوبي متأنٍّ في 93% من 100 لعبة أمام منافسين هادئين، وفي 65% أمام منافسين ثابتين، وفي 11% أمام منافسين أقوياء، ولم يفز لاعب مهمل بأي لعبة. وفي الألعاب القصيرة الخمس جاء لاعب حاسوبي متأنٍّ في المركز الأول في 30% إلى 58% من الألعاب أمام منافسين ثابتين، ولاعب مهمل في 2% إلى 5% منها.
 
 en: {0}: the contest is open until {1}.
 da: {0}: Dysten er åben indtil {1}.
@@ -3589,3 +3585,267 @@ ar: {0} من المنازل هنا لك في عام {1}، و{2} من دونه
 en: Tap a town, and then the walking figure beside its name. Down in the streets people tell you which company they have, and why.
 da: Tryk på en by og så på den gående figur ved siden af dens navn. Nede i gaderne fortæller folk dig, hvilket selskab de har, og hvorfor.
 ar: انقر على بلدة، ثم على الشخص الماشي بجانب اسمها. في الشوارع يخبرك الناس بالشركة التي لديهم، ولماذا.
+
+en: at the end
+da: til sidst
+ar: في النهاية
+
+en: in the whole game
+da: i hele spillet
+ar: في اللعبة كلها
+
+en: Heat, work and travel
+da: Varme, arbejde og rejser
+ar: التدفئة والعمل والتنقّل
+
+en: changes in the whole game
+da: ændringer i hele spillet
+ar: تغييرات في اللعبة كلها
+
+en: Power stations
+da: Kraftværker
+ar: محطات الكهرباء
+
+en: GW built
+da: GW bygget
+ar: غيغاواط مبنية
+
+en: Water, wood and biogas
+da: Vand, træ og biogas
+ar: الماء والخشب والغاز الحيوي
+
+en: Hydrogen, ammonia and fuel
+da: Brint, ammoniak og brændstof
+ar: الهيدروجين والأمونيا والوقود
+
+en: works built
+da: byggede anlæg
+ar: منشآت مبنية
+
+en: Catching CO₂
+da: Fangst af CO₂
+ar: احتجاز CO₂
+
+en: works, forests and wet soils
+da: anlæg, skove og våde jorde
+ar: منشآت وغابات وأراضٍ رطبة
+
+en: Care for CO₂
+da: Hensyn til CO₂
+ar: الحرص على خفض CO₂
+
+en: tonnes a year for each person in 2050
+da: ton om året for hver person i 2050
+ar: طن في السنة لكل شخص في 2050
+
+en: years below zero
+da: år under nul
+ar: سنوات تحت الصفر
+
+en: steps away from the usual price
+da: trin fra den normale pris
+ar: درجات عن السعر المعتاد
+
+en: What the crews do first
+da: Hvad holdene gør først
+ar: ما تفعله الفرق أولًا
+
+en: Which stations and works
+da: Hvilke værker og anlæg
+ar: أي محطات ومنشآت
+
+en: How the company thinks
+da: Hvordan selskabet tænker
+ar: كيف تفكّر الشركة
+
+en: very little
+da: meget lidt
+ar: قليل جدًا
+
+en: very much
+da: rigtig meget
+ar: كثير جدًا
+
+en: a third of what the bank lends
+da: en tredjedel af det, banken låner ud
+ar: ثلث ما يقرضه البنك
+
+en: half of what the bank lends
+da: halvdelen af det, banken låner ud
+ar: نصف ما يقرضه البنك
+
+en: two thirds of what the bank lends
+da: to tredjedele af det, banken låner ud
+ar: ثلثا ما يقرضه البنك
+
+en: nearly all that the bank lends
+da: næsten alt det, banken låner ud
+ar: كل ما يقرضه البنك تقريبًا
+
+en: very low
+da: meget lav
+ar: منخفض جدًا
+
+en: very high
+da: meget høj
+ar: مرتفع جدًا
+
+en: calm rivals
+da: rolige rivaler
+ar: منافسين هادئين
+
+en: steady rivals
+da: solide rivaler
+ar: منافسين ثابتين
+
+en: strong rivals
+da: stærke rivaler
+ar: منافسين أقوياء
+
+en: With these habits your company most likely comes first in {0} to {1} of 100 games.
+da: Med disse vaner vinder dit selskab højst sandsynligt {0} til {1} af 100 spil.
+ar: بهذه العادات تأتي شركتك على الأرجح في المركز الأول في {0} إلى {1} من كل 100 لعبة.
+
+en: {0} warmer on average{1}
+da: {0} varmere i gennemsnit{1}
+ar: أدفأ بـ {0} في المتوسط{1}
+
+en: First in {0} of {1} games
+da: Vandt {0} af {1} spil
+ar: المركز الأول في {0} من {1#لعبة واحدة|لعبتين|# ألعاب|# لعبة}
+
+en: , and in {0} of them too warm
+da: , og for varmt i {0} af dem
+ar: ، وفي {0} منها أدفأ من اللازم
+
+en: The first games are running. Each of them takes some seconds.
+da: De første spil er i gang. Hvert af dem tager nogle sekunder.
+ar: الألعاب الأولى جارية. تستغرق كل منها بضع ثوانٍ.
+
+en: Not tried yet. The computer can play {0} whole games with these habits against {1}, in the background.
+da: Ikke prøvet endnu. Computeren kan spille {0} hele spil med disse vaner mod {1}, i baggrunden.
+ar: لم تُجرَّب بعد. يستطيع الحاسوب أن يلعب {0#لعبة كاملة واحدة|لعبتين كاملتين|# ألعاب كاملة|# لعبة كاملة} بهذه العادات ضد {1}، في الخلفية.
+
+en: {0} more games
+da: {0} spil mere
+ar: {0#لعبة أخرى|لعبتان أخريان|# ألعاب أخرى|# لعبة أخرى}
+
+en: Play {0} games
+da: Spil {0} gange
+ar: العب {0#لعبة واحدة|لعبتين|# ألعاب|# لعبة}
+
+en: Let the team lead
+da: Lad teamet lede
+ar: دع الطاقم يقود
+
+en: Won more often:
+da: Vandt oftere:
+ar: فاز أكثر:
+
+en: Cooler when all do it:
+da: Køligere, når alle gør det:
+ar: أبرد حين يفعله الجميع:
+
+en: The habits that win most
+da: De vaner, der vinder mest
+ar: العادات التي تفوز أكثر من غيرها
+
+en: Found in 6,600 games of the computer.
+da: Fundet i 6,600 af computerens spil.
+ar: وُجدت في 6,600 لعبة للحاسوب.
+
+en: The habits that win and keep Denmark cool, with the light on
+da: De vaner, der vinder og holder Danmark køligt med lyset tændt
+ar: العادات التي تفوز وتُبقي الدنمارك باردة والنور مضاءً
+
+en: Found in the same games.
+da: Fundet i de samme spil.
+ar: وُجدت في الألعاب نفسها.
+
+en: The habits that think only of CO₂
+da: De vaner, der kun tænker på CO₂
+ar: العادات التي لا تفكّر إلا في CO₂
+
+en: Found in the same games. When all four companies have them, homes sit in the dark.
+da: Fundet i de samme spil. Når alle fire selskaber har dem, sidder husstande i mørke.
+ar: وُجدت في الألعاب نفسها. وحين تتبعها الشركات الأربع كلها، تبقى منازل في الظلام.
+
+en: All habits as usual
+da: Alle vaner som normalt
+ar: كل العادات كالمعتاد
+
+en: What the computer found
+da: Hvad computeren fandt
+ar: ما وجده الحاسوب
+
+en: Your tries
+da: Dine forsøg
+ar: محاولاتك
+
+en: First in {0} of {1} games, {2}
+da: Vandt {0} af {1} spil, {2}
+ar: المركز الأول في {0} من {1#لعبة واحدة|لعبتين|# ألعاب|# لعبة}، {2}
+
+en: The medal shows what won more often when one company did it. The thermometer shows what kept Denmark cooler when all four did it. <1>How this was found</1>
+da: Medaljen viser, hvad der vandt oftere, når ét selskab gjorde det. Termometeret viser, hvad der holdt Danmark køligere, når alle fire gjorde det. <1>Sådan blev det fundet</1>
+ar: الميدالية تُظهر ما فاز أكثر حين فعلته شركة واحدة. وميزان الحرارة يُظهر ما أبقى الدنمارك أبرد حين فعلته الشركات الأربع كلها. <1>كيف عُرف ذلك</1>
+
+en: Try three sets of habits of your own. Then you see here what the computer found in 6,600 games.
+da: Prøv tre sæt vaner, som du selv vælger. Så ser du her, hvad computeren fandt i 6,600 spil.
+ar: جرّب ثلاث مجموعات من العادات تختارها بنفسك. عندها ترى هنا ما وجده الحاسوب في 6,600 لعبة.
+
+en: Your team thinks like this when it leads your company, and your foreman when a crew is free.
+da: Sådan tænker dit team, når det leder dit selskab, og din formand, når et hold er ledigt.
+ar: هكذا يفكّر طاقمك حين يقود شركتك، ورئيس عمّالك حين يتفرّغ فريق.
+
+en: This browser cannot play games in the background.
+da: Denne browser kan ikke spille spil i baggrunden.
+ar: لا يستطيع هذا المتصفح أن يلعب ألعابًا في الخلفية.
+
+en: Habits of your team
+da: Dit teams vaner
+ar: عادات طاقمك
+
+en: In 4,000 games the computer led one company with habits drawn at random. {0}
+da: I 4,000 spil ledede computeren ét selskab med vaner, der var trukket tilfældigt. {0}
+ar: في 4,000 لعبة قاد الحاسوب شركة واحدة بعادات اختيرت عشوائيًّا. {0}
+
+en: Your habits
+da: Dine vaner
+ar: عاداتك
+
+en: It came first more often with other habits than yours:
+da: Det vandt oftere med andre vaner end dine:
+ar: وجاءت في المركز الأول أكثر بعادات غير عاداتك:
+
+en: No other habit than yours came first clearly more often.
+da: Ingen andre vaner end dine vandt klart oftere.
+ar: ولم تأتِ أي عادة غير عاداتك في المركز الأول بفارق واضح.
+
+en: Above a column: games won of 100. Below it: what those companies did on average. The coloured column is nearest to you.
+da: Over en søjle: vundne spil af 100. Under den: hvad de selskaber gjorde i gennemsnit. Den farvede søjle er nærmest dig.
+ar: فوق العمود: الألعاب التي فازت من كل 100. وتحته: ما فعلته تلك الشركات في المتوسط. والعمود الملوّن هو الأقرب إليك.
+
+en: {0}. You: {1}
+da: {0}. Dig: {1}
+ar: {0}. أنت: {1}
+
+en: {0}Habits of your team
+da: {0}Dit teams vaner
+ar: {0}عادات طاقمك
+
+en: At any moment you can let your team play: then the computer leads your company, also in contests, storms and votes. You can take over again whenever you like. You choose the habits of your team, and the computer can try them in whole games in the background. A short game gives no stars when your team has played in it.
+da: Du kan når som helst lade dit team spille: så leder computeren dit selskab, også i dyster, storme og afstemninger. Du kan overtage det igen, når du vil. Du vælger dit teams vaner, og computeren kan prøve dem i hele spil i baggrunden. Et kort spil giver ingen stjerner, når dit team har spillet i det.
+ar: يمكنك في أي لحظة أن تدع طاقمك يلعب: عندئذ يقود الحاسوب شركتك، في المسابقات والعواصف والتصويتات أيضًا. ويمكنك أن تتولّى القيادة من جديد متى شئت. أنت تختار عادات طاقمك، ويستطيع الحاسوب أن يجرّبها في ألعاب كاملة في الخلفية. ولا تعطي اللعبة القصيرة نجومًا إذا لعب طاقمك فيها.
+
+en: CO₂ that all these works save
+da: CO₂, som alle disse anlæg sparer
+ar: CO₂ الذي توفّره كل هذه المنشآت
+
+en: CO₂ that all these works add
+da: CO₂, som alle disse anlæg giver
+ar: CO₂ الذي تضيفه كل هذه المنشآت
+
+en: Counted against the same year without any works for hydrogen, ammonia and fuel. What they make replaces oil and bought fertiliser. But where coal or gas has to make the power for them, that adds CO₂.
+da: Regnet mod det samme år helt uden anlæg til brint, ammoniak og brændstof. Det, de laver, erstatter olie og købt gødning. Men hvor kul eller gas må lave strømmen til dem, giver det mere CO₂.
+ar: محسوبًا مقابل السنة نفسها من دون أي منشأة للهيدروجين والأمونيا والوقود. ما تصنعه يحلّ محلّ النفط والسماد المشترى. لكن حيث يكون على الفحم أو الغاز أن يصنع الكهرباء لها، يزيد ذلك CO₂.

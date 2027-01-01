@@ -66,3 +66,23 @@ test("every button of the main game has a command, and no command hides another"
     for (const x of used) assert.ok(all.includes(x) || inputs.has(x), l + "no command for the button " + x);
   }
 });
+
+test("whoever plays for the first time sees the map and the crews before the first letter", () => {
+  const main = read("assets/js/game/four/main.js"), hud = read("assets/js/game/four/hud.js");
+  assert.match(main, /X\.novice=!save&&!g&&!L\.self&&!L\.wait&&Z\.chest\.open>=0&&!told\.has\("sent"\)/, "only a whole new game of somebody who has never sent a crew");
+  assert.match(main, /else if\(X\.novice\)\{X\.run0=true;teach\("start",true\)/, "then the foreman speaks first, and no letter opens"); assert.match(main, /const letter=\(\)=>\{X\.novice=false/, "the letter ends the first steps, whoever opens it");
+  assert.match(main, /speed\(v\)\{if\(X\.L\.Z\.chest\.open>=0&&!X\.L\.wait\)\{letter\(\);return\}/, "who sets the clock going gets the letter"); assert.match(hud, /if\(!showing\|\|showing\.o\.stay\)next\(\)/, "a message that stays gives way to the next one");
+});
+
+test("the answer to what the player has just done does not wait behind the news, and covers none of them", async t => {
+  const el = () => ({classList: {add() {}, remove() {}}, className: "", innerHTML: "", setAttribute() {}, append() {}, querySelector: () => null}), before = globalThis.document;
+  globalThis.document = {createElement: el}; t.after(() => { globalThis.document = before; }); let now = 0; t.mock.method(performance, "now", () => now); t.mock.timers.enable({apis: ["setTimeout"]});
+  const {createHud} = await import("../assets/js/game/four/hud.js"), H = createHud({app: el()}), pass = ms => { for (let i = 0; i < ms; i += 100) { now += 100; t.mock.timers.tick(100); } }, text = e => (e.innerHTML.match(/<span>(.*?)<\/span><\/button>/) || [])[1] || "";
+  H.tell("News one"); H.tell("News two"); pass(500); H.tell("A crew goes", {who: 0, undo: 7});
+  assert.equal(text(H.said), "A crew goes", "an order is answered at once"); assert.match(H.said.innerHTML, /data-do="drop" data-v="7"/, "with the button that takes it back"); assert.equal(text(H.news), "News one", "and the news stay");
+  pass(3500); assert.equal(text(H.news), "News two"); H.tell("Not enough money", {now: 1}); assert.equal(text(H.said), "Not enough money"); assert.doesNotMatch(H.said.innerHTML, /data-do="drop"/); pass(7000); assert.equal(text(H.said) + text(H.news), "", "each of them goes by itself");
+  H.tell("Take one of my ideas", {stay: true}); pass(60000); assert.equal(text(H.news), "Take one of my ideas", "the first steps wait for the player"); H.tell("You cannot build that yet", {now: 1}); assert.equal(text(H.news), "Take one of my ideas");
+  H.tell("A crew goes", {who: 0, undo: 8}); pass(400); assert.equal(text(H.news), "", "an order ends what they were asking for"); H.tell("Send the second one too", {stay: true}); assert.equal(text(H.news), "Send the second one too"); H.quiet(); pass(400); assert.equal(text(H.said), "");
+  H.hush(); H.tell("Short news", {big: 1}); pass(3000); assert.equal(text(H.news), "Short news"); H.tell("The forester leads Viborg, and the homes there pay less than before"); pass(100); assert.equal(text(H.news).slice(0, 12), "The forester", "what has stood long enough gives way at once"); H.tell("More", {big: 1}); pass(2600); assert.equal(text(H.news).slice(0, 12), "The forester", "and a long sentence gets the time that it takes"); pass(2500); assert.equal(text(H.news), "More");
+  H.hush(); for (const [n, o] of [["One", {}], ["Two", {big: 1}], ["Three", {}], ["A crew is wanted now", {soon: 1}], ["And here", {soon: 1}]]) H.tell(n, o); const seen = []; for (let i = 0; i < 200; i++) { const x = text(H.news); if (x && x !== seen.at(-1)) seen.push(x); pass(100); } assert.deepEqual(seen, ["One", "A crew is wanted now", "And here", "Two", "Three"], "what runs out comes first, in its own order");
+});

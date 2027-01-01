@@ -20,7 +20,7 @@ body.m4p{margin:0;background:#12405c;overscroll-behavior:none}
 .m4-ib[disabled]{opacity:.35;cursor:default}
 /* ---------- the bar and the race */
 .m4-top{position:absolute;left:0;right:0;top:0;padding:calc(6px + var(--sat)) 8px 0;display:grid;gap:5px;visibility:hidden;pointer-events:none;z-index:3}
-.m4.on :is(.m4-top,.m4-dock,.m4-news){visibility:visible}
+.m4.on :is(.m4-top,.m4-dock,.m4-news,.m4-an){visibility:visible}
 .m4-top>*{pointer-events:auto}
 .m4 :is(.m4-bar,.m4-race,.m4-dock,.m4-bub,.m4-ns){background:linear-gradient(180deg,#1d313d,#13222b);border:1px solid rgba(230,185,87,.42);box-shadow:0 8px 22px rgba(3,9,14,.42),0 1px 0 rgba(255,255,255,.08) inset}
 .m4-bar{display:flex;align-items:center;height:46px;border-radius:14px;padding:0 4px 0 1px}
@@ -49,7 +49,12 @@ body.m4p{margin:0;background:#12405c;overscroll-behavior:none}
 .m4 .m4-ns{display:flex;align-items:center;gap:9px;max-width:460px;padding:7px 12px 7px 8px;border-radius:14px;text-align:left;border-color:var(--c,rgba(230,185,87,.42));line-height:1.32;font-size:14.5px}
 .m4-ns .g-face{--d:38px;flex:none}.m4-ns .lv-t{--t:36px}
 .m4-ns .tk{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,.08);flex:none}
-.m4 .m4-un{min-width:44px;height:40px;margin:0 -6px 0 0;padding:0 8px;text-decoration:underline;font-weight:620}
+.m4 .m4-un{flex:none;min-width:64px;padding:0 13px;border-radius:14px;background:linear-gradient(180deg,#1d313d,#13222b);border:1px solid rgba(230,185,87,.42);box-shadow:0 8px 22px rgba(3,9,14,.42);font-weight:620}
+/* what answers the player's own action stands above the crews, and above the map while a bubble is open */
+.m4-an{position:absolute;left:8px;right:8px;bottom:calc(var(--dock,200px) + 58px);display:flex;justify-content:center;align-items:stretch;gap:6px;visibility:hidden;pointer-events:none;z-index:4;opacity:0;transform:translateY(8px);transition:opacity .2s,transform .2s}
+.m4-an.on{opacity:1;transform:none}
+.m4-an.on>*{pointer-events:auto}
+.m4.m4-w .m4-an{bottom:auto;top:calc(103px + var(--sat))}
 /* ---------- the shelf */
 .m4-dock{position:absolute;left:0;right:0;bottom:0;margin:auto;max-width:940px;border-radius:16px 16px 0 0;border-width:1px 0 0!important;padding-bottom:var(--sab);visibility:hidden;z-index:3}
 .m4-crews{position:absolute;left:6px;right:6px;bottom:100%;display:flex;gap:5px;padding:4px 2px 7px;overflow-x:auto;scrollbar-width:none;pointer-events:none}
@@ -66,6 +71,9 @@ body.m4p{margin:0;background:#12405c;overscroll-behavior:none}
 .m4-mz{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;overflow:hidden;flex:none}.m4-mz .lv-mz{height:36px;width:72px;aspect-ratio:auto;border-radius:0;filter:none}
 .m4 .cr.mom::before{background:conic-gradient(var(--brass) calc(var(--p,0)*360deg),rgba(255,255,255,.22) 0)}.m4 .cr.mom{animation:m4-gold 1.6s infinite}
 @keyframes m4-gold{50%{box-shadow:0 0 0 6px rgba(232,189,94,.38),0 3px 10px rgba(3,9,14,.45)}}
+/* the very first game in this browser: the first idea, and then the button that sends a crew, call until both crews have work */
+.m4.nov:not(.arm) .m4-cards>.m4-card.idea:first-child{animation:m4-gold 1.9s ease-in-out infinite}
+.m4.nov .m4-bub [data-do=send]{animation:m4-call 1.9s ease-in-out infinite}
 .m4-w .m4-crews{visibility:hidden}
 .m4-here{display:flex;align-items:center;padding:3px 2px 0 12px;border-bottom:1px solid var(--line)}
 .m4-here[hidden]{display:none}
@@ -144,7 +152,7 @@ body.m4p{margin:0;background:#12405c;overscroll-behavior:none}
 .m4-dlg[open]{display:flex;animation:m4-in .28s ease-out}
 .m4-dlg.tall{max-height:min(94dvh,820px)}
 .m4-dlg.low{z-index:6;box-shadow:0 -8px 30px rgba(3,9,14,.45)}
-.m4-dlg .four{display:grid;grid-template-columns:repeat(4,1fr);margin:12px 0 10px}.m4-dlg .four button{position:relative;display:block}.m4-dlg .four button>i:last-child{position:absolute;right:-7px;bottom:-3px;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--acc);color:#1b0a03}.m4-dlg .four b{font-weight:680}.m4-dlg .four li{display:grid;justify-items:center;gap:4px;font-size:13px}.m4-dlg .four .g-face{--d:50px}.m4-dlg .four .tk{width:50px;height:50px}.m4-dlg .four span{display:flex;gap:4px;align-items:center}
+.m4-dlg .four{display:grid;grid-template-columns:repeat(4,1fr);margin:21px 0 10px}.m4-dlg .four button{position:relative;display:block}.m4-dlg .four button>i:last-child{position:absolute;right:-7px;bottom:-3px;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--acc);color:#1b0a03}.m4-dlg .four b{font-weight:680}.m4-dlg .four li{display:grid;justify-items:center;gap:4px;font-size:13px}.m4-dlg .four .g-face{--d:50px}.m4-dlg .four .tk{width:50px;height:50px}.m4-dlg .four span{display:flex;gap:4px;align-items:center}
 .m4-dlg .opt{display:grid;grid-template-columns:1.25fr 1fr;gap:10px;margin:2px 0 4px}.m4-dlg .opt label{display:grid;gap:4px;font-size:13px;color:var(--ink2)}.m4-dlg select{appearance:none;-webkit-appearance:none;width:100%;height:46px;border-radius:11px;border:1.5px solid rgba(232,189,94,.55);background:var(--panel2) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.500l5 5 5-5' fill='none' stroke='%23e8bd5e' stroke-width='1.8'/%3E%3C/svg%3E") right 12px center/12px 8px no-repeat;color:var(--ink);font:600 16px/1.2 var(--sans);padding:0 34px 0 12px}.m4-dlg select option{background:#223946;color:#f6eedd}
 .m4-dlg::backdrop{background:rgba(5,14,20,.5)}
 @keyframes m4-in{from{transform:translateY(40px);opacity:.3}}
@@ -191,7 +199,7 @@ body.m4p{margin:0;background:#12405c;overscroll-behavior:none}
 .m4-dlg .mk b{display:block;color:var(--ink);font-weight:620}
 .m4-dlg .ring{width:36px;height:36px;border-radius:50%;flex:none;display:flex;flex-wrap:wrap;gap:0 1px;align-content:center;align-items:center;justify-content:center;padding:0 6px;box-sizing:border-box;background:radial-gradient(closest-side,#172833 calc(100% - 5px),transparent calc(100% - 4px)),conic-gradient(var(--brass) calc(var(--p)*360deg),rgba(255,255,255,.18) 0)}
 .m4-ch{display:block;width:100%;height:auto;margin:4px 0 8px}
-.m4-ch .gr{stroke:rgba(255,255,255,.14)}.m4-ch text{fill:var(--ink2);font:500 11px var(--sans)}.m4-ch .sc{font-size:10px;opacity:.8}.m4-ch polyline{fill:none;stroke:var(--c);stroke-width:2;stroke-linejoin:round}.m4-ch g svg{color:var(--c)}
+.m4-ch .gr{stroke:rgba(255,255,255,.14)}.m4-ch text{fill:var(--ink2);font:500 11px var(--sans)}.m4-ch .sc{font-size:10px;paint-order:stroke;stroke:#172833;stroke-width:4px;stroke-linejoin:round}.m4-ch polyline{fill:none;stroke:var(--c);stroke-width:2;stroke-linejoin:round}.m4-ch g svg{color:var(--c)}
 .m4-dlg .big{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}.m4-dlg .big b{font:680 27px/1.1 var(--sans)}.m4-dlg .big span{color:var(--ink2)}
 .m4-dlg .pr{display:flex;align-items:center;justify-content:space-between;background:var(--panel2);border-radius:12px;max-width:320px;margin-bottom:8px}
 .m4-dlg .ac td{text-align:right;white-space:nowrap}.m4-dlg .ac td.up{color:var(--up)}.m4-dlg .ac+p{margin-top:12px}.m4-dlg .ac th{font-size:14.5px}.m4-dlg tfoot :is(th,td){font-weight:680;border:0}
@@ -246,7 +254,7 @@ body.m4p{margin:0;background:#12405c;overscroll-behavior:none}
 .m4-cs b{display:block;font:660 15px/1.2 var(--sans)}.m4-cs em{position:absolute;left:7px;top:7px;display:flex;font-style:normal}.m4-cs em .m4-sl+.m4-sl{margin-left:-9px}
 .m4-cs .no{color:var(--ink2)}.m4-cs .no::before{content:"";display:block;border-radius:11px;border:1.5px dashed rgba(199,210,211,.3);aspect-ratio:3/2;box-sizing:border-box;margin-bottom:5px}
 /* ---------- down in the streets (street.js): the town and its places in a panel, two buttons above the map, and the signs above the people */
-.m4.down :is(.m4-top,.m4-news,.m4-dock,.m4-bub,.m4-tm,.g-names){display:none!important}
+.m4.down :is(.m4-top,.m4-news,.m4-an,.m4-dock,.m4-bub,.m4-tm,.g-names){display:none!important}
 .m4 :is(.m4-sr,.m4-sw>*){background:linear-gradient(180deg,#1d313d,#13222b);border:1px solid rgba(230,185,87,.42);box-shadow:0 8px 22px rgba(3,9,14,.42)}
 .m4-sr{position:absolute;left:0;right:0;bottom:0;z-index:3;border-width:1px 0 0!important;border-radius:16px 16px 0 0;padding-bottom:var(--sab)}
 .m4-sr .hd{display:flex;align-items:center;direction:ltr;padding:4px 4px 0}.m4-sr .hd [data-v="-1"] svg{transform:scaleX(-1)}
@@ -302,13 +310,18 @@ body.m4p{margin:0;background:#12405c;overscroll-behavior:none}
  .m4-dlg.low{inset:auto auto 22px 22px;margin:0;width:440px}
  .m4 .m4-card:hover{background:#2c4855}
 }
+/* on a computer and a large tablet the bubble stands beside Denmark and leaves the town free that it speaks of (X.pads in main.js moves the map where the window is narrower) */
+@media (min-width:960px) and (min-height:481px){
+ .m4-bub,.m4-bub.hand{left:max(14px,calc(50% - 54.5vh - 207px));right:auto;top:auto;bottom:calc(var(--dock,200px) + 12px);width:324px;max-width:none;margin:0}
+ .m4-an,.m4.m4-w .m4-an{left:max(14px,calc(50% - 54.5vh - 207px));right:auto;top:auto;bottom:calc(var(--dock,200px) + 66px);width:324px;justify-content:flex-start}.m4.m4-w .m4-an{bottom:auto;top:calc(68px + var(--sat))}
+}
 /* a phone on its side */
 @media (max-height:480px) and (orientation:landscape){
  .m4-top{grid-template-columns:minmax(330px,400px) minmax(280px,360px);gap:8px;padding-top:calc(4px + var(--sat))}
  .m4 :is(.m4-race,.m4-th){height:46px}.m4-news{top:calc(56px + var(--sat))}
  .m4 .m4-card{height:84px;grid-template-rows:29px 1fr auto}.m4-card .pict{height:29px;place-content:center}.m4-card .g-tok{--w:38px!important;width:38px!important}.m4-card .g-way{width:38px!important;height:32px!important}.m4-card .lv-t{--t:29px}.m4-card .lk{top:-2px}.m4-card.book.on::after{top:auto;bottom:2px;height:3px}.m4-card .pict .pl{bottom:0}
  .m4 .m4-card.idea{width:156px;grid-template:auto 1fr auto/44px minmax(0,1fr);column-gap:7px;justify-items:start;padding:6px 7px 6px 6px;text-align:start}.m4-card.idea .pict{grid-row:1/3;align-self:center}.m4-card.idea .g-tok{--w:42px!important;width:42px!important}.m4-card.idea .g-way{width:42px!important;height:36px!important}.m4-card.idea b{-webkit-line-clamp:2;align-self:end}.m4-card.idea .ln{grid-column:1/-1;justify-self:center}
- .m4-bub{left:auto;right:8px;width:360px}.m4-ch.m4-wp{max-width:calc((100vh - 140px)*1.7)}
+ .m4-bub{left:auto;right:8px;width:360px}.m4-an{left:auto;right:8px;width:360px;justify-content:flex-end}.m4.m4-w .m4-an{top:calc(56px + var(--sat));left:8px;right:auto}.m4-ch.m4-wp{max-width:calc((100vh - 140px)*1.7)}
 }
 @media (prefers-reduced-motion:reduce){.m4 *,.m4-dlg{animation:none!important;transition:none!important}}
 
@@ -349,7 +362,7 @@ body.m4p{margin:0;background:#12405c;overscroll-behavior:none}
 .m4-dlg .wk-r b{font:660 16px/1.2 var(--sans)}.m4-dlg .wk-r small{font-size:12.5px;white-space:nowrap}
 .m4 .m4-dlg .wk-r [aria-pressed=true]{background:var(--brass);color:#201602;border-color:var(--brass)}.m4-dlg .wk-r [aria-pressed=true] small{color:inherit}
 .m4 .m4-dlg .wk-r [disabled]{opacity:.45;cursor:default}
-.m4.wk :is(.m4-top,.m4-dock,.m4-news,.m4-bub){visibility:hidden}
+.m4.wk :is(.m4-top,.m4-dock,.m4-news,.m4-an,.m4-bub){visibility:hidden}
 .m4-week{position:absolute;left:0;right:0;bottom:0;margin:auto;max-width:560px;box-sizing:border-box;padding:6px 12px calc(12px + var(--sab));border:1px solid rgba(230,185,87,.42);border-width:1px 0 0;border-radius:18px 18px 0 0;background:linear-gradient(180deg,#1d313d,#13222b 240px);box-shadow:0 -10px 30px rgba(3,9,14,.5);z-index:6;animation:m4-in .28s ease-out}
 .m4-week ul{list-style:none;margin:0;padding:0}
 .wk-h{display:flex;align-items:center;gap:4px;min-height:46px}

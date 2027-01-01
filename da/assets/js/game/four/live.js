@@ -20,6 +20,7 @@ import * as CX from "./chest.js";
 import * as GM from "./games.js";
 import {MOMENTS} from "../moments.js";
 import {freeze,thaw} from "../../../../../assets/js/game/four/save.js";
+import {stamp} from "./record.js";
 import {WORLDS} from "../worlds.js";
 const DEAL=C.DEAL,has=(p,k)=>p.deal===k;
 const {A,NK,N,KINDS,TECH,TI,SETS,TICKS}=E,{K,clamp,sum}=M,ALL=[...Array(A).keys()],CO=[0,1,2,3],LK=RULE.like;
@@ -80,6 +81,8 @@ export function createFour(o={}){
   // for the page: what the engine says of this very year, and of the same year if one more order were done. Nothing of the game changes by it. j: {p, a, n: how many stations}
   const year1=j=>{const{Q,s}=still();if(j)put(Q,{...j,i:j.p.i},0);return E.step(s,Q).last};
   function tried(j){was=was||year1();return[was,year1(j)]}
+  // and of the same year if Denmark had no works for hydrogen, ammonia and fuel at all
+  function bare(){was=was||year1();const{Q,s}=still(),built=s.built.slice();for(const k of[K.electro,K.soec,K.split,K.ammonia,K.efuel])for(const a of ALL){Q.n[k*A+a]=0;built.fill(0,(k*A+a)*N,(k*A+a+1)*N)}return[was,E.step({...s,built},Q).last]}
   // GW of a kind in a town that belong to a company today (4: to nobody): of the decades before, and what was finished in this one
   function stock(n){
     const t=T(),C=Array.from({length:5},()=>new Float64Array(NK*A)),F=Array.from({length:5},()=>new Float64Array(NK));           // F: GW times efficiency, by kind
@@ -119,8 +122,8 @@ export function createFour(o={}){
     // goods and heat
     const shareOf=(L,c)=>{let m=0,a0=0;for(const k of L){m+=sum(C[c].subarray(k*A,k*A+A));a0+=tot(k)}return a0>0?m/a0:0},ALLOF=C.map(x=>{const o=new Float64Array(NK);for(let k=0;k<NK;k++){let s=0;for(let i=k*A;i<k*A+A;i++)s+=x[i];o[k]=s}return o}),hasC=(k,c)=>ALLOF[c][k],co2=CH.carbon((k,c,a)=>C[c][k*A+a],R,t),got=CH.divide(mole,hasC,co2,t,recipe);
     for(const c of CO){const g=got[c];acc[c].goods+=g.h2+g.works+g.co2+g.arc}
-    // the power for it: electrolysers pay for what they take, works that run day and night pay the price of their town
-    for(const g of P){const at1=(c,k)=>sum(g.L.map(a=>C[c][k*A+a])),e=g.raw.B.ez||0;if(e>0){const w=[0,1,2,3,4].map(c=>sum(CH.HY.map(k=>at1(c,k)))),all=sum(w);if(all>0)for(const c of CO)acc[c].feed-=e*w[c]/all*g.ezp}for(const k of CH.STEADY)for(const c of CO){const x=at1(c,k);if(x)acc[c].feed-=x*CH.steady(k,t)*8.76*g.mean}}
+    // the power for it: electrolysers pay for what they take, works pay the price of their town for the hours that they run
+    for(const g of P){const at1=(c,k)=>sum(g.L.map(a=>C[c][k*A+a])),e=g.raw.B.ez||0;if(e>0){const w=[0,1,2,3,4].map(c=>sum(CH.HY.map(k=>at1(c,k)))),all=sum(w);if(all>0)for(const c of CO)acc[c].feed-=e*w[c]/all*g.ezp}for(const k of CH.STEADY)for(const c of CO){const x=sum(g.L.map(a=>C[c][k*A+a]*CH.runs(R,k,a)));if(x)acc[c].feed-=x*CH.steady(k,t)*8.76*g.mean}}
     const stored=-(R.co2.stored||0),gasP=G.price.gas[t]+tax*G.co2.gas;
     for(const c of CO){const x=acc[c];x.goods+=R.fuel.bio*gasP*shareOf([K.biogas],c);if(stored>0)x.goods+=stored*Math.max(tax,0)*shareOf([K.capture,K.dac],c)}
     for(const g of P)for(const a of g.L){if(n.h[a]<5||!town[a].r.waste)continue;const d=town[a].r.need.useful/(1-(G.areas[a].city?G.net.city:G.net.area).loss)*town[a].r.waste,f=n.h[a]===6?G.price.wood[t]/G.dev.nstraw.eff:n.h[a]===7?gasP/G.dev.ngas.eff:G.price.coal[t]/G.dev.solid.eff;let all=0;const mine=CO.map(()=>0);
@@ -144,10 +147,11 @@ export function createFour(o={}){
   // ---------- a year is over: the books, the homes, the trust
   function annual(){
     const B=now(),y=Y();Z.F+=(B.F1-Z.F)/RULE.lag;
-    for(const p of Z.co){const x=B.acc[p.c];p.size=p.size?p.size+(x.size-p.size)*RULE.mean:x.size;p.money+=x.gain;const idle=p.money-RULE.purse*p.size;if(idle>0){x.owners=-RULE.owners*idle;p.money+=x.owners}p.acc=x;p.stat.earned+=x.gain;p.woo=p.woo.filter(w=>w[1]>y);if(p.extra&&p.extra.length){p.extra=p.extra.filter(u=>u>y+1e-9);staff(p)}}
+    for(const p of Z.co){const x=B.acc[p.c];p.size=p.size?p.size+(x.size-p.size)*RULE.mean:x.size;p.money+=x.gain;const idle=p.money-RULE.purse*p.size;if(idle>0){x.owners=-RULE.owners*idle;p.money+=x.owners}p.acc=x;p.stat.earned+=x.gain;p.stat.years=(p.stat.years||0)+1;p.stat.price=(p.stat.price||0)+p.price;if(p.money<0)p.stat.debt=(p.stat.debt||0)+1;p.woo=p.woo.filter(w=>w[1]>y);if(p.extra&&p.extra.length){p.extra=p.extra.filter(u=>u>y+1e-9);staff(p)}}
+    if(Z.self)Z.co[0].stat.team=(Z.co[0].stat.team||0)+1;
     for(const p of Z.co){p.red=p.money<-RULE.debt*p.size&&-p.money>RULE.patience*Math.max(0,p.acc.gain)?(p.red||0)+1:0;if(p.red>=RULE.red)fail(p,B)}
     const dark=CO.map(()=>new Float64Array(A));for(const g of B.P)for(const a of g.L)for(const c of CO)dark[c][a]=g.dark[c];
-    move(B,dark);for(const p of Z.co){const x=p.acc;let d=0,n=0;for(const a of ALL){const w=Z.share[p.c][a]*B.town[a].el;d+=w*dark[p.c][a];n+=w}x.dark=n>0?d/n:0;p.age=p.age||{dark:0,bill:0,air:0,n:0,pay:0};p.age.dark+=x.dark;p.age.air+=x.air;p.age.bill+=x.bill+(1+RULE.step*p.price)*RULE.fee*Z.F;p.age.n++;
+    move(B,dark);for(const p of Z.co){const x=p.acc;let d=0,n=0;for(const a of ALL){const w=Z.share[p.c][a]*B.town[a].el;d+=w*dark[p.c][a];n+=w}x.dark=n>0?d/n:0;p.stat.dark=(p.stat.dark||0)+x.dark;p.age=p.age||{dark:0,bill:0,air:0,n:0,pay:0};p.age.dark+=x.dark;p.age.air+=x.air;p.age.bill+=x.bill+(1+RULE.step*p.price)*RULE.fee*Z.F;p.age.n++;
       p.trust=clamp(p.trust+(x.dark<.003?.3:-25*x.dark)-.3*p.price+(50-p.trust)*.02,0,100)}
     const deg=Z.S.deg+(B.n.deg-Z.S.deg)*Z.y/10;Z.deg=deg;flag();if(!Z.over&&deg>=Z.lim){Z.over=y;on("hot",{y})}
     for(const c of CO)kept(c,CX.year(api,c));for(const[k,c]of C.marks(api,B))on("mark",{k,c});
@@ -257,8 +261,10 @@ export function createFour(o={}){
     const q=Z.co[c];q.on[a]=1;staff(q);const f=free(a),x=Math.min(.12,f*.5);Z.share[c][a]+=x;if(x<.05){const y=.05-x;for(const d of CO)if(d!==c){const s=Z.share[d][a]*y;Z.share[d][a]-=s;Z.share[c][a]+=s}}
     if(Z.lead[a]<0&&Z.share[c][a]>=.1){Z.lead[a]=c;const n=now().n;for(const z of["h","w","r","i","f"])Z.base[z][a]=n[z][a];on("lead",{a,c,was:-1})}flag();
   }
+  // what each company has finished: how many orders of each kind, and for stations the GW; of the player's company also every order in a row (record.js). Nothing in the game looks at it; at the end it tells how the company was led (habits.js)
+  const did=j=>{const s=Z.co[j.c].stat,k=j.p.k==="n"?"n"+j.p.v:j.p.k==="dist"?"dist"+j.p.v:j.p.k;s.n=s.n||{};s.n[k]=(s.n[k]||0)+1;if(j.p.k==="n"){s.gw=s.gw||{};s.gw[j.p.v]=(s.gw[j.p.v]||0)+j.gw}if(!j.c)s.l=(s.l||"")+stamp(Y(),j.p,j.a);kept(j.c,CX.did(Z,j.c,j.p))};
   function finish(w){
-    const j=w.job,q=Z.co[j.c],k=j.p.k;w.job=null;w.state="idle";j.state="done";j.o.done++;kept(j.c,CX.did(Z,j.c,j.p));if(j.b!==undefined)w.at=j.b;
+    const j=w.job,q=Z.co[j.c],k=j.p.k;w.job=null;w.state="idle";j.state="done";j.o.done++;did(j);if(j.b!==undefined)w.at=j.b;
     if(k==="join")seat(j.c,j.a);
     else if(k==="land"){if(Z.has[j.a]<0)Z.has[j.a]=j.c}else if(k==="dist"){Z.dist[j.a][j.p.v]++;Z.lots[j.a].push([j.p.v,j.c]);Z.made[j.c][j.a]+=j.p.v===2?1.5:1;q.trust=Math.min(100,q.trust+1)}else if(k==="link"){Z.lines[j.i]=j.c;soft()}else if(k!=="woo")soft();
     if(k==="n")q.stat.built+=j.gw;on("done",{j,w});if(j.o.jobs.every(x=>x.state==="done"))on("order",{o:j.o});tidy(q);
@@ -280,7 +286,7 @@ export function createFour(o={}){
     if(way==="learn")lift(c,R.learn);else if(way==="money")p.money+=R.money*(p.size||p.money*.3);else p.woo.push([x.a,Y()+R.hearts[0],R.hearts[1]]);on("visit",{k,c,way,a:x.a});return true;
   }
   // ---------- the contests for a reaction: the clock stops until the player has made the trials, or has sent the chemists. Without contest.js there are none
-  const SKILL=()=>o.skill||[auto()?Z.level:0,Z.level,Z.level,Z.level];
+  const SKILL=()=>o.skill||[Z.self&&!(Z.game&&!Z.game.on)?2:auto()?Z.level:0,Z.level,Z.level,Z.level];   // the team of the player works as well as it can
   function contests(T0){const z=Z.chem;if(!CT||z.open||z.i>=CT.YEARS.length||CT.YEARS[z.i]+.5>T0)return;const y=CT.YEARS[z.i++];if(y<T0-2)return;z.open={id:CT.IDS[y],y,m:null};flag();on("contest",{id:z.open.id});if(auto())settle(CT.finish(api,CT.begin(api,z.open.id,SKILL()),SKILL()))}
   // m: a contest of race.js in which all trials are made. easy: the player sent the chemists
   function settle(m,easy=false){
@@ -355,7 +361,7 @@ export function createFour(o={}){
   function word(i){const z=Z.chest;if(z.open<0)return false;CX.give(api,0,i);z.open=-1;flag();on("word",{i});return true}
   const kept=(c,w)=>{if(w)on("kept",{c,w})};
   // the years before a short game are over: nobody has points yet, and the player leads
-  function clean(){Z.game.on=1;hand(false);for(const p of Z.co){p.points=0;p.crowns=[];p.won=[];p.made=[]}}
+  function clean(){Z.game.on=1;hand(false);for(const p of Z.co){p.points=0;p.crowns=[];p.won=[];p.made=[];p.stat={built:0,earned:0}}}
   // the short game is over: the first star, if the player's company stands in front
   function first(){const g=Z.game;g.done=start();if(!Z.over&&GM.places(api)[0]===0)g.got[0]=g.done}
   // the player goes on after a short game: from here on it is a game until 2050
@@ -370,16 +376,16 @@ export function createFour(o={}){
   function tick(d){
     while(d>1e-9&&T()<N&&!Z.wait&&!Z.chem.open&&!Z.week.open&&!Z.flood.open&&Z.chest.open<0&&!(Z.mach.open&&Z.mach.open.done)){
       const e=Math.min(d,.05,10-Z.y,Math.floor(Z.y+1e-9)+1-Z.y);d-=e;Z.y+=e;const T0=Y();moments(T0);contests(T0);machines(T0);weeks(T0);storms(T0);
-      for(const p of Z.co){if(p.lib.i>=0){p.lib.p+=e/learn(p.c);if(p.lib.p>=1)learnt(p)}let more=false;for(const w of p.crews){if(w.state==="go"&&T0>=w.t1-1e-9)begin(w);else if(w.state==="work"&&T0>=w.t1-1e-9){if(w.job.booked){const j=w.job;w.job=null;w.state="idle";j.state="done";kept(j.c,CX.did(Z,j.c,j.p));on("done",{j,w});j.o.done++;tidy(p)}else finish(w);more=true}}if(more||p.orders.length&&p.crews.some(w=>w.state==="idle"))send(p.c)}
+      for(const p of Z.co){if(p.lib.i>=0){p.lib.p+=e/learn(p.c);if(p.lib.p>=1)learnt(p)}let more=false;for(const w of p.crews){if(w.state==="go"&&T0>=w.t1-1e-9)begin(w);else if(w.state==="work"&&T0>=w.t1-1e-9){if(w.job.booked){const j=w.job;w.job=null;w.state="idle";j.state="done";did(j);on("done",{j,w});j.o.done++;tidy(p)}else finish(w);more=true}}if(more||p.orders.length&&p.crews.some(w=>w.state==="idle"))send(p.c)}
       if(Math.abs(Z.y-Math.round(Z.y))<1e-9){Z.y=Math.round(Z.y);annual();if(o.minds)for(const c of CO)o.minds(api,c)}
       if(Z.y>=10-1e-9)turn();
     }
   }
   if(o.save){Z=thaw(o.save);if(!Z.mom){Z.mom={i:ROW.findIndex(k=>MOMENTS[k].y>=Y()),open:[],got:[]};if(Z.mom.i<0)Z.mom.i=ROW.length}if(!Z.chem){const n=CT?CT.YEARS.findIndex(y=>y+.5>=Y()):0;Z.chem=CHEM(n<0?99:n)}if(!Z.mach){const n=MC?MC.YEARS.findIndex(y=>y+MC.OPEN/2>=Y()):0;Z.mach=MACH(n<0?99:n)}if(!Z.week)Z.week={i:(WK?WK.YEARS:[]).filter(y=>y-.9<Y()).length,open:null,log:{}};if(!Z.flood)Z.flood={i:(FL?FL.DAYS:[]).filter(d=>d[1]<Y()).length,open:null,log:{}};if(!Z.chest)Z.chest=CX.chest();if(!Z.lim)Z.lim=[3,2.9,2.8][Z.level];if(!Z.lots)Z.lots=Z.dist.map((d,a)=>{const w=CO.filter(c=>Z.made[c][a]>0);return d.flatMap((n,v)=>Array(n).fill(0).map(()=>[v,w.length===1?w[0]:-1]))});flag()}else fresh();      // a game of the first edition of these rules keeps its limit; lots: the housing, schools and parks of each town in the order in which they were built, and by whom (only the map reads it)
   // save(): the running game counts its year again too, so that both go on alike
-  const api={tick,beyond,hand,word,craft,patent,rivals,runs,plans,deft,aim:o.aim!==false,get early(){return!!(Z.game&&!Z.game.on)},get self(){return!!Z.self},save(){flag();return freeze(Z)},hire,hirePrice,extra:c=>extra(Z.co[c]),vote:ballot,pick,get wait(){return Z.wait},crewsOf,may,order,drop,study,choices,learn,lift,visit,settle,prize,survive,calmed,halt,seat,skill:SKILL,likes,ahead,free,leads,count,credit,helped,now,tried,know:c=>know(Z.co[c]),sizeOf,room,intro,took,wires,send,rnd,cancel:(c,id)=>{const od=Z.co[c].orders.find(x=>x.id===id);if(od)for(const j of od.jobs.slice())drop(j)},
+  const api={tick,beyond,hand,word,craft,patent,rivals,runs,plans,deft,aim:o.aim!==false,get early(){return!!(Z.game&&!Z.game.on)},get self(){return!!Z.self},save(){flag();return freeze(Z)},hire,hirePrice,extra:c=>extra(Z.co[c]),vote:ballot,pick,get wait(){return Z.wait},crewsOf,may,order,drop,study,choices,learn,lift,visit,settle,prize,survive,calmed,halt,seat,skill:SKILL,likes,ahead,free,leads,count,credit,helped,now,tried,bare,know:c=>know(Z.co[c]),sizeOf,room,intro,took,wires,send,rnd,cancel:(c,id)=>{const od=Z.co[c].orders.find(x=>x.id===id);if(od)for(const j of od.jobs.slice())drop(j)},
     get Z(){return Z},get S(){return Z.S},get year(){return Y()},get t(){return T()},get co(){return Z.co},get lead(){return Z.lead},get share(){return Z.share},get deg(){return Z.deg||Z.S.deg},people,near,flag,price:(c,v)=>{Z.co[c].price=clamp(v,-RULE.steps,RULE.steps)}};
   if(!o.save)letter();
   return api;
 }
-/* made by a program from /assets/js/game/four/live.js, sha256 744ff136473a7d0b */
+/* made by a program from /assets/js/game/four/live.js, sha256 e022b48db3c6042c */

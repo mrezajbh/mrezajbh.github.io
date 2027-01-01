@@ -1,0 +1,325 @@
+en: Which strategies keep Denmark rich and make it green? Computer players have played <1>Mill to Molecule</1> more than six million times, and the games that visitors save are read once a day. The first part is about the new main game, all others are about the classic one. Everything here is true in the rules of these games. It is not a forecast.
+da: Hvilke strategier holder Danmark rigt og gør det grønt? Computerspillere har spillet <1>Mill to Molecule</1> mere end seks millioner gange, og de spil, som besøgende gemmer, læses én gang om dagen. Første del handler om det nye hovedspil, alle andre dele om det klassiske spil. Alt her er sandt inden for disse spils regler. Det er ikke en prognose.
+ar: أي الاستراتيجيات تُبقي الدنمارك غنية وتجعلها خضراء؟ لعب لاعبون حاسوبيون <1>Mill to Molecule</1> أكثر من ستة ملايين مرة، والألعاب التي يحفظها الزوّار تُقرأ مرة في اليوم. الجزء الأول عن اللعبة الرئيسية الجديدة، وكل الأجزاء الأخرى عن اللعبة الكلاسيكية. كل ما هنا صحيح ضمن قواعد هاتين اللعبتين. وليس تنبؤًا.
+
+en: The main game
+da: Hovedspillet
+ar: اللعبة الرئيسية
+
+en: The main game: what wins, and what keeps Denmark cool
+da: Hovedspillet: hvad der vinder, og hvad der holder Danmark køligt
+ar: اللعبة الرئيسية: ما الذي يفوز، وما الذي يُبقي الدنمارك باردة
+
+en: Habits at random
+da: Tilfældige vaner
+ar: عادات عشوائية
+
+en: games won by the company that the computer led.
+da: spil vundet af det selskab, som computeren ledte.
+ar: فازت بها الشركة التي قادها الحاسوب.
+
+en: The usual habits
+da: De normale vaner
+ar: العادات المعتادة
+
+en: with which the computer plays when nobody says anything.
+da: som computeren spiller med, når ingen siger noget.
+ar: يلعب بها الحاسوب حين لا يقول له أحد شيئًا.
+
+en: in 600 new games. A model found them in the first ones.
+da: i 600 nye spil. En model fandt dem i de første spil.
+ar: في 600 لعبة جديدة. وجدها نموذج في الألعاب الأولى.
+
+en: All four care for CO₂
+da: Alle fire tager hensyn til CO₂
+ar: الشركات الأربع كلها تحرص على خفض CO₂
+
+en: What each habit does
+da: Hvad hver vane gør
+ar: ما تفعله كل عادة
+
+en: one company has the habit (first place), or all four (warming)
+da: ét selskab har vanen (førsteplads), eller alle fire (opvarmning)
+ar: شركة واحدة لها هذه العادة (المركز الأول)، أو الشركات الأربع كلها (الاحترار)
+
+en: warming when one company alone has it
+da: opvarmning, når kun ét selskab har den
+ar: الاحترار حين تكون لشركة واحدة فقط
+
+en: 95% margin
+da: 95%-margin
+ar: هامش 95%
+
+en: First place, games of 100
+da: Førsteplads, spil af 100
+ar: المركز الأول، من كل 100 لعبة
+
+en: Warming in 2050, °C
+da: Opvarmning i 2050, °C
+ar: الاحترار في 2050، °C
+
+en: Each line goes from little to much of a habit: the middle of its lowest fifth against the middle of its highest. Left of the middle is less, right of it is more. A grey dot does not stand out from chance.
+da: Hver linje går fra lidt til meget af en vane: midten af den laveste femtedel over for midten af den højeste. Til venstre for midten er mindre, til højre er mere. En grå prik skiller sig ikke ud fra tilfældet.
+ar: كل سطر يمضي من القليل إلى الكثير من عادة: منتصف خُمسها الأدنى مقابل منتصف خُمسها الأعلى. يسار الوسط أقل، ويمينه أكثر. والنقطة الرمادية لا تتميّز عن الصدفة.
+
+en: The six habits that decide most
+da: De seks vaner, der afgør mest
+ar: العادات الست الأكثر حسمًا
+
+en: Above a column: games won of 100. Below it: what those companies did on average. The blue column won most.
+da: Over en søjle: vundne spil af 100. Under den: hvad de selskaber gjorde i gennemsnit. Den blå søjle vandt mest.
+ar: فوق العمود: الألعاب التي فازت من كل 100. وتحته: ما فعلته تلك الشركات في المتوسط. والعمود الأزرق فاز أكثر من غيره.
+
+en: Cool, and the light stays on
+da: Køligt, og lyset forbliver tændt
+ar: باردة، والنور يبقى مضاءً
+
+en: One company has them
+da: Ét selskab har dem
+ar: شركة واحدة تتبعها
+
+en: All four have them
+da: Alle fire har dem
+ar: الشركات الأربع كلها تتبعها
+
+en: CO₂ a person in 2050
+da: CO₂ pr. person i 2050
+ar: CO₂ للشخص في 2050
+
+en: In the dark each year
+da: I mørke om året
+ar: في الظلام كل سنة
+
+en: With which the computer plays when nobody says anything
+da: Som computeren spiller med, når ingen siger noget
+ar: يلعب بها الحاسوب حين لا يقول له أحد شيئًا
+
+en: Win most
+da: Vinder mest
+ar: الأكثر فوزًا
+
+en: All three
+da: Alle tre ting
+ar: الأمور الثلاثة
+
+en: Only CO₂
+da: Kun CO₂
+ar: CO₂ وحده
+
+en: Games won of 100 by one company with these habits
+da: Vundne spil af 100 for ét selskab med disse vaner
+ar: الألعاب التي تفوز بها شركة واحدة بهذه العادات، من كل 100
+
+en: Warming in 2050 when all four have them, °C. At 2.8 all four lose.
+da: Opvarmning i 2050, når alle fire har dem, °C. Ved 2.8 taber alle fire.
+ar: الاحترار في 2050 حين تتبعها الشركات الأربع كلها، °C. عند 2.8 تخسر الأربع كلها.
+
+en: Try your own habits
+da: Prøv dine egne vaner
+ar: جرّب عاداتك أنت
+
+en: How it was found, and what it does not say
+da: Hvordan det blev fundet, og hvad det ikke siger
+ar: كيف عُرف ذلك، وما لا يقوله
+
+en: Habit, from little to much
+da: Vane, fra lidt til meget
+ar: العادة، من القليل إلى الكثير
+
+en: What the company did
+da: Hvad selskabet gjorde
+ar: ما فعلته الشركة
+
+en: First place, of 100 games
+da: Førsteplads, af 100 spil
+ar: المركز الأول، من كل 100 لعبة
+
+en: Points ahead of the best rival
+da: Point foran den bedste rival
+ar: نقاط التقدّم على أفضل منافس
+
+en: Its CO₂, t for each person in 2050
+da: Dets CO₂, t for hver person i 2050
+ar: ما تطلقه من CO₂، طن لكل شخص في 2050
+
+en: Warming, one company, °C
+da: Opvarmning, ét selskab, °C
+ar: الاحترار، شركة واحدة، °C
+
+en: Warming, all four, °C
+da: Opvarmning, alle fire, °C
+ar: الاحترار، الشركات الأربع كلها، °C
+
+en: In the dark, all four, h a year
+da: I mørke, alle fire, timer om året
+ar: في الظلام، الشركات الأربع كلها، ساعة في السنة
+
+en: All numbers: <1>main-game-habits.json</1>.
+da: Alle tal: <1>main-game-habits.json</1>.
+ar: كل الأرقام: <1>main-game-habits.json</1>.
+
+en: Four sets of habits
+da: Fire sæt vaner
+ar: أربع مجموعات من العادات
+
+in: game-lessons.html
+en: Offices
+da: Kontorer
+ar: المكاتب
+
+in: game-lessons.html
+en: Debt
+da: Gæld
+ar: الدَّين
+
+in: game-lessons.html
+en: Campaigns
+da: Kampagner
+ar: الحملات
+
+in: game-lessons.html
+en: Habits
+da: Vaner
+ar: العادات
+
+in: game-lessons.html
+en: Much
+da: Meget
+ar: كثير
+
+in: game-lessons.html
+en: Little
+da: Lidt
+ar: قليل
+
+en: First place, from little to much: +1 of 100 games, give or take 4
+da: Førsteplads, fra lidt til meget: +1 af 100 spil, margin 4
+ar: المركز الأول، من القليل إلى الكثير: +1 من كل 100 لعبة، بهامش 4
+
+en: First place, from little to much: −1 of 100 games, give or take 4
+da: Førsteplads, fra lidt til meget: −1 af 100 spil, margin 4
+ar: المركز الأول، من القليل إلى الكثير: −1 من كل 100 لعبة، بهامش 4
+
+en: First place, from little to much: 0 of 100 games, give or take 4
+da: Førsteplads, fra lidt til meget: 0 af 100 spil, margin 4
+ar: المركز الأول، من القليل إلى الكثير: 0 من كل 100 لعبة، بهامش 4
+
+en: −1.3 to −0.5
+da: −1.3 til −0.5
+ar: من −1.3 إلى −0.5
+
+en: Warming, from little to much. All four companies: +0.11 °C, give or take 0.02. One company alone: +0.05 °C, give or take 0.01
+da: Opvarmning, fra lidt til meget. Alle fire selskaber: +0.11 °C, margin 0.02. Ét selskab alene: +0.05 °C, margin 0.01
+ar: الاحترار، من القليل إلى الكثير. الشركات الأربع كلها: +0.11 °C، بهامش 0.02. شركة واحدة وحدها: +0.05 °C، بهامش 0.01
+
+en: Warming, from little to much. All four companies: +0.11 °C, give or take 0.02. One company alone: −0.05 °C, give or take 0.01
+da: Opvarmning, fra lidt til meget. Alle fire selskaber: +0.11 °C, margin 0.02. Ét selskab alene: −0.05 °C, margin 0.01
+ar: الاحترار، من القليل إلى الكثير. الشركات الأربع كلها: +0.11 °C، بهامش 0.02. شركة واحدة وحدها: −0.05 °C، بهامش 0.01
+
+en: Warming, from little to much. All four companies: +0.11 °C, give or take 0.02. One company alone: 0.00 °C, give or take 0.01
+da: Opvarmning, fra lidt til meget. Alle fire selskaber: +0.11 °C, margin 0.02. Ét selskab alene: 0.00 °C, margin 0.01
+ar: الاحترار، من القليل إلى الكثير. الشركات الأربع كلها: +0.11 °C، بهامش 0.02. شركة واحدة وحدها: 0.00 °C، بهامش 0.01
+
+en: Warming, from little to much. All four companies: −0.11 °C, give or take 0.02. One company alone: +0.05 °C, give or take 0.01
+da: Opvarmning, fra lidt til meget. Alle fire selskaber: −0.11 °C, margin 0.02. Ét selskab alene: +0.05 °C, margin 0.01
+ar: الاحترار، من القليل إلى الكثير. الشركات الأربع كلها: −0.11 °C، بهامش 0.02. شركة واحدة وحدها: +0.05 °C، بهامش 0.01
+
+en: Warming, from little to much. All four companies: −0.11 °C, give or take 0.02. One company alone: −0.05 °C, give or take 0.01
+da: Opvarmning, fra lidt til meget. Alle fire selskaber: −0.11 °C, margin 0.02. Ét selskab alene: −0.05 °C, margin 0.01
+ar: الاحترار، من القليل إلى الكثير. الشركات الأربع كلها: −0.11 °C، بهامش 0.02. شركة واحدة وحدها: −0.05 °C، بهامش 0.01
+
+en: Warming, from little to much. All four companies: −0.11 °C, give or take 0.02. One company alone: 0.00 °C, give or take 0.01
+da: Opvarmning, fra lidt til meget. Alle fire selskaber: −0.11 °C, margin 0.02. Ét selskab alene: 0.00 °C, margin 0.01
+ar: الاحترار، من القليل إلى الكثير. الشركات الأربع كلها: −0.11 °C، بهامش 0.02. شركة واحدة وحدها: 0.00 °C، بهامش 0.01
+
+en: Warming, from little to much. All four companies: 0.00 °C, give or take 0.02. One company alone: +0.05 °C, give or take 0.01
+da: Opvarmning, fra lidt til meget. Alle fire selskaber: 0.00 °C, margin 0.02. Ét selskab alene: +0.05 °C, margin 0.01
+ar: الاحترار، من القليل إلى الكثير. الشركات الأربع كلها: 0.00 °C، بهامش 0.02. شركة واحدة وحدها: +0.05 °C، بهامش 0.01
+
+en: Warming, from little to much. All four companies: 0.00 °C, give or take 0.02. One company alone: −0.05 °C, give or take 0.01
+da: Opvarmning, fra lidt til meget. Alle fire selskaber: 0.00 °C, margin 0.02. Ét selskab alene: −0.05 °C, margin 0.01
+ar: الاحترار، من القليل إلى الكثير. الشركات الأربع كلها: 0.00 °C، بهامش 0.02. شركة واحدة وحدها: −0.05 °C، بهامش 0.01
+
+en: Warming, from little to much. All four companies: 0.00 °C, give or take 0.02. One company alone: 0.00 °C, give or take 0.01
+da: Opvarmning, fra lidt til meget. Alle fire selskaber: 0.00 °C, margin 0.02. Ét selskab alene: 0.00 °C, margin 0.01
+ar: الاحترار، من القليل إلى الكثير. الشركات الأربع كلها: 0.00 °C، بهامش 0.02. شركة واحدة وحدها: 0.00 °C، بهامش 0.01
+
+en: against four companies that hardly care. One company alone: +0.05 °C.
+da: i forhold til fire selskaber, der næsten ikke gør det. Ét selskab alene: +0.05 °C.
+ar: مقارنةً بأربع شركات لا تكاد تحرص عليه. وشركة واحدة وحدها: +0.05 °C.
+
+en: against four companies that hardly care. One company alone: −0.05 °C.
+da: i forhold til fire selskaber, der næsten ikke gør det. Ét selskab alene: −0.05 °C.
+ar: مقارنةً بأربع شركات لا تكاد تحرص عليه. وشركة واحدة وحدها: −0.05 °C.
+
+en: against four companies that hardly care. One company alone: 0.00 °C.
+da: i forhold til fire selskaber, der næsten ikke gør det. Ét selskab alene: 0.00 °C.
+ar: مقارنةً بأربع شركات لا تكاد تحرص عليه. وشركة واحدة وحدها: 0.00 °C.
+
+en: The model then looked for three sets of habits: one that should win most, one that should only keep Denmark cool, and one that should do all three: win, keep Denmark cool and keep the light on. Each of them played 600 new games with one company, and 300 with all four.
+da: Så ledte modellen efter tre sæt vaner: ét, der skulle vinde mest, ét, der kun skulle holde Danmark køligt, og ét, der skulle gøre alle tre ting: vinde, holde Danmark køligt og holde lyset tændt. Hvert af dem spillede 600 nye spil med ét selskab og 300 med alle fire.
+ar: ثم بحث النموذج عن ثلاث مجموعات من العادات: واحدة ينبغي أن تفوز أكثر من غيرها، وواحدة ينبغي أن تُبقي الدنمارك باردة فقط، وواحدة ينبغي أن تفعل الأمور الثلاثة: أن تفوز وتُبقي الدنمارك باردة وتُبقي النور مضاءً. ولعبت كل منها 600 لعبة جديدة بشركة واحدة، و300 لعبة بالشركات الأربع كلها.
+
+en: To think only of CO₂ has its price. With little coal, oil and gas homes sat in the dark for 1,058 hours a year when all four companies played like this, and in 2050 the towns lived as in 1987 on average. A town without enough energy does not go forward in time.
+da: Kun at tænke på CO₂ har sin pris. Med lidt kul, olie og gas sad husstandene i mørke 1,058 timer om året, når alle fire selskaber spillede sådan, og i 2050 levede byerne i gennemsnit som i 1987. En by uden nok energi går ikke frem i tiden.
+ar: للتفكير في CO₂ وحده ثمن. فمع القليل من الفحم والنفط والغاز بقيت المنازل في الظلام 1,058 ساعة في السنة حين لعبت الشركات الأربع كلها هكذا، وفي 2050 كانت البلدات تعيش في المتوسط كما في 1987. فالبلدة التي لا تكفيها الطاقة لا تتقدّم في الزمن.
+
+en: The third set cares for CO₂ just as much, but it builds many power stations and takes much oil and gas. Denmark ended 0.36 °C cooler than with the usual habits, and its homes sat in the dark for 18 hours a year instead of 16.
+da: Det tredje sæt tager lige så meget hensyn til CO₂, men det bygger mange kraftværker og tager meget olie og gas. Danmark endte 0.36 °C køligere end med de normale vaner, og husstandene sad i mørke 18 timer om året i stedet for 16.
+ar: والمجموعة الثالثة تحرص على خفض CO₂ بالقدر نفسه، لكنها تبني محطات كهرباء كثيرة وتأخذ الكثير من النفط والغاز. وانتهت الدنمارك أبرد بـ 0.36 °C مما هي مع العادات المعتادة، وبقيت المنازل في الظلام 18 ساعة في السنة بدل 16.
+
+en: In the <1>main game</1> the window “Habits of your team” holds the same 17 scales. You set them, and the computer plays twelve whole games with them in the background and says how often your company came first and how warm it became. Then your team can lead your company by them. At the end of a whole game your own habits stand beside these results.
+da: I <1>hovedspillet</1> har vinduet “Dit teams vaner” de samme 17 skalaer. Du indstiller dem, og computeren spiller tolv hele spil med dem i baggrunden og siger, hvor ofte dit selskab vandt, og hvor varmt det blev. Så kan dit team lede dit selskab efter dem. I slutningen af et helt spil står dine egne vaner ved siden af disse resultater.
+ar: في <1>اللعبة الرئيسية</1> تضم نافذة “عادات طاقمك” المقاييس الـ17 نفسها. أنت تضبطها، فيلعب الحاسوب بها اثنتي عشرة لعبة كاملة في الخلفية ويقول لك كم مرة جاءت شركتك في المركز الأول وكم أصبح العالم أدفأ. وبعدها يستطيع طاقمك أن يقود شركتك بها. وفي نهاية لعبة كاملة تظهر عاداتك أنت بجانب هذه النتائج.
+
+en: Your team can lead your company as you set it. In 17 small scales you say how much it cares for campaigns, coal, wind or CO₂. The computer plays twelve whole games with these habits and says how often you came first and how warm it became. Which habits win, and which keep Denmark cool, it has found in 9,600 games: <1>what the games teach</1>.
+da: Dit team kan lede dit selskab, som du indstiller det. På 17 små skalaer siger du, hvor meget vægt det skal lægge på kampagner, kul, vind eller CO₂. Computeren spiller tolv hele spil med disse vaner og siger, hvor ofte du vandt, og hvor varmt det blev. Hvilke vaner der vinder, og hvilke der holder Danmark køligt, har den fundet i 9,600 spil: <1>hvad spillene lærer os</1>.
+ar: يستطيع طاقمك أن يقود شركتك كما تضبطه. على 17 مقياسًا صغيرًا تقول كم يهتم بالحملات والفحم والرياح وCO₂. ويلعب الحاسوب اثنتي عشرة لعبة كاملة بهذه العادات ويقول لك كم مرة جئت في المركز الأول وكم أصبح العالم أدفأ. أما أي العادات تفوز وأيها تُبقي الدنمارك باردة، فقد وجده في 9,600 لعبة: <1>ماذا تعلّمنا الألعاب</1>.
+
+en: All of this is true in the rules of this game, with steady rivals and for the way in which the computer thinks. It is no forecast and no advice for the real Denmark. Of 17 margins of 95% about one misses by chance. The margin that the window in the game gives for your twelve games counts two more wins and two more losses (<1>Agresti and Coull 1998</1>). A game that became too warm ended there and counts with the warming of that moment.
+da: Alt dette er sandt inden for dette spils regler, med solide rivaler og for den måde, computeren tænker på. Det er ingen prognose og intet råd til det virkelige Danmark. Af 17 margener på 95% rammer omkring én ved siden af ved et tilfælde. Den margin, som vinduet i spillet giver for dine tolv spil, regner med to sejre og to nederlag mere (<1>Agresti and Coull 1998</1>). Et spil, der blev for varmt, sluttede dér og tæller med opvarmningen i det øjeblik.
+ar: كل هذا صحيح ضمن قواعد هذه اللعبة، أمام منافسين ثابتين وللطريقة التي يفكّر بها الحاسوب. وليس تنبؤًا ولا نصيحة للدنمارك الحقيقية. ومن بين 17 هامشًا بدرجة 95% يخطئ نحو واحد بالصدفة. والهامش الذي تعطيه النافذة في اللعبة لألعابك الاثنتي عشرة يحسب فوزين وخسارتين زيادة (<1>Agresti and Coull 1998</1>). واللعبة التي أصبحت أدفأ من اللازم انتهت هناك وتُحسب باحترار تلك اللحظة.
+
+en: In the <1>main game</1> four companies share one Denmark from 1850 to 2050, and all four lose when it gets too warm. To find out which habits win, the computer led the player’s company through 4,000 whole games against three steady rivals. In every game 17 habits were drawn at random, each apart from the others: how much the company cares for offices, campaigns, wind, coal and so on. In 2,000 more games all four companies had the drawn habits. Only chance chose the habits, so what a habit does can be told from what merely goes with winning.
+da: I <1>hovedspillet</1> deles fire selskaber om ét Danmark fra 1850 til 2050, og alle fire taber, når det bliver for varmt. For at finde ud af, hvilke vaner der vinder, ledede computeren spillerens selskab gennem 4,000 hele spil mod tre solide rivaler. I hvert spil blev 17 vaner trukket tilfældigt, hver for sig: hvor meget selskabet lægger vægt på kontorer, kampagner, vind, kul og så videre. I 2,000 spil mere havde alle fire selskaber de trukne vaner. Kun tilfældet valgte vanerne, så man kan skelne det, en vane gør, fra det, der bare følger med at vinde.
+ar: في <1>اللعبة الرئيسية</1> تتقاسم أربع شركات دنمارك واحدة من 1850 إلى 2050، وتخسر الأربع كلها حين يصبح العالم أدفأ من اللازم. ولمعرفة أي العادات تفوز، قاد الحاسوب شركة اللاعب في 4,000 لعبة كاملة أمام ثلاثة منافسين ثابتين. وفي كل لعبة اختيرت 17 عادة عشوائيًّا، كل منها بمعزل عن الأخرى: كم تهتم الشركة بالمكاتب والحملات والرياح والفحم وما إلى ذلك. وفي 2,000 لعبة أخرى كانت للشركات الأربع كلها العادات المختارة. الصدفة وحدها اختارت العادات، ولذلك يمكن تمييز ما تفعله العادة عمّا يرافق الفوز فحسب.
+
+en: A campaign wins homes, but it builds nothing
+da: En kampagne vinder husstande, men den bygger ingenting
+ar: الحملة تكسب منازل، لكنها لا تبني شيئًا
+
+en: A crew that campaigns builds nothing in the meantime. From little to much of this habit, all four companies together built 8 GW less in power stations (58 GW on average), 11 fewer districts with houses, schools or parks (49) and 14 fewer works, forests and wet soils that take up CO₂ (61). So campaigns cost twice: one company alone won 28 fewer of 100 games, and when all four campaigned much, Denmark ended 0.13 °C warmer.
+da: Et hold, der fører kampagne, bygger ingenting imens. Fra lidt til meget af denne vane byggede alle fire selskaber tilsammen 8 GW mindre i kraftværker (58 GW i gennemsnit), 11 færre kvarterer med boliger, skoler eller parker (49) og 14 færre anlæg, skove og våde jorde, der optager CO₂ (61). Så kampagner koster to gange: Ét selskab alene vandt 28 færre af 100 spil, og når alle fire førte mange kampagner, endte Danmark 0.13 °C varmere.
+ar: الفريق الذي يقوم بحملة لا يبني شيئًا في تلك الأثناء. ومن القليل إلى الكثير من هذه العادة، بنت الشركات الأربع معًا 8 GW أقل من محطات الكهرباء (58 GW في المتوسط)، و11 حيًّا أقل بمساكن أو مدارس أو حدائق (49)، و14 أقل (والمتوسط 61) من المنشآت والغابات والأراضي الرطبة التي تمتص CO₂. فالحملات تكلّف مرتين: شركة واحدة وحدها فازت بألعاب أقل بـ 28 من كل 100، وحين أكثرت الأربع كلها من الحملات، انتهت الدنمارك أدفأ بـ 0.13 °C.
+
+en: Hydrogen and fuel save CO₂, but they do not replace the rest
+da: Brint og brændstof sparer CO₂, men de erstatter ikke resten
+ar: الهيدروجين والوقود يوفّران CO₂، لكنهما لا يغنيان عن الباقي
+
+en: In 60 games with the usual habits the same years were counted twice: with all works for hydrogen, ammonia and fuel, and without any of them.
+da: I 60 spil med de normale vaner blev de samme år regnet to gange: med alle anlæg til brint, ammoniak og brændstof og helt uden dem.
+ar: في 60 لعبة بالعادات المعتادة حُسبت السنوات نفسها مرتين: مع كل منشآت الهيدروجين والأمونيا والوقود، ومن دون أيّ منها.
+
+en: Ammonia and fuel made, TWh
+da: Ammoniak og brændstof lavet, TWh
+ar: الأمونيا والوقود المصنوعان، TWh
+
+en: Denmark’s CO₂, million t
+da: Danmarks CO₂, mio. ton
+ar: CO₂ الدنمارك، مليون طن
+
+en: The same year without these works
+da: Samme år uden disse anlæg
+ar: السنة نفسها من دون هذه المنشآت
+
+en: Yet from little to much of this habit Denmark ended 0.05 °C warmer. The works then saved 0.8 million tonnes in 2045 instead of 1.1, and the companies built 2 GW less in power stations and 4 fewer works, forests and wet soils that take up CO₂.
+da: Alligevel endte Danmark 0.05 °C varmere fra lidt til meget af denne vane. Anlæggene sparede så 0.8 mio. ton i 2045 i stedet for 1.1, og selskaberne byggede 2 GW mindre i kraftværker og 4 færre anlæg, skove og våde jorde, der optager CO₂.
+ar: ومع ذلك انتهت الدنمارك أدفأ بـ 0.05 °C من القليل إلى الكثير من هذه العادة. فقد وفّرت المنشآت عندئذ 0.8 مليون طن في 2045 بدل 1.1، وبنت الشركات 2 GW أقل من محطات الكهرباء و4 أقل من المنشآت والغابات والأراضي الرطبة التي تمتص CO₂.
+
+en: Each scale was cut into as many steps as there are games, and every step was used once (<1>McKay, Beckman and Conover 1979</1>, Latin hypercube sampling). The effect of a habit comes from one fit of all 17 at once, with a bend for each. The model is a surface of the second degree (<2>Box and Wilson 1951</2>): a bend for each habit, and the product of two habits only where it stands out from chance. It learned from 3,000 games and was tried on the other 1,000: of the 100 that it ranked best the company won 86%, of the 100 that it ranked worst 18%. It explains 24% of the differences in the lead over the best rival and 56% of those in the warming when all four have the habits. Most of the rest is the luck of the start: among the 600 games with the usual habits, the same in every game, the lead still varies 75% as much (variance).
+da: Hver skala blev delt i lige så mange trin, som der er spil, og hvert trin blev brugt én gang (<1>McKay, Beckman and Conover 1979</1>, Latin hypercube sampling). En vanes virkning kommer fra én tilpasning af alle 17 på én gang, med en krumning for hver. Modellen er en flade af anden grad (<2>Box and Wilson 1951</2>): en krumning for hver vane, og produktet af to vaner kun dér, hvor det skiller sig ud fra tilfældet. Den lærte af 3,000 spil og blev prøvet på de andre 1,000: Af de 100, som den satte øverst, vandt selskabet 86%, af de 100, som den satte nederst, 18%. Den forklarer 24% af forskellene i forspringet for den bedste rival og 56% af dem i opvarmningen, når alle fire har vanerne. Det meste af resten er heldet i starten: Blandt de 600 spil med de normale vaner, som er ens i hvert spil, varierer forspringet stadig 75% så meget (varians).
+ar: قُسّم كل مقياس إلى درجات بعدد الألعاب، واستُعملت كل درجة مرة واحدة (<1>McKay, Beckman and Conover 1979</1>، Latin hypercube sampling). ويأتي أثر كل عادة من مواءمة واحدة للعادات الـ17 كلها معًا، مع انحناء لكل منها. والنموذج سطح من الدرجة الثانية (<2>Box and Wilson 1951</2>): انحناء لكل عادة، وحاصل ضرب عادتين فقط حيث يتميّز عن الصدفة. تعلّم من 3,000 لعبة وجُرّب على الألعاب الأخرى وعددها 1,000: من الـ100 التي رتّبها في الأعلى فازت الشركة في 86%، ومن الـ100 التي رتّبها في الأسفل في 18%. وهو يفسّر 24% من الفروق في التقدّم على أفضل منافس و56% من فروق الاحترار حين تكون العادات للشركات الأربع كلها. ومعظم الباقي هو حظ البداية: بين الـ600 لعبة بالعادات المعتادة، وهي نفسها في كل لعبة، ما زال التقدّم يتفاوت بنسبة 75% من ذلك (التباين).
+
+en: Three habits win most: many power stations, much oil and gas, and many houses, schools and parks. Many campaigns win least. Care for CO₂ pulls in two directions: a company that cares a lot comes first less often, and alone it changes the warming by only 0.04 °C. When all four care, it is 0.41 °C. Some habits clearly help with both: to borrow more, to build more houses, schools and parks, and to campaign less. Much coal helps with neither: it wins no more games, and Denmark ends 0.09 °C warmer.
+da: Tre vaner vinder mest: mange kraftværker, meget olie og gas og mange boliger, skoler og parker. Mange kampagner vinder mindst. Hensynet til CO₂ trækker i to retninger: Et selskab, der tager meget hensyn, vinder sjældnere, og alene ændrer det kun opvarmningen med 0.04 °C. Når alle fire gør det, er det 0.41 °C. Nogle vaner hjælper klart med begge dele: at låne mere, at bygge flere boliger, skoler og parker og at føre færre kampagner. Meget kul hjælper ikke med nogen af delene: Det vinder ikke flere spil, og Danmark ender 0.09 °C varmere.
+ar: ثلاث عادات تفوز أكثر من غيرها: محطات كهرباء كثيرة، وكثير من النفط والغاز، ومساكن ومدارس وحدائق كثيرة. أما كثرة الحملات فتفوز أقل من غيرها. والحرص على خفض CO₂ يشدّ في اتجاهين: فالشركة التي تحرص عليه كثيرًا تأتي في المركز الأول مرات أقل، ووحدها لا تغيّر الاحترار إلا بـ 0.04 °C. وحين تحرص عليه الأربع كلها، يبلغ الفرق 0.41 °C. وبعض العادات يفيد بوضوح في الأمرين: اقتراض أكثر، وبناء مساكن ومدارس وحدائق أكثر، وحملات أقل. أما كثرة الفحم فلا تفيد في أيّ منهما: فهي لا تفوز بألعاب أكثر، وتنتهي الدنمارك أدفأ بـ 0.09 °C.

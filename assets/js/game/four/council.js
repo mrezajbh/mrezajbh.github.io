@@ -66,7 +66,7 @@ export const MARKS=[
   ["fuel",(L,c,B)=>makes(B,c)>1e-3?1:left(B)?(gw(B,c,"efuel","ammonia")>0?.5:0)+(gw(B,c,"electro","soec","split")>0?.4:0):0,(p,L,c,B)=>!left(B)?0:st(p,"efuel","ammonia")&&!gw(B,c,"efuel","ammonia")?.5:st(p,"electro","soec","split")&&!gw(B,c,"electro","soec","split")?.4:0],
   ["store",(L,c,B)=>gw(B,c,"capture","dac")>0?-(B.R.co2.stored||0)*gw(B,c,"capture","dac")/Math.max(1e-9,sum(CO.map(x=>gw(B,x,"capture","dac")))):0,(p,L,c,B,x)=>st(p,"capture")?x.gw*8.76e-3*.6:0],
   ["forest",(L,c,B)=>gw(B,c,"forest")/(.012*43038),(p,L,c,B,x)=>st(p,"forest")?x.gw/(.012*43038):0],
-  ["ships",(L,c,B)=>makes(B,c)/SHIPS,(p,L,c,B,x)=>left(B)&&st(p,"efuel","ammonia")?x.gw*8.76*.5/SHIPS:0],
+  ["ships",(L,c,B)=>makes(B,c)/SHIPS,(p,L,c,B,x)=>st(p,"efuel","ammonia","electro","soec","split")?Math.max(0,x.own||0)/SHIPS:0],   // x.own: what the order lets the own works make more (minds.js, make): works without hydrogen bring nobody nearer
   ["life",(L,c,B)=>L.year>1990&&B.acc[c].homes>.05?LIFE/Math.max(LIFE,B.acc[c].air):0,()=>0],
   ["clean",(L,c,B)=>L.year>1900&&B.acc[c].co2<.02*B.acc[c].out?B.acc[c].out/2:0,()=>0]];
 // the landmarks that can be reached in this world: none for storing where the ground stays closed

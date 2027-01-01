@@ -39,6 +39,8 @@ export const nextOf=(v,t)=>{const p=G.plant;return PART[0]*hydro(K.electro,t)*Ma
 // the steady power that works need, GW for a GW (or for a tonne of carbon dioxide an hour), as in engine.js
 export const steady=(k,t)=>{const p=G.plant[KINDS[k]],n=KINDS[k];return n==="efuel"||n==="ammonia"?p.el:n==="dac"?1e-3*at(p.el,t):n==="capture"?1e-3*at(p.el,t):n==="char"?at(p.flh,t)/8760*at(p.el,t):n==="arc"?at(p.flh,t)/8760:n==="pyro"?at(p.flh,t)/8760*at(p.el,t):0};
 export const STEADY=["efuel","ammonia","dac","capture","char","arc","pyro"].map(n=>K[n]);
+// the part of the year that the works of a town run, and only that long they take their power: those for fertiliser and fuel as far as there is hydrogen (and carbon dioxide) for them, those at the chimneys as far as something goes up there
+export const runs=(R,k,a)=>{const w=R.run;if(!w)return 1;return k===K.ammonia?w[0][a]:k===K.efuel?w[1][a]:k===K.capture?w[2][a]:1};
 // ---------- a look ahead: what the country would make with these works. h2: TWh of hydrogen that is left for them; am, ef: GW of works; co2: million tonnes
 export function chain({h2,am,ef,co2}){const p=G.plant,a=Math.min(am*8.76,h2/p.ammonia.h2),left=Math.max(0,h2-a*p.ammonia.h2),f=Math.min(ef*8.76,left/p.efuel.h2,co2/p.efuel.co2);return{am:a,fu:f}}
-/* made by a program from /assets/js/game/four/chem.js, sha256 535cc1dca5770b70 */
+/* made by a program from /assets/js/game/four/chem.js, sha256 174a7e4b619cee94 */

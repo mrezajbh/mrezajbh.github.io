@@ -9,7 +9,7 @@
 // stands for "the same as in English". Texts that scripts render when a page opens are kept between <!--pre--> marks: a translated
 // page keeps the ones it has, because the build bakes them with the translated scripts. Only Node's own library is used.
 import fs from "node:fs"; import path from "node:path"; import {fileURLToPath} from "node:url";
-import {pieces, words, fill, same, danish, isolate, decode, quote, encode, counted} from "./split.mjs";
+import {pieces, words, fill, same, danish, isolate, hard, decode, quote, encode, counted} from "./split.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url)), SITE = "https://mrezajbh.dk/";
 export const LANGS = {da: {locale: "da_DK", dir: "", name: "Dansk"}, ar: {locale: "ar", dir: " dir=\"rtl\"", name: "العربية"}};
@@ -89,7 +89,7 @@ export function translate(src, name, o) {
   const get = (k, body) => { if (!letters(k) || same(k)) return num(k, body); const t = look(M, lang, k, name); if (t == null) { miss(k); return null; } return num(t, body); };
   const text = s => {
     const L = [...pieces(s).map(p => ({...p, body: 1})), ...words(s)].sort((x, y) => y.a - x.a);
-    for (const p of L) { const t = get(p.key, true); if (t == null) continue; const x = fill(t, p, !p.body); if (decode(x) !== decode(s.slice(p.a, p.b))) s = s.slice(0, p.a) + x + s.slice(p.b); }
+    for (const p of L) { const t = get(p.key, true); if (t == null) continue; const x = hard(s.slice(p.a, p.b), fill(t, p, !p.body)); if (decode(x) !== decode(s.slice(p.a, p.b))) s = s.slice(0, p.a) + x + s.slice(p.b); }
     return math(code(s));
   };
   // a formula or a reaction that a page sets as code (the lists "How it is calculated" and "Reactions" of a calculator) is a text for the reader:

@@ -1,0 +1,125 @@
+en: Your team led your company for most of this game, so it does not count among the games of players. Lead one yourself, and it can help the research.
+da: Dit team ledede dit selskab i det meste af dette spil, så det tæller ikke med blandt spillernes spil. Led selv et, så kan det hjælpe forskningen.
+ar: قاد طاقمك شركتك في معظم هذه اللعبة، ولذلك لا تُحتسب ضمن ألعاب اللاعبين. قُد واحدة بنفسك، فتستطيع أن تساعد البحث.
+
+in: four/given.js
+en: Calm rivals
+da: Rolige rivaler
+ar: منافسين هادئين
+
+in: four/given.js
+en: Steady rivals
+da: Solide rivaler
+ar: منافسين ثابتين
+
+in: four/given.js
+en: Strong rivals
+da: Stærke rivaler
+ar: منافسين أقوياء
+
+en: One game was given until {0}.
+da: Ét spil er givet til og med {0}.
+ar: أُعطيت لعبة واحدة حتى {0}.
+
+en: {0} games were given until {1}.
+da: {0} spil er givet til og med {1}.
+ar: أُعطيت {0#لعبة واحدة|لعبتان|# ألعاب|# لعبة} حتى {1}.
+
+en: One of them was played in another world and is not counted here.
+da: Et af dem blev spillet i en anden verden og tælles ikke med her.
+ar: لُعبت واحدة منها في عالم آخر ولا تُحسب هنا.
+
+en: {0} of them were played in other worlds and are not counted here.
+da: {0} af dem blev spillet i andre verdener og tælles ikke med her.
+ar: لُعبت {0} منها في عوالم أخرى ولا تُحسب هنا.
+
+in: four/given.js
+en: Games
+da: Spil
+ar: الألعاب
+
+in: four/given.js
+en: Against
+da: Mod
+ar: أمام
+
+en: Only differences that stand out from chance. Players choose their habits themselves, so this shows what goes with winning, not what causes it.
+da: Kun forskelle, der skiller sig ud fra tilfældet. Spillerne vælger selv deres vaner, så dette viser, hvad der følger med at vinde, ikke hvad der er årsag til det.
+ar: فقط الفروق التي تتميّز عن الصدفة. يختار اللاعبون عاداتهم بأنفسهم، ولذلك يبيّن هذا ما يرافق الفوز، لا ما يسبّبه.
+
+in: four/given.js
+en: All others
+da: Alle andre
+ar: كل الآخرين
+
+en: Those who came first
+da: De, der vandt
+ar: من جاؤوا في المركز الأول
+
+in: four/given.js
+en: Habit
+da: Vane
+ar: العادة
+
+en: What the winners among the players did differently
+da: Hvad vinderne blandt spillerne gjorde anderledes
+ar: ما فعله الفائزون من اللاعبين بشكل مختلف
+
+en: So far no habit of the winners stands out from chance.
+da: Indtil nu skiller ingen af vindernes vaner sig ud fra tilfældet.
+ar: حتى الآن لا تتميّز أي عادة للفائزين عن الصدفة.
+
+en: It explains {0}% of the differences in the lead, in {1} games that it had not seen.
+da: Den forklarer {0}% af forskellene i forspringet, i {1} spil, som den ikke havde set.
+ar: يفسّر {0}% من الفروق في التقدّم، في {1#لعبة واحدة|لعبتين|# ألعاب|# لعبة} لم يكن قد رآها.
+
+en: What a model learned from them
+da: Hvad en model lærte af dem
+ar: ما تعلّمه نموذج منها
+
+en: Much of this should win most
+da: Meget af dette bør vinde mest
+ar: الكثير من هذا ينبغي أن يفوز أكثر من غيره
+
+en: Little of this should win most
+da: Lidt af dette bør vinde mest
+ar: القليل من هذا ينبغي أن يفوز أكثر من غيره
+
+en: No game has been given yet.
+da: Der er endnu ikke givet noget spil.
+ar: لم تُعطَ أي لعبة بعد.
+
+en: At the end of a whole game every player can give it to the research. Only the choices are saved, without a name. Every night each new game is checked against the rules, and the sums are made anew.
+da: I slutningen af et helt spil kan enhver spiller give det til forskningen. Kun valgene gemmes, uden navn. Hver nat bliver hvert nyt spil kontrolleret mod reglerne, og alt regnes ud på ny.
+ar: في نهاية لعبة كاملة يستطيع كل لاعب أن يعطيها للبحث. تُحفظ الاختيارات فقط، من دون اسم. وفي كل ليلة تُفحص كل لعبة جديدة وفق القواعد، ويُعاد الحساب من جديد.
+
+en: The games of the players
+da: Spillernes spil
+ar: ألعاب اللاعبين
+
+in: four/given.js
+en: First place
+da: Første­plads
+ar: المركز الأول
+
+in: four/given.js
+en: Too warm
+da: For varmt
+ar: أدفأ من اللازم
+
+in: four/given.js
+en: Warming
+da: Opvarm­ning
+ar: الاحترار
+
+en: What is saved, and where
+da: Hvad der gemmes, og hvor
+ar: ما الذي يُحفظ، وأين
+
+en: Give your game to the research
+da: Giv dit spil til forskningen
+ar: أعطِ لعبتك للبحث
+
+en: At the end of a whole game one press gives it to the research. Only your choices are saved, without a name. When enough games have come together, a model learns from the players <1>which habits win and which keep Denmark cool</1>. More on <2>your game and your data</2>.
+da: I slutningen af et helt spil giver ét tryk det til forskningen. Kun dine valg gemmes, uden navn. Når der er samlet spil nok, lærer en model af spillerne, <1>hvilke vaner der vinder, og hvilke der holder Danmark køligt</1>. Mere om <2>dit spil og dine data</2>.
+ar: في نهاية لعبة كاملة تكفي ضغطة واحدة لتعطيها للبحث. تُحفظ اختياراتك فقط، من دون اسم. وحين تجتمع ألعاب كافية، يتعلّم نموذج من اللاعبين <1>أي العادات تفوز وأيها تُبقي الدنمارك باردة</1>. المزيد عن <2>لعبتك وبياناتك</2>.

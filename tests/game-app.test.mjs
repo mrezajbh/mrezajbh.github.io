@@ -49,7 +49,8 @@ test("game app: the list of each language holds the whole game, and every listed
     // own copy or shared file
     const has = f => f in list.files || "../" + f in list.files;
     for (const need of ["game.html", "game.webmanifest", "assets/js/game/ui.js", "assets/js/game/engine.js", "assets/js/game/install.js", "assets/js/game/world.js",
-      "assets/js/game/rivals-worker.js", "assets/css/game.css", "assets/css/live.css", "assets/data/game-worlds.json", "assets/models/denmark-2.bin", "assets/fonts/archivo-var.woff2"]) assert.ok(has(need), lang + ": " + need);
+      "assets/js/game/rivals-worker.js", "assets/css/game.css", "assets/css/live.css", "assets/data/game-worlds.json", "assets/models/denmark-2.bin", "assets/fonts/archivo-var.woff2",
+      "assets/js/game/four/main.js", "assets/js/game/four/team.js", "assets/js/game/four/trial.js", "assets/css/habits.css", "assets/data/main-game-habits.json"]) assert.ok(has(need), lang + ": " + need);
     if (home) assert.ok("assets/js/game/ui.js" in list.files && !("../assets/js/game/ui.js" in list.files), "the Danish and the Arabic game keep their own copy of a translated script");
     // each picture in two formats is named once per format, and a device keeps one of the two
     assert.ok(Object.keys(list.avif).length > 100, "the pictures of the game");

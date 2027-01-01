@@ -13,7 +13,7 @@ export const DOES={
   train:way("r",1),ecar:way("r",4,5),farm:way("f"),motor:way("w",2,3,4,5,6),cable:way("link"),
   station:st("coal","oilst","gasst","woodst","turbine"),wood:st("woodst"),gasst:st("gasst"),atom:st("nuclear"),wind:st("wind"),sea:st("sea"),sun:st("sun"),abroad:st("abroad"),
   oil:way("h",2),gas:way("h",3,7),pipes:way("h",5,6,7,8),straw:way("h",6),pump:way("h",4,8),walls:way("i"),
-  biogas:st("biogas"),fuel:st("efuel"),ammonia:st("ammonia"),catch:st("capture","dac")};
+  biogas:st("biogas"),fuel:st("efuel","electro","soec"),ammonia:st("ammonia","electro","soec"),catch:st("capture","dac")};      // works without hydrogen stand idle, so the electrolysers for them count too
 // what can be promised. m: orders that the crews finish; book: things that the library learns; f: years that go as promised
 export const WORD={...Object.fromEntries(Object.entries(DOES).map(([k,m])=>[k,{m}])),study:{book:1},low:{f:(L,c)=>L.co[c].price<0}};
 // what each letter can ask for: two fair promises (1 seal), and a bold one (2 seals). Of each list the first that the company of the player can do is asked of all four: kind, number, and how often computer companies kept it in trial games
@@ -79,15 +79,16 @@ export const did=(Z,c,p)=>now(Z,c,d=>d.m&&d.m(p)),learnt=(Z,c)=>now(Z,c,d=>d.boo
 export function judge(L,y){const Z=L.Z,z=Z.chest,o=[];if(!z.now.some(w=>w))return o;z.log[y]=z.now.slice();for(const c of CO){const w=z.now[c];if(w&&w.i>=0){if(!w.kept)Z.co[c].trust=Math.max(0,Z.co[c].trust-RULE.chest.trust);o.push([c,w])}z.now[c]=null}z.q=null;return o}
 // how many words a company has kept since a year, and how many it has given. The open word counts as soon as it is kept
 export const count=(Z,c,from=0)=>{const w=Z.chest.now[c],l=[...Object.entries(Z.chest.log).filter(([y])=>+y>=from).map(([,r])=>r[c]),w&&w.kept?w:null].filter(w=>w&&w.i>=0);return[l.filter(w=>w.kept).length,l.length]};
+const IDLE=.15;      // how much an order counts for that wish when the works would only stand and wait for hydrogen
 // a word that is still open, as a wish for the computer that plans (minds.js): key, how far it is, how much one order brings it nearer, its weight. It grows when the years run out
-export const open=(L,c)=>{const w=L.Z.chest.now[c];if(!w||w.i<0||w.kept||!WORD[w.k].m)return[];const m=WORD[w.k].m;return[["!"+w.k,w.done/w.n,p=>m(p)?1/w.n:0,RULE.chest.wish*KEEN[L.co[c].who]*w.p*(1+clamp((L.Z.y-2)/4,0,1))]]};
+export const open=(L,c)=>{const w=L.Z.chest.now[c];if(!w||w.i<0||w.kept||!WORD[w.k].m)return[];const m=WORD[w.k].m;return[["!"+w.k,w.done/w.n,(p,L1,c1,B,x)=>m(p)?(x&&x.waits?IDLE:1)/w.n:0,RULE.chest.wish*KEEN[L.co[c].who]*w.p*(1+clamp((L.Z.y-2)/4,0,1))]]};
 // does this order bring the open word of a company nearer?
 export const keeps=(Z,c,p)=>{const w=Z.chest.now[c];return!!w&&w.i>=0&&!w.kept&&!!WORD[w.k].m&&WORD[w.k].m(p)};
 // has this company promised low prices for these years?
 export const low=(L,c)=>{const w=L.Z.chest.now[c];return!!w&&w.i>=0&&w.k==="low"};
 // what a computer company promises: what its character likes, among the things that it can do and pay, that its crews have time for, and that others could keep. Whoever is behind in seals is bolder, and nobody likes to say what others have said before
 // how much their word counts for each of them when they plan
-export const KEEN={you:1.1,engineer:.8,treasurer:1,forester:1.2};
+export const KEEN={you:1.1,engineer:.7,treasurer:1,forester:1.2};
 export const LIKE={engineer:{station:1.3,cable:1.2,motor:1.3,study:1.3,school:1.1,atom:1.3,fuel:1.3,ammonia:1.2,catch:1.2,abroad:1.1,gasst:1.1,sea:1.1},
   treasurer:{people:1.2,train:1.3,oil:1.3,gas:1.3,gasst:1.2,low:1.2,cable:1.1,abroad:1.2,sun:1.1,ecar:1.2,build:1.1,office:1.2},forester:{forest:1.3,mills:1.2,wind:1.2,sea:1.2,sun:1.3,straw:1.3,pump:1.2,walls:1.2,farm:1.3,biogas:1.2,park:1.3,wood:1.2}};
 export function wish(L,c){

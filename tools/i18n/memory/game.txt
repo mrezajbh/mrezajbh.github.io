@@ -4167,9 +4167,9 @@ en: When you press “Save my game”, your choices are sent and nothing else: n
 da: Når du trykker på “Gem mit spil”, sendes dine valg og intet andet: intet navn, ingen adresse, ingen cookie. De gemmes i en database hos Google Firebase i Nederlandene. Google ser din enheds netværksadresse, som enhver webserver gør.
 ar: حين تضغط “احفظ لعبتي”، تُرسل اختياراتك ولا شيء غيرها: لا اسم، ولا عنوان، ولا ملف تعريف ارتباط. وهي تُحفظ في قاعدة بيانات لدى Google Firebase في هولندا. Google ترى عنوان الشبكة لجهازك، كما يفعل كل خادم ويب.
 
-en: The saved games are open data. A program reads them once a day, plays every game again as a check, and trains models on them. A saved game holds no name, so it cannot be found again and deleted.
-da: De gemte spil er åbne data. Et program læser dem én gang om dagen, spiller hvert spil igen som kontrol og træner modeller på dem. Et gemt spil indeholder intet navn, så det kan ikke findes igen og slettes.
-ar: الألعاب المحفوظة بيانات مفتوحة. برنامج يقرؤها مرة في اليوم، ويلعب كل لعبة من جديد كفحص، ويدرّب نماذج عليها. اللعبة المحفوظة لا تحمل اسمًا، ولذلك لا يمكن إيجادها من جديد وحذفها.
+en: The saved games are open data. A program reads them once a day, checks each of them and trains models on them. For the check it plays a classic game again and compares a game of the main game with the rules. A saved game holds no name, so it cannot be found again and deleted.
+da: De gemte spil er åbne data. Et program læser dem én gang om dagen, kontrollerer hvert af dem og træner modeller på dem. Som kontrol spiller det et klassisk spil igen og sammenligner et spil fra hovedspillet med reglerne. Et gemt spil indeholder intet navn, så det kan ikke findes igen og slettes.
+ar: الألعاب المحفوظة بيانات مفتوحة. برنامج يقرؤها مرة في اليوم، ويفحص كل لعبة منها ويدرّب نماذج عليها. وللفحص يلعب الألعاب الكلاسيكية من جديد ويقارن ألعاب اللعبة الرئيسية بالقواعد. اللعبة المحفوظة لا تحمل اسمًا، ولذلك لا يمكن إيجادها من جديد وحذفها.
 
 en: People, income and CO2
 da: Mennesker, indkomst og CO2

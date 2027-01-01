@@ -26,9 +26,9 @@ export const per=R=>{const x=R.gases,p=R.pop;return{co2:x.co2/p,ch4:x.ch4/p,n2o:
 // the year in which the warming reaches the limit when everything goes on as today; 0 when it does not until 2050
 export const pace=L=>{const r=L.now().n.deg-L.S.deg,y=L.t<20&&r>1e-5?L.year+10*(L.Z.lim-L.deg)/r:9999;return y<=2050?Math.max(Math.ceil(L.year),Math.ceil(y-1e-6)):0};
 export function createHud(X){
-  const top=document.createElement("header"),news=document.createElement("div"),crews=document.createElement("div");top.className="m4-top";news.className="m4-news";news.setAttribute("role","status");crews.className="m4-crews";crews.setAttribute("role","group");crews.setAttribute("aria-label","Your crews");
+  const top=document.createElement("header"),[news,said,crews]=["m4-news","m4-an","m4-crews"].map(c=>{const e=document.createElement("div");e.className=c;return e});top.className="m4-top";news.setAttribute("role","status");said.setAttribute("role","status");crews.setAttribute("role","group");crews.setAttribute("aria-label","Your crews");
   top.innerHTML=`<div class="m4-bar"><button type="button" class="m4-ib" data-do="menu" data-f="menu" aria-label="Menu">${ic("menu",22)}</button><div class="m4-yr"><b></b><i></i></div><div class="m4-ck" role="group" aria-label="Clock"></div><button type="button" class="m4-mo" data-do="books" data-f="books"></button></div><div class="m4-rw"><button type="button" class="m4-race" data-do="race" data-f="race"></button><button type="button" class="m4-th" data-do="warm" data-f="warm"></button></div>`;
-  X.app.append(top,news);const q=s=>top.querySelector(s);let was={},queue=[],showing=null,timer=0;
+  X.app.append(top,news,said);const q=s=>top.querySelector(s);let was={},queue=[],showing=null,timer=0,gone=0,since=0;
   const put=(s,h)=>{if(was[s]!==h){was[s]=h;q(s).innerHTML=h}};
   function draw(){
     const L=X.L;if(!L)return;const p=L.co[0],x=p.acc||L.now().acc[0],y=Math.floor(L.year+1e-6),gain=p.acc?p.acc.gain:x.gain,lim=L.Z.lim,d=L.deg;
@@ -50,13 +50,21 @@ export function createHud(X){
     const shape=h.replace(/--p:[\d.]+/g,"").replace(/(data-f="go-[^>]*)aria-label="[^"]*"/g,"$1");if(was.c!==shape){was.c=shape;const m=(call.match(/<button/g)||[]).length;if(m>(was.n||0))crews.scrollLeft=0;was.n=m;const f=crews.contains(document.activeElement)?document.activeElement.dataset.f:null;crews.innerHTML=h;if(f)crews.querySelector(`[data-f="${f}"]`)?.focus({preventScroll:true})}
     else{for(const x of L.Z.mom.open){const b=crews.querySelector(`[data-f="mo${x.k}"]`);if(b)b.style.setProperty("--p",Math.max(0,(x.till-now)/RULE.moment.years).toFixed(2))}const mc=X.shop&&X.shop.open(),mb=mc&&crews.querySelector('[data-f="mach"]');if(mb)mb.style.setProperty("--p",X.shop.left(mc).toFixed(2));for(const[k,v,n,y]of L.Z.game?GM.far(L):[]){const b=crews.querySelector(`[data-f="go-${k}"]`);if(b)b.style.setProperty("--p",y?1:Math.max(0,Math.min(.98,v/n)).toFixed(2))}p.crews.forEach(w=>{const b=w.state!=="idle"&&crews.querySelector(`[data-f="cr${w.id}"]`);if(b)b.style.setProperty("--p",Math.min(1,Math.max(0,(now-w.t0)/Math.max(1e-6,w.t1-w.t0))).toFixed(2))})}
   }
-  // short news below the bar, one after the other. o: {who: a company, a: a town to fly to, big: stays longer}
+  // short news below the bar, one after the other. o: {who: a company, a: a town to fly to, big: stays longer, stay: until the next one comes, soon: comes before the others, because it runs out}
+  const box=(html,o,tap)=>{const c=o.who;return`<button type="button" class="m4-ns${c!==undefined?` c${c}`:""}" data-do="${o.act?o.act[0]:tap}"${o.act?` data-v="${o.act[1]}"`:o.a>=0?` data-v="${o.a}"`:""} data-f="${tap}">${o.pic||(c>0?face(WHO[c],o.mood||"calm"):c===0?face("you",o.mood||"glad"):"")}<span>${html}</span></button>`},read=html=>Math.min(8000,Math.max(2600,1300+52*html.replace(/<[^>]*>/g,"").length));
+  // a message stands as long as it takes to read it, and longer while no other one waits
   function tell(html,o={}){
-    if(queue.length>3)queue=queue.filter(x=>x.o.big);queue.push({html,o});if(!showing)next();
+    if(o.undo||o.now)return answer(html,o);
+    if(queue.length>3)queue=queue.filter(x=>x.o.big||x.o.soon);const at=o.soon?queue.findIndex(x=>!x.o.soon):-1;queue.splice(at<0?queue.length:at,0,{html,o});if(!showing||showing.o.stay)next();else if(queue.length===1){clearTimeout(timer);timer=setTimeout(next,Math.max(0,read(showing.html)-(performance.now()-since)))}
   }
   function next(){
-    clearTimeout(timer);showing=queue.shift();if(!showing){news.classList.remove("on");timer=setTimeout(()=>{if(!showing)news.innerHTML=""},300);return}const{html,o}=showing,c=o.who;
-    news.innerHTML=`<button type="button" class="m4-ns${c!==undefined?` c${c}`:""}" data-do="${o.act?o.act[0]:"news"}"${o.act?` data-v="${o.act[1]}"`:o.a>=0?` data-v="${o.a}"`:""} data-f="news">${o.pic||(c>0?face(WHO[c],o.mood||"calm"):c===0?face("you",o.mood||"glad"):"")}<span>${html}</span></button>${o.undo?`<button type="button" class="m4-un" data-do="drop" data-v="${o.undo}" data-f="undo">Undo</button>`:""}`;news.classList.add("on");timer=setTimeout(next,(o.big?6200:3600)+Math.min(2600,html.length*14));
+    clearTimeout(timer);showing=queue.shift();since=performance.now();if(!showing){news.classList.remove("on");timer=setTimeout(()=>{if(!showing)news.innerHTML=""},300);return}const{html,o}=showing;
+    news.innerHTML=box(html,o,"news");news.classList.add("on");if(!o.stay||queue.length)timer=setTimeout(next,read(html)+(queue.length?0:o.big?2600:1000));
   }
-  return{top,news,crews,draw,tell,next,hush(){queue=[];showing=null;clearTimeout(timer);news.classList.remove("on");news.innerHTML=""},fresh(){was={}},get height(){return top.getBoundingClientRect().bottom}};
+  // what answers the player's own action has its place above the crews and does not wait behind the news (now): an order comes with the button that takes it back (undo), and ends what the first steps were asking for
+  function answer(html,o){
+    clearTimeout(gone);if(o.undo&&showing&&showing.o.stay)next();said.innerHTML=box(html,o,"heard")+(o.undo?`<button type="button" class="m4-un" data-do="drop" data-v="${o.undo}" data-f="undo">Undo</button>`:"");said.classList.add("on");gone=setTimeout(quiet,read(html)+(o.big?2600:1000));
+  }
+  function quiet(){clearTimeout(gone);said.classList.remove("on");gone=setTimeout(()=>{said.innerHTML=""},300)}
+  return{top,news,said,crews,draw,tell,next,quiet,hush(){queue=[];showing=null;clearTimeout(timer);news.classList.remove("on");news.innerHTML="";quiet()},fresh(){was={}},get height(){return top.getBoundingClientRect().bottom}};
 }

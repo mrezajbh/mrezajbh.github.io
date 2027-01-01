@@ -40,7 +40,7 @@ export function lines(X,p,a){
 export function createShelf(X){
   const el=document.createElement("section"),bub=document.createElement("div"),ghost=document.createElement("div"),{app,stage,small,calm}=X;
   el.className="m4-dock";el.setAttribute("aria-label","Pieces");bub.className="m4-bub";bub.hidden=true;bub.setAttribute("role","group");bub.setAttribute("aria-label","The piece");ghost.className="m4-gh";ghost.setAttribute("aria-hidden","true");
-  el.innerHTML='<div class="m4-here" hidden></div><div class="m4-tabs" role="tablist" aria-label="Kinds of pieces"></div><div class="m4-cards" role="tabpanel" id="m4-cards"></div><div class="m4-tm"><span>Your team leads your company.</span><button type="button" class="m4-b" data-do="lead" data-f="lead">Lead it yourself</button></div><div class="m4-fin"><button type="button" class="m4-b" data-do="end">The result</button><button type="button" class="m4-b alt" data-do="again">Play again</button></div>';app.append(el,bub,ghost);
+  el.innerHTML='<div class="m4-here" hidden></div><div class="m4-tabs" role="tablist" aria-label="Kinds of pieces"></div><div class="m4-cards" role="tabpanel" id="m4-cards"></div><div class="m4-tm"><span>Your team leads your company.</span><button type="button" class="m4-b" data-do="lead" data-f="lead">Lead it yourself</button><button type="button" class="m4-b alt" data-do="habits" data-f="hb">Habits</button></div><div class="m4-fin"><button type="button" class="m4-b" data-do="end">The result</button><button type="button" class="m4-b alt" data-do="again">Play again</button></div>';app.append(el,bub,ghost);
   const here=el.querySelector(".m4-here"),tabs=el.querySelector(".m4-tabs"),strip=el.querySelector(".m4-cards");let tab="ideas",open=true,armed=null,at=-1,shown="",d=null,held=false,I=[];
   // ---------- what lies on a shelf now: pieces that the company knows, and those that everybody will know next
   function pieces(t){
@@ -89,7 +89,7 @@ export function createShelf(X){
     const act=hand?"":lock?L.choices(0).includes(p.lock)?`<span class="r"><button type="button" class="m4-b" data-do="learn" data-v="${p.lock}" data-f="go">Learn it now</button></span>`:"":ok?`<span class="r"><button type="button" class="m4-b" data-do="send" data-f="go">${wait?"Put it in the queue":m.m.ok?"Send a crew":"Order it, and save up"}</button><span class="am">${how}</span></span>`:`<span class="r"><em>${where(p).length?"Tap a bright town":"No town can have it now"}</em></span>`;
     const h=body+act;if(bub.dataset.h!==h){bub.dataset.h=h;const f=bub.contains(document.activeElement)?document.activeElement.dataset.f:null;bub.innerHTML=h;if(f)bub.querySelector(`[data-f="${f}"]`)?.focus({preventScroll:true})}bub.className="m4-bub"+(hand?" hand":"");bub.hidden=false;app.classList.add("m4-w");if(!hand)X.pads();
   }
-  function arm(p,a=-1){sound.play("pick");if(same(armed,p)&&a===at){disarm();return}armed=p;at=a>=0?a:townOf(p)>=0?townOf(p):X.sel;app.classList.add("arm");paint();bubble(p,at,false);stage.hover(at);draw(true);if(at>=0&&stage.mark)stage.mark(at)}
+  function arm(p,a=-1){sound.play("pick");if(same(armed,p)&&a===at){disarm();return}X.hud.quiet();armed=p;at=a>=0?a:townOf(p)>=0?townOf(p):X.sel;app.classList.add("arm");paint();bubble(p,at,false);stage.hover(at);draw(true);if(at>=0&&stage.mark)stage.mark(at)}
   function disarm(){if(!armed&&bub.hidden)return;const f=X.keys&&bub.contains(document.activeElement),p=armed;armed=null;at=-1;app.classList.remove("arm");stage.paint(null);stage.hover(-1);if(held){stage.letGo(-1);held=false}bubble(null);stage.mark&&stage.mark(X.sel);draw(true);X.pads();if(f)first(p)}
   // with the keyboard the focus goes on to the first piece of the shelf, never back to the top of the page
   // the keyboard goes back to the card of the piece that was in the hand, or to the first one
@@ -97,7 +97,7 @@ export function createShelf(X){
   const paint=()=>stage.paint(armed&&armed.lock===undefined&&townOf(armed)<0?V.levels(X.L,armed):null);
   // the order itself
   function send(p,a){
-    const L=X.L,m=L.may(0,p,a);if(!(m.ok||m.why==="money")){sound.play("no");X.hud.tell(m.why==="know"?Y.know(m.i):Y.WHY[m.why]);return false}
+    const L=X.L,m=L.may(0,p,a);if(!(m.ok||m.why==="money")){sound.play("no");X.hud.tell(m.why==="know"?Y.know(m.i):Y.WHY[m.why],{now:1});return false}
     const o=L.order(0,[{p:p.k==="link"?{k:"link",i:p.i}:{k:p.k,v:p.v},a}]);if(!o)return false;sound.play("go");V.stale();const j=o.jobs[0],w=L.co[0].crews.find(w=>w.job===j);X.done(p,a,o,w);return true;
   }
   // a tap on the map or on a name while a piece is in the hand
@@ -122,6 +122,6 @@ export function createShelf(X){
     piece(v){if(performance.now()-click<250)return;const p=parse(v);if(p)arm(p)},
     idea(v){if(performance.now()-click<250)return;const o=I[+v];if(o)arm(o.p,o.a)},
     unarm(){disarm()},send(){const p=armed,a=at;if(!p)return;if(send(p,a))disarm()},
-    learn(v){const L=X.L,i=+v;if(L.co[0].lib.i===i)return;L.study(0,i);sound.play("learn");if(armed)disarm();X.hud.tell(`Your library learns this now: ${Y.techOf(i)}. <u>How it works</u>`,{act:["how",techOf(i)],big:1});draw(true)}};
+    learn(v){const L=X.L,i=+v;if(L.co[0].lib.i===i)return;L.study(0,i);sound.play("learn");if(armed)disarm();X.hud.tell(`Your library learns this now: ${Y.techOf(i)}. <u>How it works</u>`,{act:["how",techOf(i)],big:1,now:1});draw(true)}};
   return{el,bub,DO,draw,arm,disarm,first,tap,hover,send,show(t){tab=t;open=true;draw(true)},get armed(){return armed},get busy(){return!!armed||!!(d&&d.on)},get tab(){return tab},get open(){return open},refresh(){if(armed){paint();bubble(armed,at,false)}},get ideas(){return I}};
 }

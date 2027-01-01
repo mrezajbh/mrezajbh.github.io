@@ -1,37 +1,37 @@
 {
  "about": "Test games of the main game, written by tools/game/four-balance.mjs. A row of a game: the character that won (nobody when it became too warm), the year in which it became too warm (0: never), the points of the four companies.",
- "version": 6,
- "key": "aefa9eb5e8d7",
+ "version": 7,
+ "key": "aef87fbb49c4",
  "node": "v22.23.5",
  "four": {
   "games": 600,
   "wins": {
-   "you": 0.1967,
-   "engineer": 0.2733,
-   "treasurer": 0.25,
-   "forester": 0.2117
+   "you": 0.1983,
+   "engineer": 0.265,
+   "treasurer": 0.2367,
+   "forester": 0.2367
   },
-  "lost": 0.0683,
-  "broke": 0.35,
-  "deg": [2.54, 2.7, 2.8]
+  "lost": 0.0633,
+  "broke": 0.27,
+  "deg": [2.52, 2.67, 2.75]
  },
  "careful": [
   {
    "level": 0,
    "games": 100,
-   "wins": 0.89,
+   "wins": 0.93,
    "lost": 0
   },
   {
    "level": 1,
    "games": 100,
    "wins": 0.65,
-   "lost": 0.01
+   "lost": 0.04
   },
   {
    "level": 2,
    "games": 100,
-   "wins": 0.16,
+   "wins": 0.11,
    "lost": 0.03
   }
  ],
@@ -40,37 +40,37 @@
    "level": 0,
    "games": 100,
    "wins": 0,
-   "lost": 0.04
+   "lost": 0.05
   },
   {
    "level": 1,
    "games": 100,
    "wins": 0,
-   "lost": 0.18
+   "lost": 0.29
   },
   {
    "level": 2,
    "games": 100,
    "wins": 0,
-   "lost": 0.11
+   "lost": 0.09
   }
  ],
  "first": {
   "four": [
-   ["you", 0, 42, 20, 35, 18],
-   ["you", 0, 44, 21, 33, 16],
-   ["treasurer", 0, 24, 32, 33, 28],
-   ["engineer", 0, 25, 37, 30, 27],
-   ["forester", 0, 33, 35, 25, 36],
-   ["you", 0, 37, 24, 31, 25],
-   ["treasurer", 0, 36, 26, 39, 20],
-   ["engineer", 0, 20, 33, 31, 32]
+   ["treasurer", 0, 17, 34, 34, 28],
+   ["", 2050, 32, 22, 34, 27],
+   ["engineer", 0, 27, 41, 18, 22],
+   ["treasurer", 0, 15, 25, 35, 33],
+   ["engineer", 0, 30, 32, 29, 25],
+   ["forester", 0, 30, 27, 29, 35],
+   ["treasurer", 0, 19, 30, 39, 22],
+   ["treasurer", 0, 30, 27, 33, 23]
   ],
   "careful": [
-   ["engineer", 0, 36, 40, 25, 18],
-   ["you", 0, 31, 30, 29, 27],
-   ["you", 0, 36, 25, 29, 22],
-   ["engineer", 0, 35, 40, 19, 21]
+   ["engineer", 0, 33, 39, 17, 29],
+   ["you", 0, 46, 16, 29, 23],
+   ["you", 0, 36, 23, 26, 26],
+   ["forester", 0, 32, 27, 19, 42]
   ]
  }
 }

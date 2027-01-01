@@ -3818,7 +3818,7 @@ en: Saltpetre from the air, with a disc of lightning! Can you tune the furnace?
 da: Salpeter fra luften, med en skive af lyn! Kan du indstille ovnen?
 ar: ملح البارود من الهواء، بقرص من البرق! هل تستطيع ضبط الفرن؟
 
-en: Fertilizer from the air! Find the best temperatures for the reactor.
+en: Fertiliser from the air! Find the best temperatures for the reactor.
 da: Gødning fra luften! Find de bedste temperaturer til reaktoren.
 ar: سماد من الهواء! جِد أفضل درجات الحرارة للمفاعل.
 

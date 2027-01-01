@@ -17,6 +17,9 @@ export const quote = s => encode(s).replace(/"/g, "&quot;");
 const bare = s => decode(s).replace(VALUE, "");
 const line = s => s.replace(/[\s\u00a0]+/g, " ");
 
+/** A number and its unit stay on one line: where the English page has a hard space between them, the translation gets one before the same unit. */
+export const hard = (en, to) => { for (const u of new Set([...decode(en).matchAll(/\d\u00a0([^\s<\u00a0]+)/g)].map(m => m[1].replace(/[.,;:)\]]+$/, "")))) if (u) to = to.replace(new RegExp(`(\\d) (?=${u.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?![\\p{L}\\d]))`, "gu"), "$1\u00a0"); return to; };
+
 /* ---------- what needs no translator: numbers with units, formulas, addresses, signs ---------- */
 const UNIT = "k?Wh?|[MGT]Wh?|Wh|kVA?|V|m?A|A|K|°C|bar|[kM]?Pa|mbar|atm|k?mol|mmol|k?J|MJ|GJ|TJ|PJ|EJ|k?m|cm|mm|µm|nm|[mµn]?s|min|h|[kMG]?Hz|k?g|mg|t|Mt|kt|Gt|L|mL|ha|ppm|ppb|EUR|USD|DKK|€|\\$|%|pp|rpm|eV|meV|Td|sccm|slm|g?CO2e?|CO2|CO|H2O?|O2|N2|NH3|CH4|CH3OH|NOx|NO|O3|LHV|HHV|kB|MB|GB|px|MW_?[eH]?|cal|kcal|m2|m3|cm2|cm3|Nm3|Nm|N";
 const SAME = new RegExp(`^(?:${UNIT}|e|x|y|z|n|i|j|k|p|q|r|T|P|R|S|U|I|F|E|ΔT|ΔH|ΔG|η|α|β|γ|σ|π|Δ)$`, "u");

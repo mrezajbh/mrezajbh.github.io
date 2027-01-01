@@ -29,7 +29,7 @@ export const GOALS={
   war:{n:2,v:(L,c,B)=>led(L,c,a=>bare(B.n,a)),g:(p,L,c,B)=>p.k==="h"&&HOT.includes(p.v)&&!HOT.includes(B.n.h[p.a])||p.k==="w"&&DRY.includes(p.v)&&!DRY.includes(B.n.w[p.a])?.5:0},
   half:{n:.5,v:(L,c,B)=>windy(B,c),g:(p,L,c,B,x)=>st(p,"wind","sea")?x.gw*E.gives(p.v,p.a,L.t)/Math.max(1,B.acc[c].out):0},
   walls:{n:4,v:(L,c,B)=>led(L,c,a=>B.n.i[a]>=2),g:(p,L,c,B)=>p.k==="i"&&B.n.i[p.a]<2?(p.v>=2?1:.5):0},
-  ships:{n:3,v:(L,c,B)=>C.makes(B,c),g:(p,L,c,B,x)=>st(p,"efuel","ammonia")?x.gw*8.76*.5:st(p,"electro","soec","split")?x.gw*2:0},
+  ships:{n:3,v:(L,c,B)=>C.makes(B,c),g:(p,L,c,B,x)=>st(p,"efuel","ammonia","electro","soec","split")?Math.max(0,x.own||0):0},
   clean:{n:1,v:(L,c,B)=>B.acc[c].homes>.05?AIR/Math.max(.01,B.acc[c].air):0,g:(p,L,c,B,x)=>p.k==="h"&&(p.v===4||p.v===8)&&B.n.h[p.a]!==4&&B.n.h[p.a]!==8||p.k==="w"&&DRY.includes(p.v)&&!DRY.includes(B.n.w[p.a])||p.k==="r"&&p.v>=4&&B.n.r[p.a]<4||p.k==="i"&&B.n.i[p.a]<3||st(p,"wind","sea","sun")&&B.acc[c].out<1.2*B.acc[c].need*8.76*.6?.12:0}};
 export const goals=Z=>Z.game?SHORT[Z.game.i]:[];
 // how far the two goals are: [key, value, what it takes, the year in which it was reached or 0]

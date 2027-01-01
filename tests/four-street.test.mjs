@@ -42,7 +42,7 @@ test("asked on the last days of a year, the look ahead is what the homes then do
 
 test("the list names one order of a kind, each can be given, each brings homes, and no year lies after the end of the game", () => {
   let n = 0, turns = 0; for (const {g, y} of games()) { const L = open(g); for (const a of ALL) { const w = V.wins(L, a); assert.ok(w.till <= 2050 && w.till - L.year <= V.YEARS, `${y}: ${w.till}`); assert.ok(!w.turn || w.turn > L.year - 1 && w.turn <= w.till); assert.ok(!w.turn || w.who >= 0);
-      assert.equal(new Set(w.L.map(o => o.p.k)).size, w.L.length); assert.ok(w.L.every((o, i) => !i || w.L[i - 1].to >= o.to - 1e-9));
+      assert.equal(new Set(w.L.map(o => o.p.k)).size, w.L.length); if (w.L.some(o => o.p.k === "n")) assert.ok(!L.co[0].orders.some(o => o.jobs.some(j => j.p.k === "n" && j.a === a && ["watermill", "windmill", "coal", "oilst", "gasst"].includes(E.KINDS[j.p.v]))), "a station is being built there already: " + a); assert.ok(w.L.every((o, i) => !i || w.L[i - 1].to >= o.to - 1e-9));
       for (const o of w.L) { n++; if (o.year) turns++; assert.ok(o.to >= w.stay + .01 - 1e-9 && o.to <= 1); assert.ok(!o.year || o.year <= w.till); assert.ok(!(o.year && o.keep)); if (o.p.k === "price") { assert.equal(V.keyOf(o.p), "price"); assert.ok(o.m.each > 0); continue; } const m = L.may(0, o.p, a); assert.ok(m.ok || m.why === "money", V.keyOf(o.p) + " " + m.why); assert.deepEqual(V.pieceOf(V.keyOf(o.p)), o.p); } } }
   assert.ok(n > 60 && turns > 3, n + " orders, " + turns + " of them win a town");
   const L = createFour({...PARTS, seed: 3, level: 1, homes: [8, 11, 4, 0], game: 1, word: wish, minds: (api, c) => mind(api, c)}); while (L.early) L.tick(5); const end = L.Z.game.till; late(L, end - 6); for (const a of ALL) { const w = V.wins(L, a); assert.ok(w.till <= end, `a short game until ${end}: ${w.till}`); }
@@ -98,7 +98,7 @@ test("the models of a kind are shared out among the companies by what each has t
 test("the streets arrive when somebody goes there, the page knows the way, and the words of the map's places are those of the shelf", () => {
   const main = read("assets/js/game/four/main.js"), st = read("assets/js/game/four/street.js"), css = read("assets/css/four.css"), html = read("game-play.html"); assert.ok(main.includes('import("./street.js")') && !/^import .*street\.js/m.test(main)); assert.ok(!html.includes("four/street.js"), "not among the files that the page loads first"); assert.ok(read("game-files.json").includes("assets/js/game/four/street.js"), "but the installed game has it");
   for (const k of new Set([...st.matchAll(/data-sr="(\w+)"/g)].map(m => m[1]))) assert.ok(new RegExp(`k==="${k}"`).test(st), "the button " + k); assert.ok(/data-do="street"/.test(read("assets/js/game/four/shelf.js")) && /data-do="street"/.test(read("assets/js/game/four/sheets.js")) && /street\(v\)\{X\.street/.test(main));
-  assert.ok(css.includes(".m4.down :is(.m4-top,.m4-news,.m4-dock")); assert.ok(read("assets/js/game/world.js").length > 1e5); for (const f of ["da/", "ar/"]) assert.ok(/site-visit\.js/.test(read(f + "assets/js/game/four/street.js")), f);
+  assert.ok(css.includes(".m4.down :is(.m4-top,.m4-news,.m4-an,.m4-dock")); assert.ok(read("assets/js/game/world.js").length > 1e5); for (const f of ["da/", "ar/"]) assert.ok(/site-visit\.js/.test(read(f + "assets/js/game/four/street.js")), f);
 });
 
 test("nothing drives or walks through the visitor in the street", () => {

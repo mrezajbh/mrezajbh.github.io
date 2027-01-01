@@ -273,8 +273,8 @@ export function step(S,P,bad){
   for(let a=0;a<A;a++){base[a]/=1-g.grid.lost;warm[a]/=1-g.grid.lost} // lost in the grid
   // Rule: the plasma plants that split methane run on the biogas of the country and take it before anybody burns it; without enough of it they stand still for a part of the year (fed)
   let bioM=0,pyroM=0;for(let a=0;a<A;a++){bioM+=C[K.biogas*A+a]*8.76;pyroM+=C[K.pyro*A+a]*pl.pyro.flh/1000}const fed=pyroM>0?Math.min(1,bioM/pyroM):0;
-  // plants that need steady power
-  for(let a=0;a<A;a++)flat[a]=C[K.efuel*A+a]*pl.efuel.el+C[K.ammonia*A+a]*pl.ammonia.el+C[K.dac*A+a]*8.76e-3*pl.dac.el[t]/8.76+C[K.capture*A+a]*1e-3*pl.capture.el[t]+C[K.char*A+a]*pl.char.flh/8760*pl.char.el+C[K.arc*A+a]*pl.arc.flh/8760+C[K.pyro*A+a]*pl.pyro.flh/8760*pl.pyro.el*fed;
+  // plants that need steady power. Rule of the older games: works for ammonia, fuel and the carbon dioxide of chimneys take it all year. In the main game (P.works) they take it only as far as they run (settle, below)
+  for(let a=0;a<A;a++)flat[a]=(P.works?0:C[K.efuel*A+a]*pl.efuel.el+C[K.ammonia*A+a]*pl.ammonia.el)+C[K.dac*A+a]*8.76e-3*pl.dac.el[t]/8.76+(P.works?0:C[K.capture*A+a]*1e-3*pl.capture.el[t])+C[K.char*A+a]*pl.char.flh/8760*pl.char.el+C[K.arc*A+a]*pl.arc.flh/8760+C[K.pyro*A+a]*pl.pyro.flh/8760*pl.pyro.el*fed;
   // steady heat for the town networks: reactors, solar heat with a pit store, earth heat. A reactor that gives heat makes less power, earth heat needs power for its pumps.
   const steady=z();dhp.fill(1);
   for(let a=0;a<A;a++){
@@ -294,6 +294,16 @@ export function step(S,P,bad){
   // Wood stations share the wood that is left: when it does not reach, they run with a part of their power and the other stations take over. More power burns more wood, but less and less
   // (the load is not always there), so Newton's steps never pass the limit, nor does the part that would be right if they ran at every hour.
   let most=1,every=0;for(let a=0;a<A;a++)if(C[K.woodst*A+a])every+=C[K.woodst*A+a]*8.76/eff(K.woodst,a);
+  // P.works: how much hydrogen and carbon dioxide there is depends on the power that the works themselves take. So the year is reckoned without them first, then with the power for what they made, until that hardly changes (two or three times).
+  // R.run: the part of the year that the works of a town run: ammonia, fuel, capture
+  const went=P.works?R.run=[z(),z(),z()]:null,work=z();let fix=went?0:9,cem=0;if(went)for(let a=0;a<A;a++)cem+=at(GAS.cem,mid[a])*people[a];
+  const settle=()=>{
+    let co2=bio*pl.biogas.co2,d=0,sum=0;for(let a=0;a<A;a++){const m=C[K.capture*A+a]*8.76e-3,c=m?Math.min(m,pl.capture.rate[t]*(stack[a]+(a?0:cem))):0;went[2][a]=m?c/m:0;co2+=c+C[K.dac*A+a]*8.76e-3}
+    const lim=fuelF>1e-12?Math.min(1,co2/pl.efuel.co2/fuelF):0;
+    for(const x of list){let am=0,ef=0;for(const a of x.L){am+=C[K.ammonia*A+a];ef+=C[K.efuel*A+a]}
+      for(const a of x.L){went[0][a]=am?x.am/am/8.76:0;went[1][a]=ef?x.fu*lim/ef/8.76:0;const w=C[K.ammonia*A+a]*pl.ammonia.el*went[0][a]+C[K.efuel*A+a]*pl.efuel.el*went[1][a]+C[K.capture*A+a]*1e-3*pl.capture.el[t]*went[2][a];d+=Math.abs(w-work[a]);sum+=w;flat[a]+=w-work[a];work[a]=w}}
+    return d>.02*sum&&d>1e-4;
+  };
   for(let turn=0;;turn++){let slope=0;
   arcN=pyroG=coT=coF=h2P=0;covE=z();impE=z();wooE=z();stack=z();woodC=z();gasC=z();nh3=el=cav=vom=fuelF=trade=bought=netin=0;power={water:0,nuclear:0,wind:0,sea:0,sun:0,wood:0,h2:0,gas:0,oil:0,coal:0,imp:0,exp:0,cur:0,miss:0};list=[];R.grid=[];[coal,oil,gas,wood,dist]=was;dhp.set(dhp0);
   for(const key in grids){
@@ -366,6 +376,7 @@ export function step(S,P,bad){
     dist+=(D-q.flat*8.76)*g.grid.dist*(10/g.grid.life+10*g.grid.om);
     R.grid.push({L:L.slice(),need:D,miss:B.u,peak:B.um,cur:B.cur,h2:B.made,ez:B.ez,co,cap:green+q.wood+q.gas+q.oil+q.coal+q.h2+N1+q.ab,imp:B.im,exp:B.ex});
   }
+  if(fix<4&&settle()){fix++;turn--;continue}
   const burnt=wood-was[3];if(turn>5||burnt<=1e-9)break;let other=was[3];for(let a=0;a<A;a++)if(ways[a*4+1])other+=ways[a*4+1]*dhp[a]/dv.nstraw.eff;
   const left=Math.max(0,wAll-other);
   if(burnt>left*1.004){most=Math.min(most,woodK*left/burnt);woodK=Math.min(most,Math.max(left/every,slope>1e-12?woodK-(burnt-left)/slope:0)*(turn?.99:1))}

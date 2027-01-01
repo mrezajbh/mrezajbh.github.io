@@ -1,0 +1,82 @@
+/* made from /assets/css/habits.css by a program: mirrored for Arabic */
+/* The habits of a company in the main game: five columns for the five groups of the experiment (assets/js/game/four/team.js and game-lessons.html), and the window in which a player says how the team thinks. */
+.hb-f{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 22px;margin:10px 0 10px}
+.hb-f figure{margin:0;display:flex;flex-direction:column;justify-content:space-between;min-width:0}
+.hb-f figcaption{display:grid;gap:1px;margin:0 0 6px;font:inherit}
+.hb-f figcaption b{font-weight:660;line-height:1.25}
+.hb-f figcaption small{font-size:12.5px;line-height:1.3;color:var(--ink2)}
+.hb-c{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px;align-items:end;font-variant-numeric:tabular-nums}
+.hb-c span{display:flex;flex-direction:column;align-items:center;justify-content:flex-end}
+.hb-c b{font-size:12.5px;font-weight:620;line-height:1.3}
+.hb-c i{display:block;width:100%;max-width:30px;height:calc(var(--h)*.95px);min-height:2px;border-radius:4px 4px 0 0;background:var(--hb,#8ba3ad)}
+.hb-c em{width:100%;padding-top:3px;border-top:1.5px solid var(--line2,var(--line));font-style:normal;font-size:12px;line-height:1.35;text-align:center;color:var(--ink2)}
+.hb-c .me i{background:var(--acc)}.hb-c .me em{font-weight:680;color:var(--ink)}
+/* what each habit does: a line for each, two small scales with zero in the middle */
+.hb-d{display:grid;gap:0;margin:clamp(16px,2vw,24px) 0 8px;font-size:15px;font-variant-numeric:tabular-nums}
+.hb-d .r,.hb-d .hd{display:grid;grid-template-columns:minmax(150px,1.15fr) minmax(0,2fr) 44px minmax(0,2fr) 60px;gap:0 14px;align-items:center;min-height:34px;border-top:1px solid var(--line)}
+.hb-d .hd{border:0;min-height:0;padding-bottom:6px;color:var(--mute);font-size:13.5px;line-height:1.3}.hb-d .hd b{font-weight:640;color:var(--ink2);grid-column:span 2}
+.hb-d .r>b{font-weight:520}
+.hb-d em{font-style:normal;text-align:left;color:var(--ink2)}
+.hb-d .p{position:relative;height:34px;background:linear-gradient(var(--line2),var(--line2)) 50% 0/1.5px 100% no-repeat}
+.hb-d .p>*{position:absolute;top:50%}
+.hb-d u{height:2px;margin-top:-1px;border-radius:1px;background:var(--mute)}
+.hb-d i,.hb-d s{width:11px;height:11px;margin:-5.5px 0 0 -5.5px;border-radius:50%;box-sizing:border-box;background:var(--hb,#4f7f95);box-shadow:0 0 0 2px var(--bsurf)}
+.hb-d i.z{background:var(--dim)}
+.hb-d s{width:9px;height:9px;margin:-4.5px 0 0 -4.5px;background:var(--bsurf);border:2px solid var(--hb,#4f7f95)}
+.hb-k{display:flex;flex-wrap:wrap;gap:6px 20px;margin:0 0 6px;padding:0;list-style:none;font-size:13.5px;color:var(--mute)}.hb-k li{display:flex;align-items:center;gap:7px}.hb-k :is(i,s,u){flex:none}.hb-k :is(i,s){width:11px;height:11px;border-radius:50%;box-sizing:border-box;background:var(--hb,#4f7f95)}.hb-k s{background:none;border:2px solid var(--hb,#4f7f95)}.hb-k u{width:22px;height:2px;background:var(--mute)}
+.gl-main .hb-f{grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 34px;margin-top:18px}
+@media(max-width:759px){.gl-main .hb-f{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 20px}
+ .hb-d .r{grid-template-columns:minmax(0,1fr) 34px minmax(0,1fr) 46px;gap:0 8px;padding:8px 0 4px}.hb-d .r>b{grid-column:1/-1}.hb-d .hd{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 8px}.hb-d .hd>span{display:none}.hb-d .hd b{grid-column:auto}.hb-d .p{height:26px}}
+.gl-main{--hb:var(--s1)}.gl-main .hb-c{--hb:var(--g2);--acc:var(--s1)}.gl-main h3{font-size:19px;line-height:1.25;margin:clamp(34px,4vw,50px) 0 10px}.gl-main h3+.hb-f{margin-top:14px}
+.gl-main .gl-k{margin:clamp(20px,2.4vw,30px) 0 0}
+/* winning against warming: a dot for each set of habits */
+.hb-2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 clamp(32px,5vw,84px);margin-top:clamp(34px,4vw,50px)}.gl-main .hb-2 h3{margin-top:0}
+.hb-xy{margin:4px 0 0;font-size:13.5px;line-height:1.35;color:var(--mute);font-variant-numeric:tabular-nums}.hb-xy :is(figcaption,p){margin:0;max-width:none;font-size:13.5px;line-height:1.35;color:var(--mute)}
+.hb-xy .pl{position:relative;direction:ltr;height:clamp(220px,22vw,290px);margin:14px 0 26px 30px;border-bottom:1.5px solid var(--line2)}
+.hb-xy .pl>*{position:absolute}
+.hb-xy .gy{left:0;right:0;height:1px;background:var(--line)}.hb-xy .gx{bottom:0;width:1px;height:5px;background:var(--line2)}
+.hb-xy .y{left:-30px;width:24px;text-align:right;transform:translateY(50%)}.hb-xy .x{top:100%;padding-top:5px;transform:translateX(-50%)}
+.hb-xy .no{top:0;bottom:0;right:0;background:var(--acc);opacity:.14;border-radius:0 6px 0 0}
+.hb-xy b{width:0;height:0;font-weight:620;font-size:14.5px;color:var(--ink)}.hb-xy b i{position:absolute;left:-7px;top:-7px;width:14px;height:14px;border-radius:50%;background:var(--s1);box-shadow:0 0 0 2px var(--bsurf)}
+.hb-xy b span{position:absolute;top:0;transform:translateY(-50%);white-space:nowrap}
+:lang(ar) .hb-xy b span{direction:rtl}.hb-xy b.r span{left:13px}.hb-xy b.l span{right:13px}.hb-xy b.t span{left:0;top:-20px;transform:translate(-50%,-50%)}.hb-xy b.d span{left:0;top:20px;transform:translate(-50%,-50%)}
+@media(max-width:759px){.hb-2{grid-template-columns:minmax(0,1fr)}.hb-2>div+div{margin-top:clamp(34px,4vw,50px)}.hb-xy{margin-top:18px}.hb-xy .pl{height:230px}}
+/* four sets of habits, each with its numbers */
+.hb-t4{margin:clamp(18px,2.2vw,28px) 0 0;font-size:15px;font-variant-numeric:tabular-nums}
+.hb-t4>div{display:grid;grid-template-columns:minmax(0,2.5fr) repeat(4,minmax(0,1fr));gap:0 16px}
+.hb-t4 .g b{padding:0 0 5px;border-bottom:2px solid var(--line2);font-size:14px;font-weight:620;color:var(--ink2);grid-column:span 2}
+.hb-t4 .h{align-items:end;padding:7px 0 8px;font-size:13.5px;line-height:1.3;color:var(--mute)}
+.hb-t4 .r{padding:12px 0 13px;border-top:1px solid var(--line)}
+.hb-t4 .n>b{font-weight:640}.hb-t4 .r>span{font-weight:560}
+.hb-t4 small{display:block;margin-top:3px;font-size:13.5px;line-height:1.42;color:var(--mute)}
+.hb-ml{display:flex;gap:10px;margin-top:5px;font-size:13.5px;line-height:1.45;color:var(--ink2)}.hb-ml b{flex:0 0 44px;font-weight:620;color:var(--ink)}.hb-ml :is(ul,li){margin:0;padding:0;font-size:inherit;line-height:inherit;max-width:none}.hb-ml ul{display:flex;flex-wrap:wrap;gap:0 6px;list-style:none}.hb-ml li:not(:last-child)::after{content:"·";margin-right:6px;color:var(--mute)}
+@media(max-width:759px){.hb-t4>div{grid-template-columns:repeat(4,minmax(0,1fr));gap:0 8px}.hb-t4 .g>span,.hb-t4 .h>span:first-child{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.hb-t4 .h{font-size:12.5px}.hb-t4 .n{display:contents}.hb-t4 .n>*{grid-column:1/-1}.hb-t4 .n>b{padding-bottom:5px}.hb-t4 .n>:not(b){order:1;margin-top:8px}.hb-t4 .n>.hb-ml+.hb-ml{margin-top:3px}}
+.hb-how{margin-top:clamp(26px,3vw,38px);border-top:1px solid var(--line)}.hb-how>summary{cursor:pointer;padding:14px 0;font-weight:620;width:max-content;max-width:100%}.hb-how>summary:hover{color:var(--acc-t)}.hb-how .lc-t{min-width:900px}.hb-how .lc-t tbody tr:last-child>*{font-weight:450}.hb-how .lc-t tbody th{font-weight:560!important}
+/* the window */
+.m4-hb ul{list-style:none;margin:0;padding:0}
+.hb-r{margin:2px 0 6px;padding:12px 14px 6px;border-radius:14px;background:var(--panel2)}
+.hb-r .big{display:grid;gap:1px;margin:10px 0 6px}.hb-r .big b{font:680 19px/1.25 var(--sans)}.hb-r .big span{color:var(--ink2)}
+.hb-g{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px}.m4-hb .hb-g{margin-bottom:10px}
+.hb-g li{display:grid;place-items:center;aspect-ratio:1;border-radius:7px;background:rgba(255,255,255,.07);color:var(--dn)}
+.hb-g li.c0{background:rgba(255,106,43,.26)}
+.hb-l li{display:grid;grid-template-columns:46px minmax(0,1fr) auto;align-items:center;gap:10px;min-height:54px;padding:5px 0;border-top:1px solid var(--line)}
+.hb-l li:first-child{border-top:0}
+.m4 .hb-l .g-tok{--w:46px;width:46px}.m4 .hb-l .g-way{width:46px;height:40px}.m4 .hb-l .lv-t{--t:40px;justify-self:center}.hb-l .tk{justify-self:center}
+.hb-l .n{display:grid;gap:1px}.hb-l .n b{font-weight:640;line-height:1.22}.hb-l .n small{font-size:13px;line-height:1.25;color:var(--ink2)}
+.hb-l .hb-s{display:flex;flex-wrap:wrap;gap:0 10px;color:var(--brass)!important}.hb-s span{display:inline-flex;align-items:center;gap:3px}
+.hb-l .v{display:flex;align-items:flex-end}
+.hb-l label{position:relative;display:flex;align-items:flex-end;justify-content:center;width:32px;height:46px;padding-bottom:6px;box-sizing:border-box}
+.hb-l input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.hb-l label i{display:block;width:20px;height:calc(10px + var(--s)*6px);border-radius:5px;background:rgba(255,255,255,.17);pointer-events:none}
+.hb-l label:has(~label input:checked) i{background:rgba(232,189,94,.5)}
+.hb-l input:checked+i{background:var(--brass)}
+.hb-l input:focus-visible+i{outline:2.5px solid #fff;outline-offset:2px}
+@media(hover:hover){.hb-l input:hover:not(:checked)+i{background:rgba(255,255,255,.4)}}
+.hb-y{display:grid;gap:8px}.m4 .m4-dlg .hb-y .op{width:100%;border-radius:12px}.m4 .m4-dlg .hb-y .op[aria-current]{border-color:var(--ink)}
+@media(max-width:359px){.hb-l li{grid-template-columns:38px minmax(0,1fr) auto;gap:7px}.hb-l label{width:28px}.hb-l label i{width:18px}}
+@media(min-width:760px){.hb-l label{width:36px}}
+/* the box at the end of a whole game in which the player can give it to the research, and what the games of the players show on the page */
+.hb-gv{margin:14px 0 6px;padding:12px 14px;border-radius:14px;background:var(--panel2)}.hb-gv:empty{display:none}.hb-gv p{margin:0;line-height:1.45}.hb-gv p+p{margin-top:10px}.hb-gv .ok{color:var(--ink2)}
+#gl-m>p:first-child{margin-top:12px}#gl-m .lc-tw{margin-top:14px}#gl-m h4{margin:26px 0 0;font-size:16.5px;line-height:1.3}#gl-m small{display:block;font-weight:450;font-size:13px;color:var(--mute)}#gl-m h4+p{margin-top:8px}#gl-m .tx span{display:block}#gl-m .gl-k{grid-template-columns:repeat(2,minmax(0,1fr))}#gl-m .gl-k .tx{font-size:16px;line-height:1.45;font-weight:520;letter-spacing:0;color:var(--ink)}
+@media(max-width:480px){#gl-m .gl-k{grid-template-columns:minmax(0,1fr)}#gl-m .lc-t th,#gl-m .lc-t td{padding-right:7px;padding-left:7px}#gl-m .lc-t th:first-child{padding-right:0}}
+/* made by a program from /assets/css/habits.css, sha256 2271301e4784b7f3 */

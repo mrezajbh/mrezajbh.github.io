@@ -1,3 +1,73 @@
+in: four/team.js
+en: Offices
+da: Kontorer
+ar: المكاتب
+
+in: four/team.js
+en: Campaigns
+da: Kampagner
+ar: الحملات
+
+in: four/team.js
+en: Debt
+da: Gæld
+ar: الدَّين
+
+in: four/team.js
+en: little
+da: lidt
+ar: قليل
+
+in: four/team.js
+en: much
+da: meget
+ar: كثير
+
+in: four/team.js
+en: low
+da: lav
+ar: منخفض
+
+in: four/team.js
+en: high
+da: høj
+ar: مرتفع
+
+in: four/team.js
+en: Price
+da: Pris
+ar: السعر
+
+in: four/team.js
+en: Coal
+da: Kul
+ar: الفحم
+
+in: four/team.js
+en: Reactors
+da: Reaktorer
+ar: المفاعلات
+
+in: four/team.js
+en: Batteries
+da: Batterier
+ar: البطاريات
+
+in: four/team.js
+en: Stop
+da: Stop
+ar: توقّف
+
+in: four/shelf.js
+en: Habits
+da: Vaner
+ar: العادات
+
+in: four/shelf.js
+en: free
+da: gratis
+ar: مجانًا
+
 in: four/shelf.js
 en: Fair
 da: Rimelig

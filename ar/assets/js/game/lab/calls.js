@@ -28,4 +28,4 @@ export function createCalls(TI,v){
     won(id,n){const k=Math.max(0,n-(stars[id]||0));if(k)stars[id]=n;return k},
     save:()=>({since:{...since},stars:{...stars},met:[...met]})};
 }
-/* made by a program from /assets/js/game/lab/calls.js, sha256 0df6ce8b00866e37 */
+/* made by a program from /assets/js/game/lab/calls.js, sha256 40a9bf6e993aa1b3 */

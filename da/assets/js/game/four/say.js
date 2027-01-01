@@ -60,8 +60,8 @@ export const VOW={
   sea:["Vinden på havet",n=>`Byg vindmøller på havet ${$D(n)} gange.`,P("n","sea")],
   gasst:["Strøm til vindstille nætter",n=>`Byg ${$D(n)} gaskraftværker.`,P("n","gasst")],
   sun:["Marker med sollys",n=>`Byg ${$D(n)} solcelleparker.`,P("n","sun")],
-  fuel:["Brændstof til skibe og fly",n=>`Byg ${$D(n)} anlæg til e-brændstof.`,P("n","efuel")],
-  ammonia:["Brød fra vinden",n=>`Byg ${$D(n)} ammoniakanlæg.`,P("n","ammonia")],
+  fuel:["Brændstof til skibe og fly",n=>`Byg ${$D(n)} elektrolysører eller anlæg til e-brændstof.`,P("n","efuel")],
+  ammonia:["Brød fra vinden",n=>`Byg ${$D(n)} elektrolysører eller ammoniakanlæg.`,P("n","ammonia")],
   ecar:["Stille gader",n=>`Få elbiler til ${$D(n)} byer.`,P("r",4)],
   farm:["Rene gårde",n=>`Gør gårdene omkring ${$D(n)} byer renere.`,P("f",2)],
   catch:["Den sidste røg",n=>`Byg ${$D(n)} anlæg, der fanger CO₂.`,P("n","capture")]};
@@ -118,4 +118,4 @@ export const TEACH={
   street:"Tryk på en by og så på den gående figur ved siden af dens navn. Nede i gaderne fortæller folk dig, hvilket selskab de har, og hvorfor.",
   hold:"Går det for hurtigt? Tryk her, så venter uret, hver gang et af dine hold er ledigt.",
   hot:"Termometeret viser, hvor varm verden ville blive, hvis alle levede som dette Danmark. Ved grænsen taber alle fire selskaber sammen."};
-/* made by a program from /assets/js/game/four/say.js, sha256 8ec4910788693a5b */
+/* made by a program from /assets/js/game/four/say.js, sha256 3be7de912dc755bc */

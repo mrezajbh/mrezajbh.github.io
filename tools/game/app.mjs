@@ -24,7 +24,7 @@ const LANGS = {
 const NAME = "Mill to Molecule";
 // not listed: the list itself, files that a scheduled job rewrites, and the icons of a browser tab, which the game does not need to run.
 // The service worker keeps them when the device first loads them.
-const SKIP = [/(^|\/)game-files\.json$/, /(^|\/)game-players\.json$/, /(^|\/)search\.json$/, /\.map$/, /(^|\/)favicon[-.\w]*\.(?:ico|png|svg)$/];
+const SKIP = [/(^|\/)game-files\.json$/, /(^|\/)(?:main-)?game-players\.json$/, /(^|\/)search\.json$/, /\.map$/, /(^|\/)favicon[-.\w]*\.(?:ico|png|svg)$/];
 const SMALL = 150000;   // a picture outside assets/img/game that a style sheet names is listed only below this size, in bytes
 const PICTURES = "assets/img/game", VIEWS = ["assets/img/one", "assets/img/four"];      // VIEWS: the pictures of One Denmark and of the main game in the text of game.html; the Danish and the Arabic page have their own
 // not pictures of the game: the icons of the app (the device takes them from the manifest) and the pictures of the game on the home page
@@ -56,8 +56,8 @@ function files(lang) {
       // modules: import … from "x", import "x", export … from "x", import("x"), new URL("x", import.meta.url)
       for (const m of s.matchAll(/(?:\bfrom|\bimport)\s*\(?\s*(["'])([^"'\n]+?\.m?js)\1/g)) add(join(f, m[2]));
       // a file named as a plain text: read from the script (new URL(x, import.meta.url)), from the page (fetch("assets/…")), or from the
-      // assets folder (the 3D map names "models/denmark-2.bin")
-      for (const m of s.matchAll(/(["'`])((?:\.{1,2}\/)*[\w./-]+\.(?:json|m?js|css|woff2|wasm|bin|mp3))\1/g)) { add(join(f, m[2])); add(join(page, m[2])); add(join("assets/x", m[2])); }
+      // assets folder (the 3D map names "models/denmark-2.bin"), or from the root of the site (the main game knows its own place: X.up + "assets/data/…")
+      for (const m of s.matchAll(/(["'`])((?:\.{1,2}\/)*[\w./-]+\.(?:json|m?js|css|woff2|wasm|bin|mp3))\1/g)) { add(join(f, m[2])); add(join(page, m[2])); add(join("assets/x", m[2])); if (/^assets\/data\//.test(m[2])) add(m[2]); }
     }
   };
   drain();

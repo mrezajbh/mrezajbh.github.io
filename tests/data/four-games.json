@@ -1,7 +1,7 @@
 {
  "about": "Test games of the main game, written by tools/game/four-games.mjs. ages: the five short games; goals: how often the player's company reached the first and the second goal; stars: how often it got all three. worlds: whole games in the worlds other than the real one, whose numbers stand in four-balance.json. first: some games (what was played, and the row: winner, year in which it became too warm, points, stars).",
- "version": 6,
- "key": "aefa9eb5e8d7",
+ "version": 7,
+ "key": "aef87fbb49c4",
  "node": "v22.23.5",
  "ages": [
   {
@@ -10,42 +10,42 @@
    "goal": ["rails", "chests"],
    "games": 200,
    "wins": {
-    "you": 0.27,
-    "engineer": 0.29,
-    "treasurer": 0.23,
-    "forester": 0.21
+    "you": 0.29,
+    "engineer": 0.285,
+    "treasurer": 0.22,
+    "forester": 0.205
    },
    "lost": 0,
    "careful": [
     {
      "level": 0,
      "games": 60,
-     "wins": 0.5167,
+     "wins": 0.7,
      "lost": 0,
-     "goals": [0.7167, 0.5667],
-     "stars": 0.3167
+     "goals": [0.8, 0.5333],
+     "stars": 0.5
     },
     {
      "level": 1,
      "games": 60,
-     "wins": 0.4833,
+     "wins": 0.5833,
      "lost": 0,
-     "goals": [0.5833, 0.4833],
-     "stars": 0.25
+     "goals": [0.6833, 0.5333],
+     "stars": 0.2833
     },
     {
      "level": 2,
      "games": 60,
-     "wins": 0.35,
+     "wins": 0.4,
      "lost": 0,
-     "goals": [0.5333, 0.4],
-     "stars": 0.1667
+     "goals": [0.7, 0.3833],
+     "stars": 0.2333
     }
    ],
    "careless": {
     "games": 60,
-    "wins": 0,
-    "goals": [0.1333, 0.1]
+    "wins": 0.0167,
+    "goals": [0.15, 0.0833]
    }
   },
   {
@@ -54,42 +54,42 @@
    "goal": ["grid", "askov"],
    "games": 200,
    "wins": {
-    "you": 0.225,
-    "engineer": 0.18,
-    "treasurer": 0.235,
-    "forester": 0.36
+    "you": 0.23,
+    "engineer": 0.16,
+    "treasurer": 0.225,
+    "forester": 0.385
    },
    "lost": 0,
    "careful": [
     {
      "level": 0,
      "games": 60,
-     "wins": 0.45,
+     "wins": 0.6667,
      "lost": 0,
-     "goals": [0.7167, 0.9833],
+     "goals": [0.6, 0.9333],
      "stars": 0.3833
     },
     {
      "level": 1,
      "games": 60,
-     "wins": 0.3333,
+     "wins": 0.4167,
      "lost": 0,
-     "goals": [0.7, 0.95],
-     "stars": 0.2333
+     "goals": [0.75, 0.8833],
+     "stars": 0.3333
     },
     {
      "level": 2,
      "games": 60,
-     "wins": 0.2,
+     "wins": 0.25,
      "lost": 0,
-     "goals": [0.5167, 0.9167],
-     "stars": 0.0833
+     "goals": [0.4167, 0.9],
+     "stars": 0.1
     }
    ],
    "careless": {
     "games": 60,
-    "wins": 0,
-    "goals": [0.4333, 0.5833]
+    "wins": 0.05,
+    "goals": [0.5333, 0.3833]
    }
   },
   {
@@ -98,42 +98,42 @@
    "goal": ["lamps", "war"],
    "games": 200,
    "wins": {
-    "you": 0.105,
-    "engineer": 0.305,
-    "treasurer": 0.375,
-    "forester": 0.215
+    "you": 0.13,
+    "engineer": 0.3,
+    "treasurer": 0.37,
+    "forester": 0.2
    },
    "lost": 0,
    "careful": [
     {
      "level": 0,
      "games": 60,
-     "wins": 0.3167,
+     "wins": 0.4167,
      "lost": 0,
-     "goals": [0.6667, 0.7667],
-     "stars": 0.1667
+     "goals": [0.6167, 0.8667],
+     "stars": 0.25
     },
     {
      "level": 1,
      "games": 60,
-     "wins": 0.2167,
+     "wins": 0.3,
      "lost": 0,
-     "goals": [0.6667, 0.7667],
-     "stars": 0.0667
+     "goals": [0.65, 0.7167],
+     "stars": 0.15
     },
     {
      "level": 2,
      "games": 60,
-     "wins": 0.0667,
+     "wins": 0.05,
      "lost": 0,
-     "goals": [0.6333, 0.6833],
-     "stars": 0.05
+     "goals": [0.55, 0.7333],
+     "stars": 0.0167
     }
    ],
    "careless": {
     "games": 60,
-    "wins": 0.0167,
-    "goals": [0.5333, 0.3167]
+    "wins": 0.0333,
+    "goals": [0.5833, 0.3167]
    }
   },
   {
@@ -143,41 +143,41 @@
    "games": 200,
    "wins": {
     "you": 0.165,
-    "engineer": 0.315,
-    "treasurer": 0.445,
-    "forester": 0.075
+    "engineer": 0.26,
+    "treasurer": 0.465,
+    "forester": 0.11
    },
    "lost": 0,
    "careful": [
     {
      "level": 0,
      "games": 60,
-     "wins": 0.4,
+     "wins": 0.3667,
      "lost": 0,
-     "goals": [0.5667, 0.7333],
-     "stars": 0.2667
+     "goals": [0.55, 0.6667],
+     "stars": 0.1
     },
     {
      "level": 1,
      "games": 60,
-     "wins": 0.3,
+     "wins": 0.3333,
      "lost": 0,
-     "goals": [0.4167, 0.6333],
-     "stars": 0.1
+     "goals": [0.5167, 0.5167],
+     "stars": 0.15
     },
     {
      "level": 2,
      "games": 60,
-     "wins": 0.0667,
+     "wins": 0.15,
      "lost": 0,
-     "goals": [0.6, 0.3333],
-     "stars": 0
+     "goals": [0.55, 0.4833],
+     "stars": 0.05
     }
    ],
    "careless": {
     "games": 60,
-    "wins": 0.0333,
-    "goals": [0.4667, 0.3333]
+    "wins": 0.05,
+    "goals": [0.4333, 0.4167]
    }
   },
   {
@@ -186,42 +186,42 @@
    "goal": ["ships", "clean"],
    "games": 200,
    "wins": {
-    "you": 0.25,
-    "engineer": 0.22,
+    "you": 0.27,
+    "engineer": 0.275,
     "treasurer": 0.15,
-    "forester": 0.27
+    "forester": 0.23
    },
-   "lost": 0.11,
+   "lost": 0.075,
    "careful": [
     {
      "level": 0,
      "games": 60,
-     "wins": 0.4833,
+     "wins": 0.5,
      "lost": 0,
-     "goals": [0.35, 0.2],
-     "stars": 0.05
+     "goals": [0.95, 0.3333],
+     "stars": 0.2333
     },
     {
      "level": 1,
      "games": 60,
-     "wins": 0.3333,
-     "lost": 0.0333,
-     "goals": [0.4167, 0.35],
-     "stars": 0.0833
+     "wins": 0.45,
+     "lost": 0.05,
+     "goals": [0.95, 0.35],
+     "stars": 0.1833
     },
     {
      "level": 2,
      "games": 60,
-     "wins": 0.1333,
-     "lost": 0.05,
-     "goals": [0.55, 0.5833],
-     "stars": 0.0833
+     "wins": 0.1667,
+     "lost": 0.0333,
+     "goals": [1, 0.7333],
+     "stars": 0.1333
     }
    ],
    "careless": {
     "games": 60,
-    "wins": 0.0833,
-    "goals": [0.15, 0.1167]
+    "wins": 0.05,
+    "goals": [0.5667, 0.2167]
    }
   }
  ],
@@ -230,172 +230,28 @@
    "id": "cheap",
    "games": 60,
    "wins": {
-    "you": 0.1167,
-    "engineer": 0.3167,
-    "treasurer": 0.2833,
-    "forester": 0.1667
+    "you": 0.2167,
+    "engineer": 0.2833,
+    "treasurer": 0.2333,
+    "forester": 0.2
    },
-   "lost": 0.1167,
+   "lost": 0.0667,
    "careful": {
     "games": 60,
-    "wins": 0.55,
-    "lost": 0.0167
+    "wins": 0.65,
+    "lost": 0
    }
   },
   {
    "id": "dear",
    "games": 60,
    "wins": {
-    "you": 0.1333,
-    "engineer": 0.2667,
-    "treasurer": 0.3833,
-    "forester": 0.2167
-   },
-   "lost": 0,
-   "careful": {
-    "games": 60,
-    "wins": 0.8,
-    "lost": 0
-   }
-  },
-  {
-   "id": "fast",
-   "games": 60,
-   "wins": {
-    "you": 0.1333,
-    "engineer": 0.2333,
-    "treasurer": 0.25,
-    "forester": 0.3167
-   },
-   "lost": 0.0667,
-   "careful": {
-    "games": 60,
-    "wins": 0.65,
-    "lost": 0.05
-   }
-  },
-  {
-   "id": "slow",
-   "games": 60,
-   "wins": {
     "you": 0.1667,
-    "engineer": 0.3167,
-    "treasurer": 0.2167,
-    "forester": 0.2833
-   },
-   "lost": 0.0167,
-   "careful": {
-    "games": 60,
-    "wins": 0.6833,
-    "lost": 0.0167
-   }
-  },
-  {
-   "id": "alone",
-   "games": 60,
-   "wins": {
-    "you": 0.15,
-    "engineer": 0.2833,
-    "treasurer": 0.2167,
-    "forester": 0.2333
-   },
-   "lost": 0.1167,
-   "careful": {
-    "games": 60,
-    "wins": 0.6167,
-    "lost": 0.0333
-   }
-  },
-  {
-   "id": "noatom",
-   "games": 60,
-   "wins": {
-    "you": 0.1833,
-    "engineer": 0.25,
-    "treasurer": 0.2833,
+    "engineer": 0.3667,
+    "treasurer": 0.2333,
     "forester": 0.2
    },
-   "lost": 0.0833,
-   "careful": {
-    "games": 60,
-    "wins": 0.5333,
-    "lost": 0.0333
-   }
-  },
-  {
-   "id": "nostore",
-   "games": 60,
-   "wins": {
-    "you": 0.2,
-    "engineer": 0.25,
-    "treasurer": 0.2833,
-    "forester": 0.2667
-   },
-   "lost": 0,
-   "careful": {
-    "games": 60,
-    "wins": 0.5833,
-    "lost": 0
-   }
-  },
-  {
-   "id": "calm",
-   "games": 60,
-   "wins": {
-    "you": 0.1833,
-    "engineer": 0.1833,
-    "treasurer": 0.2667,
-    "forester": 0.2667
-   },
-   "lost": 0.1,
-   "careful": {
-    "games": 60,
-    "wins": 0.6833,
-    "lost": 0.0833
-   }
-  },
-  {
-   "id": "full",
-   "games": 60,
-   "wins": {
-    "you": 0.25,
-    "engineer": 0.2833,
-    "treasurer": 0.1833,
-    "forester": 0.2833
-   },
-   "lost": 0,
-   "careful": {
-    "games": 60,
-    "wins": 0.7,
-    "lost": 0
-   }
-  },
-  {
-   "id": "learn",
-   "games": 60,
-   "wins": {
-    "you": 0.1333,
-    "engineer": 0.2667,
-    "treasurer": 0.3333,
-    "forester": 0.2333
-   },
    "lost": 0.0333,
-   "careful": {
-    "games": 60,
-    "wins": 0.7333,
-    "lost": 0
-   }
-  },
-  {
-   "id": "limit",
-   "games": 60,
-   "wins": {
-    "you": 0.15,
-    "engineer": 0.3,
-    "treasurer": 0.3,
-    "forester": 0.2333
-   },
-   "lost": 0.0167,
    "careful": {
     "games": 60,
     "wins": 0.7167,
@@ -403,18 +259,162 @@
    }
   },
   {
+   "id": "fast",
+   "games": 60,
+   "wins": {
+    "you": 0.25,
+    "engineer": 0.2167,
+    "treasurer": 0.2167,
+    "forester": 0.25
+   },
+   "lost": 0.0667,
+   "careful": {
+    "games": 60,
+    "wins": 0.7333,
+    "lost": 0.0333
+   }
+  },
+  {
+   "id": "slow",
+   "games": 60,
+   "wins": {
+    "you": 0.2,
+    "engineer": 0.3,
+    "treasurer": 0.1833,
+    "forester": 0.2167
+   },
+   "lost": 0.1,
+   "careful": {
+    "games": 60,
+    "wins": 0.8333,
+    "lost": 0
+   }
+  },
+  {
+   "id": "alone",
+   "games": 60,
+   "wins": {
+    "you": 0.2167,
+    "engineer": 0.2833,
+    "treasurer": 0.2167,
+    "forester": 0.2667
+   },
+   "lost": 0.0167,
+   "careful": {
+    "games": 60,
+    "wins": 0.7333,
+    "lost": 0
+   }
+  },
+  {
+   "id": "noatom",
+   "games": 60,
+   "wins": {
+    "you": 0.1833,
+    "engineer": 0.1667,
+    "treasurer": 0.2333,
+    "forester": 0.3
+   },
+   "lost": 0.1167,
+   "careful": {
+    "games": 60,
+    "wins": 0.6833,
+    "lost": 0
+   }
+  },
+  {
+   "id": "nostore",
+   "games": 60,
+   "wins": {
+    "you": 0.25,
+    "engineer": 0.4,
+    "treasurer": 0.1667,
+    "forester": 0.1667
+   },
+   "lost": 0.0167,
+   "careful": {
+    "games": 60,
+    "wins": 0.6833,
+    "lost": 0
+   }
+  },
+  {
+   "id": "calm",
+   "games": 60,
+   "wins": {
+    "you": 0.2333,
+    "engineer": 0.25,
+    "treasurer": 0.1667,
+    "forester": 0.2167
+   },
+   "lost": 0.1333,
+   "careful": {
+    "games": 60,
+    "wins": 0.7833,
+    "lost": 0
+   }
+  },
+  {
+   "id": "full",
+   "games": 60,
+   "wins": {
+    "you": 0.25,
+    "engineer": 0.2333,
+    "treasurer": 0.1833,
+    "forester": 0.3333
+   },
+   "lost": 0,
+   "careful": {
+    "games": 60,
+    "wins": 0.7667,
+    "lost": 0
+   }
+  },
+  {
+   "id": "learn",
+   "games": 60,
+   "wins": {
+    "you": 0.2,
+    "engineer": 0.3,
+    "treasurer": 0.2,
+    "forester": 0.2167
+   },
+   "lost": 0.0833,
+   "careful": {
+    "games": 60,
+    "wins": 0.6,
+    "lost": 0.0333
+   }
+  },
+  {
+   "id": "limit",
+   "games": 60,
+   "wins": {
+    "you": 0.2667,
+    "engineer": 0.3167,
+    "treasurer": 0.3,
+    "forester": 0.1
+   },
+   "lost": 0.0167,
+   "careful": {
+    "games": 60,
+    "wins": 0.6333,
+    "lost": 0
+   }
+  },
+  {
    "id": "enough",
    "games": 60,
    "wins": {
-    "you": 0.1667,
-    "engineer": 0.35,
-    "treasurer": 0.2667,
+    "you": 0.2333,
+    "engineer": 0.3333,
+    "treasurer": 0.1833,
     "forester": 0.1667
    },
-   "lost": 0.05,
+   "lost": 0.0833,
    "careful": {
     "games": 60,
-    "wins": 0.6667,
+    "wins": 0.65,
     "lost": 0.0167
    }
   },
@@ -422,15 +422,15 @@
    "id": "amoc",
    "games": 60,
    "wins": {
-    "you": 0.15,
-    "engineer": 0.3,
-    "treasurer": 0.3667,
-    "forester": 0.1833
+    "you": 0.2833,
+    "engineer": 0.25,
+    "treasurer": 0.15,
+    "forester": 0.2667
    },
-   "lost": 0,
+   "lost": 0.05,
    "careful": {
     "games": 60,
-    "wins": 0.6167,
+    "wins": 0.65,
     "lost": 0
    }
   }
@@ -443,7 +443,7 @@
     "level": 1,
     "how": "four"
    },
-   ["engineer", 0, 0, 6, 4, 1, 0, 0, 0]
+   ["treasurer", 0, 1, 6, 7, 0, 0, 0, 0]
   ],
   [
    {
@@ -452,7 +452,7 @@
     "level": 1,
     "how": "careful"
    },
-   ["treasurer", 0, 2, 5, 6, 0, 0, 0, 0]
+   ["treasurer", 0, 4, 0, 4, 3, 0, 0, 0]
   ],
   [
    {
@@ -461,7 +461,7 @@
     "level": 1,
     "how": "careless"
    },
-   ["engineer", 0, 0, 7, 2, 4, 0, 0, 0]
+   ["you", 0, 4, 2, 2, 1, 1, 0, 0]
   ],
   [
    {
@@ -470,7 +470,7 @@
     "level": 1,
     "how": "four"
    },
-   ["treasurer", 0, 5, 7, 8, 1, 0, 1, 0]
+   ["forester", 0, 3, 4, 6, 7, 0, 1, 0]
   ],
   [
    {
@@ -479,7 +479,7 @@
     "level": 1,
     "how": "careful"
    },
-   ["treasurer", 0, 3, 6, 9, 1, 0, 1, 0]
+   ["treasurer", 0, 7, 2, 9, 2, 0, 1, 1]
   ],
   [
    {
@@ -488,7 +488,7 @@
     "level": 1,
     "how": "careless"
    },
-   ["treasurer", 0, 4, 4, 10, 0, 0, 0, 0]
+   ["treasurer", 0, 2, 2, 8, 8, 0, 0, 0]
   ],
   [
    {
@@ -497,7 +497,7 @@
     "level": 1,
     "how": "four"
    },
-   ["engineer", 0, 2, 7, 2, 6, 0, 0, 0]
+   ["treasurer", 0, 5, 3, 7, 4, 0, 1, 0]
   ],
   [
    {
@@ -506,7 +506,7 @@
     "level": 1,
     "how": "careful"
    },
-   ["you", 0, 6, 2, 2, 6, 1, 0, 0]
+   ["forester", 0, 4, 4, 3, 6, 0, 0, 0]
   ],
   [
    {
@@ -515,7 +515,7 @@
     "level": 1,
     "how": "careless"
    },
-   ["forester", 0, 2, 5, 3, 6, 0, 1, 0]
+   ["engineer", 0, 0, 10, 0, 6, 0, 1, 0]
   ],
   [
    {
@@ -524,7 +524,7 @@
     "level": 1,
     "how": "four"
    },
-   ["engineer", 0, 9, 15, 13, 2, 0, 0, 0]
+   ["engineer", 0, 10, 11, 0, 11, 0, 1, 0]
   ],
   [
    {
@@ -533,7 +533,7 @@
     "level": 1,
     "how": "careful"
    },
-   ["engineer", 0, 11, 17, 13, 2, 0, 0, 1]
+   ["you", 0, 15, 8, 6, 2, 1, 1, 1]
   ],
   [
    {
@@ -542,7 +542,7 @@
     "level": 1,
     "how": "careless"
    },
-   ["engineer", 0, 7, 14, 8, 10, 0, 0, 0]
+   ["forester", 0, 2, 6, 9, 11, 0, 0, 0]
   ],
   [
    {
@@ -551,7 +551,7 @@
     "level": 1,
     "how": "four"
    },
-   ["engineer", 0, 6, 14, 9, 4, 0, 0, 0]
+   ["forester", 0, 13, 10, 2, 13, 0, 1, 0]
   ],
   [
    {
@@ -560,7 +560,7 @@
     "level": 1,
     "how": "careful"
    },
-   ["you", 0, 12, 5, 6, 7, 1, 1, 0]
+   ["you", 0, 15, 9, 4, 11, 1, 1, 1]
   ],
   [
    {
@@ -569,7 +569,7 @@
     "level": 1,
     "how": "careless"
    },
-   ["forester", 0, 4, 6, 6, 12, 0, 0, 0]
+   ["forester", 0, 6, 7, 3, 20, 0, 0, 0]
   ],
   [
    {
@@ -578,7 +578,7 @@
     "level": 1,
     "how": "four"
    },
-   ["treasurer", 0, 13, 23, 44, 32]
+   ["engineer", 0, 20, 38, 22, 34]
   ],
   [
    {
@@ -587,7 +587,7 @@
     "level": 1,
     "how": "four"
    },
-   ["treasurer", 0, 28, 28, 36, 20]
+   ["engineer", 0, 18, 35, 25, 25]
   ],
   [
    {
@@ -596,7 +596,7 @@
     "level": 1,
     "how": "four"
    },
-   ["treasurer", 0, 28, 30, 36, 18]
+   ["you", 0, 39, 24, 22, 27]
   ]
  ]
 }

@@ -66,9 +66,9 @@ test("a game that is saved in the middle of a contest goes on, and so does one o
   const {L: M} = play(); until(M, 1960, false); const late = JSON.parse(JSON.stringify(M.save())); delete late.chem; const N = createFour({save: late, contest: CT, era}); assert.equal(CT.YEARS[N.Z.chem.i], 2007, "contests that are over do not come again");
 });
 
-test("in the engine the works take the hydrogen before the hydrogen power stations, and without such stations nothing changes", () => {
+test("in the main game the works take the hydrogen before the hydrogen power stations", () => {
   const {L} = play({auto: true, minds: (api, c) => mind(api, c)}); until(L, 2041, false); const run = (works, h2) => { const P = E.plan(L.S); if (works) P.works = 1; for (const a of [0, 4, 8]) { P.n[CH.K.electro * E.A + a] += 3; P.n[CH.K.efuel * E.A + a] += .5; P.n[CH.K.sea * E.A + a] += 40; if (h2) P.n[CH.K.h2st * E.A + a] += 6; } return E.step(L.S, P).last.fuel; };
-  const a = run(0, 0), b = run(1, 0); if (sum(CO.map(c => L.sizeOf ? 0 : 0)) === 0) assert.ok(near(a.efuel, b.efuel, 1e-9) || b.efuel > a.efuel); const c = run(0, 1), d = run(1, 1); assert.ok(d.efuel + d.ammonia >= c.efuel + c.ammonia - 1e-9);
+  const a = run(0, 0), b = run(1, 0); assert.ok(b.efuel + b.ammonia >= a.efuel + a.ammonia - 1e-9); const c = run(0, 1), d = run(1, 1); assert.ok(d.efuel + d.ammonia >= c.efuel + c.ammonia - 1e-9);
   // what the page says about the country fits what the engine counted
   const m = V.molecules(L); assert.ok(m.made * 1.001 >= m.am * G.plant.ammonia.h2 + m.fu * G.plant.efuel.h2 - .01); assert.ok(["", ...Object.keys(Y.MISS)].includes(m.lack));
 });

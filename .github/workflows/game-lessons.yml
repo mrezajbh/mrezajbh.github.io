@@ -1,5 +1,6 @@
 # Once a day: reads the games that visitors saved (an open, anonymous database), plays each one again as a check,
-# learns from them and writes assets/data/game-players.json. The pages read only this file, never the database.
+# learns from them and writes assets/data/game-players.json. The finished main games are checked and counted in
+# assets/data/main-game-players.json. The pages read only these two files, never the database.
 name: What the games teach
 
 on:
@@ -24,19 +25,19 @@ jobs:
       - run: node --version
 
       - name: Play the saved games again and learn from them
-        run: node tools/game/learn.mjs
+        run: node tools/game/learn.mjs && node tools/game/four-players.mjs
 
       - name: Commit and push
         id: push
         run: |
-          if [ -z "$(git status --porcelain -- assets/data/game-players.json)" ]; then
+          if [ -z "$(git status --porcelain -- assets/data/game-players.json assets/data/main-game-players.json)" ]; then
             echo "No new games."
             echo "pushed=false" >> "$GITHUB_OUTPUT"
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/data/game-players.json
+          git add assets/data/game-players.json assets/data/main-game-players.json
           git commit -q -m "Game: what the saved games teach, $(TZ=Europe/Copenhagen date +%F)"
           ok=false
           for i in 1 2 3; do

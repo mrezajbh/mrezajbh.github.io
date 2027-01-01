@@ -64,9 +64,15 @@ test("the list holds one order of a kind, first those that can be paid, and they
 
 test("the engine itself counts the gases of an order, and asking it changes nothing in the game", () => {
   const X = games(), old = X.find(x => x.y === 1976), L = open(old.g), was = JSON.stringify(L.save()), p = {k: "n", v: E.KINDS.indexOf("ammonia")}, a = [...Array(13).keys()].find(a => { const m = L.may(0, p, a); return m.ok || m.why === "money"; });
-  assert.ok(a >= 0); const d = V.weigh(L, p, a).o.find(x => x[0] === "co2"); assert.ok(d && d[1] > .01, "works that wait for hydrogen on a grid of coal and oil bring more gas, not less: " + d);
+  assert.ok(a >= 0); const d = V.weigh(L, p, a).o.find(x => x[0] === "co2"); assert.ok(!d || Math.abs(d[1]) < .01, "works that only wait for hydrogen neither save gases nor cause them: " + d);
   for (const {g} of X) { const L = open(g); W.savers(L, 6); for (const o of V.all(L, 0).slice(0, 12)) V.weigh(L, o.p, o.a); } W.savers(L, 6); assert.equal(JSON.stringify(L.save()), was);
   const [x, y] = L.tried({p: {k: "d"}, a: 0, n: 0}); assert.ok(near(x.co2.net, y.co2.net, 1e-9), "no order, no difference");
+});
+
+test("works that catch CO2 save nothing where somebody already builds enough of them", () => {
+  const {g} = games().find(x => x.y === 2003), v = E.KINDS.indexOf("capture"), p = {k: "n", v}, Q = open(g), C = a => V.gas(Q, p, a, Q.may(0, p, a)), clear = a => !Q.co.some(q => q.orders.some(o => o.jobs.some(j => j.p.k === "n" && j.p.v === v && j.a === a))), a = [...Array(13).keys()].filter(a => clear(a) && Q.may(0, p, a).n).sort((x, y) => C(x) - C(y))[0], alone = C(a), L = open(g);
+  assert.ok(alone < -.05, "it saves something where nobody builds: " + alone); const m = L.may(0, p, a); L.co[1].money += 1e6; L.co[1].on[a] = 1; for (let i = 0; i < 12; i++) L.co[1].orders.push({id: 9e5 + i, p, jobs: [{id: 9e5 + 100 + i, c: 1, p, a, n: m.n, gw: m.gw, state: "wait"}], done: 0, at: L.year}); L.flag();
+  const then = V.gas(L, p, a, m); assert.ok(then > alone + .03 && then < .02, `alone ${alone}, behind twelve others ${then}`);
 });
 
 test("the window leaves no source out, and each of its buttons gives an order that the company may give", () => {
