@@ -36,7 +36,7 @@ export function createHud(X){
     drawCrews();
   }
   // the two goals of a short game (games.js), as rings at the end of the row of crews
-  const goals=()=>{const L=X.L;return L.Z.game&&L.Z.game.on?`<span class="gs">${GM.far(L).map(([k,v,n,y])=>`<button type="button" class="cr gl${y?" got":""}" data-do="race" data-f="go-${k}" style="--p:${y?1:Math.max(0,Math.min(.98,v/n)).toFixed(2)}" aria-label="${esc(`${Y.STAR[k][0]}. ${y?"Du har denne stjerne.":Y.stand(k,v,n)}`)}">${$D(pic(FACE[k]))}${y?$D(star(1)):""}</button>`).join("")}</span>`:""};
+  const goals=()=>{const L=X.L,w=X.letters?X.letters.ring():"",on=L.Z.game&&L.Z.game.on;return on||w?`<span class="gs">${$D(w)}${!on?"":GM.far(L).map(([k,v,n,y])=>`<button type="button" class="cr gl${y?" got":""}" data-do="race" data-f="go-${k}" style="--p:${y?1:Math.max(0,Math.min(.98,v/n)).toFixed(2)}" aria-label="${esc(`${Y.STAR[k][0]}. ${y?"Du har denne stjerne.":Y.stand(k,v,n)}`)}">${$D(pic(FACE[k]))}${y?$D(star(1)):""}</button>`).join("")}</span>`:""};
   // the crews of the player: what each one does, and how far it is
   function drawCrews(){
     const L=X.L,p=L.co[0],now=L.year,wait=p.orders.reduce((n,o)=>n+o.jobs.filter(j=>j.state==="wait").length,0),h=`${(p.crews.map(w=>{const j=w.job,f=w.state==="idle"?0:Math.min(1,Math.max(0,(now-w.t0)/Math.max(1e-6,w.t1-w.t0)));
@@ -54,4 +54,4 @@ export function createHud(X){
   }
   return{top,news,crews,draw,tell,next,hush(){queue=[];showing=null;clearTimeout(timer);news.classList.remove("on");news.innerHTML=""},fresh(){was={}},get height(){return top.getBoundingClientRect().bottom}};
 }
-/* made by a program from /assets/js/game/four/hud.js, sha256 db3a264220b14ded */
+/* made by a program from /assets/js/game/four/hud.js, sha256 1a8fd127c2cd70c7 */

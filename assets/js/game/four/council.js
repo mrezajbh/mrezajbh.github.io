@@ -1,9 +1,10 @@
 // Four companies on one Denmark: the council. Every ten years the clock stops. Each company takes one plan for the next ten years from five that lie on the table, whoever has the fewest points first; six times
-// the council also votes about a law, and at the end of each of the five ages it gives four crowns. Landmarks belong to the company that is there first. All of this is a rule of the game, not a fact.
+// the council also votes about a law, and at the end of each of the five ages it gives five crowns. Landmarks belong to the company that is there first. All of this is a rule of the game, not a fact.
 import * as E from "../engine.js";
 import {G} from "../data.js";
 import {RULE,AGES,NC,WHO} from "./rules.js";
 import * as M from "./market.js";
+import * as CX from "./chest.js";
 const {A,KINDS}=E,{K,clamp,sum}=M,CO=[0,1,2,3],ALL=[...Array(A).keys()];
 // ---------- plans for ten years: key, first and last year in which it lies on the table, how much each character likes it (engineer, treasurer, forester)
 export const PLANS=[["fast",1850,2050,[1.2,1,1]],["crew",1850,2050,[1.1,1,1.1]],["cheap",1880,2050,[1.4,.9,1]],["fuel",1890,2030,[1,1.3,.5]],["loan",1850,2050,[1,1,1]],["price",1850,2050,[.8,1.3,1]],["school",1850,2020,[1.5,.7,1.1]],
@@ -37,11 +38,11 @@ export function ballot(L,id){const Z=L.Z,v=Z.co.map(p=>p.acc?p.acc.homes:.25),fr
 export const says=(id,x)=>OPTS[id]===3?(x>.35?2:x>0?1:0):x>0?1:0;
 // say: the answer of each company. The answer with the most homes behind it becomes the law; for three answers the one in the middle of the votes
 export function vote(L,b,say){const n=OPTS[b.id],W=new Array(n).fill(0);say.forEach((o,c)=>{W[o]+=b.v[c]});W[says(b.id,b.mood)]+=b.free;let o=0,s=0;const all=sum(W);if(n===3){for(o=0;o<3;o++){s+=W[o];if(s>=all/2)break}o=Math.min(2,o)}else o=W[1]>W[0]?1:0;LAWDO[b.id](L.Z,o);L.flag();return{o,W}}
-// ---------- crowns at the end of an age: most homes, least dark, cheapest, cleanest. Only companies with at least a twentieth of the homes can have the last three
-export const CROWNS=["homes","safe","cheap","clean"];
+// ---------- crowns at the end of an age: most homes, least dark, cheapest, cleanest, and the most seals of kept words (chest.js). Only companies with at least a twentieth of the homes can have the second, third and fourth
+export const CROWNS=["homes","safe","cheap","clean","word"];
 export function crowns(L){
   const Z=L.Z,B=L.now(),i=AGES.indexOf(Math.round(L.year)),n=RULE.crowns[Math.max(0,i)],W=Z.week&&Z.week.log[Math.round(L.year)],X=Z.co.map(p=>{const x=B.acc[p.c],a=p.age||{dark:0,bill:0,air:0,n:1};return{homes:x.homes,safe:(x.need>0?Math.min(1.6,x.sure/x.need):0)-20*a.dark/a.n-(W?RULE.safe[0]*W.dark[p.c]+RULE.safe[1]*W.short[p.c]:0),cheap:-a.bill/a.n,clean:-a.air/a.n,in:x.homes>=.05}});
-  const won={};for(const k of CROWNS){let b=-1;for(const c of CO)if((k==="homes"||X[c].in)&&(b<0||X[c][k]>X[b][k]+1e-12))b=c;if(k==="safe"&&!X.some(x=>x.safe>0))b=-1;if(b>=0){won[k]=b;Z.co[b].points+=n;Z.co[b].crowns.push([AGES[i],k])}}
+  const won={};for(const k of CROWNS){let b=-1;if(k==="word")b=CX.first(Z);else for(const c of CO)if((k==="homes"||X[c].in)&&(b<0||X[c][k]>X[b][k]+1e-12))b=c;if(k==="safe"&&!X.some(x=>x.safe>0))b=-1;if(b>=0){won[k]=b;Z.co[b].points+=n;Z.co[b].crowns.push([AGES[i],k])}}
   for(const p of Z.co)p.age={dark:0,bill:0,air:0,n:0};return{year:AGES[i],n,won,X};
 }
 // ---------- landmarks: key, first year it can be, what it takes from one company

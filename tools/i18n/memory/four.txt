@@ -494,10 +494,6 @@ en: Your library is open. Learn something before all others do: until then only 
 da: Dit bibliotek er åbent. Lær noget, før alle de andre gør det: Indtil da må kun du bygge det.
 ar: مكتبتك مفتوحة. تعلّم شيئًا قبل كل الآخرين: حتى ذلك الحين لا يجوز لأحد غيرك أن يبنيه.
 
-en: The council meets every ten years. In 1890 it gives four crowns: most homes, safest power, lowest bills and cleanest air.
-da: Rådet mødes hvert tiende år. I 1890 giver det fire kongekroner: flest husstande, sikrest strøm, laveste regninger og reneste luft.
-ar: المجلس يجتمع كل عشر سنوات. في 1890 يمنح أربعة تيجان: أكثر المنازل، والكهرباء الأكثر أمانًا، وأقل الفواتير، وأنقى هواء.
-
 en: The thermometer shows how warm the world would get if everybody lived like this Denmark. At the limit all four companies lose together.
 da: Termometeret viser, hvor varm verden ville blive, hvis alle levede som dette Danmark. Ved grænsen taber alle fire selskaber sammen.
 ar: ميزان الحرارة يُظهر كم سيسخن العالم لو عاش الجميع مثل هذه الدنمارك. عند الحد تخسر الشركات الأربع كلها معًا.
@@ -754,10 +750,6 @@ en: Towns led
 da: Førte byer
 ar: بلدات في الصدارة
 
-en: In {0} the council gives four crowns. Each is worth {1}.
-da: I {0} giver rådet fire kongekroner. Hver er {1} værd.
-ar: في {0} يمنح المجلس أربعة تيجان. قيمة كل تاج: {1}.
-
 en: 1 point
 da: 1 point
 ar: نقطة واحدة
@@ -801,10 +793,6 @@ ar: عمل طواحينك
 en: Heat sold
 da: Solgt varme
 ar: حرارة مبيعة
-
-en: Fuel, gas and stored CO₂
-da: Brændstof, gas og lagret CO₂
-ar: الوقود والغاز وCO₂ المخزّن
 
 en: Tolls of your cables
 da: Afgifter fra dine kabler
@@ -922,10 +910,6 @@ en: on the way
 da: på vej
 ar: في الطريق
 
-en: The foreman sends idle crews by himself. He errs sometimes.
-da: Formanden sender selv ledige hold af sted. Nogle gange tager formanden fejl.
-ar: رئيس العمّال يرسل الفِرق المتفرّغة بنفسه. وهو يخطئ أحيانًا.
-
 en: When a crew is idle
 da: Når et hold er ledigt
 ar: عندما يكون فريق بلا عمل
@@ -961,10 +945,6 @@ ar: مع
 en: against it
 da: imod
 ar: ضد
-
-en: An age is over. The council gives four crowns, each worth {0}.
-da: En tidsalder er forbi. Rådet giver fire kongekroner, hver {0} værd.
-ar: انتهى عصر. يمنح المجلس أربعة تيجان، قيمة كل منها: {0}.
 
 en: The votes
 da: Stemmerne
@@ -1057,10 +1037,6 @@ ar: {0}السباق
 en: Nothing yet.
 da: Intet endnu.
 ar: لا شيء بعد.
-
-en: Four companies share one Denmark from 1850 to 2050. In 1890, 1930, 1970, 2010 and 2050 the council gives four crowns. Landmarks give 2 points to the first company that reaches them. The most points win in 2050.
-da: Fire selskaber deler ét Danmark fra 1850 til 2050. I 1890, 1930, 1970, 2010 og 2050 giver rådet fire kongekroner. Vartegn giver 2 point til det første selskab, der når dem. Flest point vinder i 2050.
-ar: أربع شركات تتقاسم دنمارك واحدة من 1850 إلى 2050. في 1890 و1930 و1970 و2010 و2050 يمنح المجلس أربعة تيجان. والمعالم تعطي نقطتين لأول شركة تبلغها. وأكثر النقاط يفوز في 2050.
 
 en: Lose together
 da: Tab sammen
@@ -1390,10 +1366,6 @@ en: Every ten years the clock stops. Each company takes a plan that nobody else 
 da: Hvert tiende år står uret stille. Hvert selskab tager en plan, som ingen andre så kan få, og seks gange stemmer alle fire om en lov. Dine husstande er dine stemmer.
 ar: كل عشر سنوات تتوقف الساعة. تأخذ كل شركة خطة لا يستطيع غيرها الحصول عليها، وست مرات تصوّت الشركات الأربع على قانون. منازلك هي أصواتك.
 
-en: Win crowns and landmarks
-da: Vind kongekroner og vartegn
-ar: اكسب التيجان والمعالم
-
 en: Learn in the laboratory
 da: Lær i laboratoriet
 ar: تعلّم في المختبر
@@ -1445,10 +1417,6 @@ ar: الآخرون يبنون على الخريطة نفسها. موقع الب�
 en: The council has voted on a law. Below the result each of the three rivals says something
 da: Rådet har stemt om en lov. Under resultatet siger hver af de tre rivaler noget
 ar: صوّت المجلس على قانون. وتحت النتيجة يقول كل منافس من المنافسين الثلاثة شيئًا
-
-en: The end of an age: four crowns, the companies that won them, and what a rival says
-da: Slutningen af en tidsalder: fire kongekroner, selskaberne, der vandt dem, og hvad en rival siger
-ar: نهاية عصر: أربعة تيجان، والشركات التي فازت بها، وما يقوله أحد المنافسين
 
 en: An experiment of the laboratory: a water wheel turns, and the engineer says what to try
 da: Et forsøg i laboratoriet: Et vandhjul drejer, og ingeniøren siger, hvad man kan prøve
@@ -1725,10 +1693,6 @@ ar: تكلفة نحو {0} في السنة الآن، وربح حتى {1} حين 
 en: Costs about {0} a year now, and still {1} when nothing is missing
 da: Koster nu omkring {0} om året og stadig {1}, når intet mangler
 ar: تكلفة نحو {0} في السنة الآن، و{1} حتى حين لا ينقص شيء
-
-en: At the end of each of the five ages the council gives four crowns: most homes, safest power, lowest bills, cleanest air. Sixteen landmarks belong to whoever is there first, from the railways to fuel from hydrogen.
-da: Ved slutningen af hver af de fem tidsaldre giver rådet fire kongekroner: flest husstande, sikrest strøm, laveste regninger, reneste luft. Seksten vartegn tilhører den, der kommer først, fra jernbanerne til brændstof af brint.
-ar: في نهاية كل عصر من العصور الخمسة يمنح المجلس أربعة تيجان: أكثر المنازل، والكهرباء الأكثر أمانًا، وأقل الفواتير، وأنقى هواء. وستة عشر مَعلمًا تكون لمن يصل أولًا، من السكك الحديدية إلى الوقود من الهيدروجين.
 
 en: Win the contests for seven reactions
 da: Vind dysterne om syv reaktioner
@@ -2082,14 +2046,6 @@ en: 46 moments from real history call the companies to a town. Whoever comes fir
 da: 46 øjeblikke fra den virkelige historie kalder selskaberne til en by. Den, der kommer først, lærer af dem, gør forretning eller vinder husstande. Under stormfloderne i 1872 og 2023 standser uret, og du sender dine hold fra dige til dige. Husstande flytter over til de selskaber, der bar jorden til et dige, som holder.
 ar: 46 لحظة من التاريخ الحقيقي تدعو الشركات إلى بلدة. من يصل أولًا يتعلّم منها أو يعقد صفقة أو يكسب منازل. وفي فيضانَي العاصفة سنتي 1872 و2023 تتوقف الساعة، وترسل فِرقك من سدّ إلى سدّ. وتنتقل منازل إلى الشركات التي حملت تراب سدّ صمد.
 
-en: The people, their need for energy, the costs, the fuel prices, the weather and the gases come from the <1>sources</1> of this page, and the same equations count them as in the older modes. The seven reactors are the models of One Denmark, with <2>their papers</2>, and the storm floods rise as high as they were <3>measured</3>. The companies, the choice of the homes, the stations that fail, the crowns, the landmarks, the patents and the plans are rules of the game.
-da: Menneskene, deres behov for energi, omkostningerne, brændselspriserne, vejret og gasserne kommer fra <1>kilderne</1> på denne side, og de samme ligninger regner dem ud som i de ældre spil. De syv reaktorer er modellerne fra Ét Danmark med <2>deres artikler</2>, og stormfloderne stiger så højt, som de blev <3>målt</3>. Selskaberne, husstandenes valg, hvilke værker der svigter, kongekronerne, vartegnene, patenterne og planerne er spilleregler.
-ar: السكان وحاجتهم إلى الطاقة والتكاليف وأسعار الوقود والطقس والغازات تأتي من <1>مصادر</1> هذه الصفحة، وتحسبها المعادلات نفسها كما في الألعاب الأقدم. والمفاعلات السبعة هي نماذج لعبة دنمارك واحدة، مع <2>أوراقها البحثية</2>، وفيضانات العواصف ترتفع إلى الارتفاع الذي <3>قيس</3> لها. أما الشركات واختيار المنازل والمحطات التي تتعطل والتيجان والمعالم وبراءات الاختراع والخطط فهي قواعد من قواعد اللعبة.
-
-en: The thermometer shows how much warmer the Earth would be if the whole world had lived like this Denmark. At 2.9 °C with calm rivals, 2.8 °C with steady ones and 2.7 °C with strong ones the game ends, and nobody wins.
-da: Termometeret viser, hvor meget varmere Jorden ville være, hvis hele verden havde levet som dette Danmark. Ved 2.9 °C med rolige rivaler, 2.8 °C med solide og 2.7 °C med stærke er spillet slut, og ingen vinder.
-ar: ميزان الحرارة يُظهر كم كانت الأرض ستصبح أدفأ لو عاش العالم كله مثل هذه الدنمارك. عند 2.9 °C مع منافسين هادئين، و2.8 °C مع منافسين ثابتين، و2.7 °C مع منافسين أقوياء تنتهي اللعبة ولا يفوز أحد.
-
 en: You lead your company from {0} on.
 da: Du leder dit selskab fra {0}.
 ar: تقود شركتك ابتداءً من {0}.
@@ -2374,10 +2330,6 @@ en: A short game of 4 minutes
 da: Et kort spil på 4 minutter
 ar: لعبة قصيرة من 4 دقائق
 
-en: At normal speed the 200 years take 20 minutes of clock. You can stop the clock or make it faster at any time, and it stands still for the council, the contests, the hardest weeks, the storm floods and every window. If you like, it also waits whenever one of your crews is free, or your team plays for you until you take over again. The game keeps your place in this browser.
-da: Ved normal hastighed tager de 200 år 20 minutter på uret. Du kan når som helst standse uret eller få det til at gå hurtigere, og det står stille under rådet, dysterne, de hårdeste uger og stormfloderne og ved hvert vindue. Hvis du vil, venter det også, hver gang et af dine hold er ledigt, eller dit team spiller for dig, indtil du overtager igen. Spillet husker i denne browser, hvor du er nået til.
-ar: بالسرعة العادية تستغرق السنوات الـ 200 مدة 20 دقيقة من سير الساعة. تستطيع إيقاف الساعة أو تسريعها في أي وقت، وهي تتوقف أثناء المجلس والمسابقات وأصعب الأسابيع وفيضانات العواصف وعند كل نافذة. وإذا أردت، فهي تنتظر أيضًا كلما تفرّغ أحد فِرقك، أو يلعب طاقمك عنك إلى أن تتولّى القيادة من جديد. واللعبة تحفظ مكانك في هذا المتصفح.
-
 en: Five short games
 da: Fem korte spil
 ar: خمس ألعاب قصيرة
@@ -2390,6 +2342,462 @@ en: You can play in the real Denmark or in one of thirteen others. Fuel stays ch
 da: Du kan spille i det virkelige Danmark eller i et af tretten andre. Dér forbliver brændsel billigt, eller opfinderne er langsomme, eller intet kabel fører til udlandet, eller Atlanterhavets varme strøm går i stå. Hver verden har sin egen grænse for opvarmningen, så den er en fare overalt.
 ar: يمكنك أن تلعب في الدنمارك الحقيقية أو في واحدة من ثلاث عشرة أخرى. هناك يبقى الوقود رخيصًا، أو يكون المخترعون بطيئين، أو لا يصل أي كابل إلى الخارج، أو يتوقف تيار الأطلسي الدافئ. ولكل عالم حدّه الخاص للاحترار، ليبقى الاحترار خطرًا في كل مكان.
 
-en: In 600 test games the computer led all four companies. The four characters won 20% to 25% of them, and 9% ended too warm. A careful computer player won 71% of 100 games against calm rivals, 48% against steady ones and 15% against strong ones, and a careless one won no game. In the five short games a careful computer player came first in 15% to 47% of the games against steady rivals, and a careless one in 0% to 10%.
-da: I 600 testspil ledede computeren alle fire selskaber. De fire figurer vandt 20% til 25% af dem, og 9% endte for varmt. En omhyggelig spiller, styret af computeren, vandt 71% af 100 spil mod rolige rivaler, 48% mod solide og 15% mod stærke, og en skødesløs vandt ikke et eneste spil. I de fem korte spil kom en omhyggelig spiller, styret af computeren, på førstepladsen i 15% til 47% af spillene mod solide rivaler og en skødesløs i 0% til 10%.
-ar: في 600 لعبة تجريبية قاد الحاسوب الشركات الأربع كلها. فازت الشخصيات الأربع في 20% إلى 25% منها، وانتهت 9% منها بعالم أدفأ من اللازم. وفاز لاعب حاسوبي متأنٍّ في 71% من 100 لعبة أمام منافسين هادئين، وفي 48% أمام منافسين ثابتين، وفي 15% أمام منافسين أقوياء، ولم يفز لاعب مهمل بأي لعبة. وفي الألعاب القصيرة الخمس جاء لاعب حاسوبي متأنٍّ في المركز الأول في 15% إلى 47% من الألعاب أمام منافسين ثابتين، ولاعب مهمل في 0% إلى 10% منها.
+en: 2 seals
+da: 2 segl
+ar: ختمان
+
+en: 1 seal
+da: 1 segl
+ar: ختم واحد
+
+en: Read the whole letter
+da: Læs hele brevet
+ar: اقرأ الرسالة كاملة
+
+en: The words of {0}:
+da: Løfterne fra {0}:
+ar: وعود {0}:
+
+en: no promise
+da: intet løfte
+ar: بلا وعد
+
+en: not kept
+da: ikke holdt
+ar: لم يُوفَ به
+
+en: You cannot do all of it yet
+da: Du kan ikke gøre det hele endnu
+ar: لا تستطيع القيام بكل ذلك بعد
+
+en: About {0}, {1} for one crew
+da: Cirka {0}, {1} for ét hold
+ar: نحو {0}، {1} لفريق واحد
+
+en: About {0} for your library
+da: Cirka {0} for dit bibliotek
+ar: نحو {0} لمكتبتك
+
+en: {0}: the same word
+da: {0}: det samme løfte
+ar: {0}: الوعد نفسه
+
+en: What does your company promise until {0}?
+da: Hvad lover dit selskab frem til {0}?
+ar: بماذا تَعِد شركتك حتى {0}؟
+
+en: A kept word brings trust and seals, a broken one costs trust. The most seals of an age win a crown.
+da: Et holdt løfte giver tillid og segl, et brudt løfte koster tillid. Flest segl i en tidsalder vinder en kongekrone.
+ar: الوفاء بالوعد يجلب الثقة والأختام، وإخلافه يكلّفك ثقة. أكثر الأختام في عصر واحد تفوز بتاج.
+
+en: Promise nothing
+da: Lov ingenting
+ar: لا تَعِد بشيء
+
+en: The words of {0}
+da: Løfterne fra {0}
+ar: وعود {0}
+
+en: No promise.
+da: Intet løfte.
+ar: بلا وعد.
+
+en: Not kept
+da: Ikke holdt
+ar: لم يُوفَ به
+
+en: Words that you have kept: {0} of {1}.
+da: Løfter, som du har holdt: {0} af {1}.
+ar: وعود وفيتَ بها: {0} من {1}.
+
+en: The chest is empty. The first letter comes with the next council.
+da: Kisten er tom. Det første brev kommer med det næste råd.
+ar: الصندوق فارغ. الرسالة الأولى تأتي مع المجلس التالي.
+
+en: One letter lies in it.
+da: Der ligger ét brev i den.
+ar: فيه رسالة واحدة.
+
+en: {0} letters lie in it.
+da: Der ligger {0} breve i den.
+ar: فيه {0#رسالة واحدة|رسالتان|# رسائل|# رسالة}.
+
+en: Your word: {0} {1}
+da: Dit løfte: {0} {1}
+ar: وعدك: {0} {1}
+
+en: Kept.
+da: Holdt.
+ar: وُفي به.
+
+en: Brings your word nearer
+da: Bringer dit løfte nærmere
+ar: يقرّبك من الوفاء بوعدك
+
+en: Most kept words
+da: Flest holdte løfter
+ar: الأوفى بالوعود
+
+en: The most seals of the promises that you gave in this age and kept.
+da: Flest segl for løfter, som du har givet i denne tidsalder og holdt.
+ar: أكثر الأختام على وعود قطعتَها في هذا العصر ووفيتَ بها.
+
+en: Work for the millers
+da: Arbejde til møllerne
+ar: عمل للطحّانين
+
+en: Build {0} windmills or water mills.
+da: Byg {0} vejrmøller eller vandmøller.
+ar: ابنِ {0#طاحونة هواء أو ماء واحدة|طاحونتي هواء أو ماء|# طواحين هواء أو ماء|# طاحونة هواء أو ماء}.
+
+en: Schools and clinics
+da: Skoler og klinikker
+ar: مدارس وعيادات
+
+en: Open a school and clinic.
+da: Åbn en skole og klinik.
+ar: افتح مدرسة وعيادة.
+
+en: Open {0} schools and clinics.
+da: Åbn {0} skoler og klinikker.
+ar: افتح {0#مدرسة وعيادة|مدرستين وعيادتين|# مدارس وعيادات|# مدرسة وعيادة}.
+
+en: Close to the people
+da: Tæt på folk
+ar: قريبون من الناس
+
+en: Hold {0} campaigns.
+da: Hold {0} kampagner.
+ar: نظّم {0#حملة واحدة|حملتين|# حملات|# حملة}.
+
+en: Green towns
+da: Grønne byer
+ar: بلدات خضراء
+
+en: Lay out a park.
+da: Anlæg en park.
+ar: أنشئ حديقة.
+
+en: Lay out {0} parks.
+da: Anlæg {0} parker.
+ar: أنشئ {0#حديقة واحدة|حديقتين|# حدائق|# حديقة}.
+
+en: Room for the towns
+da: Plads til byerne
+ar: متّسع للبلدات
+
+en: Build housing, schools or parks {0} times.
+da: Byg boliger, skoler eller parker {0} gange.
+ar: ابنِ مساكن أو مدارس أو حدائق {0#مرة واحدة|مرتين|# مرات|# مرة}.
+
+en: Into new towns
+da: Ind i nye byer
+ar: إلى بلدات جديدة
+
+en: Open {0} new offices.
+da: Åbn {0} nye kontorer.
+ar: افتح {0#مكتبًا جديدًا واحدًا|مكتبين جديدين|# مكاتب جديدة|# مكتبًا جديدًا}.
+
+en: Trees for the grandchildren
+da: Træer til børnebørnene
+ar: أشجار للأحفاد
+
+en: Plant a forest.
+da: Plant en skov.
+ar: ازرع غابة.
+
+en: Plant {0} forests.
+da: Plant {0} skove.
+ar: ازرع {0#غابة واحدة|غابتين|# غابات|# غابة}.
+
+en: Bring steam trains to {0} towns.
+da: Få damptog til {0} byer.
+ar: أوصل القطارات البخارية إلى {0#بلدة واحدة|بلدتين|# بلدات|# بلدة}.
+
+en: Ahead of the time
+da: Forud for tiden
+ar: سابقون لعصرنا
+
+en: Learn {0} things in the library before everybody knows them.
+da: Lær {0} ting i biblioteket, før alle kender dem.
+ar: تعلّم في المكتبة {0#شيئًا واحدًا قبل أن يعرفه الجميع|شيئين قبل أن يعرفهما الجميع|# أشياء قبل أن يعرفها الجميع|# شيئًا قبل أن يعرفها الجميع}.
+
+en: Light for the towns
+da: Lys til byerne
+ar: نور للبلدات
+
+en: Build {0} stations for coal, oil, gas, wood or water.
+da: Byg {0} værker til kul, olie, gas, træ eller vand.
+ar: ابنِ {0#محطة واحدة|محطتين|# محطات|# محطة} للفحم أو النفط أو الغاز أو الخشب أو الماء.
+
+en: Lay {0} cables between towns.
+da: Læg {0} kabler mellem byer.
+ar: مُدّ {0#كابلًا واحدًا|كابلين|# كابلات|# كابلًا} بين البلدات.
+
+en: Build wind turbines on land once.
+da: Byg vindmøller på land én gang.
+ar: ابنِ توربينات رياح على اليابسة مرة واحدة.
+
+en: Build wind turbines on land {0} times.
+da: Byg vindmøller på land {0} gange.
+ar: ابنِ توربينات رياح على اليابسة {0#مرة واحدة|مرتين|# مرات|# مرة}.
+
+en: Motors for the workshops
+da: Motorer til værkstederne
+ar: محركات للورش
+
+en: Bring motors to the farms and factories of {0} towns.
+da: Få motorer til gårde og fabrikker i {0} byer.
+ar: أوصل المحركات إلى المزارع والمصانع في {0#بلدة واحدة|بلدتين|# بلدات|# بلدة}.
+
+en: Power from wood
+da: Strøm fra træ
+ar: كهرباء من الخشب
+
+en: Build {0} stations that burn wood and straw.
+da: Byg {0} værker, der brænder træ og halm.
+ar: ابنِ {0#محطة واحدة تحرق|محطتين تحرقان|# محطات تحرق|# محطة تحرق} الخشب والقش.
+
+en: Low prices
+da: Lave priser
+ar: أسعار منخفضة
+
+en: Keep the price below the usual in {0} of the ten years.
+da: Hold prisen under det normale i {0} af de ti år.
+ar: أبقِ السعر تحت المعتاد في {0} من السنوات العشر.
+
+en: Warm water for the towns
+da: Varmt vand til byerne
+ar: ماء ساخن للبلدات
+
+en: Lay district heating in {0} towns.
+da: Læg fjernvarme i {0} byer.
+ar: مُدّ تدفئة المناطق في {0#بلدة واحدة|بلدتين|# بلدات|# بلدة}.
+
+en: Lay {0} cables to other countries.
+da: Læg {0} kabler til andre lande.
+ar: مُدّ {0#كابلًا واحدًا|كابلين|# كابلات|# كابلًا} إلى بلدان أخرى.
+
+en: Oil for the homes
+da: Olie til hjemmene
+ar: نفط للمنازل
+
+en: Bring oil burners to {0} towns.
+da: Få oliefyr til {0} byer.
+ar: أوصل حارقات النفط إلى {0#بلدة واحدة|بلدتين|# بلدات|# بلدة}.
+
+en: Heat from straw
+da: Varme fra halm
+ar: حرارة من القش
+
+en: Bring district heating with wood and straw to {0} towns.
+da: Få fjernvarme med træ og halm til {0} byer.
+ar: أوصل تدفئة المناطق بالخشب والقش إلى {0#بلدة واحدة|بلدتين|# بلدات|# بلدة}.
+
+en: Heat from the ground and the air
+da: Varme fra jorden og luften
+ar: حرارة من الأرض والهواء
+
+en: Heat {0} towns with heat pumps.
+da: Varm {0} byer op med varmepumper.
+ar: دفّئ {0#بلدة واحدة|بلدتين|# بلدات|# بلدة} بالمضخات الحرارية.
+
+en: To the atom
+da: Til atomet
+ar: إلى الذرّة
+
+en: Build a nuclear station.
+da: Byg et kernekraftværk.
+ar: ابنِ محطة نووية.
+
+en: Gas for the homes
+da: Gas til hjemmene
+ar: غاز للمنازل
+
+en: Heat {0} towns with gas.
+da: Varm {0} byer op med gas.
+ar: دفّئ {0#بلدة واحدة|بلدتين|# بلدات|# بلدة} بالغاز.
+
+en: Insulate homes {0} times, each time one town and one step.
+da: Isolér boliger {0} gange, hver gang én by og ét trin.
+ar: اعزل المنازل {0#مرة واحدة|مرتين|# مرات|# مرة}، وفي كل مرة بلدة واحدة وخطوة واحدة.
+
+en: Build {0} biogas plants.
+da: Byg {0} biogasanlæg.
+ar: ابنِ {0#محطة غاز حيوي واحدة|محطتي غاز حيوي|# محطات غاز حيوي|# محطة غاز حيوي}.
+
+en: The wind at sea
+da: Vinden på havet
+ar: الرياح في البحر
+
+en: Build wind turbines at sea {0} times.
+da: Byg vindmøller på havet {0} gange.
+ar: ابنِ توربينات رياح في البحر {0#مرة واحدة|مرتين|# مرات|# مرة}.
+
+en: Power for still nights
+da: Strøm til vindstille nætter
+ar: كهرباء لليالي الساكنة
+
+en: Build {0} gas power stations.
+da: Byg {0} gaskraftværker.
+ar: ابنِ {0#محطة كهرباء تعمل|محطتي كهرباء تعملان|# محطات كهرباء تعمل|# محطة كهرباء تعمل} بالغاز.
+
+en: Fields of sunlight
+da: Marker med sollys
+ar: حقول من ضوء الشمس
+
+en: Build {0} solar fields.
+da: Byg {0} solcelleparker.
+ar: ابنِ {0#حقلًا شمسيًا واحدًا|حقلين شمسيين|# حقول شمسية|# حقلًا شمسيًا}.
+
+en: Build {0} e-fuel plants.
+da: Byg {0} anlæg til e-brændstof.
+ar: ابنِ {0#منشأة واحدة|منشأتين|# منشآت|# منشأة} للوقود الإلكتروني.
+
+en: Bread from the wind
+da: Brød fra vinden
+ar: خبز من الرياح
+
+en: Build {0} ammonia plants.
+da: Byg {0} ammoniakanlæg.
+ar: ابنِ {0#منشأة أمونيا واحدة|منشأتي أمونيا|# منشآت أمونيا|# منشأة أمونيا}.
+
+en: Quiet streets
+da: Stille gader
+ar: شوارع هادئة
+
+en: Bring electric cars to {0} towns.
+da: Få elbiler til {0} byer.
+ar: أوصل السيارات الكهربائية إلى {0#بلدة واحدة|بلدتين|# بلدات|# بلدة}.
+
+en: Clean farms
+da: Rene gårde
+ar: مزارع نظيفة
+
+en: Make the farms around {0} towns cleaner.
+da: Gør gårdene omkring {0} byer renere.
+ar: اجعل المزارع حول {0#بلدة واحدة|بلدتين|# بلدات|# بلدة} أنظف.
+
+en: The last smoke
+da: Den sidste røg
+ar: آخر دخان
+
+en: Build {0} plants that catch CO₂.
+da: Byg {0} anlæg, der fanger CO₂.
+ar: ابنِ {0#منشأة واحدة تحتجز|منشأتين تحتجزان|# منشآت تحتجز|# منشأة تحتجز} CO₂.
+
+en: The council meets every ten years. In 1890 it gives five crowns: most homes, safest power, lowest bills, cleanest air and most kept words.
+da: Rådet mødes hvert tiende år. I 1890 giver det fem kongekroner: flest husstande, sikrest strøm, laveste regninger, reneste luft og flest holdte løfter.
+ar: المجلس يجتمع كل عشر سنوات. في 1890 يمنح خمسة تيجان: أكثر المنازل، والكهرباء الأكثر أمانًا، وأقل الفواتير، وأنقى هواء، والأوفى بالوعود.
+
+en: Your word is the ring beside your crews. It fills with every order that brings it nearer. Tap it to read the letter again.
+da: Dit løfte er ringen ved siden af dine hold. Den fyldes med hver ordre, der bringer det nærmere. Tryk på den for at læse brevet igen.
+ar: وعدك هو الحلقة بجانب فرقك. تمتلئ مع كل أمر يقرّبك من الوفاء به. اضغط عليها لتقرأ الرسالة مرة أخرى.
+
+en: In {0} the council gives five crowns. Each is worth {1}.
+da: I {0} giver rådet fem kongekroner. Hver er {1} værd.
+ar: في {0} يمنح المجلس خمسة تيجان. قيمة كل تاج: {1}.
+
+en: An age is over. The council gives five crowns, each worth {0}.
+da: En tidsalder er forbi. Rådet giver fem kongekroner, hver {0} værd.
+ar: انتهى عصر. يمنح المجلس خمسة تيجان، قيمة كل منها: {0}.
+
+en: {0}The chest
+da: {0}Kisten
+ar: {0}الصندوق
+
+en: Four companies share one Denmark from 1850 to 2050. In 1890, 1930, 1970, 2010 and 2050 the council gives five crowns. Landmarks give 2 points to the first company that reaches them. The most points win in 2050.
+da: Fire selskaber deler ét Danmark fra 1850 til 2050. I 1890, 1930, 1970, 2010 og 2050 giver rådet fem kongekroner. Vartegn giver 2 point til det første selskab, der når dem. Flest point vinder i 2050.
+ar: أربع شركات تتقاسم دنمارك واحدة من 1850 إلى 2050. في 1890 و1930 و1970 و2010 و2050 يمنح المجلس خمسة تيجان. والمعالم تعطي نقطتين لأول شركة تبلغها. وأكثر النقاط يفوز في 2050.
+
+en: Letters of the chest
+da: Kistens breve
+ar: رسائل الصندوق
+
+en: Every ten years somebody of an old family puts a thing and a letter into a chest, and the letter asks each company for its word. You promise one of three things for the next ten years, or nothing. A kept word brings trust and a seal, a bold one two seals, and a broken word costs trust. The most seals of an age win a crown.
+da: Hvert tiende år lægger én fra en gammel familie en ting og et brev i en kiste, og brevet beder hvert selskab om et løfte. Du lover én af tre ting for de næste ti år, eller ingenting. Et holdt løfte giver tillid og ét segl, et dristigt to segl, og et brudt løfte koster tillid. Flest segl i en tidsalder vinder en kongekrone.
+ar: كل عشر سنوات يضع أحد أفراد أسرة قديمة شيئًا ورسالة في صندوق، وتطلب الرسالة من كل شركة وعدًا. تَعِد بواحد من ثلاثة أشياء للسنوات العشر التالية، أو لا تَعِد بشيء. الوفاء بالوعد يجلب الثقة وختمًا واحدًا، والوفاء بوعد جريء يجلب ختمين، وإخلاف الوعد يكلّفك ثقة. أكثر الأختام في عصر واحد تفوز بتاج.
+
+en: You kept your word: {0}. {1}.
+da: Du holdt dit løfte: {0}. {1}.
+ar: وفيتَ بوعدك: {0}. {1}.
+
+en: You kept your word.
+da: Du holdt dit løfte.
+ar: وفيتَ بوعدك.
+
+en: The engineer kept their word: {0}. {1}.
+da: Ingeniøren holdt sit løfte: {0}. {1}.
+ar: وفى المهندس بوعده: {0}. {1}.
+
+en: The treasurer kept their word: {0}. {1}.
+da: Kassereren holdt sit løfte: {0}. {1}.
+ar: وفت أمينة الخزانة بوعدها: {0}. {1}.
+
+en: The forester kept their word: {0}. {1}.
+da: Skovfogeden holdt sit løfte: {0}. {1}.
+ar: وفى الحراجي بوعده: {0}. {1}.
+
+en: You did not keep your word: {0}.
+da: Du holdt ikke dit løfte: {0}.
+ar: لم تفِ بوعدك: {0}.
+
+en: The engineer did not keep their word: {0}.
+da: Ingeniøren holdt ikke sit løfte: {0}.
+ar: لم يفِ المهندس بوعده: {0}.
+
+en: The treasurer did not keep their word: {0}.
+da: Kassereren holdt ikke sit løfte: {0}.
+ar: لم تفِ أمينة الخزانة بوعدها: {0}.
+
+en: The forester did not keep their word: {0}.
+da: Skovfogeden holdt ikke sit løfte: {0}.
+ar: لم يفِ الحراجي بوعده: {0}.
+
+en: Three years are left for your word.
+da: Der er tre år tilbage til dit løfte.
+ar: بقيت ثلاث سنوات للوفاء بوعدك.
+
+en: Three years are left for your word. {0}
+da: Der er tre år tilbage til dit løfte. {0}
+ar: بقيت ثلاث سنوات للوفاء بوعدك. {0}
+
+en: {0} of {1}.
+da: {0} af {1}.
+ar: {0} من {1}.
+
+en: {0} So far: {1} of {2}.
+da: {0} Indtil nu: {1} af {2}.
+ar: {0} حتى الآن: {1} من {2}.
+
+en: kept
+da: holdt
+ar: وُفي به
+
+en: A letter from the chest: a thing on a wooden table, the person who wrote, the first lines of the letter and the first of three promises
+da: Et brev fra kisten: en ting på et træbord, personen, der skrev, de første linjer af brevet og det første af tre løfter
+ar: رسالة من الصندوق: شيء على طاولة خشبية، والشخص الذي كتبها، والأسطر الأولى من الرسالة، وأول وعد من ثلاثة وعود
+
+en: Give your word
+da: Giv dit løfte
+ar: اقطع وعدًا
+
+en: Every ten years somebody of an invented family puts a thing and a letter into an old chest, and the letter asks each company for a promise. A kept word brings trust and a seal, a broken one costs trust. What is true in a letter stands below it, with its sources.
+da: Hvert tiende år lægger én fra en opdigtet familie en ting og et brev i en gammel kiste, og brevet beder hvert selskab om et løfte. Et holdt løfte giver tillid og et segl, et brudt koster tillid. Hvad der er sandt i et brev, står under det, med kilder.
+ar: كل عشر سنوات يضع أحد أفراد أسرة مختلَقة شيئًا ورسالة في صندوق قديم، وتطلب الرسالة من كل شركة وعدًا. الوفاء بالوعد يجلب الثقة وختمًا، وإخلافه يكلّف ثقة. وما هو صحيح في الرسالة مكتوب تحتها مع مصادره.
+
+en: At normal speed the 200 years take 20 minutes of clock. You can stop the clock or make it faster at any time, and it stands still for the council, the letters, the contests, the hardest weeks, the storm floods and every window. If you like, it also waits whenever one of your crews is free, or your team plays for you until you take over again. The game keeps your place in this browser.
+da: Ved normal hastighed tager de 200 år 20 minutter på uret. Du kan når som helst standse uret eller få det til at gå hurtigere, og det står stille under rådet, brevene, dysterne, de hårdeste uger og stormfloderne og ved hvert vindue. Hvis du vil, venter det også, hver gang et af dine hold er ledigt, eller dit team spiller for dig, indtil du overtager igen. Spillet husker i denne browser, hvor du er nået til.
+ar: بالسرعة العادية تستغرق السنوات الـ 200 مدة 20 دقيقة من سير الساعة. تستطيع إيقاف الساعة أو تسريعها في أي وقت، وهي تتوقف أثناء المجلس والرسائل والمسابقات وأصعب الأسابيع وفيضانات العواصف وعند كل نافذة. وإذا أردت، فهي تنتظر أيضًا كلما تفرّغ أحد فِرقك، أو يلعب طاقمك عنك إلى أن تتولّى القيادة من جديد. واللعبة تحفظ مكانك في هذا المتصفح.
+
+en: The people, their need for energy, the costs, the fuel prices, the weather and the gases come from the <1>sources</1> of this page, and the same equations count them as in the older modes. The seven reactors are the models of One Denmark, with <2>their papers</2>, and the storm floods rise as high as they were <3>measured</3>. The companies, the choice of the homes, the stations that fail, the crowns, the landmarks, the patents, the promises and the plans are rules of the game.
+da: Menneskene, deres behov for energi, omkostningerne, brændselspriserne, vejret og gasserne kommer fra <1>kilderne</1> på denne side, og de samme ligninger regner dem ud som i de ældre spil. De syv reaktorer er modellerne fra Ét Danmark med <2>deres artikler</2>, og stormfloderne stiger så højt, som de blev <3>målt</3>. Selskaberne, husstandenes valg, hvilke værker der svigter, kongekronerne, vartegnene, patenterne, løfterne og planerne er spilleregler.
+ar: السكان وحاجتهم إلى الطاقة والتكاليف وأسعار الوقود والطقس والغازات تأتي من <1>مصادر</1> هذه الصفحة، وتحسبها المعادلات نفسها كما في الألعاب الأقدم. والمفاعلات السبعة هي نماذج لعبة دنمارك واحدة، مع <2>أوراقها البحثية</2>، وفيضانات العواصف ترتفع إلى الارتفاع الذي <3>قيس</3> لها. أما الشركات واختيار المنازل والمحطات التي تتعطل والتيجان والمعالم وبراءات الاختراع والوعود والخطط فهي قواعد من قواعد اللعبة.
+
+en: At the end of each of the five ages the council gives five crowns: most homes, safest power, lowest bills, cleanest air and most kept words. Sixteen landmarks belong to whoever is there first, from the railways to fuel from hydrogen. But the thermometer shows how much warmer the Earth would be if the whole world had lived like this Denmark. At 2.9 °C with calm rivals, 2.8 °C with steady ones and 2.7 °C with strong ones the game ends, and nobody wins.
+da: Ved slutningen af hver af de fem tidsaldre giver rådet fem kongekroner: flest husstande, sikrest strøm, laveste regninger, reneste luft og flest holdte løfter. Seksten vartegn tilhører den, der kommer først, fra jernbanerne til brændstof af brint. Men termometeret viser, hvor meget varmere Jorden ville være, hvis hele verden havde levet som dette Danmark. Ved 2.9 °C med rolige rivaler, 2.8 °C med solide og 2.7 °C med stærke er spillet slut, og ingen vinder.
+ar: في نهاية كل عصر من العصور الخمسة يمنح المجلس خمسة تيجان: أكثر المنازل، والكهرباء الأكثر أمانًا، وأقل الفواتير، وأنقى هواء، والأوفى بالوعود. وستة عشر مَعلمًا تكون لمن يصل أولًا، من السكك الحديدية إلى الوقود من الهيدروجين. لكن ميزان الحرارة يُظهر كم كانت الأرض ستصبح أدفأ لو عاش العالم كله مثل هذه الدنمارك. عند 2.9 °C مع منافسين هادئين، و2.8 °C مع منافسين ثابتين، و2.7 °C مع منافسين أقوياء تنتهي اللعبة ولا يفوز أحد.
+
+en: In 600 test games the computer led all four companies. The four characters won 19% to 30% of them, and 5% ended too warm. A careful computer player won 62% of 100 games against calm rivals, 42% against steady ones and 12% against strong ones, and a careless one won no game. In the five short games a careful computer player came first in 17% to 37% of the games against steady rivals, and a careless one in 2% to 5%.
+da: I 600 testspil ledede computeren alle fire selskaber. De fire figurer vandt 19% til 30% af dem, og 5% endte for varmt. En omhyggelig spiller, styret af computeren, vandt 62% af 100 spil mod rolige rivaler, 42% mod solide og 12% mod stærke, og en skødesløs vandt ikke et eneste spil. I de fem korte spil kom en omhyggelig spiller, styret af computeren, på førstepladsen i 17% til 37% af spillene mod solide rivaler og en skødesløs i 2% til 5%.
+ar: في 600 لعبة تجريبية قاد الحاسوب الشركات الأربع كلها. فازت الشخصيات الأربع في 19% إلى 30% منها، وانتهت 5% منها بعالم أدفأ من اللازم. وفاز لاعب حاسوبي متأنٍّ في 62% من 100 لعبة أمام منافسين هادئين، وفي 42% أمام منافسين ثابتين، وفي 12% أمام منافسين أقوياء، ولم يفز لاعب مهمل بأي لعبة. وفي الألعاب القصيرة الخمس جاء لاعب حاسوبي متأنٍّ في المركز الأول في 17% إلى 37% من الألعاب أمام منافسين ثابتين، ولاعب مهمل في 2% إلى 5% منها.

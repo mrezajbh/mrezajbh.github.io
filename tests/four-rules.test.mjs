@@ -17,7 +17,7 @@ import {G} from "../assets/js/game/data.js";
 const {A, NK, N, KINDS, TECH, TI} = E, ALL = [...Array(A).keys()], CO = [0, 1, 2, 3], sum = l => l.reduce((a, b) => a + b, 0);
 // a game in which the computer leads the three rivals, and the player's company too when auto is set
 const play = (o = {}) => { const log = []; const L = createFour({seed: 7, level: 1, homes: [8, 11, 4, 0], era, minds: (api, c) => mind(api, c, api.Z.level, WHO[c]), on: (e, d) => log.push([e, d]), ...o}); return {L, log}; };
-const until = (L, y) => { while (L.year < y - 1e-9 && L.t < N && !L.wait) L.tick(Math.min(1, y - L.year)); return L; };
+const until = (L, y) => { while (L.year < y - 1e-9 && L.t < N && !L.wait) { if (L.Z.chest.open >= 0) L.word(-1); L.tick(Math.min(1, y - L.year)); } return L; };
 
 test("a game begins fairly: one town, two crews and the same money for each company", () => {
   const {L} = play();
@@ -78,7 +78,7 @@ test("the council: whoever has the fewest points chooses first, every plan goes 
 
 test("a moment of history belongs to the first company that comes, and only to one that has an office there", () => {
   const {L, log} = play({auto: false, minds: undefined}); let m = null;
-  while (!m && L.year < 1959) { if (L.wait) { if (!L.wait.voted) L.vote(0); L.pick(L.Z.deal.cards.find(k => L.Z.deal.taken[k] === undefined)); } L.tick(.25); m = L.Z.mom.open.find(x => L.co[0].on[x.a]) || null; }
+  while (!m && L.year < 1959) { if (L.Z.chest.open >= 0) L.word(-1); if (L.wait) { if (!L.wait.voted) L.vote(0); L.pick(L.Z.deal.cards.find(k => L.Z.deal.taken[k] === undefined)); } L.tick(.25); m = L.Z.mom.open.find(x => L.co[0].on[x.a]) || null; }
   assert.ok(m, "something happened in Odense before 1959"); const p = L.co[0], money = p.money;
   assert.equal(L.visit(1, m.k, "money"), L.co[1].on[m.a] === 1); assert.ok(L.visit(0, m.k, "money")); assert.ok(p.money > money); assert.equal(L.visit(0, m.k, "learn"), false, "only once"); assert.ok(log.some(([e, d]) => e === "moment" && MOMENTS[d.k].a === m.a));
   for (const [k, x] of MOMENTS.entries()) assert.ok(x.y >= 1850 && x.y < 2050 && x.a >= 0 && x.a < A, "moment " + k);

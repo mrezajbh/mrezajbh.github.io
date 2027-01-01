@@ -41,12 +41,19 @@ test("the pictures of the main game's section are there for every language", () 
   for (const l of LANGS) { const h = read(l + "game.html"), p = own(h, /(?:srcset|src)="([^"]*\/img\/four\/[^"]+)"/g); assert.equal(p.length, 18); for (const x of p) assert.ok(there(l, x), l + x); }
 });
 
+// the main game takes colour, line and room away from every button before its own rules give them back; the buttons of the laboratory must keep theirs
+test("the buttons of the laboratory keep their own look in the main game", () => {
+  for (const l of ["", "ar/"]) { const s = read(l + "assets/css/four.css").replace(/\/\*[\s\S]*?\*\//g, ""), m = [...s.matchAll(/([^{}]*)\{([^{}]*)\}/g)].filter(([, k, v]) => /\.m4 button(?![-\w])(?!\.)/.test(k) && /background:none/.test(v)); assert.ok(m.length, l + "the rule is there");
+    for (const [, k] of m) assert.match(k, /:where\(:not\(\.d-lab \*/, l + k.trim()); }
+});
+
 // the commands of the buttons stand in three tables that are joined in main.js: a name that stands in two of them would switch one button off without any error
 test("every button of the main game has a command, and no command hides another", () => {
   const names = s => { const o = []; let i = s.indexOf("const DO={"), d = 1, q = "", w = ""; assert.ok(i >= 0);
     for (i += 10; d && i < s.length; i++) { const c = s[i];
       if (q) { if (c === "\\") i++; else if (c === q) q = ""; continue; }
       if (c === '"' || c === "'" || c === "`") { q = c; continue; }
+      if (c === "/" && s[i + 1] === "/") { i = s.indexOf("\n", i); continue; }      // a remark between two commands
       if ("{([".includes(c)) { if (d === 1 && w.trim()) { o.push(w.trim()); w = ""; } d++; continue; }
       if ("})]".includes(c)) { d--; continue; }
       if (d === 1) w = c === "," ? "" : w + c; }

@@ -28,8 +28,43 @@ export const WHY={end:"The game is over.",here:"You have an office here.",far:"N
 export const CLOSED="In this world the ground stays closed. The CO₂ can only become fuel.",shut=p=>G.nostore&&p.k==="n"&&["capture","dac"].includes(KINDS[p.v]);
 export const techOf=i=>W.TECHS[TECH[i][0]];
 export const know=i=>`First somebody must know this: ${W.TECHS[TECH[i][0]]}.`;
-// the four crowns, and what they count
-export const CROWN={homes:["Most homes","The largest part of all homes of Denmark."],safe:["Safest power","The most stations for the darkest evening, measured by what your homes need. Dark homes in the hardest week count against it."],cheap:["Lowest bills","Your homes pay the smallest part of their income."],clean:["Cleanest air","Your homes and stations give off the least CO₂ for each person."]};
+// the five crowns, and what they count
+export const CROWN={homes:["Most homes","The largest part of all homes of Denmark."],safe:["Safest power","The most stations for the darkest evening, measured by what your homes need. Dark homes in the hardest week count against it."],cheap:["Lowest bills","Your homes pay the smallest part of their income."],clean:["Cleanest air","Your homes and stations give off the least CO₂ for each person."],word:["Most kept words","The most seals of the promises that you gave in this age and kept."]};
+// the promises of the letters (chest.js): name, what the word asks for, and the piece in the picture. n: how many
+const P=(k,v=0)=>k==="n"?{k,v:KINDS.indexOf(v)}:{k,v};
+export const VOW={
+  mills:["Work for the millers",n=>`Build ${n} windmills or water mills.`,P("n","windmill")],
+  school:["Schools and clinics",n=>n===1?"Open a school and clinic.":`Open ${n} schools and clinics.`,P("dist",1)],
+  people:["Close to the people",n=>`Hold ${n} campaigns.`,P("woo")],
+  park:["Green towns",n=>n===1?"Lay out a park.":`Lay out ${n} parks.`,P("dist",2)],
+  build:["Room for the towns",n=>`Build housing, schools or parks ${n} times.`,P("dist",0)],
+  office:["Into new towns",n=>`Open ${n} new offices.`,P("join")],
+  forest:["Trees for the grandchildren",n=>n===1?"Plant a forest.":`Plant ${n} forests.`,P("n","forest")],
+  train:["The railway",n=>`Bring steam trains to ${n} towns.`,P("r",1)],
+  study:["Ahead of the time",n=>`Learn ${n} things in the library before everybody knows them.`,{t:"book"}],
+  station:["Light for the towns",n=>`Build ${n} stations for coal, oil, gas, wood or water.`,P("n","coal")],
+  cable:["One grid",n=>`Lay ${n} cables between towns.`,P("link")],
+  wind:["Power from the wind",n=>n===1?"Build wind turbines on land once.":`Build wind turbines on land ${n} times.`,P("n","wind")],
+  motor:["Motors for the workshops",n=>`Bring motors to the farms and factories of ${n} towns.`,P("w",2)],
+  wood:["Power from wood",n=>`Build ${n} stations that burn wood and straw.`,P("n","woodst")],
+  low:["Low prices",n=>`Keep the price below the usual in ${n} of the ten years.`,{t:"coin"}],
+  pipes:["Warm water for the towns",n=>`Lay district heating in ${n} towns.`,P("h",5)],
+  abroad:["The neighbours",n=>`Lay ${n} cables to other countries.`,P("n","abroad")],
+  oil:["Oil for the homes",n=>`Bring oil burners to ${n} towns.`,P("h",2)],
+  straw:["Heat from straw",n=>`Bring district heating with wood and straw to ${n} towns.`,P("h",6)],
+  pump:["Heat from the ground and the air",n=>`Heat ${n} towns with heat pumps.`,P("h",4)],
+  atom:["To the atom",()=>"Build a nuclear station.",P("n","nuclear")],
+  gas:["Gas for the homes",n=>`Heat ${n} towns with gas.`,P("h",3)],
+  walls:["Warm walls",n=>`Insulate homes ${n} times, each time one town and one step.`,P("i",1)],
+  biogas:["Gas from manure",n=>`Build ${n} biogas plants.`,P("n","biogas")],
+  sea:["The wind at sea",n=>`Build wind turbines at sea ${n} times.`,P("n","sea")],
+  gasst:["Power for still nights",n=>`Build ${n} gas power stations.`,P("n","gasst")],
+  sun:["Fields of sunlight",n=>`Build ${n} solar fields.`,P("n","sun")],
+  fuel:["Fuel for ships and planes",n=>`Build ${n} e-fuel plants.`,P("n","efuel")],
+  ammonia:["Bread from the wind",n=>`Build ${n} ammonia plants.`,P("n","ammonia")],
+  ecar:["Quiet streets",n=>`Bring electric cars to ${n} towns.`,P("r",4)],
+  farm:["Clean farms",n=>`Make the farms around ${n} towns cleaner.`,P("f",2)],
+  catch:["The last smoke",n=>`Build ${n} plants that catch CO₂.`,P("n","capture")]};
 // the landmarks: name, and what it takes
 export const MARK={rail:["The railways","Lead 3 towns with trains."],light:["First light","Build the first power station."],town:["Five towns","Lead 5 towns at once."],grid:["The grid","Own 4 cables between towns."],power:["A billion kilowatt hours","Make 1 TWh of power in one year."],warm:["Warm without smoke","Lead 3 towns with heat pumps or district heating."],walls:["Thick walls","Lead 3 towns with the second step of insulation."],wind:["The new windmills","Own 500 MW of wind turbines on land after 1950."],sea:["Out to sea","Build the first wind turbines at sea."],cars:["Silent streets","Lead 3 towns with electric cars."],fuel:["Molecules","Make fuel or ammonia from hydrogen."],ships:["Fuel for ships","Make 2 TWh of fuel and fertiliser from hydrogen in one year."],life:["A clean life","Your homes cause less than half a tonne of CO₂ for each person, after 1990."],store:["Back into the ground","Store 1 million tonnes of CO₂ in one year."],forest:["The new forest","Plant forest on 516 km²."],clean:["Clean power","Make 2 TWh in one year with almost no CO₂."]};
 // which golden figure of the living map (STATUE in src/world/things.js) stands for a landmark, where it is not the one with the same name
@@ -67,7 +102,8 @@ export const TEACH={
   town:"Homes choose their company every year. Tap a town to see who leads it, and why its homes like you.",
   lib:"Your library is open. Learn something before all others do: until then only you may build it.",
   rival:"The others build on the same map. A building site, a treasure or a landmark belongs to whoever is first. A town can be won over.",
-  crowns:"The council meets every ten years. In 1890 it gives four crowns: most homes, safest power, lowest bills and cleanest air.",
+  crowns:"The council meets every ten years. In 1890 it gives five crowns: most homes, safest power, lowest bills, cleanest air and most kept words.",
+  word:"Your word is the ring beside your crews. It fills with every order that brings it nearer. Tap it to read the letter again.",
   spare:"In windy hours Denmark now throws power away. Electrolysers turn it into hydrogen, and works make fertiliser and fuel of the hydrogen. Look at the shelf of works.",
   star:"Two rings at the right end of your crews show the two goals of this age. Tap one to read what it takes.",
   hold:"Too fast for you? Tap here, and the clock waits whenever one of your crews is free.",

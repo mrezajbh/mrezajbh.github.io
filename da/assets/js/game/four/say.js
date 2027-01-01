@@ -28,8 +28,43 @@ export const WHY={end:"Spillet er slut.",here:"Du har et kontor her.",far:"Ingen
 export const CLOSED="I denne verden forbliver jorden lukket. CO₂ kan kun blive til brændstof.",shut=p=>G.nostore&&p.k==="n"&&["capture","dac"].includes(KINDS[p.v]);
 export const techOf=i=>W.TECHS[TECH[i][0]];
 export const know=i=>`Først skal nogen kende dette: ${$D(W.TECHS[TECH[i][0]])}.`;
-// the four crowns, and what they count
-export const CROWN={homes:["Flest husstande","Den største del af alle Danmarks husstande."],safe:["Sikrest strøm","Flest værker til den mørkeste aften, målt på, hvad dine husstande har brug for. Mørke husstande i den hårdeste uge tæller imod."],cheap:["Laveste regninger","Dine husstande betaler den mindste del af deres indkomst."],clean:["Reneste luft","Dine husstande og værker udleder mindst CO₂ pr. person."]};
+// the five crowns, and what they count
+export const CROWN={homes:["Flest husstande","Den største del af alle Danmarks husstande."],safe:["Sikrest strøm","Flest værker til den mørkeste aften, målt på, hvad dine husstande har brug for. Mørke husstande i den hårdeste uge tæller imod."],cheap:["Laveste regninger","Dine husstande betaler den mindste del af deres indkomst."],clean:["Reneste luft","Dine husstande og værker udleder mindst CO₂ pr. person."],word:["Flest holdte løfter","Flest segl for løfter, som du har givet i denne tidsalder og holdt."]};
+// the promises of the letters (chest.js): name, what the word asks for, and the piece in the picture. n: how many
+const P=(k,v=0)=>k==="n"?{k,v:KINDS.indexOf(v)}:{k,v};
+export const VOW={
+  mills:["Arbejde til møllerne",n=>`Byg ${$D(n)} vejrmøller eller vandmøller.`,P("n","windmill")],
+  school:["Skoler og klinikker",n=>n===1?"Åbn en skole og klinik.":`Åbn ${$D(n)} skoler og klinikker.`,P("dist",1)],
+  people:["Tæt på folk",n=>`Hold ${$D(n)} kampagner.`,P("woo")],
+  park:["Grønne byer",n=>n===1?"Anlæg en park.":`Anlæg ${$D(n)} parker.`,P("dist",2)],
+  build:["Plads til byerne",n=>`Byg boliger, skoler eller parker ${$D(n)} gange.`,P("dist",0)],
+  office:["Ind i nye byer",n=>`Åbn ${$D(n)} nye kontorer.`,P("join")],
+  forest:["Træer til børnebørnene",n=>n===1?"Plant en skov.":`Plant ${$D(n)} skove.`,P("n","forest")],
+  train:["Jernbanen",n=>`Få damptog til ${$D(n)} byer.`,P("r",1)],
+  study:["Forud for tiden",n=>`Lær ${$D(n)} ting i biblioteket, før alle kender dem.`,{t:"book"}],
+  station:["Lys til byerne",n=>`Byg ${$D(n)} værker til kul, olie, gas, træ eller vand.`,P("n","coal")],
+  cable:["Ét elnet",n=>`Læg ${$D(n)} kabler mellem byer.`,P("link")],
+  wind:["Strøm fra vinden",n=>n===1?"Byg vindmøller på land én gang.":`Byg vindmøller på land ${$D(n)} gange.`,P("n","wind")],
+  motor:["Motorer til værkstederne",n=>`Få motorer til gårde og fabrikker i ${$D(n)} byer.`,P("w",2)],
+  wood:["Strøm fra træ",n=>`Byg ${$D(n)} værker, der brænder træ og halm.`,P("n","woodst")],
+  low:["Lave priser",n=>`Hold prisen under det normale i ${$D(n)} af de ti år.`,{t:"coin"}],
+  pipes:["Varmt vand til byerne",n=>`Læg fjernvarme i ${$D(n)} byer.`,P("h",5)],
+  abroad:["Naboerne",n=>`Læg ${$D(n)} kabler til andre lande.`,P("n","abroad")],
+  oil:["Olie til hjemmene",n=>`Få oliefyr til ${$D(n)} byer.`,P("h",2)],
+  straw:["Varme fra halm",n=>`Få fjernvarme med træ og halm til ${$D(n)} byer.`,P("h",6)],
+  pump:["Varme fra jorden og luften",n=>`Varm ${$D(n)} byer op med varmepumper.`,P("h",4)],
+  atom:["Til atomet",()=>"Byg et kernekraftværk.",P("n","nuclear")],
+  gas:["Gas til hjemmene",n=>`Varm ${$D(n)} byer op med gas.`,P("h",3)],
+  walls:["Varme vægge",n=>`Isolér boliger ${$D(n)} gange, hver gang én by og ét trin.`,P("i",1)],
+  biogas:["Gas fra husdyrgødning",n=>`Byg ${$D(n)} biogasanlæg.`,P("n","biogas")],
+  sea:["Vinden på havet",n=>`Byg vindmøller på havet ${$D(n)} gange.`,P("n","sea")],
+  gasst:["Strøm til vindstille nætter",n=>`Byg ${$D(n)} gaskraftværker.`,P("n","gasst")],
+  sun:["Marker med sollys",n=>`Byg ${$D(n)} solcelleparker.`,P("n","sun")],
+  fuel:["Brændstof til skibe og fly",n=>`Byg ${$D(n)} anlæg til e-brændstof.`,P("n","efuel")],
+  ammonia:["Brød fra vinden",n=>`Byg ${$D(n)} ammoniakanlæg.`,P("n","ammonia")],
+  ecar:["Stille gader",n=>`Få elbiler til ${$D(n)} byer.`,P("r",4)],
+  farm:["Rene gårde",n=>`Gør gårdene omkring ${$D(n)} byer renere.`,P("f",2)],
+  catch:["Den sidste røg",n=>`Byg ${$D(n)} anlæg, der fanger CO₂.`,P("n","capture")]};
 // the landmarks: name, and what it takes
 export const MARK={rail:["Jernbanerne","Vær førende i 3 byer med tog."],light:["Det første lys","Byg det første kraftværk."],town:["Fem byer","Vær førende i 5 byer på én gang."],grid:["Elnettet","Hav 4 kabler mellem byer."],power:["En milliard kilowatttimer","Lav 1 TWh strøm på ét år."],warm:["Varme uden røg","Vær førende i 3 byer med varmepumper eller fjernvarme."],walls:["Tykke vægge","Vær førende i 3 byer med det andet trin af isolering."],wind:["De nye vindmøller","Hav 500 MW vindmøller på land efter 1950."],sea:["Ud på havet","Byg de første vindmøller på havet."],cars:["Stille gader","Vær førende i 3 byer med elbiler."],fuel:["Molekyler","Lav brændstof eller ammoniak af brint."],ships:["Brændstof til skibe","Lav 2 TWh brændstof og gødning af brint på ét år."],life:["Et rent liv","Dine husstande udleder under et halvt ton CO₂ per person, efter 1990."],store:["Tilbage i jorden","Lagr 1 million ton CO₂ på ét år."],forest:["Den nye skov","Plant skov på 516 km²."],clean:["Ren strøm","Lav 2 TWh på ét år næsten uden CO₂."]};
 // which golden figure of the living map (STATUE in src/world/things.js) stands for a landmark, where it is not the one with the same name
@@ -67,9 +102,10 @@ export const TEACH={
   town:"Husstandene vælger selskab hvert år. Tryk på en by for at se, hvem der fører i den, og hvorfor husstandene kan lide dig.",
   lib:"Dit bibliotek er åbent. Lær noget, før alle de andre gør det: Indtil da må kun du bygge det.",
   rival:"De andre bygger på det samme kort. En byggeplads, en skat eller et vartegn tilhører den, der kommer først. En by kan vindes over.",
-  crowns:"Rådet mødes hvert tiende år. I 1890 giver det fire kongekroner: flest husstande, sikrest strøm, laveste regninger og reneste luft.",
+  crowns:"Rådet mødes hvert tiende år. I 1890 giver det fem kongekroner: flest husstande, sikrest strøm, laveste regninger, reneste luft og flest holdte løfter.",
+  word:"Dit løfte er ringen ved siden af dine hold. Den fyldes med hver ordre, der bringer det nærmere. Tryk på den for at læse brevet igen.",
   spare:"I timer med megen vind smider Danmark nu strøm væk. Elektrolysører gør den til brint, og anlæg laver gødning og brændstof af brinten. Se på hylden med anlæg.",
   star:"To ringe i højre ende af dine hold viser de to mål i denne tidsalder. Tryk på en af dem for at læse, hvad der skal til.",
   hold:"Går det for hurtigt? Tryk her, så venter uret, hver gang et af dine hold er ledigt.",
   hot:"Termometeret viser, hvor varm verden ville blive, hvis alle levede som dette Danmark. Ved grænsen taber alle fire selskaber sammen."};
-/* made by a program from /assets/js/game/four/say.js, sha256 20adb56a35d2d32c */
+/* made by a program from /assets/js/game/four/say.js, sha256 ad96a0d74b42ae22 */

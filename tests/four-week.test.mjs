@@ -23,6 +23,7 @@ const game = (seed, level, look) => { const L = createFour({seed, level, homes: 
   while (L.year < 2050 - 1e-6 && !L.Z.over && n++ < 9000) {
     if (L.Z.week.open) { look(L, L.Z.week.open.y); if (L.Z.week.open) L.survive(WK.whole(L, L.Z.week.open.y, L.skill())); }
     else if (L.Z.chem.open) { L.settle(CT.finish(L, CT.begin(L, L.Z.chem.open.id, L.skill()), L.skill()), true); if (L.Z.chem.open) L.prize(0, "keep"); }
+    else if (L.Z.chest.open >= 0) L.word(-1);
     else if (L.wait) { if (L.wait.law && !L.wait.voted) L.vote(1); else L.pick(L.Z.deal.cards.find(k => L.Z.deal.taken[k] === undefined)); } else L.tick(.1); }
   return L; };
 // the weeks of three games: what the rules know before each of them
@@ -35,7 +36,7 @@ test("the weeks are the six of One Denmark, and each comes in the last winter of
 });
 
 test("the clock waits for the week, and the same game has the same week", () => {
-  const log = [], play = () => { const L = createFour({seed: 7, level: 1, homes: [8, 11, 4, 0], era, week: WK, on: (e, d) => log.push([e, d]), minds: (api, c) => mind(api, c, 1, c ? undefined : "you")}); while (!L.Z.week.open && L.year < 1931) { if (L.wait) { if (L.wait.law && !L.wait.voted) L.vote(1); else L.pick(L.Z.deal.cards.find(k => L.Z.deal.taken[k] === undefined)); } else L.tick(.1); } return L; };
+  const log = [], play = () => { const L = createFour({seed: 7, level: 1, homes: [8, 11, 4, 0], era, week: WK, on: (e, d) => log.push([e, d]), minds: (api, c) => mind(api, c, 1, c ? undefined : "you")}); while (!L.Z.week.open && L.year < 1931) { if (L.Z.chest.open >= 0) L.word(-1); if (L.wait) { if (L.wait.law && !L.wait.voted) L.vote(1); else L.pick(L.Z.deal.cards.find(k => L.Z.deal.taken[k] === undefined)); } else L.tick(.1); } return L; };
   const L = play(), y = L.year; assert.ok(y > 1929 && y < 1929.3, String(y)); L.tick(3); assert.equal(L.year, y); assert.equal(L.Z.week.open.y, 1930);
   const half = WK.start(WK.prepare(L, 1930)); WK.step(half); assert.equal(L.survive(half), null, "a week that is not over changes nothing");
   const trust = L.co.map(p => p.trust), S = WK.whole(L, 1930, L.skill()), x = L.survive(S); assert.ok(x); assert.equal(L.Z.week.open, null); assert.deepEqual(L.Z.week.log[1930], x); L.tick(.1); assert.ok(L.year > y);

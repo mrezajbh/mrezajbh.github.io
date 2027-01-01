@@ -22,6 +22,7 @@ const play = (seed, year, {flood = FL, on, storm, homes = [8, 11, 4, 0]} = {}) =
     if (L.Z.flood.open) { if (!storm) break; storm(L); }
     else if (L.Z.week.open) L.survive(WK.whole(L, L.Z.week.open.y, L.skill()));
     else if (L.Z.chem.open) { L.settle(CT.finish(L, CT.begin(L, L.Z.chem.open.id, L.skill()), L.skill()), true); if (L.Z.chem.open) L.prize(0, "keep"); }
+    else if (L.Z.chest.open >= 0) L.word(-1);
     else if (L.wait) { if (L.wait.law && !L.wait.voted) L.vote(1); else L.pick(L.Z.deal.cards.find(k => L.Z.deal.taken[k] === undefined)); } else L.tick(Math.min(.1, year - L.year)); }
   return L; };
 // the games at the evening before each storm, saved: the two storms of three games, and the first storm of a player from the north, who has no office on that coast yet

@@ -25,6 +25,7 @@ import {createRoom} from "./weekroom.js";
 import * as FL from "./flood.js";
 import {createStorm} from "./storm.js";
 import * as GM from "./games.js";
+import {createLetters,seal} from "./letters.js";
 import {MOMENTS} from "../moments.js";
 const {A,N,KINDS,NK,TI}=E,ALL=[...Array(A).keys()],CO=[0,1,2,3],SEC=6,KEY="game-four",app=document.getElementById("m4"),root=document.documentElement;
 const calm=()=>matchMedia("(prefers-reduced-motion:reduce)").matches,small=()=>innerWidth<760,get=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set=(k,v)=>{try{v===null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}};
@@ -36,7 +37,7 @@ app.innerHTML=`<div class="g-stage"><div class="g-flat"></div><canvas class="g-c
 const X={app,small,calm,L:null,run:false,speed:1,sel:-1,auto:false,hold:false,log:[],hist:[],sound,up:import.meta.url.replace(/\/(?:(?:da|ar)\/)?assets\/js\/game\/four\/[^/]*$/,"/"),first:null};
 let shelf,hud,sheets,seen="",works="",minds=[],atCrew=0,atHud=0,atMap=0,atTag=0,last=0,busy=0,tags=[],lesson=null,told=new Set(get("game-four-told")||[]);
 const stage=X.stage=createStage(app.querySelector(".g-stage"),{calm,night:dark(),flat,onPick:(i,x,y)=>pick(i),onHover:i=>shelf&&shelf.hover(i),onHero(){},onFolk(){},onLive(){app.classList.add("ready");X.pads();if(X.L){world(true);walk();marks()}}});
-hud=X.hud=createHud(X);shelf=X.shelf=createShelf(X);shelf.el.prepend($D(hud.crews));sheets=X.sheets=createSheets(X);const lab=X.lab=createLab(X),scene=X.scene=createScene(X),room=X.week=createRoom(X),storm=X.storm=createStorm(X);
+X.letters=createLetters(X);hud=X.hud=createHud(X);shelf=X.shelf=createShelf(X);shelf.el.prepend($D(hud.crews));sheets=X.sheets=createSheets(X);const lab=X.lab=createLab(X),scene=X.scene=createScene(X),room=X.week=createRoom(X),storm=X.storm=createStorm(X);
 const say=X.say=t=>{app.querySelector("#m4-say").textContent=$D(t.replace(/<[^>]*>/g,""))};
 // the free part of the map between the bar and the shelf
 let padAt="";X.pads=()=>{if(X.storm?.open_)return;const r=hud.height,d=shelf.el.getBoundingClientRect(),b=shelf.bub.hidden||!small()?0:150,e=X.week?.open_?X.week.el:null,q=X.pre&&sheets?sheets.dlg.getBoundingClientRect():e?{top:innerHeight-e.offsetHeight,right:e.offsetLeft+e.offsetWidth}:null,p=q?small()?{l:0,r:0,t:6,b:Math.round(innerHeight-q.top)}:{l:Math.round(q.right),r:0,t:10,b:10}:{l:0,r:0,t:Math.round(r+4),b:Math.round(innerHeight-d.top+b+4)},k=Object.values(p).join();if(k===padAt)return;padAt=k;app.style.setProperty("--dock",`${Math.round(innerHeight-d.top)}px`);stage.pad(p)};
@@ -57,8 +58,8 @@ function begin(save,plan){
 }
 function play(save){
   const L=X.L,Z=L.Z,g=Z.game;app.classList.add("on");app.classList.toggle("team",L.self);busy=0;
-  if(!save){note(0,g&&g.i?`تقود شركتك ابتداءً من ${$D(Math.floor(L.year))}.`:`تبدأ في ${$D(Y.AREA[L.co[0].home])}.`);if(!X.hist.length)mark1()}hud.draw();shelf.show("ideas");world(true);names();marks();padAt="";X.pads();stage.home();X.run=!L.wait;
-  if(L.wait){X.run0=true;if(save||!g)council()}else if(Z.chem.open){X.run=false;X.run0=true;contest()}else if(Z.week.open){X.run=false;X.run0=true;week()}else if(Z.flood.open){X.run=false;X.run0=true;flood()}else if(X.keys)shelf.first();if(!save){if(!g||!g.i)teach("start");if(g){teach("star");X.run=false;sheets.go("brief")}}
+  if(!save){note(0,g&&g.i?`تقود شركتك ابتداءً من ${$D(Math.floor(L.year))}.`:`تبدأ في ${$D(Y.AREA[L.co[0].home])}.`);if(!X.hist.length)mark1()}hud.draw();shelf.show("ideas");world(true);names();marks();padAt="";X.pads();stage.home();X.run=!L.wait&&Z.chest.open<0;
+  if(L.wait){X.run0=true;if(save||!g)council()}else if(Z.chest.open>=0){X.run0=true;if(save||!g)letter()}else if(Z.chem.open){X.run=false;X.run0=true;contest()}else if(Z.week.open){X.run=false;X.run0=true;week()}else if(Z.flood.open){X.run=false;X.run0=true;flood()}else if(X.keys)shelf.first();if(!save){if(Z.chest.open<0&&(!g||!g.i))teach("start");if(g){teach("star");X.run=false;sheets.go("brief")}}
 }
 // the years before a short game (games.js): the computer leads all four companies, the years fly by, and the map shows what they build. Then the council of the first year waits for the player
 function film(then){
@@ -80,7 +81,7 @@ X.stars=()=>{const l=get("game-four-stars");return Array.isArray(l)?l:[]};const 
 function on(e,d){
   const L=X.L;if(L&&L.early){if(e==="year"){if(d.y%2===0)mark1()}else if(e==="mark")note(d.c[0],`${Y.MARK[d.k][0]}: ${listing(d.c.map(name),"and")}.`);return}
   if(L&&L.self&&["contest","week","flood","council"].includes(e))return;               // while the team plays the computer answers
-  if(e==="year"){if(d.y%2===0&&L)mark1();if(d.y%5===0)busy=1;V.stale();const w=L&&WK.YEARS.indexOf(d.y+5);if(w>=0)soon(d.y+4);return}if(!L)return;
+  if(e==="year"){if(d.y%2===0&&L)mark1();if(d.y%5===0)busy=1;V.stale();const w=L&&WK.YEARS.indexOf(d.y+5);if(w>=0)soon(d.y+4);if(d.y%10===7&&L&&!L.self)due();return}if(!L)return;
   if(e==="lead"){
     names();if(d.c===0){sound.play("star");const t=`أنت تتصدّر ${$D(town(d.a))} الآن.`;note(0,t);hud.tell(t,{who:0,a:d.a,big:1});say(t);teach("town")}
     else if(d.was===0){sound.play("no");const t=d.c<0?`لم تعد تتصدّر ${$D(town(d.a))}.`:d.c===1?`المهندس يتصدّر ${$D(town(d.a))} الآن، لا أنت.`:d.c===2?`أمينة الخزانة تتصدّر ${$D(town(d.a))} الآن، لا أنت.`:`الحراجي يتصدّر ${$D(town(d.a))} الآن، لا أنت.`;note(d.c,t);hud.tell(t,{who:d.c,a:d.a,big:1,mood:"glad"});say(t)}
@@ -104,6 +105,8 @@ function on(e,d){
   else if(e==="weekend"){const n=CO.filter(c=>d.dark[c]>=RULE.week.lit);news(-1,n.length?`أصعب أسبوع في ${$D(d.y-1)}. في الظلام: ${$D(listing(n.map(c=>Y.BRIEF[WHO[c]]),"and"))}.`:`أصعب أسبوع في ${$D(d.y-1)}. لم يبقَ أي منزل في الظلام.`)}
   else if(e==="crowns"){for(const k in d.won)note(d.won[k],`${d.year}: ${Y.CROWN[k][0]}`)}
   else if(e==="council"){X.run0=X.run;X.run=false;busy=2}
+  else if(e==="kept"){const w=d.w,n=Y.VOW[w.k][0],s=X.letters.seals(w.p);if(d.c===0){sound.play("gold");const t=`وفيتَ بوعدك: ${$D(n)}. ${$D(s)}.`;note(0,t);say(t);hud.tell(`<b>وفيتَ بوعدك.</b> ${$D(n)}, ${$D(s)}`,{pic:`<span class="tk go">${$D(seal())}</span>`,act:["said",""],big:1})}else note(d.c,d.c===1?`وفى المهندس بوعده: ${$D(n)}. ${$D(s)}.`:d.c===2?`وفت أمينة الخزانة بوعدها: ${$D(n)}. ${$D(s)}.`:`وفى الحراجي بوعده: ${$D(n)}. ${$D(s)}.`)}
+  else if(e==="judge"){for(const[c,w]of d)if(!w.kept){const n=Y.VOW[w.k][0];note(c,c===0?`لم تفِ بوعدك: ${$D(n)}.`:c===1?`لم يفِ المهندس بوعده: ${$D(n)}.`:c===2?`لم تفِ أمينة الخزانة بوعدها: ${$D(n)}.`:`لم يفِ الحراجي بوعده: ${$D(n)}.`)}}
   else if(e==="law"){V.stale()}
   else if(e==="go"){if(!L.self)busy=3}
   else if(e==="goal"){const g=L.Z.game,[n,t]=Y.STAR[d.k];note(0,`${n}. ${t}`);if(!g.team)star(g.i,d.i);sound.play("gold");hud.tell(`<b>${$D(n)}</b> ${$D(t)}`,{pic:`<span class="tk go">${$D(mark(1))}</span>`,big:1,act:["race",""]});say(`${n}. ${t}`)}
@@ -111,7 +114,9 @@ function on(e,d){
   else if(e==="hot"){X.run=false;busy=4}
   else if(e==="end"){X.run=false;busy=4}
 }
-const council=()=>{const w=X.L.wait;if(!w)return;sound.play(w.crowns?"age":"call");sheets.go("council",w.crowns?"crowns":w.law&&!w.voted?"law":"plans")};
+// the letter of the chest comes before the law and the plans, and after the crowns
+const letter=()=>{sound.play("call");sheets.go("letter")};
+const council=()=>{const w=X.L.wait;if(!w)return;if(X.L.Z.chest.open>=0&&!w.crowns){letter();return}sound.play(w.crowns?"age":"call");sheets.go("council",w.crowns?"crowns":w.law&&!w.voted?"law":"plans")};
 // a contest for a reaction: the clock stops, and the player chooses who makes the trials: the player by hand (scene.js), or the chemists, who play like a calm rival
 const contest=()=>{const z=X.L.Z.chem.open;if(!z)return;X.hand=false;sound.play("call");if(z.done){sheets.go("patent",z.id);return}scene.tell().then(()=>{if(X.L.Z.chem.open===z)sheets.go("contest",z.id)}).catch(send)};
 function send(){const L=X.L,z=L.Z.chem.open;if(!z||z.done)return;const k=L.skill(),id=z.id;L.settle(CT.finish(L,z.m||CT.begin(L,id,k),k),true);keep();sound.play(L.Z.chem.won[id].c.includes(0)?"gold":"horn");X.hand=false;sheets.go("patent",id)}
@@ -120,6 +125,8 @@ async function trial(){const L=X.L,z=L.Z.chem.open;if(!z||z.done)return;sheets.s
 const week=()=>{const o=X.L.Z.week.open;if(!o)return;sound.play("age");sheets.go("week",o.y)};
 // four years before: time enough for a crew to build something
 const soon=y=>{const t=`في ${$D(y)} يأتي أصعب أسبوع. حسابك يبيّن ما الذي كان سيحدث لو جاء اليوم.`;note(-1,t);hud.tell(`<b>في ${$D(y)} يأتي أصعب أسبوع.</b> حسابك يبيّن ما الذي كان سيحدث لو جاء اليوم.`,{pic:`<span class="tk">${$D(ic("power",20))}</span>`,act:["books",""],big:1});say(t)};
+// three years before the next letter: what is still missing for the word of the player
+const due=()=>{const w=X.L.Z.chest.now[0];if(!w||w.i<0||w.kept)return;const t=`${$D(X.letters.vow(w))} حتى الآن: ${$D(w.done)} من ${$D(w.n)}.`;hud.tell(`<b>بقيت ثلاث سنوات للوفاء بوعدك.</b> ${$D(t)}`,{pic:`<span class="tk go">${$D(seal())}</span>`,act:["said",""],big:1});say(`بقيت ثلاث سنوات للوفاء بوعدك. ${$D(t)}`)};
 X.over=r=>{keep();sound.play(r.dark[0]<RULE.week.lit?"gold":"horn");sheets.go("weekend",r.y)};
 // a storm flood: the crews of all four companies on the living map (storm.js). Who leaves it to the team sees only what it left behind
 async function flood(){const L=X.L;if(!L.Z.flood.open)return;hud.hush();const r=await storm.play();if(!r||X.L!==L)return;padAt="";X.pads();stage.home();if(r.hand)onward();else{sound.play("horn");sheets.go("calm",r.x)}}
@@ -152,7 +159,7 @@ function frame(now){
   requestAnimationFrame(frame);const dt=Math.min(.12,(now-last)/1000);last=now;const L=X.L;if(!L||document.hidden)return;
   if(minds.length&&!L.wait&&!L.early){const c=minds.shift();if(c||L.self)mind(L,c);else mind(L,0,0,"you");if(!c)V.stale()}
   else if(X.run&&!sheets.open&&!L.wait&&!X.ended&&!L.early){L.tick(dt/SEC*X.speed*(shelf.busy?.25:1));if(X.hold&&!L.self&&!L.wait)hold()}
-  if(busy){const b=busy;busy=0;if(b===1)keep();else if(b===2&&L.wait&&!X.ended){names();world();council()}else if(b===3){V.stale();sheets.shut();X.run=X.run0!==false;hud.fresh();shelf.draw(true);names();keep();if(!L.Z.game)teach("crowns");if(X.keys)shelf.first()}else if(b===4)over();else if(b===5&&!X.ended)contest();else if(b===6&&!X.ended)week();else if(b===7&&!X.ended)flood();else if(b===8)till()}
+  if(busy){const b=busy;busy=0;if(b===1)keep();else if(b===2&&L.wait&&!X.ended){names();world();council()}else if(b===3){V.stale();sheets.shut();X.run=X.run0!==false;hud.fresh();shelf.draw(true);names();keep();if(!L.Z.game)teach("crowns");if(L.Z.chest.now[0]&&L.Z.chest.now[0].i>=0)teach("word");if(X.keys)shelf.first()}else if(b===4)over();else if(b===5&&!X.ended)contest();else if(b===6&&!X.ended)week();else if(b===7&&!X.ended)flood();else if(b===8)till()}
   if(now-atCrew>60){atCrew=now;walk()}if(now-atHud>240){atHud=now;hud.draw()}if(now-atMap>650){atMap=now;world()}if(now-atTag>1500&&!room.open_&&!storm.open_){atTag=now;names();if(!shelf.busy)shelf.draw();else shelf.refresh();lessons()}
 }
 // the clock waits whenever a crew of the player becomes free, and goes on when each has an order, also one that waits for money
@@ -172,14 +179,16 @@ function choose(a){X.sel=a;if(a>=0){stage.mark(a);sound.play("tap")}else stage.m
 const SP=[0,1,2,4],job=id=>{for(const o of X.L.co[0].orders)for(const j of o.jobs)if(j.id===+id)return j;return null};
 const DO={...shelf.DO,...room.DO,
   area(v){pick(+v)},unsel(){choose(-1)},town(v){sheets.go("town",+v)},race(){sheets.shut();sheets.go("race")},books(){sheets.shut();sheets.go("books")},queue(){sheets.shut();sheets.go("queue")},menu(){sheets.go("menu")},log(){sheets.shut();sheets.go("log")},rules(){sheets.shut();sheets.go("rules")},shut(){if(lab.open_)lab.shut();else sheets.shut()},
-  speed(v){if(X.L.wait){if(X.L.Z.game?.done)sheets.go("end");else council();return}v=+v;X.held=false;if(!v)X.run=!X.run;else{X.run=true;X.speed=v}hud.draw();sound.play("tap")},
+  speed(v){if(X.L.Z.chest.open>=0&&!X.L.wait){letter();return}if(X.L.wait){if(X.L.Z.game?.done)sheets.go("end");else council();return}v=+v;X.held=false;if(!v)X.run=!X.run;else{X.run=true;X.speed=v}hud.draw();sound.play("tap")},
   idle(){shelf.disarm();shelf.show("ideas")},hire(){sheets.go("queue")},hire2(){if(X.L.hire(0)){sound.play("coin");sheets.again();hud.draw()}},
   job(v){const j=job(v);if(j){choose(j.a);hud.tell(`${listing([Y.nameOf(j.p),town(j.a)])}: ${j.state==="go"?"الفريق في الطريق":`المتبقي: ${$D(yrs(Math.max(.1,(j.t1||X.L.year)-X.L.year)))}`}.`,{who:0,a:j.a})}},
   drop(v){const j=job(v);if(j&&X.L.drop(j)){sound.play("tap");V.stale();if(sheets.open)sheets.again();else hud.next();hud.draw();shelf.draw(true)}else if(!sheets.open)hud.tell("فات الأوان: الفريق بدأ العمل.",{who:0})},
   trial(){trial()},chem(){send()},onward(){onward()},patent(v){if(X.L.prize(0,v)){sound.play(v==="sell"?"coin":v==="share"?"heart":"learn");onward();hud.tell(Y.PATENT[v][0],{who:0,big:1})}},
   end(){sheets.go("end")},moment(v){sheets.shut();sheets.go("moment",+v)},visit(v){const[k,w]=v.split(".");if(X.L.visit(0,+k,w)){sound.play(w==="learn"?"learn":w==="money"?"coin":"heart");V.stale();X.L.flag();sheets.shut();hud.draw();hud.tell(`<b>${$D(MOMENTS[k].t)}</b> ${w==="learn"?"تتقدّم مكتبتك بمقدار ثلث تقنية.":(w==="money"?"صفقة جيدة!":"الناس يتذكّرونك.")}`,{pic:shot(+k)})}},lab(v){lab.open(v||"")},outlab(){lab.shut()},news(v){if(v!==undefined){choose(+v)}hud.next()},price(v){const p=X.L.co[0];X.L.price(0,p.price+ +v);X.L.flag();V.stale();sheets.again();hud.draw();sound.play("coin")},
-  step(v){sheets.go(X.L.Z.game?.done&&v!=="crowns"?"end":"council",v)},vote(v){X.L.vote(+v);sound.play("knock");sheets.go("council","law")},plan(v){if(X.L.pick(v))sound.play("star")},
-  play(){set(KEY,null);begin()},short(){sheets.go("short");sheets.then(()=>{if(X.pre)sheets.go("start")})},age(v){sheets.pickAge(+v);sound.play("tap")},off(){if(X.L.wait)council();else{sheets.shut();X.run=true;hud.draw()}},go(){set(KEY,null);begin(null,{...sheets.plan})},
+  step(v){if(!X.L.Z.game?.done&&v!=="crowns"&&X.L.Z.chest.open>=0){letter();return}sheets.go(X.L.Z.game?.done&&v!=="crowns"?"end":"council",v)},
+  // your word: one of the three promises, or none. Then the council goes on
+  word(v){const L=X.L;if(!L.word(+v))return;sound.play(+v<0?"tap":"star");keep();if(L.wait){sheets.go("council","law");return}X.run0=true;onward();teach("start");if(+v>=0)teach("word")},said(){sheets.shut();sheets.go("read",X.L.t)},read(v){sheets.go("read",+v)},chest(){sheets.shut();sheets.go("chest")},unfold(v,b){const p=app.querySelector("#m4-pp");if(!p)return;p.classList.add("all");b.remove();p.tabIndex=-1;p.focus({preventScroll:true})},vote(v){X.L.vote(+v);sound.play("knock");sheets.go("council","law")},plan(v){if(X.L.pick(v))sound.play("star")},
+  play(){set(KEY,null);begin()},short(){sheets.go("short");sheets.then(()=>{if(X.pre)sheets.go("start")})},age(v){sheets.pickAge(+v);sound.play("tap")},off(){if(X.L.wait)council();else if(X.L.Z.chest.open>=0)letter();else{sheets.shut();X.run=true;hud.draw()}},go(){set(KEY,null);begin(null,{...sheets.plan})},
   beyond(){const L=X.L;if(!L.Z.game?.done||L.t>=N)return;L.wait.crowns=null;app.classList.remove("over");sheets.shut();X.run0=true;L.beyond();app.classList.toggle("team",L.self);if(L.self)X.run=true;hud.fresh();shelf.draw(true);keep();if(X.keys&&!sheets.open)shelf.first()},
   team(){sheets.shut();minds=[];X.held=false;X.L.hand(true);shelf.disarm();choose(-1);app.classList.add("team");X.run=true;hud.hush();hud.draw();padAt="";X.pads();say("طاقمك يقود شركتك الآن.");if(X.keys)shelf.el.querySelector(".m4-tm button").focus({preventScroll:true})},lead(){X.L.hand(false);minds=[];app.classList.remove("team");X.free="";V.stale();hud.draw();shelf.draw(true);padAt="";X.pads();keep();if(X.keys)shelf.first()},hold(){X.hold=!X.hold;X.held=false;X.free="";if(sheets.open)sheets.again();else{hud.next();hud.tell(X.hold?"الساعة تنتظر الآن كلما تفرّغ أحد فِرقك.":"الساعة تواصل سيرها الآن.",{who:0})}if(!X.hold&&!X.L.wait)X.run=true;keep()},resume(){begin(X.game||X.saved())},fresh(){sheets.fresh(true)},figure(){F.choose((F.mine()+1)%F.YOURS);sheets.again();sound.play("tap")},again(){const e=X.ended;keep();X.run=false;sheets.shut();if(e)sheets.fresh(true);else sheets.fresh(false)},
   sound(){sound.set?sound.set(!sound.on):sound.toggle();sheets.again()},night(){stage.night(!stage.dark);app.classList.toggle("nt",stage.dark);sheets.again()}};
@@ -189,4 +198,4 @@ addEventListener("keydown",()=>{X.keys=true},true);addEventListener("pointerdown
 addEventListener("keydown",e=>{if(!X.L||X.pre||sheets.open||e.ctrlKey||e.metaKey||e.altKey)return;if(e.key==="Escape"){if(shelf.armed)shelf.disarm();else if(X.sel>=0)choose(-1)}else if(e.key===" "&&!/^(BUTTON|INPUT|A)$/.test(document.activeElement?.tagName||"")){DO.speed(0);e.preventDefault()}else if(/^[123]$/.test(e.key))DO.speed(SP[+e.key])});
 app.classList.toggle("nt",dark());requestAnimationFrame(frame);X.go=begin;window.m4=X;X.begin=(s)=>{sheets.shut();X.pre="";make(s,8,1);X.pre="x";X.game=s;begin(s)};
 stage.live().then(()=>{app.classList.add("ready");sheets.go("start");if(location.hash==="#short")DO.short()});
-/* made by a program from /assets/js/game/four/main.js, sha256 7e8bd22e88b6f2d4 */
+/* made by a program from /assets/js/game/four/main.js, sha256 d3f5fe059a63fdbe */

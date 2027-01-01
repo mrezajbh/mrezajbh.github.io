@@ -2,7 +2,8 @@
 /* The main game (assets/js/game/four): bar, shelf, bubble and windows over the living map. The pictures of the pieces, the names on the map and the faces come from game.css and live.css. */
 .m4{--c0:#ff6a2b;--c1:#7f9ff5;--c2:#ffe45c;--c3:#86e8cc;--panel:#172833;--panel2:#223946;--ink:#f6eedd;--ink2:#dcd6c8;--mute:#aebab7;--line:#304854;--brass:#e8bd5e;--up:#7fdcae;--dn:#ffa598;--acc:#ff4f22;--sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px);position:fixed;inset:0;overflow:hidden;background:#12405c;color:var(--ink);font:500 15px/1.4 var(--sans);-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
 body.m4p{margin:0;background:#12405c;overscroll-behavior:none}
-.m4 button{font:inherit;color:inherit;border:0;background:none;padding:0;margin:0;cursor:pointer;touch-action:manipulation}
+/* not in the laboratory: its buttons keep their own colour, line and room (lab.css) */
+.m4 button:where(:not(.d-lab *,.d-labs *)){font:inherit;color:inherit;border:0;background:none;padding:0;margin:0;cursor:pointer;touch-action:manipulation}
 .m4 :is(button,a,input):focus-visible{outline:2.5px solid #fff;outline-offset:2px}
 .m4 h2:focus{outline:0}
 .c0{--c:var(--c0)}.c1{--c:var(--c1)}.c2{--c:var(--c2)}.c3{--c:var(--c3)}
@@ -214,6 +215,40 @@ body.m4p{margin:0;background:#12405c;overscroll-behavior:none}
 .m4-dlg .pl b{font:660 16px/1.2 var(--sans)}.m4-dlg .pl span{color:var(--ink2);line-height:1.32}.m4 .m4-dlg .pl .off{opacity:.62;border-color:var(--c);cursor:default}.m4-dlg .pl em{position:absolute;left:12px;top:9px;font-style:normal;font-size:13px}
 .m4-dlg .mn{display:grid;gap:3px;padding-top:4px}.m4 .m4-dlg .mn :is(button,a){display:flex;align-items:center;gap:13px;width:100%;min-height:46px;padding:0 10px;border-radius:12px;box-sizing:border-box;color:var(--ink);text-decoration:none;text-align:right;font-size:16px}.m4 .m4-dlg .mn :is(button,a):hover{background:rgba(255,255,255,.07)}
 .m4-dlg .lg li{display:grid;grid-template-columns:42px auto 1fr;gap:8px;padding:6px 0;border-bottom:1px solid var(--line);line-height:1.35}.m4-dlg .lg li>span{grid-column:3}
+/* ---------- the letters of the chest: the thing and its writer, the letter on paper, three promises with their seals, and what became of a word (letters.js) */
+.m4{--m4-sl:url(../../../assets/img/game/four/seal.webp)}@supports (background-image:image-set(url(a.avif) type("image/avif"))){.m4{--m4-sl:image-set(url(../../../assets/img/game/four/seal.avif) type("image/avif"),url(../../../assets/img/game/four/seal.webp) type("image/webp"))}}
+.m4-sl{display:inline-block;flex:none;width:var(--s,26px);height:var(--s,26px);background:var(--m4-sl) 0 0/200% 100% no-repeat;filter:drop-shadow(0 1px 2px rgba(3,9,14,.55))}
+.m4 .cr.gl .m4-sl{position:absolute;left:-3px;bottom:-5px;--s:23px}
+.m4-card .sr .m4-sl{--s:25px}.m4 .tk.go .m4-sl{--s:32px}
+.m4-sl.no{background-position:100% 0}
+.m4-lt{position:relative;margin:0 -16px;height:150px;overflow:hidden;background:#2b4250}
+.m4-lt img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 58%}
+.m4-lt::after{content:"";position:absolute;inset:auto 0 0;height:96px;background:linear-gradient(rgba(20,14,6,0),rgba(20,14,6,.84))}
+.m4-lt .g-fg{--w:142px;position:absolute;left:0;bottom:0;z-index:2;filter:drop-shadow(0 6px 12px rgba(20,14,6,.45))}
+.m4-lt figcaption{position:absolute;right:16px;left:146px;bottom:8px;z-index:2;color:#fff;font-size:14px;line-height:1.3}
+.m4-lt figcaption b{display:block;font:680 20px/1.2 var(--sans)}
+.m4-lt>i:last-child{position:absolute;right:10px;top:10px;z-index:2;padding:2px 9px;border-radius:9px;background:rgba(12,22,29,.66);color:#f6eedd;font:560 12px/1.5 var(--sans);font-style:normal}
+@media(max-height:700px){.m4-lt{height:126px}.m4-lt .g-fg{--w:122px}.m4-lt figcaption{left:124px}}
+.m4-pp{position:relative;margin:0 -16px;padding:11px 18px 4px;background:#fbf6ea;color:#2a2418;font:400 17px/1.42 var(--serif,"STIX Two Text",serif);outline:0}
+.m4-dlg .m4-pp p{margin:0 0 7px}
+.m4-pp:not(.all){max-height:62px;overflow:hidden}
+.m4-pp:not(.all)::after{content:"";position:absolute;inset:auto 0 0;height:22px;background:linear-gradient(rgba(251,246,234,0),#fbf6ea)}
+.m4 .m4-rd{display:block;width:calc(100% + 32px);margin:0 -16px;padding:2px 18px 8px;min-height:36px;background:#fbf6ea;color:#8a3413;font:620 14.5px/1.3 var(--sans);text-align:right;text-decoration:underline;text-underline-offset:3px}
+@media(min-height:780px){.m4-pp:not(.all){max-height:134px}}
+@media(min-height:780px) and (min-width:760px){.m4-pp:not(.all){max-height:none;padding-bottom:10px}.m4-pp:not(.all)::after,.m4 .m4-rd{display:none}}
+.m4-wd{display:flex;flex-wrap:wrap;align-items:center;gap:5px 12px;margin:11px 0 0!important;font-size:13.5px;color:var(--ink2)}
+.m4-wd .k{display:inline-flex;align-items:center;gap:3px;color:var(--ink)}.m4-wd .m4-sl{--s:21px}.m4-wd .m4-sl+.m4-sl{margin-right:-11px}.m4-wd .broken svg:last-child{color:var(--dn)}
+.m4-dlg .wo{gap:6px}.m4-dlg .wo+.nt{margin-top:11px}.m4 .m4-dlg .wo button{padding:4px 6px 5px 9px;gap:8px;line-height:1.27}.m4-dlg .wo button>span:nth-child(2){flex:1}.m4-dlg .wo .g-tok{--w:50px;width:50px;flex:none}.m4-dlg .wo .g-way{width:50px;height:43px;flex:none}.m4-dlg .wo button>.lv-t{--t:38px;margin:0 6px}
+.m4-dlg .wo small{display:block;font-size:12.5px;line-height:1.3;color:var(--brass)}
+.m4-dlg .wo .r{display:grid;justify-items:end;gap:5px;flex:none;min-width:42px}.m4-dlg .wo .r>span{display:flex;gap:3px}.m4-dlg .wo .n .m4-sl+.m4-sl{margin-right:-10px}
+.m4-tr{margin-top:14px;border-top:1px solid var(--line);font-size:14px}.m4-tr summary{min-height:44px;display:flex;align-items:center;cursor:pointer;color:var(--ink2)}.m4-tr summary::before{content:"";flex:none;width:7px;height:7px;margin:0 3px 3px 11px;border:solid;border-width:0 0 2px 2px;transform:rotate(-45deg)}.m4-tr[open] summary::before{transform:rotate(-225deg);margin-bottom:-4px}
+.m4-dlg .m4-tr li{margin:0 0 8px}
+.m4-ws{display:grid;gap:6px}.m4-ws li{display:flex;align-items:center;gap:10px;min-height:44px;padding:5px 12px;border-radius:11px;background:var(--panel2);box-shadow:inset -3px 0 0 var(--c);font-size:14px;line-height:1.3}.m4-ws li>span{flex:1}.m4-ws b{display:block;font-weight:640}.m4-ws em{flex:none;font-style:normal;color:var(--ink2);white-space:nowrap}.m4-ws .broken{color:var(--dn)}.m4-ws .m4-sl+.m4-sl{margin-right:-10px}
+.m4-cs{display:grid;grid-template-columns:repeat(auto-fill,minmax(146px,1fr));gap:12px 10px}
+.m4 .m4-cs button{position:relative;display:block;width:100%;text-align:right;color:var(--ink);font-size:14px;line-height:1.3}
+.m4-cs .ph{position:relative;display:block;overflow:hidden;border-radius:11px;background:#2b4250;margin-bottom:5px}.m4-cs .ph img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}.m4-cs .ph .g-fg{--w:56px;position:absolute;left:1px;bottom:0}
+.m4-cs b{display:block;font:660 15px/1.2 var(--sans)}.m4-cs em{position:absolute;right:7px;top:7px;display:flex;font-style:normal}.m4-cs em .m4-sl+.m4-sl{margin-right:-9px}
+.m4-cs .no{color:var(--ink2)}.m4-cs .no::before{content:"";display:block;border-radius:11px;border:1.5px dashed rgba(199,210,211,.3);aspect-ratio:3/2;box-sizing:border-box;margin-bottom:5px}
 /* ---------- wide windows */
 @media (min-width:760px){
  .m4-top{grid-template-columns:minmax(360px,430px) minmax(330px,430px);gap:10px;padding:calc(12px + var(--sat)) 14px 0}
@@ -321,4 +356,4 @@ body.m4p{margin:0;background:#12405c;overscroll-behavior:none}
 .m4-film b{font:700 64px/1 var(--sans);font-variant-numeric:tabular-nums;text-shadow:0 2px 16px #04202a}.m4-film i{width:220px;height:6px;border-radius:3px;background:linear-gradient(90deg,var(--brass) calc(var(--p,0)*100%),rgba(255,255,255,.22) 0)}.m4-film span{max-width:300px;text-shadow:0 1px 8px #04202a}
 .m4.film .g-names{visibility:visible}
 .m4-tm{display:none;align-items:center;gap:12px;padding:12px}.m4-tm span{flex:1;font-weight:600}.m4.team .m4-tm{display:flex}.m4.team :is(.m4-tabs,.m4-cards,.m4-here,.cr.h){display:none}
-/* made by a program from /assets/css/four.css, sha256 dc664701c61a8379 */
+/* made by a program from /assets/css/four.css, sha256 5537db0c2c180bab */

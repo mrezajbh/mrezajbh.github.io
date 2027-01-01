@@ -54,7 +54,7 @@ test("the last short game ends in 2050 with a result", () => {
 });
 
 test("a goal counts from the year in which it is reached, and only once", () => {
-  const {L, log} = play({game: 0}); const z = L.Z; L.co[0].money = 1e6; z.has = z.has.map((x, a) => a < 5 ? 0 : x); let n = 0; while (!z.game.got[2] && n++ < 200) { if (L.wait) { L.vote(1); L.pick(L.Z.deal.cards.find(k => L.Z.deal.taken[k] === undefined)); } L.tick(.25); }
+  const {L, log} = play({game: 0}); const z = L.Z; L.co[0].money = 1e6; z.has = z.has.map((x, a) => a < 5 ? 0 : x); let n = 0; while (!z.game.got[2] && n++ < 200) { if (L.Z.chest.open >= 0) L.word(-1); if (L.wait) { L.vote(1); L.pick(L.Z.deal.cards.find(k => L.Z.deal.taken[k] === undefined)); } L.tick(.25); }
   assert.deepEqual(log.filter(x => x[0] === "goal").map(x => [x[1].i, x[1].k]), [[2, "chests"]]); const y = z.game.got[2]; assert.ok(y >= 1850 && y < 1853); const F = GM.far(L); assert.equal(F[1][0], "chests"); assert.equal(F[1][1], 5); assert.equal(F[1][3], y);
   for (let i = 0; i < 20; i++) L.tick(.25); assert.equal(z.game.got[2], y); assert.equal(log.filter(x => x[0] === "goal").length, 1);
 });
