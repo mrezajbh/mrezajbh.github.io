@@ -52,7 +52,7 @@ const get=(k,d)=>{try{return localStorage.getItem(k)??d}catch(e){return d}},keep
 // o: app, stage, dock, small, calm, say, show, shut, dlg, chart, save, medals, finish, council (asks for the plan of an adviser), signs of the page (ui.js)
 export function createPlay(o){
   const{app,stage,dock,small,calm,say,dlg}=o,all=make("lv-all"),top=make("lv-top",D.bar(),"header"),side=make("lv-side",'<div class="lv-al"></div><div class="lv lv-aim"></div><div class="lv lv-or"></div>'),card=make("lv lv-card","","section"),tools=make("lv-tools"),note=make("lv lv-note"),cer=make("lv-cer"),cue=make("g-cue");
-  top.setAttribute("aria-label","Spillets tilstand");card.setAttribute("aria-label","By");card.hidden=note.hidden=cer.hidden=cue.hidden=true;cue.setAttribute("aria-hidden","true");const bub=app.querySelector(".g-bub"),street=createStreet({app,stage,game:()=>L&&!over?L:null,hidden:()=>pick>=0,guest:a=>team.here(a),calls:a=>team.calls(a),moved:a=>{if(small()&&!card.hidden&&a!==g.at)see(-1);if(a>=0)team.collect(a);pads();dock.fresh()}}),troupe=createTroupe(stage);
+  top.setAttribute("aria-label","Spillets tilstand");card.setAttribute("aria-label","By");card.hidden=note.hidden=cer.hidden=cue.hidden=true;cue.setAttribute("aria-hidden","true");const bub=app.querySelector(".g-bub"),street=createStreet({app,stage,calm,game:()=>L&&!over?L:null,hidden:()=>pick>=0,guest:a=>team.here(a),calls:a=>team.calls(a),moved:a=>{if(small()&&!card.hidden&&a!==g.at)see(-1);if(a>=0)team.collect(a);pads();dock.fresh()}}),troupe=createTroupe(stage);
   const team=createParty({app,stage,street,troupe,dock,dlg,small,calm,say,L:()=>over?null:L,still:()=>!!mis||!!L&&L.year<rest,tell:(...x)=>tell(...x),joy:a=>joy(a),fill:(e,x)=>fill(e,x),free:()=>running()&&!dock.busy&&!dock.armed&&!pressed&&card.hidden&&cer.hidden&&dueAt===Infinity,win:k=>win(k),refill:()=>refill(),shut:()=>shut1(),see:a=>{if(!card.hidden)see(a)},whole:()=>whole(),fresh:()=>{textAt=0;signs()},did:n=>did(n),road:(a,b)=>L?ROAD(a,b):0,aim:w=>{const x=D.wish(w,goals2(L.S.deg+(L.all.deg-L.S.deg)*L.y/10));return x}});
   all.append($Z($D(top)),$Z($D(side)),$Z($D(card)),$Z($D(tools)),$Z($D(street.el)),$Z($D(team.el)),$Z($D(team.sp)),$Z($D(note)),$Z($D(cer)),$Z($D(cue)));app.append($Z($D(all)));app.classList.add("live");
   const lies=()=>app.classList.contains("lie"),lay=()=>{const on=innerHeight<480&&innerWidth>=560;if(on!==lies())app.classList.toggle("lie",on);if(!on)app.classList.remove("opn")};lay();   // a phone on its side has its own layout
@@ -582,4 +582,4 @@ export function createPlay(o){
   const down=()=>{pressed=true},up=()=>{pressed=false};app.addEventListener("pointerdown",down,true);addEventListener("pointerup",up);addEventListener("pointercancel",up);
   return api;
 }
-/* made by a program from /assets/js/game/play.js, sha256 fa99a3609c395dd6 */
+/* made by a program from /assets/js/game/play.js, sha256 edfa8ff106aeb777 */

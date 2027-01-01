@@ -36,7 +36,7 @@ export function createFour(o={}){
   // ---------- the state: plain values and typed arrays, so that it can be saved
   function fresh(){
     const homes=o.homes||[8,11,4,0],level=o.level??1;let s=o.S||E.start(o.world||0);
-    Z={v:1,seed:o.seed||1,rnd:((o.seed||1)*48271+11)%2147483647||1,level,from:s.t,y:0,id:0,S:s,base:null,run:[],lead:new Array(A).fill(-1),has:new Array(A).fill(-1),dist:ALL.map(()=>[0,0,0]),made:CO.map(()=>new Array(A).fill(0)),marks:{},mom:{i:0,open:[],got:[]},chem:CHEM(0),mach:MACH(0),week:{i:0,open:null,log:{}},flood:{i:0,open:null,log:{}},chest:CX.chest(),lim:GM.limit(level,o.world||0),F:0,law:{grid:0,pool:0,atom:0,tax:0,coal:0,green:0},deal:null,wait:null,lines:{},
+    Z={v:1,seed:o.seed||1,rnd:((o.seed||1)*48271+11)%2147483647||1,level,from:s.t,y:0,id:0,S:s,base:null,run:[],lead:new Array(A).fill(-1),has:new Array(A).fill(-1),dist:ALL.map(()=>[0,0,0]),lots:ALL.map(()=>[]),made:CO.map(()=>new Array(A).fill(0)),marks:{},mom:{i:0,open:[],got:[]},chem:CHEM(0),mach:MACH(0),week:{i:0,open:null,log:{}},flood:{i:0,open:null,log:{}},chest:CX.chest(),lim:GM.limit(level,o.world||0),F:0,law:{grid:0,pool:0,atom:0,tax:0,coal:0,green:0},deal:null,wait:null,lines:{},
       own:CO.map(()=>new Float32Array(NK*A*N)),share:CO.map(()=>new Float64Array(A)),mods:[],year:0,books:null,peakdeg:0,over:0,
       co:CO.map(c=>({c,who:WHO[c],home:homes[c],money:0,trust:50,price:0,on:new Array(A).fill(0),crews:[],orders:[],lib:{i:-1,p:0},knows:[],mem:new Array(A).fill(0),woo:[],plan:[],deal:null,points:0,crowns:[],stat:{built:0,earned:0},acc:null}))};
     if(s.last)Z.F=(s.last.ask-s.last.cost.build)/s.last.purse*E.LAW;else Z.F=E.BILL[0];
@@ -160,21 +160,34 @@ export function createFour(o={}){
     for(const[,k,a]of L.slice(0,Math.ceil(L.length/2))){for(let b=0;b<t;b++){const q=(k*A+a)*N+b,x=Z.own[c][q];if(x){Z.S.built[q]=Math.max(0,Z.S.built[q]-x);Z.own[c][q]=0}}}
     for(const a of ALL){Z.share[c][a]*=.75;if(a!==p.home&&Z.share[c][a]<.12&&!p.crews.some(w=>w.job&&w.job.a===a)){p.on[a]=0;if(Z.lead[a]===c)Z.lead[a]=-1}}for(const od of p.orders)for(const j of od.jobs.slice())drop(j);p.money=0;p.red=0;p.trust=40;p.price=0;p.broke=(p.broke||0)+1;flag();on("broke",{c});
   }
-  // how much the homes of a town like each company, and why
-  function likes(a,B=now()){
+  // how much the homes of a town like each company, and why. as: {c, join, near, made, price}: as if this company had an office, a station, so many districts more or another price already (ahead)
+  function likes(a,B=now(),as={}){
     const aware=clamp((Y()-1985)/30,0,1),air=B.acc.map(x=>x.air),mean=sum(air)/NC+1e-9,l=Z.lead[a];
-    return Z.co.map(p=>{const c=p.c;if(!p.on[a])return{c,w:0,can:false};let st=false;for(let k=0;k<NK&&!st;k++)if(M.FIRM[k]||k<2)st=B.C[c][k*A+a]>0;
-      const x={price:-LK.price*p.price,near:st?LK.near:0,made:LK.made*Math.min(4,Z.made[c][a]),trust:LK.trust*(p.trust-50),dark:-LK.dark*p.mem[a],clean:aware*LK.clean*clamp(1-air[c]/mean,-1,1),woo:LK.woo*p.woo.reduce((m,w)=>w[0]===a?Math.max(m,w[2]||1):m,0),deal:has(p,"price")?DEAL.price:0,small:helped(c)?LK.small:0,lag:l===c?-LK.lag*clamp(B.town[a].lag/10,0,1)+.35*clamp(B.town[a].saves/Math.max(1e-9,B.town[a].mean),-.5,.5):0};
+    return Z.co.map(p=>{const c=p.c,q=as.c===c?as:{};if(!p.on[a]&&!q.join)return{c,w:0,can:false};let st=!!q.near;for(let k=0;k<NK&&!st;k++)if(M.FIRM[k]||k<2)st=B.C[c][k*A+a]>0;
+      const x={price:-LK.price*(p.price+(q.price||0)),near:st?LK.near:0,made:LK.made*Math.min(4,Z.made[c][a]+(q.made||0)),trust:LK.trust*(p.trust-50),dark:-LK.dark*p.mem[a],clean:aware*LK.clean*clamp(1-air[c]/mean,-1,1),woo:LK.woo*p.woo.reduce((m,w)=>w[0]===a?Math.max(m,w[2]||1):m,0),deal:has(p,"price")?DEAL.price:0,small:helped(c)?LK.small:0,lag:l===c?-LK.lag*clamp(B.town[a].lag/10,0,1)+.35*clamp(B.town[a].saves/Math.max(1e-9,B.town[a].mean),-.5,.5):0};
       let u=0;for(const k in x)u+=x[k];return{...x,c,u,can:true,w:Math.exp(u)}});
   }
   const free=a=>Math.max(0,1-CO.reduce((s,c)=>s+Z.share[c][a],0));
+  // one year in a town. s: the part of its homes that each company has (it changes), w: how much they like each, out: the part of its homes that leaves each. Those who have left and those who never had a company sign up, and some of all think again
+  function swap(s,w,out){
+    const W=sum(w);let fr=Math.max(0,1-CO.reduce((n,c)=>n+s[c],0));for(const c of CO){const x=s[c]*out[c];s[c]-=x;fr+=x}
+    if(W<=0)return false;const jn=fr*RULE.join*Math.min(1,W);for(const c of CO)s[c]+=jn*w[c]/W;
+    for(const c of CO){const rest=W-w[c];if(rest<1e-9)continue;const x=s[c]*RULE.move*(has(Z.co[c],"loyal")?DEAL.loyal:1)*rest/W;s[c]-=x;for(const d of CO)if(d!==c)s[d]+=x*w[d]/rest}return true;
+  }
+  // the company with the most homes of a town, when that is enough to lead it, and whether it takes the town from l, which has led it until now
+  const most=s=>{let b=-1;for(const c of CO)if(s[c]>=RULE.lead&&(b<0||s[c]>s[b]))b=c;return b},wins=(s,b,l)=>b>=0&&b!==l&&(l<0||s[b]>s[l]+RULE.edge);
+  const gone=(dark,on)=>Math.min(1,dark*RULE.leave+(on?0:.3));
+  // for the page: the homes of a town in the next n years, if everything stays as it is today. as: {c, from, till, woo, …}: and if this company does one thing more, which works after so many years. Campaigns end when they end,
+  // and dark evenings are forgotten as in the game. Answers the homes of each company and who leads, year by year; nothing of the game changes by it
+  function ahead(a,as={},n=10){
+    const B=now(),g=B.P[B.gridOf[a]],y=Math.floor(Y()+1e-9),s=CO.map(c=>Z.share[c][a]),mem=CO.map(c=>Z.co[c].mem[a]),X0=likes(a,B),X1=likes(a,B,as),o=[];let l=Z.lead[a];
+    for(let i=1;i<=n;i++){const on=i>(as.from||0)&&i<=(as.till??1e9),X=on?X1:X0,w=X.map(x=>{if(!x.can)return 0;const c=x.c;let m=on&&c===as.c&&as.woo||0;for(const u of Z.co[c].woo)if(u[0]===a&&u[1]>y+i)m=Math.max(m,u[2]||1);return Math.exp(x.u-x.woo-x.dark+LK.woo*m-LK.dark*mem[c])});
+      swap(s,w,CO.map(c=>gone(g?g.dark[c]:0,X[c].can)));for(const c of CO)mem[c]=mem[c]*.85+(g?g.dark[c]:0);const b=most(s);if(wins(s,b,l))l=b;o.push({s:s.slice(),lead:l})}
+    return o;
+  }
   function move(B,dark){
-    for(const a of ALL){const X=likes(a,B),W=sum(X.map(x=>x.w));let fr=free(a);
-      for(const p of Z.co){const c=p.c;p.mem[a]=p.mem[a]*.85+dark[c][a];const out=Z.share[c][a]*Math.min(1,dark[c][a]*RULE.leave+(p.on[a]?0:.3));Z.share[c][a]-=out;fr+=out}
-      if(W<=0)continue;const jn=fr*RULE.join*Math.min(1,W);for(const c of CO)Z.share[c][a]+=jn*X[c].w/W;
-      for(const c of CO){const rest=W-X[c].w;if(rest<1e-9)continue;const x=Z.share[c][a]*RULE.move*(has(Z.co[c],"loyal")?DEAL.loyal:1)*rest/W;Z.share[c][a]-=x;for(const d of CO)if(d!==c)Z.share[d][a]+=x*X[d].w/rest}
-      let b=-1;for(const c of CO)if(Z.share[c][a]>=RULE.lead&&(b<0||Z.share[c][a]>Z.share[b][a]))b=c;const l=Z.lead[a];
-      if(b>=0&&b!==l&&(l<0||Z.share[b][a]>Z.share[l][a]+RULE.edge)){Z.lead[a]=b;if(l<0){for(const k of["h","w","r","i","f"])Z.base[k][a]=B.n[k][a]}for(const p of Z.co)if(p.c!==b)for(const o1 of p.orders)for(const j of o1.jobs.slice())if(j.a===a&&SETS.includes(j.p.k))drop(j);flag();on("lead",{a,c:b,was:l})}
+    for(const a of ALL){const X=likes(a,B),s=CO.map(c=>Z.share[c][a]),ok=swap(s,X.map(x=>x.w),Z.co.map(p=>{p.mem[a]=p.mem[a]*.85+dark[p.c][a];return gone(dark[p.c][a],p.on[a])}));for(const c of CO)Z.share[c][a]=s[c];if(!ok)continue;
+      const b=most(s),l=Z.lead[a];if(wins(s,b,l)){Z.lead[a]=b;if(l<0){for(const k of["h","w","r","i","f"])Z.base[k][a]=B.n[k][a]}for(const p of Z.co)if(p.c!==b)for(const o1 of p.orders)for(const j of o1.jobs.slice())if(j.a===a&&SETS.includes(j.p.k))drop(j);flag();on("lead",{a,c:b,was:l})}
       else if(l>=0&&Z.share[l][a]<.08&&b<0){Z.lead[a]=-1;on("lead",{a,c:-1,was:l})}}
   }
   // ---------- what a company may order: {ok, why, cost, years, n, gw}
@@ -247,7 +260,7 @@ export function createFour(o={}){
   function finish(w){
     const j=w.job,q=Z.co[j.c],k=j.p.k;w.job=null;w.state="idle";j.state="done";j.o.done++;kept(j.c,CX.did(Z,j.c,j.p));if(j.b!==undefined)w.at=j.b;
     if(k==="join")seat(j.c,j.a);
-    else if(k==="land"){if(Z.has[j.a]<0)Z.has[j.a]=j.c}else if(k==="dist"){Z.dist[j.a][j.p.v]++;Z.made[j.c][j.a]+=j.p.v===2?1.5:1;q.trust=Math.min(100,q.trust+1)}else if(k==="link"){Z.lines[j.i]=j.c;soft()}else if(k!=="woo")soft();
+    else if(k==="land"){if(Z.has[j.a]<0)Z.has[j.a]=j.c}else if(k==="dist"){Z.dist[j.a][j.p.v]++;Z.lots[j.a].push([j.p.v,j.c]);Z.made[j.c][j.a]+=j.p.v===2?1.5:1;q.trust=Math.min(100,q.trust+1)}else if(k==="link"){Z.lines[j.i]=j.c;soft()}else if(k!=="woo")soft();
     if(k==="n")q.stat.built+=j.gw;on("done",{j,w});if(j.o.jobs.every(x=>x.state==="done"))on("order",{o:j.o});tidy(q);
   }
   // ---------- the library: one technology at a time, faster with every town that the company leads and with schools
@@ -362,9 +375,9 @@ export function createFour(o={}){
       if(Z.y>=10-1e-9)turn();
     }
   }
-  if(o.save){Z=thaw(o.save);if(!Z.mom){Z.mom={i:ROW.findIndex(k=>MOMENTS[k].y>=Y()),open:[],got:[]};if(Z.mom.i<0)Z.mom.i=ROW.length}if(!Z.chem){const n=CT?CT.YEARS.findIndex(y=>y+.5>=Y()):0;Z.chem=CHEM(n<0?99:n)}if(!Z.mach){const n=MC?MC.YEARS.findIndex(y=>y+MC.OPEN/2>=Y()):0;Z.mach=MACH(n<0?99:n)}if(!Z.week)Z.week={i:(WK?WK.YEARS:[]).filter(y=>y-.9<Y()).length,open:null,log:{}};if(!Z.flood)Z.flood={i:(FL?FL.DAYS:[]).filter(d=>d[1]<Y()).length,open:null,log:{}};if(!Z.chest)Z.chest=CX.chest();if(!Z.lim)Z.lim=[3,2.9,2.8][Z.level];flag()}else fresh();      // a game of the first edition of these rules keeps its limit
+  if(o.save){Z=thaw(o.save);if(!Z.mom){Z.mom={i:ROW.findIndex(k=>MOMENTS[k].y>=Y()),open:[],got:[]};if(Z.mom.i<0)Z.mom.i=ROW.length}if(!Z.chem){const n=CT?CT.YEARS.findIndex(y=>y+.5>=Y()):0;Z.chem=CHEM(n<0?99:n)}if(!Z.mach){const n=MC?MC.YEARS.findIndex(y=>y+MC.OPEN/2>=Y()):0;Z.mach=MACH(n<0?99:n)}if(!Z.week)Z.week={i:(WK?WK.YEARS:[]).filter(y=>y-.9<Y()).length,open:null,log:{}};if(!Z.flood)Z.flood={i:(FL?FL.DAYS:[]).filter(d=>d[1]<Y()).length,open:null,log:{}};if(!Z.chest)Z.chest=CX.chest();if(!Z.lim)Z.lim=[3,2.9,2.8][Z.level];if(!Z.lots)Z.lots=Z.dist.map((d,a)=>{const w=CO.filter(c=>Z.made[c][a]>0);return d.flatMap((n,v)=>Array(n).fill(0).map(()=>[v,w.length===1?w[0]:-1]))});flag()}else fresh();      // a game of the first edition of these rules keeps its limit; lots: the housing, schools and parks of each town in the order in which they were built, and by whom (only the map reads it)
   // save(): the running game counts its year again too, so that both go on alike
-  const api={tick,beyond,hand,word,craft,patent,rivals,runs,plans,deft,aim:o.aim!==false,get early(){return!!(Z.game&&!Z.game.on)},get self(){return!!Z.self},save(){flag();return freeze(Z)},hire,hirePrice,extra:c=>extra(Z.co[c]),vote:ballot,pick,get wait(){return Z.wait},crewsOf,may,order,drop,study,choices,learn,lift,visit,settle,prize,survive,calmed,halt,seat,skill:SKILL,likes,free,leads,count,credit,helped,now,tried,know:c=>know(Z.co[c]),sizeOf,room,intro,took,wires,send,rnd,cancel:(c,id)=>{const od=Z.co[c].orders.find(x=>x.id===id);if(od)for(const j of od.jobs.slice())drop(j)},
+  const api={tick,beyond,hand,word,craft,patent,rivals,runs,plans,deft,aim:o.aim!==false,get early(){return!!(Z.game&&!Z.game.on)},get self(){return!!Z.self},save(){flag();return freeze(Z)},hire,hirePrice,extra:c=>extra(Z.co[c]),vote:ballot,pick,get wait(){return Z.wait},crewsOf,may,order,drop,study,choices,learn,lift,visit,settle,prize,survive,calmed,halt,seat,skill:SKILL,likes,ahead,free,leads,count,credit,helped,now,tried,know:c=>know(Z.co[c]),sizeOf,room,intro,took,wires,send,rnd,cancel:(c,id)=>{const od=Z.co[c].orders.find(x=>x.id===id);if(od)for(const j of od.jobs.slice())drop(j)},
     get Z(){return Z},get S(){return Z.S},get year(){return Y()},get t(){return T()},get co(){return Z.co},get lead(){return Z.lead},get share(){return Z.share},get deg(){return Z.deg||Z.S.deg},people,near,flag,price:(c,v)=>{Z.co[c].price=clamp(v,-RULE.steps,RULE.steps)}};
   if(!o.save)letter();
   return api;

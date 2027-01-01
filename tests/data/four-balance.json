@@ -1,7 +1,7 @@
 {
  "about": "Test games of the main game, written by tools/game/four-balance.mjs. A row of a game: the character that won (nobody when it became too warm), the year in which it became too warm (0: never), the points of the four companies.",
  "version": 6,
- "key": "454af9ea85e0",
+ "key": "aefa9eb5e8d7",
  "node": "v22.23.5",
  "four": {
   "games": 600,

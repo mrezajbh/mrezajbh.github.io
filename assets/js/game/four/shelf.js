@@ -33,6 +33,7 @@ export function lines(X,p,a){
     else if(k==="prices")s.push(["","link",`Power costs ${sig(v,2)} € in ${esc(Y.AREA[u])} and ${sig(w,2)} € in ${esc(Y.AREA[z])}, for each MWh`]);
     else if(k==="save")s.push([v>=0?"up":"dn","homes",v>=0?`The homes save ${eur(v)} a year, and you get a third of it`:`The homes pay ${eur(-v)} more a year, and you carry a third of it`]);
     else if(k==="heal")s.push(["up","grow","This is what the town lacks"]);
+    else if(k==="win")s.push(["up","homes",`${pct(v)} of the homes here are yours in ${u}, and ${pct(w)} without it`]);
   }
   return{m,s};
 }
@@ -77,7 +78,7 @@ export function createShelf(X){
   // the town that is chosen: who leads it, and the homes of each company
   function drawHere(){
     const L=X.L,a=X.sel,l=L.lead[a],B=L.now(),s=V.lacks(L,a,B),S=L.co.map(p=>L.share[p.c][a]),stop=Y.LACK[s]||"";
-    const h=`<button type="button" class="nm" data-do="town" data-v="${a}" data-f="hr"><b>${l>=0?token(l,16):""}${esc(Y.AREA[a])}</b><span class="br" role="img" aria-label="${L.co.map(p=>`${Y.BRIEF[p.who]} ${pct(S[p.c])}`).join(", ")}">${S.map((x,c)=>`<i class="c${c}" style="--w:${x.toFixed(3)}"></i>`).join("")}</span><small>${stop||(l===0?"You lead this town":l>0?`${Y.WHO[L.co[l].who]} leads this town`:"Nobody leads this town")}</small></button><button type="button" class="m4-ib" data-do="unsel" data-f="unsel" aria-label="Close the town">${ic("close",20)}</button>`;
+    const h=`<button type="button" class="nm" data-do="town" data-v="${a}" data-f="hr"><b>${l>=0?token(l,16):""}${esc(Y.AREA[a])}</b><span class="br" role="img" aria-label="${L.co.map(p=>`${Y.BRIEF[p.who]} ${pct(S[p.c])}`).join(", ")}">${S.map((x,c)=>`<i class="c${c}" style="--w:${x.toFixed(3)}"></i>`).join("")}</span><small>${stop||(l===0?"You lead this town":l>0?`${Y.WHO[L.co[l].who]} leads this town`:"Nobody leads this town")}</small></button>${stage.map&&!stage.map.flat?`<button type="button" class="m4-ib" data-do="street" data-v="${a}" data-f="street" aria-label="Go into the streets of ${esc(Y.AREA[a])}">${ic("walk",22)}</button>`:""}<button type="button" class="m4-ib" data-do="unsel" data-f="unsel" aria-label="Close the town">${ic("close",20)}</button>`;
     if(here.dataset.h!==h){here.dataset.h=h;here.innerHTML=h}here.hidden=false;
   }
   // ---------- the bubble: what the piece in the hand would change

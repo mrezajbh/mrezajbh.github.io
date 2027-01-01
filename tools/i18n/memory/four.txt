@@ -1338,9 +1338,9 @@ en: Lead the towns
 da: Bliv førende i byerne
 ar: تصدّر البلدات
 
-en: Every year homes look for a company. They compare the price, the stations and schools in their town, trust, dark evenings and, from 1985 on, clean air. The company with the most homes leads a town and decides how it heats, works and travels.
-da: Hvert år søger husstandene et selskab. De sammenligner prisen, værkerne og skolerne i deres by, tilliden, de mørke aftener og fra 1985 også den rene luft. Selskabet med flest husstande fører i en by og bestemmer, hvordan den varmer, arbejder og rejser.
-ar: كل سنة تبحث المنازل عن شركة. وهي تقارن السعر، والمحطات والمدارس في بلدتها، والثقة، والأمسيات المظلمة، ومنذ 1985 الهواء النقي أيضًا. الشركة ذات المنازل الأكثر تتصدّر البلدة وتقرّر كيف تتدفأ وتعمل وتتنقّل.
+en: Every year homes look for a company. They compare the price, the stations and schools in their town, trust, dark evenings and, from 1985 on, clean air. The company with the most homes leads a town and decides how it heats, works and travels. Go down into the streets and ask people why they are with their company. In every town a list says what would win you homes there.
+da: Hvert år søger husstandene et selskab. De sammenligner prisen, værkerne og skolerne i deres by, tilliden, de mørke aftener og fra 1985 også den rene luft. Selskabet med flest husstande fører i en by og bestemmer, hvordan den varmer, arbejder og rejser. Gå ud i gaderne, og spørg folk, hvorfor de er kunder hos deres selskab. I hver by viser en liste, hvad der ville give dig flere husstande.
+ar: كل سنة تبحث المنازل عن شركة. وهي تقارن السعر، والمحطات والمدارس في بلدتها، والثقة، والأمسيات المظلمة، ومنذ 1985 الهواء النقي أيضًا. الشركة ذات المنازل الأكثر تتصدّر البلدة وتقرّر كيف تتدفأ وتعمل وتتنقّل. ادخل إلى الشوارع واسأل الناس لماذا هم مع شركتهم. وفي كل بلدة قائمة تبيّن ما الذي يكسبك منازل فيها.
 
 en: Pull pieces onto the map
 da: Træk brikker ind på kortet
@@ -1374,9 +1374,9 @@ en: Before the main game there were many ways to play, and all of them still ope
 da: Før hovedspillet var der mange måder at spille på, og de kan alle stadig åbnes med deres gemte spil: Knappen “Klassiske spil” øverst på denne side viser dem. Afsnittene nedenfor forklarer dem én efter én.
 ar: قبل اللعبة الرئيسية كانت هناك طرق كثيرة للعب، وكلها ما زالت تُفتح مع ألعابها المحفوظة: زر “الألعاب الكلاسيكية” في أعلى هذه الصفحة يعرضها. والأقسام أدناه تشرحها واحدة واحدة.
 
-en: The living map of Denmark with towns, roads and stations. The land around each town has the colour of the company that leads it
-da: Det levende Danmarkskort med byer, veje og værker. Landet omkring hver by har samme farve som det selskab, der fører i byen
-ar: الخريطة الحية للدنمارك مع البلدات والطرق والمحطات. الأرض حول كل بلدة بلون الشركة التي تتصدّرها
+en: A street of Aarhus in the year 1934 of a game. A sign above each person shows the company of their home, and one of them says why they are with the treasurer
+da: En gade i Aarhus i år 1934 i et spil. Skiltet over hver person viser, hvilket selskab deres husstand har, og en af dem siger, hvorfor de er kunder hos kassereren
+ar: شارع في آرهوس في سنة 1934 من إحدى الألعاب. العلامة فوق كل شخص تبيّن شركة منزله، ويقول أحدهم لماذا هم مع أمينة الخزانة
 
 en: A piece from the shelf hangs above a town, and a bubble beside it says what it costs and what it would change
 da: En brik fra hylden hænger over en by, og en boble ved siden af siger, hvad den koster, og hvad den ville ændre
@@ -3149,3 +3149,443 @@ ar: بوتيرة اليوم يبلغ الاحترار الحد في {0}.
 en: <1>{0}</1> Here you see what saves the most CO₂.
 da: <1>{0}</1> Her ser du, hvad der sparer mest CO₂.
 ar: <1>{0}</1> هنا ترى ما يوفّر أكبر قدر من CO₂.
+
+en: Their price is low, and with five children that counts.
+da: Deres pris er lav, og med fem børn tæller det.
+ar: سعرهم منخفض، ومع خمسة أطفال يهمّنا ذلك.
+
+en: Your price is low, and with five children that counts.
+da: Din pris er lav, og med fem børn tæller det.
+ar: سعرك منخفض، ومع خمسة أطفال يهمّنا ذلك.
+
+en: Their station stands right here. I can see it from my window.
+da: Deres værk står lige her. Jeg kan se det fra mit vindue.
+ar: محطتهم هنا بالضبط. أراها من نافذتي.
+
+en: Your station stands right here. I can see it from my window.
+da: Dit værk står lige her. Jeg kan se det fra mit vindue.
+ar: محطتك هنا بالضبط. أراها من نافذتي.
+
+en: They built something for our town. I do not forget that.
+da: De byggede noget til vores by. Det glemmer jeg ikke.
+ar: بنوا شيئًا لبلدتنا. لا أنسى ذلك.
+
+en: You built something for our town. I do not forget that.
+da: Du byggede noget til vores by. Det glemmer jeg ikke.
+ar: بنيت شيئًا لبلدتنا. لا أنسى ذلك.
+
+en: People speak well of them.
+da: Folk taler godt om dem.
+ar: الناس يذكرونهم بالخير.
+
+en: People speak well of you.
+da: Folk taler godt om dig.
+ar: الناس يذكرونك بالخير.
+
+en: The air is cleaner with them.
+da: Luften er renere med dem.
+ar: الهواء أنظف معهم.
+
+en: The air is cleaner with you.
+da: Luften er renere med dig.
+ar: الهواء أنظف معك.
+
+en: They came to our door and explained everything.
+da: De kom til vores dør og forklarede alt.
+ar: جاؤوا إلى بابنا وشرحوا كل شيء.
+
+en: You came to our door and explained everything.
+da: Du kom til vores dør og forklarede alt.
+ar: جئت إلى بابنا وشرحت كل شيء.
+
+en: When our town made history, they were there.
+da: Da vores by skrev historie, var de der.
+ar: حين صنعت بلدتنا التاريخ، كانوا هنا.
+
+en: When our town made history, you were there.
+da: Da vores by skrev historie, var du der.
+ar: حين صنعت بلدتنا التاريخ، كنت هنا.
+
+en: They gave what they had found to everybody. I like that.
+da: De gav alle det, de havde fundet ud af. Det kan jeg lide.
+ar: أعطوا الجميع ما توصّلوا إليه. هذا يعجبني.
+
+en: You gave what you had found to everybody. I like that.
+da: Du gav alle det, du havde fundet ud af. Det kan jeg lide.
+ar: أعطيت الجميع ما توصّلت إليه. هذا يعجبني.
+
+en: They have a price for people like us.
+da: De har en pris for folk som os.
+ar: لديهم سعر لأناس مثلنا.
+
+en: You have a price for people like us.
+da: Du har en pris for folk som os.
+ar: لديك سعر لأناس مثلنا.
+
+en: I like the small one. Denmark needs four companies.
+da: Jeg kan lide det lille. Danmark har brug for fire selskaber.
+ar: تعجبني الشركة الصغيرة. الدنمارك تحتاج إلى أربع شركات.
+
+en: Since they lead the town, life has become better.
+da: Siden de kom til at føre i byen, er livet blevet bedre.
+ar: منذ أن تصدّروا البلدة صارت الحياة أفضل.
+
+en: Since you lead the town, life has become better.
+da: Siden du kom til at føre i byen, er livet blevet bedre.
+ar: منذ أن تصدّرت البلدة صارت الحياة أفضل.
+
+en: I signed up with them once, and I never thought about it again.
+da: Jeg valgte dem engang, og siden har jeg ikke tænkt over det.
+ar: اخترتهم ذات مرة، ولم أفكر في الأمر بعدها.
+
+en: I signed up with you once, and I never thought about it again.
+da: Jeg valgte dig engang, og siden har jeg ikke tænkt over det.
+ar: اخترتك ذات مرة، ولم أفكر في الأمر بعدها.
+
+en: And you? They are cheaper than you.
+da: Og dig? De er billigere end dig.
+ar: وأنت؟ هم أرخص منك.
+
+en: And you? You have no station in our town.
+da: Og dig? Du har intet værk i vores by.
+ar: وأنت؟ ليس لديك محطة في بلدتنا.
+
+en: And you? What have you built for our town?
+da: Og dig? Hvad har du bygget til vores by?
+ar: وأنت؟ ماذا بنيت لبلدتنا؟
+
+en: And you? They have built more for our town than you.
+da: Og dig? De har bygget mere til vores by end dig.
+ar: وأنت؟ بنوا لبلدتنا أكثر منك.
+
+en: And you? I trust them more.
+da: Og dig? Jeg stoler mere på dem.
+ar: وأنت؟ أثق بهم أكثر.
+
+en: And you? With you the lamps go out, people say.
+da: Og dig? Hos dig går lamperne ud, siger folk.
+ar: وأنت؟ يقول الناس إن المصابيح تنطفئ معك.
+
+en: And you? With you the air would be worse, people say.
+da: Og dig? Med dig ville luften være dårligere, siger folk.
+ar: وأنت؟ يقول الناس إن الهواء سيكون أسوأ معك.
+
+en: And you? Nobody from your company has been here lately.
+da: Og dig? Ingen fra dit selskab har været her på det seneste.
+ar: وأنت؟ لم يأتِ أحد من شركتك إلى هنا في الآونة الأخيرة.
+
+en: And you? They have the people’s price, and you do not.
+da: Og dig? De har folkets pris, og det har du ikke.
+ar: وأنت؟ لديهم سعر الناس، وليس لديك ذلك.
+
+en: And you? You are big enough already.
+da: Og dig? Du er stor nok i forvejen.
+ar: وأنت؟ شركتك كبيرة بما يكفي.
+
+en: And you? You lead our town, and it falls behind the others.
+da: Og dig? Du fører i vores by, og den kommer bagefter de andre.
+ar: وأنت؟ أنت تتصدّر بلدتنا، وهي تتأخر عن غيرها.
+
+en: And you? I have heard of you. Give me a reason.
+da: Og dig? Jeg har hørt om dig. Giv mig en grund.
+ar: وأنت؟ سمعت عنك. أعطني سببًا.
+
+en: And you? You have no office here. Where should I sign up?
+da: Og dig? Du har intet kontor her. Hvor skulle jeg melde mig?
+ar: وأنت؟ ليس لديك مكتب هنا. فأين أسجّل؟
+
+en: But with {0} I would pay less.
+da: Men hos {0} ville jeg betale mindre.
+ar: لكن مع {0} سأدفع أقل.
+
+en: But {0} has a station here, and you have none.
+da: Men {0} har et værk her, og du har intet.
+ar: لكن لدى {0} محطة هنا، وليس لديك أي محطة.
+
+en: But more of what is new here comes from {0} than from you.
+da: Men mere af det nye her kommer fra {0} end fra dig.
+ar: لكن الجديد هنا يأتي من {0} أكثر مما يأتي منك.
+
+en: But people speak better of {0}.
+da: Men folk taler bedre om {0}.
+ar: لكن الناس يذكرون {0} بخير أكثر.
+
+en: But the air is cleaner with {0}.
+da: Men luften er renere med {0}.
+ar: لكن الهواء أنظف مع {0}.
+
+en: But {0} came to our door, and you did not.
+da: Men {0} kom til vores dør, og det gjorde du ikke.
+ar: لكن شركة {0} جاءت إلى بابنا، وأنت لم تأتِ.
+
+en: But when our town made history, {0} came, and you did not.
+da: Men da vores by skrev historie, kom {0}, og det gjorde du ikke.
+ar: لكن حين صنعت بلدتنا التاريخ، جاءت شركة {0}، وأنت لم تأتِ.
+
+en: But {0} gave away for nothing what they had found.
+da: Men {0} gav det væk gratis, som selskabet havde fundet ud af.
+ar: لكن شركة {0} أهدت ما توصّلت إليه دون مقابل.
+
+en: But {0} has the people’s price, and you do not.
+da: Men {0} har folkets pris, og det har du ikke.
+ar: لكن لدى {0} سعر الناس، وليس لديك ذلك.
+
+en: But I also like {0}. Denmark needs four companies.
+da: Men jeg kan også lide {0}. Danmark har brug for fire selskaber.
+ar: لكن شركة {0} تعجبني أيضًا. الدنمارك تحتاج إلى أربع شركات.
+
+en: It was dark again in the evening. Once more, and I leave you.
+da: Det var mørkt igen om aftenen. Én gang til, og jeg forlader dig.
+ar: عاد الظلام في المساء. مرة أخرى، وسأتركك.
+
+en: Our town falls behind the others. You lead it, so do something.
+da: Vores by kommer bagefter de andre. Du fører her, så gør noget.
+ar: بلدتنا تتأخر عن غيرها. أنت تتصدّرها، فافعل شيئًا.
+
+en: I have nothing to complain about.
+da: Jeg har intet at klage over.
+ar: ليس لديّ ما أشكو منه.
+
+en: Come to our door and explain it to us.
+da: Kom til vores dør, og forklar os det.
+ar: تعال إلى بابنا واشرح لنا الأمر.
+
+en: You have no office here. Where should I sign up?
+da: Du har intet kontor her. Hvor skulle jeg melde mig?
+ar: ليس لديك مكتب هنا. فأين أسجّل؟
+
+en: In the evening it is often dark, and then I cannot read.
+da: Om aftenen er det tit mørkt, og så kan jeg ikke læse.
+ar: كثيرًا ما يحلّ الظلام في المساء، فلا أستطيع القراءة.
+
+en: I go to the new school. I can read already!
+da: Jeg går i den nye skole. Jeg kan allerede læse!
+ar: أذهب إلى المدرسة الجديدة. صرت أعرف القراءة!
+
+en: We play in the new park every day.
+da: Vi leger i den nye park hver dag.
+ar: نلعب في الحديقة الجديدة كل يوم.
+
+en: Their chimney is the tallest thing I know.
+da: Deres skorsten er det højeste, jeg kender.
+ar: مدخنتهم أعلى شيء أعرفه.
+
+en: Your chimney is the tallest thing I know.
+da: Din skorsten er det højeste, jeg kender.
+ar: مدخنتك أعلى شيء أعرفه.
+
+en: When I am big, I will lead a crew.
+da: Når jeg bliver stor, vil jeg lede et hold.
+ar: حين أكبر سأقود فريقًا.
+
+en: At home we have no company yet.
+da: Derhjemme har vi intet selskab endnu.
+ar: في بيتنا ليست لدينا شركة بعد.
+
+en: At home we are with {0}.
+da: Derhjemme er vi kunder hos {0}.
+ar: في بيتنا نحن مع {0}.
+
+en: At home we are with you.
+da: Derhjemme er vi kunder hos dig.
+ar: في بيتنا نحن معك.
+
+en: We have no company yet.
+da: Vi har intet selskab endnu.
+ar: ليست لدينا شركة بعد.
+
+en: We are with {0}.
+da: Vi er kunder hos {0}.
+ar: نحن مع {0}.
+
+en: We are with you.
+da: Vi er kunder hos dig.
+ar: نحن معك.
+
+en: Do you see the crew over there? {0}, ready in {1}.
+da: Kan du se holdet derovre? {0}, klar i {1}.
+ar: هل ترى الفريق هناك؟ {0}، وينتهي العمل في {1}.
+
+en: There is a treasure in our land, and nobody has it yet: {0}.
+da: Der er en skat i vores jord, og ingen har den endnu: {0}.
+ar: في أرضنا كنز، ولم يأخذه أحد بعد: {0}.
+
+en: It belongs to you
+da: Tilhører dig
+ar: ملك لك
+
+en: It belongs to the engineer
+da: Tilhører ingeniøren
+ar: ملك المهندس
+
+en: It belongs to the treasurer
+da: Tilhører kassereren
+ar: ملك أمينة الخزانة
+
+en: It belongs to the forester
+da: Tilhører skovfogeden
+ar: ملك الحراجي
+
+en: Your crew is at work here
+da: Dit hold arbejder her
+ar: فريقك يعمل هنا
+
+en: The crew of the engineer is at work here
+da: Ingeniørens hold arbejder her
+ar: فريق المهندس يعمل هنا
+
+en: The crew of the treasurer is at work here
+da: Kassererens hold arbejder her
+ar: فريق أمينة الخزانة يعمل هنا
+
+en: The crew of the forester is at work here
+da: Skovfogedens hold arbejder her
+ar: فريق الحراجي يعمل هنا
+
+en: The homes of this town like the company more that built it.
+da: Byens husstande synes bedre om det selskab, der byggede det.
+ar: تحبّ منازل هذه البلدة الشركة التي بنته أكثر.
+
+en: For some years more homes of this town sign up with this company.
+da: I nogle år vælger flere husstande i denne by dette selskab.
+ar: طوال بضع سنوات تختار منازل أكثر في هذه البلدة هذه الشركة.
+
+en: With an office here this company can sign up homes and build.
+da: Med et kontor her kan husstande vælge dette selskab, og det kan bygge.
+ar: بمكتب هنا تستطيع المنازل أن تختار هذه الشركة، وتستطيع الشركة أن تبني.
+
+en: What wins homes here?
+da: Hvad giver flere husstande?
+ar: كيف تُكسب المنازل هنا؟
+
+en: Ask somebody
+da: Spørg en
+ar: اسأل أحدهم
+
+en: The signs show the company of each home. The people are invented. Their reasons are the numbers of this game.
+da: Skiltene viser, hvilket selskab hver husstand har. Personerne er opdigtede. Deres grunde er tallene i dette spil.
+ar: تبيّن العلامات شركة كل منزل. الأشخاص مختلَقون. وأسبابهم هي أرقام هذه اللعبة.
+
+en: no company <1>{0}</1>
+da: intet selskab <1>{0}</1>
+ar: بلا شركة <1>{0}</1>
+
+en: , ready in {0}
+da: , klar i {0}
+ar: ، وينتهي العمل في {0}
+
+en: Hot water runs through pipes from one station to all homes.
+da: Varmt vand løber gennem rør fra ét værk til alle husstande.
+ar: يجري الماء الساخن عبر أنابيب من محطة واحدة إلى كل المنازل.
+
+en: It belongs to none of the four.
+da: Tilhører ingen af de fire.
+ar: ليس ملكًا لأي من الشركات الأربع.
+
+en: Next one
+da: Næste
+ar: التالي
+
+en: The streets of {0}
+da: Gaderne i {0}
+ar: شوارع {0}
+
+en: Places in this town
+da: Steder i denne by
+ar: أماكن في هذه البلدة
+
+en: The next town to the east
+da: Næste by mod øst
+ar: البلدة التالية شرقًا
+
+en: The next town to the west
+da: Næste by mod vest
+ar: البلدة التالية غربًا
+
+en: Nobody is in sight here.
+da: Der er ingen at se her.
+ar: لا أحد يظهر هنا.
+
+en: {0}Back to the map
+da: {0}Tilbage til kortet
+ar: {0}العودة إلى الخريطة
+
+en: From above
+da: Oppefra
+ar: من الأعلى
+
+en: Street level
+da: Gadeplan
+ar: مستوى الشارع
+
+en: Market square
+da: Torvet
+ar: ساحة السوق
+
+en: Only an office brings you homes here. {0}
+da: Kun et kontor giver dig husstande her. {0}
+ar: المكتب وحده يجلب لك منازل هنا. {0}
+
+en: What would win you homes here
+da: Hvad ville give dig flere husstande her?
+ar: ما الذي يجلب لك منازل هنا
+
+en: You have no office here yet. This is what one would bring until {0}, as things stand today.
+da: Du har intet kontor her endnu. Her er, hvad et ville give indtil {0}, som det ser ud i dag.
+ar: ليس لديك مكتب هنا بعد. هذا ما سيجلبه مكتب حتى عام {0}، بحسب وضع اليوم.
+
+en: {0} of the homes are yours today. As things stand, you lead this town from {1} on.
+da: {0} af husstandene er dine i dag. Som det ser ud, fører du i denne by fra {1}.
+ar: {0} من المنازل لك اليوم. وبحسب وضع اليوم تتصدّر هذه البلدة ابتداءً من عام {1}.
+
+en: {0} of the homes are yours today. As things stand, the engineer leads this town from {1} on.
+da: {0} af husstandene er dine i dag. Som det ser ud, fører ingeniøren i denne by fra {1}.
+ar: {0} من المنازل لك اليوم. وبحسب وضع اليوم يتصدّر المهندس هذه البلدة ابتداءً من عام {1}.
+
+en: {0} of the homes are yours today. As things stand, the treasurer leads this town from {1} on.
+da: {0} af husstandene er dine i dag. Som det ser ud, fører kassereren i denne by fra {1}.
+ar: {0} من المنازل لك اليوم. وبحسب وضع اليوم تتصدّر أمينة الخزانة هذه البلدة ابتداءً من عام {1}.
+
+en: {0} of the homes are yours today. As things stand, the forester leads this town from {1} on.
+da: {0} af husstandene er dine i dag. Som det ser ud, fører skovfogeden i denne by fra {1}.
+ar: {0} من المنازل لك اليوم. وبحسب وضع اليوم يتصدّر الحراجي هذه البلدة ابتداءً من عام {1}.
+
+en: {0} of the homes are yours today. As things stand, it will be {1} in {2}.
+da: {0} af husstandene er dine i dag. Som det ser ud, bliver det {1} i {2}.
+ar: {0} من المنازل لك اليوم. وبحسب وضع اليوم ستصبح {1} في عام {2}.
+
+en: On the right stands how many it would be in {0} with this order. Tap one, and it goes into your hand.
+da: Til højre står, hvor mange det ville være i {0} med denne ordre. Tryk på en, så får du den i hånden.
+ar: يبيّن آخر كل سطر كم ستصبح في عام {0} مع هذا الأمر. انقر على أحدها، فيصير في يدك.
+
+en: A lower price
+da: En lavere pris
+ar: سعر أقل
+
+en: one step for all your homes, {0} less a year
+da: ét trin for alle dine husstande, {0} mindre om året
+ar: درجة واحدة لكل منازلك، ودخلك أقل بـ {0} في السنة
+
+en: You lead the town from {0} on
+da: Du fører i byen fra {0}
+ar: تتصدّر البلدة ابتداءً من عام {0}
+
+en: You keep the town
+da: Du beholder byen
+ar: تبقى البلدة لك
+
+en: Nothing that you can order now would win you more of them.
+da: Intet af det, du kan bestille nu, ville give dig flere af dem.
+ar: لا شيء مما يمكنك طلبه الآن يجلب لك مزيدًا منها.
+
+en: {0}Go into the streets
+da: {0}Gå ud i gaderne
+ar: {0}ادخل إلى الشوارع
+
+en: {0} of the homes here are yours in {1}, and {2} without it
+da: {0} af husstandene her er dine i {1}, og {2} uden
+ar: {0} من المنازل هنا لك في عام {1}، و{2} من دونه
+
+en: Tap a town, and then the walking figure beside its name. Down in the streets people tell you which company they have, and why.
+da: Tryk på en by og så på den gående figur ved siden af dens navn. Nede i gaderne fortæller folk dig, hvilket selskab de har, og hvorfor.
+ar: انقر على بلدة، ثم على الشخص الماشي بجانب اسمها. في الشوارع يخبرك الناس بالشركة التي لديهم، ولماذا.

@@ -33,6 +33,7 @@ export function lines(X,p,a){
     else if(k==="prices")s.push(["","link",`Strømmen koster ${$D(sig(v,2))} € i ${$D(esc(Y.AREA[u]))} og ${$D(sig(w,2))} € i ${$D(esc(Y.AREA[z]))} for hver MWh`]);
     else if(k==="save")s.push([v>=0?"up":"dn","homes",v>=0?`Husstandene sparer ${$D(eur(v))} om året, og du får en tredjedel af det`:`Husstandene betaler ${$D(eur(-v))} mere om året, og du bærer en tredjedel af det`]);
     else if(k==="heal")s.push(["up","grow","Det er det, byen mangler"]);
+    else if(k==="win")s.push(["up","homes",`${$D(pct(v))} af husstandene her er dine i ${$D(u)}, og ${$D(pct(w))} uden`]);
   }
   return{m,s};
 }
@@ -77,7 +78,7 @@ export function createShelf(X){
   // the town that is chosen: who leads it, and the homes of each company
   function drawHere(){
     const L=X.L,a=X.sel,l=L.lead[a],B=L.now(),s=V.lacks(L,a,B),S=L.co.map(p=>L.share[p.c][a]),stop=Y.LACK[s]||"";
-    const h=`<button type="button" class="nm" data-do="town" data-v="${a}" data-f="hr"><b>${l>=0?$D(token(l,16)):""}${$D(esc(Y.AREA[a]))}</b><span class="br" role="img" aria-label="${L.co.map(p=>`${Y.BRIEF[p.who]} ${pct(S[p.c])}`).join(", ")}">${S.map((x,c)=>`<i class="c${c}" style="--w:${x.toFixed(3)}"></i>`).join("")}</span><small>${$D(stop)||(l===0?"Du fører i denne by":(l>0?`${$D(Y.WHO[L.co[l].who])} fører i denne by`:"Ingen fører i denne by"))}</small></button><button type="button" class="m4-ib" data-do="unsel" data-f="unsel" aria-label="Skjul byen">${$D(ic("close",20))}</button>`;
+    const h=`<button type="button" class="nm" data-do="town" data-v="${a}" data-f="hr"><b>${l>=0?$D(token(l,16)):""}${$D(esc(Y.AREA[a]))}</b><span class="br" role="img" aria-label="${L.co.map(p=>`${Y.BRIEF[p.who]} ${pct(S[p.c])}`).join(", ")}">${S.map((x,c)=>`<i class="c${c}" style="--w:${x.toFixed(3)}"></i>`).join("")}</span><small>${$D(stop)||(l===0?"Du fører i denne by":(l>0?`${$D(Y.WHO[L.co[l].who])} fører i denne by`:"Ingen fører i denne by"))}</small></button>${stage.map&&!stage.map.flat?`<button type="button" class="m4-ib" data-do="street" data-v="${a}" data-f="street" aria-label="Gå ud i gaderne i ${$D(esc(Y.AREA[a]))}">${$D(ic("walk",22))}</button>`:""}<button type="button" class="m4-ib" data-do="unsel" data-f="unsel" aria-label="Skjul byen">${$D(ic("close",20))}</button>`;
     if(here.dataset.h!==h){here.dataset.h=h;here.innerHTML=$Z($D(h))}here.hidden=false;
   }
   // ---------- the bubble: what the piece in the hand would change
@@ -124,4 +125,4 @@ export function createShelf(X){
     learn(v){const L=X.L,i=+v;if(L.co[0].lib.i===i)return;L.study(0,i);sound.play("learn");if(armed)disarm();X.hud.tell(`Dit bibliotek lærer nu dette: ${$D(Y.techOf(i))}. <u>Sådan virker det</u>`,{act:["how",techOf(i)],big:1});draw(true)}};
   return{el,bub,DO,draw,arm,disarm,first,tap,hover,send,show(t){tab=t;open=true;draw(true)},get armed(){return armed},get busy(){return!!armed||!!(d&&d.on)},get tab(){return tab},get open(){return open},refresh(){if(armed){paint();bubble(armed,at,false)}},get ideas(){return I}};
 }
-/* made by a program from /assets/js/game/four/shelf.js, sha256 682672bdfdfdfd9d */
+/* made by a program from /assets/js/game/four/shelf.js, sha256 593113ade35fb0d7 */

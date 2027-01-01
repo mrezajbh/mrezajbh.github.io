@@ -115,5 +115,6 @@ export const TEACH={
   word:"Your word is the ring beside your crews. It fills with every order that brings it nearer. Tap it to read the letter again.",
   spare:"In windy hours Denmark now throws power away. Electrolysers turn it into hydrogen, and works make fertiliser and fuel of the hydrogen. Look at the shelf of works.",
   star:"Two rings at the right end of your crews show the two goals of this age. Tap one to read what it takes.",
+  street:"Tap a town, and then the walking figure beside its name. Down in the streets people tell you which company they have, and why.",
   hold:"Too fast for you? Tap here, and the clock waits whenever one of your crews is free.",
   hot:"The thermometer shows how warm the world would get if everybody lived like this Denmark. At the limit all four companies lose together."};

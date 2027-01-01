@@ -772,6 +772,39 @@ void main(){
  vec3 accent=mix(vec3(1.,.78,.26),vec3(.41,.96,1.),vSite.y);
  o=vec4(mix(vec3(.017,.108,.13),accent,line)*alpha,alpha);
 }`;
+/* whose station it is (the main game): a ring on the ground in the colour of its company, and in its shape as well: a disc, a triangle, a square, a leaf. It is a net of small squares that lies on the hills */
+export const OWNV=`#define TOWNS
+${HEAD}
+in vec3 position;in vec4 iS,iQ;uniform mat4 uVP;uniform float uNear;
+out vec2 vU;out vec3 vP;flat out vec2 vC;
+void main(){
+ int town=int(iQ.y+.5);
+ vec3 sw=swell(iS.xy,town);vec2 lf=lift(iS.xy,sw.xy,town);
+ float up=smoothstep(0.,.6,uT-iQ.z),base=iS.z+lf.x,three=iQ.x>.5&&iQ.x<1.5?1.34:1.;
+ float wide=max(iS.w*(1.+uFar),uPx*length(vec3(sw.xy,base)-uEye)*6.5)*three*1.05;
+ vU=position.xy*1.05;vec2 at=sw.xy+wide*position.xy*mix(.5,1.,up),h=land2(at);
+ vP=vec3(at,iS.z<.05?uRs.y+.034:h.r>.5?max(h.g*8.,base-.6)+.040:min(base,.10));
+ vC=vec2(iQ.x,wide/1.05);
+ gl_Position=uVP*vec4(vP,1.);
+ gl_Position.z-=2.*uNear*mix(.0035,mix(.09,.60,uFar),smoothstep(.25,1.2,uNear))/max(.05,abs(gl_Position.w));
+ if(lf.y<.5||up<=0.)gl_Position=vec4(2.,2.,2.,1.);
+}`;
+export const OWNF=`${HEAD}
+in vec2 vU;in vec3 vP;flat in vec2 vC;out vec4 o;
+void main(){
+#ifdef RISE
+ if(gone(vP.xy))discard;
+#endif
+ int c=int(vC.x+.5);vec2 p=vU,q=abs(p);
+ /* how far inside the line of the shape a point lies, as it is drawn on the ground */
+ float d=c==1?.60-max(-p.y-.17,dot(vec2(q.x,p.y+.17),vec2(.866,.5))):c==2?.91-pow(pow(q.x,8.)+pow(q.y,8.),.125):c==3&&p.x>0.&&p.y>0.?.96-pow(pow(p.x,8.)+pow(p.y,8.),.125):.96-length(p);
+ d*=vC.y;float w=clamp(fwidth(d),.006,1.2),band=max(.17,2.7*w);
+ float inside=smoothstep(0.,w,d),line=inside*(1.-smoothstep(band,band+w,d)),rim=smoothstep(-w*1.1-.045,-.02,d)-inside;
+ vec3 C=uFourC[c]*mix(1.,.62,uMix);
+ float a=max(line*.96,inside*mix(.15,.56,smoothstep(.03,.16,w)));
+ float all=a+max(0.,rim)*.60*(1.-a);if(all<.004)discard;
+ o=vec4(out3(haze(mix(vec3(.012,.026,.034),C,a/max(all,1e-4)),vP))*all,all);
+}`;
 /* streets and yards under the houses, railways, roads */
 export const PLOTV=`#define TOWNS
 ${HEAD}

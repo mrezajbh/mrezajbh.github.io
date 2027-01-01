@@ -45,15 +45,39 @@ export function weigh(L,p,a,c=0,rough=false){
     const r=B.town[a].r,stop=r.asked>r.from+.01&&r.to<r.asked-.05?r.stop:"",heal=(stop==="heat"&&p.k!=="w"&&p.k!=="r"||stop==="boil"&&p.k==="w"||stop==="work"&&p.k==="w"&&B.n.w[a]<2||stop==="travel"&&p.k==="r");
     const first=p.k==="w"&&B.n.w[a]===0||p.k==="r"&&B.n.r[a]===0;if(!first)o.push(["save",save,RULE.part*save]);if(Math.abs(dc)>5e-4)o.push(["co2",-dc]);if(heal)o.push(["heal",r.asked-r.from])}
   else if(p.k==="f")o.push(["co2",-(FARM[p.v][0]-FARM[B.n.f[a]][0])*G.areas[a].farm]);
+  if(!rough&&(m.ok||m.why==="money")){const h=homes(L,p,a,m,c);if(h&&h.to-h.stay>=.01)o.push(["win",h.to,h.stay,h.till])}
   if(!rough&&(m.ok||m.why==="money")&&["n","h","w","r","i","f"].includes(p.k)){const d=gas(L,p,a,m),i=o.findIndex(x=>x[0]==="co2"),w=["co2",d];if(Math.abs(d)<=5e-4){if(i>=0)o.splice(i,1)}else if(i>=0)o[i]=w;else{const j=o.findIndex(x=>x[0]==="heal"||x[0]==="lack");o.splice(j<0?o.length:j,0,w)}}
   return{m,o};
 }
 // what the people of a town miss most
 export function lacks(L,a,B=L.now()){const r=B.town[a].r;return r.asked>r.from+.01&&r.to<r.asked-.05?r.stop:""}
+// ---------- the homes of a town in the next years, counted by the rule by which they choose (ahead in live.js), as if everything else stayed as it is today
+export const YEARS=10;
+export const pieceOf=key=>{const m=/^([a-z]+)(\d*)(?:\.(\d+))?$/.exec(key);return{k:m[1],...(m[2]?{v:+m[2]}:{}),...(m[3]?{i:+m[3]}:{})}};
+const firm=v=>M.FIRM[v]||v<2,left=(L,n)=>Math.min(n,Math.round((L.Z.game?L.Z.game.till:2050)-Math.floor(L.year+1e-9)));      // not beyond the end of the game
+// how homes see an order, for the rule (likes in live.js); null: they do not look at it
+const seenAs=(L,p,a,m,c,B)=>p.k==="join"?{join:true,from:m.years}:p.k==="woo"?{woo:1,till:m.years+RULE.woo[1]}:p.k==="dist"?{made:p.v===2?1.5:1,from:m.years}:p.k==="price"?{price:-1}:p.k==="n"&&firm(p.v)&&L.co[c].on[a]&&!(L.likes(a,B)[c].near>0)?{near:true,from:m.years}:null;
+// what an order does for the homes: {stay, to, till}: the part of them in the year till without it and with it; null when homes do not look at it
+export function homes(L,p,a,m,c=0,n=left(L,YEARS)){const as=n>0&&seenAs(L,p,a,m,c,L.now());return as?{stay:L.ahead(a,{},n)[n-1].s[c],to:L.ahead(a,{c,...as},n)[n-1].s[c],till:Math.floor(L.year+1e-9)+n}:null}
+// what would win a company homes in a town: of each kind of order that homes look at the best one, and only what brings at least one home in a hundred. Answers {stay: the part of the homes in the year till as things are,
+// turn: the year from which the company leads the town, or no longer leads it, as things are (0: nothing changes), who: who leads it then, L: [{p, m, to: the part of the homes with this order,
+// year: when it brings the lead, and brings it sooner, keep: whether it keeps a lead that would be lost}]}
+export function wins(L,a,c=0,n=left(L,YEARS)){
+  if(n<1)return{stay:L.share[c][a],till:0,turn:0,who:-1,L:[]};const q=L.co[c],B=L.now(),y=Math.floor(L.year+1e-9),mine=L.lead[a]===c,turn=r=>{const i=r.findIndex(x=>(x.lead===c)!==mine);return i<0?0:y+i+1},base=L.ahead(a,{},n),stay=base[n-1].s[c],t0=turn(base),out=[];
+  const look=(p,m=L.may(c,p,a))=>{if(!m.ok&&m.why!=="money")return null;const as=seenAs(L,p,a,m,c,B);if(!as)return null;const r=L.ahead(a,{c,...as},n),t=turn(r);return{p,m,to:r[n-1].s[c],year:!mine&&t&&(!t0||t<t0)?t:0,keep:mine&&!!t0&&!t}};
+  const best=l=>{const o=l.filter(o=>o&&o.to-stay>=.01).sort((u,v)=>v.m.ok-u.m.ok||v.to-u.to||u.m.cost-v.m.cost)[0];if(o)out.push(o)};
+  if(!q.on[a])best([look({k:"join"})]);
+  else{
+    best([look({k:"woo"})]);best([0,1,2].map(v=>look({k:"dist",v})));
+    const O=all(L,c),o=L.likes(a,B)[c].near>0?null:KINDS.map((_,v)=>({k:"n",v})).filter(p=>firm(p.v)).map(p=>({p,m:L.may(c,p,a),o:O.find(o=>o.a===a&&keyOf(o.p)===keyOf(p))})).filter(x=>x.o&&(x.m.ok||x.m.why==="money")).sort((u,v)=>v.m.ok-u.m.ok||v.o.v-u.o.v)[0];if(o)best([look(o.p,o.m)]);
+    if(q.price>-RULE.steps)best([look({k:"price"},{ok:true,cost:0,each:B.acc[c].fee*RULE.step/(1+RULE.step*q.price)})]);
+  }
+  return{stay,till:y+n,turn:t0,who:t0?base[t0-y-1].lead:-1,L:out.sort((u,v)=>v.m.ok-u.m.ok||v.to-u.to)};
+}
 // what the country makes of the power that nobody else needs, what is missing for more, and what a company gets of it. TWh a year, million tonnes of carbon dioxide, thousand tonnes of nitrogen, euros for a tonne of nitrogen and a MWh of fuel
 export function molecules(L,B=L.now(),c=0){
   const p=G.plant,m=B.mole,S=B.P.map(g=>g.raw.B),made=sum(S.map(b=>b.made||0)),cur=sum(S.map(b=>b.cur||0)),{ammonia:am,efuel:fu}=B.R.fuel,used=am*p.ammonia.h2+fu*p.efuel.h2+sum(S.map(b=>b.h||0)),cap=k=>8.76*sum([0,1,2,3,4].map(d=>m.has(k,d))),ca=cap(K.ammonia),ce=cap(K.efuel),el=sum(CH.HY.map(cap)),co2=sum(m.co2);
   const lack=el+ca+ce<1e-6?cur>.2?"start":"":ca*p.ammonia.h2+ce*p.efuel.h2>made*1.03+.01&&used>.9*made?"h2":ce>fu*1.05+.01&&co2<fu*p.efuel.co2*1.05+.001?"co2":made>used*1.1+.02?"works":cur>.5?"more":"";
   return{cur,made,am,fu,co2:Math.min(co2,fu*p.efuel.co2),nA:m.nA||0,lack,got:m.got[c],n:m.n*1000,green:m.green,oil:m.oil,any:el+ca+ce>1e-6||cur>.2||m.nA>0};
 }
-/* made by a program from /assets/js/game/four/advice.js, sha256 a7b0996bd3c0ef33 */
+/* made by a program from /assets/js/game/four/advice.js, sha256 2d90765f94e7d344 */

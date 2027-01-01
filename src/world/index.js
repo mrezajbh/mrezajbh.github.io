@@ -9,12 +9,13 @@ import {kit} from "./kit.js";
 import {figures,sizeOf,walkers,placeOf,anybody,HANDS} from "./folk.js";
 import {createCrowd,createHero,STAND,WALK,WORK,CHEER,DIG,WAVE,RIDE,CYCLE} from "./crowd.js";
 import {finishes} from "./finish.js";
-import {streetLens,siteLens,steer,slide,optics,eyeBlend,eyeOffset,eyeZ,elevation as elOf} from "./foot.js";
+import {streetLens,siteLens,steer,slide,optics,eyeBlend,eyeOffset,eyeZ,makeWay,elevation as elOf} from "./foot.js";
 import {architectureModels,createArchitecture} from "./architecture.js";
 import {vehicles,lanesOf,fleetOf,drive,streetBody,wheelPhase} from "./drive.js";
 import {bodyOf} from "./transit.js";
 import {industryModels,createIndustry,SITES} from "./industry.js";
 import {yards,assignCrews,yardModels,construction,buildHeight,locations} from "./buildings.js";
+import {ownersOf,writeOwners} from "./owners.js";
 import {docks,shipOf,dockers,quayActivity} from "./port.js";
 import {flames} from "./plasma.js";
 import {things,STATUE} from "./things.js";
@@ -160,6 +161,9 @@ export async function createWorld(canvas,o={}){
   const sitesG=quad(),siteP=inst(sitesG,"iS",160,4),siteT=inst(sitesG,"iQ",160,4);
   const siteM=mesh(sitesG,mat(S.SITEV,S.SITEF,pm),6.5);
   let siteEnd=0;
+  // the main game: a ring around each station in the colour and the shape of its company (owners.js). whose(kind, town): what each company has there
+  const net=n=>{const g=new InstancedBufferGeometry(),V=[],I=[];for(let j=0;j<=n;j++)for(let i=0;i<=n;i++){V.push(2*i/n-1,2*j/n-1,0);if(i<n&&j<n){const k=j*(n+1)+i;I.push(k,k+1,k+n+2,k,k+n+2,k+n+1)}}g.setAttribute("position",new BufferAttribute(new Float32Array(V),3));g.setIndex(I);return g};
+  const ownG=net(small?8:12),OC=small?700:1000,ownP=inst(ownG,"iS",OC,4),ownQ=inst(ownG,"iQ",OC,4),ownM=mesh(ownG,mat(S.OWNV,S.OWNF,pm),6.3);let whose=null;ownG.instanceCount=0;ownM.visible=false;shore.push(ownM);
   const wakeG=quad(),wakeP=inst(wakeG,"iS",64,4),wakeT=inst(wakeG,"iQ",64,4);
   const wakeM=mesh(wakeG,mat(S.WAKEV,S.WAKEF,pm),2.5);
   siteM.visible=wakeM.visible=false;
@@ -251,6 +255,7 @@ export async function createWorld(canvas,o={}){
     const marks=writeSites(items,dims,U.uT.value,siteP.array,siteT.array);
     siteEnd=marks.end;sitesG.instanceCount=marks.count;
     if(marks.count)siteP.needsUpdate=siteT.needsUpdate=true;
+    if(whose||ownM.visible){if(whose)ownersOf(sites3,whose);const n=whose?writeOwners(sites3,dims,ownP.array,ownQ.array):0;ownG.instanceCount=n;ownM.visible=n>0;if(n)ownP.needsUpdate=ownQ.needsUpdate=true}
   }
   // ---------- ships, trains, cars and carts: they run along their ways
   const path=(Q,z)=>{const L=[0];for(let i=1;i<Q.length;i++)L.push(L[i-1]+Math.hypot(Q[i][0]-Q[i-1][0],Q[i][1]-Q[i-1][1])/100);return{Q,L,len:L[L.length-1],z}},lanes=map.lanes.map(q=>path(q)),ports=map.port.map(q=>path(q.p)),rails=map.ways.map(w=>path(w.p,1));
@@ -338,7 +343,7 @@ export async function createWorld(canvas,o={}){
   let asked=null,town3=-1;const near3=[];
   const heeds=(w,T,q)=>{if(!asked||asked.w!==w||!q)return q;if(T<asked.t1){const p=asked.q;return[p[0],p[1],p[2],Math.atan2(cam.position.y-p[1],cam.position.x-p[0]),1,0,T<asked.t0+1.5?WAVE:STAND]}if(w.phase!==undefined&&!w.stay)w.phase-=asked.t1-asked.t0;asked=null;return w.stay?q:placeOf(w,T)||q};
   function hitFolk(px,py){let b=null,bd=1;if(cur.d>70)return b;for(const n of near3){const[,x,y,z,h]=n,[X,Y]=api.project(x,y,z+h*.5),r=h/2/(2*Math.tan(cam.fov*Math.PI/360)/Ht*Math.hypot(cam.position.x-x,cam.position.y-y,cam.position.z-z)),d=Math.max(Math.abs(px-X)/Math.max(15,r*.7),Math.abs(py-Y)/Math.max(20,r*1.15));if(d<bd){bd=d;b=n}}return b}
-  function askFolk(n){const T=U.uT.value,[w,x,y,z]=n;if(asked&&asked.w!==w&&!asked.w.stay&&asked.w.phase!==undefined)asked.w.phase-=Math.min(T,asked.t1)-asked.t0;asked={w,q:[x,y,z],h:n[4],t0:T,t1:T+7};ask();return{a:town3,m:w.m,ride:w.ride}}
+  function askFolk(n){const T=U.uT.value,[w,x,y,z]=n;if(asked&&asked.w!==w&&!asked.w.stay&&asked.w.phase!==undefined)asked.w.phase-=Math.min(T,asked.t1)-asked.t0;asked={w,q:[x,y,z],h:n[4],t0:T,t1:T+7};ask();return{a:town3,m:w.m,ride:w.ride,w}}
   // a moment in a town (kind 1: something to celebrate, 2: people who need help): its people come and stand around the place of the persons
   let feast=null;
   function setFeast(i,kind=1){
@@ -356,13 +361,15 @@ export async function createWorld(canvas,o={}){
     for(const w of F.P){const e=clamp((T-F.t0-w.late)/1.7,0,1);if(e<=0)continue;const f=still?1:out?1-out:e,go=f<1&&f>0;let q=[lerp(w.far[0],w.x,f),lerp(w.far[1],w.y,f),w.z,w.a+(out?Math.PI:0),1,0,go?WALK:w.act];q=heeds(w,T,q);const H=h*1.06*w.k*clamp(f*4,.2,1);near3.push([w,q[0],q[1],q[2],H]);crowd.add(w.m,q[0],q[1],q[2],H,q[3],q[6],q[6]===WALK?T*7+w.phase:q[6]===CHEER?T*6+w.phase:T*4.4+w.phase,w.c,b);blob(q[0],q[1],q[2],.24*H)}
     const s=h*1.12;F.F.forEach((p,i)=>{const e=(still?1:clamp((T-F.t0-.12*i)/.5,0,1))*(1-out);if(e>0)push(dyn("dannebrog",10),p[0],p[1],p[2]-(1-e)*2.8*s,s,.22*Math.sin(T*1.7+i*1.3)+.10*Math.sin(T*4.1+i),-9,0,WHITE,WHITE,13,.5)});
   }
+  // who stands in the street at the height of the eyes is a guest: vehicles and walkers go around the visitor
+  const passes=(x,y,a,half,long)=>cur.d<1.6?makeWay([cam.position.x,cam.position.y],x,y,a,half,long):null;
   // what drives in the streets (drive.js); it stays away while the town celebrates or mourns
   const lane=n=>{const k="st$"+n;if(lists[k])return lists[k];const keep=lists[n],l=list(n,n==="puff"?208:60,true);l.dyn=true;lists[k]=l;if(keep)lists[n]=keep;else delete lists[n];return l};
   function wheels(dt,T,h,b){
     const away=feast&&feast.i===b&&!feast.t1;calmK=still?away?0:1:calmK+((away?0:1)-calmK)*(1-Math.exp(-dt*2.6));if(!fleet.length)return;
     drive(fleet,still?0:dt,near3.filter(n=>n[5]===WALK),v=>!!asked&&asked.w===v.who&&T<asked.t1);const seen=(1-sm(78,116,cur.d))*calmK;if(seen<.02)return;
     for(const v of fleet){
-      const[x,y,a]=v.p,z=v.z+.023+.022*sm(4,16,cur.d),c=Math.cos(a),n=Math.sin(a),e=seen*(still?1:v.big),w=v.who||(v.who=Object.assign(anybody(view.t,v.id,view.areas[b].age),{stay:true,ride:v.k==='bikeb'?'bike':v.k}));let H=h*w.k*e;
+      const[x,y,a]=passes(v.p[0],v.p[1],v.p[2],v.k.includes("bike")?.05:v.k==="cart"?.19:.155,v.len/2)||v.p,z=v.z+.023+.022*sm(4,16,cur.d),c=Math.cos(a),n=Math.sin(a),e=seen*(still?1:v.big),w=v.who||(v.who=Object.assign(anybody(view.t,v.id,view.areas[b].age),{stay:true,ride:v.k==='bikeb'?'bike':v.k}));let H=h*w.k*e;
       if(v.k.includes("bike")){const box=v.k==="boxbike",back=box?.165:.09;H=h*(.95+.10*(w.phase/9))*e;push(lane(v.k),x,y,z,H,a,-9,0,v.c,WHITE,b,.5);crowd.add(w.m,x-c*back*H,y-n*back*H,z,H,a,CYCLE,v.way*3.1/H,w.c,b);blob(x,y,z-.02,-.27*H);near3.push([w,x,y,z+.10,H,CYCLE]);
         if(box)crowd.add(v.id%2?"girl0":"boy3",x+c*.27*H,y+n*.27*H,z+.13*H,H*.60,a,RIDE,0,v.c,b);continue}
       const s=v.size*e;push(lane(streetBody(v,cur)),x,y,z,s,a,-9,0,v.c,WHITE,b,wheelPhase(v));for(const o of v.len>.8?[-.27,.27]:[0])blob(x+c*o*v.len,y+n*o*v.len,z-.02*sm(4,16,cur.d),-(v.len>.8?.30:.32)*e);
@@ -374,7 +381,7 @@ export async function createWorld(canvas,o={}){
     near3.length=0;town3=-1;if(cur.d>150)return;fetchCrowd();if(!crowd)return;const T=U.uT.value;let b=-1,bd=1e9;map.towns.forEach((t,i)=>{const d=Math.hypot(cur.x-t.c[0]/100,cur.y-t.c[1]/100)/(t.R/100);if(d<bd){bd=d;b=i}});
     const v=view.areas[b],key=bd<2.2?[b,v.age,view.t,blocksOf(map.towns[b],v),v.k.coal?1:0,v.districts].join():"";if(key!==folkKey){folkKey=key;folk=key?[...walkers(map.towns[b],v,b,small,view.t,dry,dryWay),...dockers(map.towns[b],v,b,view.t,rand,small)]:[]}
     {const n=key?blocksOf(map.towns[b],v):0,k=key?[b,n,view.t,v.ride||0,!!v.k.ammonia,!!v.k.efuel,!!v.k.sea].join():"";if(k!==fleetKey){fleetKey=k;fleet=k?fleetOf(lanesOf(map.towns[b],n,dry),b,view.t,v.ride||0,small,v):[]}}
-    const h=manHigh();if(folk.length){const glad=T<joy[b];town3=b;for(const w of folk){const q=heeds(w,T,placeOf(w,T));if(!q)continue;const H=(w.job==="serve"||w.job==="buy"?.50:w.job?Math.min(h,.53):h)*w.k*clamp(q[4],.2,1);near3.push([w,q[0],q[1],q[2],H,q[6]]);crowd.add(w.m,q[0],q[1],q[2],H,q[3],glad?CHEER:q[6],glad?T*7+w.phase:q[6]===WALK?q[5]*7.6/h:T*(q[6]===WAVE?5:4)+w.phase,w.c,b);blob(q[0],q[1],q[2],.24*H)}}town3=b;wheels(dt,T,h,b);feastNow(T,h,b);
+    const h=manHigh();if(folk.length){const glad=T<joy[b];town3=b;for(const w of folk){let q=heeds(w,T,placeOf(w,T));if(!q)continue;const way=q[6]===WALK&&passes(q[0],q[1],q[3],.06,.03);if(way)q=[way[0],way[1],q[2],way[2],...q.slice(4)];const H=(w.job==="serve"||w.job==="buy"?.50:w.job?Math.min(h,.53):h)*w.k*clamp(q[4],.2,1);near3.push([w,q[0],q[1],q[2],H,q[6]]);crowd.add(w.m,q[0],q[1],q[2],H,q[3],glad?CHEER:q[6],glad?T*7+w.phase:q[6]===WALK?q[5]*7.6/h:T*(q[6]===WAVE?5:4)+w.phase,w.c,b);blob(q[0],q[1],q[2],.24*H)}}town3=b;wheels(dt,T,h,b);feastNow(T,h,b);
     if(team)return; // live crews use timed lifts, not planning figurines
     let n=0;for(const s of works){if(n>8)break;const x=items.get(s.k);if(!x||x.t0<T)continue;if(Math.hypot(s.x-cur.x,s.y-cur.y)>cur.d*.5)continue;n++;const g=rand(s.n,3)*6.28;if(!s.tree)push(dyn("crane",24),s.x+1.25*Math.cos(g),s.y+1.25*Math.sin(g),s.z,1.15,T*.22+g,-9,0,WHITE,WHITE,13,.5);
       const K=HANDS(view.t);for(let j=0;j<5;j++){const a=g+.9+j*1.13+.10*Math.sin(T*.3+j*2.1),r=1.05+.28*rand(s.n*7+j,4),X=s.x+r*Math.cos(a),Y=s.y+r*Math.sin(a);crowd.add(K[(s.n+j)%3],X,Y,s.z+.02,h*1.05,a+Math.PI+.25*(rand(j,s.n)-.5),s.tree||j%3===2?DIG:WORK,T*(4.6+rand(j,5))+j*2.2);blob(X,Y,s.z+.02,.25*h)}}
@@ -592,7 +599,15 @@ export async function createWorld(canvas,o={}){
   canvas.addEventListener("webglcontextlost",e=>{e.preventDefault();stopped=true;o.onLost&&o.onLost()});
   const v=new Vector3(),tide=createRise({R,U,cam,picture,texture:im=>tex(im,RedFormat,true),meshes:shore,ask});
   const STEEP=()=>view?view.t>9?8:view.t>4?5:0:0;                    // over higher houses the camera looks down more steeply, into the streets
-  const api={map,loadDetail,get high(){return !!U.uQuality.value},quality(high){U.uQuality.value=high?1:0;dirty=2;ask()},set,home,visit,zoom,cur,goal,info:()=>R.info.render,get strayed(){return strayed},get ratio(){return ratio},
+  // how far a place is from the camera; 0 when a house or a plant stands between (for the signs above the people of the main game)
+  let walls=null;
+  function sees(x,y,z){
+    if(!walls||walls.of!==view||walls.a!==town3){const L=[];for(const p of items.values())if(p.t===town3&&p.t0<1e8){const[h,r]=dims(p.m);if(h*p.s>.3&&r*p.s>.25)L.push([p.x,p.y,p.z+h*p.s*.88,r*p.s*.72])}walls={of:view,a:town3,L}}
+    const c=cam.position,dx=x-c.x,dy=y-c.y,l=dx*dx+dy*dy||1;
+    for(const[X,Y,Z,r]of walls.L){const t=((X-c.x)*dx+(Y-c.y)*dy)/l;if(t>0&&t<1&&(c.x+dx*t-X)**2+(c.y+dy*t-Y)**2<r*r&&c.z+(z-c.z)*t<Z)return 0}
+    return Math.sqrt(l+(z-c.z)**2);
+  }
+  const api={map,loadDetail,sees,get high(){return !!U.uQuality.value},quality(high){U.uQuality.value=high?1:0;dirty=2;ask()},set,home,visit,zoom,cur,goal,info:()=>R.info.render,get strayed(){return strayed},get ratio(){return ratio},
     size,pad(p,now){pad={...pad,...p};if(now)off=[(pad.r-pad.l)/2,(pad.b-pad.t)/2];ask()},free(x){free=x;canvas.style.touchAction=x?"none":""},still(x){still=x;last=0;ask()},stop(x){stopped=x;last=0;if(!x)ask()},
     // the time of the year, 0 to 1 from the first day of spring; below zero: summer (season.js)
     // round(d): from summer once through the year in d seconds. c: the long winter with ice on the sea
@@ -619,7 +634,7 @@ export async function createWorld(canvas,o={}){
       const t=map.towns[s.town],p=items.get(s.key);
       return s.kind==="streets"?streetLens(t,blocksOf(t,view.areas[s.town])):siteLens(t,s,p,SITES[p?.m]);
     },
-    realm,four,prepare:J=>{fieldOf(J)},crews(L){team=L;if(!L||still)ask()},
+    realm,four,owners(f){whose=f},prepare:J=>{fieldOf(J)},crews(L){team=L;if(!L||still)ask()},
     // the landmarks that stand: [{a: town, k: key (marks.js), first: gold or silver}]
     marks(L){stones=L||[];ask()},frame(L,now){strayed=false;Object.assign(goal,frameOf(L));if(now)Object.assign(cur,goal);sel=-1;selGoal=0;ask()},
     // who was tapped in the street: the place above the head on the screen while the person listens; for scripts: the persons that can be seen
@@ -630,6 +645,7 @@ export async function createWorld(canvas,o={}){
     town(i,low){const m=midOf(i),a=view?view.areas[i].age:0;low?v.set(m[0],m[1]-3.4-U.uFar.value*(U.uTown.value[i].z-1.5)*.9,.4):v.set(m[0],m[1]+2.2+U.uFar.value*(U.uTown.value[i].z-1.5)*.8,1.5+[1.5,1.8,2.4,2.4,3,3.4,4][a]*(1+U.uFar.value));v.project(cam);return[(v.x*.5+.5)*W,(.5-v.y*.5)*Ht,v.z<1]},
     project(x,y,z){v.set(x,y,z).project(cam);if(Math.abs(v.z)>1)return[-1e5,-1e5];return[(v.x*.5+.5)*W,(.5-v.y*.5)*Ht]},
     step(dt,n=1){for(let i=0;i<n;i++)draw(dt)},get puffs(){return smG.instanceCount},smS,smQ,renderer:R,U};
+  if(DEBUG)api.reach=n=>{const[a,c]=H.models[n].i,I=A["m.I"],P=A["m.P"],o=[0,0,0];for(let i=a;i<a+c;i++)for(let k=0;k<3;k++)o[k]=Math.max(o[k],Math.abs(P[I[i]*3+k])*8/32767);return o};      // how far a model reaches from its middle
   if(DEBUG)api.items=()=>items,api.moving=()=>moving,api.blobs=()=>Array.from({length:blG.instanceCount},(_,i)=>Array.from(blS.array.slice(4*i,4*i+4))),api.fleet=()=>fleet;
   if(DEBUG)api.heldInfo=()=>held&&{k:held.k,on:held.on,x:held.x,y:held.y,big:held.big,P:held.P.map(q=>[q.m,!!lists['h$'+q.m],lists['h$'+q.m]?.c,lists['h$'+q.m]?.cap,lists['h$'+q.m]?.m.visible])};
   if(DEBUG)api.put=out=>{view={...view,links:[]};items.clear();plotI.clear();src=[];glows=[];moving=[];out.forEach((x,i)=>items.set("d"+i,{key:"d"+i,z:0,s:1,a:0,A:WHITE,B:WHITE,t:13,seed:.5,t0:-9,t1:0,...x}));for(const x of out)if(x.smoke)src.push({m:x.m,x:x.x,y:x.y,z:0,a:x.a||0,s:x.s||1,p:x.smoke,d:x.dark||0});rebuild()},api.models=H.models,api.scene=scene;

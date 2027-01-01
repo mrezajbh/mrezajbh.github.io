@@ -180,7 +180,7 @@ export function locations(map,items,sites,team,spotOf){
       d:clamp(Math.max(11,4.2*h,5.7*s.r)+(active?3:0),11,36),
       az:angle(p.a)+15,el:s.field?45:active?33:29,
       state:active?'building':queued?'planned':'built',
-      progress:active?s.job.progress:0});
+      progress:active?s.job.progress:0,co:active?s.job.co:s.co});
   }
   for(const p of items.values()){
     const market=p.m==='market',district=p.key.startsWith('district');
@@ -196,7 +196,7 @@ export function locations(map,items,sites,team,spotOf){
     const n=at[c.a]=(at[c.a]||0)+1;
     const [x,y,z]=spotOf(c.a,n);
     stops.push({town:c.a,kind:'crew',key:'crew'+c.id,x,y,z:z+.36,
-      d:10,az:8,el:30,state:'building',progress:c.progress});
+      d:10,az:8,el:30,state:'building',progress:c.progress,co:c.co,crew:c.id});
   }
   map.towns.forEach(({kai},town)=>{
     if(!kai)return;

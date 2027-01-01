@@ -93,6 +93,21 @@ en: Clock
 da: Ur
 ar: الساعة
 
+in: four/street.js
+en: Streets
+da: Gaderne
+ar: الشوارع
+
+in: four/street.js
+en: Harbour
+da: Havnen
+ar: الميناء
+
+in: four/street.js
+en: View
+da: Visning
+ar: المنظور
+
 in: four/weekroom.js
 en: Ask homes to save
 da: Bed om at spare

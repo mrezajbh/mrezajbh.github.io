@@ -115,6 +115,7 @@ export const TEACH={
   word:"Dit løfte er ringen ved siden af dine hold. Den fyldes med hver ordre, der bringer det nærmere. Tryk på den for at læse brevet igen.",
   spare:"I timer med megen vind smider Danmark nu strøm væk. Elektrolysører gør den til brint, og anlæg laver gødning og brændstof af brinten. Se på hylden med anlæg.",
   star:"To ringe i højre ende af dine hold viser de to mål i denne tidsalder. Tryk på en af dem for at læse, hvad der skal til.",
+  street:"Tryk på en by og så på den gående figur ved siden af dens navn. Nede i gaderne fortæller folk dig, hvilket selskab de har, og hvorfor.",
   hold:"Går det for hurtigt? Tryk her, så venter uret, hver gang et af dine hold er ledigt.",
   hot:"Termometeret viser, hvor varm verden ville blive, hvis alle levede som dette Danmark. Ved grænsen taber alle fire selskaber sammen."};
-/* made by a program from /assets/js/game/four/say.js, sha256 822a01ab1695465e */
+/* made by a program from /assets/js/game/four/say.js, sha256 8ec4910788693a5b */

@@ -45,18 +45,21 @@ export function streetLens(t,count=t.b.length){
   // Choose an inhabited road with neighbouring plots on both sides.
   // Search in block coordinates, taking each town's orientation into account.
   const a=t.a/1000,c=Math.cos(a),s=Math.sin(a),[x,y]=t.b[0];
-  const used=new Set(),blocks=[];
-  for(const [X,Y,Z,,mask] of t.b.slice(0,count)){
-    if(mask!==15)continue;
+  // Plots added for districts stand on retaining walls: beside the road the
+  // eye would meet blank concrete, so near ones count against a street.
+  const used=new Map(),blocks=[],core=t.core||t.b.length;
+  t.b.slice(0,count).forEach(([X,Y,Z,,mask],k)=>{
+    if(mask!==15)return;
     const i=Math.round(((X-x)*c+(Y-y)*s)/305),j=Math.round(((Y-y)*c-(X-x)*s)/305);
-    blocks.push({i,j,X,Y,Z});used.add(i+','+j);
-  }
+    blocks.push({i,j,X,Y,Z});used.set(i+','+j,k<core?1:-1);
+  });
   let best=-Infinity,pose;
   for(const {i,j,X,Y,Z} of blocks)for(let k=0;k<4;k++){
     const u=[1,0,-1,0][k],v=[0,1,0,-1][k];
     let score=-Math.hypot(i,j)*.56-(i===0&&j===0?2:0);
     for(let n=0;n<4;n++)for(const r of [0,1]){
-      if(used.has((i+u*r-v*n)+','+(j+v*r+u*n)))score+=4-n;
+      const side=used.get((i+u*r-v*n)+','+(j+v*r+u*n));
+      if(side)score+=(4-n)*(n>2?1:side);
     }
     if(score>best){
       best=score;
@@ -80,6 +83,19 @@ export function siteLens(t,s,p,apron){
     return local(p,-.72*d,-front*p.s-2.04*d,23,1,.09+.4*d);
   }
   return local(p,-.65,-Math.max(1.86,p.s*1.9),17,-10);
+}
+// At the height of the eyes nothing drives or walks through the visitor: what
+// comes near passes at the side. (x, y, a): its place and heading, half and
+// long: how far it reaches to the side and ahead. Null: it is not in the way.
+export function makeWay(eye,x,y,a,half,long,gap=.05){
+  const c=Math.cos(a),n=Math.sin(a),u=eye[0]-x,v=eye[1]-y;
+  const f=u*c+v*n,s=v*c-u*n;
+  if(Math.abs(s)>=half+gap||Math.abs(f)>=long+1.1)return null;
+  // Traffic keeps to the right, so there is more room to the left.
+  const way=s<.02?1:-1,room=way*(half+gap)+s;
+  const at=g=>room*(1-smooth(long+.1,long+1.1,Math.abs(g)));
+  const k=at(f);
+  return [x-n*k,y+c*k,a+Math.atan2(at(f-.04)-k,.04)];
 }
 export function eyeZ(x,y,deck,elevationAt){
   if(!deck)return elevationAt(x,y)+.212;
