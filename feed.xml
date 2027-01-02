@@ -5,8 +5,18 @@
  <link rel="self" type="application/atom+xml" href="https://mrezajbh.dk/feed.xml"/>
  <link rel="alternate" type="text/html" href="https://mrezajbh.dk/posts.html"/>
  <id>https://mrezajbh.dk/posts.html</id>
- <updated>2027-01-01T00:00:00Z</updated>
+ <updated>2027-01-02T00:00:00Z</updated>
  <author><name>Mohammadreza Jahanbakhsh</name><uri>https://mrezajbh.dk/</uri></author>
+ <entry>
+  <title>Renewable-powered ammonia in Denmark: sizing for the lowest levelized cost</title>
+  <link rel="alternate" type="text/html" href="https://mrezajbh.dk/post-renewable-ammonia-techno-economics-denmark.html"/>
+  <id>https://mrezajbh.dk/post-renewable-ammonia-techno-economics-denmark.html</id>
+  <published>2027-01-02T00:00:00Z</published>
+  <updated>2027-01-02T00:00:00Z</updated>
+  <category term="Preprint"/>
+  <summary>My SSRN preprint of 2025 is a techno-economic analysis of renewable-powered ammonia production in Denmark: wind turbines, PV arrays, electrolyzers, batteries and hydrogen storage, sized for the lowest levelized cost of ammonia (LCOA). In December 2026 I corrected its model.</summary>
+  <content type="html">&lt;p&gt;The first model sized the plant for 97,500 t of ammonia a year and divided its cost by 502,500 t, and its battery and hydrogen tank carried nothing from one hour to the next. The corrected model has one yearly amount and storage that works through all hours of 2018.&lt;/p&gt;&lt;p&gt;The corrected cost is 792 USD per tonne. It holds for the weather of 2018 and for the cost assumptions of the first model. Most of these are lower than published ones: with published data for 2030, mostly from the Danish Energy Agency, the same model gives 1,134 EUR per tonne, and 1,396 EUR with a higher published electrolyzer cost.&lt;/p&gt;&lt;p&gt;For comparison, Campion et al. (2023) find 842 EUR per tonne for their cheapest plant without a grid connection.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;LCOA 792 USD per tonne&lt;/li&gt;&lt;li&gt;Wind 1,468 MW&lt;/li&gt;&lt;li&gt;Solar PV 1,700 MW&lt;/li&gt;&lt;li&gt;Electrolyzers 896 MW&lt;/li&gt;&lt;li&gt;Battery 657 MWh&lt;/li&gt;&lt;li&gt;Hydrogen tank 1,223 tonnes&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;Sources: &lt;a href=&quot;https://doi.org/10.2139/ssrn.5166467&quot;&gt;Jahanbakhsh (2025). Techno-Economic Analysis of Renewable Energy-Powered Ammonia Production. SSRN preprint&lt;/a&gt;; &lt;a href=&quot;https://github.com/mrezajbh/mrezajbh/blob/main/Untitled104.ipynb&quot;&gt;Corrected model with results on GitHub (December 2026)&lt;/a&gt;; &lt;a href=&quot;https://doi.org/10.5281/zenodo.24315236&quot;&gt;Published costs: PyPSA technology-data v0.16.0 (2026), with the data sheets of the Danish Energy Agency&lt;/a&gt;; &lt;a href=&quot;https://doi.org/10.1016/j.rser.2022.113057&quot;&gt;Campion et al. (2023). Techno-economic assessment of green ammonia production with different wind and solar potentials. Renewable and Sustainable Energy Reviews 173, 113057&lt;/a&gt;&lt;/p&gt;</content>
+ </entry>
  <entry>
   <title>Five gliding arcs in parallel: the MRGAP plasmatron in CAD</title>
   <link rel="alternate" type="text/html" href="https://mrezajbh.dk/post-mrgap-five-node-gliding-arc-plasmatron.html"/>
